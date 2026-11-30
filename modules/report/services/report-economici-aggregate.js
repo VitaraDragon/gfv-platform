@@ -1156,7 +1156,11 @@ export function buildEconomiciVoci(input = {}) {
       importo: base.prezzoMancante ? null : (base.importo != null ? euro(base.importo) : 0),
       prezzoMancante: !!base.prezzoMancante,
       sourceId: base.sourceId || null,
-      macchinaId: base.macchinaId || null
+      macchinaId: base.macchinaId || null,
+      // Necessari a listMacchineSenzaTariffaIds / countEconomiciIncompleteByCategory
+      // (filtro ore > 0 e esclusione dismesse sulla riga «N mezzi senza tariffa»).
+      ore: base.ore != null ? Number(base.ore) || 0 : undefined,
+      dismessa: base.dismessa != null ? !!base.dismessa : undefined
     });
   };
 
@@ -1185,7 +1189,9 @@ export function buildEconomiciVoci(input = {}) {
           importo: d.importo,
           prezzoMancante: !!d.prezzoMancante,
           sourceId: lav.id || null,
-          macchinaId: d.macchinaId || null
+          macchinaId: d.macchinaId || null,
+          ore: d.ore,
+          dismessa: d.dismessa
         });
       }
     } else {
@@ -1244,7 +1250,9 @@ export function buildEconomiciVoci(input = {}) {
           importo: d.importo,
           prezzoMancante: !!d.prezzoMancante,
           sourceId: att.id || null,
-          macchinaId: d.macchinaId || null
+          macchinaId: d.macchinaId || null,
+          ore: d.ore,
+          dismessa: d.dismessa
         });
       }
     } else {

@@ -9,6 +9,7 @@ import {
 } from '../core/services/tariffa-macchina.js';
 import { costiMacchineFromOreMap } from '../modules/report/services/report-macchine-shared.js';
 import {
+  buildEconomiciVoci,
   countEconomiciIncompleteByCategory,
   listMacchineSenzaTariffaIds
 } from '../modules/report/services/report-economici-aggregate.js';
@@ -171,5 +172,76 @@ describe('mezzi senza tariffa', () => {
     const ids = listMacchineSenzaTariffaIds(voci, meta);
     expect(ids).toEqual(['ok']);
     expect(countEconomiciIncompleteByCategory(voci, meta).macchine).toBe(1);
+  });
+
+  it('buildEconomiciVoci preserva ore/dismessa: 6 mezzi contati, dismessa e 0 ore escluse', () => {
+    // Riproduce il buco post-#560: costiMacchineFromOreMap mette ore/dismessa,
+    // ma pushVoce le perdeva → listMacchineSenzaTariffaIds usciva vuota sul report reale.
+    const seiMezzi = [
+      { mid: 'erpice', ore: 5.5 },
+      { mid: 'rimorchio', ore: 9 },
+      { mid: 'seminatrice', ore: 5.5 },
+      { mid: 'lamborghini', ore: 5.5 },
+      { mid: 'landini', ore: 12 },
+      { mid: 'newholland', ore: 5.5 }
+    ];
+    const detailSenzaTariffa = seiMezzi.map(({ mid, ore }) => ({
+      origine: 'lavoro',
+      categoria: 'macchine',
+      descrizione: `${mid} (${ore} h)`,
+      importo: null,
+      prezzoMancante: true,
+      macchinaId: mid,
+      ore,
+      dismessa: false
+    }));
+    detailSenzaTariffa.push(
+      {
+        origine: 'lavoro',
+        categoria: 'macchine',
+        descrizione: 'dismessa (3 h)',
+        importo: null,
+        // prezzoMancante true + dismessa: verifica che pushVoce copi il flag
+        prezzoMancante: true,
+        macchinaId: 'dismessa',
+        ore: 3,
+        dismessa: true
+      },
+      {
+        origine: 'lavoro',
+        categoria: 'macchine',
+        descrizione: 'zeroOre (0 h)',
+        importo: null,
+        prezzoMancante: true,
+        macchinaId: 'zeroOre',
+        ore: 0,
+        dismessa: false
+      }
+    );
+
+    const voci = buildEconomiciVoci({
+      terreni: [{ id: 't1', nome: 'Campo', coltura: 'Grano' }],
+      colturaContext: {},
+      lavoriCosti: [
+        {
+          id: 'lav1',
+          terrenoId: 't1',
+          dataIso: '2026-03-01',
+          tipoLavoro: 'Lavorazione',
+          missingMacchine: true,
+          costoMacchine: null,
+          voci: detailSenzaTariffa
+        }
+      ],
+      attivitaCosti: [],
+      prodottiCosti: []
+    });
+
+    const ids = listMacchineSenzaTariffaIds(voci);
+    expect(ids).toHaveLength(6);
+    expect(ids.sort()).toEqual(seiMezzi.map((m) => m.mid).sort());
+    expect(countEconomiciIncompleteByCategory(voci).macchine).toBe(6);
+    expect(ids).not.toContain('dismessa');
+    expect(ids).not.toContain('zeroOre');
   });
 });
