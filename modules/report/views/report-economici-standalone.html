@@ -245,12 +245,16 @@
           </div>
         </div>
         <div class="period-hint" id="period-label"></div>
-        <p class="muted" style="margin-top:10px;">
-          Manodopera e macchine da lavori completati e diario; prodotti e carburante dai registri trattamenti e dalle uscite magazzino (senza doppio conteggio). Tocca una riga per il dettaglio voci.
+        <p class="muted" style="margin-top:10px;" id="period-ore-note">
+          Ore e costi contati per data di lavoro; i lavori ancora aperti sono inclusi.
+        </p>
+        <p class="muted" style="margin-top:6px;">
+          Manodopera e macchine da ore validate (lavori e diario) e prodotti/carburante dai registri trattamenti e dalle uscite magazzino (senza doppio conteggio). Tocca una riga per il dettaglio voci.
         </p>
       </div>
 
       <div id="partial-banner" class="alert alert-warn hidden" role="status"></div>
+      <div id="incomplete-links" class="alert alert-warn hidden" role="status"></div>
       <div id="alert-box"></div>
       <div id="prodotti-pending" class="prodotti-pending hidden">Sto caricando i prodotti…</div>
       <div id="kpi-host" class="kpi-grid"></div>
@@ -324,6 +328,8 @@
       aggregateMonthlyFromVoci,
       aggregateByTerrenoForChart,
       countVociIncomplete,
+      countEconomiciIncompleteByCategory,
+      formatEconomiciKpiLegendItem,
       isEconomiciDataReady
     } from '../services/report-economici-service.js';
     import { setReportExportEnabled } from '../js/report-export-gate.js';
@@ -358,9 +364,13 @@
     const kpiHost = document.getElementById('kpi-host');
     const alertBox = document.getElementById('alert-box');
     const partialBanner = document.getElementById('partial-banner');
+    const incompleteLinks = document.getElementById('incomplete-links');
     const notesBox = document.getElementById('notes-box');
     const btnExport = document.getElementById('btn-export');
     const prodottiPending = document.getElementById('prodotti-pending');
+    const HREF_PARCO_MACCHINE = '../../macchine/views/trattori-list-standalone.html';
+    const HREF_IMPOSTAZIONI = '../../../core/admin/impostazioni-standalone.html';
+    const HREF_PRODOTTI = '../../magazzino/views/prodotti-standalone.html';
     const detailModal = document.getElementById('detail-modal');
     const detailTitle = document.getElementById('detail-title');
     const detailSub = document.getElementById('detail-sub');
@@ -500,15 +510,54 @@
       const partial = !!tot.partialTotale;
       const star = partial ? '*' : '';
       const incomplete = countVociIncomplete(data.voci || []);
+      const byCat = countEconomiciIncompleteByCategory(data.voci || []);
       const attributedHa = (data.rows || [])
         .filter((r) => !r.nonAttribuito)
         .reduce((s, r) => s + (Number(r.ettari) || 0), 0);
-      const mano = Number(tot.costoManodopera) || 0;
-      const mac = Number(tot.costoMacchine) || 0;
-      const prod = Number(tot.costoProdotti) || 0;
-      const carb = Number(tot.costoCarburante) || 0;
+      const manoVal = tot.costoManodopera;
+      const macVal = tot.costoMacchine;
+      const prodVal = tot.costoProdotti;
+      const carbVal = tot.costoCarburante;
+      const mano = manoVal == null ? 0 : (Number(manoVal) || 0);
+      const mac = macVal == null ? 0 : (Number(macVal) || 0);
+      const prod = prodVal == null ? 0 : (Number(prodVal) || 0);
+      const carb = carbVal == null ? 0 : (Number(carbVal) || 0);
       const tNum = Number(totale) || (mano + mac + prod + carb);
-      const [pctMano, pctMac, pctProd, pctCarb] = allocatePercentages([mano, mac, prod, carb], tNum);
+      const stackVals = [
+        manoVal == null && tot.partialManodopera ? 0 : mano,
+        macVal == null && tot.partialMacchine ? 0 : mac,
+        prodVal == null && tot.partialProdotti ? 0 : prod,
+        carbVal == null && tot.partialCarburante ? 0 : carb
+      ];
+      const [pctMano, pctMac, pctProd, pctCarb] = allocatePercentages(stackVals, tNum);
+      const legMano = formatEconomiciKpiLegendItem({
+        label: 'Manodopera',
+        value: manoVal,
+        pct: pctMano,
+        partial: !!tot.partialManodopera,
+        missingHint: 'tariffa mancante'
+      });
+      const legMac = formatEconomiciKpiLegendItem({
+        label: 'Macchine',
+        value: macVal,
+        pct: pctMac,
+        partial: !!tot.partialMacchine,
+        missingHint: 'tariffa mancante'
+      });
+      const legProd = formatEconomiciKpiLegendItem({
+        label: 'Prodotti',
+        value: prodVal,
+        pct: pctProd,
+        partial: !!tot.partialProdotti,
+        missingHint: 'prezzo mancante'
+      });
+      const legCarb = formatEconomiciKpiLegendItem({
+        label: 'Carburante',
+        value: carbVal,
+        pct: pctCarb,
+        partial: !!tot.partialCarburante,
+        missingHint: 'prezzo mancante'
+      });
 
       if (partial) {
         partialBanner.classList.remove('hidden');
@@ -518,16 +567,43 @@
         partialBanner.textContent = '';
       }
 
+      const linkBits = [];
+      if (byCat.macchine > 0) {
+        linkBits.push(
+          `Costi macchine incompleti: ${byCat.macchine} mezzi senza tariffa oraria — <a href="${HREF_PARCO_MACCHINE}">Parco Macchine</a>`
+        );
+      }
+      if (byCat.manodopera > 0) {
+        linkBits.push(
+          `Costi manodopera incompleti: ${byCat.manodopera} voci senza tariffa — <a href="${HREF_IMPOSTAZIONI}">Impostazioni</a>`
+        );
+      }
+      if (byCat.prodotti > 0 || byCat.carburante > 0) {
+        const n = byCat.prodotti + byCat.carburante;
+        linkBits.push(
+          `Prodotti/carburante incompleti: ${n} voci senza prezzo — <a href="${HREF_PRODOTTI}">Magazzino prodotti</a>`
+        );
+      }
+      if (incompleteLinks) {
+        if (linkBits.length) {
+          incompleteLinks.classList.remove('hidden');
+          incompleteLinks.innerHTML = linkBits.join('<br>');
+        } else {
+          incompleteLinks.classList.add('hidden');
+          incompleteLinks.innerHTML = '';
+        }
+      }
+
       kpiHost.innerHTML = `
         <div class="kpi">
           <div class="label">Totale costi</div>
           <div class="value">${escapeHtml(fmtEuro(totale, false))}${star} €</div>
-          ${stackHtml(tNum, mano, mac, prod, carb)}
+          ${stackHtml(tNum, ...stackVals)}
           <div class="legend">
-            <span><i class="dot-mano"></i>Manodopera ${pctMano}%</span>
-            <span><i class="dot-mac"></i>Macchine ${pctMac}%</span>
-            <span><i class="dot-prod"></i>Prodotti ${pctProd}%</span>
-            <span><i class="dot-carb"></i>Carburante ${pctCarb}%</span>
+            <span><i class="dot-mano"></i>${escapeHtml(legMano)}</span>
+            <span><i class="dot-mac"></i>${escapeHtml(legMac)}</span>
+            <span><i class="dot-prod"></i>${escapeHtml(legProd)}</span>
+            <span><i class="dot-carb"></i>${escapeHtml(legCarb)}</span>
           </div>
         </div>
         <div class="kpi">
@@ -550,21 +626,29 @@
     function renderCharts(data) {
       if (typeof Chart === 'undefined') return;
       const tot = data.totaleAzienda || {};
-      const vals = [
-        Number(tot.costoManodopera) || 0,
-        Number(tot.costoMacchine) || 0,
-        Number(tot.costoProdotti) || 0,
-        Number(tot.costoCarburante) || 0
+      const catMeta = [
+        { label: 'Manodopera', value: tot.costoManodopera, partial: !!tot.partialManodopera, missingHint: 'tariffa mancante' },
+        { label: 'Macchine', value: tot.costoMacchine, partial: !!tot.partialMacchine, missingHint: 'tariffa mancante' },
+        { label: 'Prodotti', value: tot.costoProdotti, partial: !!tot.partialProdotti, missingHint: 'prezzo mancante' },
+        { label: 'Carburante', value: tot.costoCarburante, partial: !!tot.partialCarburante, missingHint: 'prezzo mancante' }
       ];
+      const vals = catMeta.map((c) => (c.value == null ? 0 : (Number(c.value) || 0)));
       const valsSum = vals.reduce((a, b) => a + b, 0);
       const pctVals = allocatePercentages(vals, valsSum);
+      const donutLabels = catMeta.map((c, i) => formatEconomiciKpiLegendItem({
+        label: c.label,
+        value: c.value,
+        pct: pctVals[i] || 0,
+        partial: c.partial,
+        missingHint: c.missingHint
+      }));
       destroyCharts();
       const donutCtx = document.getElementById('chart-donut');
       if (donutCtx) {
         charts.donut = new Chart(donutCtx, {
           type: 'doughnut',
           data: {
-            labels: ['Manodopera', 'Macchine', 'Prodotti', 'Carburante'],
+            labels: donutLabels,
             datasets: [{
               data: vals,
               backgroundColor: [COLORS.manodopera, COLORS.macchine, COLORS.prodotti, COLORS.carburante],
@@ -581,9 +665,14 @@
                 callbacks: {
                   label(ctx) {
                     const i = ctx.dataIndex;
+                    const meta = catMeta[i] || {};
+                    if (meta.value == null && meta.partial) {
+                      return ` ${meta.label}: — (${meta.missingHint || 'tariffa mancante'})`;
+                    }
                     const euroVal = Number(ctx.raw) || 0;
                     const pct = pctVals[i] || 0;
-                    return ` ${ctx.label}: ${euroVal.toLocaleString('it-IT', { maximumFractionDigits: 2 })} € (${pct}%)`;
+                    const star = meta.partial ? '*' : '';
+                    return ` ${meta.label}: ${euroVal.toLocaleString('it-IT', { maximumFractionDigits: 2 })} € (${pct}%${star})`;
                   }
                 }
               }

@@ -49,14 +49,29 @@ import {
 import {
   loadAttivitaInRange,
   loadLavoriInRange,
-  loadTariffe,
-  resolveTariffaOperaio
+  loadTariffe
 } from './report-labour-shared.js';
 import {
-  bumpOreMacchinaPerMezzo,
+  buildChiaviDiarioDaOreValidate,
+  isLavoroAziendalePerOreReport,
+  isoBoundsFromPeriod,
+  normalizeOraDoc
+} from './report-labour-ore-periodo.js';
+import {
   costiMacchineFromOreMap,
   oreMacchinaMapFromAttivita
 } from './report-macchine-shared.js';
+import {
+  costiFallbackAttivitaCollegate,
+  costiFromOreBundle,
+  oreValidateTotaliSuLavoro
+} from './report-economici-labour-costs.js';
+
+export {
+  costiFromOreBundle,
+  costiFallbackAttivitaCollegate,
+  oreValidateTotaliSuLavoro
+} from './report-economici-labour-costs.js';
 
 /** @type {{ key: string, data: object }|null} */
 let periodBundleCache = null;
@@ -88,119 +103,6 @@ async function loadMacchineMap(hasParco) {
     console.warn('[report-economici] macchine', e && e.message);
   }
   return { map, nomi };
-}
-
-/**
- * Costo manodopera/macchine da oreOperai già caricate (puro rispetto a Firestore).
- */
-export function costiFromOreBundle(lavoro, oreDocs, ctx) {
-  const {
-    usersById,
-    tariffeOperai,
-    macchineById,
-    macchineNomiById,
-    hasParco,
-    tariffaProprietario,
-    tariffaProprietarioConfigurata
-  } = ctx;
-
-  let ore = 0;
-  let costoManodopera = 0;
-  let missingManodopera = false;
-  /** @type {string[]} */
-  const notes = [];
-  /** @type {Record<string, number>} */
-  const orePerOperaio = {};
-  /** @type {Record<string, number>} */
-  const oreMacchinaPerId = {};
-  /** @type {Array<object>} */
-  const voci = [];
-  const tipo = (lavoro && lavoro.tipoLavoro) || 'Lavoro';
-  const dataIso = dataIsoFromAny((lavoro && (lavoro.dataInizio || lavoro.data)) || '');
-
-  for (const oraDoc of oreDocs || []) {
-    const ora = typeof oraDoc.data === 'function' ? oraDoc.data() : oraDoc;
-    if (!ora || ora.stato !== 'validate') continue;
-    const oreNette = Number(ora.oreNette) || 0;
-    ore += oreNette;
-    const operaioId = ora.operaioId;
-    if (operaioId) {
-      orePerOperaio[operaioId] = (orePerOperaio[operaioId] || 0) + oreNette;
-    }
-    bumpOreMacchinaPerMezzo(oreMacchinaPerId, ora, lavoro);
-  }
-
-  const operaioIds = Object.keys(orePerOperaio);
-  if (operaioIds.length > 0) {
-    for (const oid of operaioIds) {
-      const user = usersById.get(String(oid));
-      const oreO = orePerOperaio[oid];
-      const nome = user
-        ? (`${user.nome || ''} ${user.cognome || ''}`.trim() || user.displayName || oid)
-        : oid;
-      if (!user) {
-        missingManodopera = true;
-        notes.push('Operaio non trovato in anagrafica per calcolo tariffa');
-        voci.push({
-          origine: 'lavoro',
-          categoria: 'manodopera',
-          descrizione: `${tipo} — ${nome} (${oreO} h)`,
-          importo: null,
-          prezzoMancante: true,
-          dataIso
-        });
-        continue;
-      }
-      const { tariffa, fromConfig } = resolveTariffaOperaio(tariffeOperai, user);
-      if (!fromConfig && user.tariffaPersonalizzata == null) {
-        if (!tariffeOperai && !user.tipoOperaio) {
-          missingManodopera = true;
-          notes.push('Tariffa oraria non impostata');
-          voci.push({
-            origine: 'lavoro',
-            categoria: 'manodopera',
-            descrizione: `${tipo} — ${nome} (${oreO} h)`,
-            importo: null,
-            prezzoMancante: true,
-            dataIso
-          });
-          continue;
-        }
-      }
-      const importo = oreO * tariffa;
-      costoManodopera += importo;
-      voci.push({
-        origine: 'lavoro',
-        categoria: 'manodopera',
-        descrizione: `${tipo} — ${nome} (${oreO} h × € ${tariffa}/h)`,
-        importo: euro(importo),
-        prezzoMancante: false,
-        dataIso
-      });
-    }
-  }
-
-  const mac = costiMacchineFromOreMap(oreMacchinaPerId, macchineById, macchineNomiById, {
-    tipo,
-    dataIso,
-    origine: 'lavoro',
-    hasParco
-  });
-  for (const v of mac.voci) voci.push(v);
-  for (const n of mac.notes) notes.push(n);
-
-  void tariffaProprietario;
-  void tariffaProprietarioConfigurata;
-
-  return {
-    ore: euro(ore) || 0,
-    costoManodopera: missingManodopera ? null : euro(costoManodopera),
-    costoMacchine: mac.costoMacchine,
-    missingManodopera,
-    missingMacchine: mac.missingMacchine,
-    notes: [...new Set(notes)],
-    voci
-  };
 }
 
 function costiAttivitaDiario(att, ctx) {
@@ -404,7 +306,10 @@ export async function loadEconomiciPeriodBundle(start, end, opts = {}) {
   const tCoreStart = now();
   const pCore = Promise.all([
     getCollectionData('terreni', { tenantId }).catch(() => []),
-    loadLavoriInRange(tenantId, start, end, { logPrefix: '[report-economici]' }),
+    loadLavoriInRange(tenantId, start, end, {
+      logPrefix: '[report-economici]',
+      startedOnOrBeforeEnd: true
+    }),
     loadAttivitaInRange(tenantId, start, end, { logPrefix: '[report-economici]' }),
     loadTariffe(tenantId),
     loadMacchineMap(hasParco)
@@ -498,16 +403,20 @@ export async function loadEconomiciPeriodBundle(start, end, opts = {}) {
   const terrenoById = new Map(terreni.map((t) => [String(t.id), t]));
   const macchineById = macchinePack.map;
   const macchineNomiById = macchinePack.nomi;
+  const { isoFrom, isoTo } = isoBoundsFromPeriod(start, end);
 
-  const lavoriInRange = (lavoriRaw || []).filter((l) => {
+  // Ore validate: lavori aziendali (anche in corso / iniziati prima del periodo), come Manodopera.
+  const lavoriForOre = (lavoriRaw || []).filter((l) => isLavoroAziendalePerOreReport(l, terrenoById));
+
+  // Fallback attività collegate: solo completati con dataInizio nel range.
+  const lavoriCompletatiInRange = lavoriForOre.filter((l) => {
     if (!l || l.stato !== 'completato') return false;
-    if (l.clienteId && String(l.clienteId).trim()) return false;
-    if (!l.terrenoId || !terrenoById.has(String(l.terrenoId))) return false;
     return inRange(l.dataInizio || l.data, start, end);
   });
+  const completatiInRangeIds = new Set(lavoriCompletatiInRange.map((l) => String(l.id)));
 
   const db = getDb();
-  const lavoriDocs = lavoriInRange.map((l) => ({
+  const lavoriDocs = lavoriForOre.map((l) => ({
     id: l.id,
     data: () => l
   }));
@@ -526,7 +435,7 @@ export async function loadEconomiciPeriodBundle(start, end, opts = {}) {
   const operaioIds = [];
   oreByLavoroId.forEach((entry) => {
     for (const oraDoc of entry.oreDocs || []) {
-      const ora = oraDoc.data();
+      const ora = normalizeOraDoc(oraDoc);
       if (ora && ora.operaioId) operaioIds.push(ora.operaioId);
     }
   });
@@ -546,69 +455,48 @@ export async function loadEconomiciPeriodBundle(start, end, opts = {}) {
     tariffaProprietarioConfigurata: tariffe.tariffaProprietarioConfigurata
   };
 
-  const lavoriCosti = lavoriInRange.map((lav) => {
+  const periodoOpts = { periodo: { isoFrom, isoTo } };
+  /** @type {Array<object>} */
+  const lavoriCosti = [];
+  for (const lav of lavoriForOre) {
     const entry = oreByLavoroId.get(lav.id) || { oreDocs: [] };
-    const c = costiFromOreBundle(lav, entry.oreDocs, costCtx);
-    if ((c.ore || 0) === 0) {
+    const c = costiFromOreBundle(lav, entry.oreDocs, costCtx, periodoOpts);
+    const oreValidateTotal = oreValidateTotaliSuLavoro(entry);
+
+    // Fallback solo se nessuna ora validate su tutto il lavoro (non solo nel periodo).
+    if (oreValidateTotal === 0 && completatiInRangeIds.has(String(lav.id))) {
       const linked = (attivitaDocs || []).filter((a) => a && String(a.lavoroId || '') === String(lav.id));
-      let ore = 0;
-      for (const a of linked) ore += Number(a.oreNette) || 0;
-      if (ore > 0) {
-        const dataIso = dataIsoFromAny(lav.dataInizio || lav.data);
-        const tipo = lav.tipoLavoro || '';
-        if (!tariffe.tariffaProprietarioConfigurata) {
-          return {
-            id: lav.id,
-            terrenoId: lav.terrenoId,
-            dataIso,
-            tipoLavoro: tipo,
-            ore: euro(ore) || 0,
-            costoManodopera: null,
-            costoMacchine: 0,
-            missingManodopera: true,
-            missingMacchine: false,
-            notes: ['Tariffa oraria non impostata'],
-            voci: [{
-              origine: 'lavoro',
-              categoria: 'manodopera',
-              descrizione: `${tipo || 'Lavoro'} — da attività collegate (${ore} h)`,
-              importo: null,
-              prezzoMancante: true,
-              dataIso
-            }]
-          };
-        }
-        const importo = euro(ore * tariffe.tariffaProprietario);
-        return {
-          id: lav.id,
-          terrenoId: lav.terrenoId,
-          dataIso,
-          tipoLavoro: tipo,
-          ore: euro(ore) || 0,
-          costoManodopera: importo,
-          costoMacchine: 0,
-          missingManodopera: false,
-          missingMacchine: false,
-          notes: [],
-          voci: [{
-            origine: 'lavoro',
-            categoria: 'manodopera',
-            descrizione: `${tipo || 'Lavoro'} — da attività collegate (${ore} h × € ${tariffe.tariffaProprietario}/h)`,
-            importo,
-            prezzoMancante: false,
-            dataIso
-          }]
-        };
+      const fallback = costiFallbackAttivitaCollegate(lav, linked, tariffe, costCtx);
+      if (fallback) {
+        lavoriCosti.push(fallback);
+        continue;
       }
     }
-    return {
+
+    const hasSignal = (c.ore || 0) > 0
+      || c.missingManodopera
+      || c.missingMacchine
+      || (c.costoManodopera != null && c.costoManodopera !== 0)
+      || (c.costoMacchine != null && c.costoMacchine !== 0)
+      || ((c.voci || []).length > 0);
+    if (!hasSignal) continue;
+
+    lavoriCosti.push({
       id: lav.id,
       terrenoId: lav.terrenoId,
-      dataIso: dataIsoFromAny(lav.dataInizio || lav.data),
+      dataIso: c.dataIso || dataIsoFromAny(lav.dataInizio || lav.data),
       tipoLavoro: lav.tipoLavoro || '',
       ...c
-    };
-  });
+    });
+  }
+
+  const chiaviDiario = buildChiaviDiarioDaOreValidate(
+    lavoriForOre,
+    oreByLavoroId,
+    isoFrom,
+    isoTo,
+    { campoOre: 'oreNette' }
+  );
 
   const attivitaCosti = (attivitaDocs || [])
     .filter((a) => a && !a.lavoroId && !a.clienteId && a.terrenoId && terrenoById.has(String(a.terrenoId)))
@@ -692,6 +580,7 @@ export async function loadEconomiciPeriodBundle(start, end, opts = {}) {
     attivitaCosti,
     prodottiCosti: [],
     colturaContext,
+    chiaviDiario,
     lavoriRaw,
     attivitaDocs,
     terrenoById,
@@ -703,7 +592,7 @@ export async function loadEconomiciPeriodBundle(start, end, opts = {}) {
     timings: { ...timings },
     labourReady: true,
     prodottiReady: false,
-    lavoriCount: lavoriInRange.length,
+    lavoriCount: lavoriForOre.length,
     start,
     end
   };
@@ -867,14 +756,16 @@ export async function loadEconomiciPeriodBundle(start, end, opts = {}) {
     lavoriCosti,
     attivitaCosti,
     prodottiCosti,
-    colturaContext
+    colturaContext,
+    chiaviDiario
   });
   const voci = buildEconomiciVoci({
     terreni,
     lavoriCosti,
     attivitaCosti,
     prodottiCosti,
-    colturaContext
+    colturaContext,
+    chiaviDiario
   });
 
   const full = {
@@ -918,6 +809,7 @@ export function assembleEconomiciFromBundle(bundle, filters = {}) {
     attivitaCosti: bundle.attivitaCosti,
     prodottiCosti: bundle.prodottiCosti || [],
     colturaContext: bundle.colturaContext,
+    chiaviDiario: bundle.chiaviDiario,
     lines: bundle.prodottiReady ? bundle.lines : null,
     voci: bundle.prodottiReady ? bundle.voci : null
   }, {
@@ -1000,6 +892,9 @@ export {
   aggregateMonthlyFromVoci,
   aggregateByTerrenoForChart,
   countVociIncomplete,
+  countEconomiciIncompleteByCategory,
+  formatEconomiciLegendPct,
+  formatEconomiciKpiLegendItem,
   resolveColturaAtDate,
   sumNullable,
   sumVociImporti,
