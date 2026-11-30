@@ -8,7 +8,8 @@ import {
   manutenzioneStatus,
   oreMacchinaMapFromAttivita,
   oreMacchinaMapFromOreDocs,
-  resolveCostoOraMacchina
+  resolveCostoOraMacchina,
+  resolveMezzoOreMacchina
 } from '../modules/report/services/report-macchine-shared.js';
 import { sumCostoMacchineLikeEconomici } from '../modules/report/services/report-macchine-aggregate.js';
 
@@ -30,6 +31,37 @@ describe('report-macchine-shared', () => {
     const map = {};
     bumpOreMacchinaPerMezzo(map, { oreMacchina: 2, macchinaId: 'x', attrezzoId: 'x' });
     expect(map).toEqual({ x: 2 });
+  });
+
+  it('eredita mezzo dal lavoro se operaio = operatoreMacchinaId (come validazione)', () => {
+    const lavoro = {
+      operatoreMacchinaId: 'op1',
+      macchinaId: 'trattore',
+      attrezzoId: 'trincia'
+    };
+    expect(resolveMezzoOreMacchina({ operaioId: 'op1', oreMacchina: 10 }, lavoro)).toEqual({
+      macchinaId: 'trattore',
+      attrezzoId: 'trincia'
+    });
+    expect(resolveMezzoOreMacchina({ operaioId: 'op2', oreMacchina: 10 }, lavoro)).toEqual({
+      macchinaId: null,
+      attrezzoId: null
+    });
+    /** @type {Record<string, number>} */
+    const map = {};
+    bumpOreMacchinaPerMezzo(map, { operaioId: 'op1', oreMacchina: 10 }, lavoro);
+    expect(map).toEqual({ trattore: 10, trincia: 10 });
+  });
+
+  it('fallback oreMacchinaContabilizzate se eredità lavoro non applica', () => {
+    expect(resolveMezzoOreMacchina({
+      operaioId: 'altro',
+      oreMacchina: 4,
+      oreMacchinaContabilizzate: { macchinaId: 'm9', attrezzoId: 'a9', ore: 4 }
+    }, { operatoreMacchinaId: 'op1', macchinaId: 'tr' })).toEqual({
+      macchinaId: 'm9',
+      attrezzoId: 'a9'
+    });
   });
 
   it('resolveCostoOraMacchina: missing se assente o ≤0', () => {

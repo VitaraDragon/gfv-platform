@@ -113,7 +113,7 @@ function buildLinesFromOre(lavoriForOre, oreByLavoroId, ctx) {
 
       /** @type {Record<string, number>} */
       const perMezzo = {};
-      bumpOreMacchinaPerMezzo(perMezzo, ora);
+      bumpOreMacchinaPerMezzo(perMezzo, ora, lav);
       const operaioId = ora.operaioId ? String(ora.operaioId) : null;
       const user = operaioId ? usersById.get(operaioId) : null;
       const dataIso = dataIsoFromOra(ora);
@@ -174,7 +174,7 @@ function buildLinesDaValidare(lavoriDocs, oreByLavoroId, ctx) {
       }
       /** @type {Record<string, number>} */
       const perMezzo = {};
-      bumpOreMacchinaPerMezzo(perMezzo, ora);
+      bumpOreMacchinaPerMezzo(perMezzo, ora, lavData);
       const operaioId = ora.operaioId ? String(ora.operaioId) : null;
       const user = operaioId && usersById ? usersById.get(operaioId) : null;
       const dataIso = dataIsoFromOra(ora);
@@ -271,7 +271,7 @@ function buildEconomiciAlignedMacchineCosts(lavoriInRange, oreByLavoroId, attivi
     for (const oraDoc of entry.oreDocs || []) {
       const ora = typeof oraDoc.data === 'function' ? oraDoc.data() : oraDoc;
       if (!ora || ora.stato !== 'validate') continue;
-      bumpOreMacchinaPerMezzo(oreMacchinaPerId, ora);
+      bumpOreMacchinaPerMezzo(oreMacchinaPerId, ora, lav);
     }
     const mac = costiMacchineFromOreMap(oreMacchinaPerId, macchineCostoById, macchineNomiById, {
       tipo: lav.tipoLavoro || 'Lavoro',
@@ -616,5 +616,7 @@ export {
   bumpOreMacchinaPerMezzo,
   costiMacchineFromOreMap,
   manutenzioneStatus,
-  resolveCostoOraMacchina
+  resolveCostoOraMacchina,
+  resolveMezzoOreMacchina,
+  withMezzoOreMacchina
 } from './report-macchine-shared.js';
