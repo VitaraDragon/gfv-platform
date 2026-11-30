@@ -150,14 +150,29 @@ export function topNConAltri(items, topN = 7) {
 }
 
 /**
+ * Attività Diario CT senza lavoroId → conta come lavoro sintetico (come Report),
+ * ma non entra negli ettari distinti.
+ * @param {{ clienteId?: *, lavoroId?: *, data?: * }|null|undefined} att
+ * @param {number} anno
+ * @returns {boolean}
+ */
+export function isAttivitaCtSenzaLavoroInAnnata(att, anno) {
+  if (!att || !hasClienteId(att)) return false;
+  if (att.lavoroId && String(att.lavoroId).trim()) return false;
+  return rowInAnnata(att, anno);
+}
+
+/**
  * KPI + riparto lavori per cliente (annata civile).
  *
- * Ettari = superficie distinta dei terreni lavorati (etichetta UI dedicata).
- * Ore: non incluse (fonte ore validate lavori CT richiede oreOperai N+1;
- * il Diario non è una fonte verificabile allineata a Gestione lavori).
+ * Ettari = superficie distinta dei terreni dei documenti `lavori` (non delle
+ * attività Diario, per non raddoppiare).
+ * nLavori = lavori CT + attività Diario CT senza `lavoroId` (allineato Report).
+ * Ore: non incluse (fonte ore validate lavori CT richiede oreOperai N+1).
  *
  * @param {{
  *   lavori?: Array<object>,
+ *   attivita?: Array<object>,
  *   clientiById?: Map<string, object>|Record<string, object>|null,
  *   terreniById?: Map<string, object>|Record<string, object>|null,
  *   anno: number,
@@ -168,6 +183,7 @@ export function calcolaBloccoContoTerziAnnata(input) {
   const anno = Number(input && input.anno);
   const topN = (input && Number(input.topN) > 0) ? Number(input.topN) : 7;
   const lavori = (input && Array.isArray(input.lavori)) ? input.lavori : [];
+  const attivita = (input && Array.isArray(input.attivita)) ? input.attivita : [];
 
   const resolveCliente = (id) => {
     if (!id || !input.clientiById) return null;
@@ -175,10 +191,26 @@ export function calcolaBloccoContoTerziAnnata(input) {
     return input.clientiById[String(id)] || null;
   };
 
+  /** @type {Map<string, { clienteId: string, clienteNome: string, nLavori: number }>} */
+  const byCliente = new Map();
+
+  const bumpCliente = (cid) => {
+    const id = String(cid);
+    let row = byCliente.get(id);
+    if (!row) {
+      const cliente = resolveCliente(id);
+      row = {
+        clienteId: id,
+        clienteNome: nomeClienteDisplay(cliente, id),
+        nLavori: 0
+      };
+      byCliente.set(id, row);
+    }
+    row.nLavori += 1;
+  };
+
   /** @type {object[]} */
   const lavoriAnnata = [];
-  /** @type {Map<string, { clienteId: string, clienteNome: string, nLavori: number, lavori: object[] }>} */
-  const byCliente = new Map();
   let nLavori = 0;
 
   for (const lav of lavori) {
@@ -186,20 +218,14 @@ export function calcolaBloccoContoTerziAnnata(input) {
     if (isLavoroCtAnnullato(lav)) continue;
     nLavori += 1;
     lavoriAnnata.push(lav);
-    const cid = String(lav.clienteId);
-    const cliente = resolveCliente(cid);
-    let row = byCliente.get(cid);
-    if (!row) {
-      row = {
-        clienteId: cid,
-        clienteNome: nomeClienteDisplay(cliente, cid),
-        nLavori: 0,
-        lavori: []
-      };
-      byCliente.set(cid, row);
-    }
-    row.nLavori += 1;
-    row.lavori.push(lav);
+    bumpCliente(lav.clienteId);
+  }
+
+  // Diario CT senza lavoroId: solo conteggio / riparto, non ettari
+  for (const att of attivita) {
+    if (!isAttivitaCtSenzaLavoroInAnnata(att, anno)) continue;
+    nLavori += 1;
+    bumpCliente(att.clienteId);
   }
 
   const ettariTot = resolveEttariDistintiTerreni(lavoriAnnata, input && input.terreniById);
