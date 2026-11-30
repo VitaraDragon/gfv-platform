@@ -619,7 +619,8 @@ export function buildEconomiciLines(input = {}) {
     });
   };
 
-  const chiaviLavoro = new Set();
+  const useExternalChiavi = input.chiaviDiario instanceof Set;
+  const chiaviLavoro = useExternalChiavi ? new Set(input.chiaviDiario) : new Set();
   /** @type {Array<object>} */
   const lines = [];
 
@@ -629,7 +630,9 @@ export function buildEconomiciLines(input = {}) {
     if (!terreno) continue;
     const dataIso = lav.dataIso || '';
     const tipo = lav.tipoLavoro || '';
-    chiaviLavoro.add(chiaveLavoroDiario(lav.terrenoId, dataIso, tipo));
+    if (!useExternalChiavi) {
+      chiaviLavoro.add(chiaveLavoroDiario(lav.terrenoId, dataIso, tipo));
+    }
     lines.push({
       terrenoId: String(lav.terrenoId),
       terrenoNome: terreno.nome || terreno.podere || lav.terrenoId,
@@ -1134,7 +1137,8 @@ export function buildEconomiciVoci(input = {}) {
     });
   };
 
-  const chiaviLavoro = new Set();
+  const useExternalChiavi = input.chiaviDiario instanceof Set;
+  const chiaviLavoro = useExternalChiavi ? new Set(input.chiaviDiario) : new Set();
   /** @type {Array<object>} */
   const voci = [];
 
@@ -1151,7 +1155,8 @@ export function buildEconomiciVoci(input = {}) {
       descrizione: base.descrizione || '',
       importo: base.prezzoMancante ? null : (base.importo != null ? euro(base.importo) : 0),
       prezzoMancante: !!base.prezzoMancante,
-      sourceId: base.sourceId || null
+      sourceId: base.sourceId || null,
+      macchinaId: base.macchinaId || null
     });
   };
 
@@ -1160,8 +1165,10 @@ export function buildEconomiciVoci(input = {}) {
     const terreno = terreniById.get(String(lav.terrenoId));
     if (!terreno) continue;
     const dataIso = lav.dataIso || '';
-    const tipo = lav.tipoLavoro || 'Lavoro';
-    chiaviLavoro.add(chiaveLavoroDiario(lav.terrenoId, dataIso, tipo));
+    const tipo = lav.tipoLavoro || '';
+    if (!useExternalChiavi) {
+      chiaviLavoro.add(chiaveLavoroDiario(lav.terrenoId, dataIso, tipo));
+    }
     const coltura = resolve(lav.terrenoId, dataIso, lav);
     const terrenoNome = terreno.nome || terreno.podere || lav.terrenoId;
     const detail = Array.isArray(lav.voci) ? lav.voci : [];
@@ -1177,7 +1184,8 @@ export function buildEconomiciVoci(input = {}) {
           descrizione: d.descrizione || tipo,
           importo: d.importo,
           prezzoMancante: !!d.prezzoMancante,
-          sourceId: lav.id || null
+          sourceId: lav.id || null,
+          macchinaId: d.macchinaId || null
         });
       }
     } else {
@@ -1218,7 +1226,7 @@ export function buildEconomiciVoci(input = {}) {
     const terreno = terreniById.get(String(att.terrenoId));
     if (!terreno) continue;
     const dataIso = att.dataIso || '';
-    const tipo = att.tipoLavoro || 'Diario';
+    const tipo = att.tipoLavoro || '';
     if (chiaviLavoro.has(chiaveLavoroDiario(att.terrenoId, dataIso, tipo))) continue;
     const coltura = resolve(att.terrenoId, dataIso, att);
     const terrenoNome = terreno.nome || terreno.podere || att.terrenoId;
@@ -1235,7 +1243,8 @@ export function buildEconomiciVoci(input = {}) {
           descrizione: d.descrizione || tipo,
           importo: d.importo,
           prezzoMancante: !!d.prezzoMancante,
-          sourceId: att.id || null
+          sourceId: att.id || null,
+          macchinaId: d.macchinaId || null
         });
       }
     } else {
@@ -1504,6 +1513,74 @@ export function countVociIncomplete(voci) {
     if (v && v.prezzoMancante) n += 1;
   }
   return n;
+}
+
+/**
+ * Parte percentuale della legenda KPI Economici.
+ * `null` + parziale → '—'; valore noto + parziale → 'x%*'; altrimenti 'x%'.
+ *
+ * @param {number|null|undefined} value
+ * @param {number} pct
+ * @param {boolean} partial
+ * @returns {string}
+ */
+export function formatEconomiciLegendPct(value, pct, partial) {
+  if (value == null && partial) return '—';
+  const n = Number(pct) || 0;
+  if (partial) return `${n}%*`;
+  return `${n}%`;
+}
+
+/**
+ * Testo legenda categoria KPI (es. «Macchine — tariffa mancante» / «Macchine 25%*»).
+ *
+ * @param {{
+ *   label: string,
+ *   value: number|null|undefined,
+ *   pct: number,
+ *   partial: boolean,
+ *   missingHint?: string
+ * }} opts
+ * @returns {string}
+ */
+export function formatEconomiciKpiLegendItem(opts = {}) {
+  const label = opts.label || '';
+  const partial = !!opts.partial;
+  const value = opts.value;
+  if (value == null && partial) {
+    const hint = opts.missingHint || 'tariffa mancante';
+    return `${label} — ${hint}`;
+  }
+  return `${label} ${formatEconomiciLegendPct(value, opts.pct, partial)}`;
+}
+
+/**
+ * Conta incompleti per categoria dalle voci già in cache (niente nuove letture).
+ * @param {Array<object>} voci
+ * @returns {{ manodopera: number, macchine: number, prodotti: number, carburante: number }}
+ */
+export function countEconomiciIncompleteByCategory(voci) {
+  const macIds = new Set();
+  let macAnon = 0;
+  let manodopera = 0;
+  let prodotti = 0;
+  let carburante = 0;
+  for (const v of voci || []) {
+    if (!v || !v.prezzoMancante) continue;
+    const cat = String(v.categoria || '').toLowerCase();
+    if (cat === 'macchine') {
+      if (v.macchinaId) macIds.add(String(v.macchinaId));
+      else macAnon += 1;
+    } else if (cat === 'manodopera') manodopera += 1;
+    else if (cat === 'carburante') carburante += 1;
+    else if (cat === 'prodotti') prodotti += 1;
+  }
+  return {
+    manodopera,
+    macchine: macIds.size + macAnon,
+    prodotti,
+    carburante
+  };
 }
 
 /**

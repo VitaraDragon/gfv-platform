@@ -21,37 +21,18 @@ import {
   lavoroInScopeStartedOnOrBeforeEnd,
   mergeLavoriPerOrePeriodo
 } from './report-labour-ore-periodo.js';
+import {
+  TARIFFE_OPERAI_DEFAULT,
+  resolveTariffaOperaio,
+  resolveTariffaOperaioWithMissing
+} from './report-labour-tariffe-resolve.js';
 
 export { lavoroInScopeStartedOnOrBeforeEnd, mergeLavoriPerOrePeriodo };
-
-export const TARIFFE_OPERAI_DEFAULT = {
-  semplice: 10.0,
-  specializzato: 12.0,
-  trattorista: 15.0,
-  meccanico: 14.0,
-  elettricista: 14.0,
-  altro: 10.0
+export {
+  TARIFFE_OPERAI_DEFAULT,
+  resolveTariffaOperaio,
+  resolveTariffaOperaioWithMissing
 };
-
-/**
- * Risolve tariffa oraria operaio (personalizzata → config tipo → default).
- * @param {object|null} tariffeOperai
- * @param {object|null} operaio
- * @returns {{ tariffa: number, fromConfig: boolean }}
- */
-export function resolveTariffaOperaio(tariffeOperai, operaio) {
-  if (operaio && operaio.tariffaPersonalizzata != null && operaio.tariffaPersonalizzata !== '') {
-    return { tariffa: Number(operaio.tariffaPersonalizzata), fromConfig: true };
-  }
-  const tipo = (operaio && operaio.tipoOperaio) || null;
-  if (tariffeOperai && tipo && tariffeOperai[tipo] != null) {
-    return { tariffa: Number(tariffeOperai[tipo]), fromConfig: true };
-  }
-  if (tipo && TARIFFE_OPERAI_DEFAULT[tipo] != null) {
-    return { tariffa: TARIFFE_OPERAI_DEFAULT[tipo], fromConfig: false };
-  }
-  return { tariffa: 10.0, fromConfig: false };
-}
 
 /**
  * Carica tariffe operai + proprietario dal tenant.
@@ -202,19 +183,3 @@ export function displayNameUser(user, fallbackId = '') {
   return (`${user.nome || ''} ${user.cognome || ''}`.trim() || user.displayName || fallbackId || '—');
 }
 
-/**
- * Determina se la tariffa operaio è “configurata” (personalizzata o tipo in config/default noto).
- * Allinea la regola Economici: senza config e senza tipo → prezzo mancante.
- * @param {object|null} tariffeOperai
- * @param {object|null} user
- * @returns {{ tariffa: number, fromConfig: boolean, missing: boolean }}
- */
-export function resolveTariffaOperaioWithMissing(tariffeOperai, user) {
-  if (!user) {
-    return { tariffa: 10, fromConfig: false, missing: true };
-  }
-  const { tariffa, fromConfig } = resolveTariffaOperaio(tariffeOperai, user);
-  const missing = !fromConfig && user.tariffaPersonalizzata == null
-    && !tariffeOperai && !user.tipoOperaio;
-  return { tariffa, fromConfig, missing: !!missing };
-}
