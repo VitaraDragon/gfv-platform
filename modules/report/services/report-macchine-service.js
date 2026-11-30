@@ -116,9 +116,10 @@ function buildLinesFromOre(lavoriForOre, oreByLavoroId, ctx) {
       bumpOreMacchinaPerMezzo(perMezzo, ora);
       const operaioId = ora.operaioId ? String(ora.operaioId) : null;
       const user = operaioId ? usersById.get(operaioId) : null;
-      const dataIso = dataIsoFromOra(ora) || dataIsoFromAny(lav.dataInizio || lav.data);
+      const dataIso = dataIsoFromOra(ora);
+      if (!dataIso) continue;
       const oraId = oraDoc && oraDoc.id != null ? String(oraDoc.id) : '';
-      const sessionId = `ora:${lav.id || ''}:${oraId || `${dataIso || ''}|${operaioId || ''}|${Number(ora.oreMacchina) || 0}`}`;
+      const sessionId = `ora:${lav.id || ''}:${oraId || `${dataIso}|${operaioId || ''}|${Number(ora.oreMacchina) || 0}`}`;
 
       for (const [mid, ore] of Object.entries(perMezzo)) {
         const meta = macchineMetaById.get(String(mid)) || {};
@@ -176,8 +177,8 @@ function buildLinesDaValidare(lavoriDocs, oreByLavoroId, ctx) {
       bumpOreMacchinaPerMezzo(perMezzo, ora);
       const operaioId = ora.operaioId ? String(ora.operaioId) : null;
       const user = operaioId && usersById ? usersById.get(operaioId) : null;
-      const dataIso = dataIsoFromOra(ora)
-        || dataIsoFromAny(lavData.dataInizio || lavData.data);
+      const dataIso = dataIsoFromOra(ora);
+      if (!dataIso) continue;
 
       for (const [mid, ore] of Object.entries(perMezzo)) {
         oreDaValidare += ore;
@@ -227,7 +228,10 @@ function buildLinesFromAttivita(attivitaDocs, chiaviOreValidate, terrenoById, ma
     if (!a.terrenoId || !terrenoById.has(String(a.terrenoId))) continue;
     const dataIso = dataIsoFromAny(a.data);
     const tipoLavoro = a.tipoLavoro || '';
-    if (chiavi.has(chiaveLavoroDiario(a.terrenoId, dataIso, tipoLavoro))) continue;
+    const oreMac = Number(a.oreMacchina) || 0;
+    // Chiave con ore: Diario genuino (stesso giorno/terreno, ore diverse) non viene scartato.
+    const chiave = `${chiaveLavoroDiario(a.terrenoId, dataIso, tipoLavoro)}|${oreMac}`;
+    if (chiavi.has(chiave)) continue;
 
     const perMezzo = oreMacchinaMapFromAttivita(a);
     const metaT = terrenoMeta(terrenoById, a.terrenoId);
@@ -448,7 +452,7 @@ export async function loadMacchinePeriodBundle(start, end, opts = {}) {
     oreByLavoroId,
     isoFrom,
     isoTo,
-    { campoOre: 'oreMacchina' }
+    { campoOre: 'oreMacchina', includeOreInChiave: true }
   );
   const diarioLines = buildLinesFromAttivita(
     attivitaDocs,

@@ -69,6 +69,21 @@ describe('report-labour-ore-periodo', () => {
     }, terrenoById)).toBe(false);
   });
 
+  it('esclude lavoro su terreno cliente anche senza clienteId sul lavoro', () => {
+    const mapConCliente = new Map([
+      ['t1', { id: 't1' }],
+      ['t-ct', { id: 't-ct', clienteId: 'cli-1' }]
+    ]);
+    expect(isLavoroAziendalePerOreReport({
+      stato: 'completato',
+      terrenoId: 't-ct'
+    }, mapConCliente)).toBe(false);
+    expect(isLavoroAziendalePerOreReport({
+      stato: 'completato',
+      terrenoId: 't1'
+    }, mapConCliente)).toBe(true);
+  });
+
   it('merge include lavori senza dataInizio; scope startedOnOrBeforeEnd li tiene', () => {
     const primary = [{ id: 'a', dataInizio: new Date(2026, 0, 1), terrenoId: 't1' }];
     const missing = [{ id: 'b', terrenoId: 't1' }, { id: 'c', dataInizio: new Date(2025, 0, 1) }];

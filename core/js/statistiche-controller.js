@@ -727,7 +727,9 @@ export async function getMacchinePiuUtilizzate(periodo, limit, hasParcoMacchineM
         if (macchine.length === 0 && loadMacchineCallback) {
             macchine = await loadMacchineCallback();
         }
-        return aggregaMacchinePiuUtilizzate(snapshot.attivita, snapshot.oreRows, macchine, limit || 12);
+        return aggregaMacchinePiuUtilizzate(snapshot.attivita, snapshot.oreRows, macchine, limit || 12, {
+            terrenoById: snapshot.terreniMap
+        });
     } catch (error) {
         console.error('Errore calcolo macchine più utilizzate:', error);
         return [];
@@ -831,7 +833,9 @@ export async function getOreMacchinaVsLavoratore(periodo, hasParcoMacchineModule
         const snapshot = await loadStatisticheMacchineSnapshot(
             periodo, hasParcoMacchineModule, currentTenantId, getAllAttivitaCallback, dependencies
         );
-        return aggregaOreMacchinaVsLavoratore(snapshot.attivita, snapshot.oreRows);
+        return aggregaOreMacchinaVsLavoratore(snapshot.attivita, snapshot.oreRows, {
+            terrenoById: snapshot.terreniMap
+        });
     } catch (error) {
         console.error('Errore calcolo ore macchina vs lavoratore:', error);
         return { oreLavoratore: 0, oreMacchina: 0 };
@@ -854,7 +858,9 @@ export async function getOreMacchinePerMese(periodo, hasParcoMacchineModule, cur
         const snapshot = await loadStatisticheMacchineSnapshot(
             periodo, hasParcoMacchineModule, currentTenantId, getAllAttivitaCallback, dependencies
         );
-        return aggregaOreMacchinePerMese(snapshot.attivita, snapshot.oreRows);
+        return aggregaOreMacchinePerMese(snapshot.attivita, snapshot.oreRows, {
+            terrenoById: snapshot.terreniMap
+        });
     } catch (error) {
         console.error('Errore calcolo ore macchine per mese:', error);
         return [];
@@ -1107,18 +1113,23 @@ export async function loadStatisticheMacchine(periodo, hasParcoMacchineModule, c
             dependencies
         );
 
-        const oreMacchineTotali = aggregaOreMacchineTotali(snapshot.attivita, snapshot.oreRows, {
-            terrenoById: snapshot.terreniMap
-        });
-        const macchinePiuUtilizzate = aggregaMacchinePiuUtilizzate(snapshot.attivita, snapshot.oreRows, macchine, 12);
+        const terrenoOpts = { terrenoById: snapshot.terreniMap };
+        const oreMacchineTotali = aggregaOreMacchineTotali(snapshot.attivita, snapshot.oreRows, terrenoOpts);
+        const macchinePiuUtilizzate = aggregaMacchinePiuUtilizzate(
+            snapshot.attivita, snapshot.oreRows, macchine, 12, terrenoOpts
+        );
         const oreMacchinaPerTerreno = aggregaOreMacchinaPerTerreno(
             snapshot.attivita,
             snapshot.oreRows,
             snapshot.terreniMap,
             isTerrenoArchiviato
         );
-        const oreMacchinaVsLavoratore = aggregaOreMacchinaVsLavoratore(snapshot.attivita, snapshot.oreRows);
-        const oreMacchinePerMese = aggregaOreMacchinePerMese(snapshot.attivita, snapshot.oreRows);
+        const oreMacchinaVsLavoratore = aggregaOreMacchinaVsLavoratore(
+            snapshot.attivita, snapshot.oreRows, terrenoOpts
+        );
+        const oreMacchinePerMese = aggregaOreMacchinePerMese(
+            snapshot.attivita, snapshot.oreRows, terrenoOpts
+        );
         const manutenzioniScadenza = callbacks.getManutenzioniInScadenza
             ? await callbacks.getManutenzioniInScadenza(hasParcoMacchineModule, macchine)
             : 0;

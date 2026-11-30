@@ -8,6 +8,7 @@
  * @module modules/report/services/report-manodopera-aggregate
  */
 
+import { getTipoOperaioDisplay } from '../../../core/js/statistiche-ore-report.js';
 import {
   chiaveLavoroDiario,
   dataIsoFromAny,
@@ -146,6 +147,7 @@ export function aggregateByOperaio(lines) {
         operaioId: id,
         nome: line.nome || id,
         tipo: line.tipo || '',
+        ruoli: Array.isArray(line.ruoli) ? line.ruoli : [],
         isProprietario: !!line.isProprietario,
         ore: 0,
         tariffa: line.tariffaMissing ? null : (line.tariffa != null ? Number(line.tariffa) : null),
@@ -183,6 +185,7 @@ export function aggregateByOperaio(lines) {
       operaioId: r.operaioId,
       nome: r.nome,
       tipo: r.tipo,
+      ruoli: r.ruoli || [],
       isProprietario: r.isProprietario,
       ore: euro(r.ore) || 0,
       tariffa: r.tariffaMissing ? null : r.tariffa,
@@ -387,22 +390,27 @@ export function filterManodoperaLines(lines, filters = {}) {
 }
 
 /**
- * Etichetta leggibile per tipo operaio (ciambella / tabelle).
- * @param {string|null|undefined} tipo
+ * Etichetta tipo: stessa regola Statistiche (`getTipoOperaioDisplay` + ruolo caposquadra).
+ * Accetta stringa legacy `tipoOperaio` oppure linea `{ tipo, ruoli, isProprietario }`.
+ * @param {string|{ tipo?: string, tipoOperaio?: string, ruoli?: string[], isProprietario?: boolean }|null|undefined} tipoOrLine
  * @returns {string}
  */
-export function labelTipoOperaio(tipo) {
-  const raw = String(tipo || '').trim().toLowerCase();
-  if (!raw) return 'Non classificato';
-  const map = {
-    semplice: 'Semplice',
-    specializzato: 'Specializzato',
-    trattorista: 'Trattorista',
-    proprietario: 'Proprietario',
-    [PROPRIETARIO_TIPO]: 'Proprietario'
-  };
-  if (map[raw]) return map[raw];
-  return raw.charAt(0).toUpperCase() + raw.slice(1);
+export function labelTipoOperaio(tipoOrLine) {
+  if (tipoOrLine && typeof tipoOrLine === 'object') {
+    if (tipoOrLine.isProprietario) return 'Proprietario';
+    const tipo = tipoOrLine.tipoOperaio || tipoOrLine.tipo || '';
+    if (String(tipo).toLowerCase() === PROPRIETARIO_TIPO) return 'Proprietario';
+    return getTipoOperaioDisplay({
+      tipoOperaio: tipo,
+      ruoli: Array.isArray(tipoOrLine.ruoli) ? tipoOrLine.ruoli : []
+    });
+  }
+  const raw = String(tipoOrLine || '').trim();
+  if (!raw) return 'Non specificato';
+  if (raw.toLowerCase() === PROPRIETARIO_TIPO || raw.toLowerCase() === 'proprietario') {
+    return 'Proprietario';
+  }
+  return getTipoOperaioDisplay({ tipoOperaio: raw, ruoli: [] });
 }
 
 /**
@@ -426,15 +434,22 @@ export function formatEuroPrefixCompact(value) {
  * @returns {Array<{ tipo: string, label: string, ore: number, costo: number|null, partialCosto: boolean }>}
  */
 export function aggregateByTipoOperaio(lines) {
-  /** @type {Map<string, { tipo: string, ore: number, costoKnown: number, costoMissing: boolean }>} */
+  /** @type {Map<string, { tipo: string, label: string, ore: number, costoKnown: number, costoMissing: boolean }>} */
   const map = new Map();
   for (const line of lines || []) {
     if (!line || !(Number(line.ore) > 0)) continue;
-    const tipo = String(line.tipo || '').trim() || '__none__';
-    if (!map.has(tipo)) {
-      map.set(tipo, { tipo, ore: 0, costoKnown: 0, costoMissing: false });
+    const label = labelTipoOperaio(line);
+    const tipoKey = label || '__none__';
+    if (!map.has(tipoKey)) {
+      map.set(tipoKey, {
+        tipo: String(line.tipo || '').trim(),
+        label,
+        ore: 0,
+        costoKnown: 0,
+        costoMissing: false
+      });
     }
-    const row = map.get(tipo);
+    const row = map.get(tipoKey);
     row.ore += Number(line.ore) || 0;
     if (line.tariffaMissing || line.costo == null) {
       row.costoMissing = true;
@@ -449,8 +464,8 @@ export function aggregateByTipoOperaio(lines) {
         ? null
         : euro(r.costoKnown);
       return {
-        tipo: r.tipo === '__none__' ? '' : r.tipo,
-        label: labelTipoOperaio(r.tipo === '__none__' ? '' : r.tipo),
+        tipo: r.tipo,
+        label: r.label,
         ore: euro(r.ore) || 0,
         costo,
         partialCosto: r.costoMissing && r.costoKnown > 0
@@ -669,7 +684,7 @@ export function prepareManodoperaExportData(report, meta = {}) {
 
   const perOperaio = (report.byOperaio || []).map((r) => ({
     nome: r.nome,
-    tipo: labelTipoOperaio(r.tipo),
+    tipo: labelTipoOperaio(r),
     ore: r.ore,
     tariffa: r.tariffa,
     costo: r.costo,
