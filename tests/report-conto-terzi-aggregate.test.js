@@ -9,13 +9,15 @@ import {
 } from '../modules/report/js/report-chart-colors.js';
 import {
   assembleContoTerziReport,
+  aggregateEttariByTipoLavoro,
   ricavoFromPreventivoAccettato,
   findPreventivoAccettatoForLavoro,
   isPreventivoAccettato,
   combineCostiLavoro,
   aggregateRicaviClientiForChart,
   prepareContoTerziExportData,
-  enrichLavoroCt
+  enrichLavoroCt,
+  resolveEttariDistintiTerreni
 } from '../modules/report/services/report-conto-terzi-aggregate.js';
 
 describe('Report Conto terzi — aggregazione', () => {
@@ -392,5 +394,60 @@ describe('Report Conto terzi — aggregazione', () => {
     );
     expect(exp.kpi.ricavi).toBe(report.kpi.ricavi);
     expect(exp.kpi.nClienti).toBe(2);
+  });
+
+  it('Rossi: tre tipi sullo stesso terreno → Superficie servita 3,01 (mai 7); dettaglio per tipo senza totale sommato', () => {
+    const terreniRossi = [{ id: 'campo-rossi', nome: 'Campo Rossi', superficie: 3.01, clienteId: 'rossi' }];
+    const lavoriRossi = [
+      {
+        id: 'rip',
+        clienteId: 'rossi',
+        terrenoId: 'campo-rossi',
+        tipoLavoro: 'Ripuntatura',
+        dataInizio: '2026-03-01',
+        superficieTotaleLavorata: 3.99,
+        stato: 'completato'
+      },
+      {
+        id: 'erp1',
+        clienteId: 'rossi',
+        terrenoId: 'campo-rossi',
+        tipoLavoro: 'Erpicatura',
+        dataInizio: '2026-04-01',
+        stato: 'sospeso'
+      },
+      {
+        id: 'erp2',
+        clienteId: 'rossi',
+        terrenoId: 'campo-rossi',
+        tipoLavoro: 'Vendemmia',
+        dataInizio: '2026-05-01',
+        stato: 'assegnato'
+      }
+    ];
+    const report = assembleContoTerziReport({
+      clienti: [{ id: 'rossi', ragioneSociale: 'Rossi' }],
+      terreni: terreniRossi,
+      preventivi: [],
+      lavori: lavoriRossi,
+      costiByLavoroId: {}
+    });
+
+    expect(report.kpi.ettariLabel).toBe('Superficie servita');
+    expect(report.kpi.ettari).toBeCloseTo(3.01, 5);
+    expect(report.kpi.ettari).not.toBeCloseTo(7, 0);
+    expect(resolveEttariDistintiTerreni(lavoriRossi, {
+      'campo-rossi': terreniRossi[0]
+    })).toBeCloseTo(3.01, 5);
+
+    const byTipo = report.byTipo || aggregateEttariByTipoLavoro(report.lavori, {
+      'campo-rossi': terreniRossi[0]
+    });
+    expect(byTipo.length).toBe(3);
+    for (const row of byTipo) {
+      expect(row.ettari).toBeCloseTo(3.01, 5);
+    }
+    const sommaTipi = byTipo.reduce((s, r) => s + (Number(r.ettari) || 0), 0);
+    expect(report.kpi.ettari).not.toBeCloseTo(sommaTipi, 1);
   });
 });

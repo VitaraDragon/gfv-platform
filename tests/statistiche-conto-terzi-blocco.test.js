@@ -43,7 +43,7 @@ describe('statistiche-conto-terzi-blocco', () => {
     expect(result.clientiAttivi).toBe(2);
     // Distinct: t1=2.5 + t2=3.2 + t3=1 (Diario non raddoppia)
     expect(result.ettari).toBeCloseTo(2.5 + 3.2 + 1, 5);
-    expect(result.ettariLabel).toBe('Ettari terreni lavorati');
+    expect(result.ettariLabel).toBe('Superficie servita');
     expect(result).not.toHaveProperty('ore');
     expect(result.lavoriPerCliente[0].nome).toBe('Rossi Agricoltura');
     expect(result.lavoriPerCliente[0].valore).toBe(3); // 2 lavori + 1 Diario

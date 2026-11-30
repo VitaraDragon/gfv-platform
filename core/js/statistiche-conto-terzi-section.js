@@ -114,7 +114,7 @@ export async function renderContoTerziBlocco(tenantId, anno, dependencies, ui = 
     setText('kpi-ct-clienti-attivi', String(kpi.clientiAttivi));
     setText('kpi-ct-ettari', formatNum(kpi.ettari, 2));
     const ettariLabel = document.getElementById('kpi-ct-ettari-label');
-    if (ettariLabel) ettariLabel.textContent = kpi.ettariLabel || 'Ettari terreni lavorati';
+    if (ettariLabel) ettariLabel.textContent = kpi.ettariLabel || 'Superficie servita';
 
     renderLavoriPerClienteCards(kpi.lavoriPerCliente);
     renderCtaReport(!!ui.hasReportModule);
