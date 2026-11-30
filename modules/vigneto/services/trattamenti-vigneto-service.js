@@ -18,6 +18,7 @@ import { getCurrentTenantId } from '../../../core/services/tenant-service.js';
 import { TrattamentoVigneto } from '../models/TrattamentoVigneto.js';
 import { getVigneto, updateVigneto } from './vigneti-service.js';
 import { inferTipoTrattamentoColturaFromTipoLavoroNome } from '../../../core/config/trattamenti-lavoro-defaults.js';
+import { costoOreMacchinaAllaData, tariffaMacchinaAllaData } from '../../../core/services/tariffa-macchina.js';
 
 import {
   righeTrattamentoDaMiscela,
@@ -716,12 +717,18 @@ export async function getDatiPrecompilazioneTrattamento(vignetoId, trattamento) 
         if (attivita.macchinaId && oreMacchina > 0) {
           const mac = getMacchinaFn ? await getMacchinaFn(attivita.macchinaId).catch(() => null) : null;
           out.macchine.push({ tipo: 'Trattore', nome: mac ? (mac.nome || mac.marca) : attivita.macchinaId, ore: oreMacchina });
-          if (mac && mac.costoOra) out.costoMacchina += oreMacchina * parseFloat(mac.costoOra);
+          const dataAtt = attivita.data != null ? attivita.data : null;
+          if (mac && tariffaMacchinaAllaData(mac, dataAtt) != null) {
+            out.costoMacchina += costoOreMacchinaAllaData(mac, oreMacchina, dataAtt);
+          }
         }
         if (attivita.attrezzoId && oreMacchina > 0) {
           const att = getMacchinaFn ? await getMacchinaFn(attivita.attrezzoId).catch(() => null) : null;
           out.macchine.push({ tipo: 'Attrezzo', nome: att ? (att.nome || att.marca) : attivita.attrezzoId, ore: oreMacchina });
-          if (att && att.costoOra) out.costoMacchina += oreMacchina * parseFloat(att.costoOra);
+          const dataAtt = attivita.data != null ? attivita.data : null;
+          if (att && tariffaMacchinaAllaData(att, dataAtt) != null) {
+            out.costoMacchina += costoOreMacchinaAllaData(att, oreMacchina, dataAtt);
+          }
         }
       }
     } catch (e) {

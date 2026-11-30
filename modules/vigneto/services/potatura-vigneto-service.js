@@ -17,6 +17,7 @@ import { getCurrentTenantId } from '../../../core/services/tenant-service.js';
 import { PotaturaVigneto } from '../models/PotaturaVigneto.js';
 import { getVigneto, updateVigneto } from './vigneti-service.js';
 import { risolviOreCostiLavoro } from '../../../shared/js/ore-lavoro-validate.js';
+import { costoOreMacchinaAllaData, tariffaMacchinaAllaData } from '../../../core/services/tariffa-macchina.js';
 
 /**
  * Ore/costi di un lavoro: validate se presenti, altrimenti stima durataPrevista × 8 (senza costi).
@@ -545,8 +546,9 @@ export async function createPotaturaFromAttivita(attivitaId) {
           const macchinaId = attivita.macchinaId || attivita.attrezzoId;
           if (macchinaId) {
             const macchina = await getMacchina(macchinaId);
-            if (macchina && macchina.costoOra) {
-              costoMacchina = oreMacchina * parseFloat(macchina.costoOra);
+            const dataAtt = attivita.data != null ? attivita.data : null;
+            if (macchina && tariffaMacchinaAllaData(macchina, dataAtt) != null) {
+              costoMacchina = costoOreMacchinaAllaData(macchina, oreMacchina, dataAtt);
             }
           }
         }
@@ -709,8 +711,9 @@ export async function getDatiPrecompilazionePotatura(vignetoId, potatura, option
               const macchinaId = attivita.macchinaId || attivita.attrezzoId;
               if (macchinaId) {
                                     const macchina = await getMacchina(macchinaId);
-                                    if (macchina && macchina.costoOra) {
-                                      out.costoMacchina = oreMacchina * parseFloat(macchina.costoOra);
+                                    const dataAtt = attivita.data != null ? attivita.data : null;
+                                    if (macchina && tariffaMacchinaAllaData(macchina, dataAtt) != null) {
+                                      out.costoMacchina = costoOreMacchinaAllaData(macchina, oreMacchina, dataAtt);
                                     }
               }
             }

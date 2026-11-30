@@ -329,6 +329,7 @@
       aggregateByTerrenoForChart,
       countVociIncomplete,
       countEconomiciIncompleteByCategory,
+      listMacchineSenzaTariffaIds,
       formatEconomiciKpiLegendItem,
       isEconomiciDataReady
     } from '../services/report-economici-service.js';
@@ -368,9 +369,21 @@
     const notesBox = document.getElementById('notes-box');
     const btnExport = document.getElementById('btn-export');
     const prodottiPending = document.getElementById('prodotti-pending');
-    const HREF_PARCO_MACCHINE = '../../macchine/views/trattori-list-standalone.html';
+    const HREF_GESTIONE_MACCHINE = '../../../core/admin/gestione-macchine-standalone.html';
     const HREF_IMPOSTAZIONI = '../../../core/admin/impostazioni-standalone.html';
     const HREF_PRODOTTI = '../../magazzino/views/prodotti-standalone.html';
+
+    /** Link Parco Macchine: 1 mezzo → scheda; più mezzi → elenco filtrato (trattori + attrezzi). */
+    function hrefMacchineSenzaTariffa(ids) {
+      const list = Array.isArray(ids) ? ids.filter(Boolean).map(String) : [];
+      if (list.length === 1) {
+        return `${HREF_GESTIONE_MACCHINE}?macchinaId=${encodeURIComponent(list[0])}`;
+      }
+      if (list.length > 1) {
+        return `${HREF_GESTIONE_MACCHINE}?ids=${encodeURIComponent(list.join(','))}`;
+      }
+      return HREF_GESTIONE_MACCHINE;
+    }
     const detailModal = document.getElementById('detail-modal');
     const detailTitle = document.getElementById('detail-title');
     const detailSub = document.getElementById('detail-sub');
@@ -567,10 +580,13 @@
         partialBanner.textContent = '';
       }
 
+      const macIdsSenza = listMacchineSenzaTariffaIds(data.voci || []);
+      const nMacSenza = macIdsSenza.length || byCat.macchine;
       const linkBits = [];
-      if (byCat.macchine > 0) {
+      if (nMacSenza > 0) {
+        const hrefMac = hrefMacchineSenzaTariffa(macIdsSenza);
         linkBits.push(
-          `Costi macchine incompleti: ${byCat.macchine} mezzi senza tariffa oraria — <a href="${HREF_PARCO_MACCHINE}">Parco Macchine</a>`
+          `Costi macchine incompleti: ${nMacSenza} mezzi senza tariffa oraria — <a href="${hrefMac}">Parco Macchine</a>`
         );
       }
       if (byCat.manodopera > 0) {

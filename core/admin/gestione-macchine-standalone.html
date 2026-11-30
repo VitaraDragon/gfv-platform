@@ -589,7 +589,50 @@
                 <div class="form-group" id="gruppo-costo-ora">
                     <label for="macchina-costo-ora">Costo Orario (€/h)</label>
                     <input type="number" id="macchina-costo-ora" step="0.01" min="0" placeholder="es. 25.50">
-                    <small>Costo orario macchina per calcolo costi nei compensi (opzionale)</small>
+                    <small id="macchina-costo-ora-aiuto">Non sai che numero mettere? Metti quanto ti chiederebbe un contoterzista per un'ora con questa macchina, oppure usa “Calcola una stima”.</small>
+                    <div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                        <button type="button" class="btn btn-secondary btn-sm" id="btn-stima-costo-ora">Calcola una stima</button>
+                        <span id="stima-costo-ora-risultato" style="display: none; font-weight: 600;"></span>
+                        <button type="button" class="btn btn-primary btn-sm" id="btn-usa-stima-costo-ora" style="display: none;">Usa questa stima</button>
+                    </div>
+                    <div id="pannello-stima-costo-ora" style="display: none; margin-top: 10px; padding: 12px; border: 1px solid #ddd; border-radius: 6px; background: #fafafa;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="stima-prezzo">Prezzo pagato (o valore di oggi) €</label>
+                                <input type="number" id="stima-prezzo" step="0.01" min="0" placeholder="es. 45000">
+                            </div>
+                            <div class="form-group">
+                                <label for="stima-anni">Anni di uso previsti</label>
+                                <input type="number" id="stima-anni" step="1" min="1" placeholder="es. 10">
+                            </div>
+                            <div class="form-group">
+                                <label for="stima-ore-anno">Ore di lavoro all'anno</label>
+                                <input type="number" id="stima-ore-anno" step="1" min="1" placeholder="es. 400">
+                            </div>
+                        </div>
+                        <div class="form-row" id="stima-gasolio-row" style="display: none;">
+                            <div class="form-group">
+                                <label for="stima-litri-ora">Gasolio all'ora (litri) — facoltativo</label>
+                                <input type="number" id="stima-litri-ora" step="0.1" min="0" placeholder="es. 8">
+                            </div>
+                            <div class="form-group">
+                                <label for="stima-prezzo-litro">Prezzo al litro €</label>
+                                <input type="number" id="stima-prezzo-litro" step="0.01" min="0" placeholder="es. 1.50">
+                            </div>
+                        </div>
+                        <small id="stima-gasolio-avviso" style="display: none; color: #666;">Non metterlo se registri già i rifornimenti o il gasolio dal magazzino.</small>
+                        <div class="form-group" style="margin-top: 8px;">
+                            <label for="stima-manutenzione">Manutenzione all'anno € — facoltativo</label>
+                            <input type="number" id="stima-manutenzione" step="0.01" min="0" placeholder="es. 800">
+                        </div>
+                        <button type="button" class="btn btn-secondary btn-sm" id="btn-calcola-stima-costo-ora">Calcola</button>
+                        <p id="stima-costo-ora-errore" style="display: none; color: #b00020; margin: 8px 0 0;"></p>
+                    </div>
+                    <div class="form-group" id="gruppo-costo-ora-valido-dal" style="display: none; margin-top: 10px;">
+                        <label for="macchina-costo-ora-valido-dal">Da che data vale la nuova tariffa?</label>
+                        <input type="date" id="macchina-costo-ora-valido-dal">
+                        <small>I report degli anni passati restano con la tariffa di allora.</small>
+                    </div>
                 </div>
 
                 <div class="form-row">
@@ -746,7 +789,8 @@
             openCategoriaModal as openCategoriaModalModule,
             closeCategoriaModal as closeCategoriaModalModule,
             handleSalvaCategoria as handleSalvaCategoriaModule,
-            loadStoricoGuasti as loadStoricoGuastiModule
+            loadStoricoGuasti as loadStoricoGuastiModule,
+            setupCostoOraAiuto as setupCostoOraAiutoModule
         } from './js/gestione-macchine-events.js';
         function setupMacchineTourButtonModule() { /* tour disattivato: modulo resta in repo */ }
         function maybeAutoStartMacchineTourModule() {}
@@ -779,8 +823,30 @@
             sottocategorieMap: new Map(), // parentId -> Array<sottocategorie>
             macchineUnsubscribe: null, // Per gestire il listener real-time
             usersMap: new Map(), // Mappa utenti per storico guasti
-            macchineTourAutoRequested: false
+            macchineTourAutoRequested: false,
+            /** @type {Set<string>|null} filtro opzionale da ?ids= / link Report Economici */
+            filterIds: null
         };
+
+        function applyMacchineQueryParams() {
+            try {
+                const q = new URLSearchParams(window.location.search || '');
+                const idsRaw = q.get('ids') || '';
+                const idList = idsRaw.split(',').map((s) => s.trim()).filter(Boolean);
+                if (idList.length > 0) {
+                    updateState({ filterIds: new Set(idList) });
+                }
+                const macchinaId = q.get('macchinaId') || (idList.length === 1 ? idList[0] : '');
+                filterMacchineWrapper();
+                if (macchinaId) {
+                    setTimeout(() => {
+                        openMacchinaModalWrapper(macchinaId);
+                    }, 300);
+                }
+            } catch (e) {
+                console.warn('[gestione-macchine] query params', e);
+            }
+        }
         
         // ============================================
         // FUNZIONE UPDATE STATE
@@ -909,7 +975,8 @@
                 currentUser.uid,
                 dependencies,
                 showAlert,
-                closeMacchinaModalWrapper
+                closeMacchinaModalWrapper,
+                macchineState
             );
         }
         
@@ -1048,8 +1115,10 @@
                         setupFiltersWrapper();
                         // Setup form dinamico
                         setupFormDinamicoWrapper();
+                        setupCostoOraAiutoModule();
                         // Carica macchine con listener real-time
                         await setupMacchineRealtimeWrapper();
+                        applyMacchineQueryParams();
                     } else {
                         window.location.href = await loginPageUrl('../auth/login-standalone.html');
                     }

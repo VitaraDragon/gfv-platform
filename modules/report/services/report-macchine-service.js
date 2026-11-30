@@ -325,7 +325,13 @@ async function loadMacchinePack() {
     for (const m of list || []) {
       if (!m || !m.id) continue;
       const id = String(m.id);
-      costoById.set(id, m.costoOra != null ? Number(m.costoOra) : 0);
+      costoById.set(id, {
+        id,
+        costoOra: m.costoOra != null ? Number(m.costoOra) : 0,
+        storicoCostoOra: Array.isArray(m.storicoCostoOra) ? m.storicoCostoOra : null,
+        stato: m.stato || null,
+        tipoMacchina: m.tipoMacchina || m.tipo || null
+      });
       nomiById.set(id, macchinaLabel(m, id));
       metaById.set(id, m);
     }

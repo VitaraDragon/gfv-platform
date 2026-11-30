@@ -66,7 +66,12 @@ describe('report-macchine-shared', () => {
 
   it('resolveCostoOraMacchina: missing se assente o ≤0', () => {
     const m = new Map([['ok', 40], ['zero', 0]]);
-    expect(resolveCostoOraMacchina(m, 'ok')).toEqual({ inAnagrafica: true, costoOra: 40, missing: false });
+    expect(resolveCostoOraMacchina(m, 'ok')).toEqual({
+      inAnagrafica: true,
+      costoOra: 40,
+      missing: false,
+      dismessa: false
+    });
     expect(resolveCostoOraMacchina(m, 'zero').missing).toBe(true);
     expect(resolveCostoOraMacchina(m, 'ghost').missing).toBe(true);
   });

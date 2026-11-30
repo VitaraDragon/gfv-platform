@@ -14,6 +14,7 @@ import {
   getDb,
   getDocumentData
 } from '../../../core/services/firebase-service.js';
+import { costoOreMacchinaAllaData, normalizzaDataIso, tariffaMacchinaAllaData } from '../../../core/services/tariffa-macchina.js';
 
 /**
  * Normalizza tipo lavoro per mappatura (lowercase, rimuovi spazi)
@@ -392,8 +393,19 @@ export async function aggregaSpeseFruttetoPeriodo(fruttetoId, start, end) {
           for (const [macchinaId, datiMacchina] of Object.entries(macchineMap)) {
             try {
               const macchina = await getMacchina(macchinaId);
-              if (macchina && macchina.costoOra) {
-                const costoMacchina = datiMacchina.oreTotali * macchina.costoOra;
+              const giorni = datiMacchina.giorni || [];
+              let costoMacchina = 0;
+              if (macchina && tariffaMacchinaAllaData(macchina, giorni[0] || null) != null) {
+                if (giorni.length === 0) {
+                  costoMacchina = costoOreMacchinaAllaData(macchina, datiMacchina.oreTotali, null);
+                } else {
+                  const orePerGiorno = datiMacchina.oreTotali / giorni.length;
+                  for (const g of giorni) {
+                    costoMacchina += costoOreMacchinaAllaData(macchina, orePerGiorno, g);
+                  }
+                }
+              }
+              if (costoMacchina > 0) {
                 spese.speseMacchineAnno += costoMacchina;
                 // Ripartisci il costo macchina sui giorni delle attività (parti uguali per ora è ok:
                 // usiamo il primo giorno come bucket se non c’è dettaglio ore/giorno)
@@ -771,10 +783,10 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
       for (const [macchinaId, datiMacchina] of Object.entries(macchineMap)) {
         try {
           const macchina = await getMacchina(macchinaId);
-          
-          if (macchina && macchina.costoOra) {
-            const costo = datiMacchina.oreTotali * macchina.costoOra;
-            costoMacchine += costo;
+          const dataIsoLavoro = normalizzaDataIso(lavoro.dataFine || lavoro.dataInizio || null);
+          if (macchina && tariffaMacchinaAllaData(macchina, dataIsoLavoro) != null) {
+            const costo = costoOreMacchinaAllaData(macchina, datiMacchina.oreTotali, dataIsoLavoro);
+            if (costo > 0) costoMacchine += costo;
           }
         } catch (error) {
           console.warn(`[LAVORI-FRUTTETO] Errore calcolo costo macchina ${macchinaId}:`, error);

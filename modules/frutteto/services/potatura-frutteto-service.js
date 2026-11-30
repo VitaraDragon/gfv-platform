@@ -17,6 +17,7 @@ import { getCurrentTenantId } from '../../../core/services/tenant-service.js';
 import { PotaturaFrutteto } from '../models/PotaturaFrutteto.js';
 import { getFrutteto, updateFrutteto } from './frutteti-service.js';
 import { risolviOreCostiLavoro } from '../../../shared/js/ore-lavoro-validate.js';
+import { costoOreMacchinaAllaData, tariffaMacchinaAllaData } from '../../../core/services/tariffa-macchina.js';
 
 /**
  * Ore/costi di un lavoro: validate se presenti, altrimenti stima durataPrevista × 8 (senza costi).
@@ -431,8 +432,9 @@ export async function createPotaturaFromAttivita(attivitaId) {
           if (macchinaId) {
             try {
               const macchina = await getMacchina(macchinaId);
-              if (macchina && macchina.costoOra) {
-                costoMacchina = oreMacchina * parseFloat(macchina.costoOra);
+              const dataAtt = attivita.data != null ? attivita.data : null;
+              if (macchina && tariffaMacchinaAllaData(macchina, dataAtt) != null) {
+                costoMacchina = costoOreMacchinaAllaData(macchina, oreMacchina, dataAtt);
               }
             } catch (e) {
               console.warn('[POTATURA-FRUTTETO] createPotaturaFromAttivita calcolo costo macchina:', e);
@@ -603,8 +605,9 @@ export async function getDatiPrecompilazionePotatura(fruttetoId, potatura, optio
             if (macchinaId) {
               try {
                 const macchina = await getMacchina(macchinaId);
-                if (macchina && macchina.costoOra) {
-                  out.costoMacchina = oreMacchina * parseFloat(macchina.costoOra);
+                const dataAtt = attivita.data != null ? attivita.data : null;
+                if (macchina && tariffaMacchinaAllaData(macchina, dataAtt) != null) {
+                  out.costoMacchina = costoOreMacchinaAllaData(macchina, oreMacchina, dataAtt);
                 }
               } catch (e) {
                 console.warn('[POTATURA-FRUTTETO] getDatiPrecompilazionePotatura calcolo costo macchina:', e);

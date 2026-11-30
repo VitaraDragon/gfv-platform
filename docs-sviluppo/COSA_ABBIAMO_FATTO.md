@@ -1,6 +1,15 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-11-27 — Statistiche Macchine KPI/filtri/una lettura.**
+**Ultimo aggiornamento documentazione: 2026-11-30 — Costo orario macchine: aiuto, stima, storico tariffe.**
+
+## 2026-11-30 — Costo orario macchine: aiuto, stima guidata, storico tariffe, link Report
+
+Su `feat/costo-orario-macchine-aiuto` (PR verso develop). Nessun merge, nessun deploy. Niente functions/rules/indici/Tony/Stripe. LANDING_ATTIVA / TONY_BUSSA_ATTIVO / URL_SITO / DOMINIO_CONFERMATO invariati. Rules macchine: nessun cambio (manager già può scrivere campi liberi).
+
+- Form Parco Macchine (`gestione-macchine`): aiuto sotto `costoOra`, pannello «Calcola una stima» (formula pura `stima-costo-orario.js`), data «Da che data vale la nuova tariffa?» e `storicoCostoOra` al cambio.
+- Calcoli datati usano `tariffaMacchinaAllaData` / `costoOreMacchinaAllaData` (Report Economici/Macchine/Conto terzi/Frutteto, compensi/spese vigneto-frutteto-orticole-seminativo, CT terreni clienti).
+- Link «N mezzi senza tariffa» da Economici → `gestione-macchine-standalone.html` (trattori+attrezzi); 1 mezzo apre la scheda (`?macchinaId=`), più mezzi filtra (`?ids=`). Dismesse e 0 ore escluse.
+- Test: `stima-costo-orario`, `tariffa-macchina`, `report-macchine-shared`, `report-macchine-aggregate`.
 
 ## 2026-11-27 — Statistiche Macchine: KPI che si aggiornano, filtri giusti, una sola lettura
 
