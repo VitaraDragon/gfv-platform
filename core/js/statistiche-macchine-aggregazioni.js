@@ -49,8 +49,29 @@ export function lavoroMatchesTerrenoTipo(lavoro = {}, periodo = {}, ora = null) 
 }
 
 /**
+ * Lavoro CT (clienteId) → escluso dalle ore macchine aziendali (come Report).
+ * @param {{ clienteId?: * }|null|undefined} lavoro
+ * @returns {boolean}
+ */
+export function isLavoroContoTerzi(lavoro) {
+    return !!(lavoro && lavoro.clienteId && String(lavoro.clienteId).trim());
+}
+
+/**
+ * Diario puro aziendale: senza lavoroId (no doppio conteggio) e senza clienteId (no CT).
+ * Come Report: `!lavoroId && !clienteId`.
+ * @param {{ lavoroId?: *, clienteId?: * }|null|undefined} att
+ * @returns {boolean}
+ */
+export function isAttivitaDiarioPura(att) {
+    if (!att || att.lavoroId) return false;
+    if (att.clienteId && String(att.clienteId).trim()) return false;
+    return true;
+}
+
+/**
  * Estrae ore validate filtrate da un bundle lavori+oreOperai.
- * Errori su un lavoro/riga non azzerano il resto.
+ * Esclude lavori CT (`clienteId`). Errori su un lavoro/riga non azzerano il resto.
  * @param {{ oreByLavoroId?: Map<string, { lavoroData?: Object, oreDocs?: Array }> }|null|undefined} bundle
  * @param {Object} [periodo]
  * @returns {{ lavoroId: string, lavoro: Object, ora: Object }[]}
@@ -62,6 +83,7 @@ export function collectOreValidateFiltrate(bundle, periodo = {}) {
     bundle.oreByLavoroId.forEach((entry, lavoroId) => {
         try {
             const lavoro = entry?.lavoroData || {};
+            if (isLavoroContoTerzi(lavoro)) return;
             if (!lavoroMatchesTerrenoTipo(lavoro, periodo)) return;
 
             const oreDocs = entry?.oreDocs || [];
@@ -91,6 +113,7 @@ export function collectOreValidateFiltrate(bundle, periodo = {}) {
 export function aggregaOreMacchineTotali(attivita, oreRows) {
     let totaleOre = 0;
     (attivita || []).forEach((att) => {
+        if (!isAttivitaDiarioPura(att)) return;
         if (att?.oreMacchina && att.oreMacchina > 0) {
             totaleOre += att.oreMacchina;
         }
@@ -119,6 +142,7 @@ export function aggregaMacchinePiuUtilizzate(attivita, oreRows, macchine, limit 
     };
 
     (attivita || []).forEach((att) => {
+        if (!isAttivitaDiarioPura(att)) return;
         if (!att?.oreMacchina || att.oreMacchina <= 0) return;
         add(att.macchinaId, att.oreMacchina);
         add(att.attrezzoId, att.oreMacchina);
@@ -160,6 +184,7 @@ export function aggregaOreMacchinaPerTerreno(attivita, oreRows, terreniMap = {},
     const orePerTerreno = {};
 
     (attivita || []).forEach((att) => {
+        if (!isAttivitaDiarioPura(att)) return;
         if (att?.terrenoNome && att.oreMacchina && att.oreMacchina > 0) {
             orePerTerreno[att.terrenoNome] = (orePerTerreno[att.terrenoNome] || 0) + att.oreMacchina;
         }
@@ -196,6 +221,7 @@ export function aggregaOreMacchinaVsLavoratore(attivita, oreRows) {
     let oreMacchina = 0;
 
     (attivita || []).forEach((att) => {
+        if (!isAttivitaDiarioPura(att)) return;
         if (att?.oreNette) oreLavoratore += att.oreNette;
         if (att?.oreMacchina) oreMacchina += att.oreMacchina;
     });
@@ -221,6 +247,7 @@ export function aggregaOreMacchinePerMese(attivita, oreRows) {
     const orePerMese = {};
 
     (attivita || []).forEach((att) => {
+        if (!isAttivitaDiarioPura(att)) return;
         if (!att?.data || !att.oreMacchina) return;
         const mese = String(att.data).substring(0, 7);
         if (!mese || mese.length < 7) return;

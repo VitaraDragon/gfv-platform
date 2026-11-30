@@ -123,6 +123,32 @@ describe('statistiche-macchine ciambella vs KPI', () => {
     expect(aggregaOreMacchineTotali(attivita, oreRows)).toBe(103.5);
   });
 
+  test('Diario con lavoroId non raddoppia oreMacchina già in ore validate; CT escluso', () => {
+    const attivita = [
+      { lavoroId: 'L1', oreMacchina: 5, oreNette: 5, data: '2026-03-10' },
+      { oreMacchina: 2, oreNette: 2, data: '2026-03-11' }, // Diario puro aziendale
+      { clienteId: 'cli', oreMacchina: 9, oreNette: 9, data: '2026-03-12' } // CT
+    ];
+    const bundle = {
+      oreByLavoroId: new Map([
+        ['L1', {
+          lavoroData: { terrenoId: 't1', tipoLavoro: 'potatura' },
+          oreDocs: [{ data: () => ({ data: new Date(2026, 2, 10), oreMacchina: 5, stato: 'validate' }) }]
+        }],
+        ['CT1', {
+          lavoroData: { terrenoId: 't-ct', tipoLavoro: 'aratura', clienteId: 'cli-1' },
+          oreDocs: [{ data: () => ({ data: new Date(2026, 2, 12), oreMacchina: 20, stato: 'validate' }) }]
+        }]
+      ])
+    };
+    const oreRows = collectOreValidateFiltrate(bundle, { dataDa: '2026-03-01', dataA: '2026-03-31' });
+    expect(oreRows).toHaveLength(1);
+    expect(oreRows[0].lavoroId).toBe('L1');
+
+    // 5 (validate L1) + 2 (Diario puro) = 7; non 5+5 né +9/+20 CT
+    expect(aggregaOreMacchineTotali(attivita, oreRows)).toBe(7);
+  });
+
   test('mese da calendario locale, non UTC toISOString', () => {
     // 1 marzo 2026 00:30 locale → ISO locale 2026-03-01; toISOString può slittare a febbraio in TZ positive
     const ora = { data: new Date(2026, 2, 1, 0, 30), oreMacchina: 3 };

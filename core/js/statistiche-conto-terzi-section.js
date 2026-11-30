@@ -12,7 +12,7 @@ import {
 import { updateChartContoTerziLavoriCliente } from './statistiche-charts.js';
 import { escapeHtml } from './statistiche-utils.js';
 
-/** @type {{ lavori: object[], clientiById: Map<string, object>, terreniById: Map<string, object> }|null} */
+/** @type {{ lavori: object[], attivita: object[], clientiById: Map<string, object>, terreniById: Map<string, object> }|null} */
 let _cache = null;
 /** @type {string|null} */
 let _cacheTenantId = null;
@@ -28,18 +28,22 @@ export async function loadContoTerziBloccoBundle(tenantId, dependencies, options
   }
   const { db, collection, getDocs } = dependencies;
   if (!tenantId || !db) {
-    _cache = { lavori: [], clientiById: new Map(), terreniById: new Map() };
+    _cache = { lavori: [], attivita: [], clientiById: new Map(), terreniById: new Map() };
     _cacheTenantId = tenantId || null;
     return _cache;
   }
 
-  const [lavoriSnap, clientiSnap, terreniSnap] = await Promise.all([
+  const [lavoriSnap, attivitaSnap, clientiSnap, terreniSnap] = await Promise.all([
     getDocs(collection(db, 'tenants', tenantId, 'lavori')),
+    getDocs(collection(db, 'tenants', tenantId, 'attivita')),
     getDocs(collection(db, 'tenants', tenantId, 'clienti')),
     getDocs(collection(db, 'tenants', tenantId, 'terreni'))
   ]);
 
   const lavori = (lavoriSnap.docs || []).map((d) =>
+    Object.assign({ id: d.id }, d.data() || {})
+  );
+  const attivita = (attivitaSnap.docs || []).map((d) =>
     Object.assign({ id: d.id }, d.data() || {})
   );
   /** @type {Map<string, object>} */
@@ -53,7 +57,7 @@ export async function loadContoTerziBloccoBundle(tenantId, dependencies, options
     terreniById.set(d.id, Object.assign({ id: d.id }, d.data() || {}));
   });
 
-  _cache = { lavori, clientiById, terreniById };
+  _cache = { lavori, attivita, clientiById, terreniById };
   _cacheTenantId = tenantId;
   return _cache;
 }
@@ -94,6 +98,7 @@ export async function renderContoTerziBlocco(tenantId, anno, dependencies, ui = 
     const data = await loadContoTerziBloccoBundle(tenantId, dependencies);
     const kpi = calcolaBloccoContoTerziAnnata({
       lavori: data.lavori,
+      attivita: data.attivita,
       clientiById: data.clientiById,
       terreniById: data.terreniById,
       anno,

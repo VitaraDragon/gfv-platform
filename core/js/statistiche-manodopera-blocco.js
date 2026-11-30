@@ -20,6 +20,16 @@ const MESI_IT_BREVI = [
 ];
 
 /**
+ * Lavoro (o riga) con clienteId valorizzato → conto terzi, fuori dal KPI aziendale.
+ * Stessa regola del Report manodopera (`l.clienteId && String(...).trim()`).
+ * @param {{ clienteId?: * }|null|undefined} row
+ * @returns {boolean}
+ */
+export function hasClienteId(row) {
+  return !!(row && row.clienteId && String(row.clienteId).trim());
+}
+
+/**
  * @param {{ stato?: string }|null|undefined} lavoro
  * @returns {boolean}
  */
@@ -75,6 +85,7 @@ export function calcolaLavoriAnnata(lavori, anno) {
   const lista = Array.isArray(lavori) ? lavori : [];
   for (const lavoro of lista) {
     if (!lavoro || !lavoroInAnnata(lavoro, anno)) continue;
+    if (hasClienteId(lavoro)) continue; // CT: fuori dai conteggi aziendali
     if (isLavoroAnnullato(lavoro)) {
       annullati += 1;
       continue;
@@ -209,7 +220,8 @@ export function aggregaOreValidatePerMeseAnnata(oreRows, anno) {
  *     stato?: string,
  *     dataInizio?: *,
  *     data?: *,
- *     terrenoId?: string
+ *     terrenoId?: string,
+ *     clienteId?: *
  *   }>,
  *   terreniById?: Map<string, object>|Record<string, object>|null,
  *   usersById?: Map<string, object>|Record<string, object>|null,
@@ -248,19 +260,23 @@ export function calcolaBloccoManodoperaAnnata(input) {
 
   const { isoFrom, isoTo } = boundsIsoAnnata(anno);
   let oreDaValidare = 0;
-  /** Validate + da_validare operative (no sola lettura) → stesso perimetro KPI/tipo/top */
+  /** Validate + da_validare operative (no sola lettura, no CT) → stesso perimetro KPI/tipo/top */
   const oreAnnoPerOperai = [];
+  /** Solo validate aziendali → media mese e serie mensile allineate al KPI */
+  const oreValidateAziendali = [];
 
   for (const ora of oreRows) {
     if (!ora || isOraRifiutata(ora.stato)) continue;
     if (!oraInPeriodoIso(ora.data, isoFrom, isoTo)) continue;
+    const lav = ora.lavoroId ? lavoriById.get(String(ora.lavoroId)) : null;
+    if (lav && hasClienteId(lav)) continue; // CT: fuori da ore validate / da validare aziendali
     const stato = String(ora.stato || '');
     if (stato === 'validate') {
       oreAnnoPerOperai.push(ora);
+      oreValidateAziendali.push(ora);
       continue;
     }
     if (stato === 'da_validare') {
-      const lav = ora.lavoroId ? lavoriById.get(String(ora.lavoroId)) : null;
       const terreno = lav ? resolveTerreno(lav.terrenoId) : null;
       if (lav && isSolaLettura(lav, terreno)) continue;
       const oreNette = typeof ora.oreNette === 'number' && Number.isFinite(ora.oreNette) ? ora.oreNette : 0;
@@ -300,8 +316,8 @@ export function calcolaBloccoManodoperaAnnata(input) {
 
   const orePerTipo = aggregaOrePerTipoDisplay(operaiLista);
   const lavoriStats = calcolaLavoriAnnata(lavori, anno);
-  const mediaMese = calcolaMediaOreGiornoPerAnnata(oreRows, anno, oggi);
-  const orePerMese = aggregaOreValidatePerMeseAnnata(oreRows, anno);
+  const mediaMese = calcolaMediaOreGiornoPerAnnata(oreValidateAziendali, anno, oggi);
+  const orePerMese = aggregaOreValidatePerMeseAnnata(oreValidateAziendali, anno);
 
   return {
     anno,
