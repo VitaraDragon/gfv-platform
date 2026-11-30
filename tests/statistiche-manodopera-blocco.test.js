@@ -133,6 +133,35 @@ describe('statistiche-manodopera-blocco', () => {
     expect(mobile.filter(Boolean)).toEqual(['Ott', 'Nov']);
   });
 
+  test('ore validate/da validare: lavoro CT escluso, aziendale incluso nello stesso anno', () => {
+    const result = calcolaBloccoManodoperaAnnata({
+      anno: 2026,
+      oggi: new Date(2026, 5, 15),
+      oreRows: [
+        { operaioId: 'a', lavoroId: 'az', oreNette: 10, stato: 'validate', data: new Date(2026, 2, 10) },
+        { operaioId: 'a', lavoroId: 'az', oreNette: 3, stato: 'da_validare', data: new Date(2026, 3, 10) },
+        { operaioId: 'b', lavoroId: 'ct', oreNette: 40, stato: 'validate', data: new Date(2026, 2, 12) },
+        { operaioId: 'b', lavoroId: 'ct', oreNette: 7, stato: 'da_validare', data: new Date(2026, 3, 12) }
+      ],
+      lavori: [
+        { id: 'az', stato: 'completato', dataInizio: new Date(2026, 2, 1), terrenoId: 't1' },
+        { id: 'ct', stato: 'completato', dataInizio: new Date(2026, 2, 1), terrenoId: 't-ct', clienteId: 'cli-1' },
+        { id: 'ct-attivo', stato: 'in_corso', dataInizio: new Date(2026, 4, 1), terrenoId: 't-ct', clienteId: 'cli-1' }
+      ],
+      terreniById: { t1: { nome: 'Campo' }, 't-ct': { nome: 'Cliente', clienteId: 'cli-1' } },
+      usersById: {
+        a: { nome: 'Mario', cognome: 'Rossi', tipoOperaio: '', ruoli: ['operaio'] },
+        b: { nome: 'CT', cognome: 'Operaio', tipoOperaio: '', ruoli: ['operaio'] }
+      }
+    });
+
+    expect(result.oreValidateAnno).toBe(10);
+    expect(result.oreDaValidare).toBe(3);
+    expect(result.lavoriCompletatiAnno).toBe(1);
+    expect(result.lavoriAttiviAnno).toBe(0);
+    expect(result.orePerMese[2].ore).toBe(10);
+  });
+
   test('KPI da-validare e lavori completati usano tinte CSS distinte', () => {
     const html = readFileSync(
       resolve(process.cwd(), 'core/statistiche-standalone.html'),
