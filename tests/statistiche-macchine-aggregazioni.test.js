@@ -11,6 +11,7 @@ import {
   lavoroMatchesTerrenoTipo,
   oraMatchesPeriodo
 } from '../core/js/statistiche-macchine-aggregazioni.js';
+import { oreSessioneMacchinaFromLines } from '../modules/report/services/report-macchine-aggregate.js';
 import {
   invalidateStatisticheMacchineCache,
   loadStatisticheMacchine,
@@ -59,7 +60,7 @@ describe('statistiche-macchine filtri ora.data', () => {
   test('terrenoId / tipoLavoro escludono lavori fuori filtro', () => {
     const lavoroOk = { terrenoId: 't1', tipoLavoro: 'potatura' };
     const lavoroNo = { terrenoId: 't2', tipoLavoro: 'potatura' };
-    const ora = { data: new Date(2026, 2, 10), oreMacchina: 5 };
+    const ora = { data: new Date(2026, 2, 10), oreMacchina: 5, stato: 'validate' };
 
     expect(lavoroMatchesTerrenoTipo(lavoroOk, { terrenoId: 't1', tipoLavoro: 'potatura' })).toBe(true);
     expect(lavoroMatchesTerrenoTipo(lavoroNo, { terrenoId: 't1' })).toBe(false);
@@ -81,21 +82,48 @@ describe('statistiche-macchine filtri ora.data', () => {
       oreByLavoroId: new Map([
         ['bad', {
           lavoroData: { dataInizio: 'not-a-date', terrenoId: 't1' },
-          oreDocs: [{ data: () => ({ data: new Date(2026, 2, 5), oreMacchina: 2 }) }]
+          oreDocs: [{ data: () => ({ data: new Date(2026, 2, 5), oreMacchina: 2, stato: 'validate' }) }]
         }],
         ['good', {
           lavoroData: { dataInizio: null, terrenoId: 't1' },
-          oreDocs: [{ data: () => ({ data: new Date(2026, 2, 6), oreMacchina: 7 }) }]
+          oreDocs: [{ data: () => ({ data: new Date(2026, 2, 6), oreMacchina: 7, stato: 'validate' }) }]
         }],
         ['invalid-ora', {
           lavoroData: { terrenoId: 't1' },
-          oreDocs: [{ data: () => ({ data: null, oreMacchina: 99 }) }]
+          oreDocs: [{ data: () => ({ data: null, oreMacchina: 99, stato: 'validate' }) }]
+        }],
+        ['da-val', {
+          lavoroData: { terrenoId: 't1' },
+          oreDocs: [{ data: () => ({ data: new Date(2026, 2, 7), oreMacchina: 50, stato: 'da_validare' }) }]
         }]
       ])
     };
     const rows = collectOreValidateFiltrate(bundle, { dataDa: '2026-03-01', dataA: '2026-03-31' });
     expect(rows.map((r) => r.ora.oreMacchina).sort()).toEqual([2, 7]);
     expect(oraMatchesPeriodo({ data: null }, { dataDa: '2026-03-01' })).toBe(false);
+  });
+
+  test('senza terreno aziendale o annullato: fuori; lavoro aziendale senza dataInizio: dentro', () => {
+    const terrenoById = new Map([['t1', { id: 't1', nome: 'Campo' }]]);
+    const bundle = {
+      oreByLavoroId: new Map([
+        ['ok', {
+          lavoroData: { terrenoId: 't1', dataInizio: null },
+          oreDocs: [{ data: () => ({ data: new Date(2026, 2, 10), oreMacchina: 3.5, stato: 'validate' }) }]
+        }],
+        ['no-terreno', {
+          lavoroData: { terrenoId: 'ghost' },
+          oreDocs: [{ data: () => ({ data: new Date(2026, 2, 10), oreMacchina: 9, stato: 'validate' }) }]
+        }],
+        ['ann', {
+          lavoroData: { terrenoId: 't1', stato: 'annullato' },
+          oreDocs: [{ data: () => ({ data: new Date(2026, 2, 10), oreMacchina: 4, stato: 'validate' }) }]
+        }]
+      ])
+    };
+    const rows = collectOreValidateFiltrate(bundle, { dataDa: '2026-01-01', dataA: '2026-12-31' }, terrenoById);
+    expect(rows).toHaveLength(1);
+    expect(rows[0].ora.oreMacchina).toBe(3.5);
   });
 });
 
@@ -125,8 +153,9 @@ describe('statistiche-macchine ciambella vs KPI', () => {
 
   test('Diario con lavoroId non raddoppia oreMacchina già in ore validate; CT escluso', () => {
     const attivita = [
-      { lavoroId: 'L1', oreMacchina: 5, oreNette: 5, data: '2026-03-10' },
-      { oreMacchina: 2, oreNette: 2, data: '2026-03-11' }, // Diario puro aziendale
+      { lavoroId: 'L1', oreMacchina: 5, oreNette: 5, data: '2026-03-10', terrenoId: 't1', tipoLavoro: 'potatura' },
+      { oreMacchina: 2, oreNette: 2, data: '2026-03-11', terrenoId: 't1', tipoLavoro: 'potatura' }, // Diario puro
+      { oreMacchina: 5, oreNette: 5, data: '2026-03-10', terrenoId: 't1', tipoLavoro: 'potatura' }, // gemello validate
       { clienteId: 'cli', oreMacchina: 9, oreNette: 9, data: '2026-03-12' } // CT
     ];
     const bundle = {
@@ -145,8 +174,17 @@ describe('statistiche-macchine ciambella vs KPI', () => {
     expect(oreRows).toHaveLength(1);
     expect(oreRows[0].lavoroId).toBe('L1');
 
-    // 5 (validate L1) + 2 (Diario puro) = 7; non 5+5 né +9/+20 CT
+    // 5 (validate L1) + 2 (Diario puro 11/03) = 7; gemello 10/03 escluso; non +9/+20 CT
     expect(aggregaOreMacchineTotali(attivita, oreRows)).toBe(7);
+  });
+
+
+  test('riga macchinaId+attrezzoId 5.5h → KPI sessione +5.5 (non +11)', () => {
+    const lines = [
+      { macchinaId: 'trattore', ore: 5.5, sessionId: 'ora:L1:o1', lavoroId: 'L1', dataIso: '2026-03-10' },
+      { macchinaId: 'erpice', ore: 5.5, sessionId: 'ora:L1:o1', lavoroId: 'L1', dataIso: '2026-03-10' }
+    ];
+    expect(oreSessioneMacchinaFromLines(lines)).toBe(5.5);
   });
 
   test('mese da calendario locale, non UTC toISOString', () => {

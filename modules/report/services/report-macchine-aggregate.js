@@ -232,12 +232,36 @@ export function aggregateByMezzo(lines, extra = {}) {
 }
 
 /**
+ * Ore di sessione macchina (una volta per sessione), non somma trattore+attrezzo.
+ * @param {MacchineLine[]} lines
+ * @returns {number}
+ */
+export function oreSessioneMacchinaFromLines(lines) {
+  /** @type {Map<string, number>} */
+  const bySession = new Map();
+  for (const line of lines || []) {
+    if (!line || !(Number(line.ore) > 0)) continue;
+    const sid = line.sessionId
+      || [
+        line.lavoroId ? `l:${line.lavoroId}` : `a:${line.attivitaId || ''}`,
+        line.dataIso || '',
+        line.operaioId || '',
+        String(Number(line.ore) || 0)
+      ].join('|');
+    if (!bySession.has(sid)) bySession.set(sid, Number(line.ore) || 0);
+  }
+  let sum = 0;
+  for (const v of bySession.values()) sum += v;
+  return euro(sum) || 0;
+}
+
+/**
  * KPI riquadri.
  * @param {Array<object>} byMezzo
- * @param {{ litriTotali?: number, guastiAperti?: number }} [extra]
+ * @param {{ litriTotali?: number, guastiAperti?: number, oreSessione?: number|null }} [extra]
  */
 export function buildMacchineKpi(byMezzo, extra = {}) {
-  let ore = 0;
+  let oreFromMezzi = 0;
   let costoKnown = 0;
   let costoMissing = false;
   let litri = Number(extra.litriTotali) || 0;
@@ -245,7 +269,7 @@ export function buildMacchineKpi(byMezzo, extra = {}) {
 
   for (const r of byMezzo || []) {
     if (!r) continue;
-    ore += Number(r.ore) || 0;
+    oreFromMezzi += Number(r.ore) || 0;
     if (r.costoOraMissing || r.costo == null) {
       costoMissing = true;
       if (r.costo != null) costoKnown += Number(r.costo) || 0;
@@ -260,6 +284,7 @@ export function buildMacchineKpi(byMezzo, extra = {}) {
     }
   }
 
+  const ore = extra.oreSessione != null ? Number(extra.oreSessione) || 0 : oreFromMezzi;
   const costo = costoMissing && !(costoKnown > 0) ? null : euro(costoKnown);
   return {
     oreTotali: euro(ore) || 0,
@@ -626,7 +651,11 @@ export function assembleMacchineReport(input, filters = {}) {
   // Se filtro terreno: i guasti/carburante restano legati al mezzo (non al terreno) —
   // mostriamo solo quelli dei mezzi presenti in byMezzo (già filtrati via ore/terreno).
 
-  const kpi = buildMacchineKpi(byMezzo, { litriTotali, guastiAperti });
+  const kpi = buildMacchineKpi(byMezzo, {
+    litriTotali,
+    guastiAperti,
+    oreSessione: oreSessioneMacchinaFromLines(filtered)
+  });
 
   /** @type {string[]} */
   const notes = [];
@@ -740,6 +769,7 @@ export function buildMacchinaCostLine(base, macchineCostoById, macchineMetaById)
     nome: base.nome || meta.nome || meta.targa || meta.modello || mid,
     tipoMezzo: base.tipoMezzo || meta.tipoMacchina || meta.tipo || '',
     ore,
+    sessionId: base.sessionId || null,
     costoOra: missing ? null : resolved.costoOra,
     costoOraMissing: missing,
     costo: missing ? null : euro(ore * resolved.costoOra),

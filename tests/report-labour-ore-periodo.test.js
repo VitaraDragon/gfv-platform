@@ -3,11 +3,15 @@
  */
 import { describe, expect, it } from 'vitest';
 import {
+  buildChiaviDiarioDaOreValidate,
   dataIsoFromOra,
   isLavoroAziendalePerOreReport,
   isoBoundsFromPeriod,
+  lavoroInScopeStartedOnOrBeforeEnd,
+  mergeLavoriPerOrePeriodo,
   oraInPeriodoReport
 } from '../modules/report/services/report-labour-ore-periodo.js';
+import { chiaveLavoroDiario } from '../modules/report/services/report-economici-aggregate.js';
 
 describe('report-labour-ore-periodo', () => {
   const terrenoById = new Map([
@@ -63,5 +67,39 @@ describe('report-labour-ore-periodo', () => {
       stato: 'annullato',
       terrenoId: 't1'
     }, terrenoById)).toBe(false);
+  });
+
+  it('merge include lavori senza dataInizio; scope startedOnOrBeforeEnd li tiene', () => {
+    const primary = [{ id: 'a', dataInizio: new Date(2026, 0, 1), terrenoId: 't1' }];
+    const missing = [{ id: 'b', terrenoId: 't1' }, { id: 'c', dataInizio: new Date(2025, 0, 1) }];
+    const merged = mergeLavoriPerOrePeriodo(primary, missing);
+    expect(merged.map((l) => l.id).sort()).toEqual(['a', 'b']);
+    expect(lavoroInScopeStartedOnOrBeforeEnd({ terrenoId: 't1' }, new Date(2026, 11, 31))).toBe(true);
+    expect(lavoroInScopeStartedOnOrBeforeEnd({
+      dataInizio: new Date(2027, 0, 1)
+    }, new Date(2026, 11, 31))).toBe(false);
+  });
+
+  it('chiavi diario da ora.data validate, non dataInizio; anti-doppio senza completato', () => {
+    const lavori = [
+      { id: 'l1', terrenoId: 't1', tipoLavoro: 'Aratura', stato: 'in_corso', dataInizio: new Date(2025, 0, 1) }
+    ];
+    const oreByLavoroId = new Map([
+      ['l1', {
+        oreDocs: [
+          { data: () => ({ stato: 'validate', oreNette: 3.5, data: '2026-03-10' }) },
+          { data: () => ({ stato: 'da_validare', oreNette: 9, data: '2026-03-11' }) }
+        ]
+      }]
+    ]);
+    const chiavi = buildChiaviDiarioDaOreValidate(
+      lavori,
+      oreByLavoroId,
+      bounds2026.isoFrom,
+      bounds2026.isoTo
+    );
+    expect(chiavi.has(chiaveLavoroDiario('t1', '2026-03-10', 'Aratura'))).toBe(true);
+    expect(chiavi.has(chiaveLavoroDiario('t1', '2026-03-11', 'Aratura'))).toBe(false);
+    expect(chiavi.has(chiaveLavoroDiario('t1', '2025-01-01', 'Aratura'))).toBe(false);
   });
 });

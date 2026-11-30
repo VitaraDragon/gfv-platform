@@ -17,6 +17,12 @@ import {
   dataIsoInRange,
   inRange
 } from './report-economici-aggregate.js';
+import {
+  lavoroInScopeStartedOnOrBeforeEnd,
+  mergeLavoriPerOrePeriodo
+} from './report-labour-ore-periodo.js';
+
+export { lavoroInScopeStartedOnOrBeforeEnd, mergeLavoriPerOrePeriodo };
 
 export const TARIFFE_OPERAI_DEFAULT = {
   semplice: 10.0,
@@ -122,7 +128,7 @@ export async function loadAttivitaInRange(tenantId, start, end, opts = {}) {
  * Lavori nel range: campo `dataInizio` Timestamp.
  * Default = dataInizio tra start e end (Economici / costi su lavoro).
  * Con `startedOnOrBeforeEnd: true` → dataInizio ≤ end (Manodopera/Macchine ore su ora.data:
- * include lavori iniziati prima del periodo che possono avere ore nell’annata).
+ * include lavori iniziati prima del periodo e lavori **senza** dataInizio).
  *
  * @param {string} tenantId
  * @param {Date} start
@@ -141,6 +147,19 @@ export async function loadLavoriInRange(tenantId, start, end, opts = {}) {
       ['dataInizio', '>=', t0],
       ['dataInizio', '<=', t1]
     ];
+
+  async function loadMissingDataInizio() {
+    if (!startedOnOrBeforeEnd) return [];
+    try {
+      // Senza orderBy su dataInizio: Firestore esclude i doc senza il campo dalla query indexed.
+      const raw = await getCollectionData('lavori', { tenantId });
+      return (raw || []).filter((l) => l && !(l.dataInizio || l.data));
+    } catch (eMissing) {
+      console.warn(`${logPrefix} lavori senza dataInizio`, eMissing && eMissing.message);
+      return [];
+    }
+  }
+
   try {
     const docs = await getCollectionData('lavori', {
       tenantId,
@@ -148,7 +167,9 @@ export async function loadLavoriInRange(tenantId, start, end, opts = {}) {
       orderBy: 'dataInizio',
       orderDirection: 'desc'
     });
-    return docs || [];
+    if (!startedOnOrBeforeEnd) return docs || [];
+    const missing = await loadMissingDataInizio();
+    return mergeLavoriPerOrePeriodo(docs || [], missing);
   } catch (e) {
     try {
       const docs = await getCollectionData('lavori', {
@@ -156,16 +177,13 @@ export async function loadLavoriInRange(tenantId, start, end, opts = {}) {
         orderBy: 'dataInizio',
         orderDirection: 'desc'
       });
-      return (docs || []).filter((l) => {
-        if (startedOnOrBeforeEnd) {
-          const x = l && (l.dataInizio || l.data);
-          if (!x) return false;
-          // stesso criterio di inRange sul solo bound superiore
-          const endOk = inRange(x, new Date(0), end);
-          return endOk;
-        }
+      const filtered = (docs || []).filter((l) => {
+        if (startedOnOrBeforeEnd) return lavoroInScopeStartedOnOrBeforeEnd(l, end, inRange);
         return inRange(l.dataInizio || l.data, start, end);
       });
+      if (!startedOnOrBeforeEnd) return filtered;
+      const missing = await loadMissingDataInizio();
+      return mergeLavoriPerOrePeriodo(filtered, missing);
     } catch (e2) {
       console.warn(`${logPrefix} lavori`, e2 && e2.message);
       return [];

@@ -147,13 +147,16 @@ export async function loadStatisticheMacchineSnapshot(periodo, hasParcoMacchineM
                     });
                     fetchStats.lavoriReads = 1;
                     fetchStats.oreOperaiReads = (bundle.lavoriDocs || []).length;
-                    oreRows = collectOreValidateFiltrate(bundle, periodo || {});
 
                     const terreniSnap = await getDocs(collection(dependencies.db, `tenants/${currentTenantId}/terreni`));
                     fetchStats.terreniReads = 1;
                     terreniSnap.docs.forEach((tDoc) => {
-                        terreniMap[tDoc.id] = tDoc.data() || {};
+                        const data = tDoc.data() || {};
+                        // Solo terreni aziendali (niente CT) — stesso perimetro Report.
+                        if (data.clienteId && String(data.clienteId).trim()) return;
+                        terreniMap[tDoc.id] = data;
                     });
+                    oreRows = collectOreValidateFiltrate(bundle, periodo || {}, terreniMap);
                 }
             } catch (error) {
                 console.warn('Errore caricamento snapshot ore macchine Manodopera:', error);
@@ -692,7 +695,9 @@ export async function getOreMacchineTotali(periodo, hasParcoMacchineModule, curr
         const snapshot = await loadStatisticheMacchineSnapshot(
             periodo, hasParcoMacchineModule, currentTenantId, getAllAttivitaCallback, dependencies
         );
-        return aggregaOreMacchineTotali(snapshot.attivita, snapshot.oreRows);
+        return aggregaOreMacchineTotali(snapshot.attivita, snapshot.oreRows, {
+            terrenoById: snapshot.terreniMap
+        });
     } catch (error) {
         console.error('Errore calcolo ore macchine totali:', error);
         return 0;
@@ -722,7 +727,7 @@ export async function getMacchinePiuUtilizzate(periodo, limit, hasParcoMacchineM
         if (macchine.length === 0 && loadMacchineCallback) {
             macchine = await loadMacchineCallback();
         }
-        return aggregaMacchinePiuUtilizzate(snapshot.attivita, snapshot.oreRows, macchine, limit || 5);
+        return aggregaMacchinePiuUtilizzate(snapshot.attivita, snapshot.oreRows, macchine, limit || 12);
     } catch (error) {
         console.error('Errore calcolo macchine più utilizzate:', error);
         return [];
@@ -1102,8 +1107,10 @@ export async function loadStatisticheMacchine(periodo, hasParcoMacchineModule, c
             dependencies
         );
 
-        const oreMacchineTotali = aggregaOreMacchineTotali(snapshot.attivita, snapshot.oreRows);
-        const macchinePiuUtilizzate = aggregaMacchinePiuUtilizzate(snapshot.attivita, snapshot.oreRows, macchine, 5);
+        const oreMacchineTotali = aggregaOreMacchineTotali(snapshot.attivita, snapshot.oreRows, {
+            terrenoById: snapshot.terreniMap
+        });
+        const macchinePiuUtilizzate = aggregaMacchinePiuUtilizzate(snapshot.attivita, snapshot.oreRows, macchine, 12);
         const oreMacchinaPerTerreno = aggregaOreMacchinaPerTerreno(
             snapshot.attivita,
             snapshot.oreRows,
