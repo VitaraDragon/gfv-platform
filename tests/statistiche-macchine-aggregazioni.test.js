@@ -9,10 +9,16 @@ import {
   aggregaOreMacchinePerMese,
   aggregaOreMacchineTotali,
   collectOreValidateFiltrate,
+  lineeSessioneDaOreEDiario,
   lavoroMatchesTerrenoTipo,
-  oraMatchesPeriodo
+  oraMatchesPeriodo,
+  rigaHaMezzoMacchina
 } from '../core/js/statistiche-macchine-aggregazioni.js';
 import { oreSessioneMacchinaFromLines } from '../modules/report/services/report-macchine-aggregate.js';
+import {
+  bumpOreMacchinaPerMezzo,
+  resolveMezzoOreMacchina
+} from '../modules/report/services/report-macchine-shared.js';
 import {
   invalidateStatisticheMacchineCache,
   loadStatisticheMacchine,
@@ -134,7 +140,7 @@ describe('statistiche-macchine ciambella vs KPI', () => {
       { oreNette: 26, oreMacchina: 0 }
     ];
     const oreRows = [
-      { ora: { oreNette: 4, oreMacchina: 103.5 } }
+      { ora: { oreNette: 4, oreMacchina: 103.5, macchinaId: 'm1' } }
     ];
     const vs = aggregaOreMacchinaVsLavoratore(attivita, oreRows);
     expect(vs.oreMacchina).toBe(103.5);
@@ -154,20 +160,20 @@ describe('statistiche-macchine ciambella vs KPI', () => {
 
   test('Diario con lavoroId non raddoppia oreMacchina già in ore validate; CT escluso', () => {
     const attivita = [
-      { lavoroId: 'L1', oreMacchina: 5, oreNette: 5, data: '2026-03-10', terrenoId: 't1', tipoLavoro: 'potatura' },
-      { oreMacchina: 2, oreNette: 2, data: '2026-03-11', terrenoId: 't1', tipoLavoro: 'potatura' }, // Diario puro
-      { oreMacchina: 5, oreNette: 5, data: '2026-03-10', terrenoId: 't1', tipoLavoro: 'potatura' }, // gemello validate
-      { clienteId: 'cli', oreMacchina: 9, oreNette: 9, data: '2026-03-12' } // CT
+      { lavoroId: 'L1', oreMacchina: 5, oreNette: 5, data: '2026-03-10', terrenoId: 't1', tipoLavoro: 'potatura', macchinaId: 'm1' },
+      { oreMacchina: 2, oreNette: 2, data: '2026-03-11', terrenoId: 't1', tipoLavoro: 'potatura', macchinaId: 'm1' }, // Diario puro
+      { oreMacchina: 5, oreNette: 5, data: '2026-03-10', terrenoId: 't1', tipoLavoro: 'potatura', macchinaId: 'm1' }, // gemello validate
+      { clienteId: 'cli', oreMacchina: 9, oreNette: 9, data: '2026-03-12', macchinaId: 'm1' } // CT
     ];
     const bundle = {
       oreByLavoroId: new Map([
         ['L1', {
           lavoroData: { terrenoId: 't1', tipoLavoro: 'potatura' },
-          oreDocs: [{ data: () => ({ data: new Date(2026, 2, 10), oreMacchina: 5, stato: 'validate' }) }]
+          oreDocs: [{ data: () => ({ data: new Date(2026, 2, 10), oreMacchina: 5, stato: 'validate', macchinaId: 'm1' }) }]
         }],
         ['CT1', {
           lavoroData: { terrenoId: 't-ct', tipoLavoro: 'aratura', clienteId: 'cli-1' },
-          oreDocs: [{ data: () => ({ data: new Date(2026, 2, 12), oreMacchina: 20, stato: 'validate' }) }]
+          oreDocs: [{ data: () => ({ data: new Date(2026, 2, 12), oreMacchina: 20, stato: 'validate', macchinaId: 'm1' }) }]
         }]
       ])
     };
@@ -181,7 +187,7 @@ describe('statistiche-macchine ciambella vs KPI', () => {
 
   test('anti-doppio: Diario stesso giorno/terreno ma ore diverse (sessione genuina) non scartato', () => {
     const attivita = [
-      { oreMacchina: 3, oreNette: 3, data: '2026-03-10', terrenoId: 't1', tipoLavoro: 'potatura' }
+      { oreMacchina: 3, oreNette: 3, data: '2026-03-10', terrenoId: 't1', tipoLavoro: 'potatura', macchinaId: 'm2' }
     ];
     const oreRows = [
       {
@@ -191,6 +197,107 @@ describe('statistiche-macchine ciambella vs KPI', () => {
     ];
     // 5 validate + 3 Diario diverso = 8 (non scarta il 3)
     expect(aggregaOreMacchineTotali(attivita, oreRows)).toBe(8);
+  });
+
+  test('scarto 77.5h: ore senza mezzo contate da Stats vecchia, escluse da Report → totale condiviso = 23', () => {
+    // Riproduce Uso Reale 2026: Stats 100.5 vs Report card 23 (gap +77.5)
+    const oreConMezzo = [
+      {
+        lavoroId: 'L-sess',
+        lavoro: { terrenoId: 't1' },
+        ora: {
+          id: 'o1',
+          data: new Date(2026, 2, 10),
+          oreMacchina: 10,
+          stato: 'validate',
+          macchinaId: 'trattore',
+          attrezzoId: 'trincia'
+        }
+      },
+      {
+        lavoroId: 'L-solo',
+        lavoro: { terrenoId: 't1' },
+        ora: {
+          id: 'o2',
+          data: new Date(2026, 3, 1),
+          oreMacchina: 8,
+          stato: 'validate',
+          macchinaId: 'trattore'
+        }
+      },
+      {
+        lavoroId: 'L-a',
+        lavoro: { terrenoId: 't1' },
+        ora: {
+          id: 'o3',
+          data: new Date(2026, 4, 1),
+          oreMacchina: 5,
+          stato: 'validate',
+          macchinaId: 'erpice'
+        }
+      }
+    ];
+    const oreSenzaMezzo = [
+      {
+        lavoroId: 'L-ghost',
+        lavoro: { terrenoId: 't1' },
+        ora: {
+          id: 'og1',
+          data: new Date(2026, 1, 10),
+          oreMacchina: 40,
+          stato: 'validate'
+          // niente macchinaId/attrezzoId
+        }
+      },
+      {
+        lavoroId: 'L-ghost2',
+        lavoro: { terrenoId: 't1' },
+        ora: {
+          id: 'og2',
+          data: new Date(2026, 5, 1),
+          oreMacchina: 37.5,
+          stato: 'validate'
+        }
+      }
+    ];
+    const oreRows = [...oreConMezzo, ...oreSenzaMezzo];
+    const attivita = [];
+
+    // Totale grezzo (vecchia Stats): 10+8+5+40+37.5 = 100.5
+    const grezzo = oreRows.reduce((s, r) => s + (Number(r.ora.oreMacchina) || 0), 0);
+    expect(grezzo).toBe(100.5);
+    expect(grezzo - 23).toBe(77.5);
+
+    // Senza mezzo → fuori perimetro Report
+    expect(rigaHaMezzoMacchina(oreSenzaMezzo[0].ora)).toBe(false);
+    expect(rigaHaMezzoMacchina(oreConMezzo[0].ora)).toBe(true);
+
+    // Totale condiviso Stats = Report card (sessioni con mezzo, una volta)
+    expect(aggregaOreMacchineTotali(attivita, oreRows)).toBe(23);
+
+    // Linee Report-like: trattore+trincia stessa sessione → 2 linee, totale sessione 10
+    const reportLines = [
+      { macchinaId: 'trattore', ore: 10, sessionId: 'ora:L-sess:o1' },
+      { macchinaId: 'trincia', ore: 10, sessionId: 'ora:L-sess:o1' },
+      { macchinaId: 'trattore', ore: 8, sessionId: 'ora:L-solo:o2' },
+      { macchinaId: 'erpice', ore: 5, sessionId: 'ora:L-a:o3' }
+    ];
+    expect(oreSessioneMacchinaFromLines(reportLines)).toBe(23);
+    expect(aggregaOreMacchineTotali(attivita, oreRows)).toBe(oreSessioneMacchinaFromLines(reportLines));
+
+    // Per mezzo resta 10+10 sulla sessione trattore+trincia
+    const top = aggregaMacchinePiuUtilizzate(attivita, oreRows, [
+      { id: 'trattore', nome: 'Trattore' },
+      { id: 'trincia', nome: 'Trincia' },
+      { id: 'erpice', nome: 'Erpice' }
+    ], 12);
+    expect(top.find((m) => m.macchinaId === 'trattore')?.ore).toBe(18); // 10+8
+    expect(top.find((m) => m.macchinaId === 'trincia')?.ore).toBe(10);
+    expect(top.find((m) => m.macchinaId === 'erpice')?.ore).toBe(5);
+
+    // lineeSessione → stessa funzione del Report
+    const sessionLines = lineeSessioneDaOreEDiario(oreRows, attivita);
+    expect(oreSessioneMacchinaFromLines(sessionLines)).toBe(23);
   });
 
   test('10h trattore+trincia: totale sessione 10; per mezzo 10+10; Stats = Report sul totale', () => {
@@ -224,9 +331,133 @@ describe('statistiche-macchine ciambella vs KPI', () => {
 
   test('mese da calendario locale, non UTC toISOString', () => {
     // 1 marzo 2026 00:30 locale → ISO locale 2026-03-01; toISOString può slittare a febbraio in TZ positive
-    const ora = { data: new Date(2026, 2, 1, 0, 30), oreMacchina: 3 };
+    const ora = { data: new Date(2026, 2, 1, 0, 30), oreMacchina: 3, macchinaId: 'm1' };
     const mesi = aggregaOreMacchinePerMese([], [{ ora }]);
     expect(mesi).toEqual([{ mese: '2026-03', ore: 3 }]);
+  });
+
+  test('ore senza mezzo: fuori totale/mensile; Diario con mezzo diverso non scartato', () => {
+    const oreRows = [
+      {
+        lavoro: { terrenoId: 't1', tipoLavoro: 'potatura' },
+        ora: { data: new Date(2026, 2, 10), oreMacchina: 50, stato: 'validate' } // no mezzo
+      }
+    ];
+    expect(aggregaOreMacchineTotali([], oreRows)).toBe(0);
+    expect(aggregaOreMacchinePerMese([], oreRows)).toEqual([]);
+    const diario = [
+      {
+        id: 'd1',
+        oreMacchina: 4,
+        data: '2026-03-12',
+        terrenoId: 't1',
+        tipoLavoro: 'potatura',
+        macchinaId: 'm1'
+      }
+    ];
+    expect(aggregaOreMacchineTotali(diario, oreRows)).toBe(4);
+  });
+
+  test('eredità mezzo dal lavoro: operaio=operatore → totale 10, per mezzo 10+10; Stats=Report', () => {
+    const lavoro = {
+      terrenoId: 't1',
+      operatoreMacchinaId: 'op1',
+      macchinaId: 'trattore',
+      attrezzoId: 'trincia'
+    };
+    const oreRows = [
+      {
+        lavoroId: 'L1',
+        lavoro,
+        ora: {
+          id: 'o1',
+          operaioId: 'op1',
+          data: new Date(2026, 2, 10),
+          oreMacchina: 10,
+          stato: 'validate'
+          // niente macchinaId/attrezzoId sulla riga
+        }
+      }
+    ];
+    expect(resolveMezzoOreMacchina(oreRows[0].ora, lavoro)).toEqual({
+      macchinaId: 'trattore',
+      attrezzoId: 'trincia'
+    });
+    expect(aggregaOreMacchineTotali([], oreRows)).toBe(10);
+
+    const top = aggregaMacchinePiuUtilizzate([], oreRows, [
+      { id: 'trattore', nome: 'Trattore' },
+      { id: 'trincia', nome: 'Trincia' }
+    ], 12);
+    expect(top.find((m) => m.macchinaId === 'trattore')?.ore).toBe(10);
+    expect(top.find((m) => m.macchinaId === 'trincia')?.ore).toBe(10);
+
+    /** @type {Record<string, number>} */
+    const reportMap = {};
+    bumpOreMacchinaPerMezzo(reportMap, oreRows[0].ora, lavoro);
+    expect(reportMap).toEqual({ trattore: 10, trincia: 10 });
+    const reportLines = [
+      { macchinaId: 'trattore', ore: 10, sessionId: 'ora:L1:o1' },
+      { macchinaId: 'trincia', ore: 10, sessionId: 'ora:L1:o1' }
+    ];
+    expect(oreSessioneMacchinaFromLines(reportLines)).toBe(10);
+    expect(aggregaOreMacchineTotali([], oreRows)).toBe(oreSessioneMacchinaFromLines(reportLines));
+    expect(aggregaOreMacchinePerMese([], oreRows)).toEqual([{ mese: '2026-03', ore: 10 }]);
+  });
+
+  test('eredità mezzo: operaio ≠ operatore → 0 (come mezzoDaLavoroInValidazione)', () => {
+    const lavoro = {
+      terrenoId: 't1',
+      operatoreMacchinaId: 'op1',
+      macchinaId: 'trattore',
+      attrezzoId: 'trincia'
+    };
+    const oreRows = [
+      {
+        lavoroId: 'L1',
+        lavoro,
+        ora: {
+          id: 'o1',
+          operaioId: 'op-altro',
+          data: new Date(2026, 2, 10),
+          oreMacchina: 10,
+          stato: 'validate'
+        }
+      }
+    ];
+    expect(rigaHaMezzoMacchina(oreRows[0].ora, lavoro)).toBe(false);
+    expect(aggregaOreMacchineTotali([], oreRows)).toBe(0);
+    expect(aggregaMacchinePiuUtilizzate([], oreRows, [
+      { id: 'trattore', nome: 'Trattore' }
+    ], 12)).toEqual([]);
+  });
+
+  test('Diario senza mezzo → 0; 10h già con id sulla riga restano 10 / 10+10', () => {
+    expect(aggregaOreMacchineTotali([
+      { oreMacchina: 8, oreNette: 8, data: '2026-03-10', terrenoId: 't1', tipoLavoro: 'x' }
+    ], [])).toBe(0);
+
+    const oreRows = [
+      {
+        lavoroId: 'L1',
+        lavoro: { terrenoId: 't1' },
+        ora: {
+          id: 'o1',
+          data: new Date(2026, 2, 10),
+          oreMacchina: 10,
+          stato: 'validate',
+          macchinaId: 'trattore',
+          attrezzoId: 'trincia'
+        }
+      }
+    ];
+    expect(aggregaOreMacchineTotali([], oreRows)).toBe(10);
+    const top = aggregaMacchinePiuUtilizzate([], oreRows, [
+      { id: 'trattore', nome: 'T' },
+      { id: 'trincia', nome: 'A' }
+    ], 12);
+    expect(top.find((m) => m.macchinaId === 'trattore')?.ore).toBe(10);
+    expect(top.find((m) => m.macchinaId === 'trincia')?.ore).toBe(10);
   });
 });
 
@@ -362,7 +593,7 @@ describe('statistiche-macchine difesa UI', () => {
       [{ id: 'm1', stato: 'attivo' }],
       deps,
       {
-        getAllAttivita: async () => [{ oreMacchina: 2, oreNette: 1 }],
+        getAllAttivita: async () => [{ oreMacchina: 2, oreNette: 1, macchinaId: 'm1', terrenoId: 't1', data: '2026-03-10' }],
         getManutenzioniInScadenza: async () => 0,
         updateChartTopMacchine: () => {
           throw new Error('boom-chart');

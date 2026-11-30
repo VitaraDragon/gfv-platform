@@ -127,7 +127,7 @@ export function costiFromOreBundle(lavoro, oreDocs, ctx) {
     if (operaioId) {
       orePerOperaio[operaioId] = (orePerOperaio[operaioId] || 0) + oreNette;
     }
-    bumpOreMacchinaPerMezzo(oreMacchinaPerId, ora);
+    bumpOreMacchinaPerMezzo(oreMacchinaPerId, ora, lavoro);
   }
 
   const operaioIds = Object.keys(orePerOperaio);
