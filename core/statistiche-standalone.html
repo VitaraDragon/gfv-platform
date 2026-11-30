@@ -805,7 +805,7 @@
                     </div>
                     <div class="metric-card" style="background: var(--report-chart-2); color: white;">
                         <div class="metric-value" id="kpi-ct-ettari" style="color:white;">-</div>
-                        <div class="metric-label" id="kpi-ct-ettari-label" style="color:rgba(255,255,255,0.9);">Ettari terreni lavorati</div>
+                        <div class="metric-label" id="kpi-ct-ettari-label" style="color:rgba(255,255,255,0.9);">Superficie servita</div>
                     </div>
                 </div>
 
@@ -1153,8 +1153,11 @@
             loadStatistiche as loadStatisticheModule,
             loadStatisticheTerreni as loadStatisticheTerreniModule,
             loadStatisticheMacchine as loadStatisticheMacchineModule,
-            loadFilters as loadFiltersModule
+            loadFilters as loadFiltersModule,
+            resolvePeriodoMacchineAnnata
         } from './js/statistiche-controller.js';
+        import { boundsIsoAnnata } from './js/statistiche-ore-report.js';
+
 
         import {
             populateAnnoSelect,
@@ -1634,7 +1637,8 @@
 
                             const needsAnnataModuli = hasManodoperaModule || hasContoTerziModule || hasMagazzinoModule
                                 || hasVignetoModule || hasFruttetoModule
-                                || hasSeminativoModule || hasOrticoleModule;
+                                || hasSeminativoModule || hasOrticoleModule
+                                || hasParcoMacchineModule;
                             const annoSelect = document.getElementById('filter-anno-moduli');
                             const annataBar = document.getElementById('statistiche-annata-moduli-bar');
                             const annoCorrente = new Date().getFullYear();
@@ -1673,6 +1677,15 @@
                                 }
                                 if (hasOrticoleModule) {
                                     jobs.push(renderOrticoleBlocco(currentTenantId, anno, dependencies, uiBase));
+                                }
+                                if (hasParcoMacchineModule) {
+                                    const { isoFrom, isoTo } = boundsIsoAnnata(anno);
+                                    jobs.push(loadStatisticheMacchineWrapper(
+                                        resolvePeriodoMacchineAnnata(
+                                            { dataDa: isoFrom, dataA: isoTo },
+                                            { annoModuli: anno, getAnnoFromDom: false }
+                                        )
+                                    ));
                                 }
                                 await Promise.all(jobs);
                             };

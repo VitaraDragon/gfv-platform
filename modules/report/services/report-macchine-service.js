@@ -32,6 +32,13 @@ import {
   loadLavoriInRange
 } from './report-labour-shared.js';
 import {
+  dataIsoFromOra,
+  isLavoroAziendalePerOreReport,
+  isoBoundsFromPeriod,
+  normalizeOraDoc,
+  oraInPeriodoReport
+} from './report-labour-ore-periodo.js';
+import {
   bumpOreMacchinaPerMezzo,
   costiMacchineFromOreMap,
   oreMacchinaMapFromAttivita
@@ -75,35 +82,40 @@ function macchinaLabel(meta, id) {
 }
 
 /**
- * Linee ore validate → costo per mezzo (dettaglio).
+ * Linee ore macchina validate con `ora.data` nel periodo → costo per mezzo.
  */
-function buildLinesFromOre(lavoriInRange, oreByLavoroId, ctx) {
+function buildLinesFromOre(lavoriForOre, oreByLavoroId, ctx) {
   const {
     usersById,
     terrenoById,
     macchineCostoById,
-    macchineMetaById
+    macchineMetaById,
+    isoFrom,
+    isoTo
   } = ctx;
   /** @type {import('./report-macchine-aggregate.js').MacchineLine[]} */
   const lines = [];
 
-  for (const lav of lavoriInRange || []) {
+  for (const lav of lavoriForOre || []) {
     const entry = oreByLavoroId.get(lav.id) || { oreDocs: [] };
     const metaT = terrenoMeta(terrenoById, lav.terrenoId);
-    const dataIso = dataIsoFromAny(lav.dataInizio || lav.data);
     const tipoLavoro = lav.tipoLavoro || '';
 
     for (const oraDoc of entry.oreDocs || []) {
-      const ora = typeof oraDoc.data === 'function' ? oraDoc.data() : oraDoc;
-      if (!ora || ora.stato !== 'validate') continue;
-      const oreMac = Number(ora.oreMacchina) || 0;
-      if (oreMac <= 0) continue;
+      const ora = normalizeOraDoc(oraDoc);
+      if (!oraInPeriodoReport(ora, isoFrom, isoTo, {
+        campoOre: 'oreMacchina',
+        stati: ['validate']
+      })) {
+        continue;
+      }
 
       /** @type {Record<string, number>} */
       const perMezzo = {};
       bumpOreMacchinaPerMezzo(perMezzo, ora);
       const operaioId = ora.operaioId ? String(ora.operaioId) : null;
       const user = operaioId ? usersById.get(operaioId) : null;
+      const dataIso = dataIsoFromOra(ora) || dataIsoFromAny(lav.dataInizio || lav.data);
 
       for (const [mid, ore] of Object.entries(perMezzo)) {
         const meta = macchineMetaById.get(String(mid)) || {};
@@ -127,7 +139,14 @@ function buildLinesFromOre(lavoriInRange, oreByLavoroId, ctx) {
 }
 
 function buildLinesDaValidare(lavoriDocs, oreByLavoroId, ctx) {
-  const { usersById, terrenoById, macchineMetaById, macchineCostoById } = ctx || {};
+  const {
+    usersById,
+    terrenoById,
+    macchineMetaById,
+    macchineCostoById,
+    isoFrom,
+    isoTo
+  } = ctx || {};
   /** @type {Array<object>} */
   const lines = [];
   let oreDaValidare = 0;
@@ -139,18 +158,22 @@ function buildLinesDaValidare(lavoriDocs, oreByLavoroId, ctx) {
     if (!lavData) continue;
     const entry = oreByLavoroId.get(id) || { oreDocs: [] };
     const metaT = terrenoMeta(terrenoById, lavData.terrenoId);
-    const dataIso = dataIsoFromAny(lavData.dataInizio || lavData.data);
 
     for (const oraDoc of entry.oreDocs || []) {
-      const ora = typeof oraDoc.data === 'function' ? oraDoc.data() : oraDoc;
-      if (!ora || ora.stato !== 'da_validare') continue;
-      const oreMac = Number(ora.oreMacchina) || 0;
-      if (oreMac <= 0) continue;
+      const ora = normalizeOraDoc(oraDoc);
+      if (!oraInPeriodoReport(ora, isoFrom, isoTo, {
+        campoOre: 'oreMacchina',
+        stati: ['da_validare']
+      })) {
+        continue;
+      }
       /** @type {Record<string, number>} */
       const perMezzo = {};
       bumpOreMacchinaPerMezzo(perMezzo, ora);
       const operaioId = ora.operaioId ? String(ora.operaioId) : null;
       const user = operaioId && usersById ? usersById.get(operaioId) : null;
+      const dataIso = dataIsoFromOra(ora)
+        || dataIsoFromAny(lavData.dataInizio || lavData.data);
 
       for (const [mid, ore] of Object.entries(perMezzo)) {
         oreDaValidare += ore;
@@ -355,7 +378,10 @@ export async function loadMacchinePeriodBundle(start, end, opts = {}) {
   let t0 = now();
   const [terreniRaw, lavoriRaw, attivitaDocs, macchinePack] = await Promise.all([
     getCollectionData('terreni', { tenantId }).catch(() => []),
-    loadLavoriInRange(tenantId, start, end, { logPrefix: '[report-macchine]' }),
+    loadLavoriInRange(tenantId, start, end, {
+      logPrefix: '[report-macchine]',
+      startedOnOrBeforeEnd: true
+    }),
     loadAttivitaInRange(tenantId, start, end, { logPrefix: '[report-macchine]' }),
     loadMacchinePack()
   ]);
@@ -366,26 +392,17 @@ export async function loadMacchinePeriodBundle(start, end, opts = {}) {
   const macchineCostoById = macchinePack.costoById;
   const macchineNomiById = macchinePack.nomiById;
   const macchineMetaById = macchinePack.metaById;
+  const { isoFrom, isoTo } = isoBoundsFromPeriod(start, end);
 
-  const lavoriInRange = (lavoriRaw || []).filter((l) => {
+  const lavoriForOre = (lavoriRaw || []).filter((l) => isLavoroAziendalePerOreReport(l, terrenoById));
+  // Allineamento costi Economici: completati con dataInizio nel range (regola diversa dalle ore).
+  const lavoriCompletatiInRange = lavoriForOre.filter((l) => {
     if (!l || l.stato !== 'completato') return false;
-    if (l.clienteId && String(l.clienteId).trim()) return false;
-    if (!l.terrenoId || !terrenoById.has(String(l.terrenoId))) return false;
-    return inRange(l.dataInizio || l.data, start, end);
-  });
-
-  const lavoriPerDaValidare = (lavoriRaw || []).filter((l) => {
-    if (!l) return false;
-    if (l.clienteId && String(l.clienteId).trim()) return false;
     return inRange(l.dataInizio || l.data, start, end);
   });
 
   const db = getDb();
-  const lavoriDocsCompletati = lavoriInRange.map((l) => ({ id: l.id, data: () => l }));
-  const lavoriDocsDaValidareExtra = lavoriPerDaValidare
-    .filter((l) => !lavoriInRange.some((c) => String(c.id) === String(l.id)))
-    .map((l) => ({ id: l.id, data: () => l }));
-  const lavoriDocsOre = [...lavoriDocsCompletati, ...lavoriDocsDaValidareExtra];
+  const lavoriDocsOre = lavoriForOre.map((l) => ({ id: l.id, data: () => l }));
 
   t0 = now();
   const oreByLavoroId = db
@@ -401,7 +418,7 @@ export async function loadMacchinePeriodBundle(start, end, opts = {}) {
   const userIds = [];
   oreByLavoroId.forEach((entry) => {
     for (const oraDoc of entry.oreDocs || []) {
-      const ora = typeof oraDoc.data === 'function' ? oraDoc.data() : oraDoc;
+      const ora = normalizeOraDoc(oraDoc);
       if (ora && ora.operaioId) userIds.push(String(ora.operaioId));
     }
   });
@@ -415,13 +432,15 @@ export async function loadMacchinePeriodBundle(start, end, opts = {}) {
     usersById,
     terrenoById,
     macchineCostoById,
-    macchineMetaById
+    macchineMetaById,
+    isoFrom,
+    isoTo
   };
-  const oreLines = buildLinesFromOre(lavoriInRange, oreByLavoroId, lineCtx);
+  const oreLines = buildLinesFromOre(lavoriForOre, oreByLavoroId, lineCtx);
   const daValidare = buildLinesDaValidare(lavoriDocsOre, oreByLavoroId, lineCtx);
   const diarioLines = buildLinesFromAttivita(
     attivitaDocs,
-    lavoriInRange,
+    lavoriCompletatiInRange,
     terrenoById,
     macchineCostoById,
     macchineMetaById
@@ -429,7 +448,7 @@ export async function loadMacchinePeriodBundle(start, end, opts = {}) {
   const lines = [...oreLines, ...diarioLines];
 
   const aligned = buildEconomiciAlignedMacchineCosts(
-    lavoriInRange,
+    lavoriCompletatiInRange,
     oreByLavoroId,
     attivitaDocs,
     {

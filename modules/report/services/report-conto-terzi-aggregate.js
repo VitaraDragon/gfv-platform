@@ -10,6 +10,7 @@
  * @module modules/report/services/report-conto-terzi-aggregate
  */
 
+import { resolveEttariDistintiTerreni } from '../../../shared/js/ettari-distinti-terreni.js';
 import {
   dataIsoFromAny,
   euro,
@@ -17,6 +18,8 @@ import {
   prodottoCostFromMovimentoUscita,
   sumNullable
 } from './report-economici-aggregate.js';
+
+export { resolveEttariDistintiTerreni } from '../../../shared/js/ettari-distinti-terreni.js';
 
 /** Stati che contano come ricavo (accettati o già pianificati dopo accettazione). */
 export const PREVENTIVO_ACCETTATO_STATI = Object.freeze([
@@ -463,9 +466,11 @@ export function filterLavoriCt(rows, filters = {}) {
 
 /**
  * Aggrega per cliente.
+ * Ettari = superficie distinta dei terreni del cliente (non somma passaggi).
  * @param {Array<object>} lavori
+ * @param {Map<string, object>|Record<string, object>|null} [terrenoById]
  */
-export function aggregateByCliente(lavori) {
+export function aggregateByCliente(lavori, terrenoById = null) {
   /** @type {Map<string, object>} */
   const map = new Map();
 
@@ -478,7 +483,7 @@ export function aggregateByCliente(lavori) {
         clienteId: l.clienteId,
         clienteNome: l.clienteNome || l.clienteId || '—',
         nLavori: 0,
-        ettari: 0,
+        lavori: [],
         ore: 0,
         ricaviKnown: 0,
         ricaviSum: 0,
@@ -491,7 +496,7 @@ export function aggregateByCliente(lavori) {
       map.set(key, row);
     }
     row.nLavori += 1;
-    row.ettari += Number(l.ettari) || 0;
+    row.lavori.push(l);
     row.ore += Number(l.ore) || 0;
     if (l.senzaPreventivo || l.ricavo == null) {
       row.missingRicavi = true;
@@ -513,6 +518,7 @@ export function aggregateByCliente(lavori) {
   }
 
   return [...map.values()].map((r) => {
+    const ettari = resolveEttariDistintiTerreni(r.lavori, terrenoById);
     const ricavi = r.ricaviKnown === 0
       ? (r.missingRicavi ? null : 0)
       : euro(r.ricaviSum);
@@ -534,7 +540,7 @@ export function aggregateByCliente(lavori) {
       clienteId: r.clienteId,
       clienteNome: r.clienteNome,
       nLavori: r.nLavori,
-      ettari: euro(r.ettari) || 0,
+      ettari: euro(ettari) || 0,
       ore: euro(r.ore) || 0,
       ricavi,
       partialRicavi,
@@ -542,10 +548,80 @@ export function aggregateByCliente(lavori) {
       partialCosti,
       margine,
       partialMargine,
-      euroPerHa: euroPerHa(ricavi, r.ettari),
+      euroPerHa: euroPerHa(ricavi, ettari),
       senzaPreventivo: r.senzaPreventivo
     };
   }).sort((a, b) => String(a.clienteNome).localeCompare(String(b.clienteNome), 'it'));
+}
+
+/**
+ * Dettaglio ettari / ricavi / costi per tipo di lavorazione.
+ * Ettari distinti per tipo (niente totale che somma tipi diversi).
+ *
+ * @param {Array<object>} lavori
+ * @param {Map<string, object>|Record<string, object>|null} [terrenoById]
+ */
+export function aggregateEttariByTipoLavoro(lavori, terrenoById = null) {
+  /** @type {Map<string, { tipoLavoro: string, lavori: object[], ore: number, ricaviKnown: number, ricaviSum: number, missingRicavi: boolean, costiKnown: number, costiSum: number, missingCosti: boolean }>} */
+  const map = new Map();
+
+  for (const l of lavori || []) {
+    if (!l) continue;
+    const tipo = String(l.tipoLavoro || '').trim() || '—';
+    let row = map.get(tipo);
+    if (!row) {
+      row = {
+        tipoLavoro: tipo,
+        lavori: [],
+        ore: 0,
+        ricaviKnown: 0,
+        ricaviSum: 0,
+        missingRicavi: false,
+        costiKnown: 0,
+        costiSum: 0,
+        missingCosti: false
+      };
+      map.set(tipo, row);
+    }
+    row.lavori.push(l);
+    row.ore += Number(l.ore) || 0;
+    if (l.senzaPreventivo || l.ricavo == null) {
+      row.missingRicavi = true;
+    } else {
+      row.ricaviSum += Number(l.ricavo) || 0;
+      row.ricaviKnown += 1;
+    }
+    if (l.costo == null || l.partialCosto) {
+      row.missingCosti = true;
+      if (l.costo != null) {
+        row.costiSum += Number(l.costo) || 0;
+        row.costiKnown += 1;
+      }
+    } else {
+      row.costiSum += Number(l.costo) || 0;
+      row.costiKnown += 1;
+    }
+  }
+
+  return [...map.values()].map((r) => {
+    const ettari = resolveEttariDistintiTerreni(r.lavori, terrenoById);
+    const ricavi = r.ricaviKnown === 0
+      ? (r.missingRicavi ? null : 0)
+      : euro(r.ricaviSum);
+    const costi = r.costiKnown === 0
+      ? (r.missingCosti ? null : 0)
+      : euro(r.costiSum);
+    return {
+      tipoLavoro: r.tipoLavoro,
+      nLavori: r.lavori.length,
+      ettari: euro(ettari) || 0,
+      ore: euro(r.ore) || 0,
+      ricavi,
+      partialRicavi: r.ricaviKnown > 0 && r.missingRicavi,
+      costi,
+      partialCosti: r.costiKnown > 0 && r.missingCosti
+    };
+  }).sort((a, b) => String(a.tipoLavoro).localeCompare(String(b.tipoLavoro), 'it'));
 }
 
 /**
@@ -657,21 +733,20 @@ export function countPreventiviByStato(preventivi) {
  * @param {Array<object>} byCliente
  * @param {Array<object>} lavori
  * @param {{ inAttesa: number, accettati: number, rifiutatiOScaduti: number }} preventiviCount
+ * @param {Map<string, object>|Record<string, object>|null} [terrenoById]
  */
-export function buildContoTerziKpi(byCliente, lavori, preventiviCount) {
+export function buildContoTerziKpi(byCliente, lavori, preventiviCount, terrenoById = null) {
   let ricavi = 0;
   let costi = 0;
   let knownR = 0;
   let knownC = 0;
   let missR = false;
   let missC = false;
-  let ettari = 0;
   const clienti = new Set();
 
   for (const r of byCliente || []) {
     if (!r) continue;
     if (r.clienteId) clienti.add(String(r.clienteId));
-    ettari += Number(r.ettari) || 0;
     if (r.ricavi == null) {
       if (r.partialRicavi || r.nLavori > 0) missR = true;
     } else {
@@ -702,7 +777,7 @@ export function buildContoTerziKpi(byCliente, lavori, preventiviCount) {
     partialMargine = partialRicavi || partialCosti;
   }
 
-  void lavori;
+  const ettari = resolveEttariDistintiTerreni(lavori, terrenoById);
   return {
     ricavi: ricaviVal,
     partialRicavi,
@@ -711,6 +786,7 @@ export function buildContoTerziKpi(byCliente, lavori, preventiviCount) {
     margine,
     partialMargine,
     ettari: euro(ettari) || 0,
+    ettariLabel: 'Superficie servita',
     nClienti: clienti.size,
     nLavori: (lavori || []).length,
     preventiviInAttesa: preventiviCount.inAttesa || 0,
@@ -879,8 +955,9 @@ export function assembleContoTerziReport(input = {}, filters = {}) {
   });
   const preventiviCount = countPreventiviByStato(preventiviFiltrati);
 
-  const byCliente = aggregateByCliente(lavori);
-  const kpi = buildContoTerziKpi(byCliente, lavori, preventiviCount);
+  const byCliente = aggregateByCliente(lavori, terrenoById);
+  const byTipo = aggregateEttariByTipoLavoro(lavori, terrenoById);
+  const kpi = buildContoTerziKpi(byCliente, lavori, preventiviCount, terrenoById);
   const chartRicaviClienti = aggregateRicaviClientiForChart(byCliente, 7);
   const chartMensile = aggregateMonthlyRicaviCosti(lavori);
 
@@ -909,6 +986,7 @@ export function assembleContoTerziReport(input = {}, filters = {}) {
   return {
     lavori,
     byCliente,
+    byTipo,
     kpi,
     chartRicaviClienti,
     chartMensile,

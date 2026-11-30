@@ -217,6 +217,34 @@ export function boundsIsoAnnata(anno) {
 }
 
 /**
+ * Periodo Macchine: se c’è annata moduli, usa i bound dell’annata
+ * (non lasciare «tutti gli anni» con filtri data Core vuoti).
+ *
+ * @param {{ dataDa?: string, dataA?: string, terrenoId?: string, tipoLavoro?: string }} [corePeriodo]
+ * @param {{ annoModuli?: string|number|null, getAnnoFromDom?: boolean }} [opts]
+ * @returns {{ dataDa?: string, dataA?: string, terrenoId?: string, tipoLavoro?: string }}
+ */
+export function resolvePeriodoMacchineAnnata(corePeriodo = {}, opts = {}) {
+  let anno = opts.annoModuli;
+  if (anno == null && opts.getAnnoFromDom !== false) {
+    const el = typeof document !== 'undefined'
+      ? document.getElementById('filter-anno-moduli')
+      : null;
+    anno = el && el.value ? el.value : null;
+  }
+  const y = Number(anno);
+  const out = { ...corePeriodo };
+  if (Number.isFinite(y) && y >= 1970 && y <= 2100) {
+    const { isoFrom, isoTo } = boundsIsoAnnata(y);
+    if (isoFrom && isoTo) {
+      out.dataDa = isoFrom;
+      out.dataA = isoTo;
+    }
+  }
+  return out;
+}
+
+/**
  * Aggrega ore per etichetta tipo operaio (include «Non specificato»).
  * Input: operai già filtrati sul perimetro desiderato (es. annata KPI).
  *

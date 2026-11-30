@@ -31,6 +31,13 @@ import {
   resolveTariffaOperaioWithMissing
 } from './report-labour-shared.js';
 import {
+  dataIsoFromOra,
+  isLavoroAziendalePerOreReport,
+  isoBoundsFromPeriod,
+  normalizeOraDoc,
+  oraInPeriodoReport
+} from './report-labour-ore-periodo.js';
+import {
   assembleManodoperaReport,
   buildChiaviLavoroDiario,
   buildProprietarioLines,
@@ -70,20 +77,22 @@ function terrenoMeta(terrenoById, terrenoId) {
 }
 
 /**
- * Solo ore validate → linee di costo. Il conteggio da_validare è separato
- * (può includere lavori non ancora completati).
+ * Solo ore validate con `ora.data` nel periodo → linee di costo.
+ * Include lavori in corso / iniziati prima; non esclude i caposquadra.
  */
-function buildLinesFromOre(lavoriInRange, oreByLavoroId, ctx) {
+function buildLinesFromOre(lavoriForOre, oreByLavoroId, ctx) {
   const {
     usersById,
     tariffeOperai,
-    terrenoById
+    terrenoById,
+    isoFrom,
+    isoTo
   } = ctx;
 
   /** @type {import('./report-manodopera-aggregate.js').ManodoperaLine[]} */
   const lines = [];
 
-  for (const lav of lavoriInRange || []) {
+  for (const lav of lavoriForOre || []) {
     const entry = oreByLavoroId.get(lav.id) || { oreDocs: [] };
     const metaT = terrenoMeta(terrenoById, lav.terrenoId);
     const caposquadraId = lav.caposquadraId ? String(lav.caposquadraId) : null;
@@ -91,22 +100,21 @@ function buildLinesFromOre(lavoriInRange, oreByLavoroId, ctx) {
     const caposquadraNome = caposquadraId
       ? displayNameUser(capoUser, caposquadraId)
       : null;
-    const dataIso = dataIsoFromAny(lav.dataInizio || lav.data);
     const tipoLavoro = lav.tipoLavoro || '';
 
     for (const oraDoc of entry.oreDocs || []) {
-      const ora = typeof oraDoc.data === 'function' ? oraDoc.data() : oraDoc;
-      if (!ora) continue;
+      const ora = normalizeOraDoc(oraDoc);
+      if (!oraInPeriodoReport(ora, isoFrom, isoTo, { campoOre: 'oreNette', stati: ['validate'] })) {
+        continue;
+      }
       const oreNette = Number(ora.oreNette) || 0;
-      if (oreNette <= 0) continue;
-      if (ora.stato !== 'validate') continue;
-
       const operaioId = ora.operaioId ? String(ora.operaioId) : '';
       if (!operaioId) continue;
       const user = usersById.get(operaioId);
       const resolved = resolveTariffaOperaioWithMissing(tariffeOperai, user);
       const missing = resolved.missing || !user;
       const costo = missing ? null : euro(oreNette * resolved.tariffa);
+      const dataIso = dataIsoFromOra(ora) || dataIsoFromAny(lav.dataInizio || lav.data);
 
       lines.push({
         operaioId,
@@ -131,11 +139,10 @@ function buildLinesFromOre(lavoriInRange, oreByLavoroId, ctx) {
 }
 
 /**
- * Ore ancora da validare nel periodo (lavori in range, anche non completati).
- * Linee leggere (ore + filtri + data) per grafico mensile — stessa lettura ore già in cache.
+ * Ore ancora da validare nel periodo (`ora.data`), anche su lavori non completati.
  */
 function buildLinesDaValidare(lavoriDocs, oreByLavoroId, ctx) {
-  const { usersById, terrenoById } = ctx || {};
+  const { usersById, terrenoById, isoFrom, isoTo } = ctx || {};
   /** @type {Array<object>} */
   const lines = [];
   let oreDaValidare = 0;
@@ -149,16 +156,21 @@ function buildLinesDaValidare(lavoriDocs, oreByLavoroId, ctx) {
     const metaT = terrenoMeta(terrenoById, lavData.terrenoId);
     const caposquadraId = lavData.caposquadraId ? String(lavData.caposquadraId) : null;
     const capoUser = caposquadraId && usersById ? usersById.get(caposquadraId) : null;
-    const dataIso = dataIsoFromAny(lavData.dataInizio || lavData.data);
 
     for (const oraDoc of entry.oreDocs || []) {
-      const ora = typeof oraDoc.data === 'function' ? oraDoc.data() : oraDoc;
-      if (!ora || ora.stato !== 'da_validare') continue;
+      const ora = normalizeOraDoc(oraDoc);
+      if (!oraInPeriodoReport(ora, isoFrom, isoTo, {
+        campoOre: 'oreNette',
+        stati: ['da_validare']
+      })) {
+        continue;
+      }
       const oreNette = Number(ora.oreNette) || 0;
-      if (oreNette <= 0) continue;
       oreDaValidare += oreNette;
       const operaioId = ora.operaioId ? String(ora.operaioId) : '';
       const user = operaioId && usersById ? usersById.get(operaioId) : null;
+      const dataIso = dataIsoFromOra(ora)
+        || dataIsoFromAny(lavData.dataInizio || lavData.data);
       lines.push({
         operaioId: operaioId || null,
         nome: operaioId ? displayNameUser(user, operaioId) : '—',
@@ -252,7 +264,10 @@ export async function loadManodoperaPeriodBundle(start, end, opts = {}) {
   let t0 = now();
   const [terreniRaw, lavoriRaw, attivitaDocs, tariffe] = await Promise.all([
     getCollectionData('terreni', { tenantId }).catch(() => []),
-    loadLavoriInRange(tenantId, start, end, { logPrefix: '[report-manodopera]' }),
+    loadLavoriInRange(tenantId, start, end, {
+      logPrefix: '[report-manodopera]',
+      startedOnOrBeforeEnd: true
+    }),
     loadAttivitaInRange(tenantId, start, end, { logPrefix: '[report-manodopera]' }),
     loadTariffe(tenantId)
   ]);
@@ -260,32 +275,24 @@ export async function loadManodoperaPeriodBundle(start, end, opts = {}) {
 
   const terreni = (terreniRaw || []).filter((t) => !t.clienteId || String(t.clienteId).trim() === '');
   const terrenoById = new Map(terreni.map((t) => [String(t.id), t]));
+  const { isoFrom, isoTo } = isoBoundsFromPeriod(start, end);
 
-  const lavoriInRange = (lavoriRaw || []).filter((l) => {
+  // Ore validate/da_validare: lavori aziendali (anche in corso / iniziati prima del periodo).
+  const lavoriForOre = (lavoriRaw || []).filter((l) => isLavoroAziendalePerOreReport(l, terrenoById));
+
+  // Diario / anti-doppio Economici: solo completati con dataInizio nel range (regola costi lavoro).
+  const lavoriCompletatiInRange = lavoriForOre.filter((l) => {
     if (!l || l.stato !== 'completato') return false;
-    if (l.clienteId && String(l.clienteId).trim()) return false;
-    if (!l.terrenoId || !terrenoById.has(String(l.terrenoId))) return false;
-    return inRange(l.dataInizio || l.data, start, end);
-  });
-
-  // Per la nota «ore da validare»: anche lavori non completati nel periodo (stesso range data).
-  const lavoriPerDaValidare = (lavoriRaw || []).filter((l) => {
-    if (!l) return false;
-    if (l.clienteId && String(l.clienteId).trim()) return false;
     return inRange(l.dataInizio || l.data, start, end);
   });
 
   const db = getDb();
-  const lavoriDocsCompletati = lavoriInRange.map((l) => ({
+  const lavoriDocsOre = lavoriForOre.map((l) => ({
     id: l.id,
     data: () => l
   }));
-  const lavoriDocsDaValidareExtra = lavoriPerDaValidare
-    .filter((l) => !lavoriInRange.some((c) => String(c.id) === String(l.id)))
-    .map((l) => ({ id: l.id, data: () => l }));
-  const lavoriDocsOre = [...lavoriDocsCompletati, ...lavoriDocsDaValidareExtra];
 
-  // Stesso loader di Economici. Senza statoFilter: validate → costi; da_validare → nota.
+  // Senza statoFilter: validate → costi; da_validare → nota.
   t0 = now();
   const oreByLavoroId = db
     ? await fetchOreOperaiForLavori(
@@ -300,11 +307,11 @@ export async function loadManodoperaPeriodBundle(start, end, opts = {}) {
   const userIds = [];
   oreByLavoroId.forEach((entry) => {
     for (const oraDoc of entry.oreDocs || []) {
-      const ora = typeof oraDoc.data === 'function' ? oraDoc.data() : oraDoc;
+      const ora = normalizeOraDoc(oraDoc);
       if (ora && ora.operaioId) userIds.push(String(ora.operaioId));
     }
   });
-  for (const lav of lavoriInRange) {
+  for (const lav of lavoriForOre) {
     if (lav.caposquadraId) userIds.push(String(lav.caposquadraId));
     if (lav.operaioId) userIds.push(String(lav.operaioId));
   }
@@ -315,23 +322,27 @@ export async function loadManodoperaPeriodBundle(start, end, opts = {}) {
     : new Map();
   timePhase(timings, 'utenti', now() - t0);
 
-  const oreLines = buildLinesFromOre(lavoriInRange, oreByLavoroId, {
+  const oreLines = buildLinesFromOre(lavoriForOre, oreByLavoroId, {
     usersById,
     tariffeOperai: tariffe.tariffeOperai,
-    terrenoById
+    terrenoById,
+    isoFrom,
+    isoTo
   });
   const daValidare = buildLinesDaValidare(lavoriDocsOre, oreByLavoroId, {
     usersById,
-    terrenoById
+    terrenoById,
+    isoFrom,
+    isoTo
   });
   const linesDaValidare = daValidare.lines;
   const oreDaValidare = daValidare.oreDaValidare;
 
   // Stesso anti-doppio di Economici: diario diretto se già coperto da un lavoro completato.
-  const chiaviLavoro = buildChiaviLavoroDiario(lavoriInRange);
+  const chiaviLavoro = buildChiaviLavoroDiario(lavoriCompletatiInRange);
   const propLines = buildProprietarioLines(attivitaDocs, terrenoById, tariffe, chiaviLavoro);
   const linkedProp = buildProprietarioFromLinkedAttivita(
-    lavoriInRange,
+    lavoriCompletatiInRange,
     oreByLavoroId,
     attivitaDocs,
     terrenoById,
