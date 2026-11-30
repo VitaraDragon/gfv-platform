@@ -7,6 +7,10 @@ import { dateLikeToLocalCalendarIso } from './date-format-it.js';
 import { chiaveLavoroDiario } from '../../modules/report/services/report-economici-aggregate.js';
 import { isLavoroAziendalePerOreReport } from '../../modules/report/services/report-labour-ore-periodo.js';
 import { oreSessioneMacchinaFromLines } from '../../modules/report/services/report-macchine-aggregate.js';
+import {
+    resolveMezzoOreMacchina,
+    withMezzoOreMacchina
+} from '../../modules/report/services/report-macchine-shared.js';
 
 /**
  * Chiave cache filtri (tenant escluso).
@@ -181,31 +185,32 @@ export function isDiarioGiaCopertoDaValidate(att, chiaviOre) {
 }
 
 /**
- * True se la riga ha almeno un mezzo (come `bumpOreMacchinaPerMezzo` / linee Report).
- * Senza mezzo la sessione non entra nel Report Macchine → esclusa anche dal totale Statistiche.
- * @param {{ macchinaId?: *, attrezzoId?: * }|null|undefined} row
+ * True se la riga (dopo eventuale eredità dal lavoro) ha almeno un mezzo.
+ * Diario: passare solo la riga (senza lavoro) — senza trattore/attrezzo resta escluso.
+ * @param {{ macchinaId?: *, attrezzoId?: *, operaioId?: *, oreMacchinaContabilizzate?: object }|null|undefined} row
+ * @param {object|null|undefined} [lavoro]
  * @returns {boolean}
  */
-export function rigaHaMezzoMacchina(row) {
-    if (!row) return false;
-    if (row.macchinaId) return true;
-    if (row.attrezzoId) return true;
-    return false;
+export function rigaHaMezzoMacchina(row, lavoro) {
+    const mezzo = resolveMezzoOreMacchina(row, lavoro);
+    return !!(mezzo.macchinaId || mezzo.attrezzoId);
 }
 
 /**
  * Ore attribuite a un mezzo (trattore e, se diverso, attrezzo) — stessa regola Report.
  * Senza mezzo → 0 (non nel perimetro Report Macchine).
  * @param {{ oreMacchina?: number, macchinaId?: *, attrezzoId?: * }|null|undefined} row
+ * @param {object|null|undefined} [lavoro]
  * @returns {number}
  */
-export function oreMacchinaAttribuite(row) {
-    const ore = Number(row && row.oreMacchina) || 0;
+export function oreMacchinaAttribuite(row, lavoro) {
+    const resolved = withMezzoOreMacchina(row, lavoro);
+    const ore = Number(resolved && resolved.oreMacchina) || 0;
     if (!(ore > 0)) return 0;
-    if (!rigaHaMezzoMacchina(row)) return 0;
+    if (!rigaHaMezzoMacchina(resolved)) return 0;
     let n = 0;
-    if (row.macchinaId) n += 1;
-    if (row.attrezzoId && String(row.attrezzoId) !== String(row.macchinaId || '')) n += 1;
+    if (resolved.macchinaId) n += 1;
+    if (resolved.attrezzoId && String(resolved.attrezzoId) !== String(resolved.macchinaId || '')) n += 1;
     return ore * n;
 }
 
@@ -226,19 +231,19 @@ export function lineeSessioneDaOreEDiario(oreRows, attivita, opts = {}) {
     const terrenoMap = asTerrenoMap(opts.terrenoById);
 
     (oreRows || []).forEach((row) => {
-        const ora = row?.ora;
-        if (!rigaHaMezzoMacchina(ora)) return;
-        const ore = Number(ora?.oreMacchina) || 0;
+        const resolved = withMezzoOreMacchina(row?.ora, row?.lavoro);
+        if (!rigaHaMezzoMacchina(resolved)) return;
+        const ore = Number(resolved?.oreMacchina) || 0;
         if (!(ore > 0)) return;
-        const dataIso = dateLikeToLocalCalendarIso(ora.data);
+        const dataIso = dateLikeToLocalCalendarIso(resolved.data);
         const lavoroId = row.lavoroId != null ? String(row.lavoroId) : '';
-        const oraId = ora.id != null ? String(ora.id) : '';
-        const operaioId = ora.operaioId != null ? String(ora.operaioId) : '';
+        const oraId = resolved.id != null ? String(resolved.id) : '';
+        const operaioId = resolved.operaioId != null ? String(resolved.operaioId) : '';
         const sessionId = `ora:${lavoroId}:${oraId || `${dataIso || ''}|${operaioId}|${ore}`}`;
         lines.push({
             sessionId,
             ore,
-            macchinaId: ora.macchinaId || ora.attrezzoId,
+            macchinaId: resolved.macchinaId || resolved.attrezzoId,
             dataIso,
             lavoroId: lavoroId || null
         });
@@ -246,6 +251,7 @@ export function lineeSessioneDaOreEDiario(oreRows, attivita, opts = {}) {
 
     (attivita || []).forEach((att) => {
         if (!isDiarioMacchinaAmmissibile(att, chiaviOre, terrenoMap)) return;
+        // Diario: niente eredità dal lavoro; senza mezzo resta escluso.
         if (!rigaHaMezzoMacchina(att)) return;
         const ore = Number(att.oreMacchina) || 0;
         if (!(ore > 0)) return;
@@ -317,14 +323,17 @@ export function aggregaMacchinePiuUtilizzate(attivita, oreRows, macchine, limit 
 
     (attivita || []).forEach((att) => {
         if (!isDiarioMacchinaAmmissibile(att, chiaviOre, terrenoMap)) return;
+        if (!rigaHaMezzoMacchina(att)) return;
         add(att.macchinaId, att.oreMacchina);
         add(att.attrezzoId, att.oreMacchina);
     });
 
-    (oreRows || []).forEach(({ ora }) => {
-        if (!ora?.oreMacchina || ora.oreMacchina <= 0) return;
-        add(ora.macchinaId, ora.oreMacchina);
-        add(ora.attrezzoId, ora.oreMacchina);
+    (oreRows || []).forEach(({ ora, lavoro }) => {
+        const resolved = withMezzoOreMacchina(ora, lavoro);
+        if (!resolved?.oreMacchina || resolved.oreMacchina <= 0) return;
+        if (!rigaHaMezzoMacchina(resolved)) return;
+        add(resolved.macchinaId, resolved.oreMacchina);
+        add(resolved.attrezzoId, resolved.oreMacchina);
     });
 
     const macchineMap = {};
@@ -360,6 +369,7 @@ export function aggregaOreMacchinaPerTerreno(attivita, oreRows, terreniMap = {},
 
     (attivita || []).forEach((att) => {
         if (!isDiarioMacchinaAmmissibile(att, chiaviOre, terrenoMap)) return;
+        if (!rigaHaMezzoMacchina(att)) return;
         const nome = att.terrenoNome
             || (att.terrenoId && terreniMap && (terreniMap[att.terrenoId] || terreniMap.get?.(att.terrenoId))?.nome)
             || null;
@@ -369,7 +379,9 @@ export function aggregaOreMacchinaPerTerreno(attivita, oreRows, terreniMap = {},
     });
 
     (oreRows || []).forEach(({ lavoro, ora }) => {
-        if (!(ora?.oreMacchina > 0)) return;
+        const resolved = withMezzoOreMacchina(ora, lavoro);
+        if (!(Number(resolved?.oreMacchina) > 0)) return;
+        if (!rigaHaMezzoMacchina(resolved)) return;
         const terrenoId = lavoro?.terrenoId;
         if (!terrenoId) return;
         const terrenoData = terreniMap instanceof Map
@@ -379,7 +391,7 @@ export function aggregaOreMacchinaPerTerreno(attivita, oreRows, terreniMap = {},
         if (terrenoData.clienteId) return;
         if (typeof isArchiviatoFn === 'function' && isArchiviatoFn(terrenoData)) return;
         const terrenoNome = terrenoData.nome || 'Terreno sconosciuto';
-        orePerTerreno[terrenoNome] = (orePerTerreno[terrenoNome] || 0) + ora.oreMacchina;
+        orePerTerreno[terrenoNome] = (orePerTerreno[terrenoNome] || 0) + resolved.oreMacchina;
     });
 
     return Object.entries(orePerTerreno)
@@ -419,9 +431,9 @@ export function aggregaOreMacchinaVsLavoratore(attivita, oreRows, opts = {}) {
         }
     });
 
-    (oreRows || []).forEach(({ ora }) => {
+    (oreRows || []).forEach(({ ora, lavoro }) => {
         if (ora?.oreNette) oreLavoratore += ora.oreNette;
-        if (ora?.oreMacchina && rigaHaMezzoMacchina(ora)) oreMacchina += ora.oreMacchina;
+        if (ora?.oreMacchina && rigaHaMezzoMacchina(ora, lavoro)) oreMacchina += ora.oreMacchina;
     });
 
     return {
@@ -451,13 +463,14 @@ export function aggregaOreMacchinePerMese(attivita, oreRows, opts = {}) {
         orePerMese[mese] = (orePerMese[mese] || 0) + att.oreMacchina;
     });
 
-    (oreRows || []).forEach(({ ora }) => {
-        if (!(ora?.oreMacchina > 0)) return;
-        if (!rigaHaMezzoMacchina(ora)) return;
-        const iso = dateLikeToLocalCalendarIso(ora.data);
+    (oreRows || []).forEach(({ ora, lavoro }) => {
+        const resolved = withMezzoOreMacchina(ora, lavoro);
+        if (!(Number(resolved?.oreMacchina) > 0)) return;
+        if (!rigaHaMezzoMacchina(resolved)) return;
+        const iso = dateLikeToLocalCalendarIso(resolved.data);
         if (!iso) return;
         const mese = iso.substring(0, 7);
-        orePerMese[mese] = (orePerMese[mese] || 0) + ora.oreMacchina;
+        orePerMese[mese] = (orePerMese[mese] || 0) + resolved.oreMacchina;
     });
 
     return Object.entries(orePerMese)

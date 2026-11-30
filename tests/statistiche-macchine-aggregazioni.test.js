@@ -16,6 +16,10 @@ import {
 } from '../core/js/statistiche-macchine-aggregazioni.js';
 import { oreSessioneMacchinaFromLines } from '../modules/report/services/report-macchine-aggregate.js';
 import {
+  bumpOreMacchinaPerMezzo,
+  resolveMezzoOreMacchina
+} from '../modules/report/services/report-macchine-shared.js';
+import {
   invalidateStatisticheMacchineCache,
   loadStatisticheMacchine,
   loadStatisticheMacchineSnapshot
@@ -352,6 +356,108 @@ describe('statistiche-macchine ciambella vs KPI', () => {
       }
     ];
     expect(aggregaOreMacchineTotali(diario, oreRows)).toBe(4);
+  });
+
+  test('eredità mezzo dal lavoro: operaio=operatore → totale 10, per mezzo 10+10; Stats=Report', () => {
+    const lavoro = {
+      terrenoId: 't1',
+      operatoreMacchinaId: 'op1',
+      macchinaId: 'trattore',
+      attrezzoId: 'trincia'
+    };
+    const oreRows = [
+      {
+        lavoroId: 'L1',
+        lavoro,
+        ora: {
+          id: 'o1',
+          operaioId: 'op1',
+          data: new Date(2026, 2, 10),
+          oreMacchina: 10,
+          stato: 'validate'
+          // niente macchinaId/attrezzoId sulla riga
+        }
+      }
+    ];
+    expect(resolveMezzoOreMacchina(oreRows[0].ora, lavoro)).toEqual({
+      macchinaId: 'trattore',
+      attrezzoId: 'trincia'
+    });
+    expect(aggregaOreMacchineTotali([], oreRows)).toBe(10);
+
+    const top = aggregaMacchinePiuUtilizzate([], oreRows, [
+      { id: 'trattore', nome: 'Trattore' },
+      { id: 'trincia', nome: 'Trincia' }
+    ], 12);
+    expect(top.find((m) => m.macchinaId === 'trattore')?.ore).toBe(10);
+    expect(top.find((m) => m.macchinaId === 'trincia')?.ore).toBe(10);
+
+    /** @type {Record<string, number>} */
+    const reportMap = {};
+    bumpOreMacchinaPerMezzo(reportMap, oreRows[0].ora, lavoro);
+    expect(reportMap).toEqual({ trattore: 10, trincia: 10 });
+    const reportLines = [
+      { macchinaId: 'trattore', ore: 10, sessionId: 'ora:L1:o1' },
+      { macchinaId: 'trincia', ore: 10, sessionId: 'ora:L1:o1' }
+    ];
+    expect(oreSessioneMacchinaFromLines(reportLines)).toBe(10);
+    expect(aggregaOreMacchineTotali([], oreRows)).toBe(oreSessioneMacchinaFromLines(reportLines));
+    expect(aggregaOreMacchinePerMese([], oreRows)).toEqual([{ mese: '2026-03', ore: 10 }]);
+  });
+
+  test('eredità mezzo: operaio ≠ operatore → 0 (come mezzoDaLavoroInValidazione)', () => {
+    const lavoro = {
+      terrenoId: 't1',
+      operatoreMacchinaId: 'op1',
+      macchinaId: 'trattore',
+      attrezzoId: 'trincia'
+    };
+    const oreRows = [
+      {
+        lavoroId: 'L1',
+        lavoro,
+        ora: {
+          id: 'o1',
+          operaioId: 'op-altro',
+          data: new Date(2026, 2, 10),
+          oreMacchina: 10,
+          stato: 'validate'
+        }
+      }
+    ];
+    expect(rigaHaMezzoMacchina(oreRows[0].ora, lavoro)).toBe(false);
+    expect(aggregaOreMacchineTotali([], oreRows)).toBe(0);
+    expect(aggregaMacchinePiuUtilizzate([], oreRows, [
+      { id: 'trattore', nome: 'Trattore' }
+    ], 12)).toEqual([]);
+  });
+
+  test('Diario senza mezzo → 0; 10h già con id sulla riga restano 10 / 10+10', () => {
+    expect(aggregaOreMacchineTotali([
+      { oreMacchina: 8, oreNette: 8, data: '2026-03-10', terrenoId: 't1', tipoLavoro: 'x' }
+    ], [])).toBe(0);
+
+    const oreRows = [
+      {
+        lavoroId: 'L1',
+        lavoro: { terrenoId: 't1' },
+        ora: {
+          id: 'o1',
+          data: new Date(2026, 2, 10),
+          oreMacchina: 10,
+          stato: 'validate',
+          macchinaId: 'trattore',
+          attrezzoId: 'trincia'
+        }
+      }
+    ];
+    expect(aggregaOreMacchineTotali([], oreRows)).toBe(10);
+    const top = aggregaMacchinePiuUtilizzate([], oreRows, [
+      { id: 'trattore', nome: 'T' },
+      { id: 'trincia', nome: 'A' }
+    ], 12);
+    expect(top.find((m) => m.macchinaId === 'trattore')?.ore).toBe(10);
+    expect(top.find((m) => m.macchinaId === 'trincia')?.ore).toBe(10);
   });
 });
 

@@ -1,27 +1,72 @@
 /**
  * Helper condivisi costi macchina (ore × costoOra) per Report Economici e Report Macchine.
  * Stessa regola: oreMacchina validate su macchinaId e, se diverso, su attrezzoId.
+ * Mezzo: stessa eredità della validazione (`mezzoDaLavoroInValidazione`).
  *
  * @module modules/report/services/report-macchine-shared
  */
 
+import { mezzoDaLavoroInValidazione } from '../../../core/services/ore-operai-logic.js';
 import { euro } from './report-economici-aggregate.js';
 
 /**
+ * Mezzo effettivo per ore macchina (punto unico Stats + Report).
+ * 1) `mezzoDaLavoroInValidazione` (id sulla riga, altrimenti dal lavoro se operaio = operatore)
+ * 2) fallback `oreMacchinaContabilizzate` (coerente con `contabilizzaAllaValidazione`)
+ *
+ * @param {object|null|undefined} ora
+ * @param {object|null|undefined} lavoro
+ * @returns {{ macchinaId: string|null, attrezzoId: string|null }}
+ */
+export function resolveMezzoOreMacchina(ora, lavoro) {
+  const fromValidazione = mezzoDaLavoroInValidazione(ora, lavoro);
+  if (fromValidazione.macchinaId || fromValidazione.attrezzoId) {
+    return fromValidazione;
+  }
+  const cont = ora && ora.oreMacchinaContabilizzate;
+  if (cont && (cont.macchinaId || cont.attrezzoId)) {
+    return {
+      macchinaId: cont.macchinaId ? String(cont.macchinaId) : null,
+      attrezzoId: cont.attrezzoId ? String(cont.attrezzoId) : null
+    };
+  }
+  return { macchinaId: null, attrezzoId: null };
+}
+
+/**
+ * Copia della riga ore con macchinaId/attrezzoId risolti.
+ * @param {object|null|undefined} ora
+ * @param {object|null|undefined} lavoro
+ * @returns {object|null|undefined}
+ */
+export function withMezzoOreMacchina(ora, lavoro) {
+  if (!ora) return ora;
+  const mezzo = resolveMezzoOreMacchina(ora, lavoro);
+  return {
+    ...ora,
+    macchinaId: mezzo.macchinaId,
+    attrezzoId: mezzo.attrezzoId
+  };
+}
+
+/**
  * Accumula ore macchina da un documento ore (stato già filtrato a monte se serve).
+ * Con `lavoro`, eredita il mezzo come in validazione se la riga non ha id.
  * @param {Record<string, number>} oreMacchinaPerId
  * @param {object|null|undefined} ora
+ * @param {object|null|undefined} [lavoro]
  */
-export function bumpOreMacchinaPerMezzo(oreMacchinaPerId, ora) {
+export function bumpOreMacchinaPerMezzo(oreMacchinaPerId, ora, lavoro) {
   if (!ora || !oreMacchinaPerId) return;
-  const oreMac = Number(ora.oreMacchina) || 0;
+  const resolved = withMezzoOreMacchina(ora, lavoro);
+  const oreMac = Number(resolved.oreMacchina) || 0;
   if (oreMac <= 0) return;
-  if (ora.macchinaId) {
-    const id = String(ora.macchinaId);
+  if (resolved.macchinaId) {
+    const id = String(resolved.macchinaId);
     oreMacchinaPerId[id] = (oreMacchinaPerId[id] || 0) + oreMac;
   }
-  if (ora.attrezzoId && String(ora.attrezzoId) !== String(ora.macchinaId || '')) {
-    const id = String(ora.attrezzoId);
+  if (resolved.attrezzoId && String(resolved.attrezzoId) !== String(resolved.macchinaId || '')) {
+    const id = String(resolved.attrezzoId);
     oreMacchinaPerId[id] = (oreMacchinaPerId[id] || 0) + oreMac;
   }
 }
