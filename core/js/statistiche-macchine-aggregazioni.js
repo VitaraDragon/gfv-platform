@@ -4,6 +4,8 @@
  */
 
 import { dateLikeToLocalCalendarIso } from './date-format-it.js';
+import { chiaveLavoroDiario } from '../../modules/report/services/report-economici-aggregate.js';
+import { isLavoroAziendalePerOreReport } from '../../modules/report/services/report-labour-ore-periodo.js';
 
 /**
  * Chiave cache filtri (tenant escluso).
@@ -70,26 +72,44 @@ export function isAttivitaDiarioPura(att) {
 }
 
 /**
+ * Normalizza mappa terreni (Map o record) per `isLavoroAziendalePerOreReport`.
+ * @param {Map<string, object>|Record<string, object>|null|undefined} terrenoById
+ * @returns {Map<string, object>|null}
+ */
+function asTerrenoMap(terrenoById) {
+    if (!terrenoById) return null;
+    if (terrenoById instanceof Map) return terrenoById;
+    return new Map(Object.entries(terrenoById));
+}
+
+/**
  * Estrae ore validate filtrate da un bundle lavori+oreOperai.
- * Esclude lavori CT (`clienteId`). Errori su un lavoro/riga non azzerano il resto.
+ * Solo `stato === 'validate'`; stesso perimetro Report (`isLavoroAziendalePerOreReport`).
+ * Errori su un lavoro/riga non azzerano il resto.
  * @param {{ oreByLavoroId?: Map<string, { lavoroData?: Object, oreDocs?: Array }> }|null|undefined} bundle
  * @param {Object} [periodo]
+ * @param {Map<string, object>|Record<string, object>|null} [terrenoById]
  * @returns {{ lavoroId: string, lavoro: Object, ora: Object }[]}
  */
-export function collectOreValidateFiltrate(bundle, periodo = {}) {
+export function collectOreValidateFiltrate(bundle, periodo = {}, terrenoById = null) {
     const rows = [];
     if (!bundle || !bundle.oreByLavoroId) return rows;
+    const terrenoMap = asTerrenoMap(terrenoById);
 
     bundle.oreByLavoroId.forEach((entry, lavoroId) => {
         try {
             const lavoro = entry?.lavoroData || {};
-            if (isLavoroContoTerzi(lavoro)) return;
+            if (!isLavoroAziendalePerOreReport(
+                { ...lavoro, id: lavoroId },
+                terrenoMap
+            )) return;
             if (!lavoroMatchesTerrenoTipo(lavoro, periodo)) return;
 
             const oreDocs = entry?.oreDocs || [];
             for (const oraDoc of oreDocs) {
                 try {
                     const ora = typeof oraDoc?.data === 'function' ? oraDoc.data() : (oraDoc || {});
+                    if (String(ora.stato || '') !== 'validate') continue;
                     if (!oraMatchesPeriodo(ora, periodo)) continue;
                     if (!lavoroMatchesTerrenoTipo(lavoro, periodo, ora)) continue;
                     rows.push({ lavoroId: String(lavoroId), lavoro, ora });
@@ -106,22 +126,57 @@ export function collectOreValidateFiltrate(bundle, periodo = {}) {
 }
 
 /**
+ * Chiavi terreno|data|tipo dalle ore validate (anti-doppio Diario).
+ * @param {{ lavoro?: Object, ora?: Object }[]} oreRows
+ * @returns {Set<string>}
+ */
+export function buildChiaviDiarioDaOreRows(oreRows) {
+    const chiavi = new Set();
+    for (const row of oreRows || []) {
+        const lavoro = row?.lavoro || {};
+        const ora = row?.ora || {};
+        const tid = lavoro.terrenoId || ora.terrenoId;
+        if (!tid) continue;
+        const dataIso = dateLikeToLocalCalendarIso(ora.data);
+        if (!dataIso) continue;
+        const tipo = ora.tipoLavoro || lavoro.tipoLavoro || '';
+        chiavi.add(chiaveLavoroDiario(tid, dataIso, tipo));
+    }
+    return chiavi;
+}
+
+/**
+ * KPI ore macchina: sessioni validate (una volta) + Diario puro non già coperto.
  * @param {Array} attivita
- * @param {{ ora: Object }[]} oreRows
+ * @param {{ ora: Object, lavoro?: Object }[]} oreRows
+ * @param {{ terrenoById?: Map<string, object>|Record<string, object>|null }} [opts]
  * @returns {number}
  */
-export function aggregaOreMacchineTotali(attivita, oreRows) {
+export function aggregaOreMacchineTotali(attivita, oreRows, opts = {}) {
     let totaleOre = 0;
-    (attivita || []).forEach((att) => {
-        if (!isAttivitaDiarioPura(att)) return;
-        if (att?.oreMacchina && att.oreMacchina > 0) {
-            totaleOre += att.oreMacchina;
-        }
-    });
+    const chiaviOre = buildChiaviDiarioDaOreRows(oreRows);
+    const terrenoMap = asTerrenoMap(opts.terrenoById);
+
     (oreRows || []).forEach(({ ora }) => {
         if (ora?.oreMacchina && ora.oreMacchina > 0) {
             totaleOre += ora.oreMacchina;
         }
+    });
+
+    (attivita || []).forEach((att) => {
+        if (!isAttivitaDiarioPura(att)) return;
+        if (!(att?.oreMacchina > 0)) return;
+        // Filtra terreno solo se l'anagrafica aziendale è disponibile.
+        if (terrenoMap && terrenoMap.size > 0) {
+            const tid = att.terrenoId != null ? String(att.terrenoId) : '';
+            if (!tid || !terrenoMap.has(tid)) return;
+        }
+        const dataIso = dateLikeToLocalCalendarIso(att.data) || (typeof att.data === 'string' ? String(att.data).slice(0, 10) : '');
+        const tipo = att.tipoLavoro || '';
+        if (att.terrenoId && dataIso && chiaviOre.has(chiaveLavoroDiario(att.terrenoId, dataIso, tipo))) {
+            return;
+        }
+        totaleOre += att.oreMacchina;
     });
     return parseFloat(totaleOre.toFixed(2));
 }
@@ -130,10 +185,10 @@ export function aggregaOreMacchineTotali(attivita, oreRows) {
  * @param {Array} attivita
  * @param {{ ora: Object }[]} oreRows
  * @param {Array} macchine
- * @param {number} [limit=5]
+ * @param {number} [limit=12]
  * @returns {Array<{ macchinaId: string, nome: string, tipo: string, ore: number }>}
  */
-export function aggregaMacchinePiuUtilizzate(attivita, oreRows, macchine, limit = 5) {
+export function aggregaMacchinePiuUtilizzate(attivita, oreRows, macchine, limit = 12) {
     const orePerMacchina = {};
 
     const add = (id, ore) => {
@@ -170,7 +225,7 @@ export function aggregaMacchinePiuUtilizzate(attivita, oreRows, macchine, limit 
             };
         })
         .sort((a, b) => b.ore - a.ore)
-        .slice(0, limit || 5);
+        .slice(0, limit || 12);
 }
 
 /**

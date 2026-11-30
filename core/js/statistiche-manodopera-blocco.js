@@ -5,6 +5,7 @@
  */
 
 import { dateLikeToLocalCalendarIso } from './date-format-it.js';
+import { isLavoroAziendalePerOreReport } from '../../modules/report/services/report-labour-ore-periodo.js';
 import {
   aggregaOrePerTipoDisplay,
   aggregaOreReport,
@@ -246,10 +247,13 @@ export function calcolaBloccoManodoperaAnnata(input) {
     if (lav && lav.id) lavoriById.set(String(lav.id), lav);
   }
 
+  const terrenoById = input.terreniById instanceof Map
+    ? input.terreniById
+    : new Map(Object.entries((input && input.terreniById) || {}));
+
   const resolveTerreno = (terrenoId) => {
-    if (!terrenoId || !input.terreniById) return null;
-    if (input.terreniById instanceof Map) return input.terreniById.get(String(terrenoId)) || null;
-    return input.terreniById[String(terrenoId)] || null;
+    if (!terrenoId) return null;
+    return terrenoById.get(String(terrenoId)) || null;
   };
 
   const resolveUser = (userId) => {
@@ -269,7 +273,9 @@ export function calcolaBloccoManodoperaAnnata(input) {
     if (!ora || isOraRifiutata(ora.stato)) continue;
     if (!oraInPeriodoIso(ora.data, isoFrom, isoTo)) continue;
     const lav = ora.lavoroId ? lavoriById.get(String(ora.lavoroId)) : null;
-    if (lav && hasClienteId(lav)) continue; // CT: fuori da ore validate / da validare aziendali
+    // Stesso perimetro Report: CT / senza terreno aziendale / annullato fuori.
+    // Senza lavoroId (riga orfana) resta inclusa — come prima sui test media/KPI.
+    if (ora.lavoroId && !isLavoroAziendalePerOreReport(lav, terrenoById)) continue;
     const stato = String(ora.stato || '');
     if (stato === 'validate') {
       oreAnnoPerOperai.push(ora);
