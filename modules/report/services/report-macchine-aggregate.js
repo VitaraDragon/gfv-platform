@@ -383,24 +383,40 @@ export function aggregateMacchineCostoForChart(byMezzo, topN = 8) {
 const MESI_IT_SHORT = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
 
 /**
- * Ore macchina mensili validate + da validare.
- * @param {Array<{ dataIso?: string, ore?: number }>} linesValidate
- * @param {Array<{ dataIso?: string, ore?: number }>} [linesDaValidare]
+ * Ore macchina mensili = sessioni (una volta), non somma trattore+attrezzo.
+ * @param {Array<{ dataIso?: string, ore?: number, sessionId?: string, lavoroId?: *, attivitaId?: *, operaioId?: * }>} linesValidate
+ * @param {Array<{ dataIso?: string, ore?: number, sessionId?: string, lavoroId?: *, attivitaId?: *, operaioId?: * }>} [linesDaValidare]
  */
 export function aggregateMonthlyOreMacchina(linesValidate, linesDaValidare = []) {
   /** @type {Map<string, { oreValidate: number, oreDaValidare: number }>} */
   const map = new Map();
   const bump = (list, field) => {
+    /** @type {Map<string, number>} */
+    const bySessionInMonth = new Map();
     for (const line of list || []) {
       if (!line || !(Number(line.ore) > 0)) continue;
       const iso = String(line.dataIso || '').slice(0, 7);
       if (!/^\d{4}-\d{2}$/.test(iso)) continue;
+      const sid = line.sessionId
+        || [
+          line.lavoroId ? `l:${line.lavoroId}` : `a:${line.attivitaId || ''}`,
+          line.dataIso || '',
+          line.operaioId || '',
+          String(Number(line.ore) || 0)
+        ].join('|');
+      const key = `${iso}|${sid}`;
+      if (!bySessionInMonth.has(key)) {
+        bySessionInMonth.set(key, Number(line.ore) || 0);
+      }
+    }
+    for (const [key, ore] of bySessionInMonth) {
+      const iso = key.slice(0, 7);
       let bucket = map.get(iso);
       if (!bucket) {
         bucket = { oreValidate: 0, oreDaValidare: 0 };
         map.set(iso, bucket);
       }
-      bucket[field] += Number(line.ore) || 0;
+      bucket[field] += ore;
     }
   };
   bump(linesValidate, 'oreValidate');
@@ -651,10 +667,11 @@ export function assembleMacchineReport(input, filters = {}) {
   // Se filtro terreno: i guasti/carburante restano legati al mezzo (non al terreno) —
   // mostriamo solo quelli dei mezzi presenti in byMezzo (già filtrati via ore/terreno).
 
-  // Stessa base della tabella byMezzo (ore attribuite a trattore e attrezzo se entrambi presenti).
+  // Totale = ore di sessione (una volta); tabella byMezzo resta con attribuzione trattore+attrezzo.
   const kpi = buildMacchineKpi(byMezzo, {
     litriTotali,
-    guastiAperti
+    guastiAperti,
+    oreSessione: oreSessioneMacchinaFromLines(filtered)
   });
 
   /** @type {string[]} */
@@ -670,7 +687,7 @@ export function assembleMacchineReport(input, filters = {}) {
   if (byMezzo.some((r) => r.costoOraMissing)) {
     notes.push('Costo orario non impostato: i costi con * sono parziali o mancanti (mai zero silenzioso).');
   }
-  notes.push('Ore macchina: stessa sessione attribuita a trattore e attrezzo se entrambi presenti (come in tabella).');
+  notes.push('Il totale conta ogni sessione una sola volta; la somma per mezzo può essere più alta perché trattore e attrezzo ricevono entrambi le ore (manutenzioni).');
   notes.push('Carburante: solo pieni magazzino (origineCarburante=pieno). Economici li esclude dalle uscite — niente doppio conteggio.');
 
   const empty = (kpi.oreTotali || 0) === 0 && byMezzo.length === 0;

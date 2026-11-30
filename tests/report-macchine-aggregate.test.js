@@ -272,14 +272,26 @@ describe('Report Macchine — aggregazione', () => {
     expect(empty.empty).toBe(true);
     const report = assembleMacchineReport({ lines: linesBase, linesDaValidare: [] });
     expect(report.byMezzo.length).toBe(2);
-    // KPI = stessa base della tabella (somma byMezzo: 12+4=16)
+    // KPI = ore sessione (l1:8 + l2:4 = 12); tabella può sommare di più (12+4=16)
     const sommaTabella = report.byMezzo.reduce((s, r) => s + (Number(r.ore) || 0), 0);
-    expect(report.kpi.oreTotali).toBe(16);
-    expect(report.kpi.oreTotali).toBe(sommaTabella);
-    expect(report.notes.some((n) => /trattore e attrezzo/i.test(n))).toBe(true);
+    expect(report.kpi.oreTotali).toBe(12);
+    expect(sommaTabella).toBe(16);
+    expect(sommaTabella).toBeGreaterThan(report.kpi.oreTotali);
+    expect(report.notes.some((n) => /sessione una sola volta/i.test(n))).toBe(true);
     const exp = prepareMacchineExportData(report, { periodoLabel: '2026' });
     expect(exp.perMezzo[0].tipo).toBeTruthy();
     expect(exp.kpi.oreTotali).toBe(report.kpi.oreTotali);
+  });
+
+  it('mensile: totale a sessione (trattore+attrezzo stessa sessione = una volta)', () => {
+    const lines = [
+      { macchinaId: 't1', ore: 5.5, sessionId: 'ora:L1:o1', dataIso: '2026-03-10', lavoroId: 'L1' },
+      { macchinaId: 'a1', ore: 5.5, sessionId: 'ora:L1:o1', dataIso: '2026-03-10', lavoroId: 'L1' }
+    ];
+    const months = aggregateMonthlyOreMacchina(lines, []);
+    expect(months).toHaveLength(1);
+    expect(months[0].oreValidate).toBe(5.5);
+    expect(months[0].oreTotali).toBe(5.5);
   });
 
   it('dettaglio mezzo ordinato per data', () => {

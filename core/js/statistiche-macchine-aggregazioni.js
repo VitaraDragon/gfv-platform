@@ -213,7 +213,9 @@ function isDiarioMacchinaAmmissibile(att, chiaviOre, terrenoMap) {
 }
 
 /**
- * KPI ore macchina: validate + Diario puro, attribuite come Report (trattore+attrezzo).
+ * KPI ore macchina: sessioni validate (una volta) + Diario puro non già coperto.
+ * Non usa `oreMacchinaAttribuite`: 10 h trattore+attrezzo = 10, non 20.
+ * Per mezzo (top/tabella) resta l’attribuzione separata.
  * @param {Array} attivita
  * @param {{ ora: Object, lavoro?: Object }[]} oreRows
  * @param {{ terrenoById?: Map<string, object>|Record<string, object>|null }} [opts]
@@ -225,12 +227,14 @@ export function aggregaOreMacchineTotali(attivita, oreRows, opts = {}) {
     const terrenoMap = asTerrenoMap(opts.terrenoById);
 
     (oreRows || []).forEach(({ ora }) => {
-        totaleOre += oreMacchinaAttribuite(ora);
+        if (ora?.oreMacchina && ora.oreMacchina > 0) {
+            totaleOre += ora.oreMacchina;
+        }
     });
 
     (attivita || []).forEach((att) => {
         if (!isDiarioMacchinaAmmissibile(att, chiaviOre, terrenoMap)) return;
-        totaleOre += oreMacchinaAttribuite(att);
+        totaleOre += att.oreMacchina;
     });
     return parseFloat(totaleOre.toFixed(2));
 }

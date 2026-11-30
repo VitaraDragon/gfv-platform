@@ -4,6 +4,7 @@
 
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import {
+  aggregaMacchinePiuUtilizzate,
   aggregaOreMacchinaVsLavoratore,
   aggregaOreMacchinePerMese,
   aggregaOreMacchineTotali,
@@ -192,26 +193,33 @@ describe('statistiche-macchine ciambella vs KPI', () => {
     expect(aggregaOreMacchineTotali(attivita, oreRows)).toBe(8);
   });
 
-  test('KPI attribuisce trattore+attrezzo come Report tabella; allineato a somma mezzi', () => {
+  test('10h trattore+trincia: totale sessione 10; per mezzo 10+10; Stats = Report sul totale', () => {
     const oreRows = [
       {
         lavoro: { terrenoId: 't1' },
         ora: {
           data: new Date(2026, 2, 10),
-          oreMacchina: 5.5,
+          oreMacchina: 10,
           stato: 'validate',
           macchinaId: 'trattore',
-          attrezzoId: 'erpice'
+          attrezzoId: 'trincia'
         }
       }
     ];
-    // Stessa base tabella Report: 5.5 + 5.5 = 11
-    expect(aggregaOreMacchineTotali([], oreRows)).toBe(11);
+    // Totale = ore di sessione una volta
+    expect(aggregaOreMacchineTotali([], oreRows)).toBe(10);
+    const top = aggregaMacchinePiuUtilizzate([], oreRows, [
+      { id: 'trattore', nome: 'Trattore', tipoMacchina: 'trattore' },
+      { id: 'trincia', nome: 'Trincia', tipoMacchina: 'attrezzo' }
+    ], 12);
+    expect(top.find((m) => m.macchinaId === 'trattore')?.ore).toBe(10);
+    expect(top.find((m) => m.macchinaId === 'trincia')?.ore).toBe(10);
     const lines = [
-      { macchinaId: 'trattore', ore: 5.5, sessionId: 'ora:L1:o1', lavoroId: 'L1', dataIso: '2026-03-10' },
-      { macchinaId: 'erpice', ore: 5.5, sessionId: 'ora:L1:o1', lavoroId: 'L1', dataIso: '2026-03-10' }
+      { macchinaId: 'trattore', ore: 10, sessionId: 'ora:L1:o1', lavoroId: 'L1', dataIso: '2026-03-10' },
+      { macchinaId: 'trincia', ore: 10, sessionId: 'ora:L1:o1', lavoroId: 'L1', dataIso: '2026-03-10' }
     ];
-    expect(oreSessioneMacchinaFromLines(lines)).toBe(5.5);
+    expect(oreSessioneMacchinaFromLines(lines)).toBe(10);
+    expect(aggregaOreMacchineTotali([], oreRows)).toBe(oreSessioneMacchinaFromLines(lines));
   });
 
   test('mese da calendario locale, non UTC toISOString', () => {
