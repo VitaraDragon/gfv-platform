@@ -18,8 +18,7 @@ import {
 import { Vendemmia } from '../models/Vendemmia.js';
 import { 
   getStatisticheAggregate,
-  getProduzioneTemporaleAggregata,
-  getCostiTemporaleAggregati
+  getProduzioneTemporaleAggregata
 } from './vigneto-statistiche-aggregate-service.js';
 
 /**
@@ -669,17 +668,20 @@ export async function getCostiTemporale(vignetoId = null, anniIndietro = 3) {
     }
     
     if (vigneti.length === 0) {
-      return { anni: [], manodopera: [], macchine: [], prodotti: [], cantina: [], altro: [], totale: [] };
+      return {
+        anni: [],
+        manodopera: [],
+        macchine: [],
+        prodotti: [],
+        cantina: [],
+        altro: [],
+        totale: [],
+        vociMacchineIncomplete: []
+      };
     }
     
-    // OTTIMIZZAZIONE: Se è un singolo vigneto, usa aggregazioni pre-calcolate
-    if (vignetoId && vigneti.length === 1) {
-      try {
-        return await getCostiTemporaleAggregati(vignetoId, anniIndietro);
-      } catch (error) {
-        // Continua con calcolo al volo
-      }
-    }
+    // Costi al volo (anche singolo vigneto): servono vociMacchineIncomplete
+    // per il segnale «mezzi senza tariffa» sotto i grafici.
     
     const costiPerAnno = {};
     
@@ -711,6 +713,9 @@ export async function getCostiTemporale(vignetoId = null, anniIndietro = 3) {
     // Esegui tutte le chiamate in parallelo
     const risultatiPerVigneto = await Promise.all(promesseCosti);
     
+    /** @type {Array<object>} */
+    const vociMacchineIncomplete = [];
+
     // Aggrega i risultati per anno
     risultatiPerVigneto.forEach(risultatiVigneto => {
       risultatiVigneto.forEach(({ anno, spese }) => {
@@ -720,6 +725,9 @@ export async function getCostiTemporale(vignetoId = null, anniIndietro = 3) {
         costiPerAnno[anno].cantina += spese.speseCantinaAnno || 0;
         costiPerAnno[anno].altro += spese.speseAltroAnno || 0;
         costiPerAnno[anno].totale += spese.costoTotaleAnno || 0;
+        if (Array.isArray(spese.vociMacchineIncomplete) && spese.vociMacchineIncomplete.length) {
+          vociMacchineIncomplete.push(...spese.vociMacchineIncomplete);
+        }
       });
     });
     
@@ -730,10 +738,20 @@ export async function getCostiTemporale(vignetoId = null, anniIndietro = 3) {
       prodotti: Object.keys(costiPerAnno).sort((a, b) => Number(a) - Number(b)).map(anno => costiPerAnno[anno].prodotti),
       cantina: Object.keys(costiPerAnno).sort((a, b) => Number(a) - Number(b)).map(anno => costiPerAnno[anno].cantina),
       altro: Object.keys(costiPerAnno).sort((a, b) => Number(a) - Number(b)).map(anno => costiPerAnno[anno].altro),
-      totale: Object.keys(costiPerAnno).sort((a, b) => Number(a) - Number(b)).map(anno => costiPerAnno[anno].totale)
+      totale: Object.keys(costiPerAnno).sort((a, b) => Number(a) - Number(b)).map(anno => costiPerAnno[anno].totale),
+      vociMacchineIncomplete
     };
   } catch (error) {
-    return { anni: [], manodopera: [], macchine: [], prodotti: [], cantina: [], altro: [], totale: [] };
+    return {
+      anni: [],
+      manodopera: [],
+      macchine: [],
+      prodotti: [],
+      cantina: [],
+      altro: [],
+      totale: [],
+      vociMacchineIncomplete: []
+    };
   }
 }
 

@@ -15,6 +15,7 @@ import {
   getDocumentData
 } from '../../../core/services/firebase-service.js';
 import { costoOreMacchinaAllaData, normalizzaDataIso, tariffaMacchinaAllaData } from '../../../core/services/tariffa-macchina.js';
+import { costoOreMacchinaConVoce } from '../../report/services/report-macchine-shared.js';
 
 /**
  * Normalizza tipo lavoro per mappatura (lowercase, rimuovi spazi)
@@ -181,7 +182,8 @@ function emptySpeseFrutteto() {
     speseTotaleAnno: 0,
     costoTotaleAnno: 0,
     costiMensili: [],
-    undatedNotes: []
+    undatedNotes: [],
+    vociMacchineIncomplete: []
   };
 }
 
@@ -228,7 +230,9 @@ export async function aggregaSpeseFruttetoPeriodo(fruttetoId, start, end) {
       spesePotaturaAnno: 0,
       speseTrattamentiAnno: 0,
       speseRaccoltaAnno: 0,
-      speseTotaleAnno: 0
+      speseTotaleAnno: 0,
+      /** @type {Array<object>} */
+      vociMacchineIncomplete: []
     };
 
     /** @type {Map<string, number>} */
@@ -282,6 +286,9 @@ export async function aggregaSpeseFruttetoPeriodo(fruttetoId, start, end) {
       spese.speseMacchineAnno += costi.costoMacchine || 0;
       spese.speseProdottiAnno += costi.costoProdotti || 0;
       spese.speseTotaleAnno += costi.costoTotale || 0;
+      if (Array.isArray(costi.vociMacchineIncomplete) && costi.vociMacchineIncomplete.length) {
+        spese.vociMacchineIncomplete.push(...costi.vociMacchineIncomplete);
+      }
       addMensile(giorno, costi.costoTotale || 0);
     }
 
@@ -392,24 +399,32 @@ export async function aggregaSpeseFruttetoPeriodo(fruttetoId, start, end) {
           const { getMacchina } = await import('../../../modules/parco-macchine/services/macchine-service.js');
           for (const [macchinaId, datiMacchina] of Object.entries(macchineMap)) {
             try {
-              const macchina = await getMacchina(macchinaId);
+              let macchina = null;
+              try {
+                macchina = await getMacchina(macchinaId);
+              } catch (_) {
+                macchina = null;
+              }
               const giorni = datiMacchina.giorni || [];
               let costoMacchina = 0;
-              if (macchina && tariffaMacchinaAllaData(macchina, giorni[0] || null) != null) {
-                if (giorni.length === 0) {
-                  costoMacchina = costoOreMacchinaAllaData(macchina, datiMacchina.oreTotali, null);
-                } else {
-                  const orePerGiorno = datiMacchina.oreTotali / giorni.length;
-                  for (const g of giorni) {
-                    costoMacchina += costoOreMacchinaAllaData(macchina, orePerGiorno, g);
-                  }
+              if (giorni.length === 0) {
+                const { costo, voce } = costoOreMacchinaConVoce(
+                  macchina, macchinaId, datiMacchina.oreTotali, null
+                );
+                if (costo > 0) costoMacchina += costo;
+                if (voce) spese.vociMacchineIncomplete.push(voce);
+              } else {
+                const orePerGiorno = datiMacchina.oreTotali / giorni.length;
+                for (const g of giorni) {
+                  const { costo, voce } = costoOreMacchinaConVoce(macchina, macchinaId, orePerGiorno, g);
+                  if (costo > 0) costoMacchina += costo;
+                  if (voce) spese.vociMacchineIncomplete.push(voce);
                 }
               }
               if (costoMacchina > 0) {
                 spese.speseMacchineAnno += costoMacchina;
                 // Ripartisci il costo macchina sui giorni delle attività (parti uguali per ora è ok:
                 // usiamo il primo giorno come bucket se non c’è dettaglio ore/giorno)
-                const giorni = datiMacchina.giorni || [];
                 if (giorni.length === 0) {
                   addMensile(null, costoMacchina);
                 } else {
@@ -463,7 +478,7 @@ export async function aggregaSpeseFruttetoPeriodo(fruttetoId, start, end) {
     spese.costoTotaleAnno = spese.speseTotaleAnno;
 
     Object.keys(spese).forEach((key) => {
-      if (key.endsWith('_nome')) return;
+      if (key.endsWith('_nome') || key === 'vociMacchineIncomplete') return;
       const valore = spese[key];
       if (typeof valore === 'number' && !Number.isNaN(valore)) {
         spese[key] = parseFloat(valore.toFixed(2));
@@ -612,7 +627,8 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
         costoManodopera: 0,
         costoMacchine: 0,
         costoProdotti: 0,
-        costoTotale: 0
+        costoTotale: 0,
+        vociMacchineIncomplete: []
       };
     }
     
@@ -620,6 +636,8 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
     let costoMacchine = 0;
     let costoProdotti = 0;
     let oreValidate = 0;
+    /** @type {Array<object>} */
+    const vociMacchineIncomplete = [];
     
     // Carica ore per questo lavoro
     const { collection, getDocs, query, where, doc } = await import('../../../core/services/firebase-service.js');
@@ -748,12 +766,17 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
       
       for (const [macchinaId, datiMacchina] of Object.entries(macchineMap)) {
         try {
-          const macchina = await getMacchina(macchinaId);
-          if (!macchina) continue;
+          let macchina = null;
+          try {
+            macchina = await getMacchina(macchinaId);
+          } catch (_) {
+            macchina = null;
+          }
           for (const [dataKey, ore] of Object.entries(datiMacchina.orePerData || {})) {
             const dataIso = dataKey === '_' ? null : dataKey;
-            const costo = costoOreMacchinaAllaData(macchina, ore, dataIso);
+            const { costo, voce } = costoOreMacchinaConVoce(macchina, macchinaId, ore, dataIso);
             if (costo > 0) costoMacchine += costo;
+            if (voce) vociMacchineIncomplete.push(voce);
           }
         } catch (error) {
           console.warn(`[LAVORI-FRUTTETO] Errore calcolo costo macchina ${macchinaId}:`, error);
@@ -773,7 +796,8 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
       costoMacchine: parseFloat(costoMacchine.toFixed(2)),
       costoProdotti: parseFloat(costoProdotti.toFixed(2)),
       costoTotale: costoTotale,
-      oreValidate: parseFloat(oreValidate.toFixed(2))
+      oreValidate: parseFloat(oreValidate.toFixed(2)),
+      vociMacchineIncomplete
     };
   } catch (error) {
     console.error('[LAVORI-FRUTTETO] Errore calcolo costi lavoro:', error);
@@ -783,7 +807,8 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
       costoMacchine: 0,
       costoProdotti: 0,
       costoTotale: 0,
-      oreValidate: 0
+      oreValidate: 0,
+      vociMacchineIncomplete: []
     };
   }
 }

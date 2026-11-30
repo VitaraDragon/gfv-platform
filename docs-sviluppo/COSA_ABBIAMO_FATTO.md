@@ -1,6 +1,16 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-11-30 — Costo orario macchine: aiuto, stima, storico tariffe.**
+**Ultimo aggiornamento documentazione: 2026-11-30 — Segnale «mezzi senza tariffa» in spese e Compensi.**
+
+## 2026-11-30 — Segnale «mezzi senza tariffa» anche in spese e Compensi
+
+Su `fix/incompleto-spese-compensi` (PR verso develop, base `9d0e99a2`). Nessun merge, nessun deploy. Niente functions/rules/indici/Tony/Stripe. LANDING_ATTIVA / TONY_BUSSA_ATTIVO / URL_SITO / DOMINIO_CONFERMATO invariati. Report Economici non toccato (già a posto dopo #562).
+
+- Stesso stile Economici: asterisco sui totali in euro se manca almeno una tariffa macchina; riga «N mezzi senza tariffa oraria — Parco Macchine» con link `?macchinaId=` / `?ids=` (`hrefMacchineSenzaTariffa`). Importi invariati (sommano solo tariffe note).
+- Helper `costoOreMacchinaConVoce` + riuso `resolveCostoOraMacchina` / `listMacchineSenzaTariffaIds`.
+- Compensi Operai; Statistiche Vigneto/Frutteto (sotto Costi nel tempo); Statistiche Orticole/Seminativo (KPI Manodopera e macchine / Costo totale + colonna Macchine); dettaglio spese vigneto.
+- Servizi: `calcolaCostiLavoro`, `aggregaSpeseVignetoAnno`, `aggregaSpeseFruttetoPeriodo`, orticole/seminativo spese-service.
+- Test: `tariffa-macchina` (costoOreMacchinaConVoce + list/href).
 
 ## 2026-11-30 — Costo orario macchine: aiuto, stima guidata, storico tariffe, link Report
 
