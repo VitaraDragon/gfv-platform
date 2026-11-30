@@ -487,7 +487,7 @@
       const k = data.kpi || {};
       const partial = !!k.partialCosto;
       kpiHost.innerHTML = `
-        <div class="kpi"><div class="label">Ore macchina</div><div class="value">${escapeHtml(fmtNum(k.oreTotali, 1))}</div></div>
+        <div class="kpi"><div class="label">Ore macchina</div><div class="value">${escapeHtml(fmtNum(k.oreTotali, 1))}</div><div class="muted" style="font-size:11px;margin-top:4px;">trattore + attrezzo se entrambi</div></div>
         <div class="kpi${partial || k.costoTotale == null ? ' warn' : ''}"><div class="label">Costo</div><div class="value">${escapeHtml(fmtEuro(k.costoTotale, partial))} €</div></div>
         <div class="kpi"><div class="label">Litri (pieni)</div><div class="value">${escapeHtml(fmtNum(k.litriTotali, 1))}</div></div>
         <div class="kpi"><div class="label">Guasti aperti</div><div class="value">${escapeHtml(String(k.guastiAperti || 0))}</div></div>

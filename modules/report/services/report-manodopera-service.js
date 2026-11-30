@@ -114,12 +114,15 @@ function buildLinesFromOre(lavoriForOre, oreByLavoroId, ctx) {
       const resolved = resolveTariffaOperaioWithMissing(tariffeOperai, user);
       const missing = resolved.missing || !user;
       const costo = missing ? null : euro(oreNette * resolved.tariffa);
-      const dataIso = dataIsoFromOra(ora) || dataIsoFromAny(lav.dataInizio || lav.data);
+      // Solo ora.data (già in periodo): niente fallback dataInizio fuori annata → grafico mensile.
+      const dataIso = dataIsoFromOra(ora);
+      if (!dataIso) continue;
 
       lines.push({
         operaioId,
         nome: displayNameUser(user, operaioId),
         tipo: (user && user.tipoOperaio) || '',
+        ruoli: Array.isArray(user && user.ruoli) ? user.ruoli : [],
         isProprietario: false,
         ore: oreNette,
         tariffa: missing ? null : resolved.tariffa,
@@ -169,12 +172,13 @@ function buildLinesDaValidare(lavoriDocs, oreByLavoroId, ctx) {
       oreDaValidare += oreNette;
       const operaioId = ora.operaioId ? String(ora.operaioId) : '';
       const user = operaioId && usersById ? usersById.get(operaioId) : null;
-      const dataIso = dataIsoFromOra(ora)
-        || dataIsoFromAny(lavData.dataInizio || lavData.data);
+      const dataIso = dataIsoFromOra(ora);
+      if (!dataIso) continue;
       lines.push({
         operaioId: operaioId || null,
         nome: operaioId ? displayNameUser(user, operaioId) : '—',
         tipo: (user && user.tipoOperaio) || '',
+        ruoli: Array.isArray(user && user.ruoli) ? user.ruoli : [],
         isProprietario: false,
         ore: oreNette,
         tariffa: null,

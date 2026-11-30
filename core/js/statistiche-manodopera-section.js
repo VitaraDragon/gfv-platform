@@ -67,7 +67,10 @@ export async function loadManodoperaBloccoBundle(tenantId, dependencies, options
   /** @type {Map<string, object>} */
   const terreniById = new Map();
   (terreniSnap.docs || []).forEach((tDoc) => {
-    terreniById.set(tDoc.id, Object.assign({ id: tDoc.id }, tDoc.data() || {}));
+    const data = tDoc.data() || {};
+    // Stesso perimetro Report: solo terreni aziendali (niente CT).
+    if (data.clienteId && String(data.clienteId).trim()) return;
+    terreniById.set(tDoc.id, Object.assign({ id: tDoc.id }, data));
   });
 
   const lavori = (bundle.lavoriDocs || []).map((lavoroDoc) =>

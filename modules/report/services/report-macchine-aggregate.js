@@ -651,10 +651,10 @@ export function assembleMacchineReport(input, filters = {}) {
   // Se filtro terreno: i guasti/carburante restano legati al mezzo (non al terreno) —
   // mostriamo solo quelli dei mezzi presenti in byMezzo (già filtrati via ore/terreno).
 
+  // Stessa base della tabella byMezzo (ore attribuite a trattore e attrezzo se entrambi presenti).
   const kpi = buildMacchineKpi(byMezzo, {
     litriTotali,
-    guastiAperti,
-    oreSessione: oreSessioneMacchinaFromLines(filtered)
+    guastiAperti
   });
 
   /** @type {string[]} */
@@ -670,6 +670,7 @@ export function assembleMacchineReport(input, filters = {}) {
   if (byMezzo.some((r) => r.costoOraMissing)) {
     notes.push('Costo orario non impostato: i costi con * sono parziali o mancanti (mai zero silenzioso).');
   }
+  notes.push('Ore macchina: stessa sessione attribuita a trattore e attrezzo se entrambi presenti (come in tabella).');
   notes.push('Carburante: solo pieni magazzino (origineCarburante=pieno). Economici li esclude dalle uscite — niente doppio conteggio.');
 
   const empty = (kpi.oreTotali || 0) === 0 && byMezzo.length === 0;

@@ -35,7 +35,12 @@ export function isLavoroAziendalePerOreReport(lavoro, terrenoById) {
   if (lavoro.clienteId && String(lavoro.clienteId).trim()) return false;
   const tid = lavoro.terrenoId != null ? String(lavoro.terrenoId) : '';
   if (!tid) return false;
-  if (terrenoById && !terrenoById.has(tid)) return false;
+  if (terrenoById) {
+    if (!terrenoById.has(tid)) return false;
+    // Difesa: terreno cliente anche se la mappa non è stata filtrata a monte (es. Statistiche).
+    const t = terrenoById.get(tid);
+    if (t && t.clienteId && String(t.clienteId).trim()) return false;
+  }
   const stato = String(lavoro.stato || '').toLowerCase();
   if (stato === 'annullato') return false;
   return true;
@@ -86,12 +91,13 @@ export function dataIsoFromOra(ora) {
  * @param {Map<string, { oreDocs?: Array }>|null|undefined} oreByLavoroId
  * @param {string} isoFrom
  * @param {string} isoTo
- * @param {{ campoOre?: string }} [opts]
+ * @param {{ campoOre?: string, includeOreInChiave?: boolean }} [opts]
  * @returns {Set<string>}
  */
 export function buildChiaviDiarioDaOreValidate(lavori, oreByLavoroId, isoFrom, isoTo, opts = {}) {
   const chiavi = new Set();
   const campoOre = opts.campoOre || 'oreNette';
+  const includeOre = !!opts.includeOreInChiave;
   const map = oreByLavoroId instanceof Map ? oreByLavoroId : null;
   for (const lav of lavori || []) {
     if (!lav || !lav.terrenoId) continue;
@@ -103,7 +109,12 @@ export function buildChiaviDiarioDaOreValidate(lavori, oreByLavoroId, isoFrom, i
       if (!oraInPeriodoReport(ora, isoFrom, isoTo, { campoOre, stati: ['validate'] })) continue;
       const dataIso = dataIsoFromOra(ora);
       if (!dataIso) continue;
-      chiavi.add(chiaveLavoroDiario(tid, dataIso, tipoLavoro));
+      const base = chiaveLavoroDiario(tid, dataIso, tipoLavoro);
+      if (includeOre) {
+        chiavi.add(`${base}|${Number(ora[campoOre]) || 0}`);
+      } else {
+        chiavi.add(base);
+      }
     }
   }
   return chiavi;

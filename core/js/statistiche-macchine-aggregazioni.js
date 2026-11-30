@@ -126,7 +126,22 @@ export function collectOreValidateFiltrate(bundle, periodo = {}, terrenoById = n
 }
 
 /**
- * Chiavi terreno|data|tipo dalle ore validate (anti-doppio Diario).
+ * Chiave anti-doppio Diario: terreno|data|tipo|ore.
+ * Include le ore così un Diario genuino (altra sessione, ore diverse) non viene scartato
+ * solo perché condivide giorno/terreno/tipo con una validate.
+ * @param {*} terrenoId
+ * @param {string} dataIso
+ * @param {string} tipoLavoro
+ * @param {number} ore
+ * @returns {string}
+ */
+export function chiaveDiarioMacchina(terrenoId, dataIso, tipoLavoro, ore) {
+    const oreKey = Number.isFinite(Number(ore)) ? String(Number(ore)) : '0';
+    return `${chiaveLavoroDiario(terrenoId, dataIso, tipoLavoro)}|${oreKey}`;
+}
+
+/**
+ * Chiavi terreno|data|tipo|oreMacchina dalle ore validate (anti-doppio Diario).
  * @param {{ lavoro?: Object, ora?: Object }[]} oreRows
  * @returns {Set<string>}
  */
@@ -140,13 +155,65 @@ export function buildChiaviDiarioDaOreRows(oreRows) {
         const dataIso = dateLikeToLocalCalendarIso(ora.data);
         if (!dataIso) continue;
         const tipo = ora.tipoLavoro || lavoro.tipoLavoro || '';
-        chiavi.add(chiaveLavoroDiario(tid, dataIso, tipo));
+        const ore = Number(ora.oreMacchina) || 0;
+        chiavi.add(chiaveDiarioMacchina(tid, dataIso, tipo, ore));
     }
     return chiavi;
 }
 
 /**
- * KPI ore macchina: sessioni validate (una volta) + Diario puro non già coperto.
+ * True se l'attività Diario è già coperta da validate (stessa chiave con ore).
+ * @param {object} att
+ * @param {Set<string>} chiaviOre
+ * @returns {boolean}
+ */
+export function isDiarioGiaCopertoDaValidate(att, chiaviOre) {
+    if (!att || !chiaviOre || !(chiaviOre instanceof Set)) return false;
+    const tid = att.terrenoId;
+    if (!tid) return false;
+    const dataIso = dateLikeToLocalCalendarIso(att.data)
+        || (typeof att.data === 'string' ? String(att.data).slice(0, 10) : '');
+    if (!dataIso) return false;
+    const tipo = att.tipoLavoro || '';
+    const ore = Number(att.oreMacchina) || 0;
+    return chiaviOre.has(chiaveDiarioMacchina(tid, dataIso, tipo, ore));
+}
+
+/**
+ * Ore attribuite a un mezzo (trattore e, se diverso, attrezzo) — stessa regola Report.
+ * @param {{ oreMacchina?: number, macchinaId?: *, attrezzoId?: * }|null|undefined} row
+ * @returns {number}
+ */
+export function oreMacchinaAttribuite(row) {
+    const ore = Number(row && row.oreMacchina) || 0;
+    if (!(ore > 0)) return 0;
+    let n = 0;
+    if (row.macchinaId) n += 1;
+    if (row.attrezzoId && String(row.attrezzoId) !== String(row.macchinaId || '')) n += 1;
+    if (n === 0) return ore; // sessione senza id mezzo: conta una volta
+    return ore * n;
+}
+
+/**
+ * Diario puro ammissibile: no doppio, terreno aziendale se mappa presente.
+ * @param {object} att
+ * @param {Set<string>} chiaviOre
+ * @param {Map<string, object>|null} terrenoMap
+ * @returns {boolean}
+ */
+function isDiarioMacchinaAmmissibile(att, chiaviOre, terrenoMap) {
+    if (!isAttivitaDiarioPura(att)) return false;
+    if (!(att?.oreMacchina > 0)) return false;
+    if (terrenoMap && terrenoMap.size > 0) {
+        const tid = att.terrenoId != null ? String(att.terrenoId) : '';
+        if (!tid || !terrenoMap.has(tid)) return false;
+    }
+    if (isDiarioGiaCopertoDaValidate(att, chiaviOre)) return false;
+    return true;
+}
+
+/**
+ * KPI ore macchina: validate + Diario puro, attribuite come Report (trattore+attrezzo).
  * @param {Array} attivita
  * @param {{ ora: Object, lavoro?: Object }[]} oreRows
  * @param {{ terrenoById?: Map<string, object>|Record<string, object>|null }} [opts]
@@ -158,25 +225,12 @@ export function aggregaOreMacchineTotali(attivita, oreRows, opts = {}) {
     const terrenoMap = asTerrenoMap(opts.terrenoById);
 
     (oreRows || []).forEach(({ ora }) => {
-        if (ora?.oreMacchina && ora.oreMacchina > 0) {
-            totaleOre += ora.oreMacchina;
-        }
+        totaleOre += oreMacchinaAttribuite(ora);
     });
 
     (attivita || []).forEach((att) => {
-        if (!isAttivitaDiarioPura(att)) return;
-        if (!(att?.oreMacchina > 0)) return;
-        // Filtra terreno solo se l'anagrafica aziendale è disponibile.
-        if (terrenoMap && terrenoMap.size > 0) {
-            const tid = att.terrenoId != null ? String(att.terrenoId) : '';
-            if (!tid || !terrenoMap.has(tid)) return;
-        }
-        const dataIso = dateLikeToLocalCalendarIso(att.data) || (typeof att.data === 'string' ? String(att.data).slice(0, 10) : '');
-        const tipo = att.tipoLavoro || '';
-        if (att.terrenoId && dataIso && chiaviOre.has(chiaveLavoroDiario(att.terrenoId, dataIso, tipo))) {
-            return;
-        }
-        totaleOre += att.oreMacchina;
+        if (!isDiarioMacchinaAmmissibile(att, chiaviOre, terrenoMap)) return;
+        totaleOre += oreMacchinaAttribuite(att);
     });
     return parseFloat(totaleOre.toFixed(2));
 }
@@ -188,8 +242,10 @@ export function aggregaOreMacchineTotali(attivita, oreRows, opts = {}) {
  * @param {number} [limit=12]
  * @returns {Array<{ macchinaId: string, nome: string, tipo: string, ore: number }>}
  */
-export function aggregaMacchinePiuUtilizzate(attivita, oreRows, macchine, limit = 12) {
+export function aggregaMacchinePiuUtilizzate(attivita, oreRows, macchine, limit = 12, opts = {}) {
     const orePerMacchina = {};
+    const chiaviOre = buildChiaviDiarioDaOreRows(oreRows);
+    const terrenoMap = asTerrenoMap(opts.terrenoById);
 
     const add = (id, ore) => {
         if (!id || !(ore > 0)) return;
@@ -197,8 +253,7 @@ export function aggregaMacchinePiuUtilizzate(attivita, oreRows, macchine, limit 
     };
 
     (attivita || []).forEach((att) => {
-        if (!isAttivitaDiarioPura(att)) return;
-        if (!att?.oreMacchina || att.oreMacchina <= 0) return;
+        if (!isDiarioMacchinaAmmissibile(att, chiaviOre, terrenoMap)) return;
         add(att.macchinaId, att.oreMacchina);
         add(att.attrezzoId, att.oreMacchina);
     });
@@ -237,11 +292,16 @@ export function aggregaMacchinePiuUtilizzate(attivita, oreRows, macchine, limit 
  */
 export function aggregaOreMacchinaPerTerreno(attivita, oreRows, terreniMap = {}, isArchiviatoFn = null) {
     const orePerTerreno = {};
+    const chiaviOre = buildChiaviDiarioDaOreRows(oreRows);
+    const terrenoMap = asTerrenoMap(terreniMap);
 
     (attivita || []).forEach((att) => {
-        if (!isAttivitaDiarioPura(att)) return;
-        if (att?.terrenoNome && att.oreMacchina && att.oreMacchina > 0) {
-            orePerTerreno[att.terrenoNome] = (orePerTerreno[att.terrenoNome] || 0) + att.oreMacchina;
+        if (!isDiarioMacchinaAmmissibile(att, chiaviOre, terrenoMap)) return;
+        const nome = att.terrenoNome
+            || (att.terrenoId && terreniMap && (terreniMap[att.terrenoId] || terreniMap.get?.(att.terrenoId))?.nome)
+            || null;
+        if (nome && att.oreMacchina > 0) {
+            orePerTerreno[nome] = (orePerTerreno[nome] || 0) + att.oreMacchina;
         }
     });
 
@@ -249,7 +309,9 @@ export function aggregaOreMacchinaPerTerreno(attivita, oreRows, terreniMap = {},
         if (!(ora?.oreMacchina > 0)) return;
         const terrenoId = lavoro?.terrenoId;
         if (!terrenoId) return;
-        const terrenoData = terreniMap[terrenoId];
+        const terrenoData = terreniMap instanceof Map
+            ? terreniMap.get(terrenoId)
+            : terreniMap[terrenoId];
         if (!terrenoData) return;
         if (terrenoData.clienteId) return;
         if (typeof isArchiviatoFn === 'function' && isArchiviatoFn(terrenoData)) return;
@@ -271,14 +333,26 @@ export function aggregaOreMacchinaPerTerreno(attivita, oreRows, terreniMap = {},
  * @param {{ ora: Object }[]} oreRows
  * @returns {{ oreLavoratore: number, oreMacchina: number }}
  */
-export function aggregaOreMacchinaVsLavoratore(attivita, oreRows) {
+export function aggregaOreMacchinaVsLavoratore(attivita, oreRows, opts = {}) {
     let oreLavoratore = 0;
     let oreMacchina = 0;
+    const chiaviOre = buildChiaviDiarioDaOreRows(oreRows);
+    const terrenoMap = asTerrenoMap(opts.terrenoById);
 
     (attivita || []).forEach((att) => {
         if (!isAttivitaDiarioPura(att)) return;
-        if (att?.oreNette) oreLavoratore += att.oreNette;
-        if (att?.oreMacchina) oreMacchina += att.oreMacchina;
+        if (terrenoMap && terrenoMap.size > 0) {
+            const tid = att.terrenoId != null ? String(att.terrenoId) : '';
+            if (!tid || !terrenoMap.has(tid)) return;
+        }
+        const copertoMacchina = (att?.oreMacchina > 0) && isDiarioGiaCopertoDaValidate(att, chiaviOre);
+        if (att?.oreMacchina > 0 && !copertoMacchina) {
+            oreMacchina += att.oreMacchina;
+        }
+        // oreNette: anche Diario senza ore macchina (es. solo manodopera proprietario)
+        if (att?.oreNette && !copertoMacchina) {
+            oreLavoratore += att.oreNette;
+        }
     });
 
     (oreRows || []).forEach(({ ora }) => {
@@ -298,14 +372,17 @@ export function aggregaOreMacchinaVsLavoratore(attivita, oreRows) {
  * @param {{ ora: Object }[]} oreRows
  * @returns {Array<{ mese: string, ore: number }>}
  */
-export function aggregaOreMacchinePerMese(attivita, oreRows) {
+export function aggregaOreMacchinePerMese(attivita, oreRows, opts = {}) {
     const orePerMese = {};
+    const chiaviOre = buildChiaviDiarioDaOreRows(oreRows);
+    const terrenoMap = asTerrenoMap(opts.terrenoById);
 
     (attivita || []).forEach((att) => {
-        if (!isAttivitaDiarioPura(att)) return;
-        if (!att?.data || !att.oreMacchina) return;
-        const mese = String(att.data).substring(0, 7);
-        if (!mese || mese.length < 7) return;
+        if (!isDiarioMacchinaAmmissibile(att, chiaviOre, terrenoMap)) return;
+        const iso = dateLikeToLocalCalendarIso(att.data)
+            || (typeof att.data === 'string' ? String(att.data).slice(0, 10) : '');
+        if (!iso || iso.length < 7) return;
+        const mese = iso.substring(0, 7);
         orePerMese[mese] = (orePerMese[mese] || 0) + att.oreMacchina;
     });
 

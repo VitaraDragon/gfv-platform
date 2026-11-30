@@ -242,7 +242,7 @@ describe('Report Manodopera — aggregazione', () => {
       terrenoNome: 'Tutti'
     });
     expect(exp.perOperaio.length).toBe(3);
-    expect(exp.perOperaio.find((r) => r.nome === 'Mario Rossi')?.tipo).toBe('Semplice');
+    expect(exp.perOperaio.find((r) => r.nome === 'Mario Rossi')?.tipo).toBe('Operaio Semplice');
     expect(exp.perCaposquadra.length).toBe(1);
     expect(exp.perTerreno.length).toBe(2);
     expect(exp.kpi.nOperai).toBe(2);
@@ -356,8 +356,10 @@ describe('Report Manodopera — aggregazione', () => {
     expect(semplice.ore).toBe(12);
     expect(tratt.costo).toBe(90);
     expect(prop.costo).toBe(45);
-    expect(labelTipoOperaio('semplice')).toBe('Semplice');
-    expect(labelTipoOperaio('')).toBe('Non classificato');
+    expect(labelTipoOperaio('semplice')).toBe('Operaio Semplice');
+    expect(labelTipoOperaio('')).toBe('Non specificato');
+    expect(labelTipoOperaio({ tipo: '', ruoli: ['caposquadra'] })).toBe('Caposquadra');
+    expect(labelTipoOperaio({ tipo: 'trattorista', ruoli: ['operaio'] })).toBe('Trattorista');
     const expTipo = prepareManodoperaExportData(
       assembleManodoperaReport({
         lines: [{
@@ -379,7 +381,7 @@ describe('Report Manodopera — aggregazione', () => {
       }),
       {}
     );
-    expect(expTipo.perOperaio[0].tipo).toBe('Non classificato');
+    expect(expTipo.perOperaio[0].tipo).toBe('Non specificato');
     expect(formatEuroPrefixCompact(6074)).toMatch(/€\s*6\.074/);
   });
 

@@ -178,8 +178,35 @@ describe('statistiche-macchine ciambella vs KPI', () => {
     expect(aggregaOreMacchineTotali(attivita, oreRows)).toBe(7);
   });
 
+  test('anti-doppio: Diario stesso giorno/terreno ma ore diverse (sessione genuina) non scartato', () => {
+    const attivita = [
+      { oreMacchina: 3, oreNette: 3, data: '2026-03-10', terrenoId: 't1', tipoLavoro: 'potatura' }
+    ];
+    const oreRows = [
+      {
+        lavoro: { terrenoId: 't1', tipoLavoro: 'potatura' },
+        ora: { data: new Date(2026, 2, 10), oreMacchina: 5, stato: 'validate', macchinaId: 'm1' }
+      }
+    ];
+    // 5 validate + 3 Diario diverso = 8 (non scarta il 3)
+    expect(aggregaOreMacchineTotali(attivita, oreRows)).toBe(8);
+  });
 
-  test('riga macchinaId+attrezzoId 5.5h → KPI sessione +5.5 (non +11)', () => {
+  test('KPI attribuisce trattore+attrezzo come Report tabella; allineato a somma mezzi', () => {
+    const oreRows = [
+      {
+        lavoro: { terrenoId: 't1' },
+        ora: {
+          data: new Date(2026, 2, 10),
+          oreMacchina: 5.5,
+          stato: 'validate',
+          macchinaId: 'trattore',
+          attrezzoId: 'erpice'
+        }
+      }
+    ];
+    // Stessa base tabella Report: 5.5 + 5.5 = 11
+    expect(aggregaOreMacchineTotali([], oreRows)).toBe(11);
     const lines = [
       { macchinaId: 'trattore', ore: 5.5, sessionId: 'ora:L1:o1', lavoroId: 'L1', dataIso: '2026-03-10' },
       { macchinaId: 'erpice', ore: 5.5, sessionId: 'ora:L1:o1', lavoroId: 'L1', dataIso: '2026-03-10' }
