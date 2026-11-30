@@ -17,8 +17,7 @@ import {
 import { RaccoltaFrutta } from '../models/RaccoltaFrutta.js';
 import {
   getStatisticheAggregate,
-  getProduzioneTemporaleAggregata,
-  getCostiTemporaleAggregati
+  getProduzioneTemporaleAggregata
 } from './frutteto-statistiche-aggregate-service.js';
 
 /**
@@ -540,17 +539,24 @@ export async function getCostiTemporale(fruttetoId = null, anniIndietro = 3) {
       frutteti = await getAllFrutteti();
     }
     if (frutteti.length === 0) {
-      return { anni: [], manodopera: [], macchine: [], prodotti: [], cantina: [], altro: [], totale: [] };
+      return {
+        anni: [],
+        manodopera: [],
+        macchine: [],
+        prodotti: [],
+        cantina: [],
+        altro: [],
+        totale: [],
+        vociMacchineIncomplete: []
+      };
     }
-    if (fruttetoId && frutteti.length === 1) {
-      try {
-        return await getCostiTemporaleAggregati(fruttetoId, anniIndietro);
-      } catch (error) {}
-    }
+    // Sempre al volo: servono vociMacchineIncomplete per il segnale sotto i grafici.
     const costiPerAnno = {};
     for (let anno = annoInizio; anno <= annoCorrente; anno++) {
       costiPerAnno[anno] = { manodopera: 0, macchine: 0, prodotti: 0, cantina: 0, altro: 0, totale: 0 };
     }
+    /** @type {Array<object>} */
+    const vociMacchineIncomplete = [];
     const promesseCosti = frutteti.map((f) =>
       Promise.all(
         Array.from({ length: anniIndietro }, (_, i) => {
@@ -568,6 +574,9 @@ export async function getCostiTemporale(fruttetoId = null, anniIndietro = 3) {
         costiPerAnno[anno].cantina += 0;
         costiPerAnno[anno].altro += 0;
         costiPerAnno[anno].totale += spese.speseTotaleAnno || 0;
+        if (Array.isArray(spese.vociMacchineIncomplete) && spese.vociMacchineIncomplete.length) {
+          vociMacchineIncomplete.push(...spese.vociMacchineIncomplete);
+        }
       });
     });
     return {
@@ -577,10 +586,20 @@ export async function getCostiTemporale(fruttetoId = null, anniIndietro = 3) {
       prodotti: Object.keys(costiPerAnno).sort((a, b) => Number(a) - Number(b)).map((anno) => costiPerAnno[anno].prodotti),
       cantina: Object.keys(costiPerAnno).sort((a, b) => Number(a) - Number(b)).map((anno) => costiPerAnno[anno].cantina),
       altro: Object.keys(costiPerAnno).sort((a, b) => Number(a) - Number(b)).map((anno) => costiPerAnno[anno].altro),
-      totale: Object.keys(costiPerAnno).sort((a, b) => Number(a) - Number(b)).map((anno) => costiPerAnno[anno].totale)
+      totale: Object.keys(costiPerAnno).sort((a, b) => Number(a) - Number(b)).map((anno) => costiPerAnno[anno].totale),
+      vociMacchineIncomplete
     };
   } catch (error) {
-    return { anni: [], manodopera: [], macchine: [], prodotti: [], cantina: [], altro: [], totale: [] };
+    return {
+      anni: [],
+      manodopera: [],
+      macchine: [],
+      prodotti: [],
+      cantina: [],
+      altro: [],
+      totale: [],
+      vociMacchineIncomplete: []
+    };
   }
 }
 

@@ -14,9 +14,28 @@ import {
     readReportChartColors,
     seriesColorAt
 } from '../../report/js/report-chart-colors.js';
+import { listMacchineSenzaTariffaIds } from '../../report/services/report-economici-aggregate.js';
+import { hrefMacchineSenzaTariffa } from '../../report/services/report-macchine-shared.js';
+import { resolvePath } from '../../../core/js/gfv-path.js';
+
+const HREF_GESTIONE_MACCHINE = resolvePath('../../../core/admin/gestione-macchine-standalone.html');
 
 function reportPalette() {
     return readReportChartColors();
+}
+
+function renderMacchineIncomplete(voci) {
+    const el = document.getElementById('macchine-incomplete-links');
+    if (!el) return;
+    const ids = listMacchineSenzaTariffaIds(voci || []);
+    if (!ids.length) {
+        el.style.display = 'none';
+        el.innerHTML = '';
+        return;
+    }
+    const href = hrefMacchineSenzaTariffa(ids, HREF_GESTIONE_MACCHINE);
+    el.style.display = 'block';
+    el.innerHTML = `Costi macchine incompleti: ${ids.length} mezzi senza tariffa oraria — <a href="${href}">Parco Macchine</a>`;
 }
 
 function hexWithAlpha(hex, alpha) {
@@ -248,7 +267,10 @@ async function loadCharts() {
             updateChartMaturazione(qualitaFrutta);
             updateChartColore(qualitaFrutta);
         }
-        if (costiTemporale) updateChartCostiTempo(costiTemporale);
+        if (costiTemporale) {
+            updateChartCostiTempo(costiTemporale);
+            renderMacchineIncomplete(costiTemporale.vociMacchineIncomplete || []);
+        }
     } catch (err) {
         showAlert('Errore caricamento grafici: ' + err.message, 'error');
     }

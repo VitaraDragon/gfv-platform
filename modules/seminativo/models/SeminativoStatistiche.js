@@ -38,6 +38,9 @@ export function riepilogoCampagne(input = {}) {
     const spesa = spese[id] || {};
     const costoManodopera = euro(spesa.costoManodopera);
     const costoMacchine = euro(spesa.costoMacchine);
+    const vociMacchineIncomplete = Array.isArray(spesa.vociMacchineIncomplete)
+      ? spesa.vociMacchineIncomplete
+      : [];
     const costoProdotti = spesa.costoProdotti != null
       ? euro(spesa.costoProdotti)
       : euro(
@@ -61,7 +64,8 @@ export function riepilogoCampagne(input = {}) {
       costoManodopera,
       costoMacchine,
       costoProdotti,
-      costoTotale: euro(costoLavori + costoProdotti)
+      costoTotale: euro(costoLavori + costoProdotti),
+      vociMacchineIncomplete
     };
   });
 }
@@ -80,6 +84,7 @@ export function totaliStatistiche(righe) {
   const resaPrevistaMedia = haPrevista > 0
     ? euro(conPrevista.reduce((sum, row) => sum + (row.resaPrevistaQliHa * Number(row.superficieEttari)), 0) / haPrevista)
     : null;
+  const vociMacchineIncomplete = rows.flatMap((row) => row.vociMacchineIncomplete || []);
   return {
     campagne: rows.length,
     produzioneQli,
@@ -89,6 +94,7 @@ export function totaliStatistiche(righe) {
     costoManodopera,
     costoMacchine,
     costoProdotti,
-    costoTotale
+    costoTotale,
+    vociMacchineIncomplete
   };
 }

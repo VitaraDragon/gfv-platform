@@ -8,7 +8,7 @@ import { getAllLavori } from '../../../core/services/lavori-service.js';
 import { dataIsoLavorazione } from '../models/OrticolaLavorazione.js';
 import { dettaglioSpeseCampagna, intervalloCampagna } from '../models/OrticolaSpese.js';
 import { getAllTrattamentiOrticole } from './trattamenti-service.js';
-import { costoOreMacchinaAllaData } from '../../../core/services/tariffa-macchina.js';
+import { costoOreMacchinaConVoce } from '../../report/services/report-macchine-shared.js';
 
 export { dettaglioSpeseCampagna, intervalloCampagna };
 
@@ -24,7 +24,9 @@ async function costoMacchineDiario(attivita) {
   } catch (err) {
     hasParco = false;
   }
-  if (!hasParco) return attivita.map((att) => ({ ...att, costoMacchine: 0 }));
+  if (!hasParco) {
+    return attivita.map((att) => ({ ...att, costoMacchine: 0, vociMacchineIncomplete: [] }));
+  }
 
   const { getMacchina } = await import('../../parco-macchine/services/macchine-service.js');
   const cache = {};
@@ -45,15 +47,23 @@ async function costoMacchineDiario(attivita) {
     const ore = Number(att.oreMacchina) || 0;
     const dataAtt = att.data != null ? att.data : null;
     let costoMacchine = 0;
+    /** @type {Array<object>} */
+    const vociMacchineIncomplete = [];
     if (ore > 0) {
-      const macchina = await getMacchinaCached(att.macchinaId);
-      if (macchina) costoMacchine += costoOreMacchinaAllaData(macchina, ore, dataAtt);
+      if (att.macchinaId) {
+        const macchina = await getMacchinaCached(att.macchinaId);
+        const { costo, voce } = costoOreMacchinaConVoce(macchina, att.macchinaId, ore, dataAtt);
+        if (costo > 0) costoMacchine += costo;
+        if (voce) vociMacchineIncomplete.push(voce);
+      }
       if (att.attrezzoId && att.attrezzoId !== att.macchinaId) {
         const attrezzo = await getMacchinaCached(att.attrezzoId);
-        if (attrezzo) costoMacchine += costoOreMacchinaAllaData(attrezzo, ore, dataAtt);
+        const { costo, voce } = costoOreMacchinaConVoce(attrezzo, att.attrezzoId, ore, dataAtt);
+        if (costo > 0) costoMacchine += costo;
+        if (voce) vociMacchineIncomplete.push(voce);
       }
     }
-    out.push({ ...att, costoMacchine });
+    out.push({ ...att, costoMacchine, vociMacchineIncomplete });
   }
   return out;
 }
@@ -66,7 +76,10 @@ async function conCostiLavori(lavori) {
     out.push({
       ...lavoro,
       costoManodopera: costi.costoManodopera || 0,
-      costoMacchine: costi.costoMacchine || 0
+      costoMacchine: costi.costoMacchine || 0,
+      vociMacchineIncomplete: Array.isArray(costi.vociMacchineIncomplete)
+        ? costi.vociMacchineIncomplete
+        : []
     });
   }
   return out;

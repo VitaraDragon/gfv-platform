@@ -127,6 +127,62 @@ export function resolveCostoOraMacchina(macchineById, mezzoId, dataIso = null) {
 }
 
 /**
+ * Costo ore × tariffa (solo valori noti, come `costoOreMacchinaAllaData`) + eventuale
+ * voce incompleta per `listMacchineSenzaTariffaIds` (spese/compensi).
+ * Non cambia gli importi: tariffa assente → costo 0 e voce con prezzoMancante
+ * (escluse dismesse).
+ *
+ * @param {object|null|undefined} macchina doc anagrafica (o null se non trovata)
+ * @param {string} macchinaId
+ * @param {number|string|null|undefined} ore
+ * @param {string|Date|null|undefined} dataIso
+ * @returns {{ costo: number, voce: object|null }}
+ */
+export function costoOreMacchinaConVoce(macchina, macchinaId, ore, dataIso) {
+  const mid = String(macchinaId || '');
+  const oreN = Number(ore) || 0;
+  if (!mid || oreN <= 0) return { costo: 0, voce: null };
+
+  const resolved = macchina
+    ? resolveCostoOraMacchina(new Map([[mid, macchina]]), mid, dataIso)
+    : { inAnagrafica: false, costoOra: null, missing: true, dismessa: false };
+
+  if (resolved.missing) {
+    if (resolved.dismessa) return { costo: 0, voce: null };
+    return {
+      costo: 0,
+      voce: {
+        categoria: 'macchine',
+        prezzoMancante: true,
+        macchinaId: mid,
+        ore: oreN,
+        dismessa: false
+      }
+    };
+  }
+
+  return { costo: oreN * resolved.costoOra, voce: null };
+}
+
+/**
+ * Link Gestione Macchine: 1 mezzo → scheda; più mezzi → elenco filtrato `?ids=`.
+ * @param {string[]} ids
+ * @param {string} baseHref path a gestione-macchine-standalone.html
+ * @returns {string}
+ */
+export function hrefMacchineSenzaTariffa(ids, baseHref) {
+  const list = Array.isArray(ids) ? ids.filter(Boolean).map(String) : [];
+  const base = String(baseHref || '');
+  if (list.length === 1) {
+    return `${base}?macchinaId=${encodeURIComponent(list[0])}`;
+  }
+  if (list.length > 1) {
+    return `${base}?ids=${encodeURIComponent(list.join(','))}`;
+  }
+  return base;
+}
+
+/**
  * Costo macchine da mappa ore×mezzo — stessa logica di Economici (`costiFromOreBundle` / diario).
  * @param {Record<string, number>} oreMacchinaPerId
  * @param {Map<string, number>} macchineById
