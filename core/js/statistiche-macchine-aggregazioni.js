@@ -6,6 +6,7 @@
 import { dateLikeToLocalCalendarIso } from './date-format-it.js';
 import { chiaveLavoroDiario } from '../../modules/report/services/report-economici-aggregate.js';
 import { isLavoroAziendalePerOreReport } from '../../modules/report/services/report-labour-ore-periodo.js';
+import { oreSessioneMacchinaFromLines } from '../../modules/report/services/report-macchine-aggregate.js';
 
 /**
  * Chiave cache filtri (tenant escluso).
@@ -180,18 +181,90 @@ export function isDiarioGiaCopertoDaValidate(att, chiaviOre) {
 }
 
 /**
+ * True se la riga ha almeno un mezzo (come `bumpOreMacchinaPerMezzo` / linee Report).
+ * Senza mezzo la sessione non entra nel Report Macchine → esclusa anche dal totale Statistiche.
+ * @param {{ macchinaId?: *, attrezzoId?: * }|null|undefined} row
+ * @returns {boolean}
+ */
+export function rigaHaMezzoMacchina(row) {
+    if (!row) return false;
+    if (row.macchinaId) return true;
+    if (row.attrezzoId) return true;
+    return false;
+}
+
+/**
  * Ore attribuite a un mezzo (trattore e, se diverso, attrezzo) — stessa regola Report.
+ * Senza mezzo → 0 (non nel perimetro Report Macchine).
  * @param {{ oreMacchina?: number, macchinaId?: *, attrezzoId?: * }|null|undefined} row
  * @returns {number}
  */
 export function oreMacchinaAttribuite(row) {
     const ore = Number(row && row.oreMacchina) || 0;
     if (!(ore > 0)) return 0;
+    if (!rigaHaMezzoMacchina(row)) return 0;
     let n = 0;
     if (row.macchinaId) n += 1;
     if (row.attrezzoId && String(row.attrezzoId) !== String(row.macchinaId || '')) n += 1;
-    if (n === 0) return ore; // sessione senza id mezzo: conta una volta
     return ore * n;
+}
+
+/**
+ * Linee «una per sessione» da validate + Diario puro (solo con mezzo).
+ * Stesso perimetro delle linee Report: senza macchinaId/attrezzoId non contano.
+ * Il totale è `oreSessioneMacchinaFromLines` (funzione condivisa col Report).
+ *
+ * @param {{ lavoro?: Object, ora?: Object, lavoroId?: string }[]} oreRows
+ * @param {Array} attivita
+ * @param {{ terrenoById?: Map<string, object>|Record<string, object>|null }} [opts]
+ * @returns {Array<{ sessionId: string, ore: number, macchinaId?: *, dataIso?: string|null, lavoroId?: *, attivitaId?: * }>}
+ */
+export function lineeSessioneDaOreEDiario(oreRows, attivita, opts = {}) {
+    /** @type {Array<{ sessionId: string, ore: number, macchinaId?: *, dataIso?: string|null, lavoroId?: *, attivitaId?: * }>} */
+    const lines = [];
+    const chiaviOre = buildChiaviDiarioDaOreRows(oreRows);
+    const terrenoMap = asTerrenoMap(opts.terrenoById);
+
+    (oreRows || []).forEach((row) => {
+        const ora = row?.ora;
+        if (!rigaHaMezzoMacchina(ora)) return;
+        const ore = Number(ora?.oreMacchina) || 0;
+        if (!(ore > 0)) return;
+        const dataIso = dateLikeToLocalCalendarIso(ora.data);
+        const lavoroId = row.lavoroId != null ? String(row.lavoroId) : '';
+        const oraId = ora.id != null ? String(ora.id) : '';
+        const operaioId = ora.operaioId != null ? String(ora.operaioId) : '';
+        const sessionId = `ora:${lavoroId}:${oraId || `${dataIso || ''}|${operaioId}|${ore}`}`;
+        lines.push({
+            sessionId,
+            ore,
+            macchinaId: ora.macchinaId || ora.attrezzoId,
+            dataIso,
+            lavoroId: lavoroId || null
+        });
+    });
+
+    (attivita || []).forEach((att) => {
+        if (!isDiarioMacchinaAmmissibile(att, chiaviOre, terrenoMap)) return;
+        if (!rigaHaMezzoMacchina(att)) return;
+        const ore = Number(att.oreMacchina) || 0;
+        if (!(ore > 0)) return;
+        const dataIso = dateLikeToLocalCalendarIso(att.data)
+            || (typeof att.data === 'string' ? String(att.data).slice(0, 10) : '');
+        const tipoLavoro = att.tipoLavoro || '';
+        const sessionId = att.id
+            ? `att:${att.id}`
+            : `att:${att.terrenoId || ''}|${dataIso || ''}|${tipoLavoro}`;
+        lines.push({
+            sessionId,
+            ore,
+            macchinaId: att.macchinaId || att.attrezzoId,
+            dataIso: dataIso || null,
+            attivitaId: att.id ? String(att.id) : null
+        });
+    });
+
+    return lines;
 }
 
 /**
@@ -213,30 +286,16 @@ function isDiarioMacchinaAmmissibile(att, chiaviOre, terrenoMap) {
 }
 
 /**
- * KPI ore macchina: sessioni validate (una volta) + Diario puro non già coperto.
- * Non usa `oreMacchinaAttribuite`: 10 h trattore+attrezzo = 10, non 20.
- * Per mezzo (top/tabella) resta l’attribuzione separata.
+ * KPI ore macchina: stesso totale del Report (`oreSessioneMacchinaFromLines`).
+ * Sessioni validate + Diario puro non già coperto; solo con mezzo; una volta per sessione
+ * (10 h trattore+attrezzo = 10). Per mezzo (top/tabella) resta l’attribuzione separata.
  * @param {Array} attivita
- * @param {{ ora: Object, lavoro?: Object }[]} oreRows
+ * @param {{ ora: Object, lavoro?: Object, lavoroId?: string }[]} oreRows
  * @param {{ terrenoById?: Map<string, object>|Record<string, object>|null }} [opts]
  * @returns {number}
  */
 export function aggregaOreMacchineTotali(attivita, oreRows, opts = {}) {
-    let totaleOre = 0;
-    const chiaviOre = buildChiaviDiarioDaOreRows(oreRows);
-    const terrenoMap = asTerrenoMap(opts.terrenoById);
-
-    (oreRows || []).forEach(({ ora }) => {
-        if (ora?.oreMacchina && ora.oreMacchina > 0) {
-            totaleOre += ora.oreMacchina;
-        }
-    });
-
-    (attivita || []).forEach((att) => {
-        if (!isDiarioMacchinaAmmissibile(att, chiaviOre, terrenoMap)) return;
-        totaleOre += att.oreMacchina;
-    });
-    return parseFloat(totaleOre.toFixed(2));
+    return oreSessioneMacchinaFromLines(lineeSessioneDaOreEDiario(oreRows, attivita, opts));
 }
 
 /**
@@ -350,7 +409,8 @@ export function aggregaOreMacchinaVsLavoratore(attivita, oreRows, opts = {}) {
             if (!tid || !terrenoMap.has(tid)) return;
         }
         const copertoMacchina = (att?.oreMacchina > 0) && isDiarioGiaCopertoDaValidate(att, chiaviOre);
-        if (att?.oreMacchina > 0 && !copertoMacchina) {
+        // Ore macchina: solo con mezzo (stesso perimetro Report / KPI).
+        if (att?.oreMacchina > 0 && !copertoMacchina && rigaHaMezzoMacchina(att)) {
             oreMacchina += att.oreMacchina;
         }
         // oreNette: anche Diario senza ore macchina (es. solo manodopera proprietario)
@@ -361,7 +421,7 @@ export function aggregaOreMacchinaVsLavoratore(attivita, oreRows, opts = {}) {
 
     (oreRows || []).forEach(({ ora }) => {
         if (ora?.oreNette) oreLavoratore += ora.oreNette;
-        if (ora?.oreMacchina) oreMacchina += ora.oreMacchina;
+        if (ora?.oreMacchina && rigaHaMezzoMacchina(ora)) oreMacchina += ora.oreMacchina;
     });
 
     return {
@@ -383,6 +443,7 @@ export function aggregaOreMacchinePerMese(attivita, oreRows, opts = {}) {
 
     (attivita || []).forEach((att) => {
         if (!isDiarioMacchinaAmmissibile(att, chiaviOre, terrenoMap)) return;
+        if (!rigaHaMezzoMacchina(att)) return;
         const iso = dateLikeToLocalCalendarIso(att.data)
             || (typeof att.data === 'string' ? String(att.data).slice(0, 10) : '');
         if (!iso || iso.length < 7) return;
@@ -392,6 +453,7 @@ export function aggregaOreMacchinePerMese(attivita, oreRows, opts = {}) {
 
     (oreRows || []).forEach(({ ora }) => {
         if (!(ora?.oreMacchina > 0)) return;
+        if (!rigaHaMezzoMacchina(ora)) return;
         const iso = dateLikeToLocalCalendarIso(ora.data);
         if (!iso) return;
         const mese = iso.substring(0, 7);
