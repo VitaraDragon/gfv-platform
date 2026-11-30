@@ -184,6 +184,38 @@ describe('statistiche-manodopera-blocco', () => {
     expect(result.oreValidateAnno).toBe(5.5);
   });
 
+  test('scarto 3,5h: ore su terreno cliente escluse anche se mappa non filtrata; Caposquadra in tipo', () => {
+    // Scenario ritest: Stats contava +3,5h su terreno CT presente in mappa senza filtro.
+    const result = calcolaBloccoManodoperaAnnata({
+      anno: 2026,
+      oggi: new Date(2026, 5, 15),
+      oreRows: [
+        { operaioId: 'a', lavoroId: 'az', oreNette: 10, stato: 'validate', data: new Date(2026, 2, 10) },
+        { operaioId: 'b', lavoroId: 'su-ct', oreNette: 3.5, stato: 'validate', data: new Date(2026, 2, 11) },
+        { operaioId: 'c', lavoroId: 'az2', oreNette: 5, stato: 'validate', data: new Date(2026, 3, 1) }
+      ],
+      lavori: [
+        { id: 'az', stato: 'completato', dataInizio: new Date(2026, 2, 1), terrenoId: 't1' },
+        // Lavoro senza clienteId ma su terreno cliente → fuori (stesso perimetro Report)
+        { id: 'su-ct', stato: 'completato', dataInizio: new Date(2026, 2, 1), terrenoId: 't-ct' },
+        { id: 'az2', stato: 'completato', dataInizio: new Date(2026, 3, 1), terrenoId: 't1' }
+      ],
+      terreniById: {
+        t1: { nome: 'Campo' },
+        't-ct': { nome: 'Cliente', clienteId: 'cli-1' }
+      },
+      usersById: {
+        a: { nome: 'Mario', cognome: 'Rossi', tipoOperaio: '', ruoli: ['operaio'] },
+        b: { nome: 'CT', cognome: 'X', tipoOperaio: '', ruoli: ['operaio'] },
+        c: { nome: 'Anna', cognome: 'Bianchi', tipoOperaio: '', ruoli: ['caposquadra'] }
+      }
+    });
+    expect(result.oreValidateAnno).toBe(15);
+    expect(result.orePerTipo.find((t) => t.tipo === 'Non specificato')?.ore).toBe(10);
+    expect(result.orePerTipo.find((t) => t.tipo === 'Caposquadra')?.ore).toBe(5);
+    expect(result.orePerTipo.some((t) => t.tipo === 'Non classificato')).toBe(false);
+  });
+
   test('KPI da-validare e lavori completati usano tinte CSS distinte', () => {
     const html = readFileSync(
       resolve(process.cwd(), 'core/statistiche-standalone.html'),

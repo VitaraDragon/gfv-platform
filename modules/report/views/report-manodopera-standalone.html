@@ -763,7 +763,7 @@
         + byOp.map((r) => `
         <div class="m-card${selectedOperaioId === r.operaioId ? ' selected' : ''}" data-operaio-id="${escapeHtml(r.operaioId)}">
           <div class="title">${escapeHtml(r.nome)}${warnBadge(r)}</div>
-          <div class="meta">${escapeHtml(labelTipoOperaio(r.tipo))} · ${escapeHtml(fmtNum(r.ore, 1))} h · lavori ${escapeHtml(fmtLavoriCell(r))} · terreni ${r.nTerreni}</div>
+          <div class="meta">${escapeHtml(labelTipoOperaio(r))} · ${escapeHtml(fmtNum(r.ore, 1))} h · lavori ${escapeHtml(fmtLavoriCell(r))} · terreni ${r.nTerreni}</div>
           <div class="tot${(r.partialCosto || r.tariffaMissing) ? ' warn-text' : ''}">${escapeHtml(fmtEuro(r.costo, r.partialCosto || r.tariffaMissing))} €</div>
           <div class="amounts">
             <div><span>Tariffa</span><br>${escapeHtml(r.tariffaMissing ? '—' : fmtEuro(r.tariffa, false))} €/h</div>
@@ -828,7 +828,7 @@
       return {
         title: row ? row.nome : 'Dettaglio ore',
         sub: row
-          ? `${labelTipoOperaio(row.tipo)} · ${fmtNum(row.ore, 1)} h · ${fmtEuro(row.costo, row.partialCosto || row.tariffaMissing)} €`
+          ? `${labelTipoOperaio(row)} · ${fmtNum(row.ore, 1)} h · ${fmtEuro(row.costo, row.partialCosto || row.tariffaMissing)} €`
           : 'Lavori e giorni nel periodo filtrato',
         html
       };
@@ -899,7 +899,7 @@
         const sel = selectedOperaioId === r.operaioId ? ' row-selected' : '';
         html += `<tr class="row-click${sel}" data-operaio-id="${escapeHtml(r.operaioId)}">
           <td>${escapeHtml(r.nome)}</td>
-          <td>${escapeHtml(labelTipoOperaio(r.tipo))}</td>
+          <td>${escapeHtml(labelTipoOperaio(r))}</td>
           <td class="num">${escapeHtml(fmtNum(r.ore, 1))}</td>
           <td class="num${r.tariffaMissing ? ' warn-text' : ''}">${escapeHtml(r.tariffaMissing ? '—' : fmtEuro(r.tariffa, false))}</td>
           ${costoCell(r)}

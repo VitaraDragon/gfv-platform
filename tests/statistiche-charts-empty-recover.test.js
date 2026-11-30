@@ -19,7 +19,7 @@ function mountDiaryAndMachines() {
     </div>
     <div class="charts-grid">
       <div class="chart-card">
-        <h3>Top 5 Macchine</h3>
+        <h3>Macchine più utilizzate</h3>
         <div class="chart-container" data-chart-id="chart-top-macchine">
           <canvas id="chart-top-macchine"></canvas>
         </div>
