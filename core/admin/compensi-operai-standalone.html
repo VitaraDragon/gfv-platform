@@ -383,7 +383,8 @@
         import { listMacchineSenzaTariffaIds } from '../../modules/report/services/report-economici-aggregate.js';
         import {
             costoOreMacchinaConVoce,
-            hrefMacchineSenzaTariffa
+            hrefMacchineSenzaTariffa,
+            resolveMezzoOreMacchina
         } from '../../modules/report/services/report-macchine-shared.js';
 
         const HREF_GESTIONE_MACCHINE = 'gestione-macchine-standalone.html';
@@ -638,18 +639,27 @@
                     let costoMacchina = 0;
                     /** @type {Array<object>} */
                     const vociRiga = [];
-                    if (hasParcoMacchineModule && ora.macchinaId && oreMacchina > 0) {
-                        const macchina = macchineMap[ora.macchinaId] || null;
-                        const { costo, voce } = costoOreMacchinaConVoce(
-                            macchina,
-                            ora.macchinaId,
-                            oreMacchina,
-                            ora.data || dataOra
-                        );
-                        if (costo > 0) costoMacchina = costo;
-                        if (voce) {
-                            vociRiga.push(voce);
-                            vociMacchineIncomplete.push(voce);
+                    if (hasParcoMacchineModule && oreMacchina > 0) {
+                        const lavoro = { id: ctx.lavoroId, ...(ctx.lavoroData || {}) };
+                        const mezzo = resolveMezzoOreMacchina(ora, lavoro);
+                        const mezziIds = [];
+                        if (mezzo.macchinaId) mezziIds.push(String(mezzo.macchinaId));
+                        if (mezzo.attrezzoId && String(mezzo.attrezzoId) !== String(mezzo.macchinaId || '')) {
+                            mezziIds.push(String(mezzo.attrezzoId));
+                        }
+                        for (const mid of mezziIds) {
+                            const macchina = macchineMap[mid] || null;
+                            const { costo, voce } = costoOreMacchinaConVoce(
+                                macchina,
+                                mid,
+                                oreMacchina,
+                                ora.data || dataOra
+                            );
+                            if (costo > 0) costoMacchina += costo;
+                            if (voce) {
+                                vociRiga.push(voce);
+                                vociMacchineIncomplete.push(voce);
+                            }
                         }
                     }
 

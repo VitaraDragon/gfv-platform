@@ -1,6 +1,14 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-11-30 — Segnale «mezzi senza tariffa» in spese e Compensi.**
+**Ultimo aggiornamento documentazione: 2026-11-30 — Fix avviso mezzi (attrezzi) + cache Costi nel tempo.**
+
+## 2026-11-30 — Fix avviso «mezzi senza tariffa»: attrezzi + performance Statistiche
+
+Su `fix/pr564-avviso-mezzo-economici` (PR verso develop, base `dcded26a` / #564). Nessun merge, nessun deploy. Niente functions/rules/indici/Tony/Stripe. LANDING_ATTIVA / TONY_BUSSA_ATTIVO / URL_SITO / DOMINIO_CONFERMATO invariati. Economici non toccato.
+
+- `calcolaCostiLavoro` (vigneto/frutteto) e Compensi: stesso perimetro di Economici (`resolveMezzoOreMacchina` / eredità dal lavoro) → trattore **e** attrezzo nell’avviso e nel costo.
+- Statistiche «Costi nel tempo»: ripristinato `getCostiTemporaleAggregati` per i numeri; voci avviso solo sull’anno corrente (niente ricalcolo multi-anno a ogni visita).
+- Test: `calcola-costi-lavoro-mezzo` (eredità mezzo, list attrezzi, costo = bumpOre + tariffa).
 
 ## 2026-11-30 — Segnale «mezzi senza tariffa» anche in spese e Compensi
 
