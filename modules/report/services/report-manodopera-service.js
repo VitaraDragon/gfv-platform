@@ -31,6 +31,7 @@ import {
   resolveTariffaOperaioWithMissing
 } from './report-labour-shared.js';
 import {
+  buildChiaviDiarioDaOreValidate,
   dataIsoFromOra,
   isLavoroAziendalePerOreReport,
   isoBoundsFromPeriod,
@@ -39,7 +40,6 @@ import {
 } from './report-labour-ore-periodo.js';
 import {
   assembleManodoperaReport,
-  buildChiaviLavoroDiario,
   buildProprietarioLines,
   isManodoperaDataReady,
   prepareManodoperaExportData,
@@ -338,8 +338,14 @@ export async function loadManodoperaPeriodBundle(start, end, opts = {}) {
   const linesDaValidare = daValidare.lines;
   const oreDaValidare = daValidare.oreDaValidare;
 
-  // Stesso anti-doppio di Economici: diario diretto se già coperto da un lavoro completato.
-  const chiaviLavoro = buildChiaviLavoroDiario(lavoriCompletatiInRange);
+  // Anti-doppio su ora.data (validate), non dataInizio / non solo completati.
+  const chiaviLavoro = buildChiaviDiarioDaOreValidate(
+    lavoriForOre,
+    oreByLavoroId,
+    isoFrom,
+    isoTo,
+    { campoOre: 'oreNette' }
+  );
   const propLines = buildProprietarioLines(attivitaDocs, terrenoById, tariffe, chiaviLavoro);
   const linkedProp = buildProprietarioFromLinkedAttivita(
     lavoriCompletatiInRange,

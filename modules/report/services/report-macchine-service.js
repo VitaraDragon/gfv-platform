@@ -32,6 +32,7 @@ import {
   loadLavoriInRange
 } from './report-labour-shared.js';
 import {
+  buildChiaviDiarioDaOreValidate,
   dataIsoFromOra,
   isLavoroAziendalePerOreReport,
   isoBoundsFromPeriod,
@@ -116,6 +117,8 @@ function buildLinesFromOre(lavoriForOre, oreByLavoroId, ctx) {
       const operaioId = ora.operaioId ? String(ora.operaioId) : null;
       const user = operaioId ? usersById.get(operaioId) : null;
       const dataIso = dataIsoFromOra(ora) || dataIsoFromAny(lav.dataInizio || lav.data);
+      const oraId = oraDoc && oraDoc.id != null ? String(oraDoc.id) : '';
+      const sessionId = `ora:${lav.id || ''}:${oraId || `${dataIso || ''}|${operaioId || ''}|${Number(ora.oreMacchina) || 0}`}`;
 
       for (const [mid, ore] of Object.entries(perMezzo)) {
         const meta = macchineMetaById.get(String(mid)) || {};
@@ -124,6 +127,7 @@ function buildLinesFromOre(lavoriForOre, oreByLavoroId, ctx) {
           nome: macchinaLabel(meta, mid),
           tipoMezzo: meta.tipoMacchina || meta.tipo || '',
           ore,
+          sessionId,
           ...metaT,
           dataIso,
           tipoLavoro,
@@ -204,18 +208,17 @@ function buildLinesDaValidare(lavoriDocs, oreByLavoroId, ctx) {
 }
 
 /**
- * Diario proprietario con ore macchina (anti-doppio chiave lavoro come Economici).
+ * Diario proprietario con ore macchina.
+ * Anti-doppio su chiave terreno|ora.data|tipo (non dataInizio / non solo completati).
+ *
+ * @param {object[]} attivitaDocs
+ * @param {Set<string>} chiaviOreValidate
+ * @param {Map<string, object>} terrenoById
+ * @param {Map<string, number>} macchineCostoById
+ * @param {Map<string, object>} macchineMetaById
  */
-function buildLinesFromAttivita(attivitaDocs, lavoriInRange, terrenoById, macchineCostoById, macchineMetaById) {
-  const chiavi = new Set();
-  for (const lav of lavoriInRange || []) {
-    if (!lav || !lav.terrenoId) continue;
-    chiavi.add(chiaveLavoroDiario(
-      lav.terrenoId,
-      dataIsoFromAny(lav.dataInizio || lav.data),
-      lav.tipoLavoro || ''
-    ));
-  }
+function buildLinesFromAttivita(attivitaDocs, chiaviOreValidate, terrenoById, macchineCostoById, macchineMetaById) {
+  const chiavi = chiaviOreValidate instanceof Set ? chiaviOreValidate : new Set();
 
   /** @type {import('./report-macchine-aggregate.js').MacchineLine[]} */
   const lines = [];
@@ -228,6 +231,7 @@ function buildLinesFromAttivita(attivitaDocs, lavoriInRange, terrenoById, macchi
 
     const perMezzo = oreMacchinaMapFromAttivita(a);
     const metaT = terrenoMeta(terrenoById, a.terrenoId);
+    const sessionId = a.id ? `att:${a.id}` : `att:${metaT.terrenoId || ''}|${dataIso || ''}|${tipoLavoro}`;
     for (const [mid, ore] of Object.entries(perMezzo)) {
       if (!(ore > 0)) continue;
       const meta = macchineMetaById.get(String(mid)) || {};
@@ -236,6 +240,7 @@ function buildLinesFromAttivita(attivitaDocs, lavoriInRange, terrenoById, macchi
         nome: macchinaLabel(meta, mid),
         tipoMezzo: meta.tipoMacchina || meta.tipo || '',
         ore,
+        sessionId,
         ...metaT,
         dataIso,
         tipoLavoro,
@@ -438,9 +443,16 @@ export async function loadMacchinePeriodBundle(start, end, opts = {}) {
   };
   const oreLines = buildLinesFromOre(lavoriForOre, oreByLavoroId, lineCtx);
   const daValidare = buildLinesDaValidare(lavoriDocsOre, oreByLavoroId, lineCtx);
+  const chiaviDiario = buildChiaviDiarioDaOreValidate(
+    lavoriForOre,
+    oreByLavoroId,
+    isoFrom,
+    isoTo,
+    { campoOre: 'oreMacchina' }
+  );
   const diarioLines = buildLinesFromAttivita(
     attivitaDocs,
-    lavoriCompletatiInRange,
+    chiaviDiario,
     terrenoById,
     macchineCostoById,
     macchineMetaById

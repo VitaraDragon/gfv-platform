@@ -162,6 +162,28 @@ describe('statistiche-manodopera-blocco', () => {
     expect(result.orePerMese[2].ore).toBe(10);
   });
 
+  test('perimetro Report: annullato/senza terreno fuori; senza dataInizio o in corso dentro', () => {
+    const result = calcolaBloccoManodoperaAnnata({
+      anno: 2026,
+      oggi: new Date(2026, 5, 15),
+      oreRows: [
+        { operaioId: 'a', lavoroId: 'no-start', oreNette: 3.5, stato: 'validate', data: new Date(2026, 2, 10) },
+        { operaioId: 'a', lavoroId: 'in-corso', oreNette: 2, stato: 'validate', data: new Date(2026, 3, 10) },
+        { operaioId: 'a', lavoroId: 'ann', oreNette: 8, stato: 'validate', data: new Date(2026, 2, 11) },
+        { operaioId: 'a', lavoroId: 'ghost', oreNette: 7, stato: 'validate', data: new Date(2026, 2, 12) }
+      ],
+      lavori: [
+        { id: 'no-start', stato: 'completato', terrenoId: 't1' },
+        { id: 'in-corso', stato: 'in_corso', dataInizio: new Date(2025, 10, 1), terrenoId: 't1' },
+        { id: 'ann', stato: 'annullato', dataInizio: new Date(2026, 1, 1), terrenoId: 't1' },
+        { id: 'ghost', stato: 'completato', dataInizio: new Date(2026, 1, 1), terrenoId: 'missing' }
+      ],
+      terreniById: { t1: { nome: 'Campo' } },
+      usersById: { a: { nome: 'Mario', cognome: 'Rossi', tipoOperaio: '', ruoli: ['operaio'] } }
+    });
+    expect(result.oreValidateAnno).toBe(5.5);
+  });
+
   test('KPI da-validare e lavori completati usano tinte CSS distinte', () => {
     const html = readFileSync(
       resolve(process.cwd(), 'core/statistiche-standalone.html'),

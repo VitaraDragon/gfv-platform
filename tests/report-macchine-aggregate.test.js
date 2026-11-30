@@ -272,6 +272,8 @@ describe('Report Macchine — aggregazione', () => {
     expect(empty.empty).toBe(true);
     const report = assembleMacchineReport({ lines: linesBase, linesDaValidare: [] });
     expect(report.byMezzo.length).toBe(2);
+    // KPI = ore sessione (l1:8 + l2:4), non somma mezzi (12+4=16)
+    expect(report.kpi.oreTotali).toBe(12);
     const exp = prepareMacchineExportData(report, { periodoLabel: '2026' });
     expect(exp.perMezzo[0].tipo).toBeTruthy();
     expect(exp.kpi.oreTotali).toBe(report.kpi.oreTotali);
