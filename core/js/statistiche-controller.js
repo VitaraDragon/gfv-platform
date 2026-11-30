@@ -11,6 +11,7 @@ import {
 } from '../../shared/js/terreno-archivio.js';
 import { formatIsoDateToItalianShort } from './date-format-it.js';
 import { fetchLavoriWithOreOperai } from '../services/manodopera-lavori-ore-loader.js';
+import { resolvePeriodoMacchineAnnata } from './statistiche-ore-report.js';
 import {
     periodoCacheKey,
     collectOreValidateFiltrate,
@@ -20,6 +21,8 @@ import {
     aggregaOreMacchinaVsLavoratore,
     aggregaOreMacchinePerMese
 } from './statistiche-macchine-aggregazioni.js';
+
+export { resolvePeriodoMacchineAnnata } from './statistiche-ore-report.js';
 
 function formatPeriodoFiltroText(dataDa, dataA) {
     if (dataDa && dataA) {
@@ -944,7 +947,7 @@ export async function loadStatistiche(currentTenantId, dependencies, callbacks, 
             sideLoads.push(callbacks.loadStatisticheTerreni());
         }
         if (hasParcoMacchineModule && callbacks.loadStatisticheMacchine) {
-            sideLoads.push(callbacks.loadStatisticheMacchine(periodo));
+            sideLoads.push(callbacks.loadStatisticheMacchine(resolvePeriodoMacchineAnnata(periodo)));
         }
         if (sideLoads.length) {
             await Promise.all(sideLoads);

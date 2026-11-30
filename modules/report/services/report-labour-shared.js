@@ -120,23 +120,31 @@ export async function loadAttivitaInRange(tenantId, start, end, opts = {}) {
 
 /**
  * Lavori nel range: campo `dataInizio` Timestamp.
+ * Default = dataInizio tra start e end (Economici / costi su lavoro).
+ * Con `startedOnOrBeforeEnd: true` → dataInizio ≤ end (Manodopera/Macchine ore su ora.data:
+ * include lavori iniziati prima del periodo che possono avere ore nell’annata).
+ *
  * @param {string} tenantId
  * @param {Date} start
  * @param {Date} end
- * @param {{ logPrefix?: string }} [opts]
+ * @param {{ logPrefix?: string, startedOnOrBeforeEnd?: boolean }} [opts]
  * @returns {Promise<object[]>}
  */
 export async function loadLavoriInRange(tenantId, start, end, opts = {}) {
   const logPrefix = opts.logPrefix || '[report-labour]';
+  const startedOnOrBeforeEnd = !!opts.startedOnOrBeforeEnd;
   const t0 = dateToTimestamp(start);
   const t1 = dateToTimestamp(end);
+  const whereClause = startedOnOrBeforeEnd
+    ? [['dataInizio', '<=', t1]]
+    : [
+      ['dataInizio', '>=', t0],
+      ['dataInizio', '<=', t1]
+    ];
   try {
     const docs = await getCollectionData('lavori', {
       tenantId,
-      where: [
-        ['dataInizio', '>=', t0],
-        ['dataInizio', '<=', t1]
-      ],
+      where: whereClause,
       orderBy: 'dataInizio',
       orderDirection: 'desc'
     });
@@ -148,7 +156,16 @@ export async function loadLavoriInRange(tenantId, start, end, opts = {}) {
         orderBy: 'dataInizio',
         orderDirection: 'desc'
       });
-      return (docs || []).filter((l) => inRange(l.dataInizio || l.data, start, end));
+      return (docs || []).filter((l) => {
+        if (startedOnOrBeforeEnd) {
+          const x = l && (l.dataInizio || l.data);
+          if (!x) return false;
+          // stesso criterio di inRange sul solo bound superiore
+          const endOk = inRange(x, new Date(0), end);
+          return endOk;
+        }
+        return inRange(l.dataInizio || l.data, start, end);
+      });
     } catch (e2) {
       console.warn(`${logPrefix} lavori`, e2 && e2.message);
       return [];

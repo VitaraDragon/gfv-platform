@@ -483,8 +483,9 @@
           <div class="kpi-sub">Ricavi − costi</div>
         </div>
         <div class="kpi">
-          <div class="label">Ettari lavorati</div>
+          <div class="label">${escapeHtml(k.ettariLabel || 'Superficie servita')}</div>
           <div class="value">${escapeHtml(fmtNum(k.ettari, 2))}</div>
+          <div class="kpi-sub">Ettari distinti dei terreni clienti</div>
         </div>
         <div class="kpi">
           <div class="label">Clienti</div>
@@ -729,7 +730,7 @@
       html += '<div class="table-wrap desktop-only"><table class="data" id="tbl-cliente"><thead><tr>';
       html += thSort('clienteNome', 'Cliente', false);
       html += thSort('nLavori', 'Lavori', true);
-      html += thSort('ettari', 'Ettari', true);
+      html += thSort('ettari', 'Superficie', true);
       html += thSort('ore', 'Ore', true);
       html += thSort('ricavi', 'Ricavi €', true);
       html += thSort('costi', 'Costi €', true);
@@ -753,6 +754,27 @@
         </tr>`;
       }
       html += '</tbody></table></div>';
+
+      const byTipo = data.byTipo || [];
+      if (byTipo.length) {
+        html += '<h2 class="section desktop-only">Per tipo di lavorazione</h2>';
+        html += '<p class="muted desktop-only" style="margin-bottom:8px;">Ettari distinti per tipo (niente totale che somma tipi diversi).</p>';
+        html += '<div class="table-wrap desktop-only"><table class="data" id="tbl-tipo"><thead><tr>';
+        html += '<th>Tipo</th><th class="num">Lavori</th><th class="num">Ettari</th><th class="num">Ore</th><th class="num">Ricavi €</th><th class="num">Costi €</th>';
+        html += '</tr></thead><tbody>';
+        for (const t of byTipo) {
+          html += `<tr>
+            <td>${escapeHtml(t.tipoLavoro || '—')}</td>
+            <td class="num">${escapeHtml(String(t.nLavori || 0))}</td>
+            <td class="num">${escapeHtml(fmtNum(t.ettari, 2))}</td>
+            <td class="num">${escapeHtml(fmtNum(t.ore, 1))}</td>
+            <td class="num${t.partialRicavi || t.ricavi == null ? ' warn-text' : ''}">${escapeHtml(fmtEuro(t.ricavi, t.partialRicavi))}</td>
+            <td class="num${t.partialCosti || t.costi == null ? ' warn-text' : ''}">${escapeHtml(fmtEuro(t.costi, t.partialCosti))}</td>
+          </tr>`;
+        }
+        html += '</tbody></table></div>';
+      }
+
       tablesHost.innerHTML = html;
       renderMobileCards(byCliente);
     }
@@ -906,7 +928,7 @@
       wsKpi.addRow(['Ricavi €', exportData.kpi.ricavi]);
       wsKpi.addRow(['Costi €', exportData.kpi.costi]);
       wsKpi.addRow(['Margine €', exportData.kpi.margine]);
-      wsKpi.addRow(['Ettari', exportData.kpi.ettari]);
+      wsKpi.addRow([exportData.kpi.ettariLabel || 'Superficie servita', exportData.kpi.ettari]);
       wsKpi.addRow(['Clienti', exportData.kpi.nClienti]);
       wsKpi.addRow(['Lavori', exportData.kpi.nLavori]);
       wsKpi.addRow(['Preventivi in attesa', exportData.kpi.preventiviInAttesa]);
