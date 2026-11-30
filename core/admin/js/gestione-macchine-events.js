@@ -45,7 +45,8 @@ function syncCostoOraValidoDalVisibility() {
         (costoOraOriginale == null && nuovo != null && !Number.isNaN(nuovo)) ||
         (costoOraOriginale != null && (nuovo == null || Number.isNaN(nuovo) || Number(nuovo) !== Number(costoOraOriginale)));
     const editing = !!(document.getElementById('macchina-id')?.value);
-    const show = editing && changed && costoOraOriginale != null && nuovo != null && !Number.isNaN(nuovo);
+    // Mostra anche se si svuota la tariffa (serve la data da cui manca).
+    const show = editing && changed && costoOraOriginale != null;
     gruppo.style.display = show ? 'block' : 'none';
     if (show && dataInput && !dataInput.value) dataInput.value = oggiIsoLocale();
 }

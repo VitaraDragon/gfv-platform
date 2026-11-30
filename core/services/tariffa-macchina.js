@@ -5,6 +5,30 @@
  * @module core/services/tariffa-macchina
  */
 
+const TZ_ITALIA = 'Europe/Rome';
+
+/**
+ * Giorno di calendario in Europe/Rome (YYYY-MM-DD).
+ * @param {Date} d
+ * @returns {string|null}
+ */
+function dateToRomeIso(d) {
+  if (!(d instanceof Date) || Number.isNaN(d.getTime())) return null;
+  try {
+    return new Intl.DateTimeFormat('sv-SE', {
+      timeZone: TZ_ITALIA,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).format(d);
+  } catch (_) {
+    const y = d.getFullYear();
+    const mo = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${mo}-${day}`;
+  }
+}
+
 /**
  * @param {unknown} v
  * @returns {string|null} YYYY-MM-DD oppure null («da sempre»)
@@ -17,16 +41,13 @@ export function normalizzaDataIso(v) {
   }
   if (v && typeof v.toDate === 'function') {
     try {
-      return normalizzaDataIso(v.toDate().toISOString());
+      return dateToRomeIso(v.toDate());
     } catch (_) {
       return null;
     }
   }
-  if (v instanceof Date && !Number.isNaN(v.getTime())) {
-    const y = v.getFullYear();
-    const mo = String(v.getMonth() + 1).padStart(2, '0');
-    const d = String(v.getDate()).padStart(2, '0');
-    return `${y}-${mo}-${d}`;
+  if (v instanceof Date) {
+    return dateToRomeIso(v);
   }
   return null;
 }
@@ -59,6 +80,7 @@ function confrontaValidoDal(a, b) {
 /**
  * Tariffa valida alla data indicata.
  * Se lo storico manca, restituisce `costoOra` corrente.
+ * Una voce con `costoOra: null` toglie la tariffa da quella data.
  *
  * @param {{ costoOra?: number|null, storicoCostoOra?: Array<{ costoOra?: number|null, validoDal?: string|null }>|null }|null|undefined} macchina
  * @param {string|Date|null|undefined} dataIso
@@ -72,13 +94,12 @@ export function tariffaMacchinaAllaData(macchina, dataIso) {
   }
 
   const giorno = normalizzaDataIso(dataIso) || '9999-12-31';
-  /** @type {{ costo: number, validoDal: string|null }|null} */
+  /** @type {{ costo: number|null, validoDal: string|null }|null} */
   let best = null;
 
   for (const entry of storico) {
-    if (!entry) continue;
+    if (!entry || typeof entry !== 'object') continue;
     const costo = toCosto(entry.costoOra);
-    if (costo == null) continue;
     const dal = normalizzaDataIso(entry.validoDal);
     if (dal != null && dal > giorno) continue;
     if (!best || confrontaValidoDal(dal, best.validoDal) >= 0) {
@@ -104,8 +125,18 @@ export function costoOreMacchinaAllaData(macchina, ore, dataIso) {
 }
 
 /**
+ * @param {string|null} a
+ * @param {string|null} b
+ */
+function stessoValidoDal(a, b) {
+  return a === b || (a == null && b == null);
+}
+
+/**
  * Costruisce il nuovo `storicoCostoOra` quando cambia la tariffa.
  * Al primo cambio: la tariffa precedente vale «da sempre» (`validoDal: null`).
+ * Se si svuota `costoOra`, aggiunge `{ costoOra: null, validoDal }`.
+ * Stesso `validoDal` → sostituisce la voce invece di aggiungerne un'altra.
  *
  * @param {{ costoOra?: number|null, storicoCostoOra?: Array<object>|null }|null|undefined} macchinaPrima
  * @param {number|null} nuovoCostoOra
@@ -136,8 +167,13 @@ export function buildStoricoCostoOraOnChange(macchinaPrima, nuovoCostoOra, valid
     storico = [{ costoOra: oldCosto, validoDal: null }];
   }
 
-  if (nextCosto != null) {
-    storico = [...storico, { costoOra: nextCosto, validoDal: dal }];
+  const nuovaVoce = { costoOra: nextCosto, validoDal: dal };
+  const idx = storico.findIndex((e) => stessoValidoDal(e.validoDal, dal));
+  if (idx >= 0) {
+    storico = storico.slice();
+    storico[idx] = nuovaVoce;
+  } else {
+    storico = [...storico, nuovaVoce];
   }
 
   return storico;

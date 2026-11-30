@@ -632,7 +632,18 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
     
     // Mappa per aggregare ore per operaio
     const orePerOperaio = {};
+    /** @type {Record<string, { macchinaId: string, orePerData: Record<string, number> }>} */
     const macchineMap = {};
+    const dataIsoLavoroFallback = normalizzaDataIso(lavoro?.dataFine || lavoro?.dataInizio || null) || '_';
+
+    function bumpMacchinaOre(mid, ore, dataKey) {
+      if (!mid || !(ore > 0)) return;
+      if (!macchineMap[mid]) {
+        macchineMap[mid] = { macchinaId: mid, orePerData: {} };
+      }
+      const k = dataKey || '_';
+      macchineMap[mid].orePerData[k] = (macchineMap[mid].orePerData[k] || 0) + ore;
+    }
     
     oreSnapshot.forEach((oraDoc) => {
       const ora = oraDoc.data();
@@ -653,32 +664,10 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
       }
       orePerOperaio[operaioId].oreTotali += oreNette;
       
-      // Aggrega ore macchina (trattore)
       const oreMacchina = ora.oreMacchina || 0;
-      const macchinaId = ora.macchinaId;
-      const attrezzoId = ora.attrezzoId;
-      
-      // Aggrega ore trattore
-      if (macchinaId && oreMacchina > 0) {
-        if (!macchineMap[macchinaId]) {
-          macchineMap[macchinaId] = {
-            macchinaId: macchinaId,
-            oreTotali: 0
-          };
-        }
-        macchineMap[macchinaId].oreTotali += oreMacchina;
-      }
-      
-      // Aggrega ore attrezzo
-      if (attrezzoId && oreMacchina > 0) {
-        if (!macchineMap[attrezzoId]) {
-          macchineMap[attrezzoId] = {
-            macchinaId: attrezzoId,
-            oreTotali: 0
-          };
-        }
-        macchineMap[attrezzoId].oreTotali += oreMacchina;
-      }
+      const dataKey = normalizzaDataIso(ora.data) || dataIsoLavoroFallback;
+      bumpMacchinaOre(ora.macchinaId, oreMacchina, dataKey);
+      bumpMacchinaOre(ora.attrezzoId, oreMacchina, dataKey);
     });
     
     // Calcola costo manodopera da ore operai (se modulo Manodopera attivo)
@@ -728,32 +717,10 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
             oreTotaliProprietario += oreNette;
             oreValidate += Number(oreNette) || 0;
             
-            // Aggrega anche ore macchina dalle attività
             const oreMacchina = attivita.oreMacchina || 0;
-            const macchinaId = attivita.macchinaId;
-            const attrezzoId = attivita.attrezzoId;
-            
-            // Aggrega ore trattore
-            if (macchinaId && oreMacchina > 0) {
-              if (!macchineMap[macchinaId]) {
-                macchineMap[macchinaId] = {
-                  macchinaId: macchinaId,
-                  oreTotali: 0
-                };
-              }
-              macchineMap[macchinaId].oreTotali += oreMacchina;
-            }
-            
-            // Aggrega ore attrezzo
-            if (attrezzoId && oreMacchina > 0) {
-              if (!macchineMap[attrezzoId]) {
-                macchineMap[attrezzoId] = {
-                  macchinaId: attrezzoId,
-                  oreTotali: 0
-                };
-              }
-              macchineMap[attrezzoId].oreTotali += oreMacchina;
-            }
+            const dataKey = normalizzaDataIso(attivita.data) || dataIsoLavoroFallback;
+            bumpMacchinaOre(attivita.macchinaId, oreMacchina, dataKey);
+            bumpMacchinaOre(attivita.attrezzoId, oreMacchina, dataKey);
           });
           
           // Calcola costo manodopera proprietario
@@ -779,13 +746,13 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
     if (hasParcoMacchineModule) {
       const { getMacchina } = await import('../../../modules/parco-macchine/services/macchine-service.js');
       
-      // Calcola costo per tutte le macchine (trattori e attrezzi)
       for (const [macchinaId, datiMacchina] of Object.entries(macchineMap)) {
         try {
           const macchina = await getMacchina(macchinaId);
-          const dataIsoLavoro = normalizzaDataIso(lavoro.dataFine || lavoro.dataInizio || null);
-          if (macchina && tariffaMacchinaAllaData(macchina, dataIsoLavoro) != null) {
-            const costo = costoOreMacchinaAllaData(macchina, datiMacchina.oreTotali, dataIsoLavoro);
+          if (!macchina) continue;
+          for (const [dataKey, ore] of Object.entries(datiMacchina.orePerData || {})) {
+            const dataIso = dataKey === '_' ? null : dataKey;
+            const costo = costoOreMacchinaAllaData(macchina, ore, dataIso);
             if (costo > 0) costoMacchine += costo;
           }
         } catch (error) {

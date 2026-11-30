@@ -379,6 +379,7 @@
             fetchLavoriWithOreOperai,
             forEachOraInBundle
         } from '../services/manodopera-lavori-ore-loader.js';
+        import { costoOreMacchinaAllaData } from '../services/tariffa-macchina.js';
 
         const app = getAppInstance();
         const auth = getAuthInstance();
@@ -625,8 +626,8 @@
                     let costoMacchina = 0;
                     if (hasParcoMacchineModule && ora.macchinaId && oreMacchina > 0) {
                         const macchina = macchineMap[ora.macchinaId];
-                        if (macchina && macchina.costoOra) {
-                            costoMacchina = oreMacchina * macchina.costoOra;
+                        if (macchina) {
+                            costoMacchina = costoOreMacchinaAllaData(macchina, oreMacchina, ora.data || dataOra);
                         }
                     }
 

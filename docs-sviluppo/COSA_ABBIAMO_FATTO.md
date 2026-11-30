@@ -11,6 +11,13 @@ Su `feat/costo-orario-macchine-aiuto` (PR verso develop). Nessun merge, nessun d
 - Link «N mezzi senza tariffa» da Economici → `gestione-macchine-standalone.html` (trattori+attrezzi); 1 mezzo apre la scheda (`?macchinaId=`), più mezzi filtra (`?ids=`). Dismesse e 0 ore escluse.
 - Test: `stima-costo-orario`, `tariffa-macchina`, `report-macchine-shared`, `report-macchine-aggregate`.
 
+### Correzioni PR #560 (stesso branch)
+
+- Compensi operai: tariffa per data ora (non più `macchina.costoOra` diretto).
+- `normalizzaDataIso` su Timestamp/Date → giorno Europe/Rome (non UTC).
+- Svuotare `costoOra` scrive voce storico `null`; stesso `validoDal` sostituisce la voce.
+- `calcolaCostiLavoro` (vigneto/frutteto): tariffa per data di ogni ora; `aggregaSpeseVignetoAnno` attività dirette: data attività.
+
 ## 2026-11-27 — Statistiche Macchine: KPI che si aggiornano, filtri giusti, una sola lettura
 
 Su `fix/statistiche-macchine-kpi-filtri-cache` (PR verso develop). Nessun merge, nessun deploy. Niente functions/rules/indici. LANDING_ATTIVA / TONY_BUSSA_ATTIVO / URL_SITO / DOMINIO_CONFERMATO invariati. Tony non toccato.

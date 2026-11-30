@@ -4,6 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildStoricoCostoOraOnChange,
+  normalizzaDataIso,
   tariffaMacchinaAllaData
 } from '../core/services/tariffa-macchina.js';
 import { costiMacchineFromOreMap } from '../modules/report/services/report-macchine-shared.js';
@@ -49,6 +50,63 @@ describe('tariffaMacchinaAllaData', () => {
       { costoOra: 30, validoDal: null },
       { costoOra: 45, validoDal: '2026-03-15' }
     ]);
+  });
+
+  it('togliere la tariffa: voce null da quella data', () => {
+    const storico = buildStoricoCostoOraOnChange(
+      {
+        costoOra: 50,
+        storicoCostoOra: [
+          { costoOra: 30, validoDal: null },
+          { costoOra: 50, validoDal: '2025-07-01' }
+        ]
+      },
+      null,
+      '2026-02-01'
+    );
+    expect(storico).toEqual([
+      { costoOra: 30, validoDal: null },
+      { costoOra: 50, validoDal: '2025-07-01' },
+      { costoOra: null, validoDal: '2026-02-01' }
+    ]);
+    const m = { costoOra: null, storicoCostoOra: storico };
+    expect(tariffaMacchinaAllaData(m, '2025-08-01')).toBe(50);
+    expect(tariffaMacchinaAllaData(m, '2026-02-01')).toBe(null);
+    expect(tariffaMacchinaAllaData(m, '2026-06-01')).toBe(null);
+  });
+
+  it('stessa data: sostituisce la voce invece di aggiungerne un\'altra', () => {
+    const storico = buildStoricoCostoOraOnChange(
+      {
+        costoOra: 40,
+        storicoCostoOra: [
+          { costoOra: 30, validoDal: null },
+          { costoOra: 40, validoDal: '2026-03-15' }
+        ]
+      },
+      55,
+      '2026-03-15'
+    );
+    expect(storico).toEqual([
+      { costoOra: 30, validoDal: null },
+      { costoOra: 55, validoDal: '2026-03-15' }
+    ]);
+  });
+
+  it('Timestamp a 00:30 Europe/Rome non usa il giorno UTC precedente', () => {
+    // 1 luglio 2025 00:30 CEST = 30 giugno 2025 22:30 UTC
+    const ts = {
+      toDate: () => new Date('2025-06-30T22:30:00.000Z')
+    };
+    expect(normalizzaDataIso(ts)).toBe('2025-07-01');
+    const m = {
+      costoOra: 50,
+      storicoCostoOra: [
+        { costoOra: 30, validoDal: null },
+        { costoOra: 50, validoDal: '2025-07-01' }
+      ]
+    };
+    expect(tariffaMacchinaAllaData(m, ts)).toBe(50);
   });
 });
 
