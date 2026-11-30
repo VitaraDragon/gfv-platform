@@ -17,7 +17,8 @@ import {
 import { RaccoltaFrutta } from '../models/RaccoltaFrutta.js';
 import {
   getStatisticheAggregate,
-  getProduzioneTemporaleAggregata
+  getProduzioneTemporaleAggregata,
+  getCostiTemporaleAggregati
 } from './frutteto-statistiche-aggregate-service.js';
 
 /**
@@ -550,7 +551,26 @@ export async function getCostiTemporale(fruttetoId = null, anniIndietro = 3) {
         vociMacchineIncomplete: []
       };
     }
-    // Sempre al volo: servono vociMacchineIncomplete per il segnale sotto i grafici.
+
+    // Singolo frutteto: numeri dal cache aggregato (veloce). Voci avviso solo sull'anno corrente.
+    if (fruttetoId && frutteti.length === 1) {
+      try {
+        const aggregati = await getCostiTemporaleAggregati(fruttetoId, anniIndietro);
+        let vociMacchineIncomplete = [];
+        try {
+          const speseAnno = await aggregaSpeseFruttetoAnno(fruttetoId, annoCorrente);
+          vociMacchineIncomplete = Array.isArray(speseAnno.vociMacchineIncomplete)
+            ? speseAnno.vociMacchineIncomplete
+            : [];
+        } catch (_) {
+          /* avviso opzionale: grafico resta sui numeri aggregati */
+        }
+        return { ...aggregati, vociMacchineIncomplete };
+      } catch (error) {
+        // Continua con calcolo al volo
+      }
+    }
+
     const costiPerAnno = {};
     for (let anno = annoInizio; anno <= annoCorrente; anno++) {
       costiPerAnno[anno] = { manodopera: 0, macchine: 0, prodotti: 0, cantina: 0, altro: 0, totale: 0 };

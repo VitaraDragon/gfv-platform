@@ -15,7 +15,7 @@ import {
   getDocumentData
 } from '../../../core/services/firebase-service.js';
 import { costoOreMacchinaAllaData, normalizzaDataIso, tariffaMacchinaAllaData } from '../../../core/services/tariffa-macchina.js';
-import { costoOreMacchinaConVoce } from '../../report/services/report-macchine-shared.js';
+import { costoOreMacchinaConVoce, resolveMezzoOreMacchina } from '../../report/services/report-macchine-shared.js';
 
 /**
  * Normalizza tipo lavoro per mappatura (lowercase, rimuovi spazi)
@@ -682,10 +682,14 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
       }
       orePerOperaio[operaioId].oreTotali += oreNette;
       
+      // Aggrega ore macchina (trattore + attrezzo): stesso perimetro di Economici
       const oreMacchina = ora.oreMacchina || 0;
+      const mezzo = resolveMezzoOreMacchina(ora, lavoro);
       const dataKey = normalizzaDataIso(ora.data) || dataIsoLavoroFallback;
-      bumpMacchinaOre(ora.macchinaId, oreMacchina, dataKey);
-      bumpMacchinaOre(ora.attrezzoId, oreMacchina, dataKey);
+      bumpMacchinaOre(mezzo.macchinaId, oreMacchina, dataKey);
+      if (mezzo.attrezzoId && String(mezzo.attrezzoId) !== String(mezzo.macchinaId || '')) {
+        bumpMacchinaOre(mezzo.attrezzoId, oreMacchina, dataKey);
+      }
     });
     
     // Calcola costo manodopera da ore operai (se modulo Manodopera attivo)

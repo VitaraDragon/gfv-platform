@@ -18,7 +18,8 @@ import {
 import { Vendemmia } from '../models/Vendemmia.js';
 import { 
   getStatisticheAggregate,
-  getProduzioneTemporaleAggregata
+  getProduzioneTemporaleAggregata,
+  getCostiTemporaleAggregati
 } from './vigneto-statistiche-aggregate-service.js';
 
 /**
@@ -679,12 +680,28 @@ export async function getCostiTemporale(vignetoId = null, anniIndietro = 3) {
         vociMacchineIncomplete: []
       };
     }
-    
-    // Costi al volo (anche singolo vigneto): servono vociMacchineIncomplete
-    // per il segnale «mezzi senza tariffa» sotto i grafici.
-    
+
+    // Singolo vigneto: numeri dal cache aggregato (veloce). Voci avviso solo sull'anno corrente.
+    if (vignetoId && vigneti.length === 1) {
+      try {
+        const aggregati = await getCostiTemporaleAggregati(vignetoId, anniIndietro);
+        let vociMacchineIncomplete = [];
+        try {
+          const speseAnno = await aggregaSpeseVignetoAnno(vignetoId, annoCorrente);
+          vociMacchineIncomplete = Array.isArray(speseAnno.vociMacchineIncomplete)
+            ? speseAnno.vociMacchineIncomplete
+            : [];
+        } catch (_) {
+          /* avviso opzionale: grafico resta sui numeri aggregati */
+        }
+        return { ...aggregati, vociMacchineIncomplete };
+      } catch (error) {
+        // Continua con calcolo al volo
+      }
+    }
+
     const costiPerAnno = {};
-    
+
     // Inizializza tutti gli anni
     for (let anno = annoInizio; anno <= annoCorrente; anno++) {
       costiPerAnno[anno] = {
@@ -696,12 +713,9 @@ export async function getCostiTemporale(vignetoId = null, anniIndietro = 3) {
         totale: 0
       };
     }
-    
-    // Ottimizzazione: carica costi per tutti i vigneti in parallelo (una chiamata per vigneto)
-    const { aggregaSpeseVignetoAnno } = await import('./lavori-vigneto-service.js');
-    
-    // Crea array di promesse per caricare tutti i costi in parallelo (una per vigneto, poi aggrega per anno)
-    const promesseCosti = vigneti.map(vigneto => 
+
+    // Multi-vigneto (o fallback): aggregaSpese in parallelo
+    const promesseCosti = vigneti.map(vigneto =>
       Promise.all(
         Array.from({ length: anniIndietro }, (_, i) => {
           const anno = annoInizio + i;
@@ -709,14 +723,12 @@ export async function getCostiTemporale(vignetoId = null, anniIndietro = 3) {
         })
       )
     );
-    
-    // Esegui tutte le chiamate in parallelo
+
     const risultatiPerVigneto = await Promise.all(promesseCosti);
-    
+
     /** @type {Array<object>} */
     const vociMacchineIncomplete = [];
 
-    // Aggrega i risultati per anno
     risultatiPerVigneto.forEach(risultatiVigneto => {
       risultatiVigneto.forEach(({ anno, spese }) => {
         costiPerAnno[anno].manodopera += spese.speseManodoperaAnno || 0;
@@ -730,7 +742,7 @@ export async function getCostiTemporale(vignetoId = null, anniIndietro = 3) {
         }
       });
     });
-    
+
     return {
       anni: Object.keys(costiPerAnno).map(Number).sort((a, b) => a - b),
       manodopera: Object.keys(costiPerAnno).sort((a, b) => Number(a) - Number(b)).map(anno => costiPerAnno[anno].manodopera),
