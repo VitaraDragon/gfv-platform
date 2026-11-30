@@ -99,6 +99,8 @@ export class Macchina extends Base {
     
     // Costo orario macchina (opzionale, per calcolo costi nei compensi)
     this.costoOra = data.costoOra !== undefined ? parseFloat(data.costoOra) : null;
+    // Storico tariffe: [{ costoOra, validoDal }] — validoDal null = da sempre
+    this.storicoCostoOra = Array.isArray(data.storicoCostoOra) ? data.storicoCostoOra : null;
     
     // Campi specifici TRATTORE
     this.cavalli = data.cavalli !== undefined ? parseFloat(data.cavalli) : null;

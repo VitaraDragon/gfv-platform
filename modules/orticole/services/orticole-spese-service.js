@@ -8,6 +8,7 @@ import { getAllLavori } from '../../../core/services/lavori-service.js';
 import { dataIsoLavorazione } from '../models/OrticolaLavorazione.js';
 import { dettaglioSpeseCampagna, intervalloCampagna } from '../models/OrticolaSpese.js';
 import { getAllTrattamentiOrticole } from './trattamenti-service.js';
+import { costoOreMacchinaAllaData } from '../../../core/services/tariffa-macchina.js';
 
 export { dettaglioSpeseCampagna, intervalloCampagna };
 
@@ -27,14 +28,13 @@ async function costoMacchineDiario(attivita) {
 
   const { getMacchina } = await import('../../parco-macchine/services/macchine-service.js');
   const cache = {};
-  async function costoOra(id) {
-    if (!id) return 0;
+  async function getMacchinaCached(id) {
+    if (!id) return null;
     if (!Object.prototype.hasOwnProperty.call(cache, id)) {
       try {
-        const macchina = await getMacchina(id);
-        cache[id] = macchina && macchina.costoOra ? Number(macchina.costoOra) : 0;
+        cache[id] = await getMacchina(id);
       } catch (err) {
-        cache[id] = 0;
+        cache[id] = null;
       }
     }
     return cache[id];
@@ -43,11 +43,14 @@ async function costoMacchineDiario(attivita) {
   const out = [];
   for (const att of attivita) {
     const ore = Number(att.oreMacchina) || 0;
+    const dataAtt = att.data != null ? att.data : null;
     let costoMacchine = 0;
     if (ore > 0) {
-      costoMacchine += ore * await costoOra(att.macchinaId);
+      const macchina = await getMacchinaCached(att.macchinaId);
+      if (macchina) costoMacchine += costoOreMacchinaAllaData(macchina, ore, dataAtt);
       if (att.attrezzoId && att.attrezzoId !== att.macchinaId) {
-        costoMacchine += ore * await costoOra(att.attrezzoId);
+        const attrezzo = await getMacchinaCached(att.attrezzoId);
+        if (attrezzo) costoMacchine += costoOreMacchinaAllaData(attrezzo, ore, dataAtt);
       }
     }
     out.push({ ...att, costoMacchine });

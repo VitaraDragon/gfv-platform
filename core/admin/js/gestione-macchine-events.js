@@ -11,12 +11,129 @@ import { showAlert, escapeHtml } from './gestione-macchine-utils.js';
 import { formatDateTimeItalianReadable } from '../../js/date-format-it.js';
 import { isTipoFlotta } from '../../../modules/parco-macchine/lib/macchine-tipo-utils.js';
 import { chiaveBadgeStatoGuasto } from '../../services/guasto-stati.js';
+import { stimaCostoOrario } from '../../services/stima-costo-orario.js';
+import { buildStoricoCostoOraOnChange } from '../../services/tariffa-macchina.js';
 
 function dateInputValue(val) {
     if (!val) return '';
     const d = val.toDate ? val.toDate() : new Date(val);
     if (isNaN(d.getTime())) return '';
     return d.toISOString().split('T')[0];
+}
+
+function oggiIsoLocale() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+}
+
+/** Costo orario originale della macchina aperta in modifica (per storico tariffe). */
+let costoOraOriginale = null;
+/** Ultima stima calcolata nel pannello. */
+let ultimaStimaCostoOra = null;
+
+function syncCostoOraValidoDalVisibility() {
+    const gruppo = document.getElementById('gruppo-costo-ora-valido-dal');
+    const input = document.getElementById('macchina-costo-ora');
+    const dataInput = document.getElementById('macchina-costo-ora-valido-dal');
+    if (!gruppo || !input) return;
+    const raw = input.value;
+    const nuovo = raw === '' || raw == null ? null : parseFloat(raw);
+    const changed =
+        (costoOraOriginale == null && nuovo != null && !Number.isNaN(nuovo)) ||
+        (costoOraOriginale != null && (nuovo == null || Number.isNaN(nuovo) || Number(nuovo) !== Number(costoOraOriginale)));
+    const editing = !!(document.getElementById('macchina-id')?.value);
+    // Mostra anche se si svuota la tariffa (serve la data da cui manca).
+    const show = editing && changed && costoOraOriginale != null;
+    gruppo.style.display = show ? 'block' : 'none';
+    if (show && dataInput && !dataInput.value) dataInput.value = oggiIsoLocale();
+}
+
+function syncStimaGasolioVisibility() {
+    const isTrattore = document.getElementById('tipo-trattore')?.checked || false;
+    const row = document.getElementById('stima-gasolio-row');
+    const avviso = document.getElementById('stima-gasolio-avviso');
+    if (row) row.style.display = isTrattore ? 'grid' : 'none';
+    if (avviso) avviso.style.display = isTrattore ? 'block' : 'none';
+    if (!isTrattore) {
+        const litri = document.getElementById('stima-litri-ora');
+        const prezzo = document.getElementById('stima-prezzo-litro');
+        if (litri) litri.value = '';
+        if (prezzo) prezzo.value = '';
+    }
+}
+
+/**
+ * Setup aiuto costo orario + pannello stima + data validità tariffa.
+ */
+export function setupCostoOraAiuto() {
+    const costoInput = document.getElementById('macchina-costo-ora');
+    if (costoInput) {
+        costoInput.addEventListener('input', syncCostoOraValidoDalVisibility);
+        costoInput.addEventListener('change', syncCostoOraValidoDalVisibility);
+    }
+
+    const tipoTrattore = document.getElementById('tipo-trattore');
+    const tipoAttrezzo = document.getElementById('tipo-attrezzo');
+    const tipoFlotta = document.getElementById('tipo-flotta');
+    [tipoTrattore, tipoAttrezzo, tipoFlotta].forEach((el) => {
+        if (el) el.addEventListener('change', syncStimaGasolioVisibility);
+    });
+
+    const btnToggle = document.getElementById('btn-stima-costo-ora');
+    const pannello = document.getElementById('pannello-stima-costo-ora');
+    if (btnToggle && pannello) {
+        btnToggle.addEventListener('click', () => {
+            const open = pannello.style.display !== 'none';
+            pannello.style.display = open ? 'none' : 'block';
+            if (!open) syncStimaGasolioVisibility();
+        });
+    }
+
+    const btnCalcola = document.getElementById('btn-calcola-stima-costo-ora');
+    if (btnCalcola) {
+        btnCalcola.addEventListener('click', () => {
+            const errEl = document.getElementById('stima-costo-ora-errore');
+            const risEl = document.getElementById('stima-costo-ora-risultato');
+            const usaBtn = document.getElementById('btn-usa-stima-costo-ora');
+            const r = stimaCostoOrario({
+                prezzo: document.getElementById('stima-prezzo')?.value,
+                anniUso: document.getElementById('stima-anni')?.value,
+                oreAnno: document.getElementById('stima-ore-anno')?.value,
+                manutenzioneAnno: document.getElementById('stima-manutenzione')?.value,
+                litriOra: document.getElementById('stima-litri-ora')?.value,
+                prezzoLitro: document.getElementById('stima-prezzo-litro')?.value
+            });
+            if (!r.ok) {
+                ultimaStimaCostoOra = null;
+                if (errEl) {
+                    errEl.style.display = 'block';
+                    errEl.textContent = r.errore;
+                }
+                if (risEl) risEl.style.display = 'none';
+                if (usaBtn) usaBtn.style.display = 'none';
+                return;
+            }
+            ultimaStimaCostoOra = r.stima;
+            if (errEl) errEl.style.display = 'none';
+            if (risEl) {
+                risEl.style.display = 'inline';
+                risEl.textContent = `Stima: ${r.stima.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €/ora`;
+            }
+            if (usaBtn) usaBtn.style.display = 'inline-block';
+        });
+    }
+
+    const btnUsa = document.getElementById('btn-usa-stima-costo-ora');
+    if (btnUsa) {
+        btnUsa.addEventListener('click', () => {
+            if (ultimaStimaCostoOra == null || !costoInput) return;
+            costoInput.value = String(ultimaStimaCostoOra);
+            syncCostoOraValidoDalVisibility();
+        });
+    }
 }
 
 // ============================================
@@ -317,6 +434,10 @@ export async function openMacchinaModal(macchinaId, state, populateSottocategori
         if (kmInizialiInput) kmInizialiInput.value = macchina.kmIniziali ?? macchina.kmAttuali ?? 0;
         if (kmAttualiInput) kmAttualiInput.value = macchina.kmAttuali ?? '';
         if (costoOraInput) costoOraInput.value = macchina.costoOra || '';
+        costoOraOriginale = macchina.costoOra != null && macchina.costoOra !== ''
+            ? Number(macchina.costoOra)
+            : null;
+        if (costoOraOriginale != null && Number.isNaN(costoOraOriginale)) costoOraOriginale = null;
         
         if (prossimaManutenzioneInput) {
             prossimaManutenzioneInput.value = dateInputValue(macchina.prossimaManutenzione);
@@ -341,7 +462,22 @@ export async function openMacchinaModal(macchinaId, state, populateSottocategori
         if (oreInizialiInput) oreInizialiInput.value = 0;
         if (costoOraInput) costoOraInput.value = '';
         if (storicoSection) storicoSection.style.display = 'none';
+        costoOraOriginale = null;
     }
+
+    ultimaStimaCostoOra = null;
+    const pannelloStima = document.getElementById('pannello-stima-costo-ora');
+    if (pannelloStima) pannelloStima.style.display = 'none';
+    const risStima = document.getElementById('stima-costo-ora-risultato');
+    if (risStima) risStima.style.display = 'none';
+    const usaStima = document.getElementById('btn-usa-stima-costo-ora');
+    if (usaStima) usaStima.style.display = 'none';
+    const errStima = document.getElementById('stima-costo-ora-errore');
+    if (errStima) errStima.style.display = 'none';
+    const validoDalInput = document.getElementById('macchina-costo-ora-valido-dal');
+    if (validoDalInput) validoDalInput.value = oggiIsoLocale();
+    syncStimaGasolioVisibility();
+    syncCostoOraValidoDalVisibility();
 
     const modal = document.getElementById('macchina-modal');
     if (modal) modal.classList.add('active');
@@ -369,7 +505,7 @@ export function closeMacchinaModal() {
  * @param {Function} showAlertCallback - Callback per mostrare alert
  * @param {Function} closeMacchinaModalCallback - Callback per chiudere modal
  */
-export async function handleSalvaMacchina(e, tenantId, userId, dependencies, showAlertCallback, closeMacchinaModalCallback) {
+export async function handleSalvaMacchina(e, tenantId, userId, dependencies, showAlertCallback, closeMacchinaModalCallback, state = null) {
     e.preventDefault();
     const { doc, collection, addDoc, updateDoc, Timestamp, db } = dependencies;
 
@@ -534,6 +670,21 @@ export async function handleSalvaMacchina(e, tenantId, userId, dependencies, sho
             note,
             creatoDa: userId
         };
+
+        if (macchinaId && !isFlottaTipo) {
+            const fromState = (state && Array.isArray(state.macchine))
+                ? state.macchine.find((m) => m && m.id === macchinaId)
+                : null;
+            const macchinaBefore = fromState || {
+                costoOra: costoOraOriginale,
+                storicoCostoOra: null
+            };
+            const validoDal = document.getElementById('macchina-costo-ora-valido-dal')?.value || oggiIsoLocale();
+            const storico = buildStoricoCostoOraOnChange(macchinaBefore, costoOra, validoDal);
+            if (storico) {
+                macchinaData.storicoCostoOra = storico;
+            }
+        }
         
         // Campi specifici trattore
         if (tipoMacchina === 'trattore') {

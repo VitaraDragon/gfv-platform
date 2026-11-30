@@ -14,6 +14,7 @@ import {
   getDb,
   getDocumentData
 } from '../../../core/services/firebase-service.js';
+import { costoOreMacchinaAllaData, normalizzaDataIso, tariffaMacchinaAllaData } from '../../../core/services/tariffa-macchina.js';
 
 /**
  * Cache per categorie già caricate (per performance)
@@ -266,7 +267,18 @@ export async function calcolaCostiLavoro(lavoroId, lavoro, options = {}) {
     
     // Mappa per aggregare ore per operaio
     const orePerOperaio = {};
+    /** @type {Record<string, { macchinaId: string, orePerData: Record<string, number> }>} */
     const macchineMap = {};
+    const dataIsoLavoroFallback = normalizzaDataIso(lavoro?.dataFine || lavoro?.dataInizio || null) || '_';
+
+    function bumpMacchinaOre(mid, ore, dataKey) {
+      if (!mid || !(ore > 0)) return;
+      if (!macchineMap[mid]) {
+        macchineMap[mid] = { macchinaId: mid, orePerData: {} };
+      }
+      const k = dataKey || '_';
+      macchineMap[mid].orePerData[k] = (macchineMap[mid].orePerData[k] || 0) + ore;
+    }
     
     oreSnapshot.forEach((oraDoc, index) => {
       const ora = oraDoc.data();
@@ -291,28 +303,10 @@ export async function calcolaCostiLavoro(lavoroId, lavoro, options = {}) {
       const oreMacchina = ora.oreMacchina || 0;
       const macchinaId = ora.macchinaId;
       const attrezzoId = ora.attrezzoId;
+      const dataKey = normalizzaDataIso(ora.data) || dataIsoLavoroFallback;
       
-      // Aggrega ore trattore
-      if (macchinaId && oreMacchina > 0) {
-        if (!macchineMap[macchinaId]) {
-          macchineMap[macchinaId] = {
-            macchinaId: macchinaId,
-            oreTotali: 0
-          };
-        }
-        macchineMap[macchinaId].oreTotali += oreMacchina;
-      }
-      
-      // Aggrega ore attrezzo
-      if (attrezzoId && oreMacchina > 0) {
-        if (!macchineMap[attrezzoId]) {
-          macchineMap[attrezzoId] = {
-            macchinaId: attrezzoId,
-            oreTotali: 0
-          };
-        }
-        macchineMap[attrezzoId].oreTotali += oreMacchina;
-      }
+      bumpMacchinaOre(macchinaId, oreMacchina, dataKey);
+      bumpMacchinaOre(attrezzoId, oreMacchina, dataKey);
     });
     
     // Calcola costo manodopera da ore operai (se modulo Manodopera attivo)
@@ -364,30 +358,9 @@ export async function calcolaCostiLavoro(lavoroId, lavoro, options = {}) {
             
             // Aggrega anche ore macchina dalle attività
             const oreMacchina = attivita.oreMacchina || 0;
-            const macchinaId = attivita.macchinaId;
-            const attrezzoId = attivita.attrezzoId;
-            
-            // Aggrega ore trattore
-            if (macchinaId && oreMacchina > 0) {
-              if (!macchineMap[macchinaId]) {
-                macchineMap[macchinaId] = {
-                  macchinaId: macchinaId,
-                  oreTotali: 0
-                };
-              }
-              macchineMap[macchinaId].oreTotali += oreMacchina;
-            }
-            
-            // Aggrega ore attrezzo
-            if (attrezzoId && oreMacchina > 0) {
-              if (!macchineMap[attrezzoId]) {
-                macchineMap[attrezzoId] = {
-                  macchinaId: attrezzoId,
-                  oreTotali: 0
-                };
-              }
-              macchineMap[attrezzoId].oreTotali += oreMacchina;
-            }
+            const dataKey = normalizzaDataIso(attivita.data) || dataIsoLavoroFallback;
+            bumpMacchinaOre(attivita.macchinaId, oreMacchina, dataKey);
+            bumpMacchinaOre(attivita.attrezzoId, oreMacchina, dataKey);
           });
           
           // Calcola costo manodopera proprietario
@@ -413,14 +386,15 @@ export async function calcolaCostiLavoro(lavoroId, lavoro, options = {}) {
     if (hasParcoMacchineModule) {
       const { getMacchina } = await import('../../../modules/parco-macchine/services/macchine-service.js');
       
-      // Calcola costo per tutte le macchine (trattori e attrezzi)
+      // Calcola costo per tutte le macchine (trattori e attrezzi), tariffa per data ore
       for (const [macchinaId, datiMacchina] of Object.entries(macchineMap)) {
         try {
           const macchina = await getMacchina(macchinaId);
-          
-          if (macchina && macchina.costoOra) {
-            const costo = datiMacchina.oreTotali * macchina.costoOra;
-            costoMacchine += costo;
+          if (!macchina) continue;
+          for (const [dataKey, ore] of Object.entries(datiMacchina.orePerData || {})) {
+            const dataIso = dataKey === '_' ? null : dataKey;
+            const costo = costoOreMacchinaAllaData(macchina, ore, dataIso);
+            if (costo > 0) costoMacchine += costo;
           }
         } catch (error) {
           console.warn(`[LAVORI-VIGNETO] Errore calcolo costo macchina ${macchinaId}:`, error);
@@ -732,24 +706,19 @@ export async function aggregaSpeseVignetoAnno(vignetoId, anno = null) {
           // Aggiungi a lista attività valide
           attivitaValide.push(attivita);
           
-          // Aggrega ore macchina se presenti (per calcolo costi macchine)
+          // Aggrega ore macchina per data attività (tariffa storica)
           const oreMacchina = attivita.oreMacchina || 0;
-          const macchinaId = attivita.macchinaId;
-          const attrezzoId = attivita.attrezzoId;
-          
-          if (macchinaId && oreMacchina > 0) {
-            if (!macchineMap[macchinaId]) {
-              macchineMap[macchinaId] = { macchinaId: macchinaId, oreTotali: 0 };
+          const dataKey = normalizzaDataIso(attivita.data) || '_';
+          const bumpAtt = (mid) => {
+            if (!mid || !(oreMacchina > 0)) return;
+            if (!macchineMap[mid]) {
+              macchineMap[mid] = { macchinaId: mid, orePerData: {} };
             }
-            macchineMap[macchinaId].oreTotali += oreMacchina;
-          }
-          
-          if (attrezzoId && oreMacchina > 0) {
-            if (!macchineMap[attrezzoId]) {
-              macchineMap[attrezzoId] = { macchinaId: attrezzoId, oreTotali: 0 };
-            }
-            macchineMap[attrezzoId].oreTotali += oreMacchina;
-          }
+            macchineMap[mid].orePerData[dataKey] =
+              (macchineMap[mid].orePerData[dataKey] || 0) + oreMacchina;
+          };
+          bumpAtt(attivita.macchinaId);
+          bumpAtt(attivita.attrezzoId);
         });
         
         // Ora processa tutte le attività valide per recuperare le categorie
@@ -838,9 +807,12 @@ export async function aggregaSpeseVignetoAnno(vignetoId, anno = null) {
           for (const [macchinaId, datiMacchina] of Object.entries(macchineMap)) {
             try {
               const macchina = await getMacchina(macchinaId);
-              if (macchina && macchina.costoOra) {
-                const costoMacchina = datiMacchina.oreTotali * macchina.costoOra;
-                spese.speseMacchineAnno += costoMacchina;
+              if (!macchina) continue;
+              const perData = datiMacchina.orePerData || {};
+              for (const [dataKey, ore] of Object.entries(perData)) {
+                const dataIso = dataKey === '_' ? null : dataKey;
+                const costoMacchina = costoOreMacchinaAllaData(macchina, ore, dataIso);
+                if (costoMacchina > 0) spese.speseMacchineAnno += costoMacchina;
               }
             } catch (error) {
               console.warn(`[LAVORI-VIGNETO] Errore calcolo costo macchina ${macchinaId} da attività dirette:`, error);
@@ -1205,18 +1177,18 @@ export async function getDettaglioSpeseVignetoAnno(vignetoId, anno = null) {
               // Calcola costo per macchina (trattore)
               if (macchinaId) {
                 const macchina = await getMacchinaCached(macchinaId);
-                if (macchina && macchina.costoOra) {
-                  const costoMacchina = oreMacchina * macchina.costoOra;
-                  costoMacchine += costoMacchina;
+                const dataAtt = attivita.data != null ? attivita.data : null;
+                if (macchina && tariffaMacchinaAllaData(macchina, dataAtt) != null) {
+                  costoMacchine += costoOreMacchinaAllaData(macchina, oreMacchina, dataAtt);
                 }
               }
               
               // Calcola costo per attrezzo (se presente)
               if (attrezzoId) {
                 const attrezzo = await getMacchinaCached(attrezzoId);
-                if (attrezzo && attrezzo.costoOra) {
-                  const costoAttrezzo = oreMacchina * attrezzo.costoOra;
-                  costoMacchine += costoAttrezzo;
+                const dataAtt = attivita.data != null ? attivita.data : null;
+                if (attrezzo && tariffaMacchinaAllaData(attrezzo, dataAtt) != null) {
+                  costoMacchine += costoOreMacchinaAllaData(attrezzo, oreMacchina, dataAtt);
                 }
               }
             }
@@ -1372,11 +1344,17 @@ export async function getAttivitaDirettePerTerreno(terrenoId, anno, lavori = [])
       if (hasParcoMacchineModule && oreMacchina > 0) {
         if (macchinaId) {
           const macchina = await getMacchinaCached(macchinaId);
-          if (macchina && macchina.costoOra) costoTotale += oreMacchina * macchina.costoOra;
+          const dataAtt = attivita.data != null ? attivita.data : null;
+          if (macchina && tariffaMacchinaAllaData(macchina, dataAtt) != null) {
+            costoTotale += costoOreMacchinaAllaData(macchina, oreMacchina, dataAtt);
+          }
         }
         if (attrezzoId) {
           const attrezzo = await getMacchinaCached(attrezzoId);
-          if (attrezzo && attrezzo.costoOra) costoTotale += oreMacchina * attrezzo.costoOra;
+          const dataAtt = attivita.data != null ? attivita.data : null;
+          if (attrezzo && tariffaMacchinaAllaData(attrezzo, dataAtt) != null) {
+            costoTotale += costoOreMacchinaAllaData(attrezzo, oreMacchina, dataAtt);
+          }
         }
       }
 

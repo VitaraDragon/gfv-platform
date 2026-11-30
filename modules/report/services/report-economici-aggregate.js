@@ -1555,12 +1555,36 @@ export function formatEconomiciKpiLegendItem(opts = {}) {
 }
 
 /**
- * Conta incompleti per categoria dalle voci già in cache (niente nuove letture).
+ * Id macchine senza tariffa oraria dalle voci incomplete.
+ * Esclude 0 ore nel periodo e mezzi dismessi.
  * @param {Array<object>} voci
+ * @param {Map<string, { stato?: string|null }>|null|undefined} [macchineMetaById]
+ * @returns {string[]}
+ */
+export function listMacchineSenzaTariffaIds(voci, macchineMetaById) {
+  const ids = new Set();
+  for (const v of voci || []) {
+    if (!v || !v.prezzoMancante) continue;
+    if (String(v.categoria || '').toLowerCase() !== 'macchine') continue;
+    if (!v.macchinaId) continue;
+    if ((Number(v.ore) || 0) <= 0) continue;
+    if (v.dismessa) continue;
+    const meta = macchineMetaById && macchineMetaById.get(String(v.macchinaId));
+    if (meta && String(meta.stato || '').toLowerCase() === 'dismesso') continue;
+    ids.add(String(v.macchinaId));
+  }
+  return [...ids];
+}
+
+/**
+ * Conta incompleti per categoria dalle voci già in cache (niente nuove letture).
+ * Per macchine: esclude 0 ore e dismesse (stesso perimetro del link Parco Macchine).
+ * @param {Array<object>} voci
+ * @param {Map<string, { stato?: string|null }>|null|undefined} [macchineMetaById]
  * @returns {{ manodopera: number, macchine: number, prodotti: number, carburante: number }}
  */
-export function countEconomiciIncompleteByCategory(voci) {
-  const macIds = new Set();
+export function countEconomiciIncompleteByCategory(voci, macchineMetaById) {
+  const macIds = new Set(listMacchineSenzaTariffaIds(voci, macchineMetaById));
   let macAnon = 0;
   let manodopera = 0;
   let prodotti = 0;
@@ -1569,8 +1593,7 @@ export function countEconomiciIncompleteByCategory(voci) {
     if (!v || !v.prezzoMancante) continue;
     const cat = String(v.categoria || '').toLowerCase();
     if (cat === 'macchine') {
-      if (v.macchinaId) macIds.add(String(v.macchinaId));
-      else macAnon += 1;
+      if (!v.macchinaId && (Number(v.ore) || 0) > 0) macAnon += 1;
     } else if (cat === 'manodopera') manodopera += 1;
     else if (cat === 'carburante') carburante += 1;
     else if (cat === 'prodotti') prodotti += 1;

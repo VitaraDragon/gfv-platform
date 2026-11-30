@@ -21,6 +21,7 @@ import { getCurrentTenantId } from '../../../core/services/tenant-service.js';
 import { Vendemmia } from '../models/Vendemmia.js';
 import { getVigneto, updateVigneto } from './vigneti-service.js';
 import { getTariffaOperaio } from '../../../core/services/calcolo-compensi-service.js';
+import { costoOreMacchinaAllaData, tariffaMacchinaAllaData } from '../../../core/services/tariffa-macchina.js';
 
 const SUB_COLLECTION_NAME = 'vendemmie';
 
@@ -1124,13 +1125,15 @@ async function calcolaCompensiVendemmia(vendemmia) {
               continue;
             }
             
-            if (!macchina.costoOra) {
+            const dataVendemmia = vendemmia.data != null ? vendemmia.data : null;
+            const tariffa = tariffaMacchinaAllaData(macchina, dataVendemmia);
+            if (tariffa == null || tariffa <= 0) {
               console.warn(`[VENDEMMIA-SERVICE] Macchina ${macchinaId} senza costoOra, skip`);
               continue;
             }
             
-            const costo = oreMacchina * macchina.costoOra;
-            console.log(`[VENDEMMIA-SERVICE] Costo macchina ${macchinaId}:`, oreMacchina, 'ore ×', macchina.costoOra, '€/ora =', costo, '€');
+            const costo = costoOreMacchinaAllaData(macchina, oreMacchina, dataVendemmia);
+            console.log(`[VENDEMMIA-SERVICE] Costo macchina ${macchinaId}:`, oreMacchina, 'ore ×', tariffa, '€/ora =', costo, '€');
             costoMacchine += costo;
             console.log(`[VENDEMMIA-SERVICE] Costo macchine totale parziale:`, costoMacchine, '€');
           } catch (error) {
