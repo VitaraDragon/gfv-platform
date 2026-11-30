@@ -85,7 +85,7 @@ function periodKey(start, end, mods) {
 }
 
 async function loadMacchineMap(hasParco) {
-  /** @type {Map<string, number>} */
+  /** @type {Map<string, object>} */
   const map = new Map();
   /** @type {Map<string, string>} */
   const nomi = new Map();
@@ -95,9 +95,16 @@ async function loadMacchineMap(hasParco) {
     const list = await getAllMacchine();
     for (const m of list || []) {
       if (!m || !m.id) continue;
-      map.set(String(m.id), m.costoOra != null ? Number(m.costoOra) : 0);
+      const id = String(m.id);
+      map.set(id, {
+        id,
+        costoOra: m.costoOra != null ? Number(m.costoOra) : 0,
+        storicoCostoOra: Array.isArray(m.storicoCostoOra) ? m.storicoCostoOra : null,
+        stato: m.stato || null,
+        tipoMacchina: m.tipoMacchina || m.tipo || null
+      });
       const label = (m.nome || m.targa || m.modello || m.id || '').toString();
-      nomi.set(String(m.id), label);
+      nomi.set(id, label);
     }
   } catch (e) {
     console.warn('[report-economici] macchine', e && e.message);
@@ -893,6 +900,7 @@ export {
   aggregateByTerrenoForChart,
   countVociIncomplete,
   countEconomiciIncompleteByCategory,
+  listMacchineSenzaTariffaIds,
   formatEconomiciLegendPct,
   formatEconomiciKpiLegendItem,
   resolveColturaAtDate,

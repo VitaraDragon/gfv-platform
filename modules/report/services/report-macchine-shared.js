@@ -7,6 +7,7 @@
  */
 
 import { mezzoDaLavoroInValidazione } from '../../../core/services/ore-operai-logic.js';
+import { tariffaMacchinaAllaData } from '../../../core/services/tariffa-macchina.js';
 import { euro } from './report-economici-aggregate.js';
 
 /**
@@ -91,22 +92,38 @@ export function oreMacchinaMapFromOreDocs(oreDocs, opts = {}) {
 }
 
 /**
- * Risolve costo orario da anagrafica (mappa id → numero, come Economici).
- * @param {Map<string, number>|null|undefined} macchineById
- * @param {string} mezzoId
- * @returns {{ inAnagrafica: boolean, costoOra: number|null, missing: boolean }}
+ * Normalizza voce mappa anagrafica: numero legacy oppure oggetto macchina.
+ * @param {unknown} raw
+ * @returns {{ costoOra?: number|null, storicoCostoOra?: Array<object>|null, stato?: string|null }|null}
  */
-export function resolveCostoOraMacchina(macchineById, mezzoId) {
+function asMacchinaTariffa(raw) {
+  if (raw == null) return null;
+  if (typeof raw === 'number') return { costoOra: raw };
+  if (typeof raw === 'object') return /** @type {object} */ (raw);
+  const n = Number(raw);
+  return Number.isFinite(n) ? { costoOra: n } : { costoOra: null };
+}
+
+/**
+ * Risolve costo orario da anagrafica (mappa id → numero legacy oppure macchina).
+ * Con `dataIso` usa `tariffaMacchinaAllaData` (storico tariffe).
+ * @param {Map<string, number|object>|null|undefined} macchineById
+ * @param {string} mezzoId
+ * @param {string|null|undefined} [dataIso]
+ * @returns {{ inAnagrafica: boolean, costoOra: number|null, missing: boolean, dismessa: boolean }}
+ */
+export function resolveCostoOraMacchina(macchineById, mezzoId, dataIso = null) {
   const id = String(mezzoId || '');
   if (!id || !macchineById || !macchineById.has(id)) {
-    return { inAnagrafica: false, costoOra: null, missing: true };
+    return { inAnagrafica: false, costoOra: null, missing: true, dismessa: false };
   }
-  const raw = macchineById.get(id);
-  const costoOra = raw != null ? Number(raw) : 0;
+  const macchina = asMacchinaTariffa(macchineById.get(id));
+  const dismessa = !!(macchina && String(macchina.stato || '').toLowerCase() === 'dismesso');
+  const costoOra = tariffaMacchinaAllaData(macchina, dataIso);
   if (!costoOra || costoOra <= 0) {
-    return { inAnagrafica: true, costoOra: null, missing: true };
+    return { inAnagrafica: true, costoOra: null, missing: true, dismessa };
   }
-  return { inAnagrafica: true, costoOra, missing: false };
+  return { inAnagrafica: true, costoOra, missing: false, dismessa };
 }
 
 /**
@@ -162,23 +179,27 @@ export function costiMacchineFromOreMap(oreMacchinaPerId, macchineById, macchine
     if (oreM <= 0) continue;
     oreMacchinaTotali += oreM;
     const label = (macchineNomiById && macchineNomiById.get(String(mid))) || mid;
-    const resolved = resolveCostoOraMacchina(macchineById, mid);
+    const resolved = resolveCostoOraMacchina(macchineById, mid, dataIso);
     if (resolved.missing) {
-      missingMacchine = true;
-      notes.push(
-        resolved.inAnagrafica
-          ? 'Costo orario macchina non impostato'
-          : 'Macchina non in anagrafica (costo orario mancante)'
-      );
+      // Dismesse senza tariffa: non contano come «mezzi senza tariffa» incompleti.
+      if (!resolved.dismessa) {
+        missingMacchine = true;
+        notes.push(
+          resolved.inAnagrafica
+            ? 'Costo orario macchina non impostato'
+            : 'Macchina non in anagrafica (costo orario mancante)'
+        );
+      }
       voci.push({
         origine,
         categoria: 'macchine',
         descrizione: `${tipo} — ${label} (${oreM} h)`,
         importo: null,
-        prezzoMancante: true,
+        prezzoMancante: !resolved.dismessa,
         dataIso,
         macchinaId: String(mid),
-        ore: oreM
+        ore: oreM,
+        dismessa: resolved.dismessa
       });
       continue;
     }

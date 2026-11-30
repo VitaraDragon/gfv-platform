@@ -7,6 +7,7 @@
 
 import { getCurrentTenantId, getCurrentTenant } from '../../../core/services/tenant-service.js';
 import { resolveEffectiveModules } from '../../../core/utils/module-access-resolver.js';
+import { tariffaMacchinaAllaData } from '../../../core/services/tariffa-macchina.js';
 import {
   formatLocalIsoDate,
   inRange,
@@ -51,11 +52,13 @@ export function calendarYearsInRange(start, end) {
 
 /**
  * @param {object} macchina
+ * @param {string|null|undefined} [dataIso]
  * @returns {boolean} true se manca costo orario
  */
-function macchinaMissingCostoOra(macchina) {
+function macchinaMissingCostoOra(macchina, dataIso) {
   if (!macchina) return false;
-  const costo = macchina.costoOra != null ? Number(macchina.costoOra) : null;
+  if (String(macchina.stato || '').toLowerCase() === 'dismesso') return false;
+  const costo = tariffaMacchinaAllaData(macchina, dataIso);
   return !(costo != null && !Number.isNaN(costo) && costo > 0);
 }
 
@@ -207,7 +210,7 @@ export async function loadFruttetoPeriodBundle(start, end, opts = {}) {
                 const id = typeof mid === 'object' && mid ? (mid.id || mid.macchinaId) : mid;
                 if (!id) continue;
                 const mac = macchineById.get(String(id));
-                if (mac && macchinaMissingCostoOra(mac)) {
+                if (mac && macchinaMissingCostoOra(mac, dataIsoFromAny(dataRaw))) {
                   missingMacchine = true;
                   const ym = String(dataIsoFromAny(dataRaw) || '').slice(0, 7);
                   if (/^\d{4}-\d{2}$/.test(ym)) {

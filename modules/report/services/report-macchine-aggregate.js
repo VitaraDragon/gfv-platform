@@ -779,9 +779,11 @@ export function formatEuroPrefixCompact(value) {
 export function buildMacchinaCostLine(base, macchineCostoById, macchineMetaById) {
   const mid = String(base.macchinaId || '');
   const meta = macchineMetaById.get(mid) || {};
-  const resolved = resolveCostoOraMacchina(macchineCostoById, mid);
+  const resolved = resolveCostoOraMacchina(macchineCostoById, mid, base.dataIso || null);
   const ore = Number(base.ore) || 0;
-  const missing = resolved.missing;
+  const missing = !!resolved.missing;
+  const flagMissing = missing && !resolved.dismessa;
+
   return {
     macchinaId: mid,
     nome: base.nome || meta.nome || meta.targa || meta.modello || mid,
@@ -789,7 +791,7 @@ export function buildMacchinaCostLine(base, macchineCostoById, macchineMetaById)
     ore,
     sessionId: base.sessionId || null,
     costoOra: missing ? null : resolved.costoOra,
-    costoOraMissing: missing,
+    costoOraMissing: flagMissing,
     costo: missing ? null : euro(ore * resolved.costoOra),
     terrenoId: base.terrenoId || null,
     terrenoNome: base.terrenoNome || '—',
