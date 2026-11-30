@@ -15,6 +15,7 @@ import {
   getDocumentData
 } from '../../../core/services/firebase-service.js';
 import { costoOreMacchinaAllaData, normalizzaDataIso, tariffaMacchinaAllaData } from '../../../core/services/tariffa-macchina.js';
+import { costoOreMacchinaConVoce } from '../../report/services/report-macchine-shared.js';
 
 /**
  * Cache per categorie già caricate (per performance)
@@ -256,6 +257,8 @@ export async function calcolaCostiLavoro(lavoroId, lavoro, options = {}) {
     let costoManodopera = 0;
     let costoMacchine = 0;
     let oreValidate = 0;
+    /** @type {Array<object>} */
+    const vociMacchineIncomplete = [];
     
     // Carica ore per questo lavoro (solo validate in report; prefill concimazioni/trattamenti anche da_validare se richiesto)
     const { collection, getDocs, query, where } = await import('../../../core/services/firebase-service.js');
@@ -389,12 +392,17 @@ export async function calcolaCostiLavoro(lavoroId, lavoro, options = {}) {
       // Calcola costo per tutte le macchine (trattori e attrezzi), tariffa per data ore
       for (const [macchinaId, datiMacchina] of Object.entries(macchineMap)) {
         try {
-          const macchina = await getMacchina(macchinaId);
-          if (!macchina) continue;
+          let macchina = null;
+          try {
+            macchina = await getMacchina(macchinaId);
+          } catch (_) {
+            macchina = null;
+          }
           for (const [dataKey, ore] of Object.entries(datiMacchina.orePerData || {})) {
             const dataIso = dataKey === '_' ? null : dataKey;
-            const costo = costoOreMacchinaAllaData(macchina, ore, dataIso);
+            const { costo, voce } = costoOreMacchinaConVoce(macchina, macchinaId, ore, dataIso);
             if (costo > 0) costoMacchine += costo;
+            if (voce) vociMacchineIncomplete.push(voce);
           }
         } catch (error) {
           console.warn(`[LAVORI-VIGNETO] Errore calcolo costo macchina ${macchinaId}:`, error);
@@ -408,7 +416,8 @@ export async function calcolaCostiLavoro(lavoroId, lavoro, options = {}) {
       costoManodopera: parseFloat(costoManodopera.toFixed(2)),
       costoMacchine: parseFloat(costoMacchine.toFixed(2)),
       costoTotale: costoTotale,
-      oreValidate: parseFloat(oreValidate.toFixed(2))
+      oreValidate: parseFloat(oreValidate.toFixed(2)),
+      vociMacchineIncomplete
     };
   } catch (error) {
     console.error('[LAVORI-VIGNETO] Errore calcolo costi lavoro:', error);
@@ -417,7 +426,8 @@ export async function calcolaCostiLavoro(lavoroId, lavoro, options = {}) {
       costoManodopera: 0,
       costoMacchine: 0,
       costoTotale: 0,
-      oreValidate: 0
+      oreValidate: 0,
+      vociMacchineIncomplete: []
     };
   }
 }
@@ -565,12 +575,17 @@ export async function aggregaSpeseVignetoAnno(vignetoId, anno = null) {
       speseProdottiAnno: 0,
       // Spese manuali (cantina, altro)
       speseCantinaAnno: vigneto.speseCantinaAnno || 0,
-      speseAltroAnno: vigneto.speseAltroAnno || 0
+      speseAltroAnno: vigneto.speseAltroAnno || 0,
+      /** @type {Array<object>} voci per listMacchineSenzaTariffaIds (non persistite) */
+      vociMacchineIncomplete: []
     };
     
     // Aggrega spese dai lavori completati
     for (const lavoro of lavori) {
       const costi = lavoro.costi || { costoTotale: 0, costoManodopera: 0, costoMacchine: 0 };
+      if (Array.isArray(costi.vociMacchineIncomplete) && costi.vociMacchineIncomplete.length) {
+        spese.vociMacchineIncomplete.push(...costi.vociMacchineIncomplete);
+      }
       
       // Determina categoria manodopera dal tipo lavoro
       const risultato = await getCategoriaManodoperaPerTipoLavoro(
@@ -806,13 +821,18 @@ export async function aggregaSpeseVignetoAnno(vignetoId, anno = null) {
           
           for (const [macchinaId, datiMacchina] of Object.entries(macchineMap)) {
             try {
-              const macchina = await getMacchina(macchinaId);
-              if (!macchina) continue;
+              let macchina = null;
+              try {
+                macchina = await getMacchina(macchinaId);
+              } catch (_) {
+                macchina = null;
+              }
               const perData = datiMacchina.orePerData || {};
               for (const [dataKey, ore] of Object.entries(perData)) {
                 const dataIso = dataKey === '_' ? null : dataKey;
-                const costoMacchina = costoOreMacchinaAllaData(macchina, ore, dataIso);
-                if (costoMacchina > 0) spese.speseMacchineAnno += costoMacchina;
+                const { costo, voce } = costoOreMacchinaConVoce(macchina, macchinaId, ore, dataIso);
+                if (costo > 0) spese.speseMacchineAnno += costo;
+                if (voce) spese.vociMacchineIncomplete.push(voce);
               }
             } catch (error) {
               console.warn(`[LAVORI-VIGNETO] Errore calcolo costo macchina ${macchinaId} da attività dirette:`, error);
@@ -844,8 +864,8 @@ export async function aggregaSpeseVignetoAnno(vignetoId, anno = null) {
     
     // Arrotonda tutti i valori numerici a 2 decimali (escludi chiavi che terminano con _nome che contengono stringhe)
     Object.keys(spese).forEach(key => {
-      // Salta chiavi che contengono nomi (non numeri)
-      if (key.endsWith('_nome')) {
+      // Salta chiavi che contengono nomi (non numeri) o array voci
+      if (key.endsWith('_nome') || key === 'vociMacchineIncomplete') {
         return;
       }
       // Verifica che il valore sia un numero prima di arrotondare
@@ -866,7 +886,8 @@ export async function aggregaSpeseVignetoAnno(vignetoId, anno = null) {
       speseVendemmiaAnno: 0,
       speseMacchineAnno: 0,
       speseAltroAnno: 0,
-      costoTotaleAnno: 0
+      costoTotaleAnno: 0,
+      vociMacchineIncomplete: []
     };
   }
 }
@@ -880,12 +901,13 @@ export async function aggregaSpeseVignetoAnno(vignetoId, anno = null) {
 export async function aggiornaSpeseVignetoDaLavori(vignetoId, anno = null) {
   try {
     const spese = await aggregaSpeseVignetoAnno(vignetoId, anno);
+    const { vociMacchineIncomplete: _vociSkip, ...speseSenzaVoci } = spese;
     
     // Mantieni compatibilità con campi legacy per la tabella principale
     // I campi legacy vengono calcolati dalla nuova struttura gerarchica dinamica
     const speseAggiornate = {
-      // Nuova struttura gerarchica (per dettaglio)
-      ...spese,
+      // Nuova struttura gerarchica (per dettaglio) — senza voci transienti
+      ...speseSenzaVoci,
       // Campi legacy per compatibilità (per tabella principale)
       // Mappa dalle categorie dinamiche alle categorie legacy specifiche vigneto
       spesePotaturaAnno: spese.manodoperaPotatura || 0,
@@ -1172,34 +1194,36 @@ export async function getDettaglioSpeseVignetoAnno(vignetoId, anno = null) {
             
             // Calcola costo macchine
             let costoMacchine = 0;
+            /** @type {Array<object>} */
+            const vociMacchine = [];
             
             if (hasParcoMacchineModule && oreMacchina > 0) {
+              const dataAtt = attivita.data != null ? attivita.data : null;
               // Calcola costo per macchina (trattore)
               if (macchinaId) {
                 const macchina = await getMacchinaCached(macchinaId);
-                const dataAtt = attivita.data != null ? attivita.data : null;
-                if (macchina && tariffaMacchinaAllaData(macchina, dataAtt) != null) {
-                  costoMacchine += costoOreMacchinaAllaData(macchina, oreMacchina, dataAtt);
-                }
+                const { costo, voce } = costoOreMacchinaConVoce(macchina, macchinaId, oreMacchina, dataAtt);
+                if (costo > 0) costoMacchine += costo;
+                if (voce) vociMacchine.push(voce);
               }
               
               // Calcola costo per attrezzo (se presente)
               if (attrezzoId) {
                 const attrezzo = await getMacchinaCached(attrezzoId);
-                const dataAtt = attivita.data != null ? attivita.data : null;
-                if (attrezzo && tariffaMacchinaAllaData(attrezzo, dataAtt) != null) {
-                  costoMacchine += costoOreMacchinaAllaData(attrezzo, oreMacchina, dataAtt);
-                }
+                const { costo, voce } = costoOreMacchinaConVoce(attrezzo, attrezzoId, oreMacchina, dataAtt);
+                if (costo > 0) costoMacchine += costo;
+                if (voce) vociMacchine.push(voce);
               }
             }
             
             return {
               costoMacchine: parseFloat(costoMacchine.toFixed(2)),
+              vociMacchine,
               risultato: risultato
             };
           })();
           
-          attivitaPromises.push(attivitaPromise.then(({ costoMacchine, risultato }) => {
+          attivitaPromises.push(attivitaPromise.then(({ costoMacchine, vociMacchine, risultato }) => {
             attivitaDiretteDettaglio.push({
               id: attivitaDoc.id,
               data: attivita.data,
@@ -1210,6 +1234,7 @@ export async function getDettaglioSpeseVignetoAnno(vignetoId, anno = null) {
               oreNette: oreNette,
               costoManodopera: parseFloat(costoManodopera.toFixed(2)),
               costoMacchine: costoMacchine,
+              vociMacchineIncomplete: vociMacchine || [],
               note: attivita.note || ''
             });
           }));
@@ -1248,7 +1273,10 @@ export async function getDettaglioSpeseVignetoAnno(vignetoId, anno = null) {
       lavoriCompletati: lavoriDettaglio,
       attivitaDirette: attivitaDiretteDettaglio,
       totaliPerCategoria: totaliPerCategoria,
-      totaleGenerale: parseFloat(totaleGenerale.toFixed(2))
+      totaleGenerale: parseFloat(totaleGenerale.toFixed(2)),
+      vociMacchineIncomplete: Array.isArray(speseAggregate.vociMacchineIncomplete)
+        ? speseAggregate.vociMacchineIncomplete
+        : []
     };
   } catch (error) {
     console.error('[LAVORI-VIGNETO] Errore recupero dettaglio spese vigneto:', error);

@@ -61,7 +61,10 @@ export function dettaglioSpeseCampagna(input = {}) {
         tipoLavoro: tipo,
         costoManodopera,
         costoMacchine,
-        costoTotale: euro(costoManodopera + costoMacchine)
+        costoTotale: euro(costoManodopera + costoMacchine),
+        vociMacchineIncomplete: Array.isArray(lavoro.vociMacchineIncomplete)
+          ? lavoro.vociMacchineIncomplete
+          : []
       });
     });
   }
@@ -84,7 +87,10 @@ export function dettaglioSpeseCampagna(input = {}) {
         oreNette: Number(att.oreNette) || 0,
         costoManodopera,
         costoMacchine,
-        costoTotale: euro(costoManodopera + costoMacchine)
+        costoTotale: euro(costoManodopera + costoMacchine),
+        vociMacchineIncomplete: Array.isArray(att.vociMacchineIncomplete)
+          ? att.vociMacchineIncomplete
+          : []
       });
     });
   }
@@ -113,6 +119,9 @@ export function dettaglioSpeseCampagna(input = {}) {
   const costoManodopera = euro([...lavori, ...attivita].reduce((sum, row) => sum + row.costoManodopera, 0));
   const costoMacchine = euro([...lavori, ...attivita].reduce((sum, row) => sum + row.costoMacchine, 0));
   const costoProdotti = euro(prodotti.reduce((sum, row) => sum + row.costo, 0));
+  const vociMacchineIncomplete = [...lavori, ...attivita].flatMap(
+    (row) => row.vociMacchineIncomplete || []
+  );
   return {
     intervallo: range,
     lavori,
@@ -121,6 +130,7 @@ export function dettaglioSpeseCampagna(input = {}) {
     costoManodopera,
     costoMacchine,
     costoProdotti,
-    costoTotale: euro(costoManodopera + costoMacchine + costoProdotti)
+    costoTotale: euro(costoManodopera + costoMacchine + costoProdotti),
+    vociMacchineIncomplete
   };
 }

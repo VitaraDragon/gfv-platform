@@ -901,7 +901,7 @@ window.loadDettaglioSpese = async function() {
         const dettaglio = await getDettaglioSpeseVignetoAnno(currentDettaglioVignetoId, anno);
         
         // Renderizza dettagli
-        renderDettaglioSpese(dettaglio);
+        await renderDettaglioSpese(dettaglio);
         
         loadingDiv.style.display = 'none';
         bodyDiv.style.display = 'block';
@@ -917,7 +917,7 @@ document.getElementById('dettaglio-spese-anno').addEventListener('change', funct
 });
 
 // Funzione per renderizzare i dettagli spese
-function renderDettaglioSpese(dettaglio) {
+async function renderDettaglioSpese(dettaglio) {
     const bodyDiv = document.getElementById('dettaglio-spese-body');
     
     // Calcola totali manodopera per sotto-categoria (dinamico, basato sulle categorie trovate)
@@ -942,14 +942,38 @@ function renderDettaglioSpese(dettaglio) {
     // Ordina per valore decrescente
     sottoCategorieManodopera.sort((a, b) => b.valore - a.valore);
     
+    const vociIncomplete = dettaglio.vociMacchineIncomplete
+      || dettaglio.totaliPerCategoria?.vociMacchineIncomplete
+      || [];
+    let macIdsSenza = [];
+    let hrefMacHelper = null;
+    try {
+      const { listMacchineSenzaTariffaIds } = await import('../../report/services/report-economici-aggregate.js');
+      const { hrefMacchineSenzaTariffa } = await import('../../report/services/report-macchine-shared.js');
+      macIdsSenza = listMacchineSenzaTariffaIds(vociIncomplete);
+      hrefMacHelper = hrefMacchineSenzaTariffa;
+    } catch (_) {
+      macIdsSenza = [];
+    }
+    const partialMac = macIdsSenza.length > 0;
+    const star = partialMac ? '*' : '';
+    let incompleteHtml = '';
+    if (partialMac && typeof hrefMacHelper === 'function') {
+      const href = hrefMacHelper(macIdsSenza, resolvePath('../../../core/admin/gestione-macchine-standalone.html'));
+      incompleteHtml = `<div style="margin:12px 0;padding:12px;border-radius:8px;background:#fff3cd;color:#856404;border:1px solid #ffc107;">
+        Costi macchine incompleti: ${macIdsSenza.length} mezzi senza tariffa oraria — <a href="${href}">Parco Macchine</a>
+      </div>`;
+    }
+
     let html = `<div style="margin-bottom: 30px;">
         <h3 style="color: #6A1B9A; margin-bottom: 15px;">Riepilogo Anno ${dettaglio.anno}</h3>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px;">
             <div style="background: linear-gradient(135deg, #6A1B9A 0%, #4A148C 100%); color: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
                 <div style="font-size: 12px; opacity: 0.9; margin-bottom: 5px;">Totale Generale</div>
-                <div style="font-size: 28px; font-weight: bold;">€ ${dettaglio.totaleGenerale.toFixed(2)}</div>
+                <div style="font-size: 28px; font-weight: bold;">€ ${dettaglio.totaleGenerale.toFixed(2)}${star}</div>
             </div>
         </div>
+        ${incompleteHtml}
     </div>`;
     
     // Sezione Manodopera (macro-categoria con sotto-categorie dinamiche)
@@ -1119,7 +1143,7 @@ function renderDettaglioSpese(dettaglio) {
             </div>
             <div style="background: linear-gradient(135deg, #0056b3 0%, #007bff 100%); color: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
                 <div style="font-size: 12px; opacity: 0.9; margin-bottom: 5px;">🚜 Macchine</div>
-                <div style="font-size: 24px; font-weight: bold;">€ ${(dettaglio.totaliPerCategoria.speseMacchineAnno || 0).toFixed(2)}</div>
+                <div style="font-size: 24px; font-weight: bold;">€ ${(dettaglio.totaliPerCategoria.speseMacchineAnno || 0).toFixed(2)}${star}</div>
             </div>
             ${(dettaglio.totaliPerCategoria.speseProdottiAnno || 0) > 0 ? `
             <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #17a2b8;">

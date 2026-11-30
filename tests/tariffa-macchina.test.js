@@ -7,12 +7,17 @@ import {
   normalizzaDataIso,
   tariffaMacchinaAllaData
 } from '../core/services/tariffa-macchina.js';
-import { costiMacchineFromOreMap } from '../modules/report/services/report-macchine-shared.js';
+import {
+  costiMacchineFromOreMap,
+  costoOreMacchinaConVoce,
+  hrefMacchineSenzaTariffa
+} from '../modules/report/services/report-macchine-shared.js';
 import {
   buildEconomiciVoci,
   countEconomiciIncompleteByCategory,
   listMacchineSenzaTariffaIds
 } from '../modules/report/services/report-economici-aggregate.js';
+import { costoOreMacchinaAllaData } from '../core/services/tariffa-macchina.js';
 
 describe('tariffaMacchinaAllaData', () => {
   it('senza storico restituisce costoOra', () => {
@@ -154,6 +159,57 @@ describe('report ore × tariffa storica', () => {
     );
     expect(asNumber.costoMacchine).toBe(120);
     expect(asObj.costoMacchine).toBe(120);
+  });
+});
+
+describe('costoOreMacchinaConVoce (spese/compensi)', () => {
+  it('senza tariffa: costo 0 come oggi + voce per listMacchineSenzaTariffaIds', () => {
+    const senza = { id: 'ok', costoOra: null, stato: 'disponibile' };
+    const conTariffa = { id: 'ok', costoOra: 40, stato: 'disponibile' };
+    const dismessa = { id: 'dismessa', costoOra: null, stato: 'dismesso' };
+
+    const missing = costoOreMacchinaConVoce(senza, 'ok', 2, '2026-03-01');
+    expect(missing.costo).toBe(0);
+    expect(missing.costo).toBe(costoOreMacchinaAllaData(senza, 2, '2026-03-01'));
+    expect(missing.voce).toEqual({
+      categoria: 'macchine',
+      prezzoMancante: true,
+      macchinaId: 'ok',
+      ore: 2,
+      dismessa: false
+    });
+
+    const ok = costoOreMacchinaConVoce(conTariffa, 'ok', 2, '2026-03-01');
+    expect(ok.costo).toBe(80);
+    expect(ok.costo).toBe(costoOreMacchinaAllaData(conTariffa, 2, '2026-03-01'));
+    expect(ok.voce).toBeNull();
+
+    const skipDismessa = costoOreMacchinaConVoce(dismessa, 'dismessa', 5, '2026-03-01');
+    expect(skipDismessa.costo).toBe(0);
+    expect(skipDismessa.voce).toBeNull();
+
+    const zeroOre = costoOreMacchinaConVoce(senza, 'ok', 0, '2026-03-01');
+    expect(zeroOre.voce).toBeNull();
+
+    const voci = [
+      missing.voce,
+      { categoria: 'macchine', prezzoMancante: true, macchinaId: 'dismessa', ore: 5, dismessa: true },
+      { categoria: 'macchine', prezzoMancante: true, macchinaId: 'zeroOre', ore: 0 }
+    ].filter(Boolean);
+    expect(listMacchineSenzaTariffaIds(voci)).toEqual(['ok']);
+  });
+
+  it('senza storico i totali restano identici a costoOreMacchinaAllaData', () => {
+    const m = { costoOra: 25 };
+    expect(costoOreMacchinaConVoce(m, 't1', 3, '2024-01-01').costo).toBe(
+      costoOreMacchinaAllaData(m, 3, '2024-01-01')
+    );
+  });
+
+  it('href: una scheda o ?ids=', () => {
+    const base = '/gestione-macchine-standalone.html';
+    expect(hrefMacchineSenzaTariffa(['a'], base)).toBe(`${base}?macchinaId=a`);
+    expect(hrefMacchineSenzaTariffa(['a', 'b'], base)).toBe(`${base}?ids=a%2Cb`);
   });
 });
 
