@@ -11,6 +11,7 @@ Su `fix/statistiche-ore-validate` (PR verso develop, base `61f8ad44` / #566). Ne
 - Avviso/asterisco anche con costo macchine 0; dettaglio vigneto: voci per riga + titolo «Lavori con ore validate».
 - Prestazioni: dedupe in-flight di `aggregaSpese*`; cache sessionStorage Statistiche con `SW_CACHE_BUILD_ID` (GFV_BUILD).
 - Test: filtro periodo in `calcola-costi-lavoro-mezzo`; seminativo ore validate + riga Grano Manodopera/Prodotti.
+- Correzione CI #568: `asteriscoMacchineIncomplete` + scope corretto in `vigneti-page` (asterisco di riga); `lint:undef` ok.
 
 ## 2026-11-30 — Fix avviso «mezzi senza tariffa»: attrezzi + performance Statistiche
 

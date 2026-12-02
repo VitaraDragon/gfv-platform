@@ -947,11 +947,14 @@ async function renderDettaglioSpese(dettaglio) {
       || [];
     let macIdsSenza = [];
     let hrefMacHelper = null;
+    /** @type {(voci: Array<object>|null|undefined) => string} */
+    let starDaVoci = () => '';
     try {
-      const { listMacchineSenzaTariffaIds } = await import('../../report/services/report-economici-aggregate.js');
+      const { listMacchineSenzaTariffaIds, asteriscoMacchineIncomplete } = await import('../../report/services/report-economici-aggregate.js');
       const { hrefMacchineSenzaTariffa } = await import('../../report/services/report-macchine-shared.js');
       macIdsSenza = listMacchineSenzaTariffaIds(vociIncomplete);
       hrefMacHelper = hrefMacchineSenzaTariffa;
+      starDaVoci = asteriscoMacchineIncomplete;
     } catch (_) {
       macIdsSenza = [];
     }
@@ -1053,13 +1056,7 @@ async function renderDettaglioSpese(dettaglio) {
         
         dettaglio.lavoriCompletati.forEach(lavoro => {
             const categoriaNome = lavoro.categoriaNome || lavoro.categoria || '-';
-            let rowStar = '';
-            try {
-              const rowIds = listMacchineSenzaTariffaIds(lavoro.vociMacchineIncomplete || []);
-              rowStar = rowIds.length > 0 ? '*' : '';
-            } catch (_) {
-              rowStar = '';
-            }
+            const rowStar = starDaVoci(lavoro.vociMacchineIncomplete || []);
             html += `<tr style="border-bottom: 1px solid #eee;">
                 <td style="padding: 10px;">${lavoro.dataInizio || '-'}</td>
                 <td style="padding: 10px;"><strong>${lavoro.nome}</strong></td>
@@ -1097,14 +1094,15 @@ async function renderDettaglioSpese(dettaglio) {
             const costoMacchine = attivita.costoMacchine || 0;
             const totale = (attivita.costoManodopera || 0) + costoMacchine;
             const categoriaNome = attivita.categoriaNome || attivita.categoria || '-';
+            const rowStar = starDaVoci(attivita.vociMacchineIncomplete || []);
             html += `<tr style="border-bottom: 1px solid #eee;">
                 <td style="padding: 10px;">${attivita.data}</td>
                 <td style="padding: 10px;">${attivita.tipoLavoro}</td>
                 <td style="padding: 10px;"><span style="background: #e9ecef; padding: 4px 8px; border-radius: 4px; font-size: 12px;">${categoriaNome}</span></td>
                 <td style="padding: 10px; text-align: right;">${attivita.oreNette.toFixed(2)} h</td>
                 <td style="padding: 10px; text-align: right;">€ ${attivita.costoManodopera.toFixed(2)}</td>
-                <td style="padding: 10px; text-align: right;">€ ${costoMacchine.toFixed(2)}</td>
-                <td style="padding: 10px; text-align: right; font-weight: bold;">€ ${totale.toFixed(2)}</td>
+                <td style="padding: 10px; text-align: right;">€ ${costoMacchine.toFixed(2)}${rowStar}</td>
+                <td style="padding: 10px; text-align: right; font-weight: bold;">€ ${totale.toFixed(2)}${rowStar}</td>
             </tr>`;
         });
         

@@ -1585,6 +1585,17 @@ export function listMacchineSenzaTariffaIds(voci, macchineMetaById) {
 }
 
 /**
+ * Asterisco UI su importi macchine se c'è almeno un mezzo senza tariffa nelle voci.
+ * Puro: riusabile da dettaglio spese / KPI senza try/catch sull'import.
+ * @param {Array<object>|null|undefined} voci
+ * @param {Map<string, { stato?: string|null }>|null|undefined} [macchineMetaById]
+ * @returns {string} '*' oppure ''
+ */
+export function asteriscoMacchineIncomplete(voci, macchineMetaById) {
+  return listMacchineSenzaTariffaIds(voci, macchineMetaById).length > 0 ? '*' : '';
+}
+
+/**
  * Conta incompleti per categoria dalle voci già in cache (niente nuove letture).
  * Per macchine: esclude 0 ore e dismesse (stesso perimetro del link Parco Macchine).
  * @param {Array<object>} voci
