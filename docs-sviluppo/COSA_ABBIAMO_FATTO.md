@@ -1,6 +1,16 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-11-30 — Fix avviso mezzi (attrezzi) + cache Costi nel tempo.**
+**Ultimo aggiornamento documentazione: 2026-12-02 — Statistiche/dettaglio spese: perimetro ore validate come Economici.**
+
+## 2026-12-02 — Statistiche/spese: ore validate per `ora.data` (allineamento Economici/Compensi)
+
+Su `fix/statistiche-ore-validate` (PR verso develop, base `61f8ad44` / #566). Nessun merge, nessun deploy. Niente functions/rules/indici/Tony/Stripe. LANDING_ATTIVA / TONY_BUSSA_ATTIVO / URL_SITO / DOMINIO_CONFERMATO invariati.
+
+- Manodopera/macchine in aggrega/dettaglio vigneto-frutteto e seminativo/orticole: solo ore `stato === 'validate'` con `ora.data` nel periodo (anno solare o campagna 1 set–31 ago), anche se il lavoro non è `completato` o `dataInizio` è fuori periodo. `calcolaCostiLavoro` esteso con `{ dataDa, dataA }` (default invariato per prefill/persistenza).
+- Dedup diario: chiavi giorno ore validate + tipo (niente doppio con `oreOperai`). Prodotti/cantina/altro e attività dirette senza `lavoroId` invariati per data.
+- Avviso/asterisco anche con costo macchine 0; dettaglio vigneto: voci per riga + titolo «Lavori con ore validate».
+- Prestazioni: dedupe in-flight di `aggregaSpese*`; cache sessionStorage Statistiche con `SW_CACHE_BUILD_ID` (GFV_BUILD).
+- Test: filtro periodo in `calcola-costi-lavoro-mezzo`; seminativo ore validate + riga Grano Manodopera/Prodotti.
 
 ## 2026-11-30 — Fix avviso «mezzi senza tariffa»: attrezzi + performance Statistiche
 

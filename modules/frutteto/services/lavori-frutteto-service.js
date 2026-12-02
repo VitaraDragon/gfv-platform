@@ -189,16 +189,15 @@ function emptySpeseFrutteto() {
 
 /**
  * Aggrega spese frutteto nel periodo [start, end] (inclusive, giorno locale).
- * Stesse fonti e regole di aggregaSpeseFruttetoAnno (lavori completati su terreno,
- * attività dirette diario, prodotti da trattamenti), filtrate per data invece che per anno.
- * Deduplica i lavori per id.
+ * Manodopera/macchine da ore validate per ora.data nel periodo (come Economici);
+ * prodotti/trattamenti e diario diretto per la loro data. Deduplica i lavori per id.
  *
  * @param {string} fruttetoId
  * @param {Date|string} start
  * @param {Date|string} end
  * @returns {Promise<object>} Spese + costiMensili [{ym,costi}] + undatedNotes
  */
-export async function aggregaSpeseFruttetoPeriodo(fruttetoId, start, end) {
+async function aggregaSpeseFruttetoPeriodoImpl(fruttetoId, start, end) {
   try {
     const frutteto = await getFrutteto(fruttetoId);
     if (!frutteto) {
@@ -207,21 +206,18 @@ export async function aggregaSpeseFruttetoPeriodo(fruttetoId, start, end) {
 
     const { startIso, endIso } = periodBoundsIso(start, end);
 
-    // Lavori completati sul terreno: carica senza filtro anno, filtra per periodo, dedupe per id
+    // Tutti i lavori aziendali sul terreno; costi filtrati su ora.data nel periodo
     const lavoriRaw = frutteto.terrenoId
-      ? await getLavoriPerTerreno(frutteto.terrenoId, { stato: 'completato' })
+      ? await getLavoriPerTerreno(frutteto.terrenoId, { stato: null })
       : [];
     /** @type {Map<string, object>} */
     const lavoriById = new Map();
     for (const l of lavoriRaw || []) {
-      if (!l || !l.id) continue;
+      if (!l || !l.id || !isLavoroAziendalePerSpese(l)) continue;
       const id = String(l.id);
       if (lavoriById.has(id)) continue;
-      const giorno = toIsoDayLocal(l.dataInizioRaw || l.dataInizio);
-      if (!giorno || giorno < startIso || giorno > endIso) continue;
       lavoriById.set(id, l);
     }
-    const lavori = [...lavoriById.values()];
 
     const spese = {
       speseManodoperaAnno: 0,
@@ -239,6 +235,10 @@ export async function aggregaSpeseFruttetoPeriodo(fruttetoId, start, end) {
     const costiMensiliMap = new Map();
     /** @type {string[]} */
     const undatedNotes = [];
+    /** @type {Set<string>} */
+    const chiaviDiarioDaOre = new Set();
+    /** @type {Array<object>} */
+    const lavori = [];
 
     function addMensile(giornoIso, importo) {
       if (!importo || !(Number(importo) > 0)) return;
@@ -272,9 +272,13 @@ export async function aggregaSpeseFruttetoPeriodo(fruttetoId, start, end) {
       speseObj.speseManodoperaAnno += importo;
     }
 
-    for (const lavoro of lavori) {
-      const costi = await calcolaCostiLavoro(lavoro.id, lavoro);
-      const giorno = toIsoDayLocal(lavoro.dataInizioRaw || lavoro.dataInizio);
+    for (const lavoro of lavoriById.values()) {
+      const costi = await calcolaCostiLavoro(lavoro.id, lavoro, {
+        dataDa: startIso,
+        dataA: endIso
+      });
+      if (!costiPeriodoRilevanti(costi)) continue;
+      lavori.push(lavoro);
 
       const risultato = await getCategoriaManodoperaPerTipoLavoro(
         lavoro.tipoLavoro,
@@ -284,27 +288,19 @@ export async function aggregaSpeseFruttetoPeriodo(fruttetoId, start, end) {
       aggiungiManodoperaPerCategoria(spese, risultato.categoriaCodice, risultato.categoriaNome, costi.costoManodopera || 0);
 
       spese.speseMacchineAnno += costi.costoMacchine || 0;
-      spese.speseProdottiAnno += costi.costoProdotti || 0;
-      spese.speseTotaleAnno += costi.costoTotale || 0;
+      // Prodotti: solo da trattamenti (sotto), non dal campo lavoro
+      spese.speseTotaleAnno += (costi.costoManodopera || 0) + (costi.costoMacchine || 0);
       if (Array.isArray(costi.vociMacchineIncomplete) && costi.vociMacchineIncomplete.length) {
         spese.vociMacchineIncomplete.push(...costi.vociMacchineIncomplete);
       }
-      addMensile(giorno, costi.costoTotale || 0);
-    }
-
-    let dataPrimoLavoro = null;
-    if (lavori.length > 0) {
-      const dateInizio = lavori
-        .map((l) => {
-          const dataInizio = l.dataInizioRaw?.toDate
-            ? l.dataInizioRaw.toDate()
-            : (l.dataInizio ? new Date(l.dataInizio) : null);
-          if (!dataInizio || Number.isNaN(dataInizio.getTime())) return null;
-          return dataInizio;
-        })
-        .filter((d) => d !== null);
-      if (dateInizio.length > 0) {
-        dataPrimoLavoro = new Date(Math.min(...dateInizio.map((d) => d.getTime())));
+      const tipoKey = String(lavoro.tipoLavoro || '').trim().toLowerCase();
+      const dates = costi.dateOreValidate || [];
+      for (const d of dates) {
+        if (d && tipoKey) chiaviDiarioDaOre.add(`${d}|${tipoKey}`);
+        addMensile(d, ((costi.costoManodopera || 0) + (costi.costoMacchine || 0)) / Math.max(dates.length, 1));
+      }
+      if (dates.length === 0) {
+        addMensile(toIsoDayLocal(lavoro.dataInizioRaw || lavoro.dataInizio), (costi.costoManodopera || 0) + (costi.costoMacchine || 0));
       }
     }
 
@@ -322,9 +318,6 @@ export async function aggregaSpeseFruttetoPeriodo(fruttetoId, start, end) {
           where('terrenoId', '==', frutteto.terrenoId)
         );
         const attivitaSnapshot = await getDocs(attivitaQuery);
-        const dataLimite = dataPrimoLavoro
-          ? toIsoDayLocal(dataPrimoLavoro)
-          : endIso;
 
         const attivitaValide = [];
         /** @type {Record<string, { macchinaId: string, oreTotali: number, giorni: string[] }>} */
@@ -342,13 +335,8 @@ export async function aggregaSpeseFruttetoPeriodo(fruttetoId, start, end) {
             : toIsoDayLocal(attivita.data);
           if (!giornoAtt || giornoAtt < startIso || giornoAtt > endIso) return;
 
-          if (dataPrimoLavoro && dataLimite && giornoAtt >= dataLimite) {
-            const lavoroDuplicato = lavori.find((l) => {
-              const lavoroData = toIsoDayLocal(l.dataInizioRaw || l.dataInizio);
-              return lavoroData === giornoAtt && l.tipoLavoro === attivita.tipoLavoro;
-            });
-            if (lavoroDuplicato) return;
-          }
+          const tipoAtt = String(attivita.tipoLavoro || '').trim().toLowerCase();
+          if (chiaviDiarioDaOre.has(`${giornoAtt}|${tipoAtt}`)) return;
 
           attivitaValide.push({ ...attivita, _giorno: giornoAtt });
 
@@ -504,8 +492,25 @@ export async function aggregaSpeseFruttetoPeriodo(fruttetoId, start, end) {
 }
 
 /**
+ * Aggrega spese frutteto nel periodo (dedupe in-flight).
+ * @param {string} fruttetoId
+ * @param {Date|string} start
+ * @param {Date|string} end
+ */
+export async function aggregaSpeseFruttetoPeriodo(fruttetoId, start, end) {
+  const { startIso, endIso } = periodBoundsIso(start, end);
+  const key = `${String(fruttetoId)}|${startIso}|${endIso}`;
+  const existing = aggregaSpeseFruttetoInflight.get(key);
+  if (existing) return existing;
+  const pending = aggregaSpeseFruttetoPeriodoImpl(fruttetoId, start, end).finally(() => {
+    aggregaSpeseFruttetoInflight.delete(key);
+  });
+  aggregaSpeseFruttetoInflight.set(key, pending);
+  return pending;
+}
+
+/**
  * Aggrega spese annuali per frutteto (wrapper: 1 gen – 31 dic dell’anno).
- * Comportamento invariato rispetto alla versione pre-periodo.
  * @param {string} fruttetoId - ID frutteto
  * @param {number} anno - Anno (opzionale, default: anno corrente)
  * @returns {Promise<Object>} Spese aggregate per categoria
@@ -605,8 +610,42 @@ export async function getAttivitaDirettePerTerreno(terrenoId, anno, lavori = [])
  * @param {{ includeDaValidarePerPrefill?: boolean }} [options] - Se true, include anche ore `da_validare` per prefill registro trattamenti/concimazioni
  * @returns {Promise<Object>} { costoManodopera, costoMacchine, costoProdotti, costoTotale }
  */
+function oraDataNelPeriodo(dataOra, dataDa, dataA) {
+  if (!dataDa && !dataA) return true;
+  const iso = normalizzaDataIso(dataOra);
+  if (!iso) return false;
+  if (dataDa && iso < String(dataDa)) return false;
+  if (dataA && iso > String(dataA)) return false;
+  return true;
+}
+
+function isLavoroAziendalePerSpese(lavoro) {
+  if (!lavoro) return false;
+  if (lavoro.clienteId && String(lavoro.clienteId).trim()) return false;
+  const stato = String(lavoro.stato || '').toLowerCase();
+  if (stato === 'annullato') return false;
+  return true;
+}
+
+function costiPeriodoRilevanti(costi) {
+  if (!costi) return false;
+  if ((Number(costi.oreValidate) || 0) > 0) return true;
+  if ((Number(costi.costoManodopera) || 0) > 0) return true;
+  if ((Number(costi.costoMacchine) || 0) > 0) return true;
+  if (Array.isArray(costi.vociMacchineIncomplete) && costi.vociMacchineIncomplete.length) return true;
+  if (Array.isArray(costi.dateOreValidate) && costi.dateOreValidate.length) return true;
+  return false;
+}
+
+/** @type {Map<string, Promise<object>>} */
+const aggregaSpeseFruttetoInflight = new Map();
+
 export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) {
-  const { includeDaValidarePerPrefill = false } = options || {};
+  const {
+    includeDaValidarePerPrefill = false,
+    dataDa = null,
+    dataA = null
+  } = options || {};
   try {
     const tenantId = getCurrentTenantId();
     if (!tenantId) {
@@ -628,6 +667,8 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
         costoMacchine: 0,
         costoProdotti: 0,
         costoTotale: 0,
+        oreValidate: 0,
+        dateOreValidate: [],
         vociMacchineIncomplete: []
       };
     }
@@ -638,6 +679,8 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
     let oreValidate = 0;
     /** @type {Array<object>} */
     const vociMacchineIncomplete = [];
+    /** @type {Set<string>} */
+    const dateOreValidateSet = new Set();
     
     // Carica ore per questo lavoro
     const { collection, getDocs, query, where, doc } = await import('../../../core/services/firebase-service.js');
@@ -653,6 +696,7 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
     /** @type {Record<string, { macchinaId: string, orePerData: Record<string, number> }>} */
     const macchineMap = {};
     const dataIsoLavoroFallback = normalizzaDataIso(lavoro?.dataFine || lavoro?.dataInizio || null) || '_';
+    const filtraPeriodo = !!(dataDa || dataA);
 
     function bumpMacchinaOre(mid, ore, dataKey) {
       if (!mid || !(ore > 0)) return;
@@ -670,10 +714,22 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
       if (!operaioId) {
         return;
       }
+
+      if (!includeDaValidarePerPrefill && ora.stato === 'da_validare') {
+        return;
+      }
+
+      if (filtraPeriodo && !oraDataNelPeriodo(ora.data, dataDa, dataA)) {
+        return;
+      }
       
       // Aggrega ore manodopera
       const oreNette = ora.oreNette || 0;
-      if (ora.stato !== 'da_validare') oreValidate += Number(oreNette) || 0;
+      const dataKeyOra = normalizzaDataIso(ora.data);
+      if (ora.stato !== 'da_validare') {
+        oreValidate += Number(oreNette) || 0;
+        if (dataKeyOra) dateOreValidateSet.add(dataKeyOra);
+      }
       if (!orePerOperaio[operaioId]) {
         orePerOperaio[operaioId] = {
           operaioId: operaioId,
@@ -685,7 +741,7 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
       // Aggrega ore macchina (trattore + attrezzo): stesso perimetro di Economici
       const oreMacchina = ora.oreMacchina || 0;
       const mezzo = resolveMezzoOreMacchina(ora, lavoro);
-      const dataKey = normalizzaDataIso(ora.data) || dataIsoLavoroFallback;
+      const dataKey = dataKeyOra || dataIsoLavoroFallback;
       bumpMacchinaOre(mezzo.macchinaId, oreMacchina, dataKey);
       if (mezzo.attrezzoId && String(mezzo.attrezzoId) !== String(mezzo.macchinaId || '')) {
         bumpMacchinaOre(mezzo.attrezzoId, oreMacchina, dataKey);
@@ -735,12 +791,17 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
           
           attivitaSnapshot.forEach(attivitaDoc => {
             const attivita = attivitaDoc.data();
+            if (filtraPeriodo && !oraDataNelPeriodo(attivita.data, dataDa, dataA)) {
+              return;
+            }
             const oreNette = attivita.oreNette || 0;
             oreTotaliProprietario += oreNette;
             oreValidate += Number(oreNette) || 0;
+            const dataKeyAtt = normalizzaDataIso(attivita.data);
+            if (dataKeyAtt) dateOreValidateSet.add(dataKeyAtt);
             
             const oreMacchina = attivita.oreMacchina || 0;
-            const dataKey = normalizzaDataIso(attivita.data) || dataIsoLavoroFallback;
+            const dataKey = dataKeyAtt || dataIsoLavoroFallback;
             bumpMacchinaOre(attivita.macchinaId, oreMacchina, dataKey);
             bumpMacchinaOre(attivita.attrezzoId, oreMacchina, dataKey);
           });
@@ -788,12 +849,14 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
       }
     }
     
-    // Calcola costo prodotti (se presente nel lavoro)
-    if (lavoro.costoProdotti) {
+    // Calcola costo prodotti (se presente nel lavoro) — solo senza filtro periodo
+    // (i prodotti aggregati restano sui trattamenti per data in aggregaSpese*)
+    if (!filtraPeriodo && lavoro.costoProdotti) {
       costoProdotti = parseFloat(lavoro.costoProdotti) || 0;
     }
     
     const costoTotale = parseFloat((costoManodopera + costoMacchine + costoProdotti).toFixed(2));
+    const dateOreValidate = [...dateOreValidateSet].sort();
     
     return {
       costoManodopera: parseFloat(costoManodopera.toFixed(2)),
@@ -801,6 +864,7 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
       costoProdotti: parseFloat(costoProdotti.toFixed(2)),
       costoTotale: costoTotale,
       oreValidate: parseFloat(oreValidate.toFixed(2)),
+      dateOreValidate,
       vociMacchineIncomplete
     };
   } catch (error) {
@@ -812,6 +876,7 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
       costoProdotti: 0,
       costoTotale: 0,
       oreValidate: 0,
+      dateOreValidate: [],
       vociMacchineIncomplete: []
     };
   }

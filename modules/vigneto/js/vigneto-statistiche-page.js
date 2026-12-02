@@ -69,6 +69,34 @@ let charts = {}; // Oggetto per memorizzare i grafici
 let debounceTimer = null; // Timer per debounce filtri
 const CACHE_TTL = 5 * 60 * 1000; // 5 minuti in millisecondi
 const CACHE_PREFIX = 'vigneto_stats_'; // Prefisso per chiavi cache
+/** @type {string} SW_CACHE_BUILD_ID (GFV_BUILD) — invalida costi cache dopo deploy */
+let cacheBuildId = '';
+
+async function ensureCacheBuildId() {
+    if (cacheBuildId) return cacheBuildId;
+    try {
+        const reg = await navigator.serviceWorker?.ready;
+        const worker = reg && (reg.active || reg.waiting || reg.installing);
+        if (!worker) return cacheBuildId;
+        cacheBuildId = await new Promise((resolve) => {
+            const channel = new MessageChannel();
+            const timer = window.setTimeout(() => resolve(''), 800);
+            channel.port1.onmessage = (event) => {
+                window.clearTimeout(timer);
+                resolve((event.data && event.data.buildId) || '');
+            };
+            try {
+                worker.postMessage({ type: 'GFV_GET_BUILD' }, [channel.port2]);
+            } catch (_) {
+                window.clearTimeout(timer);
+                resolve('');
+            }
+        });
+    } catch (_) {
+        cacheBuildId = '';
+    }
+    return cacheBuildId;
+}
 
 // Verifica autenticazione
 onAuthStateChanged(auth, async (user) => {
@@ -221,7 +249,8 @@ function debouncedLoadCharts() {
 
 // Funzioni per gestione cache
 function getCacheKey(vignetoId, anno, dataType) {
-    return `${CACHE_PREFIX}${vignetoId || 'all'}_${anno}_${dataType}`;
+    const build = cacheBuildId || 'nobuild';
+    return `${CACHE_PREFIX}${build}_${vignetoId || 'all'}_${anno}_${dataType}`;
 }
 
 function getCachedData(key) {
@@ -274,6 +303,7 @@ async function loadCharts() {
     try {
         // Mostra loading iniziale
         showLoadingState();
+        await ensureCacheBuildId();
         
         const { 
             getStatisticheVigneto,

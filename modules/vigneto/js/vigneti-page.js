@@ -1018,24 +1018,24 @@ async function renderDettaglioSpese(dettaglio) {
     
     html += `</div></div></div>`;
     
-    // Sezione Macchine
+    // Sezione Macchine (anche a 0 se manca tariffa: asterisco + banner)
     const macchineTotale = dettaglio.totaliPerCategoria.speseMacchineAnno || 0;
-    if (macchineTotale > 0) {
+    if (macchineTotale > 0 || partialMac) {
         html += `<div style="margin-bottom: 30px;">
             <h4 style="color: #4A148C; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
                 <span>🚜</span>
                 <span>Macchine</span>
             </h4>
             <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #6c757d;">
-                <div style="font-size: 20px; font-weight: bold; color: #383d41;">€ ${macchineTotale.toFixed(2)}</div>
+                <div style="font-size: 20px; font-weight: bold; color: #383d41;">€ ${macchineTotale.toFixed(2)}${star}</div>
             </div>
         </div>`;
     }
     
-    // Sezione Lavori Completati
+    // Lavori con ore validate nel periodo (anche non completati)
     if (dettaglio.lavoriCompletati.length > 0) {
         html += `<div style="margin-bottom: 30px;">
-            <h4 style="color: #4A148C; margin-bottom: 15px;">✅ Lavori Completati (${dettaglio.lavoriCompletati.length})</h4>
+            <h4 style="color: #4A148C; margin-bottom: 15px;">📋 Lavori con ore validate (${dettaglio.lavoriCompletati.length})</h4>
             <div style="overflow-x: auto;">
                 <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden;">
                     <thead>
@@ -1053,14 +1053,21 @@ async function renderDettaglioSpese(dettaglio) {
         
         dettaglio.lavoriCompletati.forEach(lavoro => {
             const categoriaNome = lavoro.categoriaNome || lavoro.categoria || '-';
+            let rowStar = '';
+            try {
+              const rowIds = listMacchineSenzaTariffaIds(lavoro.vociMacchineIncomplete || []);
+              rowStar = rowIds.length > 0 ? '*' : '';
+            } catch (_) {
+              rowStar = '';
+            }
             html += `<tr style="border-bottom: 1px solid #eee;">
                 <td style="padding: 10px;">${lavoro.dataInizio || '-'}</td>
                 <td style="padding: 10px;"><strong>${lavoro.nome}</strong></td>
                 <td style="padding: 10px;">${lavoro.tipoLavoro}</td>
                 <td style="padding: 10px;"><span style="background: #e9ecef; padding: 4px 8px; border-radius: 4px; font-size: 12px;">${categoriaNome}</span></td>
                 <td style="padding: 10px; text-align: right;">€ ${lavoro.costoManodopera.toFixed(2)}</td>
-                <td style="padding: 10px; text-align: right;">€ ${lavoro.costoMacchine.toFixed(2)}</td>
-                <td style="padding: 10px; text-align: right; font-weight: bold;">€ ${lavoro.costoTotale.toFixed(2)}</td>
+                <td style="padding: 10px; text-align: right;">€ ${lavoro.costoMacchine.toFixed(2)}${rowStar}</td>
+                <td style="padding: 10px; text-align: right; font-weight: bold;">€ ${lavoro.costoTotale.toFixed(2)}${rowStar}</td>
             </tr>`;
         });
         

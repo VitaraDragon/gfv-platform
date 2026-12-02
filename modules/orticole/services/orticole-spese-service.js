@@ -1,5 +1,5 @@
 /**
- * Costi campagna orticole da lavori completati e diario, come il dettaglio spese del vigneto.
+ * Costi campagna orticole da ore validate e diario, come il dettaglio spese del vigneto.
  * @module modules/orticole/services/orticole-spese-service
  */
 
@@ -68,15 +68,25 @@ async function costoMacchineDiario(attivita) {
   return out;
 }
 
-async function conCostiLavori(lavori) {
+async function conCostiLavori(lavori, periodo = null) {
   const { calcolaCostiLavoro } = await import('../../vigneto/services/lavori-vigneto-service.js');
+  const opts = periodo
+    ? { dataDa: periodo.inizio, dataA: periodo.fine }
+    : {};
   const out = [];
   for (const lavoro of lavori) {
-    const costi = await calcolaCostiLavoro(lavoro.id, lavoro);
+    const costi = await calcolaCostiLavoro(lavoro.id, lavoro, opts);
+    const rilevante = (Number(costi.oreValidate) || 0) > 0
+      || (Number(costi.costoManodopera) || 0) > 0
+      || (Number(costi.costoMacchine) || 0) > 0
+      || (Array.isArray(costi.vociMacchineIncomplete) && costi.vociMacchineIncomplete.length > 0);
+    if (periodo && !rilevante) continue;
     out.push({
       ...lavoro,
       costoManodopera: costi.costoManodopera || 0,
       costoMacchine: costi.costoMacchine || 0,
+      dateOreValidate: Array.isArray(costi.dateOreValidate) ? costi.dateOreValidate : [],
+      inclusoPerOreValidate: !!periodo,
       vociMacchineIncomplete: Array.isArray(costi.vociMacchineIncomplete)
         ? costi.vociMacchineIncomplete
         : []
@@ -142,10 +152,10 @@ export async function spesePerCampagne(campagne) {
     && data <= row.intervallo.fine
   ));
 
-  const lavoriUtili = (lavori || []).filter((lavoro) => (
+  const lavoriAziendali = (lavori || []).filter((lavoro) => (
     lavoro
-    && lavoro.stato === 'completato'
-    && nelPeriodo(lavoro.terrenoId, dataUtile(lavoro.dataInizio || lavoro.data))
+    && !(lavoro.clienteId && String(lavoro.clienteId).trim())
+    && String(lavoro.stato || '').toLowerCase() !== 'annullato'
   ));
   const attivitaUtili = (attivita || []).filter((att) => (
     att
@@ -154,27 +164,43 @@ export async function spesePerCampagne(campagne) {
     && nelPeriodo(att.terrenoId, dataUtile(att.data))
   ));
 
-  let lavoriCosto = lavoriUtili.map((lavoro) => ({ ...lavoro, costoManodopera: 0, costoMacchine: 0 }));
   let attivitaCosto = attivitaUtili.map((att) => ({ ...att, costoManodopera: 0, costoMacchine: 0 }));
   try {
-    [lavoriCosto, attivitaCosto] = await Promise.all([
-      conCostiLavori(lavoriUtili),
-      conCostiDiario(attivitaUtili)
-    ]);
+    attivitaCosto = await conCostiDiario(attivitaUtili);
   } catch (err) {
-    console.warn('[orticole] calcolo costi:', err && err.message);
+    console.warn('[orticole] calcolo costi diario:', err && err.message);
   }
 
+  /** Cache costi per terreno|inizio|fine (stesso perimetro ore della campagna) */
+  const costiPerChiave = new Map();
+
   const byId = {};
-  (campagne || []).forEach((campagna) => {
+  for (const campagna of campagne || []) {
+    const intervallo = intervalloCampagna(campagna.campagna);
+    const terrenoId = String(campagna.terrenoId || '');
+    let lavoriCampagna = [];
+    if (intervallo && terrenoId) {
+      const key = `${terrenoId}|${intervallo.inizio}|${intervallo.fine}`;
+      if (!costiPerChiave.has(key)) {
+        const lavoriTerreno = lavoriAziendali.filter((l) => String(l.terrenoId || '') === terrenoId);
+        try {
+          costiPerChiave.set(key, await conCostiLavori(lavoriTerreno, intervallo));
+        } catch (err) {
+          console.warn('[orticole] calcolo costi lavori:', err && err.message);
+          costiPerChiave.set(key, []);
+        }
+      }
+      lavoriCampagna = costiPerChiave.get(key) || [];
+    }
     byId[campagna.id] = dettaglioSpeseCampagna({
       terrenoId: campagna.terrenoId,
       campagna: campagna.campagna,
       campagnaId: campagna.id,
-      lavori: lavoriCosto,
+      intervallo,
+      lavori: lavoriCampagna,
       attivita: attivitaCosto,
       prodotti
     });
-  });
+  }
   return byId;
 }

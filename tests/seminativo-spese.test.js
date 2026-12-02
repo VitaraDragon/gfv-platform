@@ -6,6 +6,7 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { describe, expect, it } from 'vitest';
 import { dettaglioSpeseCampagna, intervalloCampagna } from '../modules/seminativo/models/SeminativoSpese.js';
+import { riepilogoCampagne } from '../modules/seminativo/models/SeminativoStatistiche.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -86,5 +87,84 @@ describe('Seminativo — spese campagna', () => {
     expect(pageJs).toContain('📊 Dettaglio');
     expect(pageJs).toContain('✏️ Modifica');
     expect(pageJs).toContain('🗑️ Elimina');
+  });
+
+  it('include lavoro non completato con ore validate nel periodo (perimetro Economici)', () => {
+    const dettaglio = dettaglioSpeseCampagna({
+      terrenoId: 't-grano',
+      campagna: '2025/2026',
+      lavori: [
+        {
+          id: 'l-aperto',
+          terrenoId: 't-grano',
+          stato: 'in_corso',
+          tipoLavoro: 'Aratura',
+          dataInizio: '2025-06-01',
+          inclusoPerOreValidate: true,
+          dateOreValidate: ['2026-01-15'],
+          costoManodopera: 100,
+          costoMacchine: 50,
+          vociMacchineIncomplete: [{ macchinaId: 't1', prezzoMancante: true }]
+        },
+        {
+          id: 'l-fuori',
+          terrenoId: 't-grano',
+          stato: 'in_corso',
+          tipoLavoro: 'Erpicatura',
+          dataInizio: '2024-01-01',
+          inclusoPerOreValidate: true,
+          dateOreValidate: ['2025-01-01'],
+          costoManodopera: 999,
+          costoMacchine: 0
+        }
+      ],
+      attivita: [
+        {
+          id: 'a-dup',
+          terrenoId: 't-grano',
+          tipoLavoro: 'Aratura',
+          data: '2026-01-15',
+          costoManodopera: 20,
+          costoMacchine: 0
+        }
+      ]
+    });
+    expect(dettaglio.lavori.map((r) => r.id)).toEqual(['l-aperto']);
+    expect(dettaglio.attivita.map((r) => r.id)).toEqual([]);
+    expect(dettaglio.costoManodopera).toBe(100);
+    expect(dettaglio.costoMacchine).toBe(50);
+    expect(dettaglio.vociMacchineIncomplete.length).toBe(1);
+  });
+});
+
+describe('Seminativo — riga Grano (Manodopera / Prodotti non scambiati)', () => {
+  it('riepilogoCampagne: Grano con manodopera 564 e prodotti 0 resta allineato', () => {
+    const rows = riepilogoCampagne({
+      campagne: [
+        {
+          id: 'c-grano',
+          terrenoId: 't1',
+          campagna: '2025/2026',
+          colturaNome: 'Grano',
+          superficieEttari: 10
+        }
+      ],
+      raccolte: [],
+      trattamenti: [],
+      spese: {
+        'c-grano': {
+          costoManodopera: 564,
+          costoMacchine: 0,
+          costoProdotti: 0,
+          vociMacchineIncomplete: []
+        }
+      }
+    });
+    expect(rows).toHaveLength(1);
+    expect(rows[0].colturaNome).toBe('Grano');
+    expect(rows[0].costoManodopera).toBe(564);
+    expect(rows[0].costoProdotti).toBe(0);
+    expect(rows[0].costoMacchine).toBe(0);
+    expect(rows[0].costoTotale).toBe(564);
   });
 });

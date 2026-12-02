@@ -175,6 +175,101 @@ describe('calcolaCostiLavoro – eredità mezzo come Economici', () => {
   });
 });
 
+describe('calcolaCostiLavoro – filtro periodo ora.data (Statistiche/Economici)', () => {
+  it('conta solo ore validate con ora.data nel range; esclude da_validare e fuori anno', async () => {
+    state.macchine = {
+      trattore: { id: 'trattore', costoOra: 40, stato: 'disponibile' },
+      erpice: { id: 'erpice', costoOra: 10, stato: 'disponibile' }
+    };
+    state.ore = [
+      {
+        operaioId: 'op1',
+        oreNette: 2,
+        oreMacchina: 2,
+        stato: 'validate',
+        data: '2026-03-10'
+      },
+      {
+        operaioId: 'op1',
+        oreNette: 8,
+        oreMacchina: 8,
+        stato: 'da_validare',
+        data: '2026-03-11'
+      },
+      {
+        operaioId: 'op1',
+        oreNette: 5,
+        oreMacchina: 5,
+        stato: 'validate',
+        data: '2025-12-20'
+      }
+    ];
+
+    const out = await costiVigneto('lav1', lavoroTrattoreAttrezzo, {
+      dataDa: '2026-01-01',
+      dataA: '2026-12-31'
+    });
+    expect(out.oreValidate).toBe(2);
+    expect(out.costoManodopera).toBe(20); // 2h × 10
+    expect(out.dateOreValidate).toEqual(['2026-03-10']);
+    const expectedMac =
+      costoOreMacchinaAllaData(state.macchine.trattore, 2, '2026-03-10') +
+      costoOreMacchinaAllaData(state.macchine.erpice, 2, '2026-03-10');
+    expect(out.costoMacchine).toBe(expectedMac);
+  });
+
+  it('tariffa assente nel periodo → costo macchine 0 e voci in listMacchineSenzaTariffaIds', async () => {
+    state.macchine = {
+      trattore: { id: 'trattore', costoOra: null, stato: 'disponibile' },
+      erpice: { id: 'erpice', costoOra: null, stato: 'disponibile' }
+    };
+    state.ore = [
+      {
+        operaioId: 'op1',
+        oreNette: 1,
+        oreMacchina: 3,
+        stato: 'validate',
+        data: '2026-06-01'
+      }
+    ];
+    const out = await costiVigneto('lav1', lavoroTrattoreAttrezzo, {
+      dataDa: '2026-01-01',
+      dataA: '2026-12-31'
+    });
+    expect(out.costoMacchine).toBe(0);
+    expect(listMacchineSenzaTariffaIds(out.vociMacchineIncomplete || []).sort()).toEqual([
+      'erpice',
+      'trattore'
+    ]);
+  });
+
+  it('senza dataDa/dataA resta il comportamento legacy (tutte le ore validate)', async () => {
+    state.macchine = {
+      trattore: { id: 'trattore', costoOra: 40, stato: 'disponibile' },
+      erpice: { id: 'erpice', costoOra: 10, stato: 'disponibile' }
+    };
+    state.ore = [
+      {
+        operaioId: 'op1',
+        oreNette: 2,
+        oreMacchina: 2,
+        stato: 'validate',
+        data: '2026-03-10'
+      },
+      {
+        operaioId: 'op1',
+        oreNette: 5,
+        oreMacchina: 5,
+        stato: 'validate',
+        data: '2025-12-20'
+      }
+    ];
+    const out = await costiVigneto('lav1', lavoroTrattoreAttrezzo);
+    expect(out.oreValidate).toBe(7);
+    expect(out.costoManodopera).toBe(70);
+  });
+});
+
 describe('Compensi – stessa risoluzione mezzo di Economici', () => {
   it('in elenco anche l’attrezzo, non solo il trattore', () => {
     const ora = {

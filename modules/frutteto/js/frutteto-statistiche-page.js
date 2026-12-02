@@ -68,6 +68,34 @@ let charts = {};
 let debounceTimer = null;
 const CACHE_TTL = 5 * 60 * 1000;
 const CACHE_PREFIX = 'frutteto_stats_';
+/** @type {string} SW_CACHE_BUILD_ID (GFV_BUILD) */
+let cacheBuildId = '';
+
+async function ensureCacheBuildId() {
+    if (cacheBuildId) return cacheBuildId;
+    try {
+        const reg = await navigator.serviceWorker?.ready;
+        const worker = reg && (reg.active || reg.waiting || reg.installing);
+        if (!worker) return cacheBuildId;
+        cacheBuildId = await new Promise((resolve) => {
+            const channel = new MessageChannel();
+            const timer = window.setTimeout(() => resolve(''), 800);
+            channel.port1.onmessage = (event) => {
+                window.clearTimeout(timer);
+                resolve((event.data && event.data.buildId) || '');
+            };
+            try {
+                worker.postMessage({ type: 'GFV_GET_BUILD' }, [channel.port2]);
+            } catch (_) {
+                window.clearTimeout(timer);
+                resolve('');
+            }
+        });
+    } catch (_) {
+        cacheBuildId = '';
+    }
+    return cacheBuildId;
+}
 
 const chartOrder = [
     'chart-produzione-tempo', 'chart-resa-specie', 'chart-produzione-mensile',
@@ -191,7 +219,8 @@ function debouncedLoadCharts() {
 }
 
 function getCacheKey(fruttetoId, anno, type) {
-    return `${CACHE_PREFIX}${fruttetoId || 'all'}_${anno}_${type}`;
+    const build = cacheBuildId || 'nobuild';
+    return `${CACHE_PREFIX}${build}_${fruttetoId || 'all'}_${anno}_${type}`;
 }
 function getCached(key) {
     try {
@@ -212,6 +241,7 @@ function setCached(key, data) {
 }
 
 async function loadCharts() {
+    await ensureCacheBuildId();
     try {
         document.querySelectorAll('.chart-container').forEach(c => {
             if (!c.querySelector('canvas')) c.innerHTML = '<div class="loading">Caricamento...</div>';
