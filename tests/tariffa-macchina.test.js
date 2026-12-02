@@ -13,6 +13,7 @@ import {
   hrefMacchineSenzaTariffa
 } from '../modules/report/services/report-macchine-shared.js';
 import {
+  asteriscoMacchineIncomplete,
   buildEconomiciVoci,
   countEconomiciIncompleteByCategory,
   listMacchineSenzaTariffaIds
@@ -210,6 +211,20 @@ describe('costoOreMacchinaConVoce (spese/compensi)', () => {
     const base = '/gestione-macchine-standalone.html';
     expect(hrefMacchineSenzaTariffa(['a'], base)).toBe(`${base}?macchinaId=a`);
     expect(hrefMacchineSenzaTariffa(['a', 'b'], base)).toBe(`${base}?ids=a%2Cb`);
+  });
+});
+
+describe('asteriscoMacchineIncomplete (dettaglio spese riga)', () => {
+  it('asterisco se la riga ha voci macchina incomplete, altrimenti stringa vuota', () => {
+    const incomplete = [
+      { categoria: 'macchine', prezzoMancante: true, macchinaId: 'trattore', ore: 3, dismessa: false }
+    ];
+    expect(asteriscoMacchineIncomplete(incomplete)).toBe('*');
+    expect(asteriscoMacchineIncomplete([])).toBe('');
+    expect(asteriscoMacchineIncomplete(null)).toBe('');
+    expect(asteriscoMacchineIncomplete([
+      { categoria: 'macchine', prezzoMancante: true, macchinaId: 'x', ore: 0 }
+    ])).toBe('');
   });
 });
 
