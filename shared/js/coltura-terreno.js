@@ -1,5 +1,6 @@
 /**
  * Famiglia di coltura del terreno. Preferisce colturaCategoria quando c'è.
+ * tipoCampo/tipo (pianura/collina/montagna) NON è una categoria di coltura.
  * @module shared/js/coltura-terreno
  */
 
@@ -40,31 +41,24 @@ export function isColturaVigneto(coltura) {
 export function famigliaColtura(terrenoOColtura) {
   const terreno = terrenoOColtura && typeof terrenoOColtura === 'object' ? terrenoOColtura : null;
   const categoria = String((terreno && terreno.colturaCategoria) || '').toLowerCase();
-  const tipoCampo = String((terreno && (terreno.tipoCampo || terreno.tipo)) || '').toLowerCase();
   const nome = String(
     (terreno && (terreno.colturaSottocategoria || terreno.coltura))
     || (typeof terrenoOColtura === 'string' ? terrenoOColtura : '')
   ).toLowerCase();
-  const hint = `${categoria} ${tipoCampo}`.trim();
-  if (
-    hint.includes('vite') || hint.includes('vigneto')
-    || (!categoria && !tipoCampo && isColturaVigneto(nome))
-  ) {
-    return 'vigneto';
-  }
-  if (hint.includes('frutt') || (!categoria && !tipoCampo && isColturaFrutteto(nome))) {
-    return 'frutteto';
-  }
-  if (
-    hint.includes('ortiv') || hint.includes('orto')
-    || ORTIVE.some((s) => nome.includes(s))
-  ) {
-    return 'orticole';
-  }
-  if (hint.includes('semin') || SEMINATIVI.some((s) => nome.includes(s))) {
-    return 'seminativo';
-  }
-  if (!nome && !categoria && !tipoCampo) return 'nessuna';
+
+  // Preferisci categoria riconoscibile (non morfologia tipoCampo)
+  if (categoria.includes('vite') || categoria.includes('vigneto')) return 'vigneto';
+  if (categoria.includes('frutt')) return 'frutteto';
+  if (categoria.includes('ortiv') || categoria.includes('orto')) return 'orticole';
+  if (categoria.includes('semin')) return 'seminativo';
+
+  // Categoria vuota o non riconoscibile (es. id, «Uva da vino») → classifica per nome
+  if (isColturaVigneto(nome)) return 'vigneto';
+  if (isColturaFrutteto(nome)) return 'frutteto';
+  if (ORTIVE.some((s) => nome.includes(s))) return 'orticole';
+  if (SEMINATIVI.some((s) => nome.includes(s))) return 'seminativo';
+
+  if (!nome && !categoria) return 'nessuna';
   return 'altro';
 }
 

@@ -4,8 +4,10 @@
  *
  * Stati:
  * - attribuito (i): esiste almeno un record coltura contato dalle pagine modulo, modulo attivo
- * - modulo_inattivo (ii): famiglia coltura con modulo non attivo (informativo)
+ * - modulo_inattivo (ii): famiglia coltura riconosciuta con modulo non attivo (informativo)
  * - senza_anagrafica (iii): modulo attivo ma nessun record collegato (buco da segnalare)
+ * - coltura_non_riconosciuta (?): famiglia altro/nessuna (non è «modulo non attivo»).
+ *   Sotto-etichette (stesso bucket in somma): «senza modulo dedicato» vs «non riconosciuta».
  *
  * @module shared/js/riconciliazione-terreni-coltura
  */
@@ -17,6 +19,12 @@ import { isTerrenoArchiviato } from './terreno-archivio.js';
 export const STATO_ATTRIBUITO = 'attribuito';
 export const STATO_MODULO_INATTIVO = 'modulo_inattivo';
 export const STATO_SENZA_ANAGRAFICA = 'senza_anagrafica';
+export const STATO_COLTURA_NON_RICONOSCIUTA = 'coltura_non_riconosciuta';
+
+/** Sotto-etichetta (?): coltura nota ma senza famiglia con modulo (Olivo, Prato, Medica…). */
+export const ETICHETTA_SENZA_MODULO_DEDICATO = 'senza_modulo_dedicato';
+/** Sotto-etichetta (?): anagrafica vuota o illeggibile. */
+export const ETICHETTA_NON_RICONOSCIUTA = 'non_riconosciuta';
 
 /** @type {Record<string, string>} */
 export const MODULO_PER_FAMIGLIA = {
@@ -120,6 +128,60 @@ export function isTerrenoAziendalePerRiconciliazione(terreno) {
  *   campagneOrticole?: Array<object>
  * }} [opts]
  */
+/**
+ * Prima famiglia con record contato sulla pagina (indice terreno).
+ * @param {Set<string>} famiglieConRecord
+ * @returns {string|null}
+ */
+function primaFamigliaConRecord(famiglieConRecord) {
+  for (const f of ['vigneto', 'frutteto', 'seminativo', 'orticole']) {
+    if (famiglieConRecord.has(f)) return f;
+  }
+  return null;
+}
+
+/**
+ * True se nome/categoria sono valorizzati e non solo id opachi.
+ * @param {object|null|undefined} terreno
+ * @param {string} [famiglia]
+ * @returns {boolean}
+ */
+export function colturaHaNomeOCategoriaSensata(terreno, famiglia) {
+  if (famiglia === 'nessuna') return false;
+  const nome = String(
+    (terreno && (terreno.colturaSottocategoria || terreno.coltura)) || ''
+  ).trim();
+  const cat = String((terreno && terreno.colturaCategoria) || '').trim();
+  const sensata = (s) => {
+    if (!s) return false;
+    // UUID / token opachi senza significato agronomico
+    if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f-]{4,}$/i.test(s)) return false;
+    if (/^(cat-|id-|xyz-id)/i.test(s)) return false;
+    return true;
+  };
+  return sensata(nome) || sensata(cat);
+}
+
+/**
+ * Sotto-etichetta del bucket (?): senza modulo dedicato vs non riconosciuta.
+ * @param {object|null|undefined} terreno
+ * @param {string} famiglia
+ * @returns {typeof ETICHETTA_SENZA_MODULO_DEDICATO|typeof ETICHETTA_NON_RICONOSCIUTA}
+ */
+export function etichettaDettaglioPuntoInterrogativo(terreno, famiglia) {
+  if (colturaHaNomeOCategoriaSensata(terreno, famiglia)) {
+    return ETICHETTA_SENZA_MODULO_DEDICATO;
+  }
+  return ETICHETTA_NON_RICONOSCIUTA;
+}
+
+function notaPerPuntoInterrogativo(dettaglio) {
+  if (dettaglio === ETICHETTA_SENZA_MODULO_DEDICATO) {
+    return 'Coltura senza modulo dedicato (non è «modulo non attivo»).';
+  }
+  return 'Coltura non riconosciuta (anagrafica vuota o illeggibile).';
+}
+
 export function classificaTerrenoColtura(terreno, opts = {}) {
   const mods = opts.effectiveModules instanceof Set
     ? opts.effectiveModules
@@ -132,14 +194,61 @@ export function classificaTerrenoColtura(terreno, opts = {}) {
   const haRecordFamiglia = modulo ? famiglieConRecord.has(famiglia) : false;
   const etichettaRecord = modulo ? (ETICHETTA_RECORD[famiglia] || 'anagrafica') : null;
 
+  // Famiglia altro/nessuna: non è (ii). Prima cerca un record contato → (i) se modulo attivo.
   if (!modulo) {
+    const famigliaRecord = primaFamigliaConRecord(famiglieConRecord);
+    if (famigliaRecord) {
+      const modRecord = MODULO_PER_FAMIGLIA[famigliaRecord];
+      const etichetta = ETICHETTA_RECORD[famigliaRecord] || 'anagrafica';
+      if (mods.has(modRecord)) {
+        return {
+          terrenoId: tid,
+          famiglia: famigliaRecord,
+          modulo: modRecord,
+          stato: STATO_ATTRIBUITO,
+          codice: 'i',
+          etichettaRecord: etichetta,
+          etichettaDettaglio: null,
+          nota: null,
+          segnale: false
+        };
+      }
+      return {
+        terrenoId: tid,
+        famiglia: famigliaRecord,
+        modulo: modRecord,
+        stato: STATO_MODULO_INATTIVO,
+        codice: 'ii',
+        etichettaRecord: etichetta,
+        etichettaDettaglio: null,
+        nota: `Modulo ${modRecord} non attivo (ore restano in Economici/Statistiche generale).`,
+        segnale: false
+      };
+    }
+    const dettaglio = etichettaDettaglioPuntoInterrogativo(terreno, famiglia);
     return {
       terrenoId: tid,
       famiglia,
       modulo: null,
-      stato: STATO_MODULO_INATTIVO,
-      codice: 'ii',
+      stato: STATO_COLTURA_NON_RICONOSCIUTA,
+      codice: '?',
       etichettaRecord: null,
+      etichettaDettaglio: dettaglio,
+      nota: notaPerPuntoInterrogativo(dettaglio),
+      segnale: false
+    };
+  }
+
+  // Cerca il record prima di etichettare (ii): se c'è e il modulo è attivo → (i)
+  if (haRecordFamiglia && mods.has(modulo)) {
+    return {
+      terrenoId: tid,
+      famiglia,
+      modulo,
+      stato: STATO_ATTRIBUITO,
+      codice: 'i',
+      etichettaRecord,
+      etichettaDettaglio: null,
       nota: null,
       segnale: false
     };
@@ -153,20 +262,8 @@ export function classificaTerrenoColtura(terreno, opts = {}) {
       stato: STATO_MODULO_INATTIVO,
       codice: 'ii',
       etichettaRecord,
+      etichettaDettaglio: null,
       nota: `Modulo ${modulo} non attivo (ore restano in Economici/Statistiche generale).`,
-      segnale: false
-    };
-  }
-
-  if (haRecordFamiglia) {
-    return {
-      terrenoId: tid,
-      famiglia,
-      modulo,
-      stato: STATO_ATTRIBUITO,
-      codice: 'i',
-      etichettaRecord,
-      nota: null,
       segnale: false
     };
   }
@@ -178,6 +275,7 @@ export function classificaTerrenoColtura(terreno, opts = {}) {
     stato: STATO_SENZA_ANAGRAFICA,
     codice: 'iii',
     etichettaRecord,
+    etichettaDettaglio: null,
     nota: `Ore su terreno senza anagrafica ${etichettaRecord}.`,
     segnale: true
   };
@@ -242,6 +340,7 @@ export function arricchisciRigheConStatoColtura(rows, classificazioneById) {
         statoAnagrafica: null,
         codiceAnagrafica: null,
         notaAnagrafica: null,
+        etichettaDettaglioAnagrafica: null,
         segnaleAnagrafica: false
       };
     }
@@ -252,6 +351,7 @@ export function arricchisciRigheConStatoColtura(rows, classificazioneById) {
         statoAnagrafica: null,
         codiceAnagrafica: null,
         notaAnagrafica: null,
+        etichettaDettaglioAnagrafica: null,
         segnaleAnagrafica: false
       };
     }
@@ -260,6 +360,7 @@ export function arricchisciRigheConStatoColtura(rows, classificazioneById) {
       statoAnagrafica: c.stato,
       codiceAnagrafica: c.codice,
       notaAnagrafica: c.nota,
+      etichettaDettaglioAnagrafica: c.etichettaDettaglio || null,
       segnaleAnagrafica: !!c.segnale,
       famigliaColtura: c.famiglia,
       etichettaRecordColtura: c.etichettaRecord
@@ -325,12 +426,13 @@ export function sommaRiconciliazionePerStato(rows, classificazioneById = null) {
   const buckets = {
     [STATO_ATTRIBUITO]: emptyBucket(),
     [STATO_MODULO_INATTIVO]: emptyBucket(),
-    [STATO_SENZA_ANAGRAFICA]: emptyBucket()
+    [STATO_SENZA_ANAGRAFICA]: emptyBucket(),
+    [STATO_COLTURA_NON_RICONOSCIUTA]: emptyBucket()
   };
   const totale = emptyBucket();
 
   for (const acc of perTerreno.values()) {
-    const b = buckets[acc.stato] || buckets[STATO_MODULO_INATTIVO];
+    const b = buckets[acc.stato] || buckets[STATO_COLTURA_NON_RICONOSCIUTA];
     b.terreni += 1;
     addToBucket(b, acc);
     totale.terreni += 1;
@@ -350,6 +452,7 @@ export function sommaRiconciliazionePerStato(rows, classificazioneById = null) {
     attribuito: finish(buckets[STATO_ATTRIBUITO]),
     modulo_inattivo: finish(buckets[STATO_MODULO_INATTIVO]),
     senza_anagrafica: finish(buckets[STATO_SENZA_ANAGRAFICA]),
+    coltura_non_riconosciuta: finish(buckets[STATO_COLTURA_NON_RICONOSCIUTA]),
     totale: finish(totale)
   };
 }
@@ -372,6 +475,15 @@ export function noteRiconciliazioneAnagrafica(somma, opts = {}) {
       + `, macchine ${s.costoMacchine} €). Comparono in Economici/Statistiche generale, non nelle Statistiche del modulo.`
     );
   }
+  const nr = somma.coltura_non_riconosciuta || emptyBucket();
+  if (nr.terreni > 0) {
+    notes.push(
+      `? = coltura senza modulo dedicato o non riconosciuta `
+      + `(${nr.terreni} terren${nr.terreni === 1 ? 'o' : 'i'}, ${nr.ore} h macchine`
+      + (opts.hasManodopera ? `, manodopera ${nr.costoManodopera} €` : '')
+      + `, macchine ${nr.costoMacchine} €). Distinto da «modulo non attivo»; una sola voce in somma.`
+    );
+  }
   const a = somma.attribuito || emptyBucket();
   const i = somma.modulo_inattivo || emptyBucket();
   const t = somma.totale || emptyBucket();
@@ -379,6 +491,7 @@ export function noteRiconciliazioneAnagrafica(somma, opts = {}) {
     `Riconciliazione ore macchine: nei record coltura ${a.ore} h`
     + ` + modulo non attivo ${i.ore} h`
     + ` + senza anagrafica ${s.ore} h`
+    + ` + (?) ${nr.ore} h`
     + ` = totale Economici ${t.ore} h.`
   );
   notes.push(
@@ -387,6 +500,7 @@ export function noteRiconciliazioneAnagrafica(somma, opts = {}) {
     + `: record ${roundEuro(a)}`
     + ` + modulo off ${roundEuro(i)}`
     + ` + senza anagrafica ${roundEuro(s)}`
+    + ` + (?) ${roundEuro(nr)}`
     + ` = totale ${roundEuro(t)}.`
   );
   return notes;
@@ -399,12 +513,19 @@ function roundEuro(b) {
 }
 
 /**
- * Etichetta stato per export.
+ * Etichetta stato per export / colonna «Anagrafica coltura».
  * @param {string|null|undefined} stato
+ * @param {string|null|undefined} [etichettaDettaglio] sotto-etichetta del bucket (?)
  */
-export function etichettaStatoAnagraficaExport(stato) {
+export function etichettaStatoAnagraficaExport(stato, etichettaDettaglio) {
   if (stato === STATO_ATTRIBUITO) return 'attribuito (i)';
   if (stato === STATO_MODULO_INATTIVO) return 'modulo non attivo (ii)';
   if (stato === STATO_SENZA_ANAGRAFICA) return 'senza anagrafica (iii)';
+  if (stato === STATO_COLTURA_NON_RICONOSCIUTA) {
+    if (etichettaDettaglio === ETICHETTA_SENZA_MODULO_DEDICATO) {
+      return 'coltura senza modulo dedicato (?)';
+    }
+    return 'coltura non riconosciuta (?)';
+  }
   return '';
 }

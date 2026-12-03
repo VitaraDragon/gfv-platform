@@ -1,32 +1,103 @@
 import { describe, expect, it } from 'vitest';
-import { famigliaColtura } from '../shared/js/coltura-terreno.js';
+import { famigliaColtura, isTerrenoVigneto, isTerrenoFrutteto } from '../shared/js/coltura-terreno.js';
+import { getCategoriaFromColtura } from '../core/js/terreni-controller.js';
+import { terreniPerTendina } from '../shared/js/coltura-terreno.js';
 import {
   STATO_ATTRIBUITO,
   STATO_MODULO_INATTIVO,
   STATO_SENZA_ANAGRAFICA,
+  STATO_COLTURA_NON_RICONOSCIUTA,
+  ETICHETTA_SENZA_MODULO_DEDICATO,
+  ETICHETTA_NON_RICONOSCIUTA,
   arricchisciRigheConStatoColtura,
   classificaTerrenoColtura,
   classificaTerreniAziendali,
+  etichettaStatoAnagraficaExport,
   mappaClassificazionePerTerrenoId,
   sommaRiconciliazionePerStato
 } from '../shared/js/riconciliazione-terreni-coltura.js';
 import fixture from './fixtures/riconciliazione-terreni-uso-reale.json';
 
-describe('famigliaColtura — farro / categoria', () => {
+describe('famigliaColtura — morfologia vs coltura', () => {
   it('riconosce Farro via nome anche senza lista legacy', () => {
     expect(famigliaColtura('Farro')).toBe('seminativo');
     expect(famigliaColtura({ coltura: 'Farro' })).toBe('seminativo');
   });
 
-  it('preferisce colturaCategoria e tipoCampo', () => {
+  it('preferisce colturaCategoria riconoscibile; ignora tipoCampo morfologia', () => {
     expect(famigliaColtura({
       coltura: 'Farro',
-      colturaCategoria: 'Seminativo'
+      colturaCategoria: 'Seminativo',
+      tipoCampo: 'pianura'
     })).toBe('seminativo');
     expect(famigliaColtura({
-      coltura: 'Coltura sconosciuta XYZ',
-      tipoCampo: 'Seminativo'
+      coltura: 'Orzo',
+      tipoCampo: 'pianura'
     })).toBe('seminativo');
+  });
+
+  it('Vite con tipoCampo collina/pianura → vigneto (non altro)', () => {
+    expect(famigliaColtura({ coltura: 'Vite', tipoCampo: 'collina' })).toBe('vigneto');
+    expect(famigliaColtura({ coltura: 'Vite da Vino', tipoCampo: 'pianura' })).toBe('vigneto');
+  });
+
+  it('categoria-id o «Uva da vino» + coltura Vite da Vino → vigneto', () => {
+    expect(famigliaColtura({
+      coltura: 'Vite da Vino',
+      colturaCategoria: 'cat-uuid-123'
+    })).toBe('vigneto');
+    expect(famigliaColtura({
+      coltura: 'Vite da Vino',
+      colturaCategoria: 'Uva da vino'
+    })).toBe('vigneto');
+  });
+
+  it('frutteto e ortive con tipoCampo valorizzato restano corretti', () => {
+    expect(famigliaColtura({ coltura: 'Pesco', tipoCampo: 'collina' })).toBe('frutteto');
+    expect(famigliaColtura({
+      coltura: 'Melo',
+      colturaCategoria: 'Frutteto',
+      tipoCampo: 'montagna'
+    })).toBe('frutteto');
+    expect(famigliaColtura({ coltura: 'Pomodoro', tipoCampo: 'pianura' })).toBe('orticole');
+    expect(famigliaColtura({
+      coltura: 'Zucchine',
+      colturaCategoria: 'Ortive',
+      tipoCampo: 'pianura'
+    })).toBe('orticole');
+  });
+});
+
+describe('famigliaColtura — regressione chiamanti (terreni-controller / tendine)', () => {
+  it('getCategoriaFromColtura con tipoCampo morfologia', () => {
+    expect(getCategoriaFromColtura({
+      coltura: 'Vite da Vino',
+      colturaCategoria: 'Vigneto',
+      tipoCampo: 'collina'
+    })).toBe('Vigneto');
+    expect(getCategoriaFromColtura({
+      coltura: 'Grano',
+      colturaCategoria: 'Seminativo',
+      tipoCampo: 'pianura'
+    })).toBe('Seminativo');
+    expect(getCategoriaFromColtura({
+      coltura: 'Pesco',
+      tipoCampo: 'collina'
+    })).toBe('Frutteto');
+  });
+
+  it('isTerrenoVigneto/Frutteto e tendina con tipoCampo valorizzato', () => {
+    const vigna = { id: 'v1', coltura: 'Vite', tipoCampo: 'collina', stato: 'attivo' };
+    const pesco = { id: 'f1', coltura: 'Pesco', tipoCampo: 'pianura', stato: 'attivo' };
+    const grano = { id: 's1', coltura: 'Grano', tipoCampo: 'pianura', stato: 'attivo' };
+    expect(isTerrenoVigneto(vigna)).toBe(true);
+    expect(isTerrenoFrutteto(pesco)).toBe(true);
+    expect(isTerrenoVigneto(grano)).toBe(false);
+
+    const tendina = terreniPerTendina([vigna, pesco, grano], {
+      filtro: (t) => isTerrenoVigneto(t)
+    });
+    expect(tendina.map((t) => t.id)).toEqual(['v1']);
   });
 });
 
@@ -42,10 +113,19 @@ describe('classificaTerrenoColtura', () => {
   it('Vite senza record aperto con modulo vigneto on → (iii)', () => {
     const t = fixture.terreni.find((x) => x.id === 'vigna-grazie');
     const c = classificaTerrenoColtura(t, baseOpts);
+    expect(c.famiglia).toBe('vigneto');
     expect(c.stato).toBe(STATO_SENZA_ANAGRAFICA);
     expect(c.codice).toBe('iii');
     expect(c.segnale).toBe(true);
     expect(c.nota).toMatch(/senza anagrafica vigneto/i);
+  });
+
+  it("Sant'Albino con record vigneto aperto e modulo attivo → (i)", () => {
+    const t = fixture.terreni.find((x) => x.id === 'vigna-con-anagrafica');
+    const c = classificaTerrenoColtura(t, baseOpts);
+    expect(c.stato).toBe(STATO_ATTRIBUITO);
+    expect(c.codice).toBe('i');
+    expect(c.famiglia).toBe('vigneto');
   });
 
   it('stesso terreno Vite con modulo vigneto off → (ii)', () => {
@@ -57,6 +137,61 @@ describe('classificaTerrenoColtura', () => {
     expect(c.stato).toBe(STATO_MODULO_INATTIVO);
     expect(c.codice).toBe('ii');
     expect(c.segnale).toBe(false);
+    expect(c.nota).toMatch(/modulo vigneto non attivo/i);
+  });
+
+  it('Olivo (nome valorizzato, famiglia altro) → senza modulo dedicato (?), non (ii)', () => {
+    const t = {
+      id: 'oliveto-1',
+      nome: 'Oliveto',
+      coltura: 'Olivo',
+      colturaCategoria: 'Olivo',
+      tipoCampo: 'collina',
+      superficie: 2
+    };
+    const c = classificaTerrenoColtura(t, baseOpts);
+    expect(c.famiglia).toBe('altro');
+    expect(c.stato).toBe(STATO_COLTURA_NON_RICONOSCIUTA);
+    expect(c.codice).toBe('?');
+    expect(c.etichettaDettaglio).toBe(ETICHETTA_SENZA_MODULO_DEDICATO);
+    expect(etichettaStatoAnagraficaExport(c.stato, c.etichettaDettaglio)).toMatch(/senza modulo dedicato/i);
+    expect(c.nota).toMatch(/senza modulo dedicato/i);
+    expect(c.stato).not.toBe(STATO_MODULO_INATTIVO);
+  });
+
+  it('Prato / Medica → senza modulo dedicato (?)', () => {
+    for (const coltura of ['Prato stabile', 'Medica']) {
+      const c = classificaTerrenoColtura({
+        id: `t-${coltura}`,
+        coltura,
+        colturaCategoria: coltura,
+        tipoCampo: 'pianura'
+      }, baseOpts);
+      expect(c.stato).toBe(STATO_COLTURA_NON_RICONOSCIUTA);
+      expect(c.etichettaDettaglio).toBe(ETICHETTA_SENZA_MODULO_DEDICATO);
+    }
+  });
+
+  it('coltura vuota → non riconosciuta (?); nome valorizzato senza famiglia → senza modulo', () => {
+    const vuoto = classificaTerrenoColtura({
+      id: 'vuoto-1',
+      coltura: '',
+      colturaCategoria: '',
+      tipoCampo: 'pianura'
+    }, baseOpts);
+    expect(vuoto.famiglia).toBe('nessuna');
+    expect(vuoto.stato).toBe(STATO_COLTURA_NON_RICONOSCIUTA);
+    expect(vuoto.etichettaDettaglio).toBe(ETICHETTA_NON_RICONOSCIUTA);
+    expect(etichettaStatoAnagraficaExport(vuoto.stato, vuoto.etichettaDettaglio)).toMatch(/non riconosciuta/i);
+
+    const t = fixture.terreni.find((x) => x.id === 'coltura-sconosciuta');
+    const c = classificaTerrenoColtura(t, baseOpts);
+    expect(c.famiglia).toBe('altro');
+    expect(c.stato).toBe(STATO_COLTURA_NON_RICONOSCIUTA);
+    expect(c.codice).toBe('?');
+    expect(c.etichettaDettaglio).toBe(ETICHETTA_SENZA_MODULO_DEDICATO);
+    expect(etichettaStatoAnagraficaExport(c.stato, c.etichettaDettaglio)).toMatch(/senza modulo dedicato/i);
+    expect(c.stato).not.toBe(STATO_MODULO_INATTIVO);
   });
 
   it('seminativo Grano/Orzo/Farro senza campagna con modulo on → (iii)', () => {
@@ -89,6 +224,19 @@ describe('classificaTerrenoColtura', () => {
     const c = classificaTerrenoColtura(t, baseOpts);
     expect(c.stato).toBe(STATO_MODULO_INATTIVO);
     expect(c.modulo).toBe('frutteto');
+  });
+
+  it('altro con record vigneto aperto e modulo on → (i) via record', () => {
+    const t = {
+      id: 'vigna-con-anagrafica',
+      coltura: 'Nome non in lista',
+      colturaCategoria: 'xyz',
+      tipoCampo: 'collina'
+    };
+    const c = classificaTerrenoColtura(t, baseOpts);
+    expect(c.stato).toBe(STATO_ATTRIBUITO);
+    expect(c.codice).toBe('i');
+    expect(c.famiglia).toBe('vigneto');
   });
 });
 
@@ -135,14 +283,23 @@ describe('sommaRiconciliazionePerStato — no doppio conteggio', () => {
     expect(somma.modulo_inattivo.ore).toBe(3);
     expect(somma.modulo_inattivo.terreni).toBe(1);
 
-    // (i)+(ii)+(iii) = totale
-    expect(somma.attribuito.ore + somma.modulo_inattivo.ore + somma.senza_anagrafica.ore)
-      .toBe(somma.totale.ore);
-    expect(somma.totale.ore).toBe(31);
+    // coltura non riconosciuta: 2 h
+    expect(somma.coltura_non_riconosciuta.ore).toBe(2);
+    expect(somma.coltura_non_riconosciuta.terreni).toBe(1);
+
+    // (i)+(ii)+(iii)+(?) = totale
+    expect(
+      somma.attribuito.ore
+      + somma.modulo_inattivo.ore
+      + somma.senza_anagrafica.ore
+      + somma.coltura_non_riconosciuta.ore
+    ).toBe(somma.totale.ore);
+    expect(somma.totale.ore).toBe(33);
     expect(
       somma.attribuito.costoMacchine
       + somma.modulo_inattivo.costoMacchine
       + somma.senza_anagrafica.costoMacchine
+      + somma.coltura_non_riconosciuta.costoMacchine
     ).toBe(somma.totale.costoMacchine);
   });
 });

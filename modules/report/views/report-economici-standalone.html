@@ -934,11 +934,11 @@
 
       const notes = data.notes || [];
       if (notes.length) {
-        notesBox.innerHTML = `<strong>Note:</strong> * su totale = parziale (manca almeno un costo). * sul nome terreno = senza anagrafica coltura. «—» = nessun valore noto. Tocca una riga per il dettaglio voci.<ul>${
+        notesBox.innerHTML = `<strong>Note:</strong> * su totale = parziale (manca almeno un costo). * sul nome terreno = senza anagrafica coltura (iii). ? = coltura senza modulo dedicato o non riconosciuta (non è «modulo non attivo»; una sola voce in somma). «—» = nessun valore noto. Tocca una riga per il dettaglio voci.<ul>${
           notes.map((n) => `<li>${escapeHtml(n)}</li>`).join('')
         }</ul>`;
       } else {
-        notesBox.innerHTML = '<span class="muted">* su totale = parziale; * sul nome = senza anagrafica coltura. «—» solo se non c’è alcun valore noto. Tocca una riga (o una colonna di costo) per il dettaglio.</span>';
+        notesBox.innerHTML = '<span class="muted">* su totale = parziale; * sul nome = senza anagrafica (iii); ? = coltura senza modulo dedicato o non riconosciuta. «—» solo se non c’è alcun valore noto. Tocca una riga (o una colonna di costo) per il dettaglio.</span>';
       }
       // Solo a DOM aggiornato (niente export mentre resta «Caricamento…»).
       setReportExportEnabled(btnExport, true);
@@ -1137,7 +1137,7 @@
               r.costoCarburante,
               r.totale,
               r.euroHa,
-              etichettaStatoAnagraficaExport(r.statoAnagrafica) || (r.notaAnagrafica || ''),
+              etichettaStatoAnagraficaExport(r.statoAnagrafica, r.etichettaDettaglioAnagrafica) || (r.notaAnagrafica || ''),
               note
             ]);
           } else {
