@@ -9,15 +9,18 @@ import {
   FRASE_CONFERMA_CONTROLLATA,
   FRASE_VALORE_ESTRATTO,
   MSG_ETICHETTA_COLTURA_ASSENTE,
+  MSG_ETICHETTA_COLTURA_GENERICA,
   MSG_ETICHETTA_DA_RICONTROLLARE,
   MSG_ETICHETTA_MANCANTE,
   MSG_ETICHETTA_NON_ESTRATTA,
   TESTO_VALORI_ETICHETTA,
   candidatiColtura,
   dataRevisioneOpenData,
+  messaggioColturaGenerica,
   numeroFileEtichetta,
   percorsoValoriEtichetta,
   preparaEtichetta,
+  righeCategoriaOrtaggi,
   righePerColtura,
   testoConsultaEtichetta
 } from '../shared/js/registro-trattamenti-etichetta.js';
@@ -43,6 +46,7 @@ const vocabolario = leggi('colture-vocabolario.json');
 const sivanto = leggi('per-registrazione/016273.json');
 const thiopron = leggi('per-registrazione/000013.json');
 const folpan = leggi('per-registrazione/008601.json');
+const tiovit = leggi('per-registrazione/002923.json');
 
 function valoreInput(html, classe) {
   const m = String(html).match(new RegExp('class="[^"]*\\b' + classe + '\\b[^"]*"[^>]*value="([^"]*)"'));
@@ -305,6 +309,102 @@ describe('senza file e con intervallo di dose', () => {
     expect(assente.messaggio).toBe(MSG_ETICHETTA_COLTURA_ASSENTE);
     expect(assente.messaggio).not.toMatch(/autorizz/i);
     expect(assente.campi.doseHa.scrivi).toBe('');
+  });
+
+  it('TIOVIT JET su pomodoro: categoria ortaggi → grigio generico, senza dosi', () => {
+    expect(righePerColtura(tiovit, 'pomodoro', vocabolario)).toEqual([]);
+    expect(righeCategoriaOrtaggi(tiovit, 'pomodoro').length).toBeGreaterThan(0);
+    const vista = preparaEtichetta({ scheda: tiovit, coltura: 'pomodoro', vocabolario });
+    expect(vista.stato).toBe('coltura-generica');
+    expect(vista.messaggio).toBe(messaggioColturaGenerica('pomodoro'));
+    expect(vista.messaggio).toBe(MSG_ETICHETTA_COLTURA_GENERICA.replace('{coltura}', 'pomodoro'));
+    expect(vista.campi.doseHa.scrivi).toBe('');
+    expect(vista.campi.doseHl.scrivi).toBe('');
+    expect(vista.campi.carenza.scrivi).toBe('');
+    expect(vista.campi.massimo.scrivi).toBe('');
+    expect(vista.campi.intervallo.scrivi).toBe('');
+    expect(vista.avversita).toEqual([]);
+    const html = htmlPannelloOpenData({
+      esito: esitoProdotto({
+        denominazione: 'TIOVIT JET',
+        numeroRegistrazione: '002923',
+        stato: 'Autorizzato'
+      }),
+      nome: 'TIOVIT JET',
+      specie: 'pomodoro',
+      etichetta: vista
+    });
+    expect(html).toContain(messaggioColturaGenerica('pomodoro'));
+    expect(html).toContain('color:#555');
+    expect(valoreInput(html, 'registro-dose-ha')).toBe('');
+    expect(html).not.toContain('registro-valore-da-etichetta');
+  });
+
+  it('pomodoro senza riga ortaggi resta coltura-assente', () => {
+    const scheda = {
+      righe: [{ id: 'x', coltura: 'Vite', colture: ['vite'], gruppo: null, avversita: 'oidio', ambiente: ['pieno campo'], dose_ha: [{ min: 1, max: 1, unita: 'kg/ha' }] }],
+      colture_non_estratte: []
+    };
+    const vista = preparaEtichetta({ scheda, coltura: 'pomodoro', vocabolario });
+    expect(vista.stato).toBe('coltura-assente');
+    expect(vista.messaggio).toBe(MSG_ETICHETTA_COLTURA_ASSENTE);
+  });
+
+  it('melo con sola riga ortaggi resta coltura-assente (non ortiva)', () => {
+    const scheda = {
+      righe: [{
+        id: 'o',
+        coltura: 'Ortaggi (pieno campo)',
+        colture: ['ortaggi'],
+        gruppo: 'ortaggi',
+        avversita: 'oidio',
+        ambiente: ['pieno campo'],
+        dose_ha: [{ min: 1, max: 2, unita: 'kg/ha' }]
+      }],
+      colture_non_estratte: []
+    };
+    const vista = preparaEtichetta({ scheda, coltura: 'melo', vocabolario });
+    expect(vista.stato).toBe('coltura-assente');
+    expect(vista.messaggio).toBe(MSG_ETICHETTA_COLTURA_ASSENTE);
+  });
+
+  it('serra vs pieno campo sulla categoria ortaggi', () => {
+    const scheda = {
+      righe: [{
+        id: 's',
+        coltura: 'Ortaggi (serra)',
+        colture: ['ortaggi'],
+        gruppo: 'ortaggi',
+        avversita: 'oidio',
+        ambiente: ['serra'],
+        dose_ha: [{ min: 1, max: 1, unita: 'kg/ha' }]
+      }],
+      colture_non_estratte: []
+    };
+    const inSerra = preparaEtichetta({ scheda, coltura: 'pomodoro serra', vocabolario });
+    expect(inSerra.stato).toBe('coltura-generica');
+    expect(righeCategoriaOrtaggi(scheda, 'pomodoro serra').length).toBe(1);
+    const pieno = preparaEtichetta({ scheda, coltura: 'pomodoro', vocabolario });
+    expect(righeCategoriaOrtaggi(scheda, 'pomodoro')).toEqual([]);
+    expect(pieno.stato).toBe('coltura-assente');
+  });
+
+  it('colture_non_estratte ha priorità sulla categoria ortaggi', () => {
+    const scheda = {
+      righe: [{
+        id: 'o',
+        coltura: 'Ortaggi',
+        colture: ['ortaggi'],
+        gruppo: 'ortaggi',
+        avversita: 'oidio',
+        ambiente: ['pieno campo'],
+        dose_ha: [{ min: 1, max: 1, unita: 'kg/ha' }]
+      }],
+      colture_non_estratte: ['pomodoro']
+    };
+    const vista = preparaEtichetta({ scheda, coltura: 'pomodoro', vocabolario });
+    expect(vista.stato).toBe('non-estratta');
+    expect(vista.messaggio).toBe(MSG_ETICHETTA_NON_ESTRATTA);
   });
 
   it('Thiopron su rosa è in colture non estratte e non mostra numeri', () => {

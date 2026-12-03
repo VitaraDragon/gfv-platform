@@ -396,7 +396,12 @@ function htmlConsultaEtichetta(etichetta, prodotto) {
 function htmlMessaggioEtichetta(etichetta, prodotto) {
   const msg = String(etichetta && etichetta.messaggio || '');
   if (!msg) return htmlConsultaEtichetta(etichetta, prodotto);
-  return '<p>' + esc(msg) + '</p>' + htmlConsultaEtichetta(etichetta, prodotto);
+  const stato = etichetta && etichetta.stato;
+  // «ortaggi» generici e «non-estratta»: grigio. Assente resta rosso (non è un match di categoria).
+  const stile = stato === 'coltura-assente'
+    ? ' style="color:#b00020;"'
+    : (stato === 'non-estratta' || stato === 'coltura-generica' ? ' style="color:#555;"' : '');
+  return '<p' + stile + '>' + esc(msg) + '</p>' + htmlConsultaEtichetta(etichetta, prodotto);
 }
 
 function attrsVoce(voce) {

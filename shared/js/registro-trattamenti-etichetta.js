@@ -10,11 +10,29 @@ import { getBasePath } from '../../core/services/path-resolver.js';
 export const MSG_ETICHETTA_MANCANTE = "Valori d'etichetta non ancora disponibili in GFV per questo prodotto: vedi etichetta";
 export const MSG_ETICHETTA_NON_ESTRATTA = 'Su questa coltura il valore non è ancora estratto: vedi etichetta';
 export const MSG_ETICHETTA_COLTURA_ASSENTE = 'In etichetta non trovo questa coltura';
+/** Template: sostituire `{coltura}` con il nome indicato dall'azienda. Solo avviso: non precompila dosi. */
+export const MSG_ETICHETTA_COLTURA_GENERICA = "L'etichetta cita gli ortaggi in generale, non {coltura}: controlla l'etichetta";
 export const MSG_ETICHETTA_SENZA_COLTURA = "Indica la coltura per leggere i valori in etichetta.";
 export const MSG_ETICHETTA_DA_RICONTROLLARE = "Etichetta forse aggiornata dopo l'estrazione: da ricontrollare";
 export const TESTO_VALORI_ETICHETTA = "Valori letti dall'etichetta del prodotto. Controllali e premi Conferma: fa fede l'etichetta.";
 export const FRASE_VALORE_ESTRATTO = "Valore estratto automaticamente dall'etichetta, può contenere errori. Fa fede l'etichetta autorizzata.";
 export const FRASE_CONFERMA_CONTROLLATA = "Confermando dichiari di aver controllato i valori riempiti dall'etichetta";
+
+/** Gruppi del vocabolario che coprono colture ortive (non la categoria generica «ortaggi»). */
+const GRUPPI_ORTIVI = new Set([
+  'solanacee',
+  'cucurbitacee',
+  'legumi',
+  'cavoli',
+  'cavoli a testa',
+  'cavoli ad infiorescenza',
+  'cavoli a testa e infiorescenza',
+  'lattughe e insalate',
+  'spinaci e simili'
+]);
+
+/** Colture del catalogo orticole non sempre presenti nei gruppi. */
+const COLTURE_ORTIVE_EXTRA = ['fragola', 'insalata', 'bietola'];
 
 const cacheSchede = new Map();
 let cacheVocabolario = null;
@@ -89,6 +107,55 @@ function tieneAmbiente(riga, serra) {
   const eSerra = ambiente.includes('serra');
   if (serra) return eSerra;
   return !eSerra || ambiente.includes('pieno');
+}
+
+/** Vera se la riga è la categoria generica «ortaggi», non un sottogruppo (es. ortaggi a foglia). */
+export function rigaCategoriaOrtaggi(riga) {
+  const colture = coltureRiga(riga);
+  if (colture.includes('ortaggi')) return true;
+  return normalizzaNomeColtura(riga && riga.gruppo) === 'ortaggi';
+}
+
+/**
+ * Righe «Ortaggi» generiche, filtrate con `tieneAmbiente` (serra / pieno campo).
+ * Non espande la categoria alle singole colture: solo riferimento di testo.
+ * Nessun fallback se l'ambiente non coincide (diverso da `righePerColtura`).
+ */
+export function righeCategoriaOrtaggi(scheda, coltura) {
+  const tutte = (scheda && Array.isArray(scheda.righe) ? scheda.righe : [])
+    .filter(rigaCategoriaOrtaggi);
+  if (!tutte.length) return [];
+  const serra = /serra/.test(normalizzaNomeColtura(coltura));
+  return tutte.filter((riga) => tieneAmbiente(riga, serra));
+}
+
+/** Toglie «serra» / «pieno campo» dal nome così «pomodoro serra» resta ortiva. */
+function colturaSenzaAmbiente(value) {
+  return normalizzaNomeColtura(value)
+    .replace(/\b(in\s+)?serra\b/g, ' ')
+    .replace(/\bpieno\s+campo\b/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** Vera se la coltura appartiene ai gruppi ortivi del vocabolario (senza usare «ortaggi» come padre). */
+export function eColturaOrtiva(coltura, vocabolario) {
+  const base = colturaSenzaAmbiente(coltura) || String(coltura == null ? '' : coltura).trim();
+  const candidati = candidatiColtura(base, vocabolario);
+  if (!candidati.length) return false;
+  const gruppi = (vocabolario && vocabolario.gruppi) || {};
+  const ortive = new Set(COLTURE_ORTIVE_EXTRA.map(normalizzaNomeColtura));
+  Object.keys(gruppi).forEach((nome) => {
+    const n = normalizzaNomeColtura(nome);
+    if (!n.startsWith('ortaggi') && !GRUPPI_ORTIVI.has(n)) return;
+    (gruppi[nome] || []).forEach((c) => ortive.add(normalizzaNomeColtura(c)));
+  });
+  return candidati.some((c) => ortive.has(c));
+}
+
+export function messaggioColturaGenerica(coltura) {
+  const nome = String(coltura == null ? '' : coltura).trim() || 'questa coltura';
+  return MSG_ETICHETTA_COLTURA_GENERICA.replace('{coltura}', nome);
 }
 
 /** Righe la cui lista `colture` (o il gruppo nominato) contiene la coltura. */
@@ -466,6 +533,11 @@ export function preparaEtichetta({ scheda, coltura, vocabolario, avversitaScelta
   if (!righe.length) {
     if (colturaNonEstratta(scheda, nomeColtura, vocabolario)) {
       return vistaBase('non-estratta', MSG_ETICHETTA_NON_ESTRATTA, meta);
+    }
+    // Categoria «ortaggi» solo come avviso testuale: campi vuoti, nessuna precompilazione.
+    if (eColturaOrtiva(nomeColtura, vocabolario)
+        && righeCategoriaOrtaggi(scheda, nomeColtura).length) {
+      return vistaBase('coltura-generica', messaggioColturaGenerica(nomeColtura), meta);
     }
     return vistaBase('coltura-assente', MSG_ETICHETTA_COLTURA_ASSENTE, meta);
   }
