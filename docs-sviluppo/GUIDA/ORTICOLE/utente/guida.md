@@ -70,8 +70,10 @@ Nel campo **Varietà** scegliete dall'elenco proposto per la coltura (per esempi
 Lavorazioni, irrigazione, trattamenti, concimazioni e raccolta **non hanno un «Nuovo» in alto**: le righe compaiono da sole quando esiste un'**attività nel Diario** (**Registra nel diario**) oppure, con **Manodopera** attivo, un **lavoro** (**Nuovo lavoro**), con queste condizioni:
 
 - il **terreno** è un terreno ortivo;
-- esiste una **campagna** di quel terreno la cui annata comprende la data;
+- esiste una **campagna** di quel terreno la cui annata (1 settembre – 31 agosto) comprende la data: il collegamento è **automatico** alla prima campagna trovata (non c’è un menu di scelta del ciclo); senza campagna o con data fuori annata la riga **non compare**;
 - il **tipo di lavoro** appartiene alla categoria giusta (per esempio Irrigazione, Trattamenti, Concimazione, Raccolta).
+
+Il select **Campagna** in queste pagine filtra solo l’elenco, non sceglie il ciclo al salvataggio.
 
 Se l’elenco di Trattamenti o Concimazioni è vuoto leggete il promemoria: «Registra un’attività nel Diario, di categoria Trattamenti (o Concimazione), sul terreno a ortive già collegato a una campagna. Poi torna in questa pagina e premi Completa…»; con **Manodopera** attiva compare anche «oppure un lavoro con Nuovo lavoro in Gestione Lavori». Se i dati non si caricano leggete «Non riesco a caricare i dati. Ricarica la pagina.»
 
@@ -98,7 +100,7 @@ Pagina di **consultazione**: mostra arature, erpicature e altre lavorazioni di c
 6. **Scheda del prodotto:** sotto ogni riga prodotto leggete «Scheda non confermata» o «Confermato: …». **Leggi scheda** cerca il prodotto negli **open data del Ministero della Salute**: per nome (anche con il prefisso e la confezione del Magazzino, per esempio «Inse. … da 1 lt.»), oppure per **numero di registrazione** se nel campo scrivete solo cifre (anche con zeri davanti, anche per i prodotti revocati). Se non lo trova compare il campo **Numero di registrazione** con **Cerca per numero**. Se ci sono più prodotti scegliete voi quello giusto con **Scegli**. Sopra il risultato c’è sempre l’avviso «Verifica sempre l’etichetta autorizzata: è quella che fa fede».
    - **Prodotto con valori d’etichetta in GFV:** per alcuni prodotti (oggi 58) GFV ha i valori letti dall’etichetta; per tutti gli altri leggete «Valori d’etichetta non ancora disponibili in GFV per questo prodotto: vedi etichetta». **Dose per ha**, **Dose per hl**, **Carenza (giorni)**, **Numero massimo** e **Intervallo (giorni)** si riempiono da soli in giallo, con «da etichetta, pag. N» e **mostra frase** per leggere la frase dell’etichetta. Leggete «Valori letti dall’etichetta del prodotto. Controllali e premi Conferma: fa fede l’etichetta.» e, accanto a **Conferma**, «Confermando dichiari di aver controllato i valori riempiti dall’etichetta». La tendina **Avversità** parte da «Scegli…» se ce n’è più di una (con **Altra…** scrivete la vostra); se per un campo ci sono più righe leggete «Scegli la riga che vale per il tuo caso» e toccate quella giusta. Cambiando la **Coltura** i valori si rileggono; un valore corretto a mano diventa vostro.
    - **Prodotto senza valori d’etichetta (o non per la coltura):** coltura, avversità, dose, carenza, numero massimo e intervallo li scrive l’azienda e li registrate con **Conferma**. Leggete uno tra «Valori d’etichetta non ancora disponibili in GFV per questo prodotto: vedi etichetta», «Indica la coltura per leggere i valori in etichetta.», «In etichetta non trovo questa coltura», «Su questa coltura il valore non è ancora estratto: vedi etichetta», «Etichetta forse aggiornata dopo l’estrazione: da ricontrollare».
-   - Per un prodotto revocato, scaduto o sospeso compare un riquadro rosso e l’app non propone dosi. Se non lo trova, o gli open data non si leggono, ve lo scrive e non inventa nulla. La coltura si precompila dal nome della coltura della campagna quando è una delle ortive riconosciute (per esempio pomodoro, zucchine, patate, cipolle).
+   - Per un prodotto revocato, scaduto o sospeso compare un riquadro rosso (e semaforo in elenco) e l’app non propone dosi; al **Salva** può chiedere «Salvare comunque?»: potete **proseguire**, non c’è blocco. Se non lo trova, o gli open data non si leggono, ve lo scrive e non inventa nulla. La coltura si precompila dal nome della coltura della campagna quando è una delle ortive riconosciute (per esempio pomodoro, zucchine, patate, cipolle).
 7. **Eliminare** un trattamento confermato e con meno di tre anni chiede di confermare di aver già esportato il registro. I movimenti di magazzino collegati restano.
 
 > **Da chiarire con Pier:** la correzione che doveva sbloccare le pagine **Trattamenti** e **Concimazioni** (#420) è nel codice, ma non è stata provata sull’app: finché non la si prova non va presentata come verificata.
@@ -129,23 +131,21 @@ Filtri **Terreno** e **Campagna**. Numeri: **Quintali raccolti**, **Resa effetti
 
 - **Non vedo Orticole nel pulsante moduli** → il modulo non è attivo: **Abbonamento**.
 - **«Nessuna campagna trovata»** → create prima una campagna su un terreno con coltura della categoria Ortive.
-- **Una riga di irrigazione, trattamento, concimazione o raccolta non c'è** → controllate terreno ortivo, data dentro l'annata di una campagna di quel terreno e tipo di lavoro della categoria giusta; con più cicli nella stessa annata la riga si aggancia a una sola campagna.
+- **Una riga di irrigazione, trattamento, concimazione o raccolta non c'è** → controllate terreno ortivo, data dentro l'annata di una campagna di quel terreno e tipo di lavoro della categoria giusta; con due cicli nella stessa annata si aggancia al primo, senza menu di scelta.
 - **Non trovo la mia varietà** → aggiungetela con **+**; vale solo su questo browser.
 
 ---
 
-## Decisioni operative Orticole (3 dic 2026)
+## Comportamento attuale Orticole
 
-### Scelta del ciclo in irrigazione, trattamenti e raccolta
+### Collegamento del ciclo in irrigazione, trattamenti e raccolta
 
-Nelle schede **irrigazione**, **trattamenti** e **raccolta**, il ciclo si sceglie da un **menu a tendina** tra i **cicli attivi** del terreno selezionato. L'elenco mostra solo cicli non chiusi collegati a quel terreno.
+Non c’è un menu di scelta del ciclo. Irrigazione, trattamenti e raccolta non si creano da quelle pagine: partite da un lavoro o da un’attività di diario sul terreno, poi **Completa**. Il ciclo (campagna) si collega **in automatico** alla prima campagna del terreno la cui annata (1 settembre – 31 agosto) contiene la data. Con **0 cicli** o data fuori dall’annata la riga **non compare** in elenco; con **2 cicli** nella stessa annata vince il primo (l’utente non sceglie). Il select **Campagna** in pagina filtra solo l’elenco.
 
 ### Prodotti revocati nei trattamenti
 
-Se un prodotto fitosanitario risulta **revocato** secondo i dati del Ministero, compare un **avviso** nel form trattamenti. L'avviso informa che il prodotto è revocato, ma **puoi proseguire** con il salvataggio. Non c'è blocco: la registrazione è consentita (es. per trattamenti già eseguiti prima della revoca o per consultare lo storico).
+Se un prodotto fitosanitario risulta **revocato**, **scaduto** o **sospeso**, compare un **avviso** (semaforo rosso/giallo) e, al salvataggio, la domanda «Salvare comunque?». Potete **proseguire**: non c’è blocco.
 
 ### Cambio coltura di un terreno con lavori aperti
 
-Se cambi la coltura di un terreno (es. da Pomodoro a Zucchine), i **lavori aperti devono essere chiusi prima** del cambio. Il dialogo **Cambio coltura** (con bottoni Continua / Annulla) elenca i lavori aperti e richiede di chiuderli.
-
-**Stato attuale codice (3 dic 2026):** se il codice su develop non lo fa ancora, la regola decisa è scritta qui. Annotazione in guida tecnica: **«difetto in attesa di PR»** senza toccare il codice. L'utente sa che il comportamento descritto è quello previsto, anche se non ancora implementato.
+Se cambiate la **famiglia** di coltura (e almeno un lato è vigneto, frutteto o orticole), compare il dialogo **Cambio coltura** (**Continua** / **Annulla**). Con **Continua** i lavori aperti si chiudono da soli (**completato** se hanno avanzamento od ore, altrimenti **annullato**); le macchine vengono liberate; gli impianti vigneto/frutteto aperti si chiudono. Le **campagne orticole non si chiudono**. Un cambio tra due ortive (stessa famiglia) non apre il dialogo. **Annulla** non salva nulla.
