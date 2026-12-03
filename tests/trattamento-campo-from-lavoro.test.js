@@ -2,6 +2,7 @@
 /**
  * Lavoro di trattamento su seminativo → doc in trattamentiSeminativo (create / no doppione / sync).
  * Frutteto resta invariato sullo stesso hook createTrattamentoFromLavoro.
+ * Orticole: crea solo con esattamente 1 ciclo attivo (trattamento e concimazione).
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
@@ -10,6 +11,7 @@ const mocks = vi.hoisted(() => ({
   lavoro: null,
   terreno: null,
   campagneSeminativo: [],
+  campagneOrticole: [],
   prodotti: []
 }));
 
@@ -78,6 +80,7 @@ vi.mock('../core/js/attivita-utils.js', () => ({
     if (n.includes('vite')) return 'Vite';
     if (n.includes('pesco') || n.includes('melo')) return 'Frutteto';
     if (n.includes('grano')) return 'Seminativo';
+    if (n.includes('pomodoro') || n.includes('lattuga') || n.includes('zucchina')) return 'Orticole';
     return 'Default';
   })
 }));
@@ -87,6 +90,10 @@ vi.mock('../modules/magazzino/services/prodotti-service.js', () => ({
 vi.mock('../modules/seminativo/services/seminativi-service.js', () => ({
   getAllSeminativi: vi.fn(async () => mocks.campagneSeminativo),
   listTerreniSeminativo: vi.fn(async () => [{ id: 'ter-grano' }])
+}));
+vi.mock('../modules/orticole/services/orticole-service.js', () => ({
+  getAllOrticole: vi.fn(async () => mocks.campagneOrticole),
+  listTerreniOrticole: vi.fn(async () => [{ id: 'ter-orto' }])
 }));
 vi.mock('../modules/frutteto/services/frutteti-service.js', () => ({
   getAllFrutteti: vi.fn(async () => [{ id: 'f1', terrenoId: 'ter-pesco', specie: 'Pesco' }]),
@@ -107,8 +114,10 @@ vi.mock('../modules/magazzino/services/trattamento-scarico-magazzino-service.js'
 
 import * as seminativo from '../modules/seminativo/services/trattamenti-service.js';
 import * as frutteto from '../modules/frutteto/services/trattamenti-frutteto-service.js';
+import * as orticole from '../modules/orticole/services/trattamenti-service.js';
 import { superficieTrattataDaTerreno } from '../shared/js/trattamento-campo-from-lavoro.js';
 import { createDocument, deleteDocument, getCollectionData } from '../core/services/firebase-service.js';
+import { getCategoria } from '../core/services/categorie-service.js';
 import { rimuoviMovimentiTrattamento } from '../modules/magazzino/services/trattamento-scarico-magazzino-service.js';
 
 const MISCELA = {
@@ -249,5 +258,142 @@ describe('frutteto createTrattamentoFromLavoro invariato', () => {
     expect(doc.lavoroId).toBe('lav-pesco');
     expect(doc.prodotti).toHaveLength(1);
     expect(store.docs.has('trattamentiSeminativo/trat-1')).toBe(false);
+  });
+});
+
+const CICLO1 = {
+  id: 'orto-c1',
+  terrenoId: 'ter-orto',
+  campagna: '2025/2026',
+  ciclo: 1,
+  colturaNome: 'Pomodoro',
+  stato: 'in_ciclo'
+};
+const CICLO2 = {
+  id: 'orto-c2',
+  terrenoId: 'ter-orto',
+  campagna: '2025/2026',
+  ciclo: 2,
+  colturaNome: 'Lattuga',
+  stato: 'pianificato'
+};
+const CICLO_CHIUSO = {
+  id: 'orto-chiuso',
+  terrenoId: 'ter-orto',
+  campagna: '2025/2026',
+  ciclo: 1,
+  colturaNome: 'Zucchina',
+  stato: 'chiuso'
+};
+
+function lavoroOrto(overrides = {}) {
+  return {
+    id: 'lav-orto',
+    nome: 'Trattamento orticole',
+    tipoLavoro: 'Trattamento antiparassitario',
+    terrenoId: 'ter-orto',
+    dataInizio: new Date('2026-05-01T08:00:00Z'),
+    operaioId: 'op1',
+    miscelaPrevista: MISCELA,
+    ...overrides
+  };
+}
+
+describe('orticole createTrattamentoFromLavoro — solo 1 ciclo attivo', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    resetStore();
+    mocks.terreno = { id: 'ter-orto', coltura: 'Pomodoro', superficie: '1.2' };
+    mocks.lavoro = lavoroOrto();
+    mocks.prodotti = [{ id: 'p1', prezzoUnitario: 8 }];
+    mocks.campagneOrticole = [CICLO1];
+    getCategoria.mockResolvedValue({ codice: 'trattamenti' });
+  });
+
+  it('2 cicli attivi → non crea', async () => {
+    mocks.campagneOrticole = [CICLO1, CICLO2];
+    const id = await orticole.createTrattamentoFromLavoro('lav-orto');
+    expect(id).toBeNull();
+    expect(createDocument).not.toHaveBeenCalled();
+  });
+
+  it('1 ciclo attivo → crea con quel ciclo', async () => {
+    const id = await orticole.createTrattamentoFromLavoro('lav-orto');
+    expect(id).toBe('trat-1');
+    const doc = store.docs.get('trattamentiOrticole/trat-1');
+    expect(doc.campagnaId).toBe('orto-c1');
+    expect(doc.lavoroId).toBe('lav-orto');
+    expect(doc.terrenoId).toBe('ter-orto');
+  });
+
+  it('0 cicli (lista vuota) → non crea', async () => {
+    mocks.campagneOrticole = [];
+    const id = await orticole.createTrattamentoFromLavoro('lav-orto');
+    expect(id).toBeNull();
+    expect(createDocument).not.toHaveBeenCalled();
+  });
+
+  it('solo cicli chiusi → non crea', async () => {
+    mocks.campagneOrticole = [CICLO_CHIUSO];
+    const id = await orticole.createTrattamentoFromLavoro('lav-orto');
+    expect(id).toBeNull();
+    expect(createDocument).not.toHaveBeenCalled();
+  });
+
+  it('1 attivo + 1 chiuso (anche nome precedente) → usa l’attivo', async () => {
+    mocks.campagneOrticole = [CICLO_CHIUSO, CICLO1];
+    const id = await orticole.createTrattamentoFromLavoro('lav-orto');
+    expect(id).toBe('trat-1');
+    expect(store.docs.get('trattamentiOrticole/trat-1').campagnaId).toBe('orto-c1');
+  });
+
+  it('concimazione: 2 cicli attivi → non crea', async () => {
+    getCategoria.mockResolvedValue({ codice: 'concimazione' });
+    mocks.campagneOrticole = [CICLO1, CICLO2];
+    mocks.lavoro = lavoroOrto({
+      id: 'lav-conc',
+      nome: 'Concimazione orticole',
+      tipoLavoro: 'Concimazione meccanica a pieno campo'
+    });
+    const id = await orticole.createTrattamentoFromLavoro('lav-conc');
+    expect(id).toBeNull();
+    expect(createDocument).not.toHaveBeenCalled();
+  });
+
+  it('concimazione: 1 ciclo attivo → crea con quel ciclo', async () => {
+    getCategoria.mockResolvedValue({ codice: 'concimazione' });
+    mocks.lavoro = lavoroOrto({
+      id: 'lav-conc',
+      nome: 'Concimazione orticole',
+      tipoLavoro: 'Concimazione meccanica a pieno campo'
+    });
+    const id = await orticole.createTrattamentoFromLavoro('lav-conc');
+    expect(id).toBe('trat-1');
+    expect(store.docs.get('trattamentiOrticole/trat-1').campagnaId).toBe('orto-c1');
+  });
+
+  it('concimazione: 0 cicli / solo chiusi → non crea', async () => {
+    getCategoria.mockResolvedValue({ codice: 'concimazione' });
+    mocks.lavoro = lavoroOrto({
+      id: 'lav-conc',
+      tipoLavoro: 'Concimazione meccanica a pieno campo'
+    });
+    mocks.campagneOrticole = [];
+    expect(await orticole.createTrattamentoFromLavoro('lav-conc')).toBeNull();
+    mocks.campagneOrticole = [CICLO_CHIUSO];
+    expect(await orticole.createTrattamentoFromLavoro('lav-conc')).toBeNull();
+    expect(createDocument).not.toHaveBeenCalled();
+  });
+
+  it('concimazione: 1 attivo + 1 chiuso → usa l’attivo', async () => {
+    getCategoria.mockResolvedValue({ codice: 'concimazione' });
+    mocks.campagneOrticole = [CICLO_CHIUSO, CICLO1];
+    mocks.lavoro = lavoroOrto({
+      id: 'lav-conc',
+      tipoLavoro: 'Concimazione meccanica a pieno campo'
+    });
+    const id = await orticole.createTrattamentoFromLavoro('lav-conc');
+    expect(id).toBe('trat-1');
+    expect(store.docs.get('trattamentiOrticole/trat-1').campagnaId).toBe('orto-c1');
   });
 });
