@@ -1,6 +1,14 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-03 — Etichette (?) e colori Seminativo post-#572.**
+**Ultimo aggiornamento documentazione: 2026-12-03 — Menu ciclo Completa Orticole.**
+
+## 2026-12-03 — Orticole: menu ciclo nel Completa (Irrigazione / Trattamenti / Raccolta)
+
+Su `feat/orticole-menu-ciclo-completa` (PR verso develop). Nessun merge, nessun deploy. Niente Tony/functions/rules/indici/Stripe. LANDING_ATTIVA / TONY_BUSSA_ATTIVO / URL_SITO / DOMINIO_CONFERMATO invariati. Limite 2 cicli e anagrafica campagne invariati.
+
+- Helper `cicliAttiviPerTerrenoData` (cicli non `chiuso` del terreno nell’annata della data) + etichetta campagna/ciclo/coltura; `campagnaPer` resta per il caso automatico a 1 ciclo.
+- Form Completa: con 2+ cicli select obbligatorio; con 1 ciclo precompilato senza click extra; con 0 cicli avviso esplicito (Anagrafica campagne) e riga comunque in lista.
+- UI condivisa `ciclo-campagna-form.js` su Irrigazione, Trattamenti/Concimazioni e Raccolta. Test mirati sull’helper.
 
 ## 2026-12-03 — Etichette «?» e colori grafici Seminativo (post-#572)
 
