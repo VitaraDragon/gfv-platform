@@ -47,6 +47,14 @@ import {
   euro
 } from './report-economici-aggregate.js';
 import {
+  arricchisciRigheConStatoColtura,
+  classificaTerreniAziendali,
+  etichettaStatoAnagraficaExport,
+  mappaClassificazionePerTerrenoId,
+  noteRiconciliazioneAnagrafica,
+  sommaRiconciliazionePerStato
+} from '../../../shared/js/riconciliazione-terreni-coltura.js';
+import {
   loadAttivitaInRange,
   loadLavoriInRange,
   loadTariffe
@@ -798,6 +806,8 @@ export function clearEconomiciPeriodCache() {
 
 /**
  * Assembla il report filtrato dal bundle già caricato.
+ * Aggiunge stato anagrafica coltura (i/ii/iii) e note di riconciliazione
+ * riusando terreni + record già nel bundle (nessuna lettura Firestore extra).
  */
 export function assembleEconomiciFromBundle(bundle, filters = {}) {
   if (!bundle) {
@@ -824,8 +834,27 @@ export function assembleEconomiciFromBundle(bundle, filters = {}) {
     coltura: filters.coltura || null
   });
 
+  const ctx = bundle.colturaContext || {};
+  const classificazione = classificaTerreniAziendali(bundle.terreni || [], {
+    effectiveModules: bundle.mods || [],
+    vigneti: bundle.vignetiList || ctx.vigneti || [],
+    frutteti: bundle.fruttetiList || ctx.frutteti || [],
+    campagneSeminativo: bundle.campagneSeminativo || ctx.campagneSeminativo || [],
+    campagneOrticole: bundle.campagneOrticole || ctx.campagneOrticole || []
+  });
+  const classificazioneById = mappaClassificazionePerTerrenoId(classificazione);
+  const rows = arricchisciRigheConStatoColtura(assembled.rows || [], classificazioneById);
+  const mods = new Set((bundle.mods || []).map((m) => String(m).toLowerCase()));
+  const hasManodopera = mods.has('manodopera');
+  const riconciliazione = sommaRiconciliazionePerStato(rows, classificazioneById);
+  const notesRiconciliazione = noteRiconciliazioneAnagrafica(riconciliazione, { hasManodopera });
+
   return {
     ...assembled,
+    rows,
+    classificazioneTerreni: classificazione,
+    riconciliazioneAnagrafica: riconciliazione,
+    notes: [...(assembled.notes || []), ...notesRiconciliazione],
     meta: {
       start: bundle.start,
       end: bundle.end,
@@ -914,3 +943,5 @@ export {
   mergeDocsById,
   isEconomiciDataReady
 } from './report-economici-aggregate.js';
+
+export { etichettaStatoAnagraficaExport };

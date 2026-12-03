@@ -1670,6 +1670,9 @@ export function prepareEconomiciExportData(report, meta = {}) {
     dettaglio: rows,
     perColtura: byColtura,
     totaleAzienda: totaleAzienda ? [totaleAzienda] : [],
+    riconciliazioneAnagrafica: report && report.riconciliazioneAnagrafica
+      ? report.riconciliazioneAnagrafica
+      : null,
     noteRows: [
       `Periodo: ${meta.periodoLabel || '—'}`,
       `Filtro terreno: ${filtroTerreno}`,
