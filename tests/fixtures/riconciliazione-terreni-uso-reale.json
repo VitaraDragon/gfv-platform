@@ -1,12 +1,13 @@
 {
-  "descrizione": "Caso Vigneto Uso Reale: 23 h macchina validate 2026 su terreni senza anagrafica coltura (moduli vigneto+seminativo attivi).",
+  "descrizione": "Caso Vigneto Uso Reale: 23 h macchina validate 2026 su terreni senza anagrafica coltura (moduli vigneto+seminativo attivi). tipoCampo = morfologia (pianura/collina), non categoria coltura.",
   "effectiveModules": ["vigneto", "seminativo", "manodopera", "parcomacchine"],
   "terreni": [
     {
       "id": "vigna-grazie",
       "nome": "Vigna delle Grazie",
       "coltura": "Vite da Vino",
-      "colturaCategoria": "Vite",
+      "colturaCategoria": "Vigneto",
+      "tipoCampo": "collina",
       "superficie": 3.53
     },
     {
@@ -14,6 +15,7 @@
       "nome": "Campo del farro",
       "coltura": "Farro",
       "colturaCategoria": "Seminativo",
+      "tipoCampo": "pianura",
       "superficie": 2.42
     },
     {
@@ -21,13 +23,15 @@
       "nome": "Campo della strada",
       "coltura": "Orzo",
       "colturaCategoria": "Seminativo",
+      "tipoCampo": "pianura",
       "superficie": 2.83
     },
     {
       "id": "vigna-con-anagrafica",
-      "nome": "Vigna con scheda",
+      "nome": "Sant'Albino",
       "coltura": "Vite",
-      "colturaCategoria": "Vite",
+      "colturaCategoria": "Vigneto",
+      "tipoCampo": "collina",
       "superficie": 1.2
     },
     {
@@ -35,13 +39,23 @@
       "nome": "Pescheto ovest",
       "coltura": "Pesco",
       "colturaCategoria": "Frutteto",
+      "tipoCampo": "collina",
       "superficie": 0.8
+    },
+    {
+      "id": "coltura-sconosciuta",
+      "nome": "Campo misterioso",
+      "coltura": "Coltura XYZ sconosciuta",
+      "colturaCategoria": "xyz-id-non-riconoscibile",
+      "tipoCampo": "montagna",
+      "superficie": 1.1
     },
     {
       "id": "ct-cliente",
       "nome": "Campo cliente CT",
       "coltura": "Grano",
       "colturaCategoria": "Seminativo",
+      "tipoCampo": "pianura",
       "clienteId": "cli-1",
       "superficie": 4
     },
@@ -50,6 +64,7 @@
       "nome": "Vecchio campo",
       "coltura": "Orzo",
       "colturaCategoria": "Seminativo",
+      "tipoCampo": "pianura",
       "stato": "archiviato",
       "superficie": 1
     }
@@ -97,7 +112,7 @@
     },
     {
       "terrenoId": "vigna-con-anagrafica",
-      "terrenoNome": "Vigna con scheda",
+      "terrenoNome": "Sant'Albino",
       "coltura": "Sangiovese",
       "ore": 4,
       "costoManodopera": 40,
@@ -105,7 +120,7 @@
     },
     {
       "terrenoId": "vigna-con-anagrafica",
-      "terrenoNome": "Vigna con scheda",
+      "terrenoNome": "Sant'Albino",
       "coltura": "Vite (storico)",
       "ore": 1,
       "costoManodopera": 10,
@@ -118,6 +133,14 @@
       "ore": 3,
       "costoManodopera": 30,
       "costoMacchine": 60
+    },
+    {
+      "terrenoId": "coltura-sconosciuta",
+      "terrenoNome": "Campo misterioso",
+      "coltura": "Coltura XYZ sconosciuta",
+      "ore": 2,
+      "costoManodopera": 20,
+      "costoMacchine": 40
     }
   ]
 }
