@@ -1,6 +1,14 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-03 — Menu ciclo Completa Orticole.**
+**Ultimo aggiornamento documentazione: 2026-12-03 — Orticole create-from-lavoro solo 1 ciclo.**
+
+## 2026-12-03 — Orticole: trattamento/concimazione da lavoro solo con 1 ciclo attivo
+
+Su `feat/orticole-create-from-lavoro-un-ciclo` (PR verso develop, base `beda0959` / #579). Nessun merge, nessun deploy. Niente Tony/functions/rules/indici/Stripe. LANDING_ATTIVA / TONY_BUSSA_ATTIVO / URL_SITO / DOMINIO_CONFERMATO invariati. Menu Completa #579 e limite 2 cicli invariati; seminativo invariato; nessuna migrazione sui record già creati.
+
+- `createTrattamentoCampoFromLavoro`: `resolveCampagna` opzionale (default = `.find()` terreno+annata).
+- Ramo Orticole: con `cicliAttiviPerTerrenoData`, crea solo se c’è esattamente 1 ciclo attivo; con 0 o 2+ non crea (l’utente completa col menu ciclo).
+- Test mirati 0/1/2 cicli, chiusi, trattamento e concimazione.
 
 ## 2026-12-03 — Orticole: menu ciclo nel Completa (Irrigazione / Trattamenti / Raccolta)
 
