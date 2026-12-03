@@ -7,6 +7,8 @@ import {
   STATO_MODULO_INATTIVO,
   STATO_SENZA_ANAGRAFICA,
   STATO_COLTURA_NON_RICONOSCIUTA,
+  ETICHETTA_SENZA_MODULO_DEDICATO,
+  ETICHETTA_NON_RICONOSCIUTA,
   arricchisciRigheConStatoColtura,
   classificaTerrenoColtura,
   classificaTerreniAziendali,
@@ -138,13 +140,57 @@ describe('classificaTerrenoColtura', () => {
     expect(c.nota).toMatch(/modulo vigneto non attivo/i);
   });
 
-  it('famiglia altro con modulo attivo → coltura non riconosciuta (?), non (ii)', () => {
+  it('Olivo (nome valorizzato, famiglia altro) → senza modulo dedicato (?), non (ii)', () => {
+    const t = {
+      id: 'oliveto-1',
+      nome: 'Oliveto',
+      coltura: 'Olivo',
+      colturaCategoria: 'Olivo',
+      tipoCampo: 'collina',
+      superficie: 2
+    };
+    const c = classificaTerrenoColtura(t, baseOpts);
+    expect(c.famiglia).toBe('altro');
+    expect(c.stato).toBe(STATO_COLTURA_NON_RICONOSCIUTA);
+    expect(c.codice).toBe('?');
+    expect(c.etichettaDettaglio).toBe(ETICHETTA_SENZA_MODULO_DEDICATO);
+    expect(etichettaStatoAnagraficaExport(c.stato, c.etichettaDettaglio)).toMatch(/senza modulo dedicato/i);
+    expect(c.nota).toMatch(/senza modulo dedicato/i);
+    expect(c.stato).not.toBe(STATO_MODULO_INATTIVO);
+  });
+
+  it('Prato / Medica → senza modulo dedicato (?)', () => {
+    for (const coltura of ['Prato stabile', 'Medica']) {
+      const c = classificaTerrenoColtura({
+        id: `t-${coltura}`,
+        coltura,
+        colturaCategoria: coltura,
+        tipoCampo: 'pianura'
+      }, baseOpts);
+      expect(c.stato).toBe(STATO_COLTURA_NON_RICONOSCIUTA);
+      expect(c.etichettaDettaglio).toBe(ETICHETTA_SENZA_MODULO_DEDICATO);
+    }
+  });
+
+  it('coltura vuota → non riconosciuta (?); nome valorizzato senza famiglia → senza modulo', () => {
+    const vuoto = classificaTerrenoColtura({
+      id: 'vuoto-1',
+      coltura: '',
+      colturaCategoria: '',
+      tipoCampo: 'pianura'
+    }, baseOpts);
+    expect(vuoto.famiglia).toBe('nessuna');
+    expect(vuoto.stato).toBe(STATO_COLTURA_NON_RICONOSCIUTA);
+    expect(vuoto.etichettaDettaglio).toBe(ETICHETTA_NON_RICONOSCIUTA);
+    expect(etichettaStatoAnagraficaExport(vuoto.stato, vuoto.etichettaDettaglio)).toMatch(/non riconosciuta/i);
+
     const t = fixture.terreni.find((x) => x.id === 'coltura-sconosciuta');
     const c = classificaTerrenoColtura(t, baseOpts);
     expect(c.famiglia).toBe('altro');
     expect(c.stato).toBe(STATO_COLTURA_NON_RICONOSCIUTA);
     expect(c.codice).toBe('?');
-    expect(etichettaStatoAnagraficaExport(c.stato)).toMatch(/non riconosciuta/i);
+    expect(c.etichettaDettaglio).toBe(ETICHETTA_SENZA_MODULO_DEDICATO);
+    expect(etichettaStatoAnagraficaExport(c.stato, c.etichettaDettaglio)).toMatch(/senza modulo dedicato/i);
     expect(c.stato).not.toBe(STATO_MODULO_INATTIVO);
   });
 
