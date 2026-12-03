@@ -19,6 +19,10 @@ function escapeHtml(value) {
     .replace(/"/g, '&quot;');
 }
 
+function etichettaCandidato(campagna, campagne, multiplo) {
+  return etichettaCicloCampagna(campagna, { campagne, multiplo });
+}
+
 /**
  * @param {object} opts
  * @param {HTMLElement|null} opts.groupEl
@@ -50,18 +54,32 @@ export function syncCicloCampagnaForm(opts = {}) {
     ? String(preferredId)
     : '';
 
-  if (locked && preferred) {
-    if (groupEl) groupEl.hidden = true;
+  if (locked) {
+    const found = preferred
+      ? (campagne || []).find((c) => c && String(c.id) === preferred)
+      : null;
+    const label = found
+      ? etichettaCicloCampagna(found, { campagne })
+      : '—';
+    if (groupEl) groupEl.hidden = false;
     if (selectEl) {
-      selectEl.required = false;
+      selectEl.innerHTML = `<option value="${escapeHtml(preferred)}">${escapeHtml(label)}</option>`;
       selectEl.value = preferred;
+      selectEl.required = false;
+      selectEl.hidden = false;
+      selectEl.disabled = true;
     }
     if (avvisoEl) {
       avvisoEl.hidden = true;
       avvisoEl.textContent = '';
     }
     if (submitEl) submitEl.disabled = false;
-    return { ok: true, campagnaId: preferred, candidati, messaggio: '' };
+    return {
+      ok: true,
+      campagnaId: preferred || null,
+      candidati,
+      messaggio: ''
+    };
   }
 
   if (candidati.length === 0) {
@@ -91,7 +109,7 @@ export function syncCicloCampagnaForm(opts = {}) {
     const id = String(only.id || '');
     if (groupEl) groupEl.hidden = true;
     if (selectEl) {
-      selectEl.innerHTML = `<option value="${escapeHtml(id)}">${escapeHtml(etichettaCicloCampagna(only))}</option>`;
+      selectEl.innerHTML = `<option value="${escapeHtml(id)}">${escapeHtml(etichettaCandidato(only, campagne, false))}</option>`;
       selectEl.value = id;
       selectEl.required = false;
       selectEl.hidden = false;
@@ -108,7 +126,7 @@ export function syncCicloCampagnaForm(opts = {}) {
   const options = ['<option value="">Seleziona ciclo</option>']
     .concat(candidati.map((c) => {
       const id = String(c.id || '');
-      return `<option value="${escapeHtml(id)}">${escapeHtml(etichettaCicloCampagna(c))}</option>`;
+      return `<option value="${escapeHtml(id)}">${escapeHtml(etichettaCandidato(c, campagne, true))}</option>`;
     }));
   if (groupEl) groupEl.hidden = false;
   if (selectEl) {

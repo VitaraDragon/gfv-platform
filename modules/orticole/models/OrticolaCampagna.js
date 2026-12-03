@@ -126,19 +126,133 @@ export function cicliAttiviPerTerrenoData(terrenoId, dataIso, campagne) {
     .sort((a, b) => normalizeCiclo(a.ciclo) - normalizeCiclo(b.ciclo));
 }
 
+/** Data inizio ciclo (impianto/semina prevista), ISO yyyy-mm-dd se disponibile. */
+export function dataInizioCicloCampagna(campagna) {
+  if (!campagna) return null;
+  const raw = campagna.dataImpiantoPrevista || campagna.dataSeminaPrevista || null;
+  if (raw == null || raw === '') return null;
+  if (typeof raw === 'string' && /^\d{4}-\d{2}-\d{2}/.test(raw)) return raw.slice(0, 10);
+  if (raw && typeof raw.toDate === 'function') {
+    const d = raw.toDate();
+    if (Number.isNaN(d.getTime())) return null;
+    return d.toISOString().slice(0, 10);
+  }
+  const d = new Date(raw);
+  if (Number.isNaN(d.getTime())) return null;
+  return d.toISOString().slice(0, 10);
+}
+
+function formatDataIt(iso) {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(String(iso))) return '';
+  const [y, m, d] = String(iso).slice(0, 10).split('-');
+  return `${d}/${m}/${y}`;
+}
+
 /**
- * Etichetta menu: campagna · ciclo N · coltura.
+ * True se sullo stesso terreno (e settore) nella stessa annata ci sono almeno 2 cicli.
  * @param {object} campagna
+ * @param {Array} [campagne]
+ * @returns {boolean}
+ */
+export function haCicliSiblingSuTerrenoAnnata(campagna, campagne) {
+  if (!campagna || !Array.isArray(campagne)) return false;
+  return countCicliSuTerrenoCampagna(
+    campagne,
+    campagna.terrenoId,
+    campagna.campagna,
+    campagna.settoreId == null ? null : campagna.settoreId
+  ) > 1;
+}
+
+/**
+ * Etichetta unica del ciclo campagna (filtro, Completa, Modifica).
+ * Un ciclo sull'annata: «Coltura · 2026/2027».
+ * Due+ cicli: «Coltura · Ciclo N · dal gg/mm/aaaa» (data = impianto/semina prevista).
+ * Con terrenoLabel: prefisso «Terreno · …».
+ *
+ * @param {object|null|undefined} campagna
+ * @param {{
+ *   campagne?: Array,
+ *   multiplo?: boolean,
+ *   terrenoLabel?: string,
+ *   vuoto?: string
+ * }} [opts]
  * @returns {string}
  */
-export function etichettaCicloCampagna(campagna) {
-  if (!campagna) return '';
-  const parti = [
-    campagna.campagna || '',
-    campagna.ciclo != null ? `Ciclo ${normalizeCiclo(campagna.ciclo)}` : '',
-    campagna.colturaNome || ''
-  ].filter(Boolean);
-  return parti.join(' · ');
+export function etichettaCicloCampagna(campagna, opts = {}) {
+  if (!campagna) return opts.vuoto != null ? String(opts.vuoto) : '';
+  const coltura = campagna.colturaNome ? String(campagna.colturaNome).trim() : '';
+  const annata = campagna.campagna ? String(campagna.campagna).trim() : '';
+  let multiplo = opts.multiplo;
+  if (multiplo == null) {
+    multiplo = haCicliSiblingSuTerrenoAnnata(campagna, opts.campagne);
+  }
+  let core;
+  if (multiplo) {
+    const dataIt = formatDataIt(dataInizioCicloCampagna(campagna));
+    core = [
+      coltura,
+      `Ciclo ${normalizeCiclo(campagna.ciclo)}`,
+      dataIt ? `dal ${dataIt}` : ''
+    ].filter(Boolean).join(' · ');
+  } else {
+    core = [coltura, annata].filter(Boolean).join(' · ');
+  }
+  const terreno = opts.terrenoLabel != null ? String(opts.terrenoLabel).trim() : '';
+  if (terreno) return [terreno, core].filter(Boolean).join(' · ');
+  return core;
+}
+
+/**
+ * Opzioni filtro «Campagna»: una voce per campagnaId, terreno davanti,
+ * ordinate per terreno e data inizio. Placeholder tipico: «Tutti i cicli».
+ *
+ * @param {{
+ *   righe: Array,
+ *   campagne?: Array,
+ *   getTerrenoLabel: (terrenoId: string) => string
+ * }} input
+ * @returns {Array<{ value: string, label: string }>}
+ */
+export function opzioniFiltroCicliCampagna(input = {}) {
+  const righe = input.righe || [];
+  const campagne = input.campagne || [];
+  const getTerrenoLabel = typeof input.getTerrenoLabel === 'function'
+    ? input.getTerrenoLabel
+    : () => '';
+  const byId = new Map();
+  righe.forEach((row) => {
+    if (!row || !row.campagnaId) return;
+    const id = String(row.campagnaId);
+    if (byId.has(id)) return;
+    const found = campagne.find((c) => c && String(c.id) === id);
+    byId.set(id, found || {
+      id,
+      terrenoId: row.terrenoId,
+      campagna: row.campagna,
+      ciclo: row.ciclo,
+      colturaNome: row.colturaNome,
+      dataImpiantoPrevista: row.dataImpiantoPrevista || row.dataSeminaPrevista || null,
+      settoreId: row.settoreId != null ? row.settoreId : null
+    });
+  });
+  const options = Array.from(byId.values()).map((campagna) => {
+    const terrenoLabel = getTerrenoLabel(campagna.terrenoId);
+    return {
+      value: String(campagna.id || ''),
+      label: etichettaCicloCampagna(campagna, { campagne, terrenoLabel }),
+      terrenoLabel,
+      dataInizio: dataInizioCicloCampagna(campagna) || ''
+    };
+  });
+  options.sort((a, b) => {
+    const t = String(a.terrenoLabel || '').localeCompare(String(b.terrenoLabel || ''), 'it', {
+      sensitivity: 'base'
+    });
+    if (t !== 0) return t;
+    return String(a.dataInizio).localeCompare(String(b.dataInizio));
+  });
+  return options.map(({ value, label }) => ({ value, label }));
 }
 
 const NOMI_COLTURE_ORTIVE = new Set(

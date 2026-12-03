@@ -17,6 +17,7 @@ import { applyDiarioVsLavoroCta } from '../../../core/config/manodopera-diario-g
 import { etichettaTerrenoStorico } from '../../../shared/js/terreno-archivio.js';
 import { apriConAvviso, bindAzioniLista, mostraArchiviatiSelezionato, terreniPerFiltro } from '../../../shared/js/filtri-storico.js';
 import { htmlAzioniRegistro, isRegistroSolaLettura } from '../../../shared/js/storico-sola-lettura.js';
+import { opzioniFiltroCicliCampagna } from '../models/OrticolaCampagna.js';
 import { leggiCampagnaIdDalForm, syncCicloCampagnaForm } from './ciclo-campagna-form.js';
 import { aliasColturaScheda, colturaSchedaRegistro } from '../../../core/config/registro-trattamenti-specie.js';
 import {
@@ -260,18 +261,16 @@ function aggiornaTestoStatoVuoto() {
 }
 
 function populateFilters() {
-  const campagne = [];
-  const seen = new Set();
-  righe.forEach((row) => {
-    if (!row.campagnaId || seen.has(row.campagnaId)) return;
-    seen.add(row.campagnaId);
-    campagne.push({ value: row.campagnaId, label: campagnaLabel(row) });
+  const opzioniCicli = opzioniFiltroCicliCampagna({
+    righe,
+    campagne,
+    getTerrenoLabel
   });
   fillSelect(document.getElementById('filter-terreno'), terreniPerFiltro(terreni, mostraArchiviatiSelezionato()).map((t) => ({
     value: t.id,
     label: getTerrenoLabel(t.id)
   })), 'Tutti i terreni');
-  fillSelect(document.getElementById('filter-campagna'), campagne, 'Tutte le campagne');
+  fillSelect(document.getElementById('filter-campagna'), opzioniCicli, 'Tutti i cicli');
   applyDiarioVsLavoroCta(document, hasManodopera);
 }
 
