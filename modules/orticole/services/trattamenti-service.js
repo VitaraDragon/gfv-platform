@@ -21,6 +21,7 @@ import {
   nomiSeedCategoriaCampo,
   selezionaRigheTrattamento
 } from '../models/OrticolaTrattamento.js';
+import { cicliAttiviPerTerrenoData } from '../models/OrticolaCampagna.js';
 import { intervalloCampagna } from '../models/OrticolaSpese.js';
 import {
   createTrattamentoCampoFromLavoro,
@@ -211,6 +212,11 @@ export async function createTrattamentoFromLavoro(lavoroId) {
       tenantId: getCurrentTenantId(),
       loadCampagne: () => getAllOrticole().catch(() => []),
       intervalloCampagna,
+      // Solo con esattamente 1 ciclo attivo: altrimenti Completa + menu ciclo (#579).
+      resolveCampagna: ({ campagne, terrenoId, dataIso }) => {
+        const attivi = cicliAttiviPerTerrenoData(terrenoId, dataIso, campagne);
+        return attivi.length === 1 ? attivi[0] : null;
+      },
       Model: OrticolaTrattamento,
       mapDocs
     });

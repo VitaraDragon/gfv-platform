@@ -138,6 +138,13 @@ export async function findTrattamentoCampoByLavoroId(opts) {
  * @param {string} opts.tenantId
  * @param {() => Promise<object[]>} opts.loadCampagne
  * @param {(label: string) => ({ inizio: string, fine: string }|null)} opts.intervalloCampagna
+ * @param {(ctx: {
+ *   campagne: object[],
+ *   terrenoId: string,
+ *   dataIso: string,
+ *   intervalloCampagna: (label: string) => ({ inizio: string, fine: string }|null),
+ *   lavoro: object
+ * }) => object|null|undefined} [opts.resolveCampagna] override risoluzione campagna (default: primo match terreno+annata)
  * @param {new (data: object) => { toFirestore: () => object, id?: string|null }} opts.Model
  * @param {(docs: object[]) => object[]} [opts.mapDocs]
  * @returns {Promise<string|null>}
@@ -150,6 +157,7 @@ export async function createTrattamentoCampoFromLavoro(opts) {
     tenantId,
     loadCampagne,
     intervalloCampagna,
+    resolveCampagna,
     Model,
     mapDocs
   } = opts;
@@ -183,11 +191,19 @@ export async function createTrattamentoCampoFromLavoro(opts) {
   const dataTrattamento = dataLavoro(lavoro);
   const iso = dataIso(dataTrattamento);
   const campagne = await loadCampagne();
-  const campagna = (campagne || []).find((c) => {
-    if (String(c.terrenoId || '') !== String(lavoro.terrenoId)) return false;
-    const range = intervalloCampagna(c.campagna);
-    return !!(range && iso && iso >= range.inizio && iso <= range.fine);
-  });
+  const campagna = typeof resolveCampagna === 'function'
+    ? resolveCampagna({
+      campagne: campagne || [],
+      terrenoId: lavoro.terrenoId,
+      dataIso: iso,
+      intervalloCampagna,
+      lavoro
+    })
+    : (campagne || []).find((c) => {
+      if (String(c.terrenoId || '') !== String(lavoro.terrenoId)) return false;
+      const range = intervalloCampagna(c.campagna);
+      return !!(range && iso && iso >= range.inizio && iso <= range.fine);
+    });
   if (!campagna || !campagna.id) {
     console.info(`[${logPrefix}] createFromLavoro: nessuna campagna per terreno/data`, lavoro.terrenoId, iso);
     return null;
