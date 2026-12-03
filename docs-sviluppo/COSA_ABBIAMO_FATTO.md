@@ -1,6 +1,13 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-03 — Fix famigliaColtura / stato (?) dopo #570.**
+**Ultimo aggiornamento documentazione: 2026-12-03 — Etichette (?) e colori Seminativo post-#572.**
+
+## 2026-12-03 — Etichette «?» e colori grafici Seminativo (post-#572)
+
+Su `fix/etichetta-senza-modulo-colori-seminativo` (PR verso develop, base `6b1488ef` / #572). Nessun merge, nessun deploy. Niente functions/rules/indici/Tony/Stripe. LANDING_ATTIVA / TONY_BUSSA_ATTIVO / URL_SITO / DOMINIO_CONFERMATO invariati. Totali Economici invariati (stesso bucket `?`).
+
+- Bucket (?): sotto-etichette «coltura senza modulo dedicato» (Olivo/Prato/Medica, nome valorizzato) vs «coltura non riconosciuta» (vuota/illeggibile); legenda, note riconciliazione, export e nota terreno aggiornati; (i)+(ii)+(iii)+(?) = totale.
+- Statistiche Seminativo/Orticole: palette condivisa Report (`mano`/`mac`/`prod`) al posto di toni ocra/arancio simili; Vigneto/Frutteto costi allineati agli stessi alias. Test etichette + distanza colori.
 
 ## 2026-12-03 — Fix regressione `famigliaColtura` e stato (?) post-#570
 

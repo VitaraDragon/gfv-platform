@@ -929,9 +929,10 @@ function updateChartCostiTempo(data) {
     
     try {
         const palette = reportPalette();
-        const c0 = seriesColorAt(0, palette);
-        const c1 = seriesColorAt(1, palette);
-        const c2 = seriesColorAt(2, palette);
+        // Allineati a Economici: mano/mac/prod (+ series per Cantina; Altri = grigio)
+        const c0 = palette.mano;
+        const c1 = palette.mac;
+        const c2 = palette.prod;
         const c3 = seriesColorAt(3, palette);
         const cAltri = palette.altri;
         const chartConfig = {
