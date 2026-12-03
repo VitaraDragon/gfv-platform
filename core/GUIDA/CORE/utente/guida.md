@@ -62,6 +62,8 @@ Se cambiate la coltura del terreno (es. Vite → Melo), **prima del salvataggio*
 | Compilare il diario attività | [Impara qui](#mini-guida-compilare-il-diario-attivita) |
 | La mappa aziendale | [Impara qui](#mini-guida-la-mappa-in-dashboard) |
 | Statistiche e filtri | [Impara qui](#mini-guida-statistiche-e-filtri) |
+| Vendite ed entrate | [Impara qui](#mini-guida-vendite-ed-entrate) |
+| IVA nelle impostazioni | [Impara qui](#mini-guida-iva-nelle-impostazioni) |
 | Abbonamento e piani | [Impara qui](#abbonamento-e-piani) |
 | Accedere, password e più aziende | [Impara qui](#mini-guida-accedere-password-e-aziende) |
 | Tony (assistente in chat) | [Impara qui](#tony-lassistente-in-chat) |
@@ -527,3 +529,69 @@ Dal pulsante **Guide** nella dashboard apri la documentazione nel browser: puoi 
 ## Dove approfondire dopo
 
 Quando attivate un modulo (vigneto, manodopera, magazzino, …), aprite la **guida dedicata a quel modulo**: lì troverete i passaggi per le funzioni nuove che compariranno in dashboard e nei menu.
+
+---
+
+## Mini-guida vendite ed entrate
+
+**Vendite ed entrate** è la sezione per registrare ricavi e uscite finanziarie. Accesso dalla dashboard: **Amministrazione** (hamburger in alto a sinistra) → **Vendite ed entrate**.
+
+### Cos'è
+
+Registra:
+- **Entrate** da vendite: prodotto venduto, acquirente, data, quantità, prezzo, IVA, acconto
+- **Consegne**: conferimento in cooperativa o conferimento a terzi (es. frantoi), quantità senza prezzo finale (si registra l'importo completo quando arrivano i dati definitivi o il preventivo)
+- **Preventivi** di **Conto terzi**: registrazione servizio da fatturare a clienti CT
+
+### Come funziona
+
+1. Dall'elenco, **+ Nuova entrata** apre il form.
+2. **Tipo**: Entrata, Conferimento o Consegna. Cambiando tipo, i campi variano: Consegna non ha il prezzo completo al momento della registrazione; Conferimento suggerisce la cooperativa come destinatario. Preventivi per CT si registrano insieme al preventivo nella scheda cliente CT.
+3. **Prodotto venduto**: scegli dalla tendina o inserisci nuovo.
+4. **Acquirente**: nome azienda o cooperativa. Conferimenti suggeriscono la cooperativa dell'azienda se presente in Impostazioni.
+5. **Coltura**: facoltativa, utile per collegare l'entrata a un terreno specifico.
+6. **Data**, **Quantità** e **Unità di misura**.
+7. **Prezzo unitario** e **Importo totale**: l'app calcola l'importo moltiplicando prezzo per quantità. Se modifichi l'importo manualmente, il prezzo unitario si ricalcola.
+8. **IVA**: aliquota in % (es. 22, 10, 4). L'app legge le aliquote da Impostazioni / IVA. Per **Consegna o Conferimento** senza prezzo finale, lascia vuota l'IVA; quando arriva il dato definitivo, modifica l'entrata e aggiungi prezzo e IVA.
+9. **Acconto** (facoltativo): importo anticipato dal cliente.
+10. **Note** (facoltativo).
+11. **Salva**.
+
+### Aliquota IVA manuale
+
+Quando cambi **Tipo**, **Coltura** o **Prodotto**, l'app suggerisce l'IVA da Impostazioni ma **non sovrascrive** un'aliquota già inserita manualmente. Se riapri il modulo dopo aver salvato, l'aliquota resta quella salvata finché non la modifichi tu.
+
+### Dati vecchi formato euro
+
+Dati importati prima dell'introduzione della tendina Unità di misura potrebbero avere '€' come unità: l'app li legge e li mostra senza errori; non serve correggerli se sono corretti.
+
+### Tony e acconto
+
+Tony può aiutarti a registrare una vendita con acconto: «registra una vendita di vino, 100 litri a 2 euro al litro, acconto 50 euro». Tony compila il form e lo salva.
+
+---
+
+## Mini-guida IVA nelle impostazioni
+
+**IVA** si gestisce in **Impostazioni** → sezione IVA. L'accesso richiede ruolo manager o amministratore.
+
+### Cosa vedi
+
+La pagina principale mostra il **Regime IVA** dell'azienda:
+- **Ordinario**: aliquote IVA standard (22%, 10%, 4%…) e necessità di emissione fatture con rivalsa.
+- **Speciale agricolo (l'art. 34)**: regime di esonero con compensazione agricola (aliquote ridotte e applicazione della rivalsa IVA semplificata).
+
+### Tabelle aliquote e compensazione
+
+Per aprire le **tabelle delle aliquote** e **compensazione**, tocca l'**icona ingranaggio** (⚙️) nella sezione IVA. Le tabelle sono accessibili anche da telefono:
+- **Aliquote IVA**: elenco delle aliquote applicabili per prodotto/servizio (es. Vino 10%, Olio 10%, Uva da tavola 10%, Servizi 22%).
+- **Compensazione agricola**: percentuali di compensazione per regime speciale, applicate automaticamente nelle fatture emesse.
+
+### Modificare il regime
+
+Per cambiare regime (da Ordinario a Speciale o viceversa), usa il pulsante **Cambia regime** nella pagina principale. La modifica richiede conferma esplicita.
+
+### Uso nelle Vendite ed entrate
+
+Le aliquote salvate qui sono quelle suggerite nel form di **Vendite ed entrate** quando scegli un prodotto o una coltura. Puoi comunque inserire un'aliquota manuale diversa per singola entrata.
+

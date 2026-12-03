@@ -5,11 +5,11 @@ Modulo **`report`** (Report/Bilancio). Ingresso dal **pulsante moduli** → **Re
 ## Cosa c’è oggi
 - Hub `report-dashboard`: card per area.
 - **Terreni** (featured) → `report-terreni-standalone.html` (stato campi, confronti, input/ore).
-- **Economici** → `report-economici-standalone.html` (KPI + grafici impilati per categoria, quote % coerenti, €/ha su ettari attribuiti non arrotondati, costi terreno × coltura con Carburante in giallo ambra distinto da Macchine, filtri terreno/coltura preservati al cambio periodo, dettaglio voci, export filtrato; niente ricavi/margine). **Ore manodopera:** conta solo ore validate per data nel periodo. **Riconciliazione terreni:** * sul nome terreno = senza anagrafica coltura (vigneto/frutteto/campagna); ore/costi compaiono in Economici/Statistiche generale ma non nelle Statistiche modulo specifico; note a fondo pagina spiegano.
+- **Economici** → `report-economici-standalone.html` (KPI + grafici impilati per categoria blu/arancione/verde/giallo per manodopera/macchine/prodotti/carburante, quote % coerenti, €/ha su ettari attribuiti non arrotondati, costi terreno × coltura, filtri terreno/coltura preservati al cambio periodo, dettaglio voci, export filtrato; niente ricavi/margine). **Ore manodopera:** conta solo ore validate per data nel periodo. **Riconciliazione terreni:** stati (i) attribuito a modulo, (ii) modulo di famiglia non attivo, (iii) modulo attivo senza anagrafica coltura (asterisco *), (?) coltura senza modulo dedicato (Olivo/Prato/Medica) o non riconosciuta; somma (i)+(ii)+(iii)+(?) = totale; famiglia coltura ignora morfologia campo; colonna export "Anagrafica coltura"; note a fondo pagina spiegano.
 - Con **Vigneto** attivo: card Vigneto → `report-standalone.html` (export/tabelle vendemmie/lavori MVP).
-- Altre card (Frutteto, Magazzino, Manodopera, Conto terzi, Sintesi): spesso badge **In sviluppo** (href `#`) finché non implementate.
+- Altre card (Frutteto, Magazzino, Manodopera, Conto terzi, Sintesi): attive, raccolgono dati e statistiche per area.
 
 ## Gate
 Senza modulo Report: messaggio di blocco e invito ad **Abbonamento**.
 
-**← Dashboard Principale** dall’hub. Non inventare export o bilanci economici se la card è «in sviluppo».
+**← Dashboard Principale** dall’hub. 

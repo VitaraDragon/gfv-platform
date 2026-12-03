@@ -6,10 +6,10 @@ Modulo: **`report`**. Hub: `modules/report/views/report-dashboard-standalone.htm
 |------|------|
 | Hub | `report-dashboard-standalone.html` |
 | Terreni | `report-terreni-standalone.html` |
-| Economici | `report-economici-standalone.html` (+ aggregate: `allocatePercentages`, mensile impilato, €/ha su ha grezzi **solo terreni attribuiti**, Carburante/`isProdottoCarburante` colore `--carb` `#E0A800`, cache periodo, Chart.js, `prepareEconomiciExportData`; UI riapplica filtri attuali a fine load periodo). **Servizi:** `report-economici-service.js` + `report-economici-aggregate.js` (aggregazione terreno × coltura); `shared/js/riconciliazione-terreni-coltura.js` (classificazione terreni: attribuito/modulo_inattivo/senza_anagrafica, arricchimento righe con `statoAnagrafica`, note riconciliazione). **Ore manodopera:** conta solo ore validate per data nel periodo (`report-labour-ore-periodo.js`). |
+| Economici | `report-economici-standalone.html` (+ aggregate: `allocatePercentages`, mensile impilato, €/ha su ha grezzi **solo terreni attribuiti**, palette blu/arancione/verde/giallo per Manodopera/Macchine/Prodotti/Carburante, Carburante/`isProdottoCarburante` colore `--carb` `#E0A800`, cache periodo, Chart.js, `prepareEconomiciExportData` con colonna "Anagrafica coltura"; UI riapplica filtri attuali a fine load periodo). **Servizi:** `report-economici-service.js` + `report-economici-aggregate.js` (aggregazione terreno × coltura); `shared/js/riconciliazione-terreni-coltura.js` (`classificaTerrenoColtura`, `riconciliazioneTotale`: stati (i) `STATO_ATTRIBUITO`, (ii) `STATO_MODULO_INATTIVO`, (iii) `STATO_SENZA_ANAGRAFICA`, (?) `STATO_COLTURA_NON_RICONOSCIUTA` con sotto-etichette `ETICHETTA_SENZA_MODULO_DEDICATO`/`ETICHETTA_NON_RICONOSCIUTA`; somma stati = totale; `famigliaColtura` ignora morfologia tipoCampo; arricchimento righe con `statoAnagrafica`, note riconciliazione). `shared/js/coltura-terreno.js` (`famigliaColtura`: vigneto/frutteto/orticole/seminativo/altro/nessuna per categoria o nome, preferisce categoria). **Ore manodopera:** conta solo ore validate per data nel periodo (`report-labour-ore-periodo.js`). |
 | Vigneto MVP | `report-standalone.html` (solo se `vigneto` in modules) |
 
-Card «soon» (frutteto, magazzino, manodopera, contoTerzi, sintesi): `href: '#'` + badge In sviluppo — **non** navigare come pagine reali.
+Card (frutteto, magazzino, manodopera, contoTerzi, sintesi): attive, aprono sezioni dedicate con dati e statistiche per area.
 
 Catalog dashboard: `MODULE_CATALOG.report` in `dashboard-hub.js`.
 

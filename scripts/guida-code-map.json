@@ -495,7 +495,15 @@
       "modules": [
         "REPORT"
       ],
-      "label": "Classificazione terreni aziendali vs anagrafiche coltura (attribuito, modulo inattivo, senza anagrafica)"
+      "label": "Classificazione terreni aziendali vs anagrafiche coltura: stati (i) attribuito, (ii) modulo di famiglia non attivo, (iii) modulo attivo senza anagrafica (asterisco), (?) coltura senza modulo dedicato o non riconosciuta; somma stati = totale; famigliaColtura ignora morfologia; colonna export Anagrafica coltura"
+    },
+    {
+      "prefix": "shared/js/coltura-terreno.js",
+      "modules": [
+        "REPORT",
+        "CORE"
+      ],
+      "label": "Famiglia coltura (vigneto/frutteto/orticole/seminativo/altro/nessuna) da categoria o nome, preferisce categoria, ignora morfologia tipoCampo"
     },
     {
       "prefix": "modules/report/",
@@ -578,7 +586,21 @@
       "modules": [
         "CORE"
       ],
-      "label": "Impostazioni azienda"
+      "label": "Impostazioni azienda (anche IVA: regime Ordinario/Speciale agricolo, tabelle aliquote e compensazione da ingranaggio, usabile da mobile)"
+    },
+    {
+      "prefix": "core/admin/entrate-standalone",
+      "modules": [
+        "CORE"
+      ],
+      "label": "Vendite ed entrate: Entrata/Conferimento/Consegna, Prodotto/Acquirente, IVA, acconto via Tony; aliquota IVA manuale non sovrascritta cambiando tipo/coltura/prodotto finché non si riapre; preventivo CT lascia IVA vuota finché non si sceglie impresa; dati vecchi formato euro letti al volo"
+    },
+    {
+      "prefix": "core/services/entrate-service.js",
+      "modules": [
+        "CORE"
+      ],
+      "label": "Servizio entrate (lettura, creazione, aggiornamento, eliminazione; calcolo importo da qty × prezzo, aliquote IVA da Impostazioni)"
     },
     {
       "prefix": "core/terreni",

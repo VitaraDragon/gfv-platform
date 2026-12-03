@@ -321,3 +321,23 @@ Tendine: `core/services/terreni-service.js` — `filtraTerreniAttivi` esclude ar
 - **Registro trattamenti:** `shared/js/registro-trattamenti-passaggi.js` conta anche i trattamenti Orticole nei passaggi per terreno (`getAllTrattamentiOrticole`); `core/config/registro-trattamenti-specie.js` ha `MAPPA_COLTURA_ORTICOLE`.
 - **Landing Tony:** `functions/config/tony-landing-kb.js` (8f67a331) rigenerata con `{ id: "orticole", nome: "Orticole", descrizione: "Campagne, trapianto, irrigazione e raccolta" }` tra i moduli disponibili.
 - Guida del modulo: `GUIDA/ORTICOLE/`.
+
+---
+
+## Vendite ed entrate (`entrate-standalone.html`)
+
+Path: `core/admin/entrate-standalone.html`. Accesso: manager/admin da Amministrazione → Vendite ed entrate. Lista entrate (`entrate-service.js`, collezione `entrate`), **+ Nuova entrata** (modale), pulsanti riga **Modifica** / **Elimina**.
+
+Form: Tipo (entrata/conferimento/consegna), Prodotto venduto, Acquirente (conferimento suggerisce cooperativa da Impostazioni), Coltura facoltativa, Data, Quantità, Unità misura, Prezzo unitario / Importo totale (calcolo automatico qty × prezzo, importo manuale ricalcola prezzo), IVA % (aliquote da Impostazioni, `iva-service.js`; consegna/conferimento senza prezzo lascia IVA vuota), Acconto (facoltativo), Note.
+
+**Aliquota IVA manuale** (`entrate-utils.js`, `ivaManualeSalvata`): cambiando Tipo/Coltura/Prodotto, l'app suggerisce IVA da Impostazioni ma **non sovrascrive** aliquota già inserita manualmente. Riaprendo il modulo dopo salvataggio, l'aliquota resta quella salvata. Dati vecchi formato euro ('€' come unità): letti e mostrati senza errori. Preventivi CT: registrati con preventivo in scheda cliente CT (non qui). Tony può compilare form con acconto («registra vendita vino 100L a 2€/L acconto 50€»).
+
+---
+
+## IVA in Impostazioni (`impostazioni-standalone.html`)
+
+Sezione IVA in Impostazioni (manager/admin). Pagina mostra **Regime IVA** (Ordinario/Speciale agricolo art. 34). Tabelle aliquote e compensazione dall'icona ingranaggio ⚙️ (anche da mobile, responsive). **Aliquote IVA**: elenco % per prodotto/servizio (Vino 10%, Olio 10%, Uva tavola 10%, Servizi 22%). **Compensazione agricola**: % per regime speciale, applicate auto in fatture emesse. **Cambia regime** (conferma esplicita). Aliquote suggerite in form Vendite ed entrate, modificabili per singola entrata.
+
+Path: `core/admin/impostazioni-standalone.html`, servizi in `iva-service.js`, collezione Firestore `aziende/{tenantId}` con campi `regimeIva`, `aliquoteIva`, `compensazioneAgricola`.
+
+---
