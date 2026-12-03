@@ -331,7 +331,8 @@
       countEconomiciIncompleteByCategory,
       listMacchineSenzaTariffaIds,
       formatEconomiciKpiLegendItem,
-      isEconomiciDataReady
+      isEconomiciDataReady,
+      etichettaStatoAnagraficaExport
     } from '../services/report-economici-service.js';
     import { setReportExportEnabled } from '../js/report-export-gate.js';
     import { readReportChartColors } from '../js/report-chart-colors.js';
@@ -804,13 +805,21 @@
       }).join('') + '</div>';
     }
 
+    function labelTerrenoColtura(r) {
+      const base = `${r.terrenoNome} · ${r.coltura}`;
+      return r.segnaleAnagrafica ? `${base} *` : base;
+    }
+
     function rowCells(r, name, opts = {}) {
       const clickable = !!opts.clickable;
       const idx = opts.idx;
       const cls = clickable ? 'num cell-click' : 'num';
       const dataAttrs = clickable ? ` data-row-idx="${idx}"` : '';
+      const title = r.notaAnagrafica
+        ? ` title="${escapeHtml(r.notaAnagrafica)}"`
+        : '';
       return `
-        <td class="sticky-col"${dataAttrs}>${escapeHtml(name)}</td>
+        <td class="sticky-col"${dataAttrs}${title}>${escapeHtml(name)}</td>
         <td class="num">${fmtNum(r.ettari)}</td>
         <td class="num">${fmtNum(r.ore)}</td>
         <td class="${cls}" data-cat="manodopera"${dataAttrs}>${fmtEuro(r.costoManodopera, r.partialManodopera)}</td>
@@ -836,8 +845,10 @@
       }
       mobileHost.innerHTML = rows.map((r, idx) => `
         <div class="m-card${selectedRowIdx === idx ? ' selected' : ''}" data-row-idx="${idx}">
-          <div class="title">${escapeHtml(r.terrenoNome)} · ${escapeHtml(r.coltura)}</div>
-          <div class="meta">${fmtNum(r.ettari)} ha · ${fmtNum(r.ore, 1)} ore</div>
+          <div class="title">${escapeHtml(labelTerrenoColtura(r))}</div>
+          <div class="meta">${fmtNum(r.ettari)} ha · ${fmtNum(r.ore, 1)} ore${
+            r.notaAnagrafica ? ` · ${escapeHtml(r.notaAnagrafica)}` : ''
+          }</div>
           <div class="tot">${fmtEuro(r.totale, r.partialTotale)} €</div>
           <div class="muted">${fmtEuro(r.euroHa, r.partialEuroHa)} €/ha</div>
           ${miniBar(r)}
@@ -898,7 +909,7 @@
       html += '</tr></thead><tbody>';
       rows.forEach((r, idx) => {
         const sel = selectedRowIdx === idx ? ' row-selected' : '';
-        html += `<tr class="row-click${sel}" data-row-idx="${idx}">${rowCells(r, `${r.terrenoNome} · ${r.coltura}`, { clickable: true, idx })}</tr>`;
+        html += `<tr class="row-click${sel}" data-row-idx="${idx}">${rowCells(r, labelTerrenoColtura(r), { clickable: true, idx })}</tr>`;
       });
       html += '</tbody></table></div>';
 
@@ -923,11 +934,11 @@
 
       const notes = data.notes || [];
       if (notes.length) {
-        notesBox.innerHTML = `<strong>Note:</strong> * = totale parziale (manca almeno un costo). «—» = nessun valore noto. Tocca una riga per il dettaglio voci.<ul>${
+        notesBox.innerHTML = `<strong>Note:</strong> * su totale = parziale (manca almeno un costo). * sul nome terreno = senza anagrafica coltura. «—» = nessun valore noto. Tocca una riga per il dettaglio voci.<ul>${
           notes.map((n) => `<li>${escapeHtml(n)}</li>`).join('')
         }</ul>`;
       } else {
-        notesBox.innerHTML = '<span class="muted">* = parziale. «—» solo se non c’è alcun valore noto. Tocca una riga (o una colonna di costo) per il dettaglio.</span>';
+        notesBox.innerHTML = '<span class="muted">* su totale = parziale; * sul nome = senza anagrafica coltura. «—» solo se non c’è alcun valore noto. Tocca una riga (o una colonna di costo) per il dettaglio.</span>';
       }
       // Solo a DOM aggiornato (niente export mentre resta «Caricamento…»).
       setReportExportEnabled(btnExport, true);
@@ -1100,7 +1111,10 @@
         ws.addRow(['Filtro terreno', exportData.filtroTerreno]);
         ws.addRow(['Filtro coltura', exportData.filtroColtura]);
         ws.addRow([]);
-        ws.addRow([headerLabel, 'ha', 'Ore', 'Manodopera €', 'Macchine €', 'Prodotti €', 'Carburante €', 'Totale €', '€/ha', 'Note/parziale']);
+        const withStato = name === 'Dettaglio';
+        ws.addRow(withStato
+          ? [headerLabel, 'ha', 'Ore', 'Manodopera €', 'Macchine €', 'Prodotti €', 'Carburante €', 'Totale €', '€/ha', 'Anagrafica coltura', 'Note/parziale']
+          : [headerLabel, 'ha', 'Ore', 'Manodopera €', 'Macchine €', 'Prodotti €', 'Carburante €', 'Totale €', '€/ha', 'Note/parziale']);
         for (const r of list) {
           const partialBits = [];
           if (r.partialManodopera) partialBits.push('manodopera');
@@ -1108,31 +1122,48 @@
           if (r.partialProdotti) partialBits.push('prodotti');
           if (r.partialCarburante) partialBits.push('carburante');
           if (r.partialTotale) partialBits.push('totale');
-          ws.addRow([
-            name === 'Dettaglio' ? `${r.terrenoNome} · ${r.coltura}` : (r.coltura || r.label || ''),
-            r.ettari,
-            r.ore,
-            r.costoManodopera,
-            r.costoMacchine,
-            r.costoProdotti,
-            r.costoCarburante,
-            r.totale,
-            r.euroHa,
-            r.noteParziale || (partialBits.length ? `parziale: ${partialBits.join(', ')}` : '')
-          ]);
+          const note = r.noteParziale || (partialBits.length ? `parziale: ${partialBits.join(', ')}` : '');
+          const label = name === 'Dettaglio'
+            ? `${r.terrenoNome} · ${r.coltura}${r.segnaleAnagrafica ? ' *' : ''}`
+            : (r.coltura || r.label || '');
+          if (withStato) {
+            ws.addRow([
+              label,
+              r.ettari,
+              r.ore,
+              r.costoManodopera,
+              r.costoMacchine,
+              r.costoProdotti,
+              r.costoCarburante,
+              r.totale,
+              r.euroHa,
+              etichettaStatoAnagraficaExport(r.statoAnagrafica) || (r.notaAnagrafica || ''),
+              note
+            ]);
+          } else {
+            ws.addRow([
+              label,
+              r.ettari,
+              r.ore,
+              r.costoManodopera,
+              r.costoMacchine,
+              r.costoProdotti,
+              r.costoCarburante,
+              r.totale,
+              r.euroHa,
+              note
+            ]);
+          }
         }
-        ws.columns = [
-          { width: 36 },
-          { width: 10 },
-          { width: 10 },
-          { width: 14 },
-          { width: 12 },
-          { width: 12 },
-          { width: 14 },
-          { width: 12 },
-          { width: 10 },
-          { width: 40 }
-        ];
+        ws.columns = withStato
+          ? [
+            { width: 36 }, { width: 10 }, { width: 10 }, { width: 14 }, { width: 12 },
+            { width: 12 }, { width: 14 }, { width: 12 }, { width: 10 }, { width: 28 }, { width: 40 }
+          ]
+          : [
+            { width: 36 }, { width: 10 }, { width: 10 }, { width: 14 }, { width: 12 },
+            { width: 12 }, { width: 14 }, { width: 12 }, { width: 10 }, { width: 40 }
+          ];
         for (let c = 2; c <= 9; c++) ws.getColumn(c).numFmt = '#,##0.00';
       }
 

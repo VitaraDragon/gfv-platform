@@ -1,0 +1,123 @@
+{
+  "descrizione": "Caso Vigneto Uso Reale: 23 h macchina validate 2026 su terreni senza anagrafica coltura (moduli vigneto+seminativo attivi).",
+  "effectiveModules": ["vigneto", "seminativo", "manodopera", "parcomacchine"],
+  "terreni": [
+    {
+      "id": "vigna-grazie",
+      "nome": "Vigna delle Grazie",
+      "coltura": "Vite da Vino",
+      "colturaCategoria": "Vite",
+      "superficie": 3.53
+    },
+    {
+      "id": "campo-farro",
+      "nome": "Campo del farro",
+      "coltura": "Farro",
+      "colturaCategoria": "Seminativo",
+      "superficie": 2.42
+    },
+    {
+      "id": "campo-strada",
+      "nome": "Campo della strada",
+      "coltura": "Orzo",
+      "colturaCategoria": "Seminativo",
+      "superficie": 2.83
+    },
+    {
+      "id": "vigna-con-anagrafica",
+      "nome": "Vigna con scheda",
+      "coltura": "Vite",
+      "colturaCategoria": "Vite",
+      "superficie": 1.2
+    },
+    {
+      "id": "frutteto-modulo-off",
+      "nome": "Pescheto ovest",
+      "coltura": "Pesco",
+      "colturaCategoria": "Frutteto",
+      "superficie": 0.8
+    },
+    {
+      "id": "ct-cliente",
+      "nome": "Campo cliente CT",
+      "coltura": "Grano",
+      "colturaCategoria": "Seminativo",
+      "clienteId": "cli-1",
+      "superficie": 4
+    },
+    {
+      "id": "archiviato",
+      "nome": "Vecchio campo",
+      "coltura": "Orzo",
+      "colturaCategoria": "Seminativo",
+      "stato": "archiviato",
+      "superficie": 1
+    }
+  ],
+  "vigneti": [
+    {
+      "id": "vig-1",
+      "terrenoId": "vigna-con-anagrafica",
+      "varieta": "Sangiovese"
+    },
+    {
+      "id": "vig-chiuso",
+      "terrenoId": "vigna-grazie",
+      "varieta": "Trebbiano",
+      "statoImpianto": "chiuso"
+    }
+  ],
+  "frutteti": [],
+  "campagneSeminativo": [],
+  "campagneOrticole": [],
+  "righeEconomici": [
+    {
+      "terrenoId": "vigna-grazie",
+      "terrenoNome": "Vigna delle Grazie",
+      "coltura": "Vite da Vino",
+      "ore": 10,
+      "costoManodopera": 100,
+      "costoMacchine": 200
+    },
+    {
+      "terrenoId": "campo-farro",
+      "terrenoNome": "Campo del farro",
+      "coltura": "Farro",
+      "ore": 8,
+      "costoManodopera": 80,
+      "costoMacchine": 160
+    },
+    {
+      "terrenoId": "campo-strada",
+      "terrenoNome": "Campo della strada",
+      "coltura": "Orzo",
+      "ore": 5,
+      "costoManodopera": 50,
+      "costoMacchine": 100
+    },
+    {
+      "terrenoId": "vigna-con-anagrafica",
+      "terrenoNome": "Vigna con scheda",
+      "coltura": "Sangiovese",
+      "ore": 4,
+      "costoManodopera": 40,
+      "costoMacchine": 80
+    },
+    {
+      "terrenoId": "vigna-con-anagrafica",
+      "terrenoNome": "Vigna con scheda",
+      "coltura": "Vite (storico)",
+      "ore": 1,
+      "costoManodopera": 10,
+      "costoMacchine": 20
+    },
+    {
+      "terrenoId": "frutteto-modulo-off",
+      "terrenoNome": "Pescheto ovest",
+      "coltura": "Pesco",
+      "ore": 3,
+      "costoManodopera": 30,
+      "costoMacchine": 60
+    }
+  ]
+}

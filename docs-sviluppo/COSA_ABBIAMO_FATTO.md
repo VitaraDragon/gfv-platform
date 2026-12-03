@@ -1,6 +1,14 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-02 — Statistiche/dettaglio spese: perimetro ore validate come Economici.**
+**Ultimo aggiornamento documentazione: 2026-12-03 — Riconciliazione anagrafica coltura in Report Economici.**
+
+## 2026-12-03 — Economici: riconciliazione terreni senza anagrafica coltura
+
+Su `feat/statistiche-riconciliazione-terreni` (PR verso develop, base `0c6396cd` / #568). Nessun merge, nessun deploy. Niente functions/rules/indici/Tony/Stripe. LANDING_ATTIVA / TONY_BUSSA_ATTIVO / URL_SITO / DOMINIO_CONFERMATO invariati. Pagine Statistiche dei moduli e Compensi non toccate.
+
+- Helper puro `shared/js/riconciliazione-terreni-coltura.js`: classifica ogni terreno aziendale (no CT/archiviati) in (i) attribuito a record contato dal modulo, (ii) modulo famiglia non attivo, (iii) modulo attivo senza anagrafica. `famigliaColtura` riconosce farro e usa anche `tipoCampo`.
+- Report Economici (tabella/schede/export già per terreno×coltura): asterisco e nota su (iii); riga di riconciliazione ore/costi (i)+(ii)+(iii)=totale; colonna «Anagrafica coltura» in export Dettaglio. Nessuno scan Firestore extra (riusa bundle campagne/vigneti/frutteti).
+- Test + fixture Uso Reale (`riconciliazione-terreni-coltura`, `riconciliazione-terreni-uso-reale.json`): Vite/Farro/Orzo senza record, modulo off, chiuso vigneto, CT/archiviato, no doppio conteggio su due righe coltura.
 
 ## 2026-12-02 — Statistiche/spese: ore validate per `ora.data` (allineamento Economici/Compensi)
 
