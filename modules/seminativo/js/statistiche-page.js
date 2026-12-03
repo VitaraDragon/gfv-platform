@@ -12,6 +12,7 @@ import { totaliStatistiche } from '../models/SeminativoStatistiche.js';
 import { etichettaTerrenoStorico, terreniOperativi } from '../../../shared/js/terreno-archivio.js';
 import { listMacchineSenzaTariffaIds } from '../../report/services/report-economici-aggregate.js';
 import { hrefMacchineSenzaTariffa } from '../../report/services/report-macchine-shared.js';
+import { readReportChartColors } from '../../report/js/report-chart-colors.js';
 
 const HREF_GESTIONE_MACCHINE = resolvePath('../../../core/admin/gestione-macchine-standalone.html');
 
@@ -164,17 +165,21 @@ function destroyCharts() {
 function renderCharts(rows) {
   destroyCharts();
   if (typeof window.Chart !== 'function') return;
+  const palette = readReportChartColors();
   const labels = rows.map((row) => campagnaLabel(row) || 'Campagna');
   const produzione = document.getElementById('chart-produzione');
   const rese = document.getElementById('chart-rese');
   const costi = document.getElementById('chart-costi');
-  const gold = '#C9A227';
   if (produzione) {
     charts.produzione = new window.Chart(produzione, {
       type: 'bar',
       data: {
         labels,
-        datasets: [{ label: 'Quintali raccolti', data: rows.map((row) => row.produzioneQli || 0), backgroundColor: gold }]
+        datasets: [{
+          label: 'Quintali raccolti',
+          data: rows.map((row) => row.produzioneQli || 0),
+          backgroundColor: palette.prod
+        }]
       },
       options: { responsive: true, plugins: { legend: { display: false } } }
     });
@@ -185,8 +190,8 @@ function renderCharts(rows) {
       data: {
         labels,
         datasets: [
-          { label: 'Prevista', data: rows.map((row) => row.resaPrevistaQliHa || 0), backgroundColor: '#8D6E00' },
-          { label: 'Effettiva', data: rows.map((row) => row.resaEffettivaQliHa || 0), backgroundColor: gold }
+          { label: 'Prevista', data: rows.map((row) => row.resaPrevistaQliHa || 0), backgroundColor: palette.mano },
+          { label: 'Effettiva', data: rows.map((row) => row.resaEffettivaQliHa || 0), backgroundColor: palette.mac }
         ]
       },
       options: { responsive: true }
@@ -200,7 +205,7 @@ function renderCharts(rows) {
         labels: ['Manodopera', 'Macchine', 'Prodotti'],
         datasets: [{
           data: [tot.costoManodopera, tot.costoMacchine, tot.costoProdotti],
-          backgroundColor: ['#8D6E00', '#C9A227', '#F3E5AB']
+          backgroundColor: [palette.mano, palette.mac, palette.prod]
         }]
       },
       options: { responsive: true }

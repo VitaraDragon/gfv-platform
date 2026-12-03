@@ -69,4 +69,33 @@ describe('report-chart-colors — regola Pier', () => {
     expect(seriesColorAt(0, colors)).toBe(colors.series[0]);
     expect(seriesColorAt(colors.series.length, colors)).not.toBe(colors.series[0]);
   });
+
+  it('Seminativo/Economici: Manodopera/Macchine/Prodotti colori distinti e non troppo vicini', () => {
+    const serieCosti = [colors.mano, colors.mac, colors.prod];
+    expect(serieCosti.map((c) => c.toLowerCase())).toEqual([
+      '#2563eb', // blu
+      '#ea580c', // arancio
+      '#16a34a' // verde
+    ]);
+    expect(new Set(serieCosti.map((c) => c.toLowerCase())).size).toBe(3);
+
+    const dist = (a, b) => {
+      const parse = (hex) => {
+        const h = String(hex).replace('#', '');
+        return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+      };
+      const [r1, g1, b1] = parse(a);
+      const [r2, g2, b2] = parse(b);
+      return Math.sqrt((r1 - r2) ** 2 + (g1 - g2) ** 2 + (b1 - b2) ** 2);
+    };
+    // Tre ocra legacy (#8D6E00/#C9A227/#F3E5AB) erano ~70–90; blu/arancio/verde >150
+    const minDist = 120;
+    for (let i = 0; i < serieCosti.length; i += 1) {
+      for (let j = i + 1; j < serieCosti.length; j += 1) {
+        expect(dist(serieCosti[i], serieCosti[j])).toBeGreaterThan(minDist);
+      }
+    }
+    expect(colors.carb.toLowerCase()).toBe('#ca8a04');
+    expect(serieCosti.map((c) => c.toLowerCase())).not.toContain(colors.carb.toLowerCase());
+  });
 });

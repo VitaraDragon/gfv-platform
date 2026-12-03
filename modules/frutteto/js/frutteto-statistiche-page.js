@@ -582,9 +582,9 @@ function updateChartCostiTempo(data) {
         data: {
             labels: data.anni.map(a => a.toString()),
             datasets: [
-                { label: 'Manodopera', data: data.manodopera || [], borderColor: seriesColorAt(0, palette), tension: 0.4, fill: false },
-                { label: 'Macchine', data: data.macchine || [], borderColor: seriesColorAt(1, palette), tension: 0.4, fill: false },
-                { label: 'Prodotti', data: data.prodotti || [], borderColor: seriesColorAt(2, palette), tension: 0.4, fill: false },
+                { label: 'Manodopera', data: data.manodopera || [], borderColor: palette.mano, tension: 0.4, fill: false },
+                { label: 'Macchine', data: data.macchine || [], borderColor: palette.mac, tension: 0.4, fill: false },
+                { label: 'Prodotti', data: data.prodotti || [], borderColor: palette.prod, tension: 0.4, fill: false },
                 { label: 'Totale', data: data.totale || [], borderColor: seriesColorAt(3, palette), tension: 0.4, fill: false }
             ]
         },
