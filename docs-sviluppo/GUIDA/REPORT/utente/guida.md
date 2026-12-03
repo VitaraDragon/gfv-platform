@@ -8,7 +8,8 @@ Il modulo **Report** raccoglie viste e export per area (terreni, colture, …). 
 
 1. **Pulsante moduli** (graffetta in alto a sinistra) → **Report** → hub. **[Impara qui](#mini-guida-hub-report)**  
 2. Aprite **Terreni** (report campi). **[Impara qui](#mini-guida-report-terreni)**  
-3. Se avete **Vigneto**, usate la card **Vigneto** per gli export MVP. **[Impara qui](#mini-guida-report-vigneto)**  
+3. Aprite **Economici** per i costi per terreno/coltura. **[Impara qui](#mini-guida-report-economici)**  
+4. Se avete **Vigneto**, usate la card **Vigneto** per gli export MVP. **[Impara qui](#mini-guida-report-vigneto)**  
 
 ---
 
@@ -18,6 +19,7 @@ Il modulo **Report** raccoglie viste e export per area (terreni, colture, …). 
 |-----------|------|
 | Hub Report | [Impara qui](#mini-guida-hub-report) |
 | Report Terreni | [Impara qui](#mini-guida-report-terreni) |
+| Report Economici | [Impara qui](#mini-guida-report-economici) |
 | Report Vigneto | [Impara qui](#mini-guida-report-vigneto) |
 | Aree in sviluppo | [Impara qui](#aree-in-sviluppo) |
 
@@ -39,6 +41,18 @@ Il modulo **Report** raccoglie viste e export per area (terreni, colture, …). 
 
 ---
 
+## Mini-guida report Economici
+
+1. Dall’hub toccate **Economici**.  
+2. Scegliete il **periodo** (annata agraria, anno solare o intervallo), eventualmente **terreno** e **coltura**. Cambiando solo terreno/coltura la tabella si aggiorna subito senza ricaricare tutto il periodo.  
+3. In alto vedete i **riquadri** (totale costi con barretta e percentuali per categoria che sommano a 100, €/ha sui terreni attribuiti allineato a tabella ed export, ore, voci incomplete), i **grafici** (ciambella per categoria, barre impilate per terreno, andamento mensile impilato per categoria) e poi la tabella. Su telefono la tabella diventa **schede** per terreno × coltura.  
+4. Le colonne di costo sono **Manodopera**, **Macchine**, **Prodotti** e **Carburante** (uscite magazzino / prodotti trattamento riconosciuti come carburante; il resto resta in Prodotti; in grafici e legende il Carburante è in giallo ambra, distinto dall’ambra delle Macchine). Manodopera e macchine compaiono prima; prodotti e carburante possono arrivare un attimo dopo («Sto caricando i prodotti…»). Cambiando il **periodo** restano applicati terreno e coltura già scelti (tabella, grafici, riquadri ed export).  
+5. Tocca una **riga** o una colonna di costo (anche una scheda sul telefono) per il **dettaglio voci**: data, origine, descrizione e importo; dove manca il prezzo compare «prezzo mancante». Vale anche per **Non attribuito a un terreno**.  
+6. Se il totale è parziale compare un **avviso in alto** e l’asterisco (*) sulle cifre; «—» solo se non c’è alcun valore noto.  
+7. **Esporta Excel** esporta **esattamente ciò che vedi** (filtri inclusi), con colonna **Carburante**: fogli Dettaglio, Per coltura, Totale azienda, **Voci** e Note. In questa scheda non ci sono ricavi né margine.
+
+---
+
 ## Mini-guida report Vigneto
 
 Compare solo se il modulo **Vigneto** è attivo. Apre la vista report vigneto (export/tabelle vendemmie e lavori — MVP). Senza Vigneto la card non viene proposta.
@@ -47,7 +61,7 @@ Compare solo se il modulo **Vigneto** è attivo. Apre la vista report vigneto (e
 
 ## Aree in sviluppo
 
-Frutteto, Magazzino, Manodopera, Conto terzi, **Sintesi** trasversale e **Economici** possono mostrare il badge **In sviluppo**: non sono ancora un flusso completo. Quando saranno attive, questa guida andrà ampliata.
+Frutteto, Magazzino, Manodopera, Conto terzi e **Sintesi** trasversale possono mostrare il badge **In sviluppo**: non sono ancora un flusso completo. Quando saranno attive, questa guida andrà ampliata.
 
 ---
 

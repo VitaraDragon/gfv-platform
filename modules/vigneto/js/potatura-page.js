@@ -11,6 +11,7 @@ import { resolvePath } from '../../../core/js/gfv-path.js';
 import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
 import { htmlAzioniRegistro, isRegistroSolaLettura } from '../../../shared/js/storico-sola-lettura.js';
 import { resolveEffectiveModules } from '../../../core/utils/module-access-resolver.js';
+import { costoOreMacchinaAllaData, tariffaMacchinaAllaData } from '../../../core/services/tariffa-macchina.js';
 
 try {
     await window.GFVStandaloneReady;
@@ -727,8 +728,9 @@ async function savePotatura(e) {
                             const macchinaId = attivita.macchinaId || attivita.attrezzoId;
                             if (macchinaId) {
                                 const macchina = await getMacchina(macchinaId);
-                                if (macchina && macchina.costoOra) {
-                                    costoMacchina = oreMacchina * parseFloat(macchina.costoOra);
+                                const dataAtt = attivita.data != null ? attivita.data : null;
+                                if (macchina && tariffaMacchinaAllaData(macchina, dataAtt) != null) {
+                                    costoMacchina = costoOreMacchinaAllaData(macchina, oreMacchina, dataAtt);
                                 }
                             }
                         }

@@ -523,7 +523,7 @@
             <div class="section-header">
                 <h2>Elenco Terreni</h2>
                 <label style="display: flex; align-items: center; gap: 8px; font-size: 14px;">
-                    <input type="checkbox" id="filter-mostra-archiviati" onchange="loadTerreni()">
+                    <input type="checkbox" id="filter-mostra-archiviati">
                     Mostra archiviati
                 </label>
                 <div id="terreni-count">0 terreni</div>
@@ -806,6 +806,7 @@ import { getAppInstance, getAuthInstance, getDb, onAuthStateChanged, collection,
         import { buildVignetoDetectionContext, isTerrenoVignetoCliente } from '../../vendemmia-meccanica/services/piano-stagione-utils.js';
         import { getTerrenoColturaLabel } from '../services/terreno-coltura-label.js';
         import { isVoceTutti } from '../../../core/js/terreni-categorie-colture.js';
+        import { costoOreMacchinaAllaData, normalizzaDataIso, tariffaMacchinaAllaData } from '../../../core/services/tariffa-macchina.js';
         import {
             initMap as initMapModule,
             searchLocation as searchLocationModule,
@@ -1026,6 +1027,11 @@ import { getAppInstance, getAuthInstance, getDb, onAuthStateChanged, collection,
                                 if (select) {
                                     select.innerHTML = '<option value="">-- Seleziona prima un cliente --</option>';
                                 }
+                            }
+                        });
+                        document.getElementById('filter-mostra-archiviati')?.addEventListener('change', async () => {
+                            if (currentClienteId) {
+                                await loadTerreni();
                             }
                         });
                     } else {
@@ -1535,9 +1541,12 @@ import { getAppInstance, getAuthInstance, getDb, onAuthStateChanged, collection,
                             }
                             if (hasParcoMacchine) {
                                 const { getMacchina } = await import('../../../modules/parco-macchine/services/macchine-service.js');
+                                const dataIsoAtt = normalizzaDataIso(a.data != null ? a.data : null);
                                 for (const [macId, oreTotali] of Object.entries(macchineMap)) {
                                     const mac = await getMacchina(macId);
-                                    if (mac && mac.costoOra) costoMacchine += oreTotali * mac.costoOra;
+                                    if (mac && tariffaMacchinaAllaData(mac, dataIsoAtt) != null) {
+                                        costoMacchine += costoOreMacchinaAllaData(mac, oreTotali, dataIsoAtt);
+                                    }
                                 }
                             }
                         } catch (e) { console.warn('Errore calc costo lavoro:', e); }
@@ -1546,13 +1555,18 @@ import { getAppInstance, getAuthInstance, getDb, onAuthStateChanged, collection,
                         const oreMacchina = parseFloat(a.oreMacchina) || 0;
                         if (hasParcoMacchine && oreMacchina > 0 && (a.macchinaId || a.attrezzoId)) {
                             const { getMacchina } = await import('../../../modules/parco-macchine/services/macchine-service.js');
+                            const dataIsoAtt = normalizzaDataIso(a.data != null ? a.data : null);
                             if (a.macchinaId) {
                                 const mac = await getMacchina(a.macchinaId);
-                                if (mac && mac.costoOra) costo += oreMacchina * mac.costoOra;
+                                if (mac && tariffaMacchinaAllaData(mac, dataIsoAtt) != null) {
+                                    costo += costoOreMacchinaAllaData(mac, oreMacchina, dataIsoAtt);
+                                }
                             }
                             if (a.attrezzoId) {
                                 const mac = await getMacchina(a.attrezzoId);
-                                if (mac && mac.costoOra) costo += oreMacchina * mac.costoOra;
+                                if (mac && tariffaMacchinaAllaData(mac, dataIsoAtt) != null) {
+                                    costo += costoOreMacchinaAllaData(mac, oreMacchina, dataIsoAtt);
+                                }
                             }
                         }
                     }

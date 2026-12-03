@@ -9,6 +9,43 @@ import { showAlert } from '../../../core/js/gfv-page-utils.js';
 import { resolveEffectiveModules } from '../../../core/utils/module-access-resolver.js';
 import { richiediModulo } from '../../../core/js/module-page-guard.js';
 import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
+import {
+    chartColorsForItems,
+    readReportChartColors,
+    seriesColorAt
+} from '../../report/js/report-chart-colors.js';
+import { listMacchineSenzaTariffaIds } from '../../report/services/report-economici-aggregate.js';
+import { hrefMacchineSenzaTariffa } from '../../report/services/report-macchine-shared.js';
+import { resolvePath } from '../../../core/js/gfv-path.js';
+
+const HREF_GESTIONE_MACCHINE = resolvePath('../../../core/admin/gestione-macchine-standalone.html');
+
+function reportPalette() {
+    return readReportChartColors();
+}
+
+function renderMacchineIncomplete(voci) {
+    const el = document.getElementById('macchine-incomplete-links');
+    if (!el) return;
+    const ids = listMacchineSenzaTariffaIds(voci || []);
+    if (!ids.length) {
+        el.style.display = 'none';
+        el.innerHTML = '';
+        return;
+    }
+    const href = hrefMacchineSenzaTariffa(ids, HREF_GESTIONE_MACCHINE);
+    el.style.display = 'block';
+    el.innerHTML = `Costi macchine incompleti: ${ids.length} mezzi senza tariffa oraria — <a href="${href}">Parco Macchine</a>`;
+}
+
+function hexWithAlpha(hex, alpha) {
+    const raw = String(hex || '').replace('#', '');
+    if (raw.length !== 6) return hex;
+    const r = parseInt(raw.slice(0, 2), 16);
+    const g = parseInt(raw.slice(2, 4), 16);
+    const b = parseInt(raw.slice(4, 6), 16);
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
 
 try {
     await window.GFVStandaloneReady;
@@ -31,6 +68,34 @@ let charts = {};
 let debounceTimer = null;
 const CACHE_TTL = 5 * 60 * 1000;
 const CACHE_PREFIX = 'frutteto_stats_';
+/** @type {string} SW_CACHE_BUILD_ID (GFV_BUILD) */
+let cacheBuildId = '';
+
+async function ensureCacheBuildId() {
+    if (cacheBuildId) return cacheBuildId;
+    try {
+        const reg = await navigator.serviceWorker?.ready;
+        const worker = reg && (reg.active || reg.waiting || reg.installing);
+        if (!worker) return cacheBuildId;
+        cacheBuildId = await new Promise((resolve) => {
+            const channel = new MessageChannel();
+            const timer = window.setTimeout(() => resolve(''), 800);
+            channel.port1.onmessage = (event) => {
+                window.clearTimeout(timer);
+                resolve((event.data && event.data.buildId) || '');
+            };
+            try {
+                worker.postMessage({ type: 'GFV_GET_BUILD' }, [channel.port2]);
+            } catch (_) {
+                window.clearTimeout(timer);
+                resolve('');
+            }
+        });
+    } catch (_) {
+        cacheBuildId = '';
+    }
+    return cacheBuildId;
+}
 
 const chartOrder = [
     'chart-produzione-tempo', 'chart-resa-specie', 'chart-produzione-mensile',
@@ -154,7 +219,8 @@ function debouncedLoadCharts() {
 }
 
 function getCacheKey(fruttetoId, anno, type) {
-    return `${CACHE_PREFIX}${fruttetoId || 'all'}_${anno}_${type}`;
+    const build = cacheBuildId || 'nobuild';
+    return `${CACHE_PREFIX}${build}_${fruttetoId || 'all'}_${anno}_${type}`;
 }
 function getCached(key) {
     try {
@@ -175,6 +241,7 @@ function setCached(key, data) {
 }
 
 async function loadCharts() {
+    await ensureCacheBuildId();
     try {
         document.querySelectorAll('.chart-container').forEach(c => {
             if (!c.querySelector('canvas')) c.innerHTML = '<div class="loading">Caricamento...</div>';
@@ -230,7 +297,10 @@ async function loadCharts() {
             updateChartMaturazione(qualitaFrutta);
             updateChartColore(qualitaFrutta);
         }
-        if (costiTemporale) updateChartCostiTempo(costiTemporale);
+        if (costiTemporale) {
+            updateChartCostiTempo(costiTemporale);
+            renderMacchineIncomplete(costiTemporale.vociMacchineIncomplete || []);
+        }
     } catch (err) {
         showAlert('Errore caricamento grafici: ' + err.message, 'error');
     }
@@ -244,6 +314,7 @@ function updateChartProduzioneTempo(data) {
         canvas.parentElement.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📊</div><p>Nessun dato</p></div>';
         return;
     }
+    const line = seriesColorAt(0, reportPalette());
     charts.produzioneTempo = new Chart(canvas.getContext('2d'), {
         type: 'line',
         data: {
@@ -251,8 +322,8 @@ function updateChartProduzioneTempo(data) {
             datasets: [{
                 label: 'Produzione (kg)',
                 data: data.produzione,
-                borderColor: '#FF6F00',
-                backgroundColor: 'rgba(255, 111, 0, 0.1)',
+                borderColor: line,
+                backgroundColor: hexWithAlpha(line, 0.1),
                 tension: 0.4,
                 fill: true
             }]
@@ -278,6 +349,7 @@ function updateChartResaSpecie(data) {
         canvas.parentElement.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🍎</div><p>Nessun dato</p></div>';
         return;
     }
+    const palette = reportPalette();
     charts.resaSpecie = new Chart(canvas.getContext('2d'), {
         type: 'bar',
         data: {
@@ -285,8 +357,7 @@ function updateChartResaSpecie(data) {
             datasets: [{
                 label: 'Resa (kg/Ha)',
                 data: specie.map(s => data[s].resaKgHa || 0),
-                backgroundColor: '#FF6F00',
-                borderColor: '#E65100',
+                backgroundColor: chartColorsForItems(specie, palette),
                 borderWidth: 1
             }]
         },
@@ -312,11 +383,17 @@ function updateChartProduzioneMensile(data, anno) {
         canvas.parentElement.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📅</div><p>Nessun dato</p></div>';
         return;
     }
+    const palette = reportPalette();
     charts.produzioneMensile = new Chart(canvas.getContext('2d'), {
         type: 'bar',
         data: {
             labels: mesi,
-            datasets: [{ label: 'Produzione (kg)', data: valori, backgroundColor: '#FF6F00', borderColor: '#E65100', borderWidth: 1 }]
+            datasets: [{
+                label: 'Produzione (kg)',
+                data: valori,
+                backgroundColor: chartColorsForItems(mesi, palette),
+                borderWidth: 1
+            }]
         },
         options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
     });
@@ -344,11 +421,17 @@ function updateChartCalibro(qualitaFrutta) {
         canvas.parentElement.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📏</div><p>Nessun dato</p></div>';
         return;
     }
+    const palette = reportPalette();
     charts.calibro = new Chart(canvas.getContext('2d'), {
         type: 'bar',
         data: {
             labels,
-            datasets: [{ label: 'kg', data: labels.map(l => flat[l]), backgroundColor: '#FFB74D', borderColor: '#FF6F00', borderWidth: 1 }]
+            datasets: [{
+                label: 'kg',
+                data: labels.map(l => flat[l]),
+                backgroundColor: chartColorsForItems(labels, palette),
+                borderWidth: 1
+            }]
         },
         options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
     });
@@ -364,11 +447,17 @@ function updateChartMaturazione(qualitaFrutta) {
         canvas.parentElement.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🍎</div><p>Nessun dato</p></div>';
         return;
     }
+    const palette = reportPalette();
     charts.maturazione = new Chart(canvas.getContext('2d'), {
         type: 'bar',
         data: {
             labels,
-            datasets: [{ label: 'kg', data: labels.map(l => flat[l]), backgroundColor: '#FFCC80', borderColor: '#FF6F00', borderWidth: 1 }]
+            datasets: [{
+                label: 'kg',
+                data: labels.map(l => flat[l]),
+                backgroundColor: chartColorsForItems(labels, palette),
+                borderWidth: 1
+            }]
         },
         options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
     });
@@ -384,11 +473,17 @@ function updateChartColore(qualitaFrutta) {
         canvas.parentElement.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🎨</div><p>Nessun dato</p></div>';
         return;
     }
+    const palette = reportPalette();
     charts.colore = new Chart(canvas.getContext('2d'), {
         type: 'bar',
         data: {
             labels,
-            datasets: [{ label: 'kg', data: labels.map(l => flat[l]), backgroundColor: '#FFA726', borderColor: '#FF6F00', borderWidth: 1 }]
+            datasets: [{
+                label: 'kg',
+                data: labels.map(l => flat[l]),
+                backgroundColor: chartColorsForItems(labels, palette),
+                borderWidth: 1
+            }]
         },
         options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
     });
@@ -452,12 +547,17 @@ function updateChartScartoCategoria(scartoPerCategoria) {
         canvas.parentElement.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📦</div><p>Nessun dato</p></div>';
         return;
     }
-    const colors = ['#FF6F00', '#FFB74D', '#FFCC80', '#FFA726', '#E65100'];
+    const palette = reportPalette();
     charts.scartoCategoria = new Chart(canvas.getContext('2d'), {
         type: 'bar',
         data: {
             labels,
-            datasets: [{ label: 'kg', data: values, backgroundColor: labels.map((_, i) => colors[i % colors.length]), borderColor: '#E65100', borderWidth: 1 }]
+            datasets: [{
+                label: 'kg',
+                data: values,
+                backgroundColor: chartColorsForItems(labels, palette),
+                borderWidth: 1
+            }]
         },
         options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { callback: v => v.toFixed(0) + ' kg' } } } }
     });
@@ -476,15 +576,16 @@ function updateChartCostiTempo(data) {
         canvas.parentElement.innerHTML = '<div class="empty-state"><div class="empty-state-icon">💰</div><p>Nessun dato</p></div>';
         return;
     }
+    const palette = reportPalette();
     charts.costiTempo = new Chart(canvas.getContext('2d'), {
         type: 'line',
         data: {
             labels: data.anni.map(a => a.toString()),
             datasets: [
-                { label: 'Manodopera', data: data.manodopera || [], borderColor: '#2E8B57', tension: 0.4, fill: false },
-                { label: 'Macchine', data: data.macchine || [], borderColor: '#007bff', tension: 0.4, fill: false },
-                { label: 'Prodotti', data: data.prodotti || [], borderColor: '#ffc107', tension: 0.4, fill: false },
-                { label: 'Totale', data: data.totale || [], borderColor: '#FF6F00', tension: 0.4, fill: false }
+                { label: 'Manodopera', data: data.manodopera || [], borderColor: seriesColorAt(0, palette), tension: 0.4, fill: false },
+                { label: 'Macchine', data: data.macchine || [], borderColor: seriesColorAt(1, palette), tension: 0.4, fill: false },
+                { label: 'Prodotti', data: data.prodotti || [], borderColor: seriesColorAt(2, palette), tension: 0.4, fill: false },
+                { label: 'Totale', data: data.totale || [], borderColor: seriesColorAt(3, palette), tension: 0.4, fill: false }
             ]
         },
         options: {
@@ -510,18 +611,19 @@ function updateChartSpeseCategoria(stats) {
     const labels = [];
     const values = [];
     if (raccolta > 0) { labels.push('Raccolta'); values.push(raccolta); }
-    if (altri > 0) { labels.push('Altri costi'); values.push(altri); }
+    if (altri > 0) { labels.push('Altri'); values.push(altri); }
     if (labels.length === 0) {
         canvas.parentElement.innerHTML = '<div class="empty-state"><div class="empty-state-icon">💳</div><p>Nessun dato</p></div>';
         return;
     }
+    const palette = reportPalette();
     charts.speseCategoria = new Chart(canvas.getContext('2d'), {
         type: 'doughnut',
         data: {
             labels,
             datasets: [{
                 data: values,
-                backgroundColor: ['#FF6F00', '#FFCC80'],
+                backgroundColor: chartColorsForItems(labels, palette),
                 borderColor: '#fff',
                 borderWidth: 2
             }]
@@ -555,6 +657,7 @@ function updateChartSpeseMensili(data, anno) {
         canvas.parentElement.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📊</div><p>Nessun dato</p></div>';
         return;
     }
+    const line = seriesColorAt(1, reportPalette());
     charts.speseMensili = new Chart(canvas.getContext('2d'), {
         type: 'line',
         data: {
@@ -562,8 +665,8 @@ function updateChartSpeseMensili(data, anno) {
             datasets: [{
                 label: 'Spese (€)',
                 data: valori,
-                borderColor: '#FF6F00',
-                backgroundColor: 'rgba(255, 111, 0, 0.1)',
+                borderColor: line,
+                backgroundColor: hexWithAlpha(line, 0.1),
                 tension: 0.4,
                 fill: true
             }]

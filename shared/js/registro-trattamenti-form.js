@@ -32,8 +32,21 @@ import {
   dataRevisioneOpenData,
   normalizzaNomeColtura,
   preparaEtichetta,
+  limitiDoseDaScheda,
   testoConsultaEtichetta
 } from './registro-trattamenti-etichetta.js';
+import {
+  htmlBannerConformita,
+  htmlPallinoCampo,
+  htmlSemaforoConformita,
+  legamiScheda,
+  nomeProdottoPerRicercaScheda,
+  caricaPacchettoPerRighe,
+  valutaConformitaEtichetta,
+  valutaConformitaTrattamento
+} from './registro-trattamenti-conformita.js';
+
+export { nomeProdottoPerRicercaScheda };
 
 function esc(value) {
   return String(value == null ? '' : value)
@@ -53,18 +66,6 @@ export function valoreInputNumerico(value) {
 function numeroDalCampoProdotto(value) {
   const t = String(value == null ? '' : value).replace(/\s+/g, '');
   return /^\d+$/.test(t) ? t : '';
-}
-
-/**
- * Toglie prefissi di categoria e confezioni dal nome di magazzino,
- * così «Inse. SIVANTO PRIME da 1 lt.» diventa una query che la ricerca per nome già risolve.
- */
-export function nomeProdottoPerRicercaScheda(nome) {
-  let s = String(nome == null ? '' : nome).trim();
-  s = s.replace(/^(inse\.?|insetticida|fung\.?|fungicida|erb\.?|erbicida|diserbante|conc\.?|concime)\s+/i, '');
-  s = s.replace(/\bda\s+\d[\d.,]*\s*(lt|l|kg|g|ml|cl|q\.?li)?\.?\s*$/i, '');
-  s = s.replace(/\b\d[\d.,]*\s*(lt|l|kg|g|ml|cl)\.?\s*$/i, '');
-  return s.replace(/[.,;:]+$/g, '').replace(/\s+/g, ' ').trim();
 }
 
 /**
@@ -110,6 +111,9 @@ function pacchettoRegistro(registro) {
     ? String(registro.statoAmministrativoScheda)
     : null;
   base.dataVariazioneScheda = registro && registro.dataVariazioneScheda ? String(registro.dataVariazioneScheda) : null;
+  base.dataScadenzaAutorizzazioneScheda = registro && registro.dataScadenzaAutorizzazioneScheda
+    ? String(registro.dataScadenzaAutorizzazioneScheda)
+    : null;
   base.fonteScheda = registro && registro.fonteScheda ? String(registro.fonteScheda) : null;
   base.dataLetturaScheda = registro && registro.dataLetturaScheda ? registro.dataLetturaScheda : null;
   return base;
@@ -247,6 +251,113 @@ function rigaAnagrafica(prodotto) {
   return '<p>' + esc(parti.filter(Boolean).join(' — ')) + '</p>';
 }
 
+function numeroAgganciato(riga) {
+  const letto = riga && riga.numeroRegistrazioneLetto != null ? String(riga.numeroRegistrazioneLetto).trim() : '';
+  if (letto) return letto;
+  const rif = riga && riga.riferimentoRiga && riga.riferimentoRiga.numeroRegistrazione;
+  return rif != null ? String(rif).trim() : '';
+}
+
+/**
+ * Card di identità del prodotto già agganciato. Non è il form di Leggi scheda
+ * e non riporta dosi. Il nome è quello della scheda o di riferimentoRiga, non il testo libero.
+ * @param {object} riga
+ * @param {object|null} scheda
+ * @returns {string}
+ */
+export function htmlCardProdottoAgganciato(riga, scheda) {
+  const numero = numeroAgganciato(riga);
+  if (!numero) return '';
+  const nomeScheda = scheda && (scheda.nome_prodotto || scheda.nomeProdotto);
+  const nomeRif = riga && riga.riferimentoRiga && riga.riferimentoRiga.nomeProdotto;
+  const nome = String(nomeScheda || nomeRif || '').trim();
+  return '<div class="registro-card-prodotto">' + rigaAnagrafica({
+    denominazione: nome,
+    numeroRegistrazione: numero,
+    titolare: riga && riga.titolare,
+    principioAttivo: riga && riga.principioAttivo,
+    stato: riga && riga.statoAmministrativoScheda,
+    dataScadenzaAutorizzazione: riga && riga.dataScadenzaAutorizzazioneScheda
+  }) + '</div>';
+}
+
+/**
+ * In riapertura ridisegna la card dal numero già salvato e dalla scheda locale.
+ * Non chiama il Ministero. Senza numero svuota il pannello.
+ * @param {Array<object>} righe
+ * @param {{ caricaScheda?: (numero: string) => Promise<object|null> }} [opzioni]
+ * @returns {Promise<string>}
+ */
+export async function ripristinaCardProdottoSalvato(righe, opzioni = {}) {
+  const lista = Array.isArray(righe) ? righe : [];
+  const utili = lista.filter((riga) => numeroAgganciato(riga));
+  if (!utili.length) {
+    scriviEsitoScheda('');
+    return '';
+  }
+  const carica = typeof opzioni.caricaScheda === 'function' ? opzioni.caricaScheda : caricaSchedaEtichetta;
+  const colturaPagina = String(opzioni.coltura || '').trim();
+  const caricaVoc = typeof opzioni.caricaVocabolario === 'function' ? opzioni.caricaVocabolario : caricaVocabolarioColture;
+  let vocabolario = null;
+  if (utili.some((riga) => !rigaHaConferma(riga))) {
+    try {
+      vocabolario = await caricaVoc();
+    } catch (e) {
+      vocabolario = null;
+    }
+  }
+  const pezzi = [];
+  for (let i = 0; i < utili.length; i += 1) {
+    const riga = utili[i];
+    let scheda = null;
+    try {
+      scheda = await carica(numeroAgganciato(riga));
+    } catch (e) {
+      scheda = null;
+    }
+    const html = htmlCardProdottoAgganciato(riga, scheda);
+    const tendina = !rigaHaConferma(riga)
+      ? htmlTendinaAvversitaScheda(scheda, colturaDellaRiga(riga, colturaPagina), vocabolario, riga.avversitaPianificata)
+      : '';
+    if (html || tendina) pezzi.push(html + tendina);
+  }
+  const html = pezzi.join('');
+  scriviEsitoScheda(html);
+  return html;
+}
+
+function colturaDellaRiga(riga, colturaPagina) {
+  const rif = riga && riga.riferimentoRiga && riga.riferimentoRiga.colturaScheda;
+  return String(colturaPagina || (riga && riga.specieUsata) || rif || '').trim();
+}
+
+/**
+ * Tendina delle sole avversità in etichetta per la coltura. Una sola voce si preseleziona.
+ * Con più voci la scelta resta vuota: l'avversità di pianificazione è solo un testo.
+ */
+function htmlTendinaAvversitaScheda(scheda, coltura, vocabolario, avversitaPianificata) {
+  if (!scheda || !String(coltura || '').trim()) return '';
+  const vista = preparaEtichetta({ scheda, coltura, vocabolario });
+  const lista = (vista && vista.avversita) || [];
+  if (!lista.length) return '';
+  const scelta = vista.avversitaScelta;
+  let html = '<label>Avversità <select class="registro-avversita-scelta registro-avversita-pianificata">';
+  if (lista.length > 1) html += '<option value="">Scegli…</option>';
+  lista.forEach((a) => {
+    html += '<option value="' + esc(a.chiave) + '"' + (scelta === a.chiave ? ' selected' : '') + '>' + esc(a.testo) + '</option>';
+  });
+  html += '</select></label>';
+  const pianificata = String(avversitaPianificata || '').trim();
+  if (pianificata && lista.length !== 1 && !scelta) {
+    html += '<p class="registro-avversita-suggerita">In pianificazione: ' + esc(pianificata) + '</p>';
+  }
+  return html;
+}
+
+function segnapostoConformita(campo) {
+  return '<span class="registro-conformita-campo" data-campo="' + campo + '"></span>';
+}
+
 function campiManuali(conferma, specie) {
   const c = conferma || {};
   const coltura = (c.riferimentoRiga && c.riferimentoRiga.colturaScheda) || c.specieUsata || specie || '';
@@ -254,11 +365,11 @@ function campiManuali(conferma, specie) {
     + '<p>Coltura, avversità, dose e carenza le inserisce l\'azienda. Non arrivano dal Ministero.</p>'
     + '<label>Coltura <input class="registro-coltura" type="text" value="' + valoreCampo(coltura) + '"></label> '
     + '<label>Avversità <input class="registro-avversita" type="text" value="' + valoreCampo(c.avversita) + '"></label> '
-    + '<label>Dose per ha <input class="registro-dose-ha" type="text" inputmode="decimal" value="' + valoreCampo(c.dosePerEttaroScheda) + '"></label> '
-    + '<label>Dose per hl <input class="registro-dose-hl" type="text" inputmode="decimal" value="' + valoreCampo(c.dosePerEttolitroScheda) + '"></label> '
-    + '<label>Carenza (giorni) <input class="registro-carenza" type="text" inputmode="numeric" value="' + valoreCampo(testoCarenzaSalvata(c)) + '"></label> '
-    + '<label>Numero massimo <input class="registro-massimo" type="text" inputmode="numeric" value="' + valoreCampo(c.impieghiMassimiAnno) + '"></label> '
-    + '<label>Intervallo (giorni) <input class="registro-intervallo" type="text" inputmode="numeric" value="' + valoreCampo(c.giorniMinimiTraPassaggi) + '"></label>'
+    + '<label>Dose per ha ' + segnapostoConformita('doseHa') + '<input class="registro-dose-ha" type="text" inputmode="decimal" value="' + valoreCampo(c.dosePerEttaroScheda) + '"></label> '
+    + '<label>Dose per hl ' + segnapostoConformita('doseHl') + '<input class="registro-dose-hl" type="text" inputmode="decimal" value="' + valoreCampo(c.dosePerEttolitroScheda) + '"></label> '
+    + '<label>Carenza (giorni) ' + segnapostoConformita('carenza') + '<input class="registro-carenza" type="text" inputmode="numeric" value="' + valoreCampo(testoCarenzaSalvata(c)) + '"></label> '
+    + '<label>Numero massimo ' + segnapostoConformita('massimo') + '<input class="registro-massimo" type="text" inputmode="numeric" value="' + valoreCampo(c.impieghiMassimiAnno) + '"></label> '
+    + '<label>Intervallo (giorni) ' + segnapostoConformita('intervallo') + '<input class="registro-intervallo" type="text" inputmode="numeric" value="' + valoreCampo(c.giorniMinimiTraPassaggi) + '"></label>'
     + '</div>';
 }
 
@@ -437,21 +548,21 @@ function campiConEtichetta(conferma, specie, etichetta, colturaBozza, prodotto) 
     + intro
     + '<label>Coltura <input class="registro-coltura" type="text" value="' + valoreCampo(coltura) + '"></label> '
     + htmlAvversitaEtichetta(etichetta, c)
-    + '<label>Dose per ha ' + htmlInputValore('registro-dose-ha', doseHa.valore, 'decimal', voceSeNuova(doseHa, 'doseHa'))
+    + '<label>Dose per ha ' + segnapostoConformita('doseHa') + htmlInputValore('registro-dose-ha', doseHa.valore, 'decimal', voceSeNuova(doseHa, 'doseHa'))
     + htmlUnita(campi.doseHa, doseHa.voce) + '</label>'
     + htmlFonteEtichetta(doseHa.voce)
     + htmlVociEtichetta(campi.doseHa)
-    + '<label>Dose per hl ' + htmlInputValore('registro-dose-hl', doseHl.valore, 'decimal', voceSeNuova(doseHl, 'doseHl'))
+    + '<label>Dose per hl ' + segnapostoConformita('doseHl') + htmlInputValore('registro-dose-hl', doseHl.valore, 'decimal', voceSeNuova(doseHl, 'doseHl'))
     + htmlUnita(campi.doseHl, doseHl.voce) + '</label>'
     + htmlFonteEtichetta(doseHl.voce)
     + htmlVociEtichetta(campi.doseHl)
-    + '<label>Carenza (giorni) ' + htmlInputValore('registro-carenza', carenza.valore, 'text', voceSeNuova(carenza, 'carenza')) + '</label>'
+    + '<label>Carenza (giorni) ' + segnapostoConformita('carenza') + htmlInputValore('registro-carenza', carenza.valore, 'text', voceSeNuova(carenza, 'carenza')) + '</label>'
     + htmlFonteEtichetta(carenza.voce)
     + htmlVociEtichetta(campi.carenza)
-    + '<label>Numero massimo ' + htmlInputValore('registro-massimo', massimo.valore, 'text', voceSeNuova(massimo, 'massimo')) + '</label>'
+    + '<label>Numero massimo ' + segnapostoConformita('massimo') + htmlInputValore('registro-massimo', massimo.valore, 'text', voceSeNuova(massimo, 'massimo')) + '</label>'
     + htmlFonteEtichetta(massimo.voce)
     + htmlVociEtichetta(campi.massimo)
-    + '<label>Intervallo (giorni) ' + htmlInputValore('registro-intervallo', intervallo.valore, 'text', voceSeNuova(intervallo, 'intervallo')) + '</label>'
+    + '<label>Intervallo (giorni) ' + segnapostoConformita('intervallo') + htmlInputValore('registro-intervallo', intervallo.valore, 'text', voceSeNuova(intervallo, 'intervallo')) + '</label>'
     + htmlFonteEtichetta(intervallo.voce)
     + htmlVociEtichetta(campi.intervallo)
     + (riempiti ? htmlDicituraEtichetta(etichetta) : '')
@@ -460,13 +571,17 @@ function campiConEtichetta(conferma, specie, etichetta, colturaBozza, prodotto) 
 
 /**
  * HTML dell'esito di «Leggi scheda». Le righe di impiego, se arrivano, si ignorano.
- * @param {{ esito?: object, nome?: string, specie?: string, conferma?: object, indiceScelto?: number|null }} input
+ * @param {{ esito?: object, nome?: string, specie?: string, conferma?: object, indiceScelto?: number|null, soloScelta?: boolean }} input
  */
 export function htmlPannelloOpenData(input = {}) {
   const esito = input.esito || {};
   const prodotti = Array.isArray(esito.prodotti) ? esito.prodotti : [];
   const dataLettura = esito.dataLettura || null;
-  const parti = ['<p class="registro-avviso-etichetta">' + esc(AVVISO_ETICHETTA_FA_FEDE) + '</p>'];
+  const soloScelta = input.soloScelta === true;
+  const parti = [
+    '<p class="registro-avviso-etichetta">' + esc(AVVISO_ETICHETTA_FA_FEDE) + '</p>',
+    '<div data-conformita-slot="1"></div>'
+  ];
   if (!prodotti.length) {
     parti.push('<p>Non trovo «' + esc(input.nome || 'questo prodotto') + '» negli open data del Ministero. Non invento numero, titolare, sostanze o stato.</p>');
     parti.push('<p><a href="' + URL_BANCA_FITOSANITARI + '" target="_blank" rel="noopener noreferrer">Apri la banca dati fitosanitari del Ministero</a></p>');
@@ -475,10 +590,15 @@ export function htmlPannelloOpenData(input = {}) {
     return parti.join('');
   }
   parti.push('<p class="registro-attribuzione">' + htmlAttribuzioneOpenData(dataLettura) + '</p>');
-  const scelto = input.indiceScelto == null ? (prodotti.length === 1 ? prodotti[0] : null) : prodotti[input.indiceScelto];
+  const scelto = soloScelta
+    ? null
+    : (input.indiceScelto == null ? (prodotti.length === 1 ? prodotti[0] : null) : prodotti[input.indiceScelto]);
   if (!scelto) {
     const proposto = esito.proposto && esito.proposto.numeroRegistrazione;
-    parti.push('<p>Ci sono più prodotti. Scegli quello giusto: non ne scelgo uno da solo.</p><ul style="list-style:none;padding:0;">');
+    const introScelta = soloScelta
+      ? 'Scegli il prodotto in etichetta. La conferma dell\'azienda resta nel registro.'
+      : 'Ci sono più prodotti. Scegli quello giusto: non ne scelgo uno da solo.';
+    parti.push('<p>' + esc(introScelta) + '</p><ul style="list-style:none;padding:0;">');
     prodotti.forEach((prodotto, i) => {
       const cls = classificaStatoAmministrativo(prodotto.stato);
       const nota = [];
@@ -497,11 +617,7 @@ export function htmlPannelloOpenData(input = {}) {
   }
   parti.push(rigaAnagrafica(scelto));
   if (prodottoBloccato(scelto)) {
-    const cls = classificaStatoAmministrativo(scelto.stato);
-    const quando = dataRevocaOScadenza(scelto);
-    parti.push('<p class="registro-banner-stato" style="background:#f8d7da;color:#842029;padding:8px;border-radius:6px;">'
-      + esc(etichettaStato(cls) + (quando ? ' — ' + quando : '') + '. ' + (scelto.stato || ''))
-      + ' Non propongo dose, carenza né avversità.</p>');
+    parti.push('<p>Non propongo dose, carenza né avversità.</p>');
     parti.push('<p><button type="button" class="btn btn-sm btn-primary" data-conferma-bloccata="1">Conferma</button></p>');
     return parti.join('');
   }
@@ -514,6 +630,9 @@ export function htmlPannelloOpenData(input = {}) {
   parti.push(input.etichetta
     ? campiConEtichetta(input.conferma, input.specie, input.etichetta, input.colturaBozza, scelto)
     : campiManuali(input.conferma, input.specie));
+  if (input.avversitaSuggerita) {
+    parti.push('<p class="registro-avversita-suggerita">In pianificazione: ' + esc(input.avversitaSuggerita) + '</p>');
+  }
   const dichiarazione = input.etichetta && valoriRiempitiDaEtichetta(input.etichetta, input.conferma)
     ? ' <span class="registro-dichiarazione-conferma">' + esc(FRASE_CONFERMA_CONTROLLATA) + '</span>'
     : '';
@@ -526,6 +645,7 @@ function anagraficaRegistro(prodotto, meta) {
     principioAttivo: prodotto && prodotto.principioAttivo ? String(prodotto.principioAttivo) : null,
     titolare: prodotto && prodotto.titolare ? String(prodotto.titolare) : null,
     statoAmministrativoScheda: prodotto && prodotto.stato ? String(prodotto.stato) : null,
+    dataScadenzaAutorizzazioneScheda: dataUtile(prodotto && prodotto.dataScadenzaAutorizzazione) || null,
     dataVariazioneScheda: dataUtile(prodotto && prodotto.dataDecorrenzaRevoca)
       || dataUtile(prodotto && prodotto.dataDecretoRevoca)
       || dataUtile(prodotto && prodotto.dataScadenzaAutorizzazione)
@@ -574,6 +694,9 @@ export function registroConfermaManuale(prodotto, campi = {}, meta = {}) {
       dosePerEttolitroScheda: numeroSingoloTesto(campi.doseHl),
       giorniCarenzaConfermata: carenzaNonNecessaria ? null : numeroSingoloTesto(carenzaTesto),
       carenzaNonNecessaria: carenzaNonNecessaria || null,
+      doseMinHa: campi.doseMinHa,
+      doseMaxHa: campi.doseMaxHa,
+      unitaDose: campi.unitaDose,
       origineValori: campi.origineValori || null
     }),
     ...anagraficaRegistro(prodotto, meta)
@@ -787,6 +910,351 @@ export function attaccaScelteEtichetta(box, etichetta) {
   });
 }
 
+let contestoBanner = null;
+let ascoltoConformitaPronto = false;
+let bannerSeq = 0;
+
+const SELETTORI_BANNER = '.prodotto-dosaggio, .prodotto-nome-altro, .prodotto-select, .prodotto-unita-scelta, #trattamento-data, #trattamento-acqua-hl-ha, #trattamento-acqua-hl-tot, #trattamento-superficie, .registro-dose-ha, .registro-dose-hl, .registro-carenza, .registro-massimo, .registro-intervallo, .registro-coltura, .registro-avversita, .registro-avversita-scelta';
+
+/**
+ * Dopo la Conferma, la dose scritta sulla riga (o nel pannello, se è quella usata)
+ * aggiorna dosePerEttaroScheda / dosePerEttolitroScheda. Avversità, numero e confermatoIl restano.
+ */
+export function sincronizzaDoseConfermata(tr, input = {}) {
+  if (!tr || !tr.querySelector) return null;
+  const registro = leggiRegistroRiga(tr);
+  if (!rigaHaConferma(registro)) return registro;
+  const next = {
+    ...registro,
+    origineValori: registro.origineValori ? { ...registro.origineValori } : {}
+  };
+  let changed = false;
+  const applica = (chiaveScheda, chiaveOrig, valore, atteso) => {
+    if (valore == null || valore === '') return;
+    const n = numeroFinito(valore);
+    if (n == null) return;
+    if (numeroFinito(next[chiaveScheda]) === n) return;
+    const origine = next.origineValori[chiaveOrig];
+    const attesoN = numeroFinito(atteso);
+    const restaEtichetta = attesoN != null && n === attesoN && origine && origine.origine === 'etichetta';
+    next[chiaveScheda] = n;
+    if (!restaEtichetta) next.origineValori[chiaveOrig] = { origine: 'azienda' };
+    changed = true;
+  };
+  applica('dosePerEttaroScheda', 'doseHa', input.doseHa, input.valoreEtichettaHa);
+  applica('dosePerEttolitroScheda', 'doseHl', input.doseHl, input.valoreEtichettaHl);
+  if (!changed) return registro;
+  if (!Object.keys(next.origineValori).length) next.origineValori = null;
+  const hidden = tr.querySelector('.registro-json');
+  if (hidden) hidden.value = serializzaRegistroRiga(next);
+  return next;
+}
+
+function sincronizzaDoseDaEvento(el) {
+  if (!el || !el.classList) return;
+  if (el.classList.contains('prodotto-dosaggio')) {
+    const tr = el.closest('tr');
+    if (!tr) return;
+    const box = document.getElementById('registro-scheda-esito');
+    const campo = box && box.querySelector('.registro-dose-ha');
+    sincronizzaDoseConfermata(tr, {
+      doseHa: el.value,
+      valoreEtichettaHa: campo ? campo.getAttribute('data-valore-etichetta') : null
+    });
+    return;
+  }
+  const box = el.closest && el.closest('#registro-scheda-esito');
+  if (!box) return;
+  const idx = box.getAttribute('data-riga-idx');
+  if (idx == null) return;
+  const tr = document.querySelector('#tbody-prodotti-trattamento tr[data-idx="' + idx + '"]');
+  if (!tr) return;
+  const doseRiga = tr.querySelector('.prodotto-dosaggio');
+  const rigaVuota = !doseRiga || String(doseRiga.value) === '';
+  if (el.classList.contains('registro-dose-ha') && rigaVuota) {
+    sincronizzaDoseConfermata(tr, {
+      doseHa: el.value,
+      valoreEtichettaHa: el.getAttribute('data-valore-etichetta')
+    });
+  }
+  if (el.classList.contains('registro-dose-hl')) {
+    sincronizzaDoseConfermata(tr, {
+      doseHl: el.value,
+      valoreEtichettaHl: el.getAttribute('data-valore-etichetta')
+    });
+  }
+}
+
+function assicuraAscoltoConformita() {
+  if (ascoltoConformitaPronto || typeof document === 'undefined') return;
+  ascoltoConformitaPronto = true;
+  const handler = (ev) => {
+    const t = ev.target;
+    if (!t || !t.matches || !t.matches(SELETTORI_BANNER)) return;
+    sincronizzaDoseDaEvento(t);
+    aggiornaBannerConformita();
+  };
+  document.addEventListener('input', handler);
+  document.addEventListener('change', handler);
+}
+
+function unitaDaEtichetta(unita) {
+  const u = String(unita || '').toLowerCase();
+  if (u.startsWith('kg')) return 'kg';
+  if (u.startsWith('ml')) return 'ml';
+  if (u.startsWith('g')) return 'g';
+  if (u.startsWith('l')) return 'l';
+  return '';
+}
+
+function dipingiCampiConformita(box, esito) {
+  if (!box || !esito) return;
+  box.querySelectorAll('.registro-conformita-campo').forEach((el) => {
+    el.innerHTML = htmlPallinoCampo(esito, el.getAttribute('data-campo'));
+  });
+}
+
+export function leggiUnitaRigaDom(tr, unitaAnagrafica) {
+  const scelta = tr && tr.querySelector ? tr.querySelector('.prodotto-unita-scelta') : null;
+  if (scelta && !scelta.hidden && scelta.value) return String(scelta.value).trim();
+  const daAnag = String(unitaAnagrafica || '').trim();
+  if (daAnag && daAnag !== '-' && daAnag !== '—' && daAnag !== '–') return daAnag;
+  const span = tr && tr.querySelector ? tr.querySelector('.prodotto-unita') : null;
+  const testo = span ? String(span.textContent || '').trim() : '';
+  if (testo && testo !== '-' && testo !== '—' && testo !== '–') return testo;
+  const segnata = span && span.getAttribute('data-unita-etichetta');
+  return segnata ? String(segnata).trim() : null;
+}
+
+function unitaBreveDaNota(testo) {
+  const m = String(testo || '').match(/:\s*(kg|g|ml|l)\b/i);
+  return m ? m[1].toLowerCase() : '';
+}
+
+function segnaNumeroLetto(tr, prodotto) {
+  if (!tr || !prodotto) return;
+  const registro = leggiRegistroRiga(tr);
+  const numero = prodotto.numeroRegistrazione ? String(prodotto.numeroRegistrazione).trim() : '';
+  if (numero) {
+    registro.numeroRegistrazioneLetto = numero;
+    const rif = registro.riferimentoRiga || {};
+    if (!rif.numeroRegistrazione) {
+      registro.riferimentoRiga = {
+        nomeProdotto: rif.nomeProdotto || prodotto.denominazione || '',
+        numeroRegistrazione: numero,
+        colturaScheda: rif.colturaScheda || ''
+      };
+    }
+  }
+  if (prodotto.stato && !registro.statoAmministrativoScheda) {
+    registro.statoAmministrativoScheda = String(prodotto.stato);
+  }
+  const quando = dataUtile(prodotto.dataDecorrenzaRevoca)
+    || dataUtile(prodotto.dataDecretoRevoca)
+    || dataUtile(prodotto.dataScadenzaAutorizzazione);
+  if (quando && !registro.dataVariazioneScheda) registro.dataVariazioneScheda = quando;
+  const input = tr.querySelector('.registro-json');
+  if (input) input.value = serializzaRegistroRiga(registro);
+}
+
+function leggiRigheBanner(opts) {
+  const tbody = document.getElementById('tbody-prodotti-trattamento');
+  if (!tbody) return [];
+  const box = document.getElementById('registro-scheda-esito');
+  const attivo = box ? box.getAttribute('data-riga-idx') : null;
+  return Array.from(tbody.querySelectorAll('tr[data-idx]')).map((tr) => {
+    const idx = tr.getAttribute('data-idx');
+    const sel = tr.querySelector('.prodotto-select');
+    const prodottoId = sel && sel.value ? sel.value : null;
+    const anag = opts.anagrafica && prodottoId ? opts.anagrafica(prodottoId) : null;
+    const nomeAltro = tr.querySelector('.prodotto-nome-altro');
+    const registro = leggiRegistroRiga(tr);
+    const prodotto = prodottoId
+      ? ((anag && (anag.nome || anag.codice)) || (registro.riferimentoRiga && registro.riferimentoRiga.nomeProdotto) || '')
+      : ((nomeAltro && nomeAltro.value.trim()) || (registro.riferimentoRiga && registro.riferimentoRiga.nomeProdotto) || '');
+    const doseInp = tr.querySelector('.prodotto-dosaggio');
+    let dosaggio = doseInp && doseInp.value !== '' ? numeroFinito(doseInp.value) : null;
+    let unita = leggiUnitaRigaDom(tr, anag && anag.unitaMisura);
+    const usaPannello = box && attivo != null && String(attivo) === String(idx);
+    const campi = usaPannello ? leggiCampiAzienda(box) : null;
+    if (dosaggio == null && campi) dosaggio = numeroSingoloTesto(campi.doseHa);
+    if (!unita && campi) {
+      const campo = box.querySelector('.registro-dose-ha');
+      unita = unitaDaEtichetta(campo && campo.getAttribute('data-unita')) || null;
+    }
+    return {
+      tr,
+      idx,
+      prodottoId: prodottoId || null,
+      prodotto,
+      dosaggio,
+      unitaDosaggio: unita || null,
+      avversita: registro.avversita || (campi && campi.avversita) || registro.avversitaPianificata || '',
+      confermaMancante: !rigaHaConferma(registro) && !!(
+        (usaPannello && campi && String(campi.avversita || '').trim())
+        || String(registro.avversitaPianificata || '').trim()
+      ),
+      specieUsata: (campi && campi.coltura) || registro.specieUsata || '',
+      riferimentoRiga: registro.riferimentoRiga,
+      numeroRegistrazioneLetto: registro.numeroRegistrazioneLetto || null,
+      statoAmministrativoScheda: registro.statoAmministrativoScheda || (anag && anag.stato) || null,
+      dataVariazioneScheda: registro.dataVariazioneScheda || null,
+      dataScadenzaAutorizzazioneScheda: registro.dataScadenzaAutorizzazioneScheda || (anag && anag.dataScadenzaAutorizzazione) || null,
+      dataDecorrenzaRevoca: (anag && anag.dataDecorrenzaRevoca) || null,
+      origineValori: (campi && campi.origineValori) || registro.origineValori || null
+    };
+  });
+}
+
+function applicaUnitaSulDom(tr, esito) {
+  if (!tr || !esito) return;
+  const span = tr.querySelector('.prodotto-unita');
+  const scelta = tr.querySelector('.prodotto-unita-scelta');
+  const nota = (esito.motivi || []).find((m) => m && m.codice === 'unita_da_etichetta');
+  if (nota && span) {
+    const breve = unitaBreveDaNota(nota.testo);
+    if (breve) {
+      span.textContent = breve;
+      span.setAttribute('data-unita-etichetta', breve);
+    }
+  }
+  const manca = (esito.motivi || []).some((m) => m && m.codice === 'unita_mancante');
+  if (!scelta) return;
+  if (manca) {
+    scelta.hidden = false;
+    return;
+  }
+  if (scelta.value && span && (!span.textContent || span.textContent.trim() === '-' || span.textContent.trim() === '—')) {
+    span.textContent = scelta.value;
+    span.setAttribute('data-unita-etichetta', scelta.value);
+  }
+  scelta.hidden = true;
+}
+
+const MOTIVO_CONFERMA_AVVERSITA = "Conferma l'avversità";
+
+function esitoConConfermaAperta(riga, esito) {
+  if (!riga || !riga.confermaMancante) return esito;
+  const base = esito || { colore: 'verde', motivi: [] };
+  const motivi = (base.motivi || []).concat([{
+    codice: 'conferma_avversita',
+    colore: 'giallo',
+    campo: 'avversita',
+    testo: MOTIVO_CONFERMA_AVVERSITA
+  }]);
+  const colore = base.colore === 'verde' || !base.colore ? 'giallo' : base.colore;
+  return { colore, motivi };
+}
+
+function fusoConConfermaAperta(fuso, righe) {
+  const aperti = (righe || []).filter((riga) => riga && riga.confermaMancante);
+  if (!aperti.length) return fuso;
+  const base = fuso || { colore: 'verde', motivi: [] };
+  const motivi = (base.motivi || []).slice();
+  aperti.forEach((riga) => {
+    const nome = String(riga.prodotto || '').trim();
+    const testo = (righe.length > 1 && nome ? nome + ': ' : '') + MOTIVO_CONFERMA_AVVERSITA;
+    motivi.push({
+      codice: 'conferma_avversita',
+      colore: 'giallo',
+      campo: 'avversita',
+      testo
+    });
+  });
+  const colore = base.colore === 'verde' || !base.colore ? 'giallo' : base.colore;
+  return { ...base, colore, motivi };
+}
+
+/**
+ * Banner sopra i prodotti. Dose e unità dalla riga, acqua dal form.
+ * Le pagine lo chiamano all'apertura e a ogni modifica.
+ */
+export async function aggiornaBannerConformita(extra) {
+  const opts = Object.assign({}, contestoBanner || {}, extra || {});
+  const banner = typeof document !== 'undefined' ? document.getElementById('registro-semaforo-banner') : null;
+  if (!banner) return null;
+  const seq = ++bannerSeq;
+  try {
+    const lette = leggiRigheBanner(opts);
+    const utili = lette.filter((riga) => String(riga.prodotto || '').trim() || riga.dosaggio != null);
+    if (!utili.length) {
+      banner.hidden = true;
+      banner.innerHTML = '';
+      lette.forEach((riga) => {
+        const pallino = riga.tr.querySelector('.registro-pallino-riga');
+        if (pallino) pallino.innerHTML = '';
+      });
+      return null;
+    }
+    const anagraficaDi = (riga) => {
+      if (opts.anagrafica && riga.prodottoId) {
+        const anag = opts.anagrafica(riga.prodottoId);
+        if (anag) return anag;
+      }
+      return riga;
+    };
+    const pacchetto = await caricaPacchettoPerRighe(utili, anagraficaDi);
+    if (seq !== bannerSeq) return null;
+    const acqua = leggiAcquaDalForm();
+    const dataVal = document.getElementById('trattamento-data') && document.getElementById('trattamento-data').value;
+    const idTrattamento = document.getElementById('trattamento-id') && document.getElementById('trattamento-id').value;
+    const specie = opts.specie ? opts.specie() : '';
+    const trattamento = {
+      id: idTrattamento || null,
+      data: dataVal || null,
+      terrenoId: opts.terrenoId ? opts.terrenoId() : null,
+      specieUsata: specie || '',
+      acquaEttolitriPerEttaro: acqua.ettolitriPerEttaro
+    };
+    const legami = legamiScheda(pacchetto, anagraficaDi);
+    const perRiga = utili.map((riga) => valutaConformitaEtichetta({
+      trattamento,
+      riga,
+      scheda: legami.schedaPerRiga(riga),
+      vocabolario: legami.vocabolario,
+      statoProdotto: legami.statoPerRiga(riga),
+      riconoscimento: legami.riconoscimentoPerRiga(riga),
+      precedenti: opts.precedenti ? opts.precedenti() : [],
+      dataRaccolta: opts.dataRaccolta ? opts.dataRaccolta(dataVal) : null,
+      oggi: new Date()
+    })).map((esito, i) => esitoConConfermaAperta(utili[i], esito));
+    const fusoBase = valutaConformitaTrattamento({
+      trattamento,
+      righe: utili,
+      vocabolario: legami.vocabolario,
+      precedenti: opts.precedenti ? opts.precedenti() : [],
+      dataRaccolta: opts.dataRaccolta ? opts.dataRaccolta(dataVal) : null,
+      oggi: new Date(),
+      ...legami
+    });
+    const fuso = fusoConConfermaAperta(fusoBase, utili);
+    if (seq !== bannerSeq) return null;
+    banner.hidden = false;
+    banner.innerHTML = htmlBannerConformita(fuso);
+    utili.forEach((riga, i) => {
+      const esito = perRiga[i];
+      const pallino = riga.tr.querySelector('.registro-pallino-riga');
+      if (pallino) pallino.innerHTML = htmlSemaforoConformita(esito, { taglia: 'riga' });
+      applicaUnitaSulDom(riga.tr, esito);
+    });
+    const box = document.getElementById('registro-scheda-esito');
+    const attivo = box && box.getAttribute('data-riga-idx');
+    if (box && attivo != null) {
+      const trovato = utili.findIndex((riga) => String(riga.idx) === String(attivo));
+      if (trovato >= 0) dipingiCampiConformita(box, perRiga[trovato]);
+    }
+    return fuso;
+  } catch (e) {
+    return null;
+  }
+}
+
+export function collegaBannerConformita(ctx) {
+  contestoBanner = ctx || {};
+  assicuraAscoltoConformita();
+  return aggiornaBannerConformita();
+}
+
 export function attaccaLetturaScheda(opts) {
   const tbody = opts && opts.tbody;
   if (!tbody) return;
@@ -801,7 +1269,8 @@ export function attaccaLetturaScheda(opts) {
         scriviEsitoScheda('<p>Indica prima il nome del prodotto.</p>');
         return;
       }
-      const conferma = confermaSpecieSalvata(anag, specie);
+      const dallaRiga = leggiRegistroRiga(tr);
+      const conferma = rigaHaConferma(dallaRiga) ? dallaRiga : confermaSpecieSalvata(anag, specie);
       const metaBaseDi = (esito) => ({
         fonte: esito.fonte || FONTE_OPEN_DATA_FITOSANITARI,
         dataLettura: esito.dataLettura || null,
@@ -831,10 +1300,14 @@ export function attaccaLetturaScheda(opts) {
           + '. Si può salvare il trattamento.</p>'
           + '<p class="registro-avviso-etichetta">' + esc(AVVISO_ETICHETTA_FA_FEDE) + '</p>'
           + (quando ? '<p class="registro-attribuzione">' + htmlAttribuzioneOpenData(esito.dataLettura) + '</p>' : ''));
+        aggiornaBannerConformita();
       };
       const disegna = async (indiceScelto, extra) => {
         const prodottoScelto = indiceScelto == null ? (prodotti.length === 1 ? prodotti[0] : null) : prodotti[indiceScelto];
         let etichetta = null;
+        let scheda = null;
+        let vocabolario = null;
+        let avversitaSuggerita = '';
         if (prodottoScelto && !prodottoBloccato(prodottoScelto)) {
           const colturaRichiesta = extra && extra.coltura != null
             ? extra.coltura
@@ -842,8 +1315,6 @@ export function attaccaLetturaScheda(opts) {
               || (conferma && conferma.specieUsata)
               || specie
               || '');
-          let scheda = null;
-          let vocabolario = null;
           try {
             scheda = await caricaSchedaEtichetta(prodottoScelto.numeroRegistrazione);
             if (scheda) vocabolario = await caricaVocabolarioColture();
@@ -864,17 +1335,27 @@ export function attaccaLetturaScheda(opts) {
           });
           const forzaScelta = extra && Object.prototype.hasOwnProperty.call(extra, 'avversitaScelta');
           const ignoraConferma = extra && extra.ignoraValoriConferma;
-          if (!forzaScelta && !ignoraConferma && conferma && conferma.avversita && etichetta.stato === 'pronto') {
-            const salvata = normalizzaNomeColtura(conferma.avversita);
+          const suggeritaPiano = !rigaHaConferma(dallaRiga)
+            ? String(dallaRiga.avversitaPianificata || '').trim()
+            : '';
+          const confermata = (!forzaScelta && !ignoraConferma && conferma && String(conferma.avversita || '').trim()) || '';
+          if (confermata && etichetta && etichetta.stato === 'pronto') {
+            const salvata = normalizzaNomeColtura(confermata);
             const trovata = (etichetta.avversita || []).find((a) => normalizzaNomeColtura(a.testo) === salvata);
-            etichetta = preparaEtichetta({
-              scheda,
-              coltura: colturaRichiesta,
-              vocabolario,
-              avversitaScelta: trovata ? trovata.chiave : 'altra',
-              dataRevisione
-            });
+            if (trovata && etichetta.avversitaScelta !== trovata.chiave) {
+              etichetta = preparaEtichetta({
+                scheda,
+                coltura: colturaRichiesta,
+                vocabolario,
+                avversitaScelta: trovata.chiave,
+                dataRevisione
+              });
+            }
           }
+          const unaSola = !!(etichetta && etichetta.avversita && etichetta.avversita.length === 1);
+          avversitaSuggerita = suggeritaPiano && !confermata && !unaSola && !(etichetta && etichetta.avversitaScelta)
+            ? suggeritaPiano
+            : '';
         }
         scriviEsitoScheda(htmlPannelloOpenData({
           esito,
@@ -883,10 +1364,13 @@ export function attaccaLetturaScheda(opts) {
           conferma: extra && extra.ignoraValoriConferma ? null : conferma,
           indiceScelto,
           etichetta,
-          colturaBozza: extra && extra.coltura != null ? extra.coltura : undefined
+          colturaBozza: extra && extra.coltura != null ? extra.coltura : undefined,
+          avversitaSuggerita
         }));
         const box = document.getElementById('registro-scheda-esito');
         if (!box) return;
+        if (idx != null) box.setAttribute('data-riga-idx', String(idx));
+        if (prodottoScelto && tr) segnaNumeroLetto(tr, prodottoScelto);
         box.querySelectorAll('[data-scegli-prodotto]').forEach((b) => {
           b.addEventListener('click', () => disegna(Number(b.getAttribute('data-scegli-prodotto'))));
         });
@@ -921,7 +1405,9 @@ export function attaccaLetturaScheda(opts) {
           manuale.addEventListener('click', () => {
             const prodotto = indiceScelto == null ? prodotti[0] : prodotti[indiceScelto];
             if (!prodotto) return;
-            applica(registroConfermaManuale(prodotto, leggiCampiAzienda(box), metaBase));
+            const campi = leggiCampiAzienda(box);
+            const limiti = limitiDoseDaScheda(scheda, { coltura: campi.coltura, avversita: campi.avversita });
+            applica(registroConfermaManuale(prodotto, { ...campi, ...limiti }, metaBase));
           });
         }
         const riprova = box.querySelector('[data-riprova-numero]');
@@ -938,6 +1424,8 @@ export function attaccaLetturaScheda(opts) {
             });
           });
         }
+        assicuraAscoltoConformita();
+        aggiornaBannerConformita();
       };
       disegna(prodotti.length === 1 ? 0 : null);
       };

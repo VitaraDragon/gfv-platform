@@ -1,8 +1,176 @@
 /**
  * Statistiche Charts - Gestione grafici Chart.js
- * 
+ * Palette: modules/report (chartColorsForItems / seriesColorAt).
+ *
  * @module core/js/statistiche-charts
  */
+
+import {
+    chartColorsForItems,
+    readReportChartColors,
+    seriesColorAt
+} from '../../modules/report/js/report-chart-colors.js';
+
+function palette() {
+    return readReportChartColors();
+}
+
+/**
+ * Abbrevia etichette lunghe sui grafici a barre orizzontali (mobile).
+ * @param {string} label
+ * @param {number} [max=18]
+ * @returns {string}
+ */
+export function truncateChartLabel(label, max = 18) {
+    const s = String(label || '');
+    const limit = Number(max) > 0 ? Number(max) : 18;
+    if (s.length <= limit) return s;
+    return `${s.slice(0, Math.max(1, limit - 1))}…`;
+}
+
+/**
+ * @param {string} hex
+ * @param {number} alpha 0..1
+ * @returns {string}
+ */
+function hexWithAlpha(hex, alpha) {
+    const raw = String(hex || '').replace('#', '');
+    if (raw.length !== 6) return hex;
+    const r = parseInt(raw.slice(0, 2), 16);
+    const g = parseInt(raw.slice(2, 4), 16);
+    const b = parseInt(raw.slice(4, 6), 16);
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+/**
+ * Etichette asse Y a capo (max ~18 caratteri/riga) per barre orizzontali su mobile.
+ * @param {string} label
+ * @param {number} [lineMax=18]
+ * @returns {string|string[]}
+ */
+export function wrapChartAxisLabel(label, lineMax = 18) {
+    const s = String(label || '');
+    const max = Number(lineMax) > 0 ? Number(lineMax) : 18;
+    if (s.length <= max) return s;
+    /** @type {string[]} */
+    const lines = [];
+    let rest = s;
+    while (rest.length > max) {
+        let cut = rest.lastIndexOf(' ', max);
+        if (cut < Math.floor(max / 2)) cut = max;
+        lines.push(rest.slice(0, cut).trim());
+        rest = rest.slice(cut).trim();
+        if (lines.length >= 3) {
+            lines.push(rest.length > max ? `${rest.slice(0, max - 1)}…` : rest);
+            return lines;
+        }
+    }
+    if (rest) lines.push(rest);
+    return lines;
+}
+
+function yTickWrapOptions() {
+    return {
+        autoSkip: false,
+        callback: function (value) {
+            const label = this.getLabelForValue
+                ? this.getLabelForValue(value)
+                : String(value ?? '');
+            return wrapChartAxisLabel(label, 18);
+        }
+    };
+}
+
+/** @deprecated Prefer yTickWrapOptions — tenuto per grafici legacy non in scope. */
+function yTickTruncateOptions() {
+    return {
+        callback: function (value) {
+            const label = this.getLabelForValue
+                ? this.getLabelForValue(value)
+                : String(value ?? '');
+            return truncateChartLabel(label, 16);
+        }
+    };
+}
+
+/**
+ * @returns {boolean}
+ */
+export function isStatisticheChartsMobile() {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+        return false;
+    }
+    return window.matchMedia('(max-width: 768px)').matches;
+}
+
+/**
+ * Trova il `.chart-container` stabile per un grafico (data-chart-id o canvas/id residuo).
+ * L'empty-state non deve rimuovere questo ancoraggio.
+ * @param {string} chartId
+ * @param {number} [fallbackCardIndex]
+ * @returns {HTMLElement|null}
+ */
+export function resolveChartMount(chartId, fallbackCardIndex) {
+    let mount = document.querySelector(`.chart-container[data-chart-id="${chartId}"]`);
+    if (mount) return mount;
+
+    const byId = document.getElementById(chartId);
+    if (byId) {
+        if (byId.classList && byId.classList.contains('chart-container')) {
+            if (!byId.dataset.chartId) byId.dataset.chartId = chartId;
+            return byId;
+        }
+        mount = byId.closest('.chart-container');
+        if (mount) {
+            if (!mount.dataset.chartId) mount.dataset.chartId = chartId;
+            return mount;
+        }
+        const card = byId.closest('.chart-card');
+        mount = card?.querySelector('.chart-container') || null;
+        if (mount) {
+            if (!mount.dataset.chartId) mount.dataset.chartId = chartId;
+            return mount;
+        }
+    }
+
+    if (typeof fallbackCardIndex === 'number') {
+        const cards = document.querySelectorAll('.charts-grid .chart-card, .chart-card');
+        const card = cards[fallbackCardIndex];
+        mount = card?.querySelector('.chart-container') || null;
+        if (mount && !mount.dataset.chartId) mount.dataset.chartId = chartId;
+        return mount;
+    }
+
+    return null;
+}
+
+/**
+ * Assicura un canvas con id stabile dentro il mount.
+ * @param {HTMLElement} mount
+ * @param {string} chartId
+ * @returns {HTMLCanvasElement|null}
+ */
+export function ensureChartCanvas(mount, chartId) {
+    if (!mount) return null;
+    let canvas = mount.querySelector(`canvas[id="${chartId}"]`) || mount.querySelector('canvas');
+    if (!canvas || canvas.tagName !== 'CANVAS') {
+        mount.innerHTML = `<canvas id="${chartId}"></canvas>`;
+        canvas = mount.querySelector('canvas');
+    } else if (canvas.id !== chartId) {
+        canvas.id = chartId;
+    }
+    return canvas;
+}
+
+/**
+ * Sostituisce solo il contenuto del mount con empty-state (l'id/data-chart-id resta sul container).
+ * @param {HTMLElement} mount
+ * @param {string} [icon='📊']
+ */
+export function renderChartEmpty(mount, icon = '📊') {
+    if (!mount) return;
+    mount.innerHTML = `<div class="empty-state"><div class="empty-state-icon">${icon}</div><p>Nessun dato disponibile</p></div>`;
+}
 
 // ============================================
 // FUNZIONI AGGIORNAMENTO GRAFICI BASE
@@ -16,52 +184,35 @@
  * @param {Function} formatOre - Funzione per formattare ore
  */
 export function updateChartOreTipo(data, state, updateState, formatOre) {
-    // Trova sempre il container direttamente dal DOM usando querySelector
-    let chartContainer = document.querySelector('.chart-card:has(canvas#chart-ore-tipo)') || 
-                         document.querySelector('.chart-card:has([id*="chart-ore-tipo"])') ||
-                         document.querySelector('#chart-ore-tipo')?.closest('.chart-card');
-    
-    // Se non trovato, cerca tra tutti i chart-card (fallback)
-    if (!chartContainer) {
-        const containers = document.querySelectorAll('.chart-card');
-        // Il primo chart-card dovrebbe essere quello delle ore per tipo
-        chartContainer = containers[0];
-    }
-    
-    if (!chartContainer) {
+    const mount = resolveChartMount('chart-ore-tipo', 0);
+    if (!mount) {
         console.error('Container per chart-ore-tipo non trovato');
         return;
     }
-    
-    let canvas = chartContainer.querySelector('canvas#chart-ore-tipo');
-    
-    // Se il canvas non esiste o è stato sostituito, ricrearlo
-    if (!canvas || canvas.tagName !== 'CANVAS') {
-        chartContainer.innerHTML = '<canvas id="chart-ore-tipo"></canvas>';
-        canvas = document.getElementById('chart-ore-tipo');
-    }
-    
+
     if (state.chartOreTipo) {
         state.chartOreTipo.destroy();
     }
-    
-    if (data.length === 0) {
-        chartContainer.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📊</div><p>Nessun dato disponibile</p></div>';
+
+    if (!data || data.length === 0) {
+        renderChartEmpty(mount, '📊');
         updateState({ chartOreTipo: null });
         return;
     }
-    
+
+    const canvas = ensureChartCanvas(mount, 'chart-ore-tipo');
+    if (!canvas) return;
+
+    const colors = palette();
+    const labels = data.map(d => d.tipoLavoro);
     const ctx = canvas.getContext('2d');
     const chart = new Chart(ctx, {
         type: 'doughnut',
         data: {
-            labels: data.map(d => d.tipoLavoro),
+            labels,
             datasets: [{
                 data: data.map(d => d.ore),
-                backgroundColor: [
-                    '#2E8B57', '#007bff', '#ff9800', '#9c27b0', '#e91e63',
-                    '#00bcd4', '#4caf50', '#ffc107', '#795548', '#607d8b'
-                ]
+                backgroundColor: chartColorsForItems(labels, colors)
             }]
         },
         options: {
@@ -69,7 +220,12 @@ export function updateChartOreTipo(data, state, updateState, formatOre) {
             maintainAspectRatio: false,
             plugins: {
                 legend: {
-                    position: 'right'
+                    position: 'bottom',
+                    labels: {
+                        boxWidth: 12,
+                        padding: 10,
+                        font: { size: 11 }
+                    }
                 },
                 tooltip: {
                     callbacks: {
@@ -81,7 +237,7 @@ export function updateChartOreTipo(data, state, updateState, formatOre) {
             }
         }
     });
-    
+
     updateState({ chartOreTipo: chart });
 }
 
@@ -92,49 +248,36 @@ export function updateChartOreTipo(data, state, updateState, formatOre) {
  * @param {Function} updateState - Funzione per aggiornare state
  */
 export function updateChartAttivitaTerreno(data, state, updateState) {
-    // Trova sempre il container direttamente dal DOM
-    let chartContainer = document.querySelector('.chart-card:has(canvas#chart-attivita-terreno)') || 
-                         document.querySelector('#chart-attivita-terreno')?.closest('.chart-card');
-    
-    // Se non trovato, cerca tra tutti i chart-card (fallback)
-    if (!chartContainer) {
-        const containers = document.querySelectorAll('.chart-card');
-        // Il secondo chart-card dovrebbe essere quello delle attività per terreno
-        chartContainer = containers[1];
-    }
-    
-    if (!chartContainer) {
+    const mount = resolveChartMount('chart-attivita-terreno', 1);
+    if (!mount) {
         console.error('Container per chart-attivita-terreno non trovato');
         return;
     }
-    
-    let canvas = chartContainer.querySelector('canvas#chart-attivita-terreno');
-    
-    // Se il canvas non esiste o è stato sostituito, ricrearlo
-    if (!canvas || canvas.tagName !== 'CANVAS') {
-        chartContainer.innerHTML = '<canvas id="chart-attivita-terreno"></canvas>';
-        canvas = document.getElementById('chart-attivita-terreno');
-    }
-    
+
     if (state.chartAttivitaTerreno) {
         state.chartAttivitaTerreno.destroy();
     }
-    
-    if (data.length === 0) {
-        chartContainer.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📊</div><p>Nessun dato disponibile</p></div>';
+
+    if (!data || data.length === 0) {
+        renderChartEmpty(mount, '📊');
         updateState({ chartAttivitaTerreno: null });
         return;
     }
-    
+
+    const canvas = ensureChartCanvas(mount, 'chart-attivita-terreno');
+    if (!canvas) return;
+
+    const colors = palette();
+    const labels = data.map(d => d.terrenoNome);
     const ctx = canvas.getContext('2d');
     const chart = new Chart(ctx, {
         type: 'bar',
         data: {
-            labels: data.map(d => d.terrenoNome),
+            labels,
             datasets: [{
                 label: 'Numero Attività',
                 data: data.map(d => d.numeroAttivita),
-                backgroundColor: '#2E8B57'
+                backgroundColor: chartColorsForItems(labels, colors)
             }]
         },
         options: {
@@ -155,7 +298,7 @@ export function updateChartAttivitaTerreno(data, state, updateState) {
             }
         }
     });
-    
+
     updateState({ chartAttivitaTerreno: chart });
 }
 
@@ -168,40 +311,27 @@ export function updateChartAttivitaTerreno(data, state, updateState) {
  * @param {Function} formatMese - Funzione per formattare mese
  */
 export function updateChartOreMese(data, state, updateState, formatOre, formatMese) {
-    // Trova sempre il container direttamente dal DOM
-    let chartContainer = document.querySelector('.chart-card:has(canvas#chart-ore-mese)') || 
-                         document.querySelector('#chart-ore-mese')?.closest('.chart-card');
-    
-    // Se non trovato, cerca tra tutti i chart-card (fallback)
-    if (!chartContainer) {
-        const containers = document.querySelectorAll('.chart-card');
-        // Il terzo chart-card dovrebbe essere quello delle ore per mese
-        chartContainer = containers[2];
-    }
-    
-    if (!chartContainer) {
+    const mount = resolveChartMount('chart-ore-mese', 2);
+    if (!mount) {
         console.error('Container per chart-ore-mese non trovato');
         return;
     }
-    
-    let canvas = chartContainer.querySelector('canvas#chart-ore-mese');
-    
-    // Se il canvas non esiste o è stato sostituito, ricrearlo
-    if (!canvas || canvas.tagName !== 'CANVAS') {
-        chartContainer.innerHTML = '<canvas id="chart-ore-mese"></canvas>';
-        canvas = document.getElementById('chart-ore-mese');
-    }
-    
+
     if (state.chartOreMese) {
         state.chartOreMese.destroy();
     }
-    
-    if (data.length === 0) {
-        chartContainer.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📊</div><p>Nessun dato disponibile</p></div>';
+
+    if (!data || data.length === 0) {
+        renderChartEmpty(mount, '📊');
         updateState({ chartOreMese: null });
         return;
     }
-    
+
+    const canvas = ensureChartCanvas(mount, 'chart-ore-mese');
+    if (!canvas) return;
+
+    const colors = palette();
+    const line = seriesColorAt(0, colors);
     const ctx = canvas.getContext('2d');
     const chart = new Chart(ctx, {
         type: 'line',
@@ -210,8 +340,8 @@ export function updateChartOreMese(data, state, updateState, formatOre, formatMe
             datasets: [{
                 label: 'Ore Lavorate',
                 data: data.map(d => d.ore),
-                borderColor: '#2E8B57',
-                backgroundColor: 'rgba(46, 139, 87, 0.1)',
+                borderColor: line,
+                backgroundColor: hexWithAlpha(line, 0.12),
                 tension: 0.4,
                 fill: true
             }]
@@ -243,7 +373,7 @@ export function updateChartOreMese(data, state, updateState, formatOre, formatMe
             }
         }
     });
-    
+
     updateState({ chartOreMese: chart });
 }
 
@@ -254,55 +384,45 @@ export function updateChartOreMese(data, state, updateState, formatOre, formatMe
  * @param {Function} updateState - Funzione per aggiornare state
  */
 export function updateChartTopLavori(data, state, updateState) {
-    // Trova sempre il container direttamente dal DOM
-    let chartContainer = document.querySelector('.chart-card:has(canvas#chart-top-lavori)') || 
-                         document.querySelector('#chart-top-lavori')?.closest('.chart-card');
-    
-    // Se non trovato, cerca tra tutti i chart-card (fallback)
-    if (!chartContainer) {
-        const containers = document.querySelectorAll('.chart-card');
-        // Il quarto chart-card dovrebbe essere quello dei top lavori
-        chartContainer = containers[3];
-    }
-    
-    if (!chartContainer) {
+    const mount = resolveChartMount('chart-top-lavori', 3);
+    if (!mount) {
         console.error('Container per chart-top-lavori non trovato');
         return;
     }
-    
-    let canvas = chartContainer.querySelector('canvas#chart-top-lavori');
-    
-    // Se il canvas non esiste o è stato sostituito, ricrearlo
-    if (!canvas || canvas.tagName !== 'CANVAS') {
-        chartContainer.innerHTML = '<canvas id="chart-top-lavori"></canvas>';
-        canvas = document.getElementById('chart-top-lavori');
-    }
-    
+
     if (state.chartTopLavori) {
         state.chartTopLavori.destroy();
     }
-    
-    if (data.length === 0) {
-        chartContainer.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📊</div><p>Nessun dato disponibile</p></div>';
+
+    if (!data || data.length === 0) {
+        renderChartEmpty(mount, '📊');
         updateState({ chartTopLavori: null });
         return;
     }
-    
+
+    const canvas = ensureChartCanvas(mount, 'chart-top-lavori');
+    if (!canvas) return;
+
+    const colors = palette();
+    const labels = data.map(d => d.tipoLavoro);
     const ctx = canvas.getContext('2d');
     const chart = new Chart(ctx, {
         type: 'bar',
         data: {
-            labels: data.map(d => d.tipoLavoro),
+            labels,
             datasets: [{
                 label: 'Frequenza',
                 data: data.map(d => d.frequenza),
-                backgroundColor: '#007bff'
+                backgroundColor: chartColorsForItems(labels, colors)
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
             indexAxis: 'y',
+            layout: {
+                padding: { left: 4, right: 8 }
+            },
             plugins: {
                 legend: {
                     display: false
@@ -314,11 +434,14 @@ export function updateChartTopLavori(data, state, updateState) {
                     ticks: {
                         stepSize: 1
                     }
+                },
+                y: {
+                    ticks: yTickTruncateOptions()
                 }
             }
         }
     });
-    
+
     updateState({ chartTopLavori: chart });
 }
 
@@ -334,38 +457,40 @@ export function updateChartTopLavori(data, state, updateState) {
  * @param {Function} formatOre - Funzione per formattare ore
  */
 export function updateChartTopMacchine(data, state, updateState, formatOre) {
-    const chartContainer = document.querySelector('#chart-top-macchine')?.closest('.chart-card');
-    if (!chartContainer) return;
-    
-    let canvas = chartContainer.querySelector('canvas#chart-top-macchine');
-    if (!canvas) {
-        chartContainer.querySelector('.chart-container').innerHTML = '<canvas id="chart-top-macchine"></canvas>';
-        canvas = document.getElementById('chart-top-macchine');
-    }
-    
+    const mount = resolveChartMount('chart-top-macchine');
+    if (!mount) return;
+
     if (state.chartTopMacchine) state.chartTopMacchine.destroy();
-    
-    if (data.length === 0) {
-        chartContainer.querySelector('.chart-container').innerHTML = '<div class="empty-state"><div class="empty-state-icon">🚜</div><p>Nessun dato disponibile</p></div>';
+
+    if (!data || data.length === 0) {
+        renderChartEmpty(mount, '🚜');
         updateState({ chartTopMacchine: null });
         return;
     }
-    
+
+    const canvas = ensureChartCanvas(mount, 'chart-top-macchine');
+    if (!canvas) return;
+
+    const colors = palette();
+    const labels = data.map(d => d.nome);
     const ctx = canvas.getContext('2d');
     const chart = new Chart(ctx, {
         type: 'bar',
         data: {
-            labels: data.map(d => d.nome),
+            labels,
             datasets: [{
                 label: 'Ore Utilizzate',
                 data: data.map(d => d.ore),
-                backgroundColor: '#007bff'
+                backgroundColor: chartColorsForItems(labels, colors)
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
             indexAxis: 'y',
+            layout: {
+                padding: { left: 4, right: 8 }
+            },
             plugins: {
                 legend: { display: false },
                 tooltip: {
@@ -384,11 +509,14 @@ export function updateChartTopMacchine(data, state, updateState, formatOre) {
                             return formatOre(value);
                         }
                     }
+                },
+                y: {
+                    ticks: yTickTruncateOptions()
                 }
             }
         }
     });
-    
+
     updateState({ chartTopMacchine: chart });
 }
 
@@ -400,32 +528,31 @@ export function updateChartTopMacchine(data, state, updateState, formatOre) {
  * @param {Function} formatOre - Funzione per formattare ore
  */
 export function updateChartOreMacchinaTerreno(data, state, updateState, formatOre) {
-    const chartContainer = document.querySelector('#chart-ore-macchina-terreno')?.closest('.chart-card');
-    if (!chartContainer) return;
-    
-    let canvas = chartContainer.querySelector('canvas#chart-ore-macchina-terreno');
-    if (!canvas) {
-        chartContainer.querySelector('.chart-container').innerHTML = '<canvas id="chart-ore-macchina-terreno"></canvas>';
-        canvas = document.getElementById('chart-ore-macchina-terreno');
-    }
-    
+    const mount = resolveChartMount('chart-ore-macchina-terreno');
+    if (!mount) return;
+
     if (state.chartOreMacchinaTerreno) state.chartOreMacchinaTerreno.destroy();
-    
-    if (data.length === 0) {
-        chartContainer.querySelector('.chart-container').innerHTML = '<div class="empty-state"><div class="empty-state-icon">🚜</div><p>Nessun dato disponibile</p></div>';
+
+    if (!data || data.length === 0) {
+        renderChartEmpty(mount, '🚜');
         updateState({ chartOreMacchinaTerreno: null });
         return;
     }
-    
+
+    const canvas = ensureChartCanvas(mount, 'chart-ore-macchina-terreno');
+    if (!canvas) return;
+
+    const colors = palette();
+    const labels = data.map(d => d.terrenoNome);
     const ctx = canvas.getContext('2d');
     const chart = new Chart(ctx, {
         type: 'bar',
         data: {
-            labels: data.map(d => d.terrenoNome),
+            labels,
             datasets: [{
                 label: 'Ore Macchina',
                 data: data.map(d => d.ore),
-                backgroundColor: '#2E8B57'
+                backgroundColor: chartColorsForItems(labels, colors)
             }]
         },
         options: {
@@ -453,7 +580,7 @@ export function updateChartOreMacchinaTerreno(data, state, updateState, formatOr
             }
         }
     });
-    
+
     updateState({ chartOreMacchinaTerreno: chart });
 }
 
@@ -465,38 +592,44 @@ export function updateChartOreMacchinaTerreno(data, state, updateState, formatOr
  * @param {Function} formatOre - Funzione per formattare ore
  */
 export function updateChartOreMacchinaVsLavoratore(data, state, updateState, formatOre) {
-    const chartContainer = document.querySelector('#chart-ore-macchina-vs-lavoratore')?.closest('.chart-card');
-    if (!chartContainer) return;
-    
-    let canvas = chartContainer.querySelector('canvas#chart-ore-macchina-vs-lavoratore');
-    if (!canvas) {
-        chartContainer.querySelector('.chart-container').innerHTML = '<canvas id="chart-ore-macchina-vs-lavoratore"></canvas>';
-        canvas = document.getElementById('chart-ore-macchina-vs-lavoratore');
-    }
-    
+    const mount = resolveChartMount('chart-ore-macchina-vs-lavoratore');
+    if (!mount) return;
+
     if (state.chartOreMacchinaVsLavoratore) state.chartOreMacchinaVsLavoratore.destroy();
-    
-    if (data.oreLavoratore === 0 && data.oreMacchina === 0) {
-        chartContainer.querySelector('.chart-container').innerHTML = '<div class="empty-state"><div class="empty-state-icon">🚜</div><p>Nessun dato disponibile</p></div>';
+
+    if (!data || (data.oreLavoratore === 0 && data.oreMacchina === 0)) {
+        renderChartEmpty(mount, '🚜');
         updateState({ chartOreMacchinaVsLavoratore: null });
         return;
     }
-    
+
+    const canvas = ensureChartCanvas(mount, 'chart-ore-macchina-vs-lavoratore');
+    if (!canvas) return;
+
+    const colors = palette();
+    const labels = ['Ore Lavoratore', 'Ore Macchina'];
     const ctx = canvas.getContext('2d');
     const chart = new Chart(ctx, {
         type: 'doughnut',
         data: {
-            labels: ['Ore Lavoratore', 'Ore Macchina'],
+            labels,
             datasets: [{
                 data: [data.oreLavoratore, data.oreMacchina],
-                backgroundColor: ['#2E8B57', '#007bff']
+                backgroundColor: chartColorsForItems(labels, colors)
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-                legend: { position: 'right' },
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        boxWidth: 12,
+                        padding: 10,
+                        font: { size: 11 }
+                    }
+                },
                 tooltip: {
                     callbacks: {
                         label: function(context) {
@@ -507,7 +640,7 @@ export function updateChartOreMacchinaVsLavoratore(data, state, updateState, for
             }
         }
     });
-    
+
     updateState({ chartOreMacchinaVsLavoratore: chart });
 }
 
@@ -520,23 +653,22 @@ export function updateChartOreMacchinaVsLavoratore(data, state, updateState, for
  * @param {Function} formatMese - Funzione per formattare mese
  */
 export function updateChartOreMacchineMese(data, state, updateState, formatOre, formatMese) {
-    const chartContainer = document.querySelector('#chart-ore-macchine-mese')?.closest('.chart-card');
-    if (!chartContainer) return;
-    
-    let canvas = chartContainer.querySelector('canvas#chart-ore-macchine-mese');
-    if (!canvas) {
-        chartContainer.querySelector('.chart-container').innerHTML = '<canvas id="chart-ore-macchine-mese"></canvas>';
-        canvas = document.getElementById('chart-ore-macchine-mese');
-    }
-    
+    const mount = resolveChartMount('chart-ore-macchine-mese');
+    if (!mount) return;
+
     if (state.chartOreMacchineMese) state.chartOreMacchineMese.destroy();
-    
-    if (data.length === 0) {
-        chartContainer.querySelector('.chart-container').innerHTML = '<div class="empty-state"><div class="empty-state-icon">🚜</div><p>Nessun dato disponibile</p></div>';
+
+    if (!data || data.length === 0) {
+        renderChartEmpty(mount, '🚜');
         updateState({ chartOreMacchineMese: null });
         return;
     }
-    
+
+    const canvas = ensureChartCanvas(mount, 'chart-ore-macchine-mese');
+    if (!canvas) return;
+
+    const colors = palette();
+    const line = seriesColorAt(2, colors);
     const ctx = canvas.getContext('2d');
     const chart = new Chart(ctx, {
         type: 'line',
@@ -545,8 +677,8 @@ export function updateChartOreMacchineMese(data, state, updateState, formatOre, 
             datasets: [{
                 label: 'Ore Macchine',
                 data: data.map(d => d.ore),
-                borderColor: '#007bff',
-                backgroundColor: 'rgba(0, 123, 255, 0.1)',
+                borderColor: line,
+                backgroundColor: hexWithAlpha(line, 0.12),
                 tension: 0.4,
                 fill: true
             }]
@@ -576,7 +708,7 @@ export function updateChartOreMacchineMese(data, state, updateState, formatOre, 
             }
         }
     });
-    
+
     updateState({ chartOreMacchineMese: chart });
 }
 
@@ -592,18 +724,20 @@ export function updateChartOreMacchineMese(data, state, updateState, formatOre, 
 export function updateChartDistribuzioneTerreni(proprieta, affitto) {
     const ctx = document.getElementById('chart-distribuzione-terreni');
     if (!ctx) return;
-    
+
     if (window.chartDistribuzioneTerreni) {
         window.chartDistribuzioneTerreni.destroy();
     }
-    
+
+    const colors = palette();
+    const labels = ['Proprietà', 'Affitto'];
     window.chartDistribuzioneTerreni = new Chart(ctx, {
         type: 'doughnut',
         data: {
-            labels: ['Proprietà', 'Affitto'],
+            labels,
             datasets: [{
                 data: [proprieta, affitto],
-                backgroundColor: ['#28a745', '#17a2b8'],
+                backgroundColor: chartColorsForItems(labels, colors),
                 borderWidth: 2,
                 borderColor: '#fff'
             }]
@@ -635,18 +769,20 @@ export function updateChartDistribuzioneTerreni(proprieta, affitto) {
 export function updateChartDistribuzioneSuperficie(proprieta, affitto) {
     const ctx = document.getElementById('chart-distribuzione-superficie');
     if (!ctx) return;
-    
+
     if (window.chartDistribuzioneSuperficie) {
         window.chartDistribuzioneSuperficie.destroy();
     }
-    
+
+    const colors = palette();
+    const labels = ['Proprietà', 'Affitto'];
     window.chartDistribuzioneSuperficie = new Chart(ctx, {
         type: 'doughnut',
         data: {
-            labels: ['Proprietà', 'Affitto'],
+            labels,
             datasets: [{
                 data: [proprieta, affitto],
-                backgroundColor: ['#28a745', '#17a2b8'],
+                backgroundColor: chartColorsForItems(labels, colors),
                 borderWidth: 2,
                 borderColor: '#fff'
             }]
@@ -670,3 +806,399 @@ export function updateChartDistribuzioneSuperficie(proprieta, affitto) {
     });
 }
 
+/**
+ * Etichette asse X mesi.
+ * Desktop: tutti i mesi. Mobile: almeno i mesi con ore (i vuoti restano senza label).
+ *
+ * @param {{ mese?: number, label?: string, ore?: number }[]|null|undefined} rows
+ * @param {{ mobile?: boolean }|null|undefined} [options]
+ * @returns {string[]}
+ */
+export function monthTickLabelsForOreMese(rows, options = {}) {
+    const list = Array.isArray(rows) ? rows : [];
+    const mobile = options && options.mobile === true;
+    return list.map((d) => {
+        if (!d) return '';
+        const label = d.label || String(d.mese || '');
+        if (!mobile) return label;
+        if (!(Number(d.ore) > 0)) return '';
+        return label;
+    });
+}
+
+/**
+ * Grafico ore validate per mese (blocco Manodopera).
+ * @param {{ mese: number, label: string, ore: number }[]} data
+ * @param {Object} state
+ * @param {Function} updateState
+ * @param {Function} formatOre
+ */
+export function updateChartManodoperaOreMese(data, state, updateState, formatOre) {
+    const mount = resolveChartMount('chart-manodopera-ore-mese', 0);
+    if (!mount) {
+        console.error('Container per chart-manodopera-ore-mese non trovato');
+        return;
+    }
+
+    if (state.chartManodoperaOreMese) {
+        state.chartManodoperaOreMese.destroy();
+    }
+
+    const rows = Array.isArray(data) ? data : [];
+    const hasOre = rows.some((d) => Number(d && d.ore) > 0);
+    if (!hasOre) {
+        renderChartEmpty(mount, '👷');
+        updateState({ chartManodoperaOreMese: null });
+        return;
+    }
+
+    const canvas = ensureChartCanvas(mount, 'chart-manodopera-ore-mese');
+    if (!canvas) return;
+
+    const colors = palette();
+    const line = colors.validate || seriesColorAt(0, colors);
+    const tickLabels = monthTickLabelsForOreMese(rows, { mobile: isStatisticheChartsMobile() });
+    const ctx = canvas.getContext('2d');
+    const chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: rows.map((d) => d.label || String(d.mese)),
+            datasets: [{
+                label: 'Ore validate',
+                data: rows.map((d) => Number(d.ore) || 0),
+                backgroundColor: hexWithAlpha(line, 0.75),
+                borderColor: line,
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        title(items) {
+                            const idx = items && items[0] ? items[0].dataIndex : -1;
+                            const row = rows[idx];
+                            return (row && row.label) || '';
+                        },
+                        label(context) {
+                            const fmt = typeof formatOre === 'function' ? formatOre : (v) => String(v);
+                            return fmt(context.parsed.y);
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    ticks: {
+                        autoSkip: false,
+                        maxRotation: isStatisticheChartsMobile() ? 0 : 45,
+                        minRotation: 0,
+                        callback(_value, index) {
+                            return tickLabels[index] || '';
+                        }
+                    }
+                },
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback(value) {
+                            const fmt = typeof formatOre === 'function' ? formatOre : (v) => String(v);
+                            return fmt(value);
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    updateState({ chartManodoperaOreMese: chart });
+}
+
+/**
+ * Barre orizzontali: riparto lavori CT per cliente (con «Altri» grigio).
+ * @param {{ nome?: string, valore?: number }[]} data
+ * @param {Object} state
+ * @param {Function} updateState
+ */
+export function updateChartContoTerziLavoriCliente(data, state, updateState) {
+    const mount = resolveChartMount('chart-conto-terzi-lavori-cliente', 0);
+    if (!mount) {
+        console.error('Container per chart-conto-terzi-lavori-cliente non trovato');
+        return;
+    }
+
+    if (state.chartContoTerziLavoriCliente) {
+        state.chartContoTerziLavoriCliente.destroy();
+    }
+
+    const rows = Array.isArray(data) ? data : [];
+    const hasData = rows.some((d) => Number(d && d.valore) > 0);
+    if (!hasData) {
+        renderChartEmpty(mount, '🤝');
+        updateState({ chartContoTerziLavoriCliente: null });
+        return;
+    }
+
+    const canvas = ensureChartCanvas(mount, 'chart-conto-terzi-lavori-cliente');
+    if (!canvas) return;
+
+    const colors = palette();
+    const labels = rows.map((d) => d.nome || '—');
+    const bg = chartColorsForItems(labels, colors);
+    const ctx = canvas.getContext('2d');
+    const chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [{
+                label: 'Lavori',
+                data: rows.map((d) => Number(d.valore) || 0),
+                backgroundColor: bg.map((c) => hexWithAlpha(c, 0.8)),
+                borderColor: bg,
+                borderWidth: 1
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                x: { beginAtZero: true, ticks: { precision: 0 }, grace: '8%' },
+                y: { ticks: yTickWrapOptions() }
+            }
+        }
+    });
+
+    updateState({ chartContoTerziLavoriCliente: chart });
+}
+
+/**
+ * Barre orizzontali: riparto quantità movimenti magazzino per prodotto.
+ * Etichette intere (a capo) + tooltip; barre piccole comunque visibili.
+ * @param {{ nome?: string, valore?: number }[]} data
+ * @param {Object} state
+ * @param {Function} updateState
+ */
+export function updateChartMagazzinoMovimentiProdotto(data, state, updateState) {
+    const mount = resolveChartMount('chart-magazzino-movimenti-prodotto', 0);
+    if (!mount) {
+        console.error('Container per chart-magazzino-movimenti-prodotto non trovato');
+        return;
+    }
+
+    if (state.chartMagazzinoMovimentiProdotto) {
+        state.chartMagazzinoMovimentiProdotto.destroy();
+    }
+
+    const rows = Array.isArray(data) ? data : [];
+    const hasData = rows.some((d) => Number(d && d.valore) > 0);
+    if (!hasData) {
+        renderChartEmpty(mount, '📦');
+        updateState({ chartMagazzinoMovimentiProdotto: null });
+        return;
+    }
+
+    const canvas = ensureChartCanvas(mount, 'chart-magazzino-movimenti-prodotto');
+    if (!canvas) return;
+
+    const colors = palette();
+    const labels = rows.map((d) => d.nome || '—');
+    const values = rows.map((d) => Number(d.valore) || 0);
+    const bg = chartColorsForItems(labels, colors);
+    const ctx = canvas.getContext('2d');
+    const chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [{
+                label: 'Quantità',
+                data: values,
+                backgroundColor: bg.map((c) => hexWithAlpha(c, 0.8)),
+                borderColor: bg,
+                borderWidth: 1,
+                minBarLength: 8
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            layout: { padding: { right: 28 } },
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        title(items) {
+                            const idx = items && items[0] ? items[0].dataIndex : -1;
+                            return labels[idx] || '';
+                        },
+                        label(context) {
+                            return String(context.parsed.x ?? context.parsed.y ?? '');
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    grace: '8%'
+                },
+                y: { ticks: yTickWrapOptions() }
+            }
+        }
+    });
+
+    updateState({ chartMagazzinoMovimentiProdotto: chart });
+}
+
+/**
+ * @param {string} chartId
+ * @param {string} stateKey
+ * @param {string} emptyIcon
+ * @param {{ nome?: string, valore?: number }[]} data
+ * @param {Object} state
+ * @param {Function} updateState
+ * @param {string} [datasetLabel]
+ */
+function updateHorizontalRipartoChart(chartId, stateKey, emptyIcon, data, state, updateState, datasetLabel = 'Quantità') {
+    const mount = resolveChartMount(chartId, 0);
+    if (!mount) {
+        console.error(`Container per ${chartId} non trovato`);
+        return;
+    }
+
+    if (state[stateKey]) {
+        state[stateKey].destroy();
+    }
+
+    const rows = Array.isArray(data) ? data : [];
+    const hasData = rows.some((d) => Number(d && d.valore) > 0);
+    if (!hasData) {
+        renderChartEmpty(mount, emptyIcon);
+        updateState({ [stateKey]: null });
+        return;
+    }
+
+    const canvas = ensureChartCanvas(mount, chartId);
+    if (!canvas) return;
+
+    const colors = palette();
+    const labels = rows.map((d) => d.nome || '—');
+    const bg = chartColorsForItems(labels, colors);
+    const ctx = canvas.getContext('2d');
+    const chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [{
+                label: datasetLabel,
+                data: rows.map((d) => Number(d.valore) || 0),
+                backgroundColor: bg.map((c) => hexWithAlpha(c, 0.8)),
+                borderColor: bg,
+                borderWidth: 1,
+                minBarLength: 8
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            layout: { padding: { right: 28 } },
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        title(items) {
+                            const idx = items && items[0] ? items[0].dataIndex : -1;
+                            return labels[idx] || '';
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: { beginAtZero: true, grace: '8%' },
+                y: { ticks: yTickWrapOptions() }
+            }
+        }
+    });
+
+    updateState({ [stateKey]: chart });
+}
+
+/**
+ * Produzione vigneto per varietà (q.li).
+ * @param {{ nome?: string, valore?: number }[]} data
+ * @param {Object} state
+ * @param {Function} updateState
+ */
+export function updateChartVignetoProduzioneVarieta(data, state, updateState) {
+    updateHorizontalRipartoChart(
+        'chart-vigneto-produzione-varieta',
+        'chartVignetoProduzioneVarieta',
+        '🍇',
+        data,
+        state,
+        updateState,
+        'q.li'
+    );
+}
+
+/**
+ * Produzione frutteto per specie (kg).
+ * @param {{ nome?: string, valore?: number }[]} data
+ * @param {Object} state
+ * @param {Function} updateState
+ */
+export function updateChartFruttetoProduzioneSpecie(data, state, updateState) {
+    updateHorizontalRipartoChart(
+        'chart-frutteto-produzione-specie',
+        'chartFruttetoProduzioneSpecie',
+        '🌳',
+        data,
+        state,
+        updateState,
+        'kg'
+    );
+}
+
+/**
+ * Produzione seminativo per coltura (q.li).
+ * @param {{ nome?: string, valore?: number }[]} data
+ * @param {Object} state
+ * @param {Function} updateState
+ */
+export function updateChartSeminativoProduzioneColtura(data, state, updateState) {
+    updateHorizontalRipartoChart(
+        'chart-seminativo-produzione-coltura',
+        'chartSeminativoProduzioneColtura',
+        '🌾',
+        data,
+        state,
+        updateState,
+        'q.li'
+    );
+}
+
+/**
+ * Produzione orticole per coltura (q.li).
+ * @param {{ nome?: string, valore?: number }[]} data
+ * @param {Object} state
+ * @param {Function} updateState
+ */
+export function updateChartOrticoleProduzioneColtura(data, state, updateState) {
+    updateHorizontalRipartoChart(
+        'chart-orticole-produzione-coltura',
+        'chartOrticoleProduzioneColtura',
+        '🥬',
+        data,
+        state,
+        updateState,
+        'q.li'
+    );
+}

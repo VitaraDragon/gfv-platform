@@ -1,6 +1,282 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-11-17 — valori d'etichetta v3.**
+**Ultimo aggiornamento documentazione: 2026-12-03 — Riconciliazione anagrafica coltura in Report Economici.**
+
+## 2026-12-03 — Economici: riconciliazione terreni senza anagrafica coltura
+
+Su `feat/statistiche-riconciliazione-terreni` (PR verso develop, base `0c6396cd` / #568). Nessun merge, nessun deploy. Niente functions/rules/indici/Tony/Stripe. LANDING_ATTIVA / TONY_BUSSA_ATTIVO / URL_SITO / DOMINIO_CONFERMATO invariati. Pagine Statistiche dei moduli e Compensi non toccate.
+
+- Helper puro `shared/js/riconciliazione-terreni-coltura.js`: classifica ogni terreno aziendale (no CT/archiviati) in (i) attribuito a record contato dal modulo, (ii) modulo famiglia non attivo, (iii) modulo attivo senza anagrafica. `famigliaColtura` riconosce farro e usa anche `tipoCampo`.
+- Report Economici (tabella/schede/export già per terreno×coltura): asterisco e nota su (iii); riga di riconciliazione ore/costi (i)+(ii)+(iii)=totale; colonna «Anagrafica coltura» in export Dettaglio. Nessuno scan Firestore extra (riusa bundle campagne/vigneti/frutteti).
+- Test + fixture Uso Reale (`riconciliazione-terreni-coltura`, `riconciliazione-terreni-uso-reale.json`): Vite/Farro/Orzo senza record, modulo off, chiuso vigneto, CT/archiviato, no doppio conteggio su due righe coltura.
+
+## 2026-12-02 — Statistiche/spese: ore validate per `ora.data` (allineamento Economici/Compensi)
+
+Su `fix/statistiche-ore-validate` (PR verso develop, base `61f8ad44` / #566). Nessun merge, nessun deploy. Niente functions/rules/indici/Tony/Stripe. LANDING_ATTIVA / TONY_BUSSA_ATTIVO / URL_SITO / DOMINIO_CONFERMATO invariati.
+
+- Manodopera/macchine in aggrega/dettaglio vigneto-frutteto e seminativo/orticole: solo ore `stato === 'validate'` con `ora.data` nel periodo (anno solare o campagna 1 set–31 ago), anche se il lavoro non è `completato` o `dataInizio` è fuori periodo. `calcolaCostiLavoro` esteso con `{ dataDa, dataA }` (default invariato per prefill/persistenza).
+- Dedup diario: chiavi giorno ore validate + tipo (niente doppio con `oreOperai`). Prodotti/cantina/altro e attività dirette senza `lavoroId` invariati per data.
+- Avviso/asterisco anche con costo macchine 0; dettaglio vigneto: voci per riga + titolo «Lavori con ore validate».
+- Prestazioni: dedupe in-flight di `aggregaSpese*`; cache sessionStorage Statistiche con `SW_CACHE_BUILD_ID` (GFV_BUILD).
+- Test: filtro periodo in `calcola-costi-lavoro-mezzo`; seminativo ore validate + riga Grano Manodopera/Prodotti.
+- Correzione CI #568: `asteriscoMacchineIncomplete` + scope corretto in `vigneti-page` (asterisco di riga); `lint:undef` ok.
+
+## 2026-11-30 — Fix avviso «mezzi senza tariffa»: attrezzi + performance Statistiche
+
+Su `fix/pr564-avviso-mezzo-economici` (PR verso develop, base `dcded26a` / #564). Nessun merge, nessun deploy. Niente functions/rules/indici/Tony/Stripe. LANDING_ATTIVA / TONY_BUSSA_ATTIVO / URL_SITO / DOMINIO_CONFERMATO invariati. Economici non toccato.
+
+- `calcolaCostiLavoro` (vigneto/frutteto) e Compensi: stesso perimetro di Economici (`resolveMezzoOreMacchina` / eredità dal lavoro) → trattore **e** attrezzo nell’avviso e nel costo.
+- Statistiche «Costi nel tempo»: ripristinato `getCostiTemporaleAggregati` per i numeri; voci avviso solo sull’anno corrente (niente ricalcolo multi-anno a ogni visita).
+- Test: `calcola-costi-lavoro-mezzo` (eredità mezzo, list attrezzi, costo = bumpOre + tariffa).
+
+## 2026-11-30 — Segnale «mezzi senza tariffa» anche in spese e Compensi
+
+Su `fix/incompleto-spese-compensi` (PR verso develop, base `9d0e99a2`). Nessun merge, nessun deploy. Niente functions/rules/indici/Tony/Stripe. LANDING_ATTIVA / TONY_BUSSA_ATTIVO / URL_SITO / DOMINIO_CONFERMATO invariati. Report Economici non toccato (già a posto dopo #562).
+
+- Stesso stile Economici: asterisco sui totali in euro se manca almeno una tariffa macchina; riga «N mezzi senza tariffa oraria — Parco Macchine» con link `?macchinaId=` / `?ids=` (`hrefMacchineSenzaTariffa`). Importi invariati (sommano solo tariffe note).
+- Helper `costoOreMacchinaConVoce` + riuso `resolveCostoOraMacchina` / `listMacchineSenzaTariffaIds`.
+- Compensi Operai; Statistiche Vigneto/Frutteto (sotto Costi nel tempo); Statistiche Orticole/Seminativo (KPI Manodopera e macchine / Costo totale + colonna Macchine); dettaglio spese vigneto.
+- Servizi: `calcolaCostiLavoro`, `aggregaSpeseVignetoAnno`, `aggregaSpeseFruttetoPeriodo`, orticole/seminativo spese-service.
+- Test: `tariffa-macchina` (costoOreMacchinaConVoce + list/href).
+
+## 2026-11-30 — Costo orario macchine: aiuto, stima guidata, storico tariffe, link Report
+
+Su `feat/costo-orario-macchine-aiuto` (PR verso develop). Nessun merge, nessun deploy. Niente functions/rules/indici/Tony/Stripe. LANDING_ATTIVA / TONY_BUSSA_ATTIVO / URL_SITO / DOMINIO_CONFERMATO invariati. Rules macchine: nessun cambio (manager già può scrivere campi liberi).
+
+- Form Parco Macchine (`gestione-macchine`): aiuto sotto `costoOra`, pannello «Calcola una stima» (formula pura `stima-costo-orario.js`), data «Da che data vale la nuova tariffa?» e `storicoCostoOra` al cambio.
+- Calcoli datati usano `tariffaMacchinaAllaData` / `costoOreMacchinaAllaData` (Report Economici/Macchine/Conto terzi/Frutteto, compensi/spese vigneto-frutteto-orticole-seminativo, CT terreni clienti).
+- Link «N mezzi senza tariffa» da Economici → `gestione-macchine-standalone.html` (trattori+attrezzi); 1 mezzo apre la scheda (`?macchinaId=`), più mezzi filtra (`?ids=`). Dismesse e 0 ore escluse.
+- Test: `stima-costo-orario`, `tariffa-macchina`, `report-macchine-shared`, `report-macchine-aggregate`.
+
+### Correzioni PR #560 (stesso branch)
+
+- Compensi operai: tariffa per data ora (non più `macchina.costoOra` diretto).
+- `normalizzaDataIso` su Timestamp/Date → giorno Europe/Rome (non UTC).
+- Svuotare `costoOra` scrive voce storico `null`; stesso `validoDal` sostituisce la voce.
+- `calcolaCostiLavoro` (vigneto/frutteto): tariffa per data di ogni ora; `aggregaSpeseVignetoAnno` attività dirette: data attività.
+
+## 2026-11-27 — Statistiche Macchine: KPI che si aggiornano, filtri giusti, una sola lettura
+
+Su `fix/statistiche-macchine-kpi-filtri-cache` (PR verso develop). Nessun merge, nessun deploy. Niente functions/rules/indici. LANDING_ATTIVA / TONY_BUSSA_ATTIVO / URL_SITO / DOMINIO_CONFERMATO invariati. Tony non toccato.
+
+- **Causa «-» post-#530:** non regressione id/grafici nel diff 530 (`statistiche-controller.js` assente). La sezione Macchine restava su «-» perché `loadStatisticheMacchine` era ancora in attesa di ~4× N+1 `getDocs(oreOperai)` seriali (stesso carico rifatto da quattro aggregazioni in `Promise.all`); i KPI si scrivevano solo a fine `Promise.all`.
+- KPI: subito «Caricamento…»; filtri Manodopera su `ora.data` (calendario locale) + terreno/tipo; errore su un documento non azzera la fonte.
+- Ciambella macchina vs lavoratore = stesse fonti del KPI (Diario + `oreOperai` validate).
+- Snapshot unico (`loadStatisticheMacchineSnapshot` + `manodopera-lavori-ore-loader`) con cache tenant+filtri; aggregazioni pure in `statistiche-macchine-aggregazioni.js`; grafici Diario/Macchine in `try/catch` isolati; terreni∥macchine.
+- Test: `tests/statistiche-macchine-aggregazioni.test.js` (filtri, ciambella, letture/cache, difesa UI).
+
+## 2026-11-27 — Statistiche: mobile come il resto, palette Report, loading filtri ore
+
+Su `fix/statistiche-pr2-mobile-colori` (PR verso develop). Nessun merge, nessun deploy. Niente functions/rules/indici. LANDING_ATTIVA / TONY_BUSSA_ATTIVO / URL_SITO / DOMINIO_CONFERMATO invariati. Numeri e logica dati invariati.
+
+- Pagine Statistiche (generali, Manodopera, Vigneto, Frutteto): tolto `overflow:hidden` che tagliava; griglie `minmax(500px)` → `min(100%, 280px)`; filtri a capo senza `min-width:150px`; spazio FAB Tony; verifica statica `scrollWidth === clientWidth` a 360 e 390.
+- Report Ore Operai: tabella a schede sotto i 600 px (pattern Report Manodopera); al cambio filtro subito `.loading` su totali/tabella/schede (anche in errore).
+- Grafici e KPI: palette condivisa `report-chart-colors.js` / `report-chart-palette.css` (`chartColorsForItems`, «Altri» grigio); etichette barre orizzontali abbreviate su mobile.
+- Test: `statistiche-ore-report` (schede mobile), `statistiche-charts-labels` (truncate).
+
+## 2026-11-27 — Ritocco modal IVA + icona Tony (post-#520)
+
+Su `fix/iva-modal-tony-icon` (PR verso develop). Nessun merge. Niente functions/rules/indici. LANDING_ATTIVA / TONY_BUSSA_ATTIVO / URL_SITO / DOMINIO_CONFERMATO invariati.
+
+- `#iva-dettagli-modal .btn-secondary`: testo scuro su fondo chiaro (Togli / Chiudi / Annulla leggibili); header `.btn-secondary` invariato.
+- Apertura dettagli IVA attende la stessa promessa di `loadIvaImpostazioni` («Caricamento…»); baseline solo dopo il render; niente avviso dirty senza baseline.
+- Con modal IVA aperto: `body.iva-dettagli-modal-open` nasconde `#tony-fab` / placeholder (non copre Chiudi).
+- Tony: niente 🤖 al boot — placeholder e FAB restano nascosti finché `tony-icon.png` è pronta (fallback «T»); preload + precache SW dell’icona. Build client `2026-11-27a`.
+
+## 2026-11-27 — Fix modal IVA post-#518 (min-width mobile, discard, footer)
+
+Su `fix/iva-modal-mobile-minwidth` (PR verso develop). Nessun merge. Niente functions/rules/indici. LANDING_ATTIVA / TONY_BUSSA_ATTIVO / URL_SITO / DOMINIO_CONFERMATO invariati.
+
+- Tabelle IVA in modal: tolto `table-responsive` (evita `min-width:700px`); `min-width:0 !important` su `.iva-stackable-table` (+ tbody/tr/td) in `ui-pelle-proposta.css` e media ≤640px; azzerato margine negativo del wrapper.
+- Chiusura con conferma «Chiudere comunque?»: ripristina baseline (scarta modifiche in pagina/cache).
+- Dirty check tipizzato (`canonicalizeIvaDettagliState` / `ivaDettagliStatesEqual`): numeri vs stringhe non generano falso sporco; unit in `tests/iva-config.test.js`.
+- Desktop: modal a altezza fissa `min(92vh,900px)` + `min-height:0` sul body scrollabile → footer Salva/Chiudi sempre visibile.
+
+## 2026-11-27 — Impostazioni IVA: sezione corta + dettagli in finestra
+
+Su `fix/iva-impostazioni-modal` (PR verso develop, decisione Pier 27/11). Nessun merge, nessun deploy. Niente functions/rules/indici. LANDING_ATTIVA / TONY_BUSSA_ATTIVO / URL_SITO / DOMINIO_CONFERMATO invariati.
+
+- Impostazioni → **IVA**: in pagina solo titolo, spiegazione breve, menu Regime e icona ingranaggio («Aliquote e dettagli IVA»).
+- Tabelle aliquote / compensazione, Aggiungi / Ripristina e scorrimento in **modal** (quasi fullscreen su telefono; chiusura X / Esc / fuori; avviso se modifiche non salvate).
+- Fix mobile: layout impilato con specificità sopra `display:table !important` della pelle sui `.modal` / `data-gfv-pelle-list=off`.
+- Cambio Natura → Imponibile: ripristina aliquota ricordata o default categoria (`resolveAliquotaAfterNaturaChange`). Stessi dati Firestore e calcoli.
+
+## 2026-11-26 — Regime IVA e aliquote nelle entrate
+
+Su `feat/iva-regime-aliquote-entrate` (PR #510 verso develop). Nessun merge, nessun deploy. Niente functions/rules/indici.
+
+- Impostazioni → sezione **IVA** (manager/admin): regime `ordinario` | `speciale_agricolo`, tabella aliquote per categoria (default DPR 633/72), **aggiungi / rinomina / togli / ripristina**; compensazione solo salvata se speciale. Doc Firestore `tenants/{tenantId}/impostazioni/iva` (rules già presenti). Lista azienda non ripristina i default tolti.
+- Modello `Entrata`: imponibile + `categoriaIva` / `aliquotaIva` / `naturaIva` / `importoIva` / `importoTotale`; helper `calcolaIva`; legacy senza aliquota resta valido (IVA «—»).
+- UI entrate: tendina aliquota su acconto/altra entrata, live IVA+totale, KPI con riga IVA, registro «imponibile (+ IVA …)». Report/margini invariati (imponibile).
+- Tony acconto: salva aliquota predefinita della categoria senza chiederla.
+
+## 2026-11-25 — Vendite ed entrate: label campo, KPI Conto terzi, data locale acconto Tony
+
+Su `fix/entrate-campo-kpi-data-tony` (PR verso develop, follow-up 504/506). Nessun merge, nessun deploy. Niente functions/rules/indici.
+
+- Vista conferimento: `ripartoProvvisorioPerCampo` riceve `opts.labels` da `campiOptions`; fallback «Campo senza nome» (mai id grezzo); salvataggio `campoLabel` sulla consegna.
+- KPI Conto terzi: token anti-race sulle chiamate concorrenti; «—» solo su errore reale; 0 ricavi = «0,00 €».
+- Intent Tony acconto: data YYYY-MM-DD locale (`todayIsoLocal` / `tonyOggiIsoLocale`), non `toISOString` UTC.
+
+## 2026-11-25 — Vendite ed entrate: UI acquirenti, date raccolte, campo senza raccolta
+
+Su `fix/entrate-acquirenti-ui-date-campo` (PR verso develop, follow-up della #504). Nessun merge, nessun deploy. Niente functions/rules/indici/Tony.
+
+- Modale «Nuovo / Modifica acquirente» (+ pulsante accanto alle tendine acconto/consegna) con nome, tipo, categorie, P.IVA; tab **Acquirenti** per elenco/modifica (niente cancellazione).
+- Helper `toIsoDate` per Timestamp/Date/stringa sulle etichette e sul filtro 12 mesi delle raccolte (frutteto/vendemmia/seminativo/orticole).
+- In consegna, tendina **Campo** facoltativa se non c’è raccolta (vigneti/frutteti/terreni per categoria).
+
+## 2026-11-25 — Vendite ed entrate: acquirenti, conferimenti, consegne, acconti (PR 504)
+
+Su `feat/registro-entrate-vendite` (PR #504 verso develop). Nessun merge, nessun deploy.
+
+Registro `entrate` (passo 1) + anagrafica `acquirenti`, `conferimenti`, `consegne`/bolle; tipi entrata `acconto`/`saldo`; riparto provvisorio per campo (stima €/q); UI acconto/consegna/vista conferimento; intent Tony acconto **solo client** (conferma obbligatoria, niente CF). Rules dedicate manager/admin. Niente indici compositi nuovi (filtri lato client). Niente Stripe/landing/report esistenti.
+
+## 2026-11-24 — Report Magazzino (nuova sezione) + regola colori Report + rifiniture Macchine/Manodopera
+
+Su `feature/report-magazzino` (PR verso develop). Nessun merge, nessun deploy. Solo lettura.
+
+**Magazzino:** card hub attiva se modulo Magazzino → `report-magazzino-standalone.html`; service + aggregate puri; valore uscite = `prodottoCostFromMovimentoUscita` (stesso Economici, test di uguaglianza sul sottoinsieme `filterUsciteMagazzinoPerEconomici`). KPI entrate/uscite/valore magazzino/sotto scorta; grafici uscite per categoria, top prodotti (+ Altri), mensile entrate vs uscite; filtri categoria/prodotto/tipo/origine; dettaglio movimenti; Excel KPI/Per prodotto/Movimenti/Note. Prezzo mancante → «—» (mai 0 silenzioso); badge Prezzo in attesa / Sotto scorta / Giacenza negativa.
+
+**Palette Report (Pier):** `report-chart-palette.css` + `chartColorsForItems` — N voci ≤ palette tutte distinte; overflow e sempre «Altri» in grigio. Economici allineato alla palette comune. Test `report-chart-colors.test.js`.
+
+**Rifiniture:** header «Costo €» nel drawer Macchine leggibile; `chart.resize()` al resize viewport su Economici/Manodopera/Macchine/Magazzino (niente scroll orizzontale fisso ~686 px).
+
+## 2026-11-24 — Report Macchine (nuova sezione) + rifiniture Manodopera
+
+Su `feature/report-macchine-manodopera-rifiniture` (PR verso develop). Nessun merge, nessun deploy.
+
+**Macchine:** card hub attiva → `report-macchine-standalone.html`; service + aggregate puri (`report-macchine-service.js` / `report-macchine-aggregate.js`); costi ore×costoOra estratti in `report-macchine-shared.js` e riusati da Economici (totale allineabile, test). KPI ore/costo/litri/guasti aperti; grafici costo per mezzo, mensile validate/da validare, ciambella trattori/attrezzi; tabella/dettaglio per mezzo; filtri mezzo/terreno/tipo; export Excel; carburante solo pieni (`origineCarburante=pieno`, Economici li esclude già — niente doppio conteggio); guasti con `isGuastoAttivo`; manutenzione badge se superata. Costo orario / €/ha / prezzo carburante mancanti → «—».
+
+**Manodopera (ritest UX):** colori ciambella/mensile distinguibili (Proprietario verde, Non classificato grigio, Da validare `--warn`); Excel colonna Tipo = «Non classificato» come in pagina; dettaglio desktop a pannello laterale non bloccante + frecce prev/next; dettaglio mobile a schede senza scroll orizzontale. Totali Manodopera/Economici invariati.
+
+## 2026-11-24 — Report Manodopera: ritest allineamento Economici e UX
+
+Su `fix/report-manodopera-ritest-478` (PR verso develop; follow-up della 478 già su develop). Nessun merge, nessun deploy.
+
+Causa +120 € vs Economici: diario proprietario contato anche quando stesso `terreno|data|tipo` di un lavoro già in totale — mancava il dedup `chiaveLavoroDiario` di Economici (~8 h × 15 €). Fix + test. Nota «N ore ancora da validare…» in banner (conteggio anche su lavori non completati). Etichetta proprietario senza doppio «(diario)»; colonna lavori = «—»; empty state senza KPI a zero; export abilitato solo a fine render (`report-export-gate.js`, anche Economici); schede mobile.
+
+## 2026-11-24 — Report: scheda Manodopera (ore e costi, export Excel)
+
+Su `feature/report-manodopera` (PR verso develop). Nessun merge, nessun deploy.
+
+Card **Manodopera** attiva sull’hub Report → `report-manodopera-standalone.html` (stesso accesso manager/admin e filtri periodo di Economici). KPI (ore, costo, n. operai, €/ora); tabelle per operaio, per caposquadra (`caposquadraId` sul lavoro), per terreno (€/ha); riga proprietario da diario; solo ore **validate** + nota conteggio `da_validare`; tariffa mancante con `*` (mai zero silenzioso). Helper condivisi in `report-labour-shared.js` (tariffe / lavori / attività) riusati da Economici senza cambiare il comportamento. Aggregati puri + test in `report-manodopera-aggregate.js`. Scheda **Macchine** placeholder (`soon`) dopo Manodopera. Niente indici/rules/functions/Tony.
+
+## 2026-11-24 — Report Economici: caricamento completo + filtri a tutta larghezza su telefono
+
+Su `fix/report-economici-caricamento-filtri-mobile` (PR verso develop). Nessun merge, nessun deploy.
+
+1) Niente cifre/grafici/export finché manodopera, macchine, prodotti e carburante sono tutti pronti: rimosso il render progressivo su `onLabourReady` (che mostrava totali e €/ha parziali per ~6 s); al cambio periodo si azzerano KPI/grafici e resta «Caricamento costi…» senza mix dati vecchi/nuovi. Helper `isEconomiciDataReady` + test. 2) Filtri su ~390 px: CSS pagina forza colonna a tutta larghezza (lo stile locale `align-items:flex-end` sovrascriveva `responsive-standalone`). Nessuna lettura/indice/function/rule nuova.
+
+## 2026-11-24 — Report Economici: colore Carburante ambra + €/ha allineato senza filtri
+
+Su `fix/report-economici-colore-carburante` (PR verso develop). Nessun merge, nessun deploy.
+
+1) Colore **Carburante** da `#b45309` (troppo vicino a Macchine `#d97706`) a **`#E0A800`** (giallo ambra): unica fonte `:root --carb`, Chart.js/legende/pallini leggono da lì. 2) €/ha del totale azienda / riquadro / export calcolato **solo sui terreni attribuiti** (i costi «Non attribuito» restano nel totale € ma non spostano il €/ha); `euroPerHa` arrotonda solo a fine divisione. Senza filtri riquadro = riga = export (caso ritest 171,46 vs 171,47). Test dedicato. Guide REPORT (tecnica) aggiornate.
+
+## 2026-11-24 — Report Economici: ritocchi post-layout (mensile impilato, %, €/ha, filtri periodo)
+
+Su `fix/report-economici-ritocchi-post-468` (PR verso develop). Nessun merge, nessun deploy.
+
+1) Andamento mensile a barre **impilate** per categoria (stessi colori della ciambella), da voci in cache. 2) Helper `allocatePercentages` (largest remainder): barretta, legenda e tooltip ciambella con quote che sommano a 100. 3) €/ha su ettari **non arrotondati** (riquadro = tabella = totale azienda = export). 4) Cambio periodo: invalida il bundle precedente e riassembla con i **filtri UI attuali** (evita leak di altre righe/export non filtrato se si cambia terreno durante il load). Test su %, €/ha e filtri combinati. Guide REPORT aggiornate. Niente letture/indici/functions/rules nuovi.
+
+## 2026-11-24 — Report Economici: layout con grafici, colonna Carburante, carichi in parallelo
+
+Su `feature/economici-layout-grafici-carburante` (PR verso develop). Nessun merge, nessun deploy.
+
+1) Prestazioni: letture indipendenti (terreni/lavori/attività/tariffe, campagne, magazzino, trattamenti) avviate in **parallelo** con `Promise.all`; resta il disegno progressivo manodopera/macchine → prodotti. Obiettivo timing console sotto 5 s senza indici/functions/rules nuovi. 2) Categoria **Carburante** (helper `isProdottoCarburante`: categoria anagrafica o nome gasolio/benzina/carburante/GPL) in tabella, totali, €/ha, dettaglio voci, export e Note; niente doppio conteggio magazzino/trattamento. 3) Layout da mockup approvato: KPI in alto (barretta quote), ciambella, barre per terreno, andamento mensile da voci in cache, tabella desktop (colonna fissa, ordinamento, mini-bar) e schede mobile ≤600px; Chart.js 4.4.0 CDN; avviso totale parziale in alto. Guide REPORT + test helper/somme/export aggiornati.
+
+## 2026-11-23 — Report Economici: velocità, export filtrato, dettaglio per riga
+
+Su `fix/report-economici-velocita-dettaglio` (PR verso develop). Nessun merge, nessun deploy.
+
+1) Prestazioni: letture lavori/attività/movimenti/trattamenti flat sul **periodo** (indici già esistenti); anagrafiche campagna una sola volta; **cache in memoria** del bundle periodo (filtri terreno/coltura = solo ricalcolo); UI progressiva (manodopera/macchine subito, prodotti dopo). Timing per fase in console. Limite noto senza indici nuovi: `oreOperai` resta 1 lettura/lavoro; trattamenti vigneto/frutteto 1 lettura/impianto. 2) Export Excel = **ciò che si vede** + foglio Note (periodo/filtri) + foglio **Voci**. 3) Click riga/cella → pannello dettaglio voci (dati già caricati; somma = cella). Test su export e somma voci. Guide REPORT aggiornate. Niente rules/functions/indici nuovi, niente ricavi.
+
+## 2026-11-23 — Report Economici: correzione coltura storica, totali parziali, magazzino
+
+Su `feature/report-economici-scheda` (stessa PR #464 verso develop). Nessun merge, nessun deploy.
+
+1) Coltura alla **data della riga** (campagna seminativo/orticole, vigneto/frutteto, campo esplicito; fallback anagrafe). 2) Totali **parziali**: somma dei noti + `*`; «—» solo senza valori noti. 3) Uscite magazzino nel periodo valorizzate da anagrafica, escluse quelle già in `magazzinoMovimentoIds`/origine trattamento; senza terreno → «Non attribuito a un terreno». Test e guida REPORT aggiornati.
+
+## 2026-11-23 — Report: scheda Economici (costi per terreno, coltura e annata)
+
+Su `feature/report-economici-scheda` (PR verso develop). Nessun merge, nessun deploy.
+
+Card **Economici** attiva sull’hub Report → `report-economici-standalone.html`: filtri periodo (come Terreni), terreno, coltura; tabella terreno × coltura (ha, ore, manodopera, macchine, prodotti, totale €, €/ha) con totali per coltura e azienda; export Excel. Service `report-economici-service.js` + aggregati puri in `report-economici-aggregate.js` (test unitari). Moduli coltura disattivi saltati; anti-doppio conteggio lavoro↔trattamento (prodotti solo da `costoProdotto`). Niente ricavi/margine, niente Tony, niente functions/rules/indici.
+
+## 2026-11-23 — Scarico magazzino dal registro: Salva bloccato + Elimina orfana uscita
+
+Su `fix/scarico-magazzino-registro-superficie-cascade` (PR verso develop). Nessun merge, nessun deploy.
+
+Bug 1: superficie da anagrafe con troppi decimali (es. 1.405…) bloccava il Salva del registro seminativo/orticole (input `step=0.01` senza messaggio app). Ora si arrotonda a 2 decimali in create/sync dal lavoro, in lista e nel modale (anche righe già salvate). Bug 2: Elimina lavoro contava il movimento di scarico ma non lo cancellava (delete trattamento seminativo/orticole non stornava; la cascade saltava gli ID già su `magazzinoMovimentoIds`). Ora delete storno come vigneto e la cascade elimina tutti i movimenti del piano (lavoroId + ID dal trattamento). Niente functions/rules/indici/migrazioni. «Da completare» dopo lo scarico resta il semaforo conformità etichetta (non stato magazzino): non cambiato.
+
+## 2026-11-23 — Lavoro trattamento seminativo (e orticole) → registro
+
+Su `fix/lavoro-trattamento-seminativo-registro` (PR verso develop). Nessun merge, nessun deploy.
+
+Salvando un lavoro di trattamento/concimazione da Gestione lavori su terreno con campagna seminativo (o orticole), nasce/si aggiorna il doc in `trattamentiSeminativo` / `trattamentiOrticole` con `lavoroId` (miscela → prodotti se presente), come già per vigneto/frutteto. Helper comune `shared/js/trattamento-campo-from-lavoro.js`; niente scarico magazzino in creazione (resta il checkbox del registro). Elimina cascade per lavoroId già coperto dalla PR 456. Niente migrazione dei lavori già esistenti. Niente indici/rules/functions.
+
+## 2026-11-23 — Elimina lavoro: Conferma aspetta il conteggio collegati
+
+Su `fix/elimina-lavoro-conferma-attende-conteggio` (PR verso develop). Nessun merge, nessun deploy.
+
+In Gestione lavori → Elimina, il modale si apre subito con «Controllo dati collegati…» e il pulsante Elimina disattivato finché non arriva il conteggio cascade. A conteggio pronto mostra l’elenco (o niente se zero) e riattiva Elimina; su errore o timeout ~15 s riattiva con avviso breve. Annulla resta sempre attivo; se si chiude prima, il risultato in arrivo viene ignorato. Query `lavoroId` candidate in parallelo (niente indici/rules/functions). La cancellazione vera resta invariata.
+
+## 2026-11-23 — avversità subito in Modifica + Elimina per lavoroId
+
+Su `fix/lavori-avversita-elimina-cascade` (PR verso develop). Nessun merge, nessun deploy.
+
+In Modifica, prodotto/dose/avversità di `miscelaPrevista` compaiono subito (opzione in tendina), senza aspettare magazzino o etichetta. Il semaforo non azzera più la scelta salvata se l'etichetta arriva dopo. Il modale Elimina conta i trattamenti collegati con query `lavoroId` (seminativo/orticole e sotto-collezioni vigneto/frutteto), in parallelo; niente dump a priori di tutti i trattamenti del tenant. Carenza (#450), ripristino avversità (#452) e stabilità tipo/miscela (#454) non toccati nella loro logica.
+
+## 2026-11-23 — residui Modifica/Elimina lavori (tipo, miscela, seminativo)
+
+Su `fix/lavori-modifica-elimina-residui` (PR verso develop). Nessun merge, nessun deploy.
+
+Dopo una ricarica, un `loadTipiLavoro()` globale non azzera più «Tipo Lavoro Specifico» e «Miscela prevista» già compilati in Modifica (generazione + niente wipe del form senza categoria). Il modale Elimina conta e cancella anche i trattamenti seminativo/orticole collegati al lavoro, non solo vigneto/frutteto. Carenza (#450) e avversità (#452) non toccate.
+
+## 2026-11-23 — avversità ripristinata in Modifica lavoro
+
+Su `fix/avversita-modifica-lavoro` (PR verso develop). Nessun merge, nessun deploy.
+
+Riaprire un lavoro di trattamento in Modifica ripristina l'avversità già salvata in `miscelaPrevista` (`avversita` / `avversitaPianificata`) sulla tendina di ogni riga, senza rifare Leggi scheda e senza l'avviso «scegli l'avversità». Un salvataggio senza modifiche lascia l'avversità com'era. La logica della carenza (#450) non cambia.
+
+## 2026-11-22 — carenza dal trattamento di Gestione lavori (frutteto, CIDELY)
+
+Su `fix/carenza-raccolta-seminativo` (PR 450 verso develop). Nessun merge, nessun deploy.
+
+La raccolta del frutteto legge anche un trattamento eseguito che sta solo sul lavoro, o sulla scheda senza il numero. Il numero e l'avversità scelta in pianificazione arrivano dalla miscela; se la coltura scheda è vuota si usa la coltura della raccolta. I giorni restano quelli della scheda v3. Un lavoro ancora assegnato non sposta la data. «Leggi scheda» su una riga già agganciata riapre la ricerca. Il salvataggio del lavoro non si blocca. Il semaforo di pianificazione continua a non mostrare la carenza.
+
+## 2026-11-22 — carenza sulla raccolta del seminativo
+
+Su `fix/carenza-raccolta-seminativo` (PR verso develop). Nessun merge, nessun deploy.
+
+Nel modale Completa raccolta del seminativo e delle orticole, e nel modale lavoro quando il tipo è Raccolta, l'avviso di carenza vede anche un trattamento eseguito che sta solo sul lavoro, senza scheda in `trattamentiSeminativo` o `trattamentiOrticole`. I pianificati restano fuori. La data è quella del lavoro; se il lavoro è già chiuso e ha `completatoIl` o `approvatoIl`, vale quella. Il salvataggio non si blocca. Il conteggio annuo e l'intervallo minimo non cambiano.
+
+---
+
+## 2026-11-22 — carenza solo sui trattamenti fatti
+
+Su `fix/carenza-solo-trattamenti-fatti` (PR verso develop). Nessun merge, nessun deploy.
+
+L'avviso di carenza (Nuova Vendemmia, raccolte, riapertura, diario, modale lavori) parte solo da un passaggio eseguito: lavoro completato o in attesa di approvazione, oppure attività o riga di registro con data effettiva. Un lavoro solo pianificato o assegnato, anche se ha già la scheda, non sposta la data di vendemmia. Restano fuori anche annullati, eliminati e le righe `pianificato: true`. Una riga in Errore o Da completare conta se il lavoro collegato è stato fatto. Il conteggio annuo e l'intervallo minimo tra passaggi continuano a contare anche i pianificati.
+
+---
+
+## 2026-11-22 — residui registro dopo la PR 444
+
+Su `fix/residui-registro-pr444` (PR verso develop). Nessun merge, nessun deploy.
+
+L'avviso di carenza dice una volta sola il trattamento che finisce più tardi e quanti altri sono ancora in carenza; l'elenco completo sta in un details chiuso. Il conteggio nel modale lavoro include le righe Errore, da completare e pianificate (non le annullate) e segue la data scelta. La nota sul trattamento di ieri resta visibile anche se il banner del semaforo è nascosto, quando il passaggio del giorno prima non è registrato. Nel registro vigneto il filtro per varietà non mostra più i trattamenti di un altro vigneto sullo stesso terreno. Eliminare un lavoro chiede conferma con il nome, nel dialogo dell'app.
+
+---
+
+## 2026-11-22 — Leggi scheda anche in pianificazione
+
+Su `feat/leggi-scheda-pianificazione` (PR verso develop). Nessun merge, nessun deploy.
+
+Nel modale Crea/Modifica lavoro, miscela prevista, il nome scritto a mano ha «Leggi scheda» (anche su ogni riga extra). La ricerca usa l'indice etichette già del semaforo, non una seconda banca. Scelto il prodotto (es. FOLPAN 80 WDG n. 008601) la riga tiene numero e nome: il semaforo diventa rosso o verde, la tendina avversità si riempie e accanto alla dose compare «Da etichetta», senza precompilarla. Il legame è una proposta, come l'avversità pianificata: la scheda che nasce dal lavoro non risulta confermata. Un prodotto di magazzino che ha già il numero non cambia.
+
+---
 
 ## 2026-11-17 — valori d'etichetta v3
 

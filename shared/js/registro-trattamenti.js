@@ -15,6 +15,7 @@ import {
   testoAttribuzioneOpenData,
   htmlAttribuzioneOpenData
 } from './registro-trattamenti-fonte.js';
+import { intervalloDoseHa } from './registro-trattamenti-etichetta.js';
 
 export {
   FONTE_OPEN_DATA_FITOSANITARI,
@@ -107,6 +108,9 @@ export function normalizzaRiferimentoRiga(raw) {
 export function campiConfermaRiga(raw = {}) {
   return {
     avversita: raw.avversita != null && String(raw.avversita).trim() ? String(raw.avversita).trim() : null,
+    avversitaPianificata: raw.avversitaPianificata != null && String(raw.avversitaPianificata).trim()
+      ? String(raw.avversitaPianificata).trim()
+      : null,
     specieUsata: raw.specieUsata != null && String(raw.specieUsata).trim() ? String(raw.specieUsata).trim() : null,
     riferimentoRiga: normalizzaRiferimentoRiga(raw.riferimentoRiga),
     confermatoDa: raw.confermatoDa != null && String(raw.confermatoDa).trim() ? String(raw.confermatoDa).trim() : null,
@@ -123,8 +127,46 @@ export function campiConfermaRiga(raw = {}) {
     doseMaxHl: numeroFinito(raw.doseMaxHl),
     unitaDose: raw.unitaDose != null && String(raw.unitaDose).trim() ? String(raw.unitaDose).trim() : null,
     carenzaNonNecessaria: raw.carenzaNonNecessaria === true ? true : null,
-    origineValori: normalizzaOrigineValori(raw.origineValori)
+    origineValori: normalizzaOrigineValori(raw.origineValori),
+    numeroRegistrazioneLetto: raw.numeroRegistrazioneLetto != null && String(raw.numeroRegistrazioneLetto).trim()
+      ? String(raw.numeroRegistrazioneLetto).trim()
+      : null,
+    titolare: raw.titolare != null && String(raw.titolare).trim() ? String(raw.titolare).trim() : null,
+    statoAmministrativoScheda: raw.statoAmministrativoScheda != null && String(raw.statoAmministrativoScheda).trim()
+      ? String(raw.statoAmministrativoScheda).trim()
+      : null,
+    dataVariazioneScheda: raw.dataVariazioneScheda != null && String(raw.dataVariazioneScheda).trim()
+      ? String(raw.dataVariazioneScheda).trim()
+      : null,
+    dataScadenzaAutorizzazioneScheda: raw.dataScadenzaAutorizzazioneScheda != null && String(raw.dataScadenzaAutorizzazioneScheda).trim()
+      ? String(raw.dataScadenzaAutorizzazioneScheda).trim()
+      : null,
+    avversitaPianificata: raw.avversitaPianificata != null && String(raw.avversitaPianificata).trim()
+      ? String(raw.avversitaPianificata).trim()
+      : null
   };
+}
+
+/**
+ * Riga prodotto per il form. Tiene i campi commerciali e tutta la conferma
+ * (avversità, numero, etichetta). Il mapping stretto li perdeva in riapertura.
+ */
+export function righeProdottiPerForm(prodotti) {
+  return (Array.isArray(prodotti) ? prodotti : []).map((raw) => {
+    const row = raw || {};
+    return {
+      prodottoId: row.prodottoId || null,
+      prodotto: row.prodotto || '',
+      dosaggio: row.dosaggio,
+      unitaDosaggio: row.unitaDosaggio || null,
+      quantita: row.quantita,
+      costo: row.costo,
+      principioAttivo: row.principioAttivo || null,
+      fonteScheda: row.fonteScheda || null,
+      dataLetturaScheda: row.dataLetturaScheda || null,
+      ...campiConfermaRiga(row)
+    };
+  });
 }
 
 function slugConferma(value) {
@@ -208,6 +250,74 @@ export function rangeDoseAvviso(row, anagrafica) {
   };
 }
 
+function fmtDoseIt(value) {
+  const n = numeroFinito(value);
+  if (n == null) return '';
+  return String(n).replace('.', ',');
+}
+
+function testoIntervalloDose(min, max, unita) {
+  const a = min != null ? fmtDoseIt(min) : '';
+  const b = max != null ? fmtDoseIt(max) : '';
+  const u = unita ? ' ' + unita : '';
+  if (a && b) return (Number(min) === Number(max) ? a : a + '–' + b) + u;
+  if (a) return 'da ' + a + u;
+  if (b) return 'fino a ' + b + u;
+  return '';
+}
+
+/**
+ * Avviso sul Salva. Con la scheda (o con min/max già sulla riga) usa l'intervallo
+ * d'etichetta, anche senza prodotto in anagrafica. Altrimenti resta il range anagrafica.
+ * @returns {string|null}
+ */
+export function messaggioDoseFuoriRiga(riga, anagrafica, scheda) {
+  if (!riga || riga.dosaggio == null || Number.isNaN(Number(riga.dosaggio))) return null;
+  const dose = Number(riga.dosaggio);
+  const nome = String(
+    riga.prodotto || (anagrafica && (anagrafica.nome || anagrafica.codice)) || 'Prodotto'
+  ).trim() || 'Prodotto';
+  const minSalv = numeroFinito(riga.doseMinHa);
+  const maxSalv = numeroFinito(riga.doseMaxHa);
+  let fonte = null;
+  let min = null;
+  let max = null;
+  let unita = '';
+  if (rigaHaConferma(riga) && (minSalv != null || maxSalv != null)) {
+    fonte = 'etichetta';
+    min = minSalv;
+    max = maxSalv;
+    unita = String(riga.unitaDose || '').trim();
+  } else if (scheda) {
+    const coltura = (riga.riferimentoRiga && riga.riferimentoRiga.colturaScheda)
+      || riga.specieUsata
+      || riga.colturaScheda
+      || '';
+    const intervallo = intervalloDoseHa(scheda, { coltura, avversita: riga.avversita });
+    if (intervallo) {
+      fonte = 'etichetta';
+      min = intervallo.min;
+      max = intervallo.max;
+      unita = intervallo.unita || '';
+    }
+  }
+  if (fonte === 'etichetta') {
+    const fuoriAlto = max != null && dose > max;
+    const fuoriBasso = min != null && dose < min;
+    if (!fuoriAlto && !fuoriBasso) return null;
+    const unitaTesto = unita || String(riga.unitaDosaggio || '').trim();
+    const doseTesto = fmtDoseIt(dose) + (unitaTesto ? ' ' + unitaTesto : '');
+    const intervallo = testoIntervalloDose(min, max, unitaTesto);
+    return nome + ': dose ' + doseTesto + " fuori dall'intervallo d'etichetta (" + intervallo + ').';
+  }
+  if (!riga.prodottoId || !anagrafica) return null;
+  min = numeroFinito(anagrafica.dosaggioMin);
+  max = numeroFinito(anagrafica.dosaggioMax);
+  if (max != null && dose > max) return 'Dosaggio superiore al consigliato per ' + nome + '.';
+  if (min != null && dose < min) return 'Dosaggio inferiore al consigliato per ' + nome + '.';
+  return null;
+}
+
 export function rigaHaConferma(riga) {
   return !!(riga && (riga.confermatoIl || riga.avversita));
 }
@@ -239,6 +349,22 @@ export function doseBottePiena(dosePerEttolitro, quintali) {
 }
 
 /**
+ * Legame letto in pianificazione. Non copia avversità né data di conferma:
+ * rigaHaConferma resta falso finché l'azienda non conferma nel registro.
+ */
+function applicaLegameProposto(dest, row) {
+  if (!dest || !row || typeof row !== 'object') return dest;
+  const rif = row.riferimentoRiga && typeof row.riferimentoRiga === 'object' ? row.riferimentoRiga : null;
+  const numero = String(row.numeroRegistrazioneLetto || (rif && rif.numeroRegistrazione) || '').trim();
+  const nomeProdotto = String((rif && rif.nomeProdotto) || '').trim();
+  const colturaScheda = String((rif && rif.colturaScheda) || '').trim();
+  if (!numero && !nomeProdotto) return dest;
+  if (numero) dest.numeroRegistrazioneLetto = numero;
+  dest.riferimentoRiga = { nomeProdotto, numeroRegistrazione: numero, colturaScheda };
+  return dest;
+}
+
+/**
  * Miscela prevista. Senza quintali della botte non inventa la botte piena.
  * L'ultima botte, se parziale, usa la dose per ettolitro sull'acqua di quella botte.
  */
@@ -258,7 +384,7 @@ export function calcolaMiscela(input = {}) {
     const quantita = dosePerEttaro != null && ettari != null && ettari > 0
       ? arrotonda(dosePerEttaro * ettari, 4)
       : numeroFinito(row.quantita);
-    return {
+    const prodotto = {
       prodottoId: row.prodottoId || null,
       nome: row.nome || row.prodotto || '',
       unita: row.unita || row.unitaDosaggio || null,
@@ -267,6 +393,10 @@ export function calcolaMiscela(input = {}) {
       dosePerEttolitro,
       doseBottePiena: haBotte ? doseBottePiena(dosePerEttolitro, quintali) : null
     };
+    const pianificata = String(row.avversitaPianificata || '').trim();
+    if (pianificata) prodotto.avversitaPianificata = pianificata;
+    applicaLegameProposto(prodotto, row);
+    return prodotto;
   });
 
   let bottiPiene = null;
@@ -304,6 +434,25 @@ export function stessoProdotto(a, b) {
   const na = String(a.nome || a.prodotto || '').trim().toLowerCase();
   const nb = String(b.nome || b.prodotto || '').trim().toLowerCase();
   return !!na && na === nb;
+}
+
+/**
+ * Una riga del registro appartiene al vigneto, frutteto o campagna scelti.
+ * Se la scheda indica un altro impianto, non entra. Senza scheda entra solo
+ * se sul terreno c'è un solo impianto; nella vista «tutti» entra una volta sola.
+ */
+export function rigaDelFiltroImpianto(impiantoId, schedaImpiantoId, impiantiSulTerreno, opzioni = {}) {
+  const id = String(impiantoId || '');
+  if (!id) return true;
+  if (schedaImpiantoId) return String(schedaImpiantoId) === id;
+  const ids = [];
+  (impiantiSulTerreno || []).forEach((voce) => {
+    const chiave = String(voce || '');
+    if (chiave && !ids.includes(chiave)) ids.push(chiave);
+  });
+  if (ids.length <= 1) return true;
+  if (opzioni.tutti === true) return ids[0] === id;
+  return false;
 }
 
 /** Toglie i messaggi uguali, mantenendo l'ordine. */
@@ -344,6 +493,9 @@ export function righeTrattamentoDaMiscela(miscela, superficieHa) {
       quantita: dosaggio != null && haSuperficie ? arrotonda(dosaggio * sup, 4) : null,
       dosePerEttolitroScheda: numeroFinito(p.dosePerEttolitro != null ? p.dosePerEttolitro : p.dosePerEttolitroScheda)
     };
+    const pianificata = String(p.avversitaPianificata || p.avversita || '').trim();
+    if (pianificata) riga.avversitaPianificata = pianificata;
+    applicaLegameProposto(riga, p);
     if (prodotti.some((r) => stessoProdotto(r, riga))) return;
     prodotti.push(riga);
   });
@@ -719,6 +871,9 @@ export function unisciConfermaSpecie(prodotto, specie, riga) {
   if (riga && riga.titolare) out.titolare = String(riga.titolare);
   if (riga && riga.statoAmministrativoScheda) out.statoAmministrativoScheda = String(riga.statoAmministrativoScheda);
   if (riga && riga.dataVariazioneScheda) out.dataVariazioneScheda = String(riga.dataVariazioneScheda);
+  if (riga && riga.dataScadenzaAutorizzazioneScheda) {
+    out.dataScadenzaAutorizzazioneScheda = String(riga.dataScadenzaAutorizzazioneScheda);
+  }
   return out;
 }
 

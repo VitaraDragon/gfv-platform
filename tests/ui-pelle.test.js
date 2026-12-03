@@ -16,6 +16,8 @@ import {
   accountMenuEntries,
   mapMenuEntries,
   cardsModelFromRows,
+  filterPelleListHosts,
+  isPelleListHostEnabled,
   PELLE_ACCENT
 } from '../core/js/ui-pelle-state.js';
 
@@ -25,8 +27,7 @@ const catalog = {
   manodopera: { label: 'Manodopera', href: '../modules/manodopera/views/manodopera-home-standalone.html' },
   statistiche: {
     label: 'Statistiche',
-    href: 'statistiche-standalone.html',
-    hrefManodopera: 'admin/statistiche-manodopera-standalone.html'
+    href: 'statistiche-standalone.html'
   },
   abbonamento: { label: 'Abbonamento', href: 'admin/abbonamento-standalone.html' },
   diarioAttivita: { label: 'Diario attività', href: 'attivita-standalone.html' }
@@ -84,12 +85,13 @@ describe('ui-pelle stato', () => {
   });
 
   test('shell legge il catalogo e nasconde i moduli non attivi', () => {
-    const entries = visibleShellEntries(catalog, ['frutteto'], undefined);
+    const entries = visibleShellEntries(catalog, ['frutteto'], undefined, ['manager']);
     const ids = entries.map((e) => e.id);
     expect(ids[0]).toBe('home');
     expect(ids).toContain('frutteto');
     expect(ids).not.toContain('lavori');
     expect(ids).toContain('impostazioni');
+    expect(ids).toContain('entrate');
     expect(moduleMenuEntries(entries).map((e) => e.id)).not.toContain('impostazioni');
     expect(moduleMenuEntries(entries).map((e) => e.id)).not.toContain('abbonamento');
     expect(accountMenuEntries(entries).map((e) => e.id)).toEqual(['impostazioni', 'abbonamento', 'guide', 'logout']);
@@ -103,10 +105,17 @@ describe('ui-pelle stato', () => {
     expect(frutteto.label).toBe('Frutteto');
   });
 
-  test('statistiche manodopera usa href del catalogo', () => {
+  test('Vendite ed entrate solo per manager/admin', () => {
+    const asManager = visibleShellEntries(catalog, [], undefined, ['manager']).map((e) => e.id);
+    const asOperaio = visibleShellEntries(catalog, [], undefined, ['operaio']).map((e) => e.id);
+    expect(asManager).toContain('entrate');
+    expect(asOperaio).not.toContain('entrate');
+  });
+
+  test('statistiche resta sulla pagina generale anche con manodopera attiva', () => {
     const entries = visibleShellEntries(catalog, ['manodopera'], undefined);
     const stats = entries.find((e) => e.id === 'statistiche');
-    expect(stats.href).toBe('admin/statistiche-manodopera-standalone.html');
+    expect(stats.href).toBe('statistiche-standalone.html');
     expect(entries.map((e) => e.id)).not.toContain('diarioAttivita');
     expect(entries.map((e) => e.id)).toContain('lavori');
   });
@@ -119,6 +128,43 @@ describe('ui-pelle stato', () => {
     expect(actions.map((a) => a.id)).not.toContain('impostazioni');
     expect(actions[0].id).toBe('terreni');
     expect(actions[1].id).toBe('lavori');
+  });
+
+  test('host con data-gfv-pelle-list=off escluso dalle schede; altri invariati', () => {
+    const offHost = {
+      getAttribute: (name) => (name === 'data-gfv-pelle-list' ? 'off' : null),
+      closest: () => null,
+      parentElement: null
+    };
+    const onHost = {
+      getAttribute: (name) => (name === 'data-gfv-pelle-list' ? '' : null),
+      closest: () => null,
+      parentElement: null
+    };
+    const plainHost = {
+      getAttribute: () => null,
+      closest: () => null,
+      parentElement: null
+    };
+    const nestedChild = {
+      getAttribute: () => null,
+      closest: () => null,
+      parentElement: {
+        closest: (sel) => (String(sel).includes('table-responsive') ? {} : null)
+      }
+    };
+    const inModal = {
+      getAttribute: () => null,
+      closest: (sel) => (sel === '.modal' ? {} : null),
+      parentElement: null
+    };
+
+    expect(isPelleListHostEnabled(offHost)).toBe(false);
+    expect(isPelleListHostEnabled(onHost)).toBe(true);
+    expect(isPelleListHostEnabled(plainHost)).toBe(true);
+
+    const filtered = filterPelleListHosts([offHost, onHost, plainHost, nestedChild, inModal]);
+    expect(filtered).toEqual([onHost, plainHost]);
   });
 
   test('scheda lista: titolo, 3 fatti, stato e azioni', () => {

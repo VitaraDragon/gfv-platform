@@ -12,6 +12,7 @@
     <!-- Chart.js CDN -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <link rel="stylesheet" href="styles/responsive-standalone.css">
+    <link rel="stylesheet" href="../modules/report/styles/report-chart-palette.css">
     <style>
         * {
             margin: 0;
@@ -24,15 +25,16 @@
             background: linear-gradient(180deg, #B0E0E6 0%, #228B22 100%);
             min-height: 100vh;
             padding: 20px;
+            overflow-x: clip;
         }
 
         .container {
-            max-width: 1400px;
+            max-width: min(1400px, 100%);
             margin: 0 auto;
             background: white;
             border-radius: 15px;
             box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
-            overflow: hidden;
+            width: 100%;
         }
 
         .header {
@@ -116,6 +118,8 @@
             display: flex;
             flex-direction: column;
             gap: 5px;
+            min-width: 0;
+            flex: 1 1 160px;
         }
 
         .filter-group label {
@@ -131,20 +135,30 @@
             border: 1px solid #ddd;
             border-radius: 6px;
             font-size: 14px;
-        }
-
-        .filters input[type="date"] {
-            min-width: 150px;
-        }
-
-        .filters select {
-            min-width: 150px;
+            min-width: 0;
+            width: 100%;
+            max-width: 100%;
         }
 
         .filter-range {
             display: flex;
             align-items: flex-end;
             gap: 8px;
+            flex-wrap: wrap;
+            width: 100%;
+            min-width: 0;
+        }
+
+        .filter-range input[type="date"] {
+            flex: 1 1 120px;
+            min-width: 0;
+            box-sizing: border-box;
+            /* stesso padding degli altri input filtri; niente stretch in altezza */
+            padding: 8px 12px;
+            line-height: normal;
+            height: auto;
+            min-height: 0;
+            max-height: none;
         }
 
         .filter-range-text {
@@ -165,7 +179,7 @@
         /* Metriche Cards */
         .metrics-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
             gap: 20px;
             margin-bottom: 30px;
         }
@@ -211,7 +225,7 @@
         /* Grafici */
         .charts-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
             gap: 30px;
             margin-bottom: 30px;
         }
@@ -221,6 +235,9 @@
             padding: 25px;
             border-radius: 12px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            max-width: 100%;
+            min-width: 0;
+            overflow: hidden;
         }
 
         .chart-card h3 {
@@ -233,6 +250,100 @@
         .chart-container {
             position: relative;
             height: 300px;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+        }
+
+        /* Ciambelle con legenda sotto: più altezza così le etichette lunghe restano intere */
+        .chart-container[data-chart-id="chart-ore-tipo"],
+        .chart-container[data-chart-id="chart-ore-macchina-vs-lavoratore"] {
+            height: 360px;
+        }
+
+        .mano-tipo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+            gap: 12px;
+        }
+
+        .mano-tipo-chip {
+            border-radius: 10px;
+            padding: 14px 12px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .mano-tipo-ore {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .mano-tipo-label {
+            font-size: 0.9rem;
+            opacity: 0.92;
+            margin-top: 4px;
+        }
+
+        .mano-operai-cards {
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .mano-operaio-card {
+            background: #fff;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .mano-operaio-card .title {
+            font-weight: 600;
+            color: #212529;
+        }
+
+        .mano-operaio-card .meta {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        .mano-operaio-card .tot {
+            margin-top: 8px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2E8B57;
+        }
+
+        .mano-top-table th,
+        .mano-top-table td {
+            padding: 10px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        #statistiche-index-warning {
+            display: none;
+            margin: 0 0 16px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            background: #fff3cd;
+            border: 1px solid #ffecb5;
+            color: #664d03;
+            font-size: 0.95rem;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            max-width: 100%;
+        }
+
+        #statistiche-index-warning a {
+            color: inherit;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        #statistiche-index-warning.is-visible {
+            display: block;
         }
 
         .chart-container.tall {
@@ -258,17 +369,134 @@
         }
 
         @media (max-width: 768px) {
+            body {
+                padding: 12px;
+                padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+            }
+
+            .container {
+                border-radius: 12px;
+            }
+
+            .content {
+                padding: 16px;
+            }
+
+            .filters {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+
+            .filter-group {
+                flex: 1 1 auto;
+                width: 100%;
+            }
+
+            .filter-group .btn {
+                width: 100%;
+            }
+
+            .filter-range {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-range input[type="date"] {
+                flex: 0 1 auto;
+                width: 100%;
+            }
+
+            .filter-range-text {
+                padding-bottom: 0;
+                text-align: center;
+            }
+
             .charts-grid {
                 grid-template-columns: 1fr;
+                gap: 16px;
             }
 
             .metrics-grid {
                 grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .metric-card {
+                padding: 18px;
+            }
+
+            .metric-value {
+                font-size: 2em;
+            }
+
+            .chart-card {
+                padding: 14px;
+            }
+
+            .chart-container {
+                height: 240px;
+            }
+
+            .chart-container.tall {
+                height: 280px;
+            }
+
+            .chart-container[data-chart-id="chart-ore-tipo"],
+            .chart-container[data-chart-id="chart-ore-macchina-vs-lavoratore"] {
+                height: 300px;
             }
 
             .header-actions {
                 width: 100%;
                 justify-content: flex-start;
+            }
+
+            #statistiche-terreni-section h2,
+            #statistiche-macchine-section h2,
+            #statistiche-manodopera-section h2,
+            #statistiche-conto-terzi-section h2,
+            #statistiche-magazzino-section h2,
+            #statistiche-vigneto-section h2,
+            #statistiche-frutteto-section h2,
+            #statistiche-seminativo-section h2,
+            #statistiche-orticole-section h2 {
+                font-size: 1.4em !important;
+            }
+
+            #manodopera-top-operai-table-wrap,
+            #magazzino-giacenze-table-wrap {
+                display: none !important;
+            }
+
+            #manodopera-top-operai-cards,
+            #magazzino-giacenze-cards,
+            #conto-terzi-lavori-cliente-cards,
+            #magazzino-movimenti-prodotto-cards,
+            #vigneto-produzione-varieta-cards,
+            #frutteto-produzione-specie-cards,
+            #seminativo-produzione-coltura-cards,
+            #orticole-produzione-coltura-cards {
+                display: grid !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 8px;
+                padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+            }
+
+            .content {
+                padding: 12px;
+            }
+
+            .header {
+                padding: 20px 16px;
+            }
+
+            .header h1 {
+                font-size: 1.5em;
             }
         }
 
@@ -369,6 +597,8 @@
                 </div>
             </div>
 
+            <div id="statistiche-index-warning" role="status" aria-live="polite"></div>
+
             <!-- Metriche -->
             <div class="metrics-grid">
                 <div class="metric-card" style="background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);">
@@ -379,11 +609,13 @@
                     <div class="metric-value" id="metric-ore">-</div>
                     <div class="metric-label">Ore Lavorate</div>
                     <div class="metric-subtitle" id="metric-ore-subtitle">Periodo selezionato</div>
+                    <div class="metric-subtitle" id="metric-ore-fonte" style="opacity: 0.85; margin-top: 4px;">Fonte: Diario attività</div>
                 </div>
                 <div class="metric-card orange">
                     <div class="metric-value" id="metric-attivita">-</div>
                     <div class="metric-label">Attività Totali</div>
                     <div class="metric-subtitle" id="metric-attivita-subtitle">Periodo selezionato</div>
+                    <div class="metric-subtitle" id="metric-attivita-fonte" style="opacity: 0.85; margin-top: 4px;">Fonte: Diario attività</div>
                 </div>
                 <div class="metric-card purple">
                     <div class="metric-value" id="metric-ore-mese">-</div>
@@ -391,30 +623,29 @@
                     <div class="metric-subtitle" id="metric-ore-mese-subtitle">Periodo selezionato</div>
                 </div>
             </div>
-
             <!-- Grafici -->
             <div class="charts-grid">
                 <div class="chart-card">
                     <h3>Ore per Tipo Lavoro</h3>
-                    <div class="chart-container">
+                    <div class="chart-container" data-chart-id="chart-ore-tipo">
                         <canvas id="chart-ore-tipo"></canvas>
                     </div>
                 </div>
                 <div class="chart-card">
                     <h3>Attività per Terreno</h3>
-                    <div class="chart-container">
+                    <div class="chart-container" data-chart-id="chart-attivita-terreno">
                         <canvas id="chart-attivita-terreno"></canvas>
                     </div>
                 </div>
                 <div class="chart-card" style="grid-column: 1 / -1;">
                     <h3>Ore Lavorate per Mese</h3>
-                    <div class="chart-container tall">
+                    <div class="chart-container tall" data-chart-id="chart-ore-mese">
                         <canvas id="chart-ore-mese"></canvas>
                     </div>
                 </div>
                 <div class="chart-card">
                     <h3>Top 5 Tipi Lavoro</h3>
-                    <div class="chart-container">
+                    <div class="chart-container" data-chart-id="chart-top-lavori">
                         <canvas id="chart-top-lavori"></canvas>
                     </div>
                 </div>
@@ -426,42 +657,42 @@
                 
                 <!-- Metriche Terreni -->
                 <div class="metrics-grid" style="margin-bottom: 40px;">
-                    <div class="metric-card" style="background: linear-gradient(135deg, #007bff 0%, #0056b3 100%); color: white;">
+                    <div class="metric-card" style="background: var(--report-chart-3); color: white;">
                         <div class="metric-value" id="stat-terreni-totali" style="color: white;">-</div>
-                        <div class="metric-label" style="color: rgba(255,255,255,0.9);">Terreni Totali</div>
+                        <div class="metric-label" style="color: rgba(255,255,255,0.9);">Terreni aziendali (anagrafica)</div>
                     </div>
-                    <div class="metric-card" style="background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%); color: white;">
+                    <div class="metric-card" style="background: var(--report-chart-1); color: white;">
                         <div class="metric-value" id="stat-terreni-proprieta" style="color: white;">-</div>
                         <div class="metric-label" style="color: rgba(255,255,255,0.9);">Di Proprietà</div>
                     </div>
-                    <div class="metric-card" style="background: linear-gradient(135deg, #17a2b8 0%, #117a8b 100%); color: white;">
+                    <div class="metric-card" style="background: var(--report-chart-5); color: white;">
                         <div class="metric-value" id="stat-terreni-affitto" style="color: white;">-</div>
                         <div class="metric-label" style="color: rgba(255,255,255,0.9);">In Affitto</div>
                     </div>
-                    <div class="metric-card" style="background: linear-gradient(135deg, #007bff 0%, #0056b3 100%); color: white;">
+                    <div class="metric-card" style="background: var(--report-chart-6); color: white;">
                         <div class="metric-value" id="stat-superficie-totale" style="color: white;">-</div>
                         <div class="metric-label" style="color: rgba(255,255,255,0.9);">Superficie Totale (ha)</div>
                     </div>
-                    <div class="metric-card" style="background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%); color: white;">
+                    <div class="metric-card" style="background: var(--report-chart-2); color: white;">
                         <div class="metric-value" id="stat-superficie-proprieta" style="color: white;">-</div>
                         <div class="metric-label" style="color: rgba(255,255,255,0.9);">Superficie Proprietà (ha)</div>
                     </div>
-                    <div class="metric-card" style="background: linear-gradient(135deg, #17a2b8 0%, #117a8b 100%); color: white;">
+                    <div class="metric-card" style="background: var(--report-chart-4); color: white;">
                         <div class="metric-value" id="stat-superficie-affitto" style="color: white;">-</div>
                         <div class="metric-label" style="color: rgba(255,255,255,0.9);">Superficie Affitto (ha)</div>
                     </div>
-                    <div class="metric-card" style="background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%); color: white;">
+                    <div class="metric-card" style="background: var(--report-chart-7); color: white;">
                         <div class="metric-value" id="stat-canone-mensile" style="color: white;">-</div>
                         <div class="metric-label" style="color: rgba(255,255,255,0.9);">Canone Mensile Totale</div>
                     </div>
-                    <div class="metric-card" style="background: linear-gradient(135deg, #dc3545 0%, #c82333 100%); color: white;">
+                    <div class="metric-card" style="background: var(--report-chart-8); color: white;">
                         <div class="metric-value" id="stat-canone-annuo" style="color: white;">-</div>
                         <div class="metric-label" style="color: rgba(255,255,255,0.9);">Canone Annuo Totale</div>
                     </div>
                 </div>
                 
                 <!-- Grafici Terreni -->
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 40px;">
+                <div class="charts-grid" style="margin-bottom: 40px;">
                     <div class="chart-card">
                         <h3>Distribuzione Terreni</h3>
                         <div class="chart-container">
@@ -483,6 +714,346 @@
                         <div style="text-align: center; color: #666;">Caricamento...</div>
                     </div>
                 </div>
+            </div>
+
+            <!-- Annata condivisa per blocchi Manodopera / Conto terzi / Magazzino -->
+            <div id="statistiche-annata-moduli-bar" style="display: none; margin-top: 40px; padding-top: 24px; border-top: 2px solid #e9ecef;">
+                <div class="filter-group" style="margin:0; max-width:180px;">
+                    <label for="filter-anno-moduli">Annata</label>
+                    <select id="filter-anno-moduli" class="form-control" aria-label="Annata moduli"></select>
+                </div>
+            </div>
+
+            <!-- Blocco Manodopera compatto (solo se modulo manodopera attivo) -->
+            <div id="statistiche-manodopera-section" style="display: none; margin-top: 24px; padding-top: 16px;">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom: 20px;">
+                    <h2 style="color: #2E8B57; font-size: 2em; margin: 0;">👷 Manodopera</h2>
+                </div>
+                <div id="manodopera-blocco-loading" class="empty-state" style="display:none; padding:12px;">Caricamento manodopera…</div>
+                <div class="metrics-grid" style="margin-bottom: 24px;">
+                    <div class="metric-card" style="background: var(--report-chart-validate, #2563eb); color: white;">
+                        <div class="metric-value" id="kpi-mano-ore-validate" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Ore validate (annata)</div>
+                    </div>
+                    <div class="metric-card" style="background: var(--report-chart-da-validare, #c2410c); color: white;">
+                        <div class="metric-value" id="kpi-mano-ore-da-validare" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Ore da validare</div>
+                    </div>
+                    <div class="metric-card" style="background: var(--report-chart-1); color: white;">
+                        <div class="metric-value" id="kpi-mano-lavori-attivi" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Lavori attivi (annata)</div>
+                    </div>
+                    <div class="metric-card" style="background: var(--report-chart-4); color: white;">
+                        <div class="metric-value" id="kpi-mano-lavori-completati" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Lavori completati (annata)</div>
+                        <div class="metric-subtitle" id="kpi-mano-annullati" style="color:rgba(255,255,255,0.85);"></div>
+                    </div>
+                    <div class="metric-card" style="background: var(--report-chart-5); color: white;">
+                        <div class="metric-value" id="kpi-mano-media-giorno" style="color:white;">-</div>
+                        <div class="metric-label" id="kpi-mano-media-giorno-sub" style="color:rgba(255,255,255,0.9);">Media ore/giorno · mese in corso</div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <h3 style="color:#495057; font-size:16px; margin-bottom:12px;">Ore per tipo operaio (annata)</h3>
+                    <div id="manodopera-ore-per-tipo" class="mano-tipo-grid"></div>
+                </div>
+
+                <div class="charts-grid" style="margin-bottom: 24px;">
+                    <div class="chart-card" style="grid-column: 1 / -1;">
+                        <h3>Ore validate per mese</h3>
+                        <div class="chart-container tall" data-chart-id="chart-manodopera-ore-mese">
+                            <canvas id="chart-manodopera-ore-mese"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <h3 style="color:#495057; font-size:16px; margin-bottom:12px;">Primi operai per ore</h3>
+                    <div id="manodopera-top-operai-table-wrap" class="table-responsive">
+                        <table class="mano-top-table" style="width:100%; border-collapse:collapse; background:#fff;">
+                            <thead>
+                                <tr style="border-bottom:2px solid #e9ecef; text-align:left;">
+                                    <th style="padding:10px;">Operaio</th>
+                                    <th style="padding:10px;">Tipo</th>
+                                    <th style="padding:10px; text-align:right;">Ore</th>
+                                </tr>
+                            </thead>
+                            <tbody id="manodopera-top-operai-body"></tbody>
+                        </table>
+                    </div>
+                    <div id="manodopera-top-operai-cards" class="mano-operai-cards" style="display:none;"></div>
+                </div>
+
+                <p id="manodopera-report-cta" style="font-size:0.95em; color:#495057; margin: 8px 0 0;"></p>
+            </div>
+
+            <!-- Blocco Conto terzi compatto (solo se modulo contoTerzi attivo) -->
+            <div id="statistiche-conto-terzi-section" style="display: none; margin-top: 40px; padding-top: 40px; border-top: 2px solid #e9ecef;">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom: 20px;">
+                    <h2 style="color: #2E8B57; font-size: 2em; margin: 0;">🤝 Conto terzi</h2>
+                </div>
+                <div id="conto-terzi-blocco-loading" class="empty-state" style="display:none; padding:12px;">Caricamento conto terzi…</div>
+                <div class="metrics-grid" style="margin-bottom: 24px;">
+                    <div class="metric-card" style="background: var(--report-chart-1); color: white;">
+                        <div class="metric-value" id="kpi-ct-n-lavori" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Lavori clienti (annata)</div>
+                    </div>
+                    <div class="metric-card" style="background: var(--report-chart-3); color: white;">
+                        <div class="metric-value" id="kpi-ct-clienti-attivi" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Clienti attivi</div>
+                    </div>
+                    <div class="metric-card" style="background: var(--report-chart-2); color: white;">
+                        <div class="metric-value" id="kpi-ct-ettari" style="color:white;">-</div>
+                        <div class="metric-label" id="kpi-ct-ettari-label" style="color:rgba(255,255,255,0.9);">Superficie servita</div>
+                    </div>
+                </div>
+
+                <div class="charts-grid" style="margin-bottom: 24px;">
+                    <div class="chart-card" style="grid-column: 1 / -1;">
+                        <h3>Lavori per cliente</h3>
+                        <div class="chart-container tall" data-chart-id="chart-conto-terzi-lavori-cliente">
+                            <canvas id="chart-conto-terzi-lavori-cliente"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <h3 style="color:#495057; font-size:16px; margin-bottom:12px;">Riparto lavori</h3>
+                    <div id="conto-terzi-lavori-cliente-cards" class="mano-operai-cards" style="display:grid;"></div>
+                </div>
+
+                <p id="conto-terzi-report-cta" style="font-size:0.95em; color:#495057; margin: 8px 0 0;"></p>
+            </div>
+
+            <!-- Blocco Magazzino quantità (solo se modulo magazzino attivo) -->
+            <div id="statistiche-magazzino-section" style="display: none; margin-top: 40px; padding-top: 40px; border-top: 2px solid #e9ecef;">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom: 20px;">
+                    <h2 style="color: #2E8B57; font-size: 2em; margin: 0;">📦 Magazzino</h2>
+                </div>
+                <div id="magazzino-blocco-loading" class="empty-state" style="display:none; padding:12px;">Caricamento magazzino…</div>
+                <div class="metrics-grid" style="margin-bottom: 24px;">
+                    <div class="metric-card" style="background: var(--report-chart-1); color: white;">
+                        <div class="metric-value" id="kpi-mag-n-giacenze" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Prodotti con giacenza di oggi</div>
+                    </div>
+                    <div class="metric-card" style="background: var(--report-chart-5); color: white;">
+                        <div class="metric-value" id="kpi-mag-entrate" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Entrate (qty annata)</div>
+                    </div>
+                    <div class="metric-card" style="background: var(--report-chart-2); color: white;">
+                        <div class="metric-value" id="kpi-mag-uscite" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Uscite (qty annata)</div>
+                    </div>
+                    <div class="metric-card" style="background: var(--report-chart-6); color: white;">
+                        <div class="metric-value" id="kpi-mag-n-movimenti" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Movimenti (annata)</div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <h3 style="color:#495057; font-size:16px; margin-bottom:12px;">Giacenza di oggi — principali</h3>
+                    <div id="magazzino-giacenze-table-wrap" class="table-responsive">
+                        <table class="mano-top-table" style="width:100%; border-collapse:collapse; background:#fff;">
+                            <thead>
+                                <tr style="border-bottom:2px solid #e9ecef; text-align:left;">
+                                    <th style="padding:10px;">Prodotto</th>
+                                    <th style="padding:10px; text-align:right;">Giacenza di oggi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="magazzino-giacenze-body"></tbody>
+                        </table>
+                    </div>
+                    <div id="magazzino-giacenze-cards" class="mano-operai-cards" style="display:none;"></div>
+                </div>
+
+                <div class="charts-grid" style="margin-bottom: 24px;">
+                    <div class="chart-card" style="grid-column: 1 / -1;">
+                        <h3>Movimenti per prodotto (quantità)</h3>
+                        <div class="chart-container tall" data-chart-id="chart-magazzino-movimenti-prodotto">
+                            <canvas id="chart-magazzino-movimenti-prodotto"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <h3 style="color:#495057; font-size:16px; margin-bottom:12px;">Riparto movimenti</h3>
+                    <div id="magazzino-movimenti-prodotto-cards" class="mano-operai-cards" style="display:grid;"></div>
+                </div>
+
+                <p id="magazzino-report-cta" style="font-size:0.95em; color:#495057; margin: 8px 0 0;"></p>
+            </div>
+
+            <!-- Blocco Vigneto compatto (solo se modulo vigneto attivo) -->
+            <div id="statistiche-vigneto-section" style="display: none; margin-top: 40px; padding-top: 40px; border-top: 2px solid #e9ecef;">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom: 20px;">
+                    <h2 style="color: #2E8B57; font-size: 2em; margin: 0;">🍇 Vigneto</h2>
+                </div>
+                <div id="vigneto-blocco-loading" class="empty-state" style="display:none; padding:12px;">Caricamento vigneto…</div>
+                <div class="metrics-grid" style="margin-bottom: 24px;">
+                    <div class="metric-card" style="background: var(--report-chart-1); color: white;">
+                        <div class="metric-value" id="kpi-vig-superficie" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Superficie (ha)</div>
+                    </div>
+                    <div class="metric-card" style="background: var(--report-chart-3); color: white;">
+                        <div class="metric-value" id="kpi-vig-produzione" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Produzione (q.li annata)</div>
+                    </div>
+                    <div class="metric-card" style="background: var(--report-chart-5); color: white;">
+                        <div class="metric-value" id="kpi-vig-resa" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Resa (q.li/ha)</div>
+                    </div>
+                    <div class="metric-card" style="background: var(--report-chart-6); color: white;">
+                        <div class="metric-value" id="kpi-vig-n-vigneti" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Vigneti aperti</div>
+                    </div>
+                </div>
+
+                <div class="charts-grid" style="margin-bottom: 24px;">
+                    <div class="chart-card" style="grid-column: 1 / -1;">
+                        <h3>Produzione per varietà (q.li)</h3>
+                        <div class="chart-container tall" data-chart-id="chart-vigneto-produzione-varieta">
+                            <canvas id="chart-vigneto-produzione-varieta"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <h3 style="color:#495057; font-size:16px; margin-bottom:12px;">Riparto produzione</h3>
+                    <div id="vigneto-produzione-varieta-cards" class="mano-operai-cards" style="display:grid;"></div>
+                </div>
+
+                <p id="vigneto-report-cta" style="font-size:0.95em; color:#495057; margin: 8px 0 0;"></p>
+            </div>
+
+            <!-- Blocco Frutteto compatto (solo se modulo frutteto attivo) -->
+            <div id="statistiche-frutteto-section" style="display: none; margin-top: 40px; padding-top: 40px; border-top: 2px solid #e9ecef;">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom: 20px;">
+                    <h2 style="color: #2E8B57; font-size: 2em; margin: 0;">🌳 Frutteto</h2>
+                </div>
+                <div id="frutteto-blocco-loading" class="empty-state" style="display:none; padding:12px;">Caricamento frutteto…</div>
+                <div class="metrics-grid" style="margin-bottom: 24px;">
+                    <div class="metric-card" style="background: var(--report-chart-1); color: white;">
+                        <div class="metric-value" id="kpi-fru-superficie" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Superficie (ha)</div>
+                    </div>
+                    <div class="metric-card" style="background: var(--report-chart-3); color: white;">
+                        <div class="metric-value" id="kpi-fru-produzione" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Produzione (kg annata)</div>
+                    </div>
+                    <div class="metric-card" style="background: var(--report-chart-5); color: white;">
+                        <div class="metric-value" id="kpi-fru-resa" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Resa (kg/ha)</div>
+                    </div>
+                    <div class="metric-card" style="background: var(--report-chart-6); color: white;">
+                        <div class="metric-value" id="kpi-fru-n-frutteti" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Frutteti aperti</div>
+                    </div>
+                </div>
+
+                <div class="charts-grid" style="margin-bottom: 24px;">
+                    <div class="chart-card" style="grid-column: 1 / -1;">
+                        <h3>Produzione per specie (kg)</h3>
+                        <div class="chart-container tall" data-chart-id="chart-frutteto-produzione-specie">
+                            <canvas id="chart-frutteto-produzione-specie"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <h3 style="color:#495057; font-size:16px; margin-bottom:12px;">Riparto produzione</h3>
+                    <div id="frutteto-produzione-specie-cards" class="mano-operai-cards" style="display:grid;"></div>
+                </div>
+
+                <p id="frutteto-report-cta" style="font-size:0.95em; color:#495057; margin: 8px 0 0;"></p>
+            </div>
+
+            <!-- Blocco Seminativo compatto (solo se modulo seminativo attivo) -->
+            <div id="statistiche-seminativo-section" style="display: none; margin-top: 40px; padding-top: 40px; border-top: 2px solid #e9ecef;">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom: 20px;">
+                    <h2 style="color: #2E8B57; font-size: 2em; margin: 0;">🌾 Seminativo</h2>
+                </div>
+                <div id="seminativo-blocco-loading" class="empty-state" style="display:none; padding:12px;">Caricamento seminativo…</div>
+                <div class="metrics-grid" style="margin-bottom: 24px;">
+                    <div class="metric-card" style="background: var(--report-chart-1); color: white;">
+                        <div class="metric-value" id="kpi-sem-produzione" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Produzione (q.li annata)</div>
+                    </div>
+                    <div class="metric-card" style="background: var(--report-chart-3); color: white;">
+                        <div class="metric-value" id="kpi-sem-resa-effettiva" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Resa effettiva (q.li/ha)</div>
+                    </div>
+                    <div class="metric-card" style="background: var(--report-chart-5); color: white;">
+                        <div class="metric-value" id="kpi-sem-resa-prevista" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Resa prevista (q.li/ha)</div>
+                    </div>
+                    <div class="metric-card" style="background: var(--report-chart-6); color: white;">
+                        <div class="metric-value" id="kpi-sem-n-campagne" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Campagne nell'annata</div>
+                    </div>
+                </div>
+
+                <div class="charts-grid" style="margin-bottom: 24px;">
+                    <div class="chart-card" style="grid-column: 1 / -1;">
+                        <h3>Produzione per coltura (q.li)</h3>
+                        <div class="chart-container tall" data-chart-id="chart-seminativo-produzione-coltura">
+                            <canvas id="chart-seminativo-produzione-coltura"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <h3 style="color:#495057; font-size:16px; margin-bottom:12px;">Riparto produzione</h3>
+                    <div id="seminativo-produzione-coltura-cards" class="mano-operai-cards" style="display:grid;"></div>
+                </div>
+
+                <p id="seminativo-report-cta" style="font-size:0.95em; color:#495057; margin: 8px 0 0;"></p>
+            </div>
+
+            <!-- Blocco Orticole compatto (solo se modulo orticole attivo) -->
+            <div id="statistiche-orticole-section" style="display: none; margin-top: 40px; padding-top: 40px; border-top: 2px solid #e9ecef;">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom: 20px;">
+                    <h2 style="color: #2E8B57; font-size: 2em; margin: 0;">🥬 Orticole</h2>
+                </div>
+                <div id="orticole-blocco-loading" class="empty-state" style="display:none; padding:12px;">Caricamento orticole…</div>
+                <div class="metrics-grid" style="margin-bottom: 24px;">
+                    <div class="metric-card" style="background: var(--report-chart-1); color: white;">
+                        <div class="metric-value" id="kpi-ort-produzione" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Produzione (q.li annata)</div>
+                    </div>
+                    <div class="metric-card" style="background: var(--report-chart-3); color: white;">
+                        <div class="metric-value" id="kpi-ort-resa-effettiva" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Resa effettiva (q.li/ha)</div>
+                    </div>
+                    <div class="metric-card" style="background: var(--report-chart-5); color: white;">
+                        <div class="metric-value" id="kpi-ort-resa-prevista" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Resa prevista (q.li/ha)</div>
+                    </div>
+                    <div class="metric-card" style="background: var(--report-chart-4); color: white;">
+                        <div class="metric-value" id="kpi-ort-acqua" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Acqua (m³ annata)</div>
+                    </div>
+                    <div class="metric-card" style="background: var(--report-chart-6); color: white;">
+                        <div class="metric-value" id="kpi-ort-n-campagne" style="color:white;">-</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Campagne nell'annata</div>
+                    </div>
+                </div>
+
+                <div class="charts-grid" style="margin-bottom: 24px;">
+                    <div class="chart-card" style="grid-column: 1 / -1;">
+                        <h3>Produzione per coltura (q.li)</h3>
+                        <div class="chart-container tall" data-chart-id="chart-orticole-produzione-coltura">
+                            <canvas id="chart-orticole-produzione-coltura"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <h3 style="color:#495057; font-size:16px; margin-bottom:12px;">Riparto produzione</h3>
+                    <div id="orticole-produzione-coltura-cards" class="mano-operai-cards" style="display:grid;"></div>
+                </div>
+
+                <p id="orticole-report-cta" style="font-size:0.95em; color:#495057; margin: 8px 0 0;"></p>
             </div>
 
             <!-- Sezione Statistiche Macchine (solo se modulo Parco Macchine attivo) -->
@@ -516,26 +1087,26 @@
                 <!-- Grafici Macchine -->
                 <div class="charts-grid">
                     <div class="chart-card">
-                        <h3>Top 5 Macchine Più Utilizzate</h3>
-                        <div class="chart-container">
+                        <h3>Macchine più utilizzate</h3>
+                        <div class="chart-container" data-chart-id="chart-top-macchine">
                             <canvas id="chart-top-macchine"></canvas>
                         </div>
                     </div>
                     <div class="chart-card">
                         <h3>Ore Macchina per Terreno</h3>
-                        <div class="chart-container">
+                        <div class="chart-container" data-chart-id="chart-ore-macchina-terreno">
                             <canvas id="chart-ore-macchina-terreno"></canvas>
                         </div>
                     </div>
                     <div class="chart-card">
                         <h3>Ore Macchina vs Ore Lavoratore</h3>
-                        <div class="chart-container">
+                        <div class="chart-container" data-chart-id="chart-ore-macchina-vs-lavoratore">
                             <canvas id="chart-ore-macchina-vs-lavoratore"></canvas>
                         </div>
                     </div>
                     <div class="chart-card" style="grid-column: 1 / -1;">
                         <h3>Ore Macchine per Mese</h3>
-                        <div class="chart-container tall">
+                        <div class="chart-container tall" data-chart-id="chart-ore-macchine-mese">
                             <canvas id="chart-ore-macchine-mese"></canvas>
                         </div>
                     </div>
@@ -556,6 +1127,7 @@
             calcolaAlertAffitto as calcolaAlertAffittoUtil,
             formattaDataScadenza as formattaDataScadenzaUtil
         } from './js/statistiche-utils.js';
+        import { formatIsoDateToItalianShort } from './js/date-format-it.js';
 
         import {
             getTenantId as getTenantIdModule,
@@ -581,8 +1153,22 @@
             loadStatistiche as loadStatisticheModule,
             loadStatisticheTerreni as loadStatisticheTerreniModule,
             loadStatisticheMacchine as loadStatisticheMacchineModule,
-            loadFilters as loadFiltersModule
+            loadFilters as loadFiltersModule,
+            resolvePeriodoMacchineAnnata
         } from './js/statistiche-controller.js';
+        import { boundsIsoAnnata } from './js/statistiche-ore-report.js';
+
+
+        import {
+            populateAnnoSelect,
+            renderManodoperaBlocco
+        } from './js/statistiche-manodopera-section.js';
+        import { renderContoTerziBlocco } from './js/statistiche-conto-terzi-section.js';
+        import { renderMagazzinoBlocco } from './js/statistiche-magazzino-section.js';
+        import { renderVignetoBlocco } from './js/statistiche-vigneto-section.js';
+        import { renderFruttetoBlocco } from './js/statistiche-frutteto-section.js';
+        import { renderSeminativoBlocco } from './js/statistiche-seminativo-section.js';
+        import { renderOrticoleBlocco } from './js/statistiche-orticole-section.js';
 
         import {
             updateChartOreTipo as updateChartOreTipoModule,
@@ -648,7 +1234,14 @@
             chartTopMacchine: null,
             chartOreMacchinaTerreno: null,
             chartOreMacchinaVsLavoratore: null,
-            chartOreMacchineMese: null
+            chartOreMacchineMese: null,
+            chartManodoperaOreMese: null,
+            chartContoTerziLavoriCliente: null,
+            chartMagazzinoMovimentiProdotto: null,
+            chartVignetoProduzioneVarieta: null,
+            chartFruttetoProduzioneSpecie: null,
+            chartSeminativoProduzioneColtura: null,
+            chartOrticoleProduzioneColtura: null
         };
 
         // Funzione updateState
@@ -666,6 +1259,13 @@
             if (updates.chartOreMacchinaTerreno !== undefined) window.chartOreMacchinaTerreno = updates.chartOreMacchinaTerreno;
             if (updates.chartOreMacchinaVsLavoratore !== undefined) window.chartOreMacchinaVsLavoratore = updates.chartOreMacchinaVsLavoratore;
             if (updates.chartOreMacchineMese !== undefined) window.chartOreMacchineMese = updates.chartOreMacchineMese;
+            if (updates.chartManodoperaOreMese !== undefined) window.chartManodoperaOreMese = updates.chartManodoperaOreMese;
+            if (updates.chartContoTerziLavoriCliente !== undefined) window.chartContoTerziLavoriCliente = updates.chartContoTerziLavoriCliente;
+            if (updates.chartMagazzinoMovimentiProdotto !== undefined) window.chartMagazzinoMovimentiProdotto = updates.chartMagazzinoMovimentiProdotto;
+            if (updates.chartVignetoProduzioneVarieta !== undefined) window.chartVignetoProduzioneVarieta = updates.chartVignetoProduzioneVarieta;
+            if (updates.chartFruttetoProduzioneSpecie !== undefined) window.chartFruttetoProduzioneSpecie = updates.chartFruttetoProduzioneSpecie;
+            if (updates.chartSeminativoProduzioneColtura !== undefined) window.chartSeminativoProduzioneColtura = updates.chartSeminativoProduzioneColtura;
+            if (updates.chartOrticoleProduzioneColtura !== undefined) window.chartOrticoleProduzioneColtura = updates.chartOrticoleProduzioneColtura;
         }
 
         // Dependencies object
@@ -741,8 +1341,8 @@
         }
 
         // Statistiche base
-        async function getTotaleTerreniWrapper() {
-            return await getTotaleTerreniModule(getAllTerreniWrapper);
+        async function getTotaleTerreniWrapper(periodo = {}) {
+            return await getTotaleTerreniModule(getAllTerreniWrapper, periodo);
         }
 
         async function getTotaleOreWrapper(periodo = {}) {
@@ -811,7 +1411,9 @@
             return await getOreMacchinaVsLavoratoreModule(
                 periodo,
                 hasParcoMacchineModule,
-                getAllAttivitaWrapper
+                getAllAttivitaWrapper,
+                currentTenantId,
+                dependencies
             );
         }
 
@@ -1002,7 +1604,15 @@
                             const { resolveEffectiveModules } = await import('./utils/module-access-resolver.js');
                             const modules = resolveEffectiveModules(tenantData);
                             hasParcoMacchineModule = modules.includes('parcoMacchine');
-                            
+                            const hasManodoperaModule = modules.includes('manodopera');
+                            const hasContoTerziModule = modules.includes('contoTerzi');
+                            const hasMagazzinoModule = modules.includes('magazzino');
+                            const hasVignetoModule = modules.includes('vigneto');
+                            const hasFruttetoModule = modules.includes('frutteto');
+                            const hasSeminativoModule = modules.includes('seminativo');
+                            const hasOrticoleModule = modules.includes('orticole');
+                            const hasReportModule = modules.includes('report');
+
                             // Inizializza context Tony con i moduli attivi usando helper
                             if (window.Tony && window.Tony.initContextWithModules) {
                                 window.Tony.initContextWithModules(modules);
@@ -1023,6 +1633,116 @@
                                     }
                                 };
                                 initTonyContext();
+                            }
+
+                            const needsAnnataModuli = hasManodoperaModule || hasContoTerziModule || hasMagazzinoModule
+                                || hasVignetoModule || hasFruttetoModule
+                                || hasSeminativoModule || hasOrticoleModule
+                                || hasParcoMacchineModule;
+                            const annoSelect = document.getElementById('filter-anno-moduli');
+                            const annataBar = document.getElementById('statistiche-annata-moduli-bar');
+                            const annoCorrente = new Date().getFullYear();
+                            if (needsAnnataModuli) {
+                                if (annataBar) annataBar.style.display = 'block';
+                                populateAnnoSelect(annoSelect, annoCorrente);
+                            } else if (annataBar) {
+                                annataBar.style.display = 'none';
+                            }
+
+                            const reloadBlocchiAnnata = async () => {
+                                const anno = Number(annoSelect && annoSelect.value) || annoCorrente;
+                                const uiBase = {
+                                    hasReportModule,
+                                    chartState: statisticheState,
+                                    updateChartState: updateState
+                                };
+                                const jobs = [];
+                                if (hasManodoperaModule) {
+                                    jobs.push(renderManodoperaBlocco(currentTenantId, anno, dependencies, uiBase));
+                                }
+                                if (hasContoTerziModule) {
+                                    jobs.push(renderContoTerziBlocco(currentTenantId, anno, dependencies, uiBase));
+                                }
+                                if (hasMagazzinoModule) {
+                                    jobs.push(renderMagazzinoBlocco(currentTenantId, anno, dependencies, uiBase));
+                                }
+                                if (hasVignetoModule) {
+                                    jobs.push(renderVignetoBlocco(currentTenantId, anno, dependencies, uiBase));
+                                }
+                                if (hasFruttetoModule) {
+                                    jobs.push(renderFruttetoBlocco(currentTenantId, anno, dependencies, uiBase));
+                                }
+                                if (hasSeminativoModule) {
+                                    jobs.push(renderSeminativoBlocco(currentTenantId, anno, dependencies, uiBase));
+                                }
+                                if (hasOrticoleModule) {
+                                    jobs.push(renderOrticoleBlocco(currentTenantId, anno, dependencies, uiBase));
+                                }
+                                if (hasParcoMacchineModule) {
+                                    const { isoFrom, isoTo } = boundsIsoAnnata(anno);
+                                    jobs.push(loadStatisticheMacchineWrapper(
+                                        resolvePeriodoMacchineAnnata(
+                                            { dataDa: isoFrom, dataA: isoTo },
+                                            { annoModuli: anno, getAnnoFromDom: false }
+                                        )
+                                    ));
+                                }
+                                await Promise.all(jobs);
+                            };
+
+                            if (needsAnnataModuli) {
+                                if (annoSelect && !annoSelect.dataset.bound) {
+                                    annoSelect.dataset.bound = '1';
+                                    annoSelect.addEventListener('change', () => { reloadBlocchiAnnata(); });
+                                }
+                                await reloadBlocchiAnnata();
+                            }
+
+                            if (!hasManodoperaModule) {
+                                const manoSection = document.getElementById('statistiche-manodopera-section');
+                                if (manoSection) manoSection.style.display = 'none';
+                            }
+                            if (!hasContoTerziModule) {
+                                const ctSection = document.getElementById('statistiche-conto-terzi-section');
+                                if (ctSection) ctSection.style.display = 'none';
+                            }
+                            if (!hasMagazzinoModule) {
+                                const magSection = document.getElementById('statistiche-magazzino-section');
+                                if (magSection) magSection.style.display = 'none';
+                            }
+                            if (!hasVignetoModule) {
+                                const vigSection = document.getElementById('statistiche-vigneto-section');
+                                if (vigSection) vigSection.style.display = 'none';
+                            }
+                            if (!hasFruttetoModule) {
+                                const fruSection = document.getElementById('statistiche-frutteto-section');
+                                if (fruSection) fruSection.style.display = 'none';
+                            }
+                            if (!hasSeminativoModule) {
+                                const semSection = document.getElementById('statistiche-seminativo-section');
+                                if (semSection) semSection.style.display = 'none';
+                            }
+                            if (!hasOrticoleModule) {
+                                const ortSection = document.getElementById('statistiche-orticole-section');
+                                if (ortSection) ortSection.style.display = 'none';
+                            }
+
+                            const hashTarget = {
+                                '#manodopera': 'statistiche-manodopera-section',
+                                '#conto-terzi': 'statistiche-conto-terzi-section',
+                                '#magazzino': 'statistiche-magazzino-section',
+                                '#vigneto': 'statistiche-vigneto-section',
+                                '#frutteto': 'statistiche-frutteto-section',
+                                '#seminativo': 'statistiche-seminativo-section',
+                                '#orticole': 'statistiche-orticole-section'
+                            }[location.hash];
+                            if (hashTarget) {
+                                const el = document.getElementById(hashTarget);
+                                if (el && el.style.display !== 'none') {
+                                    requestAnimationFrame(() => {
+                                        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                    });
+                                }
                             }
                             
                             // Mostra/nascondi sezione statistiche macchine
@@ -1705,8 +2425,10 @@
                 document.getElementById('metric-utilizzo-medio').textContent = formatOre(parseFloat(utilizzoMedio));
                 document.getElementById('metric-manutenzioni-scadenza').textContent = manutenzioniScadenza;
 
-                // Aggiorna sottotitoli
-                const periodoText = periodo.dataDa && periodo.dataA ? `${periodo.dataDa} - ${periodo.dataA}` : 'Tutti i periodi';
+                // Aggiorna sottotitoli (gg/mm/aaaa; i filtri restano YYYY-MM-DD)
+                const periodoText = periodo.dataDa && periodo.dataA
+                    ? `${formatIsoDateToItalianShort(periodo.dataDa)} - ${formatIsoDateToItalianShort(periodo.dataA)}`
+                    : 'Tutti i periodi';
                 document.getElementById('metric-ore-macchine-subtitle').textContent = periodoText;
                 document.getElementById('metric-macchine-utilizzate-subtitle').textContent = periodoText;
 
@@ -1863,7 +2585,14 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: {
-                        legend: { position: 'right' },
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                boxWidth: 12,
+                                padding: 10,
+                                font: { size: 11 }
+                            }
+                        },
                         tooltip: {
                             callbacks: {
                                 label: function(context) {

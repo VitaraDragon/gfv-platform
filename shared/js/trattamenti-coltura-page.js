@@ -25,18 +25,35 @@ import {
     righeExportRegistro,
     unisciConfermaSpecie,
     valutaCancellazioneRegistro,
-    rangeDoseAvviso
+    campiConfermaRiga,
+    messaggiUnici,
+    righeProdottiPerForm,
+    rigaHaConferma
 } from './registro-trattamenti.js';
+import {
+    caricaPacchettoPerRighe,
+    htmlCellaAvvisi,
+    chiediSalvaComunque,
+    legamiScheda,
+    messaggiDoseFuoriProdotti,
+    primaDataRaccoltaDopo,
+    testiSegnalati,
+    valutaConformitaTrattamento
+} from './registro-trattamenti-conformita.js';
 import {
     attaccaLetturaScheda,
     bindAcquaCampi,
+    collegaBannerConformita,
     htmlMetaRegistro,
     leggiAcquaDalForm,
+    leggiCampiAzienda,
     leggiRegistroRiga,
+    leggiUnitaRigaDom,
     messaggiAvvisoForm,
     notaRegistroTesto,
     scriviAcquaNelForm,
     scriviEsitoScheda,
+    ripristinaCardProdottoSalvato,
     valoreInputNumerico
 } from './registro-trattamenti-form.js';
 import { leggiSchedaRegistroTrattamento } from './registro-trattamenti-scheda-client.js';
@@ -120,27 +137,8 @@ async function applicaDatiDaTrattamentoPrecedente(colturaId, precedenteId) {
         const { getTrattamento } = await import(resolvePath(cfg.servicePath));
         const parent = await getTrattamento(colturaId, precedenteId);
         if (!parent) return;
-        let rowsProdotti;
-        if (parent.prodotti && parent.prodotti.length) {
-            rowsProdotti = parent.prodotti.map(r => ({
-                prodottoId: r.prodottoId || null,
-                prodotto: r.prodotto || '',
-                dosaggio: r.dosaggio,
-                unitaDosaggio: r.unitaDosaggio || null,
-                quantita: r.quantita,
-                costo: r.costo
-            }));
-        } else {
-            rowsProdotti = [{
-                prodottoId: null,
-                prodotto: parent.prodotto || '',
-                dosaggio: parent.dosaggio != null && parent.dosaggio !== '' ? parseFloat(parent.dosaggio) : null,
-                unitaDosaggio: null,
-                quantita: null,
-                costo: parent.costoProdotto ?? 0
-            }];
-        }
-        if (!rowsProdotti.length) rowsProdotti = [{ prodottoId: null, prodotto: '', dosaggio: null, unitaDosaggio: null, quantita: null, costo: 0 }];
+        let rowsProdotti = righeFormDaTrattamento(parent);
+        if (!rowsProdotti.length) rowsProdotti = [rigaProdottoVuota()];
         renderProdottiTrattamento(rowsProdotti);
         if (typeof ricalcolaQuantitaCostoProdotti === 'function') ricalcolaQuantitaCostoProdotti();
         const gc = document.getElementById('trattamento-giorni-carenza');
@@ -290,8 +288,8 @@ function renderProdottiTrattamento(rows, prodottiAnagrafica) {
                 <input type="text" class="prodotto-nome-altro" data-idx="${idx}" placeholder="Nome se Altro" value="${isAltro ? (r.prodotto || '').replace(/"/g, '&quot;') : ''}" style="margin-top: 4px; width: 100%; max-width: 180px; display: ${isAltro ? 'block' : 'none'};">
                 ${htmlMetaRegistro(r)}
             </td>
-            <td style="padding: 6px 8px;"><input type="number" class="prodotto-dosaggio" data-idx="${idx}" min="0" step="0.001" value="${(r.dosaggio != null && Number.isFinite(Number(r.dosaggio))) ? r.dosaggio : ''}" style="width: 65px; max-width: 75px; box-sizing: border-box;"></td>
-            <td style="padding: 6px 8px;"><span class="prodotto-unita" data-idx="${idx}">${unita}</span></td>
+            <td style="padding: 6px 8px;"><input type="number" class="prodotto-dosaggio" data-idx="${idx}" min="0" step="0.001" value="${(r.dosaggio != null && Number.isFinite(Number(r.dosaggio))) ? r.dosaggio : ''}" style="width: 65px; max-width: 75px; box-sizing: border-box;"><span class="registro-pallino-riga" data-idx="${idx}"></span></td>
+            <td style="padding: 6px 8px;"><span class="prodotto-unita" data-idx="${idx}">${unita}</span><select class="prodotto-unita-scelta" data-idx="${idx}" hidden aria-label="Unità della dose"><option value="">Unità</option><option value="kg">kg</option><option value="l">L</option><option value="g">g</option><option value="ml">ml</option></select></td>
             <td style="padding: 6px 8px;"><span class="prodotto-quantita" data-idx="${idx}"${grezzo !== '' ? ` data-valore="${grezzo}"` : ''}>${formattaQuantita(qta)}</span></td>
             <td style="padding: 6px 8px;"><input type="number" class="prodotto-costo" data-idx="${idx}" min="0" step="0.01" value="${(Number(costo) || 0).toFixed(2)}" style="width: 100px; min-width: 100px; box-sizing: border-box;" ${r.prodottoId && prezzoUnit ? 'readonly' : ''} title="${r.prodottoId ? 'Calcolato da anagrafica' : 'Inserisci manuale'}"></td>
             <td style="padding: 6px 8px;"><button type="button" class="btn btn-sm btn-danger rimuovi-prodotto" data-idx="${idx}">🗑️</button></td>
@@ -345,6 +343,12 @@ function renderProdottiTrattamento(rows, prodottiAnagrafica) {
             return row && row.prodottoId ? listProdottiAnagrafica.find((p) => p.id === row.prodottoId) : null;
         },
         leggiScheda: leggiSchedaRegistroTrattamento,
+        precedenti: () => passaggiDallaLista(document.getElementById('trattamento-id')?.value || null),
+        terrenoId: terrenoIdCorrente,
+        dataRaccolta: (data) => dataRaccoltaDi(
+            document.getElementById(cfg.hiddenId)?.value || document.getElementById(cfg.selectId)?.value,
+            data
+        ),
         utente: () => utenteRegistroNome,
         salvaSuProdotto: salvaConfermaProdotto,
         onConferma: (idx, registro) => {
@@ -357,6 +361,16 @@ function renderProdottiTrattamento(rows, prodottiAnagrafica) {
     });
     aggiornaTotaleCostoProdotti();
     aggiornaGiorniCarenzaDaProdotti();
+    collegaBannerConformita({
+        anagrafica: (id) => listProdottiAnagrafica.find((p) => p.id === id) || null,
+        specie: specieSchedaCorrente,
+        terrenoId: terrenoIdCorrente,
+        precedenti: () => passaggiDallaLista(document.getElementById('trattamento-id')?.value || null),
+        dataRaccolta: (data) => dataRaccoltaDi(
+            document.getElementById(cfg.hiddenId)?.value || document.getElementById(cfg.selectId)?.value,
+            data
+        )
+    });
 }
 
 function getProdottiRowsFromTable() {
@@ -376,33 +390,64 @@ function getProdottiRowsFromTable() {
         const costo = costoInp?.value !== '' ? parseFloat(costoInp.value) : 0;
         const quantita = (dosaggio != null && superficie > 0) ? dosaggio * superficie : null;
         const prodAnag = listProdottiAnagrafica.find(p => p.id === prodottoId);
-        const unitaDosaggio = prodAnag?.unitaMisura || null;
         const registro = leggiRegistroRiga(tr);
-        rows.push({ prodottoId: prodottoId || null, prodotto, dosaggio, unitaDosaggio, quantita, costo, ...registro });
+        const unitaDosaggio = leggiUnitaRigaDom(tr, prodAnag?.unitaMisura);
+        rows.push({ prodottoId: prodottoId || null, prodotto, dosaggio, unitaDosaggio, quantita, costo, ...registro, unitaDosaggio });
     });
     return rows;
 }
 
+function rigaProdottoVuota() {
+    return { prodottoId: null, prodotto: '', dosaggio: null, unitaDosaggio: null, quantita: null, costo: 0 };
+}
+
+/** Righe del form: commerciali + conferma. I trattamenti vecchi a prodotto singolo passano dallo stesso helper. */
+function righeFormDaTrattamento(t) {
+    if (t && Array.isArray(t.prodotti) && t.prodotti.length) return righeProdottiPerForm(t.prodotti);
+    return righeProdottiPerForm([{
+        prodottoId: null,
+        prodotto: (t && t.prodotto) || '',
+        dosaggio: t && t.dosaggio != null && t.dosaggio !== '' ? parseFloat(t.dosaggio) : null,
+        unitaDosaggio: null,
+        quantita: null,
+        costo: t && t.costoProdotto != null ? t.costoProdotto : 0
+    }]);
+}
+
+function conAvversitaPannello(riga, idx) {
+    if (riga && rigaHaConferma(riga) && riga.avversita) return riga;
+    const box = document.getElementById('registro-scheda-esito');
+    if (!box || String(box.getAttribute('data-riga-idx')) !== String(idx)) return riga;
+    const campi = leggiCampiAzienda(box);
+    if (!campi || !String(campi.avversita || '').trim()) return riga;
+    return {
+        ...riga,
+        avversita: campi.avversita,
+        specieUsata: campi.coltura || riga.specieUsata || null,
+        riferimentoRiga: riga.riferimentoRiga || (campi.coltura ? {
+            nomeProdotto: riga.prodotto || '',
+            numeroRegistrazione: riga.numeroRegistrazioneLetto || '',
+            colturaScheda: campi.coltura
+        } : null)
+    };
+}
+
 /**
- * Verifica che i dosaggi inseriti siano nel range consigliato (dosaggioMin/dosaggioMax) in anagrafica.
+ * Dose fuori intervallo. Con la scheda d'etichetta usa quei valori, anche senza prodotto in anagrafica.
  * @param {Array} rowsProdotti - Righe prodotti da getProdottiRowsFromTable()
- * @returns {{ valid: boolean, message?: string }}
+ * @returns {Promise<{ valid: boolean, message?: string }>}
  */
-function validaDosaggiProdotti(rowsProdotti) {
-    for (const r of rowsProdotti) {
-        if (!r.prodottoId || r.dosaggio == null || isNaN(r.dosaggio)) continue;
-        const prod = listProdottiAnagrafica.find(p => p.id === r.prodottoId);
-        if (!prod) continue;
-        const nome = (r.prodotto || prod.nome || prod.codice || '').trim() || 'Prodotto';
-        const range = rangeDoseAvviso(r, prod);
-        if (range.max != null && r.dosaggio > range.max) {
-            return { valid: false, message: 'Dosaggio superiore al consigliato per ' + nome + '.' };
-        }
-        if (range.min != null && r.dosaggio < range.min) {
-            return { valid: false, message: 'Dosaggio inferiore al consigliato per ' + nome + '.' };
-        }
+async function validaDosaggiProdotti(rowsProdotti) {
+    const arricchite = (rowsProdotti || []).map((riga, idx) => conAvversitaPannello(riga, idx));
+    let pacchetto = null;
+    try {
+        pacchetto = await caricaPacchettoPerRighe(arricchite, anagraficaRiga);
+    } catch (e) {
+        pacchetto = null;
     }
-    return { valid: true };
+    const messaggi = messaggiDoseFuoriProdotti(arricchite, listProdottiAnagrafica, pacchetto);
+    if (!messaggi.length) return { valid: true };
+    return { valid: false, message: messaggi.join(' ') };
 }
 
 /**
@@ -504,18 +549,52 @@ function specieSchedaDaRecord(record) {
     });
 }
 
-function avvisoDosaggioTrattamento(row) {
+const dateRaccoltaPerImpianto = new Map();
+
+async function caricaDateRaccolta(rows) {
+    const ids = [...new Set((rows || []).map((row) => row[cfg.idKey]).filter(Boolean))];
+    const mancanti = ids.filter((id) => !dateRaccoltaPerImpianto.has(id));
+    await Promise.all(mancanti.map(async (id) => {
+        try {
+            let lista = [];
+            if (cfg.modulo === 'vigneto') {
+                const mod = await import(resolvePath('../../../modules/vigneto/services/vendemmia-service.js'));
+                lista = await mod.getVendemmie(id);
+            } else if (cfg.modulo === 'frutteto') {
+                const mod = await import(resolvePath('../../../modules/frutteto/services/raccolta-frutta-service.js'));
+                lista = await mod.getRaccolte(id);
+            }
+            dateRaccoltaPerImpianto.set(id, (lista || []).map((voce) => voce && voce.data).filter(Boolean));
+        } catch (e) {
+            dateRaccoltaPerImpianto.set(id, []);
+        }
+    }));
+}
+
+function dataRaccoltaDi(impiantoId, dataTrattamento) {
+    return primaDataRaccoltaDopo(dataTrattamento, dateRaccoltaPerImpianto.get(impiantoId) || []);
+}
+
+function anagraficaRiga(riga) {
+    return riga && riga.prodottoId ? listProdottiAnagrafica.find((p) => p.id === riga.prodottoId) : null;
+}
+
+async function conformitaDelleRighe({ data, terrenoId, specieUsata, acquaEttolitriPerEttaro, id, righe, precedenti, dataRaccolta }) {
+    const pacchetto = await caricaPacchettoPerRighe(righe || [], anagraficaRiga);
+    return valutaConformitaTrattamento({
+        trattamento: { id, data, terrenoId, specieUsata, acquaEttolitriPerEttaro },
+        righe: righe || [],
+        precedenti,
+        dataRaccolta,
+        oggi: new Date(),
+        ...legamiScheda(pacchetto, anagraficaRiga)
+    });
+}
+
+function avvisoDosaggioTrattamento(row, pacchetto) {
     const t = row && row.trattamento;
-    if (!t || !t.prodotti || !listProdottiAnagrafica.length) return { hasWarning: false, tooltip: '' };
-    const messaggi = [];
-    for (const p of t.prodotti) {
-        if (!p.prodottoId || p.dosaggio == null || isNaN(p.dosaggio)) continue;
-        const prod = listProdottiAnagrafica.find(pr => pr.id === p.prodottoId);
-        if (!prod) continue;
-        const nome = (p.prodotto || prod.nome || prod.codice || '').trim() || 'Prodotto';
-        if (prod.dosaggioMax != null && p.dosaggio > prod.dosaggioMax) messaggi.push('Dosaggio superiore al consigliato per ' + nome);
-        if (prod.dosaggioMin != null && p.dosaggio < prod.dosaggioMin) messaggi.push('Dosaggio inferiore al consigliato per ' + nome);
-    }
+    if (!t || !t.prodotti) return { hasWarning: false, tooltip: '' };
+    const messaggi = messaggiDoseFuoriProdotti(t.prodotti, listProdottiAnagrafica, pacchetto);
     const registro = messaggiAvvisoForm({
         data: t.data || row.data,
         terrenoId: row.terrenoId,
@@ -1129,6 +1208,23 @@ async function loadTrattamenti() {
         listRows = [];
     }
 
+    try {
+        await caricaDateRaccolta(listRows);
+    } catch (e) {
+        console.warn(cfg.logTag + ' date raccolta', e);
+    }
+    const righeEtichetta = [];
+    listRows.forEach((row) => {
+        const prodotti = row.trattamento && row.trattamento.prodotti;
+        (prodotti || []).forEach((p) => righeEtichetta.push(p));
+    });
+    let pacchettoSchede = { schede: new Map(), vocabolario: null, indice: { prodotti: [] } };
+    try {
+        pacchettoSchede = await caricaPacchettoPerRighe(righeEtichetta, anagraficaRiga);
+    } catch (e) {
+        console.warn(cfg.logTag + ' schede etichetta', e);
+    }
+
     loading.style.display = 'none';
     if (listRows.length === 0) {
         empty.style.display = 'block';
@@ -1151,12 +1247,27 @@ async function loadTrattamenti() {
         } else if (row.attivitaId) {
             refCell = `<a href="${attivitaUrl}?attivitaId=${encodeURIComponent(row.attivitaId)}" target="_blank" class="link-lavoro">🔗 Vedi Attività</a>`;
         }
-        const avviso = avvisoDosaggioTrattamento(row);
+        const avviso = avvisoDosaggioTrattamento(row, pacchettoSchede);
         const hasTrattamento = !!t;
-        const avvisiCell = !hasTrattamento ? '-'
-            : avviso.hasWarning
-                ? `<span class="avviso-dosaggio" title="${(avviso.tooltip || '').replace(/"/g, '&quot;')}" aria-label="Avviso dosaggio">⚠️</span>`
-                : `<span class="alert-badge green" title="Dosaggi nel range consigliato" aria-label="Tutto ok"></span>`;
+        let cellaConformita = { html: '-', rowClass: '' };
+        if (hasTrattamento) {
+            const esitoConformita = valutaConformitaTrattamento({
+                trattamento: {
+                    id: t.id,
+                    data: t.data || row.data,
+                    terrenoId: row.terrenoId,
+                    specieUsata: t.specieUsata,
+                    acquaEttolitriPerEttaro: t.acquaEttolitriPerEttaro
+                },
+                righe: t.prodotti || [],
+                precedenti: passaggiDallaLista(t.id),
+                dataRaccolta: dataRaccoltaDi(row[cfg.idKey], t.data || row.data),
+                oggi: new Date(),
+                ...legamiScheda(pacchettoSchede, anagraficaRiga)
+            });
+            cellaConformita = htmlCellaAvvisi(esitoConformita, avviso.tooltip);
+        }
+        const avvisiCell = cellaConformita.html;
         const foundColtura = colture.find(v => v.id === row[cfg.idKey]);
         const azioni = htmlAzioniRegistro(
             isRegistroSolaLettura({
@@ -1170,7 +1281,7 @@ async function loadTrattamenti() {
                 : `<button type="button" class="btn btn-success btn-sm" data-completa-row="${idx}">Completa</button>`
         );
         const colturaLabel = row[cfg.nomeKey] || (foundColtura ? cfg.optionLabel(foundColtura) : '') || row[cfg.idKey] || '-';
-        return `<tr>
+        return `<tr class="${cellaConformita.rowClass}">
             <td>${formatDate(row.data)}</td>
             <td>${colturaLabel}</td>
             <td>${(row.lavoroLabel || '').substring(0, 40)}${(row.lavoroLabel && row.lavoroLabel.length > 40) ? '…' : ''}</td>
@@ -1294,10 +1405,11 @@ async function openModalCompleta(idx) {
         if (lavoroRipresaDa && parentTrattamentoIdRipresa) {
             await applicaDatiDaTrattamentoPrecedente(row[cfg.idKey], parentTrattamentoIdRipresa);
         } else {
-            let rowsProdotti = (t.prodotti && t.prodotti.length) ? t.prodotti.map(r => ({ prodottoId: r.prodottoId || null, prodotto: r.prodotto || '', dosaggio: r.dosaggio, unitaDosaggio: r.unitaDosaggio || null, quantita: r.quantita, costo: r.costo })) : [{ prodottoId: null, prodotto: t.prodotto || '', dosaggio: t.dosaggio != null && t.dosaggio !== '' ? parseFloat(t.dosaggio) : null, unitaDosaggio: null, quantita: null, costo: t.costoProdotto ?? 0 }];
-            if (!rowsProdotti.length) rowsProdotti = [{ prodottoId: null, prodotto: '', dosaggio: null, unitaDosaggio: null, quantita: null, costo: 0 }];
+            let rowsProdotti = righeFormDaTrattamento(t);
+            if (!rowsProdotti.length) rowsProdotti = [rigaProdottoVuota()];
             renderProdottiTrattamento(rowsProdotti);
         }
+        await ripristinaCardProdottoSalvato(getProdottiRowsFromTable(), { coltura: specieSchedaCorrente() || '' });
         try {
             const { getDatiPrecompilazioneTrattamento } = await import(resolvePath(cfg.servicePath));
             const prefill = await getDatiPrecompilazioneTrattamento(row[cfg.idKey], found.trattamento);
@@ -1393,10 +1505,11 @@ async function apriModificaTrattamento(idx) {
     if (lavoroRipresaDaEd && parentIdEdit && !hasProdotti) {
         await applicaDatiDaTrattamentoPrecedente(colturaId, parentIdEdit);
     } else {
-        let rowsProdotti = (t.prodotti && t.prodotti.length) ? t.prodotti.map(r => ({ prodottoId: r.prodottoId || null, prodotto: r.prodotto || '', dosaggio: r.dosaggio, unitaDosaggio: r.unitaDosaggio || null, quantita: r.quantita, costo: r.costo })) : [{ prodottoId: null, prodotto: t.prodotto || '', dosaggio: t.dosaggio != null && t.dosaggio !== '' ? parseFloat(t.dosaggio) : null, unitaDosaggio: null, quantita: null, costo: t.costoProdotto ?? 0 }];
-        if (!rowsProdotti.length) rowsProdotti = [{ prodottoId: null, prodotto: '', dosaggio: null, unitaDosaggio: null, quantita: null, costo: 0 }];
+        let rowsProdotti = righeFormDaTrattamento(t);
+        if (!rowsProdotti.length) rowsProdotti = [rigaProdottoVuota()];
         renderProdottiTrattamento(rowsProdotti);
     }
+    await ripristinaCardProdottoSalvato(getProdottiRowsFromTable(), { coltura: specieSchedaCorrente() || '' });
     try {
         const { getDatiPrecompilazioneTrattamento } = await import(resolvePath(cfg.servicePath));
         const prefill = await getDatiPrecompilazioneTrattamento(colturaId, t);
@@ -1503,7 +1616,7 @@ async function saveTrattamento(e) {
         showAlert('Aggiungi almeno una riga prodotto con nome.', 'error');
         return;
     }
-    const checkDosaggi = validaDosaggiProdotti(rowsProdotti);
+    const checkDosaggi = await validaDosaggiProdotti(rowsProdotti);
     if (!checkDosaggi.valid && !confirm('Attenzione: ' + checkDosaggi.message + ' Salvare comunque?')) {
         return;
     }
@@ -1516,7 +1629,18 @@ async function saveTrattamento(e) {
         precedenti: passaggiDallaLista(id),
         escludiId: id
     });
-    if (avvisiRegistro.length && !confirm(avvisiRegistro.join('\n') + '\n\nSalvare comunque?')) {
+    const conformitaSalva = await conformitaDelleRighe({
+        data: document.getElementById('trattamento-data').value,
+        terrenoId: terrenoIdCorrente(),
+        specieUsata: specieSchedaCorrente(),
+        acquaEttolitriPerEttaro: acquaUsata.ettolitriPerEttaro,
+        id,
+        righe: rowsProdotti,
+        precedenti: passaggiDallaLista(id),
+        dataRaccolta: dataRaccoltaDi(colturaId, document.getElementById('trattamento-data').value)
+    });
+    const avvisiUniti = messaggiUnici(avvisiRegistro.concat(testiSegnalati(conformitaSalva)));
+    if (!chiediSalvaComunque(avvisiUniti, (testo) => confirm(testo))) {
         return;
     }
     const costoProdottoTotale = rowsProdotti.reduce((s, r) => s + (Number(r.costo) || 0), 0);
@@ -1576,16 +1700,8 @@ async function saveTrattamento(e) {
             principioAttivo: r.principioAttivo || null,
             fonteScheda: r.fonteScheda || null,
             dataLetturaScheda: r.dataLetturaScheda || null,
-            avversita: r.avversita || null,
-            specieUsata: r.specieUsata || specieSchedaCorrente(),
-            riferimentoRiga: r.riferimentoRiga || null,
-            confermatoDa: r.confermatoDa || null,
-            confermatoIl: r.confermatoIl || null,
-            impieghiMassimiAnno: r.impieghiMassimiAnno,
-            giorniMinimiTraPassaggi: r.giorniMinimiTraPassaggi,
-            dosePerEttaroScheda: r.dosePerEttaroScheda,
-            dosePerEttolitroScheda: r.dosePerEttolitroScheda,
-            giorniCarenzaConfermata: r.giorniCarenzaConfermata
+            ...campiConfermaRiga(r),
+            specieUsata: r.specieUsata || specieSchedaCorrente()
         })),
         costoProdotto: costoProdottoTotale,
         tipoTrattamento: tipoTrattamentoResolved,

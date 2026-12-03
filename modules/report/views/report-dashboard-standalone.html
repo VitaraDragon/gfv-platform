@@ -186,40 +186,43 @@
         rows.push({
           id: 'frutteto',
           title: 'Frutteto',
-          desc: 'Report frutteto in arrivo.',
-          href: '#',
-          icon: '🌳',
-          soon: true
+          desc: 'Produzione, resa, scarto e costi per frutteto, con export Excel.',
+          href: './report-frutteto-standalone.html',
+          icon: '🌳'
         });
       }
       if (mods.has('magazzino')) {
         rows.push({
           id: 'magazzino',
           title: 'Magazzino',
-          desc: 'Report magazzino in arrivo.',
-          href: '#',
-          icon: '📦',
-          soon: true
+          desc: 'Entrate, uscite, giacenze e valore per prodotto, con export Excel.',
+          href: './report-magazzino-standalone.html',
+          icon: '📦'
         });
       }
       if (mods.has('manodopera')) {
         rows.push({
           id: 'manodopera',
           title: 'Manodopera',
-          desc: 'Report ore e squadre in arrivo.',
-          href: '#',
-          icon: '👷',
-          soon: true
+          desc: 'Ore e costi per operaio, squadra e terreno, con export Excel.',
+          href: './report-manodopera-standalone.html',
+          icon: '👷'
+        });
+        rows.push({
+          id: 'macchine',
+          title: 'Macchine',
+          desc: 'Ore, costi, carburante e guasti per mezzo, con export Excel.',
+          href: './report-macchine-standalone.html',
+          icon: '🚜'
         });
       }
       if (mods.has('contoterzi')) {
         rows.push({
           id: 'contoTerzi',
           title: 'Conto terzi',
-          desc: 'Report preventivi/clienti in arrivo.',
-          href: '#',
-          icon: '💼',
-          soon: true
+          desc: 'Ricavi, costi e margine per cliente (lavori e preventivi), con export Excel.',
+          href: './report-conto-terzi-standalone.html',
+          icon: '💼'
         });
       }
 
@@ -234,10 +237,9 @@
       rows.push({
         id: 'economici',
         title: 'Economici',
-        desc: 'Indicatori economici e confronti (in progettazione).',
-        href: '#',
-        icon: '💶',
-        soon: true
+        desc: 'Costi per terreno e coltura (manodopera, macchine, prodotti) con export Excel.',
+        href: './report-economici-standalone.html',
+        icon: '💶'
       });
 
       grid.innerHTML = '';

@@ -9,6 +9,43 @@ import { showAlert } from '../../../core/js/gfv-page-utils.js';
 import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
 import { resolveEffectiveModules } from '../../../core/utils/module-access-resolver.js';
 import { richiediModulo } from '../../../core/js/module-page-guard.js';
+import {
+    chartColorsForItems,
+    readReportChartColors,
+    seriesColorAt
+} from '../../report/js/report-chart-colors.js';
+import { listMacchineSenzaTariffaIds } from '../../report/services/report-economici-aggregate.js';
+import { hrefMacchineSenzaTariffa } from '../../report/services/report-macchine-shared.js';
+import { resolvePath } from '../../../core/js/gfv-path.js';
+
+const HREF_GESTIONE_MACCHINE = resolvePath('../../../core/admin/gestione-macchine-standalone.html');
+
+function reportPalette() {
+    return readReportChartColors();
+}
+
+function renderMacchineIncomplete(voci) {
+    const el = document.getElementById('macchine-incomplete-links');
+    if (!el) return;
+    const ids = listMacchineSenzaTariffaIds(voci || []);
+    if (!ids.length) {
+        el.style.display = 'none';
+        el.innerHTML = '';
+        return;
+    }
+    const href = hrefMacchineSenzaTariffa(ids, HREF_GESTIONE_MACCHINE);
+    el.style.display = 'block';
+    el.innerHTML = `Costi macchine incompleti: ${ids.length} mezzi senza tariffa oraria — <a href="${href}">Parco Macchine</a>`;
+}
+
+function hexWithAlpha(hex, alpha) {
+    const raw = String(hex || '').replace('#', '');
+    if (raw.length !== 6) return hex;
+    const r = parseInt(raw.slice(0, 2), 16);
+    const g = parseInt(raw.slice(2, 4), 16);
+    const b = parseInt(raw.slice(4, 6), 16);
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
 
 try {
     await window.GFVStandaloneReady;
@@ -32,6 +69,34 @@ let charts = {}; // Oggetto per memorizzare i grafici
 let debounceTimer = null; // Timer per debounce filtri
 const CACHE_TTL = 5 * 60 * 1000; // 5 minuti in millisecondi
 const CACHE_PREFIX = 'vigneto_stats_'; // Prefisso per chiavi cache
+/** @type {string} SW_CACHE_BUILD_ID (GFV_BUILD) — invalida costi cache dopo deploy */
+let cacheBuildId = '';
+
+async function ensureCacheBuildId() {
+    if (cacheBuildId) return cacheBuildId;
+    try {
+        const reg = await navigator.serviceWorker?.ready;
+        const worker = reg && (reg.active || reg.waiting || reg.installing);
+        if (!worker) return cacheBuildId;
+        cacheBuildId = await new Promise((resolve) => {
+            const channel = new MessageChannel();
+            const timer = window.setTimeout(() => resolve(''), 800);
+            channel.port1.onmessage = (event) => {
+                window.clearTimeout(timer);
+                resolve((event.data && event.data.buildId) || '');
+            };
+            try {
+                worker.postMessage({ type: 'GFV_GET_BUILD' }, [channel.port2]);
+            } catch (_) {
+                window.clearTimeout(timer);
+                resolve('');
+            }
+        });
+    } catch (_) {
+        cacheBuildId = '';
+    }
+    return cacheBuildId;
+}
 
 // Verifica autenticazione
 onAuthStateChanged(auth, async (user) => {
@@ -184,7 +249,8 @@ function debouncedLoadCharts() {
 
 // Funzioni per gestione cache
 function getCacheKey(vignetoId, anno, dataType) {
-    return `${CACHE_PREFIX}${vignetoId || 'all'}_${anno}_${dataType}`;
+    const build = cacheBuildId || 'nobuild';
+    return `${CACHE_PREFIX}${build}_${vignetoId || 'all'}_${anno}_${dataType}`;
 }
 
 function getCachedData(key) {
@@ -237,6 +303,7 @@ async function loadCharts() {
     try {
         // Mostra loading iniziale
         showLoadingState();
+        await ensureCacheBuildId();
         
         const { 
             getStatisticheVigneto,
@@ -354,6 +421,7 @@ async function loadCharts() {
         try {
             if (costiTemporale) {
                 updateChartCostiTempo(costiTemporale);
+                renderMacchineIncomplete(costiTemporale.vociMacchineIncomplete || []);
             }
         } catch (err) {
             // Ignora errori di rendering grafici
@@ -543,6 +611,7 @@ function updateChartResaVarieta(data) {
     }
     
     
+    const palette = reportPalette();
     charts.resaVarieta = new Chart(ctx, {
         type: 'bar',
         data: {
@@ -550,8 +619,7 @@ function updateChartResaVarieta(data) {
             datasets: [{
                 label: 'Resa (Qli/Ha)',
                 data: varieta.map(v => data[v].resaQliHa || 0),
-                backgroundColor: '#6A1B9A',
-                borderColor: '#4A148C',
+                backgroundColor: chartColorsForItems(varieta, palette),
                 borderWidth: 1
             }]
         },
@@ -606,6 +674,7 @@ function updateChartProduzioneMensile(data, anno) {
     
     const ctx = canvas.getContext('2d');
     
+    const palette = reportPalette();
     charts.produzioneMensile = new Chart(ctx, {
         type: 'bar',
         data: {
@@ -613,8 +682,7 @@ function updateChartProduzioneMensile(data, anno) {
             datasets: [{
                 label: 'Produzione (Qli)',
                 data: datiMensili,
-                backgroundColor: '#6A1B9A',
-                borderColor: '#4A148C',
+                backgroundColor: chartColorsForItems(mesi, palette),
                 borderWidth: 1
             }]
         },
@@ -860,6 +928,12 @@ function updateChartCostiTempo(data) {
     }
     
     try {
+        const palette = reportPalette();
+        const c0 = seriesColorAt(0, palette);
+        const c1 = seriesColorAt(1, palette);
+        const c2 = seriesColorAt(2, palette);
+        const c3 = seriesColorAt(3, palette);
+        const cAltri = palette.altri;
         const chartConfig = {
             type: 'line',
             data: {
@@ -868,40 +942,40 @@ function updateChartCostiTempo(data) {
                     {
                         label: 'Manodopera',
                         data: data.manodopera,
-                    borderColor: '#2E8B57',
-                    backgroundColor: 'rgba(46, 139, 87, 0.1)',
+                    borderColor: c0,
+                    backgroundColor: hexWithAlpha(c0, 0.1),
                     tension: 0.4,
                     fill: false
                 },
                 {
                     label: 'Macchine',
                     data: data.macchine,
-                    borderColor: '#007bff',
-                    backgroundColor: 'rgba(0, 123, 255, 0.1)',
+                    borderColor: c1,
+                    backgroundColor: hexWithAlpha(c1, 0.1),
                     tension: 0.4,
                     fill: false
                 },
                 {
                     label: 'Prodotti',
                     data: data.prodotti,
-                    borderColor: '#ffc107',
-                    backgroundColor: 'rgba(255, 193, 7, 0.1)',
+                    borderColor: c2,
+                    backgroundColor: hexWithAlpha(c2, 0.1),
                     tension: 0.4,
                     fill: false
                 },
                 {
                     label: 'Cantina',
                     data: data.cantina,
-                    borderColor: '#dc3545',
-                    backgroundColor: 'rgba(220, 53, 69, 0.1)',
+                    borderColor: c3,
+                    backgroundColor: hexWithAlpha(c3, 0.1),
                     tension: 0.4,
                     fill: false
                 },
                 {
-                    label: 'Altro',
+                    label: 'Altri',
                     data: data.altro,
-                    borderColor: '#6c757d',
-                    backgroundColor: 'rgba(108, 117, 125, 0.1)',
+                    borderColor: cAltri,
+                    backgroundColor: hexWithAlpha(cAltri, 0.1),
                     tension: 0.4,
                     fill: false
                 }
@@ -965,14 +1039,15 @@ function updateChartSpeseCategoria(stats) {
         return;
     }
     
-    // Per ora mostriamo solo spese vendemmia, in futuro possiamo aggiungere altre categorie
+    const palette = reportPalette();
+    const labels = ['Spese Vendemmia'];
     charts.speseCategoria = new Chart(ctx, {
         type: 'doughnut',
         data: {
-            labels: ['Spese Vendemmia'],
+            labels,
             datasets: [{
                 data: [speseVendemmia],
-                backgroundColor: ['#6A1B9A'],
+                backgroundColor: chartColorsForItems(labels, palette),
                 borderColor: '#fff',
                 borderWidth: 2
             }]

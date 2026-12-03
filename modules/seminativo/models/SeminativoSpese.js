@@ -1,8 +1,8 @@
 /**
- * Spese di una campagna seminativo: lavori completati e attività dirette del diario
- * sul terreno, nel periodo agricolo (1 settembre – 31 agosto), più il costo prodotti
- * di trattamenti e concimazioni della stessa campagna. Manodopera e macchine del
- * trattamento restano nel lavoro o nel diario, non si sommano due volte.
+ * Spese di una campagna seminativo: ore validate per ora.data nel periodo agricolo
+ * (1 settembre – 31 agosto), attività dirette del diario e costo prodotti
+ * di trattamenti/concimazioni. Manodopera e macchine del trattamento restano
+ * nel lavoro o nel diario, non si sommano due volte.
  *
  * @module modules/seminativo/models/SeminativoSpese
  */
@@ -31,11 +31,32 @@ function inRange(iso, range) {
 }
 
 /**
+ * @param {object} lavoro
+ * @param {{ inizio: string, fine: string }} range
+ * @returns {string[]}
+ */
+function dateLavoroNelPeriodo(lavoro, range) {
+  const fromOre = Array.isArray(lavoro.dateOreValidate)
+    ? lavoro.dateOreValidate.map((d) => dataIsoLavorazione(d)).filter((d) => inRange(d, range))
+    : [];
+  if (fromOre.length) return [...new Set(fromOre)].sort();
+  // Costi già filtrati per periodo ma senza date tipizzate: usa dataInizio solo se nel range
+  if (lavoro.inclusoPerOreValidate) {
+    const fallback = dataIsoLavorazione(lavoro.dataInizio || lavoro.data);
+    return fallback && inRange(fallback, range) ? [fallback] : [];
+  }
+  // Legacy: solo completati con dataInizio nel range
+  if (lavoro.stato !== 'completato') return [];
+  const data = dataIsoLavorazione(lavoro.dataInizio || lavoro.data);
+  return inRange(data, range) ? [data] : [];
+}
+
+/**
  * @param {Object} input
  * @param {string} input.terrenoId
  * @param {string} [input.campagna]
  * @param {{ inizio: string, fine: string }} [input.intervallo]
- * @param {Array} [input.lavori] completati, con costoManodopera e costoMacchine già calcolati
+ * @param {Array} [input.lavori] con costi già calcolati (periodo ore o legacy completato)
  * @param {Array} [input.attivita] dirette, con gli stessi costi
  */
 export function dettaglioSpeseCampagna(input = {}) {
@@ -46,22 +67,31 @@ export function dettaglioSpeseCampagna(input = {}) {
 
   if (range && terrenoId) {
     (input.lavori || []).forEach((lavoro) => {
-      if (!lavoro || lavoro.stato !== 'completato') return;
+      if (!lavoro) return;
+      if (lavoro.clienteId && String(lavoro.clienteId).trim()) return;
+      if (String(lavoro.stato || '').toLowerCase() === 'annullato') return;
       if (String(lavoro.terrenoId || '') !== terrenoId) return;
-      const data = dataIsoLavorazione(lavoro.dataInizio || lavoro.data);
-      if (!inRange(data, range)) return;
+      const dates = dateLavoroNelPeriodo(lavoro, range);
+      if (!dates.length) return;
       const tipo = String(lavoro.tipoLavoro || '').trim();
-      chiaviLavoro.add(`${data}|${tipo.toLowerCase()}`);
+      const tipoKey = tipo.toLowerCase();
+      for (const d of dates) {
+        if (d && tipoKey) chiaviLavoro.add(`${d}|${tipoKey}`);
+      }
       const costoManodopera = euro(lavoro.costoManodopera);
       const costoMacchine = euro(lavoro.costoMacchine);
       lavori.push({
         id: lavoro.id,
-        data,
+        data: dates[0] || null,
         nome: lavoro.nome || tipo || 'Lavoro',
         tipoLavoro: tipo,
+        stato: lavoro.stato || null,
         costoManodopera,
         costoMacchine,
-        costoTotale: euro(costoManodopera + costoMacchine)
+        costoTotale: euro(costoManodopera + costoMacchine),
+        vociMacchineIncomplete: Array.isArray(lavoro.vociMacchineIncomplete)
+          ? lavoro.vociMacchineIncomplete
+          : []
       });
     });
   }
@@ -84,7 +114,10 @@ export function dettaglioSpeseCampagna(input = {}) {
         oreNette: Number(att.oreNette) || 0,
         costoManodopera,
         costoMacchine,
-        costoTotale: euro(costoManodopera + costoMacchine)
+        costoTotale: euro(costoManodopera + costoMacchine),
+        vociMacchineIncomplete: Array.isArray(att.vociMacchineIncomplete)
+          ? att.vociMacchineIncomplete
+          : []
       });
     });
   }
@@ -113,6 +146,9 @@ export function dettaglioSpeseCampagna(input = {}) {
   const costoManodopera = euro([...lavori, ...attivita].reduce((sum, row) => sum + row.costoManodopera, 0));
   const costoMacchine = euro([...lavori, ...attivita].reduce((sum, row) => sum + row.costoMacchine, 0));
   const costoProdotti = euro(prodotti.reduce((sum, row) => sum + row.costo, 0));
+  const vociMacchineIncomplete = [...lavori, ...attivita].flatMap(
+    (row) => row.vociMacchineIncomplete || []
+  );
   return {
     intervallo: range,
     lavori,
@@ -121,6 +157,7 @@ export function dettaglioSpeseCampagna(input = {}) {
     costoManodopera,
     costoMacchine,
     costoProdotti,
-    costoTotale: euro(costoManodopera + costoMacchine + costoProdotti)
+    costoTotale: euro(costoManodopera + costoMacchine + costoProdotti),
+    vociMacchineIncomplete
   };
 }

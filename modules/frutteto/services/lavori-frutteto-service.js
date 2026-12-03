@@ -14,6 +14,8 @@ import {
   getDb,
   getDocumentData
 } from '../../../core/services/firebase-service.js';
+import { costoOreMacchinaAllaData, normalizzaDataIso, tariffaMacchinaAllaData } from '../../../core/services/tariffa-macchina.js';
+import { costoOreMacchinaConVoce, resolveMezzoOreMacchina } from '../../report/services/report-macchine-shared.js';
 
 /**
  * Normalizza tipo lavoro per mappatura (lowercase, rimuovi spazi)
@@ -137,27 +139,86 @@ export async function getLavoriPerTerreno(terrenoId, options = {}) {
 }
 
 /**
- * Aggrega spese annuali per frutteto dai lavori e dalle attività dirette del diario
- * @param {string} fruttetoId - ID frutteto
- * @param {number} anno - Anno (opzionale, default: anno corrente)
- * @returns {Promise<Object>} Spese aggregate per categoria
+ * Giorno ISO locale YYYY-MM-DD da Date / Timestamp / stringa.
+ * @param {Date|object|string|null|undefined} val
+ * @returns {string|null}
  */
-export async function aggregaSpeseFruttetoAnno(fruttetoId, anno = null) {
+function toIsoDayLocal(val) {
+  if (!val) return null;
+  if (typeof val === 'string' && /^\d{4}-\d{2}-\d{2}/.test(val)) return val.slice(0, 10);
+  const d = val instanceof Date
+    ? val
+    : (typeof val.toDate === 'function' ? val.toDate() : new Date(val));
+  if (Number.isNaN(d.getTime())) return null;
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+/**
+ * @param {Date|string} start
+ * @param {Date|string} end
+ * @returns {{ startIso: string, endIso: string }}
+ */
+function periodBoundsIso(start, end) {
+  const startIso = toIsoDayLocal(start) || '1970-01-01';
+  const endIso = toIsoDayLocal(end) || '9999-12-31';
+  return { startIso, endIso };
+}
+
+/**
+ * Spese vuote (stesso shape di aggregaSpeseFruttetoAnno).
+ * @returns {object}
+ */
+function emptySpeseFrutteto() {
+  return {
+    speseManodoperaAnno: 0,
+    speseMacchineAnno: 0,
+    speseProdottiAnno: 0,
+    spesePotaturaAnno: 0,
+    speseTrattamentiAnno: 0,
+    speseRaccoltaAnno: 0,
+    speseTotaleAnno: 0,
+    costoTotaleAnno: 0,
+    costiMensili: [],
+    undatedNotes: [],
+    vociMacchineIncomplete: []
+  };
+}
+
+/**
+ * Aggrega spese frutteto nel periodo [start, end] (inclusive, giorno locale).
+ * Manodopera/macchine da ore validate per ora.data nel periodo (come Economici);
+ * prodotti/trattamenti e diario diretto per la loro data. Deduplica i lavori per id.
+ *
+ * @param {string} fruttetoId
+ * @param {Date|string} start
+ * @param {Date|string} end
+ * @returns {Promise<object>} Spese + costiMensili [{ym,costi}] + undatedNotes
+ */
+async function aggregaSpeseFruttetoPeriodoImpl(fruttetoId, start, end) {
   try {
     const frutteto = await getFrutteto(fruttetoId);
     if (!frutteto) {
       throw new Error('Frutteto non trovato');
     }
-    
-    const annoTarget = anno || new Date().getFullYear();
-    
-    // Carica tutti i lavori completati per il terreno del frutteto
-    const lavori = await getLavoriPerTerreno(frutteto.terrenoId, {
-      anno: annoTarget,
-      stato: 'completato' // Solo lavori completati
-    });
-    
-    // Inizializza spese (struttura allineata a vigneto: categorie dinamiche + legacy)
+
+    const { startIso, endIso } = periodBoundsIso(start, end);
+
+    // Tutti i lavori aziendali sul terreno; costi filtrati su ora.data nel periodo
+    const lavoriRaw = frutteto.terrenoId
+      ? await getLavoriPerTerreno(frutteto.terrenoId, { stato: null })
+      : [];
+    /** @type {Map<string, object>} */
+    const lavoriById = new Map();
+    for (const l of lavoriRaw || []) {
+      if (!l || !l.id || !isLavoroAziendalePerSpese(l)) continue;
+      const id = String(l.id);
+      if (lavoriById.has(id)) continue;
+      lavoriById.set(id, l);
+    }
+
     const spese = {
       speseManodoperaAnno: 0,
       speseMacchineAnno: 0,
@@ -165,15 +226,37 @@ export async function aggregaSpeseFruttetoAnno(fruttetoId, anno = null) {
       spesePotaturaAnno: 0,
       speseTrattamentiAnno: 0,
       speseRaccoltaAnno: 0,
-      speseTotaleAnno: 0
+      speseTotaleAnno: 0,
+      /** @type {Array<object>} */
+      vociMacchineIncomplete: []
     };
 
+    /** @type {Map<string, number>} */
+    const costiMensiliMap = new Map();
+    /** @type {string[]} */
+    const undatedNotes = [];
+    /** @type {Set<string>} */
+    const chiaviDiarioDaOre = new Set();
+    /** @type {Array<object>} */
+    const lavori = [];
+
+    function addMensile(giornoIso, importo) {
+      if (!importo || !(Number(importo) > 0)) return;
+      if (!giornoIso || !/^\d{4}-\d{2}-\d{2}$/.test(giornoIso)) {
+        undatedNotes.push(
+          `Voce di costo € ${Number(importo).toFixed(2)} senza data (nel totale KPI, assente dal grafico mensile).`
+        );
+        return;
+      }
+      const ym = giornoIso.slice(0, 7);
+      costiMensiliMap.set(ym, (costiMensiliMap.get(ym) || 0) + Number(importo));
+    }
+
     /**
-     * Aggiungi costo manodopera alla categoria dinamica e al totale
-     * @param {Object} speseObj - Oggetto spese
-     * @param {string} categoriaCodice - Codice categoria (potatura, trattamenti, raccolta, ecc.)
-     * @param {string} categoriaNome - Nome categoria per visualizzazione
-     * @param {number} importo - Importo da aggiungere
+     * @param {Object} speseObj
+     * @param {string} categoriaCodice
+     * @param {string} categoriaNome
+     * @param {number} importo
      */
     function aggiungiManodoperaPerCategoria(speseObj, categoriaCodice, categoriaNome, importo) {
       if (!importo || importo <= 0) return;
@@ -181,7 +264,7 @@ export async function aggregaSpeseFruttetoAnno(fruttetoId, anno = null) {
         index === 0 ? part : part.charAt(0).toUpperCase() + part.slice(1)
       ).join('');
       const chiaveCategoria = `manodopera${categoriaCamelCase.charAt(0).toUpperCase() + categoriaCamelCase.slice(1)}`;
-      if (!speseObj.hasOwnProperty(chiaveCategoria)) {
+      if (!Object.prototype.hasOwnProperty.call(speseObj, chiaveCategoria)) {
         speseObj[chiaveCategoria] = 0;
         speseObj[`${chiaveCategoria}_nome`] = categoriaNome;
       }
@@ -189,9 +272,13 @@ export async function aggregaSpeseFruttetoAnno(fruttetoId, anno = null) {
       speseObj.speseManodoperaAnno += importo;
     }
 
-    // Calcola spese da ogni lavoro (con categorizzazione tipo lavoro → categoria)
-    for (const lavoro of lavori) {
-      const costi = await calcolaCostiLavoro(lavoro.id, lavoro);
+    for (const lavoro of lavoriById.values()) {
+      const costi = await calcolaCostiLavoro(lavoro.id, lavoro, {
+        dataDa: startIso,
+        dataA: endIso
+      });
+      if (!costiPeriodoRilevanti(costi)) continue;
+      lavori.push(lavoro);
 
       const risultato = await getCategoriaManodoperaPerTipoLavoro(
         lavoro.tipoLavoro,
@@ -201,127 +288,80 @@ export async function aggregaSpeseFruttetoAnno(fruttetoId, anno = null) {
       aggiungiManodoperaPerCategoria(spese, risultato.categoriaCodice, risultato.categoriaNome, costi.costoManodopera || 0);
 
       spese.speseMacchineAnno += costi.costoMacchine || 0;
-      spese.speseProdottiAnno += costi.costoProdotti || 0;
-      spese.speseTotaleAnno += costi.costoTotale || 0;
-    }
-    
-    // Se ci sono lavori completati, trova la data del primo lavoro per determinare il periodo non coperto
-    let dataPrimoLavoro = null;
-    if (lavori.length > 0) {
-      // Trova la data inizio più antica tra i lavori completati
-      const dateInizio = lavori
-        .map(l => {
-          const dataInizio = l.dataInizioRaw?.toDate ? l.dataInizioRaw.toDate() : (l.dataInizio ? new Date(l.dataInizio) : null);
-          if (!dataInizio || isNaN(dataInizio.getTime())) return null;
-          return dataInizio;
-        })
-        .filter(d => d !== null && !isNaN(d.getTime()));
-      
-      if (dateInizio.length > 0) {
-        dataPrimoLavoro = new Date(Math.min(...dateInizio.map(d => d.getTime())));
+      // Prodotti: solo da trattamenti (sotto), non dal campo lavoro
+      spese.speseTotaleAnno += (costi.costoManodopera || 0) + (costi.costoMacchine || 0);
+      if (Array.isArray(costi.vociMacchineIncomplete) && costi.vociMacchineIncomplete.length) {
+        spese.vociMacchineIncomplete.push(...costi.vociMacchineIncomplete);
+      }
+      const tipoKey = String(lavoro.tipoLavoro || '').trim().toLowerCase();
+      const dates = costi.dateOreValidate || [];
+      for (const d of dates) {
+        if (d && tipoKey) chiaviDiarioDaOre.add(`${d}|${tipoKey}`);
+        addMensile(d, ((costi.costoManodopera || 0) + (costi.costoMacchine || 0)) / Math.max(dates.length, 1));
+      }
+      if (dates.length === 0) {
+        addMensile(toIsoDayLocal(lavoro.dataInizioRaw || lavoro.dataInizio), (costi.costoManodopera || 0) + (costi.costoMacchine || 0));
       }
     }
-    
-    // Carica attività dirette del diario (senza lavoroId) per il terreno del frutteto
+
     const tenantId = getCurrentTenantId();
     const db = getDb();
-    
+
     if (!db || !tenantId) {
       console.warn('[LAVORI-FRUTTETO] Database o tenantId non disponibili per caricare attività dirette');
-    } else {
+    } else if (frutteto.terrenoId) {
       try {
         const { collection, getDocs, query, where } = await import('../../../core/services/firebase-service.js');
         const attivitaRef = collection(db, `tenants/${tenantId}/attivita`);
-        
-        // Recupera tutte le attività per il terreno (filtro lato client per lavoroId null)
-        // Firestore non supporta where('lavoroId', '==', null), quindi recuperiamo tutte e filtriamo
         const attivitaQuery = query(
           attivitaRef,
           where('terrenoId', '==', frutteto.terrenoId)
         );
-        
         const attivitaSnapshot = await getDocs(attivitaQuery);
-        
-        // Filtra lato client per anno, data, e attività dirette (senza lavoroId)
-        const annoInizio = `${annoTarget}-01-01`;
-        const annoFine = `${annoTarget}-12-31`;
-        const dataLimite = dataPrimoLavoro ? dataPrimoLavoro.toISOString().split('T')[0] : annoFine;
-        
-        // Filtra tutte le attività valide
+
         const attivitaValide = [];
+        /** @type {Record<string, { macchinaId: string, oreTotali: number, giorni: string[] }>} */
         const macchineMap = {};
-        
-        attivitaSnapshot.forEach(attivitaDoc => {
+
+        attivitaSnapshot.forEach((attivitaDoc) => {
           const attivita = attivitaDoc.data();
-          
-          // Filtra solo attività dirette (senza lavoroId) e aziendali (senza clienteId)
-          if (attivita.lavoroId && attivita.lavoroId !== '') {
-            return;
-          }
-          if (attivita.clienteId && attivita.clienteId !== '') {
-            return;
-          }
-          if (!attivita.data) {
-            return;
-          }
-          if (!attivita.tipoLavoro) {
-            return;
-          }
-          
-          // Filtra per anno
-          if (attivita.data < annoInizio || attivita.data > annoFine) {
-            return;
-          }
-          
-          // Se ci sono lavori completati, verifica se l'attività diretta è duplicata
-          // Un'attività diretta è considerata duplicata se:
-          // - È dello stesso giorno o dopo del primo lavoro
-          // - E ha lo stesso tipo di lavoro di un lavoro completato
-          // Altrimenti, è una lavorazione diversa e va inclusa (es. potatura vs erpicatura nello stesso giorno)
-          if (dataPrimoLavoro && attivita.data >= dataLimite) {
-            // Verifica se c'è un lavoro completato dello stesso tipo nello stesso giorno
-            const attivitaData = attivita.data;
-            const lavoroDuplicato = lavori.find(l => {
-              const dataInizio = l.dataInizioRaw?.toDate ? l.dataInizioRaw.toDate() : (l.dataInizio ? new Date(l.dataInizio) : null);
-              if (!dataInizio || isNaN(dataInizio.getTime())) return false;
-              const lavoroData = dataInizio.toISOString().split('T')[0];
-              return lavoroData === attivitaData && l.tipoLavoro === attivita.tipoLavoro;
-            });
-            
-            // Se c'è un lavoro duplicato (stesso tipo, stesso giorno), escludi l'attività diretta
-            if (lavoroDuplicato) {
-              return;
-            }
-            // Altrimenti, è una lavorazione diversa e va inclusa
-          }
-          
-          // Aggiungi a lista attività valide
-          attivitaValide.push(attivita);
-          
-          // Aggrega ore macchina se presenti (per calcolo costi macchine)
+          if (attivita.lavoroId && attivita.lavoroId !== '') return;
+          if (attivita.clienteId && attivita.clienteId !== '') return;
+          if (!attivita.data) return;
+          if (!attivita.tipoLavoro) return;
+
+          const giornoAtt = typeof attivita.data === 'string'
+            ? attivita.data.slice(0, 10)
+            : toIsoDayLocal(attivita.data);
+          if (!giornoAtt || giornoAtt < startIso || giornoAtt > endIso) return;
+
+          const tipoAtt = String(attivita.tipoLavoro || '').trim().toLowerCase();
+          if (chiaviDiarioDaOre.has(`${giornoAtt}|${tipoAtt}`)) return;
+
+          attivitaValide.push({ ...attivita, _giorno: giornoAtt });
+
           const oreMacchina = attivita.oreMacchina || 0;
           const macchinaId = attivita.macchinaId;
           const attrezzoId = attivita.attrezzoId;
-          
+
           if (macchinaId && oreMacchina > 0) {
             if (!macchineMap[macchinaId]) {
-              macchineMap[macchinaId] = { macchinaId: macchinaId, oreTotali: 0 };
+              macchineMap[macchinaId] = { macchinaId, oreTotali: 0, giorni: [] };
             }
             macchineMap[macchinaId].oreTotali += oreMacchina;
+            macchineMap[macchinaId].giorni.push(giornoAtt);
           }
-          
           if (attrezzoId && oreMacchina > 0) {
             if (!macchineMap[attrezzoId]) {
-              macchineMap[attrezzoId] = { macchinaId: attrezzoId, oreTotali: 0 };
+              macchineMap[attrezzoId] = { macchinaId: attrezzoId, oreTotali: 0, giorni: [] };
             }
             macchineMap[attrezzoId].oreTotali += oreMacchina;
+            macchineMap[attrezzoId].giorni.push(giornoAtt);
           }
         });
-        
-        // Calcola costi manodopera dalle attività dirette (con categorizzazione)
+
         if (attivitaValide.length > 0) {
           const tariffaProprietario = await getTariffaProprietario(tenantId);
-
           for (const attivita of attivitaValide) {
             const oreNette = attivita.oreNette || 0;
             if (oreNette > 0) {
@@ -332,28 +372,53 @@ export async function aggregaSpeseFruttetoAnno(fruttetoId, anno = null) {
                 attivita
               );
               aggiungiManodoperaPerCategoria(spese, risultato.categoriaCodice, risultato.categoriaNome, costoManodopera);
+              addMensile(attivita._giorno, costoManodopera);
             }
           }
         }
-        
-        // Calcola costo macchine dalle attività dirette (se modulo Parco Macchine attivo)
+
         let hasParcoMacchineModule = false;
         try {
           const { hasModuleAccess } = await import('../../../core/services/tenant-service.js');
           hasParcoMacchineModule = await hasModuleAccess('parcoMacchine');
-        } catch (error) {
-          // Modulo non disponibile, ignora
-        }
-        
+        } catch (_) { /* ignore */ }
+
         if (hasParcoMacchineModule && Object.keys(macchineMap).length > 0) {
           const { getMacchina } = await import('../../../modules/parco-macchine/services/macchine-service.js');
-          
           for (const [macchinaId, datiMacchina] of Object.entries(macchineMap)) {
             try {
-              const macchina = await getMacchina(macchinaId);
-              if (macchina && macchina.costoOra) {
-                const costoMacchina = datiMacchina.oreTotali * macchina.costoOra;
+              let macchina = null;
+              try {
+                macchina = await getMacchina(macchinaId);
+              } catch (_) {
+                macchina = null;
+              }
+              const giorni = datiMacchina.giorni || [];
+              let costoMacchina = 0;
+              if (giorni.length === 0) {
+                const { costo, voce } = costoOreMacchinaConVoce(
+                  macchina, macchinaId, datiMacchina.oreTotali, null
+                );
+                if (costo > 0) costoMacchina += costo;
+                if (voce) spese.vociMacchineIncomplete.push(voce);
+              } else {
+                const orePerGiorno = datiMacchina.oreTotali / giorni.length;
+                for (const g of giorni) {
+                  const { costo, voce } = costoOreMacchinaConVoce(macchina, macchinaId, orePerGiorno, g);
+                  if (costo > 0) costoMacchina += costo;
+                  if (voce) spese.vociMacchineIncomplete.push(voce);
+                }
+              }
+              if (costoMacchina > 0) {
                 spese.speseMacchineAnno += costoMacchina;
+                // Ripartisci il costo macchina sui giorni delle attività (parti uguali per ora è ok:
+                // usiamo il primo giorno come bucket se non c’è dettaglio ore/giorno)
+                if (giorni.length === 0) {
+                  addMensile(null, costoMacchina);
+                } else {
+                  const perGiorno = costoMacchina / giorni.length;
+                  for (const g of giorni) addMensile(g, perGiorno);
+                }
               }
             } catch (error) {
               console.warn(`[LAVORI-FRUTTETO] Errore calcolo costo macchina ${macchinaId} da attività dirette:`, error);
@@ -362,58 +427,99 @@ export async function aggregaSpeseFruttetoAnno(fruttetoId, anno = null) {
         }
       } catch (error) {
         console.warn('[LAVORI-FRUTTETO] Errore caricamento attività dirette del diario:', error);
-        // Non blocchiamo il calcolo, continuiamo con i lavori completati
       }
     }
 
-    // Costi prodotti da trattamenti (frutteti/{fruttetoId}/trattamenti) per l'anno
+    // Prodotti da trattamenti nel periodo
     try {
       const { getTrattamenti } = await import('./trattamenti-frutteto-service.js');
-      const trattamenti = await getTrattamenti(fruttetoId, { anno: annoTarget });
-      for (const t of trattamenti) {
+      const y0 = Number(startIso.slice(0, 4));
+      const y1 = Number(endIso.slice(0, 4));
+      /** @type {Map<string, object>} */
+      const trattamentiById = new Map();
+      for (let y = y0; y <= y1; y += 1) {
+        const list = await getTrattamenti(fruttetoId, { anno: y });
+        for (const t of list || []) {
+          if (!t) continue;
+          const id = t.id ? String(t.id) : `${toIsoDayLocal(t.data)}|${t.prodotto || ''}`;
+          if (trattamentiById.has(id)) continue;
+          const giorno = toIsoDayLocal(t.data);
+          if (!giorno || giorno < startIso || giorno > endIso) continue;
+          trattamentiById.set(id, t);
+        }
+      }
+      for (const t of trattamentiById.values()) {
         const costoProdotti = (t.prodotti && t.prodotti.length)
           ? t.prodotti.reduce((s, r) => s + (Number(r.costo) || 0), 0)
           : (Number(t.costoProdotto) || 0);
         spese.speseProdottiAnno += costoProdotti;
+        addMensile(toIsoDayLocal(t.data), costoProdotti);
       }
     } catch (error) {
       console.warn('[LAVORI-FRUTTETO] Errore caricamento costi prodotti da trattamenti:', error);
     }
 
-    // Ricalcola speseTotaleAnno dopo aver aggiunto le attività dirette e i prodotti trattamenti
     spese.speseTotaleAnno = spese.speseManodoperaAnno + spese.speseMacchineAnno + spese.speseProdottiAnno;
-
-    // Mappa categorie dinamiche su campi legacy (allineato a vigneto)
     spese.spesePotaturaAnno = spese.manodoperaPotatura || 0;
     spese.speseTrattamentiAnno = spese.manodoperaTrattamenti || 0;
     spese.speseRaccoltaAnno = spese.manodoperaRaccolta || 0;
-
-    // API allineata: costoTotaleAnno (come vigneto)
     spese.costoTotaleAnno = spese.speseTotaleAnno;
 
-    // Arrotonda a 2 decimali (escludi chiavi _nome)
-    Object.keys(spese).forEach(key => {
-      if (key.endsWith('_nome')) return;
+    Object.keys(spese).forEach((key) => {
+      if (key.endsWith('_nome') || key === 'vociMacchineIncomplete') return;
       const valore = spese[key];
-      if (typeof valore === 'number' && !isNaN(valore)) {
+      if (typeof valore === 'number' && !Number.isNaN(valore)) {
         spese[key] = parseFloat(valore.toFixed(2));
       }
     });
 
-    return spese;
-  } catch (error) {
-    console.error('[LAVORI-FRUTTETO] Errore aggregazione spese frutteto:', error);
+    const costiMensili = [...costiMensiliMap.entries()]
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([ym, costi]) => ({
+        ym,
+        costi: parseFloat(Number(costi).toFixed(2))
+      }));
+
     return {
-      speseManodoperaAnno: 0,
-      speseMacchineAnno: 0,
-      speseProdottiAnno: 0,
-      spesePotaturaAnno: 0,
-      speseTrattamentiAnno: 0,
-      speseRaccoltaAnno: 0,
-      speseTotaleAnno: 0,
-      costoTotaleAnno: 0
+      ...spese,
+      costiMensili,
+      undatedNotes
     };
+  } catch (error) {
+    console.error('[LAVORI-FRUTTETO] Errore aggregazione spese frutteto (periodo):', error);
+    return emptySpeseFrutteto();
   }
+}
+
+/**
+ * Aggrega spese frutteto nel periodo (dedupe in-flight).
+ * @param {string} fruttetoId
+ * @param {Date|string} start
+ * @param {Date|string} end
+ */
+export async function aggregaSpeseFruttetoPeriodo(fruttetoId, start, end) {
+  const { startIso, endIso } = periodBoundsIso(start, end);
+  const key = `${String(fruttetoId)}|${startIso}|${endIso}`;
+  const existing = aggregaSpeseFruttetoInflight.get(key);
+  if (existing) return existing;
+  const pending = aggregaSpeseFruttetoPeriodoImpl(fruttetoId, start, end).finally(() => {
+    aggregaSpeseFruttetoInflight.delete(key);
+  });
+  aggregaSpeseFruttetoInflight.set(key, pending);
+  return pending;
+}
+
+/**
+ * Aggrega spese annuali per frutteto (wrapper: 1 gen – 31 dic dell’anno).
+ * @param {string} fruttetoId - ID frutteto
+ * @param {number} anno - Anno (opzionale, default: anno corrente)
+ * @returns {Promise<Object>} Spese aggregate per categoria
+ */
+export async function aggregaSpeseFruttetoAnno(fruttetoId, anno = null) {
+  const annoTarget = anno || new Date().getFullYear();
+  const start = new Date(annoTarget, 0, 1, 0, 0, 0, 0);
+  const end = new Date(annoTarget, 11, 31, 23, 59, 59, 999);
+  return aggregaSpeseFruttetoPeriodo(fruttetoId, start, end);
 }
 
 /**
@@ -504,8 +610,42 @@ export async function getAttivitaDirettePerTerreno(terrenoId, anno, lavori = [])
  * @param {{ includeDaValidarePerPrefill?: boolean }} [options] - Se true, include anche ore `da_validare` per prefill registro trattamenti/concimazioni
  * @returns {Promise<Object>} { costoManodopera, costoMacchine, costoProdotti, costoTotale }
  */
+function oraDataNelPeriodo(dataOra, dataDa, dataA) {
+  if (!dataDa && !dataA) return true;
+  const iso = normalizzaDataIso(dataOra);
+  if (!iso) return false;
+  if (dataDa && iso < String(dataDa)) return false;
+  if (dataA && iso > String(dataA)) return false;
+  return true;
+}
+
+function isLavoroAziendalePerSpese(lavoro) {
+  if (!lavoro) return false;
+  if (lavoro.clienteId && String(lavoro.clienteId).trim()) return false;
+  const stato = String(lavoro.stato || '').toLowerCase();
+  if (stato === 'annullato') return false;
+  return true;
+}
+
+function costiPeriodoRilevanti(costi) {
+  if (!costi) return false;
+  if ((Number(costi.oreValidate) || 0) > 0) return true;
+  if ((Number(costi.costoManodopera) || 0) > 0) return true;
+  if ((Number(costi.costoMacchine) || 0) > 0) return true;
+  if (Array.isArray(costi.vociMacchineIncomplete) && costi.vociMacchineIncomplete.length) return true;
+  if (Array.isArray(costi.dateOreValidate) && costi.dateOreValidate.length) return true;
+  return false;
+}
+
+/** @type {Map<string, Promise<object>>} */
+const aggregaSpeseFruttetoInflight = new Map();
+
 export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) {
-  const { includeDaValidarePerPrefill = false } = options || {};
+  const {
+    includeDaValidarePerPrefill = false,
+    dataDa = null,
+    dataA = null
+  } = options || {};
   try {
     const tenantId = getCurrentTenantId();
     if (!tenantId) {
@@ -526,7 +666,10 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
         costoManodopera: 0,
         costoMacchine: 0,
         costoProdotti: 0,
-        costoTotale: 0
+        costoTotale: 0,
+        oreValidate: 0,
+        dateOreValidate: [],
+        vociMacchineIncomplete: []
       };
     }
     
@@ -534,6 +677,10 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
     let costoMacchine = 0;
     let costoProdotti = 0;
     let oreValidate = 0;
+    /** @type {Array<object>} */
+    const vociMacchineIncomplete = [];
+    /** @type {Set<string>} */
+    const dateOreValidateSet = new Set();
     
     // Carica ore per questo lavoro
     const { collection, getDocs, query, where, doc } = await import('../../../core/services/firebase-service.js');
@@ -546,7 +693,19 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
     
     // Mappa per aggregare ore per operaio
     const orePerOperaio = {};
+    /** @type {Record<string, { macchinaId: string, orePerData: Record<string, number> }>} */
     const macchineMap = {};
+    const dataIsoLavoroFallback = normalizzaDataIso(lavoro?.dataFine || lavoro?.dataInizio || null) || '_';
+    const filtraPeriodo = !!(dataDa || dataA);
+
+    function bumpMacchinaOre(mid, ore, dataKey) {
+      if (!mid || !(ore > 0)) return;
+      if (!macchineMap[mid]) {
+        macchineMap[mid] = { macchinaId: mid, orePerData: {} };
+      }
+      const k = dataKey || '_';
+      macchineMap[mid].orePerData[k] = (macchineMap[mid].orePerData[k] || 0) + ore;
+    }
     
     oreSnapshot.forEach((oraDoc) => {
       const ora = oraDoc.data();
@@ -555,10 +714,22 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
       if (!operaioId) {
         return;
       }
+
+      if (!includeDaValidarePerPrefill && ora.stato === 'da_validare') {
+        return;
+      }
+
+      if (filtraPeriodo && !oraDataNelPeriodo(ora.data, dataDa, dataA)) {
+        return;
+      }
       
       // Aggrega ore manodopera
       const oreNette = ora.oreNette || 0;
-      if (ora.stato !== 'da_validare') oreValidate += Number(oreNette) || 0;
+      const dataKeyOra = normalizzaDataIso(ora.data);
+      if (ora.stato !== 'da_validare') {
+        oreValidate += Number(oreNette) || 0;
+        if (dataKeyOra) dateOreValidateSet.add(dataKeyOra);
+      }
       if (!orePerOperaio[operaioId]) {
         orePerOperaio[operaioId] = {
           operaioId: operaioId,
@@ -567,31 +738,13 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
       }
       orePerOperaio[operaioId].oreTotali += oreNette;
       
-      // Aggrega ore macchina (trattore)
+      // Aggrega ore macchina (trattore + attrezzo): stesso perimetro di Economici
       const oreMacchina = ora.oreMacchina || 0;
-      const macchinaId = ora.macchinaId;
-      const attrezzoId = ora.attrezzoId;
-      
-      // Aggrega ore trattore
-      if (macchinaId && oreMacchina > 0) {
-        if (!macchineMap[macchinaId]) {
-          macchineMap[macchinaId] = {
-            macchinaId: macchinaId,
-            oreTotali: 0
-          };
-        }
-        macchineMap[macchinaId].oreTotali += oreMacchina;
-      }
-      
-      // Aggrega ore attrezzo
-      if (attrezzoId && oreMacchina > 0) {
-        if (!macchineMap[attrezzoId]) {
-          macchineMap[attrezzoId] = {
-            macchinaId: attrezzoId,
-            oreTotali: 0
-          };
-        }
-        macchineMap[attrezzoId].oreTotali += oreMacchina;
+      const mezzo = resolveMezzoOreMacchina(ora, lavoro);
+      const dataKey = dataKeyOra || dataIsoLavoroFallback;
+      bumpMacchinaOre(mezzo.macchinaId, oreMacchina, dataKey);
+      if (mezzo.attrezzoId && String(mezzo.attrezzoId) !== String(mezzo.macchinaId || '')) {
+        bumpMacchinaOre(mezzo.attrezzoId, oreMacchina, dataKey);
       }
     });
     
@@ -638,36 +791,19 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
           
           attivitaSnapshot.forEach(attivitaDoc => {
             const attivita = attivitaDoc.data();
+            if (filtraPeriodo && !oraDataNelPeriodo(attivita.data, dataDa, dataA)) {
+              return;
+            }
             const oreNette = attivita.oreNette || 0;
             oreTotaliProprietario += oreNette;
             oreValidate += Number(oreNette) || 0;
+            const dataKeyAtt = normalizzaDataIso(attivita.data);
+            if (dataKeyAtt) dateOreValidateSet.add(dataKeyAtt);
             
-            // Aggrega anche ore macchina dalle attività
             const oreMacchina = attivita.oreMacchina || 0;
-            const macchinaId = attivita.macchinaId;
-            const attrezzoId = attivita.attrezzoId;
-            
-            // Aggrega ore trattore
-            if (macchinaId && oreMacchina > 0) {
-              if (!macchineMap[macchinaId]) {
-                macchineMap[macchinaId] = {
-                  macchinaId: macchinaId,
-                  oreTotali: 0
-                };
-              }
-              macchineMap[macchinaId].oreTotali += oreMacchina;
-            }
-            
-            // Aggrega ore attrezzo
-            if (attrezzoId && oreMacchina > 0) {
-              if (!macchineMap[attrezzoId]) {
-                macchineMap[attrezzoId] = {
-                  macchinaId: attrezzoId,
-                  oreTotali: 0
-                };
-              }
-              macchineMap[attrezzoId].oreTotali += oreMacchina;
-            }
+            const dataKey = dataKeyAtt || dataIsoLavoroFallback;
+            bumpMacchinaOre(attivita.macchinaId, oreMacchina, dataKey);
+            bumpMacchinaOre(attivita.attrezzoId, oreMacchina, dataKey);
           });
           
           // Calcola costo manodopera proprietario
@@ -693,14 +829,19 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
     if (hasParcoMacchineModule) {
       const { getMacchina } = await import('../../../modules/parco-macchine/services/macchine-service.js');
       
-      // Calcola costo per tutte le macchine (trattori e attrezzi)
       for (const [macchinaId, datiMacchina] of Object.entries(macchineMap)) {
         try {
-          const macchina = await getMacchina(macchinaId);
-          
-          if (macchina && macchina.costoOra) {
-            const costo = datiMacchina.oreTotali * macchina.costoOra;
-            costoMacchine += costo;
+          let macchina = null;
+          try {
+            macchina = await getMacchina(macchinaId);
+          } catch (_) {
+            macchina = null;
+          }
+          for (const [dataKey, ore] of Object.entries(datiMacchina.orePerData || {})) {
+            const dataIso = dataKey === '_' ? null : dataKey;
+            const { costo, voce } = costoOreMacchinaConVoce(macchina, macchinaId, ore, dataIso);
+            if (costo > 0) costoMacchine += costo;
+            if (voce) vociMacchineIncomplete.push(voce);
           }
         } catch (error) {
           console.warn(`[LAVORI-FRUTTETO] Errore calcolo costo macchina ${macchinaId}:`, error);
@@ -708,19 +849,23 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
       }
     }
     
-    // Calcola costo prodotti (se presente nel lavoro)
-    if (lavoro.costoProdotti) {
+    // Calcola costo prodotti (se presente nel lavoro) — solo senza filtro periodo
+    // (i prodotti aggregati restano sui trattamenti per data in aggregaSpese*)
+    if (!filtraPeriodo && lavoro.costoProdotti) {
       costoProdotti = parseFloat(lavoro.costoProdotti) || 0;
     }
     
     const costoTotale = parseFloat((costoManodopera + costoMacchine + costoProdotti).toFixed(2));
+    const dateOreValidate = [...dateOreValidateSet].sort();
     
     return {
       costoManodopera: parseFloat(costoManodopera.toFixed(2)),
       costoMacchine: parseFloat(costoMacchine.toFixed(2)),
       costoProdotti: parseFloat(costoProdotti.toFixed(2)),
       costoTotale: costoTotale,
-      oreValidate: parseFloat(oreValidate.toFixed(2))
+      oreValidate: parseFloat(oreValidate.toFixed(2)),
+      dateOreValidate,
+      vociMacchineIncomplete
     };
   } catch (error) {
     console.error('[LAVORI-FRUTTETO] Errore calcolo costi lavoro:', error);
@@ -730,7 +875,9 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
       costoMacchine: 0,
       costoProdotti: 0,
       costoTotale: 0,
-      oreValidate: 0
+      oreValidate: 0,
+      dateOreValidate: [],
+      vociMacchineIncomplete: []
     };
   }
 }
@@ -777,6 +924,7 @@ export async function ricalcolaSpeseFruttetoAnno(fruttetoId, anno = null) {
 export default {
   getLavoriPerTerreno,
   aggregaSpeseFruttetoAnno,
+  aggregaSpeseFruttetoPeriodo,
   getAttivitaDirettePerTerreno,
   calcolaCostiLavoro,
   ricalcolaSpeseFruttetoAnno

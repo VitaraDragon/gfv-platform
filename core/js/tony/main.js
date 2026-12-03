@@ -10,7 +10,7 @@ import { TONY_PAGE_MAP, TONY_LABEL_MAP, resolveTarget, getUrlForTarget, isTonyMa
 import { resolveLavoroFattoNav, mapDiarioFieldsToLavoro, alignLavoroFattoSpeech } from './tony-lavoro-fatto-nav.js';
 import { hasActiveModule, getModuliAttiviFromTonyContext, isApriPaginaTargetAllowed, tonyNotifyModuleInactive } from '../../config/tony-module-gate.js';
 import { getTonyGuidaOnboardingFromWindow, tonyGuidaOnboardingWelcomeMessage } from '../../config/tony-guida-onboarding.js';
-import { decidiSalutoLanding, costruisciMessaggioSaluto, leggiStatoPercorsoLocale, salvaStatoPercorsoLocale, messaggioRiprendi, haPinSede, attendiPinSedeAutoPin, costruisciMessaggioPinTardivo } from './tony-landing-saluto.js?v=2026-11-05a';
+import { decidiSalutoLanding, costruisciMessaggioSaluto, leggiStatoPercorsoLocale, salvaStatoPercorsoLocale, messaggioRiprendi, haPinSede, attendiPinSedeAutoPin, costruisciMessaggioPinTardivo } from './tony-landing-saluto.js?v=2026-11-27a';
 import {
     getTonyFieldProfileFromContext,
     isRawTonyApriPaginaAllowed,
@@ -33,8 +33,14 @@ import {
     interpretaEsitoSalvataggioOra,
     messaggioConfermaSalvataggioOra,
     togliConfermeSalvataggioVecchie,
-} from './tony-segna-ora-local-engine.js?v=2026-11-05a';
+} from './tony-segna-ora-local-engine.js?v=2026-11-27a';
 import { formattaDataItaliana } from '../../services/ore-operai-logic.js';
+import {
+    isAccontoUtterance,
+    resolveAccontoIntent,
+    isConfermaAffermativa,
+    isConfermaNegativa
+} from './tony-acconto-intent.js';
 import {
     risolviLavoroDaTesto,
     messaggioSceltaLavoroOre,
@@ -50,14 +56,14 @@ import {
     etichettaDataRiepilogoOre,
     inserisciDataNelRiepilogo,
     eRichiestaOreNuova,
-} from './tony-ora-lavoro-match.js?v=2026-11-05a';
+} from './tony-ora-lavoro-match.js?v=2026-11-27a';
 import {
     accodaInvio,
     prossimoDaInviare,
     testoDaRimettereNelCampo,
     unisciChatRipristinata,
     LIMITE_ATTESA_MS,
-} from './tony-invio-coda.js?v=2026-11-05a';
+} from './tony-invio-coda.js?v=2026-11-27a';
 import {
     formReadyForTonySave,
     magazzinoFormReadyForTonySave,
@@ -105,7 +111,7 @@ import { initTonyDocumentCapture } from './document-capture.js';
 import { chooseSttEngine, createRecorderSpeechRecognition, isIosLikeDevice, isStandaloneDisplayMode } from './voice-recorder-stt.js';
 
     /** Bump con tony-widget-standalone.js TONY_LOADER_BUILD — verifica in console: [Tony] Client build */
-    export const TONY_CLIENT_BUILD = '2026-11-05a';
+    export const TONY_CLIENT_BUILD = '2026-11-27a';
     /** Kill switch: false = come prima, il messaggio prima del pronto viene scartato. */
     var TONY_QUEUE_ENABLED = true;
 if (typeof window !== 'undefined') {
@@ -7958,6 +7964,122 @@ if (typeof window !== 'undefined') {
                 }, 150);
             }
             saveTonyState();
+
+            // Acconto cantina/cooperativa: intent locale (niente CF). Salva solo dopo conferma esplicita.
+            if (!opts.proactive && !opts._skipAccontoIntent) {
+                try {
+                    var accontoHandled = false;
+                    var pendingAcconto = null;
+                    try { pendingAcconto = window.__tonyPendingAcconto; } catch (ePendA) { pendingAcconto = null; }
+                    if (pendingAcconto && isConfermaNegativa(text)) {
+                        cancelTonyEarlyTyping();
+                        try { window.__tonyPendingAcconto = null; } catch (eClrA) { /* ignore */ }
+                        appendMessage('Ok, non registro l’acconto.', 'tony');
+                        if (window.Tony && Array.isArray(window.Tony.chatHistory)) {
+                            window.Tony.chatHistory.push({ role: 'model', parts: [{ text: 'Ok, non registro l’acconto.' }] });
+                        }
+                        saveTonyState();
+                        releaseVoiceTurnFromIntercept();
+                        accontoHandled = true;
+                    } else if (pendingAcconto && isConfermaAffermativa(text)) {
+                        cancelTonyEarlyTyping();
+                        accontoHandled = true;
+                        (async function() {
+                            try {
+                                var entrateMod = await import('../../services/entrate-service.js');
+                                var ivaFields = {};
+                                try {
+                                    var ivaMod = await import('../../models/IvaConfig.js');
+                                    var sug = ivaMod.suggerisciAliquotaPerTipo({
+                                        tipo: pendingAcconto.tipo || 'acconto',
+                                        categoriaProdotto: pendingAcconto.categoriaProdotto || null
+                                    });
+                                    if (sug) {
+                                        ivaFields = {
+                                            categoriaIva: sug.categoriaIva,
+                                            aliquotaIva: sug.aliquotaIva,
+                                            naturaIva: sug.naturaIva
+                                        };
+                                    }
+                                } catch (eIvaA) { /* default silenzioso opzionale */ }
+                                await entrateMod.createEntrata({
+                                    data: pendingAcconto.data,
+                                    tipo: pendingAcconto.tipo || 'acconto',
+                                    importo: pendingAcconto.importo,
+                                    acquirenteId: pendingAcconto.acquirenteId,
+                                    conferimentoId: pendingAcconto.conferimentoId,
+                                    descrizione: pendingAcconto.tipo === 'saldo' ? 'Saldo conferimento' : 'Acconto conferimento',
+                                    incassato: true,
+                                    dataIncasso: pendingAcconto.data,
+                                    categoriaIva: ivaFields.categoriaIva || null,
+                                    aliquotaIva: ivaFields.aliquotaIva != null ? ivaFields.aliquotaIva : null,
+                                    naturaIva: ivaFields.naturaIva || null
+                                });
+                                try { window.__tonyPendingAcconto = null; } catch (eClrB) { /* ignore */ }
+                                var okMsg = 'Registrato. Lo trovi in Vendite ed entrate.';
+                                appendMessage(okMsg, 'tony');
+                                if (window.Tony && Array.isArray(window.Tony.chatHistory)) {
+                                    window.Tony.chatHistory.push({ role: 'model', parts: [{ text: okMsg }] });
+                                }
+                                if (typeof speakWithTTS === 'function') speakWithTTS(okMsg, {});
+                                saveTonyState();
+                            } catch (eSaveA) {
+                                var errMsg = 'Non sono riuscito a salvare l’acconto: ' + (eSaveA && eSaveA.message ? eSaveA.message : 'errore');
+                                appendMessage(errMsg, 'error');
+                            } finally {
+                                releaseVoiceTurnFromIntercept();
+                            }
+                        })();
+                    } else if (isAccontoUtterance(text)) {
+                        cancelTonyEarlyTyping();
+                        accontoHandled = true;
+                        (async function() {
+                            try {
+                                var acqMod = await import('../../services/acquirenti-service.js');
+                                var confMod = await import('../../services/conferimenti-service.js');
+                                var acquirenti = await acqMod.getAllAcquirenti().catch(function() { return []; });
+                                var conferimenti = await confMod.getAllConferimenti({ stato: 'aperto' }).catch(function() { return []; });
+                                var todayIso = typeof tonyOggiIsoLocale === 'function'
+                                    ? tonyOggiIsoLocale()
+                                    : (function() {
+                                        var d = new Date();
+                                        function p(n) { return (n < 10 ? '0' : '') + n; }
+                                        return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+                                    })();
+                                var resolved = resolveAccontoIntent(text, {
+                                    acquirenti: acquirenti,
+                                    conferimenti: conferimenti,
+                                    todayIso: todayIso
+                                });
+                                if (!resolved.handled) {
+                                    sendMessage(text, Object.assign({}, opts, { _skipAccontoIntent: true, _suppressUserBubble: true }));
+                                    return;
+                                }
+                                if (resolved.stato === 'conferma' && resolved.pending) {
+                                    try { window.__tonyPendingAcconto = resolved.pending; } catch (eSetP) { /* ignore */ }
+                                } else {
+                                    try { window.__tonyPendingAcconto = null; } catch (eClrC) { /* ignore */ }
+                                }
+                                appendMessage(resolved.replyText, 'tony');
+                                if (window.Tony && Array.isArray(window.Tony.chatHistory)) {
+                                    window.Tony.chatHistory.push({ role: 'model', parts: [{ text: resolved.replyText }] });
+                                }
+                                if (typeof speakWithTTS === 'function') speakWithTTS(resolved.replyText, {});
+                                saveTonyState();
+                            } catch (eAcc) {
+                                console.warn('[Tony] Intent acconto fallito, passo alla CF', eAcc);
+                                sendMessage(text, Object.assign({}, opts, { _skipAccontoIntent: true, _suppressUserBubble: true }));
+                                return;
+                            } finally {
+                                releaseVoiceTurnFromIntercept();
+                            }
+                        })();
+                    }
+                    if (accontoHandled) return;
+                } catch (eAccOuter) {
+                    console.warn('[Tony] Acconto intercept', eAccOuter);
+                }
+            }
 
             // «Va bene» sulla fascia libera proposta: mette quegli orari, non salva il turno in conflitto.
             if (!opts.proactive && isTonySaveConfirmText(text)) {

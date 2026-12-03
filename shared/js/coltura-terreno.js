@@ -10,7 +10,10 @@ const COLTURE_FRUTTETO = [
   'kiwi', 'melograno', 'fico d\'india', 'kaki', 'noce', 'pistacchio', 'frutteto'
 ];
 
-const SEMINATIVI = ['grano', 'mais', 'orzo', 'favino', 'girasole', 'soia', 'colza', 'avena', 'segale', 'riso'];
+const SEMINATIVI = [
+  'grano', 'mais', 'orzo', 'favino', 'girasole', 'soia', 'colza', 'avena', 'segale', 'riso',
+  'farro', 'triticale', 'sorgo', 'frumento'
+];
 
 const ORTIVE = [
   'pomodoro', 'zucchine', 'melanzane', 'peperoni', 'insalata', 'carote', 'patate', 'bietole',
@@ -37,18 +40,31 @@ export function isColturaVigneto(coltura) {
 export function famigliaColtura(terrenoOColtura) {
   const terreno = terrenoOColtura && typeof terrenoOColtura === 'object' ? terrenoOColtura : null;
   const categoria = String((terreno && terreno.colturaCategoria) || '').toLowerCase();
+  const tipoCampo = String((terreno && (terreno.tipoCampo || terreno.tipo)) || '').toLowerCase();
   const nome = String(
-    (terreno && terreno.coltura) || (typeof terrenoOColtura === 'string' ? terrenoOColtura : '')
+    (terreno && (terreno.colturaSottocategoria || terreno.coltura))
+    || (typeof terrenoOColtura === 'string' ? terrenoOColtura : '')
   ).toLowerCase();
-  if (categoria.includes('vite') || categoria.includes('vigneto') || (!categoria && isColturaVigneto(nome))) {
+  const hint = `${categoria} ${tipoCampo}`.trim();
+  if (
+    hint.includes('vite') || hint.includes('vigneto')
+    || (!categoria && !tipoCampo && isColturaVigneto(nome))
+  ) {
     return 'vigneto';
   }
-  if (categoria.includes('frutt') || (!categoria && isColturaFrutteto(nome))) return 'frutteto';
-  if (categoria.includes('ortiv') || categoria.includes('orto') || ORTIVE.some((s) => nome.includes(s))) {
+  if (hint.includes('frutt') || (!categoria && !tipoCampo && isColturaFrutteto(nome))) {
+    return 'frutteto';
+  }
+  if (
+    hint.includes('ortiv') || hint.includes('orto')
+    || ORTIVE.some((s) => nome.includes(s))
+  ) {
     return 'orticole';
   }
-  if (categoria.includes('semin') || SEMINATIVI.some((s) => nome.includes(s))) return 'seminativo';
-  if (!nome && !categoria) return 'nessuna';
+  if (hint.includes('semin') || SEMINATIVI.some((s) => nome.includes(s))) {
+    return 'seminativo';
+  }
+  if (!nome && !categoria && !tipoCampo) return 'nessuna';
   return 'altro';
 }
 

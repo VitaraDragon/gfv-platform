@@ -403,8 +403,17 @@ export function filterMacchine(state, renderMacchineCallback) {
     const filterTipo = document.getElementById('filter-tipo')?.value || 'tutti';
     const filterAttive = document.getElementById('filter-attive')?.value === 'true';
     const filterCategoria = document.getElementById('filter-categoria')?.value || 'tutte';
+    /** @type {Set<string>|null} */
+    let idsFilter = null;
+    if (state && state.filterIds instanceof Set && state.filterIds.size > 0) {
+        idsFilter = state.filterIds;
+    }
 
     let filtered = macchine.filter(macchina => {
+        if (idsFilter && !idsFilter.has(String(macchina.id))) {
+            return false;
+        }
+
         // Filtro stato
         if (filterStato !== 'tutti' && macchina.stato !== filterStato) {
             return false;

@@ -10,6 +10,10 @@ import { publishOrticoleTableData } from './orticole-page-context.js';
 import { caricaStatisticheOrticole } from '../services/statistiche-service.js';
 import { totaliStatistiche } from '../models/OrticolaStatistiche.js';
 import { etichettaTerrenoStorico, terreniOperativi } from '../../../shared/js/terreno-archivio.js';
+import { listMacchineSenzaTariffaIds } from '../../report/services/report-economici-aggregate.js';
+import { hrefMacchineSenzaTariffa } from '../../report/services/report-macchine-shared.js';
+
+const HREF_GESTIONE_MACCHINE = resolvePath('../../../core/admin/gestione-macchine-standalone.html');
 
 let terreni = [];
 let righe = [];
@@ -34,8 +38,24 @@ function campagnaLabel(row) {
   return `${coltura}${row.campagna || ''}`.trim();
 }
 
-function euro(value) {
-  return value == null ? '—' : Number(value).toFixed(2);
+function euro(value, partial = false) {
+  if (value == null) return '—';
+  const n = Number(value).toFixed(2);
+  return partial ? `${n}*` : n;
+}
+
+function renderMacchineIncomplete(voci) {
+  const el = document.getElementById('macchine-incomplete-links');
+  if (!el) return;
+  const ids = listMacchineSenzaTariffaIds(voci || []);
+  if (!ids.length) {
+    el.style.display = 'none';
+    el.innerHTML = '';
+    return;
+  }
+  const href = hrefMacchineSenzaTariffa(ids, HREF_GESTIONE_MACCHINE);
+  el.style.display = 'block';
+  el.innerHTML = `Costi macchine incompleti: ${ids.length} mezzi senza tariffa oraria — <a href="${href}">Parco Macchine</a>`;
 }
 
 function qli(value) {
@@ -75,13 +95,16 @@ function setText(id, value) {
 
 function renderKpi(rows) {
   const tot = totaliStatistiche(rows);
+  const macIds = listMacchineSenzaTariffaIds(tot.vociMacchineIncomplete || []);
+  const partialMac = macIds.length > 0;
   setText('kpi-produzione', qli(tot.produzioneQli));
   setText('kpi-resa-effettiva', qli(tot.resaEffettivaQliHa));
   setText('kpi-resa-prevista', qli(tot.resaPrevistaMediaQliHa));
   setText('kpi-acqua', qli(tot.acquaM3));
-  setText('kpi-costo', euro(tot.costoTotale));
+  setText('kpi-costo', euro(tot.costoTotale, partialMac));
   setText('kpi-prodotti', euro(tot.costoProdotti));
-  setText('kpi-lavori', euro((Number(tot.costoManodopera) || 0) + (Number(tot.costoMacchine) || 0)));
+  setText('kpi-lavori', euro((Number(tot.costoManodopera) || 0) + (Number(tot.costoMacchine) || 0), partialMac));
+  renderMacchineIncomplete(tot.vociMacchineIncomplete || []);
 }
 
 function renderTable(rows) {
@@ -128,9 +151,9 @@ function renderTable(rows) {
     <td>${qli(row.resaEffettivaQliHa)}</td>
     <td>${qli(row.acquaM3)}</td>
     <td>${euro(row.costoManodopera)}</td>
-    <td>${euro(row.costoMacchine)}</td>
+    <td>${euro(row.costoMacchine, listMacchineSenzaTariffaIds(row.vociMacchineIncomplete || []).length > 0)}</td>
     <td>${euro(row.costoProdotti)}</td>
-    <td>${euro(row.costoTotale)}</td>
+    <td>${euro(row.costoTotale, listMacchineSenzaTariffaIds(row.vociMacchineIncomplete || []).length > 0)}</td>
   </tr>`).join('');
 }
 

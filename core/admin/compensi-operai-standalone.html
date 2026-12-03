@@ -334,6 +334,7 @@
                     <div class="stat-label">Media Compenso/Operaio</div>
                 </div>
             </div>
+            <div id="macchine-incomplete-links" class="alert" style="display:none;margin:12px 0;padding:12px;border-radius:8px;background:#fff3cd;color:#856404;border:1px solid #ffc107;" role="status"></div>
 
             <!-- Tabella compensi -->
             <div style="overflow-x: auto;">
@@ -379,6 +380,14 @@
             fetchLavoriWithOreOperai,
             forEachOraInBundle
         } from '../services/manodopera-lavori-ore-loader.js';
+        import { listMacchineSenzaTariffaIds } from '../../modules/report/services/report-economici-aggregate.js';
+        import {
+            costoOreMacchinaConVoce,
+            hrefMacchineSenzaTariffa,
+            resolveMezzoOreMacchina
+        } from '../../modules/report/services/report-macchine-shared.js';
+
+        const HREF_GESTIONE_MACCHINE = 'gestione-macchine-standalone.html';
 
         const app = getAppInstance();
         const auth = getAuthInstance();
@@ -386,6 +395,8 @@
 
         let currentTenantId = null;
         let compensiData = [];
+        /** @type {Array<object>} */
+        let vociMacchineIncompleteGlobal = [];
 
         // Tariffe default
         const TARIFFE_DEFAULT = {
@@ -608,6 +619,9 @@
                     }
                 }
 
+                /** @type {Array<object>} */
+                const vociMacchineIncomplete = [];
+
                 forEachOraInBundle(bundle, function (ctx) {
                     const ora = ctx.oraData;
                     const dataOra = ora.data?.toDate ? ora.data.toDate() : new Date(ora.data);
@@ -623,10 +637,29 @@
                     const oreMacchina = ora.oreMacchina || 0;
 
                     let costoMacchina = 0;
-                    if (hasParcoMacchineModule && ora.macchinaId && oreMacchina > 0) {
-                        const macchina = macchineMap[ora.macchinaId];
-                        if (macchina && macchina.costoOra) {
-                            costoMacchina = oreMacchina * macchina.costoOra;
+                    /** @type {Array<object>} */
+                    const vociRiga = [];
+                    if (hasParcoMacchineModule && oreMacchina > 0) {
+                        const lavoro = { id: ctx.lavoroId, ...(ctx.lavoroData || {}) };
+                        const mezzo = resolveMezzoOreMacchina(ora, lavoro);
+                        const mezziIds = [];
+                        if (mezzo.macchinaId) mezziIds.push(String(mezzo.macchinaId));
+                        if (mezzo.attrezzoId && String(mezzo.attrezzoId) !== String(mezzo.macchinaId || '')) {
+                            mezziIds.push(String(mezzo.attrezzoId));
+                        }
+                        for (const mid of mezziIds) {
+                            const macchina = macchineMap[mid] || null;
+                            const { costo, voce } = costoOreMacchinaConVoce(
+                                macchina,
+                                mid,
+                                oreMacchina,
+                                ora.data || dataOra
+                            );
+                            if (costo > 0) costoMacchina += costo;
+                            if (voce) {
+                                vociRiga.push(voce);
+                                vociMacchineIncomplete.push(voce);
+                            }
                         }
                     }
 
@@ -634,12 +667,16 @@
                         orePerOperaio[operaioId] = {
                             operaioId: operaioId,
                             oreTotali: 0,
-                            costoMacchinaTotale: 0
+                            costoMacchinaTotale: 0,
+                            vociMacchineIncomplete: []
                         };
                     }
 
                     orePerOperaio[operaioId].oreTotali += oreNette;
                     orePerOperaio[operaioId].costoMacchinaTotale += costoMacchina;
+                    if (vociRiga.length) {
+                        orePerOperaio[operaioId].vociMacchineIncomplete.push(...vociRiga);
+                    }
                 });
 
                 const usersQuery = query(collection(db, 'users'), where('tenantId', '==', tenantId));
@@ -689,11 +726,13 @@
                         oreTotali: datiOre.oreTotali,
                         compenso: compenso,
                         costoMacchina: costoMacchinaTotale,
-                        compensoTotale: compensoTotale
+                        compensoTotale: compensoTotale,
+                        vociMacchineIncomplete: datiOre.vociMacchineIncomplete || []
                     });
                 }
 
                 compensi.sort((a, b) => b.compensoTotale - a.compensoTotale);
+                compensi._vociMacchineIncomplete = vociMacchineIncomplete;
                 return compensi;
             } catch (error) {
                 console.error('Errore calcolo compensi:', error);
@@ -785,6 +824,7 @@
                 if (operaioId) options.operaioId = operaioId;
 
                 compensiData = await calcolaCompensi(currentTenantId, dataInizio, dataFine, options);
+                vociMacchineIncompleteGlobal = compensiData._vociMacchineIncomplete || [];
                 renderCompensi(compensiData);
 
             } catch (error) {
@@ -796,6 +836,7 @@
         // Render compensi
         function renderCompensi(compensi) {
             const tbody = document.getElementById('compensi-body');
+            const incompleteEl = document.getElementById('macchine-incomplete-links');
 
             if (compensi.length === 0) {
                 tbody.innerHTML = '<tr><td colspan="7" class="empty-state">Nessun compenso calcolato per il periodo selezionato</td></tr>';
@@ -803,6 +844,10 @@
                 document.getElementById('stat-operai-compensati').textContent = '-';
                 document.getElementById('stat-ore-compensate').textContent = '-';
                 document.getElementById('stat-media-compenso').textContent = '-';
+                if (incompleteEl) {
+                    incompleteEl.style.display = 'none';
+                    incompleteEl.innerHTML = '';
+                }
                 return;
             }
 
@@ -815,22 +860,48 @@
                 'altro': 'Altro'
             };
 
+            const voci = vociMacchineIncompleteGlobal.length
+                ? vociMacchineIncompleteGlobal
+                : (compensi._vociMacchineIncomplete || compensi.flatMap((c) => c.vociMacchineIncomplete || []));
+            const macIds = listMacchineSenzaTariffaIds(voci);
+            const partialMac = macIds.length > 0;
+            const star = partialMac ? '*' : '';
+
             const compensoTotale = compensi.reduce((sum, c) => sum + (c.compensoTotale || c.compenso), 0);
-            const costoMacchinaTotale = compensi.reduce((sum, c) => sum + (c.costoMacchina || 0), 0);
-            const compensoOperaiTotale = compensi.reduce((sum, c) => sum + c.compenso, 0);
             const oreTotali = compensi.reduce((sum, c) => sum + c.oreTotali, 0);
             const mediaCompenso = compensi.length > 0 ? compensoTotale / compensi.length : 0;
 
-            document.getElementById('stat-compenso-totale').textContent = formattaEuro(compensoTotale);
+            document.getElementById('stat-compenso-totale').textContent = formattaEuro(compensoTotale) + star;
             document.getElementById('stat-operai-compensati').textContent = compensi.length;
             document.getElementById('stat-ore-compensate').textContent = formattaOre(oreTotali);
-            document.getElementById('stat-media-compenso').textContent = formattaEuro(mediaCompenso);
+            document.getElementById('stat-media-compenso').textContent = formattaEuro(mediaCompenso) + star;
+
+            if (incompleteEl) {
+                if (partialMac) {
+                    const href = hrefMacchineSenzaTariffa(macIds, HREF_GESTIONE_MACCHINE);
+                    incompleteEl.style.display = 'block';
+                    incompleteEl.innerHTML = `Costi macchine incompleti: ${macIds.length} mezzi senza tariffa oraria — <a href="${href}">Parco Macchine</a>`;
+                } else {
+                    incompleteEl.style.display = 'none';
+                    incompleteEl.innerHTML = '';
+                }
+            }
 
             tbody.innerHTML = compensi.map(c => {
                 const nomeCompleto = `${c.nome} ${c.cognome}`.trim();
                 const tipoOperaioLabel = tipoOperaioNames[c.tipoOperaio] || c.tipoOperaio || '-';
                 const costoMacchina = c.costoMacchina || 0;
-                const compensoTotale = c.compensoTotale || c.compenso;
+                const compensoTotaleRiga = c.compensoTotale || c.compenso;
+                const rigaPartial = listMacchineSenzaTariffaIds(c.vociMacchineIncomplete || []).length > 0;
+                const starRiga = rigaPartial ? '*' : '';
+                let macCell;
+                if (costoMacchina > 0) {
+                    macCell = formattaEuro(costoMacchina) + starRiga;
+                } else if (rigaPartial) {
+                    macCell = '0.00 €*';
+                } else {
+                    macCell = '-';
+                }
 
                 return `
                     <tr>
@@ -839,8 +910,8 @@
                         <td class="text-right">${formattaOre(c.oreTotali)}</td>
                         <td class="text-right">${c.tariffa.toFixed(2)}</td>
                         <td class="text-right">${formattaEuro(c.compenso)}</td>
-                        <td class="text-right" style="color: ${costoMacchina > 0 ? '#dc3545' : '#999'};">${costoMacchina > 0 ? formattaEuro(costoMacchina) : '-'}</td>
-                        <td class="text-right" style="font-weight: 600; color: #2E8B57;">${formattaEuro(compensoTotale)}</td>
+                        <td class="text-right" style="color: ${costoMacchina > 0 || rigaPartial ? '#dc3545' : '#999'};">${macCell}</td>
+                        <td class="text-right" style="font-weight: 600; color: #2E8B57;">${formattaEuro(compensoTotaleRiga)}${starRiga}</td>
                     </tr>
                 `;
             }).join('');
