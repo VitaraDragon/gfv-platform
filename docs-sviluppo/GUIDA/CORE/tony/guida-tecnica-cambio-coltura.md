@@ -1,9 +1,9 @@
 # Cambio coltura — guida tecnica Tony
 
-**Decisione 3 dic 2026 (Pier)**: lavori aperti vanno chiusi prima del cambio coltura. Dialogo **Cambio coltura** (bottoni Continua / Annulla) elenca lavori aperti; con Continua chiude lavori (sola lettura, libera macchine), chiude impianti vigneto/frutteto, campagne seminativo/orticole. Annulla non salva.
+**Comportamento attuale (codice):** dialogo **Cambio coltura** (`showConfirmDialog`, bottoni **Continua** / **Annulla`) se cambia la **famiglia** di coltura e almeno un lato è vigneto, frutteto o orticole (`cambioCategoriaColtura` in `shared/js/effetti-salvataggio-terreno.js`). Due ortive (stessa famiglia) = nessun dialogo e nessuna chiusura automatica.
 
-Path: `core/js/terreni-events.js`, `shared/js/effetti-salvataggio-terreno.js`. Controller terreni pre-save check.
+Con **Continua** (`preparaEffettiSalvataggioTerreno` / `core/js/terreni-events.js`): salva il terreno; chiude i lavori aperti (stato ≠ `completato` e ≠ `annullato`) via `payloadChiusuraLavoroCambioColtura` → `completato` se avanzamento/ore, altrimenti `annullato` con `motivoChiusura: 'cambio_coltura'` / `chiusoPerCambioColtura`; libera macchine (`liberaMacchineDaLavoro`); chiude impianti vigneto/frutteto aperti (`statoImpianto: 'chiuso'`, `motivoChiusura: 'cambio_coltura'`). **Le campagne orticole non si chiudono** (si leggono i `seminativi` solo per allineare la superficie). **Annulla**: `procedi: false`, nessun salvataggio.
 
-**Stato codice develop 3 dic 2026**: se il controllo per Orticole non è implementato, annotare in guida tecnica **«difetto in attesa PR»** senza toccare il codice. L'utente sa che il comportamento descritto è quello previsto. Regole attuali in guida utente: rr.31 CORE, r.11 sintesi, rr.307-309 tecnica.
+Path: `core/js/terreni-events.js` (~378-479), `shared/js/effetti-salvataggio-terreno.js`, `shared/js/storico-sola-lettura.js`, `shared/js/coltura-terreno.js` (`famigliaColtura`).
 
-Collega a VIGNETO, FRUTTETO, SEMINATIVO, ORTICOLE, CORE.
+Guida utente: `GUIDA/CORE/utente/guida.md`, sintesi CORE; anche VIGNETO / FRUTTETO / ORTICOLE.
