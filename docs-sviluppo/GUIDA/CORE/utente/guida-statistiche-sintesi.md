@@ -1,0 +1,3 @@
+# Statistiche — sintesi per Tony
+
+Pagina **Statistiche**: anno solare (1 gen - 31 dic), nessun confronto anni né annata agraria (solo Report). Blocchi per modulo attivo: Manodopera (ore validate, operai, lavori completati), Conto terzi, Magazzino, Vigneto, Frutteto, Seminativo, Orticole. Numeri reali, conteggi allineati Economici (ore validate per data, ettari terreni attivi, niente doppio conteggio Diario/Manodopera). Senza Report: blocchi visibili, CTA «Vuoi analisi complete? → Abbonamento», mancano costi/euro/margini/export (solo Report). Filtri: anno, Non specificato, archiviati, date gg/mm/aaaa. Ingresso unico: graffetta → Statistiche (statistiche-standalone). Utile senza Report ma meno dettaglio.
