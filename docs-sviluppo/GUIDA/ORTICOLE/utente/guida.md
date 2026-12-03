@@ -131,3 +131,21 @@ Filtri **Terreno** e **Campagna**. Numeri: **Quintali raccolti**, **Resa effetti
 - **«Nessuna campagna trovata»** → create prima una campagna su un terreno con coltura della categoria Ortive.
 - **Una riga di irrigazione, trattamento, concimazione o raccolta non c'è** → controllate terreno ortivo, data dentro l'annata di una campagna di quel terreno e tipo di lavoro della categoria giusta; con più cicli nella stessa annata la riga si aggancia a una sola campagna.
 - **Non trovo la mia varietà** → aggiungetela con **+**; vale solo su questo browser.
+
+---
+
+## Decisioni operative Orticole (3 dic 2026)
+
+### Scelta del ciclo in irrigazione, trattamenti e raccolta
+
+Nelle schede **irrigazione**, **trattamenti** e **raccolta**, il ciclo si sceglie da un **menu a tendina** tra i **cicli attivi** del terreno selezionato. L'elenco mostra solo cicli non chiusi collegati a quel terreno.
+
+### Prodotti revocati nei trattamenti
+
+Se un prodotto fitosanitario risulta **revocato** secondo i dati del Ministero, compare un **avviso** nel form trattamenti. L'avviso informa che il prodotto è revocato, ma **puoi proseguire** con il salvataggio. Non c'è blocco: la registrazione è consentita (es. per trattamenti già eseguiti prima della revoca o per consultare lo storico).
+
+### Cambio coltura di un terreno con lavori aperti
+
+Se cambi la coltura di un terreno (es. da Pomodoro a Zucchine), i **lavori aperti devono essere chiusi prima** del cambio. Il dialogo **Cambio coltura** (con bottoni Continua / Annulla) elenca i lavori aperti e richiede di chiuderli.
+
+**Stato attuale codice (3 dic 2026):** se il codice su develop non lo fa ancora, la regola decisa è scritta qui. Annotazione in guida tecnica: **«difetto in attesa di PR»** senza toccare il codice. L'utente sa che il comportamento descritto è quello previsto, anche se non ancora implementato.

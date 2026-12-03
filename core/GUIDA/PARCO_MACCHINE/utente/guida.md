@@ -236,3 +236,21 @@ Con **Manodopera** attiva, gli stessi mezzi restano collegati anche ai flussi or
 
 - Guida **Core** (dashboard, Diario, Impostazioni) nella stessa documentazione utente.
 - Guida **Manodopera** (quando disponibile) per incroci ore e lavori.
+
+---
+
+## Costo orario mezzi (#560)
+
+La scheda di ogni mezzo (trattore o attrezzo) include un **aiuto** e un pulsante **Calcola una stima** per il costo orario. Il calcolo considera parametri come ammortamento, manutenzione ordinaria, assicurazioni e carburante (per trattori).
+
+### Salvataggio con data di validità e storico
+
+Ogni volta che salvi un costo orario, l'app registra la **data di validità** della tariffa. Lo **storico** delle tariffe precedenti resta consultabile nella scheda del mezzo. Quando calcoli un costo per lavori passati, l'app usa la **tariffa alla data** del lavoro, non quella attuale.
+
+---
+
+## Avviso mezzi senza tariffa in Economici (#562-#566)
+
+Nel Report Economici, se ci sono **trattori o attrezzi senza tariffa**, in alto compare un avviso: **«N mezzi senza tariffa»** con link a **Gestione Macchine**. Toccando il link si apre la lista mezzi; toccando un id si apre la scheda del mezzo dove puoi inserire o aggiornare la tariffa.
+
+Nella colonna costi dei mezzi, dove manca la tariffa compare **«— tariffa mancante»** invece di 0%.

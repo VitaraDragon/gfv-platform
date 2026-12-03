@@ -399,9 +399,9 @@
     {
       "prefix": "core/statistiche-standalone",
       "modules": [
-        "MANODOPERA"
+        "CORE"
       ],
-      "label": "Statistiche lavoratore"
+      "label": "Statistiche core: solo anno solare, nessun confronto anni né annata agraria (solo Report), utile senza Report ma meno dettaglio, blocchi per modulo attivo (Manodopera/CT/Magazzino/Vigneto/Frutteto/Seminativo/Orticole), CTA Abbonamento senza Report, conteggi allineati Economici (ore validate per data, ettari distinti, ore macchina senza doppio conteggio Diario), filtro Non specificato/archiviati, date gg/mm/aaaa, ingresso unico statistiche-standalone"
     },
     {
       "prefix": "modules/manodopera/",
@@ -422,7 +422,7 @@
       "modules": [
         "VIGNETO"
       ],
-      "label": "Modulo vigneto"
+      "label": "Modulo vigneto: Tipo palo elenco fisso senza + né personalizzati (Acciaio zincato caldo/freddo, Corten, Legno castagno/pino trattato, Cemento precompresso, Altro), valori vecchi normalizzati, unità mancante semaforo grigio (anche Frutteto)"
     },
     {
       "prefix": "modules/vendemmia-meccanica/",
@@ -467,7 +467,7 @@
       "modules": [
         "PARCO_MACCHINE"
       ],
-      "label": "Parco macchine"
+      "label": "Parco macchine: aiuto e Calcola stima costo orario, salvataggio con data validità e storico, calcoli datati con tariffa alla data; avviso N mezzi senza tariffa in Economici/Spese (trattori e attrezzi, link Gestione Macchine, apre scheda), — tariffa mancante invece di 0%"
     },
     {
       "prefix": "modules/macchine/",
@@ -2500,7 +2500,7 @@
       "modules": [
         "ORTICOLE"
       ],
-      "label": "Modulo orticole (hub, anagrafica campagne, impianto, lavorazioni, irrigazione, trattamenti, concimazioni, raccolta, statistiche)"
+      "label": "Modulo orticole (hub, anagrafica campagne, impianto, lavorazioni, irrigazione, trattamenti, concimazioni, raccolta, statistiche): irrigazione/trattamenti/raccolta ciclo da menu cicli attivi del terreno, prodotti revocati solo avviso nessun blocco, cambio coltura lavori aperti chiusi prima (decisione Pier 3 dic, difetto in attesa PR se non implementato)"
     },
     {
       "prefix": "tests/orticole-",
