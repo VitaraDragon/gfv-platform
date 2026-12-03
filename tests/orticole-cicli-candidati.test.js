@@ -5,8 +5,10 @@ import { describe, expect, it } from 'vitest';
 import {
   cicliAttiviPerTerrenoData,
   etichettaCicloCampagna,
+  opzioniFiltroCicliCampagna,
   MESSAGGIO_NESSUN_CICLO_ATTIVO
 } from '../modules/orticole/models/OrticolaCampagna.js';
+import { syncCicloCampagnaForm } from '../modules/orticole/js/ciclo-campagna-form.js';
 import { selezionaRigheTrattamento } from '../modules/orticole/models/OrticolaTrattamento.js';
 
 const CAMPAGNE = [
@@ -16,6 +18,7 @@ const CAMPAGNE = [
     campagna: '2025/2026',
     ciclo: 1,
     colturaNome: 'Pomodoro',
+    dataImpiantoPrevista: '2026-03-01',
     stato: 'in_ciclo'
   },
   {
@@ -23,7 +26,8 @@ const CAMPAGNE = [
     terrenoId: 't1',
     campagna: '2025/2026',
     ciclo: 2,
-    colturaNome: 'Lattuga',
+    colturaNome: 'Pomodoro',
+    dataImpiantoPrevista: '2026-05-15',
     stato: 'pianificato'
   },
   {
@@ -39,10 +43,29 @@ const CAMPAGNE = [
     terrenoId: 't2',
     campagna: '2025/2026',
     ciclo: 1,
-    colturaNome: 'Zucchina',
+    colturaNome: 'Pomodoro',
+    dataImpiantoPrevista: '2026-04-01',
     stato: 'in_ciclo'
   }
 ];
+
+function fakeSelect() {
+  return {
+    innerHTML: '',
+    value: '',
+    required: false,
+    hidden: false,
+    disabled: false
+  };
+}
+
+function fakeGroup() {
+  return { hidden: true };
+}
+
+function fakeAvviso() {
+  return { hidden: true, textContent: '' };
+}
 
 describe('Orticole — cicli candidati per Completa', () => {
   it('0 cicli: data fuori annata → lista vuota e messaggio Anagrafica', () => {
@@ -60,7 +83,7 @@ describe('Orticole — cicli candidati per Completa', () => {
     const candidati = cicliAttiviPerTerrenoData('t1', '2026-05-01', soloUno);
     expect(candidati).toHaveLength(1);
     expect(candidati[0].id).toBe('c1');
-    expect(etichettaCicloCampagna(candidati[0])).toBe('2025/2026 · Ciclo 1 · Pomodoro');
+    expect(etichettaCicloCampagna(candidati[0], { campagne: soloUno })).toBe('Pomodoro · 2025/2026');
   });
 
   it('2 cicli stessa annata: entrambi, ordinati per ciclo', () => {
@@ -110,6 +133,115 @@ describe('Orticole — cicli candidati per Completa', () => {
     });
     expect(righe).toHaveLength(1);
     expect(righe[0].campagnaId).toBe('c2');
-    expect(righe[0].colturaNome).toBe('Lattuga');
+    expect(righe[0].colturaNome).toBe('Pomodoro');
+  });
+});
+
+describe('Orticole — etichetta unica ciclo campagna', () => {
+  it('1 ciclo sullo stesso terreno/annata: Coltura · annata', () => {
+    const solo = CAMPAGNE.filter((c) => c.id === 'c-altro');
+    expect(etichettaCicloCampagna(solo[0], { campagne: solo })).toBe('Pomodoro · 2025/2026');
+  });
+
+  it('2 cicli stessa coltura/annata: Coltura · Ciclo N · dal gg/mm/aaaa', () => {
+    expect(etichettaCicloCampagna(CAMPAGNE[0], { campagne: CAMPAGNE }))
+      .toBe('Pomodoro · Ciclo 1 · dal 01/03/2026');
+    expect(etichettaCicloCampagna(CAMPAGNE[1], { campagne: CAMPAGNE }))
+      .toBe('Pomodoro · Ciclo 2 · dal 15/05/2026');
+  });
+
+  it('variante con terreno davanti', () => {
+    expect(etichettaCicloCampagna(CAMPAGNE[0], {
+      campagne: CAMPAGNE,
+      terrenoLabel: 'PROVA 579 A'
+    })).toBe('PROVA 579 A · Pomodoro · Ciclo 1 · dal 01/03/2026');
+    expect(etichettaCicloCampagna(CAMPAGNE[3], {
+      campagne: CAMPAGNE.filter((c) => c.id === 'c-altro'),
+      terrenoLabel: 'Campo Nord'
+    })).toBe('Campo Nord · Pomodoro · 2025/2026');
+  });
+
+  it('filtro: una voce per ciclo, Tutti i cicli, ordine terreno poi data', () => {
+    const labels = new Map([
+      ['t1', 'PROVA 579 A'],
+      ['t2', 'Campo Nord']
+    ]);
+    const opzioni = opzioniFiltroCicliCampagna({
+      righe: [
+        { campagnaId: 'c2', terrenoId: 't1' },
+        { campagnaId: 'c1', terrenoId: 't1' },
+        { campagnaId: 'c-altro', terrenoId: 't2' },
+        { campagnaId: 'c1', terrenoId: 't1' }
+      ],
+      campagne: CAMPAGNE,
+      getTerrenoLabel: (id) => labels.get(id) || id
+    });
+    expect(opzioni.map((o) => o.value)).toEqual(['c-altro', 'c1', 'c2']);
+    expect(opzioni[0].label).toBe('Campo Nord · Pomodoro · 2025/2026');
+    expect(opzioni[1].label).toBe('PROVA 579 A · Pomodoro · Ciclo 1 · dal 01/03/2026');
+    expect(opzioni[2].label).toBe('PROVA 579 A · Pomodoro · Ciclo 2 · dal 15/05/2026');
+  });
+
+  it('Completa 2+ cicli: etichette senza terreno, select vuoto di default', () => {
+    const selectEl = fakeSelect();
+    const groupEl = fakeGroup();
+    const result = syncCicloCampagnaForm({
+      groupEl,
+      selectEl,
+      avvisoEl: fakeAvviso(),
+      terrenoId: 't1',
+      dataIso: '2026-05-20',
+      campagne: CAMPAGNE,
+      locked: false
+    });
+    expect(groupEl.hidden).toBe(false);
+    expect(selectEl.required).toBe(true);
+    expect(selectEl.value).toBe('');
+    expect(selectEl.innerHTML).toContain('Seleziona ciclo');
+    expect(selectEl.innerHTML).toContain('Pomodoro · Ciclo 1 · dal 01/03/2026');
+    expect(selectEl.innerHTML).toContain('Pomodoro · Ciclo 2 · dal 15/05/2026');
+    expect(selectEl.innerHTML).not.toContain('PROVA');
+    expect(result.ok).toBe(false);
+  });
+
+  it('Modifica con campagnaId: sola lettura con etichetta', () => {
+    const selectEl = fakeSelect();
+    const groupEl = fakeGroup();
+    const result = syncCicloCampagnaForm({
+      groupEl,
+      selectEl,
+      avvisoEl: fakeAvviso(),
+      terrenoId: 't1',
+      dataIso: '2026-05-20',
+      campagne: CAMPAGNE,
+      preferredId: 'c2',
+      locked: true
+    });
+    expect(groupEl.hidden).toBe(false);
+    expect(selectEl.disabled).toBe(true);
+    expect(selectEl.required).toBe(false);
+    expect(selectEl.innerHTML).toContain('Pomodoro · Ciclo 2 · dal 15/05/2026');
+    expect(result.ok).toBe(true);
+    expect(result.campagnaId).toBe('c2');
+  });
+
+  it('Modifica senza ciclo: sola lettura «—»', () => {
+    const selectEl = fakeSelect();
+    const groupEl = fakeGroup();
+    const result = syncCicloCampagnaForm({
+      groupEl,
+      selectEl,
+      avvisoEl: fakeAvviso(),
+      terrenoId: 't1',
+      dataIso: '2026-05-20',
+      campagne: CAMPAGNE,
+      preferredId: null,
+      locked: true
+    });
+    expect(groupEl.hidden).toBe(false);
+    expect(selectEl.disabled).toBe(true);
+    expect(selectEl.innerHTML).toContain('—');
+    expect(result.ok).toBe(true);
+    expect(result.campagnaId).toBeNull();
   });
 });

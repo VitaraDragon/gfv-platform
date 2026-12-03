@@ -1,6 +1,15 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-03 — Orticole create-from-lavoro solo 1 ciclo.**
+**Ultimo aggiornamento documentazione: 2026-12-03 — Orticole etichetta ciclo leggibile.**
+
+## 2026-12-03 — Orticole: etichetta unica e leggibile del ciclo campagna
+
+Su `fix/orticole-etichetta-ciclo-leggibile` (PR verso develop, base `078504c3` / #581 + #579). Nessun merge, nessun deploy. Niente Tony/functions/rules/indici/Stripe. LANDING_ATTIVA / TONY_BUSSA_ATTIVO / URL_SITO / DOMINIO_CONFERMATO invariati. Dati e layout invariati; nessuna migrazione.
+
+- Helper unico `etichettaCicloCampagna` (+ `opzioniFiltroCicliCampagna`): 1 ciclo → «Coltura · annata»; 2+ → «Coltura · Ciclo N · dal gg/mm/aaaa»; variante con terreno davanti.
+- Filtro Campagna Trattamenti/Concimazioni: una voce per ciclo, terreno davanti, ordine terreno/data, «Tutti i cicli»; filtra ancora per `campagnaId`.
+- Completa (Irrigazione/Trattamenti/Concimazioni/Raccolta): etichette senza terreno; Modifica mostra il ciclo in sola lettura (o «—» se assente).
+- Test mirati su etichette, filtro, Completa 2+ e Modifica.
 
 ## 2026-12-03 — Orticole: trattamento/concimazione da lavoro solo con 1 ciclo attivo
 
