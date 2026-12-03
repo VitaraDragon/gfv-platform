@@ -20,15 +20,18 @@ import {
 import { applyDiarioVsLavoroCta } from '../../../core/config/manodopera-diario-gate.js';
 import { etichettaTerrenoStorico, terreniOperativi } from '../../../shared/js/terreno-archivio.js';
 import { htmlAzioniRegistro, isRegistroSolaLettura } from '../../../shared/js/storico-sola-lettura.js';
+import { leggiCampagnaIdDalForm, syncCicloCampagnaForm } from './ciclo-campagna-form.js';
 
 const DIARIO_HREF = '../../../core/attivita-standalone.html';
 const LAVORI_HREF = '../../../core/admin/gestione-lavori-standalone.html';
 
 let terreni = [];
+let campagne = [];
 let righe = [];
 let visible = [];
 let hasManodopera = false;
 let editingRow = null;
+let cicloSync = null;
 
 function escapeHtml(value) {
   return String(value == null ? '' : value)
@@ -212,6 +215,26 @@ function closeModal() {
   const modal = document.getElementById('modal-irrigazione');
   if (modal) modal.style.display = 'none';
   editingRow = null;
+  cicloSync = null;
+}
+
+function syncCicloModal(row, irrigazione) {
+  const locked = !!(irrigazione && irrigazione.campagnaId);
+  const preferredId = locked
+    ? irrigazione.campagnaId
+    : null;
+  const submitEl = document.querySelector('#form-irrigazione button[type="submit"]');
+  cicloSync = syncCicloCampagnaForm({
+    groupEl: document.getElementById('irrigazione-ciclo-group'),
+    selectEl: document.getElementById('irrigazione-ciclo'),
+    avvisoEl: document.getElementById('irrigazione-ciclo-avviso'),
+    submitEl,
+    terrenoId: row.terrenoId,
+    dataIso: row.data,
+    campagne,
+    preferredId,
+    locked
+  });
 }
 
 function openModal(row) {
@@ -248,6 +271,7 @@ function openModal(row) {
       campagnaLabel(row)
     ].filter(Boolean).join(' · ');
   }
+  syncCicloModal(row, irrigazione);
   const modal = document.getElementById('modal-irrigazione');
   if (modal) modal.style.display = 'flex';
   prefillCosti(row, irrigazione);
@@ -285,10 +309,15 @@ async function onSubmit(event) {
   if (!editingRow) return;
   const row = editingRow;
   const irrigazione = row.irrigazione;
+  const scelta = leggiCampagnaIdDalForm(document.getElementById('irrigazione-ciclo'), cicloSync);
+  if (!scelta.ok || !scelta.campagnaId) {
+    window.alert(scelta.messaggio || 'Seleziona il ciclo campagna.');
+    return;
+  }
   try {
     await saveIrrigazioneOrticole({
       id: irrigazione ? irrigazione.id : null,
-      campagnaId: row.campagnaId,
+      campagnaId: scelta.campagnaId,
       terrenoId: row.terrenoId,
       lavoroId: row.lavoroId,
       attivitaId: row.attivitaId,
@@ -335,6 +364,7 @@ async function loadRighe() {
   if (loadingDiv) loadingDiv.style.display = 'block';
   const data = await listRigheIrrigazione({ includeLavori: hasManodopera });
   terreni = data.terreni || [];
+  campagne = data.campagne || [];
   righe = data.righe || [];
   populateFilters();
   applyFilters();

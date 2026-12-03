@@ -17,6 +17,7 @@ import { applyDiarioVsLavoroCta } from '../../../core/config/manodopera-diario-g
 import { etichettaTerrenoStorico } from '../../../shared/js/terreno-archivio.js';
 import { apriConAvviso, bindAzioniLista, mostraArchiviatiSelezionato, terreniPerFiltro } from '../../../shared/js/filtri-storico.js';
 import { htmlAzioniRegistro, isRegistroSolaLettura } from '../../../shared/js/storico-sola-lettura.js';
+import { leggiCampagnaIdDalForm, syncCicloCampagnaForm } from './ciclo-campagna-form.js';
 import { aliasColturaScheda, colturaSchedaRegistro } from '../../../core/config/registro-trattamenti-specie.js';
 import {
   aziendaDaTenant,
@@ -89,11 +90,13 @@ let registro = REGISTRI.trattamenti;
 let utenteRegistroNome = '';
 
 let terreni = [];
+let campagne = [];
 let righe = [];
 let visible = [];
 let hasManodopera = false;
 let hasMagazzino = false;
 let editingRow = null;
+let cicloSync = null;
 let listProdottiAnagrafica = [];
 
 function escapeHtml(value) {
@@ -610,10 +613,28 @@ async function openModal(row) {
   await apriConAvviso(() => compilaModuloTrattamento(row), (messaggio) => alert(messaggio));
 }
 
+function syncCicloModal(row, trattamento) {
+  const locked = !!(trattamento && trattamento.campagnaId);
+  const preferredId = locked ? trattamento.campagnaId : null;
+  const submitEl = document.querySelector('#form-trattamento button[type="submit"]');
+  cicloSync = syncCicloCampagnaForm({
+    groupEl: document.getElementById('trattamento-ciclo-group'),
+    selectEl: document.getElementById('trattamento-ciclo'),
+    avvisoEl: document.getElementById('trattamento-ciclo-avviso'),
+    submitEl,
+    terrenoId: row.terrenoId,
+    dataIso: row.data,
+    campagne,
+    preferredId,
+    locked
+  });
+}
+
 async function compilaModuloTrattamento(row) {
   editingRow = row;
   const trattamento = row.trattamento;
   document.getElementById('trattamento-id').value = trattamento ? trattamento.id || '' : '';
+  syncCicloModal(row, trattamento);
   const superficie = document.getElementById('trattamento-superficie');
   if (superficie) {
     superficie.value = superficieDefault(row);
@@ -694,6 +715,7 @@ async function compilaModuloTrattamento(row) {
 
 function closeModal() {
   editingRow = null;
+  cicloSync = null;
   const modal = document.getElementById('modal-trattamento');
   if (modal) modal.classList.remove('active');
 }
@@ -764,10 +786,15 @@ async function onSubmit(event) {
   const registra = scaricoGroup && scaricoGroup.style.display !== 'none'
     ? !!document.getElementById('trattamento-registra-scarico-magazzino')?.checked
     : undefined;
+  const scelta = leggiCampagnaIdDalForm(document.getElementById('trattamento-ciclo'), cicloSync);
+  if (!scelta.ok || !scelta.campagnaId) {
+    alert(scelta.messaggio || 'Seleziona il ciclo campagna.');
+    return;
+  }
   try {
     await saveTrattamentoOrticole({
       id: document.getElementById('trattamento-id').value || null,
-      campagnaId: editingRow.campagnaId,
+      campagnaId: scelta.campagnaId,
       terrenoId: editingRow.terrenoId,
       lavoroId: editingRow.lavoroId,
       attivitaId: editingRow.attivitaId,
@@ -834,6 +861,7 @@ async function loadRighe() {
     });
     await loadProdottiAnagrafica();
     terreni = data.terreni || [];
+    campagne = data.campagne || [];
     righe = data.righe || [];
     const emptyState = document.getElementById('empty-state');
     const avviso = emptyState && emptyState.querySelector('[data-load-error]');

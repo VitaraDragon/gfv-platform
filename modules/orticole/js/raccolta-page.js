@@ -19,15 +19,18 @@ import {
 import { applyDiarioVsLavoroCta } from '../../../core/config/manodopera-diario-gate.js';
 import { etichettaTerrenoStorico, terreniOperativi } from '../../../shared/js/terreno-archivio.js';
 import { htmlAzioniRegistro, isRegistroSolaLettura } from '../../../shared/js/storico-sola-lettura.js';
+import { leggiCampagnaIdDalForm, syncCicloCampagnaForm } from './ciclo-campagna-form.js';
 
 const DIARIO_HREF = '../../../core/attivita-standalone.html';
 const LAVORI_HREF = '../../../core/admin/gestione-lavori-standalone.html';
 
 let terreni = [];
+let campagne = [];
 let righe = [];
 let visible = [];
 let hasManodopera = false;
 let editingRow = null;
+let cicloSync = null;
 
 function escapeHtml(value) {
   return String(value == null ? '' : value)
@@ -222,6 +225,24 @@ function closeModal() {
   if (modal) modal.style.display = 'none';
   svuotaBoxCarenza();
   editingRow = null;
+  cicloSync = null;
+}
+
+function syncCicloModal(row, raccolta) {
+  const locked = !!(raccolta && raccolta.campagnaId);
+  const preferredId = locked ? raccolta.campagnaId : null;
+  const submitEl = document.querySelector('#form-raccolta button[type="submit"]');
+  cicloSync = syncCicloCampagnaForm({
+    groupEl: document.getElementById('raccolta-ciclo-group'),
+    selectEl: document.getElementById('raccolta-ciclo'),
+    avvisoEl: document.getElementById('raccolta-ciclo-avviso'),
+    submitEl,
+    terrenoId: row.terrenoId,
+    dataIso: row.data,
+    campagne,
+    preferredId,
+    locked
+  });
 }
 
 function openModal(row) {
@@ -259,6 +280,7 @@ function openModal(row) {
       campagnaLabel(row)
     ].filter(Boolean).join(' · ');
   }
+  syncCicloModal(row, raccolta);
   aggiornaResa();
   const modal = document.getElementById('modal-raccolta');
   if (modal) modal.style.display = 'flex';
@@ -266,11 +288,12 @@ function openModal(row) {
   import('../../../shared/js/avviso-carenza-raccolta.js').then(async (mod) => {
     const { colturaSchedaRegistro } = await import('../../../core/config/registro-trattamenti-specie.js');
     const coltura = colturaSchedaRegistro({ modulo: 'orticole', colturaNome: row.colturaNome }) || row.colturaNome || '';
+    const campagnaId = (cicloSync && cicloSync.campagnaId) || row.campagnaId;
     return mod.aggiornaAvvisoCarenzaDaRiga({
       box: document.getElementById('avviso-carenza-raccolta'),
       dataRaccolta: mod.dataRaccoltaPerCarenza(row, row.data),
       terrenoId: row.terrenoId,
-      campagnaId: row.campagnaId,
+      campagnaId,
       coltura,
       verbo: 'raccogliere'
     });
@@ -312,10 +335,15 @@ async function onSubmit(event) {
   if (!editingRow) return;
   const row = editingRow;
   const raccolta = row.raccolta;
+  const scelta = leggiCampagnaIdDalForm(document.getElementById('raccolta-ciclo'), cicloSync);
+  if (!scelta.ok || !scelta.campagnaId) {
+    window.alert(scelta.messaggio || 'Seleziona il ciclo campagna.');
+    return;
+  }
   try {
     await saveRaccoltaOrticole({
       id: raccolta ? raccolta.id : null,
-      campagnaId: row.campagnaId,
+      campagnaId: scelta.campagnaId,
       terrenoId: row.terrenoId,
       lavoroId: row.lavoroId,
       attivitaId: row.attivitaId,
@@ -363,6 +391,7 @@ async function loadRighe() {
   if (loadingDiv) loadingDiv.style.display = 'block';
   const data = await listRigheRaccolta({ includeLavori: hasManodopera });
   terreni = data.terreni || [];
+  campagne = data.campagne || [];
   righe = data.righe || [];
   populateFilters();
   applyFilters();

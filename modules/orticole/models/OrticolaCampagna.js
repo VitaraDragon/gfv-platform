@@ -8,6 +8,7 @@
  */
 
 import { COLTURE_PREDEFINITE } from '../../../core/config/app-catalog-seed-data.js';
+import { intervalloCampagna } from './OrticolaSpese.js';
 
 export const ORTICOLA_CAMPAGNA_STATI = [
   'pianificato',
@@ -97,6 +98,47 @@ export function defaultCampagnaLabel(now = new Date()) {
   const month = now.getMonth();
   if (month >= 8) return `${y}/${y + 1}`;
   return `${y - 1}/${y}`;
+}
+
+/** Avviso quando non c’è un ciclo attivo per la data del lavoro. */
+export const MESSAGGIO_NESSUN_CICLO_ATTIVO =
+  'Nessun ciclo attivo per questo terreno nella campagna della data. Crea prima il ciclo in Anagrafica campagne.';
+
+/**
+ * Cicli non chiusi del terreno la cui annata (1 set–31 ago) contiene la data.
+ * Ordinati per ciclo (1, 2).
+ *
+ * @param {string} terrenoId
+ * @param {string} dataIso
+ * @param {Array} campagne
+ * @returns {Array}
+ */
+export function cicliAttiviPerTerrenoData(terrenoId, dataIso, campagne) {
+  if (!terrenoId || !dataIso) return [];
+  return (campagne || [])
+    .filter((campagna) => {
+      if (!campagna || String(campagna.terrenoId || '') !== String(terrenoId)) return false;
+      if (String(campagna.stato || '') === 'chiuso') return false;
+      const range = intervalloCampagna(campagna.campagna);
+      return !!(range && dataIso >= range.inizio && dataIso <= range.fine);
+    })
+    .slice()
+    .sort((a, b) => normalizeCiclo(a.ciclo) - normalizeCiclo(b.ciclo));
+}
+
+/**
+ * Etichetta menu: campagna · ciclo N · coltura.
+ * @param {object} campagna
+ * @returns {string}
+ */
+export function etichettaCicloCampagna(campagna) {
+  if (!campagna) return '';
+  const parti = [
+    campagna.campagna || '',
+    campagna.ciclo != null ? `Ciclo ${normalizeCiclo(campagna.ciclo)}` : '',
+    campagna.colturaNome || ''
+  ].filter(Boolean);
+  return parti.join(' · ');
 }
 
 const NOMI_COLTURE_ORTIVE = new Set(
