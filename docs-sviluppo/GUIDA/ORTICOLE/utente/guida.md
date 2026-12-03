@@ -70,10 +70,13 @@ Nel campo **Varietà** scegliete dall'elenco proposto per la coltura (per esempi
 Lavorazioni, irrigazione, trattamenti, concimazioni e raccolta **non hanno un «Nuovo» in alto**: le righe compaiono da sole quando esiste un'**attività nel Diario** (**Registra nel diario**) oppure, con **Manodopera** attivo, un **lavoro** (**Nuovo lavoro**), con queste condizioni:
 
 - il **terreno** è un terreno ortivo;
-- esiste una **campagna** di quel terreno la cui annata (1 settembre – 31 agosto) comprende la data: il collegamento è **automatico** alla prima campagna trovata (non c’è un menu di scelta del ciclo); senza campagna o con data fuori annata la riga **non compare**;
 - il **tipo di lavoro** appartiene alla categoria giusta (per esempio Irrigazione, Trattamenti, Concimazione, Raccolta).
 
-Il select **Campagna** in queste pagine filtra solo l’elenco, non sceglie il ciclo al salvataggio.
+Il **ciclo campagna** si sceglie (o si conferma) in **Completa**: al massimo **due cicli** per terreno e annata (1 settembre – 31 agosto). Con **un solo ciclo** attivo nell’annata della data è scelto in automatico; con **due cicli** compare **Ciclo campagna \*** con «Seleziona ciclo» e senza scelta non si salva; con **nessun ciclo** attivo compare «Nessun ciclo attivo per questo terreno nella campagna della data. Crea prima il ciclo in Anagrafica campagne.» (la riga resta in elenco, ma non si salva).
+
+**Trattamenti** e **Concimazioni** possono nascere in automatico dal lavoro **solo** se c’è esattamente **un** ciclo attivo; con zero o due cicli usate **Completa** dalla riga. **Irrigazione** e **Raccolta** non nascono mai dal lavoro: sempre **Completa**.
+
+In **Trattamenti** e **Concimazioni** il filtro **Campagna** ha «Tutti i cicli» e una voce per ogni ciclo con righe (nome del terreno davanti). In **Modifica** il ciclo è in sola lettura («—» se manca). I record già salvati non cambiano.
 
 Se l’elenco di Trattamenti o Concimazioni è vuoto leggete il promemoria: «Registra un’attività nel Diario, di categoria Trattamenti (o Concimazione), sul terreno a ortive già collegato a una campagna. Poi torna in questa pagina e premi Completa…»; con **Manodopera** attiva compare anche «oppure un lavoro con Nuovo lavoro in Gestione Lavori». Se i dati non si caricano leggete «Non riesco a caricare i dati. Ricarica la pagina.»
 
@@ -131,16 +134,22 @@ Filtri **Terreno** e **Campagna**. Numeri: **Quintali raccolti**, **Resa effetti
 
 - **Non vedo Orticole nel pulsante moduli** → il modulo non è attivo: **Abbonamento**.
 - **«Nessuna campagna trovata»** → create prima una campagna su un terreno con coltura della categoria Ortive.
-- **Una riga di irrigazione, trattamento, concimazione o raccolta non c'è** → controllate terreno ortivo, data dentro l'annata di una campagna di quel terreno e tipo di lavoro della categoria giusta; con due cicli nella stessa annata si aggancia al primo, senza menu di scelta.
+- **Una riga di irrigazione, trattamento, concimazione o raccolta non c'è** → controllate terreno ortivo e tipo di lavoro della categoria giusta (Diario o lavoro con Manodopera). Se la riga c’è ma in **Completa** non salvate: create il ciclo in **Anagrafica campagne**, oppure scegliete il ciclo quando ce ne sono due.
 - **Non trovo la mia varietà** → aggiungetela con **+**; vale solo su questo browser.
 
 ---
 
 ## Comportamento attuale Orticole
 
-### Collegamento del ciclo in irrigazione, trattamenti e raccolta
+### Collegamento del ciclo in irrigazione, trattamenti, concimazioni e raccolta
 
-Non c’è un menu di scelta del ciclo. Irrigazione, trattamenti e raccolta non si creano da quelle pagine: partite da un lavoro o da un’attività di diario sul terreno, poi **Completa**. Il ciclo (campagna) si collega **in automatico** alla prima campagna del terreno la cui annata (1 settembre – 31 agosto) contiene la data. Con **0 cicli** o data fuori dall’annata la riga **non compare** in elenco; con **2 cicli** nella stessa annata vince il primo (l’utente non sceglie). Il select **Campagna** in pagina filtra solo l’elenco.
+Irrigazione, trattamenti, concimazioni e raccolta non si creano con un «Nuovo» su quelle pagine: partite da un lavoro o da un’attività di diario sul terreno, poi **Completa**. Massimo **due cicli** per terreno e annata.
+
+In **Completa**: con **1 ciclo** attivo nell’annata (1 settembre – 31 agosto) della data, il ciclo è scelto in automatico; con **2 cicli** compare **Ciclo campagna \*** con «Seleziona ciclo» (senza scelta non si salva); con **0 cicli** compare «Nessun ciclo attivo per questo terreno nella campagna della data. Crea prima il ciclo in Anagrafica campagne.» — la riga resta in elenco ma non si salva.
+
+**Trattamenti** e **Concimazioni** nascono dal lavoro in automatico solo con esattamente **1 ciclo** attivo; con 0 o 2+ usate **Completa**. **Irrigazione** e **Raccolta** non nascono mai dal lavoro.
+
+Etichette: un solo ciclo nell’annata → «Pomodoro · 2026/2027»; due cicli → «Pomodoro · Ciclo N · dal gg/mm/aaaa» (la data solo se il ciclo ce l’ha). Filtro **Campagna** in Trattamenti e Concimazioni: «Tutti i cicli» e una voce per ciclo (terreno davanti). In **Modifica** il ciclo è in sola lettura («—» se manca). I record esistenti non cambiano.
 
 ### Prodotti revocati nei trattamenti
 

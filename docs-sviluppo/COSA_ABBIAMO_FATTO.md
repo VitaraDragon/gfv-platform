@@ -1,6 +1,13 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-03 — Orticole etichetta ciclo leggibile.**
+**Ultimo aggiornamento documentazione: 2026-12-03 — Guide Orticole ciclo campagna.**
+
+## 2026-12-03 — Guide Orticole: ciclo campagna (Completa, da lavoro, etichette)
+
+Su `docs/guide-orticole-ciclo` (PR verso develop). Solo documentazione GUIDA/ORTICOLE (+ mirror `core/GUIDA/`) e questa voce. Nessun merge, nessun deploy. Niente codice/functions/rules/indici/Stripe. LANDING_ATTIVA / TONY_BUSSA_ATTIVO / URL_SITO / DOMINIO_CONFERMATO invariati.
+
+- Guida utente + sintesi + tecnica Tony: menu ciclo in Completa (1 auto / 2 obbliga scelta / 0 avviso, riga in lista); max 2 cicli; Trattamenti/Concimazioni da lavoro solo con 1 ciclo attivo; Irrigazione/Raccolta mai da lavoro; etichette e filtro «Tutti i cicli»; Modifica sola lettura; prodotti revocati e cambio coltura invariati.
+- Allineato al codice già su main/develop (#579/#581/#583); rimossa la frase «vince il primo ciclo».
 
 ## 2026-12-03 — Orticole: etichetta unica e leggibile del ciclo campagna
 
