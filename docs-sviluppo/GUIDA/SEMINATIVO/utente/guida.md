@@ -211,7 +211,7 @@ Aprite **Statistiche e Grafici** dalla dashboard: impostate i **filtri** in pagi
 
 - **Quintali raccolti** (totale e per campagna)
 - **Resa effettiva (qli/ha)** calcolata dalle raccolte registrate (la resa prevista dell'anagrafica resta a parte)
-- **Costi di campagna** (semina, lavorazioni, trattamenti, concimazioni, raccolta)
+- **Costi di campagna** (semina, lavorazioni, trattamenti, concimazioni, raccolta). **Ore e costi manodopera:** contano solo le ore validate (con data dell'ora nel periodo), anche su lavori non ancora completati.
 - **Grafici** di confronto tra campagne, anni e colture
 
 ---

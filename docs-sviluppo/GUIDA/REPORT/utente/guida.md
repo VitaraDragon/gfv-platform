@@ -35,7 +35,7 @@ Il modulo **Report** raccoglie viste e export per area (terreni, colture, …). 
 
 ## Mini-guida report Terreni
 
-1. Dall’hub toccate **Terreni**.  
+1. Dall'hub toccate **Terreni**.  
 2. Esplorate stato campi, confronti di annata e input/ore sul terreno selezionato (come da etichette in pagina).  
 3. Se mancano dati, verificate **Terreni** e i registri di lavoro/diario.
 
@@ -43,13 +43,14 @@ Il modulo **Report** raccoglie viste e export per area (terreni, colture, …). 
 
 ## Mini-guida report Economici
 
-1. Dall’hub toccate **Economici**.  
+1. Dall'hub toccate **Economici**.  
 2. Scegliete il **periodo** (annata agraria, anno solare o intervallo), eventualmente **terreno** e **coltura**. Cambiando solo terreno/coltura la tabella si aggiorna subito senza ricaricare tutto il periodo.  
 3. In alto vedete i **riquadri** (totale costi con barretta e percentuali per categoria che sommano a 100, €/ha sui terreni attribuiti allineato a tabella ed export, ore, voci incomplete), i **grafici** (ciambella per categoria, barre impilate per terreno, andamento mensile impilato per categoria) e poi la tabella. Su telefono la tabella diventa **schede** per terreno × coltura.  
-4. Le colonne di costo sono **Manodopera**, **Macchine**, **Prodotti** e **Carburante** (uscite magazzino / prodotti trattamento riconosciuti come carburante; il resto resta in Prodotti; in grafici e legende il Carburante è in giallo ambra, distinto dall’ambra delle Macchine). Manodopera e macchine compaiono prima; prodotti e carburante possono arrivare un attimo dopo («Sto caricando i prodotti…»). Cambiando il **periodo** restano applicati terreno e coltura già scelti (tabella, grafici, riquadri ed export).  
-5. Tocca una **riga** o una colonna di costo (anche una scheda sul telefono) per il **dettaglio voci**: data, origine, descrizione e importo; dove manca il prezzo compare «prezzo mancante». Vale anche per **Non attribuito a un terreno**.  
-6. Se il totale è parziale compare un **avviso in alto** e l’asterisco (*) sulle cifre; «—» solo se non c’è alcun valore noto.  
-7. **Esporta Excel** esporta **esattamente ciò che vedi** (filtri inclusi), con colonna **Carburante**: fogli Dettaglio, Per coltura, Totale azienda, **Voci** e Note. In questa scheda non ci sono ricavi né margine.
+4. Le colonne di costo sono **Manodopera**, **Macchine**, **Prodotti** e **Carburante** (uscite magazzino / prodotti trattamento riconosciuti come carburante; il resto resta in Prodotti; in grafici e legende il Carburante è in giallo ambra, distinto dall'ambra delle Macchine). Manodopera e macchine compaiono prima; prodotti e carburante possono arrivare un attimo dopo («Sto caricando i prodotti…»). Cambiando il **periodo** restano applicati terreno e coltura già scelti (tabella, grafici, riquadri ed export).  
+5. **Ore e costi manodopera:** contano solo le ore validate (con data dell'ora nel periodo), anche su lavori non ancora completati. Se un'ora non è validata o cade fuori dal periodo selezionato, non compare nei costi.  
+6. Tocca una **riga** o una colonna di costo (anche una scheda sul telefono) per il **dettaglio voci**: data, origine, descrizione e importo; dove manca il prezzo compare «prezzo mancante». Vale anche per **Non attribuito a un terreno**.  
+7. Se il totale è parziale compare un **avviso in alto** e l'asterisco (*) sulle cifre; «—» solo se non c'è alcun valore noto. L'asterisco (*) **sul nome del terreno** indica che manca l'anagrafica coltura specifica (vigneto, frutteto o campagna): le ore e i costi di quel terreno compaiono qui in Economici e nelle Statistiche generali, ma **non** nelle Statistiche del modulo specifico (Vigneto, Frutteto, Seminativo, Orticole). Le note a fondo pagina spiegano la riconciliazione.  
+8. **Esporta Excel** esporta **esattamente ciò che vedi** (filtri inclusi), con colonna **Carburante**: fogli Dettaglio, Per coltura, Totale azienda, **Voci** e Note. In questa scheda non ci sono ricavi né margine.
 
 ---
 

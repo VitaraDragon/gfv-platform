@@ -231,7 +231,7 @@ Stessa struttura della pagina **Trattamenti**, con righe da lavori/attività con
 
 ### Statistiche e grafici
 
-Aprite **Statistiche e Grafici** dalla dashboard: impostate i **filtri** e usate i comandi di **aggiornamento** previsti in pagina prima di leggere tabelle e grafici.
+Aprite **Statistiche e Grafici** dalla dashboard: impostate i **filtri** e usate i comandi di **aggiornamento** previsti in pagina prima di leggere tabelle e grafici. **Ore e costi manodopera:** contano solo le ore validate (con data dell'ora nel periodo), anche su lavori non ancora completati. Se un'ora non è validata o cade fuori dal periodo selezionato, non compare nei costi.
 
 ### Pianifica nuovo impianto: passo per passo
 

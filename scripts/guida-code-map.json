@@ -491,6 +491,13 @@
       "label": "Vendemmia meccanica"
     },
     {
+      "prefix": "shared/js/riconciliazione-terreni-coltura.js",
+      "modules": [
+        "REPORT"
+      ],
+      "label": "Classificazione terreni aziendali vs anagrafiche coltura (attribuito, modulo inattivo, senza anagrafica)"
+    },
+    {
       "prefix": "modules/report/",
       "modules": [
         "REPORT"
