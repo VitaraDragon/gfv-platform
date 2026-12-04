@@ -1,6 +1,16 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-04 — Tony: Segna ore durata/orari e etichette stato.**
+**Ultimo aggiornamento documentazione: 2026-12-04 — Tony: Segna ore durata, #id, fino alle, bolla originale.**
+
+## 2026-12-04 — Tony: Segna ore «N ore», #numero, fino alle, bolla digitata
+
+Su `fix/tony-segna-ore-durata-nomi` (PR verso develop). Nessun merge, nessun deploy. Solo client Tony. Niente functions/rules/indici/Stripe/LANDING. `simulator/manifest.json` non toccato.
+
+- «segna N ore» / «ho lavorato N ore» apre il ramo durata anche senza intervista; durata in sospeso anche dopo il nome del lavoro.
+- Token `#numero` distinguono lavori omonimi; `eRichiestaOreNuova` accetta «su <lavoro>».
+- «fino/finito/finisco alle H» → orario di fine; chiede l’inizio; «fino» non è refuso di «fine».
+- Timer proattivi annullati su ogni messaggio locale Segna ore; bolla utente = testo digitato (riparazione STT solo al motore).
+- Build client: `2026-12-04c` (un solo loader). Test match/engine/local-engine.
 
 ## 2026-12-04 — Tony: tenant e moduli dal server su documenti e voce
 

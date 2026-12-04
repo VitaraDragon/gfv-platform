@@ -311,6 +311,11 @@ describe('tony-segna-ora-local-engine', () => {
     expect(etichettaDurataOreSegnaOre(2.5)).toBe('2 ore e mezza');
   });
 
+  it('segna 2 ore su X è durata riconosciuta (ramo senza intervista)', () => {
+    expect(estraiDurataOreSegnaOre('segna 2 ore su PROVA sostituto #239')).toEqual({ ore: 2, pausaMin: null });
+    expect(calcolaFineDaDurata('08:00', 2, 0)).toBe('10:00');
+  });
+
   it('calcolaFineDaDurata — inizio + durata + pausa', () => {
     expect(calcolaFineDaDurata('07:00', 2, 0)).toBe('09:00');
     expect(calcolaFineDaDurata('7', 2, 15)).toBe('09:15');
