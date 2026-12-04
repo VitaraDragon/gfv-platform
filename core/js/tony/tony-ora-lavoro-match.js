@@ -483,7 +483,8 @@ export function inserisciDataNelRiepilogo(testo, dataTesto) {
 /**
  * «Tutto pronto» esce solo se il lavoro è unico, il testo ha il nome e ha la data.
  * Se manca la data ma ci viene passata, il testo viene riscritto.
- * @param {{ esito?: { stato?: string, lavoro?: object|null }|null, nomeLavoro?: string, testo?: string, domanda?: string, dataTesto?: string, dataIso?: string, oggiIso?: string }} input
+ * Se startVal/endVal sono passati, entrambi devono essere valorizzati.
+ * @param {{ esito?: { stato?: string, lavoro?: object|null }|null, nomeLavoro?: string, testo?: string, domanda?: string, dataTesto?: string, dataIso?: string, oggiIso?: string, startVal?: string, endVal?: string }} input
  * @returns {{ ammesso: boolean, testo: string }}
  */
 export function riepilogoSegnaOreAmmesso(input) {
@@ -492,6 +493,11 @@ export function riepilogoSegnaOreAmmesso(input) {
   const esito = input && input.esito;
   const domanda = String((input && input.domanda) || '').trim() || 'Su quale lavoro segno le ore?';
   if (!/tutto\s+pronto/i.test(testo)) return { ammesso: true, testo };
+  if (input && (Object.prototype.hasOwnProperty.call(input, 'startVal') || Object.prototype.hasOwnProperty.call(input, 'endVal'))) {
+    const startVal = String(input.startVal || '').trim();
+    const endVal = String(input.endVal || '').trim();
+    if (!startVal || !endVal) return { ammesso: false, testo: domanda };
+  }
   const unico = !!(esito && esito.stato === 'unico' && esito.lavoro);
   let dataTesto = String((input && input.dataTesto) || '').trim();
   if (!dataTesto && input && input.dataIso) {

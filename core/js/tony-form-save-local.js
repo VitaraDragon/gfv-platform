@@ -9,7 +9,7 @@ import {
   readSegnaOreDomState,
   getSegnaOreLavoroElement,
   userBlobAcknowledgesZeroPause,
-} from './tony/tony-segna-ora-local-engine.js?v=2026-12-04a';
+} from './tony/tony-segna-ora-local-engine.js?v=2026-12-04b';
 
 /** @typedef {{
  *   formId: string,
@@ -324,7 +324,8 @@ export function segnaOreFormReadyForTonySave(opts) {
 export function isTonyQuickHoursCfFakeSaveText(text) {
   var t = String(text || '').trim();
   if (!t) return false;
-  if (/\?\s*$/.test(t)) return false;
+  // Domande d'intervista («Vuoi salvare?») non sono un falso «salvato».
+  if (/vuoi\s+salvare|confermi\b|quanti minuti|a che ora/i.test(t)) return false;
   return /ore\s+salvat|ore\s+segnate\b|turno\s+registrat|registrat[ao]\s+(correttamente|le\s+ore)|salvat[ao]\s+correttamente/i.test(t);
 }
 

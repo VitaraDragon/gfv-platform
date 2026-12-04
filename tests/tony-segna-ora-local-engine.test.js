@@ -11,6 +11,9 @@ import {
   messaggioConfermaSalvataggioOra,
   riepilogoRipristinatoScaduto,
   togliConfermeSalvataggioVecchie,
+  estraiDurataOreSegnaOre,
+  calcolaFineDaDurata,
+  etichettaDurataOreSegnaOre,
 } from '../core/js/tony/tony-segna-ora-local-engine.js';
 
 describe('tony-segna-ora-local-engine', () => {
@@ -296,5 +299,22 @@ describe('tony-segna-ora-local-engine', () => {
       { role: 'model', parts: [{ text: 'Sono qui.' }] },
     ];
     expect(togliConfermeSalvataggioVecchie(ferma)).toBe(ferma);
+  });
+
+  it('estraiDurataOreSegnaOre — cifre, parole e mezza', () => {
+    expect(estraiDurataOreSegnaOre('segna 2 ore su potatura')).toEqual({ ore: 2, pausaMin: null });
+    expect(estraiDurataOreSegnaOre('ho lavorato due ore')).toEqual({ ore: 2, pausaMin: null });
+    expect(estraiDurataOreSegnaOre('due ore e mezza')).toEqual({ ore: 2.5, pausaMin: null });
+    expect(estraiDurataOreSegnaOre('2 ore pausa 15')).toEqual({ ore: 2, pausaMin: 15 });
+    expect(estraiDurataOreSegnaOre('dalle 7 alle 18')).toBeNull();
+    expect(etichettaDurataOreSegnaOre(2)).toBe('2 ore');
+    expect(etichettaDurataOreSegnaOre(2.5)).toBe('2 ore e mezza');
+  });
+
+  it('calcolaFineDaDurata — inizio + durata + pausa', () => {
+    expect(calcolaFineDaDurata('07:00', 2, 0)).toBe('09:00');
+    expect(calcolaFineDaDurata('7', 2, 15)).toBe('09:15');
+    expect(calcolaFineDaDurata('07:00', 2.5, 0)).toBe('09:30');
+    expect(calcolaFineDaDurata('', 2, 0)).toBeNull();
   });
 });
