@@ -190,10 +190,12 @@
         }
         var rawModules = Array.isArray(tenantData.modules) ? tenantData.modules.slice() : []; // ripiego se resolveEffectiveModules non parte
         importCoreModule('utils/module-access-resolver.js').then(function (mar) {
-            var modules = mar && typeof mar.resolveEffectiveModules === 'function'
-                ? mar.resolveEffectiveModules(tenantData)
-                : rawModules;
-            applyPublish(modules);
+            if (mar && typeof mar.resolveEffectiveModules === 'function') {
+                try { window.__gfvResolveEffectiveModules = mar.resolveEffectiveModules; } catch (eExp) { /* ignore */ }
+                applyPublish(mar.resolveEffectiveModules(tenantData));
+                return;
+            }
+            applyPublish(rawModules);
         }).catch(function () {
             applyPublish(rawModules);
         });
