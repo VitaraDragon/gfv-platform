@@ -18,11 +18,16 @@ const TONY_TENANT_AMBIGUOUS =
   "Seleziona un'azienda (più membership attive senza predefinita).";
 
 /**
+ * Hint tenant dal client: `explicitTenantId` (es. reqData.tenantId) ha priorità su dashboard/ctx.
  * @param {unknown} dashboard
  * @param {unknown} ctx
+ * @param {unknown} [explicitTenantId]
  * @returns {string|null}
  */
-function clientTenantIdHint(dashboard, ctx) {
+function clientTenantIdHint(dashboard, ctx, explicitTenantId) {
+  if (explicitTenantId != null && String(explicitTenantId).trim() !== "") {
+    return String(explicitTenantId).trim();
+  }
   const d = dashboard && typeof dashboard === "object" ? dashboard : {};
   const c = ctx && typeof ctx === "object" ? ctx : {};
   const raw = d.tenantId != null && d.tenantId !== "" ? d.tenantId : c.tenantId;
