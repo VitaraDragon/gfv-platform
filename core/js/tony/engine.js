@@ -1651,6 +1651,21 @@ export function matchSegnaOraTimeRangeFromBlob(blob) {
 }
 
 /**
+ * Orario di fine esplicito in frase lunga o corta: «fino alle 12», «finito alle 12», «finisco alle 12».
+ * @param {string} blob
+ * @returns {RegExpMatchArray|null} [0]=full, [1]=h, [2]=m?, [3]='end'
+ */
+export function matchSegnaOraExplicitEndTimeFromBlob(blob) {
+    if (!blob || typeof blob !== 'string') return null;
+    var t = blob.trim();
+    if (!t || matchSegnaOraTimeRangeFromBlob(t)) return null;
+    var min = SEGNA_ORA_MIN_SUFFIX;
+    var m = t.match(new RegExp('\\b(?:fino|finito|finisco|fine)\\s+alle\\s+(\\d{1,2})' + min + '\\b', 'i'));
+    if (!m) return null;
+    return [m[0], m[1], m[2] || '', 'end'];
+}
+
+/**
  * Singolo orario «alle 7» / «inizio alle 8» (non fascia completa).
  * @param {string} blob
  * @returns {RegExpMatchArray|null} [0]=full, [1]=h, [2]=m?, [3]=kind start|end
@@ -1660,7 +1675,7 @@ export function matchSegnaOraSingleTimeFromBlob(blob) {
     var t = blob.trim();
     if (!t || matchSegnaOraTimeRangeFromBlob(t)) return null;
     var min = SEGNA_ORA_MIN_SUFFIX;
-    var m = t.match(new RegExp('^(?:ho\\s+)?(?:finito|fine|terminato)\\s+alle\\s+(\\d{1,2})' + min + '\\s*$', 'i'));
+    var m = t.match(new RegExp('^(?:ho\\s+)?(?:fino|finito|finisco|fine|terminato)\\s+alle\\s+(\\d{1,2})' + min + '\\s*$', 'i'));
     if (m) return [m[0], m[1], m[2] || '', 'end'];
     m = t.match(new RegExp('^(?:ho\\s+)?(?:iniziato|inizio|cominciato|comincio)\\s+alle\\s+(\\d{1,2})' + min + '\\s*$', 'i'));
     if (m) return [m[0], m[1], m[2] || '', 'start'];
@@ -1668,6 +1683,8 @@ export function matchSegnaOraSingleTimeFromBlob(blob) {
     if (m) return [m[0], m[1], m[2] || '', 'start'];
     m = t.match(new RegExp('^(?:alle|dalle?)\\s+(\\d{1,2})' + min + '\\s*$', 'i'));
     if (m) return [m[0], m[1], m[2] || '', 'unknown'];
+    var embeddedEnd = matchSegnaOraExplicitEndTimeFromBlob(t);
+    if (embeddedEnd) return embeddedEnd;
     return null;
 }
 
