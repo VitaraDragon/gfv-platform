@@ -10674,16 +10674,32 @@ if (typeof window !== 'undefined') {
      * Usato quando la pagina non ha chiamato syncTonyModules (es. prodotti-standalone, sottopagine moduli).
      * @returns {string[]|null} Array moduli o null se non trovato
      */
+    /**
+     * Moduli effettivi per Tony: pagati + prova attiva + bundle (mai `tenant.modules` grezzo).
+     * Preferisce `__gfvModuliAttivi` (loader/bootstrap); altrimenti resolveEffectiveModules sul tenant.
+     */
+    function getEffectiveModuliAttiviForTony() {
+        try {
+            if (Array.isArray(window.__gfvModuliAttivi)) {
+                return window.__gfvModuliAttivi.slice();
+            }
+        } catch (ePref) { /* ignore */ }
+        try {
+            var td = window.__gfvTenantData;
+            if (td && typeof td === 'object') {
+                if (typeof window.__gfvResolveEffectiveModules === 'function') {
+                    var resolved = window.__gfvResolveEffectiveModules(td);
+                    if (Array.isArray(resolved)) return resolved.slice();
+                }
+            }
+        } catch (eRes) { /* ignore */ }
+        return null;
+    }
+
     function getModuliFromDiscovery() {
         try {
-            // Fonte autoritativa dashboard/bootstrap dopo lettura tenant su Firestore (anche [] se tutti i moduli spenti)
-            if (window.__gfvTenantData && Array.isArray(window.__gfvTenantData.modules)) {
-                return window.__gfvTenantData.modules.slice();
-            }
-        } catch (e) {}
-        try {
-            // Dati impostati da standalone-bootstrap prima dell'iniezione del widget (anche [] se tenant senza moduli)
-            if (Array.isArray(window.__gfvModuliAttivi)) return window.__gfvModuliAttivi.slice();
+            var effective = getEffectiveModuliAttiviForTony();
+            if (effective) return effective;
         } catch (e) {}
         try {
             var fromStorage = sessionStorage.getItem(TONY_MODULI_STORAGE_KEY);
@@ -10697,7 +10713,7 @@ if (typeof window !== 'undefined') {
         } catch (e) {}
         try {
             var tc = window.tenantConfig || window.tenant;
-            var mods = tc && (tc.modules || tc.moduli_attivi);
+            var mods = tc && tc.moduli_attivi;
             if (Array.isArray(mods) && mods.length > 0) return mods;
         } catch (e) {}
         return null;
@@ -10868,12 +10884,7 @@ if (typeof window !== 'undefined') {
                                     applyTonyFreemiumGate();
                                 }
                             }
-                            var moduliBoot = null;
-                            if (window.__gfvTenantData && Array.isArray(window.__gfvTenantData.modules)) {
-                                moduliBoot = window.__gfvTenantData.modules.slice();
-                            } else if (Array.isArray(window.__gfvModuliAttivi)) {
-                                moduliBoot = window.__gfvModuliAttivi.slice();
-                            }
+                            var moduliBoot = getEffectiveModuliAttiviForTony();
                             if (moduliBoot != null && window.Tony && typeof window.Tony.setContext === 'function') {
                                 window.Tony.setContext('dashboard', { info_azienda: { moduli_attivi: moduliBoot }, moduli_attivi: moduliBoot });
                                 saveModuliToStorage(moduliBoot);

@@ -143,6 +143,7 @@ import { avviaGuardiaRottaCampo } from './field-route-guard.js';
         const tenantData = await waitForTenantData(tenantService, firebaseService);
         if (tenantData) {
           const { resolveEffectiveModules } = await import('../utils/module-access-resolver.js');
+          try { window.__gfvResolveEffectiveModules = resolveEffectiveModules; } catch (eExp) { /* ignore */ }
           moduli = resolveEffectiveModules(tenantData);
           if (typeof window.gfvPublishTenantForTony === 'function') {
             window.gfvPublishTenantForTony(tenantData, moduli);

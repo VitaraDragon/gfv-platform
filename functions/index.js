@@ -2673,7 +2673,7 @@ async function handleTonyAskRequest(request, streamOpts) {
     }
     const tonyFieldProfile = getTonyFieldProfileFromRoles(ruoliUtente);
 
-    const moduliAttiviEarly = Array.isArray(dashboard.moduli_attivi)
+    const moduliAttiviFromClient = Array.isArray(dashboard.moduli_attivi)
       ? dashboard.moduli_attivi
       : Array.isArray(dashboard.info_azienda?.moduli_attivi)
         ? dashboard.info_azienda.moduli_attivi
@@ -2682,10 +2682,12 @@ async function handleTonyAskRequest(request, streamOpts) {
           : Array.isArray(ctx.info_azienda?.moduli_attivi)
             ? ctx.info_azienda.moduli_attivi
             : [];
-    const modulesForAdvisor = mergeActiveModuleIds(
-      moduliAttiviEarly,
+    // Pagati + prova + bundle: merge client e tenant (il client può mandare solo i pagati)
+    const moduliAttiviEarly = mergeActiveModuleIds(
+      moduliAttiviFromClient,
       tenantSubscription.tenantModules
     );
+    const modulesForAdvisor = moduliAttiviEarly;
     // Free in onboarding: sempre Tony Guida, anche se il modulo tony risultasse attivo (es. prova modulo).
     const isTonyAdvancedEarly =
       !tonyGuidaOnboardingActive &&
@@ -3089,15 +3091,8 @@ async function handleTonyAskRequest(request, streamOpts) {
         });
       }
     }
-    const moduliAttivi = Array.isArray(dashboard.moduli_attivi)
-      ? dashboard.moduli_attivi
-      : Array.isArray(dashboard.info_azienda?.moduli_attivi)
-        ? dashboard.info_azienda.moduli_attivi
-        : Array.isArray(ctx.moduli_attivi)
-          ? ctx.moduli_attivi
-          : Array.isArray(ctx.info_azienda?.moduli_attivi)
-            ? ctx.info_azienda.moduli_attivi
-            : [];
+    // Stessa lista effettiva di moduliAttiviEarly (pagati + prova + bundle)
+    const moduliAttivi = moduliAttiviEarly;
     // Tony Avanzato solo se il modulo 'tony' è attivo nel tenant (nessun bypass navigazione).
     let isTonyAdvanced =
       !tonyGuidaOnboardingActive &&

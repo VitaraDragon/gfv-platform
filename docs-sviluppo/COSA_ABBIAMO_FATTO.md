@@ -1,6 +1,14 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-03 — Guide Orticole ciclo campagna.**
+**Ultimo aggiornamento documentazione: 2026-12-04 — Tony: moduli in prova come attivi.**
+
+## 2026-12-04 — Tony: moduli in prova (e bundle) contano come attivi
+
+Su `fix/tony-moduli-in-prova` (PR verso develop). Nessun merge, nessun deploy. Solo client Tony + `tonyAsk`/`tonyAskStream` e testo regola in `tony-module-gate.js`. Niente rules/indici/Stripe/LANDING. Una prova scaduta non conta.
+
+- Client: widget usa `__gfvModuliAttivi` / `resolveEffectiveModules` (mai `tenant.modules` grezzo); loader e bootstrap espongono `__gfvResolveEffectiveModules`.
+- Server: `tonyAsk` fa merge client + moduli effettivi tenant per prompt, filtro azienda e `sanitizeTonyResultForModules`.
+- Regola LLM: «pagati, in prova o inclusi nel bundle».
 
 ## 2026-12-03 — Guide Orticole: ciclo campagna (Completa, da lavoro, etichette)
 
