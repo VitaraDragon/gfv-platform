@@ -1,6 +1,6 @@
 /** Pure helpers — testabili senza Firebase. */
 
-import { isTonyMainDashboardPath } from './engine.js';
+import { isTonyMainDashboardPath } from './engine.js?v=2026-12-04d';
 
 export function normalizeMeteoMsg(text) {
   return String(text || '')
