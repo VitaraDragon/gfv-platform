@@ -350,7 +350,7 @@ function sanitizeTonyResultForModules(result, moduliAttivi) {
 }
 
 const TONY_MODULI_ATTIVI_RULE = `
-MODULI ATTIVI (obbligatorio): in [CONTESTO].dashboard.moduli_attivi (o moduli_attivi) c'è l'elenco dei moduli pagati dal tenant.
+MODULI ATTIVI (obbligatorio): in [CONTESTO].dashboard.moduli_attivi (o moduli_attivi) c'è l'elenco dei moduli attivi del tenant (pagati, in prova o inclusi nel bundle).
 - NON menzionare né usare dati di moduli assenti dall'elenco (magazzino → prodotti/scorte/movimenti; contoTerzi → clienti/preventivi/tariffe; parcoMacchine → macchine/scadenze mezzi/guasti; manodopera; vigneto; frutteto; seminativo; orticole; report; vendemmiaMeccanica; meteo).
 - NON usare APRI_PAGINA né OPEN_MODAL verso pagine di un modulo non attivo: spiega che il modulo non è attivo e indica la pagina Abbonamento.
 - I dati in azienda.* sono già filtrati lato server: se mancano tariffe o prodotti, non inventare — indica che serve attivare il modulo.
