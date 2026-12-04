@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
   matchSegnaOraTimeRangeFromBlob,
   matchSegnaOraSingleTimeFromBlob,
+  matchSegnaOraExplicitEndTimeFromBlob,
   matchSegnaOraBareHourFromBlob,
   matchSegnaOraTimeRangeFromUserTexts,
   matchSegnaOraIncompleteDallePausaFromBlob,
@@ -110,6 +111,31 @@ describe('matchSegnaOraTimeRangeFromBlob', () => {
       expect.arrayContaining(['alle 7', '7', '', 'unknown'])
     );
     expect(matchSegnaOraTimeRangeFromBlob('alle 7')).toBeNull();
+  });
+
+  it('fino alle 12 e finito alle 12 → fine 12:00', () => {
+    expect(matchSegnaOraSingleTimeFromBlob('fino alle 12')).toEqual(
+      expect.arrayContaining(['fino alle 12', '12', '', 'end'])
+    );
+    expect(matchSegnaOraSingleTimeFromBlob('finito alle 12')).toEqual(
+      expect.arrayContaining(['finito alle 12', '12', '', 'end'])
+    );
+    expect(matchSegnaOraExplicitEndTimeFromBlob('segna ore su potatura fino alle 12')).toEqual(
+      expect.arrayContaining([expect.stringMatching(/fino\s+alle\s+12/i), '12', '', 'end'])
+    );
+    expect(matchSegnaOraSingleTimeFromBlob('segna ore su potatura fino alle 12')[3]).toBe('end');
+  });
+
+  it('frase con «fino» non è refuso di fascia: resta fine esplicita', () => {
+    expect(matchSegnaOraTimeRangeFromBlob('segna ore su potatura fino alle 12')).toBeNull();
+    expect(matchSegnaOraExplicitEndTimeFromBlob('finisco alle 18:30')[1]).toBe('18');
+    expect(matchSegnaOraExplicitEndTimeFromBlob('finisco alle 18:30')[2]).toBe('30');
+  });
+
+  it('bolla: riparazione STT riscrive «segna ore» ma il digitato resta distinto', () => {
+    const typed = 'segna ore su potatura';
+    expect(repairSegnaOraVoiceTranscript(typed)).toMatch(/segna le ore/i);
+    expect(typed).toBe('segna ore su potatura');
   });
 
   it('ora nuda 18 con inizio già impostato → fine', () => {

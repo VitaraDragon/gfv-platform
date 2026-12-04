@@ -37,6 +37,7 @@ export const TONY_ORA_LAVORO_USER_MATCH_STOP = {
   fine: 1,
   dalle: 1,
   alle: 1,
+  fino: 1,
   confermo: 1,
   certo: 1,
   perfetto: 1,
@@ -86,6 +87,8 @@ function distanzaAlMassimoUno(a, b) {
 }
 
 function tokenERefusoDiStop(token) {
+  // «fino» (es. «fino alle 12») non è un refuso di «fine».
+  if (token === 'fino') return false;
   const chiavi = Object.keys(TONY_ORA_LAVORO_USER_MATCH_STOP);
   for (let i = 0; i < chiavi.length; i += 1) {
     const stop = chiavi[i];
@@ -102,13 +105,20 @@ function tokenERefusoDiStop(token) {
  */
 export function tokenLavoroSignificativi(testo) {
   if (!testo || typeof testo !== 'string') return [];
-  return testo.toLowerCase().split(/[^a-zàèéìòù0-9]+/i).filter((t) => {
+  const raw = String(testo).toLowerCase();
+  const hashIds = [];
+  raw.replace(/#(\d{1,12})\b/g, (_m, digits) => {
+    hashIds.push('#' + digits);
+    return '';
+  });
+  const parole = raw.split(/[^a-zàèéìòù0-9]+/i).filter((t) => {
     if (!t || t.length < 4) return false;
     if (/^\d+$/.test(t)) return false;
     if (TONY_ORA_LAVORO_USER_MATCH_STOP[t]) return false;
     if (tokenERefusoDiStop(t)) return false;
     return true;
   });
+  return hashIds.concat(parole);
 }
 
 /**
@@ -127,7 +137,26 @@ function testoAlias(lavoro) {
 }
 
 function testoConfrontoLavoro(lavoro) {
-  return `${lavoro.nome || ''} ${lavoro.label || ''} ${lavoro.tipoLavoro || ''} ${testoAlias(lavoro)}`.toLowerCase();
+  const id = lavoro && lavoro.id != null ? String(lavoro.id).trim() : '';
+  const hashId = id && /^\d+$/.test(id) ? `#${id}` : (id ? `#${id}` : '');
+  return `${lavoro.nome || ''} ${lavoro.label || ''} ${lavoro.tipoLavoro || ''} ${testoAlias(lavoro)} ${id} ${hashId}`.toLowerCase();
+}
+
+/**
+ * Token «#239» contro id lavoro (anche id non solo-cifre se finisce con le cifre).
+ * @param {string} tok
+ * @param {object|null|undefined} lavoro
+ * @returns {boolean}
+ */
+function tokenHashIdAbbinaLavoro(tok, lavoro) {
+  if (!tok || tok.charAt(0) !== '#' || !lavoro) return false;
+  const digits = tok.slice(1);
+  if (!/^\d+$/.test(digits)) return false;
+  const id = String(lavoro.id || '').trim();
+  if (!id) return false;
+  if (id === digits) return true;
+  if (id.toLowerCase() === tok.toLowerCase()) return true;
+  return id.endsWith(digits) && digits.length >= 3;
 }
 
 /**
@@ -166,6 +195,10 @@ function punteggioLavoro(tokens, lavoro) {
   const hay = testoConfrontoLavoro(lavoro);
   let score = 0;
   for (const tok of tokens) {
+    if (tokenHashIdAbbinaLavoro(tok, lavoro)) {
+      score += 100 + tok.length;
+      continue;
+    }
     if (hay.indexOf(tok) >= 0) score += tok.length;
   }
   return score;
@@ -188,7 +221,8 @@ export function copertura(tokens, lavoro) {
   const hay = testoConfrontoLavoro(lavoro);
   let trovate = 0;
   for (let i = 0; i < lista.length; i += 1) {
-    if (hay.indexOf(lista[i]) >= 0) trovate += 1;
+    const tok = lista[i];
+    if (tokenHashIdAbbinaLavoro(tok, lavoro) || hay.indexOf(tok) >= 0) trovate += 1;
   }
   return trovate / lista.length;
 }
@@ -399,9 +433,10 @@ export function eRichiestaOreNuova(testo) {
   const t = String(testo || '');
   const segna = /\bsegn\w*/i.test(t);
   const fascia = /\bd[a-z]{0,4}l+e\s+\d{1,2}\b/i.test(t) && /\ba[sxz]{0,2}l+e\s+\d{1,2}\b/i.test(t);
-  const lavoro = /\b(sul|sulla|sullo|sui)\b/i.test(t);
-  if (segna && (fascia || lavoro)) return true;
-  if (fascia && lavoro) return true;
+  const fineSolo = /\b(?:fino|finito|finisco|fine)\s+alle\s+\d{1,2}\b/i.test(t);
+  const lavoro = /\b(sul|sulla|sullo|sui|su)\b/i.test(t);
+  if (segna && (fascia || fineSolo || lavoro)) return true;
+  if ((fascia || fineSolo) && lavoro) return true;
   return false;
 }
 
@@ -517,6 +552,22 @@ function risolviTraSegnabili(testoUtente, list, oggiIso) {
 
   if (!tokens.length) {
     return esitoNessuno(list, oggiIso, false);
+  }
+
+  // «#239» univoco sul id: scegli subito anche con nomi simili.
+  const hashTok = tokens.filter((t) => t.charAt(0) === '#');
+  if (hashTok.length) {
+    const perHash = [];
+    for (let i = 0; i < list.length; i += 1) {
+      const lavoro = list[i];
+      for (let j = 0; j < hashTok.length; j += 1) {
+        if (tokenHashIdAbbinaLavoro(hashTok[j], lavoro)) {
+          perHash.push({ lavoro, score: punteggioLavoro(tokens, lavoro) });
+          break;
+        }
+      }
+    }
+    if (perHash.length === 1) return esitoUnico(perHash[0]);
   }
 
   let conPunteggio = list

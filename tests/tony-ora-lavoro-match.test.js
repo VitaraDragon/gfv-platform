@@ -12,6 +12,8 @@ import {
   lavoroDaSceltaUi,
   risolviDataSegnaOre,
   etichettaDataRiepilogoOre,
+  tokenLavoroSignificativi,
+  eRichiestaOreNuova,
 } from '../core/js/tony/tony-ora-lavoro-match.js';
 
 const OGGI = '2026-10-08';
@@ -412,5 +414,35 @@ describe('abbinamento ragionevole (2026-10-09)', () => {
     expect(esito.stato).toBe('nessuno');
     expect(esito.nominato).toBe(true);
     expect(messaggioSceltaLavoroOre(esito)).toMatch(/Non trovo un lavoro attivo/);
+  });
+});
+
+describe('token #numero e richiesta ore nuova', () => {
+  it('tiene #239 tra i token significativi', () => {
+    const tokens = tokenLavoroSignificativi('PROVA sostituto #239');
+    expect(tokens).toContain('#239');
+    expect(tokens).toContain('prova');
+    expect(tokens).toContain('sostituto');
+  });
+
+  it('«fino» non è refuso: resta fuori dai token ma non blocca il nome', () => {
+    const tokens = tokenLavoroSignificativi('segna ore su potatura fino alle 12');
+    expect(tokens).toContain('potatura');
+    expect(tokens).not.toContain('fine');
+  });
+
+  it('PROVA sostituto #239 con anche #252 attivo → match univoco su #239', () => {
+    const lavori = [
+      { id: '239', nome: 'PROVA sostituto', stato: 'assegnato', dataInizio: OGGI },
+      { id: '252', nome: 'PROVA sostituto', stato: 'assegnato', dataInizio: OGGI },
+    ];
+    const esito = risolviLavoroDaTesto('segna 2 ore su PROVA sostituto #239', lavori, { oggiIso: OGGI });
+    expect(esito.stato).toBe('unico');
+    expect(esito.lavoro.id).toBe('239');
+  });
+
+  it('«segna ore su X fino alle 12» è richiesta ore nuova', () => {
+    expect(eRichiestaOreNuova('segna ore su potatura fino alle 12')).toBe(true);
+    expect(eRichiestaOreNuova('segna ore sulla potatura')).toBe(true);
   });
 });
