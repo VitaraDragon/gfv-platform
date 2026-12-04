@@ -212,7 +212,7 @@ async function resolveTenantPlanForTonyVoiceDoc(_db, dashboard, ctx, tenantIdHin
  * Senza hint (standalone): membership predefinita o unica attiva.
  * @returns {Promise<{ tenantId: string, userData: object, ruoli: string[] }>}
  */
-async function resolveTenantIdForTony(authUid, dashboard, ctx) {
+async function resolveTenantIdForTony(authUid, dashboard, ctx, explicitTenantId) {
   if (!authUid) {
     throw new HttpsError("permission-denied", TONY_TENANT_MISSING);
   }
@@ -227,13 +227,22 @@ async function resolveTenantIdForTony(authUid, dashboard, ctx) {
     throw new HttpsError("permission-denied", TONY_TENANT_MISSING);
   }
   const userData = userSnap.data() || {};
-  const hint = clientTenantIdHint(dashboard, ctx);
+  const hint = clientTenantIdHint(dashboard, ctx, explicitTenantId);
   const resolved = resolveTonyTenantIdFromUser(userData, hint);
   if (!resolved.ok) {
     throw new HttpsError(resolved.code || "permission-denied", resolved.message);
   }
   const ruoli = resolveTonyRolesFromUser(userData, resolved.tenantId);
   return { tenantId: resolved.tenantId, userData, ruoli };
+}
+
+/**
+ * Adapter per tonyTranscribeAudio: stessa membership della #590, restituisce solo tenantId (stringa).
+ * Firma legacy dell'handler: (db, uid, dashboard, ctx, explicitTenantId).
+ */
+async function resolveTenantIdForTonyTranscribe(_db, authUid, dashboard, ctx, explicitTenantId) {
+  const caller = await resolveTenantIdForTony(authUid, dashboard, ctx, explicitTenantId);
+  return caller.tenantId;
 }
 
 /**
@@ -4413,9 +4422,6 @@ exports.handleTonyExtractDocument = handleTonyExtractDocument;
 const {
   handleTonyTranscribeAudio,
 } = require("./tony-transcribe-audio");
-const {
-  resolveTenantIdForTony: resolveTenantIdForTonyDoc,
-} = require("./tony-extract-document");
 exports.tonyTranscribeAudio = onCall(
   {
     region: "europe-west1",
@@ -4425,7 +4431,7 @@ exports.tonyTranscribeAudio = onCall(
   },
   async (request) =>
     handleTonyTranscribeAudio(db, request, {
-      resolveTenantId: resolveTenantIdForTonyDoc,
+      resolveTenantId: resolveTenantIdForTonyTranscribe,
       resolvePlan: resolveTenantPlanForTonyVoiceDoc,
     })
 );

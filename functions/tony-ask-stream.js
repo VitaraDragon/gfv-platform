@@ -70,6 +70,17 @@ function getHandleTonyAskRequest() {
 }
 
 /**
+ * Messaggio errore esposto al client sullo stream.
+ * Solo HttpsError: messaggio originale; altrimenti generico (dettaglio nei log).
+ * @param {unknown} err
+ * @returns {string}
+ */
+function publicStreamErrorMessage(err) {
+  if (err instanceof HttpsError) return err.message || "Errore";
+  return "Errore interno";
+}
+
+/**
  * SSE streaming endpoint per Tony (Fase 3).
  * Auth: Authorization: Bearer <Firebase ID token>
  * Body JSON: { message, context?, history? }
@@ -151,7 +162,8 @@ exports.tonyAskStream = onRequest(
     } catch (err) {
       console.error("[tonyAskStream]", err);
       const code = err instanceof HttpsError ? err.code : "internal";
-      const message = err instanceof HttpsError ? err.message : err.message || "Errore interno";
+      // Non-HttpsError: niente err.message grezzo al client (dettaglio solo nei log)
+      const message = publicStreamErrorMessage(err);
       if (!res.headersSent) {
         res.status(code === "unauthenticated" ? 401 : code === "permission-denied" ? 403 : 500);
         res.json({ error: message, code });
@@ -162,3 +174,5 @@ exports.tonyAskStream = onRequest(
     }
   }
 );
+
+exports.publicStreamErrorMessage = publicStreamErrorMessage;
