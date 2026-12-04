@@ -7,9 +7,9 @@ import { describe, expect, it } from 'vitest';
 import { resolveEffectiveModules } from '../core/utils/module-access-resolver.js';
 
 const require = createRequire(import.meta.url);
-const { mergeActiveModuleIds } = require('../functions/tony-module-recommendations.js');
 const { isApriPaginaTargetAllowed } = require('../functions/tony-module-gate.js');
 const { resolveEffectiveModules: resolveEffectiveModulesServer } = require('../functions/module-trial.js');
+const { resolveTonyModulesFromTenant } = require('../functions/tony-tenant-auth.js');
 
 const FUTURE = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
 const PAST = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString();
@@ -68,18 +68,24 @@ describe('Tony moduli in prova = moduli attivi', () => {
     expect(resolveEffectiveModulesServer(tenant)).toContain('orticole');
   });
 
-  it('tonyAsk merge: client manda solo pagati → server aggiunge la prova', () => {
-    const clientPaidOnly = ['manodopera', 'vigneto'];
+  it('tonyAsk server-only: moduli effettivi tenant (prova inclusa); client extra ignorati', () => {
+    const clientWithExtra = ['manodopera', 'vigneto', 'tony', 'magazzino'];
     const tenantEffective = resolveEffectiveModulesServer({
-      modules: clientPaidOnly,
+      modules: ['manodopera', 'vigneto'],
       moduleTrials: {
         orticole: { status: 'active', endsAt: FUTURE },
       },
     });
-    const merged = mergeActiveModuleIds(clientPaidOnly, tenantEffective);
-    expect(merged).toContain('orticole');
-    expect(merged).toContain('manodopera');
-    expect(isApriPaginaTargetAllowed('orticole', merged)).toBe(true);
+    const serverOnly = resolveTonyModulesFromTenant(tenantEffective);
+    expect(serverOnly).toContain('orticole');
+    expect(serverOnly).toContain('manodopera');
+    expect(serverOnly).not.toContain('tony');
+    expect(serverOnly).not.toContain('magazzino');
+    // il client poteva aver mandato moduli non nel tenant: non entrano
+    expect(clientWithExtra.filter((m) => !serverOnly.includes(m))).toEqual(
+      expect.arrayContaining(['tony', 'magazzino'])
+    );
+    expect(isApriPaginaTargetAllowed('orticole', serverOnly)).toBe(true);
   });
 
   it('widget main.js preferisce __gfvModuliAttivi e non modules grezzo', () => {
@@ -101,11 +107,12 @@ describe('Tony moduli in prova = moduli attivi', () => {
     expect(gate).not.toMatch(/elenco dei moduli pagati dal tenant/);
   });
 
-  it('tonyAsk usa mergeActiveModuleIds per moduliAttiviEarly', () => {
+  it('tonyAsk usa resolveTonyModulesFromTenant (niente merge client) per moduliAttiviEarly', () => {
     const indexSrc = readFileSync('functions/index.js', 'utf8');
     expect(indexSrc).toMatch(
-      /const moduliAttiviEarly = mergeActiveModuleIds\(\s*moduliAttiviFromClient,\s*tenantSubscription\.tenantModules\s*\)/
+      /const moduliAttiviEarly = resolveTonyModulesFromTenant\(tenantSubscription\.tenantModules\)/
     );
     expect(indexSrc).toMatch(/const moduliAttivi = moduliAttiviEarly/);
+    expect(indexSrc).not.toMatch(/mergeActiveModuleIds\(/);
   });
 });

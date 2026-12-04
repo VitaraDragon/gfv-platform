@@ -85,11 +85,18 @@ const {
 } = require("./tony-manodopera-giorno-context");
 const {
   buildModuleRecommendationHints,
-  mergeActiveModuleIds,
   tryTonyModuleAdvisorQuickReply,
   isModuleAdvisorQuestion,
   TONY_MODULE_RECOMMENDATION_RULES,
 } = require("./tony-module-recommendations");
+const {
+  clientTenantIdHint,
+  resolveTonyTenantIdFromUser,
+  resolveTonyRolesFromUser,
+  resolveTonyModulesFromTenant,
+  getTonyFieldProfileFromRoles,
+  TONY_TENANT_MISSING,
+} = require("./tony-tenant-auth");
 const { classifyTonyIntentShadow } = require("./tony-intent-router");
 const textToSpeech = require("@google-cloud/text-to-speech");
 const admin = require("firebase-admin");
@@ -138,7 +145,7 @@ const TONY_TTS_SPEAKING_RATE = Number(process.env.TONY_TTS_SPEAKING_RATE || "1.0
  * Piano tenant: Tony è assente in freemium (regola in tenant-plan.js), salvo il periodo
  * Tony Guida onboarding dei nuovi tenant Free (tony-guida-onboarding.js).
  */
-const { normalizeSubscriptionPlanId, resolveTenantPlanId } = require("./tenant-plan");
+const { resolveTenantPlanId } = require("./tenant-plan");
 const {
   resolveTonyGuidaOnboarding,
   tonyFreeDeniedMessage,
@@ -148,36 +155,31 @@ const {
 } = require("./tony-guida-onboarding");
 
 async function resolveTenantSubscription(dashboard, ctx, tenantIdHint) {
-  const rawFromClient =
-    (dashboard && (dashboard.plan || dashboard.piano)) ||
-    (ctx && (ctx.plan || ctx.piano)) ||
-    null;
-  let planId = normalizeSubscriptionPlanId(rawFromClient);
-  let activeBundles = [];
-  let tenantModules = [];
-  let tenantData = null;
-  const tid = tenantIdHint ? String(tenantIdHint) : null;
-  if (tid) {
-    try {
-      const snap = await db.collection("tenants").doc(tid).get();
-      if (snap.exists) {
-        const td = snap.data() || {};
-        tenantData = td;
-        planId = resolveTenantPlanId(td, { fallbackRaw: rawFromClient });
-        activeBundles = Array.isArray(td.activeBundles) ? td.activeBundles : [];
-        // Moduli effettivi (pagati + prova attiva + bundle), non `modules` grezzo
-        tenantModules = resolveEffectiveModules(td);
-      }
-    } catch (e) {
-      console.warn("[Tony] resolveTenantSubscription:", e.message);
-    }
+  const tid = tenantIdHint ? String(tenantIdHint).trim() : "";
+  if (!tid) {
+    throw new HttpsError("permission-denied", TONY_TENANT_MISSING);
   }
-  const onboarding = resolveTonyGuidaOnboarding(tenantData);
+  let snap;
+  try {
+    snap = await db.collection("tenants").doc(tid).get();
+  } catch (e) {
+    console.warn("[Tony] resolveTenantSubscription:", e.message);
+    throw new HttpsError("permission-denied", TONY_TENANT_MISSING);
+  }
+  if (!snap.exists) {
+    throw new HttpsError("permission-denied", TONY_TENANT_MISSING);
+  }
+  const td = snap.data() || {};
+  // Solo doc tenant: niente ripiego su piano/moduli del client (aggira Free / moduli non pagati)
+  const planId = resolveTenantPlanId(td);
+  const activeBundles = Array.isArray(td.activeBundles) ? td.activeBundles : [];
+  const tenantModules = resolveEffectiveModules(td);
+  const onboarding = resolveTonyGuidaOnboarding(td);
   return {
     planId,
     activeBundles,
     tenantModules,
-    tenantData,
+    tenantData: td,
     /** Free in periodo Tony Guida onboarding: chat/voce consentite, mai Avanzato. */
     tonyGuidaOnboarding: onboarding,
     tonyGuidaOnboardingActive: planId === "free" && onboarding.active,
@@ -204,31 +206,34 @@ async function resolveTenantPlanForTonyVoiceDoc(_db, dashboard, ctx, tenantIdHin
   return sub.tonyGuidaOnboardingActive ? "base" : sub.planId;
 }
 
+/**
+ * TenantId per Tony: membership attiva obbligatoria.
+ * Il tenantId del client vale solo se l'utente ne è membro attivo; altrimenti permission-denied.
+ * Senza hint (standalone): membership predefinita o unica attiva.
+ * @returns {Promise<{ tenantId: string, userData: object, ruoli: string[] }>}
+ */
 async function resolveTenantIdForTony(authUid, dashboard, ctx) {
-  let tid =
-    (dashboard && dashboard.tenantId) ||
-    (ctx && ctx.tenantId) ||
-    null;
-  if (tid) return String(tid);
-  if (!authUid) return null;
+  if (!authUid) {
+    throw new HttpsError("permission-denied", TONY_TENANT_MISSING);
+  }
+  let userSnap;
   try {
-    const userSnap = await db.collection("users").doc(authUid).get();
-    if (!userSnap.exists) return null;
-    const ud = userSnap.data();
-    if (ud.tenantId) return String(ud.tenantId);
-    if (ud.tenantMemberships && typeof ud.tenantMemberships === "object") {
-      const keys = Object.keys(ud.tenantMemberships);
-      const pref = keys.find((k) => {
-        const m = ud.tenantMemberships[k];
-        return m && m.tenantIdPredefinito === true;
-      });
-      if (pref) return pref;
-      if (keys.length >= 1) return keys[0];
-    }
+    userSnap = await db.collection("users").doc(authUid).get();
   } catch (e) {
     console.warn("[Tony] resolveTenantIdForTony:", e.message);
+    throw new HttpsError("permission-denied", TONY_TENANT_MISSING);
   }
-  return null;
+  if (!userSnap.exists) {
+    throw new HttpsError("permission-denied", TONY_TENANT_MISSING);
+  }
+  const userData = userSnap.data() || {};
+  const hint = clientTenantIdHint(dashboard, ctx);
+  const resolved = resolveTonyTenantIdFromUser(userData, hint);
+  if (!resolved.ok) {
+    throw new HttpsError(resolved.code || "permission-denied", resolved.message);
+  }
+  const ruoli = resolveTonyRolesFromUser(userData, resolved.tenantId);
+  return { tenantId: resolved.tenantId, userData, ruoli };
 }
 
 /**
@@ -1181,20 +1186,6 @@ function applyPreventivoListActionResolution(result, message, ctxFinal) {
   }
 
   return out;
-}
-
-/**
- * Ruoli da contesto client: profilo "campo" (senza dati aziendali completi nel prompt).
- * @param {unknown} ruoli
- * @returns {'operaio'|'caposquadra'|null}
- */
-function getTonyFieldProfileFromRoles(ruoli) {
-  if (!Array.isArray(ruoli) || ruoli.length === 0) return null;
-  const n = ruoli.map((r) => String(r).toLowerCase().trim());
-  if (n.includes("manager") || n.includes("amministratore")) return null;
-  if (n.includes("caposquadra")) return "caposquadra";
-  if (n.includes("operaio")) return "operaio";
-  return null;
 }
 
 /** Domande su dati aziendali globali: risposta server-side senza Gemini (profilo campo). */
@@ -2640,7 +2631,8 @@ async function handleTonyAskRequest(request, streamOpts) {
     const ctx = reqData.context != null ? reqData.context : {};
     const dashboard = ctx.dashboard != null ? ctx.dashboard : {};
 
-    const tenantIdForTonyPlan = await resolveTenantIdForTony(request.auth.uid, dashboard, ctx);
+    const tonyCaller = await resolveTenantIdForTony(request.auth.uid, dashboard, ctx);
+    const tenantIdForTonyPlan = tonyCaller.tenantId;
     const tenantSubscription = await resolveTenantSubscription(dashboard, ctx, tenantIdForTonyPlan);
     const subscriptionPlanId = tenantSubscription.planId;
     const tenantActiveBundles = tenantSubscription.activeBundles;
@@ -2653,40 +2645,10 @@ async function handleTonyAskRequest(request, streamOpts) {
       }
     }
 
-    let ruoliUtente =
-      (dashboard.utente_corrente && Array.isArray(dashboard.utente_corrente.ruoli) && dashboard.utente_corrente.ruoli) ||
-      (ctx.utente_corrente && Array.isArray(ctx.utente_corrente.ruoli) && ctx.utente_corrente.ruoli) ||
-      [];
-    if ((!ruoliUtente || ruoliUtente.length === 0) && request.auth.uid) {
-      try {
-        const userSnap = await db.collection("users").doc(request.auth.uid).get();
-        if (userSnap.exists) {
-          const ud = userSnap.data();
-          if (Array.isArray(ud.ruoli) && ud.ruoli.length > 0) {
-            ruoliUtente = ud.ruoli;
-            console.log("[Tony Cloud Function] Ruoli utente da Firestore (fallback client vuoto)");
-          }
-        }
-      } catch (ruoliErr) {
-        console.warn("[Tony Cloud Function] Fallback ruoli Firestore:", ruoliErr.message);
-      }
-    }
+    // Ruolo e moduli solo dal server (membership + resolveEffectiveModules); ignora payload client
+    const ruoliUtente = tonyCaller.ruoli;
     const tonyFieldProfile = getTonyFieldProfileFromRoles(ruoliUtente);
-
-    const moduliAttiviFromClient = Array.isArray(dashboard.moduli_attivi)
-      ? dashboard.moduli_attivi
-      : Array.isArray(dashboard.info_azienda?.moduli_attivi)
-        ? dashboard.info_azienda.moduli_attivi
-        : Array.isArray(ctx.moduli_attivi)
-          ? ctx.moduli_attivi
-          : Array.isArray(ctx.info_azienda?.moduli_attivi)
-            ? ctx.info_azienda.moduli_attivi
-            : [];
-    // Pagati + prova + bundle: merge client e tenant (il client può mandare solo i pagati)
-    const moduliAttiviEarly = mergeActiveModuleIds(
-      moduliAttiviFromClient,
-      tenantSubscription.tenantModules
-    );
+    const moduliAttiviEarly = resolveTonyModulesFromTenant(tenantSubscription.tenantModules);
     const modulesForAdvisor = moduliAttiviEarly;
     // Free in onboarding: sempre Tony Guida, anche se il modulo tony risultasse attivo (es. prova modulo).
     const isTonyAdvancedEarly =
@@ -2715,8 +2677,8 @@ async function handleTonyAskRequest(request, streamOpts) {
       return finishTonyAskEarly(tonyPerf, message, { text: TONY_GUIDA_METEO_REPLY, command: null });
     }
 
-    // Context Builder: arricchisci con dati aziendali da Firestore (solo per manager / non profilo campo)
-    const tenantId = dashboard.tenantId ?? ctx.tenantId ?? null;
+    // Context Builder: stesso tenant già validato con membership (mai il tenantId grezzo del client)
+    const tenantId = tenantIdForTonyPlan;
 
     const pageTypeRouter =
       (ctx && ctx.page && ctx.page.currentTableData && ctx.page.currentTableData.pageType) ||
@@ -3091,7 +3053,7 @@ async function handleTonyAskRequest(request, streamOpts) {
         });
       }
     }
-    // Stessa lista effettiva di moduliAttiviEarly (pagati + prova + bundle)
+    // Stessa lista server-only di moduliAttiviEarly (pagati + prova + bundle)
     const moduliAttivi = moduliAttiviEarly;
     // Tony Avanzato solo se il modulo 'tony' è attivo nel tenant (nessun bypass navigazione).
     let isTonyAdvanced =
@@ -3256,8 +3218,8 @@ async function handleTonyAskRequest(request, streamOpts) {
     const statoUtenteLine = tonyFieldProfile
       ? `STATO UTENTE: profilo CAMPO (${tonyFieldProfile}). Navigazione e dati limitati all'account manodopera. NON usare dati aziendali globali.\n\n`
       : isTonyAdvanced
-        ? `STATO UTENTE: Tony Avanzato ATTIVO. Moduli disponibili: ${JSON.stringify(moduliAttivi)}. Hai il permesso totale di usare APRI_PAGINA e tutte le altre funzioni JSON.\n\n`
-        : "";
+        ? `STATO UTENTE: Tony Avanzato ATTIVO. Moduli disponibili: ${JSON.stringify(moduliAttivi)}. Questo elenco del CONTESTO ATTUALE prevale sulla Conversazione precedente: un modulo presente è attivo (anche in prova) anche se una risposta precedente diceva il contrario. Hai il permesso totale di usare APRI_PAGINA e tutte le altre funzioni JSON.\n\n`
+        : `STATO MODULI: moduli_attivi nel CONTESTO ATTUALE = ${JSON.stringify(moduliAttivi)}. Questo elenco prevale sulla Conversazione precedente (anche in prova): se un modulo è in elenco è attivo, anche se una risposta precedente diceva il contrario.\n\n`;
     /** Promemoria su clienti/tariffe/magazzino ecc.: solo manager (non profilo campo). */
     const remindBiz = isTonyAdvanced && !tonyFieldProfile;
     const isTerreniPage = (ctxFinal.page && (ctxFinal.page.pageType === "terreni" || (ctxFinal.page.currentTableData && ctxFinal.page.currentTableData.pageType === "terreni"))) || pagePath.includes("terreni");
@@ -4483,8 +4445,8 @@ exports.getTonyAudio = onCall(
 
     const ctxAudio = request.data?.context != null ? request.data.context : {};
     const dashAudio = ctxAudio.dashboard != null ? ctxAudio.dashboard : {};
-    const tenantIdAudio = await resolveTenantIdForTony(request.auth.uid, dashAudio, ctxAudio);
-    const subAudio = await resolveTenantSubscription(dashAudio, ctxAudio, tenantIdAudio);
+    const callerAudio = await resolveTenantIdForTony(request.auth.uid, dashAudio, ctxAudio);
+    const subAudio = await resolveTenantSubscription(dashAudio, ctxAudio, callerAudio.tenantId);
     assertTonyAllowedForPlan(subAudio);
 
     const text = request.data?.text;

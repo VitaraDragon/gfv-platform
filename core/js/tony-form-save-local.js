@@ -9,7 +9,7 @@ import {
   readSegnaOreDomState,
   getSegnaOreLavoroElement,
   userBlobAcknowledgesZeroPause,
-} from './tony/tony-segna-ora-local-engine.js?v=2026-11-27a';
+} from './tony/tony-segna-ora-local-engine.js?v=2026-12-04a';
 
 /** @typedef {{
  *   formId: string,
