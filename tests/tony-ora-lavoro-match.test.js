@@ -431,14 +431,46 @@ describe('token #numero e richiesta ore nuova', () => {
     expect(tokens).not.toContain('fine');
   });
 
-  it('PROVA sostituto #239 con anche #252 attivo → match univoco su #239', () => {
+  it('#239 nel nome (id casuali): ieri batte #252 di oggi', () => {
     const lavori = [
-      { id: '239', nome: 'PROVA sostituto', stato: 'assegnato', dataInizio: OGGI },
-      { id: '252', nome: 'PROVA sostituto', stato: 'assegnato', dataInizio: OGGI },
+      { id: 'x7k2m9ab', nome: 'PROVA sostituto #239', stato: 'assegnato', dataInizio: '2026-10-07' },
+      { id: 'p4q8n1cd', nome: 'PROVA sostituto #252', stato: 'assegnato', dataInizio: OGGI },
     ];
     const esito = risolviLavoroDaTesto('segna 2 ore su PROVA sostituto #239', lavori, { oggiIso: OGGI });
     expect(esito.stato).toBe('unico');
-    expect(esito.lavoro.id).toBe('239');
+    expect(esito.lavoro.id).toBe('x7k2m9ab');
+    expect(esito.lavoro.id).not.toBe('p4q8n1cd');
+  });
+
+  it('#239 nel nome: entrambi di ieri → unico su #239', () => {
+    const lavori = [
+      { id: 'aa11bb22', nome: 'PROVA sostituto #239', stato: 'assegnato', dataInizio: '2026-10-07' },
+      { id: 'cc33dd44', nome: 'PROVA sostituto #252', stato: 'assegnato', dataInizio: '2026-10-07' },
+    ];
+    const esito = risolviLavoroDaTesto('segna 2 ore su PROVA sostituto #239', lavori, { oggiIso: OGGI });
+    expect(esito.stato).toBe('unico');
+    expect(esito.lavoro.id).toBe('aa11bb22');
+  });
+
+  it('senza #numero e nomi simili → ambiguo, mai nessuno', () => {
+    const lavori = [
+      { id: 'ee55ff66', nome: 'PROVA sostituto #239', stato: 'assegnato', dataInizio: OGGI },
+      { id: 'gg77hh88', nome: 'PROVA sostituto #252', stato: 'assegnato', dataInizio: OGGI },
+    ];
+    const esito = risolviLavoroDaTesto('segna 2 ore su PROVA sostituto', lavori, { oggiIso: OGGI });
+    expect(esito.stato).toBe('ambiguo');
+    expect(esito.lavoro).toBeNull();
+    expect(messaggioSceltaLavoroOre(esito)).toMatch(/Su quale lavoro/);
+    expect(messaggioSceltaLavoroOre(esito)).not.toMatch(/Non trovo/);
+  });
+
+  it('id numerico uguale al #nome non basta senza # nel nome', () => {
+    const lavori = [
+      { id: '239', nome: 'PROVA sostituto', stato: 'assegnato', dataInizio: OGGI },
+      { id: '252', nome: 'Altro lavoro', stato: 'assegnato', dataInizio: OGGI },
+    ];
+    const esito = risolviLavoroDaTesto('segna 2 ore su #239', lavori, { oggiIso: OGGI });
+    expect(esito.stato).not.toBe('unico');
   });
 
   it('«segna ore su X fino alle 12» è richiesta ore nuova', () => {
