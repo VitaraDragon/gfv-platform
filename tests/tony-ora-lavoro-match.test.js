@@ -248,6 +248,41 @@ describe('risolviLavoroDaTesto', () => {
     expect(riscritto.testo).toContain('Ripristino pali');
   });
 
+  it('il filtro rifiuta Tutto pronto se mancano inizio o fine', () => {
+    const testo = 'Tutto pronto: Ripristino pali, oggi 08/10. Vuoi salvare? Scrivi «sì» o «salva».';
+    const senzaOrari = riepilogoSegnaOreAmmesso({
+      esito: { stato: 'unico', lavoro: { id: 'rip', nome: 'Ripristino pali' } },
+      nomeLavoro: 'Ripristino pali',
+      testo,
+      dataTesto: 'oggi 08/10',
+      domanda: 'Su quale lavoro segno le ore?',
+      startVal: '',
+      endVal: '',
+    });
+    expect(senzaOrari.ammesso).toBe(false);
+    expect(senzaOrari.testo).not.toMatch(/Vuoi salvare/i);
+    const soloInizio = riepilogoSegnaOreAmmesso({
+      esito: { stato: 'unico', lavoro: { id: 'rip', nome: 'Ripristino pali' } },
+      nomeLavoro: 'Ripristino pali',
+      testo,
+      dataTesto: 'oggi 08/10',
+      domanda: 'Su quale lavoro segno le ore?',
+      startVal: '07:00',
+      endVal: '',
+    });
+    expect(soloInizio.ammesso).toBe(false);
+    const conOrari = riepilogoSegnaOreAmmesso({
+      esito: { stato: 'unico', lavoro: { id: 'rip', nome: 'Ripristino pali' } },
+      nomeLavoro: 'Ripristino pali',
+      testo: 'Tutto pronto: Ripristino pali, oggi 08/10, dalle 07:00 alle 09:00, pausa 0 min. Vuoi salvare? Scrivi «sì» o «salva».',
+      dataTesto: 'oggi 08/10',
+      domanda: 'Su quale lavoro segno le ore?',
+      startVal: '07:00',
+      endVal: '09:00',
+    });
+    expect(conOrari.ammesso).toBe(true);
+  });
+
   it('ogni richiesta ha la sua data e il riepilogo la dice', () => {
     const oggi = '2026-10-09';
     const ieriPoiOggi = risolviDataSegnaOre({
