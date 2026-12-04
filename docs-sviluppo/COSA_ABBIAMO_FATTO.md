@@ -1,6 +1,15 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-04 — Tony: tenant/moduli/ruolo solo dal server.**
+**Ultimo aggiornamento documentazione: 2026-12-04 — Tony: tenant/moduli server su documenti e voce.**
+
+## 2026-12-04 — Tony: tenant e moduli dal server su documenti e voce
+
+Su `fix/tony-documenti-voce-tenant` (PR verso develop). Nessun merge, nessun deploy. Solo functions Tony (`tony-extract-document.js`, `tony-transcribe-audio` adapter in `index.js`, `tony-ask-stream.js`, `tony-tenant-auth.js`). Niente rules/indici/Stripe/LANDING. Client invariato.
+
+- `tonyTranscribeAudio`: membership attiva via `resolveTenantIdForTony` (#590); `reqData.tenantId` come hint; stesso `permission-denied` per tenant altrui/inesistente.
+- `tonyExtractDocument`: stessa membership; Magazzino solo da `resolveEffectiveModules` del doc tenant (lista moduli client ignorata); niente fallback piano client; resta `assertManagerOrAdminForTenant`.
+- `tonyAskStream`: errori non `HttpsError` → messaggio generico «Errore interno» (dettaglio solo nei log).
+- Test: `tests/tony-documenti-voce-tenant.test.js`. Dopo merge Pier: deploy `tonyExtractDocument`, `tonyTranscribeAudio`, `tonyAskStream`.
 
 ## 2026-12-04 — Tony: tenant, moduli e ruolo solo dal server
 
