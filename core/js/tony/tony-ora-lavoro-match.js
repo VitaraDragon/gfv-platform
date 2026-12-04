@@ -137,26 +137,28 @@ function testoAlias(lavoro) {
 }
 
 function testoConfrontoLavoro(lavoro) {
-  const id = lavoro && lavoro.id != null ? String(lavoro.id).trim() : '';
-  const hashId = id && /^\d+$/.test(id) ? `#${id}` : (id ? `#${id}` : '');
-  return `${lavoro.nome || ''} ${lavoro.label || ''} ${lavoro.tipoLavoro || ''} ${testoAlias(lavoro)} ${id} ${hashId}`.toLowerCase();
+  return `${lavoro.nome || ''} ${lavoro.label || ''} ${lavoro.tipoLavoro || ''} ${testoAlias(lavoro)}`.toLowerCase();
 }
 
 /**
- * Token «#239» contro id lavoro (anche id non solo-cifre se finisce con le cifre).
+ * Token «#239» come parola intera nel nome o nell'etichetta (non sull'id Firestore).
  * @param {string} tok
  * @param {object|null|undefined} lavoro
  * @returns {boolean}
  */
-function tokenHashIdAbbinaLavoro(tok, lavoro) {
+function tokenHashNumeroAbbinaLavoro(tok, lavoro) {
   if (!tok || tok.charAt(0) !== '#' || !lavoro) return false;
   const digits = tok.slice(1);
   if (!/^\d+$/.test(digits)) return false;
-  const id = String(lavoro.id || '').trim();
-  if (!id) return false;
-  if (id === digits) return true;
-  if (id.toLowerCase() === tok.toLowerCase()) return true;
-  return id.endsWith(digits) && digits.length >= 3;
+  const needle = '#' + digits;
+  const parti = `${lavoro.nome || ''} ${lavoro.label || ''}`
+    .toLowerCase()
+    .split(/[^a-zàèéìòù0-9#]+/i)
+    .filter(Boolean);
+  for (let i = 0; i < parti.length; i += 1) {
+    if (parti[i] === needle) return true;
+  }
+  return false;
 }
 
 /**
@@ -195,7 +197,7 @@ function punteggioLavoro(tokens, lavoro) {
   const hay = testoConfrontoLavoro(lavoro);
   let score = 0;
   for (const tok of tokens) {
-    if (tokenHashIdAbbinaLavoro(tok, lavoro)) {
+    if (tokenHashNumeroAbbinaLavoro(tok, lavoro)) {
       score += 100 + tok.length;
       continue;
     }
@@ -222,7 +224,7 @@ export function copertura(tokens, lavoro) {
   let trovate = 0;
   for (let i = 0; i < lista.length; i += 1) {
     const tok = lista[i];
-    if (tokenHashIdAbbinaLavoro(tok, lavoro) || hay.indexOf(tok) >= 0) trovate += 1;
+    if (tokenHashNumeroAbbinaLavoro(tok, lavoro) || hay.indexOf(tok) >= 0) trovate += 1;
   }
   return trovate / lista.length;
 }
@@ -554,20 +556,21 @@ function risolviTraSegnabili(testoUtente, list, oggiIso) {
     return esitoNessuno(list, oggiIso, false);
   }
 
-  // «#239» univoco sul id: scegli subito anche con nomi simili.
+  // «#239» univoco nel nome/etichetta: scegli subito, prima dei filtri data.
   const hashTok = tokens.filter((t) => t.charAt(0) === '#');
   if (hashTok.length) {
     const perHash = [];
     for (let i = 0; i < list.length; i += 1) {
       const lavoro = list[i];
       for (let j = 0; j < hashTok.length; j += 1) {
-        if (tokenHashIdAbbinaLavoro(hashTok[j], lavoro)) {
+        if (tokenHashNumeroAbbinaLavoro(hashTok[j], lavoro)) {
           perHash.push({ lavoro, score: punteggioLavoro(tokens, lavoro) });
           break;
         }
       }
     }
     if (perHash.length === 1) return esitoUnico(perHash[0]);
+    if (perHash.length >= 2) return esitoDaTesta(perHash);
   }
 
   let conPunteggio = list

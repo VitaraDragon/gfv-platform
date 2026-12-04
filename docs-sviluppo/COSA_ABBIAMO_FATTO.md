@@ -1,6 +1,15 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-04 — Tony: Segna ore durata, #id, fino alle, bolla originale.**
+**Ultimo aggiornamento documentazione: 2026-12-04 — Tony: Segna ore regressioni 04c (build 04d).**
+
+## 2026-12-04 — Tony: Segna ore regressioni della #596 (build 04d)
+
+Su `fix/tony-segna-ore-regressioni-04c` (PR verso develop). Nessun merge, nessun deploy. Solo client Tony. Niente functions/rules/indici/Stripe/LANDING. `simulator/manifest.json` non toccato.
+
+- `#NNN` abbina nome/etichetta come parola intera (non id Firestore); match univoco prima dei filtri data (#239 di ieri batte #252 di oggi).
+- Scroll programmatico `goToSlide`: `syncSlideFromScroll` ignorato finché lo scroll fluido non è finito → la durata in sospeso non si azzera.
+- Intercept Turn: solo «fino/finito alle H» lascia a Intent; se il recover dalla cronologia fallisce, messaggio di ripiego (mai chat senza risposta).
+- `main.js` importa `engine.js?v=` allineato alla build. Build client: `2026-12-04d` (un solo loader). Test match aggiornati (id casuali).
 
 ## 2026-12-04 — Tony: Segna ore «N ore», #numero, fino alle, bolla digitata
 

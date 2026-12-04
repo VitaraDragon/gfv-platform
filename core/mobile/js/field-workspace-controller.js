@@ -30,13 +30,13 @@ import {
     vistaOreGiornoInAttesa
 } from './field-ore-riquadro.js?v=2026-10-18a';
 import { scegliSuggerimentoRapido } from '../../js/field-suggerimento-lavoro.js?v=2026-10-18a';
-import { eLavoroSospeso } from '../../js/tony/tony-ora-lavoro-match.js?v=2026-12-04c';
+import { eLavoroSospeso } from '../../js/tony/tony-ora-lavoro-match.js?v=2026-12-04d';
 import { CHIAVE_RIMBALZI_INGRESSO, scriviIndizioIngresso, pulisciIndizioIngresso, decidiGuardiaWorkspace } from '../../js/tony/tony-ingresso-login.js?v=2026-11-03b';
-import { conTimeout, prossimaAttesaRiprova } from '../../js/tony/tony-attesa-riprova.js?v=2026-12-04c';
+import { conTimeout, prossimaAttesaRiprova } from '../../js/tony/tony-attesa-riprova.js?v=2026-12-04d';
 import {
     righeGiornoDopoEliminazione,
     righeGiornoDopoSalvataggio
-} from '../../js/tony/tony-riepilogo-giorno.js?v=2026-12-04c';
+} from '../../js/tony/tony-riepilogo-giorno.js?v=2026-12-04d';
 import {
     salvaNuovaOra,
     modificaOraPropria,
@@ -192,6 +192,8 @@ let currentUser = null;
 let currentTenantId = null;
 let activeSlides = [];
 let currentSlideIndex = 0;
+/** Finché lo scroll di goToSlide è in corso, syncSlideFromScroll non deve annullare Segna ore. */
+let ignoreSlideSyncFromScrollUntil = 0;
 let cachedWorks = [];
 let cachedWorksForTony = [];
 /** Tutti i lavori caricati (anche sola lettura), con terreno agganciato — per permessi ore del giorno. */
@@ -621,6 +623,9 @@ function goToSlide(index) {
     const titoloPrima = activeSlides[currentSlideIndex]?.dataset?.slideTitle;
     currentSlideIndex = bounded;
     avvisaTonySeEsceDalleOre(titoloPrima, slide.dataset.slideTitle);
+    // Ignora syncSlideFromScroll durante lo scroll fluido: altrimenti la posizione
+    // intermedia riporta la slide di partenza e azzera la durata in sospeso (cambio-pagina).
+    ignoreSlideSyncFromScrollUntil = Date.now() + 900;
     swiperEl.scrollTo({ left: slide.offsetLeft, behavior: 'smooth' });
     renderDots();
     updateNavButtons();
@@ -659,6 +664,7 @@ function findSlideIndexByToken(token) {
 
 function syncSlideFromScroll() {
     if (!swiperEl || activeSlides.length === 0) return;
+    if (Date.now() < ignoreSlideSyncFromScrollUntil) return;
     const center = swiperEl.scrollLeft + (swiperEl.clientWidth / 2);
     let bestIdx = 0;
     let bestDelta = Number.POSITIVE_INFINITY;
