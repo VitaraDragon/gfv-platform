@@ -6,7 +6,7 @@
  */
 
 import { GUIDA_APP_PER_TONY } from './tony-guida-app.js';
-import { normalizeTonyCommand, resolveTonyUserVisibleText } from '../js/tony/engine.js';
+import { normalizeTonyCommand, resolveTonyUserVisibleText } from '../js/tony/engine.js?v=2026-12-04d';
 import { isTonySaveConfirmText, isTonyQuickHoursCfFakeSaveText } from '../js/tony-form-save-local.js';
 import { tryTonyTerrenoEntityParse } from '../js/tony-terreno-entity-parser.js';
 import { formatFieldWorkspaceJobStatoLabel } from '../js/tony/tony-lavoro-stato-label.js';
@@ -82,7 +82,7 @@ const GUIDA_LOAD_ENTRIES = [
 function guidaFetchCacheBust() {
   const v =
     (typeof window !== 'undefined' && window.__TONY_CLIENT_BUILD) ||
-    '2026-12-04c';
+    '2026-12-04d';
   return encodeURIComponent(String(v));
 }
 
