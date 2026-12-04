@@ -9,6 +9,7 @@ import { GUIDA_APP_PER_TONY } from './tony-guida-app.js';
 import { normalizeTonyCommand, resolveTonyUserVisibleText } from '../js/tony/engine.js';
 import { isTonySaveConfirmText, isTonyQuickHoursCfFakeSaveText } from '../js/tony-form-save-local.js';
 import { tryTonyTerrenoEntityParse } from '../js/tony-terreno-entity-parser.js';
+import { formatFieldWorkspaceJobStatoLabel } from '../js/tony/tony-lavoro-stato-label.js';
 
 /** Blocca QUICK_SAVE CF su workspace Segna ore senza conferma utente («sì»/«salva»). */
 function _blockFieldWorkspaceQuickHoursSaveCommand(command, historyUserText, context) {
@@ -81,7 +82,7 @@ const GUIDA_LOAD_ENTRIES = [
 function guidaFetchCacheBust() {
   const v =
     (typeof window !== 'undefined' && window.__TONY_CLIENT_BUILD) ||
-    '2026-12-04a';
+    '2026-12-04b';
   return encodeURIComponent(String(v));
 }
 
@@ -437,7 +438,7 @@ function _tryFieldWorkspaceEnumerateJobsReply(userPrompt, safeContext, askOption
 
   var lines = items.map(function (it) {
     var title = String(it.label != null ? it.label : it.nome != null ? it.nome : it.titolo || '').trim() || 'Senza nome';
-    var st = String(it.stato || '').trim();
+    var st = formatFieldWorkspaceJobStatoLabel(it.stato);
     var tipo = String(it.tipoLavoro || '').trim();
     var bits = [title];
     if (tipo) bits.push(tipo);

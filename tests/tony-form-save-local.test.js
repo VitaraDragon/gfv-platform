@@ -534,6 +534,8 @@ describe('quickHoursDomReadyForTonySave', () => {
 describe('isTonyQuickHoursCfFakeSaveText', () => {
   it('rileva falso salvato ore', () => {
     expect(isTonyQuickHoursCfFakeSaveText('Ore salvate correttamente!')).toBe(true);
+    expect(isTonyQuickHoursCfFakeSaveText('Ore salvate correttamente?')).toBe(true);
     expect(isTonyQuickHoursCfFakeSaveText('Quanti minuti di pausa?')).toBe(false);
+    expect(isTonyQuickHoursCfFakeSaveText('Vuoi salvare? Scrivi «sì» o «salva».')).toBe(false);
   });
 });

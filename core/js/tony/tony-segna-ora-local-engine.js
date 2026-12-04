@@ -4,11 +4,97 @@
  * @module core/js/tony/tony-segna-ora-local-engine
  */
 
-import { etichettaDataRiepilogoOre, riepilogoSegnaOreAmmesso } from './tony-ora-lavoro-match.js?v=2026-12-04a';
+import { etichettaDataRiepilogoOre, riepilogoSegnaOreAmmesso } from './tony-ora-lavoro-match.js?v=2026-12-04b';
 
 /** Messaggio di fallback quando mancano più campi obbligatori. */
 export const SEGNA_ORE_ASK_FALLBACK =
   'Mi servono orario di inizio, orario di fine e minuti di pausa (es. dalle 7 alle 18, pausa 30).';
+
+/** Parole italiane → ore (durata Segna ore). */
+var SEGNA_ORE_DURATA_PAROLE = {
+  un: 1,
+  una: 1,
+  uno: 1,
+  due: 2,
+  tre: 3,
+  quattro: 4,
+  cinque: 5,
+  sei: 6,
+  sette: 7,
+  otto: 8,
+  nove: 9,
+  dieci: 10,
+  undici: 11,
+  dodici: 12,
+};
+
+/**
+ * Estrae una durata in ore da frasi tipo «2 ore», «due ore e mezza», «ho lavorato 2 ore».
+ * Opzionale: pausa nella stessa frase («2 ore pausa 15»).
+ * @param {string} blob
+ * @returns {{ ore: number, pausaMin: number|null }|null}
+ */
+export function estraiDurataOreSegnaOre(blob) {
+  var s = String(blob || '');
+  if (!s.trim()) return null;
+  var m = s.match(
+    /(\d+(?:[.,]\d+)?|un|una|uno|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|undici|dodici)\s+ore(?:\s+e\s+(?:mezz[ao]|mezz['’]ora))?/i
+  );
+  if (!m) return null;
+  var raw = String(m[1] || '').toLowerCase().replace(',', '.');
+  var ore = Object.prototype.hasOwnProperty.call(SEGNA_ORE_DURATA_PAROLE, raw)
+    ? SEGNA_ORE_DURATA_PAROLE[raw]
+    : parseFloat(raw);
+  if (!Number.isFinite(ore) || ore <= 0 || ore > 24) return null;
+  if (/\sore\s+e\s+(?:mezz[ao]|mezz['’]ora)/i.test(m[0])) ore += 0.5;
+  var pausaMin = extractSegnaOrePauseMinutesFromUserBlob(s);
+  return { ore: ore, pausaMin: pausaMin };
+}
+
+/**
+ * Fine turno = inizio + durata lavoro + pausa.
+ * @param {string} inizio HH:MM o H:MM
+ * @param {number} ore
+ * @param {number} [pausaMin]
+ * @returns {string|null} HH:MM
+ */
+export function calcolaFineDaDurata(inizio, ore, pausaMin) {
+  var raw = String(inizio || '').trim();
+  var m = raw.match(/^(\d{1,2})(?::(\d{2}))?$/);
+  if (!m) return null;
+  var h = parseInt(m[1], 10);
+  var mi = m[2] != null ? parseInt(m[2], 10) : 0;
+  if (!Number.isFinite(h) || !Number.isFinite(mi) || h < 0 || h > 23 || mi < 0 || mi > 59) return null;
+  var oreN = Number(ore);
+  if (!Number.isFinite(oreN) || oreN <= 0) return null;
+  var pauseN = pausaMin == null || pausaMin === '' ? 0 : parseInt(String(pausaMin), 10);
+  if (!Number.isFinite(pauseN) || pauseN < 0) pauseN = 0;
+  var totalMin = h * 60 + mi + Math.round(oreN * 60) + pauseN;
+  if (totalMin < 0 || totalMin >= 24 * 60) return null;
+  var hOut = Math.floor(totalMin / 60);
+  var mOut = totalMin % 60;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  return pad(hOut) + ':' + pad(mOut);
+}
+
+/**
+ * Etichetta parlata della durata (TTS senza emoji).
+ * @param {number} ore
+ * @returns {string}
+ */
+export function etichettaDurataOreSegnaOre(ore) {
+  var n = Number(ore);
+  if (!Number.isFinite(n) || n <= 0) return '';
+  if (n === 0.5) return 'mezz\'ora';
+  if (n === 1) return '1 ora';
+  if (n === Math.floor(n)) return String(n) + ' ore';
+  if (n - Math.floor(n) === 0.5) {
+    var base = Math.floor(n);
+    if (base === 1) return '1 ora e mezza';
+    return String(base) + ' ore e mezza';
+  }
+  return String(n).replace('.', ',') + ' ore';
+}
 
 /** Rimuove inizio «fantasma» (autofill browser = ora corrente) se Tony inietta solo fine/pausa. */
 export function clearSpuriousQuickHoursAutofill(doc, fd) {
@@ -234,7 +320,9 @@ export function buildSegnaOreMissingFieldsMessage(state, opts) {
       nomeLavoro: nome,
       testo: testoPronto,
       domanda: domanda,
-      dataTesto: dataTxt
+      dataTesto: dataTxt,
+      startVal: state && state.startVal ? state.startVal : '',
+      endVal: state && state.endVal ? state.endVal : ''
     });
     return filtro.testo;
   }
@@ -662,6 +750,9 @@ if (typeof window !== 'undefined') {
     extractSegnaOrePauseMinutesFromUserBlob,
     userBlobMentionsSegnaOrePause,
     segnaOrePauseConfermata,
+    estraiDurataOreSegnaOre,
+    calcolaFineDaDurata,
+    etichettaDurataOreSegnaOre,
     filtraCampiMezzoNonNominati,
     utenteHaNominatoMezziSegnaOra,
     interpretaEsitoSalvataggioOra,

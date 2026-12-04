@@ -1,6 +1,6 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-04 — Tony: tenant/moduli server su documenti e voce.**
+**Ultimo aggiornamento documentazione: 2026-12-04 — Tony: Segna ore durata/orari e etichette stato.**
 
 ## 2026-12-04 — Tony: tenant e moduli dal server su documenti e voce
 
@@ -10,6 +10,15 @@ Su `fix/tony-documenti-voce-tenant` (PR verso develop). Nessun merge, nessun dep
 - `tonyExtractDocument`: stessa membership; Magazzino solo da `resolveEffectiveModules` del doc tenant (lista moduli client ignorata); niente fallback piano client; resta `assertManagerOrAdminForTenant`.
 - `tonyAskStream`: errori non `HttpsError` → messaggio generico «Errore interno» (dettaglio solo nei log).
 - Test: `tests/tony-documenti-voce-tenant.test.js`. Dopo merge Pier: deploy `tonyExtractDocument`, `tonyTranscribeAudio`, `tonyAskStream`.
+
+## 2026-12-04 — Tony: Segna ore durata, niente salva senza orari, etichette stato
+
+Su `fix/tony-segna-ore-orari` (PR verso develop). Nessun merge, nessun deploy. Solo client Tony. Niente functions/rules/indici/Stripe/LANDING. `simulator/manifest.json` non toccato.
+
+- Uscita «Vuoi salvare?» / «Tutto pronto»: se nel DOM mancano inizio o fine, Tony chiede i campi mancanti (`tonyTestoUscitaSegnaOre` + `riepilogoSegnaOreAmmesso` con `startVal`/`endVal`).
+- Durata «N ore» / «ho lavorato 2 ore»: pending + domanda inizio; fine = inizio + durata + pausa (`estraiDurataOreSegnaOre`, `calcolaFineDaDurata`); interrompe il fallback «Mi servono l'orario…».
+- Elenco lavori workspace: stati leggibili senza `_` (`formatFieldWorkspaceJobStatoLabel`, TTS senza emoji).
+- Build client: `2026-12-04b` (un solo loader). Test: durata, filtro riepilogo, fake-save, etichette stato.
 
 ## 2026-12-04 — Tony: tenant, moduli e ruolo solo dal server
 
