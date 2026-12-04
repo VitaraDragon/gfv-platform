@@ -23,6 +23,14 @@ const TONY_DOCUMENT_GEMINI_MODEL =
   process.env.GEMINI_DOCUMENT_MODEL || process.env.GEMINI_MODEL || "gemini-2.5-flash";
 
 const { isManagerOrAdmin } = require("./lib/tenant-membership-access");
+const {
+  clientTenantIdHint,
+  resolveTonyTenantIdFromUser,
+  resolveTonyModulesFromTenant,
+  TONY_TENANT_MISSING,
+} = require("./tony-tenant-auth");
+const { resolveEffectiveModules } = require("./module-trial");
+const { resolveTenantPlanId } = require("./tenant-plan");
 
 async function assertManagerOrAdminForTenant(db, uid, tenantId) {
   if (!tenantId || typeof tenantId !== "string") {
@@ -40,61 +48,64 @@ async function assertManagerOrAdminForTenant(db, uid, tenantId) {
   }
 }
 
-const { normalizeSubscriptionPlanId, resolveTenantPlanId } = require("./tenant-plan");
+/**
+ * Piano e moduli solo dal doc tenant (niente fallback / merge col client).
+ * Tenant mancante o illeggibile → permission-denied (stesso errore, niente oracolo).
+ * @returns {Promise<{ planId: string, moduliAttivi: string[] }>}
+ */
+async function resolveTenantPlanAndModules(db, tenantIdHint) {
+  const tid = tenantIdHint ? String(tenantIdHint).trim() : "";
+  if (!tid) {
+    throw new HttpsError("permission-denied", TONY_TENANT_MISSING);
+  }
+  let tSnap;
+  try {
+    tSnap = await db.collection("tenants").doc(tid).get();
+  } catch (e) {
+    console.warn("[tonyExtractDocument] resolve plan/modules:", e.message);
+    throw new HttpsError("permission-denied", TONY_TENANT_MISSING);
+  }
+  if (!tSnap.exists) {
+    throw new HttpsError("permission-denied", TONY_TENANT_MISSING);
+  }
+  const td = tSnap.data() || {};
+  return {
+    planId: resolveTenantPlanId(td),
+    moduliAttivi: resolveTonyModulesFromTenant(resolveEffectiveModules(td)),
+  };
+}
+
+/** @deprecated Usa resolveTenantPlanAndModules; mantenuto per test/compat firma (db, dashboard, ctx, tenantId). */
+async function resolveTenantSubscriptionPlan(db, _dashboard, _ctx, tenantIdHint) {
+  const { planId } = await resolveTenantPlanAndModules(db, tenantIdHint);
+  return planId;
+}
 
 /**
- * Piano tenant: Firestore è la fonte di verità (stessa regola di tonyAsk);
- * il piano inviato dal client vale solo se il doc non è leggibile.
+ * TenantId per Tony documenti: membership attiva obbligatoria (stessa regola #590).
+ * Il tenantId del client vale solo come hint se l'utente ne è membro attivo.
  */
-async function resolveTenantSubscriptionPlan(db, dashboard, ctx, tenantIdHint) {
-  const rawFromClient =
-    (dashboard && (dashboard.plan || dashboard.piano)) ||
-    (ctx && (ctx.plan || ctx.piano)) ||
-    null;
-  if (tenantIdHint) {
-    try {
-      const tSnap = await db.collection("tenants").doc(String(tenantIdHint)).get();
-      if (tSnap.exists) {
-        return resolveTenantPlanId(tSnap.data() || {}, { fallbackRaw: rawFromClient });
-      }
-    } catch (e) {
-      console.warn("[tonyExtractDocument] resolve plan:", e.message);
-    }
-  }
-  return normalizeSubscriptionPlanId(rawFromClient);
-}
-
 async function resolveTenantIdForTony(db, authUid, dashboard, ctx, explicitTenantId) {
-  if (explicitTenantId) return String(explicitTenantId);
-  let tid = (dashboard && dashboard.tenantId) || (ctx && ctx.tenantId) || null;
-  if (tid) return String(tid);
-  if (!authUid) return null;
+  if (!authUid) {
+    throw new HttpsError("permission-denied", TONY_TENANT_MISSING);
+  }
+  let userSnap;
   try {
-    const userSnap = await db.collection("users").doc(authUid).get();
-    if (!userSnap.exists) return null;
-    const ud = userSnap.data();
-    if (ud.tenantId) return String(ud.tenantId);
-    if (ud.tenantMemberships && typeof ud.tenantMemberships === "object") {
-      const keys = Object.keys(ud.tenantMemberships);
-      const pref = keys.find((k) => {
-        const m = ud.tenantMemberships[k];
-        return m && m.tenantIdPredefinito === true;
-      });
-      if (pref) return pref;
-      if (keys.length >= 1) return keys[0];
-    }
+    userSnap = await db.collection("users").doc(authUid).get();
   } catch (e) {
     console.warn("[tonyExtractDocument] resolveTenantId:", e.message);
+    throw new HttpsError("permission-denied", TONY_TENANT_MISSING);
   }
-  return null;
-}
-
-function resolveModuliAttivi(dashboard, ctx) {
-  if (Array.isArray(dashboard.moduli_attivi)) return dashboard.moduli_attivi;
-  if (Array.isArray(dashboard.info_azienda?.moduli_attivi)) return dashboard.info_azienda.moduli_attivi;
-  if (Array.isArray(ctx.moduli_attivi)) return ctx.moduli_attivi;
-  if (Array.isArray(ctx.info_azienda?.moduli_attivi)) return ctx.info_azienda.moduli_attivi;
-  return [];
+  if (!userSnap.exists) {
+    throw new HttpsError("permission-denied", TONY_TENANT_MISSING);
+  }
+  const userData = userSnap.data() || {};
+  const hint = clientTenantIdHint(dashboard, ctx, explicitTenantId);
+  const resolved = resolveTonyTenantIdFromUser(userData, hint);
+  if (!resolved.ok) {
+    throw new HttpsError(resolved.code || "permission-denied", resolved.message);
+  }
+  return resolved.tenantId;
 }
 
 function tenantHasMagazzinoModule(moduliAttivi) {
@@ -257,11 +268,8 @@ async function handleTonyExtractDocument(db, request) {
     ctx,
     reqData.tenantId
   );
-  if (!tenantId) {
-    throw new HttpsError("failed-precondition", "Tenant non risolvibile per l'utente corrente.");
-  }
 
-  const planId = await resolveTenantSubscriptionPlan(db, dashboard, ctx, tenantId);
+  const { planId, moduliAttivi } = await resolveTenantPlanAndModules(db, tenantId);
   if (planId === "free") {
     throw new HttpsError(
       "permission-denied",
@@ -271,7 +279,6 @@ async function handleTonyExtractDocument(db, request) {
 
   await assertManagerOrAdminForTenant(db, request.auth.uid, tenantId);
 
-  const moduliAttivi = resolveModuliAttivi(dashboard, ctx);
   if (!tenantHasMagazzinoModule(moduliAttivi)) {
     throw new HttpsError(
       "permission-denied",
@@ -384,6 +391,7 @@ module.exports = {
   tenantHasMagazzinoModule,
   resolveTenantIdForTony,
   resolveTenantSubscriptionPlan,
+  resolveTenantPlanAndModules,
   TONY_GEMINI_MODEL,
   TONY_DOCUMENT_GEMINI_MODEL,
 };
