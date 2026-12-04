@@ -1,13 +1,23 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-04 — Tony: moduli in prova come attivi.**
+**Ultimo aggiornamento documentazione: 2026-12-04 — Tony: tenant/moduli/ruolo solo dal server.**
+
+## 2026-12-04 — Tony: tenant, moduli e ruolo solo dal server
+
+Su `fix/tony-tenant-moduli-ruolo-server` (PR verso develop). Nessun merge, nessun deploy. Solo functions Tony (`index.js`, `tony-tenant-auth.js`, `tony-module-gate.js`) + bump build client Tony. Niente rules/indici/Stripe/LANDING. `getTonyAudio` condivide gli helper.
+
+- `resolveTenantIdForTony`: membership attiva (`stato` assente = attivo); `tenantId` client solo se membro; standalone → predefinita o unica attiva; altrimenti `permission-denied`.
+- Tenant inesistente: `permission-denied` (niente ripiego su piano/moduli client).
+- Moduli = `resolveEffectiveModules` del doc tenant (no merge client). Ruolo da `tenantMemberships[tid].ruoli`.
+- Regola prompt: `moduli_attivi` del contesto attuale prevale sulla Conversazione precedente (anche in prova).
+- Build client: `2026-12-04a` (`TONY_CLIENT_BUILD` / loader). Dopo merge: deploy functions Tony + `npm run deploy:app`.
 
 ## 2026-12-04 — Tony: moduli in prova (e bundle) contano come attivi
 
 Su `fix/tony-moduli-in-prova` (PR verso develop). Nessun merge, nessun deploy. Solo client Tony + `tonyAsk`/`tonyAskStream` e testo regola in `tony-module-gate.js`. Niente rules/indici/Stripe/LANDING. Una prova scaduta non conta.
 
 - Client: widget usa `__gfvModuliAttivi` / `resolveEffectiveModules` (mai `tenant.modules` grezzo); loader e bootstrap espongono `__gfvResolveEffectiveModules`.
-- Server: `tonyAsk` fa merge client + moduli effettivi tenant per prompt, filtro azienda e `sanitizeTonyResultForModules`.
+- Server: `tonyAsk` usa i moduli effettivi tenant (poi allineato a server-only, senza merge client).
 - Regola LLM: «pagati, in prova o inclusi nel bundle».
 
 ## 2026-12-03 — Guide Orticole: ciclo campagna (Completa, da lavoro, etichette)
