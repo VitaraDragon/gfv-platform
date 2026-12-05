@@ -126,6 +126,14 @@ export function cicliAttiviPerTerrenoData(terrenoId, dataIso, campagne) {
     .sort((a, b) => normalizeCiclo(a.ciclo) - normalizeCiclo(b.ciclo));
 }
 
+function dataLocaleYmd(d) {
+  if (!d || Number.isNaN(d.getTime())) return null;
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
 /** Data inizio ciclo (impianto/semina prevista), ISO yyyy-mm-dd se disponibile. */
 export function dataInizioCicloCampagna(campagna) {
   if (!campagna) return null;
@@ -133,13 +141,11 @@ export function dataInizioCicloCampagna(campagna) {
   if (raw == null || raw === '') return null;
   if (typeof raw === 'string' && /^\d{4}-\d{2}-\d{2}/.test(raw)) return raw.slice(0, 10);
   if (raw && typeof raw.toDate === 'function') {
-    const d = raw.toDate();
-    if (Number.isNaN(d.getTime())) return null;
-    return d.toISOString().slice(0, 10);
+    return dataLocaleYmd(raw.toDate());
   }
+  if (raw instanceof Date) return dataLocaleYmd(raw);
   const d = new Date(raw);
-  if (Number.isNaN(d.getTime())) return null;
-  return d.toISOString().slice(0, 10);
+  return dataLocaleYmd(d);
 }
 
 function formatDataIt(iso) {
@@ -149,31 +155,12 @@ function formatDataIt(iso) {
 }
 
 /**
- * True se sullo stesso terreno (e settore) nella stessa annata ci sono almeno 2 cicli.
- * @param {object} campagna
- * @param {Array} [campagne]
- * @returns {boolean}
- */
-export function haCicliSiblingSuTerrenoAnnata(campagna, campagne) {
-  if (!campagna || !Array.isArray(campagne)) return false;
-  return countCicliSuTerrenoCampagna(
-    campagne,
-    campagna.terrenoId,
-    campagna.campagna,
-    campagna.settoreId == null ? null : campagna.settoreId
-  ) > 1;
-}
-
-/**
  * Etichetta unica del ciclo campagna (filtro, Completa, Modifica).
- * Un ciclo sull'annata: «Coltura · 2026/2027».
- * Due+ cicli: «Coltura · Ciclo N · dal gg/mm/aaaa» (data = impianto/semina prevista).
- * Con terrenoLabel: prefisso «Terreno · …».
+ * Sempre «Coltura · Ciclo N · dal gg/mm/aaaa»; senza data: annata al posto di «dal …»;
+ * senza annata: «Coltura · Ciclo N». Con terrenoLabel: prefisso «Terreno · …».
  *
  * @param {object|null|undefined} campagna
  * @param {{
- *   campagne?: Array,
- *   multiplo?: boolean,
  *   terrenoLabel?: string,
  *   vuoto?: string
  * }} [opts]
@@ -183,24 +170,42 @@ export function etichettaCicloCampagna(campagna, opts = {}) {
   if (!campagna) return opts.vuoto != null ? String(opts.vuoto) : '';
   const coltura = campagna.colturaNome ? String(campagna.colturaNome).trim() : '';
   const annata = campagna.campagna ? String(campagna.campagna).trim() : '';
-  let multiplo = opts.multiplo;
-  if (multiplo == null) {
-    multiplo = haCicliSiblingSuTerrenoAnnata(campagna, opts.campagne);
-  }
-  let core;
-  if (multiplo) {
-    const dataIt = formatDataIt(dataInizioCicloCampagna(campagna));
-    core = [
-      coltura,
-      `Ciclo ${normalizeCiclo(campagna.ciclo)}`,
-      dataIt ? `dal ${dataIt}` : ''
-    ].filter(Boolean).join(' · ');
-  } else {
-    core = [coltura, annata].filter(Boolean).join(' · ');
-  }
+  const dataIt = formatDataIt(dataInizioCicloCampagna(campagna));
+  const terzo = dataIt ? `dal ${dataIt}` : annata;
+  const core = [
+    coltura,
+    `Ciclo ${normalizeCiclo(campagna.ciclo)}`,
+    terzo
+  ].filter(Boolean).join(' · ');
   const terreno = opts.terrenoLabel != null ? String(opts.terrenoLabel).trim() : '';
   if (terreno) return [terreno, core].filter(Boolean).join(' · ');
   return core;
+}
+
+/**
+ * Etichetta ciclo per riga di lista (Irrigazione / Trattamenti / Raccolta).
+ * Senza campagnaId → '' (le pagine mostrano già || '—').
+ *
+ * @param {object|null|undefined} row
+ * @param {Array} [campagne]
+ * @param {{ terrenoLabel?: string, vuoto?: string }} [opts]
+ * @returns {string}
+ */
+export function etichettaCicloDaRiga(row, campagne, opts = {}) {
+  if (!row || row.campagnaId == null || row.campagnaId === '') return '';
+  const found = (campagne || []).find((c) => c && String(c.id) === String(row.campagnaId));
+  const campagna = found || {
+    colturaNome: row.colturaNome,
+    campagna: row.campagna,
+    ciclo: row.ciclo,
+    dataImpiantoPrevista: row.dataImpiantoPrevista,
+    dataSeminaPrevista: row.dataSeminaPrevista,
+    terrenoId: row.terrenoId
+  };
+  return etichettaCicloCampagna(campagna, {
+    terrenoLabel: opts.terrenoLabel,
+    vuoto: opts.vuoto
+  });
 }
 
 /**
@@ -240,7 +245,7 @@ export function opzioniFiltroCicliCampagna(input = {}) {
     const terrenoLabel = getTerrenoLabel(campagna.terrenoId);
     return {
       value: String(campagna.id || ''),
-      label: etichettaCicloCampagna(campagna, { campagne, terrenoLabel }),
+      label: etichettaCicloCampagna(campagna, { terrenoLabel }),
       terrenoLabel,
       dataInizio: dataInizioCicloCampagna(campagna) || ''
     };

@@ -20,6 +20,7 @@ import {
 import { applyDiarioVsLavoroCta } from '../../../core/config/manodopera-diario-gate.js';
 import { etichettaTerrenoStorico, terreniOperativi } from '../../../shared/js/terreno-archivio.js';
 import { htmlAzioniRegistro, isRegistroSolaLettura } from '../../../shared/js/storico-sola-lettura.js';
+import { etichettaCicloDaRiga, opzioniFiltroCicliCampagna } from '../models/OrticolaCampagna.js';
 import { leggiCampagnaIdDalForm, syncCicloCampagnaForm } from './ciclo-campagna-form.js';
 
 const DIARIO_HREF = '../../../core/attivita-standalone.html';
@@ -48,8 +49,7 @@ function getTerrenoLabel(id) {
 }
 
 function campagnaLabel(row) {
-  const coltura = row.colturaNome ? `${row.colturaNome} · ` : '';
-  return `${coltura}${row.campagna || ''}`.trim();
+  return etichettaCicloDaRiga(row, campagne);
 }
 
 function metodoLabel(value) {
@@ -175,18 +175,16 @@ function renderTable() {
 }
 
 function populateFilters() {
-  const campagne = [];
-  const seen = new Set();
-  righe.forEach((row) => {
-    if (!row.campagnaId || seen.has(row.campagnaId)) return;
-    seen.add(row.campagnaId);
-    campagne.push({ value: row.campagnaId, label: campagnaLabel(row) });
+  const opzioniCicli = opzioniFiltroCicliCampagna({
+    righe,
+    campagne,
+    getTerrenoLabel
   });
   fillSelect(document.getElementById('filter-terreno'), terreniOperativi(terreni).map((t) => ({
     value: t.id,
     label: getTerrenoLabel(t.id)
   })), 'Tutti i terreni');
-  fillSelect(document.getElementById('filter-campagna'), campagne, 'Tutte le campagne');
+  fillSelect(document.getElementById('filter-campagna'), opzioniCicli, 'Tutti i cicli');
   applyDiarioVsLavoroCta(document, hasManodopera);
 }
 
@@ -219,10 +217,8 @@ function closeModal() {
 }
 
 function syncCicloModal(row, irrigazione) {
-  const locked = !!(irrigazione && irrigazione.campagnaId);
-  const preferredId = locked
-    ? irrigazione.campagnaId
-    : null;
+  const locked = !!irrigazione;
+  const preferredId = irrigazione ? (irrigazione.campagnaId || null) : null;
   const submitEl = document.querySelector('#form-irrigazione button[type="submit"]');
   cicloSync = syncCicloCampagnaForm({
     groupEl: document.getElementById('irrigazione-ciclo-group'),

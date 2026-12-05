@@ -167,6 +167,8 @@ function campiCampagnaRiga(campagna) {
       campagnaId: null,
       campagna: '',
       colturaNome: '',
+      ciclo: null,
+      dataImpiantoPrevista: null,
       superficieEttari: null
     };
   }
@@ -174,6 +176,8 @@ function campiCampagnaRiga(campagna) {
     campagnaId: campagna.id,
     campagna: campagna.campagna,
     colturaNome: campagna.colturaNome || '',
+    ciclo: campagna.ciclo != null ? campagna.ciclo : null,
+    dataImpiantoPrevista: campagna.dataImpiantoPrevista || campagna.dataSeminaPrevista || null,
     superficieEttari: campagna.superficieEttari != null ? campagna.superficieEttari : null
   };
 }
