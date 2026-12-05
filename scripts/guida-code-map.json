@@ -2615,6 +2615,36 @@
         "ORTICOLE"
       ],
       "label": "Scarico magazzino da trattamenti (vigneto, frutteto, seminativo, orticole)"
+    },
+    {
+      "prefix": "functions/tony-tenant-auth.js",
+      "modules": [
+        "TONY"
+      ],
+      "label": "Tony lato server: azienda, ruolo e moduli dal server (membership)"
+    },
+    {
+      "prefix": "functions/tony-ask-stream.js",
+      "modules": [
+        "TONY"
+      ],
+      "label": "Tony in streaming: errori mostrati al client"
+    },
+    {
+      "prefix": "core/js/tony/tony-lavoro-stato-label.js",
+      "modules": [
+        "TONY",
+        "MANODOPERA"
+      ],
+      "label": "Tony: stati lavoro leggibili nell'elenco del workspace campo"
+    },
+    {
+      "prefix": "core/js/tony-movimento-create-local.js",
+      "modules": [
+        "TONY",
+        "MAGAZZINO"
+      ],
+      "label": "Tony: movimenti carburante (pieno) a voce, mezzo e disambiguazione"
     }
   ]
 }

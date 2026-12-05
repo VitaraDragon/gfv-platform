@@ -116,6 +116,8 @@ Quando l’**amministratore** attiva il **modulo Tony Avanzato** in **Abbonament
 - Applicare **filtri** sulle **tabelle** già aperte (es. «mostrami solo le bozze» sulla lista preventivi), dove la pagina lo supporta.  
 - Guidarti con **interviste vocali** per creare un **lavoro** o segnare **ore** (vedi sezione dedicata).
 
+I **moduli in prova contano come attivi**: Tony funziona anche sui moduli che stai provando.
+
 Se chiedi un’azione automatica e Tony risponde che serve il **modulo Tony** / **Tony Avanzato**, significa che **non** è attivo sull’**abbonamento** della tua azienda: puoi usare i **menu** a mano o chiedere all’amministratore di attivarlo in **Abbonamento**.
 
 ### Piano gratuito
@@ -170,6 +172,8 @@ Apri **Abbonamento** (dall’**ingranaggio** in alto a destra → **Abbonamento*
 | «Portami alla gestione lavori» / «Apri Manodopera» | Tony **apre** la pagina prevista per il tuo ruolo (es. home **Manodopera** o gestione lavori). |
 | «Crea un lavoro per l’operaio Rossi nel Sangiovese» | Tony avvia un’**intervista** passo passo e compila la scheda lavoro. Chiede solo quello che manca, in quest’ordine: terreno, tipo di lavoro, squadra o persona, chi, poi nome del lavoro, inizio e durata. Assegna solo persone che sono nell’elenco della tua azienda. |
 | «Segniamo le ore» (senza orari precisi) | Tony fa domande su **lavoro**, **data** e **orari** prima di compilare. |
+| «Segna 2 ore sul [nome del lavoro]» / «ho lavorato due ore e mezza» (operaio e caposquadra) | Tony capisce la **durata**, ti chiede **a che ora hai iniziato** e calcola lui la **fine** (inizio + durata + pausa). Se hai detto anche la pausa («2 ore, pausa 15») non te la richiede. |
+| «Ho finito alle 12» / «fino alle 12» (dopo «segna le ore sul…») | Tony scrive la **fine** nel modulo e ti chiede **a che ora hai iniziato**. |
 | «Mostrami solo i prodotti attivi» (mentre sei già sulla pagina prodotti) | Tony può applicare un **filtro** sulla lista già visibile. |
 
 ### Conferme
@@ -286,7 +290,12 @@ Con **Tony Avanzato**, su alcune pagine (soprattutto **Gestione lavori** e fluss
 - Se chiedi **«chi sono i caposquadra?»**, Tony elenca solo i **caposquadra attivi della tua azienda**, anche con la scheda chiusa e anche dalla **Dashboard**. Non mette in quell’elenco gli operai, non apre una scheda e non ti porta su Gestisci utenti. Durante la creazione continua da dove eri; quella domanda non diventa un nome.  
 - Se durante la creazione dici **«il nome del lavoro è …»**, Tony aggiorna solo il nome e riprende la domanda che manca. Gli altri campi restano.  
 - La **X** sospende la scheda: i campi restano in questa pagina e il pulsante diventa **Riprendi scheda lavoro**. Non è un lavoro registrato finché non premi **Salva**, e un ricaricamento della pagina li perde. **Annulla** scarta la bozza. Un nuovo «crea un lavoro» detto a Tony parte da scheda vuota. Se chiudi la **scheda lavoro** o il **pannello** di Tony, la creazione guidata si interrompe. La **chat** resta.  
-- Per le **ore**, se non indichi orari Tony chiede **data**, **inizio**, **fine** e **pause** prima di salvare.
+- Per le **ore** (operaio e caposquadra), Tony chiede ciò che manca prima di proporti il salvataggio:
+  - **Lavoro:** se due lavori hanno lo stesso nome puoi dire il **numero con il cancelletto** che c'è nel nome (per esempio «#239»), oppure il nome completo. Se Tony ti chiede «Su quale lavoro?» rispondi con il nome o con il numero: la durata che avevi già detto resta e Tony ti chiede solo l'inizio. Se il lavoro che nomini è **sospeso**, Tony lo dice subito («… è sospeso: non ci segno ore. Su quale lavoro segno le ore?») prima di chiederti data e orari.
+  - **Orari:** a fascia («dalle 7 alle 18»), a durata («segna 2 ore», «ho lavorato due ore e mezza»: ti chiede l'inizio e calcola la fine) o solo la fine («fino alle 12»: ti chiede l'inizio). **Senza inizio e fine Tony non ti chiede «Vuoi salvare?» e un «sì» non salva niente:** ti chiede i campi che mancano. Anche il modulo non si invia senza orari.
+  - **Pausa:** se non l'hai detta Tony te la chiede; «nessuna pausa» vale zero.
+  - **Ogni richiesta riparte da capo:** quando dici una nuova richiesta di ore («segna … ore su …») Tony chiude quella lasciata a metà, svuota inizio, fine e pausa del modulo e non riusa orari o pausa detti prima. La chat resta com'è. Dopo aver ricaricato la pagina, i messaggi che tornano in chat non contano come orari già detti: ridillo.
+  - Nella chat vedi il messaggio **come l'hai scritto**; e se Tony elenca i tuoi lavori, gli stati sono parole normali («in corso», «in pausa», «da approvare»).
 
 ---
 
