@@ -615,6 +615,52 @@ export function riepilogoSegnaOreAmmesso(input) {
   return { ammesso: false, testo: domanda };
 }
 
+/**
+ * Ordine uscita «Tutto pronto» / «Vuoi salvare»: lavoro non risolto prima dello slot-filling DOM.
+ * Il DOM vuoto non deve soppiantare «è sospeso» / «Su quale lavoro?» quando il modello finge un riepilogo.
+ * @param {{
+ *   testo?: string,
+ *   state?: { startVal?: string, endVal?: string, lavoroVal?: string }|null,
+ *   stato?: string,
+ *   esito?: { nominato?: boolean }|null,
+ *   domanda?: string
+ * }} input
+ * @returns {{ azione: 'passa'|'domanda-lavoro'|'mancano-campi'|'riepilogo', testo: string }}
+ */
+export function decidiUscitaSegnaOre(input) {
+  const testo = String((input && input.testo) || '');
+  const haUscita = /tutto\s+pronto|vuoi\s+salvare/i.test(testo);
+  if (!haUscita) return { azione: 'passa', testo };
+
+  const state = input && input.state ? input.state : null;
+  const lavoroVal = state ? String(state.lavoroVal || '').trim() : '';
+  const stato = String((input && input.stato) || '').trim();
+  const esito = input && input.esito ? input.esito : null;
+  const domanda = String((input && input.domanda) || '').trim() || 'Su quale lavoro segno le ore?';
+
+  const lavoroNonRisolto = !lavoroVal && (
+    stato === 'sospeso' ||
+    stato === 'ambiguo' ||
+    (stato === 'nessuno' && !!(esito && esito.nominato))
+  );
+  if (lavoroNonRisolto) {
+    return { azione: 'domanda-lavoro', testo: domanda };
+  }
+
+  if (state) {
+    const startVal = String(state.startVal || '').trim();
+    const endVal = String(state.endVal || '').trim();
+    if (!startVal || !endVal) {
+      return { azione: 'mancano-campi', testo: '' };
+    }
+  }
+
+  if (!/tutto\s+pronto/i.test(testo)) {
+    return { azione: 'passa', testo };
+  }
+  return { azione: 'riepilogo', testo };
+}
+
 function risolviTraSegnabili(testoUtente, list, oggiIso) {
   const esatto = matchNomeEsattoTraSegnabili(testoUtente, list);
   if (esatto) return esitoUnico(esatto);
@@ -911,6 +957,7 @@ if (typeof window !== 'undefined') {
     unisciLavoriSegnabiliESospesi,
     lavoroDaSceltaUi,
     riepilogoSegnaOreAmmesso,
+    decidiUscitaSegnaOre,
     risolviDataSegnaOre,
     etichettaDataRiepilogoOre,
     testoRiepilogoHaData,
