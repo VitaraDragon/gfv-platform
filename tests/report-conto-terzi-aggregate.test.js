@@ -17,7 +17,10 @@ import {
   aggregateRicaviClientiForChart,
   prepareContoTerziExportData,
   enrichLavoroCt,
-  resolveEttariDistintiTerreni
+  resolveEttariDistintiTerreni,
+  resolveEttariLavorati,
+  aggregateByCliente,
+  buildContoTerziKpi
 } from '../modules/report/services/report-conto-terzi-aggregate.js';
 
 describe('Report Conto terzi — aggregazione', () => {
@@ -449,5 +452,87 @@ describe('Report Conto terzi — aggregazione', () => {
     }
     const sommaTipi = byTipo.reduce((s, r) => s + (Number(r.ettari) || 0), 0);
     expect(report.kpi.ettari).not.toBeCloseTo(sommaTipi, 1);
+  });
+
+  it('Rossi caso reale: superficie 3,01; ettari lavorati 7,00; €/ha 77,24 su passaggi', () => {
+    const terreniRossi = [{ id: 'campo-rossi', nome: 'Campo Rossi', superficie: 3.01, clienteId: 'rossi' }];
+    const prev = {
+      id: 'p-rossi',
+      numero: 'PREV-ROSSI',
+      clienteId: 'rossi',
+      stato: 'accettato_manager',
+      totale: 540.7,
+      superficie: 7,
+      tipoLavoro: 'Lavorazioni'
+    };
+    const report = assembleContoTerziReport({
+      clienti: [{ id: 'rossi', ragioneSociale: 'Azienda Agricola Rossi' }],
+      terreni: terreniRossi,
+      preventivi: [prev],
+      lavori: [
+        {
+          id: 'erp-20',
+          clienteId: 'rossi',
+          terrenoId: 'campo-rossi',
+          tipoLavoro: 'Erpicatura',
+          dataInizio: '2025-10-20',
+          preventivoId: 'p-rossi',
+          superficieTotaleLavorata: 3.01,
+          stato: 'completato'
+        },
+        {
+          id: 'erp-12',
+          clienteId: 'rossi',
+          terrenoId: 'campo-rossi',
+          tipoLavoro: 'Erpicatura',
+          dataInizio: '2025-10-12',
+          preventivoId: 'p-rossi',
+          superficieTotaleLavorata: 1.2,
+          stato: 'completato'
+        },
+        {
+          id: 'rip-10',
+          clienteId: 'rossi',
+          terrenoId: 'campo-rossi',
+          tipoLavoro: 'Ripuntatura',
+          dataInizio: '2025-10-10',
+          preventivoId: 'p-rossi',
+          superficieTotaleLavorata: 2.79,
+          stato: 'completato'
+        }
+      ],
+      costiByLavoroId: {}
+    });
+
+    expect(report.kpi.ettari).toBeCloseTo(3.01, 5);
+    expect(report.kpi.ettariLavorati).toBeCloseTo(7, 5);
+    expect(report.kpi.ricavi).toBe(540.7);
+    expect(report.kpi.euroPerHa).toBe(77.24);
+    expect(resolveEttariLavorati(report.lavori)).toBeCloseTo(7, 5);
+
+    const cli = report.byCliente.find((r) => r.clienteId === 'rossi');
+    expect(cli).toBeTruthy();
+    expect(cli.ettari).toBeCloseTo(3.01, 5);
+    expect(cli.ettariLavorati).toBeCloseTo(7, 5);
+    expect(cli.euroPerHa).toBe(77.24);
+
+    const exp = prepareContoTerziExportData(report);
+    expect(exp.kpi.ettariLavorati).toBeCloseTo(7, 5);
+    expect(exp.kpi.euroPerHa).toBe(77.24);
+    expect(exp.perCliente[0].ettariLavorati).toBeCloseTo(7, 5);
+    expect(report.notes.some((n) => /Ettari lavorati = somma dei passaggi/i.test(n))).toBe(true);
+  });
+
+  it('ettari lavorati a 0 → €/ha vuoto (mai NaN/Infinity)', () => {
+    const lavoriZero = [
+      { clienteId: 'c1', clienteNome: 'Zero', ettari: 0, ore: 1, ricavo: 100, costo: 10, senzaPreventivo: false }
+    ];
+    expect(resolveEttariLavorati(lavoriZero)).toBe(0);
+    const byCli = aggregateByCliente(lavoriZero, {});
+    expect(byCli[0].ettariLavorati).toBe(0);
+    expect(byCli[0].euroPerHa).toBeNull();
+    const kpi = buildContoTerziKpi(byCli, lavoriZero, { inAttesa: 0, accettati: 0, rifiutatiOScaduti: 0 }, {});
+    expect(kpi.ettariLavorati).toBe(0);
+    expect(kpi.euroPerHa).toBeNull();
   });
 });

@@ -88,7 +88,7 @@
     .detail-drawer table.data col.col-ha { width: 56px; }
     .detail-drawer table.data col.col-ore { width: 56px; }
     .detail-drawer table.data col.col-eur { width: 72px; }
-    .detail-drawer table.data col.col-prev { width: 18%; }
+    .detail-drawer table.data col.col-prev { width: 22%; }
     .detail-drawer table.data th,
     .detail-drawer table.data td {
       white-space: normal; overflow-wrap: break-word; word-break: normal;
@@ -105,13 +105,14 @@
       text-align: right; padding-left: 4px; padding-right: 4px;
     }
     .detail-drawer table.data td.col-prev {
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      overflow-wrap: normal; word-break: normal;
+      white-space: normal; overflow: visible; text-overflow: clip;
+      overflow-wrap: break-word; word-break: normal;
     }
-    .detail-drawer table.data td.col-prev .prev-num,
+    .detail-drawer table.data td.col-prev .prev-num {
+      white-space: nowrap; vertical-align: bottom;
+    }
     .detail-drawer table.data td.col-prev .rif-id {
-      display: inline-block; max-width: 100%; overflow: hidden;
-      text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom;
+      white-space: normal; vertical-align: bottom;
     }
     table.data th {
       background: #fafaf9; color: #44403c; font-weight: 700; cursor: pointer; user-select: none;
@@ -488,6 +489,11 @@
           <div class="kpi-sub">Ettari distinti dei terreni clienti</div>
         </div>
         <div class="kpi">
+          <div class="label">Ettari lavorati</div>
+          <div class="value">${escapeHtml(fmtNum(k.ettariLavorati, 2))}</div>
+          <div class="kpi-sub">Somma passaggi · ${escapeHtml(fmtEuro(k.euroPerHa, false))} €/ha</div>
+        </div>
+        <div class="kpi">
           <div class="label">Clienti</div>
           <div class="value">${escapeHtml(String(k.nClienti || 0))}</div>
           <div class="kpi-sub">${escapeHtml(String(k.nLavori || 0))} lavori</div>
@@ -709,7 +715,7 @@
           return `
         <div class="m-card${selectedClienteId === id ? ' selected' : ''}" data-cliente-id="${escapeHtml(id)}">
           <div class="title">${escapeHtml(r.clienteNome)}${r.senzaPreventivo ? ' <span class="warn-badge">Senza prev.</span>' : ''}</div>
-          <div class="meta">${escapeHtml(String(r.nLavori))} lavori · ${escapeHtml(fmtNum(r.ettari, 2))} ha · ${escapeHtml(fmtNum(r.ore, 1))} h</div>
+          <div class="meta">${escapeHtml(String(r.nLavori))} lavori · superf. ${escapeHtml(fmtNum(r.ettari, 2))} · lav. ${escapeHtml(fmtNum(r.ettariLavorati, 2))} ha · ${escapeHtml(fmtNum(r.ore, 1))} h</div>
           <div class="tot${r.partialRicavi || r.ricavi == null ? ' warn-text' : ''}">Ricavi ${escapeHtml(fmtEuro(r.ricavi, r.partialRicavi))} €</div>
         </div>`;
         }).join('');
@@ -731,6 +737,7 @@
       html += thSort('clienteNome', 'Cliente', false);
       html += thSort('nLavori', 'Lavori', true);
       html += thSort('ettari', 'Superficie', true);
+      html += thSort('ettariLavorati', 'Ettari lav.', true);
       html += thSort('ore', 'Ore', true);
       html += thSort('ricavi', 'Ricavi €', true);
       html += thSort('costi', 'Costi €', true);
@@ -745,6 +752,7 @@
           <td>${escapeHtml(r.clienteNome)}</td>
           <td class="num">${escapeHtml(String(r.nLavori))}</td>
           <td class="num">${escapeHtml(fmtNum(r.ettari, 2))}</td>
+          <td class="num">${escapeHtml(fmtNum(r.ettariLavorati, 2))}</td>
           <td class="num">${escapeHtml(fmtNum(r.ore, 1))}</td>
           <td class="num${r.partialRicavi || r.ricavi == null ? ' warn-text' : ''}">${escapeHtml(fmtEuro(r.ricavi, r.partialRicavi))}</td>
           <td class="num${r.partialCosti || r.costi == null ? ' warn-text' : ''}">${escapeHtml(fmtEuro(r.costi, r.partialCosti))}</td>
@@ -929,6 +937,8 @@
       wsKpi.addRow(['Costi €', exportData.kpi.costi]);
       wsKpi.addRow(['Margine €', exportData.kpi.margine]);
       wsKpi.addRow([exportData.kpi.ettariLabel || 'Superficie servita', exportData.kpi.ettari]);
+      wsKpi.addRow(['Ettari lavorati', exportData.kpi.ettariLavorati]);
+      wsKpi.addRow(['€/ha', exportData.kpi.euroPerHa]);
       wsKpi.addRow(['Clienti', exportData.kpi.nClienti]);
       wsKpi.addRow(['Lavori', exportData.kpi.nLavori]);
       wsKpi.addRow(['Preventivi in attesa', exportData.kpi.preventiviInAttesa]);
@@ -937,9 +947,9 @@
 
       const wsCli = wb.addWorksheet('Per cliente');
       addMeta(wsCli);
-      wsCli.addRow(['Cliente', 'Lavori', 'Ettari', 'Ore', 'Ricavi', 'Costi', 'Margine', '€/ha', 'Senza preventivo']);
+      wsCli.addRow(['Cliente', 'Lavori', 'Superficie servita', 'Ettari lavorati', 'Ore', 'Ricavi', 'Costi', 'Margine', '€/ha', 'Senza preventivo']);
       for (const r of exportData.perCliente) {
-        wsCli.addRow([r.cliente, r.nLavori, r.ettari, r.ore, r.ricavi, r.costi, r.margine, r.euroPerHa, r.senzaPreventivo]);
+        wsCli.addRow([r.cliente, r.nLavori, r.ettari, r.ettariLavorati, r.ore, r.ricavi, r.costi, r.margine, r.euroPerHa, r.senzaPreventivo]);
       }
 
       const wsLav = wb.addWorksheet('Lavori');
