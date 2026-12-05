@@ -9,6 +9,10 @@ import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standa
 import { publishOrticoleTableData } from './orticole-page-context.js';
 import { caricaStatisticheOrticole } from '../services/statistiche-service.js';
 import { totaliStatistiche } from '../models/OrticolaStatistiche.js';
+import {
+  etichettaCicloCampagna,
+  opzioniFiltroCicliCampagna
+} from '../models/OrticolaCampagna.js';
 import { etichettaTerrenoStorico, terreniOperativi } from '../../../shared/js/terreno-archivio.js';
 import { listMacchineSenzaTariffaIds } from '../../report/services/report-economici-aggregate.js';
 import { hrefMacchineSenzaTariffa } from '../../report/services/report-macchine-shared.js';
@@ -35,8 +39,8 @@ function getTerrenoLabel(id) {
 }
 
 function campagnaLabel(row) {
-  const coltura = row.colturaNome ? `${row.colturaNome} · ` : '';
-  return `${coltura}${row.campagna || ''}`.trim();
+  if (!row) return '';
+  return etichettaCicloCampagna(row);
 }
 
 function euro(value, partial = false) {
@@ -169,7 +173,7 @@ function renderCharts(rows) {
   destroyCharts();
   if (typeof window.Chart !== 'function') return;
   const palette = readReportChartColors();
-  const labels = rows.map((row) => campagnaLabel(row) || 'Campagna');
+  const labels = rows.map((row) => campagnaLabel(row) || '—');
   const produzione = document.getElementById('chart-produzione');
   const rese = document.getElementById('chart-rese');
   const costi = document.getElementById('chart-costi');
@@ -228,14 +232,12 @@ function populateFilters() {
     value: t.id,
     label: getTerrenoLabel(t.id)
   })), 'Tutti i terreni');
-  const seen = new Set();
-  const campagne = [];
-  righe.forEach((row) => {
-    if (!row.id || seen.has(row.id)) return;
-    seen.add(row.id);
-    campagne.push({ value: row.id, label: campagnaLabel(row) });
+  const opzioniCicli = opzioniFiltroCicliCampagna({
+    righe,
+    campagne: righe,
+    getTerrenoLabel
   });
-  fillSelect(document.getElementById('filter-campagna'), campagne, 'Tutte le campagne');
+  fillSelect(document.getElementById('filter-campagna'), opzioniCicli, 'Tutti i cicli');
 }
 
 async function load() {
