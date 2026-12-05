@@ -433,7 +433,7 @@ export async function apriSceltaStandbyAssenza(assenzaId) {
   if (info) {
     info.hidden = false;
     const nome = nomeOperaioFromList(assenza.operaioId);
-    info.textContent = `Assenza di ${nome}. La squadra prosegue senza di lui se non la selezioni.`;
+    info.textContent = `Assenza di ${nome}. La squadra prosegue senza questa persona se non la selezioni.`;
   }
 
   const box = document.getElementById('standby-assenza-lavori');
@@ -442,7 +442,7 @@ export async function apriSceltaStandbyAssenza(assenzaId) {
     const righe = candidati.map((lavoro) => {
       const checked = preselezionati.has(String(lavoro.id)) ? ' checked' : '';
       const nota = eLavoroSquadraAssenza(lavoro)
-        ? ' <span class="assenza-standby-nota">prosegue senza di lui se non lo selezioni</span>'
+        ? ' <span class="assenza-standby-nota">prosegue senza questa persona se non lo selezioni</span>'
         : '';
       return `<label style="display:block;margin:6px 0;"><input type="checkbox" name="standby-lavoro" value="${escapeHtml(lavoro.id)}"${checked}> ${escapeHtml(nomeLavoroAssenza(lavoro))}${nota}</label>`;
     }).join('');
