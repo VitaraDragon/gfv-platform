@@ -5,6 +5,8 @@ import {
     devePromuovereAlCarico,
     puoRicaricare,
     deveRicaricareSuControllerChange,
+    deveAttendereFineSalvataggioPrimaDiReload,
+    MAX_RINVIO_RELOAD_SALVATAGGIO_MS,
     chiaveReloadBuild,
     registrazioneConsentita,
     urlServiceWorker
@@ -79,6 +81,26 @@ describe('barra nuova versione', () => {
             aggiornaRichiesto: true,
             ricaricando: true,
             giaRicaricatoPerBuild: false
+        })).toBe(false);
+    });
+
+    it('controllerchange rimanda il reload durante salvataggio/login, poi al timeout massimo ricarica', () => {
+        expect(MAX_RINVIO_RELOAD_SALVATAGGIO_MS).toBe(10_000);
+        expect(deveAttendereFineSalvataggioPrimaDiReload({
+            salvataggioInCorso: true,
+            attesoMs: 0
+        })).toBe(true);
+        expect(deveAttendereFineSalvataggioPrimaDiReload({
+            salvataggioInCorso: true,
+            attesoMs: 9_999
+        })).toBe(true);
+        expect(deveAttendereFineSalvataggioPrimaDiReload({
+            salvataggioInCorso: true,
+            attesoMs: 10_000
+        })).toBe(false);
+        expect(deveAttendereFineSalvataggioPrimaDiReload({
+            salvataggioInCorso: false,
+            attesoMs: 100
         })).toBe(false);
     });
 
