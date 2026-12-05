@@ -331,6 +331,21 @@ export function resolveEttariLavoro(lavoro, preventivo = null, terreno = null) {
 }
 
 /**
+ * Somma degli ettari di ogni lavoro (passaggi), stessa fonte del foglio Lavori
+ * (`resolveEttariLavoro` → campo `ettari` dopo enrich).
+ * @param {Array<object>} lavori
+ */
+export function resolveEttariLavorati(lavori) {
+  let sum = 0;
+  for (const l of lavori || []) {
+    if (!l) continue;
+    const ha = Number(l.ettari);
+    if (ha > 0 && !Number.isNaN(ha)) sum += ha;
+  }
+  return sum;
+}
+
+/**
  * Arricchisce un lavoro CT con ricavo, costi, cliente.
  *
  * @param {object} lavoro
@@ -519,6 +534,7 @@ export function aggregateByCliente(lavori, terrenoById = null) {
 
   return [...map.values()].map((r) => {
     const ettari = resolveEttariDistintiTerreni(r.lavori, terrenoById);
+    const ettariLavorati = resolveEttariLavorati(r.lavori);
     const ricavi = r.ricaviKnown === 0
       ? (r.missingRicavi ? null : 0)
       : euro(r.ricaviSum);
@@ -541,6 +557,7 @@ export function aggregateByCliente(lavori, terrenoById = null) {
       clienteNome: r.clienteNome,
       nLavori: r.nLavori,
       ettari: euro(ettari) || 0,
+      ettariLavorati: euro(ettariLavorati) || 0,
       ore: euro(r.ore) || 0,
       ricavi,
       partialRicavi,
@@ -548,7 +565,7 @@ export function aggregateByCliente(lavori, terrenoById = null) {
       partialCosti,
       margine,
       partialMargine,
-      euroPerHa: euroPerHa(ricavi, ettari),
+      euroPerHa: euroPerHa(ricavi, ettariLavorati),
       senzaPreventivo: r.senzaPreventivo
     };
   }).sort((a, b) => String(a.clienteNome).localeCompare(String(b.clienteNome), 'it'));
@@ -778,6 +795,7 @@ export function buildContoTerziKpi(byCliente, lavori, preventiviCount, terrenoBy
   }
 
   const ettari = resolveEttariDistintiTerreni(lavori, terrenoById);
+  const ettariLavorati = resolveEttariLavorati(lavori);
   return {
     ricavi: ricaviVal,
     partialRicavi,
@@ -787,6 +805,8 @@ export function buildContoTerziKpi(byCliente, lavori, preventiviCount, terrenoBy
     partialMargine,
     ettari: euro(ettari) || 0,
     ettariLabel: 'Superficie servita',
+    ettariLavorati: euro(ettariLavorati) || 0,
+    euroPerHa: euroPerHa(ricaviVal, ettariLavorati),
     nClienti: clienti.size,
     nLavori: (lavori || []).length,
     preventiviInAttesa: preventiviCount.inAttesa || 0,
@@ -823,6 +843,9 @@ export function prepareContoTerziExportData(data) {
       costi: kpi.costi,
       margine: kpi.margine,
       ettari: kpi.ettari,
+      ettariLabel: kpi.ettariLabel || 'Superficie servita',
+      ettariLavorati: kpi.ettariLavorati,
+      euroPerHa: kpi.euroPerHa,
       nClienti: kpi.nClienti,
       nLavori: kpi.nLavori,
       preventiviInAttesa: kpi.preventiviInAttesa,
@@ -834,6 +857,7 @@ export function prepareContoTerziExportData(data) {
       cliente: r.clienteNome,
       nLavori: r.nLavori,
       ettari: r.ettari,
+      ettariLavorati: r.ettariLavorati,
       ore: r.ore,
       ricavi: r.ricavi,
       costi: r.costi,
@@ -962,7 +986,10 @@ export function assembleContoTerziReport(input = {}, filters = {}) {
   const chartMensile = aggregateMonthlyRicaviCosti(lavori);
 
   /** @type {string[]} */
-  const notes = ['Ricavi senza IVA.'];
+  const notes = [
+    'Ricavi senza IVA.',
+    'Superficie servita = terreni contati una volta; Ettari lavorati = somma dei passaggi; €/ha sugli ettari lavorati.'
+  ];
   const nSenza = lavori.filter((l) => l.senzaPreventivo).length;
   if (nSenza > 0) {
     notes.push(`${nSenza} lavor${nSenza === 1 ? 'o' : 'i'} senza preventivo accettato (ricavo —; totali con *).`);
