@@ -1,6 +1,15 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-05 — Tony: Segna ore nome esatto + durata dopo ambiguo (build 04f / 2026-12-05a).**
+**Ultimo aggiornamento documentazione: 2026-12-05 — Etichetta ortaggi generici (avviso grigio) + rebase su develop.**
+
+## 2026-12-03 — Etichetta: avviso grigio se cita solo «ortaggi» generici
+
+Su `fix/etichetta-ortaggi-generici` (PR verso develop). Nessun merge, nessun deploy. Niente functions/rules/indici/Stripe. LANDING_ATTIVA / TONY_BUSSA_ATTIVO / URL_SITO / DOMINIO_CONFERMATO invariati. `righePerColtura` e la categoria «ortaggi» nel vocabolario restano separate (nessun padre automatico).
+
+- Nuovo stato `coltura-generica` in `preparaEtichetta`: coltura ortiva senza riga dedicata ma con riga categoria «ortaggi» (ambiente serra/pieno campo rispettato) → messaggio grigio «L'etichetta cita gli ortaggi in generale…»; campi vuoti, nessuna precompilazione dose.
+- `colture_non_estratte` resta prioritario (`non-estratta`); senza categoria → `coltura-assente` rosso invariato. Conformità/semaforo: grigio come `non-estratta`.
+- Test mirati (TIOVIT JET/pomodoro, assente, serra, frutto, non-estratta) + frase in guide utente trattamenti.
+- `'cavolo'` in `COLTURE_ORTIVE_EXTRA`: «Cavolo» del catalogo Orticole riconosciuto come ortiva → con TIOVIT JET stato `coltura-generica` (grigio), non più rosso «non trovo questa coltura».
 
 ## 2026-12-05 — Tony: Segna ore, nome esatto e durata dopo «Su quale lavoro?» (build 04f)
 
@@ -73,6 +82,7 @@ Su `fix/tony-moduli-in-prova` (PR verso develop). Nessun merge, nessun deploy. S
 - Client: widget usa `__gfvModuliAttivi` / `resolveEffectiveModules` (mai `tenant.modules` grezzo); loader e bootstrap espongono `__gfvResolveEffectiveModules`.
 - Server: `tonyAsk` usa i moduli effettivi tenant (poi allineato a server-only, senza merge client).
 - Regola LLM: «pagati, in prova o inclusi nel bundle».
+
 
 ## 2026-12-03 — Guide Orticole: ciclo campagna (Completa, da lavoro, etichette)
 
