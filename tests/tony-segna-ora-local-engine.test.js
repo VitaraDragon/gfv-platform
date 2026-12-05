@@ -118,6 +118,12 @@ describe('tony-segna-ora-local-engine', () => {
     expect(userBlobAcknowledgesZeroPause('30')).toBe(false);
   });
 
+  it('T-FLOW-029: «nessuna pausa» nella frase con minuti → pausa 0', () => {
+    const blob = 'segnami dalle 23:15 alle 23:45 oggi sul ripristino pali, nessuna pausa';
+    expect(userBlobAcknowledgesZeroPause(blob)).toBe(true);
+    expect(extractSegnaOrePauseMinutesFromUserBlob(blob)).toBe(0);
+  });
+
   it('extractSegnaOrePauseMinutesFromUserBlob — vocale «con pausa 30»', () => {
     expect(extractSegnaOrePauseMinutesFromUserBlob('dalle 7:00 alle 17:30 con pausa 30')).toBe(30);
     expect(extractSegnaOrePauseMinutesFromUserBlob('dalle 6 alle 18 con 30 min di pausa')).toBe(30);

@@ -1,6 +1,14 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-05 — Export registro: niente NaN in giorni_carenza (04i).**
+**Ultimo aggiornamento documentazione: 2026-12-05 — Tony Segna ore: T-FLOW-029 lavoro sospeso prima dello slot DOM (build 05b).**
+
+## 2026-12-05 — Tony: Segna ore, lavoro sospeso prima dello slot-filling DOM (T-FLOW-029, build 05b)
+
+Su `fix/tony-t-flow-029-sospeso-prima-slot` (PR verso develop). Nessun merge, nessun deploy. Solo client Tony. Niente functions/rules/indici/Stripe/LANDING. `simulator/manifest.json` non toccato. Matching lavoro e parser orari invariati.
+
+- Regressione gate mock T-FLOW-029 da #593: con form chiuso/vuoto e modello «Tutto pronto / Vuoi salvare?», lo slot-filling DOM («Mi servono: data, orario…») partiva prima di `tonyDecidiLavoroSegnaOre` e nascondeva «è sospeso / Su quale lavoro».
+- Nuova `decidiUscitaSegnaOre` (pura, Vitest): sospeso/ambiguo/nominato senza `lavoroVal` → domanda lavoro; solo con lavoro unico/scelto resta il blocco #593 (niente salva senza orari).
+- Build client: `2026-12-05b`. Test: `decidiUscitaSegnaOre` + fascia 23:15–23:45 / «nessuna pausa» / match sospeso e2e029.
 
 ## 2026-12-05 — Export registro: niente NaN in giorni_carenza (04i)
 
