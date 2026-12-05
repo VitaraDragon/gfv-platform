@@ -12,6 +12,7 @@ import {
   formatGiacenzaCarburante,
   lavoroRichiedeRifornimento,
 } from '../modules/magazzino/lib/carburante-movimento.js';
+import { generaFlotta } from '../simulator/generators/nomi-italiani.js';
 
 describe('validateMovimentoCarburante', () => {
   it('rifiuta il pieno senza macchinaId', () => {
@@ -84,6 +85,19 @@ describe('filtro lista e mezzo', () => {
     const two = matchMezzoByName([{ id: 'a', nome: 'Nuovo T5' }, { id: 'b', nome: 'T5 110' }], 'T5');
     expect(two.status).toBe('ambiguous');
     expect(two.match).toBeNull();
+  });
+
+  it('T-TRIM-DIRTY-009: «pickup qusi» e «pickup» → due pickup, zero furgoni', () => {
+    for (const seed of [0, 1, 42]) {
+      const flotta = generaFlotta(4, seed).map((m, i) => ({ id: `f${seed}-${i}`, ...m }));
+      for (const hint of ['pickup qusi', 'pickup']) {
+        const hit = matchMezzoByName(flotta, hint);
+        expect(hit.status, `seed=${seed} hint=${hint}`).toBe('ambiguous');
+        expect(hit.matches).toHaveLength(2);
+        expect(hit.matches.every((m) => /pickup/i.test(m.nome))).toBe(true);
+        expect(hit.matches.some((m) => /furgone/i.test(m.nome) || m.tipoMacchina === 'furgone')).toBe(false);
+      }
+    }
   });
 
   it('la query Tony distingue carico e pieno', () => {
