@@ -112,8 +112,14 @@ describe('scelta lavori in standby per un\'assenza segnalata', () => {
             ['L239', true],
             ['L222', false]
         ]);
+        expect(document.getElementById('standby-assenza-info').textContent)
+            .toContain('La squadra prosegue senza questa persona se non la selezioni.');
         expect(document.getElementById('standby-assenza-lavori').textContent)
-            .toContain('prosegue senza di lui se non lo selezioni');
+            .toContain('prosegue senza questa persona se non lo selezioni');
+        const testoInfo = document.getElementById('standby-assenza-info').textContent;
+        const testoLavori = document.getElementById('standby-assenza-lavori').textContent;
+        expect(testoInfo).not.toMatch(/\bdi (lui|lei)\b/i);
+        expect(testoLavori).not.toMatch(/\bdi (lui|lei)\b/i);
     });
 
     it('la conferma usa i lavori scelti e non il vecchio standby del lavoro di contesto', async () => {
