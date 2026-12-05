@@ -59,7 +59,11 @@ import {
 import { leggiSchedaRegistroTrattamento } from './registro-trattamenti-scheda-client.js';
 import { quantitaRigaProdotto, formattaQuantita } from './quantita-dose.js';
 import { valoreQuantitaGrezzo } from './formato-quantita.js';
-import { leggiOperatoreDalForm, mostraOperatoreNelForm } from './registro-operatore.js';
+import {
+    leggiOperatoreDalForm,
+    mostraOperatoreNelForm,
+    risolviNomiOperatoriExport
+} from './registro-operatore.js';
 import { applyScaricoMagazzinoUi as applyScaricoMagazzinoUiShared } from './scarico-magazzino-ui.js';
 
 export async function mountTrattamentiColturaPage(cfg) {
@@ -537,7 +541,11 @@ async function esportaRegistro(formato) {
             prodotti: t.prodotti || []
         };
     });
-    const righe = righeExportRegistro(interventi);
+    const nomiOperatori = await risolviNomiOperatoriExport(
+        interventi.map((i) => i.operatore),
+        getDisplayNameForUserId
+    );
+    const righe = righeExportRegistro(interventi, { nomiOperatori });
     const testo = formato === 'xml' ? registroToXml(righe) : registroToCsv(righe);
     const blob = new Blob([testo], { type: formato === 'xml' ? 'application/xml' : 'text/csv;charset=utf-8' });
     const a = document.createElement('a');

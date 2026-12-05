@@ -15,9 +15,14 @@ import {
   registroToXml,
   righeExportRegistro,
   dataExportRegistro,
+  numeroExportRegistro,
   messaggioDoseFuoriRiga,
   NOTA_PASSAGGIO_NON_REGISTRATO
 } from '../shared/js/registro-trattamenti.js';
+import {
+  OPERATORE_NON_DISPONIBILE,
+  etichettaOperatoreExport
+} from '../shared/js/registro-operatore.js';
 
 describe('specie della scheda', () => {
   it('mappa il vigneto e non indovina il misto', () => {
@@ -247,5 +252,48 @@ describe('conservazione ed export', () => {
       expect(mezzanotteLocale.toISOString().slice(0, 10)).toBe('2026-09-28');
       expect(riga.data).not.toBe(mezzanotteLocale.toISOString().slice(0, 10));
     }
+  });
+
+  it('uid non risolto: nessun uid nell\'export, testo leggibile', () => {
+    const uid = '8E6eFNpCZPfXsWYbfeNeZb8yuDg2';
+    expect(etichettaOperatoreExport(uid)).toBe(OPERATORE_NON_DISPONIBILE);
+    expect(etichettaOperatoreExport(uid, { [uid]: 'Prova Operaio291' })).toBe('Prova Operaio291');
+    expect(etichettaOperatoreExport('Mario Rossi')).toBe('Mario Rossi');
+    const [riga] = righeExportRegistro([{
+      data: '2026-11-16',
+      operatore: uid,
+      prodotti: [{ prodotto: 'Folpan', quantita: 1 }]
+    }]);
+    expect(riga.operatore).toBe(OPERATORE_NON_DISPONIBILE);
+    expect(riga.operatore).not.toContain(uid);
+    const csv = registroToCsv([riga]);
+    expect(csv).not.toContain(uid);
+    expect(csv).toContain(OPERATORE_NON_DISPONIBILE);
+  });
+
+  it('arrotonda i numeri export a max 3 decimali senza zeri finali', () => {
+    expect(numeroExportRegistro(5.3759999999999994)).toBe(5.376);
+    expect(numeroExportRegistro(1.4)).toBe(1.4);
+    expect(String(numeroExportRegistro(1.4))).toBe('1.4');
+    const [riga] = righeExportRegistro([{
+      data: '2026-11-16',
+      ettari: 1.4,
+      acquaEttolitriTotali: 5.3759999999999994,
+      prodotti: [{
+        prodotto: 'Folpan',
+        quantita: 5.3759999999999994,
+        dosaggio: 1.4,
+        dosePerEttolitroScheda: 1.2500
+      }]
+    }]);
+    expect(riga.quantita).toBe(5.376);
+    expect(riga.ettari).toBe(1.4);
+    expect(riga.dosePerEttaro).toBe(1.4);
+    expect(riga.dosePerEttolitro).toBe(1.25);
+    expect(riga.acquaEttolitriTotali).toBe(5.376);
+    const csv = registroToCsv([riga]);
+    expect(csv).toContain('5.376');
+    expect(csv).toContain('1.4');
+    expect(csv).not.toMatch(/5\.375999/);
   });
 });

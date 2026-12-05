@@ -41,7 +41,13 @@ import {
   testiSegnalati,
   valutaConformitaTrattamento
 } from '../../../shared/js/registro-trattamenti-conformita.js';
-import { leggiOperatoreDalForm, mostraOperatoreNelForm, operatoreDaLavoro } from '../../../shared/js/registro-operatore.js';
+import {
+  leggiOperatoreDalForm,
+  mostraOperatoreNelForm,
+  operatoreDaLavoro,
+  risolviNomiOperatoriExport,
+  risolviNomeUtente
+} from '../../../shared/js/registro-operatore.js';
 import {
   attaccaLetturaScheda,
   bindAcquaCampi,
@@ -591,7 +597,11 @@ async function esportaRegistroOrticole(formato) {
       prodotti: t.prodotti || []
     };
   });
-  const righe = righeExportRegistro(interventi);
+  const nomiOperatori = await risolviNomiOperatoriExport(
+    interventi.map((i) => i.operatore),
+    risolviNomeUtente
+  );
+  const righe = righeExportRegistro(interventi, { nomiOperatori });
   const testo = formato === 'xml' ? registroToXml(righe) : registroToCsv(righe);
   const blob = new Blob([testo], { type: formato === 'xml' ? 'application/xml' : 'text/csv;charset=utf-8' });
   const a = document.createElement('a');
