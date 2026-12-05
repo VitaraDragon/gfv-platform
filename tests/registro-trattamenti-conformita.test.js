@@ -268,6 +268,35 @@ describe('conformità etichetta FOLPAN', () => {
     expect(nonEstratta.colore).toBe('grigio');
     expect(nonEstratta.motivi.some((m) => m.codice === 'coltura_non_estratta')).toBe(true);
 
+    const generica = valutaConformitaEtichetta({
+      trattamento: trattamento({ specieUsata: 'pomodoro' }),
+      riga: riga({
+        specieUsata: 'pomodoro',
+        avversita: '',
+        riferimentoRiga: {
+          nomeProdotto: 'TIOVIT JET',
+          numeroRegistrazione: '002923',
+          colturaScheda: 'pomodoro'
+        }
+      }),
+      scheda: {
+        righe: [{
+          id: 'o',
+          coltura: 'Ortaggi',
+          colture: ['ortaggi'],
+          gruppo: 'ortaggi',
+          avversita: 'oidio',
+          ambiente: ['pieno campo'],
+          dose_ha: [{ min: 1, max: 1, unita: 'kg/ha' }]
+        }],
+        colture_non_estratte: []
+      },
+      vocabolario
+    });
+    expect(generica.colore).toBe('grigio');
+    expect(generica.motivi.some((m) => m.codice === 'coltura_generica')).toBe(true);
+    expect(generica.motivi.find((m) => m.codice === 'coltura_generica').testo).toMatch(/ortaggi in generale/i);
+
     const assente = valutaConformitaEtichetta({
       trattamento: trattamento(),
       riga: riga(),

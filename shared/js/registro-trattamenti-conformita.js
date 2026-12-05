@@ -11,6 +11,7 @@ import {
   MSG_ETICHETTA_DA_RICONTROLLARE,
   MSG_ETICHETTA_NON_ESTRATTA,
   MSG_ETICHETTA_SENZA_COLTURA,
+  messaggioColturaGenerica,
   chiaveAvversita,
   dataItalianaVisibile,
   normalizzaNomeColtura,
@@ -301,6 +302,12 @@ export function trovaRigaEtichetta(input = {}) {
   }
   if (vista.stato === 'non-estratta') {
     return { riga: null, blocco: motivo('coltura_non_estratta', 'grigio', null, MSG_ETICHETTA_NON_ESTRATTA) };
+  }
+  if (vista.stato === 'coltura-generica') {
+    return {
+      riga: null,
+      blocco: motivo('coltura_generica', 'grigio', null, vista.messaggio || messaggioColturaGenerica(coltura))
+    };
   }
   if (vista.stato === 'coltura-assente') {
     return { riga: null, blocco: motivo('coltura_assente', 'rosso', null, MSG_ETICHETTA_COLTURA_ASSENTE) };
