@@ -42,6 +42,15 @@ describe('matchSegnaOraTimeRangeFromBlob', () => {
     });
   });
 
+  it('T-FLOW-029: «dalle 23:15 alle 23:45 … nessuna pausa» riconosce la fascia con minuti', () => {
+    expect(toTimes(matchSegnaOraTimeRangeFromBlob(
+      'segnami dalle 23:15 alle 23:45 oggi sul ripristino pali, nessuna pausa'
+    ))).toEqual({
+      start: '23:15',
+      end: '23:45',
+    });
+  });
+
   it('ore tonde restano valide anche se coincidono con ora di sistema (CI ~07:00 UTC)', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date(Date.UTC(2026, 6, 25, 7, 2, 0)));

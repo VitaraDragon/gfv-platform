@@ -9,6 +9,7 @@ import {
   testoRiepilogoHaLavoro,
   unisciAvvisoSovrapposizioneELavoro,
   riepilogoSegnaOreAmmesso,
+  decidiUscitaSegnaOre,
   lavoroDaSceltaUi,
   risolviDataSegnaOre,
   etichettaDataRiepilogoOre,
@@ -520,5 +521,109 @@ describe('token #numero e richiesta ore nuova', () => {
     expect(tokens).toContain('primo');
     expect(tokens).toContain('giorno');
     expect(tokens).toContain('#252');
+  });
+});
+
+describe('decidiUscitaSegnaOre (T-FLOW-029 / #593 ordine)', () => {
+  const stateVuoto = { dateVal: '', startVal: '', endVal: '', lavoroVal: '', pauseVal: '' };
+  const domandaSospeso =
+    'Ripristino pali e2e029 (05/12) è sospeso: non ci segno ore. Su quale lavoro segno le ore?';
+  const testoTuttoPronto =
+    'Tutto pronto: dalle 17:00 alle 17:30, oggi 09/10, pausa 0 min. Vuoi salvare? Scrivi «sì» o «salva».';
+
+  it('T-FLOW-029: form vuoto + lavoro sospeso + «Tutto pronto» → domanda sospeso, non «Mi servono»', () => {
+    const out = decidiUscitaSegnaOre({
+      testo: testoTuttoPronto,
+      state: stateVuoto,
+      stato: 'sospeso',
+      esito: { stato: 'sospeso', nominato: true },
+      domanda: domandaSospeso,
+    });
+    expect(out.azione).toBe('domanda-lavoro');
+    expect(out.testo).toMatch(/sospeso|Su quale lavoro/i);
+    expect(out.testo).not.toMatch(/Mi servono/i);
+    expect(out.testo).not.toMatch(/Tutto pronto/i);
+  });
+
+  it('solo «Vuoi salvare?» + lavoro sospeso + DOM vuoto → domanda lavoro', () => {
+    const out = decidiUscitaSegnaOre({
+      testo: 'Vuoi salvare? Scrivi «sì» o «salva».',
+      state: stateVuoto,
+      stato: 'sospeso',
+      esito: { stato: 'sospeso', nominato: true },
+      domanda: domandaSospeso,
+    });
+    expect(out.azione).toBe('domanda-lavoro');
+    expect(out.testo).toMatch(/sospeso|Su quale lavoro/i);
+  });
+
+  it('lavoro unico + DOM senza inizio/fine + «Vuoi salvare?» → mancano-campi (#593)', () => {
+    const out = decidiUscitaSegnaOre({
+      testo: 'Vuoi salvare? Scrivi «sì» o «salva».',
+      state: { ...stateVuoto, lavoroVal: 'rip-1' },
+      stato: 'unico',
+      esito: { stato: 'unico', nominato: true },
+      domanda: 'Su quale lavoro segno le ore?',
+    });
+    expect(out.azione).toBe('mancano-campi');
+  });
+
+  it('lavoro ambiguo + DOM vuoto → domanda-lavoro', () => {
+    const out = decidiUscitaSegnaOre({
+      testo: testoTuttoPronto,
+      state: stateVuoto,
+      stato: 'ambiguo',
+      esito: { stato: 'ambiguo', nominato: true },
+      domanda: 'Su quale lavoro? Ho trovato: Ripristino pali A, Ripristino pali B. Dimmi il nome.',
+    });
+    expect(out.azione).toBe('domanda-lavoro');
+    expect(out.testo).toMatch(/Su quale lavoro\? Ho trovato:/i);
+  });
+
+  it('lavoro unico con orari completi nel DOM → riepilogo «Tutto pronto»', () => {
+    const testo =
+      'Tutto pronto: Ripristino pali, oggi 08/10, dalle 07:00 alle 09:00, pausa 0 min. Vuoi salvare? Scrivi «sì» o «salva».';
+    const out = decidiUscitaSegnaOre({
+      testo,
+      state: {
+        dateVal: '2026-10-08',
+        startVal: '07:00',
+        endVal: '09:00',
+        lavoroVal: 'rip-1',
+        pauseVal: '0',
+      },
+      stato: 'unico',
+      esito: { stato: 'unico', nominato: true },
+      domanda: 'Su quale lavoro segno le ore?',
+    });
+    expect(out.azione).toBe('riepilogo');
+    expect(out.testo).toMatch(/Tutto pronto/i);
+  });
+
+  it('frase e2e029 su sospeso+ripresa → stato sospeso, candidato = ripresa', () => {
+    const oggi = '2026-12-05';
+    const lavori = [
+      {
+        id: 'rip-sosp',
+        nome: 'Ripristino pali e2e029',
+        dataInizio: oggi,
+        stato: 'sospeso',
+      },
+      {
+        id: 'rip-rip',
+        nome: 'Ripristino pali Grazie e2e029',
+        dataInizio: '2026-12-07',
+        stato: 'assegnato',
+        ripresaDaLavoroId: 'rip-sosp',
+      },
+    ];
+    const esito = risolviLavoroDaTesto(
+      'segnami dalle 23:15 alle 23:45 oggi sul ripristino pali, nessuna pausa',
+      lavori,
+      { oggiIso: oggi }
+    );
+    expect(esito.stato).toBe('sospeso');
+    expect(esito.lavoroSospeso.id).toBe('rip-sosp');
+    expect((esito.candidati || [])[0].id).toBe('rip-rip');
   });
 });

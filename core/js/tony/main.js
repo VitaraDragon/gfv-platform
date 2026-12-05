@@ -6,11 +6,11 @@
 import { tonyDebugLog } from './debug.js';
 import { injectWidget, formatTonyChatHtml } from './ui.js';
 import { initTonyVoice } from './voice.js';
-import { TONY_PAGE_MAP, TONY_LABEL_MAP, resolveTarget, getUrlForTarget, isTonyMainDashboardPath, isTonyMainDashboardNavRequest, isTonyMeteoModulePath, cleanTextFromJsonResidue, normalizeTonyTextWhitespace, applyItalianVoiceQuestionPunctuation, normalizeItalianSttTranscript, collapseDuplicateVoiceTranscript, scoreItalianSttLexicon, extractTonyResponseFromString, normalizeTonyCommand, resolveTonyUserVisibleText, dropStaleJobCarryover, matchSegnaOraTimeRangeFromBlob, matchSegnaOraSingleTimeFromBlob, matchSegnaOraExplicitEndTimeFromBlob, matchSegnaOraBareHourFromBlob, matchSegnaOraTimeRangeFromUserTexts, collectSegnaOraAlleTimesFromUserTexts, matchSegnaOraIncompleteDallePausaFromBlob, normalizeSegnaOraSttBlob, isSegnaOraUntrustedPartialStart, repairSegnaOraVoiceTranscript, isTonySegnaOreIntent, TONY_MANODOPERA_SEGNA_ORE_MANAGER_TEXT, rewriteDiarioNavSpeechForGestioneLavori, alignApriPaginaSpeechToTarget } from './engine.js?v=2026-12-05a';
+import { TONY_PAGE_MAP, TONY_LABEL_MAP, resolveTarget, getUrlForTarget, isTonyMainDashboardPath, isTonyMainDashboardNavRequest, isTonyMeteoModulePath, cleanTextFromJsonResidue, normalizeTonyTextWhitespace, applyItalianVoiceQuestionPunctuation, normalizeItalianSttTranscript, collapseDuplicateVoiceTranscript, scoreItalianSttLexicon, extractTonyResponseFromString, normalizeTonyCommand, resolveTonyUserVisibleText, dropStaleJobCarryover, matchSegnaOraTimeRangeFromBlob, matchSegnaOraSingleTimeFromBlob, matchSegnaOraExplicitEndTimeFromBlob, matchSegnaOraBareHourFromBlob, matchSegnaOraTimeRangeFromUserTexts, collectSegnaOraAlleTimesFromUserTexts, matchSegnaOraIncompleteDallePausaFromBlob, normalizeSegnaOraSttBlob, isSegnaOraUntrustedPartialStart, repairSegnaOraVoiceTranscript, isTonySegnaOreIntent, TONY_MANODOPERA_SEGNA_ORE_MANAGER_TEXT, rewriteDiarioNavSpeechForGestioneLavori, alignApriPaginaSpeechToTarget } from './engine.js?v=2026-12-05b';
 import { resolveLavoroFattoNav, mapDiarioFieldsToLavoro, alignLavoroFattoSpeech } from './tony-lavoro-fatto-nav.js';
 import { hasActiveModule, getModuliAttiviFromTonyContext, isApriPaginaTargetAllowed, tonyNotifyModuleInactive } from '../../config/tony-module-gate.js';
 import { getTonyGuidaOnboardingFromWindow, tonyGuidaOnboardingWelcomeMessage } from '../../config/tony-guida-onboarding.js';
-import { decidiSalutoLanding, costruisciMessaggioSaluto, leggiStatoPercorsoLocale, salvaStatoPercorsoLocale, messaggioRiprendi, haPinSede, attendiPinSedeAutoPin, costruisciMessaggioPinTardivo } from './tony-landing-saluto.js?v=2026-12-05a';
+import { decidiSalutoLanding, costruisciMessaggioSaluto, leggiStatoPercorsoLocale, salvaStatoPercorsoLocale, messaggioRiprendi, haPinSede, attendiPinSedeAutoPin, costruisciMessaggioPinTardivo } from './tony-landing-saluto.js?v=2026-12-05b';
 import {
     getTonyFieldProfileFromContext,
     isRawTonyApriPaginaAllowed,
@@ -40,7 +40,7 @@ import {
     findLastUserMessageIndex,
     getSegnaOraUserTurnTextsFromHistory,
     sliceChatHistoryForTonyAsk,
-} from './tony-segna-ora-local-engine.js?v=2026-12-05a';
+} from './tony-segna-ora-local-engine.js?v=2026-12-05b';
 import { formattaDataItaliana } from '../../services/ore-operai-logic.js';
 import {
     isAccontoUtterance,
@@ -59,18 +59,19 @@ import {
     unisciLavoriSegnabiliESospesi,
     lavoroDaSceltaUi,
     riepilogoSegnaOreAmmesso,
+    decidiUscitaSegnaOre,
     risolviDataSegnaOre,
     etichettaDataRiepilogoOre,
     inserisciDataNelRiepilogo,
     eRichiestaOreNuova,
-} from './tony-ora-lavoro-match.js?v=2026-12-05a';
+} from './tony-ora-lavoro-match.js?v=2026-12-05b';
 import {
     accodaInvio,
     prossimoDaInviare,
     testoDaRimettereNelCampo,
     unisciChatRipristinata,
     LIMITE_ATTESA_MS,
-} from './tony-invio-coda.js?v=2026-12-05a';
+} from './tony-invio-coda.js?v=2026-12-05b';
 import {
     formReadyForTonySave,
     magazzinoFormReadyForTonySave,
@@ -118,7 +119,7 @@ import { initTonyDocumentCapture } from './document-capture.js';
 import { chooseSttEngine, createRecorderSpeechRecognition, isIosLikeDevice, isStandaloneDisplayMode } from './voice-recorder-stt.js';
 
     /** Bump con tony-widget-standalone.js TONY_LOADER_BUILD — verifica in console: [Tony] Client build */
-    export const TONY_CLIENT_BUILD = '2026-12-05a';
+    export const TONY_CLIENT_BUILD = '2026-12-05b';
     /** Kill switch: false = come prima, il messaggio prima del pronto viene scartato. */
     var TONY_QUEUE_ENABLED = true;
 if (typeof window !== 'undefined') {
@@ -2445,7 +2446,8 @@ if (typeof window !== 'undefined') {
 
     /**
      * Unica uscita di «Tutto pronto» / «Vuoi salvare»: chat, voce, streaming e motore locale passano di qui.
-     * Senza orari nel DOM non chiede di salvare. Senza nome diventa la domanda sul lavoro.
+     * Lavoro non risolto (sospeso/ambiguo/nominato) prima dello slot-filling DOM.
+     * Senza orari nel DOM, con lavoro unico/scelto, non chiede di salvare.
      */
     function tonyTestoUscitaSegnaOre(testo) {
         var t = String(testo || '');
@@ -2455,15 +2457,6 @@ if (typeof window !== 'undefined') {
         var targetUscita = null;
         try { targetUscita = tonyGetSegnaOreTarget() || resolveSegnaOreTargetWindow(); } catch (eTgU) { targetUscita = null; }
         var stateUscita = targetUscita ? readSegnaOreDomState(targetUscita) : null;
-        if (stateUscita && (!stateUscita.startVal || !stateUscita.endVal)) {
-            var optsMiss = { oggiIso: tonyOggiIsoLocale(), requireLavoro: !!stateUscita.lavoroVal };
-            try {
-                var ubMiss = tonyBuildSegnaOraUserBlobLastNUserTurns(6);
-                Object.assign(optsMiss, tonyOpzioniRiepilogoSegnaOre(targetUscita, stateUscita, ubMiss));
-            } catch (eOptsM) { /* ignore */ }
-            return buildSegnaOreMissingFieldsMessage(stateUscita, optsMiss);
-        }
-        if (!/tutto\s+pronto/i.test(t)) return t;
         var ub = '';
         try { ub = tonyBuildSegnaOraUserBlobLastNUserTurns(6); } catch (eUb) { ub = ''; }
         var ultimoUscita = '';
@@ -2472,6 +2465,24 @@ if (typeof window !== 'undefined') {
         var dec = null;
         try { dec = tonyDecidiLavoroSegnaOre(ub); } catch (eDec) { dec = null; }
         var esito = dec && dec.esito ? dec.esito : null;
+        var domanda = (dec && dec.domanda) || messaggioSceltaLavoroOre(esito) || 'Su quale lavoro segno le ore?';
+        var decisioneUscita = decidiUscitaSegnaOre({
+            testo: t,
+            state: stateUscita,
+            stato: dec && dec.stato,
+            esito: esito,
+            domanda: domanda
+        });
+        if (decisioneUscita.azione === 'passa' || decisioneUscita.azione === 'domanda-lavoro') {
+            return decisioneUscita.testo;
+        }
+        if (decisioneUscita.azione === 'mancano-campi') {
+            var optsMiss = { oggiIso: tonyOggiIsoLocale(), requireLavoro: !!(stateUscita && stateUscita.lavoroVal) };
+            try {
+                Object.assign(optsMiss, tonyOpzioniRiepilogoSegnaOre(targetUscita, stateUscita, ub));
+            } catch (eOptsM) { /* ignore */ }
+            return buildSegnaOreMissingFieldsMessage(stateUscita, optsMiss);
+        }
         var nome = '';
         if (dec && dec.stato === 'unico' && dec.lavoro) {
             nome = nomeLavoroVisibile(dec.lavoro) || '';
@@ -2480,7 +2491,6 @@ if (typeof window !== 'undefined') {
                 nome = detNome ? nomeLavoroVisibile(detNome) : '';
             }
         }
-        var domanda = (dec && dec.domanda) || messaggioSceltaLavoroOre(esito) || 'Su quale lavoro segno le ore?';
         if (dec && dec.stato === 'unico' && nome && testoRiepilogoHaLavoro(t, nome)) {
             esito = { stato: 'unico', lavoro: dec.lavoro };
         }
