@@ -1,6 +1,15 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-04 — Tony: Segna ore regressioni 04c (build 04d).**
+**Ultimo aggiornamento documentazione: 2026-12-05 — Tony: Segna ore riparti da capo (build 04e).**
+
+## 2026-12-05 — Tony: Segna ore, nuova richiesta riparte da capo (build 04e)
+
+Su `fix/tony-segna-ore-riparti-04e` (PR verso develop). Nessun merge, nessun deploy. Solo client Tony. Niente functions/rules/indici/Stripe/LANDING. `simulator/manifest.json` non toccato.
+
+- Nuova richiesta «segna … ore su …» chiude la precedente (`tonyChiudiRichiestaOrePrecedente`): azzera RAM e svuota inizio/fine/pausa del form; Turn lascia Intent/Duration se non c’è fascia nel messaggio.
+- Cursore ` __tonySegnaOreRichiestaStartIndex` + fence post-F5: blob/recover/sanitize leggono solo i turni della richiesta corrente; dopo reload i turni ripristinati non forniscono orari/pausa.
+- History verso CF: taglio a 8 turni anche sulla chat ripristinata; se c’è start richiesta, si parte da lì.
+- Build client: `2026-12-04e` (un solo loader). Test local-engine (Marco/Matteo + slice history).
 
 ## 2026-12-04 — Tony: Segna ore regressioni della #596 (build 04d)
 

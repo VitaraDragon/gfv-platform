@@ -46,7 +46,7 @@ function resolveCoreBaseForShell() {
 function ensureTonyLoaderShell() {
   const base = resolveCoreBaseForShell();
   const sep = base && !base.endsWith('/') ? '/' : '';
-  const loaderSrc = `${base ? base + sep : ''}js/gfv-tony-loader.js?v=2026-12-04d`;
+  const loaderSrc = `${base ? base + sep : ''}js/gfv-tony-loader.js?v=2026-12-04e`;
 
   if (!window.__gfvTonyLoaderRequested && !document.querySelector('script[src*="gfv-tony-loader"]')) {
     window.__gfvTonyLoaderRequested = true;
@@ -66,7 +66,7 @@ function ensureTonyLoaderShell() {
   }
   window.__gfvStandaloneShellRequested = true;
   const s = document.createElement('script');
-  s.src = `${base ? base + sep : ''}js/gfv-standalone-shell.js?v=2026-12-04d`;
+  s.src = `${base ? base + sep : ''}js/gfv-standalone-shell.js?v=2026-12-04e`;
   document.body.appendChild(s);
 }
 
