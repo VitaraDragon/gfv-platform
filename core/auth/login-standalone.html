@@ -701,6 +701,8 @@
             const password = passwordInput.value;
 
             accessoManualeInCorso = true;
+            // Evita reload su controllerchange durante signIn e gli import post-login.
+            window.__gfvSalvataggioInCorso = true;
             try {
                 showLoading();
 
@@ -779,6 +781,7 @@
                     // Se annullato, non fare nulla (l'utente può riprovare)
                     if (!selectedTenantId) {
                         accessoManualeInCorso = false;
+                        window.__gfvSalvataggioInCorso = false;
                         return;
                     }
                 } else {
@@ -802,6 +805,7 @@
 
             } catch (error) {
                 accessoManualeInCorso = false;
+                window.__gfvSalvataggioInCorso = false;
                 hideLoading();
                 console.error('Errore login:', error);
                 console.error('Codice errore:', error.code);

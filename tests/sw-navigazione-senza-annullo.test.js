@@ -84,7 +84,9 @@ describe('service-worker.js: navigazioni lente senza cache', () => {
         await vi.advanceTimersByTimeAsync(9000);
         expect(esito).toBeNull();
         expect(w.chiamate).toHaveLength(1);
-        expect(w.chiamate[0].opzioni.signal).toBeUndefined();
+        // Navigazione: AbortController presente (per libera-fetch) ma senza timer ABORT_RETE_MS.
+        expect(w.chiamate[0].opzioni.signal).toBeTruthy();
+        expect(w.chiamate[0].annullata).toBe(false);
         expect(w.chiamate[0].opzioni.cache).toBe('no-cache');
         await vi.advanceTimersByTimeAsync(4000);
         expect(esito && esito.ok && esito.ok.status).toBe(200);

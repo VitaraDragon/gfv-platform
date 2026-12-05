@@ -16,6 +16,8 @@ export const EVENTO_FORM_SALVATO = 'gfv:form-salvato';
 export const ATTRIBUTO_SENZA_AVVISO = 'data-gfv-senza-avviso';
 /** Attesa massima di controllerchange dopo Aggiorna, poi si ricarica a mano. */
 export const ATTESA_ATTIVAZIONE_MS = 10 * 1000;
+/** Su controllerchange, attesa massima se c'è un salvataggio/login in corso. */
+export const MAX_RINVIO_RELOAD_SALVATAGGIO_MS = 10 * 1000;
 
 /**
  * In produzione resta ATTESA_ATTIVAZIONE_MS.
@@ -177,6 +179,20 @@ export function deveRicaricareSuControllerChange({
     giaRicaricatoPerBuild = false
 } = {}) {
     return Boolean(richiesto) && !inCorso && !giaRicaricatoPerBuild;
+}
+
+/**
+ * Su controllerchange, rimandare il reload finché c'è un salvataggio/login in corso?
+ * Dopo maxMs si ricarica comunque.
+ * @param {{ salvataggioInCorso?: boolean, attesoMs?: number, maxMs?: number }} stato
+ * @returns {boolean} true = continua ad aspettare
+ */
+export function deveAttendereFineSalvataggioPrimaDiReload({
+    salvataggioInCorso = false,
+    attesoMs = 0,
+    maxMs = MAX_RINVIO_RELOAD_SALVATAGGIO_MS
+} = {}) {
+    return Boolean(salvataggioInCorso) && Number(attesoMs) < Number(maxMs);
 }
 
 /**
@@ -347,16 +363,32 @@ function installaControllerChange() {
             }
             return;
         }
-        ricaricando = true;
-        segnaRicaricato(build);
-        if (timerSkip) window.clearInterval(timerSkip);
-        timerSkip = 0;
-        // Fuori dal turno di controllerchange: nello stesso turno il browser può ignorare il reload.
-        const ricarica = () => {
-            window.location.reload();
+        const avviaReload = () => {
+            ricaricando = true;
+            segnaRicaricato(build);
+            if (timerSkip) window.clearInterval(timerSkip);
+            timerSkip = 0;
+            // Fuori dal turno di controllerchange: nello stesso turno il browser può ignorare il reload.
+            const ricarica = () => {
+                window.location.reload();
+            };
+            window.setTimeout(ricarica, 0);
+            window.setTimeout(ricarica, 1500);
         };
-        window.setTimeout(ricarica, 0);
-        window.setTimeout(ricarica, 1500);
+        const inizioAttesa = Date.now();
+        const provaReload = () => {
+            const attesoMs = Date.now() - inizioAttesa;
+            if (deveAttendereFineSalvataggioPrimaDiReload({
+                salvataggioInCorso: salvataggioInCorsoAdesso(),
+                attesoMs,
+                maxMs: MAX_RINVIO_RELOAD_SALVATAGGIO_MS
+            })) {
+                window.setTimeout(provaReload, 200);
+                return;
+            }
+            avviaReload();
+        };
+        provaReload();
     });
 }
 
@@ -725,6 +757,8 @@ function attesaScaduta(registration, waiting) {
     }
     if (ancora) {
         console.warn('[app-update] Worker nuovo ancora in attesa: niente reload sotto la versione vecchia');
+        // Niente reload tardivo su un controllerchange successivo a questa attesa scaduta.
+        aggiornaRichiesto = false;
         tentativoScaduto = true;
         ignoraAttesaCorrente = false;
         statoBarra = 'disponibile';

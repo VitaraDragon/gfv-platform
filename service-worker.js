@@ -4,7 +4,7 @@
 // in .githooks) oppure da `npm run bump:pwa-cache`. Ogni commit ottiene un ID nuovo
 // così CACHE_NAME cambia; in activate() si cancellano le cache gfv-platform-* precedenti.
 // Setup hook (una tantum): git config core.hooksPath .githooks
-const SW_CACHE_BUILD_ID = 't1796485888459';
+const SW_CACHE_BUILD_ID = 't1796486745040';
 const CACHE_NAME = 'gfv-platform-' + SW_CACHE_BUILD_ID;
 
 // Scelta della strategia e pulizia cache: funzioni pure in sw-strategy.js (test vitest).
@@ -41,10 +41,24 @@ let skipRichiesto = false;
 let paginaGestisceReload = false;
 // fetch() ancora aperte nel worker attivo. skipWaiting del worker in attesa non parte
 // finché queste non si chiudono, anche se la pagina ha già avuto la risposta dalla cache.
-const retiAperte = new Set();
+// Map: AbortController → { inizio, protetta }. GFV_LIBERA_FETCH non tocca le protette
+// (navigazioni, script/moduli, stili) e le altre solo se aperte da più di LIBERA_FETCH_MIN_MS.
+const retiAperte = new Map();
+const LIBERA_FETCH_MIN_MS = 3000;
+
+function richiestaProtettaDaLiberaFetch(request, senzaAnnullo) {
+  if (senzaAnnullo) return true;
+  if (!request) return false;
+  if (request.mode === 'navigate') return true;
+  const dest = request.destination || '';
+  return dest === 'document' || dest === 'script' || dest === 'style';
+}
 
 function annullaRetiAperte() {
-  retiAperte.forEach((controllo) => {
+  const ora = Date.now();
+  retiAperte.forEach((meta, controllo) => {
+    if (!meta || meta.protetta) return;
+    if (ora - meta.inizio < LIBERA_FETCH_MIN_MS) return;
     try { controllo.abort(); } catch (e) { /* ignore */ }
   });
 }
@@ -214,7 +228,12 @@ function osservaCorpo(response, controllo) {
 function daRete(request, modoCache, senzaAnnullo) {
   const controllo = typeof AbortController !== 'undefined' ? new AbortController() : null;
   const timer = controllo && !senzaAnnullo ? setTimeout(() => controllo.abort(), STRATEGIA.ABORT_RETE_MS) : 0;
-  if (controllo) retiAperte.add(controllo);
+  if (controllo) {
+    retiAperte.set(controllo, {
+      inizio: Date.now(),
+      protetta: richiestaProtettaDaLiberaFetch(request, senzaAnnullo)
+    });
+  }
   const opzioni = {};
   if (modoCache) opzioni.cache = modoCache;
   if (controllo) opzioni.signal = controllo.signal;
