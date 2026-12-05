@@ -17,7 +17,7 @@ import { applyDiarioVsLavoroCta } from '../../../core/config/manodopera-diario-g
 import { etichettaTerrenoStorico } from '../../../shared/js/terreno-archivio.js';
 import { apriConAvviso, bindAzioniLista, mostraArchiviatiSelezionato, terreniPerFiltro } from '../../../shared/js/filtri-storico.js';
 import { htmlAzioniRegistro, isRegistroSolaLettura } from '../../../shared/js/storico-sola-lettura.js';
-import { opzioniFiltroCicliCampagna } from '../models/OrticolaCampagna.js';
+import { etichettaCicloDaRiga, opzioniFiltroCicliCampagna } from '../models/OrticolaCampagna.js';
 import { leggiCampagnaIdDalForm, syncCicloCampagnaForm } from './ciclo-campagna-form.js';
 import { aliasColturaScheda, colturaSchedaRegistro } from '../../../core/config/registro-trattamenti-specie.js';
 import {
@@ -121,8 +121,7 @@ function getTerrenoLabel(id) {
 }
 
 function campagnaLabel(row) {
-  const coltura = row.colturaNome ? `${row.colturaNome} · ` : '';
-  return `${coltura}${row.campagna || ''}`.trim();
+  return etichettaCicloDaRiga(row, campagne);
 }
 
 function syncTonyModules(modules) {
@@ -632,8 +631,8 @@ async function openModal(row) {
 }
 
 function syncCicloModal(row, trattamento) {
-  const locked = !!(trattamento && trattamento.campagnaId);
-  const preferredId = locked ? trattamento.campagnaId : null;
+  const locked = !!trattamento;
+  const preferredId = trattamento ? (trattamento.campagnaId || null) : null;
   const submitEl = document.querySelector('#form-trattamento button[type="submit"]');
   cicloSync = syncCicloCampagnaForm({
     groupEl: document.getElementById('trattamento-ciclo-group'),
