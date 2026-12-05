@@ -117,8 +117,12 @@ export function extractFuelWord(text) {
   return m[1].replace(/\s+/g, '').toLowerCase();
 }
 
+/** Riempitivi tipici (typo inclusi) da non tenere nell'hint mezzo: «pickup qusi» → «pickup». */
+var MACCHINA_HINT_FILLER_RE = /\b(qusi|quasi|circa|tipo|plis|please|piu\s+o\s+meno|più\s+o\s+meno)\b/gi;
+
 /**
  * Nome mezzo dopo «al / sul / trattore». Non prende la parola carburante.
+ * Taglia riempitivi (qusi/quasi/circa/…) così «sul pickup qusi 40 litri» → «pickup».
  * @param {string} text
  * @returns {string|null}
  */
@@ -129,7 +133,7 @@ export function extractMacchinaHint(text) {
     m = t.match(/\btrattore\s+([^,.;]+?)(?=\s*,|\s+\d|\s+litri|\s+litro|$)/i);
   }
   if (!m) return null;
-  var name = String(m[1] || '').trim();
+  var name = String(m[1] || '').replace(MACCHINA_HINT_FILLER_RE, ' ').replace(/\s+/g, ' ').trim();
   if (!name || /^(gasolio|diesel|benzina|adblue|ad\s*blue|carburante|litri|litro|campo)$/i.test(name)) return null;
   return name;
 }
@@ -667,5 +671,6 @@ if (typeof window !== 'undefined') {
     mergeMagazzinoInject: mergeMagazzinoInject,
     clearMovimentoGestureState: clearMovimentoGestureState,
     extractCampoHint: extractCampoHint,
+    extractMacchinaHint: extractMacchinaHint,
   };
 }

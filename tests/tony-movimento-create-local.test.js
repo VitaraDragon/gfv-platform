@@ -11,6 +11,7 @@ import {
   mergeMagazzinoInject,
   clearMovimentoGestureState,
   extractCampoHint,
+  extractMacchinaHint,
 } from '../core/js/tony-movimento-create-local.js';
 
 describe('isMovimentoCreationIntent', () => {
@@ -184,6 +185,29 @@ describe('tryInterceptMovimentoCreateBeforeCf', () => {
     });
     expect(res.handled).toBe(true);
     expect(commands[0].fields['mov-prodotto']).toBe('nimrod');
+  });
+});
+
+describe('extractMacchinaHint — T-TRIM-DIRTY-009', () => {
+  it('taglia «qusi» e restituisce pickup', () => {
+    expect(extractMacchinaHint('pieno benzina sul pickup qusi 40 litri')).toBe('pickup');
+  });
+
+  it('taglia quasi/circa/tipo/plis', () => {
+    expect(extractMacchinaHint('pieno sul pickup quasi 50 litri')).toBe('pickup');
+    expect(extractMacchinaHint('pieno al T5 circa 40 litri')).toBe('T5');
+    expect(extractMacchinaHint('pieno sul pickup tipo 40 litri')).toBe('pickup');
+    expect(extractMacchinaHint('pieno sul furgone plis 20 litri')).toBe('furgone');
+  });
+
+  it('draft pieno 009: benzina, 40 L, pickup, uscita', () => {
+    const fd = parseMovimentoCreationFromText('pieno benzina sul pickup qusi 40 litri');
+    expect(fd).toBeTruthy();
+    expect(fd['mov-tipo']).toBe('uscita');
+    expect(fd['mov-origine-carburante']).toBe('pieno');
+    expect(fd['mov-prodotto']).toBe('benzina');
+    expect(fd['mov-quantita']).toBe('40');
+    expect(fd['mov-macchina']).toBe('pickup');
   });
 });
 

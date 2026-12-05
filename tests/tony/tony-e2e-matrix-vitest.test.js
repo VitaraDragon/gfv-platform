@@ -18,6 +18,9 @@ import {
   extractProdottoNomeFromText,
   normalizeProdottoUnitaFromText,
 } from '../../core/js/tony-prodotto-create-local.js';
+import { extractMacchinaHint } from '../../core/js/tony-movimento-create-local.js';
+import { matchMezzoByName } from '../../modules/magazzino/lib/carburante-movimento.js';
+import { generaFlotta } from '../../simulator/generators/nomi-italiani.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const matrixPath = join(__dirname, '../e2e/tony/fixtures/scenarios-matrix.json');
@@ -127,6 +130,12 @@ const TYPO_VITEST = {
     expect(normalized.toLowerCase()).toContain('litri');
     const unita = normalizeProdottoUnitaFromText('litri');
     expect(unita).toBe('L');
+    expect(extractMacchinaHint(msg)).toBe('pickup');
+    const flotta = generaFlotta(4, 0).map((m, i) => ({ id: `f-${i}`, ...m }));
+    const hit = matchMezzoByName(flotta, 'pickup qusi');
+    expect(hit.status).toBe('ambiguous');
+    expect(hit.matches).toHaveLength(2);
+    expect(hit.matches.every((m) => /pickup/i.test(m.nome))).toBe(true);
   },
 };
 

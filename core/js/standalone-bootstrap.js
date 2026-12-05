@@ -74,7 +74,7 @@ import { avviaGuardiaRottaCampo } from './field-route-guard.js';
       return Promise.resolve();
     }
     window.__gfvStandaloneShellRequested = true;
-    return loadScript(new URL('gfv-standalone-shell.js?v=2026-12-05b', import.meta.url).href);
+    return loadScript(new URL('gfv-standalone-shell.js?v=2026-12-05c', import.meta.url).href);
   }
 
   ensureStandaloneReadyPlaceholder();
