@@ -392,6 +392,43 @@
     };
   }
 
+  /**
+   * Disambiguazione mezzo sul pieno: solo i match (es. due pickup), non tutta la flotta.
+   * @param {Array<{ id?: string, nome?: string, text?: string }>} matches
+   * @returns {{ message: string, voiceText: string, formId: string, field: string, candidati: Array<{id:string,nome:string}> }}
+   */
+  function buildMezzoDisambiguationPayload(matches) {
+    var names = (matches || []).map(function (m) {
+      return String((m && (m.nome || m.text)) || '').trim();
+    }).filter(Boolean);
+    var draft = (typeof window !== 'undefined' && window.__tonyMovimentoPendingDraft) || {};
+    var prod = String(draft['mov-prodotto'] || '').trim();
+    var qty = String(draft['mov-quantita'] || '').trim();
+    var fuelBit = '';
+    if (prod || qty) {
+      fuelBit = 'Pieno';
+      if (prod) fuelBit += ' ' + prod;
+      if (qty) fuelBit += ' ~' + qty + ' litri';
+      fuelBit += '. ';
+    }
+    var n = names.length;
+    var allPickup = n > 0 && names.every(function (nm) { return /\bpickup\b/i.test(nm); });
+    var labelKind = allPickup ? 'pickup' : 'mezzi';
+    var lista = n === 2 ? (names[0] + ' o ' + names[1]) : names.join(', ');
+    var quale = n === 2
+      ? ('Quale dei due ' + labelKind + ': ' + lista + '?')
+      : ('Quale tra: ' + lista + '?');
+    return {
+      message: fuelBit + quale,
+      voiceText: quale,
+      formId: 'movimento-form',
+      field: 'mov-macchina',
+      candidati: (matches || []).map(function (c) {
+        return { id: String((c && c.id) || ''), nome: String((c && (c.nome || c.text)) || '') };
+      })
+    };
+  }
+
   function sanitizeUndeclaredLavoroMacchine(formData, opts) {
     opts = opts || {};
     if (!formData || typeof formData !== 'object') return formData;
@@ -508,6 +545,9 @@
       }
       if (field === 'lavoro-attrezzo' && payload.candidati && payload.candidati.length) {
         window.__tonyMacchineDisambAttrezziCandidati = payload.candidati.slice();
+      }
+      if (field === 'mov-macchina' && payload.candidati && payload.candidati.length) {
+        window.__tonyMacchineDisambMezziCandidati = payload.candidati.slice();
       }
       window.dispatchEvent(new CustomEvent('tony-macchine-disambiguation', {
         detail: Object.assign({}, payload, { message: msg })
@@ -2840,6 +2880,9 @@
         : null;
       if (pickedMezzo && pickedMezzo.status === 'unique' && pickedMezzo.match) {
         resolved = pickedMezzo.match.id;
+      } else if (pickedMezzo && pickedMezzo.status === 'ambiguous' && pickedMezzo.matches && pickedMezzo.matches.length > 1) {
+        resolved = '';
+        postTonyMacchineDisambiguation(buildMezzoDisambiguationPayload(pickedMezzo.matches));
       } else if (/^[a-zA-Z0-9_-]{15,}$/.test(valStr) && opts.some(function (o) { return o.value === valStr; })) {
         resolved = valStr;
       } else {

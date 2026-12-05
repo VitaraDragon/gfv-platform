@@ -1,6 +1,16 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-05 — Tony Segna ore: T-FLOW-029 lavoro sospeso prima dello slot DOM (build 05b).**
+**Ultimo aggiornamento documentazione: 2026-12-05 — Tony T-TRIM-DIRTY-009 pieno benzina pickup (typo + disamb + harness, build 05c).**
+
+## 2026-12-05 — Tony: T-TRIM-DIRTY-009 pieno benzina pickup (typo, disambiguazione, harness cross-page)
+
+Nessun merge, nessun deploy. Solo client + test. Niente `firestore.rules` / Cloud Functions / campo `alimentazione` sulle macchine.
+
+- Input «pieno benzina sul pickup qusi 40 litri»: `extractMacchinaHint` taglia riempitivi (`qusi`/`quasi`/…) → hint `pickup`; draft con benzina, 40 L, pieno, uscita.
+- `matchMezzoByName`: se l’hint intero è `none`, riprova coi token ≥ 3 lettere → due pickup della seed `generaFlotta(4)`, zero furgoni.
+- Inject `mov-macchina` ambiguo: domanda solo tra i match («Quale dei due pickup…» + benzina/~40 L), non scelta a caso né flotta intera.
+- Matrice 009: conferma unica **oppure** disambiguazione pickup-only; navigazione cross-page `movimenti-standalone`; harness legge `__tonyLastPerf` da sessionStorage dopo reload.
+- Build client: `2026-12-05c`. Vitest: `tony-movimento-create-local`, `carburante-movimento`, tracciabilità matrix 009.
 
 ## 2026-12-05 — Tony: Segna ore, lavoro sospeso prima dello slot-filling DOM (T-FLOW-029, build 05b)
 

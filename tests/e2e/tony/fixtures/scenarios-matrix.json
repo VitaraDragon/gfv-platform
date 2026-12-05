@@ -2177,12 +2177,14 @@
       "category": "typo",
       "description": "Typo — pieno benzina pickup",
       "contract": {
-        "invariant": "Typo pieno benzina pickup ~40 L → conferma mezzo e benzina; non gasolio",
+        "invariant": "Typo pieno benzina pickup ~40 L → conferma se mezzo unico, oppure disambiguazione solo tra i pickup (con benzina/~40 L); non gasolio; non trattare i furgoni come pari",
         "primaryAsserts": [
-          "pieno/benzina/pickup o furgone"
+          "pickup + benzina",
+          "conferma unica oppure quale tra pickup"
         ],
         "avoidAsserts": [
-          "gasolio invece di benzina"
+          "gasolio invece di benzina",
+          "furgoni come candidati equivalenti"
         ]
       },
       "persona": "manager",
@@ -2196,22 +2198,30 @@
       "expect": {
         "replyTimeoutMs": 60000,
         "latencyMsMax": 15000,
+        "responseMustMatch": [
+          "pickup",
+          "benzina"
+        ],
         "responseMustMatchGroupsMin": 1,
         "responseMustMatchGroups": [
           [
-            "pieno",
-            "benzina",
-            "pickup",
-            "furgone",
+            "conferm",
             "40",
-            "litri",
-            "conferm"
+            "litri"
+          ],
+          [
+            "quale"
           ]
         ],
         "responseMustNotMatch": [
           "sessione scaduta",
           "gasolio"
-        ]
+        ],
+        "navigation": {
+          "immediate": true,
+          "urlIncludes": "movimenti-standalone",
+          "mustChange": true
+        }
       }
     },
     {

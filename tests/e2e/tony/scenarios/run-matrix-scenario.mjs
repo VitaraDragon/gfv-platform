@@ -207,12 +207,25 @@ export async function runMatrixScenario(page, expect, scenario) {
     return;
   }
 
-  if (scenario.expect?.navigation?.immediate && messages.length) {
+  const navExpect = scenario.expect?.navigation;
+  const crossPageUrlPart = navExpect && !navExpect.mustNotChange
+    ? String(navExpect.urlIncludes || '')
+    : '';
+  // Cross-page solo se dichiarato immediate, o pieno/carico che parte da carburante-home
+  // (non scenari già su movimenti, es. T-FUEL-SWITCH-001 con urlIncludes pieno=1).
+  const startsFromCarburanteHome = /carburante-home/.test(String(scenario.startUrl || ''));
+  const useCrossPageSend = !!(
+    crossPageUrlPart &&
+    (navExpect.immediate === true ||
+      (startsFromCarburanteHome && /movimenti-standalone|pieno=1/.test(crossPageUrlPart)))
+  );
+
+  if (navExpect?.immediate && messages.length && !useCrossPageSend) {
     await page.addInitScript(() => {
       window.tonyDashboardBriefingFired = true;
       window.tonyMeteoBriefingFired = true;
     });
-    const urlPart = String(scenario.expect.navigation.urlIncludes || '');
+    const urlPart = String(navExpect.urlIncludes || '');
     const navPattern = new RegExp(urlPart.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
     for (let turnIndex = 0; turnIndex < messages.length; turnIndex++) {
       if (Array.isArray(scenario.moduliAttiviOverride)) {
@@ -245,9 +258,43 @@ export async function runMatrixScenario(page, expect, scenario) {
     if (scenario.id === 'T-DENY-002') {
       await applyTonyFreePlanForE2e(page);
     }
-    const tonyBefore = await tonySendMessage(page, msg);
-    const reply = await tonyWaitForReply(page, { tonyCountBefore: tonyBefore, timeoutMs: replyTimeoutMs });
-    const lastPerf = await waitForTonyTurnPerf(page);
+
+    let reply;
+    let lastPerf = null;
+    if (useCrossPageSend) {
+      const navPattern = new RegExp(crossPageUrlPart.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      try {
+        await tonySendMessageCrossPage(page, msg, { navUrlPattern: navPattern });
+      } catch (err) {
+        if (!navPattern.test(page.url())) throw err;
+      }
+      await waitForTonyReady(page);
+      await openTonyPanel(page);
+      await page.waitForFunction(
+        () => {
+          const nodes = document.querySelectorAll('#tony-messages .tony-msg.tony');
+          if (!nodes.length) return false;
+          const blob = Array.from(nodes)
+            .slice(-6)
+            .map((n) => (n.textContent || '').toLowerCase())
+            .join('\n');
+          if (/porto/.test(blob) && /quale|pickup|conferm|benzina|litri|pieno|mezzo/.test(blob)) {
+            return true;
+          }
+          return /porto|quale|conferm/.test(blob);
+        },
+        null,
+        { timeout: Math.max(replyTimeoutMs, 20_000) }
+      );
+      await page.waitForTimeout(simE2ePause(800));
+      reply = await tonyGetLastReplyText(page);
+      lastPerf = await waitForTonyTurnPerf(page).catch(() => null);
+    } else {
+      const tonyBefore = await tonySendMessage(page, msg);
+      reply = await tonyWaitForReply(page, { tonyCountBefore: tonyBefore, timeoutMs: replyTimeoutMs });
+      lastPerf = await waitForTonyTurnPerf(page);
+    }
+
     turnCtx = {
       lastReply: reply,
       lastPerf,
@@ -270,7 +317,7 @@ export async function runMatrixScenario(page, expect, scenario) {
       );
       turnCtx.lastReply = await tonyGetLastReplyText(page);
     }
-    if (scenario.expect?.navigation?.urlIncludes) {
+    if (scenario.expect?.navigation?.urlIncludes && !useCrossPageSend) {
       await tonyConfirmNavigationIfNeeded(page);
       await page.waitForTimeout(simE2ePause(400));
     }

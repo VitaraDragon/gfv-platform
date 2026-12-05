@@ -6,11 +6,11 @@
 import { tonyDebugLog } from './debug.js';
 import { injectWidget, formatTonyChatHtml } from './ui.js';
 import { initTonyVoice } from './voice.js';
-import { TONY_PAGE_MAP, TONY_LABEL_MAP, resolveTarget, getUrlForTarget, isTonyMainDashboardPath, isTonyMainDashboardNavRequest, isTonyMeteoModulePath, cleanTextFromJsonResidue, normalizeTonyTextWhitespace, applyItalianVoiceQuestionPunctuation, normalizeItalianSttTranscript, collapseDuplicateVoiceTranscript, scoreItalianSttLexicon, extractTonyResponseFromString, normalizeTonyCommand, resolveTonyUserVisibleText, dropStaleJobCarryover, matchSegnaOraTimeRangeFromBlob, matchSegnaOraSingleTimeFromBlob, matchSegnaOraExplicitEndTimeFromBlob, matchSegnaOraBareHourFromBlob, matchSegnaOraTimeRangeFromUserTexts, collectSegnaOraAlleTimesFromUserTexts, matchSegnaOraIncompleteDallePausaFromBlob, normalizeSegnaOraSttBlob, isSegnaOraUntrustedPartialStart, repairSegnaOraVoiceTranscript, isTonySegnaOreIntent, TONY_MANODOPERA_SEGNA_ORE_MANAGER_TEXT, rewriteDiarioNavSpeechForGestioneLavori, alignApriPaginaSpeechToTarget } from './engine.js?v=2026-12-05b';
+import { TONY_PAGE_MAP, TONY_LABEL_MAP, resolveTarget, getUrlForTarget, isTonyMainDashboardPath, isTonyMainDashboardNavRequest, isTonyMeteoModulePath, cleanTextFromJsonResidue, normalizeTonyTextWhitespace, applyItalianVoiceQuestionPunctuation, normalizeItalianSttTranscript, collapseDuplicateVoiceTranscript, scoreItalianSttLexicon, extractTonyResponseFromString, normalizeTonyCommand, resolveTonyUserVisibleText, dropStaleJobCarryover, matchSegnaOraTimeRangeFromBlob, matchSegnaOraSingleTimeFromBlob, matchSegnaOraExplicitEndTimeFromBlob, matchSegnaOraBareHourFromBlob, matchSegnaOraTimeRangeFromUserTexts, collectSegnaOraAlleTimesFromUserTexts, matchSegnaOraIncompleteDallePausaFromBlob, normalizeSegnaOraSttBlob, isSegnaOraUntrustedPartialStart, repairSegnaOraVoiceTranscript, isTonySegnaOreIntent, TONY_MANODOPERA_SEGNA_ORE_MANAGER_TEXT, rewriteDiarioNavSpeechForGestioneLavori, alignApriPaginaSpeechToTarget } from './engine.js?v=2026-12-05c';
 import { resolveLavoroFattoNav, mapDiarioFieldsToLavoro, alignLavoroFattoSpeech } from './tony-lavoro-fatto-nav.js';
 import { hasActiveModule, getModuliAttiviFromTonyContext, isApriPaginaTargetAllowed, tonyNotifyModuleInactive } from '../../config/tony-module-gate.js';
 import { getTonyGuidaOnboardingFromWindow, tonyGuidaOnboardingWelcomeMessage } from '../../config/tony-guida-onboarding.js';
-import { decidiSalutoLanding, costruisciMessaggioSaluto, leggiStatoPercorsoLocale, salvaStatoPercorsoLocale, messaggioRiprendi, haPinSede, attendiPinSedeAutoPin, costruisciMessaggioPinTardivo } from './tony-landing-saluto.js?v=2026-12-05b';
+import { decidiSalutoLanding, costruisciMessaggioSaluto, leggiStatoPercorsoLocale, salvaStatoPercorsoLocale, messaggioRiprendi, haPinSede, attendiPinSedeAutoPin, costruisciMessaggioPinTardivo } from './tony-landing-saluto.js?v=2026-12-05c';
 import {
     getTonyFieldProfileFromContext,
     isRawTonyApriPaginaAllowed,
@@ -40,7 +40,7 @@ import {
     findLastUserMessageIndex,
     getSegnaOraUserTurnTextsFromHistory,
     sliceChatHistoryForTonyAsk,
-} from './tony-segna-ora-local-engine.js?v=2026-12-05b';
+} from './tony-segna-ora-local-engine.js?v=2026-12-05c';
 import { formattaDataItaliana } from '../../services/ore-operai-logic.js';
 import {
     isAccontoUtterance,
@@ -64,14 +64,14 @@ import {
     etichettaDataRiepilogoOre,
     inserisciDataNelRiepilogo,
     eRichiestaOreNuova,
-} from './tony-ora-lavoro-match.js?v=2026-12-05b';
+} from './tony-ora-lavoro-match.js?v=2026-12-05c';
 import {
     accodaInvio,
     prossimoDaInviare,
     testoDaRimettereNelCampo,
     unisciChatRipristinata,
     LIMITE_ATTESA_MS,
-} from './tony-invio-coda.js?v=2026-12-05b';
+} from './tony-invio-coda.js?v=2026-12-05c';
 import {
     formReadyForTonySave,
     magazzinoFormReadyForTonySave,
@@ -119,7 +119,7 @@ import { initTonyDocumentCapture } from './document-capture.js';
 import { chooseSttEngine, createRecorderSpeechRecognition, isIosLikeDevice, isStandaloneDisplayMode } from './voice-recorder-stt.js';
 
     /** Bump con tony-widget-standalone.js TONY_LOADER_BUILD — verifica in console: [Tony] Client build */
-    export const TONY_CLIENT_BUILD = '2026-12-05b';
+    export const TONY_CLIENT_BUILD = '2026-12-05c';
     /** Kill switch: false = come prima, il messaggio prima del pronto viene scartato. */
     var TONY_QUEUE_ENABLED = true;
 if (typeof window !== 'undefined') {
@@ -185,6 +185,23 @@ if (typeof window !== 'undefined') {
         } catch (eMock) { /* ignore */ }
         return true;
     }
+    function tonyE2ePersistLastPerf(perf) {
+        if (!perf || typeof perf.latencyMs !== 'number') return;
+        try {
+            sessionStorage.setItem('__tonyLastPerf', JSON.stringify(perf));
+        } catch (eStore) { /* ignore */ }
+    }
+    function tonyE2eRestoreLastPerf() {
+        try {
+            if (window.__tonyLastPerf && typeof window.__tonyLastPerf.latencyMs === 'number') return;
+            var raw = sessionStorage.getItem('__tonyLastPerf');
+            if (!raw) return;
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed.latencyMs === 'number') {
+                window.__tonyLastPerf = parsed;
+            }
+        } catch (eRest) { /* ignore */ }
+    }
     function tonyE2eTurnEnd(extra) {
         if (!_tonyE2eMode || !_tonyE2eTurnStartMs) return;
         try {
@@ -195,6 +212,7 @@ if (typeof window !== 'undefined') {
                 mockCf: !!(window.__GFV_TONY_E2E_MOCK_CF),
                 at: new Date().toISOString()
             }, extra || {});
+            tonyE2ePersistLastPerf(window.__tonyLastPerf);
         } catch (eTe) { /* ignore */ }
         _tonyE2eTurnStartMs = 0;
     }
@@ -234,10 +252,16 @@ if (typeof window !== 'undefined') {
         window.__tonyE2eMode = true;
         window.__tonyLastCommands = window.__tonyLastCommands || [];
         window.__tonyLastPerf = window.__tonyLastPerf || null;
+        tonyE2eRestoreLastPerf();
         window.__tonyE2eIsBusy = function() {
             var typing = document.querySelector('#tony-messages .tony-msg.typing');
             return !!_isSendingMessage || !!typing;
         };
+        try {
+            window.addEventListener('pagehide', function() {
+                tonyE2ePersistLastPerf(window.__tonyLastPerf);
+            });
+        } catch (ePh) { /* ignore */ }
     }
 
     // Timer proattivo form: delay post-inject (stabilizzazione) poi check; timer inattività parte dopo il check

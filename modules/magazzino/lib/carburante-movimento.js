@@ -168,16 +168,12 @@ export function normalizeMezzoName(raw) {
 }
 
 /**
- * Stessa idea della disambiguazione trattore sui lavori: un solo match, altrimenti non scegliere.
- * @param {Array<{ id?: string, nome?: string, text?: string }>|null|undefined} list
- * @param {string} hint
- * @returns {{ status: 'empty'|'none'|'unique'|'ambiguous', match: object|null, matches: object[] }}
+ * Match esatto/contains su un hint già normalizzato (senza fallback a token).
+ * @param {Array<{ id?: string, nome?: string, text?: string }>} items
+ * @param {string} h
+ * @returns {{ status: 'none'|'unique'|'ambiguous', match: object|null, matches: object[] }}
  */
-export function matchMezzoByName(list, hint) {
-  var h = normalizeMezzoName(hint);
-  var items = (list || []).filter(function (m) { return m && (m.nome || m.text || m.id); });
-  if (!h) return { status: 'empty', match: null, matches: [] };
-
+function matchMezzoByNormalizedHint(items, h) {
   function nome(m) {
     return normalizeMezzoName(m.nome || m.text || '');
   }
@@ -196,6 +192,30 @@ export function matchMezzoByName(list, hint) {
 
   if (contains.length === 1) return { status: 'unique', match: contains[0], matches: contains };
   if (contains.length > 1) return { status: 'ambiguous', match: null, matches: contains };
+  return { status: 'none', match: null, matches: [] };
+}
+
+/**
+ * Stessa idea della disambiguazione trattore sui lavori: un solo match, altrimenti non scegliere.
+ * Se l'hint intero non matcha (es. «pickup qusi»), riprova coi token significativi (≥ 3 lettere).
+ * @param {Array<{ id?: string, nome?: string, text?: string }>|null|undefined} list
+ * @param {string} hint
+ * @returns {{ status: 'empty'|'none'|'unique'|'ambiguous', match: object|null, matches: object[] }}
+ */
+export function matchMezzoByName(list, hint) {
+  var h = normalizeMezzoName(hint);
+  var items = (list || []).filter(function (m) { return m && (m.nome || m.text || m.id); });
+  if (!h) return { status: 'empty', match: null, matches: [] };
+
+  var primary = matchMezzoByNormalizedHint(items, h);
+  if (primary.status !== 'none') return primary;
+
+  var tokens = h.split(/\s+/).filter(function (w) { return w.length >= 3 && w !== h; });
+  tokens.sort(function (a, b) { return b.length - a.length; });
+  for (var i = 0; i < tokens.length; i++) {
+    var retry = matchMezzoByNormalizedHint(items, tokens[i]);
+    if (retry.status === 'unique' || retry.status === 'ambiguous') return retry;
+  }
   return { status: 'none', match: null, matches: [] };
 }
 

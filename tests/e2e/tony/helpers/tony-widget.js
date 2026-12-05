@@ -272,7 +272,22 @@ export async function tonyGetLastReplyText(page) {
  * @param {import('playwright-core').Page} page
  */
 export async function tonyGetLastPerfMetrics(page) {
-  return page.evaluate(() => window.__tonyLastPerf || null);
+  return page.evaluate(() => {
+    if (window.__tonyLastPerf && typeof window.__tonyLastPerf.latencyMs === 'number') {
+      return window.__tonyLastPerf;
+    }
+    try {
+      const raw = sessionStorage.getItem('__tonyLastPerf');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.latencyMs === 'number') {
+          window.__tonyLastPerf = parsed;
+          return parsed;
+        }
+      }
+    } catch (e) { /* ignore */ }
+    return window.__tonyLastPerf || null;
+  });
 }
 
 /**
@@ -286,7 +301,19 @@ export async function waitForTonyTurnPerf(page, opts = {}) {
     typeof opts.timeoutMs === 'number' ? Math.min(opts.timeoutMs, cap) : cap;
   await page.waitForFunction(
     () => {
-      const p = window.__tonyLastPerf;
+      let p = window.__tonyLastPerf;
+      if (!p || typeof p.latencyMs !== 'number' || typeof p.at !== 'string') {
+        try {
+          const raw = sessionStorage.getItem('__tonyLastPerf');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed.latencyMs === 'number') {
+              window.__tonyLastPerf = parsed;
+              p = parsed;
+            }
+          }
+        } catch (e) { /* ignore */ }
+      }
       if (!p || typeof p.latencyMs !== 'number' || typeof p.at !== 'string') return false;
       const since = window.__gfvTonyTurnMark;
       if (typeof since === 'string' && p.at <= since) return false;

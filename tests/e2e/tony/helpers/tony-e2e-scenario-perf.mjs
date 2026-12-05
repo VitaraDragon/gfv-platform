@@ -80,6 +80,7 @@ export async function resetTonyE2eScenarioState(page) {
     try {
       sessionStorage.removeItem('__tonyE2eScenarioPerf');
       sessionStorage.removeItem('__tonyE2eScenarioReply');
+      sessionStorage.removeItem('__tonyLastPerf');
     } catch (e) { /* ignore */ }
   });
 }
