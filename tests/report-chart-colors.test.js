@@ -70,6 +70,27 @@ describe('report-chart-colors — regola Pier', () => {
     expect(seriesColorAt(colors.series.length, colors)).not.toBe(colors.series[0]);
   });
 
+  it('reservedColors: non riusa tinte riservate; Altri grigio; voci distinte', () => {
+    const reserved = [colors.prod, colors.mac];
+    const items = [
+      { nome: 'Cliente A' },
+      { nome: 'Cliente B' },
+      { nome: 'Altri' },
+      { nome: 'Cliente C' }
+    ];
+    const cols = chartColorsForItems(items, colors, { reservedColors: reserved });
+    const reservedSet = new Set(reserved.map((c) => c.toLowerCase()));
+    expect(cols[2]).toBe(colors.altri);
+    expect(cols[0].toLowerCase()).not.toBe(colors.altri.toLowerCase());
+    expect(cols[1].toLowerCase()).not.toBe(colors.altri.toLowerCase());
+    expect(cols[3].toLowerCase()).not.toBe(colors.altri.toLowerCase());
+    expect(reservedSet.has(cols[0].toLowerCase())).toBe(false);
+    expect(reservedSet.has(cols[1].toLowerCase())).toBe(false);
+    expect(reservedSet.has(cols[3].toLowerCase())).toBe(false);
+    expect(new Set([cols[0], cols[1], cols[3]].map((c) => c.toLowerCase())).size).toBe(3);
+    expect(cols[0].toLowerCase()).toBe(colors.series[2].toLowerCase());
+  });
+
   it('Seminativo/Economici: Manodopera/Macchine/Prodotti colori distinti e non troppo vicini', () => {
     const serieCosti = [colors.mano, colors.mac, colors.prod];
     expect(serieCosti.map((c) => c.toLowerCase())).toEqual([

@@ -98,16 +98,27 @@ export function isAltriLabel(label) {
  * Assegna un colore a ogni etichetta dello stesso grafico.
  * «Altri» → sempre grigio; le altre voci usano la palette in ordine;
  * se le tinte finiscono, le rimanenti (oltre «Altri») vanno in grigio.
+ * Opzionale: `reservedColors` esclude tinte già usate da altre serie
+ * (es. Ricavi/Costi nel report CT) così nessuna voce le riusa.
  *
  * @param {Array<string|{ nome?: string, label?: string, terrenoNome?: string }>} items
  * @param {{ series?: string[], altri?: string }} colors
+ * @param {{ reservedColors?: string[] }} [options]
  * @returns {string[]}
  */
-export function chartColorsForItems(items, colors) {
+export function chartColorsForItems(items, colors, options) {
   const series = (colors && colors.series && colors.series.length)
     ? colors.series
     : REPORT_CHART_SERIES_FALLBACK;
   const grey = (colors && colors.altri) || REPORT_CHART_ALTRI_FALLBACK;
+  const reserved = new Set(
+    ((options && options.reservedColors) || [])
+      .map((c) => String(c || '').trim().toLowerCase())
+      .filter(Boolean)
+  );
+  const available = reserved.size
+    ? series.filter((c) => !reserved.has(String(c).toLowerCase()))
+    : series;
   const list = items || [];
   let paletteIdx = 0;
   return list.map((item) => {
@@ -115,8 +126,8 @@ export function chartColorsForItems(items, colors) {
       ? item
       : (item && (item.nome || item.label || item.terrenoNome || ''));
     if (isAltriLabel(label)) return grey;
-    if (paletteIdx >= series.length) return grey;
-    const c = series[paletteIdx];
+    if (paletteIdx >= available.length) return grey;
+    const c = available[paletteIdx];
     paletteIdx += 1;
     return c;
   });

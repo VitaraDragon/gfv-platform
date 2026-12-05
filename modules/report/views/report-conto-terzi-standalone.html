@@ -353,6 +353,9 @@
 
     const LOG = '[report-conto-terzi]';
     const COLORS = readReportChartColors();
+    /* Semantici stabili (palette condivisa): stesso colore tra grafici, non riusati dai clienti */
+    const RICAVI_COLOR = COLORS.prod;
+    const COSTI_COLOR = COLORS.mac;
 
     const auth = getAuthInstance();
     initializeTenantService();
@@ -552,7 +555,9 @@
 
       const ctxC = document.getElementById('chart-clienti');
       if (ctxC && clienti.length) {
-        const cols = chartColorsForItems(clienti, COLORS);
+        const cols = chartColorsForItems(clienti, COLORS, {
+          reservedColors: [RICAVI_COLOR, COSTI_COLOR]
+        });
         charts.clienti = new Chart(ctxC, {
           type: 'bar',
           data: {
@@ -583,12 +588,12 @@
               {
                 label: 'Ricavi',
                 data: mensile.map((m) => m.ricavi == null ? 0 : m.ricavi),
-                backgroundColor: COLORS.series[0]
+                backgroundColor: RICAVI_COLOR
               },
               {
                 label: 'Costi',
                 data: mensile.map((m) => m.costi == null ? 0 : m.costi),
-                backgroundColor: COLORS.series[1]
+                backgroundColor: COSTI_COLOR
               }
             ]
           },
