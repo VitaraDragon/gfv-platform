@@ -6,6 +6,64 @@
  */
 
 export const OPERATORE_ALTRO = '__altro__';
+export const OPERATORE_NON_DISPONIBILE = 'Operatore non disponibile';
+
+/** Firebase Auth uid tipico: 20–35 caratteri alfanumerici, senza spazi. */
+export function sembraUidUtente(valore) {
+  const s = String(valore == null ? '' : valore).trim();
+  return /^[A-Za-z0-9]{20,35}$/.test(s);
+}
+
+/**
+ * Etichetta operatore per export CSV/XML: mai uid grezzo.
+ * @param {*} valore - id utente, nome già salvato, o testo libero
+ * @param {Map|Object} [nomiPerId] - mappa id → nome visibile già risolta
+ * @returns {string}
+ */
+export function etichettaOperatoreExport(valore, nomiPerId = {}) {
+  const raw = String(valore == null ? '' : valore).trim();
+  if (!raw) return '';
+  const mappa = nomiPerId instanceof Map
+    ? nomiPerId
+    : new Map(Object.entries(nomiPerId || {}));
+  if (mappa.has(raw)) {
+    const nome = String(mappa.get(raw) || '').trim();
+    if (nome && !sembraUidUtente(nome)) return nome;
+    return OPERATORE_NON_DISPONIBILE;
+  }
+  if (sembraUidUtente(raw)) return OPERATORE_NON_DISPONIBILE;
+  return raw;
+}
+
+/**
+ * Risolve gli uid in nomi per l'export. Se la lookup restituisce ancora l'uid o fallisce → fallback.
+ * @param {string[]} valori
+ * @param {(id: string) => Promise<string>} [risolviNome]
+ * @returns {Promise<Map<string, string>>}
+ */
+export async function risolviNomiOperatoriExport(valori, risolviNome) {
+  const mappa = new Map();
+  const unici = [...new Set(
+    (valori || []).map((v) => String(v == null ? '' : v).trim()).filter(Boolean)
+  )];
+  for (const v of unici) {
+    if (!sembraUidUtente(v)) {
+      mappa.set(v, v);
+      continue;
+    }
+    if (typeof risolviNome !== 'function') {
+      mappa.set(v, OPERATORE_NON_DISPONIBILE);
+      continue;
+    }
+    try {
+      const nome = String((await risolviNome(v)) || '').trim();
+      mappa.set(v, (nome && nome !== v && !sembraUidUtente(nome)) ? nome : OPERATORE_NON_DISPONIBILE);
+    } catch (_) {
+      mappa.set(v, OPERATORE_NON_DISPONIBILE);
+    }
+  }
+  return mappa;
+}
 
 export function nomeVisibileOperatore(persona) {
   if (!persona) return '';
