@@ -83,6 +83,7 @@ export function arrotonda(value, decimals = 2) {
 
 /**
  * Numero per export registro: max 3 decimali, senza zeri finali, punto come separatore.
+ * Vuoto, null, undefined o non finito → stringa vuota (mai NaN / Infinity).
  * Non modifica i dati salvati: solo la cella esportata.
  * @param {*} value
  * @returns {number|string}
@@ -92,8 +93,9 @@ export function numeroExportRegistro(value) {
   const n = numeroFinito(value);
   if (n == null) return '';
   const r = arrotonda(n, 3);
-  if (r == null) return '';
-  return Number(r.toFixed(3));
+  if (r == null || !Number.isFinite(r)) return '';
+  const out = Number(r.toFixed(3));
+  return Number.isFinite(out) ? out : '';
 }
 
 export function dataRegistro(value) {
@@ -757,14 +759,22 @@ export function valutaCancellazioneRegistro(trattamento, opzioni = {}) {
   };
 }
 
+function testoExportSicuro(value) {
+  if (value == null) return '';
+  if (typeof value === 'number' && !Number.isFinite(value)) return '';
+  const s = String(value);
+  if (s === 'NaN' || s === 'Infinity' || s === '-Infinity') return '';
+  return s;
+}
+
 function csvCella(value) {
-  const s = value == null ? '' : String(value);
+  const s = testoExportSicuro(value);
   if (/[",\n\r;]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
   return s;
 }
 
 function xmlTesto(value) {
-  return String(value == null ? '' : value)
+  return testoExportSicuro(value)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
@@ -878,7 +888,9 @@ export function righeExportRegistro(interventi = [], opzioni = {}) {
         fonte: row.fonteScheda || row.fonte || '',
         dataLettura: row.dataLetturaScheda || row.dataLettura || '',
         avversita: row.avversita || '',
-        giorniCarenza: row.giorniCarenzaConfermata != null ? row.giorniCarenzaConfermata : (intervento.giorniCarenza != null ? intervento.giorniCarenza : ''),
+        giorniCarenza: numeroExportRegistro(
+          row.giorniCarenzaConfermata != null ? row.giorniCarenzaConfermata : intervento.giorniCarenza
+        ),
         specie: row.specieUsata || intervento.specie || '',
         confermatoDa: row.confermatoDa || '',
         confermatoIl: row.confermatoIl || '',

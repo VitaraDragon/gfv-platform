@@ -1,6 +1,14 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-05 — Export registro: nome operatore + decimali (04h).**
+**Ultimo aggiornamento documentazione: 2026-12-05 — Export registro: niente NaN in giorni_carenza (04i).**
+
+## 2026-12-05 — Export registro: niente NaN in giorni_carenza (04i)
+
+Su `fix/registro-export-giorni-carenza-nan` (PR verso develop, sopra #607). Nessun merge, nessun deploy. Niente functions/rules/indici. `simulator/manifest.json` non toccato. «Registro privato» / `privato="true"` / «GFV non lo invia al SIAN» invariati.
+
+- Regressione #607 / ritest 5/12: riga Vigneto senza prodotto (16/11/2026) esportava `giorni_carenza` = `NaN` in CSV e XML. Il campo non passava da `numeroExportRegistro`.
+- `giorniCarenza` ora usa `numeroExportRegistro`; vuoto/null/undefined/non finito → stringa vuota. Rete di sicurezza in CSV/XML (`testoExportSicuro`) così `NaN`/`Infinity` non finiscono nei file.
+- Test: riga senza prodotto senza «NaN»; valore con `;` resta tra virgolette.
 
 ## 2026-12-05 — Export registro: nome operatore (mai uid) e quantità a 3 decimali
 
