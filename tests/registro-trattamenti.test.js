@@ -296,4 +296,39 @@ describe('conservazione ed export', () => {
     expect(csv).toContain('1.4');
     expect(csv).not.toMatch(/5\.375999/);
   });
+
+  it('senza prodotto: giorni_carenza vuoto, mai NaN in CSV e XML', () => {
+    expect(numeroExportRegistro(NaN)).toBe('');
+    expect(numeroExportRegistro(Infinity)).toBe('');
+    expect(numeroExportRegistro(undefined)).toBe('');
+    expect(numeroExportRegistro(null)).toBe('');
+    expect(numeroExportRegistro('')).toBe('');
+    const [riga] = righeExportRegistro([{
+      data: '2026-11-16',
+      coltura: 'vigneto',
+      terreno: 'Barricato',
+      giorniCarenza: NaN,
+      prodotti: [{ prodotto: '', giorniCarenzaConfermata: NaN }]
+    }]);
+    expect(riga.giorniCarenza).toBe('');
+    expect(riga.prodotto).toBe('');
+    const csv = registroToCsv([riga]);
+    const xml = registroToXml([riga]);
+    expect(csv).not.toMatch(/NaN/i);
+    expect(xml).not.toMatch(/NaN/i);
+    expect(xml).toContain('<giorni_carenza></giorni_carenza>');
+    expect(xml).toContain('privato="true"');
+  });
+
+  it('CSV mette tra virgolette i valori con punto e virgola', () => {
+    const [riga] = righeExportRegistro([{
+      data: '2026-11-16',
+      prodotti: [{
+        prodotto: 'Folpan',
+        fonteScheda: 'Fonte A; Fonte B'
+      }]
+    }]);
+    const csv = registroToCsv([riga]);
+    expect(csv).toContain('"Fonte A; Fonte B"');
+  });
 });
