@@ -1,6 +1,15 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-05 — Etichetta ortaggi generici (avviso grigio) + rebase su develop.**
+**Ultimo aggiornamento documentazione: 2026-12-05 — Export registro: nome operatore + decimali (04h).**
+
+## 2026-12-05 — Export registro: nome operatore (mai uid) e quantità a 3 decimali
+
+Su `fix/registro-export-operatore-decimali-04h` (PR verso develop, sopra #605). Nessun merge, nessun deploy. Niente functions/rules/indici. `simulator/manifest.json` non toccato. «Registro privato» / `privato="true"` / «GFV non lo invia al SIAN» invariati.
+
+- Causa riga Vigneto 16/11: `operatore` salvato come uid del lavoro (`caposquadraId`/`operaioId`), non come nome del form; l’export lo scriveva grezzo. Le altre righe avevano già il nome da `leggiOperatoreDalForm`.
+- `etichettaOperatoreExport` + `risolviNomiOperatoriExport`: lookup `users/{uid}` (stessa fonte del form); se manca → «Operatore non disponibile», mai uid in CSV/XML. Hook in vigneto/frutteto/seminativo/orticole.
+- `numeroExportRegistro`: nell’export solo, `quantita`/`ettari`/dosi/acqua a max 3 decimali senza zeri finali (es. 5.375999… → 5.376, 1.4 resta 1.4).
+- Test in `tests/registro-trattamenti.test.js` (uid non risolto; arrotondamento).
 
 ## 2026-12-03 — Etichetta: avviso grigio se cita solo «ortaggi» generici
 

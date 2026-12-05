@@ -16,6 +16,7 @@ import {
   htmlAttribuzioneOpenData
 } from './registro-trattamenti-fonte.js';
 import { intervalloDoseHa } from './registro-trattamenti-etichetta.js';
+import { etichettaOperatoreExport } from './registro-operatore.js';
 
 export {
   FONTE_OPEN_DATA_FITOSANITARI,
@@ -78,6 +79,21 @@ export function arrotonda(value, decimals = 2) {
   if (n == null) return null;
   const f = 10 ** decimals;
   return Math.round(n * f) / f;
+}
+
+/**
+ * Numero per export registro: max 3 decimali, senza zeri finali, punto come separatore.
+ * Non modifica i dati salvati: solo la cella esportata.
+ * @param {*} value
+ * @returns {number|string}
+ */
+export function numeroExportRegistro(value) {
+  if (value == null || value === '') return '';
+  const n = numeroFinito(value);
+  if (n == null) return '';
+  const r = arrotonda(n, 3);
+  if (r == null) return '';
+  return Number(r.toFixed(3));
 }
 
 export function dataRegistro(value) {
@@ -819,7 +835,12 @@ export function etichettaMacchinaExport(intervento = {}) {
   return String(intervento.macchinaId || '').trim();
 }
 
-export function righeExportRegistro(interventi = []) {
+/**
+ * @param {object[]} [interventi]
+ * @param {{ nomiOperatori?: Map|Object }} [opzioni]
+ */
+export function righeExportRegistro(interventi = [], opzioni = {}) {
+  const nomiOperatori = (opzioni && opzioni.nomiOperatori) || {};
   const out = [];
   (interventi || []).forEach((intervento) => {
     const prodotti = Array.isArray(intervento.prodotti) && intervento.prodotti.length
@@ -834,6 +855,7 @@ export function righeExportRegistro(interventi = []) {
         || rif.numeroRegistrazioneLetto
         || ''
       ).trim();
+      const dosePerEttaro = row.dosaggio != null ? row.dosaggio : (row.dosePerEttaro != null ? row.dosePerEttaro : '');
       out.push({
         azienda: intervento.azienda || '',
         indirizzo: intervento.indirizzo || '',
@@ -843,14 +865,14 @@ export function righeExportRegistro(interventi = []) {
         terreno: intervento.terreno || '',
         coltura: intervento.coltura || '',
         varieta: intervento.varieta || '',
-        ettari: intervento.ettari != null ? intervento.ettari : '',
+        ettari: numeroExportRegistro(intervento.ettari),
         prodotto: row.prodotto || row.nome || '',
-        quantita: row.quantita != null ? row.quantita : '',
+        quantita: numeroExportRegistro(row.quantita),
         unita: row.unita || row.unitaDosaggio || '',
-        dosePerEttaro: row.dosaggio != null ? row.dosaggio : (row.dosePerEttaro != null ? row.dosePerEttaro : ''),
-        dosePerEttolitro: row.dosePerEttolitroScheda != null ? row.dosePerEttolitroScheda : '',
-        acquaEttolitriTotali: intervento.acquaEttolitriTotali != null ? intervento.acquaEttolitriTotali : '',
-        acquaEttolitriPerEttaro: intervento.acquaEttolitriPerEttaro != null ? intervento.acquaEttolitriPerEttaro : '',
+        dosePerEttaro: numeroExportRegistro(dosePerEttaro),
+        dosePerEttolitro: numeroExportRegistro(row.dosePerEttolitroScheda),
+        acquaEttolitriTotali: numeroExportRegistro(intervento.acquaEttolitriTotali),
+        acquaEttolitriPerEttaro: numeroExportRegistro(intervento.acquaEttolitriPerEttaro),
         numeroRegistrazione,
         principioAttivo: row.principioAttivo || '',
         fonte: row.fonteScheda || row.fonte || '',
@@ -860,7 +882,7 @@ export function righeExportRegistro(interventi = []) {
         specie: row.specieUsata || intervento.specie || '',
         confermatoDa: row.confermatoDa || '',
         confermatoIl: row.confermatoIl || '',
-        operatore: intervento.operatore || '',
+        operatore: etichettaOperatoreExport(intervento.operatore, nomiOperatori),
         macchina: etichettaMacchinaExport(intervento)
       });
     });
