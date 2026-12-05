@@ -560,19 +560,28 @@ async function esportaRegistroSeminativo(formato) {
   const { getCurrentTenant } = await import(resolvePath('../../../core/services/tenant-service.js'));
   const tenant = await getCurrentTenant().catch(() => null);
   const azienda = aziendaDaTenant(tenant || {});
+  const nomiMacchine = new Map();
+  try {
+    const { getAllMacchine } = await import(resolvePath('../../../modules/parco-macchine/services/macchine-service.js'));
+    const lista = (await getAllMacchine()) || [];
+    lista.forEach((m) => {
+      if (m && m.id) nomiMacchine.set(String(m.id), String(m.nome || m.marca || '').trim());
+    });
+  } catch (_) { /* anagrafica macchine opzionale */ }
   const interventi = visible.filter((row) => row.trattamento).map((row) => {
     const t = row.trattamento;
-    const dataVal = t.data instanceof Date ? t.data : (t.data && t.data.toDate ? t.data.toDate() : new Date(t.data || row.data));
-    const iso = dataVal && !Number.isNaN(dataVal.getTime()) ? dataVal.toISOString().slice(0, 10) : String(row.data || '');
     const specie = colturaSchedaRegistro({ modulo: 'seminativo', colturaNome: row.colturaNome });
+    const macchinaId = t.macchinaId || '';
     return {
       ...azienda,
-      data: iso,
+      data: t.data || row.data,
       terreno: getTerrenoLabel(row.terrenoId),
       coltura: specie || row.colturaNome || '',
       ettari: t.superficieTrattata != null ? t.superficieTrattata : row.superficieEttari,
       operatore: t.operatore || '',
-      macchina: t.macchinaId || '',
+      macchinaId,
+      macchina: macchinaId,
+      macchinaNome: macchinaId ? (nomiMacchine.get(String(macchinaId)) || '') : '',
       acquaEttolitriTotali: t.acquaEttolitriTotali,
       acquaEttolitriPerEttaro: t.acquaEttolitriPerEttaro,
       giorniCarenza: t.giorniCarenza,
