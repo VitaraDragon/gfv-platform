@@ -60,10 +60,14 @@ export function riepilogoCampagne(input = {}) {
 
     return {
       id,
+      campagnaId: id,
       terrenoId: campagna.terrenoId || null,
       campagna: campagna.campagna || '',
+      ciclo: campagna.ciclo,
       colturaNome: campagna.colturaNome || '',
       varieta: campagna.varieta || '',
+      dataImpiantoPrevista: campagna.dataImpiantoPrevista || null,
+      dataSeminaPrevista: campagna.dataSeminaPrevista || null,
       superficieEttari: superficie,
       resaPrevistaQliHa: numero(campagna.resaPrevistaQliHa),
       produzioneQli,

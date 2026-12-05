@@ -11,6 +11,10 @@ import {
   IMPIANTO_TIPI,
   SEMINA_UNITA_DOSE
 } from '../models/OrticolaImpianto.js';
+import {
+  etichettaCicloCampagna,
+  opzioniFiltroCicliCampagna
+} from '../models/OrticolaCampagna.js';
 import { listTerreniOrticole } from '../services/orticole-service.js';
 import { etichettaTerrenoStorico, isTerrenoArchiviato } from '../../../shared/js/terreno-archivio.js';
 import { getAllOrticole } from '../services/orticole-service.js';
@@ -60,9 +64,10 @@ function getCampagnaById(id) {
 }
 
 function campagnaLabel(campagna) {
-  if (!campagna) return 'Campagna';
-  const terreno = getTerrenoLabel(getTerrenoById(campagna.terrenoId));
-  return [campagna.colturaNome, campagna.campagna, terreno].filter(Boolean).join(' · ');
+  if (!campagna) return '';
+  return etichettaCicloCampagna(campagna, {
+    terrenoLabel: getTerrenoLabel(getTerrenoById(campagna.terrenoId))
+  });
 }
 
 function todayInput() {
@@ -164,11 +169,15 @@ function refreshVarietaSelect(preferredValue) {
 }
 
 function populateCampagnaSelects(idCampagnaCorrente) {
-  const etichetta = (c) => ({ value: c.id, label: campagnaLabel(c) });
   const attive = campagne.filter((c) => campagnaSuTerrenoAttivo(c));
   const perForm = campagne.filter((c) => c.id === idCampagnaCorrente || campagnaSuTerrenoAttivo(c));
-  fillSelect(document.getElementById('semina-campagna'), perForm.map(etichetta), 'Seleziona campagna');
-  fillSelect(document.getElementById('filter-campagna'), attive.map(etichetta), 'Tutte le campagne');
+  const toOpzioni = (list) => opzioniFiltroCicliCampagna({
+    righe: list.map((c) => ({ campagnaId: c.id, terrenoId: c.terrenoId })),
+    campagne: list,
+    getTerrenoLabel: (terrenoId) => getTerrenoLabel(getTerrenoById(terrenoId))
+  });
+  fillSelect(document.getElementById('semina-campagna'), toOpzioni(perForm), 'Seleziona campagna');
+  fillSelect(document.getElementById('filter-campagna'), toOpzioni(attive), 'Tutti i cicli');
 }
 
 function populateUnitaSelect() {
@@ -267,7 +276,7 @@ function renderTable() {
     return `
       <tr>
         <td>${escapeHtml(formatDate(dataImpiantoOf(row)))}</td>
-        <td><strong>${escapeHtml(campagnaLabel(campagna) || row.colturaNome || '—')}</strong></td>
+        <td><strong>${escapeHtml(campagnaLabel(campagna) || '—')}</strong></td>
         <td>${escapeHtml(tipoImpiantoLabel(tipo))}</td>
         <td>${escapeHtml(row.varieta || '—')}</td>
         <td>${escapeHtml(formatDoseOrDensita(row))}</td>
