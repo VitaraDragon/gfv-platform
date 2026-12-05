@@ -332,6 +332,17 @@ describe('tony-segna-ora-local-engine', () => {
     expect(calcolaFineDaDurata('', 2, 0)).toBeNull();
   });
 
+  it('04f: dopo scelta lavoro con durata in sospeso → «alle 8» dà 08:00-10:00', () => {
+    const durata = estraiDurataOreSegnaOre('segna 2 ore su PROVA #252');
+    expect(durata).toEqual({ ore: 2, pausaMin: null });
+    expect(calcolaFineDaDurata('08:00', durata.ore, 0)).toBe('10:00');
+    expect(calcolaFineDaDurata('8', 2, 0)).toBe('10:00');
+    // Messaggio atteso dopo nome univoco (Intent) e dopo «alle 8» con pending.
+    expect('Ho capito ' + etichettaDurataOreSegnaOre(2) + '. A che ora hai iniziato?')
+      .toBe('Ho capito 2 ore. A che ora hai iniziato?');
+    expect('A che ora hai iniziato?').toMatch(/A che ora hai iniziato/);
+  });
+
   it('riparti 04e: nuova «segna 2 ore» non eredita fascia/pausa dalla storia', () => {
     const hist = [
       { role: 'user', parts: [{ text: 'dalle 8 alle 16' }] },

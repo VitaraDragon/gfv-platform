@@ -14,6 +14,8 @@ import {
   etichettaDataRiepilogoOre,
   tokenLavoroSignificativi,
   eRichiestaOreNuova,
+  estraiTestoNomeDopoSegnaOreSu,
+  normalizzaNomeLavoroConfronto,
 } from '../core/js/tony/tony-ora-lavoro-match.js';
 
 const OGGI = '2026-10-08';
@@ -476,5 +478,47 @@ describe('token #numero e richiesta ore nuova', () => {
   it('«segna ore su X fino alle 12» è richiesta ore nuova', () => {
     expect(eRichiestaOreNuova('segna ore su potatura fino alle 12')).toBe(true);
     expect(eRichiestaOreNuova('segna ore sulla potatura')).toBe(true);
+  });
+
+  it('04f: nome esatto «PROVA primo giorno #252» vince su omonimo #252', () => {
+    const lavori = [
+      { id: 'a1b2c3d4', nome: 'PROVA primo giorno #252', stato: 'assegnato', dataInizio: OGGI },
+      { id: 'e5f6g7h8', nome: 'PROVA sostituto #252', stato: 'assegnato', dataInizio: OGGI },
+    ];
+    const frase = 'segna 2 ore su PROVA primo giorno #252';
+    expect(estraiTestoNomeDopoSegnaOreSu(frase)).toBe('PROVA primo giorno #252');
+    expect(normalizzaNomeLavoroConfronto('  PROVA   primo giorno #252 ')).toBe('prova primo giorno #252');
+    const esito = risolviLavoroDaTesto(frase, lavori, { oggiIso: OGGI });
+    expect(esito.stato).toBe('unico');
+    expect(esito.lavoro.id).toBe('a1b2c3d4');
+    expect(esito.lavoro.id).not.toBe('e5f6g7h8');
+  });
+
+  it('04f: solo il nome esatto (risposta a «Su quale lavoro?») sceglie lo stesso lavoro', () => {
+    const lavori = [
+      { id: 'zz11yy22', nome: 'PROVA primo giorno #252', stato: 'assegnato', dataInizio: OGGI },
+      { id: 'ww33xx44', nome: 'PROVA sostituto #252', stato: 'assegnato', dataInizio: OGGI },
+    ];
+    const esito = risolviLavoroDaTesto('PROVA primo giorno #252', lavori, { oggiIso: OGGI });
+    expect(esito.stato).toBe('unico');
+    expect(esito.lavoro.id).toBe('zz11yy22');
+  });
+
+  it('04f: «segna 2 ore su PROVA #252» resta ambiguo', () => {
+    const lavori = [
+      { id: 'mm55nn66', nome: 'PROVA primo giorno #252', stato: 'assegnato', dataInizio: OGGI },
+      { id: 'oo77pp88', nome: 'PROVA sostituto #252', stato: 'assegnato', dataInizio: OGGI },
+    ];
+    const esito = risolviLavoroDaTesto('segna 2 ore su PROVA #252', lavori, { oggiIso: OGGI });
+    expect(esito.stato).toBe('ambiguo');
+    expect(esito.lavoro).toBeNull();
+    expect(messaggioSceltaLavoroOre(esito)).toMatch(/Su quale lavoro/);
+  });
+
+  it('04f: «primo» non è refuso di «prima»', () => {
+    const tokens = tokenLavoroSignificativi('segna 2 ore su PROVA primo giorno #252');
+    expect(tokens).toContain('primo');
+    expect(tokens).toContain('giorno');
+    expect(tokens).toContain('#252');
   });
 });
