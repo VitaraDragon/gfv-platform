@@ -82,13 +82,13 @@
     }
     .detail-drawer .detail-table-desktop { overflow-x: hidden; }
     .detail-drawer table.data { table-layout: fixed; width: 100%; font-size: 12px; }
-    .detail-drawer table.data col.col-data { width: 92px; }
-    .detail-drawer table.data col.col-tipo { width: 18%; }
-    .detail-drawer table.data col.col-terr { width: 16%; }
-    .detail-drawer table.data col.col-ha { width: 56px; }
-    .detail-drawer table.data col.col-ore { width: 56px; }
-    .detail-drawer table.data col.col-eur { width: 72px; }
-    .detail-drawer table.data col.col-prev { width: 22%; }
+    .detail-drawer table.data col.col-data { width: 84px; }
+    .detail-drawer table.data col.col-tipo { width: 15%; }
+    .detail-drawer table.data col.col-terr { width: 13%; }
+    .detail-drawer table.data col.col-ha { width: 52px; }
+    .detail-drawer table.data col.col-ore { width: 48px; }
+    .detail-drawer table.data col.col-eur { width: 64px; }
+    .detail-drawer table.data col.col-prev { width: 14ch; }
     .detail-drawer table.data th,
     .detail-drawer table.data td {
       white-space: normal; overflow-wrap: break-word; word-break: normal;
@@ -107,9 +107,10 @@
     .detail-drawer table.data td.col-prev {
       white-space: normal; overflow: visible; text-overflow: clip;
       overflow-wrap: break-word; word-break: normal;
+      font-size: 11px; line-height: 1.35;
     }
     .detail-drawer table.data td.col-prev .prev-num {
-      white-space: nowrap; vertical-align: bottom;
+      white-space: nowrap; display: inline-block; vertical-align: bottom;
     }
     .detail-drawer table.data td.col-prev .rif-id {
       white-space: normal; vertical-align: bottom;
@@ -450,7 +451,31 @@
 
     function fmtNum(v, digits = 1) {
       if (v == null || Number.isNaN(Number(v))) return '—';
-      return Number(v).toLocaleString('it-IT', { maximumFractionDigits: digits });
+      // Ettari (digits=2): sempre 2 decimali fissi. Ore (digits=1): senza zeri forzati.
+      return Number(v).toLocaleString('it-IT', {
+        minimumFractionDigits: digits === 2 ? 2 : 0,
+        maximumFractionDigits: digits
+      });
+    }
+
+    /** HTML colonna Preventivo: il numero resta intero (nowrap); «quota di» / «(n lavori)» possono andare a capo. */
+    function buildPrevCellHtml(d) {
+      const num = d && d.preventivoNumero ? String(d.preventivoNumero) : '';
+      const n = Number(d && d.preventivoCondivisoN) || 0;
+      const statoPrev = d && d.preventivoStato ? labelStatoPreventivo(d.preventivoStato) : '';
+      const prevRif = (d && d.preventivoRifLabel) || num || '—';
+      const prevTitle = statoPrev ? `${prevRif} · ${statoPrev}` : prevRif;
+      let body;
+      if (n > 1 && num) {
+        body = `<span class="rif-id">quota di </span><span class="prev-num">${escapeHtml(num)}</span>`
+          + `<span class="rif-id"> (${n} lavori)</span>`;
+      } else if (num) {
+        body = `<span class="prev-num">${escapeHtml(num)}</span>`;
+      } else {
+        body = `<span class="prev-num">—</span>`;
+      }
+      return `<span title="${escapeHtml(prevTitle)}">${body}</span>`
+        + (statoPrev ? `<div class="muted" style="font-size:11px;">${escapeHtml(statoPrev)}</div>` : '');
     }
 
     function destroyCharts() {
@@ -628,11 +653,6 @@
             <th class="num">Ricavo</th><th class="num">Costo</th><th class="num">Margine</th><th>Preventivo</th>
           </tr></thead><tbody>`;
         for (const d of detail) {
-          const prevRif = d.preventivoRifLabel || d.preventivoNumero || '—';
-          const statoPrev = d.preventivoStato ? labelStatoPreventivo(d.preventivoStato) : '';
-          const prevTitle = statoPrev ? `${prevRif} · ${statoPrev}` : prevRif;
-          const prevHtml = `<span class="prev-num" title="${escapeHtml(prevTitle)}">${escapeHtml(prevRif)}</span>`
-            + (statoPrev ? `<div class="muted" style="font-size:11px;white-space:nowrap;">${escapeHtml(statoPrev)}</div>` : '');
           html += `<tr>
             <td class="col-data">${escapeHtml(d.dataIso || '—')}</td>
             <td class="col-tipo">${escapeHtml(d.tipoLavoro || '—')}${d.senzaPreventivo ? ' <span class="warn-badge">Senza prev.</span>' : ''}</td>
@@ -642,7 +662,7 @@
             <td class="num${d.senzaPreventivo ? ' warn-text' : ''}">${escapeHtml(fmtEuro(d.ricavo, d.senzaPreventivo))}</td>
             <td class="num${d.partialCosto || d.costo == null ? ' warn-text' : ''}">${escapeHtml(fmtEuro(d.costo, d.partialCosto))}</td>
             <td class="num${d.partialMargine || d.margine == null ? ' warn-text' : ''}">${escapeHtml(fmtEuro(d.margine, d.partialMargine))}</td>
-            <td class="col-prev">${prevHtml}</td>
+            <td class="col-prev">${buildPrevCellHtml(d)}</td>
           </tr>`;
         }
         html += '</tbody></table></div>';
@@ -936,8 +956,10 @@
       wsKpi.addRow(['Ricavi €', exportData.kpi.ricavi]);
       wsKpi.addRow(['Costi €', exportData.kpi.costi]);
       wsKpi.addRow(['Margine €', exportData.kpi.margine]);
-      wsKpi.addRow([exportData.kpi.ettariLabel || 'Superficie servita', exportData.kpi.ettari]);
-      wsKpi.addRow(['Ettari lavorati', exportData.kpi.ettariLavorati]);
+      const kpiHa = wsKpi.addRow([exportData.kpi.ettariLabel || 'Superficie servita', exportData.kpi.ettari]);
+      kpiHa.getCell(2).numFmt = '0.00';
+      const kpiHaLav = wsKpi.addRow(['Ettari lavorati', exportData.kpi.ettariLavorati]);
+      kpiHaLav.getCell(2).numFmt = '0.00';
       wsKpi.addRow(['€/ha', exportData.kpi.euroPerHa]);
       wsKpi.addRow(['Clienti', exportData.kpi.nClienti]);
       wsKpi.addRow(['Lavori', exportData.kpi.nLavori]);
@@ -949,14 +971,17 @@
       addMeta(wsCli);
       wsCli.addRow(['Cliente', 'Lavori', 'Superficie servita', 'Ettari lavorati', 'Ore', 'Ricavi', 'Costi', 'Margine', '€/ha', 'Senza preventivo']);
       for (const r of exportData.perCliente) {
-        wsCli.addRow([r.cliente, r.nLavori, r.ettari, r.ettariLavorati, r.ore, r.ricavi, r.costi, r.margine, r.euroPerHa, r.senzaPreventivo]);
+        const row = wsCli.addRow([r.cliente, r.nLavori, r.ettari, r.ettariLavorati, r.ore, r.ricavi, r.costi, r.margine, r.euroPerHa, r.senzaPreventivo]);
+        row.getCell(3).numFmt = '0.00';
+        row.getCell(4).numFmt = '0.00';
       }
 
       const wsLav = wb.addWorksheet('Lavori');
       addMeta(wsLav);
       wsLav.addRow(['Data', 'Cliente', 'Tipo', 'Terreno', 'Ettari', 'Ore', 'Ricavo', 'Costo', 'Margine', 'Preventivo', 'Stato preventivo', 'Senza preventivo', 'Costo parziale']);
       for (const r of exportData.lavori) {
-        wsLav.addRow([r.data, r.cliente, r.tipo, r.terreno, r.ettari, r.ore, r.ricavo, r.costo, r.margine, r.preventivo, r.statoPreventivo, r.senzaPreventivo ? 'sì' : '', r.costoParziale ? 'sì' : '']);
+        const row = wsLav.addRow([r.data, r.cliente, r.tipo, r.terreno, r.ettari, r.ore, r.ricavo, r.costo, r.margine, r.preventivo, r.statoPreventivo, r.senzaPreventivo ? 'sì' : '', r.costoParziale ? 'sì' : '']);
+        row.getCell(5).numFmt = '0.00';
       }
 
       const wsNote = wb.addWorksheet('Note');
