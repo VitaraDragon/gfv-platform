@@ -14,7 +14,16 @@ import {
   estraiDurataOreSegnaOre,
   calcolaFineDaDurata,
   etichettaDurataOreSegnaOre,
+  resolveSegnaOreHistoryFloor,
+  findLastUserMessageIndex,
+  getSegnaOraUserTurnTextsFromHistory,
+  sliceChatHistoryForTonyAsk,
 } from '../core/js/tony/tony-segna-ora-local-engine.js';
+import {
+  matchSegnaOraTimeRangeFromUserTexts,
+  matchSegnaOraExplicitEndTimeFromBlob,
+} from '../core/js/tony/engine.js';
+import { eRichiestaOreNuova } from '../core/js/tony/tony-ora-lavoro-match.js';
 
 describe('tony-segna-ora-local-engine', () => {
   it('SEGNA_ORE_ASK_FALLBACK elenca tutti i campi principali', () => {
@@ -321,5 +330,66 @@ describe('tony-segna-ora-local-engine', () => {
     expect(calcolaFineDaDurata('7', 2, 15)).toBe('09:15');
     expect(calcolaFineDaDurata('07:00', 2.5, 0)).toBe('09:30');
     expect(calcolaFineDaDurata('', 2, 0)).toBeNull();
+  });
+
+  it('riparti 04e: nuova «segna 2 ore» non eredita fascia/pausa dalla storia', () => {
+    const hist = [
+      { role: 'user', parts: [{ text: 'dalle 8 alle 16' }] },
+      { role: 'model', parts: [{ text: 'Quanti minuti di pausa?' }] },
+      { role: 'user', parts: [{ text: 'nessuna pausa' }] },
+      { role: 'model', parts: [{ text: 'Vuoi salvare?' }] },
+      { role: 'user', parts: [{ text: 'segna 2 ore su PROVA sostituto #239' }] },
+    ];
+    const msg = 'segna 2 ore su PROVA sostituto #239';
+    expect(eRichiestaOreNuova(msg)).toBe(true);
+    const startIdx = findLastUserMessageIndex(hist, msg);
+    expect(startIdx).toBe(4);
+    const floor = resolveSegnaOreHistoryFloor(0, startIdx);
+    const turns = getSegnaOraUserTurnTextsFromHistory(hist, 6, null, floor);
+    expect(turns).toEqual([msg]);
+    expect(matchSegnaOraTimeRangeFromUserTexts(turns)).toBeNull();
+    expect(extractSegnaOrePauseMinutesFromUserBlob(turns.join(' '))).toBeNull();
+    expect(userBlobAcknowledgesZeroPause(turns.join(' '))).toBe(false);
+    const durata = estraiDurataOreSegnaOre(msg);
+    expect(durata).toEqual({ ore: 2, pausaMin: null });
+    expect('Ho capito ' + etichettaDurataOreSegnaOre(durata.ore) + '. A che ora hai iniziato?')
+      .toBe('Ho capito 2 ore. A che ora hai iniziato?');
+  });
+
+  it('riparti 04e: dopo fence restore «fino alle 12» non eredita 08:00-16:00 né pausa', () => {
+    const restored = [
+      { role: 'user', parts: [{ text: 'dalle 8 alle 16' }] },
+      { role: 'model', parts: [{ text: 'pausa?' }] },
+      { role: 'user', parts: [{ text: 'nessuna pausa' }] },
+      { role: 'model', parts: [{ text: 'Vuoi salvare?' }] },
+    ];
+    const fence = restored.length;
+    const dopo = restored.concat([
+      { role: 'user', parts: [{ text: 'fino alle 12' }] },
+    ]);
+    const floor = resolveSegnaOreHistoryFloor(fence, null);
+    expect(floor).toBe(4);
+    const turns = getSegnaOraUserTurnTextsFromHistory(dopo, 6, null, floor);
+    expect(turns).toEqual(['fino alle 12']);
+    expect(matchSegnaOraTimeRangeFromUserTexts(turns)).toBeNull();
+    expect(matchSegnaOraExplicitEndTimeFromBlob(turns[0])).toEqual(
+      expect.arrayContaining(['12', '', 'end'])
+    );
+    expect(extractSegnaOrePauseMinutesFromUserBlob(turns.join(' '))).toBeNull();
+    expect(userBlobAcknowledgesZeroPause(turns.join(' '))).toBe(false);
+  });
+
+  it('sliceChatHistoryForTonyAsk taglia a 8 anche con history lunga (restore)', () => {
+    const hist = [];
+    for (let i = 0; i < 12; i++) {
+      hist.push({ role: i % 2 === 0 ? 'user' : 'model', parts: [{ text: 'm' + i }] });
+    }
+    const sliced = sliceChatHistoryForTonyAsk(hist, 8, 0);
+    expect(sliced).toHaveLength(8);
+    expect(sliced[0].parts[0].text).toBe('m4');
+    expect(sliced[7].parts[0].text).toBe('m11');
+    const fromStart = sliceChatHistoryForTonyAsk(hist, 8, 10);
+    expect(fromStart).toHaveLength(2);
+    expect(fromStart[0].parts[0].text).toBe('m10');
   });
 });
