@@ -340,6 +340,20 @@ describe('senza file e con intervallo di dose', () => {
     expect(html).not.toContain('registro-valore-da-etichetta');
   });
 
+  it('TIOVIT JET su Cavolo: ortiva EXTRA + categoria ortaggi → coltura-generica, senza dosi', () => {
+    expect(righePerColtura(tiovit, 'Cavolo', vocabolario)).toEqual([]);
+    expect(righeCategoriaOrtaggi(tiovit, 'Cavolo').length).toBeGreaterThan(0);
+    const vista = preparaEtichetta({ scheda: tiovit, coltura: 'Cavolo', vocabolario });
+    expect(vista.stato).toBe('coltura-generica');
+    expect(vista.messaggio).toBe(messaggioColturaGenerica('Cavolo'));
+    expect(vista.campi.doseHa.scrivi).toBe('');
+    expect(vista.campi.doseHl.scrivi).toBe('');
+    expect(vista.campi.carenza.scrivi).toBe('');
+    expect(vista.campi.massimo.scrivi).toBe('');
+    expect(vista.campi.intervallo.scrivi).toBe('');
+    expect(vista.avversita).toEqual([]);
+  });
+
   it('pomodoro senza riga ortaggi resta coltura-assente', () => {
     const scheda = {
       righe: [{ id: 'x', coltura: 'Vite', colture: ['vite'], gruppo: null, avversita: 'oidio', ambiente: ['pieno campo'], dose_ha: [{ min: 1, max: 1, unita: 'kg/ha' }] }],

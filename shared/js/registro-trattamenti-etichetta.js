@@ -32,7 +32,7 @@ const GRUPPI_ORTIVI = new Set([
 ]);
 
 /** Colture del catalogo orticole non sempre presenti nei gruppi. */
-const COLTURE_ORTIVE_EXTRA = ['fragola', 'insalata', 'bietola'];
+const COLTURE_ORTIVE_EXTRA = ['fragola', 'insalata', 'bietola', 'cavolo'];
 
 const cacheSchede = new Map();
 let cacheVocabolario = null;
