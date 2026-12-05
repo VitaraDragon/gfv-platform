@@ -4,7 +4,7 @@
  * @module core/js/tony/tony-segna-ora-local-engine
  */
 
-import { etichettaDataRiepilogoOre, riepilogoSegnaOreAmmesso } from './tony-ora-lavoro-match.js?v=2026-12-04d';
+import { etichettaDataRiepilogoOre, riepilogoSegnaOreAmmesso } from './tony-ora-lavoro-match.js?v=2026-12-04e';
 
 /** Messaggio di fallback quando mancano più campi obbligatori. */
 export const SEGNA_ORE_ASK_FALLBACK =
@@ -700,6 +700,84 @@ function eConfermaUtenteSubito(m) {
 }
 
 /**
+ * Pavimento inclusivo per leggere turni Segna ore: max(fence post-restore, start richiesta).
+ * @param {number|null|undefined} fenceIndex
+ * @param {number|null|undefined} richiestaStartIndex
+ * @returns {number}
+ */
+export function resolveSegnaOreHistoryFloor(fenceIndex, richiestaStartIndex) {
+  var fence = typeof fenceIndex === 'number' && fenceIndex > 0 ? fenceIndex : 0;
+  var start = typeof richiestaStartIndex === 'number' && richiestaStartIndex > 0 ? richiestaStartIndex : 0;
+  return Math.max(0, fence, start);
+}
+
+/**
+ * Indice in chatHistory dell'ultimo messaggio utente uguale a testoUtente (trim).
+ * @param {Array<object>|null|undefined} chatHistory
+ * @param {string} testoUtente
+ * @returns {number} indice, oppure lunghezza history se assente
+ */
+export function findLastUserMessageIndex(chatHistory, testoUtente) {
+  var hist = Array.isArray(chatHistory) ? chatHistory : [];
+  var want = String(testoUtente || '').trim();
+  if (!want) return hist.length;
+  for (var i = hist.length - 1; i >= 0; i--) {
+    var e = hist[i];
+    if (!e || e.role !== 'user' || !e.parts || !e.parts.length) continue;
+    var t = e.parts[0] && e.parts[0].text ? String(e.parts[0].text).trim() : '';
+    if (t === want) return i;
+  }
+  return hist.length;
+}
+
+/**
+ * Testi utente da fromIndex (inclusivo) in poi, max N, con eventuale turno corrente in coda.
+ * @param {Array<object>|null|undefined} chatHistory
+ * @param {number} maxTurns
+ * @param {string|null|undefined} optExtraUserText
+ * @param {number} [fromIndex]
+ * @returns {string[]}
+ */
+export function getSegnaOraUserTurnTextsFromHistory(chatHistory, maxTurns, optExtraUserText, fromIndex) {
+  var n = maxTurns && maxTurns > 0 ? maxTurns : 6;
+  var floor = typeof fromIndex === 'number' && fromIndex > 0 ? fromIndex : 0;
+  var parts = [];
+  try {
+    var hist = Array.isArray(chatHistory) ? chatHistory : [];
+    for (var i = hist.length - 1; i >= floor && parts.length < n; i--) {
+      var e = hist[i];
+      if (!e || e.role !== 'user' || !e.parts || !e.parts.length) continue;
+      var t = e.parts[0] && e.parts[0].text ? String(e.parts[0].text).trim() : '';
+      if (!t) continue;
+      parts.unshift(t);
+    }
+  } catch (eH) { /* ignore */ }
+  try {
+    if (optExtraUserText && String(optExtraUserText).trim()) {
+      var extra = String(optExtraUserText).trim();
+      if (!parts.length || parts[parts.length - 1] !== extra) parts.push(extra);
+    }
+  } catch (eX) { /* ignore */ }
+  return parts;
+}
+
+/**
+ * History da mandare alla CF: da fromIndex, poi taglio agli ultimi maxLen messaggi.
+ * @param {Array<object>|null|undefined} chatHistory
+ * @param {number} maxLen
+ * @param {number} [fromIndex]
+ * @returns {Array<object>}
+ */
+export function sliceChatHistoryForTonyAsk(chatHistory, maxLen, fromIndex) {
+  var hist = Array.isArray(chatHistory) ? chatHistory.slice() : [];
+  var floor = typeof fromIndex === 'number' && fromIndex > 0 ? fromIndex : 0;
+  if (floor > 0) hist = hist.slice(floor);
+  var lim = maxLen && maxLen > 0 ? maxLen : 8;
+  if (hist.length > lim) hist = hist.slice(hist.length - lim);
+  return hist;
+}
+
+/**
  * Toglie dalla history le conferme di un salvataggio già chiuso:
  * il turno di Tony con «Vuoi salvare?» o «Scrivi «sì» o «salva»»,
  * la nota «Questa richiesta è scaduta…»,
@@ -759,5 +837,9 @@ if (typeof window !== 'undefined') {
     messaggioConfermaSalvataggioOra,
     riepilogoRipristinatoScaduto,
     togliConfermeSalvataggioVecchie,
+    resolveSegnaOreHistoryFloor,
+    findLastUserMessageIndex,
+    getSegnaOraUserTurnTextsFromHistory,
+    sliceChatHistoryForTonyAsk,
   };
 }

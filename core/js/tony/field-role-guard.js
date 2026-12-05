@@ -4,7 +4,7 @@
  * @module core/js/tony/field-role-guard
  */
 
-import { resolveTarget } from './engine.js?v=2026-12-04d';
+import { resolveTarget } from './engine.js?v=2026-12-04e';
 
 /**
  * Pagine dove è lecito recuperare ruoli campo da sessionStorage se il contesto Tony è incompleto

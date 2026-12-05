@@ -6,11 +6,11 @@
 import { tonyDebugLog } from './debug.js';
 import { injectWidget, formatTonyChatHtml } from './ui.js';
 import { initTonyVoice } from './voice.js';
-import { TONY_PAGE_MAP, TONY_LABEL_MAP, resolveTarget, getUrlForTarget, isTonyMainDashboardPath, isTonyMainDashboardNavRequest, isTonyMeteoModulePath, cleanTextFromJsonResidue, normalizeTonyTextWhitespace, applyItalianVoiceQuestionPunctuation, normalizeItalianSttTranscript, collapseDuplicateVoiceTranscript, scoreItalianSttLexicon, extractTonyResponseFromString, normalizeTonyCommand, resolveTonyUserVisibleText, dropStaleJobCarryover, matchSegnaOraTimeRangeFromBlob, matchSegnaOraSingleTimeFromBlob, matchSegnaOraExplicitEndTimeFromBlob, matchSegnaOraBareHourFromBlob, matchSegnaOraTimeRangeFromUserTexts, collectSegnaOraAlleTimesFromUserTexts, matchSegnaOraIncompleteDallePausaFromBlob, normalizeSegnaOraSttBlob, isSegnaOraUntrustedPartialStart, repairSegnaOraVoiceTranscript, isTonySegnaOreIntent, TONY_MANODOPERA_SEGNA_ORE_MANAGER_TEXT, rewriteDiarioNavSpeechForGestioneLavori, alignApriPaginaSpeechToTarget } from './engine.js?v=2026-12-04d';
+import { TONY_PAGE_MAP, TONY_LABEL_MAP, resolveTarget, getUrlForTarget, isTonyMainDashboardPath, isTonyMainDashboardNavRequest, isTonyMeteoModulePath, cleanTextFromJsonResidue, normalizeTonyTextWhitespace, applyItalianVoiceQuestionPunctuation, normalizeItalianSttTranscript, collapseDuplicateVoiceTranscript, scoreItalianSttLexicon, extractTonyResponseFromString, normalizeTonyCommand, resolveTonyUserVisibleText, dropStaleJobCarryover, matchSegnaOraTimeRangeFromBlob, matchSegnaOraSingleTimeFromBlob, matchSegnaOraExplicitEndTimeFromBlob, matchSegnaOraBareHourFromBlob, matchSegnaOraTimeRangeFromUserTexts, collectSegnaOraAlleTimesFromUserTexts, matchSegnaOraIncompleteDallePausaFromBlob, normalizeSegnaOraSttBlob, isSegnaOraUntrustedPartialStart, repairSegnaOraVoiceTranscript, isTonySegnaOreIntent, TONY_MANODOPERA_SEGNA_ORE_MANAGER_TEXT, rewriteDiarioNavSpeechForGestioneLavori, alignApriPaginaSpeechToTarget } from './engine.js?v=2026-12-04e';
 import { resolveLavoroFattoNav, mapDiarioFieldsToLavoro, alignLavoroFattoSpeech } from './tony-lavoro-fatto-nav.js';
 import { hasActiveModule, getModuliAttiviFromTonyContext, isApriPaginaTargetAllowed, tonyNotifyModuleInactive } from '../../config/tony-module-gate.js';
 import { getTonyGuidaOnboardingFromWindow, tonyGuidaOnboardingWelcomeMessage } from '../../config/tony-guida-onboarding.js';
-import { decidiSalutoLanding, costruisciMessaggioSaluto, leggiStatoPercorsoLocale, salvaStatoPercorsoLocale, messaggioRiprendi, haPinSede, attendiPinSedeAutoPin, costruisciMessaggioPinTardivo } from './tony-landing-saluto.js?v=2026-12-04d';
+import { decidiSalutoLanding, costruisciMessaggioSaluto, leggiStatoPercorsoLocale, salvaStatoPercorsoLocale, messaggioRiprendi, haPinSede, attendiPinSedeAutoPin, costruisciMessaggioPinTardivo } from './tony-landing-saluto.js?v=2026-12-04e';
 import {
     getTonyFieldProfileFromContext,
     isRawTonyApriPaginaAllowed,
@@ -36,7 +36,11 @@ import {
     estraiDurataOreSegnaOre,
     calcolaFineDaDurata,
     etichettaDurataOreSegnaOre,
-} from './tony-segna-ora-local-engine.js?v=2026-12-04d';
+    resolveSegnaOreHistoryFloor,
+    findLastUserMessageIndex,
+    getSegnaOraUserTurnTextsFromHistory,
+    sliceChatHistoryForTonyAsk,
+} from './tony-segna-ora-local-engine.js?v=2026-12-04e';
 import { formattaDataItaliana } from '../../services/ore-operai-logic.js';
 import {
     isAccontoUtterance,
@@ -59,14 +63,14 @@ import {
     etichettaDataRiepilogoOre,
     inserisciDataNelRiepilogo,
     eRichiestaOreNuova,
-} from './tony-ora-lavoro-match.js?v=2026-12-04d';
+} from './tony-ora-lavoro-match.js?v=2026-12-04e';
 import {
     accodaInvio,
     prossimoDaInviare,
     testoDaRimettereNelCampo,
     unisciChatRipristinata,
     LIMITE_ATTESA_MS,
-} from './tony-invio-coda.js?v=2026-12-04d';
+} from './tony-invio-coda.js?v=2026-12-04e';
 import {
     formReadyForTonySave,
     magazzinoFormReadyForTonySave,
@@ -114,7 +118,7 @@ import { initTonyDocumentCapture } from './document-capture.js';
 import { chooseSttEngine, createRecorderSpeechRecognition, isIosLikeDevice, isStandaloneDisplayMode } from './voice-recorder-stt.js';
 
     /** Bump con tony-widget-standalone.js TONY_LOADER_BUILD — verifica in console: [Tony] Client build */
-    export const TONY_CLIENT_BUILD = '2026-12-04d';
+    export const TONY_CLIENT_BUILD = '2026-12-04e';
     /** Kill switch: false = come prima, il messaggio prima del pronto viene scartato. */
     var TONY_QUEUE_ENABLED = true;
 if (typeof window !== 'undefined') {
@@ -1056,9 +1060,27 @@ if (typeof window !== 'undefined') {
         return blob;
     }
 
+    /** Pavimento chatHistory: fence post-F5 + inizio richiesta Segna ore corrente. */
+    function tonySegnaOreHistoryFloor() {
+        var fence = 0;
+        var start = 0;
+        try { fence = window.__tonySegnaOreHistoryFenceIndex; } catch (eF) { fence = 0; }
+        try { start = window.__tonySegnaOreRichiestaStartIndex; } catch (eS) { start = 0; }
+        return resolveSegnaOreHistoryFloor(fence, start);
+    }
+
+    /** Segna l'indice del messaggio utente che apre la richiesta ore corrente. */
+    function tonySegnaPuntoPartenzaRichiestaOre(testoUtente) {
+        try {
+            var hist = (window.Tony && window.Tony.chatHistory) ? window.Tony.chatHistory : [];
+            var idx = findLastUserMessageIndex(hist, testoUtente);
+            window.__tonySegnaOreRichiestaStartIndex = idx;
+        } catch (eStart) { /* ignore */ }
+    }
+
     /**
      * Ultimi N messaggi utente (cronologici) + prefisso come UserOnlyBlob (turno corrente opzionale, sessionStorage).
-     * Così orari/pausa/lavoro non trascinano turni lontani, ma il messaggio appena inviato resta visibile se la history ritarda.
+     * Solo turni dalla richiesta corrente (e dopo eventuale fence post-restore).
      */
     function tonyBuildSegnaOraUserBlobLastNUserTurns(maxTurns, optExtraUserText) {
         var n = maxTurns && maxTurns > 0 ? maxTurns : 6;
@@ -1072,17 +1094,8 @@ if (typeof window !== 'undefined') {
             var lastUss = tonyGetLastUserMessage();
             if (lastUss && String(lastUss).trim()) prefix += ' ' + String(lastUss).trim();
         } catch (e1) { /* ignore */ }
-        var parts = [];
-        try {
-            var hist = (window.Tony && window.Tony.chatHistory) ? window.Tony.chatHistory : [];
-            for (var i = hist.length - 1; i >= 0 && parts.length < n; i--) {
-                var e = hist[i];
-                if (!e || e.role !== 'user' || !e.parts || !e.parts.length) continue;
-                var t = e.parts[0] && e.parts[0].text ? String(e.parts[0].text).trim() : '';
-                if (!t) continue;
-                parts.unshift(t);
-            }
-        } catch (eH) { /* ignore */ }
+        var hist = (window.Tony && window.Tony.chatHistory) ? window.Tony.chatHistory : [];
+        var parts = getSegnaOraUserTurnTextsFromHistory(hist, n, null, tonySegnaOreHistoryFloor());
         return String(prefix + ' ' + parts.join(' ')).trim();
     }
 
@@ -1092,27 +1105,11 @@ if (typeof window !== 'undefined') {
         };
     } catch (eBlobHook) { /* ignore */ }
 
-    /** Ultimi N messaggi utente (array cronologico), opzionale turno corrente in coda se non già presente. */
+    /** Ultimi N messaggi utente dalla richiesta corrente; opzionale turno corrente in coda. */
     function tonyGetSegnaOraUserTurnTexts(maxTurns, optExtraUserText) {
         var n = maxTurns && maxTurns > 0 ? maxTurns : 6;
-        var parts = [];
-        try {
-            var hist = (window.Tony && window.Tony.chatHistory) ? window.Tony.chatHistory : [];
-            for (var i = hist.length - 1; i >= 0 && parts.length < n; i--) {
-                var e = hist[i];
-                if (!e || e.role !== 'user' || !e.parts || !e.parts.length) continue;
-                var t = e.parts[0] && e.parts[0].text ? String(e.parts[0].text).trim() : '';
-                if (!t) continue;
-                parts.unshift(t);
-            }
-        } catch (eH) { /* ignore */ }
-        try {
-            if (optExtraUserText && String(optExtraUserText).trim()) {
-                var extra = String(optExtraUserText).trim();
-                if (!parts.length || parts[parts.length - 1] !== extra) parts.push(extra);
-            }
-        } catch (eX) { /* ignore */ }
-        return parts;
+        var hist = (window.Tony && window.Tony.chatHistory) ? window.Tony.chatHistory : [];
+        return getSegnaOraUserTurnTextsFromHistory(hist, n, optExtraUserText, tonySegnaOreHistoryFloor());
     }
 
     function tonyMatchSegnaOraTimeRangeFromUserHistory(maxTurns, optExtraUserText) {
@@ -1553,6 +1550,10 @@ if (typeof window !== 'undefined') {
         if (!tonyUserMessageSuggestsSegnaOre(ub)) return { handled: false };
         if (tonyMatchSegnaOraTimeRangeFromBlob(ub)) return { handled: false };
         if (/^\s*(\d{1,3})\s*$/.test(ub)) return { handled: false };
+        if (eRichiestaOreNuova(ub)) {
+            tonyChiudiRichiestaOrePrecedente('nuova-richiesta-intent');
+            tonySegnaPuntoPartenzaRichiestaOre(ub);
+        }
         if (typeof handlers.clearEarlyTyping === 'function') handlers.clearEarlyTyping();
         if (typeof handlers.appendTyping === 'function') handlers.appendTyping();
         Promise.resolve(tonyAttendiElencoLavoriMatch()).then(function() {
@@ -1669,14 +1670,20 @@ if (typeof window !== 'undefined') {
         if (!tonyIsCampoLikeWorkspaceForTony()) return { handled: false };
         var ub = String(text || '').trim();
         if (!ub || isTonySaveConfirmText(ub)) return { handled: false };
+        var rangeInMsg = tonyMatchSegnaOraTimeRangeFromBlob(ub);
+        // Nuova richiesta senza fascia nel messaggio: chiude la precedente e lascia Intent/Duration.
+        if (eRichiestaOreNuova(ub)) {
+            tonyChiudiRichiestaOrePrecedente('nuova-richiesta-turn');
+            tonySegnaPuntoPartenzaRichiestaOre(ub);
+            if (!rangeInMsg) return { handled: false };
+        }
         // Solo fine esplicita («fino/finito alle H»): lascia all'intercept Intent.
-        if (matchSegnaOraExplicitEndTimeFromBlob(ub) && !tonyMatchSegnaOraTimeRangeFromBlob(ub)) {
+        if (matchSegnaOraExplicitEndTimeFromBlob(ub) && !rangeInMsg) {
             return { handled: false };
         }
-        var hasRange = !!(tonyMatchSegnaOraTimeRangeFromBlob(ub) ||
-            tonyMatchSegnaOraTimeRangeFromUserHistory(6, ub));
+        var hasRange = !!(rangeInMsg || tonyMatchSegnaOraTimeRangeFromUserHistory(6, ub));
         if (!hasRange) return { handled: false };
-        if (!tonyUserMessageSuggestsSegnaOre(ub) && !tonyMatchSegnaOraTimeRangeFromBlob(ub)) return { handled: false };
+        if (!tonyUserMessageSuggestsSegnaOre(ub) && !rangeInMsg) return { handled: false };
         tonyMarkSegnaOraLocalInterview();
         if (typeof handlers.clearEarlyTyping === 'function') handlers.clearEarlyTyping();
         if (typeof handlers.appendTyping === 'function') handlers.appendTyping();
@@ -1747,9 +1754,10 @@ if (typeof window !== 'undefined') {
         return { handled: true };
     }
 
-    /** Pulisce inizio/fine nel form ore (autofill browser su input type=time). */
-    function tonyClearQuickHoursStartEnd(qhWin) {
+    /** Pulisce inizio/fine (e opzionalmente pausa) nel form ore. */
+    function tonyClearQuickHoursStartEnd(qhWin, opts) {
         if (!qhWin || !qhWin.document) return;
+        opts = opts || {};
         var doc = qhWin.document;
         var st = doc.getElementById('ora-start') || doc.getElementById('ora-inizio');
         var en = doc.getElementById('ora-end') || doc.getElementById('ora-fine');
@@ -1761,10 +1769,31 @@ if (typeof window !== 'undefined') {
             en.value = '';
             try { en.dispatchEvent(new Event('input', { bubbles: true })); } catch (eE) { /* ignore */ }
         }
+        if (opts.clearPause) {
+            var br = doc.getElementById('ora-break') || doc.getElementById('ora-pause');
+            if (br) {
+                br.value = '';
+                try { br.dispatchEvent(new Event('input', { bubbles: true })); } catch (eP) { /* ignore */ }
+                try { br.dispatchEvent(new Event('change', { bubbles: true })); } catch (ePc) { /* ignore */ }
+            }
+        }
         try {
             if (typeof qhWin.gfvFieldWorkspaceRecalcHours === 'function') qhWin.gfvFieldWorkspaceRecalcHours();
             else if (typeof qhWin.gfvFieldWorkspaceClearHoursStartEnd === 'function') qhWin.gfvFieldWorkspaceClearHoursStartEnd();
         } catch (eR) { /* ignore */ }
+    }
+
+    /**
+     * Nuova richiesta «segna … ore su …»: chiude la precedente lasciata a metà
+     * (RAM + form inizio/fine/pausa). La chat visibile resta.
+     */
+    function tonyChiudiRichiestaOrePrecedente(motivo) {
+        tonyAzzeraSegnaOreInAttesa(motivo || 'nuova-richiesta');
+        try {
+            var target = tonyGetSegnaOreTarget();
+            var qhWin = (target && target.window) || tonyResolveQuickHoursWindow();
+            if (qhWin) tonyClearQuickHoursStartEnd(qhWin, { clearPause: true });
+        } catch (eClr) { /* ignore */ }
     }
 
     function tonyClearSpuriousQuickHoursAutofill(qhWin, fd) {
@@ -7672,6 +7701,11 @@ if (typeof window !== 'undefined') {
                     var corrente = Array.isArray(window.Tony.chatHistory) ? window.Tony.chatHistory.slice() : [];
                     var merged = unisciChatRipristinata(deduped, corrente);
                     window.Tony.chatHistory = merged;
+                    // Dopo F5 i turni ripristinati non forniscono orari/pausa (fence solo parse ore).
+                    try {
+                        window.__tonySegnaOreHistoryFenceIndex = merged.length;
+                        window.__tonySegnaOreRichiestaStartIndex = null;
+                    } catch (eFence) { /* ignore */ }
                     var chatVuota = !messagesEl || !messagesEl.firstChild;
                     if (chatVuota && messagesEl) {
                         for (var i = 0; i < merged.length; i++) {

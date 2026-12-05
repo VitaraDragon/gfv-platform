@@ -6,10 +6,11 @@
  */
 
 import { GUIDA_APP_PER_TONY } from './tony-guida-app.js';
-import { normalizeTonyCommand, resolveTonyUserVisibleText } from '../js/tony/engine.js?v=2026-12-04d';
+import { normalizeTonyCommand, resolveTonyUserVisibleText } from '../js/tony/engine.js?v=2026-12-04e';
 import { isTonySaveConfirmText, isTonyQuickHoursCfFakeSaveText } from '../js/tony-form-save-local.js';
 import { tryTonyTerrenoEntityParse } from '../js/tony-terreno-entity-parser.js';
 import { formatFieldWorkspaceJobStatoLabel } from '../js/tony/tony-lavoro-stato-label.js';
+import { sliceChatHistoryForTonyAsk } from '../js/tony/tony-segna-ora-local-engine.js?v=2026-12-04e';
 
 /** Blocca QUICK_SAVE CF su workspace Segna ore senza conferma utente («sì»/«salva»). */
 function _blockFieldWorkspaceQuickHoursSaveCommand(command, historyUserText, context) {
@@ -82,7 +83,7 @@ const GUIDA_LOAD_ENTRIES = [
 function guidaFetchCacheBust() {
   const v =
     (typeof window !== 'undefined' && window.__TONY_CLIENT_BUILD) ||
-    '2026-12-04d';
+    '2026-12-04e';
   return encodeURIComponent(String(v));
 }
 
@@ -522,6 +523,22 @@ class TonyService {
         return `${label}: ${text}`;
       })
       .join('\n');
+  }
+
+  /**
+   * History per CF/prompt: da inizio richiesta Segna ore (se impostato) + taglio a CHAT_HISTORY_MAX
+   * anche dopo restore sessionStorage (prima il taglio valeva solo su _pushChatTurn).
+   * @returns {Array<{role: string, parts: Array<{text: string}>}>}
+   */
+  _historyForAsk() {
+    let fromIndex = 0;
+    try {
+      if (typeof window !== 'undefined') {
+        const start = window.__tonySegnaOreRichiestaStartIndex;
+        if (typeof start === 'number' && start > 0) fromIndex = start;
+      }
+    } catch (_) { /* ignore */ }
+    return sliceChatHistoryForTonyAsk(this.chatHistory, CHAT_HISTORY_MAX, fromIndex);
   }
 
   /**
@@ -1447,7 +1464,8 @@ class TonyService {
         }
       } catch (_) {}
     }
-    const historyBloc = this._formatHistoryForPrompt(this.chatHistory);
+    const historyForAsk = this._historyForAsk();
+    const historyBloc = this._formatHistoryForPrompt(historyForAsk);
     const promptSuffix = historyBloc
       ? `Conversazione precedente:\n${historyBloc}\n\nDomanda utente: ${userPrompt}`
       : `Domanda utente: ${userPrompt}`;
@@ -1458,7 +1476,7 @@ class TonyService {
     if (this._useCallable) {
       safeContext = this._prepareContextForCallable(safeContext);
     }
-    const safeHistory = this._sanitizeForJson(this.chatHistory);
+    const safeHistory = this._sanitizeForJson(historyForAsk);
 
     // Context Builder: passa tenantId per fetch dati aziendali lato Cloud (docs-sviluppo/CONTEXT_BUILDER_SPECIFICHE_SVILUPPO.md)
     let tenantId = null;
@@ -1774,7 +1792,8 @@ class TonyService {
     const lightContext = this._sanitizeContextForAI(contextForPrompt);
     let safeContext = this._sanitizeForJson(lightContext);
     safeContext = this._prepareContextForCallable(safeContext);
-    const safeHistory = this._sanitizeForJson(this.chatHistory);
+    const historyForAsk = this._historyForAsk();
+    const safeHistory = this._sanitizeForJson(historyForAsk);
 
     let tenantId = null;
     try {
@@ -1943,7 +1962,8 @@ class TonyService {
     }
 
     this._buildModel(contextForPrompt);
-    const historyBloc = this._formatHistoryForPrompt(this.chatHistory);
+    const historyForAskStream = this._historyForAsk();
+    const historyBloc = this._formatHistoryForPrompt(historyForAskStream);
     const promptSuffix = historyBloc
       ? `Conversazione precedente:\n${historyBloc}\n\nDomanda utente: ${userPrompt}`
       : `Domanda utente: ${userPrompt}`;
