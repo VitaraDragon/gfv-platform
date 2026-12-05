@@ -116,6 +116,8 @@ Quando l’**amministratore** attiva il **modulo Tony Avanzato** in **Abbonament
 - Applicare **filtri** sulle **tabelle** già aperte (es. «mostrami solo le bozze» sulla lista preventivi), dove la pagina lo supporta.  
 - Guidarti con **interviste vocali** per creare un **lavoro** o segnare **ore** (vedi sezione dedicata).
 
+I **moduli in prova contano come attivi**: Tony funziona anche sui moduli che stai provando.
+
 Se chiedi un’azione automatica e Tony risponde che serve il **modulo Tony** / **Tony Avanzato**, significa che **non** è attivo sull’**abbonamento** della tua azienda: puoi usare i **menu** a mano o chiedere all’amministratore di attivarlo in **Abbonamento**.
 
 ### Piano gratuito

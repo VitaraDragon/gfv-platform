@@ -9,6 +9,7 @@ Assistente **chat** GFV; tono colloquiale. **Widget** flottante + pannello; **vo
 - **Saluto dei primi 7 giorni** (azienda preparata con Tony all’iscrizione, manager/amministratore): Tony si apre da solo, una volta, con «Ciao …! Per 7 giorni ti guido dentro l’app, a passi brevi.»; solo testo, senza pulsanti e senza richiamo nei giorni dopo (se manca il pin della sede, indica Impostazioni). Su un altro telefono o computer Tony può salutarti di nuovo. Percorsi: moduli dalla **graffetta in alto a sinistra**. Impostazioni dall’**ingranaggio** in alto a destra.  
 - **Base:** **Tony Guida** — spiegazioni, percorsi manuali, **consigliere moduli** (max 1–2 moduli per turno, da dati azienda reali; invito **Abbonamento**; **non** promuove Tony Avanzato; **non** su domande lista/tabella).  
 - **Modulo Tony Avanzato** (si attiva da **Abbonamento**): **APRI PAGINA**, schede con campi compilati, **filtri** su liste visibili, **intervista vocale** lavori/ore, **briefing** proattivo dashboard (voce su desktop).
+- **Moduli in prova:** contano come attivi anche per Tony.
 
 ## Navigazione (Avanzato)
 
