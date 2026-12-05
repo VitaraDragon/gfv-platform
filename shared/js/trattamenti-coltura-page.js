@@ -507,20 +507,29 @@ async function esportaRegistro(formato) {
         const snap = await getDoc(doc(getDb(), 'tenants', tenantId));
         if (snap.exists()) azienda = aziendaDaTenant(snap.data() || {});
     }
+    const nomiMacchine = new Map();
+    try {
+        const { getAllMacchine } = await import(resolvePath('../../../modules/parco-macchine/services/macchine-service.js'));
+        const lista = (await getAllMacchine()) || [];
+        lista.forEach((m) => {
+            if (m && m.id) nomiMacchine.set(String(m.id), String(m.nome || m.marca || '').trim());
+        });
+    } catch (_) { /* anagrafica macchine opzionale */ }
     const interventi = listRows.filter((row) => row.trattamento).map((row) => {
         const t = row.trattamento;
         const record = colture.find((v) => v.id === row[cfg.idKey]);
-        const dataVal = t.data instanceof Date ? t.data : (t.data && t.data.toDate ? t.data.toDate() : new Date(t.data || row.data));
-        const iso = dataVal && !Number.isNaN(dataVal.getTime()) ? dataVal.toISOString().slice(0, 10) : '';
+        const macchinaId = t.macchinaId || '';
         return {
             ...azienda,
-            data: iso,
+            data: t.data || row.data,
             terreno: row.terrenoLabel || '',
             coltura: specieSchedaDaRecord(record) || '',
             varieta: record && record.varieta ? record.varieta : '',
             ettari: t.superficieTrattata,
             operatore: t.operatore || '',
-            macchina: t.macchinaId || '',
+            macchinaId,
+            macchina: macchinaId,
+            macchinaNome: macchinaId ? (nomiMacchine.get(String(macchinaId)) || '') : '',
             acquaEttolitriTotali: t.acquaEttolitriTotali,
             acquaEttolitriPerEttaro: t.acquaEttolitriPerEttaro,
             giorniCarenza: t.giorniCarenza,

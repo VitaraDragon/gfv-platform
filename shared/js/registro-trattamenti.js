@@ -313,8 +313,10 @@ export function messaggioDoseFuoriRiga(riga, anagrafica, scheda) {
   if (!riga.prodottoId || !anagrafica) return null;
   min = numeroFinito(anagrafica.dosaggioMin);
   max = numeroFinito(anagrafica.dosaggioMax);
-  if (max != null && dose > max) return 'Dosaggio superiore al consigliato per ' + nome + '.';
-  if (min != null && dose < min) return 'Dosaggio inferiore al consigliato per ' + nome + '.';
+  if ((max != null && dose > max) || (min != null && dose < min)) {
+    return 'Dosaggio fuori dall\'intervallo indicato in anagrafica per ' + nome
+      + '. Fa fede l\'etichetta autorizzata.';
+  }
   return null;
 }
 
@@ -783,6 +785,40 @@ const COLONNE_EXPORT = [
   ['macchina', 'macchina']
 ];
 
+/**
+ * Data export YYYY-MM-DD sul calendario locale (non UTC di toISOString).
+ * Stringhe già `YYYY-MM-DD` restano invariate; non inventa date.
+ * @param {*} value
+ * @returns {string}
+ */
+export function dataExportRegistro(value) {
+  if (value == null || value === '') return '';
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    const soloGiorno = trimmed.match(/^(\d{4}-\d{2}-\d{2})/);
+    if (soloGiorno) return soloGiorno[1];
+  }
+  const d = dataRegistro(value);
+  if (!d) return '';
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return y + '-' + m + '-' + day;
+}
+
+/**
+ * Nome macchina in export, altrimenti id. Non inventa controllo funzionale.
+ * @param {object} [intervento]
+ * @returns {string}
+ */
+export function etichettaMacchinaExport(intervento = {}) {
+  const nome = String(intervento.macchinaNome || '').trim();
+  if (nome) return nome;
+  const macchina = String(intervento.macchina || '').trim();
+  if (macchina) return macchina;
+  return String(intervento.macchinaId || '').trim();
+}
+
 export function righeExportRegistro(interventi = []) {
   const out = [];
   (interventi || []).forEach((intervento) => {
@@ -791,12 +827,19 @@ export function righeExportRegistro(interventi = []) {
       : [{ prodotto: intervento.prodotto || '' }];
     prodotti.forEach((row) => {
       const rif = row.riferimentoRiga || {};
+      const numeroRegistrazione = String(
+        rif.numeroRegistrazione
+        || row.numeroRegistrazione
+        || row.numeroRegistrazioneLetto
+        || rif.numeroRegistrazioneLetto
+        || ''
+      ).trim();
       out.push({
         azienda: intervento.azienda || '',
         indirizzo: intervento.indirizzo || '',
         recapiti: intervento.recapiti || '',
         datiFiscali: intervento.datiFiscali || '',
-        data: intervento.data || '',
+        data: dataExportRegistro(intervento.data),
         terreno: intervento.terreno || '',
         coltura: intervento.coltura || '',
         varieta: intervento.varieta || '',
@@ -808,7 +851,7 @@ export function righeExportRegistro(interventi = []) {
         dosePerEttolitro: row.dosePerEttolitroScheda != null ? row.dosePerEttolitroScheda : '',
         acquaEttolitriTotali: intervento.acquaEttolitriTotali != null ? intervento.acquaEttolitriTotali : '',
         acquaEttolitriPerEttaro: intervento.acquaEttolitriPerEttaro != null ? intervento.acquaEttolitriPerEttaro : '',
-        numeroRegistrazione: rif.numeroRegistrazione || row.numeroRegistrazione || '',
+        numeroRegistrazione,
         principioAttivo: row.principioAttivo || '',
         fonte: row.fonteScheda || row.fonte || '',
         dataLettura: row.dataLetturaScheda || row.dataLettura || '',
@@ -818,7 +861,7 @@ export function righeExportRegistro(interventi = []) {
         confermatoDa: row.confermatoDa || '',
         confermatoIl: row.confermatoIl || '',
         operatore: intervento.operatore || '',
-        macchina: intervento.macchina || ''
+        macchina: etichettaMacchinaExport(intervento)
       });
     });
   });

@@ -14,6 +14,8 @@ import {
   registroToCsv,
   registroToXml,
   righeExportRegistro,
+  dataExportRegistro,
+  messaggioDoseFuoriRiga,
   NOTA_PASSAGGIO_NON_REGISTRATO
 } from '../shared/js/registro-trattamenti.js';
 
@@ -203,5 +205,47 @@ describe('conservazione ed export', () => {
     const xml = registroToXml(righe);
     expect(xml).toContain('<terreno>Barricato</terreno>');
     expect(xml).toContain('privato="true"');
+  });
+
+  it('dose fuori anagrafica senza «consigliato» e con richiamo all\'etichetta', () => {
+    const msg = messaggioDoseFuoriRiga(
+      { prodottoId: 'p1', prodotto: 'Folpan', dosaggio: 3 },
+      { nome: 'Folpan', dosaggioMin: 1, dosaggioMax: 1.5 }
+    );
+    expect(msg).toMatch(/intervallo indicato in anagrafica/i);
+    expect(msg).toMatch(/etichetta autorizzata/i);
+    expect(msg).not.toMatch(/consigliat/i);
+  });
+
+  it('usa numeroRegistrazioneLetto e il nome macchina senza inventare numeri', () => {
+    const [conLetto] = righeExportRegistro([{
+      data: '2026-08-01',
+      macchinaId: 'mac-1',
+      macchinaNome: 'Atomizzatore Florida',
+      prodotti: [{ prodotto: 'Folpan', numeroRegistrazioneLetto: '008601' }]
+    }]);
+    expect(conLetto.numeroRegistrazione).toBe('008601');
+    expect(conLetto.macchina).toBe('Atomizzatore Florida');
+    const [senza] = righeExportRegistro([{
+      data: '2026-08-01',
+      macchinaId: 'mac-1',
+      prodotti: [{ prodotto: 'Folpan' }]
+    }]);
+    expect(senza.numeroRegistrazione).toBe('');
+    expect(senza.macchina).toBe('mac-1');
+  });
+
+  it('data export a mezzanotte locale, non UTC di toISOString', () => {
+    const mezzanotteLocale = new Date(2026, 8, 29, 0, 0, 0, 0);
+    expect(dataExportRegistro(mezzanotteLocale)).toBe('2026-09-29');
+    const [riga] = righeExportRegistro([{
+      data: mezzanotteLocale,
+      prodotti: [{ prodotto: 'Folpan' }]
+    }]);
+    expect(riga.data).toBe('2026-09-29');
+    if (mezzanotteLocale.getTimezoneOffset() < 0) {
+      expect(mezzanotteLocale.toISOString().slice(0, 10)).toBe('2026-09-28');
+      expect(riga.data).not.toBe(mezzanotteLocale.toISOString().slice(0, 10));
+    }
   });
 });
