@@ -19,8 +19,8 @@ function escapeHtml(value) {
     .replace(/"/g, '&quot;');
 }
 
-function etichettaCandidato(campagna, campagne, multiplo) {
-  return etichettaCicloCampagna(campagna, { campagne, multiplo });
+function etichettaCandidato(campagna) {
+  return etichettaCicloCampagna(campagna);
 }
 
 /**
@@ -34,7 +34,7 @@ function etichettaCandidato(campagna, campagne, multiplo) {
  * @param {Array} opts.campagne
  * @param {string|null} [opts.preferredId] campagna già salvata (Modifica)
  * @param {boolean} [opts.locked] true in Modifica: non chiedere scelta
- * @returns {{ ok: boolean, campagnaId: string|null, candidati: Array, messaggio: string }}
+ * @returns {{ ok: boolean, campagnaId: string|null, candidati: Array, messaggio: string, locked: boolean }}
  */
 export function syncCicloCampagnaForm(opts = {}) {
   const {
@@ -59,7 +59,7 @@ export function syncCicloCampagnaForm(opts = {}) {
       ? (campagne || []).find((c) => c && String(c.id) === preferred)
       : null;
     const label = found
-      ? etichettaCicloCampagna(found, { campagne })
+      ? etichettaCicloCampagna(found)
       : '—';
     if (groupEl) groupEl.hidden = false;
     if (selectEl) {
@@ -78,7 +78,8 @@ export function syncCicloCampagnaForm(opts = {}) {
       ok: true,
       campagnaId: preferred || null,
       candidati,
-      messaggio: ''
+      messaggio: '',
+      locked: true
     };
   }
 
@@ -100,7 +101,8 @@ export function syncCicloCampagnaForm(opts = {}) {
       ok: false,
       campagnaId: null,
       candidati,
-      messaggio: MESSAGGIO_NESSUN_CICLO_ATTIVO
+      messaggio: MESSAGGIO_NESSUN_CICLO_ATTIVO,
+      locked: false
     };
   }
 
@@ -109,7 +111,7 @@ export function syncCicloCampagnaForm(opts = {}) {
     const id = String(only.id || '');
     if (groupEl) groupEl.hidden = true;
     if (selectEl) {
-      selectEl.innerHTML = `<option value="${escapeHtml(id)}">${escapeHtml(etichettaCandidato(only, campagne, false))}</option>`;
+      selectEl.innerHTML = `<option value="${escapeHtml(id)}">${escapeHtml(etichettaCandidato(only))}</option>`;
       selectEl.value = id;
       selectEl.required = false;
       selectEl.hidden = false;
@@ -120,13 +122,13 @@ export function syncCicloCampagnaForm(opts = {}) {
       avvisoEl.textContent = '';
     }
     if (submitEl) submitEl.disabled = false;
-    return { ok: true, campagnaId: id, candidati, messaggio: '' };
+    return { ok: true, campagnaId: id, candidati, messaggio: '', locked: false };
   }
 
   const options = ['<option value="">Seleziona ciclo</option>']
     .concat(candidati.map((c) => {
       const id = String(c.id || '');
-      return `<option value="${escapeHtml(id)}">${escapeHtml(etichettaCandidato(c, campagne, true))}</option>`;
+      return `<option value="${escapeHtml(id)}">${escapeHtml(etichettaCandidato(c))}</option>`;
     }));
   if (groupEl) groupEl.hidden = false;
   if (selectEl) {
@@ -150,17 +152,21 @@ export function syncCicloCampagnaForm(opts = {}) {
     ok: !!chosen,
     campagnaId: chosen,
     candidati,
-    messaggio: chosen ? '' : 'Seleziona il ciclo campagna.'
+    messaggio: chosen ? '' : 'Seleziona il ciclo campagna.',
+    locked: false
   };
 }
 
 /**
  * Legge la campagna scelta dal select (o il fallback a 1 ciclo / preferred).
  * @param {HTMLSelectElement|null} selectEl
- * @param {{ campagnaId?: string|null }} syncResult
+ * @param {{ campagnaId?: string|null, locked?: boolean, candidati?: Array, ok?: boolean, messaggio?: string }} syncResult
  * @returns {{ ok: boolean, campagnaId: string|null, messaggio: string }}
  */
 export function leggiCampagnaIdDalForm(selectEl, syncResult = {}) {
+  if (syncResult && syncResult.locked) {
+    return { ok: true, campagnaId: syncResult.campagnaId || null, messaggio: '' };
+  }
   const candidati = (syncResult && syncResult.candidati) || [];
   // Con 2+ cicli la scelta vive nel select (può cambiare dopo sync).
   if (candidati.length > 1) {
