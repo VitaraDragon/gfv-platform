@@ -1,6 +1,15 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-05 — Tony T-TRIM-DIRTY-009 pieno benzina pickup (typo + disamb + harness, build 05c).**
+**Ultimo aggiornamento documentazione: 2026-12-05 — Fix login durante aggiornamento service worker.**
+
+## 2026-12-05 — Fix: login che fallisce durante aggiornamento SW
+
+Su `fix/login-durante-aggiornamento-sw` (PR verso develop). Nessun merge, nessun deploy. Niente functions/rules/indici/Tony logica.
+
+- Dopo un deploy, `GFV_LIBERA_FETCH` annullava anche import ESM e navigazioni → AbortError + «Failed to fetch dynamically imported module» al primo login.
+- `service-worker.js`: reti aperte in Map (inizio + flag protetta); libera-fetch non tocca navigazioni/script/stili; altre fetch solo se aperte > 3 s.
+- `login-standalone.html`: `__gfvSalvataggioInCorso` per tutta la durata dell’accesso; `app-update.js` rimanda il reload su `controllerchange` (max 10 s) e azzera `aggiornaRichiesto` se l’attesa scade col worker ancora in waiting.
+- Test: `sw-libera-fetch`, rinvio reload in `app-update.test.js`, assert su `attesaScaduta`.
 
 ## 2026-12-05 — Tony: T-TRIM-DIRTY-009 pieno benzina pickup (typo, disambiguazione, harness cross-page)
 

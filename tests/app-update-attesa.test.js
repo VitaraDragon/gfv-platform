@@ -50,6 +50,15 @@ describe('Aggiorna con worker nuovo ancora in attesa', () => {
         expect(corpo).toContain('mostraAggiornamentoInCorso(');
     });
 
+    it('attesa scaduta con worker ancora in attesa azzera aggiornaRichiesto (niente reload tardivo)', () => {
+        const sorgente = readFileSync('core/js/app-update.js', 'utf8');
+        const inizio = sorgente.indexOf('function attesaScaduta(');
+        const fine = sorgente.indexOf('\nfunction workerAncoraInAttesa(', inizio);
+        const corpo = sorgente.slice(inizio, fine);
+        expect(corpo).toContain('Worker nuovo ancora in attesa');
+        expect(corpo).toContain('aggiornaRichiesto = false');
+    });
+
     it('senza una build nuova la barra non compare; con worker in attesa sì', () => {
         expect(deveMostrareBarra({ controllerAlCaricamento: true, waiting: false })).toBe(false);
         expect(deveMostrareBarra({ controllerAlCaricamento: false, waiting: true })).toBe(false);
