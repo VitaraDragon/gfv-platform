@@ -6,11 +6,11 @@
 import { tonyDebugLog } from './debug.js';
 import { injectWidget, formatTonyChatHtml } from './ui.js';
 import { initTonyVoice } from './voice.js';
-import { TONY_PAGE_MAP, TONY_LABEL_MAP, resolveTarget, getUrlForTarget, isTonyMainDashboardPath, isTonyMainDashboardNavRequest, isTonyMeteoModulePath, cleanTextFromJsonResidue, normalizeTonyTextWhitespace, applyItalianVoiceQuestionPunctuation, normalizeItalianSttTranscript, collapseDuplicateVoiceTranscript, scoreItalianSttLexicon, extractTonyResponseFromString, normalizeTonyCommand, resolveTonyUserVisibleText, dropStaleJobCarryover, matchSegnaOraTimeRangeFromBlob, matchSegnaOraSingleTimeFromBlob, matchSegnaOraExplicitEndTimeFromBlob, matchSegnaOraBareHourFromBlob, matchSegnaOraTimeRangeFromUserTexts, collectSegnaOraAlleTimesFromUserTexts, matchSegnaOraIncompleteDallePausaFromBlob, normalizeSegnaOraSttBlob, isSegnaOraUntrustedPartialStart, repairSegnaOraVoiceTranscript, isTonySegnaOreIntent, TONY_MANODOPERA_SEGNA_ORE_MANAGER_TEXT, rewriteDiarioNavSpeechForGestioneLavori, alignApriPaginaSpeechToTarget } from './engine.js?v=2026-12-04e';
+import { TONY_PAGE_MAP, TONY_LABEL_MAP, resolveTarget, getUrlForTarget, isTonyMainDashboardPath, isTonyMainDashboardNavRequest, isTonyMeteoModulePath, cleanTextFromJsonResidue, normalizeTonyTextWhitespace, applyItalianVoiceQuestionPunctuation, normalizeItalianSttTranscript, collapseDuplicateVoiceTranscript, scoreItalianSttLexicon, extractTonyResponseFromString, normalizeTonyCommand, resolveTonyUserVisibleText, dropStaleJobCarryover, matchSegnaOraTimeRangeFromBlob, matchSegnaOraSingleTimeFromBlob, matchSegnaOraExplicitEndTimeFromBlob, matchSegnaOraBareHourFromBlob, matchSegnaOraTimeRangeFromUserTexts, collectSegnaOraAlleTimesFromUserTexts, matchSegnaOraIncompleteDallePausaFromBlob, normalizeSegnaOraSttBlob, isSegnaOraUntrustedPartialStart, repairSegnaOraVoiceTranscript, isTonySegnaOreIntent, TONY_MANODOPERA_SEGNA_ORE_MANAGER_TEXT, rewriteDiarioNavSpeechForGestioneLavori, alignApriPaginaSpeechToTarget } from './engine.js?v=2026-12-05a';
 import { resolveLavoroFattoNav, mapDiarioFieldsToLavoro, alignLavoroFattoSpeech } from './tony-lavoro-fatto-nav.js';
 import { hasActiveModule, getModuliAttiviFromTonyContext, isApriPaginaTargetAllowed, tonyNotifyModuleInactive } from '../../config/tony-module-gate.js';
 import { getTonyGuidaOnboardingFromWindow, tonyGuidaOnboardingWelcomeMessage } from '../../config/tony-guida-onboarding.js';
-import { decidiSalutoLanding, costruisciMessaggioSaluto, leggiStatoPercorsoLocale, salvaStatoPercorsoLocale, messaggioRiprendi, haPinSede, attendiPinSedeAutoPin, costruisciMessaggioPinTardivo } from './tony-landing-saluto.js?v=2026-12-04e';
+import { decidiSalutoLanding, costruisciMessaggioSaluto, leggiStatoPercorsoLocale, salvaStatoPercorsoLocale, messaggioRiprendi, haPinSede, attendiPinSedeAutoPin, costruisciMessaggioPinTardivo } from './tony-landing-saluto.js?v=2026-12-05a';
 import {
     getTonyFieldProfileFromContext,
     isRawTonyApriPaginaAllowed,
@@ -40,7 +40,7 @@ import {
     findLastUserMessageIndex,
     getSegnaOraUserTurnTextsFromHistory,
     sliceChatHistoryForTonyAsk,
-} from './tony-segna-ora-local-engine.js?v=2026-12-04e';
+} from './tony-segna-ora-local-engine.js?v=2026-12-05a';
 import { formattaDataItaliana } from '../../services/ore-operai-logic.js';
 import {
     isAccontoUtterance,
@@ -63,14 +63,14 @@ import {
     etichettaDataRiepilogoOre,
     inserisciDataNelRiepilogo,
     eRichiestaOreNuova,
-} from './tony-ora-lavoro-match.js?v=2026-12-04e';
+} from './tony-ora-lavoro-match.js?v=2026-12-05a';
 import {
     accodaInvio,
     prossimoDaInviare,
     testoDaRimettereNelCampo,
     unisciChatRipristinata,
     LIMITE_ATTESA_MS,
-} from './tony-invio-coda.js?v=2026-12-04e';
+} from './tony-invio-coda.js?v=2026-12-05a';
 import {
     formReadyForTonySave,
     magazzinoFormReadyForTonySave,
@@ -118,7 +118,7 @@ import { initTonyDocumentCapture } from './document-capture.js';
 import { chooseSttEngine, createRecorderSpeechRecognition, isIosLikeDevice, isStandaloneDisplayMode } from './voice-recorder-stt.js';
 
     /** Bump con tony-widget-standalone.js TONY_LOADER_BUILD — verifica in console: [Tony] Client build */
-    export const TONY_CLIENT_BUILD = '2026-12-04e';
+    export const TONY_CLIENT_BUILD = '2026-12-05a';
     /** Kill switch: false = come prima, il messaggio prima del pronto viene scartato. */
     var TONY_QUEUE_ENABLED = true;
 if (typeof window !== 'undefined') {
@@ -1146,7 +1146,7 @@ if (typeof window !== 'undefined') {
 
     var TONY_SEGNA_ORE_LOCAL_INTERVIEW_MS = 30 * 60 * 1000;
     var TONY_SEGNA_ORE_MODEL_INTERVIEW_RE =
-        /iniziato|inizio alle|ok,?\s*inizio alle|fino a che ora|a che ora hai iniziato|minuti di pausa|orari nel form|impostato la pausa|impostato orari|segn.*ore/i;
+        /iniziato|inizio alle|ok,?\s*inizio alle|fino a che ora|a che ora hai iniziato|su quale lavoro|minuti di pausa|orari nel form|impostato la pausa|impostato orari|segn.*ore/i;
 
     function tonyMarkSegnaOraLocalInterview() {
         try {
@@ -1560,6 +1560,14 @@ if (typeof window !== 'undefined') {
             var decIntent = tonyDecidiLavoroSegnaOre(ub);
             var intentSenzaNome = decIntent.esito && decIntent.esito.stato === 'nessuno' && !decIntent.esito.nominato;
             if (decIntent.stato !== 'unico' && !intentSenzaNome) {
+                var durataAmb = estraiDurataOreSegnaOre(ub);
+                if (durataAmb) tonySalvaPendingDurataSegnaOre(durataAmb);
+                try {
+                    window.__tonySegnaOreCandidatiAttesi = (decIntent.esito && Array.isArray(decIntent.esito.candidati))
+                        ? decIntent.esito.candidati.slice()
+                        : [];
+                } catch (eCand) { /* ignore */ }
+                tonyMarkSegnaOraLocalInterview();
                 if (typeof handlers.removeTyping === 'function') handlers.removeTyping();
                 tonyFinishSegnaOreLocalIntercept(ub, decIntent.domanda || 'Su quale lavoro segno le ore?', handlers);
                 return null;
@@ -1947,6 +1955,90 @@ if (typeof window !== 'undefined') {
         return fd;
     }
 
+    function tonyUltimaDomandaChiedeLavoroSegnaOre() {
+        try {
+            var last = String(window.__tonyLastCfAssistantText || '').trim();
+            if (/su quale lavoro/i.test(last)) return true;
+        } catch (eLast) { /* ignore */ }
+        try {
+            var hist = (window.Tony && window.Tony.chatHistory) ? window.Tony.chatHistory : [];
+            for (var i = hist.length - 1; i >= 0; i--) {
+                var e = hist[i];
+                if (!e || e.role !== 'model' || !e.parts || !e.parts.length) continue;
+                var t = e.parts[0] && e.parts[0].text ? String(e.parts[0].text) : '';
+                return /su quale lavoro/i.test(t);
+            }
+        } catch (eHist) { /* ignore */ }
+        return false;
+    }
+
+    /**
+     * Risposta al «Su quale lavoro?» con nome o #numero: locale, 0 CF.
+     * Con durata in sospeso chiede solo l'inizio.
+     * @returns {{ handled: boolean }}
+     */
+    function tryInterceptSegnaOreSceltaLavoroBeforeCf(text, handlers) {
+        handlers = handlers || {};
+        if (tonyE2eSaltaMotoreLocaleSegnaOre()) return { handled: false };
+        if (!tonyIsCampoLikeWorkspaceForTony()) return { handled: false };
+        var ub = String(text || '').trim();
+        if (!ub || isTonySaveConfirmText(ub)) return { handled: false };
+        if (eRichiestaOreNuova(ub)) return { handled: false };
+        if (tonyUserMessageSuggestsSegnaOre(ub)) return { handled: false };
+        if (tonyMatchSegnaOraTimeRangeFromBlob(ub)) return { handled: false };
+        if (!tonyIsActiveSegnaOraInterview() && !tonySegnaOraLocalInterviewRecent()) return { handled: false };
+        if (!tonyUltimaDomandaChiedeLavoroSegnaOre()) return { handled: false };
+
+        var candidati = null;
+        try {
+            if (Array.isArray(window.__tonySegnaOreCandidatiAttesi) && window.__tonySegnaOreCandidatiAttesi.length) {
+                candidati = window.__tonySegnaOreCandidatiAttesi;
+            }
+        } catch (eC) { candidati = null; }
+        var lista = candidati && candidati.length ? candidati : tonyElencoLavoriPerMatchOra();
+        var esito = risolviLavoroDaTesto(ub, lista, { oggiIso: tonyOggiIsoLocale() });
+        if (esito.stato !== 'unico' || !esito.lavoro || !esito.lavoro.id) return { handled: false };
+
+        if (typeof handlers.clearEarlyTyping === 'function') handlers.clearEarlyTyping();
+        if (typeof handlers.appendTyping === 'function') handlers.appendTyping();
+        var lavoroId = String(esito.lavoro.id);
+        try { window.__tonySegnaOreLavoroSceltoUtente = lavoroId; } catch (eSc) { /* ignore */ }
+        try { window.__tonySegnaOreCandidatiAttesi = null; } catch (eClrC) { /* ignore */ }
+
+        var apri = Promise.resolve();
+        if (typeof window.openSegnaOraModal === 'function') {
+            try { window.__tonySegnaOreModalApertoDaTony = true; } catch (eFlagS) { /* ignore */ }
+            apri = Promise.resolve(window.openSegnaOraModal(lavoroId));
+        }
+        apri.then(function() {
+            return resolveOrOpenSegnaOreTarget();
+        }).then(function(target) {
+            if (typeof handlers.removeTyping === 'function') handlers.removeTyping();
+            if (!target) return;
+            try {
+                if (target.formKind === 'quick-hours' && typeof target.window.gfvFieldWorkspaceGoToHoursSlide === 'function') {
+                    target.window.gfvFieldWorkspaceGoToHoursSlide();
+                }
+            } catch (eSlS) { /* ignore */ }
+            tonyMarkSegnaOraLocalInterview();
+            var fdLav = { 'ora-lavoro': lavoroId };
+            return Promise.resolve(tonyInjectSegnaOreFields(fdLav, target.window)).then(function() {
+                var pending = tonyLeggiPendingDurataSegnaOre();
+                var msg;
+                if (pending) {
+                    msg = 'A che ora hai iniziato?';
+                } else {
+                    msg = 'Ok, lavoro impostato. A che ora hai iniziato?';
+                }
+                tonyFinishSegnaOreLocalIntercept(ub, msg, handlers);
+                tonyDebugLog('[Tony] Segna ore: scelta lavoro dopo ambiguo (locale, senza tonyAsk).');
+            });
+        }).catch(function() {
+            if (typeof handlers.removeTyping === 'function') handlers.removeTyping();
+        });
+        return { handled: true };
+    }
+
     /**
      * «N ore» / «ho lavorato 2 ore»: memorizza durata, chiede l'inizio, calcola la fine.
      * @returns {{ handled: boolean }}
@@ -2237,6 +2329,7 @@ if (typeof window !== 'undefined') {
             window.__tonyQuickHoursCfAskedPauseAt = 0;
             window.__tonySegnaOreDataRichiesta = '';
             window.__tonySegnaOrePendingDurata = null;
+            window.__tonySegnaOreCandidatiAttesi = null;
             window.__tonySegnaOreAnnullaMotivo = motivo || '';
         } catch (eAz) { /* ignore */ }
     }
@@ -8556,6 +8649,15 @@ if (typeof window !== 'undefined') {
                 }
             }
 
+            // Risposta a «Su quale lavoro?» (nome / #numero): locale, tiene la durata in sospeso.
+            if (!opts.proactive) {
+                var segnaOreSceltaLavoroIntercept = tryInterceptSegnaOreSceltaLavoroBeforeCf(text, segnaOreLocalHandlers);
+                if (segnaOreSceltaLavoroIntercept.handled) {
+                    if (opts.fromVoice) isWaitingForTonyResponse = false;
+                    return;
+                }
+            }
+
             if (!opts.proactive) {
                 var segnaOrePausaFragmentIntercept = tryInterceptSegnaOrePausaIntentBeforeCf(text, segnaOreLocalHandlers);
                 if (segnaOrePausaFragmentIntercept.handled) {
@@ -9339,6 +9441,7 @@ if (typeof window !== 'undefined') {
                     if (tryInterceptSegnaOreTurnBeforeCf(text, segnaOreLocalHandlers).handled ||
                         tryInterceptSegnaOrePartialFromBlobBeforeCf(text, segnaOreLocalHandlers).handled ||
                         tryInterceptSegnaOreIntentBeforeCf(text, segnaOreLocalHandlers).handled ||
+                        tryInterceptSegnaOreSceltaLavoroBeforeCf(text, segnaOreLocalHandlers).handled ||
                         tryInterceptSegnaOrePausaIntentBeforeCf(text, segnaOreLocalHandlers).handled ||
                         tryInterceptSegnaOreDurationBeforeCf(text, segnaOreLocalHandlers).handled ||
                         tryInterceptSegnaOreSingleTimeBeforeCf(text, segnaOreLocalHandlers).handled ||

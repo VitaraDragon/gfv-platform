@@ -1,6 +1,14 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-05 — Tony: Segna ore riparti da capo (build 04e).**
+**Ultimo aggiornamento documentazione: 2026-12-05 — Tony: Segna ore nome esatto + durata dopo ambiguo (build 04f / 2026-12-05a).**
+
+## 2026-12-05 — Tony: Segna ore, nome esatto e durata dopo «Su quale lavoro?» (build 04f)
+
+Su `fix/tony-segna-ore-nome-esatto-04f` (PR verso develop). Nessun merge, nessun deploy. Solo client Tony. Niente functions/rules/indici/Stripe/LANDING. `simulator/manifest.json` non toccato. Chiusura richiesta precedente (04e) invariata.
+
+- Match: nome visibile esatto (dopo «segna … ore su» o messaggio = nome) → unico; con più `#numero` vince il punteggio in testa; «primo» non è refuso di «prima» (token dei nomi lavori non scartati).
+- Intent ambiguo: salva `__tonySegnaOrePendingDurata` prima di «Su quale lavoro?»; risposta con nome/# gestita in locale (0 CF) e, con durata in sospeso, chiede solo l’inizio.
+- Build client: `2026-12-05a` (un solo loader). Test match (#252 primo giorno / sostituto) + local-engine durata.
 
 ## 2026-12-05 — Tony: Segna ore, nuova richiesta riparte da capo (build 04e)
 

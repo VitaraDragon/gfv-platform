@@ -86,9 +86,12 @@ function distanzaAlMassimoUno(a, b) {
   return usate <= 1;
 }
 
-function tokenERefusoDiStop(token) {
+function tokenERefusoDiStop(token, tieniToken) {
   // «fino» (es. «fino alle 12») non è un refuso di «fine».
   if (token === 'fino') return false;
+  // «primo» è una parola vera (es. nel nome del lavoro), non refuso di «prima».
+  if (token === 'primo') return false;
+  if (tieniToken && tieniToken.has(token)) return false;
   const chiavi = Object.keys(TONY_ORA_LAVORO_USER_MATCH_STOP);
   for (let i = 0; i < chiavi.length; i += 1) {
     const stop = chiavi[i];
@@ -100,11 +103,30 @@ function tokenERefusoDiStop(token) {
 }
 
 /**
+ * Token presenti nei nomi/etichette dei lavori: non vanno scartati come refusi di stop word.
+ * @param {object[]} list
+ * @returns {Set<string>}
+ */
+function tokenDaNomiLavori(list) {
+  const set = new Set();
+  const lavori = Array.isArray(list) ? list : [];
+  for (let i = 0; i < lavori.length; i += 1) {
+    const raw = `${(lavori[i] && lavori[i].nome) || ''} ${(lavori[i] && lavori[i].label) || ''}`.toLowerCase();
+    raw.split(/[^a-zàèéìòù0-9#]+/i).forEach((t) => {
+      if (t && t.length >= 4 && !/^\d+$/.test(t)) set.add(t);
+    });
+  }
+  return set;
+}
+
+/**
  * @param {string} testo
+ * @param {{ tieniToken?: Set<string> }} [opts]
  * @returns {string[]}
  */
-export function tokenLavoroSignificativi(testo) {
+export function tokenLavoroSignificativi(testo, opts) {
   if (!testo || typeof testo !== 'string') return [];
+  const tieniToken = opts && opts.tieniToken ? opts.tieniToken : null;
   const raw = String(testo).toLowerCase();
   const hashIds = [];
   raw.replace(/#(\d{1,12})\b/g, (_m, digits) => {
@@ -115,10 +137,54 @@ export function tokenLavoroSignificativi(testo) {
     if (!t || t.length < 4) return false;
     if (/^\d+$/.test(t)) return false;
     if (TONY_ORA_LAVORO_USER_MATCH_STOP[t]) return false;
-    if (tokenERefusoDiStop(t)) return false;
+    if (tokenERefusoDiStop(t, tieniToken)) return false;
     return true;
   });
   return hashIds.concat(parole);
+}
+
+/**
+ * Normalizza un nome lavoro per confronto esatto (minuscole, spazi unificati).
+ * @param {string} s
+ * @returns {string}
+ */
+export function normalizzaNomeLavoroConfronto(s) {
+  return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * Testo dopo «segna … ore su/sul/…» (nome lavoro detto per intero).
+ * @param {string} testo
+ * @returns {string}
+ */
+export function estraiTestoNomeDopoSegnaOreSu(testo) {
+  const t = String(testo || '').trim();
+  if (!t) return '';
+  const m = t.match(/\bsegn\w*(?:\s+\S+){0,8}?\s+ore\s+(?:su|sul|sulla|sullo|sui)\s+(.+)$/i);
+  return m && m[1] ? String(m[1]).trim() : '';
+}
+
+/**
+ * Un solo lavoro il cui nome visibile coincide esatto con il testo (o con il pezzo dopo «su»).
+ * @param {string} testoUtente
+ * @param {object[]} list
+ * @returns {{ lavoro: object, score: number }|null}
+ */
+function matchNomeEsattoTraSegnabili(testoUtente, list) {
+  const candidatiHint = [];
+  const dopoSu = estraiTestoNomeDopoSegnaOreSu(testoUtente);
+  if (dopoSu) candidatiHint.push(normalizzaNomeLavoroConfronto(dopoSu));
+  const intero = normalizzaNomeLavoroConfronto(testoUtente);
+  if (intero && candidatiHint.indexOf(intero) < 0) candidatiHint.push(intero);
+  if (!candidatiHint.length) return null;
+  const hits = [];
+  for (let i = 0; i < list.length; i += 1) {
+    const nome = normalizzaNomeLavoroConfronto(nomeLavoroVisibile(list[i]));
+    if (!nome || nome.length < 2) continue;
+    if (candidatiHint.indexOf(nome) >= 0) hits.push(list[i]);
+  }
+  if (hits.length !== 1) return null;
+  return { lavoro: hits[0], score: 1000 };
 }
 
 /**
@@ -550,13 +616,17 @@ export function riepilogoSegnaOreAmmesso(input) {
 }
 
 function risolviTraSegnabili(testoUtente, list, oggiIso) {
-  const tokens = tokenLavoroSignificativi(testoUtente);
+  const esatto = matchNomeEsattoTraSegnabili(testoUtente, list);
+  if (esatto) return esitoUnico(esatto);
+
+  const tieniToken = tokenDaNomiLavori(list);
+  const tokens = tokenLavoroSignificativi(testoUtente, { tieniToken });
 
   if (!tokens.length) {
     return esitoNessuno(list, oggiIso, false);
   }
 
-  // «#239» univoco nel nome/etichetta: scegli subito, prima dei filtri data.
+  // «#239» nel nome/etichetta: se più lavori condividono il #, vince il punteggio (unico in testa).
   const hashTok = tokens.filter((t) => t.charAt(0) === '#');
   if (hashTok.length) {
     const perHash = [];
@@ -570,7 +640,13 @@ function risolviTraSegnabili(testoUtente, list, oggiIso) {
       }
     }
     if (perHash.length === 1) return esitoUnico(perHash[0]);
-    if (perHash.length >= 2) return esitoDaTesta(perHash);
+    if (perHash.length >= 2) {
+      perHash.sort((a, b) => b.score - a.score);
+      const meglio = perHash[0].score;
+      const inTesta = perHash.filter((riga) => riga.score === meglio);
+      if (inTesta.length === 1) return esitoUnico(inTesta[0]);
+      return esitoAmbiguo(inTesta);
+    }
   }
 
   let conPunteggio = list
@@ -839,6 +915,9 @@ if (typeof window !== 'undefined') {
     etichettaDataRiepilogoOre,
     testoRiepilogoHaData,
     inserisciDataNelRiepilogo,
-    eRichiestaOreNuova
+    eRichiestaOreNuova,
+    normalizzaNomeLavoroConfronto,
+    estraiTestoNomeDopoSegnaOreSu,
+    tokenLavoroSignificativi
   };
 }
