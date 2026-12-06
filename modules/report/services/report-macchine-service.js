@@ -387,7 +387,7 @@ export async function loadMacchinePeriodBundle(start, end, opts = {}) {
   const now = () => (typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now());
   const tenant = await getCurrentTenant().catch(() => null);
   const mods = new Set((resolveEffectiveModules(tenant || {}) || []).map((m) => String(m || '').toLowerCase()));
-  const hasParco = mods.has('parcomacchine') || mods.has('parco-macchine') || mods.has('manodopera');
+  const hasParco = mods.has('parcomacchine') || mods.has('parco-macchine');
   const hasMagazzino = mods.has('magazzino');
 
   let t0 = now();

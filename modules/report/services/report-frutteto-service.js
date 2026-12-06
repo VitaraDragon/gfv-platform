@@ -88,6 +88,12 @@ export async function loadFruttetoPeriodBundle(start, end, opts = {}) {
       speseByFruttetoId: new Map(),
       costiMensili: [],
       undatedNotes: [],
+      entrate: [],
+      consegne: [],
+      entrateDisponibili: true,
+      consegneDisponibili: true,
+      startIso: formatLocalIsoDate(start),
+      endIso: formatLocalIsoDate(end),
       timings: { skipped: 1 },
       ready: true
     };
@@ -263,12 +269,44 @@ export async function loadFruttetoPeriodBundle(start, end, opts = {}) {
       partial: !!v.partial
     }));
 
+  // Registro entrate + consegne (sola lettura, senza filtro periodo: i saldi possono arrivare dopo)
+  t0 = now();
+  /** @type {object[]} */
+  let entrate = [];
+  let entrateDisponibili = true;
+  try {
+    const { getAllEntrate } = await import('../../../core/services/entrate-service.js');
+    entrate = await getAllEntrate() || [];
+  } catch (e) {
+    console.warn('[report-frutteto] entrate', e && e.message);
+    entrate = [];
+    entrateDisponibili = false;
+  }
+  /** @type {object[]} */
+  let consegne = [];
+  let consegneDisponibili = true;
+  try {
+    const { getAllConsegne } = await import('../../../core/services/consegne-service.js');
+    consegne = await getAllConsegne() || [];
+  } catch (e) {
+    console.warn('[report-frutteto] consegne', e && e.message);
+    consegne = [];
+    consegneDisponibili = false;
+  }
+  timePhase(timings, 'entrateConsegne', now() - t0);
+
   const data = {
     frutteti,
     raccolte,
     speseByFruttetoId,
     costiMensili,
     undatedNotes,
+    entrate,
+    consegne,
+    entrateDisponibili,
+    consegneDisponibili,
+    startIso: formatLocalIsoDate(start),
+    endIso: formatLocalIsoDate(end),
     timings,
     ready: true
   };
@@ -293,8 +331,9 @@ export function assembleFruttetoFromBundle(bundle, filters = {}) {
         costi: 0,
         partialCosti: false,
         euroPerQ: null,
-        ricavi: 0,
+        ricavi: null,
         partialRicavi: false,
+        quotaStimata: null,
         ettari: 0,
         nFrutteti: 0,
         nRaccolte: 0
@@ -311,7 +350,13 @@ export function assembleFruttetoFromBundle(bundle, filters = {}) {
     raccolte: bundle.raccolte || [],
     speseByFruttetoId: bundle.speseByFruttetoId || new Map(),
     costiMensili: bundle.costiMensili || [],
-    undatedNotes: bundle.undatedNotes || []
+    undatedNotes: bundle.undatedNotes || [],
+    entrate: bundle.entrate || [],
+    consegne: bundle.consegne || [],
+    entrateDisponibili: bundle.entrateDisponibili !== false,
+    consegneDisponibili: bundle.consegneDisponibili !== false,
+    startIso: bundle.startIso || '',
+    endIso: bundle.endIso || ''
   }, filters);
 }
 

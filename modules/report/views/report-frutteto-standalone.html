@@ -69,6 +69,9 @@
       text-transform: none; letter-spacing: 0;
     }
     .kpi.warn .value { color: var(--warn); }
+    .kpi.stima .value { font-style: italic; color: var(--muted); font-weight: 600; }
+    .kpi.stima .label { font-style: italic; }
+    td.stima-text, .stima-text { font-style: italic; color: var(--muted); }
     .charts-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 12px; margin-top: 12px; }
     .chart-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
     .chart-card h3 { font-size: 14px; margin-bottom: 8px; color: #44403c; }
@@ -202,7 +205,7 @@
     <div class="header">
       <div>
         <h1>🌳 Report — Frutteto</h1>
-        <p>Quanto hai raccolto in ogni frutteto, con che resa, quanto scarto e quanto ti è costato. Ricavi solo se registrati sulla raccolta; costi allineati al modulo Frutteto. Valori mancanti come — e totali con * se parziali.</p>
+        <p>Quanto hai raccolto in ogni frutteto, con che resa, quanto scarto e quanto ti è costato. Ricavi certi dal registro Vendite ed entrate; a parte, una quota stimata da acconti e saldi dei conferimenti; costi allineati al modulo Frutteto. Valori mancanti come —.</p>
       </div>
       <div class="nav-row">
         <a class="btn" href="./report-dashboard-standalone.html">← Dashboard</a>
@@ -464,7 +467,6 @@
 
     function renderKpi(data) {
       const k = data.kpi || {};
-      const warnR = k.partialRicavi || k.ricavi == null;
       const warnC = k.partialCosti || k.costi == null;
       kpiHost.innerHTML = `
         <div class="kpi">
@@ -491,15 +493,19 @@
           <div class="label">Costo / quintale</div>
           <div class="value">${escapeHtml(fmtEuro(k.euroPerQ, k.partialCosti))} €</div>
         </div>
-        <div class="kpi${warnR ? ' warn' : ''}">
+        <div class="kpi">
           <div class="label">Ricavi registrati</div>
-          <div class="value">${escapeHtml(fmtEuro(k.ricavi, k.partialRicavi))} €</div>
-          <div class="kpi-sub">solo con prezzo sulla raccolta</div>
+          <div class="value">${escapeHtml(fmtEuro(k.ricavi, false))} €</div>
+          <div class="kpi-sub">dal registro Vendite ed entrate</div>
+        </div>
+        <div class="kpi stima">
+          <div class="label">Quota stimata da acconti e saldi (stima)</div>
+          <div class="value">${escapeHtml(fmtEuro(k.quotaStimata, false))} €</div>
+          <div class="kpi-sub">stima, non inclusa nei ricavi</div>
         </div>
       `;
 
       const bits = [];
-      if (warnR) bits.push('alcuni ricavi mancano (raccolte senza prezzo)');
       if (warnC) bits.push('alcuni costi sono incompleti');
       if (bits.length) {
         partialBanner.textContent = `Attenzione: ${bits.join('; ')}. I totali con * sono parziali.`;
@@ -645,20 +651,20 @@
             <th>Data</th><th>Varietà</th>
             <th class="num">kg</th><th class="num">ha</th><th class="num">Resa</th><th class="num">Scarto</th>
             <th>Calibro</th>
-            <th class="num">Costo</th><th class="num">Prezzo</th><th class="num">Ricavo</th>
+            <th class="num">Costo</th><th class="num">Prezzo medio €/kg</th><th class="num">Ricavo</th>
           </tr></thead><tbody>`;
         for (const d of detail) {
           html += `<tr>
             <td class="col-data">${escapeHtml(d.dataIso || '—')}</td>
-            <td class="col-var">${escapeHtml(d.varieta || '—')}${d.senzaPrezzo ? ' <span class="warn-badge">Senza prezzo</span>' : ''}</td>
+            <td class="col-var">${escapeHtml(d.varieta || '—')}</td>
             <td class="num">${escapeHtml(fmtNum(d.quantitaKg, 1))}</td>
             <td class="num">${escapeHtml(fmtNum(d.quantitaEttari, 2))}</td>
             <td class="num">${escapeHtml(fmtNum(d.resaKgHa, 0))} kg/ha</td>
             <td class="num">${escapeHtml(fmtNum(d.scartoTotaleKg, 1))}</td>
             <td class="col-cal">${escapeHtml(d.calibro || '—')}</td>
             <td class="num">${escapeHtml(fmtEuro(d.costoTotaleRaccolta, false))}</td>
-            <td class="num${d.senzaPrezzo ? ' warn-text' : ''}">${escapeHtml(fmtEuro(d.prezzoVendita, false))}</td>
-            <td class="num${d.senzaPrezzo ? ' warn-text' : ''}">${escapeHtml(fmtEuro(d.ricavo, d.senzaPrezzo))}</td>
+            <td class="num">${escapeHtml(fmtEuro(d.prezzoMedioEuroKg, false))}</td>
+            <td class="num">${escapeHtml(fmtEuro(d.ricavo, false))}</td>
           </tr>`;
         }
         html += '</tbody></table></div>';
@@ -670,7 +676,7 @@
             <div class="sub">${escapeHtml(fmtNum(d.quantitaKg, 1))} kg · ${escapeHtml(fmtNum(d.quantitaEttari, 2))} ha${d.calibro ? ' · ' + escapeHtml(d.calibro) : ''}</div>
             <div class="bottom">
               <span>Scarto ${escapeHtml(fmtNum(d.scartoTotaleKg, 1))} kg</span>
-              <strong class="${d.senzaPrezzo ? 'warn-text' : ''}">Ricavo ${escapeHtml(fmtEuro(d.ricavo, d.senzaPrezzo))} €</strong>
+              <strong>Ricavo ${escapeHtml(fmtEuro(d.ricavo, false))} €</strong>
               <span>Costo ${escapeHtml(fmtEuro(d.costoTotaleRaccolta, false))} €</span>
             </div>
           </div>`;
@@ -728,10 +734,11 @@
           const id = r.fruttetoId || '';
           return `
         <div class="m-card${selectedFruttetoId === id ? ' selected' : ''}" data-frutteto-id="${escapeHtml(id)}">
-          <div class="title">${escapeHtml(r.fruttetoNome)}${r.senzaPrezzo ? ' <span class="warn-badge">Senza prezzo</span>' : ''}</div>
+          <div class="title">${escapeHtml(r.fruttetoNome)}</div>
           <div class="meta">${escapeHtml(r.specieVarieta || '')} · ${escapeHtml(fmtNum(r.ettari, 2))} ha</div>
           <div class="tot">${escapeHtml(fmtNum(r.produzioneQ, 1))} q</div>
-          <div class="meta">Costi ${escapeHtml(fmtEuro(r.costi, r.partialCosti))} € · ricavi ${escapeHtml(fmtEuro(r.ricavi, r.partialRicavi))} €</div>
+          <div class="meta">Costi ${escapeHtml(fmtEuro(r.costi, r.partialCosti))} € · ricavi ${escapeHtml(fmtEuro(r.ricavi, false))} €</div>
+          <div class="meta stima-text">Quota stimata (stima) ${escapeHtml(fmtEuro(r.quotaStimata, false))} €</div>
         </div>`;
         }).join('');
     }
@@ -758,6 +765,7 @@
       html += thSort('costi', 'Costi €', true);
       html += thSort('euroPerQ', '€/q', true);
       html += thSort('ricavi', 'Ricavi €', true);
+      html += thSort('quotaStimata', 'Quota stimata (stima) €', true);
       html += thSort('margine', 'Margine €', true);
       html += '</tr></thead><tbody>';
       for (const r of byFrutteto) {
@@ -772,7 +780,8 @@
           <td class="num">${escapeHtml(fmtNum(r.scartoPct, 1))}</td>
           <td class="num${r.partialCosti || r.costi == null ? ' warn-text' : ''}">${escapeHtml(fmtEuro(r.costi, r.partialCosti))}</td>
           <td class="num${r.partialCosti || r.euroPerQ == null ? ' warn-text' : ''}">${escapeHtml(fmtEuro(r.euroPerQ, r.partialCosti))}</td>
-          <td class="num${r.partialRicavi || r.ricavi == null ? ' warn-text' : ''}">${escapeHtml(fmtEuro(r.ricavi, r.partialRicavi))}</td>
+          <td class="num">${escapeHtml(fmtEuro(r.ricavi, false))}</td>
+          <td class="num stima-text">${escapeHtml(fmtEuro(r.quotaStimata, false))}</td>
           <td class="num${r.partialMargine || r.margine == null ? ' warn-text' : ''}">${escapeHtml(fmtEuro(r.margine, false))}</td>
         </tr>`;
       }
@@ -923,33 +932,28 @@
       wsKpi.addRow(['Costi €', exportData.kpi.costi]);
       wsKpi.addRow(['€/q', exportData.kpi.euroPerQ]);
       wsKpi.addRow(['Ricavi registrati €', exportData.kpi.ricavi]);
+      wsKpi.addRow(['Quota stimata da acconti e saldi (STIMA) €', exportData.kpi.quotaStimata]);
       wsKpi.addRow(['Ettari', exportData.kpi.ettari]);
       wsKpi.addRow(['Frutteti', exportData.kpi.nFrutteti]);
       wsKpi.addRow(['Raccolte', exportData.kpi.nRaccolte]);
 
       const wsFru = wb.addWorksheet('Per frutteto');
       addMeta(wsFru);
-      wsFru.addRow(['Frutteto', 'Specie', 'Varietà', 'Ettari', 'Produzione q', 'Resa q/ha', 'Scarto %', 'Costi', '€/q', 'Ricavi', 'Margine', 'Senza prezzo', 'Costi parziali']);
+      wsFru.addRow(['Frutteto', 'Specie', 'Varietà', 'Ettari', 'Produzione q', 'Resa q/ha', 'Scarto %', 'Costi', '€/q', 'Ricavi', 'Quota stimata da acconti e saldi (STIMA)', 'Margine', 'Senza entrate', 'Costi parziali']);
       for (const r of exportData.perFrutteto) {
-        wsFru.addRow([r.frutteto, r.specie, r.varieta, r.ettari, r.produzioneQ, r.resaQHa, r.scartoPct, r.costi, r.euroPerQ, r.ricavi, r.margine, r.senzaPrezzo ? 'sì' : '', r.costiParziali ? 'sì' : '']);
+        wsFru.addRow([r.frutteto, r.specie, r.varieta, r.ettari, r.produzioneQ, r.resaQHa, r.scartoPct, r.costi, r.euroPerQ, r.ricavi, r.quotaStimata, r.margine, r.senzaEntrate ? 'sì' : '', r.costiParziali ? 'sì' : '']);
       }
 
       const wsRac = wb.addWorksheet('Raccolte');
       addMeta(wsRac);
-      wsRac.addRow(['Data', 'Frutteto', 'Specie', 'Varietà', 'kg', 'Ettari', 'Resa kg/ha', 'Scarto kg', 'Calibro', 'Costo', 'Prezzo', 'Ricavo', 'Senza prezzo']);
+      wsRac.addRow(['Data', 'Frutteto', 'Specie', 'Varietà', 'kg', 'Ettari', 'Resa kg/ha', 'Scarto kg', 'Calibro', 'Costo', 'Prezzo medio €/kg', 'Ricavo', 'Senza entrate']);
       for (const r of exportData.raccolte) {
-        wsRac.addRow([r.data, r.frutteto, r.specie, r.varieta, r.kg, r.ettari, r.resaKgHa, r.scartoKg, r.calibro, r.costo, r.prezzo, r.ricavo, r.senzaPrezzo ? 'sì' : '']);
+        wsRac.addRow([r.data, r.frutteto, r.specie, r.varieta, r.kg, r.ettari, r.resaKgHa, r.scartoKg, r.calibro, r.costo, r.prezzoMedioEuroKg, r.ricavo, r.senzaEntrate ? 'sì' : '']);
       }
 
       const wsNote = wb.addWorksheet('Note');
       addMeta(wsNote);
       for (const n of exportData.notes || []) wsNote.addRow([n]);
-      const senza = (exportData.raccolte || []).filter((l) => l.senzaPrezzo);
-      if (senza.length) {
-        wsNote.addRow([]);
-        wsNote.addRow(['Raccolte senza prezzo']);
-        for (const l of senza) wsNote.addRow([l.data, l.frutteto, l.varieta, l.kg]);
-      }
       const parziali = (exportData.perFrutteto || []).filter((l) => l.costiParziali);
       if (parziali.length) {
         wsNote.addRow([]);
