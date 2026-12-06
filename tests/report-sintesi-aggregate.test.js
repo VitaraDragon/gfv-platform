@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import {
   buildAnnate,
   buildSintesiAnnata,
+  chartRicaviBarValue,
   confrontoAnnate,
   confrontoMetrica,
   resolveSintesiAreeAttive,
@@ -391,5 +392,53 @@ describe('resolveSintesiAreeAttive', () => {
     expect(resolveSintesiAreeAttive(['frutteto']).terreni).toBe(false);
     expect(resolveSintesiAreeAttive(['parco-macchine']).hasParco).toBe(true);
     expect(resolveSintesiAreeAttive(['parcomacchine']).hasParco).toBe(true);
+  });
+});
+
+describe('chartRicavi (ritocco b)', () => {
+  it('area senza vendite → null (nessuna barra), non 0', () => {
+    expect(chartRicaviBarValue(null)).toBeNull();
+    const built = buildSintesiAnnata({
+      entrate: [{
+        id: 'v1',
+        tipo: 'vendita_prodotto',
+        importo: 400,
+        data: '2025-12-01',
+        fruttetoId: 'f1'
+      }],
+      consegne: [],
+      economiciRows: [],
+      areeAttive: { frutteto: true, vigneto: true, terreni: false },
+      hasParco: false,
+      startIso: '2025-11-11',
+      endIso: '2026-11-10',
+      includeCosti: false
+    });
+    /** Stesso contratto di assembleSintesiReport → chartRicavi.perArea */
+    const perArea = {
+      frutteto: chartRicaviBarValue(built.aree.frutteto.ricaviCerti),
+      vigneto: chartRicaviBarValue(built.aree.vigneto.ricaviCerti)
+    };
+    expect(perArea.frutteto).toBe(400);
+    expect(perArea.vigneto).toBeNull();
+    expect(perArea.vigneto).not.toBe(0);
+  });
+});
+
+describe('nota costi Frutteto (ritocco c)', () => {
+  it('nota divergenza Report Frutteto presente', () => {
+    const built = buildSintesiAnnata({
+      entrate: [],
+      consegne: [],
+      economiciRows: [],
+      areeAttive: { frutteto: true, vigneto: false, terreni: false },
+      hasParco: false,
+      startIso: '2025-11-11',
+      endIso: '2026-11-10',
+      includeCosti: false
+    });
+    expect(built.notes.some((n) =>
+      /costi del Frutteto/i.test(n) && /Report Economici/i.test(n) && /Report Frutteto/i.test(n)
+    )).toBe(true);
   });
 });

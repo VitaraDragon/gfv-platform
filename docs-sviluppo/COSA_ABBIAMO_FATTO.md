@@ -1,6 +1,15 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-06 — Report Sintesi (layout comune, confronti annate) + guida Report.**
+**Ultimo aggiornamento documentazione: 2026-12-06 — Report Vigneto sul layout comune (ricavi dal registro) + ritocchi Sintesi.**
+
+## 2026-12-06 — Report Vigneto: layout comune (ricavi registro, costi Economici, annate, export); 3 ritocchi Sintesi; guida Report
+
+Su `feat/report-vigneto-layout` (PR bozza verso develop). Nessun merge, nessun deploy. Niente functions/rules/indici/Tony page-map.
+
+- Pagina `report-standalone.html` riscritta: KPI produzione/resa/ricavi/quota/costi/margine; grafici; tabella + schede; cassetto vendemmie; Excel; avviso vigneti senza vendite.
+- Aggregate/service: `report-vigneto-aggregate.js`, `report-vigneto-service.js`; riuso `aggregaRicaviPerModulo` / `quotaStimataConferimenti` / `buildAnnate` / Economici.
+- Ritocchi Sintesi: barre ricavi `null` senza vendite; nota divergenza costi Frutteto; guida tecnica Conto terzi (cassetto/palette). `mergeQuotaNotes` non toccato.
+- Eliminato `adapters/vigneto-adapter.js`. Guida REPORT (docs + mirror core) aggiornata.
 
 ## 2026-12-06 — Report Sintesi: ricavi dal registro, costi/margine per area, confronto annate, export Excel; guida Report allineata
 
