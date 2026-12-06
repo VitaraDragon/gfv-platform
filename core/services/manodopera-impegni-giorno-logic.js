@@ -221,7 +221,7 @@ export function buildImpegnoOperaioRow(options = {}) {
     lavoroId: null,
     lavoroNome: null,
     assenzaTipo: null,
-    nota: 'Libero'
+    nota: 'Disponibile'
   };
 
   if (assentiSet.has(operaioId)) {
@@ -281,7 +281,7 @@ export function buildImpegnoOperaioRow(options = {}) {
       statoDisponibilita: IMPEGNO_STATO_IMPEGNATO,
       lavoroId: impegno.id,
       lavoroNome: nomeLav,
-      nota: `Impegnato su «${nomeLav}»`
+      nota: `Non disponibile su «${nomeLav}»`
     };
   }
 

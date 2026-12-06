@@ -17,6 +17,7 @@ Il modulo va **attivato sull’abbonamento** dell’azienda. Se non trovi **Cont
 7. Dalla lista **Preventivi**: **inviare** al cliente, gestire **accettazione** o **rifiuto**, eventualmente **accettare come manager** se il flusso lo prevede. **[Impara qui](#mini-guida-gestione-preventivi)**  
 8. Dopo l’accettazione: **Pianifica** il lavoro; con **Manodopera** completate la pianificazione in **Gestione lavori**; senza Manodopera il lavoro è già **in corso** e le giornate si registrano nel **Diario Conto Terzi**. **[Impara qui](#mini-guida-da-preventivo-a-lavoro-pianificato)**  
 9. Seguire **lavori in corso** e **completati** e registrare **ore** e attività dal **Diario** filtrato per conto terzi. **[Impara qui](#mini-guida-lavori-e-diario-conto-terzi)**  
+10. Per i **totali e i grafici dell’annata** (superficie servita, ettari lavorati, €/ha, Excel): **pulsante moduli** → **Report** → **Conto terzi** (dettaglio nella guida Report).  
 
 ---
 

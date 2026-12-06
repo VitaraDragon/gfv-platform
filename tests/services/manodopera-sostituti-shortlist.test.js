@@ -98,6 +98,10 @@ describe('manodopera-sostituti-shortlist', () => {
       isPrestabile: isLavoroPrestabile
     });
     expect(disponibilita).toBe(DISPONIBILITA_IMPEGNATO);
+    expect(buildMotivoDisponibilita(disponibilita, { nome: 'Vendemmia' })).toBe(
+      'Non disponibile su: Vendemmia (scelta manager)'
+    );
+    expect(buildMotivoDisponibilita(DISPONIBILITA_LIBERO, null)).toBe('Disponibile oggi');
   });
 
   test('sospendibile forza prestabile', () => {
