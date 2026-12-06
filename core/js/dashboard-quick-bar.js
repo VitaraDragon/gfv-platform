@@ -762,7 +762,7 @@ export const QUICK_BAR_CATALOG = {
     },
     reportVignetoExport: {
         label: 'Export dati vigneto',
-        desc: 'Tabelle vendemmie e lavori (MVP)',
+        desc: 'Produzione, resa, ricavi dal registro, costi e margine per vigneto',
         icon: '📑',
         href: '../modules/report/views/report-standalone.html',
         modules: ['report', 'vigneto'],

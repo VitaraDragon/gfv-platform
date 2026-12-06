@@ -426,7 +426,7 @@ export async function getLavoriVigneto(vignetoId = null, anno = null, stato = 'c
  * @param {number} annoFine - Anno fine
  * @returns {Promise<Map<string, Array>>} Map con chiave vignetoId e valore array vendemmie
  */
-async function getVendemmieRange(vignetoIds, annoInizio, annoFine) {
+export async function getVendemmieRange(vignetoIds, annoInizio, annoFine) {
   const tenantId = getCurrentTenantId();
   if (!tenantId) {
     throw new Error('Nessun tenant corrente disponibile');
@@ -771,6 +771,7 @@ export default {
   getStatisticheVigneto,
   getVendemmieRecenti,
   getLavoriVigneto,
+  getVendemmieRange,
   getProduzioneTemporale,
   getQualitaUva,
   getCostiTemporale
