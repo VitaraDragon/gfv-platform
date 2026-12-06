@@ -493,7 +493,7 @@ export function totalsByColtura(rows) {
   }).sort((a, b) => String(a.coltura).localeCompare(String(b.coltura), 'it'));
 }
 
-function sumCostsFromRows(list) {
+export function sumCostsFromRows(list) {
   const mano = emptyCostAcc();
   const mac = emptyCostAcc();
   const prod = emptyCostAcc();
