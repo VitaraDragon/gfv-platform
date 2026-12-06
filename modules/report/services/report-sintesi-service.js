@@ -22,6 +22,7 @@ import {
   buildAnnate,
   buildSintesiAnnata,
   confrontoAnnate,
+  chartRicaviBarValue,
   resolveSintesiAreeAttive,
   prepareSintesiExportData,
   labelAreaSintesi,
@@ -264,12 +265,13 @@ export function assembleSintesiReport(input = {}) {
   };
 
   const chartRicavi = serieAnnate.map((s) => {
-    /** @type {Record<string, number>} */
+    /** @type {Record<string, number|null>} */
     const perAreaVals = {};
     for (const id of ['frutteto', 'vigneto', 'terreni']) {
       const a = s.built && s.built.aree[id];
       if (!a) continue;
-      perAreaVals[id] = a.ricaviCerti == null ? 0 : Number(a.ricaviCerti) || 0;
+      // null = nessuna barra (senza vendite); mai 0 fittizio
+      perAreaVals[id] = chartRicaviBarValue(a.ricaviCerti);
     }
     return {
       id: s.id,

@@ -5,532 +5,1051 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Report/Bilancio - GFV</title>
-  <meta name="theme-color" content="#1F2937" />
+  <title>Report — Vigneto GFV</title>
+  <meta name="theme-color" content="#1c1917" />
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="../../../core/styles/responsive-standalone.css">
+  <link rel="stylesheet" href="../styles/report-chart-palette.css">
   <style>
+    :root {
+      --bg: #F6F3EC; --panel: #FFFEFA; --ink: #1c1917; --muted: #78716c; --line: #e7e5e4;
+      --warn: #c2410c; --accent: #1d4ed8;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #111827 0%, #374151 100%);
-      color: #111827;
-      min-height: 100vh;
-      padding: 20px;
+      background: var(--bg); color: var(--ink); min-height: 100vh; padding: 16px;
     }
-    .container { max-width: 1400px; margin: 0 auto; }
+    .container { max-width: 1440px; margin: 0 auto; }
     .header {
-      background: linear-gradient(135deg, #1F2937 0%, #111827 100%);
-      color: white;
-      padding: 28px;
-      border-radius: 12px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+      padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: flex-start;
+      justify-content: space-between; gap: 12px;
     }
-    .header h1 { font-size: 26px; }
-    .header p { opacity: .9; font-size: 14px; margin-top: 6px; }
-    .header-left { display: flex; flex-direction: column; }
-    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .header h1 { font-size: 22px; font-weight: 700; }
+    .header p { color: var(--muted); font-size: 13px; margin-top: 6px; max-width: 52rem; }
+    .nav-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .btn {
-      border: 1px solid rgba(255,255,255,0.25);
-      background: rgba(255,255,255,0.12);
-      color: white;
-      padding: 10px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 14px;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: transform .15s ease, background .15s ease;
+      border: 1px solid var(--line); background: #f5f5f4; color: var(--ink);
+      padding: 8px 12px; border-radius: 10px; cursor: pointer; font-weight: 600;
+      font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
-    .btn:hover { background: rgba(255,255,255,0.18); transform: translateY(-1px); }
-    .btn-primary { background: rgba(59,130,246,0.25); border-color: rgba(59,130,246,0.35); }
-    .btn-primary:hover { background: rgba(59,130,246,0.32); }
-
+    .btn:hover { background: #e7e5e4; }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #1e40af; }
+    .btn:disabled, .btn-accent:disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
     .panel {
-      margin-top: 16px;
-      background: white;
-      border-radius: 12px;
-      padding: 16px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      margin-top: 12px; background: var(--panel); border: 1px solid var(--line);
+      border-radius: 14px; padding: 16px 18px;
     }
-    .filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; }
-    .filter-group { display: flex; flex-direction: column; gap: 6px; min-width: 220px; }
-    label { font-size: 12px; font-weight: 700; color: #374151; }
+    .filters { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+    .filter-group { display: flex; flex-direction: column; gap: 6px; min-width: 180px; }
+    .filter-group label { font-size: 12px; font-weight: 700; color: #374151; }
     select {
-      border: 1px solid #e5e7eb;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 14px;
-      background: white;
+      border: 1px solid #e5e7eb; border-radius: 10px; padding: 9px 11px; font-size: 14px; background: white;
     }
-    .muted { color: #6b7280; font-size: 13px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 12px;
-      margin-top: 12px;
+    .period-hint {
+      font-size: 13px; color: #1e40af; background: #eff6ff; border: 1px solid #bfdbfe;
+      padding: 10px 12px; border-radius: 10px; margin-top: 12px;
     }
-    .card {
-      grid-column: span 4;
-      background: #f9fafb;
-      border: 1px solid #eef2f7;
-      border-radius: 12px;
-      padding: 14px;
-    }
-    .card h3 { font-size: 13px; color: #374151; }
-    .card .value { font-size: 22px; font-weight: 800; margin-top: 8px; }
-    .card .sub { margin-top: 6px; font-size: 12px; color: #6b7280; }
-    @media (max-width: 900px) { .card { grid-column: span 6; } }
-    @media (max-width: 600px) { .card { grid-column: span 12; } }
-
-    .tables { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
-    @media (max-width: 1100px) { .tables { grid-template-columns: 1fr; } }
-    .table-card { background: white; border: 1px solid #eef2f7; border-radius: 12px; overflow: hidden; }
-    .table-card header { padding: 12px 14px; background: #f9fafb; border-bottom: 1px solid #eef2f7; }
-    .table-card header h3 { font-size: 14px; color: #111827; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { padding: 10px 12px; border-bottom: 1px solid #eef2f7; text-align: left; font-size: 13px; }
-    th { background: #ffffff; color: #374151; position: sticky; top: 0; }
-    .table-scroll { max-height: 420px; overflow: auto; }
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-    .badge-v { background: rgba(167,139,250,0.15); color: #5b21b6; border: 1px solid rgba(167,139,250,0.25); }
-
-    .alert { margin-top: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid; }
+    .alert { padding: 12px 14px; border-radius: 12px; border: 1px solid; margin-top: 10px; }
     .alert-error { background: #fef2f2; border-color: #fecaca; color: #7f1d1d; }
     .alert-info { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
+    .alert-warn { background: #fff7ed; border-color: #fed7aa; color: #9a3412; }
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .loading-box { padding: 20px; text-align: center; color: var(--muted); font-size: 14px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+    .kpi .label { font-size: 11px; font-weight: 700; letter-spacing: .04em; color: var(--muted); text-transform: uppercase; }
+    .kpi .value { font-size: 24px; font-weight: 700; margin-top: 6px; line-height: 1.15; }
+    .kpi .kpi-sub {
+      margin-top: 6px; font-size: 11px; line-height: 1.35; color: var(--muted); font-weight: 500;
+      text-transform: none; letter-spacing: 0;
+    }
+    .kpi.warn .value { color: var(--warn); }
+    .charts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .chart-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+    .chart-card h3 { font-size: 14px; margin-bottom: 8px; color: #44403c; }
+    .chart-wrap { position: relative; height: 280px; width: 100%; max-width: 100%; overflow: hidden; }
+    .table-wrap { overflow-x: auto; margin-top: 8px; }
+    table.data { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+    table.data th, table.data td {
+      border-bottom: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; background: var(--panel);
+    }
+    table.data th {
+      background: #fafaf9; color: #44403c; font-weight: 700; cursor: pointer; user-select: none;
+      position: sticky; top: 0; z-index: 2; white-space: nowrap;
+    }
+    table.data th.sorted-asc::after { content: ' ▲'; font-size: 10px; }
+    table.data th.sorted-desc::after { content: ' ▼'; font-size: 10px; }
+    table.data td.num, table.data th.num { text-align: right; white-space: nowrap; }
+    table.data tbody tr.row-click { cursor: pointer; }
+    table.data tbody tr.row-click:hover { background: #f5f5f4; }
+    table.data tbody tr.row-selected td { background: #eff6ff; }
+    .warn-text { color: var(--warn); font-weight: 700; }
+    .notes { margin-top: 12px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .notes ul { margin: 6px 0 0 18px; }
+    h2.section { font-size: 16px; color: #44403c; margin: 16px 0 8px; }
+    .mobile-cards { display: none; gap: 10px; margin-top: 8px; }
+    .m-card { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: var(--panel); cursor: pointer; }
+    .m-card.selected { outline: 2px solid #93c5fd; }
+    .m-card .title { font-weight: 700; font-size: 15px; }
+    .m-card .meta { color: var(--muted); font-size: 12px; margin-top: 4px; }
+    .m-card .tot { font-size: 16px; font-weight: 700; margin-top: 8px; }
+    .detail-cards { display: none; gap: 8px; margin-top: 8px; }
+    .d-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: #fafaf9; }
+    .d-card .top { font-weight: 700; font-size: 13px; }
+    .d-card .sub { color: var(--muted); font-size: 12px; margin-top: 2px; overflow-wrap: break-word; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(28, 25, 23, 0.45);
+      display: flex; align-items: flex-end; justify-content: center; z-index: 80; padding: 12px;
+    }
+    .modal-panel {
+      background: var(--panel); border-radius: 14px; max-width: 860px; width: 100%;
+      max-height: min(88vh, 720px); overflow: auto; box-shadow: 0 20px 40px rgba(0,0,0,0.2); padding: 18px;
+    }
+    .modal-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+    .modal-head h2 { font-size: 17px; }
+    .modal-nav { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .modal-close, .modal-nav-btn {
+      border: 1px solid var(--line); background: #fafaf9; border-radius: 8px; padding: 6px 10px;
+      cursor: pointer; font-weight: 600;
+    }
+    .detail-drawer {
+      display: none; position: fixed; top: 0; right: 0; bottom: 0; width: min(720px, 92vw);
+      background: var(--panel); border-left: 1px solid var(--line); box-shadow: -8px 0 24px rgba(0,0,0,0.08);
+      z-index: 70; overflow: auto; padding: 18px;
+    }
+    .detail-drawer.open { display: block; }
+    .detail-drawer .detail-table-desktop { overflow-x: hidden; }
+    .detail-drawer table.data { table-layout: fixed; width: 100%; font-size: 12px; }
+    .detail-drawer table.data col.col-ann { width: 16%; }
+    .detail-drawer table.data col.col-prod { width: 9%; }
+    .detail-drawer table.data col.col-resa { width: 8%; }
+    .detail-drawer table.data col.col-ric { width: 9%; }
+    .detail-drawer table.data col.col-quota { width: 9%; }
+    .detail-drawer table.data col.col-mano { width: 9%; }
+    .detail-drawer table.data col.col-mac { width: 8%; }
+    .detail-drawer table.data col.col-prodotti { width: 8%; }
+    .detail-drawer table.data col.col-carb { width: 9%; }
+    .detail-drawer table.data col.col-costi { width: 8%; }
+    .detail-drawer table.data col.col-marg { width: 8%; }
+    .detail-drawer table.data col.col-data { width: 92px; }
+    .detail-drawer table.data col.col-qty { width: 64px; }
+    .detail-drawer table.data col.col-ha { width: 52px; }
+    .detail-drawer table.data col.col-var { width: 18%; }
+    .detail-drawer table.data col.col-dest { width: 18%; }
+    .detail-drawer table.data col.col-eur { width: 88px; }
+    .detail-drawer table.data th,
+    .detail-drawer table.data td {
+      white-space: normal; overflow-wrap: break-word; word-break: normal;
+      padding: 8px 6px; vertical-align: top;
+    }
+    .detail-drawer table.data th.num {
+      white-space: normal; overflow-wrap: break-word; word-break: normal;
+      text-align: right; padding-left: 4px; padding-right: 4px;
+    }
+    .detail-drawer table.data td.num {
+      white-space: nowrap; overflow-wrap: normal; word-break: normal;
+      text-align: right; padding-left: 4px; padding-right: 4px;
+    }
+    body.drawer-open .container { padding-right: min(736px, calc(92vw + 16px)); }
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .charts-grid { grid-template-columns: 1fr; }
+      body.drawer-open .container { padding-right: 16px; }
+      .detail-drawer { display: none !important; }
+    }
+    @media (max-width: 600px) {
+      body { padding: 10px; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+      .kpi .value { font-size: 18px; }
+      .desktop-only { display: none !important; }
+      .mobile-cards { display: grid; }
+      .detail-cards { display: grid; }
+      .detail-table-desktop { display: none !important; }
+      .filters { flex-direction: column; align-items: stretch; }
+      .filter-group { min-width: 0; width: 100%; }
+      .filter-group select { width: 100%; }
+    }
+    @media (min-width: 601px) {
+      .mobile-only { display: none !important; }
+      .detail-cards { display: none !important; }
+    }
+    @media (min-width: 1101px) {
+      .modal-backdrop.desktop-side { display: none !important; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <div class="header-left">
-        <h1>📑 Report/Bilancio</h1>
-        <p>Report unificati ed export (MVP) — adattivo ai moduli attivi</p>
+      <div>
+        <h1>🍇 Report — Vigneto</h1>
+        <p>
+          Produzione e resa dalle vendemmie; ricavi certi dal registro Vendite ed entrate (imponibile, <strong>IVA esclusa</strong>); quota stimata da acconti/saldi in colonna separata; costi come in Economici; margine solo sui ricavi certi. Conto terzi escluso. Confronto con le annate precedenti.
+        </p>
       </div>
-      <div class="header-actions">
+      <div class="nav-row">
         <a class="btn" href="./report-dashboard-standalone.html">← Dashboard</a>
         <a class="btn" href="../../../core/dashboard-standalone.html">Home</a>
-        <button class="btn btn-primary" id="btn-export-excel">📊 Esporta Excel</button>
+        <button type="button" class="btn btn-accent" id="btn-export" disabled>Esporta Excel</button>
       </div>
     </div>
 
-    <div class="panel">
-      <div class="filters">
-        <div class="filter-group">
-          <label for="filtro-modulo">Modulo</label>
-          <select id="filtro-modulo">
-            <option value="all">Tutti (MVP)</option>
-          </select>
-          <div class="muted">Le sezioni compaiono solo se il modulo è attivo.</div>
-        </div>
-        <div class="filter-group">
-          <label for="filtro-anno">Anno</label>
-          <select id="filtro-anno"></select>
-        </div>
-        <div class="filter-group" id="group-vigneto" style="display:none;">
-          <label for="filtro-vigneto">Vigneto</label>
-          <select id="filtro-vigneto">
-            <option value="">Tutti i vigneti</option>
-          </select>
-        </div>
-      </div>
+    <div id="gate-blocked" class="panel hidden"><div class="alert alert-error" id="gate-message"></div></div>
 
-      <div id="alert-container"></div>
-
-      <div id="content-vigneto" style="display:none;">
-        <div class="grid" id="vigneto-cards"></div>
-        <div class="tables">
-          <div class="table-card">
-            <header><h3>Vendemmie (anno selezionato)</h3></header>
-            <div class="table-scroll">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Data</th>
-                    <th>Qli</th>
-                    <th>Ha</th>
-                    <th>€/Tot</th>
-                    <th>Dest.</th>
-                  </tr>
-                </thead>
-                <tbody id="tbody-vendemmie"></tbody>
-              </table>
-            </div>
+    <div id="main-content" class="hidden">
+      <div class="panel">
+        <div class="filters">
+          <div class="filter-group">
+            <label for="sel-mode">Tipo periodo</label>
+            <select id="sel-mode">
+              <option value="agrarian">Annata agraria (11 nov – 10 nov)</option>
+              <option value="solar">Anno solare</option>
+            </select>
           </div>
-          <div class="table-card">
-            <header><h3>Lavori (completati)</h3></header>
-            <div class="table-scroll">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Data</th>
-                    <th>Tipo</th>
-                    <th>Ore</th>
-                    <th>€</th>
-                  </tr>
-                </thead>
-                <tbody id="tbody-lavori"></tbody>
-              </table>
-            </div>
+          <div class="filter-group" id="group-year">
+            <label for="sel-year">Anno di riferimento</label>
+            <select id="sel-year"></select>
+          </div>
+          <div class="filter-group">
+            <label for="sel-vigneto">Vigneto</label>
+            <select id="sel-vigneto"><option value="">Tutti</option></select>
           </div>
         </div>
+        <div class="period-hint" id="period-label"></div>
       </div>
 
-      <div id="content-empty" class="alert alert-info" style="display:none;">
-        Nessun modulo con adapter report disponibile o modulo Report/Bilancio non attivo.
+      <div id="partial-banner" class="alert alert-warn hidden" role="status"></div>
+      <div id="prev-loading" class="alert alert-info hidden" role="status">Sto caricando i costi dell'annata precedente…</div>
+      <div id="kpi-host" class="kpi-grid"></div>
+      <div class="charts-grid" id="charts-row">
+        <div class="chart-card">
+          <h3>Produzione per annata (q)</h3>
+          <div class="chart-wrap"><canvas id="chart-produzione"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Ricavi certi per annata (per vigneto)</h3>
+          <div class="chart-wrap"><canvas id="chart-ricavi"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Costi per categoria (scelta vs precedente)</h3>
+          <div class="chart-wrap"><canvas id="chart-costi"></canvas></div>
+        </div>
       </div>
+
+      <div class="panel" style="margin-top:12px;">
+        <h2 class="section">Per vigneto</h2>
+        <div id="tables-host" class="loading-box">Caricamento…</div>
+        <div id="mobile-host" class="mobile-cards mobile-only"></div>
+        <div class="notes" id="notes-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <aside id="detail-drawer" class="detail-drawer" aria-labelledby="drawer-title">
+    <div class="modal-head">
+      <div>
+        <h2 id="drawer-title">Dettaglio vigneto</h2>
+        <p class="muted" id="drawer-sub"></p>
+      </div>
+      <div class="modal-nav">
+        <button type="button" class="modal-nav-btn" id="drawer-prev" title="Precedente">←</button>
+        <button type="button" class="modal-nav-btn" id="drawer-next" title="Successiva">→</button>
+        <button type="button" class="modal-close" id="drawer-close">Chiudi</button>
+      </div>
+    </div>
+    <div id="drawer-body"></div>
+  </aside>
+
+  <div id="detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h2 id="detail-title">Dettaglio vigneto</h2>
+          <p class="muted" id="detail-sub"></p>
+        </div>
+        <div class="modal-nav">
+          <button type="button" class="modal-nav-btn" id="detail-prev" title="Precedente">←</button>
+          <button type="button" class="modal-nav-btn" id="detail-next" title="Successiva">→</button>
+          <button type="button" class="modal-close" id="detail-close">Chiudi</button>
+        </div>
+      </div>
+      <div id="detail-body"></div>
     </div>
   </div>
 
   <script type="module" src="../../../core/js/standalone-bootstrap.js" data-config-base="../../../core"></script>
   <script type="module">
-    import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-it.js';
-    import { showAlert } from '../../../core/js/gfv-page-utils.js';
+    import { escapeHtml } from '../../../core/js/gfv-page-utils.js';
     import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
 
     try {
       await window.GFVStandaloneReady;
     } catch (err) {
-      console.error('[report] Bootstrap failed:', err);
+      console.error('[report-vigneto] Bootstrap failed:', err);
       throw err;
     }
 
-    function clearAlert() {
-      const alertContainer = document.getElementById('alert-container');
-      if (alertContainer) alertContainer.innerHTML = '';
-    }
+    import {
+      getAuthInstance,
+      onAuthStateChanged,
+      getDocumentData
+    } from '../../../core/services/firebase-service.js';
+    import { initializeTenantService, setCurrentTenantId } from '../../../core/services/tenant-service.js';
+    import { hasReportModuleAccess } from '../services/report-service.js';
+    import { canAccessStrategicReports } from '../js/report-access.js';
+    import { formatRangeIt } from '../js/report-time-range.js';
+    import {
+      resolveVignetoReportContext,
+      loadVignetoRegistroBundle,
+      loadVignetoEconomiciSlice,
+      loadVignetiVendemmieBundle,
+      selectVignetiPerAnnata,
+      assembleVignetoReport,
+      withVignetoExport,
+      buildAnnate,
+      labelVigneto
+    } from '../services/report-vigneto-service.js';
+    import { setReportExportEnabled } from '../js/report-export-gate.js';
+    import { readReportChartColors, chartColorsForItems } from '../js/report-chart-colors.js';
 
-    function formatDate(d) {
-      if (!d) return '-';
-      const s = formatDateLikeToItalianLongLocal(d);
-      return s || '-';
-    }
-    function fmtNum(n, decimals = 2) {
-      const v = Number(n || 0);
-      return v.toLocaleString('it-IT', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-    }
-
-    const { getAuthInstance, onAuthStateChanged } = await import('../../../core/services/firebase-service.js');
-    const { initializeTenantService, getCurrentTenant, getCurrentTenantId, getAvailableModules } = await import('../../../core/services/tenant-service.js');
-    const { hasReportModuleAccess } = await import('../services/report-service.js');
+    const LOG = '[report-vigneto]';
+    const COLORS = readReportChartColors();
 
     const auth = getAuthInstance();
     initializeTenantService();
 
-    // Adapter registry (MVP: vigneto)
-    const adapters = new Map();
-    async function loadAdapters(activeModules) {
-      adapters.clear();
+    const gateBlocked = document.getElementById('gate-blocked');
+    const gateMessage = document.getElementById('gate-message');
+    const mainContent = document.getElementById('main-content');
+    const selMode = document.getElementById('sel-mode');
+    const selYear = document.getElementById('sel-year');
+    const selVigneto = document.getElementById('sel-vigneto');
+    const periodLabel = document.getElementById('period-label');
+    const partialBanner = document.getElementById('partial-banner');
+    const prevLoading = document.getElementById('prev-loading');
+    const kpiHost = document.getElementById('kpi-host');
+    const tablesHost = document.getElementById('tables-host');
+    const mobileHost = document.getElementById('mobile-host');
+    const notesBox = document.getElementById('notes-box');
+    const btnExport = document.getElementById('btn-export');
+    const detailDrawer = document.getElementById('detail-drawer');
+    const drawerTitle = document.getElementById('drawer-title');
+    const drawerSub = document.getElementById('drawer-sub');
+    const drawerBody = document.getElementById('drawer-body');
+    const drawerClose = document.getElementById('drawer-close');
+    const detailModal = document.getElementById('detail-modal');
+    const detailTitle = document.getElementById('detail-title');
+    const detailSub = document.getElementById('detail-sub');
+    const detailBody = document.getElementById('detail-body');
+    const detailClose = document.getElementById('detail-close');
 
-      if (activeModules.some(m => (m || '').toLowerCase() === 'vigneto')) {
-        try {
-          const { vignetoReportAdapter } = await import('../adapters/vigneto-adapter.js');
-          adapters.set('vigneto', vignetoReportAdapter);
-        } catch (e) {
-          // non bloccare tutto
+    let cached = null;
+    let vignetiOptions = [];
+    let activeModules = [];
+    let selectedId = null;
+    let refreshSeq = 0;
+    const sortState = { key: 'label', dir: 'asc' };
+    /** @type {Record<string, any>} */
+    const charts = {};
+
+    function showGate(msg) {
+      gateMessage.textContent = msg;
+      gateBlocked.classList.remove('hidden');
+      mainContent.classList.add('hidden');
+    }
+
+    function currentMode() {
+      return selMode.value === 'solar' ? 'solare' : 'agraria';
+    }
+
+    function currentYear() {
+      return Number(selYear.value) || new Date().getFullYear();
+    }
+
+    function fillYearSelect() {
+      const yNow = new Date().getFullYear();
+      const opts = [];
+      for (let y = yNow + 1; y >= yNow - 12; y -= 1) {
+        opts.push(`<option value="${y}">${y}</option>`);
+      }
+      selYear.innerHTML = opts.join('');
+      selYear.value = String(yNow);
+    }
+
+    function fillVignetoSelect(list) {
+      const cur = selVigneto.value;
+      selVigneto.innerHTML = '<option value="">Tutti</option>' + (list || []).map((v) =>
+        `<option value="${escapeHtml(String(v.id))}">${escapeHtml(labelVigneto(v))}</option>`
+      ).join('');
+      if (cur && [...selVigneto.options].some((o) => o.value === cur)) selVigneto.value = cur;
+    }
+
+    function syncPeriodUi() {
+      const annate = buildAnnate(currentYear(), { modo: currentMode(), n: 4 });
+      const cur = annate[0];
+      if (cur) {
+        periodLabel.textContent = `${cur.label}: ${formatRangeIt(new Date(cur.startIso + 'T00:00:00'), new Date(cur.endIso + 'T00:00:00'))}`
+          + (cur.inCorso ? ' · in corso' : '');
+      }
+    }
+
+    function fmtEuro(v, partial) {
+      if (v == null || Number.isNaN(Number(v))) return '—';
+      const n = Number(v).toLocaleString('it-IT', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+      return partial ? n + '*' : n;
+    }
+
+    function fmtNum(v, digits = 2) {
+      if (v == null || Number.isNaN(Number(v))) return '—';
+      return Number(v).toLocaleString('it-IT', { minimumFractionDigits: 0, maximumFractionDigits: digits });
+    }
+
+    function fmtDelta(delta, deltaPct) {
+      if (delta == null) return '—';
+      const d = Number(delta).toLocaleString('it-IT', { maximumFractionDigits: 2 });
+      const sign = Number(delta) > 0 ? '+' : '';
+      if (deltaPct == null) return sign + d;
+      return sign + d + ' (' + (Number(deltaPct) > 0 ? '+' : '') + Number(deltaPct).toFixed(1) + '%)';
+    }
+
+    function destroyCharts() {
+      for (const k of Object.keys(charts)) {
+        if (charts[k]) {
+          charts[k].destroy();
+          charts[k] = null;
         }
       }
     }
 
-    // Elements
-    const selModulo = document.getElementById('filtro-modulo');
-    const selAnno = document.getElementById('filtro-anno');
-    const groupVigneto = document.getElementById('group-vigneto');
-    const selVigneto = document.getElementById('filtro-vigneto');
-    const contentVigneto = document.getElementById('content-vigneto');
-    const contentEmpty = document.getElementById('content-empty');
-    const cardsVigneto = document.getElementById('vigneto-cards');
-    const tbodyVendemmie = document.getElementById('tbody-vendemmie');
-    const tbodyLavori = document.getElementById('tbody-lavori');
-    const btnExportExcel = document.getElementById('btn-export-excel');
-
-    let cachedVignetoData = null;
-
-    function setModuleOptions() {
-      selModulo.innerHTML = `<option value="all">Tutti (MVP)</option>`;
-      for (const [id, a] of adapters.entries()) {
-        const opt = document.createElement('option');
-        opt.value = id;
-        opt.textContent = `${a.icon} ${a.name}`;
-        selModulo.appendChild(opt);
-      }
-    }
-
-    async function loadVignetoFilters() {
-      const adapter = adapters.get('vigneto');
-      if (!adapter) return;
-      const f = await adapter.getFilters();
-
-      // anni
-      selAnno.innerHTML = '';
-      (f.anni || []).forEach(anno => {
-        const opt = document.createElement('option');
-        opt.value = String(anno);
-        opt.textContent = String(anno);
-        selAnno.appendChild(opt);
-      });
-      selAnno.value = String(new Date().getFullYear());
-
-      // vigneti
-      selVigneto.innerHTML = `<option value="">Tutti i vigneti</option>`;
-      (f.vigneti || []).forEach(v => {
-        const opt = document.createElement('option');
-        opt.value = v.id;
-        const label = [v.nome, v.varieta, v.terrenoNome].filter(Boolean).join(' - ') || v.id;
-        opt.textContent = label;
-        selVigneto.appendChild(opt);
-      });
-    }
-
-    function renderVigneto(stats, anno) {
-      const produzione = stats?.produzioneTotaleQli || 0;
-      const resa = stats?.resaMediaQliHa || 0;
-      const speseVendemmia = stats?.speseVendemmiaAnno || 0;
-      const speseTot = stats?.costoTotaleAnno ?? (speseVendemmia || 0);
-      const superficie = stats?.superficieTotale || 0;
-
-      cardsVigneto.innerHTML = `
-        <div class="card">
-          <h3>Produzione (Qli)</h3>
-          <div class="value">${fmtNum(produzione, 2)}</div>
-          <div class="sub">Anno ${anno}</div>
+    function renderKpi(data) {
+      const k = data.kpi || {};
+      const c = data.confronto || {};
+      const msg = c.messaggioPrecedente;
+      const sub = (m) => {
+        if (msg) return escapeHtml(msg);
+        if (!m) return '—';
+        return escapeHtml('vs precedente: ' + fmtDelta(m.delta, m.deltaPct));
+      };
+      const warnC = k.costiPartial || k.costi == null;
+      const warnM = k.margine == null;
+      kpiHost.innerHTML = `
+        <div class="kpi${k.produzioneQ == null ? ' warn' : ''}">
+          <div class="label">Produzione (q)</div>
+          <div class="value">${escapeHtml(fmtNum(k.produzioneQ))}</div>
+          <div class="kpi-sub">${sub(c.produzioneQ)}</div>
         </div>
-        <div class="card">
-          <h3>Resa media (Qli/Ha)</h3>
-          <div class="value">${fmtNum(resa, 2)}</div>
-          <div class="sub">Superficie: ${fmtNum(superficie, 2)} ha</div>
+        <div class="kpi${k.resaQHa == null ? ' warn' : ''}">
+          <div class="label">Resa (q/ha)</div>
+          <div class="value">${escapeHtml(fmtNum(k.resaQHa))}</div>
+          <div class="kpi-sub">${sub(c.resaQHa)}</div>
         </div>
-        <div class="card">
-          <h3>Costi totali (€)</h3>
-          <div class="value">${fmtNum(speseTot, 2)}</div>
-          <div class="sub">Vendemmia: €${fmtNum(speseVendemmia, 2)}</div>
+        <div class="kpi${k.ricaviCerti == null ? ' warn' : ''}">
+          <div class="label">Ricavi certi</div>
+          <div class="value">${escapeHtml(fmtEuro(k.ricaviCerti))} €</div>
+          <div class="kpi-sub">${sub(c.ricaviCerti)}</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Quota stimata (stima)</div>
+          <div class="value">${escapeHtml(fmtEuro(k.quotaStimata))} €</div>
+          <div class="kpi-sub">${sub(c.quotaStimata)}</div>
+        </div>
+        <div class="kpi${warnC ? ' warn' : ''}">
+          <div class="label">Costi</div>
+          <div class="value">${escapeHtml(fmtEuro(k.costi, k.costiPartial))} €</div>
+          <div class="kpi-sub">${sub(c.costi)}</div>
+        </div>
+        <div class="kpi${warnM ? ' warn' : ''}">
+          <div class="label">Margine</div>
+          <div class="value">${escapeHtml(fmtEuro(k.margine))} €</div>
+          <div class="kpi-sub">${sub(c.margine)} · sui ricavi certi</div>
         </div>
       `;
+      if (k.costiPartial) {
+        partialBanner.textContent = 'Attenzione: alcuni costi sono parziali (*). Il margine resta «—» dove i costi non sono completi.';
+        partialBanner.classList.remove('hidden');
+      } else {
+        partialBanner.classList.add('hidden');
+      }
     }
 
-    function renderVendemmie(vendemmie = []) {
-      if (!vendemmie.length) {
-        tbodyVendemmie.innerHTML = `<tr><td colspan="5" class="muted">Nessuna vendemmia trovata</td></tr>`;
+    function renderCharts(data) {
+      destroyCharts();
+      if (typeof Chart === 'undefined') return;
+
+      const prod = data.chartProduzione || [];
+      const ctxP = document.getElementById('chart-produzione');
+      if (ctxP && prod.length) {
+        const col = chartColorsForItems(['Produzione'], COLORS)[0];
+        charts.produzione = new Chart(ctxP, {
+          type: 'bar',
+          data: {
+            labels: prod.map((r) => r.label + (r.inCorso ? ' *' : '')),
+            datasets: [{
+              label: 'Produzione (q)',
+              data: prod.map((r) => (r.produzioneQ == null ? null : r.produzioneQ)),
+              backgroundColor: col
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true } }
+          }
+        });
+      }
+
+      const ricavi = data.chartRicavi || [];
+      const ctxR = document.getElementById('chart-ricavi');
+      if (ctxR && ricavi.length) {
+        /** @type {Map<string, string>} */
+        const idLabel = new Map();
+        for (const r of ricavi) {
+          for (const t of r.topIds || []) idLabel.set(t.id, t.label);
+        }
+        const ids = [...idLabel.keys()];
+        const labels = ids.map((id) => idLabel.get(id));
+        const hasAltri = ricavi.some((r) => r.altri != null);
+        const seriesLabels = hasAltri ? [...labels, 'Altri'] : labels;
+        const cols = chartColorsForItems(seriesLabels, COLORS);
+        const datasets = ids.map((id, i) => ({
+          label: idLabel.get(id),
+          data: ricavi.map((r) => (r.perVigneto && r.perVigneto[id] != null ? r.perVigneto[id] : null)),
+          backgroundColor: cols[i],
+          stack: 'ricavi'
+        }));
+        if (hasAltri) {
+          datasets.push({
+            label: 'Altri',
+            data: ricavi.map((r) => (r.altri != null ? r.altri : null)),
+            backgroundColor: cols[cols.length - 1],
+            stack: 'ricavi'
+          });
+        }
+        if (datasets.some((d) => d.data.some((v) => v != null))) {
+          charts.ricavi = new Chart(ctxR, {
+            type: 'bar',
+            data: {
+              labels: ricavi.map((r) => r.label + (r.inCorso ? ' *' : '')),
+              datasets
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: {
+                x: { stacked: true },
+                y: { stacked: true, beginAtZero: true }
+              }
+            }
+          });
+        }
+      }
+
+      const costi = data.chartCosti || [];
+      const ctxC = document.getElementById('chart-costi');
+      if (ctxC && costi.length) {
+        const corrLabel = (data.annataCorrente && data.annataCorrente.label) || 'Annata scelta';
+        const prevLabel = (data.annataPrecedente && data.annataPrecedente.label) || 'Precedente';
+        const catColors = costi.map((c) => {
+          if (c.categoria === 'manodopera') return COLORS.mano;
+          if (c.categoria === 'macchine') return COLORS.mac;
+          if (c.categoria === 'prodotti') return COLORS.prod;
+          return COLORS.carb;
+        });
+        const yearColors = chartColorsForItems([corrLabel, prevLabel], COLORS, { reservedColors: catColors });
+        charts.costi = new Chart(ctxC, {
+          type: 'bar',
+          data: {
+            labels: costi.map((c) => c.label),
+            datasets: [
+              { label: corrLabel, data: costi.map((c) => c.corrente), backgroundColor: yearColors[0] },
+              { label: prevLabel, data: costi.map((c) => c.precedente), backgroundColor: yearColors[1] }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true } }
+          }
+        });
+      }
+    }
+
+    function sortRows(rows, key, dir) {
+      const mul = dir === 'desc' ? -1 : 1;
+      return [...(rows || [])].sort((a, b) => {
+        let va = a ? a[key] : null;
+        let vb = b ? b[key] : null;
+        if (key === 'costi') {
+          va = a && a.costi ? a.costi.totale : null;
+          vb = b && b.costi ? b.costi.totale : null;
+        }
+        if (va == null && vb == null) return 0;
+        if (va == null) return 1;
+        if (vb == null) return -1;
+        if (typeof va === 'number' && typeof vb === 'number') return (va - vb) * mul;
+        return String(va).localeCompare(String(vb), 'it') * mul;
+      });
+    }
+
+    function thSort(key, label, num) {
+      const cls = (num ? 'num ' : '')
+        + (sortState.key === key ? (sortState.dir === 'asc' ? 'sorted-asc' : 'sorted-desc') : '');
+      return `<th class="${cls}" data-sort="${escapeHtml(key)}">${escapeHtml(label)}</th>`;
+    }
+
+    function isDesktopWide() {
+      return window.matchMedia('(min-width: 1101px)').matches;
+    }
+
+    function listIds() {
+      return (cached && cached.byVigneto ? cached.byVigneto : [])
+        .filter((r) => !r.isAltro)
+        .map((r) => String(r.id));
+    }
+
+    function navigateRow(delta) {
+      const ids = listIds();
+      if (!ids.length || !selectedId) return;
+      const idx = ids.indexOf(String(selectedId));
+      if (idx < 0) return;
+      openDetail(ids[(idx + delta + ids.length) % ids.length]);
+    }
+
+    function buildDetailHtml(id) {
+      const row = (cached.byVigneto || []).find((r) => String(r.id) === String(id));
+      if (!row) {
+        return { title: 'Vigneto', sub: '', html: '<div class="alert alert-info">Nessun dettaglio.</div>' };
+      }
+      const hasParco = !!cached.hasParco;
+      let html = '';
+      if (row.avvisoSenzaVendite) {
+        html += `<div class="alert alert-warn" role="status">${escapeHtml(row.avvisoSenzaVendite)}</div>`;
+      }
+      if (row.costiCondivisi) {
+        html += '<div class="alert alert-warn" role="status">Costi non divisibili: più vigneti sullo stesso terreno. Il totale area li include.</div>';
+      }
+
+      html += `<div class="table-wrap detail-table-desktop"><table class="data">
+        <colgroup>
+          <col class="col-ann"><col class="col-prod"><col class="col-resa">
+          <col class="col-ric"><col class="col-quota"><col class="col-mano">
+          ${hasParco ? '<col class="col-mac">' : ''}
+          <col class="col-prodotti"><col class="col-carb"><col class="col-costi"><col class="col-marg">
+        </colgroup>
+        <thead><tr>
+        <th>Annata</th><th class="num">Produzione (q)</th><th class="num">Resa (q/ha)</th>
+        <th class="num">Ricavi certi</th><th class="num">Quota (stima)</th>
+        <th class="num">Manodopera</th>${hasParco ? '<th class="num">Macchine</th>' : ''}
+        <th class="num">Prodotti</th><th class="num">Carburante</th>
+        <th class="num">Costi</th><th class="num">Margine</th>
+      </tr></thead><tbody>`;
+      for (const s of row.serie || []) {
+        const c = s.costi || {};
+        html += `<tr>
+          <td>${escapeHtml(s.label)}${s.inCorso ? ' <span class="muted">(in corso)</span>' : ''}</td>
+          <td class="num">${escapeHtml(fmtNum(s.produzioneQ))}</td>
+          <td class="num">${escapeHtml(fmtNum(s.resaQHa))}</td>
+          <td class="num">${escapeHtml(fmtEuro(s.ricaviCerti))}</td>
+          <td class="num">${escapeHtml(fmtEuro(s.quotaStimata))}</td>
+          <td class="num">${escapeHtml(fmtEuro(c.manodopera, c.partial))}</td>
+          ${hasParco ? `<td class="num">${escapeHtml(fmtEuro(c.macchine, c.partial))}</td>` : ''}
+          <td class="num">${escapeHtml(fmtEuro(c.prodotti, c.partial))}</td>
+          <td class="num">${escapeHtml(fmtEuro(c.carburante, c.partial))}</td>
+          <td class="num">${escapeHtml(fmtEuro(c.totale, c.partial))}</td>
+          <td class="num">${escapeHtml(fmtEuro(s.margine))}</td>
+        </tr>`;
+      }
+      html += '</tbody></table></div>';
+
+      html += '<div class="detail-cards">';
+      for (const s of row.serie || []) {
+        const c = s.costi || {};
+        html += `<div class="d-card">
+          <div class="top">${escapeHtml(s.label)}${s.inCorso ? ' · in corso' : ''}</div>
+          <div class="sub">Prod. ${escapeHtml(fmtNum(s.produzioneQ))} q · Resa ${escapeHtml(fmtNum(s.resaQHa))} q/ha</div>
+          <div class="sub">Ricavi ${escapeHtml(fmtEuro(s.ricaviCerti))} · Quota (stima) ${escapeHtml(fmtEuro(s.quotaStimata))}</div>
+          <div class="sub">Costi ${escapeHtml(fmtEuro(c.totale, c.partial))} · Margine ${escapeHtml(fmtEuro(s.margine))}</div>
+        </div>`;
+      }
+      html += '</div>';
+
+      const vend = row.vendemmie || [];
+      html += '<h2 class="section">Vendemmie dell\'annata</h2>';
+      if (!vend.length) {
+        html += '<p class="muted">Nessuna vendemmia nell\'annata scelta.</p>';
+      } else {
+        html += `<div class="table-wrap detail-table-desktop"><table class="data">
+          <colgroup>
+            <col class="col-data"><col class="col-qty"><col class="col-ha">
+            <col class="col-var"><col class="col-dest"><col class="col-eur">
+          </colgroup>
+          <thead><tr>
+          <th>Data</th><th class="num">q</th><th class="num">ha</th><th>Varietà</th><th>Destinazione</th><th class="num">Costo vendemmia</th>
+        </tr></thead><tbody>`;
+        for (const v of vend) {
+          html += `<tr>
+            <td>${escapeHtml(v.data || '—')}</td>
+            <td class="num">${escapeHtml(fmtNum(v.quantitaQli))}</td>
+            <td class="num">${escapeHtml(fmtNum(v.quantitaEttari))}</td>
+            <td>${escapeHtml(v.varieta || '—')}</td>
+            <td>${escapeHtml(v.destinazione || '—')}</td>
+            <td class="num">${escapeHtml(fmtEuro(v.costoVendemmia))}</td>
+          </tr>`;
+        }
+        html += '</tbody></table></div>';
+        html += '<div class="detail-cards">';
+        for (const v of vend) {
+          html += `<div class="d-card">
+            <div class="top">${escapeHtml(v.data || '—')} · ${escapeHtml(fmtNum(v.quantitaQli))} q</div>
+            <div class="sub">${escapeHtml(v.varieta || '')} · ${escapeHtml(v.destinazione || '')}</div>
+            <div class="sub">Costo vendemmia ${escapeHtml(fmtEuro(v.costoVendemmia))}</div>
+          </div>`;
+        }
+        html += '</div>';
+      }
+
+      return {
+        title: row.label,
+        sub: 'Serie per annata · ricavi certi e quota stimata separati',
+        html
+      };
+    }
+
+    function openDetail(id) {
+      if (String(id) === '__altro__') return;
+      selectedId = id;
+      const built = buildDetailHtml(id);
+      if (isDesktopWide()) {
+        detailModal.classList.add('hidden');
+        detailModal.classList.remove('desktop-side');
+        drawerTitle.textContent = built.title;
+        drawerSub.textContent = built.sub;
+        drawerBody.innerHTML = built.html;
+        detailDrawer.classList.add('open');
+        document.body.classList.add('drawer-open');
+      } else {
+        detailDrawer.classList.remove('open');
+        document.body.classList.remove('drawer-open');
+        detailTitle.textContent = built.title;
+        detailSub.textContent = built.sub;
+        detailBody.innerHTML = built.html;
+        detailModal.classList.remove('hidden');
+        detailModal.classList.add('desktop-side');
+      }
+      renderTables(cached);
+    }
+
+    function closeDetail() {
+      selectedId = null;
+      detailDrawer.classList.remove('open');
+      document.body.classList.remove('drawer-open');
+      detailModal.classList.add('hidden');
+      if (cached) renderTables(cached);
+    }
+
+    function renderTables(data) {
+      const rows = sortRows(data.byVigneto || [], sortState.key, sortState.dir);
+      const avvisi = (data.byVigneto || []).filter((r) => r.avvisoSenzaVendite);
+      let banner = '';
+      if (avvisi.length) {
+        banner = `<div class="alert alert-warn" role="status">${escapeHtml(avvisi[0].avvisoSenzaVendite)}
+          ${avvisi.length > 1 ? ' (' + avvisi.length + ' vigneti)' : ''}</div>`;
+      }
+      if (!rows.length) {
+        tablesHost.innerHTML = banner + '<div class="alert alert-info">Nessun vigneto o dati nel periodo.</div>';
+        mobileHost.innerHTML = '';
         return;
       }
-      tbodyVendemmie.innerHTML = vendemmie.map(v => {
-        const dest = v.destinazione || v.destinazioneUva || '-';
-        return `
-          <tr>
-            <td>${formatDate(v.data)}</td>
-            <td>${fmtNum(v.quantitaQli, 2)}</td>
-            <td>${fmtNum(v.quantitaEttari, 2)}</td>
-            <td>${fmtNum(v.costoTotale, 2)}</td>
-            <td><span class="badge badge-v">${String(dest).slice(0, 20)}</span></td>
-          </tr>
-        `;
+      let html = banner + `<div class="table-wrap desktop-only"><table class="data"><thead><tr>
+        ${thSort('label', 'Vigneto', false)}
+        ${thSort('produzioneQ', 'Produzione (q)', true)}
+        ${thSort('resaQHa', 'Resa (q/ha)', true)}
+        ${thSort('ricaviCerti', 'Ricavi certi', true)}
+        ${thSort('quotaStimata', 'Quota (stima)', true)}
+        ${thSort('costi', 'Costi', true)}
+        ${thSort('margine', 'Margine', true)}
+        ${thSort('deltaRicavi', 'Δ ricavi', true)}
+      </tr></thead><tbody>`;
+      for (const r of rows) {
+        const sel = selectedId && String(selectedId) === String(r.id) ? ' row-selected' : '';
+        const partial = !!(r.costi && r.costi.partial);
+        const click = r.isAltro ? '' : ' row-click';
+        const dataAttr = r.isAltro ? '' : ` data-vigneto-id="${escapeHtml(r.id)}"`;
+        html += `<tr class="${click.trim()}${sel}"${dataAttr}>
+          <td>${escapeHtml(r.label)}${r.senzaVendite ? ' <span class="warn-text">*</span>' : ''}</td>
+          <td class="num">${escapeHtml(fmtNum(r.produzioneQ))}</td>
+          <td class="num">${escapeHtml(fmtNum(r.resaQHa))}</td>
+          <td class="num">${escapeHtml(fmtEuro(r.ricaviCerti))}</td>
+          <td class="num">${escapeHtml(fmtEuro(r.quotaStimata))}</td>
+          <td class="num${partial || (r.costi && r.costi.totale == null) ? ' warn-text' : ''}">${escapeHtml(fmtEuro(r.costi && r.costi.totale, partial))}</td>
+          <td class="num${r.margine == null ? ' warn-text' : ''}">${escapeHtml(fmtEuro(r.margine))}</td>
+          <td class="num">${escapeHtml(fmtEuro(r.deltaRicavi))}</td>
+        </tr>`;
+      }
+      html += '</tbody></table></div>';
+      tablesHost.innerHTML = html;
+
+      mobileHost.innerHTML = rows.filter((r) => !r.isAltro).map((r) => {
+        const partial = !!(r.costi && r.costi.partial);
+        const sel = selectedId && String(selectedId) === String(r.id) ? ' selected' : '';
+        return `<div class="m-card${sel}" data-vigneto-id="${escapeHtml(r.id)}">
+          <div class="title">${escapeHtml(r.label)}</div>
+          <div class="meta">Prod. ${escapeHtml(fmtNum(r.produzioneQ))} q · Resa ${escapeHtml(fmtNum(r.resaQHa))} q/ha</div>
+          <div class="meta">Ricavi ${escapeHtml(fmtEuro(r.ricaviCerti))} · Quota (stima) ${escapeHtml(fmtEuro(r.quotaStimata))}</div>
+          <div class="tot">Costi ${escapeHtml(fmtEuro(r.costi && r.costi.totale, partial))} · Margine ${escapeHtml(fmtEuro(r.margine))}</div>
+          <div class="meta">Δ ricavi ${escapeHtml(fmtEuro(r.deltaRicavi))}</div>
+        </div>`;
       }).join('');
     }
 
-    function renderLavori(lavori = []) {
-      if (!lavori.length) {
-        tbodyLavori.innerHTML = `<tr><td colspan="4" class="muted">Nessun lavoro trovato</td></tr>`;
+    function renderNotes(data) {
+      const notes = data.notes || [];
+      if (!notes.length) {
+        notesBox.innerHTML = '';
         return;
       }
-      tbodyLavori.innerHTML = lavori.map(l => {
-        const ore = l.oreImpiegate ?? l.oreValidate ?? (l.durataPrevista ? l.durataPrevista * 8 : 0);
-        const costo = l.costoTotale ?? l.costoManodopera ?? 0;
-        return `
-          <tr>
-            <td>${formatDate(l.dataInizio || l.data)}</td>
-            <td>${(l.tipoLavoro || l.nomeTipoLavoro || '-')}</td>
-            <td>${fmtNum(ore, 2)}</td>
-            <td>${fmtNum(costo, 2)}</td>
-          </tr>
-        `;
-      }).join('');
+      notesBox.innerHTML = `<strong>Note</strong><ul>${notes.map((n) => `<li>${escapeHtml(n)}</li>`).join('')}</ul>`;
     }
 
-    async function loadData() {
-      clearAlert();
-      contentVigneto.style.display = 'none';
-      contentEmpty.style.display = 'none';
-      cachedVignetoData = null;
+    function render(data) {
+      cached = data;
+      renderKpi(data);
+      renderCharts(data);
+      renderTables(data);
+      renderNotes(data);
+      setReportExportEnabled(btnExport, !!(data && data.exportData));
+    }
 
-      const moduleSel = selModulo.value;
-      const anno = Number(selAnno.value) || new Date().getFullYear();
-
-      // MVP: se c'è vigneto adapter, mostralo (anche in "Tutti")
-      const showVigneto = adapters.has('vigneto') && (moduleSel === 'all' || moduleSel === 'vigneto');
-      groupVigneto.style.display = adapters.has('vigneto') ? '' : 'none';
-
-      if (!showVigneto) {
-        contentEmpty.style.display = '';
-        return;
-      }
+    async function refreshReport() {
+      const seq = ++refreshSeq;
+      setReportExportEnabled(btnExport, false);
+      prevLoading.classList.add('hidden');
+      tablesHost.innerHTML = '<div class="loading-box">Caricamento report vigneto…</div>';
+      syncPeriodUi();
 
       try {
-        const adapter = adapters.get('vigneto');
-        const vignetoId = selVigneto.value || null;
-        const data = await adapter.getReportData({ vignetoId, anno });
-        cachedVignetoData = data;
+        const ctx = await resolveVignetoReportContext();
+        activeModules = ctx.mods || [];
+        if (!ctx.hasVigneto) {
+          showGate('Il modulo Vigneto non è attivo per questo account.');
+          return;
+        }
+        const annate = buildAnnate(currentYear(), { modo: currentMode(), n: 4 });
+        const overallStart = annate[annate.length - 1].startIso;
+        const overallEnd = annate[0].endIso;
 
-        renderVigneto(data.stats, anno);
-        renderVendemmie(data.vendemmie || []);
-        renderLavori(data.lavori || []);
-        contentVigneto.style.display = '';
+        const [registro, bundle] = await Promise.all([
+          loadVignetoRegistroBundle({ skip: false }),
+          loadVignetiVendemmieBundle({ startIso: overallStart, endIso: overallEnd })
+        ]);
+        if (seq !== refreshSeq) return;
+
+        vignetiOptions = bundle.vignetiAll || [];
+        fillVignetoSelect(vignetiOptions);
+
+        const corrente = annate[0];
+        const precedente = annate[1];
+        const startC = new Date(corrente.startIso + 'T00:00:00');
+        const endC = new Date(corrente.endIso + 'T23:59:59');
+        const economiciCorrente = await loadVignetoEconomiciSlice(startC, endC, {
+          activeModules,
+          forceReload: true
+        });
+        if (seq !== refreshSeq) return;
+
+        const vignetiSel = selectVignetiPerAnnata(bundle.vignetiAll, {
+          startIso: corrente.startIso,
+          endIso: corrente.endIso,
+          vendemmie: bundle.vendemmie,
+          entrate: registro.entrate,
+          entrateDisponibili: registro.entrateDisponibili,
+          economiciRows: economiciCorrente.rows
+        });
+
+        let report = withVignetoExport(assembleVignetoReport({
+          annate,
+          vigneti: vignetiSel,
+          vendemmie: bundle.vendemmie,
+          vendemmieDisponibili: bundle.vendemmieDisponibili,
+          registro,
+          economiciCorrente,
+          economiciPrecedente: null,
+          hasParco: ctx.hasParco,
+          vignetoFilterId: selVigneto.value || null
+        }));
+        render(report);
+
+        if (precedente) {
+          prevLoading.classList.remove('hidden');
+          const startP = new Date(precedente.startIso + 'T00:00:00');
+          const endP = new Date(precedente.endIso + 'T23:59:59');
+          const economiciPrecedente = await loadVignetoEconomiciSlice(startP, endP, {
+            activeModules,
+            forceReload: false
+          });
+          if (seq !== refreshSeq) return;
+          report = withVignetoExport(assembleVignetoReport({
+            annate,
+            vigneti: vignetiSel,
+            vendemmie: bundle.vendemmie,
+            vendemmieDisponibili: bundle.vendemmieDisponibili,
+            registro,
+            economiciCorrente,
+            economiciPrecedente,
+            hasParco: ctx.hasParco,
+            vignetoFilterId: selVigneto.value || null
+          }));
+          render(report);
+          prevLoading.classList.add('hidden');
+        }
       } catch (e) {
-        console.error(e);
-        showAlert(`Errore caricamento report: ${e.message || e}`, 'error');
+        console.error(LOG, e);
+        prevLoading.classList.add('hidden');
+        tablesHost.innerHTML = `<div class="alert alert-error">${escapeHtml(e && e.message ? e.message : 'Errore caricamento')}</div>`;
       }
     }
 
     async function exportExcel() {
-      if (typeof ExcelJS === 'undefined') {
-        showAlert('Libreria Excel non caricata. Ricarica la pagina.', 'error');
-        return;
-      }
-      if (!cachedVignetoData) {
-        showAlert('Nessun dato da esportare. Carica prima un report.', 'error');
-        return;
-      }
-
-      const { stats, vendemmie, lavori, anno } = cachedVignetoData;
+      if (!cached || !cached.exportData || typeof ExcelJS === 'undefined') return;
+      const annate = buildAnnate(currentYear(), { modo: currentMode(), n: 1 });
+      const p = annate[0];
+      const exportData = cached.exportData;
       const wb = new ExcelJS.Workbook();
-      wb.creator = 'GFV Platform';
-      wb.created = new Date();
-
-      // Riepilogo
-      const ws1 = wb.addWorksheet('Riepilogo');
-      ws1.addRow(['Modulo', 'Vigneto']);
-      ws1.addRow(['Anno', anno]);
-      ws1.addRow([]);
-      ws1.addRow(['Produzione Totale (Qli)', stats?.produzioneTotaleQli || 0]);
-      ws1.addRow(['Resa Media (Qli/Ha)', stats?.resaMediaQliHa || 0]);
-      ws1.addRow(['Spese Vendemmia (€)', stats?.speseVendemmiaAnno || 0]);
-      ws1.addRow(['Costo Totale Anno (€)', stats?.costoTotaleAnno ?? 0]);
-      ws1.columns = [{ width: 32 }, { width: 18 }];
-      ws1.getColumn(2).numFmt = '#,##0.00';
-
-      // Vendemmie
-      const ws2 = wb.addWorksheet('Vendemmie');
-      ws2.addRow(['Data', 'Qli', 'Ha', 'Costo Totale', 'Destinazione', 'Varietà']);
-      (vendemmie || []).forEach(v => {
-        ws2.addRow([
-          formatDate(v.data),
-          Number(v.quantitaQli || 0),
-          Number(v.quantitaEttari || 0),
-          Number(v.costoTotale || 0),
-          v.destinazione || v.destinazioneUva || '',
-          v.varieta || ''
-        ]);
-      });
-      ws2.columns = [
-        { width: 14 },
-        { width: 10, style: { numFmt: '#,##0.00' } },
-        { width: 10, style: { numFmt: '#,##0.00' } },
-        { width: 14, style: { numFmt: '#,##0.00' } },
-        { width: 18 },
-        { width: 18 }
+      const meta = [
+        ['Periodo', p ? p.label : ''],
+        ['Annotazione', 'IVA esclusa; quota stimata non inclusa nei ricavi certi né nel margine; Conto terzi escluso'],
+        []
       ];
 
-      // Lavori
-      const ws3 = wb.addWorksheet('Lavori');
-      ws3.addRow(['Data', 'Tipo Lavoro', 'Ore (stima)', 'Costo (stima)']);
-      (lavori || []).forEach(l => {
-        const ore = l.oreImpiegate ?? l.oreValidate ?? (l.durataPrevista ? l.durataPrevista * 8 : 0);
-        const costo = l.costoTotale ?? l.costoManodopera ?? 0;
-        ws3.addRow([
-          formatDate(l.dataInizio || l.data),
-          l.tipoLavoro || l.nomeTipoLavoro || '',
-          Number(ore || 0),
-          Number(costo || 0)
-        ]);
-      });
-      ws3.columns = [
-        { width: 14 },
-        { width: 28 },
-        { width: 14, style: { numFmt: '#,##0.00' } },
-        { width: 14, style: { numFmt: '#,##0.00' } }
-      ];
+      const wsKpi = wb.addWorksheet('KPI');
+      meta.forEach((r) => wsKpi.addRow(r));
+      wsKpi.addRow(['Produzione (q)', exportData.kpi.produzioneQ]);
+      wsKpi.addRow(['Resa (q/ha)', exportData.kpi.resaQHa]);
+      wsKpi.addRow(['Ricavi certi €', exportData.kpi.ricaviCerti]);
+      wsKpi.addRow(['Quota stimata (stima) €', exportData.kpi.quotaStimataStima]);
+      wsKpi.addRow(['Costi €', exportData.kpi.costi]);
+      wsKpi.addRow(['Margine €', exportData.kpi.margine]);
+      wsKpi.addRow(['Δ produzione vs precedente', exportData.kpi.deltaProduzione]);
+      wsKpi.addRow(['Δ ricavi vs precedente', exportData.kpi.deltaRicavi]);
+      wsKpi.addRow(['Δ quota stimata vs precedente', exportData.kpi.deltaQuotaStimata]);
+      wsKpi.addRow(['Δ costi vs precedente', exportData.kpi.deltaCosti]);
+      wsKpi.addRow(['Δ margine vs precedente', exportData.kpi.deltaMargine]);
 
-      const dataStr = new Date().toISOString().split('T')[0];
-      const fileName = `report-bilancio-${dataStr}.xlsx`;
-      const buffer = await wb.xlsx.writeBuffer();
-      const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = fileName;
-      link.style.visibility = 'hidden';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-      showAlert(`Export completato: ${fileName}`, 'info');
+      const wsV = wb.addWorksheet('Per vigneto');
+      meta.forEach((r) => wsV.addRow(r));
+      const hasParco = !!cached.hasParco;
+      const head = ['Vigneto', 'Produzione (q)', 'Resa (q/ha)', 'Ricavi certi', 'Quota stimata (stima)', 'Manodopera'];
+      if (hasParco) head.push('Macchine');
+      head.push('Prodotti', 'Carburante', 'Costi', 'Margine', 'Δ ricavi', 'Costi parziali', 'Costi condivisi');
+      wsV.addRow(head);
+      for (const r of exportData.perVigneto || []) {
+        const row = [r.vigneto, r.produzioneQ, r.resaQHa, r.ricaviCerti, r.quotaStimataStima, r.manodopera];
+        if (hasParco) row.push(r.macchine);
+        row.push(r.prodotti, r.carburante, r.costi, r.margine, r.deltaRicavi, r.costiParziali ? 'sì' : '', r.costiCondivisi ? 'sì' : '');
+        wsV.addRow(row);
+      }
+
+      const wsConf = wb.addWorksheet('Confronto annate');
+      meta.forEach((r) => wsConf.addRow(r));
+      wsConf.addRow(['Annata', 'In corso', 'Produzione (q)', 'Ricavi certi', 'Quota stimata (stima)', 'Costi', 'Margine']);
+      for (const r of exportData.confrontoAnnate || []) {
+        wsConf.addRow([r.annata, r.inCorso ? 'sì' : '', r.produzioneQ, r.ricaviCerti, r.quotaStimataStima, r.costi, r.margine]);
+      }
+
+      const wsVend = wb.addWorksheet('Vendemmie');
+      meta.forEach((r) => wsVend.addRow(r));
+      wsVend.addRow(['Vigneto', 'Data', 'q', 'ha', 'Varietà', 'Destinazione', 'Costo vendemmia']);
+      for (const r of exportData.vendemmie || []) {
+        wsVend.addRow([r.vigneto, r.data, r.quantitaQli, r.ettari, r.varieta, r.destinazione, r.costoVendemmia]);
+      }
+
+      const wsNote = wb.addWorksheet('Note');
+      meta.forEach((r) => wsNote.addRow(r));
+      for (const n of exportData.notes || []) wsNote.addRow([n]);
+
+      const buf = await wb.xlsx.writeBuffer();
+      const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'report-vigneto-' + ((p && p.label) || 'periodo').replace(/\s+/g, '_') + '.xlsx';
+      a.click();
+      URL.revokeObjectURL(a.href);
     }
 
-    // Boot
+    tablesHost.addEventListener('click', (ev) => {
+      const th = ev.target.closest('th[data-sort]');
+      if (th) {
+        const key = th.getAttribute('data-sort');
+        if (sortState.key === key) sortState.dir = sortState.dir === 'asc' ? 'desc' : 'asc';
+        else { sortState.key = key; sortState.dir = key === 'label' ? 'asc' : 'desc'; }
+        if (cached) renderTables(cached);
+        return;
+      }
+      const tr = ev.target.closest('tr[data-vigneto-id]');
+      if (tr) openDetail(tr.getAttribute('data-vigneto-id'));
+    });
+    mobileHost?.addEventListener('click', (ev) => {
+      const card = ev.target.closest('[data-vigneto-id]');
+      if (card) openDetail(card.getAttribute('data-vigneto-id'));
+    });
+    detailClose?.addEventListener('click', closeDetail);
+    drawerClose?.addEventListener('click', closeDetail);
+    detailModal?.addEventListener('click', (ev) => { if (ev.target === detailModal) closeDetail(); });
+    document.getElementById('detail-prev')?.addEventListener('click', () => navigateRow(-1));
+    document.getElementById('detail-next')?.addEventListener('click', () => navigateRow(1));
+    document.getElementById('drawer-prev')?.addEventListener('click', () => navigateRow(-1));
+    document.getElementById('drawer-next')?.addEventListener('click', () => navigateRow(1));
+    btnExport.addEventListener('click', () => { exportExcel().catch((e) => console.error(LOG, e)); });
+
+    for (const el of [selMode, selYear, selVigneto]) {
+      el.addEventListener('change', () => { syncPeriodUi(); refreshReport(); });
+    }
+    window.addEventListener('resize', () => {
+      if (!selectedId || !cached) return;
+      openDetail(selectedId);
+    });
+
+    fillYearSelect();
+    syncPeriodUi();
+
     onAuthStateChanged(auth, async (user) => {
       if (!user) user = await resolveAuthUser(auth);
       if (!user) {
         window.location.href = await loginPageUrl('../../../core/auth/login-standalone.html');
         return;
       }
+      const userData = await getDocumentData('users', user.uid);
+      if (!userData) { showGate('Profilo utente non trovato.'); return; }
+      if (userData.tenantId) setCurrentTenantId(userData.tenantId);
 
-      console.log('[REPORT] Verifica accesso modulo report...');
-      const hasAccess = await hasReportModuleAccess();
-      console.log('[REPORT] hasAccess:', hasAccess);
-      
-      if (!hasAccess) {
-        // Debug: verifica tenant e moduli
-        const tenantId = getCurrentTenantId();
-        console.log('[REPORT] tenantId:', tenantId);
-        try {
-          const tenant = await getCurrentTenant();
-          console.log('[REPORT] tenant modules:', tenant?.modules);
-        } catch (e) {
-          console.error('[REPORT] Errore lettura tenant:', e);
-        }
-        
-        showAlert('Il modulo Report/Bilancio non è attivo. Attivalo dalla pagina Abbonamento.', 'error');
-        setTimeout(() => {
-          window.location.href = '../../../core/admin/abbonamento-standalone.html';
-        }, 2500);
+      const okReport = await hasReportModuleAccess();
+      if (!okReport) {
+        showGate('Il modulo Report non è attivo per questo account.');
+        return;
+      }
+      if (!canAccessStrategicReports(userData)) {
+        showGate('Questa area è riservata a Manager e Amministratore.');
         return;
       }
 
-      const activeModules = await getAvailableModules();
-      await loadAdapters(activeModules);
-      setModuleOptions();
-
-      if (adapters.has('vigneto')) {
-        await loadVignetoFilters();
-      } else {
-        // fallback anno
-        const y = new Date().getFullYear();
-        selAnno.innerHTML = `<option value="${y}">${y}</option>`;
-      }
-
-      await loadData();
+      gateBlocked.classList.add('hidden');
+      mainContent.classList.remove('hidden');
+      await refreshReport();
     });
-
-    selModulo.addEventListener('change', loadData);
-    selAnno.addEventListener('change', loadData);
-    selVigneto.addEventListener('change', loadData);
-    btnExportExcel.addEventListener('click', exportExcel);
   </script>
-    <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
-    <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
-        const swPath = window.location.pathname.includes('/gfv-platform/')
-            ? '/gfv-platform/service-worker.js'
-            : '../../../service-worker.js';
-        registraServiceWorker(swPath);
-    </script>
+
+  </script>
+  <script type="module">
+    import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+    const swPath = window.location.pathname.includes('/gfv-platform/')
+      ? '/gfv-platform/service-worker.js'
+      : '../../../service-worker.js';
+    registraServiceWorker(swPath);
+  </script>
 </body>
 </html>
-

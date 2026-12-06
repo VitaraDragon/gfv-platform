@@ -447,7 +447,7 @@
             labels: ricavi.map((r) => r.label + (r.inCorso ? ' *' : '')),
             datasets: areaIds.map((id, i) => ({
               label: areaLabels[id],
-              data: ricavi.map((r) => (r.perArea && r.perArea[id] != null ? r.perArea[id] : 0)),
+              data: ricavi.map((r) => (r.perArea && r.perArea[id] != null ? r.perArea[id] : null)),
               backgroundColor: cols[i],
               stack: 'ricavi'
             }))
