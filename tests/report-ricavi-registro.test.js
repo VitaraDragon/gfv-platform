@@ -9,6 +9,7 @@ import {
   quotaStimataConferimenti
 } from '../modules/report/services/report-ricavi-registro.js';
 import { ripartoProvvisorioPerCampo } from '../core/services/conferimenti-riparto.js';
+import { assembleFruttetoReport } from '../modules/report/services/report-frutteto-aggregate.js';
 
 describe('report-ricavi-registro — attribuzione', () => {
   it('attribuisce da fruttetoId e da chiave frutteto:F:R', () => {
@@ -104,7 +105,55 @@ describe('report-ricavi-registro — ricavi certi', () => {
     ], base);
     expect(r.perId.get('F1').perRaccolta.get('R7')).toBe(150);
   });
+
+  it('vendita con vignetoId ignorata in silenzio dal Frutteto (niente nota senza collegamento)', () => {
+    const entrate = [
+      {
+        id: 'v1',
+        tipo: 'vendita_prodotto',
+        importo: 500,
+        data: '2026-06-10',
+        vignetoId: 'V1'
+      },
+      {
+        id: 'free',
+        tipo: 'vendita_prodotto',
+        importo: 99,
+        data: '2026-06-11',
+        coltura: 'melo'
+      },
+      {
+        id: 'f1',
+        tipo: 'vendita_prodotto',
+        importo: 80,
+        data: '2026-06-12',
+        fruttetoId: 'F1'
+      }
+    ];
+    const agg = aggregaRicaviPerModulo(entrate, base);
+    expect(agg.perId.has('F1')).toBe(true);
+    expect(agg.perId.get('F1').ricavi).toBe(80);
+    expect(agg.perId.has('V1')).toBe(false);
+    expect(agg.esclusi.nNonAttribuite).toBe(1);
+    expect(agg.esclusi.importoNonAttribuite).toBe(99);
+
+    const report = assembleFruttetoReport({
+      frutteti: [{ id: 'F1', nome: 'Melo', superficieEttari: 1 }],
+      raccolte: [],
+      speseByFruttetoId: {},
+      entrate,
+      startIso: '2026-01-01',
+      endIso: '2026-12-31'
+    });
+    expect(report.kpi.ricavi).toBe(80);
+    expect(report.notes.some((n) => /senza collegamento/i.test(n))).toBe(true);
+    expect(report.notes.filter((n) => /senza collegamento/i.test(n)).join(' '))
+      .toMatch(/1 vendit/);
+    expect(report.notes.some((n) => /500/.test(n) && /senza collegamento/i.test(n))).toBe(false);
+  });
 });
+
+
 
 describe('report-ricavi-registro — quotaStimataConferimenti', () => {
   const periodo = { startIso: '2026-01-01', endIso: '2026-12-31', modulo: 'frutteto' };

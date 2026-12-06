@@ -168,13 +168,15 @@ export function aggregaRicaviPerModulo(entrate, opts = {}) {
       if ((start && dataIso < start) || (end && dataIso > end)) continue;
 
       const attr = attribuzioneEntrata(e);
-      if (!attr.modulo || attr.modulo !== modulo || !attr.id) {
+      // Solo senza alcun collegamento → note; altri moduli (vigneto/terreno) ignorati in silenzio
+      if (attr.modulo == null) {
         esclusi.nNonAttribuite += 1;
         esclusi.importoNonAttribuite = euro(
           (esclusi.importoNonAttribuite || 0) + importo
         ) || 0;
         continue;
       }
+      if (attr.modulo !== modulo || !attr.id) continue;
 
       let bucket = perId.get(attr.id);
       if (!bucket) {
