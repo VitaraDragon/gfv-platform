@@ -5,7 +5,7 @@
 // così CACHE_NAME cambia; in activate() si cancellano le cache gfv-platform-* precedenti.
 // Setup hook (una tantum): git config core.hooksPath .githooks
 <<<<<<< HEAD
-const SW_CACHE_BUILD_ID = 't1796539693090';
+const SW_CACHE_BUILD_ID = 't1796539766176';
 =======
 const SW_CACHE_BUILD_ID = 't1796494309478';
 >>>>>>> cd98cff0 (chore(pwa): specchio core/GUIDA e bump cache SW)

@@ -76,7 +76,7 @@ Il **ciclo campagna** si sceglie (o si conferma) in **Completa**: al massimo **d
 
 **Trattamenti** e **Concimazioni** possono nascere in automatico dal lavoro **solo** se c’è esattamente **un** ciclo attivo; con zero o due cicli usate **Completa** dalla riga. **Irrigazione** e **Raccolta** non nascono mai dal lavoro: sempre **Completa**.
 
-In **Trattamenti** e **Concimazioni** il filtro **Campagna** ha «Tutti i cicli» e una voce per ogni ciclo con righe (nome del terreno davanti). In **Modifica** il ciclo è in sola lettura («—» se manca). I record già salvati non cambiano.
+Il filtro **Campagna** con «Tutti i cicli» e una voce per ogni ciclo (nome del terreno davanti) c’è in **Irrigazione**, **Trattamenti**, **Concimazioni**, **Raccolta**, **Semina e trapianto** e **Statistiche**. In **Semina e trapianto** il terreno sta davanti al ciclo anche in elenco e nel menu del form; in **Statistiche** il terreno è solo nel filtro (tabella e grafici senza). In **Modifica** il ciclo è in sola lettura («—» se manca). I record già salvati non cambiano.
 
 Se l’elenco di Trattamenti o Concimazioni è vuoto leggete il promemoria: «Registra un’attività nel Diario, di categoria Trattamenti (o Concimazione), sul terreno a ortive già collegato a una campagna. Poi torna in questa pagina e premi Completa…»; con **Manodopera** attiva compare anche «oppure un lavoro con Nuovo lavoro in Gestione Lavori». Se i dati non si caricano leggete «Non riesco a caricare i dati. Ricarica la pagina.»
 
@@ -149,7 +149,7 @@ In **Completa**: con **1 ciclo** attivo nell’annata (1 settembre – 31 agosto
 
 **Trattamenti** e **Concimazioni** nascono dal lavoro in automatico solo con esattamente **1 ciclo** attivo; con 0 o 2+ usate **Completa**. **Irrigazione** e **Raccolta** non nascono mai dal lavoro.
 
-Etichette: un solo ciclo nell’annata → «Pomodoro · 2026/2027»; due cicli → «Pomodoro · Ciclo N · dal gg/mm/aaaa» (la data solo se il ciclo ce l’ha). Filtro **Campagna** in Trattamenti e Concimazioni: «Tutti i cicli» e una voce per ciclo (terreno davanti). In **Modifica** il ciclo è in sola lettura («—» se manca). I record esistenti non cambiano.
+Etichette: sempre «Pomodoro · Ciclo N · dal gg/mm/aaaa»; se manca la data di impianto o semina prevista, al posto di «dal …» va l’annata («Pomodoro · Ciclo N · 2026/2027»); se manca anche l’annata: «Pomodoro · Ciclo N». Filtro **Campagna** in Irrigazione, Trattamenti, Concimazioni, Raccolta, Semina e trapianto e Statistiche: «Tutti i cicli» e una voce per ciclo (terreno davanti). In Semina e trapianto il terreno sta davanti anche in elenco e nel menu del form; in Statistiche solo nel filtro. In **Modifica** il ciclo è in sola lettura («—» se manca). I record esistenti non cambiano.
 
 ### Prodotti revocati nei trattamenti
 
