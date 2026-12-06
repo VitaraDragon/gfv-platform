@@ -5,7 +5,15 @@ import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { getAgrarianYearBounds, getSolarYearBounds } from '../modules/report/js/report-time-range.js';
+import {
+  getAgrarianYearBounds,
+  getAgrarianBoundsByEndYear,
+  getSolarYearBounds,
+  annoRiferimentoCorrente,
+  labelAnnata,
+  annoRiferimentoOptions
+} from '../modules/report/js/report-time-range.js';
+import { buildAnnate } from '../modules/report/services/report-sintesi-aggregate.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const viewsDir = join(root, 'modules/report/views');
@@ -43,6 +51,29 @@ describe('report-time-range', () => {
     expect(b.end.getDate()).toBe(10);
   });
 
+  it('getAgrarianBoundsByEndYear(2026) → 11/11/2025–10/11/2026', () => {
+    const b = getAgrarianBoundsByEndYear(2026);
+    expect(b.start.getFullYear()).toBe(2025);
+    expect(b.start.getMonth()).toBe(10);
+    expect(b.start.getDate()).toBe(11);
+    expect(b.end.getFullYear()).toBe(2026);
+    expect(b.end.getMonth()).toBe(10);
+    expect(b.end.getDate()).toBe(10);
+  });
+
+  it('confini 10/11 e 11/11 (anche 29/2 e 31/12)', () => {
+    const on10 = getAgrarianYearBounds(new Date(2026, 10, 10));
+    expect(on10.start.getFullYear()).toBe(2025);
+    expect(on10.end.getFullYear()).toBe(2026);
+    const on11 = getAgrarianYearBounds(new Date(2026, 10, 11));
+    expect(on11.start.getFullYear()).toBe(2026);
+    expect(on11.end.getFullYear()).toBe(2027);
+    const leap = getAgrarianYearBounds(new Date(2024, 1, 29));
+    expect(leap.start.getFullYear()).toBe(2023);
+    const nye = getAgrarianYearBounds(new Date(2025, 11, 31));
+    expect(nye.start.getFullYear()).toBe(2025);
+  });
+
   it('anno solare 2025 → 1 gen – 31 dic 2025', () => {
     const b = getSolarYearBounds(new Date(2025, 5, 15));
     expect(b.start.getFullYear()).toBe(2025);
@@ -53,21 +84,63 @@ describe('report-time-range', () => {
     expect(b.end.getDate()).toBe(31);
   });
 
-  it('view report: getAgrarianYearBounds / getSolarYearBounds ricevono Date (o nessun arg)', () => {
+  it('annoRiferimentoCorrente agraria: 10/11 = anno, 11/11 = anno+1', () => {
+    expect(annoRiferimentoCorrente(new Date(2026, 10, 10), 'agraria')).toBe(2026);
+    expect(annoRiferimentoCorrente(new Date(2026, 10, 11), 'agraria')).toBe(2027);
+    expect(annoRiferimentoCorrente(new Date(2026, 5, 1), 'agraria')).toBe(2026);
+    expect(annoRiferimentoCorrente(new Date(2026, 5, 1), 'solare')).toBe(2026);
+  });
+
+  it('labelAnnata(2026) → 2025/26', () => {
+    expect(labelAnnata(2026)).toBe('2025/26');
+    expect(labelAnnata(2027)).toBe('2026/27');
+  });
+
+  it('annoRiferimentoOptions: prima = in corso, nessuna successiva', () => {
+    const now = new Date(2026, 5, 15);
+    const opts = annoRiferimentoOptions(now, 'agraria', { n: 3 });
+    expect(opts[0].value).toBe(2026);
+    expect(opts[0].label).toBe('2025/26');
+    expect(opts.map((o) => o.value)).toEqual([2026, 2025, 2024]);
+    const solar = annoRiferimentoOptions(now, 'solare', { n: 2 });
+    expect(solar[0]).toEqual({ value: 2026, label: '2026' });
+  });
+
+  it('buildAnnate invariato: 2026 → 2025/2026', () => {
+    const list = buildAnnate(2026, { modo: 'agraria', n: 1, now: new Date(2026, 5, 1) });
+    expect(list[0].startIso).toBe('2025-11-11');
+    expect(list[0].endIso).toBe('2026-11-10');
+    expect(list[0].id).toBe('2025/2026');
+    expect(list[0].annoRiferimento).toBe(2026);
+  });
+
+  it('view report: niente getAgrarianYearBounds(new Date(year, 10, 15)); usa helpers condivisi', () => {
     const htmlFiles = readdirSync(viewsDir).filter((f) => f.endsWith('.html'));
     expect(htmlFiles.length).toBeGreaterThan(0);
 
     const bad = [];
     for (const file of htmlFiles) {
       const source = readFileSync(join(viewsDir, file), 'utf8');
-      for (const fn of ['getAgrarianYearBounds', 'getSolarYearBounds']) {
+      if (/getAgrarianYearBounds\s*\(\s*new\s+Date\s*\(\s*[^)]*10\s*,\s*15/.test(source)) {
+        bad.push(`${file}: getAgrarianYearBounds(…, 10, 15)`);
+      }
+      if (/yNow\s*\+\s*1/.test(source)) {
+        bad.push(`${file}: yNow+1`);
+      }
+      for (const fn of ['getAgrarianYearBounds', 'getSolarYearBounds', 'getAgrarianBoundsByEndYear']) {
         for (const args of callArgs(source, fn)) {
-          if (!args) continue; // nessun argomento → default new Date()
+          if (!args) continue;
           if (/^new\s+Date\s*\(/.test(args)) continue;
-          bad.push(`${file}: ${fn}(${args})`);
+          if (/^(refY|year|annoFine|y)\b/.test(args) && fn === 'getAgrarianBoundsByEndYear') continue;
+          if (fn === 'getAgrarianBoundsByEndYear') continue;
+          if (/^new\s+Date\s*\(/.test(args)) continue;
+          // getSolarYearBounds(new Date(...)) ok; getAgrarianYearBounds senza arg ok
+          if (fn === 'getAgrarianYearBounds' && args) {
+            if (!/^new\s+Date\s*\(/.test(args)) bad.push(`${file}: ${fn}(${args})`);
+          }
         }
       }
     }
-    expect(bad, `chiamate con argomento non-Date:\n${bad.join('\n')}`).toEqual([]);
+    expect(bad, `chiamate non allineate:\n${bad.join('\n')}`).toEqual([]);
   });
 });

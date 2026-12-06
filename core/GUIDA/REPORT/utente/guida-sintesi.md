@@ -3,6 +3,8 @@
 Modulo **`report`** (Report/Bilancio). Ingresso dal **pulsante moduli** → **Report**.
 
 ## Cosa c’è oggi
+- **Anno di riferimento** (agraria) = anno di fine annata (2026 = 2025/26); etichetta «2025/26»; apertura sull’annata in corso; stessa regola in Vendite ed entrate.
+- **Ore senza tariffa** escluse dal costo in tutti i report (niente default 10 €/h); costo parziale (*) e nota «N h senza tariffa escluse».
 - Hub `report-dashboard`: card per area.
 - **Terreni** (featured) → `report-terreni-standalone.html` (stato campi, confronti, input/ore).
 - **Economici** → `report-economici-standalone.html` (KPI + grafici impilati per categoria blu/arancione/verde/giallo per manodopera/macchine/prodotti/carburante, quote % coerenti, €/ha su ettari attribuiti non arrotondati, costi terreno × coltura, filtri terreno/coltura preservati al cambio periodo, dettaglio voci, export filtrato; niente ricavi/margine). **Ore manodopera:** conta solo ore validate per data nel periodo. **Riconciliazione terreni:** stati (i) attribuito a modulo, (ii) modulo di famiglia non attivo, (iii) modulo attivo senza anagrafica coltura (asterisco *), (?) coltura senza modulo dedicato (Olivo/Prato/Medica) o non riconosciuta; somma (i)+(ii)+(iii)+(?) = totale; famiglia coltura ignora morfologia campo; colonna export "Anagrafica coltura"; note a fondo pagina spiegano.

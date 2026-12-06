@@ -563,9 +563,11 @@
     } from '../services/tenant-service.js';
     import { resolveEffectiveModules } from '../utils/module-access-resolver.js';
     import {
-      getAgrarianYearBounds,
+      getAgrarianBoundsByEndYear,
       getSolarYearBounds,
-      formatRangeIt
+      formatRangeIt,
+      annoRiferimentoOptions,
+      annoRiferimentoCorrente
     } from '../../modules/report/js/report-time-range.js';
     import {
       getAllEntrate,
@@ -813,33 +815,36 @@
     }
 
     function fillYears() {
+      const mode = document.getElementById('sel-mode').value;
+      const modo = mode === 'solar' ? 'solare' : 'agraria';
       const sel = document.getElementById('sel-year');
-      const yNow = new Date().getFullYear();
+      const opts = annoRiferimentoOptions(new Date(), modo, { n: 8 });
       sel.innerHTML = '';
-      for (let y = yNow + 1; y >= yNow - 8; y -= 1) {
-        const opt = document.createElement('option');
-        opt.value = String(y);
-        opt.textContent = String(y);
-        if (y === yNow) opt.selected = true;
-        sel.appendChild(opt);
+      for (const opt of opts) {
+        const o = document.createElement('option');
+        o.value = String(opt.value);
+        o.textContent = modo === 'agraria' ? `Annata agraria ${opt.label}` : opt.label;
+        sel.appendChild(o);
       }
+      sel.value = String(annoRiferimentoCorrente(new Date(), modo));
     }
 
     function currentPeriod() {
       const mode = document.getElementById('sel-mode').value;
-      const year = Number(document.getElementById('sel-year').value) || new Date().getFullYear();
+      const refY = Number(document.getElementById('sel-year').value)
+        || annoRiferimentoCorrente(new Date(), mode === 'solar' ? 'solare' : 'agraria');
       if (mode === 'custom') {
         const from = document.getElementById('date-from').value;
         const to = document.getElementById('date-to').value;
-        const start = from ? new Date(from + 'T00:00:00') : new Date(year, 0, 1);
-        const end = to ? new Date(to + 'T23:59:59') : new Date(year, 11, 31, 23, 59, 59, 999);
+        const start = from ? new Date(from + 'T00:00:00') : new Date(refY, 0, 1);
+        const end = to ? new Date(to + 'T23:59:59') : new Date(refY, 11, 31, 23, 59, 59, 999);
         return { start, end, label: formatRangeIt(start, end) || 'Intervallo personalizzato' };
       }
       if (mode === 'solar') {
-        const b = getSolarYearBounds(new Date(year, 6, 1));
+        const b = getSolarYearBounds(new Date(refY, 6, 1));
         return b;
       }
-      const b = getAgrarianYearBounds(new Date(year, 10, 15));
+      const b = getAgrarianBoundsByEndYear(refY);
       return b;
     }
 
@@ -1758,6 +1763,7 @@
     }
 
     document.getElementById('sel-mode').addEventListener('change', () => {
+      fillYears();
       syncPeriodUi();
       renderList();
       loadContoTerziRow();

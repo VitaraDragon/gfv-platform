@@ -12,7 +12,7 @@
  */
 
 import {
-  getAgrarianYearBounds,
+  getAgrarianBoundsByEndYear,
   getSolarYearBounds
 } from '../js/report-time-range.js';
 import {
@@ -72,7 +72,7 @@ export function buildAnnate(anno, opts = {}) {
       id = String(y);
       label = `Anno solare ${y}`;
     } else {
-      bounds = getAgrarianYearBounds(new Date(y, 0, 15));
+      bounds = getAgrarianBoundsByEndYear(y);
       const startY = bounds.start.getFullYear();
       id = `${startY}/${startY + 1}`;
       label = `Annata agraria ${startY}/${startY + 1}`;

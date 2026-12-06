@@ -299,13 +299,22 @@ export function costoProdottiFromMovimenti(movimenti, prodottiById = null) {
  * @returns {{ costo: number|null, partial: boolean }}
  */
 export function combineCostiLavoro(parts = {}) {
-  // Se missing: null; altrimenti usa il valore (0 se assente / senza ore).
+  // Manodopera: somma i valori noti anche se partial; «—» solo se nessun valore noto.
+  const manoRaw = parts.costoManodopera != null ? Number(parts.costoManodopera) : null;
+  let mano;
+  if (parts.missingManodopera) {
+    mano = (manoRaw != null && !Number.isNaN(manoRaw) && manoRaw > 0) ? manoRaw : null;
+  } else {
+    mano = manoRaw != null && !Number.isNaN(manoRaw) ? manoRaw : 0;
+  }
   const out = [
-    parts.missingManodopera ? null : Number(parts.costoManodopera) || 0,
+    mano,
     parts.missingMacchine ? null : Number(parts.costoMacchine) || 0,
     parts.missingProdotti ? null : Number(parts.costoProdotti) || 0
   ];
-  return sumNullable(out);
+  return sumNullable(out, {
+    anyMissing: !!(parts.missingManodopera || parts.missingMacchine || parts.missingProdotti)
+  });
 }
 
 /**
@@ -440,7 +449,13 @@ export function enrichLavoroCt(lavoro, ctx = {}) {
     preventivoRifLabel: '',
     costo,
     partialCosto,
-    costoManodopera: costi.missingManodopera ? null : (costi.costoManodopera == null ? 0 : costi.costoManodopera),
+    costoManodopera: (() => {
+      const raw = costi.costoManodopera == null ? null : Number(costi.costoManodopera);
+      if (costi.missingManodopera) {
+        return (raw != null && !Number.isNaN(raw) && raw > 0) ? raw : null;
+      }
+      return raw == null || Number.isNaN(raw) ? 0 : raw;
+    })(),
     missingManodopera: !!costi.missingManodopera,
     costoMacchine: costi.missingMacchine ? null : (costi.costoMacchine == null ? 0 : costi.costoMacchine),
     missingMacchine: !!costi.missingMacchine,

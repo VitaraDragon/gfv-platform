@@ -358,7 +358,13 @@
     import { initializeTenantService, setCurrentTenantId } from '../../../core/services/tenant-service.js';
     import { hasReportModuleAccess } from '../services/report-service.js';
     import { canAccessStrategicReports } from '../js/report-access.js';
-    import { getAgrarianYearBounds, getSolarYearBounds, formatRangeIt } from '../js/report-time-range.js';
+    import {
+      getAgrarianBoundsByEndYear,
+      getSolarYearBounds,
+      formatRangeIt,
+      annoRiferimentoOptions,
+      annoRiferimentoCorrente
+    } from '../js/report-time-range.js';
     import {
       loadMagazzinoPeriodBundle,
       assembleMagazzinoFromBundle,
@@ -432,16 +438,16 @@
     }
 
     function fillYearSelect() {
-      const y = new Date().getFullYear();
+      const modo = selMode.value === 'solar' ? 'solare' : 'agraria';
+      const opts = annoRiferimentoOptions(new Date(), modo, { n: 8 });
       selYear.innerHTML = '';
-      for (let i = 0; i < 8; i++) {
-        const yy = y - i;
+      for (const opt of opts) {
         const o = document.createElement('option');
-        o.value = String(yy);
-        o.textContent = String(yy);
+        o.value = String(opt.value);
+        o.textContent = modo === 'agraria' ? `Annata agraria ${opt.label}` : opt.label;
         selYear.appendChild(o);
       }
-      selYear.value = String(y);
+      selYear.value = String(annoRiferimentoCorrente(new Date(), modo));
     }
 
     function currentPeriodBounds() {
@@ -452,11 +458,11 @@
         if (a > b) { const x = a; a = b; b = x; }
         return { start: a, end: b, label: formatRangeIt(a, b) };
       }
-      const refY = parseInt(selYear.value, 10) || new Date().getFullYear();
+      const refY = parseInt(selYear.value, 10) || annoRiferimentoCorrente(new Date(), mode === 'solar' ? 'solare' : 'agraria');
       if (mode === 'solar') {
         return getSolarYearBounds(new Date(refY, 5, 15));
       }
-      return getAgrarianYearBounds(new Date(refY, 10, 15));
+      return getAgrarianBoundsByEndYear(refY);
     }
 
     function updatePeriodUi() {
@@ -1129,7 +1135,10 @@
       updatePeriodUi();
       refreshReport({ forceReload: true });
     }
-    selMode.addEventListener('change', onPeriodChange);
+    selMode.addEventListener('change', () => {
+      fillYearSelect();
+      onPeriodChange();
+    });
     selYear.addEventListener('change', onPeriodChange);
     dateFrom.addEventListener('change', onPeriodChange);
     dateTo.addEventListener('change', onPeriodChange);

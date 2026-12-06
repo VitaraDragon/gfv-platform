@@ -275,7 +275,13 @@
     import { initializeTenantService, setCurrentTenantId, getCurrentTenant } from '../../../core/services/tenant-service.js';
     import { hasReportModuleAccess } from '../services/report-service.js';
     import { canAccessStrategicReports } from '../js/report-access.js';
-    import { getAgrarianYearBounds, getSolarYearBounds, formatRangeIt } from '../js/report-time-range.js';
+    import {
+      getAgrarianBoundsByEndYear,
+      getSolarYearBounds,
+      formatRangeIt,
+      annoRiferimentoOptions,
+      annoRiferimentoCorrente
+    } from '../js/report-time-range.js';
     import {
       resolveSintesiContext,
       loadRegistroConsegneBundle,
@@ -331,15 +337,16 @@
     }
 
     function fillYearSelect() {
-      const yNow = new Date().getFullYear();
+      const modo = currentMode();
+      const opts = annoRiferimentoOptions(new Date(), modo, { n: 8 });
       selYear.innerHTML = '';
-      for (let y = yNow + 1; y >= yNow - 8; y -= 1) {
+      for (const opt of opts) {
         const o = document.createElement('option');
-        o.value = String(y);
-        o.textContent = String(y);
-        if (y === yNow) o.selected = true;
+        o.value = String(opt.value);
+        o.textContent = modo === 'agraria' ? `Annata agraria ${opt.label}` : opt.label;
         selYear.appendChild(o);
       }
+      selYear.value = String(annoRiferimentoCorrente(new Date(), modo));
     }
 
     function currentMode() {
@@ -347,15 +354,15 @@
     }
 
     function currentYear() {
-      return Number(selYear.value) || new Date().getFullYear();
+      return Number(selYear.value) || annoRiferimentoCorrente(new Date(), currentMode());
     }
 
     function currentPeriodBounds() {
-      const year = currentYear();
+      const refY = currentYear();
       if (selMode.value === 'solar') {
-        return getSolarYearBounds(new Date(year, 6, 1));
+        return getSolarYearBounds(new Date(refY, 6, 1));
       }
-      return getAgrarianYearBounds(new Date(year, 0, 15));
+      return getAgrarianBoundsByEndYear(refY);
     }
 
     function syncPeriodUi() {
@@ -828,9 +835,12 @@
     document.getElementById('drawer-next')?.addEventListener('click', () => navigateArea(1));
     btnExport.addEventListener('click', () => { exportExcel().catch((e) => console.error(LOG, e)); });
 
-    for (const el of [selMode, selYear]) {
-      el.addEventListener('change', () => { syncPeriodUi(); refreshReport(); });
-    }
+    selMode.addEventListener('change', () => {
+      fillYearSelect();
+      syncPeriodUi();
+      refreshReport();
+    });
+    selYear.addEventListener('change', () => { syncPeriodUi(); refreshReport(); });
     window.addEventListener('resize', () => {
       if (!selectedAreaId || !cached) return;
       openAreaDetail(selectedAreaId);

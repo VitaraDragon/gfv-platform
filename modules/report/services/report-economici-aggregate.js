@@ -149,6 +149,22 @@ export function chiaveLavoroDiario(terrenoId, dataIso, tipoLavoro) {
   return `${String(terrenoId || '')}|${String(dataIso || '')}|${String(tipoLavoro || '').trim().toLowerCase()}`;
 }
 
+/**
+ * Costo manodopera noto (anche se parziale): null solo se manca tutto.
+ * @param {{ costoManodopera?: number|null, missingManodopera?: boolean }} src
+ * @returns {number|null}
+ */
+function costoManoKnownOrNull(src) {
+  const missing = !!(src && src.missingManodopera);
+  const raw = src && src.costoManodopera != null ? Number(src.costoManodopera) : null;
+  if (missing) {
+    if (raw != null && !Number.isNaN(raw) && raw > 0) return raw;
+    return null;
+  }
+  if (raw != null && !Number.isNaN(raw)) return raw;
+  return 0;
+}
+
 /** Intervallo campagna agricola IT (1 set – 31 ago), come seminativo/orticole. */
 export function intervalloCampagnaLabel(label) {
   const match = String(label || '').match(/(\d{4})\s*\/\s*(\d{4})/);
@@ -373,7 +389,7 @@ export function aggregateEconomiciRows(lines, filters = {}) {
     const label = `${row.terrenoNome} · ${coltura}`;
     mergeCostAcc(
       row.mano,
-      line.missingManodopera ? null : line.costoManodopera,
+      line.costoManodopera,
       !!line.missingManodopera,
       line.missingManodopera ? `manodopera (${label})` : null
     );
@@ -639,12 +655,13 @@ export function buildEconomiciLines(input = {}) {
       coltura: resolve(lav.terrenoId, dataIso, lav),
       ettari: terreno.stato === 'archiviato' ? 0 : (terreno.superficie != null ? Number(terreno.superficie) : null),
       ore: Number(lav.ore) || 0,
-      costoManodopera: lav.missingManodopera ? null : (lav.costoManodopera != null ? Number(lav.costoManodopera) : 0),
+      costoManodopera: costoManoKnownOrNull(lav),
       costoMacchine: lav.missingMacchine ? null : (lav.costoMacchine != null ? Number(lav.costoMacchine) : 0),
       costoProdotti: 0,
       costoCarburante: 0,
       missingManodopera: !!lav.missingManodopera,
       missingMacchine: !!lav.missingMacchine,
+      oreSenzaTariffa: Number(lav.oreSenzaTariffa) || 0,
       notes: lav.notes || []
     });
   }
@@ -663,12 +680,13 @@ export function buildEconomiciLines(input = {}) {
       coltura: resolve(att.terrenoId, dataIso, att),
       ettari: terreno.stato === 'archiviato' ? 0 : (terreno.superficie != null ? Number(terreno.superficie) : null),
       ore: Number(att.ore) || 0,
-      costoManodopera: att.missingManodopera ? null : (att.costoManodopera != null ? Number(att.costoManodopera) : 0),
+      costoManodopera: costoManoKnownOrNull(att),
       costoMacchine: att.missingMacchine ? null : (att.costoMacchine != null ? Number(att.costoMacchine) : 0),
       costoProdotti: 0,
       costoCarburante: 0,
       missingManodopera: !!att.missingManodopera,
       missingMacchine: !!att.missingMacchine,
+      oreSenzaTariffa: Number(att.oreSenzaTariffa) || 0,
       notes: att.notes || []
     });
   }
@@ -1204,7 +1222,7 @@ export function buildEconomiciVoci(input = {}) {
           origine: 'lavoro',
           categoria: 'manodopera',
           descrizione: tipo,
-          importo: lav.missingManodopera ? null : lav.costoManodopera,
+          importo: costoManoKnownOrNull(lav),
           prezzoMancante: !!lav.missingManodopera,
           sourceId: lav.id || null
         });
@@ -1265,7 +1283,7 @@ export function buildEconomiciVoci(input = {}) {
           origine: 'diario',
           categoria: 'manodopera',
           descrizione: tipo,
-          importo: att.missingManodopera ? null : att.costoManodopera,
+          importo: costoManoKnownOrNull(att),
           prezzoMancante: !!att.missingManodopera,
           sourceId: att.id || null
         });
@@ -1635,14 +1653,25 @@ export function assembleEconomiciReport(input = {}, filters = {}) {
   const allVoci = input.voci || buildEconomiciVoci(input);
   const { rows, notes } = aggregateEconomiciRows(lines, filters);
   const voci = filterEconomiciVoci(allVoci, filters);
+  const oreSenzaLines = (lines || []).reduce((s, l) => s + (Number(l && l.oreSenzaTariffa) || 0), 0);
+  /** @type {string[]} */
+  const notesOut = [...(notes || [])];
+  if (oreSenzaLines > 0) {
+    const rounded = euro(oreSenzaLines) || 0;
+    const nLabel = Number.isInteger(rounded)
+      ? String(rounded)
+      : String(rounded).replace('.', ',');
+    notesOut.push(`${nLabel} h senza tariffa escluse`);
+  }
   return {
     rows,
     byColtura: totalsByColtura(rows),
     totaleAzienda: companyTotal(rows),
-    notes,
+    notes: notesOut,
     voci,
     lines,
-    allVoci
+    allVoci,
+    oreSenzaTariffa: euro(oreSenzaLines) || 0
   };
 }
 

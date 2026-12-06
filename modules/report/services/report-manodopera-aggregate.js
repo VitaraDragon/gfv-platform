@@ -636,6 +636,15 @@ export function assembleManodoperaReport(input, filters = {}) {
   if (byOperaio.some((r) => r.tariffaMissing) || byTerreno.some((r) => r.note)) {
     notes.push('Tariffa oraria non impostata: i costi con * sono parziali o mancanti (mai zero silenzioso).');
   }
+  const oreSenza = (filtered || []).reduce((s, l) => {
+    if (l && (l.tariffaMissing || l.costo == null) && Number(l.ore) > 0) return s + (Number(l.ore) || 0);
+    return s;
+  }, 0);
+  if (oreSenza > 0) {
+    const rounded = euro(oreSenza) || 0;
+    const nLabel = Number.isInteger(rounded) ? String(rounded) : String(rounded).replace('.', ',');
+    notes.push(`${nLabel} h senza tariffa escluse`);
+  }
   if (input.hasCaposquadraData === false) {
     notes.push('Nessun lavoro con caposquadra nel periodo filtrato.');
   }

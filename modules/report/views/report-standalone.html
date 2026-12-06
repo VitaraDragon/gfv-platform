@@ -302,7 +302,11 @@
     import { initializeTenantService, setCurrentTenantId } from '../../../core/services/tenant-service.js';
     import { hasReportModuleAccess } from '../services/report-service.js';
     import { canAccessStrategicReports } from '../js/report-access.js';
-    import { formatRangeIt } from '../js/report-time-range.js';
+    import {
+      formatRangeIt,
+      annoRiferimentoOptions,
+      annoRiferimentoCorrente
+    } from '../js/report-time-range.js';
     import {
       resolveVignetoReportContext,
       loadVignetoRegistroBundle,
@@ -368,17 +372,20 @@
     }
 
     function currentYear() {
-      return Number(selYear.value) || new Date().getFullYear();
+      return Number(selYear.value) || annoRiferimentoCorrente(new Date(), currentMode());
     }
 
     function fillYearSelect() {
-      const yNow = new Date().getFullYear();
-      const opts = [];
-      for (let y = yNow + 1; y >= yNow - 12; y -= 1) {
-        opts.push(`<option value="${y}">${y}</option>`);
+      const modo = currentMode();
+      const opts = annoRiferimentoOptions(new Date(), modo, { n: 12 });
+      selYear.innerHTML = '';
+      for (const opt of opts) {
+        const o = document.createElement('option');
+        o.value = String(opt.value);
+        o.textContent = modo === 'agraria' ? `Annata agraria ${opt.label}` : opt.label;
+        selYear.appendChild(o);
       }
-      selYear.innerHTML = opts.join('');
-      selYear.value = String(yNow);
+      selYear.value = String(annoRiferimentoCorrente(new Date(), modo));
     }
 
     function fillVignetoSelect(list) {
@@ -1006,7 +1013,12 @@
     document.getElementById('drawer-next')?.addEventListener('click', () => navigateRow(1));
     btnExport.addEventListener('click', () => { exportExcel().catch((e) => console.error(LOG, e)); });
 
-    for (const el of [selMode, selYear, selVigneto]) {
+    selMode.addEventListener('change', () => {
+      fillYearSelect();
+      syncPeriodUi();
+      refreshReport();
+    });
+    for (const el of [selYear, selVigneto]) {
       el.addEventListener('change', () => { syncPeriodUi(); refreshReport(); });
     }
     window.addEventListener('resize', () => {

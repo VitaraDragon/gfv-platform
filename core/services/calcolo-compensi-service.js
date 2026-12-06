@@ -57,6 +57,64 @@ export async function getTariffaOperaio(tenantId, operaio) {
 }
 
 /**
+ * Tariffa operaio solo se configurata (personalizzata o tipo in tenants/.../tariffe/operai).
+ * Nessun default 10/12/15. Usata dai Report; i compensi restano su getTariffaOperaio.
+ * @param {string} tenantId
+ * @param {Object} operaio
+ * @returns {Promise<number|null>}
+ */
+export async function getTariffaOperaioConfigurata(tenantId, operaio) {
+  try {
+    if (!operaio) return null;
+    if (operaio.tariffaPersonalizzata !== null && operaio.tariffaPersonalizzata !== undefined
+      && operaio.tariffaPersonalizzata !== '') {
+      const n = Number(operaio.tariffaPersonalizzata);
+      return Number.isNaN(n) ? null : n;
+    }
+    if (!operaio.tipoOperaio || !tenantId) return null;
+    const { getDb, doc, getDoc } = await import('./firebase-service.js');
+    const db = getDb();
+    if (!db) return null;
+    const tariffeRef = doc(db, `tenants/${tenantId}/tariffe`, 'operai');
+    const tariffeSnap = await getDoc(tariffeRef);
+    if (!tariffeSnap.exists()) return null;
+    const tariffe = tariffeSnap.data() || {};
+    const raw = tariffe[operaio.tipoOperaio];
+    if (raw == null || raw === '') return null;
+    const n = Number(raw);
+    return Number.isNaN(n) ? null : n;
+  } catch (error) {
+    console.error('Errore recupero tariffa operaio configurata:', error);
+    return null;
+  }
+}
+
+/**
+ * Tariffa proprietario solo se presente in tenants/.../tariffe/proprietario.
+ * @param {string} tenantId
+ * @returns {Promise<number|null>}
+ */
+export async function getTariffaProprietarioConfigurata(tenantId) {
+  try {
+    if (!tenantId) return null;
+    const { getDb, doc, getDoc } = await import('./firebase-service.js');
+    const db = getDb();
+    if (!db) return null;
+    const tariffeRef = doc(db, `tenants/${tenantId}/tariffe`, 'proprietario');
+    const tariffeSnap = await getDoc(tariffeRef);
+    if (!tariffeSnap.exists()) return null;
+    const tariffe = tariffeSnap.data() || {};
+    const raw = tariffe.tariffaOraria != null ? tariffe.tariffaOraria : tariffe.tariffa;
+    if (raw == null || raw === '') return null;
+    const n = Number(raw);
+    return Number.isNaN(n) ? null : n;
+  } catch (error) {
+    console.error('Errore recupero tariffa proprietario configurata:', error);
+    return null;
+  }
+}
+
+/**
  * Calcola compensi per operai in un periodo
  * @param {string} tenantId - ID tenant
  * @param {Date} dataInizio - Data inizio periodo
