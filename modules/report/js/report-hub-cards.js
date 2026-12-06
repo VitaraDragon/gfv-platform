@@ -82,10 +82,9 @@ export function buildReportSectionCards(activeModules) {
   rows.push({
     id: 'sintesi',
     title: 'Sintesi',
-    desc: 'Visione trasversale tra moduli (in progettazione).',
-    href: '#',
-    icon: '📈',
-    soon: true
+    desc: 'Ricavi dal registro, costi e margine per area, con confronto fra annate e export Excel.',
+    href: './report-sintesi-standalone.html',
+    icon: '📈'
   });
   rows.push({
     id: 'economici',

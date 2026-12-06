@@ -920,6 +920,7 @@ export {
   buildEconomiciVoci,
   totalsByColtura,
   companyTotal,
+  sumCostsFromRows,
   prodottoCostFromTrattamento,
   prodottoVociFromTrattamento,
   splitCostoProdottoCarburanteFromTrattamento,
