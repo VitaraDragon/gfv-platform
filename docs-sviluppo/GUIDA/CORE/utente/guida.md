@@ -401,6 +401,8 @@ Quando pubblichiamo una versione nuova dell’app, in fondo allo schermo compare
 
 La conversazione con **Tony** non si perde: dopo il ricaricamento la chat riparte con i messaggi di prima, anche se avete confermato **Aggiorna** nella domanda. La barra usa la lingua scelta nella versione mobile di campo (italiano, romeno, inglese, albanese, francese).
 
+Potete entrare anche mentre è in corso un aggiornamento: l’accesso arriva in fondo e la pagina non si ricarica a metà del login. Se l’attesa si prolunga (circa 10 secondi) l’app riprende l’aggiornamento.
+
 ---
 
 ## Mini-guida: accedere, password e aziende
@@ -409,7 +411,8 @@ La conversazione con **Tony** non si perde: dopo il ricaricamento la chat ripart
 1. Aprite la pagina di **accesso** dell’app.  
 2. Inserite **email** e **password** dell’account.  
 3. Se non ricordate la password: link **Password dimenticata?** → inserite l’email → ricevete le istruzioni per reimpostarla (controllate anche lo spam).  
-4. Se email o password non sono corrette, l’app lo dice in italiano («Email o password errati»); con troppi tentativi o rete assente vi indica di riprovare più tardi o di controllare la connessione. Con **Esci** (Logout) tornate al login senza messaggi di sessione persa.
+4. Se email o password non sono corrette, l’app lo dice in italiano («Email o password errati»); con troppi tentativi o rete assente vi indica di riprovare più tardi o di controllare la connessione. Con **Esci** (Logout) tornate al login senza messaggi di sessione persa.  
+5. Potete entrare anche mentre è in corso un aggiornamento: l’accesso arriva in fondo e la pagina non si ricarica a metà del login. Se l’attesa si prolunga (circa 10 secondi) l’app riprende l’aggiornamento.
 
 **Se l’app vi riporta al login con un messaggio:**
 - «La sessione non è stata conservata: riprova; se sei in incognito usa una finestra normale.» → rifate l’accesso; se usate una finestra in incognito, aprite GFV in una finestra normale.

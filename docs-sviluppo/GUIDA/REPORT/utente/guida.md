@@ -10,6 +10,7 @@ Il modulo **Report** raccoglie viste e export per area (terreni, colture, …). 
 2. Aprite **Terreni** (report campi). **[Impara qui](#mini-guida-report-terreni)**  
 3. Aprite **Economici** per i costi per terreno/coltura. **[Impara qui](#mini-guida-report-economici)**  
 4. Se avete **Vigneto**, usate la card **Vigneto** per gli export MVP. **[Impara qui](#mini-guida-report-vigneto)**  
+5. Se avete **Conto terzi**, aprite la card **Conto terzi** per i totali e i grafici dell’annata. **[Impara qui](#mini-guida-report-conto-terzi)**  
 
 ---
 
@@ -21,7 +22,8 @@ Il modulo **Report** raccoglie viste e export per area (terreni, colture, …). 
 | Report Terreni | [Impara qui](#mini-guida-report-terreni) |
 | Report Economici | [Impara qui](#mini-guida-report-economici) |
 | Report Vigneto | [Impara qui](#mini-guida-report-vigneto) |
-| Aree in sviluppo | [Impara qui](#aree-in-sviluppo) |
+| Report Conto terzi | [Impara qui](#mini-guida-report-conto-terzi) |
+| Altre aree | [Impara qui](#aree-disponibili) |
 
 ---
 
@@ -65,9 +67,23 @@ Compare solo se il modulo **Vigneto** è attivo. Apre la vista report vigneto (e
 
 ---
 
+## Mini-guida report Conto terzi
+
+Compare se i moduli **Report** e **Conto terzi** sono attivi. Dall’hub toccate **Conto terzi**.
+
+1. Scegliete i **filtri** (periodo, cliente, tipo lavoro, stato preventivo) come da etichette in pagina.  
+2. In alto vedete i **riquadri**: ricavi, costi, margine, **Superficie servita** (terreni contati una volta), **Ettari lavorati** (somma dei passaggi) e **€/ha**. Il **€/ha** è calcolato sugli **ettari lavorati** (non sulla superficie servita). Se gli ettari lavorati sono zero, il €/ha resta vuoto. Gli ettari in pagina hanno sempre due decimali (es. 7,00).  
+3. La tabella **Per cliente** e, sul telefono, le **schede** ripetono entrambe le misure di ettari. Aprendo un cliente, il **cassetto** elenca i lavori: la colonna **Preventivo** mostra intero il numero `PREV-…` (non si spezza sul trattino); «quota di» e «(n lavori)» possono andare a capo. Le colonne **Tipo** e **Terreno** vanno a capo (es. «Vendemmia Meccanica» su due righe); il badge **Senza prev.** resta su una riga.  
+4. I **grafici** usano la palette condivisa dei report: nel mensile **Ricavi** e **Costi** hanno due colori fissi e contrastanti; i clienti del grafico a barre usano gli altri colori senza ripetizioni nello stesso grafico («Altri» resta grigio).  
+5. **Esporta Excel** esporta ciò che vedete (KPI, Per cliente, Lavori, Note). Nei fogli KPI / Per cliente / Lavori gli ettari sono in formato `0.00`. Nel foglio **Note** leggete: «Superficie servita = terreni contati una volta; Ettari lavorati = somma dei passaggi; €/ha sugli ettari lavorati».
+
+I clienti, i preventivi e le tariffe restano nel modulo **Conto terzi**; questa pagina è solo il riepilogo dell’annata.
+
+---
+
 ## Aree disponibili
 
-Le sezioni **Frutteto**, **Magazzino**, **Manodopera**, **Conto terzi** e **Sintesi** trasversale sono attive e raccolgono dati e statistiche specifiche per ogni area. Ogni sezione presenta indicatori, conteggi e viste dedicate all'area di competenza.
+Le sezioni **Frutteto**, **Magazzino**, **Manodopera** e **Sintesi** trasversale sono attive e raccolgono dati e statistiche specifiche per ogni area. **Conto terzi** è descritto nella [mini-guida Report Conto terzi](#mini-guida-report-conto-terzi).
 
 ---
 
