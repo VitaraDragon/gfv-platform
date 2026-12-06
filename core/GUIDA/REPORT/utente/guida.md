@@ -9,7 +9,7 @@ Il modulo **Report** raccoglie viste e export per area (terreni, colture, …). 
 1. **Pulsante moduli** (graffetta in alto a sinistra) → **Report** → hub. **[Impara qui](#mini-guida-hub-report)**  
 2. Aprite **Terreni** (report campi). **[Impara qui](#mini-guida-report-terreni)**  
 3. Aprite **Economici** per i costi per terreno/coltura. **[Impara qui](#mini-guida-report-economici)**  
-4. Se avete **Vigneto**, usate la card **Vigneto** per gli export MVP. **[Impara qui](#mini-guida-report-vigneto)**  
+4. Se avete **Vigneto**, usate la card **Vigneto** per produzione, ricavi dal registro, costi e margine. **[Impara qui](#mini-guida-report-vigneto)**  
 5. Se avete **Conto terzi**, aprite la card **Conto terzi** per i totali e i grafici dell’annata. **[Impara qui](#mini-guida-report-conto-terzi)**  
 6. Aprite **Sintesi** per ricavi, costi e margine per area con confronto fra annate. **[Impara qui](#mini-guida-report-sintesi)**  
 
@@ -65,7 +65,14 @@ Il modulo **Report** raccoglie viste e export per area (terreni, colture, …). 
 
 ## Mini-guida report Vigneto
 
-Compare solo se il modulo **Vigneto** è attivo. Apre la vista report vigneto (export/tabelle vendemmie e lavori — MVP). Senza Vigneto la card non viene proposta.
+Compare solo se il modulo **Vigneto** è attivo. Dall’hub toccate **Vigneto** (riservata a Manager e Amministratore). Senza Vigneto la card non viene proposta.
+
+1. Scegliete il **tipo periodo** (annata agraria 11 nov–10 nov oppure anno solare), l’**anno di riferimento** e, se serve, un **vigneto** (Tutti o singolo). Non c’è intervallo personalizzato.  
+2. In alto i **riquadri**: produzione (q), resa (q/ha), ricavi certi, quota stimata (stima), costi e margine, ciascuno con la variazione rispetto all’annata precedente. Produzione e resa arrivano dalle **vendemmie** dell’annata. I **ricavi certi** arrivano solo dal registro **Vendite ed entrate** (vendite di prodotto collegate al vigneto, imponibile, IVA esclusa). Senza vendite compare «—» e un **avviso** in pagina e nel cassetto. La **quota stimata** da acconti e saldi resta separata e **non** entra nei ricavi certi né nel margine.  
+3. Il **margine** è ricavi certi meno costi (allineati al Report Economici). Se mancano i ricavi, i costi sono parziali o condivisi tra più vigneti sullo stesso terreno, il margine resta «—».  
+4. I **grafici** mostrano produzione per annata, ricavi certi per annata (impilati per vigneto; senza vendite nessuna barra) e costi per categoria (annata scelta rispetto alla precedente). La categoria **Macchine** compare solo con **Parco Macchine**.  
+5. Tabella su desktop e **schede** sul telefono; toccando un vigneto si apre il **cassetto** con la serie per annata, i costi per categoria e l’elenco vendemmie (con «Costo vendemmia»).  
+6. **Esporta Excel** esporta ciò che vedete: fogli KPI, Per vigneto, Confronto annate, Vendemmie e Note (quota in colonne «stima»).
 
 ---
 

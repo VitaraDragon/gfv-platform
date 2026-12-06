@@ -28,7 +28,7 @@ export function buildReportSectionCards(activeModules) {
     rows.push({
       id: 'vigneto',
       title: 'Vigneto',
-      desc: 'Export e tabelle vendemmie/lavori (MVP esistente).',
+      desc: 'Produzione, resa, ricavi dal registro, costi e margine per vigneto, con confronto fra annate e export Excel.',
       href: './report-standalone.html',
       icon: '🍇'
     });

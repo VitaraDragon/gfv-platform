@@ -27,6 +27,13 @@ describe('report-hub-cards', () => {
     expect(fru.desc).toMatch(/ricavi dal registro/i);
   });
 
+  it('card Vigneto non è più MVP e menziona ricavi dal registro', () => {
+    const vig = buildReportSectionCards(['vigneto']).find((c) => c.id === 'vigneto');
+    expect(vig.href).toBe('./report-standalone.html');
+    expect(vig.desc).toMatch(/ricavi dal registro/i);
+    expect(vig.desc).not.toMatch(/MVP/i);
+  });
+
   it('card Sintesi attiva con href alla pagina (non soon)', () => {
     const syn = buildReportSectionCards([]).find((c) => c.id === 'sintesi');
     expect(syn).toBeTruthy();
