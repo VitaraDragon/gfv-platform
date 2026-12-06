@@ -3,7 +3,7 @@
  * Nessuna I/O: pensato per unit test.
  *
  * Produzione da raccolte; costi da aggregaSpeseFruttetoAnno (passati già calcolati).
- * Ricavo solo se la raccolta ha prezzoVendita; altrimenti null + *.
+ * Ricavi certi dal registro Vendite ed entrate; quota stimata da acconti/saldi a parte.
  * Costo orario mancante → null / partial + *.
  *
  * @module modules/report/services/report-frutteto-aggregate
@@ -14,6 +14,10 @@ import {
   euro,
   sumNullable
 } from './report-economici-aggregate.js';
+import {
+  aggregaRicaviPerModulo,
+  quotaStimataConferimenti
+} from './report-ricavi-registro.js';
 
 /** 1 quintale = 100 kg */
 export const KG_PER_Q = 100;
@@ -190,31 +194,16 @@ export function euroPerQ(costi, produzioneQ) {
 }
 
 /**
- * Ricavo registrato sulla raccolta: solo se c’è prezzoVendita.
- * Non stima prezzi. ricavo 0 senza prezzo → null.
- *
- * @param {object|null|undefined} raccolta
- * @returns {{ ricavo: number|null, senzaPrezzo: boolean, prezzoVendita: number|null }}
+ * Prezzo medio €/kg da ricavo collegato alla raccolta.
+ * @param {number|null|undefined} ricavo
+ * @param {number|null|undefined} quantitaKg
+ * @returns {number|null}
  */
-export function ricavoFromRaccolta(raccolta) {
-  if (!raccolta) {
-    return { ricavo: null, senzaPrezzo: true, prezzoVendita: null };
-  }
-  const prezzo = raccolta.prezzoVendita;
-  if (prezzo == null || prezzo === '' || Number.isNaN(Number(prezzo)) || !(Number(prezzo) > 0)) {
-    return { ricavo: null, senzaPrezzo: true, prezzoVendita: null };
-  }
-  const p = Number(prezzo);
-  const kg = Number(raccolta.quantitaKg) || 0;
-  let ricavo = raccolta.ricavo;
-  if (ricavo == null || ricavo === '' || Number.isNaN(Number(ricavo))) {
-    ricavo = p * kg;
-  }
-  return {
-    ricavo: euro(Number(ricavo)),
-    senzaPrezzo: false,
-    prezzoVendita: p
-  };
+export function prezzoMedioEuroKg(ricavo, quantitaKg) {
+  if (ricavo == null || Number.isNaN(Number(ricavo))) return null;
+  const kg = Number(quantitaKg);
+  if (!kg || kg <= 0 || Number.isNaN(kg)) return null;
+  return euro(Number(ricavo) / kg);
 }
 
 /**
@@ -282,9 +271,9 @@ export function combineSpeseFrutteto(parts = {}) {
 }
 
 /**
- * Arricchisce una raccolta con ricavo, scarto %, resa.
+ * Arricchisce una raccolta con scarto %, resa e (opzionale) ricavo dal registro.
  * @param {object} raccolta
- * @param {{ fruttetoNome?: string }} [ctx]
+ * @param {{ fruttetoNome?: string, ricavo?: number|null }} [ctx]
  */
 export function enrichRaccolta(raccolta, ctx = {}) {
   if (!raccolta) return null;
@@ -292,7 +281,9 @@ export function enrichRaccolta(raccolta, ctx = {}) {
   const kg = raccolta.quantitaKg != null ? Number(raccolta.quantitaKg) : 0;
   const ha = raccolta.quantitaEttari != null ? Number(raccolta.quantitaEttari) : null;
   const scartoKg = raccolta.scartoTotaleKg != null ? Number(raccolta.scartoTotaleKg) : 0;
-  const ric = ricavoFromRaccolta(raccolta);
+  const ricavo = ctx.ricavo != null && !Number.isNaN(Number(ctx.ricavo))
+    ? euro(Number(ctx.ricavo))
+    : null;
   const resaStored = raccolta.resaKgHa != null && !Number.isNaN(Number(raccolta.resaKgHa))
     ? Number(raccolta.resaKgHa)
     : null;
@@ -319,9 +310,9 @@ export function enrichRaccolta(raccolta, ctx = {}) {
       : null,
     calibro: raccolta.calibro || null,
     costoTotaleRaccolta: raccolta.costoTotale != null ? euro(Number(raccolta.costoTotale)) : 0,
-    prezzoVendita: ric.prezzoVendita,
-    ricavo: ric.ricavo,
-    senzaPrezzo: ric.senzaPrezzo,
+    prezzoMedioEuroKg: prezzoMedioEuroKg(ricavo, kg),
+    ricavo,
+    senzaEntrate: ricavo == null,
     note: raccolta.note || ''
   };
 }
@@ -342,11 +333,18 @@ export function filterRaccolte(raccolte, filters = {}) {
 
 /**
  * Aggrega per frutteto.
+ * Ricavi certi e quota stimata arrivano da Map (registro), non dalle raccolte.
+ *
  * @param {Array<object>} raccolte enriched
  * @param {Map<string, object>|Record<string, object>} speseByFruttetoId
  * @param {Map<string, object>|Record<string, object>} fruttetoById
+ * @param {{
+ *   ricaviByFruttetoId?: Map<string, { ricavi: number, nEntrate?: number }>,
+ *   quotaByFruttetoId?: Map<string, { quotaEuro: number|null, senzaIncassi?: boolean }>,
+ *   quotaDisabled?: boolean
+ * }} [opts]
  */
-export function aggregateByFrutteto(raccolte, speseByFruttetoId, fruttetoById) {
+export function aggregateByFrutteto(raccolte, speseByFruttetoId, fruttetoById, opts = {}) {
   /** @type {Map<string, object>} */
   const speseMap = speseByFruttetoId instanceof Map
     ? speseByFruttetoId
@@ -355,6 +353,15 @@ export function aggregateByFrutteto(raccolte, speseByFruttetoId, fruttetoById) {
   const fruMap = fruttetoById instanceof Map
     ? fruttetoById
     : new Map(Object.entries(fruttetoById || {}));
+  /** @type {Map<string, { ricavi: number, nEntrate?: number }>} */
+  const ricaviMap = opts.ricaviByFruttetoId instanceof Map
+    ? opts.ricaviByFruttetoId
+    : new Map(Object.entries(opts.ricaviByFruttetoId || {}));
+  /** @type {Map<string, { quotaEuro: number|null, senzaIncassi?: boolean }>} */
+  const quotaMap = opts.quotaByFruttetoId instanceof Map
+    ? opts.quotaByFruttetoId
+    : new Map(Object.entries(opts.quotaByFruttetoId || {}));
+  const quotaDisabled = !!opts.quotaDisabled;
 
   /** @type {Map<string, object>} */
   const buckets = new Map();
@@ -373,9 +380,6 @@ export function aggregateByFrutteto(raccolte, speseByFruttetoId, fruttetoById) {
         produzioneKg: 0,
         scartoKg: 0,
         nRaccolte: 0,
-        ricavi: 0,
-        knownRicavi: 0,
-        missRicavi: false,
         specieSet: new Set(),
         varietaSet: new Set()
       };
@@ -392,15 +396,9 @@ export function aggregateByFrutteto(raccolte, speseByFruttetoId, fruttetoById) {
     b.scartoKg += Number(r.scartoTotaleKg) || 0;
     if (r.specie) b.specieSet.add(String(r.specie));
     if (r.varieta) b.varietaSet.add(String(r.varieta));
-    if (r.senzaPrezzo || r.ricavo == null) {
-      b.missRicavi = true;
-    } else {
-      b.ricavi += Number(r.ricavo) || 0;
-      b.knownRicavi += 1;
-    }
   }
 
-  // Frutteti con costi nel periodo ma senza raccolte (stesso filtro fruttetoId)
+  // Frutteti con costi nel periodo ma senza raccolte
   for (const [fid, speseRaw] of speseMap.entries()) {
     if (!fid) continue;
     if (buckets.has(fid)) continue;
@@ -411,31 +409,50 @@ export function aggregateByFrutteto(raccolte, speseByFruttetoId, fruttetoById) {
     ensure(fid);
   }
 
+  // Frutteti con sole vendite o sola quota stimata
+  for (const fid of ricaviMap.keys()) {
+    if (fid) ensure(fid);
+  }
+  if (!quotaDisabled) {
+    for (const fid of quotaMap.keys()) {
+      if (fid) ensure(fid);
+    }
+  }
+
   const out = [];
   for (const b of buckets.values()) {
     const speseRaw = speseMap.get(String(b.fruttetoId)) || {};
     const combined = combineSpeseFrutteto(speseRaw);
     const produzioneQ = kgToQ(b.produzioneKg) || 0;
-    const ricaviVal = b.knownRicavi === 0
-      ? (b.missRicavi ? null : 0)
-      : euro(b.ricavi);
-    const partialRicavi = b.knownRicavi > 0 && b.missRicavi;
+    const ricBucket = ricaviMap.get(String(b.fruttetoId));
+    // Nessuna vendita → null («—»), non 0
+    const ricaviVal = ricBucket ? (euro(ricBucket.ricavi) ?? 0) : null;
+    const senzaEntrate = ricaviVal == null;
     const costi = combined.value;
     const partialCosti = combined.partial;
 
+    let quotaStimata = null;
+    let quotaStimataSenzaIncassi = false;
+    if (quotaDisabled) {
+      quotaStimata = null;
+      quotaStimataSenzaIncassi = false;
+    } else {
+      const qBucket = quotaMap.get(String(b.fruttetoId));
+      if (qBucket) {
+        quotaStimataSenzaIncassi = !!qBucket.senzaIncassi && qBucket.quotaEuro == null;
+        quotaStimata = qBucket.quotaEuro == null ? null : euro(qBucket.quotaEuro);
+      }
+    }
+
     let margine = null;
     let partialMargine = false;
-    // Margine solo se ricavi completi (nessun * sui ricavi)
-    if (ricaviVal == null || partialRicavi || costi == null) {
+    // Margine = ricavi certi − costi; quota stimata non entra
+    if (ricaviVal == null || costi == null || partialCosti) {
       margine = null;
       partialMargine = true;
     } else {
       margine = euro(Number(ricaviVal) - Number(costi));
-      partialMargine = partialCosti;
-      if (partialCosti) {
-        margine = null;
-        partialMargine = true;
-      }
+      partialMargine = false;
     }
 
     const specieLabel = b.specieSet.size
@@ -461,8 +478,10 @@ export function aggregateByFrutteto(raccolte, speseByFruttetoId, fruttetoById) {
       partialCosti,
       euroPerQ: euroPerQ(costi, produzioneQ),
       ricavi: ricaviVal,
-      partialRicavi,
-      senzaPrezzo: b.missRicavi,
+      partialRicavi: false,
+      senzaEntrate,
+      quotaStimata,
+      quotaStimataSenzaIncassi,
       margine,
       partialMargine,
       nRaccolte: b.nRaccolte,
@@ -620,7 +639,8 @@ export function buildFruttetoKpi(byFrutteto, raccolte) {
   let missC = false;
   let ricavi = 0;
   let knownR = 0;
-  let missR = false;
+  let quota = 0;
+  let knownQ = 0;
   const frutteti = new Set();
 
   for (const r of byFrutteto || []) {
@@ -636,20 +656,22 @@ export function buildFruttetoKpi(byFrutteto, raccolte) {
       knownC += 1;
       if (r.partialCosti) missC = true;
     }
-    if (r.ricavi == null) {
-      if (r.partialRicavi || r.nRaccolte > 0) missR = true;
-    } else {
+    if (r.ricavi != null && !Number.isNaN(Number(r.ricavi))) {
       ricavi += Number(r.ricavi) || 0;
       knownR += 1;
-      if (r.partialRicavi) missR = true;
+    }
+    if (r.quotaStimata != null && !Number.isNaN(Number(r.quotaStimata))) {
+      quota += Number(r.quotaStimata) || 0;
+      knownQ += 1;
     }
   }
 
   const produzioneQ = kgToQ(produzioneKg) || 0;
   const costiVal = knownC === 0 ? (missC ? null : 0) : euro(costi);
-  const ricaviVal = knownR === 0 ? (missR ? null : 0) : euro(ricavi);
+  // Tutte nulle → null («—»), non 0
+  const ricaviVal = knownR === 0 ? null : euro(ricavi);
+  const quotaVal = knownQ === 0 ? null : euro(quota);
   const partialCosti = knownC > 0 && missC;
-  const partialRicavi = knownR > 0 && missR;
 
   return {
     produzioneQ,
@@ -660,7 +682,8 @@ export function buildFruttetoKpi(byFrutteto, raccolte) {
     partialCosti,
     euroPerQ: euroPerQ(costiVal, produzioneQ),
     ricavi: ricaviVal,
-    partialRicavi,
+    partialRicavi: false,
+    quotaStimata: quotaVal,
     ettari: euro(ettari) || 0,
     nFrutteti: frutteti.size,
     nRaccolte: (raccolte || []).length
@@ -697,10 +720,11 @@ export function prepareFruttetoExportData(data) {
       costi: kpi.costi,
       euroPerQ: kpi.euroPerQ,
       ricavi: kpi.ricavi,
+      quotaStimata: kpi.quotaStimata,
       ettari: kpi.ettari,
       nFrutteti: kpi.nFrutteti,
       nRaccolte: kpi.nRaccolte,
-      annotazione: 'Ricavi solo da prezzo registrato sulla raccolta; costi allineati a Frutteto'
+      annotazione: 'Ricavi certi dal registro Vendite ed entrate (imponibile); quota stimata da acconti/saldi separata, non inclusa nei ricavi; costi allineati a Frutteto'
     },
     perFrutteto: byFrutteto.map((r) => ({
       frutteto: r.fruttetoNome,
@@ -713,8 +737,9 @@ export function prepareFruttetoExportData(data) {
       costi: r.costi,
       euroPerQ: r.euroPerQ,
       ricavi: r.ricavi,
+      quotaStimata: r.quotaStimata,
       margine: r.margine,
-      senzaPrezzo: r.senzaPrezzo,
+      senzaEntrate: !!r.senzaEntrate,
       costiParziali: r.partialCosti
     })),
     raccolte: raccolte.map((r) => ({
@@ -728,9 +753,9 @@ export function prepareFruttetoExportData(data) {
       scartoKg: r.scartoTotaleKg,
       calibro: r.calibro,
       costo: r.costoTotaleRaccolta,
-      prezzo: r.prezzoVendita,
+      prezzoMedioEuroKg: r.prezzoMedioEuroKg,
       ricavo: r.ricavo,
-      senzaPrezzo: !!r.senzaPrezzo
+      senzaEntrate: !!r.senzaEntrate
     })),
     notes
   };
@@ -744,7 +769,13 @@ export function prepareFruttetoExportData(data) {
  *   raccolte?: Array<object>,
  *   speseByFruttetoId?: Map<string, object>|Record<string, object>,
  *   costiMensili?: Array<object>|Map<string, object>|Record<string, object>,
- *   undatedNotes?: string[]
+ *   undatedNotes?: string[],
+ *   entrate?: Array<object>,
+ *   consegne?: Array<object>,
+ *   startIso?: string,
+ *   endIso?: string,
+ *   entrateDisponibili?: boolean,
+ *   consegneDisponibili?: boolean
  * }} input
  * @param {{ fruttetoId?: string|null, specie?: string|null, varieta?: string|null }} [filters]
  */
@@ -761,7 +792,6 @@ export function assembleFruttetoReport(input = {}, filters = {}) {
   } else {
     speseMap = new Map(Object.entries(input.speseByFruttetoId || {}));
   }
-  // Applica filtro frutteto anche alle spese (specie/varietà non attribuiscono costi)
   if (filters.fruttetoId) {
     const only = String(filters.fruttetoId);
     speseMap = new Map(
@@ -769,28 +799,145 @@ export function assembleFruttetoReport(input = {}, filters = {}) {
     );
   }
 
+  const startIso = input.startIso || '';
+  const endIso = input.endIso || '';
+  const entrateDisponibili = input.entrateDisponibili !== false;
+  const consegneDisponibili = input.consegneDisponibili !== false;
+  const specieVarietaFilter = !!(filters.specie || filters.varieta);
+
+  const ricaviAgg = entrateDisponibili
+    ? aggregaRicaviPerModulo(input.entrate || [], {
+      startIso,
+      endIso,
+      modulo: 'frutteto'
+    })
+    : {
+      perId: new Map(),
+      esclusi: {
+        nAltriTipi: 0,
+        nIncassiConferimento: 0,
+        nNonAttribuite: 0,
+        importoNonAttribuite: 0
+      }
+    };
+
+  const quotaAgg = (consegneDisponibili && entrateDisponibili)
+    ? quotaStimataConferimenti(input.consegne || [], input.entrate || [], {
+      startIso,
+      endIso,
+      modulo: 'frutteto'
+    })
+    : {
+      perId: new Map(),
+      note: {
+        nConferimentiSenzaConsegne: 0,
+        importoSenzaConsegne: 0,
+        nConsegneNonAttribuite: 0,
+        quantitaQNonAttribuite: 0,
+        quotaEuroNonAttribuita: 0,
+        nConsegneSenzaIncassi: 0
+      }
+    };
+
+  // Ricavi grezzi per raccolta (prima del filtro specie/varietà)
+  /** @type {Map<string, Map<string, number>>} */
+  const perRaccoltaByFru = new Map();
+  for (const [fid, bucket] of ricaviAgg.perId.entries()) {
+    perRaccoltaByFru.set(fid, bucket.perRaccolta || new Map());
+  }
+
   const enrichedAll = [];
   for (const raw of input.raccolte || []) {
     if (!raw) continue;
     const fid = raw.fruttetoId ? String(raw.fruttetoId) : null;
     const fru = fid ? fruttetoById.get(fid) : null;
+    const rid = raw.id != null ? String(raw.id) : null;
+    let ricavoRac = null;
+    if (fid && rid) {
+      const m = perRaccoltaByFru.get(fid);
+      if (m && m.has(rid)) ricavoRac = m.get(rid);
+    }
     const row = enrichRaccolta(raw, {
       fruttetoNome: fru
         ? (fru.nome || fru.specie || fid)
-        : (fid || '')
+        : (fid || ''),
+      ricavo: ricavoRac
     });
     if (row) enrichedAll.push(row);
   }
 
   const raccolte = filterRaccolte(enrichedAll, filters);
-  const byFrutteto = aggregateByFrutteto(raccolte, speseMap, fruttetoById);
+
+  /** @type {Map<string, { ricavi: number, nEntrate: number, perRaccolta: Map<string, number> }>} */
+  let ricaviByFruttetoId = new Map(ricaviAgg.perId);
+  let nVenditeFuoriFiltroSpecie = 0;
+
+  if (filters.fruttetoId) {
+    const only = String(filters.fruttetoId);
+    ricaviByFruttetoId = new Map(
+      [...ricaviByFruttetoId.entries()].filter(([id]) => id === only)
+    );
+  }
+
+  if (specieVarietaFilter) {
+    /** @type {Set<string>} */
+    const ridInView = new Set(
+      raccolte.filter((r) => r && r.id).map((r) => String(r.id))
+    );
+    /** @type {Map<string, { ricavi: number, nEntrate: number, perRaccolta: Map<string, number> }>} */
+    const filtered = new Map();
+    for (const [fid, bucket] of ricaviByFruttetoId.entries()) {
+      let ricavi = 0;
+      let nEntrate = 0;
+      /** @type {Map<string, number>} */
+      const perRac = new Map();
+      for (const [rid, val] of (bucket.perRaccolta || new Map()).entries()) {
+        if (ridInView.has(String(rid))) {
+          ricavi += Number(val) || 0;
+          nEntrate += 1;
+          perRac.set(rid, val);
+        } else {
+          nVenditeFuoriFiltroSpecie += 1;
+        }
+      }
+      // Vendite del frutteto senza raccoltaId non sono attribuibili al filtro
+      const linkedSum = [...(bucket.perRaccolta || new Map()).values()]
+        .reduce((a, v) => a + (Number(v) || 0), 0);
+      const unlinked = euro((Number(bucket.ricavi) || 0) - linkedSum) || 0;
+      if (unlinked > 0) {
+        nVenditeFuoriFiltroSpecie += 1;
+      }
+      if (nEntrate > 0) {
+        filtered.set(fid, {
+          ricavi: euro(ricavi) || 0,
+          nEntrate,
+          perRaccolta: perRac
+        });
+      }
+    }
+    ricaviByFruttetoId = filtered;
+  }
+
+  /** @type {Map<string, { quotaEuro: number|null, senzaIncassi?: boolean }>} */
+  let quotaByFruttetoId = new Map(quotaAgg.perId);
+  if (filters.fruttetoId) {
+    const only = String(filters.fruttetoId);
+    quotaByFruttetoId = new Map(
+      [...quotaByFruttetoId.entries()].filter(([id]) => id === only)
+    );
+  }
+
+  const byFrutteto = aggregateByFrutteto(raccolte, speseMap, fruttetoById, {
+    ricaviByFruttetoId,
+    quotaByFruttetoId,
+    quotaDisabled: specieVarietaFilter || !consegneDisponibili || !entrateDisponibili
+  });
   const kpi = buildFruttetoKpi(byFrutteto, raccolte);
   const chartProduzione = aggregateProduzioneForChart(byFrutteto, raccolte, {
     fruttetoId: filters.fruttetoId || null,
     topN: 7
   });
 
-  // Mensile: stessi frutteti del KPI (per-frutteto da spese), così somma = KPI salvo undated
   const idsInView = byFrutteto.map((r) => r.fruttetoId);
   const costiMensiliScoped = mergeCostiMensiliForFrutteti(speseMap, idsInView);
   const chartMensile = aggregateMonthlyProduzioneCosti(
@@ -800,16 +947,72 @@ export function assembleFruttetoReport(input = {}, filters = {}) {
 
   /** @type {string[]} */
   const notes = [
-    'Ricavi solo da prezzo di vendita registrato sulla raccolta (niente stime; PAC ecc. nella futura Sintesi).',
+    'Ricavi certi dal registro Vendite ed entrate (solo vendite di prodotto collegate, imponibile IVA esclusa; niente stime). Margine calcolato solo sui ricavi certi.',
     'Costi del periodo (stesse regole del modulo Frutteto, filtrate per data).'
   ];
-  const nSenza = raccolte.filter((r) => r.senzaPrezzo).length;
-  if (nSenza > 0) {
+
+  const hasQuotaInView = byFrutteto.some((r) => r.quotaStimata != null)
+    || (quotaAgg.note
+      && (quotaAgg.note.nConferimentiSenzaConsegne > 0
+        || quotaAgg.note.nConsegneNonAttribuite > 0
+        || quotaAgg.note.nConsegneSenzaIncassi > 0));
+  if (hasQuotaInView || (quotaAgg.perId && quotaAgg.perId.size > 0) || specieVarietaFilter) {
     notes.push(
-      `${nSenza} raccolt${nSenza === 1 ? 'a' : 'e'} senza prezzo (ricavo —; totali con *).`
+      'Quota stimata da acconti e saldi: incassi del conferimento (anche di anni successivi) ripartiti sui q netti consegnati; è una stima e non è inclusa nei ricavi; si aggiorna quando arrivano altri incassi.'
     );
   }
-  if (kpi.partialCosti || kpi.costi == null) {
+
+  if (!entrateDisponibili) {
+    notes.push('Registro entrate non disponibile.');
+  }
+  if (!consegneDisponibili) {
+    notes.push('Consegne non disponibili: quota stimata non calcolata.');
+  }
+
+  const es = ricaviAgg.esclusi || {};
+  if (es.nNonAttribuite > 0) {
+    notes.push(
+      `${es.nNonAttribuite} vendit${es.nNonAttribuite === 1 ? 'a' : 'e'} senza collegamento a un frutteto (${euro(es.importoNonAttribuite) || 0} €): registrale collegando una raccolta nel registro.`
+    );
+  }
+  if (es.nAltriTipi > 0) {
+    notes.push(
+      `${es.nAltriTipi} entrat${es.nAltriTipi === 1 ? 'a' : 'e'} PAC/altro non contat${es.nAltriTipi === 1 ? 'a' : 'e'} nei ricavi.`
+    );
+  }
+
+  const qn = quotaAgg.note || {};
+  if (qn.nConferimentiSenzaConsegne > 0) {
+    notes.push(
+      `${qn.nConferimentiSenzaConsegne} conferiment${qn.nConferimentiSenzaConsegne === 1 ? 'o' : 'i'} con incassi ma senza consegne: non ripartiti (${euro(qn.importoSenzaConsegne) || 0} €).`
+    );
+  }
+  if (qn.nConsegneSenzaIncassi > 0) {
+    notes.push(
+      `${qn.nConsegneSenzaIncassi} consegne senza incassi registrati (quota —).`
+    );
+  }
+  if (qn.nConsegneNonAttribuite > 0) {
+    notes.push(
+      `${qn.nConsegneNonAttribuite} consegne senza frutteto/campo: non attribuite (${qn.quantitaQNonAttribuite} q, ${euro(qn.quotaEuroNonAttribuita) || 0} € di quota).`
+    );
+  }
+
+  if (specieVarietaFilter) {
+    if (nVenditeFuoriFiltroSpecie > 0) {
+      notes.push(
+        `${nVenditeFuoriFiltroSpecie} vendite del frutteto non attribuibili al filtro specie/varietà.`
+      );
+    }
+    notes.push('Quota stimata non disponibile con filtro specie/varietà.');
+  }
+
+  const nSenzaRicavi = byFrutteto.filter((r) => r.senzaEntrate).length;
+  if (nSenzaRicavi > 0 && byFrutteto.some((r) => r.senzaEntrate && r.nRaccolte > 0)) {
+    notes.push('Nessuna vendita registrata per questo frutteto nel periodo.');
+  }
+
+  if (kpi.partialCosti || (kpi.costi == null && byFrutteto.some((r) => r.partialCosti || r.nRaccolte > 0))) {
     notes.push('Alcuni costi orari mancano (mostrati come —; totali con * se parziali).');
   }
   const nPartialC = byFrutteto.filter((r) => r.partialCosti).length;

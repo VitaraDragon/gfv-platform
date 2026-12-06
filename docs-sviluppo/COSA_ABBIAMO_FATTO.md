@@ -1,6 +1,15 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-05 — Fix login durante aggiornamento service worker.**
+**Ultimo aggiornamento documentazione: 2026-12-06 — Report Frutteto: ricavi dal registro + card Macchine su Parco Macchine.**
+
+## 2026-12-06 — Report Frutteto: ricavi certi dal registro Vendite ed entrate + quota stimata conferimenti; hub Macchine gated su Parco Macchine
+
+Su `feat/report-ricavi-registro` (PR bozza verso develop). Nessun merge, nessun deploy. Niente functions/rules/indici/Tony/guide.
+
+- Ricavi certi = `vendita_prodotto` collegate a frutteto (`fruttetoId` o `raccoltaId` `frutteto:…`), imponibile; `prezzoVendita` raccolta non più letto.
+- Quota stimata da acconti/saldi ripartiti sulle consegne (stima separata, mai sommata a ricavi/margine).
+- Funzione pura condivisa `modules/report/services/report-ricavi-registro.js` (riusabile Vigneto/Terreni).
+- Hub: card Macchine solo con `parcoMacchine`; gate sulla pagina Report Macchine; `hasParco` senza fallback manodopera.
 
 ## 2026-12-05 — Fix: login che fallisce durante aggiornamento SW
 
