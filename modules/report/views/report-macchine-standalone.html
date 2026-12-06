@@ -335,9 +335,10 @@
       onAuthStateChanged,
       getDocumentData
     } from '../../../core/services/firebase-service.js';
-    import { initializeTenantService, setCurrentTenantId } from '../../../core/services/tenant-service.js';
+    import { initializeTenantService, setCurrentTenantId, getCurrentTenant } from '../../../core/services/tenant-service.js';
     import { hasReportModuleAccess } from '../services/report-service.js';
     import { canAccessStrategicReports } from '../js/report-access.js';
+    import { resolveEffectiveModules } from '../../../core/utils/module-access-resolver.js';
     import { getAgrarianYearBounds, getSolarYearBounds, formatRangeIt } from '../js/report-time-range.js';
     import {
       loadMacchinePeriodBundle,
@@ -1120,6 +1121,12 @@
       if (!okReport) { showGate('Il modulo Report non è attivo per questo account.'); return; }
       if (!canAccessStrategicReports(userData)) {
         showGate('Questa area è riservata a Manager e Amministratore.');
+        return;
+      }
+      const tenant = await getCurrentTenant();
+      const mods = new Set((resolveEffectiveModules(tenant || {}) || []).map((m) => String(m || '').toLowerCase()));
+      if (!mods.has('parcomacchine') && !mods.has('parco-macchine')) {
+        showGate('Il modulo Parco Macchine non è attivo per questo account.');
         return;
       }
       gateBlocked.classList.add('hidden');
