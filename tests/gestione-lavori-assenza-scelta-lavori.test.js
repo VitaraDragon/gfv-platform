@@ -46,11 +46,13 @@ vi.mock('../core/js/standalone-alert.js', () => ({
     showStandaloneAlert: vi.fn()
 }));
 
+import { showStandaloneAlert } from '../core/js/standalone-alert.js';
 import {
     assenzaDaGestireNelBanner,
     confermaSegnalazioneStandby,
     initGestioneLavoriAssenzeUi,
     openAssenzaFromDeepLink,
+    openStandbyAssenzaModal,
     refreshAssenzeSegnalateBanner,
     submitStandbyAssenzaModal
 } from '../core/admin/js/gestione-lavori-assenze-ui.js';
@@ -162,6 +164,28 @@ describe('scelta lavori in standby per un\'assenza segnalata', () => {
         expect(html).toContain('Conferma e standby');
         expect(html).toContain("confermaSegnalazioneStandby('A1')");
         expect(html).not.toContain("confermaSegnalazioneStandby('A1',");
+    });
+
+    it('senza persona selezionata chiede «la persona assente»', async () => {
+        mocks.getLavoro.mockResolvedValue({
+            id: 'L222',
+            nome: 'Squadra',
+            stato: 'in_corso',
+            dataInizio: GIORNO
+        });
+        mocks.findAssenzaSegnalataPerLavoro.mockResolvedValue(null);
+        mocks.findAssenzaSegnalataPerOperaio.mockResolvedValue(null);
+        await openStandbyAssenzaModal('L222');
+        const operaio = document.getElementById('assenza-operaio');
+        operaio.innerHTML = '<option value="">—</option>';
+        operaio.value = '';
+        document.getElementById('standby-assenza-assenza-id').value = '';
+        await submitStandbyAssenzaModal();
+        expect(showStandaloneAlert).toHaveBeenCalledWith('Seleziona la persona assente', 'warning');
+        expect(showStandaloneAlert).not.toHaveBeenCalledWith(
+            expect.stringMatching(/operaio assente/i),
+            expect.anything()
+        );
     });
 });
 

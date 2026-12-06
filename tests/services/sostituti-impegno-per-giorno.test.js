@@ -3,7 +3,7 @@
  *
  * Shortlist sostituti: un candidato è «impegnato» solo se il suo lavoro copre il giorno
  * dell'assenza (stessa regola di lavoroCopreGiornoKey della vista Impegni giornalieri).
- * Caso reale Uso Reale 20/10: candidati «Impegnato (override)» per lavori iniziati il 19/10
+ * Caso reale Uso Reale 20/10: candidati «Non disponibile (scelta manager)» per lavori iniziati il 19/10
  * con durata 1 e mai chiusi.
  */
 

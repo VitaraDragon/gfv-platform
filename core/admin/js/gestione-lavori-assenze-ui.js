@@ -294,7 +294,7 @@ export async function submitStandbyAssenzaModal() {
     showAlert('Lavoro non valido', 'warning');
     return;
   } else if (!assenzaId && !operaioId) {
-    showAlert('Seleziona l\'operaio assente', 'warning');
+    showAlert('Seleziona la persona assente', 'warning');
     return;
   }
 
