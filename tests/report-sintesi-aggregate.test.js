@@ -335,6 +335,53 @@ describe('buildSintesiAnnata — ricavi / quota / margine', () => {
     }, true);
     expect(costs.macchine).toBe(5);
   });
+
+  it('conferimenti senza consegne contati una sola volta con tre aree attive', () => {
+    const entrate = [
+      {
+        id: 'acc1',
+        tipo: 'acconto',
+        importo: 250,
+        data: '2025-12-10',
+        conferimentoId: 'conf-senza-consegne'
+      },
+      {
+        id: 'v1',
+        tipo: 'vendita_prodotto',
+        importo: 400,
+        data: '2025-12-01',
+        fruttetoId: 'f1'
+      }
+    ];
+    const built = buildSintesiAnnata({
+      entrate,
+      consegne: [],
+      economiciRows: [{
+        terrenoId: 'tf',
+        statoAnagrafica: 'attribuito',
+        famigliaColtura: 'frutteto',
+        costoManodopera: 100,
+        costoMacchine: 0,
+        costoProdotti: 0,
+        costoCarburante: 0
+      }],
+      classificazioneTerreni: classificazione,
+      areeAttive: { frutteto: true, vigneto: true, terreni: true },
+      hasParco: true,
+      startIso: '2025-11-11',
+      endIso: '2026-11-10'
+    });
+    const note = built.notes.find((n) => /senza consegne utili/i.test(n));
+    expect(note).toBeTruthy();
+    expect(note).toMatch(/senza consegne utili: 1 /);
+    expect(note).toMatch(/€ 250/);
+    // non triplicato (3 aree × 1)
+    expect(note).not.toMatch(/: 3 /);
+    expect(note).not.toMatch(/€ 750/);
+    expect(built.aree.frutteto.ricaviCerti).toBe(400);
+    expect(built.aree.frutteto.quotaStimata).toBeNull();
+    expect(built.totali.margine).toBe(300);
+  });
 });
 
 describe('resolveSintesiAreeAttive', () => {

@@ -302,6 +302,22 @@ export function buildSintesiAnnata(input = {}) {
     importoSenzaConsegne: 0,
     nConsegneSenzaIncassi: 0
   };
+  // nConferimentiSenzaConsegne / importoSenzaConsegne non dipendono dal modulo:
+  // prenderli da una sola chiamata quota (come nNonAttribuite), non sommando per area.
+  let conferimentiSenzaConsegnePresi = false;
+
+  /**
+   * @param {{ note: { nConferimentiSenzaConsegne?: number, importoSenzaConsegne?: number, nConsegneSenzaIncassi?: number } }} q
+   */
+  function mergeQuotaNotes(q) {
+    if (!conferimentiSenzaConsegnePresi) {
+      quotaNoteMerged.nConferimentiSenzaConsegne = q.note.nConferimentiSenzaConsegne || 0;
+      quotaNoteMerged.importoSenzaConsegne = Number(q.note.importoSenzaConsegne) || 0;
+      conferimentiSenzaConsegnePresi = true;
+    }
+    // nConsegneSenzaIncassi è per modulo (solo consegne del prefisso): si somma
+    quotaNoteMerged.nConsegneSenzaIncassi += q.note.nConsegneSenzaIncassi || 0;
+  }
 
   if (!hasAnyColtura) {
     notes.push('Nessuna area coltura attiva: registro vendite e consegne non letti.');
@@ -322,9 +338,7 @@ export function buildSintesiAnnata(input = {}) {
       if (consegneDisponibili) {
         const q = quotaStimataConferimenti(consegne, entrate, { startIso, endIso, modulo: 'frutteto' });
         aree.frutteto.quotaStimata = sumPerIdQuota(q.perId);
-        quotaNoteMerged.nConferimentiSenzaConsegne += q.note.nConferimentiSenzaConsegne || 0;
-        quotaNoteMerged.importoSenzaConsegne += Number(q.note.importoSenzaConsegne) || 0;
-        quotaNoteMerged.nConsegneSenzaIncassi += q.note.nConsegneSenzaIncassi || 0;
+        mergeQuotaNotes(q);
       }
     }
     if (areeAttive.vigneto) {
@@ -335,9 +349,7 @@ export function buildSintesiAnnata(input = {}) {
       if (consegneDisponibili) {
         const q = quotaStimataConferimenti(consegne, entrate, { startIso, endIso, modulo: 'vigneto' });
         aree.vigneto.quotaStimata = sumPerIdQuota(q.perId);
-        quotaNoteMerged.nConferimentiSenzaConsegne += q.note.nConferimentiSenzaConsegne || 0;
-        quotaNoteMerged.importoSenzaConsegne += Number(q.note.importoSenzaConsegne) || 0;
-        quotaNoteMerged.nConsegneSenzaIncassi += q.note.nConsegneSenzaIncassi || 0;
+        mergeQuotaNotes(q);
       }
     }
     if (areeAttive.terreni) {
@@ -379,9 +391,7 @@ export function buildSintesiAnnata(input = {}) {
           }
         }
         aree.terreni.quotaStimata = qAny ? (euro(qTot) || 0) : null;
-        quotaNoteMerged.nConferimentiSenzaConsegne += q.note.nConferimentiSenzaConsegne || 0;
-        quotaNoteMerged.importoSenzaConsegne += Number(q.note.importoSenzaConsegne) || 0;
-        quotaNoteMerged.nConsegneSenzaIncassi += q.note.nConsegneSenzaIncassi || 0;
+        mergeQuotaNotes(q);
       }
     }
 
