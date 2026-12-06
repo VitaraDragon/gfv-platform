@@ -24,7 +24,7 @@ Verificate **Abbonamento** o chiedete all'amministratore se il modulo non compar
 | Entrata e home magazzino | [Impara qui](#da-dove-si-entra) |
 | Anagrafica prodotti (nuovo, filtri, categorie) | [Impara qui](#mini-guida-anagrafica-prodotti) |
 | Movimenti (entrate, uscite, salvataggio) | [Impara qui](#mini-guida-movimenti) |
-| Carburante (hub, carico cisterna, pieno mezzo) | [Impara qui](#mini-guida-carburante) |
+| Carburante (hub, carico cisterna, pieno mezzo, pieno con Tony) | [Impara qui](#mini-guida-carburante) |
 | Tracciabilità consumi | [Impara qui](#tracciabilita-consumi) |
 | Sotto scorta e avvisi | [Impara qui](#sotto-scorta) |
 | Collegamento Vigneto / Frutteto | [Impara qui](#collegamento-con-vigneto-e-frutteto) |
@@ -134,6 +134,18 @@ Quando **rifornisci** un trattore o un mezzo dalla cisterna:
 4. **Salva**: la giacenza del prodotto **diminuisce**, il movimento resta collegato al mezzo.
 
 Se non hai il **modulo Parco Macchine** attivo, la card **Pieno** può essere disabilitata con un messaggio: puoi comunque registrare il **carico cisterna** (entrata generica), ma il pieno sul mezzo serve il modulo Parco per l'anagrafica mezzi.
+
+### Pieno con Tony (voce o chat)
+
+Su **Movimenti** (anche partendo dall'hub Carburante → **Pieno**, con in testata «Pieno mezzo»), se hai **Magazzino** e **Parco Macchine**, puoi dire a Tony qualcosa come «ho fatto il pieno al pickup, 40 litri di benzina» oppure «pieno al T5, 50 litri di gasolio».
+
+Tony riconosce il gesto (uscita, pieno sul mezzo), prende litri, prodotto (gasolio, benzina, AdBlue) e il nome del mezzo se li dici, e mette la data a **oggi** se non la indichi. Se manca il mezzo ti chiede «A quale mezzo hai fatto il pieno?»; se manca la quantità «Quanti litri sono?». Il prodotto, se non lo dici, lo scegli tu dal menu del form.
+
+Aprendo il form Tony dice «Apro il pieno e compilo i dati.»; se sei su un'altra pagina, «Ti porto al pieno.» e ti porta a Movimenti. I riempitivi (tipo «quasi», «circa», typo come «qusi») non entrano nel nome del mezzo. Se due mezzi hanno lo stesso nome (es. due pickup), Tony chiede solo tra quelli, per esempio «Pieno benzina ~40 litri. Quale dei due pickup: A o B?».
+
+Il movimento **non si registra da solo**: controlla il form e conferma (sì / salva) o correggi prima di salvare. Così la giacenza diminuisce e il movimento resta collegato al mezzo.
+
+Questo è il pieno da **Movimenti**, per chi usa l'hub Carburante (in pratica manager o amministratore). Non è la **scheda Pieno in campo** del workspace mobile operaio/caposquadra, descritta sotto.
 
 ### Scorta separata per prodotto
 
