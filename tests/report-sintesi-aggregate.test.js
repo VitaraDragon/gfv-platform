@@ -426,8 +426,8 @@ describe('chartRicavi (ritocco b)', () => {
 });
 
 describe('nota costi Frutteto (ritocco c)', () => {
-  it('nota divergenza Report Frutteto presente', () => {
-    const built = buildSintesiAnnata({
+  it('nota divergenza Report Frutteto solo se area Frutteto attiva', () => {
+    const con = buildSintesiAnnata({
       entrate: [],
       consegne: [],
       economiciRows: [],
@@ -437,8 +437,20 @@ describe('nota costi Frutteto (ritocco c)', () => {
       endIso: '2026-11-10',
       includeCosti: false
     });
-    expect(built.notes.some((n) =>
+    expect(con.notes.some((n) =>
       /costi del Frutteto/i.test(n) && /Report Economici/i.test(n) && /Report Frutteto/i.test(n)
     )).toBe(true);
+
+    const senza = buildSintesiAnnata({
+      entrate: [],
+      consegne: [],
+      economiciRows: [],
+      areeAttive: { frutteto: false, vigneto: true, terreni: false },
+      hasParco: false,
+      startIso: '2025-11-11',
+      endIso: '2026-11-10',
+      includeCosti: false
+    });
+    expect(senza.notes.some((n) => /costi del Frutteto/i.test(n))).toBe(false);
   });
 });

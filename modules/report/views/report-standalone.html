@@ -125,14 +125,35 @@
     .detail-drawer.open { display: block; }
     .detail-drawer .detail-table-desktop { overflow-x: hidden; }
     .detail-drawer table.data { table-layout: fixed; width: 100%; font-size: 12px; }
+    .detail-drawer table.data col.col-ann { width: 16%; }
+    .detail-drawer table.data col.col-prod { width: 9%; }
+    .detail-drawer table.data col.col-resa { width: 8%; }
+    .detail-drawer table.data col.col-ric { width: 9%; }
+    .detail-drawer table.data col.col-quota { width: 9%; }
+    .detail-drawer table.data col.col-mano { width: 9%; }
+    .detail-drawer table.data col.col-mac { width: 8%; }
+    .detail-drawer table.data col.col-prodotti { width: 8%; }
+    .detail-drawer table.data col.col-carb { width: 9%; }
+    .detail-drawer table.data col.col-costi { width: 8%; }
+    .detail-drawer table.data col.col-marg { width: 8%; }
+    .detail-drawer table.data col.col-data { width: 92px; }
+    .detail-drawer table.data col.col-qty { width: 64px; }
+    .detail-drawer table.data col.col-ha { width: 52px; }
+    .detail-drawer table.data col.col-var { width: 18%; }
+    .detail-drawer table.data col.col-dest { width: 18%; }
+    .detail-drawer table.data col.col-eur { width: 88px; }
     .detail-drawer table.data th,
     .detail-drawer table.data td {
       white-space: normal; overflow-wrap: break-word; word-break: normal;
       padding: 8px 6px; vertical-align: top;
     }
-    .detail-drawer table.data th.num,
+    .detail-drawer table.data th.num {
+      white-space: normal; overflow-wrap: break-word; word-break: normal;
+      text-align: right; padding-left: 4px; padding-right: 4px;
+    }
     .detail-drawer table.data td.num {
-      white-space: nowrap; text-align: right;
+      white-space: nowrap; overflow-wrap: normal; word-break: normal;
+      text-align: right; padding-left: 4px; padding-right: 4px;
     }
     body.drawer-open .container { padding-right: min(736px, calc(92vw + 16px)); }
     @media (max-width: 1100px) {
@@ -613,7 +634,14 @@
         html += '<div class="alert alert-warn" role="status">Costi non divisibili: più vigneti sullo stesso terreno. Il totale area li include.</div>';
       }
 
-      html += `<div class="table-wrap detail-table-desktop"><table class="data"><thead><tr>
+      html += `<div class="table-wrap detail-table-desktop"><table class="data">
+        <colgroup>
+          <col class="col-ann"><col class="col-prod"><col class="col-resa">
+          <col class="col-ric"><col class="col-quota"><col class="col-mano">
+          ${hasParco ? '<col class="col-mac">' : ''}
+          <col class="col-prodotti"><col class="col-carb"><col class="col-costi"><col class="col-marg">
+        </colgroup>
+        <thead><tr>
         <th>Annata</th><th class="num">Produzione (q)</th><th class="num">Resa (q/ha)</th>
         <th class="num">Ricavi certi</th><th class="num">Quota (stima)</th>
         <th class="num">Manodopera</th>${hasParco ? '<th class="num">Macchine</th>' : ''}
@@ -655,7 +683,12 @@
       if (!vend.length) {
         html += '<p class="muted">Nessuna vendemmia nell\'annata scelta.</p>';
       } else {
-        html += `<div class="table-wrap detail-table-desktop"><table class="data"><thead><tr>
+        html += `<div class="table-wrap detail-table-desktop"><table class="data">
+          <colgroup>
+            <col class="col-data"><col class="col-qty"><col class="col-ha">
+            <col class="col-var"><col class="col-dest"><col class="col-eur">
+          </colgroup>
+          <thead><tr>
           <th>Data</th><th class="num">q</th><th class="num">ha</th><th>Varietà</th><th>Destinazione</th><th class="num">Costo vendemmia</th>
         </tr></thead><tbody>`;
         for (const v of vend) {

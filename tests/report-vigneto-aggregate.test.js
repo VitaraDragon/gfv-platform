@@ -6,6 +6,8 @@ import {
   buildVignetoAnnata,
   prepareVignetoExportData,
   produzioneEResa,
+  filterByVignetoForView,
+  filterNotesForVignetoView,
   AVVISO_SENZA_VENDITE
 } from '../modules/report/services/report-vigneto-aggregate.js';
 import { chartRicaviBarValue } from '../modules/report/services/report-sintesi-aggregate.js';
@@ -331,5 +333,118 @@ describe('chartRicaviBarValue (ritocco Sintesi b)', () => {
     expect(chartRicaviBarValue(null)).toBeNull();
     expect(chartRicaviBarValue(undefined)).toBeNull();
     expect(chartRicaviBarValue(120)).toBe(120);
+  });
+});
+
+describe('filtro vigneto solo visualizzazione', () => {
+  const baseOpts = {
+    vendemmie: [],
+    consegne: [],
+    hasParco: false,
+    startIso: '2025-11-11',
+    endIso: '2026-11-10'
+  };
+
+  it('due vigneti terreni diversi: filtro su uno → costi/margine uguali al calcolo completo', () => {
+    const list = [
+      { id: 'v1', varieta: 'A', terrenoId: 't1', superficieEttari: 2 },
+      { id: 'v2', varieta: 'B', terrenoId: 't2', superficieEttari: 1 }
+    ];
+    const rows = [
+      {
+        terrenoId: 't1',
+        statoAnagrafica: 'attribuito',
+        famigliaColtura: 'vigneto',
+        costoManodopera: 200,
+        costoMacchine: 0,
+        costoProdotti: 0,
+        costoCarburante: 0
+      },
+      {
+        terrenoId: 't2',
+        statoAnagrafica: 'attribuito',
+        famigliaColtura: 'vigneto',
+        costoManodopera: 80,
+        costoMacchine: 0,
+        costoProdotti: 0,
+        costoCarburante: 0
+      },
+      {
+        terrenoId: 'tOrfano',
+        statoAnagrafica: 'attribuito',
+        famigliaColtura: 'vigneto',
+        costoManodopera: 40,
+        costoMacchine: 0,
+        costoProdotti: 0,
+        costoCarburante: 0
+      }
+    ];
+    const entrate = [
+      { id: 'e1', tipo: 'vendita_prodotto', importo: 1000, data: '2025-12-01', vignetoId: 'v1' },
+      { id: 'e2', tipo: 'vendita_prodotto', importo: 500, data: '2025-12-01', vignetoId: 'v2' }
+    ];
+    const full = buildVignetoAnnata({
+      ...baseOpts,
+      vigneti: list,
+      entrate,
+      economiciRows: rows
+    });
+    const rowFull = full.byVigneto.find((r) => r.id === 'v1');
+    const view = filterByVignetoForView(
+      [...full.byVigneto, { id: '__altro__', isAltro: true, costi: full.altro && full.altro.costi }],
+      'v1'
+    );
+    expect(view).toHaveLength(1);
+    expect(view[0].id).toBe('v1');
+    expect(view[0].costi.totale).toBe(rowFull.costi.totale);
+    expect(view[0].margine).toBe(rowFull.margine);
+    expect(view[0].costi.totale).toBe(200);
+    expect(view[0].margine).toBe(800);
+    // calcolo ristretto PRIMA (bug): «Altro» assorbe t2 e il totale area cambia, ma la riga v1 resta ok se terreno non condiviso;
+    // il punto critico è il terreno condiviso (test sotto). Qui verifichiamo anche che le note «Altro» spariscono in vista.
+    const notesView = filterNotesForVignetoView(full.notes, 'v1');
+    expect(notesView.some((n) => /Altri costi vigneto/i.test(n))).toBe(false);
+    expect(full.notes.some((n) => /Altri costi vigneto/i.test(n))).toBe(true);
+  });
+
+  it('due vigneti stesso terreno: filtro su uno → costi e margine «—» (condivisione dal calcolo completo)', () => {
+    const shared = [
+      { id: 'va', varieta: 'A', terrenoId: 'tShared', superficieEttari: 1 },
+      { id: 'vb', varieta: 'B', terrenoId: 'tShared', superficieEttari: 1 }
+    ];
+    const rows = [{
+      terrenoId: 'tShared',
+      statoAnagrafica: 'attribuito',
+      famigliaColtura: 'vigneto',
+      costoManodopera: 100,
+      costoMacchine: 0,
+      costoProdotti: 0,
+      costoCarburante: 0
+    }];
+    const entrate = [
+      { id: 'e1', tipo: 'vendita_prodotto', importo: 500, data: '2025-12-01', vignetoId: 'va' }
+    ];
+    const full = buildVignetoAnnata({
+      ...baseOpts,
+      vigneti: shared,
+      entrate,
+      economiciRows: rows
+    });
+    const view = filterByVignetoForView(full.byVigneto, 'va');
+    expect(view).toHaveLength(1);
+    expect(view[0].costiCondivisi).toBe(true);
+    expect(view[0].costi.totale).toBeNull();
+    expect(view[0].margine).toBeNull();
+
+    // Bug da evitare: calcolare solo su va farebbe sparire la condivisione
+    const only = buildVignetoAnnata({
+      ...baseOpts,
+      vigneti: [shared[0]],
+      entrate,
+      economiciRows: rows
+    });
+    expect(only.byVigneto[0].costiCondivisi).toBe(false);
+    expect(only.byVigneto[0].costi.totale).toBe(100);
+    expect(only.byVigneto[0].margine).toBe(400);
   });
 });

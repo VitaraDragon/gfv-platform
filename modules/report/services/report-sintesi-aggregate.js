@@ -445,7 +445,9 @@ export function buildSintesiAnnata(input = {}) {
   notes.push('Quota stimata da acconti e saldi: non inclusa nei ricavi certi né nel margine.');
   notes.push('Margine = ricavi certi − costi; non usa la quota stimata.');
   notes.push('Costi allineati al Report Economici (stesse righe terreno × coltura).');
-  notes.push('I costi del Frutteto qui seguono il Report Economici e possono differire dal Report Frutteto, che usa altre fonti.');
+  if (areeAttive.frutteto) {
+    notes.push('I costi del Frutteto qui seguono il Report Economici e possono differire dal Report Frutteto, che usa altre fonti.');
+  }
   notes.push('Conto terzi escluso dalla Sintesi (ha il proprio report con i suoi ricavi).');
 
   // --- Costi ---

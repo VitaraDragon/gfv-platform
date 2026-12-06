@@ -8,7 +8,8 @@ Su `feat/report-vigneto-layout` (PR bozza verso develop). Nessun merge, nessun d
 
 - Pagina `report-standalone.html` riscritta: KPI produzione/resa/ricavi/quota/costi/margine; grafici; tabella + schede; cassetto vendemmie; Excel; avviso vigneti senza vendite.
 - Aggregate/service: `report-vigneto-aggregate.js`, `report-vigneto-service.js`; riuso `aggregaRicaviPerModulo` / `quotaStimataConferimenti` / `buildAnnate` / Economici.
-- Ritocchi Sintesi: barre ricavi `null` senza vendite; nota divergenza costi Frutteto; guida tecnica Conto terzi (cassetto/palette). `mergeQuotaNotes` non toccato.
+- Ritocchi Sintesi: barre ricavi `null` senza vendite; nota divergenza costi Frutteto (solo se area Frutteto attiva); guida tecnica Conto terzi (cassetto/palette). `mergeQuotaNotes` non toccato.
+- Fix post-review: filtro vigneto solo in visualizzazione (calcolo sull’elenco completo); cassetto con `<colgroup>` e `th.num` che vanno a capo.
 - Eliminato `adapters/vigneto-adapter.js`. Guida REPORT (docs + mirror core) aggiornata.
 
 ## 2026-12-06 — Report Sintesi: ricavi dal registro, costi/margine per area, confronto annate, export Excel; guida Report allineata

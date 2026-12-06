@@ -29,13 +29,12 @@ import {
   buildVignetoAnnata,
   prepareVignetoExportData,
   includeVignetoChiusoSeAttivo,
-  labelVigneto
+  labelVigneto,
+  filterByVignetoForView,
+  filterNotesForVignetoView
 } from './report-vigneto-aggregate.js';
 
-/**
- * Esporta chartRicaviBarValue anche da qui per i ritocchi Sintesi riusabili.
- * (la funzione vive in aggregate vigneto; Sintesi usa la copia in sintesi-aggregate)
- */
+export { filterByVignetoForView, filterNotesForVignetoView };
 
 /**
  * @returns {Promise<{ mods: string[], hasVigneto: boolean, hasParco: boolean }>}
@@ -273,10 +272,8 @@ export function assembleVignetoReport(input = {}) {
   };
   const hasParco = !!input.hasParco;
   const filterId = input.vignetoFilterId ? String(input.vignetoFilterId) : '';
-  let vigneti = Array.isArray(input.vigneti) ? input.vigneti : [];
-  if (filterId) {
-    vigneti = vigneti.filter((v) => v && String(v.id) === filterId);
-  }
+  // Sempre elenco completo: condivisione terreni, «Altro» e totali devono restare coerenti.
+  const vigneti = Array.isArray(input.vigneti) ? input.vigneti : [];
   const vendemmie = Array.isArray(input.vendemmie) ? input.vendemmie : [];
   const vendemmieDisponibili = input.vendemmieDisponibili !== false;
 
@@ -339,27 +336,8 @@ export function assembleVignetoReport(input = {}) {
   const corrente = serieAnnate[0] || null;
   const precedente = serieAnnate[1] || null;
 
-  const confronto = {
-    ...confrontoAnnate(
-      serieAnnate.map((s) => ({
-        ricaviCerti: s.ricaviCerti,
-        quotaStimata: s.quotaStimata,
-        costi: s.costi,
-        margine: s.margine
-      }))
-    ),
-    produzioneQ: confrontoMetrica(
-      corrente ? corrente.produzioneQ : null,
-      precedente ? precedente.produzioneQ : null
-    ),
-    resaQHa: confrontoMetrica(
-      corrente ? corrente.resaQHa : null,
-      precedente ? precedente.resaQHa : null
-    )
-  };
-
   /** @type {Array<object>} */
-  const byVigneto = [];
+  let byVigneto = [];
   if (corrente && corrente.built) {
     for (const row of corrente.built.byVigneto) {
       const prevRow = precedente && precedente.built
@@ -417,33 +395,110 @@ export function assembleVignetoReport(input = {}) {
     notesExtra.push('Costi e margine delle annate più vecchie non sono caricati (solo scelta e precedente).');
   }
 
-  const kpi = {
-    produzioneQ: corrente ? corrente.produzioneQ : null,
-    resaQHa: corrente ? corrente.resaQHa : null,
-    ricaviCerti: corrente ? corrente.ricaviCerti : null,
-    quotaStimata: corrente ? corrente.quotaStimata : null,
-    costi: corrente ? corrente.costi : null,
-    costiPartial: corrente ? !!corrente.costiPartial : false,
-    margine: corrente ? corrente.margine : null
-  };
+  // Filtro solo sulla vista (KPI/grafici/Excel/righe): i numeri del vigneto restano quelli del calcolo completo.
+  byVigneto = filterByVignetoForView(byVigneto, filterId);
 
-  // Produzione per annata (cronologico)
-  const chartProduzione = serieAnnate.map((s) => ({
-    id: s.id,
-    label: s.label,
-    inCorso: s.inCorso,
-    produzioneQ: s.produzioneQ
-  })).reverse();
+  /** @type {object} */
+  let kpi;
+  /** @type {object} */
+  let confronto;
+
+  if (filterId && byVigneto.length === 1) {
+    const row = byVigneto[0];
+    const serie0 = (row.serie && row.serie[0]) || null;
+    const serie1 = (row.serie && row.serie[1]) || null;
+    kpi = {
+      produzioneQ: row.produzioneQ,
+      resaQHa: row.resaQHa,
+      ricaviCerti: row.ricaviCerti,
+      quotaStimata: row.quotaStimata,
+      costi: row.costi ? row.costi.totale : null,
+      costiPartial: !!(row.costi && row.costi.partial),
+      margine: row.margine
+    };
+    /** @type {Array<object>} */
+    const serieConfronto = [{
+      ricaviCerti: serie0 ? serie0.ricaviCerti : null,
+      quotaStimata: serie0 ? serie0.quotaStimata : null,
+      costi: serie0 && serie0.costi ? serie0.costi.totale : null,
+      margine: serie0 ? serie0.margine : null
+    }];
+    if (serie1) {
+      serieConfronto.push({
+        ricaviCerti: serie1.ricaviCerti,
+        quotaStimata: serie1.quotaStimata,
+        costi: serie1.costi ? serie1.costi.totale : null,
+        margine: serie1.margine
+      });
+    }
+    confronto = {
+      ...confrontoAnnate(serieConfronto),
+      produzioneQ: confrontoMetrica(
+        serie0 ? serie0.produzioneQ : null,
+        serie1 ? serie1.produzioneQ : null
+      ),
+      resaQHa: confrontoMetrica(
+        serie0 ? serie0.resaQHa : null,
+        serie1 ? serie1.resaQHa : null
+      )
+    };
+  } else {
+    confronto = {
+      ...confrontoAnnate(
+        serieAnnate.map((s) => ({
+          ricaviCerti: s.ricaviCerti,
+          quotaStimata: s.quotaStimata,
+          costi: s.costi,
+          margine: s.margine
+        }))
+      ),
+      produzioneQ: confrontoMetrica(
+        corrente ? corrente.produzioneQ : null,
+        precedente ? precedente.produzioneQ : null
+      ),
+      resaQHa: confrontoMetrica(
+        corrente ? corrente.resaQHa : null,
+        precedente ? precedente.resaQHa : null
+      )
+    };
+    kpi = {
+      produzioneQ: corrente ? corrente.produzioneQ : null,
+      resaQHa: corrente ? corrente.resaQHa : null,
+      ricaviCerti: corrente ? corrente.ricaviCerti : null,
+      quotaStimata: corrente ? corrente.quotaStimata : null,
+      costi: corrente ? corrente.costi : null,
+      costiPartial: corrente ? !!corrente.costiPartial : false,
+      margine: corrente ? corrente.margine : null
+    };
+  }
+
+  // Produzione per annata (cronologico) — con filtro: solo il vigneto scelto
+  const chartProduzione = serieAnnate.map((s) => {
+    let produzioneQ = s.produzioneQ;
+    if (filterId) {
+      const row = (s.built && s.built.byVigneto || []).find((r) => String(r.id) === filterId);
+      produzioneQ = row ? row.produzioneQ : null;
+    }
+    return {
+      id: s.id,
+      label: s.label,
+      inCorso: s.inCorso,
+      produzioneQ
+    };
+  }).reverse();
 
   // Ricavi certi per annata, barre impilate per vigneto (primi 6 + Altri); senza vendite → null
   const TOP_N = 6;
   const chartRicavi = serieAnnate.map((s) => {
-    const rows = (s.built && s.built.byVigneto) || [];
+    let rows = (s.built && s.built.byVigneto) || [];
+    if (filterId) {
+      rows = rows.filter((r) => String(r.id) === filterId);
+    }
     const ranked = [...rows]
       .filter((r) => r.ricaviCerti != null)
       .sort((a, b) => Number(b.ricaviCerti) - Number(a.ricaviCerti));
     const top = ranked.slice(0, TOP_N);
-    const rest = ranked.slice(TOP_N);
+    const rest = filterId ? [] : ranked.slice(TOP_N);
     /** @type {Record<string, number|null>} */
     const perVigneto = {};
     for (const r of top) {
@@ -453,12 +508,14 @@ export function assembleVignetoReport(input = {}) {
     if (rest.length) {
       altri = euroSum(rest.map((r) => r.ricaviCerti));
     }
-    // vigneti senza vendite: non inserire chiave (nessuna barra)
+    const totale = filterId
+      ? (top[0] ? top[0].ricaviCerti : null)
+      : s.ricaviCerti;
     return {
       id: s.id,
       label: s.label,
       inCorso: s.inCorso,
-      totale: s.ricaviCerti,
+      totale,
       perVigneto,
       altri: altri == null ? null : chartRicaviBarValue(altri),
       topIds: top.map((r) => ({ id: r.id, label: r.label }))
@@ -471,20 +528,22 @@ export function assembleVignetoReport(input = {}) {
       ? ['manodopera', 'macchine', 'prodotti', 'carburante']
       : ['manodopera', 'prodotti', 'carburante'];
     for (const cat of cats) {
-      let v0 = 0;
-      let v1 = 0;
       const add = (built) => {
         let sum = 0;
-        for (const row of built.byVigneto || []) {
+        const rows = filterId
+          ? (built.byVigneto || []).filter((r) => String(r.id) === filterId)
+          : (built.byVigneto || []);
+        for (const row of rows) {
           if (row.costi && row.costi[cat] != null) sum += Number(row.costi[cat]) || 0;
         }
-        if (built.altro && built.altro.costi && built.altro.costi[cat] != null) {
+        // Con filtro singolo non includere «Altro»
+        if (!filterId && built.altro && built.altro.costi && built.altro.costi[cat] != null) {
           sum += Number(built.altro.costi[cat]) || 0;
         }
         return sum;
       };
-      v0 = add(corrente.built);
-      v1 = add(precedente.built);
+      const v0 = add(corrente.built);
+      const v1 = add(precedente.built);
       chartCosti.push({
         categoria: cat,
         label: cat === 'manodopera' ? 'Manodopera'
@@ -496,20 +555,19 @@ export function assembleVignetoReport(input = {}) {
     }
   }
 
-  /** Vendemmie export (annata corrente) */
+  /** Vendemmie export (annata corrente) — rispettano il filtro vista */
   const vendemmieExport = [];
-  if (corrente && corrente.built) {
-    for (const row of corrente.built.byVigneto) {
-      for (const vd of row.vendemmie || []) {
-        vendemmieExport.push({
-          vignetoLabel: row.label,
-          ...vd
-        });
-      }
+  for (const row of byVigneto) {
+    if (row.isAltro) continue;
+    for (const vd of row.vendemmie || []) {
+      vendemmieExport.push({
+        vignetoLabel: row.label,
+        ...vd
+      });
     }
   }
 
-  const uniqueNotes = [...new Set(notesExtra.filter(Boolean))];
+  const uniqueNotes = [...new Set(filterNotesForVignetoView(notesExtra, filterId).filter(Boolean))];
 
   return {
     ready: true,

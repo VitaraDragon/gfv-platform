@@ -573,6 +573,34 @@ export function includeVignetoChiusoSeAttivo(vigneto, flags = {}) {
   return !!(flags.hasVendemmie || flags.hasRicavi || flags.hasCosti);
 }
 
+/**
+ * Filtro «Vigneto» singolo: solo visualizzazione (niente riga «Altro»).
+ * I costi/condivisione restano quelli del calcolo sull'elenco completo.
+ *
+ * @param {Array<object>} byVigneto
+ * @param {string} filterId
+ */
+export function filterByVignetoForView(byVigneto, filterId) {
+  const id = filterId ? String(filterId) : '';
+  if (!id) return Array.isArray(byVigneto) ? byVigneto : [];
+  return (byVigneto || []).filter((r) => r && !r.isAltro && String(r.id) === id);
+}
+
+/**
+ * Note con filtro singolo: niente «Altro» né conteggi multi-vigneto.
+ * @param {string[]} notes
+ * @param {string} filterId
+ */
+export function filterNotesForVignetoView(notes, filterId) {
+  if (!filterId) return [...(notes || [])];
+  return (notes || []).filter((n) => {
+    if (!n) return false;
+    if (/Altri costi vigneto su terreni senza vigneto/i.test(n)) return false;
+    if (/vigneto\/i senza vendite/i.test(n)) return false;
+    return true;
+  });
+}
+
 export default {
   buildVignetoAnnata,
   prepareVignetoExportData,
