@@ -4,11 +4,7 @@
 // in .githooks) oppure da `npm run bump:pwa-cache`. Ogni commit ottiene un ID nuovo
 // così CACHE_NAME cambia; in activate() si cancellano le cache gfv-platform-* precedenti.
 // Setup hook (una tantum): git config core.hooksPath .githooks
-<<<<<<< HEAD
-const SW_CACHE_BUILD_ID = 't1796539766176';
-=======
-const SW_CACHE_BUILD_ID = 't1796494309478';
->>>>>>> cd98cff0 (chore(pwa): specchio core/GUIDA e bump cache SW)
+const SW_CACHE_BUILD_ID = 't1796540399952';
 const CACHE_NAME = 'gfv-platform-' + SW_CACHE_BUILD_ID;
 
 // Scelta della strategia e pulizia cache: funzioni pure in sw-strategy.js (test vitest).
