@@ -38,9 +38,9 @@ function badgeForDisponibilita(disponibilita) {
     return { className: 'sostituto-card-spostabile', label: '🔄 Spostabile con conferma' };
   }
   if (disponibilita === DISPONIBILITA_IMPEGNATO) {
-    return { className: 'sostituto-card-impegnato', label: '⚠️ Impegnato (override)' };
+    return { className: 'sostituto-card-impegnato', label: '⚠️ Non disponibile (scelta manager)' };
   }
-  return { className: 'sostituto-card-libero', label: '✅ Libero' };
+  return { className: 'sostituto-card-libero', label: '✅ Disponibile' };
 }
 
 /**

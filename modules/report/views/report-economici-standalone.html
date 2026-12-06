@@ -70,7 +70,14 @@
       gap: 14px;
       align-items: flex-end;
     }
-    .filter-group { display: flex; flex-direction: column; gap: 6px; min-width: 180px; }
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1 1 180px;
+      min-width: min(100%, 180px);
+      max-width: 100%;
+    }
     .filter-group label { font-size: 12px; font-weight: 700; color: #374151; }
     select, input[type="date"] {
       border: 1px solid #e5e7eb;
@@ -78,6 +85,9 @@
       padding: 9px 11px;
       font-size: 14px;
       background: white;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
     }
     .period-hint {
       font-size: 13px;
@@ -169,15 +179,15 @@
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .charts-grid { grid-template-columns: 1fr; }
     }
-    @media (max-width: 600px) {
+    @media (max-width: 768px) {
       body { padding: 10px; }
       .kpi-grid { grid-template-columns: 1fr 1fr; }
       .kpi .value { font-size: 20px; }
       .desktop-only { display: none !important; }
       .mobile-cards { display: grid; }
       .chart-wrap { height: 220px; }
-      /* Filtri a tutta larghezza: lo stile pagina (align-items:flex-end) sovrascrive
-         responsive-standalone; senza width:100% i select restano stretti a sinistra. */
+      /* Filtri a colonna entro 768px (allineato a responsive-standalone): a zoom 250–300%
+         i select lunghi (es. Annata agraria) restano interi invece di uscire tagliati. */
       .filters {
         flex-direction: column;
         align-items: stretch;
@@ -186,14 +196,16 @@
       .filter-group {
         min-width: 0;
         width: 100%;
+        flex: 1 1 auto;
       }
       .filter-group select,
       .filter-group input[type="date"] {
         width: 100%;
         min-width: 0;
+        max-width: 100%;
       }
     }
-    @media (min-width: 601px) { .mobile-only { display: none !important; } }
+    @media (min-width: 769px) { .mobile-only { display: none !important; } }
   </style>
 </head>
 <body>

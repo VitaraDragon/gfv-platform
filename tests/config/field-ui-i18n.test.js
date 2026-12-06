@@ -173,4 +173,15 @@ describe('field-ui-i18n catalogo', () => {
             'Statistiche'
         ]);
     });
+
+    it('lavoro.subHint ro/sq senza possessivo maschile (lui / tij)', () => {
+        const hint = FIELD_UI_STRINGS['lavoro.subHint'];
+        expect(hint.ro).not.toMatch(/\blui\b/);
+        expect(hint.sq).not.toMatch(/\btij\b/);
+        expect(hint.it).toBe('Valida le sue ore in «Valida ore» sotto; il sostituto le segna da Segna ore.');
+        expect(hint.en).toBe('Validate their hours under «Validate hours»; the substitute logs them in Log hours.');
+        expect(hint.fr).toBe(
+            'Validez ses heures dans « Valider les heures » plus bas ; le remplaçant les note dans Noter les heures.'
+        );
+    });
 });

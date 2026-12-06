@@ -121,15 +121,15 @@ export function classifyDisponibilitaCandidato(options = {}) {
  */
 export function buildMotivoDisponibilita(disponibilita, impegno) {
   const nomeLav = impegno?.nome || impegno?.tipoLavoro || impegno?.id || '';
-  if (disponibilita === DISPONIBILITA_LIBERO) return 'Libero oggi';
+  if (disponibilita === DISPONIBILITA_LIBERO) return 'Disponibile oggi';
   if (disponibilita === DISPONIBILITA_SPOSTABILE) {
     return nomeLav
       ? `Spostabile con conferma da: ${nomeLav}`
       : 'Spostabile con conferma';
   }
   return nomeLav
-    ? `Impegnato su: ${nomeLav} (override manager)`
-    : 'Impegnato (override manager)';
+    ? `Non disponibile su: ${nomeLav} (scelta manager)`
+    : 'Non disponibile (scelta manager)';
 }
 
 /**

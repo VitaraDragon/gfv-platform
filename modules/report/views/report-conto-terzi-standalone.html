@@ -118,6 +118,9 @@
     .detail-drawer table.data td.col-prev .rif-id {
       white-space: normal; vertical-align: bottom;
     }
+    .detail-drawer table.data td.col-prev .rif-lavori {
+      white-space: nowrap; vertical-align: bottom;
+    }
     table.data th {
       background: #fafaf9; color: #44403c; font-weight: 700; cursor: pointer; user-select: none;
       position: sticky; top: 0; z-index: 2; white-space: nowrap;
@@ -464,7 +467,7 @@
       });
     }
 
-    /** HTML colonna Preventivo: il numero resta intero (nowrap); «quota di» / «(n lavori)» possono andare a capo. */
+    /** HTML colonna Preventivo: il numero resta intero (nowrap); «quota di» può andare a capo; «(n lavori)» no. */
     function buildPrevCellHtml(d) {
       const num = d && d.preventivoNumero ? String(d.preventivoNumero) : '';
       const n = Number(d && d.preventivoCondivisoN) || 0;
@@ -474,7 +477,7 @@
       let body;
       if (n > 1 && num) {
         body = `<span class="rif-id">quota di </span><span class="prev-num">${escapeHtml(num)}</span>`
-          + `<span class="rif-id"> (${n} lavori)</span>`;
+          + `<span class="rif-lavori"> (${n}&nbsp;lavori)</span>`;
       } else if (num) {
         body = `<span class="prev-num">${escapeHtml(num)}</span>`;
       } else {
