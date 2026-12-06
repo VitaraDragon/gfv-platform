@@ -1,6 +1,14 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-06 — Report Frutteto: ricavi dal registro + card Macchine su Parco Macchine.**
+**Ultimo aggiornamento documentazione: 2026-12-06 — Report Sintesi (layout comune, confronti annate) + guida Report.**
+
+## 2026-12-06 — Report Sintesi: ricavi dal registro, costi/margine per area, confronto annate, export Excel; guida Report allineata
+
+Su `feat/report-sintesi` (PR bozza verso develop). Nessun merge, nessun deploy. Niente functions/rules/indici/Tony page-map.
+
+- Pagina `report-sintesi-standalone.html`: KPI ricavi certi / quota stimata (stima) / costi / margine; grafici; tabella + schede; cassetto; Excel.
+- Aggregate/service puri: `report-sintesi-aggregate.js`, `report-sintesi-service.js`; riuso `aggregaRicaviPerModulo` / `quotaStimataConferimenti` e Economici (nessuna modifica alle funzioni ricavi #638).
+- Hub: card Sintesi attiva. Guida REPORT (docs + mirror core) aggiornata; `COSA_ABBIAMO_FATTO` questa voce.
 
 ## 2026-12-06 — Report Frutteto: ricavi certi dal registro Vendite ed entrate + quota stimata conferimenti; hub Macchine gated su Parco Macchine
 

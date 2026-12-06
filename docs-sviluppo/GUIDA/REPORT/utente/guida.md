@@ -11,6 +11,7 @@ Il modulo **Report** raccoglie viste e export per area (terreni, colture, …). 
 3. Aprite **Economici** per i costi per terreno/coltura. **[Impara qui](#mini-guida-report-economici)**  
 4. Se avete **Vigneto**, usate la card **Vigneto** per gli export MVP. **[Impara qui](#mini-guida-report-vigneto)**  
 5. Se avete **Conto terzi**, aprite la card **Conto terzi** per i totali e i grafici dell’annata. **[Impara qui](#mini-guida-report-conto-terzi)**  
+6. Aprite **Sintesi** per ricavi, costi e margine per area con confronto fra annate. **[Impara qui](#mini-guida-report-sintesi)**  
 
 ---
 
@@ -23,6 +24,7 @@ Il modulo **Report** raccoglie viste e export per area (terreni, colture, …). 
 | Report Economici | [Impara qui](#mini-guida-report-economici) |
 | Report Vigneto | [Impara qui](#mini-guida-report-vigneto) |
 | Report Conto terzi | [Impara qui](#mini-guida-report-conto-terzi) |
+| Report Sintesi | [Impara qui](#mini-guida-report-sintesi) |
 | Altre aree | [Impara qui](#aree-disponibili) |
 
 ---
@@ -81,9 +83,26 @@ I clienti, i preventivi e le tariffe restano nel modulo **Conto terzi**; questa 
 
 ---
 
+## Mini-guida report Sintesi
+
+Dall’hub toccate **Sintesi** (sempre presente se Report è attivo; riservata a Manager e Amministratore).
+
+1. Scegliete il **tipo periodo** (annata agraria 11 nov–10 nov oppure anno solare) e l’**anno di riferimento**. Non c’è intervallo personalizzato: i confronti usano periodi omogenei (annata scelta + tre precedenti).  
+2. In alto i **riquadri**: ricavi certi, quota stimata (stima), costi e margine, ciascuno con la variazione rispetto all’annata precedente. I **ricavi certi** arrivano solo dal registro **Vendite ed entrate** (vendite di prodotto collegate a un campo, imponibile, IVA esclusa). Senza vendite compare «—», non zero. La **quota stimata** da acconti e saldi resta in un riquadro e in una colonna separati, con la parola «stima», e **non** entra nei ricavi certi né nel margine.  
+3. Il **margine** è ricavi certi meno costi. Se mancano i ricavi certi o i costi sono parziali (asterisco), il margine resta «—». Il margine totale usa i costi delle sole aree che hanno ricavi certi.  
+4. Le **aree** dipendono dai moduli attivi: Frutteto, Vigneto, Terreni (Seminativo e/o Orticole), più la riga **Altri costi** (costi non attribuiti a un’area attiva), così la somma costi coincide con il Totale azienda di Economici. Conto terzi non entra in Sintesi (ha il proprio report). La categoria **Macchine** nei costi compare solo se è attivo **Parco Macchine**.  
+5. I **grafici** mostrano i ricavi certi per annata (impilati per area) e i costi per categoria (annata scelta rispetto alla precedente). Tabella su desktop e **schede** sul telefono; toccando un’area si apre il **cassetto** con la serie per annata e il link al report dedicato.  
+6. **Esporta Excel** esporta ciò che vedete: fogli KPI, Per area, Confronto annate e Note (quota stimata in colonne separate, titolate «stima»).
+
+---
+
 ## Aree disponibili
 
-Le sezioni **Frutteto**, **Magazzino**, **Manodopera** e **Sintesi** trasversale sono attive e raccolgono dati e statistiche specifiche per ogni area. **Conto terzi** è descritto nella [mini-guida Report Conto terzi](#mini-guida-report-conto-terzi).
+- **Frutteto** (se il modulo è attivo): produzione, resa, costi e ricavi certi dal registro Vendite ed entrate, con quota stimata da acconti/saldi in colonna separata.  
+- **Magazzino** e **Manodopera** (se attivi): raccolgono dati e statistiche dell’area.  
+- **Macchine**: compare solo con **Parco Macchine** attivo.  
+- **Sintesi**: descritta nella [mini-guida Report Sintesi](#mini-guida-report-sintesi).  
+- **Conto terzi**: descritto nella [mini-guida Report Conto terzi](#mini-guida-report-conto-terzi).
 
 ---
 
@@ -91,4 +110,6 @@ Le sezioni **Frutteto**, **Magazzino**, **Manodopera** e **Sintesi** trasversale
 
 1. Modulo **Report** attivo?  
 2. Per Vigneto: anche il modulo **Vigneto** attivo?  
-3. Ruolo e tenant corretti?
+3. Per Macchine: anche **Parco Macchine** attivo?  
+4. Ruolo Manager/Amministratore per Sintesi, Economici e gli altri report strategici?  
+5. Ruolo e tenant corretti?

@@ -26,4 +26,18 @@ describe('report-hub-cards', () => {
     const fru = buildReportSectionCards(['frutteto']).find((c) => c.id === 'frutteto');
     expect(fru.desc).toMatch(/ricavi dal registro/i);
   });
+
+  it('card Sintesi attiva con href alla pagina (non soon)', () => {
+    const syn = buildReportSectionCards([]).find((c) => c.id === 'sintesi');
+    expect(syn).toBeTruthy();
+    expect(syn.soon).toBeFalsy();
+    expect(syn.href).toBe('./report-sintesi-standalone.html');
+    expect(syn.desc).toMatch(/ricavi dal registro/i);
+  });
+
+  it('Macchine ancora solo con parcomacchine (non regredire)', () => {
+    const ids = buildReportSectionCards(['manodopera']).map((c) => c.id);
+    expect(ids).not.toContain('macchine');
+    expect(buildReportSectionCards(['parcomacchine']).map((c) => c.id)).toContain('macchine');
+  });
 });
