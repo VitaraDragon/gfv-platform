@@ -12,7 +12,14 @@ import {
   labelAnnata
 } from '../modules/report/js/report-time-range.js';
 import { buildAnnate, buildSintesiAnnata, margineDaRicaviECosti } from '../modules/report/services/report-sintesi-aggregate.js';
-import { combineCostiLavoro, assembleContoTerziReport } from '../modules/report/services/report-conto-terzi-aggregate.js';
+import {
+  combineCostiLavoro,
+  assembleContoTerziReport,
+  prepareContoTerziExportData,
+  costiCtFromOreBundleResult,
+  costiCtFallbackAttivita
+} from '../modules/report/services/report-conto-terzi-aggregate.js';
+import { costiFromOreBundle } from '../modules/report/services/report-economici-labour-costs.js';
 import { assembleManodoperaReport } from '../modules/report/services/report-manodopera-aggregate.js';
 import { combineSpeseFrutteto } from '../modules/report/services/report-frutteto-aggregate.js';
 
@@ -55,7 +62,55 @@ describe('costi parziali → margine —', () => {
     expect(built.notes.some((n) => /6 h senza tariffa escluse/.test(n))).toBe(true);
   });
 
-  it('Conto terzi: combine partial manodopera tiene costi noti; assemble nota ore', () => {
+  it('Conto terzi: operaio senza tariffa → ore escluse > 0 in lavoro e totali', () => {
+    const lavoro = {
+      id: 'L1',
+      clienteId: 'c1',
+      terrenoId: 't1',
+      tipoLavoro: 'Aratura',
+      dataInizio: '2026-01-10'
+    };
+    const oreDocs = [
+      { stato: 'validate', oreNette: 4, data: '2026-01-10', operaioId: 'opNo' }
+    ];
+    const bundle = costiFromOreBundle(lavoro, oreDocs, {
+      usersById: new Map([
+        ['opNo', { id: 'opNo', nome: 'B', cognome: 'No', tipoOperaio: 'semplice' }]
+      ]),
+      tariffeOperai: null,
+      macchineById: new Map(),
+      macchineNomiById: new Map(),
+      hasParco: false,
+      tariffaProprietario: 15,
+      tariffaProprietarioConfigurata: false
+    });
+    expect(bundle.oreSenzaTariffa).toBe(4);
+    expect(bundle.missingManodopera).toBe(true);
+
+    const entry = costiCtFromOreBundleResult(bundle);
+    expect(entry.oreSenzaTariffa).toBe(4);
+
+    const report = assembleContoTerziReport({
+      lavori: [{ ...lavoro, _kind: 'lavoro' }],
+      costiByLavoroId: { L1: entry },
+      preventivi: [],
+      clienti: [{ id: 'c1', ragioneSociale: 'Cliente' }],
+      terreni: [{ id: 't1', nome: 'Campo', superficie: 2 }]
+    });
+    expect(report.lavori[0].oreSenzaTariffa).toBe(4);
+    expect(report.oreSenzaTariffa).toBe(4);
+    expect(report.kpi.oreSenzaTariffa).toBe(4);
+    expect(report.notes.some((n) => /4 h senza tariffa escluse/.test(n))).toBe(true);
+
+    const exp = prepareContoTerziExportData(report);
+    expect(exp.lavori[0].oreSenzaTariffa).toBe(4);
+
+    const fb = costiCtFallbackAttivita(3, { costoMacchine: 0 }, { tariffaProprietarioConfigurata: false });
+    expect(fb.oreSenzaTariffa).toBe(3);
+    expect(fb.missingManodopera).toBe(true);
+  });
+
+  it('Conto terzi: combine partial manodopera tiene costi noti', () => {
     const c = combineCostiLavoro({
       costoManodopera: 50,
       missingManodopera: true,
@@ -65,33 +120,6 @@ describe('costi parziali → margine —', () => {
     });
     expect(c.partial).toBe(true);
     expect(c.value).toBe(60);
-
-    const report = assembleContoTerziReport({
-      lavori: [{
-        id: 'L1',
-        clienteId: 'c1',
-        terrenoId: 't1',
-        tipoLavoro: 'Aratura',
-        dataInizio: '2026-01-10',
-        _kind: 'lavoro'
-      }],
-      costiByLavoroId: {
-        L1: {
-          ore: 5,
-          costoManodopera: 40,
-          missingManodopera: true,
-          oreSenzaTariffa: 2,
-          costoMacchine: 0,
-          costoProdotti: 0
-        }
-      },
-      preventivi: [],
-      clienti: [{ id: 'c1', ragioneSociale: 'Cliente' }],
-      terreni: [{ id: 't1', nome: 'Campo', superficie: 2 }]
-    });
-    expect(report.notes.some((n) => /2 h senza tariffa escluse/.test(n))).toBe(true);
-    expect(report.lavori[0].oreSenzaTariffa).toBe(2);
-    expect(report.lavori[0].partialCosto).toBe(true);
   });
 
   it('Manodopera: tariffa missing → partialCosto e nota ore escluse', () => {

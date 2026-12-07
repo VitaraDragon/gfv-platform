@@ -22,6 +22,52 @@ import { noteOreSenzaTariffa } from './report-labour-tariffe-resolve.js';
 
 export { resolveEttariDistintiTerreni } from '../../../shared/js/ettari-distinti-terreni.js';
 
+/**
+ * Propaga oreSenzaTariffa da costiFromOreBundle verso costiByLavoroId.
+ * @param {object} c
+ * @returns {object}
+ */
+export function costiCtFromOreBundleResult(c = {}) {
+  return {
+    ore: c.ore || 0,
+    costoManodopera: c.costoManodopera,
+    costoMacchine: c.costoMacchine,
+    missingManodopera: !!c.missingManodopera,
+    missingMacchine: !!c.missingMacchine,
+    oreSenzaTariffa: Number(c.oreSenzaTariffa) || 0,
+    notes: c.notes || []
+  };
+}
+
+/**
+ * Fallback attività collegate senza ore validate sul lavoro.
+ * @param {number} ore
+ * @param {object} c risultato costiFromOreBundle (macchine/notes)
+ * @param {{ tariffaProprietarioConfigurata?: boolean, tariffaProprietario?: number }} tariffe
+ */
+export function costiCtFallbackAttivita(ore, c = {}, tariffe = {}) {
+  if (!tariffe.tariffaProprietarioConfigurata) {
+    return {
+      ore,
+      costoManodopera: null,
+      costoMacchine: c.costoMacchine || 0,
+      missingManodopera: true,
+      missingMacchine: !!c.missingMacchine,
+      oreSenzaTariffa: ore,
+      notes: ['Tariffa oraria non impostata']
+    };
+  }
+  return {
+    ore,
+    costoManodopera: ore * Number(tariffe.tariffaProprietario || 0),
+    costoMacchine: c.costoMacchine || 0,
+    missingManodopera: false,
+    missingMacchine: !!c.missingMacchine,
+    oreSenzaTariffa: 0,
+    notes: c.notes || []
+  };
+}
+
 /** Stati che contano come ricavo (accettati o già pianificati dopo accettazione). */
 export const PREVENTIVO_ACCETTATO_STATI = Object.freeze([
   'accettato_email',

@@ -997,9 +997,9 @@
 
       const wsLav = wb.addWorksheet('Lavori');
       addMeta(wsLav);
-      wsLav.addRow(['Data', 'Cliente', 'Tipo', 'Terreno', 'Ettari', 'Ore', 'Ricavo', 'Costo', 'Margine', 'Preventivo', 'Stato preventivo', 'Senza preventivo', 'Costo parziale']);
+      wsLav.addRow(['Data', 'Cliente', 'Tipo', 'Terreno', 'Ettari', 'Ore', 'Ricavo', 'Costo', 'Margine', 'Preventivo', 'Stato preventivo', 'Senza preventivo', 'Costo parziale', 'Ore senza tariffa escluse']);
       for (const r of exportData.lavori) {
-        const row = wsLav.addRow([r.data, r.cliente, r.tipo, r.terreno, r.ettari, r.ore, r.ricavo, r.costo, r.margine, r.preventivo, r.statoPreventivo, r.senzaPreventivo ? 'sì' : '', r.costoParziale ? 'sì' : '']);
+        const row = wsLav.addRow([r.data, r.cliente, r.tipo, r.terreno, r.ettari, r.ore, r.ricavo, r.costo, r.margine, r.preventivo, r.statoPreventivo, r.senzaPreventivo ? 'sì' : '', r.costoParziale ? 'sì' : '', r.oreSenzaTariffa || 0]);
         row.getCell(5).numFmt = '0.00';
       }
 

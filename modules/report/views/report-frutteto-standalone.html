@@ -956,9 +956,9 @@
 
       const wsFru = wb.addWorksheet('Per frutteto');
       addMeta(wsFru);
-      wsFru.addRow(['Frutteto', 'Specie', 'Varietà', 'Ettari', 'Produzione q', 'Resa q/ha', 'Scarto %', 'Costi', '€/q', 'Ricavi', 'Quota stimata da acconti e saldi (STIMA)', 'Margine', 'Senza entrate', 'Costi parziali']);
+      wsFru.addRow(['Frutteto', 'Specie', 'Varietà', 'Ettari', 'Produzione q', 'Resa q/ha', 'Scarto %', 'Costi', '€/q', 'Ricavi', 'Quota stimata da acconti e saldi (STIMA)', 'Margine', 'Senza entrate', 'Costi parziali', 'Ore senza tariffa escluse']);
       for (const r of exportData.perFrutteto) {
-        wsFru.addRow([r.frutteto, r.specie, r.varieta, r.ettari, r.produzioneQ, r.resaQHa, r.scartoPct, r.costi, r.euroPerQ, r.ricavi, r.quotaStimata, r.margine, r.senzaEntrate ? 'sì' : '', r.costiParziali ? 'sì' : '']);
+        wsFru.addRow([r.frutteto, r.specie, r.varieta, r.ettari, r.produzioneQ, r.resaQHa, r.scartoPct, r.costi, r.euroPerQ, r.ricavi, r.quotaStimata, r.margine, r.senzaEntrate ? 'sì' : '', r.costiParziali ? 'sì' : '', r.oreSenzaTariffa || 0]);
       }
 
       const wsRac = wb.addWorksheet('Raccolte');
