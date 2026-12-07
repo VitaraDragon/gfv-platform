@@ -72,6 +72,35 @@ describe('Report Economici — aggregazione', () => {
     expect(rows[0].euroHa).toBe(25);
   });
 
+  it('somma oreSenzaTariffa delle lines sulla riga terreno×coltura', () => {
+    const { rows } = aggregateEconomiciRows([
+      {
+        terrenoId: 't1',
+        terrenoNome: 'Campo A',
+        coltura: 'Orzo',
+        ore: 4,
+        oreSenzaTariffa: 2.5,
+        costoManodopera: 0,
+        costoMacchine: 0,
+        costoProdotti: 0,
+        costoCarburante: 0
+      },
+      {
+        terrenoId: 't1',
+        terrenoNome: 'Campo A',
+        coltura: 'Orzo',
+        ore: 3,
+        oreSenzaTariffa: 1.5,
+        costoManodopera: 0,
+        costoMacchine: 0,
+        costoProdotti: 0,
+        costoCarburante: 0
+      }
+    ]);
+    expect(rows).toHaveLength(1);
+    expect(rows[0].oreSenzaTariffa).toBe(4);
+  });
+
   it('usa la coltura della campagna alla data, non quella attuale del terreno', () => {
     const lines = buildEconomiciLines({
       terreni,
