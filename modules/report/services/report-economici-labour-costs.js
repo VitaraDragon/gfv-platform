@@ -11,7 +11,7 @@ import {
   normalizeOraDoc,
   oraInPeriodoReport
 } from './report-labour-ore-periodo.js';
-import { resolveTariffaOperaio } from './report-labour-tariffe-resolve.js';
+import { resolveTariffaOperaioWithMissing } from './report-labour-tariffe-resolve.js';
 import {
   bumpOreMacchinaPerMezzo,
   costiMacchineFromOreMap,
@@ -61,6 +61,7 @@ function costiFromOrePlainBucket(lavoro, orePlain, ctx, dataIso) {
   let ore = 0;
   let costoManodopera = 0;
   let missingManodopera = false;
+  let oreSenzaTariffa = 0;
   /** @type {string[]} */
   const notes = [];
   /** @type {Record<string, number>} */
@@ -90,35 +91,24 @@ function costiFromOrePlainBucket(lavoro, orePlain, ctx, dataIso) {
       const nome = user
         ? (`${user.nome || ''} ${user.cognome || ''}`.trim() || user.displayName || oid)
         : oid;
-      if (!user) {
+      const resolved = resolveTariffaOperaioWithMissing(tariffeOperai, user || null);
+      if (resolved.missing || resolved.tariffa == null) {
         missingManodopera = true;
-        notes.push('Operaio non trovato in anagrafica per calcolo tariffa');
+        oreSenzaTariffa += oreO;
+        notes.push(user
+          ? 'Tariffa oraria non impostata'
+          : 'Operaio non trovato in anagrafica per calcolo tariffa');
         voci.push({
           origine: 'lavoro',
           categoria: 'manodopera',
-          descrizione: `${tipo} — ${nome} (${oreO} h)`,
+          descrizione: `${tipo} — ${nome} (${oreO} h senza tariffa escluse)`,
           importo: null,
           prezzoMancante: true,
           dataIso
         });
         continue;
       }
-      const { tariffa, fromConfig } = resolveTariffaOperaio(tariffeOperai, user);
-      if (!fromConfig && user.tariffaPersonalizzata == null) {
-        if (!tariffeOperai && !user.tipoOperaio) {
-          missingManodopera = true;
-          notes.push('Tariffa oraria non impostata');
-          voci.push({
-            origine: 'lavoro',
-            categoria: 'manodopera',
-            descrizione: `${tipo} — ${nome} (${oreO} h)`,
-            importo: null,
-            prezzoMancante: true,
-            dataIso
-          });
-          continue;
-        }
-      }
+      const tariffa = resolved.tariffa;
       const importo = oreO * tariffa;
       costoManodopera += importo;
       voci.push({
@@ -144,12 +134,17 @@ function costiFromOrePlainBucket(lavoro, orePlain, ctx, dataIso) {
   void tariffaProprietario;
   void tariffaProprietarioConfigurata;
 
+  const costoManoOut = missingManodopera && !(costoManodopera > 0)
+    ? null
+    : euro(costoManodopera);
+
   return {
     ore: euro(ore) || 0,
-    costoManodopera: missingManodopera ? null : euro(costoManodopera),
+    costoManodopera: costoManoOut,
     costoMacchine: mac.costoMacchine,
     missingManodopera,
     missingMacchine: mac.missingMacchine,
+    oreSenzaTariffa: euro(oreSenzaTariffa) || 0,
     notes: [...new Set(notes)],
     voci
   };
@@ -205,6 +200,7 @@ export function costiFromOreBundle(lavoro, oreDocs, ctx, opts = {}) {
   let ore = 0;
   let costoManodopera = 0;
   let missingManodopera = false;
+  let oreSenzaTariffa = 0;
   let costoMacchine = 0;
   let missingMacchine = false;
   /** @type {string[]} */
@@ -220,20 +216,26 @@ export function costiFromOreBundle(lavoro, oreDocs, ctx, opts = {}) {
     if (!firstDataIso) firstDataIso = bucket.dataIso;
     const part = costiFromOrePlainBucket(lavoro, bucket.ores, ctx, bucket.dataIso);
     ore += Number(part.ore) || 0;
+    oreSenzaTariffa += Number(part.oreSenzaTariffa) || 0;
     if (part.missingManodopera) missingManodopera = true;
-    else if (part.costoManodopera != null) costoManodopera += Number(part.costoManodopera) || 0;
+    if (part.costoManodopera != null) costoManodopera += Number(part.costoManodopera) || 0;
     if (part.missingMacchine) missingMacchine = true;
     else if (part.costoMacchine != null) costoMacchine += Number(part.costoMacchine) || 0;
     for (const v of part.voci || []) voci.push(v);
     for (const n of part.notes || []) notes.push(n);
   }
 
+  const costoManoOut = missingManodopera && !(costoManodopera > 0)
+    ? null
+    : euro(costoManodopera);
+
   return {
     ore: euro(ore) || 0,
-    costoManodopera: missingManodopera ? null : euro(costoManodopera),
+    costoManodopera: costoManoOut,
     costoMacchine: missingMacchine ? null : euro(costoMacchine),
     missingManodopera,
     missingMacchine,
+    oreSenzaTariffa: euro(oreSenzaTariffa) || 0,
     notes: [...new Set(notes)],
     voci,
     dataIso: firstDataIso || lavoroDataIso
@@ -329,6 +331,7 @@ export function costiFallbackAttivitaCollegate(lav, linked, tariffe, costCtx) {
     costoMacchine: mac.costoMacchine,
     missingManodopera,
     missingMacchine: mac.missingMacchine,
+    oreSenzaTariffa: missingManodopera ? (euro(ore) || 0) : 0,
     notes: [...new Set(notes)],
     voci
   };

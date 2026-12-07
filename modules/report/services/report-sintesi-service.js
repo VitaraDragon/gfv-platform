@@ -103,6 +103,7 @@ export async function loadSintesiEconomiciSlice(start, end, opts = {}) {
       rows: assembled.rows || [],
       classificazioneTerreni: assembled.classificazioneTerreni || [],
       totaleAzienda: assembled.totaleAzienda || null,
+      oreSenzaTariffa: Number(assembled.oreSenzaTariffa) || 0,
       disponibili: true,
       startIso: formatLocalIsoDate(start),
       endIso: formatLocalIsoDate(end)
@@ -113,6 +114,7 @@ export async function loadSintesiEconomiciSlice(start, end, opts = {}) {
       rows: [],
       classificazioneTerreni: [],
       totaleAzienda: null,
+      oreSenzaTariffa: 0,
       disponibili: false,
       startIso: formatLocalIsoDate(start),
       endIso: formatLocalIsoDate(end),
@@ -159,13 +161,16 @@ export function assembleSintesiReport(input = {}) {
     const includeCosti = isCorrente || isPrecedente;
     let economiciRows = null;
     let economiciDisponibili = true;
+    let oreSenzaTariffa = 0;
 
     if (isCorrente && input.economiciCorrente) {
       economiciRows = input.economiciCorrente.rows;
       economiciDisponibili = input.economiciCorrente.disponibili !== false;
+      oreSenzaTariffa = Number(input.economiciCorrente.oreSenzaTariffa) || 0;
     } else if (isPrecedente && input.economiciPrecedente) {
       economiciRows = input.economiciPrecedente.rows;
       economiciDisponibili = input.economiciPrecedente.disponibili !== false;
+      oreSenzaTariffa = Number(input.economiciPrecedente.oreSenzaTariffa) || 0;
     } else if (includeCosti) {
       economiciDisponibili = false;
     }
@@ -182,7 +187,8 @@ export function assembleSintesiReport(input = {}) {
       areeAttive,
       hasParco,
       startIso: ann.startIso,
-      endIso: ann.endIso
+      endIso: ann.endIso,
+      oreSenzaTariffa: includeCosti ? oreSenzaTariffa : 0
     });
 
     serieAnnate.push({

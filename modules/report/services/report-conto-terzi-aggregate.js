@@ -18,8 +18,55 @@ import {
   prodottoCostFromMovimentoUscita,
   sumNullable
 } from './report-economici-aggregate.js';
+import { noteOreSenzaTariffa } from './report-labour-tariffe-resolve.js';
 
 export { resolveEttariDistintiTerreni } from '../../../shared/js/ettari-distinti-terreni.js';
+
+/**
+ * Propaga oreSenzaTariffa da costiFromOreBundle verso costiByLavoroId.
+ * @param {object} c
+ * @returns {object}
+ */
+export function costiCtFromOreBundleResult(c = {}) {
+  return {
+    ore: c.ore || 0,
+    costoManodopera: c.costoManodopera,
+    costoMacchine: c.costoMacchine,
+    missingManodopera: !!c.missingManodopera,
+    missingMacchine: !!c.missingMacchine,
+    oreSenzaTariffa: Number(c.oreSenzaTariffa) || 0,
+    notes: c.notes || []
+  };
+}
+
+/**
+ * Fallback attività collegate senza ore validate sul lavoro.
+ * @param {number} ore
+ * @param {object} c risultato costiFromOreBundle (macchine/notes)
+ * @param {{ tariffaProprietarioConfigurata?: boolean, tariffaProprietario?: number }} tariffe
+ */
+export function costiCtFallbackAttivita(ore, c = {}, tariffe = {}) {
+  if (!tariffe.tariffaProprietarioConfigurata) {
+    return {
+      ore,
+      costoManodopera: null,
+      costoMacchine: c.costoMacchine || 0,
+      missingManodopera: true,
+      missingMacchine: !!c.missingMacchine,
+      oreSenzaTariffa: ore,
+      notes: ['Tariffa oraria non impostata']
+    };
+  }
+  return {
+    ore,
+    costoManodopera: ore * Number(tariffe.tariffaProprietario || 0),
+    costoMacchine: c.costoMacchine || 0,
+    missingManodopera: false,
+    missingMacchine: !!c.missingMacchine,
+    oreSenzaTariffa: 0,
+    notes: c.notes || []
+  };
+}
 
 /** Stati che contano come ricavo (accettati o già pianificati dopo accettazione). */
 export const PREVENTIVO_ACCETTATO_STATI = Object.freeze([
@@ -299,13 +346,22 @@ export function costoProdottiFromMovimenti(movimenti, prodottiById = null) {
  * @returns {{ costo: number|null, partial: boolean }}
  */
 export function combineCostiLavoro(parts = {}) {
-  // Se missing: null; altrimenti usa il valore (0 se assente / senza ore).
+  // Manodopera: somma i valori noti anche se partial; «—» solo se nessun valore noto.
+  const manoRaw = parts.costoManodopera != null ? Number(parts.costoManodopera) : null;
+  let mano;
+  if (parts.missingManodopera) {
+    mano = (manoRaw != null && !Number.isNaN(manoRaw) && manoRaw > 0) ? manoRaw : null;
+  } else {
+    mano = manoRaw != null && !Number.isNaN(manoRaw) ? manoRaw : 0;
+  }
   const out = [
-    parts.missingManodopera ? null : Number(parts.costoManodopera) || 0,
+    mano,
     parts.missingMacchine ? null : Number(parts.costoMacchine) || 0,
     parts.missingProdotti ? null : Number(parts.costoProdotti) || 0
   ];
-  return sumNullable(out);
+  return sumNullable(out, {
+    anyMissing: !!(parts.missingManodopera || parts.missingMacchine || parts.missingProdotti)
+  });
 }
 
 /**
@@ -440,7 +496,13 @@ export function enrichLavoroCt(lavoro, ctx = {}) {
     preventivoRifLabel: '',
     costo,
     partialCosto,
-    costoManodopera: costi.missingManodopera ? null : (costi.costoManodopera == null ? 0 : costi.costoManodopera),
+    costoManodopera: (() => {
+      const raw = costi.costoManodopera == null ? null : Number(costi.costoManodopera);
+      if (costi.missingManodopera) {
+        return (raw != null && !Number.isNaN(raw) && raw > 0) ? raw : null;
+      }
+      return raw == null || Number.isNaN(raw) ? 0 : raw;
+    })(),
     missingManodopera: !!costi.missingManodopera,
     costoMacchine: costi.missingMacchine ? null : (costi.costoMacchine == null ? 0 : costi.costoMacchine),
     missingMacchine: !!costi.missingMacchine,
@@ -449,6 +511,7 @@ export function enrichLavoroCt(lavoro, ctx = {}) {
     margine,
     partialMargine,
     euroPerHa: euroPerHa(ricavo, ettari),
+    oreSenzaTariffa: Number(costi.oreSenzaTariffa) || 0,
     notes: costi.notes || []
   };
   row.preventivoRifLabel = formatPreventivoRifLabel(row);
@@ -851,6 +914,7 @@ export function prepareContoTerziExportData(data) {
       preventiviInAttesa: kpi.preventiviInAttesa,
       preventiviAccettati: kpi.preventiviAccettati,
       preventiviRifiutatiOScaduti: kpi.preventiviRifiutatiOScaduti,
+      oreSenzaTariffa: kpi.oreSenzaTariffa || 0,
       annotazione: 'Ricavi senza IVA'
     },
     perCliente: byCliente.map((r) => ({
@@ -878,7 +942,8 @@ export function prepareContoTerziExportData(data) {
       preventivo: formatPreventivoRifLabel(l) || l.preventivoNumero || '',
       statoPreventivo: labelStatoPreventivo(l.preventivoStato),
       senzaPreventivo: !!l.senzaPreventivo,
-      costoParziale: !!l.partialCosto
+      costoParziale: !!l.partialCosto,
+      oreSenzaTariffa: l.oreSenzaTariffa || 0
     })),
     notes
   };
@@ -1009,16 +1074,23 @@ export function assembleContoTerziReport(input = {}, filters = {}) {
   if (kpi.partialCosti || kpi.costi == null) {
     notes.push('Alcuni costi orari o prezzi prodotti mancano (mostrati come —; totali con * se parziali).');
   }
+  const oreSenzaTot = (lavori || []).reduce((s, l) => s + (Number(l && l.oreSenzaTariffa) || 0), 0);
+  const notaOre = noteOreSenzaTariffa(oreSenzaTot);
+  if (notaOre) notes.push(notaOre);
 
   return {
     lavori,
     byCliente,
     byTipo,
-    kpi,
+    kpi: {
+      ...kpi,
+      oreSenzaTariffa: euro(oreSenzaTot) || 0
+    },
     chartRicaviClienti,
     chartMensile,
     preventivi: preventiviFiltrati,
     notes,
+    oreSenzaTariffa: euro(oreSenzaTot) || 0,
     empty: !(lavori.length),
     ready: true
   };

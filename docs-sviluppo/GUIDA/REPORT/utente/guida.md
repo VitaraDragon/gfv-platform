@@ -2,6 +2,10 @@
 
 Il modulo **Report** raccoglie viste e export per area (terreni, colture, …). Serve il modulo attivo in **Abbonamento** (o prova).
 
+**Anno di riferimento** (annata agraria): è l’anno in cui **finisce** l’annata. Esempio: **2026** = annata **2025/26** (11 nov 2025 – 10 nov 2026). L’etichetta «2025/26» compare nel selettore e nelle note; la pagina si apre sull’annata in corso. Stessa regola in **Vendite ed entrate**.
+
+**Ore senza tariffa:** nei report le ore senza tariffa oraria configurata **non** entrano nel costo (niente tariffa di default). Il costo resta sui valori noti, segnato **parziale** (*); in nota compare quante ore sono state escluse. «—» solo se non c’è alcun valore noto.
+
 ---
 
 ## Percorso consigliato
@@ -51,7 +55,7 @@ Il modulo **Report** raccoglie viste e export per area (terreni, colture, …). 
 2. Scegliete il **periodo** (annata agraria, anno solare o intervallo), eventualmente **terreno** e **coltura**. Cambiando solo terreno/coltura la tabella si aggiorna subito senza ricaricare tutto il periodo.  
 3. In alto vedete i **riquadri** (totale costi con barretta e percentuali per categoria che sommano a 100, €/ha sui terreni attribuiti allineato a tabella ed export, ore, voci incomplete), i **grafici** (ciambella per categoria, barre impilate per terreno, andamento mensile impilato per categoria) e poi la tabella. Su telefono la tabella diventa **schede** per terreno × coltura.  
 4. Le colonne di costo sono **Manodopera** (blu), **Macchine** (arancione), **Prodotti** (verde) e **Carburante** (giallo ambra). Uscite magazzino e prodotti trattamento riconosciuti come carburante finiscono in Carburante; il resto in Prodotti. Manodopera e macchine compaiono prima; prodotti e carburante possono arrivare un attimo dopo («Sto caricando i prodotti…»). Cambiando il **periodo** restano applicati terreno e coltura già scelti (tabella, grafici, riquadri ed export).  
-5. **Ore e costi manodopera:** contano solo le ore validate (con data dell'ora nel periodo), anche su lavori non ancora completati. Se un'ora non è validata o cade fuori dal periodo selezionato, non compare nei costi.  
+5. **Ore e costi manodopera:** contano solo le ore validate (con data dell'ora nel periodo), anche su lavori non ancora completati. Se un'ora non è validata o cade fuori dal periodo selezionato, non compare nei costi. Le ore **senza tariffa** configurata sono escluse dal costo e dichiarate in nota («N h senza tariffa escluse»).  
 6. Tocca una **riga** o una colonna di costo (anche una scheda sul telefono) per il **dettaglio voci**: data, origine, descrizione e importo; dove manca il prezzo compare «prezzo mancante». Vale anche per **Non attribuito a un terreno**.  
 7. Se il totale è parziale compare un **avviso in alto** e l'asterisco (*) sulle cifre; «—» solo se non c'è alcun valore noto. **Riconciliazione terreni e colture:** ogni terreno viene classificato secondo lo stato dell'anagrafica coltura. Gli stati sono:  
    - **(i) Attribuito a modulo**: esiste almeno un record coltura (vigneto/frutteto/campagna) e il modulo è attivo.  
@@ -67,7 +71,7 @@ Il modulo **Report** raccoglie viste e export per area (terreni, colture, …). 
 
 Compare solo se il modulo **Vigneto** è attivo. Dall’hub toccate **Vigneto** (riservata a Manager e Amministratore). Senza Vigneto la card non viene proposta.
 
-1. Scegliete il **tipo periodo** (annata agraria 11 nov–10 nov oppure anno solare), l’**anno di riferimento** e, se serve, un **vigneto** (Tutti o singolo). Non c’è intervallo personalizzato.  
+1. Scegliete il **tipo periodo** (annata agraria 11 nov–10 nov oppure anno solare), l’**anno di riferimento** (anno in cui finisce l’annata: 2026 = 2025/26) e, se serve, un **vigneto** (Tutti o singolo). Non c’è intervallo personalizzato.  
 2. In alto i **riquadri**: produzione (q), resa (q/ha), ricavi certi, quota stimata (stima), costi e margine, ciascuno con la variazione rispetto all’annata precedente. Produzione e resa arrivano dalle **vendemmie** dell’annata. I **ricavi certi** arrivano solo dal registro **Vendite ed entrate** (vendite di prodotto collegate al vigneto, imponibile, IVA esclusa). Senza vendite compare «—» e un **avviso** in pagina e nel cassetto. La **quota stimata** da acconti e saldi resta separata e **non** entra nei ricavi certi né nel margine.  
 3. Il **margine** è ricavi certi meno costi (allineati al Report Economici). Se mancano i ricavi, i costi sono parziali o condivisi tra più vigneti sullo stesso terreno, il margine resta «—».  
 4. I **grafici** mostrano produzione per annata, ricavi certi per annata (impilati per vigneto; senza vendite nessuna barra) e costi per categoria (annata scelta rispetto alla precedente). La categoria **Macchine** compare solo con **Parco Macchine**.  
@@ -94,7 +98,7 @@ I clienti, i preventivi e le tariffe restano nel modulo **Conto terzi**; questa 
 
 Dall’hub toccate **Sintesi** (sempre presente se Report è attivo; riservata a Manager e Amministratore).
 
-1. Scegliete il **tipo periodo** (annata agraria 11 nov–10 nov oppure anno solare) e l’**anno di riferimento**. Non c’è intervallo personalizzato: i confronti usano periodi omogenei (annata scelta + tre precedenti).  
+1. Scegliete il **tipo periodo** (annata agraria 11 nov–10 nov oppure anno solare) e l’**anno di riferimento** (anno in cui finisce l’annata: 2026 = 2025/26). Non c’è intervallo personalizzato: i confronti usano periodi omogenei (annata scelta + tre precedenti).  
 2. In alto i **riquadri**: ricavi certi, quota stimata (stima), costi e margine, ciascuno con la variazione rispetto all’annata precedente. I **ricavi certi** arrivano solo dal registro **Vendite ed entrate** (vendite di prodotto collegate a un campo, imponibile, IVA esclusa). Senza vendite compare «—», non zero. La **quota stimata** da acconti e saldi resta in un riquadro e in una colonna separati, con la parola «stima», e **non** entra nei ricavi certi né nel margine.  
 3. Il **margine** è ricavi certi meno costi. Se mancano i ricavi certi o i costi sono parziali (asterisco), il margine resta «—». Il margine totale usa i costi delle sole aree che hanno ricavi certi.  
 4. Le **aree** dipendono dai moduli attivi: Frutteto, Vigneto, Terreni (Seminativo e/o Orticole), più la riga **Altri costi** (costi non attribuiti a un’area attiva), così la somma costi coincide con il Totale azienda di Economici. Conto terzi non entra in Sintesi (ha il proprio report). La categoria **Macchine** nei costi compare solo se è attivo **Parco Macchine**.  

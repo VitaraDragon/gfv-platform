@@ -179,6 +179,7 @@ function costiAttivitaDiario(att, ctx) {
     costoMacchine: mac.costoMacchine,
     missingManodopera,
     missingMacchine: mac.missingMacchine,
+    oreSenzaTariffa: missingManodopera ? (euro(ore) || 0) : 0,
     notes: [...new Set(notes)],
     voci
   };

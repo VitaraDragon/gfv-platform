@@ -42,7 +42,9 @@ import {
   isContoTerziDataReady,
   buildClienteDetailRows,
   formatEuroPrefixCompact,
-  labelStatoPreventivo
+  labelStatoPreventivo,
+  costiCtFromOreBundleResult,
+  costiCtFallbackAttivita
 } from './report-conto-terzi-aggregate.js';
 
 /** @type {{ key: string, data: object }|null} */
@@ -176,6 +178,7 @@ function costiAttivitaCt(att, ctx) {
     costoMacchine: mac.costoMacchine,
     missingManodopera,
     missingMacchine: mac.missingMacchine,
+    oreSenzaTariffa: missingManodopera ? (ore || 0) : 0,
     notes: [...new Set(notes)]
   };
 }
@@ -328,36 +331,11 @@ export async function loadContoTerziPeriodBundle(start, end, opts = {}) {
       let ore = 0;
       for (const a of linked) ore += Number(a.oreNette) || 0;
       if (ore > 0) {
-        if (!tariffe.tariffaProprietarioConfigurata) {
-          costiByLavoroId.set(String(lav.id), {
-            ore,
-            costoManodopera: null,
-            costoMacchine: c.costoMacchine || 0,
-            missingManodopera: true,
-            missingMacchine: !!c.missingMacchine,
-            notes: ['Tariffa oraria non impostata']
-          });
-          continue;
-        }
-        costiByLavoroId.set(String(lav.id), {
-          ore,
-          costoManodopera: ore * Number(tariffe.tariffaProprietario || 0),
-          costoMacchine: c.costoMacchine || 0,
-          missingManodopera: false,
-          missingMacchine: !!c.missingMacchine,
-          notes: c.notes || []
-        });
+        costiByLavoroId.set(String(lav.id), costiCtFallbackAttivita(ore, c, tariffe));
         continue;
       }
     }
-    costiByLavoroId.set(String(lav.id), {
-      ore: c.ore || 0,
-      costoManodopera: c.costoManodopera,
-      costoMacchine: c.costoMacchine,
-      missingManodopera: !!c.missingManodopera,
-      missingMacchine: !!c.missingMacchine,
-      notes: c.notes || []
-    });
+    costiByLavoroId.set(String(lav.id), costiCtFromOreBundleResult(c));
   }
 
   // Attività CT come “lavori” sintetici
