@@ -11,7 +11,12 @@ import {
   getSolarYearBounds,
   annoRiferimentoCorrente,
   labelAnnata,
-  annoRiferimentoOptions
+  annoRiferimentoOptions,
+  getCampagnaBounds,
+  campagnaCorrente,
+  labelCampagna,
+  campagnaOptions,
+  buildCampagne
 } from '../modules/report/js/report-time-range.js';
 import { buildAnnate } from '../modules/report/services/report-sintesi-aggregate.js';
 
@@ -119,6 +124,83 @@ describe('report-time-range', () => {
     expect(getAgrarianBoundsByEndYear(2026).label).not.toMatch(/2025\/2026/);
   });
 
+  it('campagna 2026 → 1/9/2025–31/8/2026; confini 31/8 e 1/9; 31/12; bisestile', () => {
+    const b = getCampagnaBounds(2026);
+    expect(b.start.getFullYear()).toBe(2025);
+    expect(b.start.getMonth()).toBe(8);
+    expect(b.start.getDate()).toBe(1);
+    expect(b.end.getFullYear()).toBe(2026);
+    expect(b.end.getMonth()).toBe(7);
+    expect(b.end.getDate()).toBe(31);
+    expect(b.end.getHours()).toBe(23);
+    expect(b.end.getMinutes()).toBe(59);
+    expect(b.label).toMatch(/2025\/26/);
+
+    const on31ago = getCampagnaBounds(campagnaCorrente(new Date(2026, 7, 31)));
+    expect(on31ago.end.getFullYear()).toBe(2026);
+    expect(on31ago.start.getFullYear()).toBe(2025);
+
+    const on1set = getCampagnaBounds(campagnaCorrente(new Date(2026, 8, 1)));
+    expect(on1set.start.getFullYear()).toBe(2026);
+    expect(on1set.end.getFullYear()).toBe(2027);
+
+    const nye = getCampagnaBounds(campagnaCorrente(new Date(2025, 11, 31)));
+    expect(nye.start.getFullYear()).toBe(2025);
+    expect(nye.end.getFullYear()).toBe(2026);
+
+    const leap = getCampagnaBounds(2024);
+    expect(leap.start.getFullYear()).toBe(2023);
+    expect(leap.end.getFullYear()).toBe(2024);
+    expect(leap.end.getMonth()).toBe(7);
+  });
+
+  it('campagnaCorrente: 31/8 = anno, 1/9 = anno+1', () => {
+    expect(campagnaCorrente(new Date(2026, 7, 31))).toBe(2026);
+    expect(campagnaCorrente(new Date(2026, 8, 1))).toBe(2027);
+    expect(campagnaCorrente(new Date(2026, 5, 1))).toBe(2026);
+  });
+
+  it('labelCampagna(2026) → 2025/26', () => {
+    expect(labelCampagna(2026)).toBe('2025/26');
+    expect(labelCampagna(2027)).toBe('2026/27');
+  });
+
+  it('campagnaOptions: prima = in corso, nessuna futura', () => {
+    const now = new Date(2026, 5, 15);
+    const opts = campagnaOptions(now, { n: 3 });
+    expect(opts[0].value).toBe(2026);
+    expect(opts[0].label).toBe('Campagna 2025/26');
+    expect(opts.map((o) => o.value)).toEqual([2026, 2025, 2024]);
+  });
+
+  it('buildCampagne n=4 contigue; 2026 → 1/9/2025–31/8/2026', () => {
+    const list = buildCampagne(2026, { n: 4, now: new Date(2026, 5, 1) });
+    expect(list).toHaveLength(4);
+    expect(list[0].startIso).toBe('2025-09-01');
+    expect(list[0].endIso).toBe('2026-08-31');
+    expect(list[0].id).toBe('2025/2026');
+    expect(list[0].annoRiferimento).toBe(2026);
+    expect(list[0].inCorso).toBe(true);
+    expect(list.map((c) => c.annoRiferimento)).toEqual([2026, 2025, 2024, 2023]);
+    expect(list[1].startIso).toBe('2024-09-01');
+    expect(list[1].endIso).toBe('2025-08-31');
+  });
+
+  it('helper annata invariati dopo aggiunta campagna', () => {
+    expect(labelAnnata(2026)).toBe('2025/26');
+    const b = getAgrarianBoundsByEndYear(2026);
+    expect(b.start.getFullYear()).toBe(2025);
+    expect(b.start.getMonth()).toBe(10);
+    expect(b.start.getDate()).toBe(11);
+    expect(b.end.getFullYear()).toBe(2026);
+    expect(b.end.getMonth()).toBe(10);
+    expect(b.end.getDate()).toBe(10);
+    expect(annoRiferimentoCorrente(new Date(2026, 10, 11), 'agraria')).toBe(2027);
+    const list = buildAnnate(2026, { modo: 'agraria', n: 1, now: new Date(2026, 5, 1) });
+    expect(list[0].startIso).toBe('2025-11-11');
+    expect(list[0].endIso).toBe('2026-11-10');
+  });
+
   it('view report + Entrate: niente getAgrarianYearBounds(…, 10, 15); usa helpers condivisi', () => {
     const htmlFiles = readdirSync(viewsDir).filter((f) => f.endsWith('.html'));
     expect(htmlFiles.length).toBeGreaterThan(0);
@@ -143,6 +225,13 @@ describe('report-time-range', () => {
         if (!/getAgrarianBoundsByEndYear/.test(source)) {
           bad.push(`${label}: manca getAgrarianBoundsByEndYear`);
         }
+      }
+      // report-terreni: solo helper campagna (non annata come periodo principale)
+      if (label === 'report-terreni-standalone.html') {
+        if (!/getCampagnaBounds|buildCampagne|campagnaOptions|campagnaCorrente/.test(source)) {
+          bad.push(`${label}: manca helper campagna`);
+        }
+        continue;
       }
       for (const fn of ['getAgrarianYearBounds', 'getSolarYearBounds', 'getAgrarianBoundsByEndYear']) {
         for (const args of callArgs(source, fn)) {
