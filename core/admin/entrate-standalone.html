@@ -818,6 +818,7 @@
       const mode = document.getElementById('sel-mode').value;
       const modo = mode === 'solar' ? 'solare' : 'agraria';
       const sel = document.getElementById('sel-year');
+      const prev = sel.value;
       const opts = annoRiferimentoOptions(new Date(), modo, { n: 8 });
       sel.innerHTML = '';
       for (const opt of opts) {
@@ -826,7 +827,8 @@
         o.textContent = modo === 'agraria' ? `Annata agraria ${opt.label}` : opt.label;
         sel.appendChild(o);
       }
-      sel.value = String(annoRiferimentoCorrente(new Date(), modo));
+      if (prev && [...sel.options].some((o) => o.value === prev)) sel.value = prev;
+      else sel.value = String(annoRiferimentoCorrente(new Date(), modo));
     }
 
     function currentPeriod() {
@@ -836,8 +838,9 @@
       if (mode === 'custom') {
         const from = document.getElementById('date-from').value;
         const to = document.getElementById('date-to').value;
-        const start = from ? new Date(from + 'T00:00:00') : new Date(refY, 0, 1);
-        const end = to ? new Date(to + 'T23:59:59') : new Date(refY, 11, 31, 23, 59, 59, 999);
+        const fallback = getAgrarianBoundsByEndYear(annoRiferimentoCorrente(new Date(), 'agraria'));
+        const start = from ? new Date(from + 'T00:00:00') : fallback.start;
+        const end = to ? new Date(to + 'T23:59:59') : fallback.end;
         return { start, end, label: formatRangeIt(start, end) || 'Intervallo personalizzato' };
       }
       if (mode === 'solar') {

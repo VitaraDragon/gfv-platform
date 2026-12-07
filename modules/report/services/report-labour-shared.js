@@ -22,16 +22,16 @@ import {
   mergeLavoriPerOrePeriodo
 } from './report-labour-ore-periodo.js';
 import {
-  TARIFFE_OPERAI_DEFAULT,
   resolveTariffaOperaio,
-  resolveTariffaOperaioWithMissing
+  resolveTariffaOperaioWithMissing,
+  noteOreSenzaTariffa
 } from './report-labour-tariffe-resolve.js';
 
 export { lavoroInScopeStartedOnOrBeforeEnd, mergeLavoriPerOrePeriodo };
 export {
-  TARIFFE_OPERAI_DEFAULT,
   resolveTariffaOperaio,
-  resolveTariffaOperaioWithMissing
+  resolveTariffaOperaioWithMissing,
+  noteOreSenzaTariffa
 };
 
 /**

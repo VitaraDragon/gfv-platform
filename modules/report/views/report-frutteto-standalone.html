@@ -403,6 +403,7 @@
 
     function fillYearSelect() {
       const modo = selMode.value === 'solar' ? 'solare' : 'agraria';
+      const prev = selYear.value;
       const opts = annoRiferimentoOptions(new Date(), modo, { n: 8 });
       selYear.innerHTML = '';
       for (const opt of opts) {
@@ -411,7 +412,8 @@
         o.textContent = modo === 'agraria' ? `Annata agraria ${opt.label}` : opt.label;
         selYear.appendChild(o);
       }
-      selYear.value = String(annoRiferimentoCorrente(new Date(), modo));
+      if (prev && [...selYear.options].some((o) => o.value === prev)) selYear.value = prev;
+      else selYear.value = String(annoRiferimentoCorrente(new Date(), modo));
     }
 
     function currentPeriodBounds() {
@@ -623,6 +625,13 @@
       openFruttetoDetail(ids[(idx + delta + ids.length) % ids.length]);
     }
 
+    function oreSenzaTariffaSuffix(oreSenzaTariffa) {
+      const n = Number(oreSenzaTariffa) || 0;
+      if (n <= 0) return '';
+      const nLabel = Number.isInteger(n) ? String(n) : String(n).replace('.', ',');
+      return ` · ${nLabel} h senza tariffa escluse`;
+    }
+
     function fmtBreakdown(bd, partial) {
       if (!bd) return '';
       const rows = [
@@ -696,7 +705,7 @@
       return {
         title: row ? row.fruttetoNome : 'Dettaglio frutteto',
         sub: row
-          ? `${row.nRaccolte} raccolt${row.nRaccolte === 1 ? 'a' : 'e'} · ${fmtNum(row.produzioneQ, 1)} q · costi ${fmtEuro(row.costi, row.partialCosti)} €`
+          ? `${row.nRaccolte} raccolt${row.nRaccolte === 1 ? 'a' : 'e'} · ${fmtNum(row.produzioneQ, 1)} q · costi ${fmtEuro(row.costi, row.partialCosti)} €${oreSenzaTariffaSuffix(row.oreSenzaTariffa)}`
           : '',
         html
       };
@@ -745,7 +754,7 @@
           <div class="title">${escapeHtml(r.fruttetoNome)}</div>
           <div class="meta">${escapeHtml(r.specieVarieta || '')} · ${escapeHtml(fmtNum(r.ettari, 2))} ha</div>
           <div class="tot">${escapeHtml(fmtNum(r.produzioneQ, 1))} q</div>
-          <div class="meta">Costi ${escapeHtml(fmtEuro(r.costi, r.partialCosti))} € · ricavi ${escapeHtml(fmtEuro(r.ricavi, false))} €</div>
+          <div class="meta">Costi ${escapeHtml(fmtEuro(r.costi, r.partialCosti))} € · ricavi ${escapeHtml(fmtEuro(r.ricavi, false))} €${escapeHtml(oreSenzaTariffaSuffix(r.oreSenzaTariffa))}</div>
           <div class="meta stima-text">Quota stimata (stima) ${escapeHtml(fmtEuro(r.quotaStimata, false))} €</div>
         </div>`;
         }).join('');
@@ -781,7 +790,7 @@
         const sel = selectedFruttetoId === id ? ' row-selected' : '';
         html += `<tr class="row-click${sel}" data-frutteto-id="${escapeHtml(id)}">
           <td>${escapeHtml(r.fruttetoNome)}</td>
-          <td>${escapeHtml(r.specieVarieta || '—')}</td>
+          <td>${escapeHtml((r.specieVarieta || '—') + oreSenzaTariffaSuffix(r.oreSenzaTariffa))}</td>
           <td class="num">${escapeHtml(fmtNum(r.ettari, 2))}</td>
           <td class="num">${escapeHtml(fmtNum(r.produzioneQ, 1))}</td>
           <td class="num">${escapeHtml(fmtNum(r.resaQHa, 1))}</td>

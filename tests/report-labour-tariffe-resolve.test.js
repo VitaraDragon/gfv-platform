@@ -5,12 +5,12 @@ import { describe, expect, it } from 'vitest';
 import {
   resolveTariffaOperaio,
   resolveTariffaOperaioWithMissing,
-  TARIFFE_OPERAI_DEFAULT
+  noteOreSenzaTariffa
 } from '../modules/report/services/report-labour-tariffe-resolve.js';
 import { costiFromOreBundle } from '../modules/report/services/report-economici-labour-costs.js';
 
 describe('resolveTariffaOperaio — senza default Report', () => {
-  it('personalizzata o config tipo; altrimenti null (niente 10/12/15)', () => {
+  it('personalizzata o config tipo; altrimenti null (niente 10/12/15); 0 = mancante', () => {
     expect(resolveTariffaOperaio(null, { tariffaPersonalizzata: 18 })).toEqual({
       tariffa: 18,
       fromConfig: true
@@ -19,10 +19,11 @@ describe('resolveTariffaOperaio — senza default Report', () => {
       tariffa: 11,
       fromConfig: true
     });
+    expect(resolveTariffaOperaio(null, { tariffaPersonalizzata: 0 }).tariffa).toBeNull();
     const missing = resolveTariffaOperaio(null, { tipoOperaio: 'semplice' });
     expect(missing.fromConfig).toBe(false);
     expect(missing.tariffa).toBeNull();
-    expect(TARIFFE_OPERAI_DEFAULT.semplice).toBe(10);
+    expect(noteOreSenzaTariffa(3.5)).toBe('3,5 h senza tariffa escluse');
   });
 
   it('withMissing: tipo senza config → missing (non più default 10)', () => {

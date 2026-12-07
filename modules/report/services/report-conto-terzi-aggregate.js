@@ -18,6 +18,7 @@ import {
   prodottoCostFromMovimentoUscita,
   sumNullable
 } from './report-economici-aggregate.js';
+import { noteOreSenzaTariffa } from './report-labour-tariffe-resolve.js';
 
 export { resolveEttariDistintiTerreni } from '../../../shared/js/ettari-distinti-terreni.js';
 
@@ -464,6 +465,7 @@ export function enrichLavoroCt(lavoro, ctx = {}) {
     margine,
     partialMargine,
     euroPerHa: euroPerHa(ricavo, ettari),
+    oreSenzaTariffa: Number(costi.oreSenzaTariffa) || 0,
     notes: costi.notes || []
   };
   row.preventivoRifLabel = formatPreventivoRifLabel(row);
@@ -866,6 +868,7 @@ export function prepareContoTerziExportData(data) {
       preventiviInAttesa: kpi.preventiviInAttesa,
       preventiviAccettati: kpi.preventiviAccettati,
       preventiviRifiutatiOScaduti: kpi.preventiviRifiutatiOScaduti,
+      oreSenzaTariffa: kpi.oreSenzaTariffa || 0,
       annotazione: 'Ricavi senza IVA'
     },
     perCliente: byCliente.map((r) => ({
@@ -893,7 +896,8 @@ export function prepareContoTerziExportData(data) {
       preventivo: formatPreventivoRifLabel(l) || l.preventivoNumero || '',
       statoPreventivo: labelStatoPreventivo(l.preventivoStato),
       senzaPreventivo: !!l.senzaPreventivo,
-      costoParziale: !!l.partialCosto
+      costoParziale: !!l.partialCosto,
+      oreSenzaTariffa: l.oreSenzaTariffa || 0
     })),
     notes
   };
@@ -1024,16 +1028,23 @@ export function assembleContoTerziReport(input = {}, filters = {}) {
   if (kpi.partialCosti || kpi.costi == null) {
     notes.push('Alcuni costi orari o prezzi prodotti mancano (mostrati come —; totali con * se parziali).');
   }
+  const oreSenzaTot = (lavori || []).reduce((s, l) => s + (Number(l && l.oreSenzaTariffa) || 0), 0);
+  const notaOre = noteOreSenzaTariffa(oreSenzaTot);
+  if (notaOre) notes.push(notaOre);
 
   return {
     lavori,
     byCliente,
     byTipo,
-    kpi,
+    kpi: {
+      ...kpi,
+      oreSenzaTariffa: euro(oreSenzaTot) || 0
+    },
     chartRicaviClienti,
     chartMensile,
     preventivi: preventiviFiltrati,
     notes,
+    oreSenzaTariffa: euro(oreSenzaTot) || 0,
     empty: !(lavori.length),
     ready: true
   };

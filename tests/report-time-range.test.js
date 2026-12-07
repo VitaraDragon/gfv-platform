@@ -114,29 +114,43 @@ describe('report-time-range', () => {
     expect(list[0].annoRiferimento).toBe(2026);
   });
 
-  it('view report: niente getAgrarianYearBounds(new Date(year, 10, 15)); usa helpers condivisi', () => {
+  it('label getAgrarianBoundsByEndYear usa 2025/26 (non 2025/2026)', () => {
+    expect(getAgrarianBoundsByEndYear(2026).label).toMatch(/2025\/26/);
+    expect(getAgrarianBoundsByEndYear(2026).label).not.toMatch(/2025\/2026/);
+  });
+
+  it('view report + Entrate: niente getAgrarianYearBounds(…, 10, 15); usa helpers condivisi', () => {
     const htmlFiles = readdirSync(viewsDir).filter((f) => f.endsWith('.html'));
     expect(htmlFiles.length).toBeGreaterThan(0);
+    const scanPaths = [
+      ...htmlFiles.map((f) => ({ label: f, path: join(viewsDir, f) })),
+      { label: 'entrate-standalone.html', path: join(root, 'core/admin/entrate-standalone.html') }
+    ];
 
     const bad = [];
-    for (const file of htmlFiles) {
-      const source = readFileSync(join(viewsDir, file), 'utf8');
+    for (const { label, path } of scanPaths) {
+      const source = readFileSync(path, 'utf8');
       if (/getAgrarianYearBounds\s*\(\s*new\s+Date\s*\(\s*[^)]*10\s*,\s*15/.test(source)) {
-        bad.push(`${file}: getAgrarianYearBounds(…, 10, 15)`);
+        bad.push(`${label}: getAgrarianYearBounds(…, 10, 15)`);
       }
       if (/yNow\s*\+\s*1/.test(source)) {
-        bad.push(`${file}: yNow+1`);
+        bad.push(`${label}: yNow+1`);
+      }
+      if (label === 'entrate-standalone.html') {
+        if (/new\s+Date\s*\(\s*refY\s*,\s*0\s*,\s*1\s*\)/.test(source)) {
+          bad.push(`${label}: fallback custom ancora su refY gen–dic`);
+        }
+        if (!/getAgrarianBoundsByEndYear/.test(source)) {
+          bad.push(`${label}: manca getAgrarianBoundsByEndYear`);
+        }
       }
       for (const fn of ['getAgrarianYearBounds', 'getSolarYearBounds', 'getAgrarianBoundsByEndYear']) {
         for (const args of callArgs(source, fn)) {
           if (!args) continue;
           if (/^new\s+Date\s*\(/.test(args)) continue;
-          if (/^(refY|year|annoFine|y)\b/.test(args) && fn === 'getAgrarianBoundsByEndYear') continue;
           if (fn === 'getAgrarianBoundsByEndYear') continue;
-          if (/^new\s+Date\s*\(/.test(args)) continue;
-          // getSolarYearBounds(new Date(...)) ok; getAgrarianYearBounds senza arg ok
           if (fn === 'getAgrarianYearBounds' && args) {
-            if (!/^new\s+Date\s*\(/.test(args)) bad.push(`${file}: ${fn}(${args})`);
+            if (!/^new\s+Date\s*\(/.test(args)) bad.push(`${label}: ${fn}(${args})`);
           }
         }
       }

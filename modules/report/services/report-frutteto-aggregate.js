@@ -492,7 +492,8 @@ export function aggregateByFrutteto(raccolte, speseByFruttetoId, fruttetoById, o
       margine,
       partialMargine,
       nRaccolte: b.nRaccolte,
-      breakdown: combined.breakdown
+      breakdown: combined.breakdown,
+      oreSenzaTariffa: euro(Number(speseRaw.oreSenzaTariffa) || 0) || 0
     });
   }
 
@@ -747,7 +748,8 @@ export function prepareFruttetoExportData(data) {
       quotaStimata: r.quotaStimata,
       margine: r.margine,
       senzaEntrate: !!r.senzaEntrate,
-      costiParziali: r.partialCosti
+      costiParziali: r.partialCosti,
+      oreSenzaTariffa: r.oreSenzaTariffa || 0
     })),
     raccolte: raccolte.map((r) => ({
       data: r.dataIso,

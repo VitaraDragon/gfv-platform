@@ -48,5 +48,10 @@ describe('getTariffaOperaio vs getTariffaOperaioConfigurata', () => {
       tariffaPersonalizzata: 19
     });
     expect(personalizzata).toBe(19);
+
+    const zero = await mod.getTariffaOperaioConfigurata('t1', {
+      tariffaPersonalizzata: 0
+    });
+    expect(zero).toBeNull();
   });
 });

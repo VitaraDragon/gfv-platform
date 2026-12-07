@@ -4,16 +4,6 @@
  * @module modules/report/services/report-labour-tariffe-resolve
  */
 
-/** Conservato per eventuali letture legacy fuori path Report; i resolve Report non lo usano. */
-export const TARIFFE_OPERAI_DEFAULT = {
-  semplice: 10.0,
-  specializzato: 12.0,
-  trattorista: 15.0,
-  meccanico: 14.0,
-  elettricista: 14.0,
-  altro: 10.0
-};
-
 /**
  * Risolve tariffa oraria operaio (personalizzata → config tipo). Senza fallback numerico.
  * @param {object|null} tariffeOperai
@@ -23,12 +13,12 @@ export const TARIFFE_OPERAI_DEFAULT = {
 export function resolveTariffaOperaio(tariffeOperai, operaio) {
   if (operaio && operaio.tariffaPersonalizzata != null && operaio.tariffaPersonalizzata !== '') {
     const n = Number(operaio.tariffaPersonalizzata);
-    if (!Number.isNaN(n)) return { tariffa: n, fromConfig: true };
+    if (!Number.isNaN(n) && n > 0) return { tariffa: n, fromConfig: true };
   }
   const tipo = (operaio && operaio.tipoOperaio) || null;
   if (tariffeOperai && tipo && tariffeOperai[tipo] != null && tariffeOperai[tipo] !== '') {
     const n = Number(tariffeOperai[tipo]);
-    if (!Number.isNaN(n)) return { tariffa: n, fromConfig: true };
+    if (!Number.isNaN(n) && n > 0) return { tariffa: n, fromConfig: true };
   }
   return { tariffa: null, fromConfig: false };
 }
@@ -44,4 +34,19 @@ export function resolveTariffaOperaioWithMissing(tariffeOperai, user) {
   }
   const { tariffa, fromConfig } = resolveTariffaOperaio(tariffeOperai, user);
   return { tariffa, fromConfig, missing: !fromConfig };
+}
+
+/**
+ * Nota UI/export per ore escluse dal costo.
+ * @param {number|null|undefined} ore
+ * @returns {string|null}
+ */
+export function noteOreSenzaTariffa(ore) {
+  const n = Number(ore);
+  if (!(n > 0) || Number.isNaN(n)) return null;
+  const rounded = Math.round(n * 100) / 100;
+  const nLabel = Number.isInteger(rounded)
+    ? String(rounded)
+    : String(rounded).replace('.', ',');
+  return `${nLabel} h senza tariffa escluse`;
 }

@@ -1,14 +1,6 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-06 — Report: regole comuni ore senza tariffa + anno di riferimento = fine annata.**
-
-## 2026-12-06 — Report: ore senza tariffa escluse + anno di riferimento = fine annata (tutti i report + Entrate)
-
-Su `feat/report-regole-ore-annata` (PR bozza verso develop). Nessun merge, nessun deploy. Niente functions/rules/indici/Tony page-map.
-
-- **Ore senza tariffa:** nei Report niente più default 10/12/15 (`resolveTariffaOperaio*`); ore escluse dal costo, dichiarate («N h senza tariffa escluse»), costi parziali (*). `getTariffaOperaio` / compensi e statistiche moduli invariati. Frutteto Report: `soloTariffeConfigurate` su `aggregaSpeseFruttetoPeriodo`.
-- **Anno di riferimento:** helpers in `report-time-range.js` (`getAgrarianBoundsByEndYear`, `annoRiferimentoCorrente`, `labelAnnata`, `annoRiferimentoOptions`); 2026 = 2025/26 in tutte le viste report e in Vendite ed entrate; apertura sull’annata in corso; niente annata successiva nei selettori.
-- Guida REPORT (docs + mirror core) + bump PWA cache.
+**Ultimo aggiornamento documentazione: 2026-12-06 — Report Vigneto sul layout comune (ricavi dal registro) + ritocchi Sintesi.**
 
 ## 2026-12-06 — Report Vigneto: layout comune (ricavi registro, costi Economici, annate, export); 3 ritocchi Sintesi; guida Report
 

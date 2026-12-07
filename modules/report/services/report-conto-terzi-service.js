@@ -176,6 +176,7 @@ function costiAttivitaCt(att, ctx) {
     costoMacchine: mac.costoMacchine,
     missingManodopera,
     missingMacchine: mac.missingMacchine,
+    oreSenzaTariffa: missingManodopera ? (ore || 0) : 0,
     notes: [...new Set(notes)]
   };
 }

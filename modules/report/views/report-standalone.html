@@ -305,7 +305,9 @@
     import {
       formatRangeIt,
       annoRiferimentoOptions,
-      annoRiferimentoCorrente
+      annoRiferimentoCorrente,
+      getAgrarianBoundsByEndYear,
+      getSolarYearBounds
     } from '../js/report-time-range.js';
     import {
       resolveVignetoReportContext,
@@ -375,8 +377,17 @@
       return Number(selYear.value) || annoRiferimentoCorrente(new Date(), currentMode());
     }
 
+    function currentPeriodBounds() {
+      const refY = currentYear();
+      if (selMode.value === 'solar') {
+        return getSolarYearBounds(new Date(refY, 6, 1));
+      }
+      return getAgrarianBoundsByEndYear(refY);
+    }
+
     function fillYearSelect() {
       const modo = currentMode();
+      const prev = selYear.value;
       const opts = annoRiferimentoOptions(new Date(), modo, { n: 12 });
       selYear.innerHTML = '';
       for (const opt of opts) {
@@ -385,7 +396,8 @@
         o.textContent = modo === 'agraria' ? `Annata agraria ${opt.label}` : opt.label;
         selYear.appendChild(o);
       }
-      selYear.value = String(annoRiferimentoCorrente(new Date(), modo));
+      if (prev && [...selYear.options].some((o) => o.value === prev)) selYear.value = prev;
+      else selYear.value = String(annoRiferimentoCorrente(new Date(), modo));
     }
 
     function fillVignetoSelect(list) {
@@ -923,12 +935,11 @@
 
     async function exportExcel() {
       if (!cached || !cached.exportData || typeof ExcelJS === 'undefined') return;
-      const annate = buildAnnate(currentYear(), { modo: currentMode(), n: 1 });
-      const p = annate[0];
+      const p = currentPeriodBounds();
       const exportData = cached.exportData;
       const wb = new ExcelJS.Workbook();
       const meta = [
-        ['Periodo', p ? p.label : ''],
+        ['Periodo', p.label || formatRangeIt(p.start, p.end)],
         ['Annotazione', 'IVA esclusa; quota stimata non inclusa nei ricavi certi né nel margine; Conto terzi escluso'],
         []
       ];

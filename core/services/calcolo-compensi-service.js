@@ -69,7 +69,7 @@ export async function getTariffaOperaioConfigurata(tenantId, operaio) {
     if (operaio.tariffaPersonalizzata !== null && operaio.tariffaPersonalizzata !== undefined
       && operaio.tariffaPersonalizzata !== '') {
       const n = Number(operaio.tariffaPersonalizzata);
-      return Number.isNaN(n) ? null : n;
+      return (Number.isNaN(n) || n <= 0) ? null : n;
     }
     if (!operaio.tipoOperaio || !tenantId) return null;
     const { getDb, doc, getDoc } = await import('./firebase-service.js');
@@ -82,7 +82,7 @@ export async function getTariffaOperaioConfigurata(tenantId, operaio) {
     const raw = tariffe[operaio.tipoOperaio];
     if (raw == null || raw === '') return null;
     const n = Number(raw);
-    return Number.isNaN(n) ? null : n;
+    return (Number.isNaN(n) || n <= 0) ? null : n;
   } catch (error) {
     console.error('Errore recupero tariffa operaio configurata:', error);
     return null;
@@ -107,7 +107,7 @@ export async function getTariffaProprietarioConfigurata(tenantId) {
     const raw = tariffe.tariffaOraria != null ? tariffe.tariffaOraria : tariffe.tariffa;
     if (raw == null || raw === '') return null;
     const n = Number(raw);
-    return Number.isNaN(n) ? null : n;
+    return (Number.isNaN(n) || n <= 0) ? null : n;
   } catch (error) {
     console.error('Errore recupero tariffa proprietario configurata:', error);
     return null;

@@ -231,6 +231,7 @@
 
     function fillYearSelect() {
       const modo = selMode.value === 'solar' ? 'solare' : 'agraria';
+      const prev = selYear.value;
       const opts = annoRiferimentoOptions(new Date(), modo, { n: 8 });
       selYear.innerHTML = '';
       for (const opt of opts) {
@@ -239,7 +240,8 @@
         o.textContent = modo === 'agraria' ? `Annata agraria ${opt.label}` : opt.label;
         selYear.appendChild(o);
       }
-      selYear.value = String(annoRiferimentoCorrente(new Date(), modo));
+      if (prev && [...selYear.options].some((o) => o.value === prev)) selYear.value = prev;
+      else selYear.value = String(annoRiferimentoCorrente(new Date(), modo));
     }
 
     function currentPeriodBounds() {

@@ -21,7 +21,7 @@ describe('buildAnnate', () => {
     expect(list[0].startIso).toBe('2025-11-11');
     expect(list[0].endIso).toBe('2026-11-10');
     expect(list[0].id).toBe('2025/2026');
-    expect(list[0].label).toMatch(/2025\/2026/);
+    expect(list[0].label).toMatch(/2025\/26/);
   });
 
   it('confine 10/11 ancora annata precedente; 11/11 nuova', () => {

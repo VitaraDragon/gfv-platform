@@ -6,6 +6,19 @@
  */
 
 /**
+ * Etichetta corta annata agraria: 2026 → «2025/26».
+ * @param {number} annoFine
+ * @returns {string}
+ */
+export function labelAnnata(annoFine) {
+  const y = Number(annoFine);
+  if (!Number.isFinite(y)) return '';
+  const startY = y - 1;
+  const endShort = String(y).slice(-2);
+  return `${startY}/${endShort}`;
+}
+
+/**
  * @param {Date} [refDate]
  * @returns {{ start: Date, end: Date, label: string }}
  */
@@ -17,12 +30,13 @@ export function getAgrarianYearBounds(refDate = new Date()) {
   if (m < 10 || (m === 10 && d < 11)) {
     startY = y - 1;
   }
+  const endY = startY + 1;
   const start = new Date(startY, 10, 11, 0, 0, 0, 0);
-  const end = new Date(startY + 1, 10, 10, 23, 59, 59, 999);
+  const end = new Date(endY, 10, 10, 23, 59, 59, 999);
   return {
     start,
     end,
-    label: `Annata agraria ${startY}/${startY + 1} (11 nov – 10 nov)`
+    label: `Annata agraria ${labelAnnata(endY)} (11 nov – 10 nov)`
   };
 }
 
@@ -71,19 +85,6 @@ export function annoRiferimentoCorrente(now = new Date(), modo = 'agraria') {
   const day = d.getDate();
   if (m > 10 || (m === 10 && day >= 11)) return y + 1;
   return y;
-}
-
-/**
- * Etichetta corta annata agraria: 2026 → «2025/26».
- * @param {number} annoFine
- * @returns {string}
- */
-export function labelAnnata(annoFine) {
-  const y = Number(annoFine);
-  if (!Number.isFinite(y)) return '';
-  const startY = y - 1;
-  const endShort = String(y).slice(-2);
-  return `${startY}/${endShort}`;
 }
 
 /**

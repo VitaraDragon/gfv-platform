@@ -13,8 +13,10 @@
 
 import {
   getAgrarianBoundsByEndYear,
-  getSolarYearBounds
+  getSolarYearBounds,
+  labelAnnata
 } from '../js/report-time-range.js';
+import { noteOreSenzaTariffa } from './report-labour-tariffe-resolve.js';
 import {
   aggregaRicaviPerModulo,
   quotaStimataConferimenti
@@ -75,7 +77,7 @@ export function buildAnnate(anno, opts = {}) {
       bounds = getAgrarianBoundsByEndYear(y);
       const startY = bounds.start.getFullYear();
       id = `${startY}/${startY + 1}`;
-      label = `Annata agraria ${startY}/${startY + 1}`;
+      label = `Annata agraria ${labelAnnata(y)}`;
     }
     const startIso = formatLocalIsoDate(bounds.start);
     const endIso = formatLocalIsoDate(bounds.end);
@@ -273,7 +275,8 @@ export function margineDaRicaviECosti(ricaviCerti, costi) {
  *   entrateDisponibili?: boolean,
  *   consegneDisponibili?: boolean,
  *   economiciDisponibili?: boolean,
- *   includeCosti?: boolean
+ *   includeCosti?: boolean,
+ *   oreSenzaTariffa?: number
  * }} input
  */
 export function buildSintesiAnnata(input = {}) {
@@ -285,6 +288,7 @@ export function buildSintesiAnnata(input = {}) {
   const entrateDisponibili = input.entrateDisponibili !== false;
   const consegneDisponibili = input.consegneDisponibili !== false;
   const economiciDisponibili = input.economiciDisponibili !== false;
+  const oreSenzaTariffa = Number(input.oreSenzaTariffa) || 0;
   const entrate = Array.isArray(input.entrate) ? input.entrate : [];
   const consegne = Array.isArray(input.consegne) ? input.consegne : [];
   const rows = Array.isArray(input.economiciRows) ? input.economiciRows : [];
@@ -547,6 +551,8 @@ export function buildSintesiAnnata(input = {}) {
   notes.push(
     'Il margine totale usa i costi delle sole aree con ricavi certi; se uno di quei costi è parziale compare «—».'
   );
+  const notaOre = noteOreSenzaTariffa(oreSenzaTariffa);
+  if (notaOre) notes.push(notaOre);
 
   // Verifica somma costi = totale Economici (tolleranza centesimo)
   let riconciliazioneCostiOk = null;
@@ -565,6 +571,7 @@ export function buildSintesiAnnata(input = {}) {
     quotaStimataStima: quotaStimataTotale,
     costi: costiTotali,
     margine: margineTotale,
+    oreSenzaTariffa: euro(oreSenzaTariffa) || 0,
     aree: Object.fromEntries(
       Object.entries(aree).map(([id, a]) => [id, {
         ricaviCerti: a.ricaviCerti,
@@ -584,7 +591,8 @@ export function buildSintesiAnnata(input = {}) {
       costi: costiTotali,
       costiPartial,
       margine: margineTotale,
-      totaleEconomici
+      totaleEconomici,
+      oreSenzaTariffa: euro(oreSenzaTariffa) || 0
     },
     notes,
     meta: {
@@ -595,6 +603,7 @@ export function buildSintesiAnnata(input = {}) {
       entrateDisponibili,
       consegneDisponibili,
       economiciDisponibili,
+      oreSenzaTariffa: euro(oreSenzaTariffa) || 0,
       nNonAttribuite: esclusiGlobali ? esclusiGlobali.nNonAttribuite : 0,
       importoNonAttribuite: esclusiGlobali ? (euro(esclusiGlobali.importoNonAttribuite) || 0) : 0,
       venditeTerrenoNonSeminativoOrticole: {
