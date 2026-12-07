@@ -316,11 +316,13 @@
     import { canAccessStrategicReports } from '../js/report-access.js';
     import {
       formatRangeIt,
-      campagnaOptions,
-      campagnaCorrente,
-      getCampagnaBounds,
       buildCampagne
     } from '../js/report-time-range.js';
+    import {
+      periodoAnnoRiferimento,
+      periodoBounds,
+      riempiSelectCampagna
+    } from '../js/report-periodo.js';
     import {
       resolveTerreniReportContext,
       loadTerreniRegistroBundle,
@@ -378,25 +380,15 @@
     }
 
     function currentAnnoFine() {
-      return Number(selCampagna.value) || campagnaCorrente(new Date());
+      return periodoAnnoRiferimento('terreni', '', selCampagna.value);
     }
 
     function currentPeriodBounds() {
-      return getCampagnaBounds(currentAnnoFine());
+      return periodoBounds('terreni', { anno: selCampagna.value });
     }
 
     function fillCampagnaSelect() {
-      const prev = selCampagna.value;
-      const opts = campagnaOptions(new Date(), { n: 12 });
-      selCampagna.innerHTML = '';
-      for (const opt of opts) {
-        const o = document.createElement('option');
-        o.value = String(opt.value);
-        o.textContent = opt.label;
-        selCampagna.appendChild(o);
-      }
-      if (prev && [...selCampagna.options].some((o) => o.value === prev)) selCampagna.value = prev;
-      else selCampagna.value = String(campagnaCorrente(new Date()));
+      riempiSelectCampagna({ pageId: 'terreni', selCampagna });
     }
 
     function fillFamigliaSelect(list) {

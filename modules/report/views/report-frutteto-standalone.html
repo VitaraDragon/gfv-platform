@@ -330,12 +330,9 @@
     import { hasReportModuleAccess } from '../services/report-service.js';
     import { canAccessStrategicReports } from '../js/report-access.js';
     import {
-      getAgrarianBoundsByEndYear,
-      getSolarYearBounds,
-      formatRangeIt,
-      annoRiferimentoOptions,
-      annoRiferimentoCorrente
-    } from '../js/report-time-range.js';
+      periodoBounds,
+      riempiSelectAnno
+    } from '../js/report-periodo.js';
     import {
       loadFruttetoPeriodBundle,
       assembleFruttetoFromBundle,
@@ -402,35 +399,16 @@
     }
 
     function fillYearSelect() {
-      const modo = selMode.value === 'solar' ? 'solare' : 'agraria';
-      const prev = selYear.value;
-      const opts = annoRiferimentoOptions(new Date(), modo, { n: 8 });
-      selYear.innerHTML = '';
-      for (const opt of opts) {
-        const o = document.createElement('option');
-        o.value = String(opt.value);
-        o.textContent = modo === 'agraria' ? `Annata agraria ${opt.label}` : opt.label;
-        selYear.appendChild(o);
-      }
-      if (prev && [...selYear.options].some((o) => o.value === prev)) selYear.value = prev;
-      else selYear.value = String(annoRiferimentoCorrente(new Date(), modo));
+      riempiSelectAnno({ pageId: 'frutteto', selMode, selYear });
     }
 
     function currentPeriodBounds() {
-      const mode = selMode.value;
-      const refY = parseInt(selYear.value, 10) || annoRiferimentoCorrente(new Date(), mode === 'solar' ? 'solare' : 'agraria');
-      if (mode === 'solar') {
-        const b = getSolarYearBounds(new Date(refY, 6, 1));
-        return { start: b.start, end: b.end, label: b.label || formatRangeIt(b.start, b.end) };
-      }
-      if (mode === 'custom') {
-        const curAnnata = getAgrarianBoundsByEndYear(annoRiferimentoCorrente(new Date(), 'agraria'));
-        const from = dateFrom.value ? new Date(`${dateFrom.value}T00:00:00`) : curAnnata.start;
-        const to = dateTo.value ? new Date(`${dateTo.value}T23:59:59`) : curAnnata.end;
-        return { start: from, end: to, label: formatRangeIt(from, to) };
-      }
-      const b = getAgrarianBoundsByEndYear(refY);
-      return { start: b.start, end: b.end, label: b.label || formatRangeIt(b.start, b.end) };
+      return periodoBounds('frutteto', {
+        modo: selMode.value,
+        anno: selYear.value,
+        da: dateFrom.value,
+        a: dateTo.value
+      });
     }
 
     function syncPeriodUi() {
