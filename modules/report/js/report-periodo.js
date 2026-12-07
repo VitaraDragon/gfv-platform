@@ -307,10 +307,11 @@ export function periodoBounds(pageId, input = {}, now = new Date()) {
 
 /**
  * Aperto 1 — default provvisorio B: solo il periodo scelto, nessun confronto.
- * Cambiare qui in poche righe se Pier sceglie A o C.
- * @returns {'solo-periodo'}
+ * Cambiare il return (A/B/C) qui in poche righe se Pier sceglie altrimenti.
+ * @returns {'pari-durata-precedente'|'solo-periodo'|'stesso-intervallo-anno-prima'}
  */
 export function periodoSerieCustomPolicy() {
+  // A = pari-durata-precedente | B = solo-periodo | C = stesso-intervallo-anno-prima
   return 'solo-periodo';
 }
 
@@ -339,14 +340,13 @@ export function periodoSerie(pageId, stato = {}, opts = {}) {
   const modo = stato.modo || 'agrarian';
 
   if (modo === 'custom') {
-    // Aperto 1 B — isolato in periodoSerieCustomPolicy
-    periodoSerieCustomPolicy();
+    const policy = periodoSerieCustomPolicy();
     const bounds = periodoBounds(pageId, stato, now);
     const startIso = formatLocalIsoDate(bounds.start);
     const endIso = formatLocalIsoDate(bounds.end);
     const inCorso = now.getTime() >= bounds.start.getTime()
       && now.getTime() <= bounds.end.getTime();
-    return [{
+    const head = {
       id: 'custom',
       label: bounds.label || formatRangeIt(bounds.start, bounds.end) || 'Intervallo',
       startIso,
@@ -354,7 +354,13 @@ export function periodoSerie(pageId, stato = {}, opts = {}) {
       inCorso,
       annoRiferimento: null,
       senzaConfronto: true
-    }];
+    };
+    // B (default): solo il periodo. A/C non implementati → stesso comportamento di B finché Pier non sceglie.
+    if (policy === 'pari-durata-precedente' || policy === 'stesso-intervallo-anno-prima') {
+      // Placeholder: quando Pier sceglie A o C, costruire qui il secondo elemento della serie.
+      return [head];
+    }
+    return [head];
   }
 
   const y0 = periodoAnnoRiferimento(pageId, modo, stato.anno, now);

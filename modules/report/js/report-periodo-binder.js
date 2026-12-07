@@ -207,6 +207,7 @@ export function bindReportPeriodo(opts) {
       if (authApplied) return false;
       authApplied = true;
       if (urlWasValid) {
+        // URL valido già persistito all'init; riallinea storage ora che tenant/uid ci sono
         persist(readStatoFromDom());
         return false;
       }
@@ -222,7 +223,8 @@ export function bindReportPeriodo(opts) {
         allowStorage: true
       });
       if (resolved.source !== 'storage') {
-        persist(readStatoFromDom());
+        // Default: niente storage né replaceState — solo link Dashboard
+        updateDashboardLink(readStatoFromDom());
         return false;
       }
       applyStatoToDom(resolved.stato);

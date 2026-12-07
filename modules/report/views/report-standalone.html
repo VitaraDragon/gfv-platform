@@ -417,8 +417,9 @@
       formatLabel: (p, serie) => {
         const cur = serie[0];
         if (!cur) return p.label || '';
-        return `${cur.label}: ${formatRangeIt(new Date(cur.startIso + 'T00:00:00'), new Date(cur.endIso + 'T00:00:00'))}`
-          + (cur.inCorso ? ' · in corso' : '');
+        const corso = cur.inCorso ? ' · in corso' : '';
+        if (cur.senzaConfronto) return `${cur.label}${corso}`;
+        return `${cur.label}: ${formatRangeIt(new Date(cur.startIso + 'T00:00:00'), new Date(cur.endIso + 'T00:00:00'))}${corso}`;
       }
     });
 

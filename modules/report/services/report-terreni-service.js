@@ -536,6 +536,10 @@ export function assembleTerreniReport(input = {}) {
     };
   }
 
+  if (corrente && corrente.senzaConfronto && confronto) {
+    confronto.messaggioPrecedente = 'Nessun confronto in modalità Intervallo';
+  }
+
   // Chart produzione: stacked per famiglia
   const chartProduzione = serieCampagne.map((s) => {
     const rows = filterByFamigliaTerrenoForView(

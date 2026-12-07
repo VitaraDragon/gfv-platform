@@ -213,14 +213,19 @@
       const { resolveEffectiveModules } = await import('../../../core/utils/module-access-resolver.js');
       const activeModules = resolveEffectiveModules(tenant);
 
+      // Validazione più ampia (12 anni come Vigneto/Terreni), non Sintesi (8)
       const periodoResolved = resolvePeriodoStato({
-        pageId: 'sintesi',
+        pageId: 'terreni',
         search: location.search || '',
         storage: typeof localStorage !== 'undefined' ? localStorage : null,
         tenantId: getCurrentTenantId(),
         uid: user.uid || null
       });
-      buildSectionCards(activeModules, periodoResolved.stato);
+      // Solo url/storage: default non mette parametri sulle card
+      const periodoPerCard = (periodoResolved.source === 'url' || periodoResolved.source === 'storage')
+        ? periodoResolved.stato
+        : null;
+      buildSectionCards(activeModules, periodoPerCard);
       reportMain.classList.remove('hidden');
     });
   </script>
