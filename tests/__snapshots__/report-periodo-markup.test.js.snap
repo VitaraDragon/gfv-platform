@@ -1,0 +1,434 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`report-periodo markup > conto-terzi: markup periodo stabile 1`] = `
+{
+  "ids": [
+    "sel-mode",
+    "group-year",
+    "sel-year",
+    "group-from",
+    "date-from",
+    "group-to",
+    "date-to",
+    "period-label",
+  ],
+  "labels": [
+    {
+      "for": "sel-mode",
+      "text": "Tipo periodo",
+    },
+    {
+      "for": "sel-year",
+      "text": "Anno di riferimento",
+    },
+    {
+      "for": "date-from",
+      "text": "Da",
+    },
+    {
+      "for": "date-to",
+      "text": "A",
+    },
+  ],
+  "modeOptions": [
+    {
+      "selected": false,
+      "text": "Annata agraria (11 nov – 10 nov)",
+      "value": "agrarian",
+    },
+    {
+      "selected": false,
+      "text": "Anno solare",
+      "value": "solar",
+    },
+    {
+      "selected": false,
+      "text": "Intervallo personalizzato",
+      "value": "custom",
+    },
+  ],
+}
+`;
+
+exports[`report-periodo markup > economici: markup periodo stabile 1`] = `
+{
+  "ids": [
+    "sel-mode",
+    "group-year",
+    "sel-year",
+    "group-from",
+    "date-from",
+    "group-to",
+    "date-to",
+    "period-label",
+  ],
+  "labels": [
+    {
+      "for": "sel-mode",
+      "text": "Tipo periodo",
+    },
+    {
+      "for": "sel-year",
+      "text": "Anno di riferimento",
+    },
+    {
+      "for": "date-from",
+      "text": "Da",
+    },
+    {
+      "for": "date-to",
+      "text": "A",
+    },
+  ],
+  "modeOptions": [
+    {
+      "selected": false,
+      "text": "Annata agraria (11 nov – 10 nov)",
+      "value": "agrarian",
+    },
+    {
+      "selected": false,
+      "text": "Anno solare",
+      "value": "solar",
+    },
+    {
+      "selected": false,
+      "text": "Intervallo personalizzato",
+      "value": "custom",
+    },
+  ],
+}
+`;
+
+exports[`report-periodo markup > entrate: markup periodo stabile 1`] = `
+{
+  "ids": [
+    "sel-mode",
+    "group-year",
+    "sel-year",
+    "group-from",
+    "date-from",
+    "group-to",
+    "date-to",
+    "period-label",
+  ],
+  "labels": [
+    {
+      "for": "sel-mode",
+      "text": "Tipo periodo",
+    },
+    {
+      "for": "sel-year",
+      "text": "Anno di riferimento",
+    },
+    {
+      "for": "date-from",
+      "text": "Da",
+    },
+    {
+      "for": "date-to",
+      "text": "A",
+    },
+  ],
+  "modeOptions": [
+    {
+      "selected": false,
+      "text": "Annata agraria (11 nov – 10 nov)",
+      "value": "agrarian",
+    },
+    {
+      "selected": false,
+      "text": "Anno solare",
+      "value": "solar",
+    },
+    {
+      "selected": false,
+      "text": "Intervallo personalizzato",
+      "value": "custom",
+    },
+  ],
+}
+`;
+
+exports[`report-periodo markup > frutteto: markup periodo stabile 1`] = `
+{
+  "ids": [
+    "sel-mode",
+    "group-year",
+    "sel-year",
+    "group-from",
+    "date-from",
+    "group-to",
+    "date-to",
+    "period-label",
+  ],
+  "labels": [
+    {
+      "for": "sel-mode",
+      "text": "Tipo periodo",
+    },
+    {
+      "for": "sel-year",
+      "text": "Anno di riferimento",
+    },
+    {
+      "for": "date-from",
+      "text": "Da",
+    },
+    {
+      "for": "date-to",
+      "text": "A",
+    },
+  ],
+  "modeOptions": [
+    {
+      "selected": false,
+      "text": "Annata agraria (11 nov – 10 nov)",
+      "value": "agrarian",
+    },
+    {
+      "selected": false,
+      "text": "Anno solare",
+      "value": "solar",
+    },
+    {
+      "selected": false,
+      "text": "Intervallo personalizzato",
+      "value": "custom",
+    },
+  ],
+}
+`;
+
+exports[`report-periodo markup > macchine: markup periodo stabile 1`] = `
+{
+  "ids": [
+    "sel-mode",
+    "group-year",
+    "sel-year",
+    "group-from",
+    "date-from",
+    "group-to",
+    "date-to",
+    "period-label",
+  ],
+  "labels": [
+    {
+      "for": "sel-mode",
+      "text": "Tipo periodo",
+    },
+    {
+      "for": "sel-year",
+      "text": "Anno di riferimento",
+    },
+    {
+      "for": "date-from",
+      "text": "Da",
+    },
+    {
+      "for": "date-to",
+      "text": "A",
+    },
+  ],
+  "modeOptions": [
+    {
+      "selected": false,
+      "text": "Annata agraria (11 nov – 10 nov)",
+      "value": "agrarian",
+    },
+    {
+      "selected": false,
+      "text": "Anno solare",
+      "value": "solar",
+    },
+    {
+      "selected": false,
+      "text": "Intervallo personalizzato",
+      "value": "custom",
+    },
+  ],
+}
+`;
+
+exports[`report-periodo markup > magazzino: markup periodo stabile 1`] = `
+{
+  "ids": [
+    "sel-mode",
+    "group-year",
+    "sel-year",
+    "group-from",
+    "date-from",
+    "group-to",
+    "date-to",
+    "period-label",
+  ],
+  "labels": [
+    {
+      "for": "sel-mode",
+      "text": "Tipo periodo",
+    },
+    {
+      "for": "sel-year",
+      "text": "Anno di riferimento",
+    },
+    {
+      "for": "date-from",
+      "text": "Da",
+    },
+    {
+      "for": "date-to",
+      "text": "A",
+    },
+  ],
+  "modeOptions": [
+    {
+      "selected": false,
+      "text": "Annata agraria (11 nov – 10 nov)",
+      "value": "agrarian",
+    },
+    {
+      "selected": false,
+      "text": "Anno solare",
+      "value": "solar",
+    },
+    {
+      "selected": false,
+      "text": "Intervallo personalizzato",
+      "value": "custom",
+    },
+  ],
+}
+`;
+
+exports[`report-periodo markup > manodopera: markup periodo stabile 1`] = `
+{
+  "ids": [
+    "sel-mode",
+    "group-year",
+    "sel-year",
+    "group-from",
+    "date-from",
+    "group-to",
+    "date-to",
+    "period-label",
+  ],
+  "labels": [
+    {
+      "for": "sel-mode",
+      "text": "Tipo periodo",
+    },
+    {
+      "for": "sel-year",
+      "text": "Anno di riferimento",
+    },
+    {
+      "for": "date-from",
+      "text": "Da",
+    },
+    {
+      "for": "date-to",
+      "text": "A",
+    },
+  ],
+  "modeOptions": [
+    {
+      "selected": false,
+      "text": "Annata agraria (11 nov – 10 nov)",
+      "value": "agrarian",
+    },
+    {
+      "selected": false,
+      "text": "Anno solare",
+      "value": "solar",
+    },
+    {
+      "selected": false,
+      "text": "Intervallo personalizzato",
+      "value": "custom",
+    },
+  ],
+}
+`;
+
+exports[`report-periodo markup > sintesi: markup periodo stabile 1`] = `
+{
+  "ids": [
+    "sel-mode",
+    "group-year",
+    "sel-year",
+    "period-label",
+  ],
+  "labels": [
+    {
+      "for": "sel-mode",
+      "text": "Tipo periodo",
+    },
+    {
+      "for": "sel-year",
+      "text": "Anno di riferimento",
+    },
+  ],
+  "modeOptions": [
+    {
+      "selected": false,
+      "text": "Annata agraria (11 nov – 10 nov)",
+      "value": "agrarian",
+    },
+    {
+      "selected": false,
+      "text": "Anno solare",
+      "value": "solar",
+    },
+  ],
+}
+`;
+
+exports[`report-periodo markup > terreni: markup periodo stabile 1`] = `
+{
+  "ids": [
+    "group-campagna",
+    "sel-campagna",
+    "period-label",
+  ],
+  "labels": [
+    {
+      "for": "sel-campagna",
+      "text": "Campagna",
+    },
+  ],
+  "modeOptions": [],
+}
+`;
+
+exports[`report-periodo markup > vigneto: markup periodo stabile 1`] = `
+{
+  "ids": [
+    "sel-mode",
+    "group-year",
+    "sel-year",
+    "period-label",
+  ],
+  "labels": [
+    {
+      "for": "sel-mode",
+      "text": "Tipo periodo",
+    },
+    {
+      "for": "sel-year",
+      "text": "Anno di riferimento",
+    },
+  ],
+  "modeOptions": [
+    {
+      "selected": false,
+      "text": "Annata agraria (11 nov – 10 nov)",
+      "value": "agrarian",
+    },
+    {
+      "selected": false,
+      "text": "Anno solare",
+      "value": "solar",
+    },
+  ],
+}
+`;
