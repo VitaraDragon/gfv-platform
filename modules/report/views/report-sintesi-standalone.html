@@ -735,7 +735,7 @@
           economiciPrecedente: null,
           areeAttive,
           classificazioneTerreni: economiciCorrente.classificazioneTerreni,
-          periodoStato: stato
+          periodoStato: periodoBinder.statoPerLink()
         }));
         render(report);
 
@@ -756,7 +756,7 @@
             areeAttive,
             classificazioneTerreni: economiciCorrente.classificazioneTerreni
               || economiciPrecedente.classificazioneTerreni,
-            periodoStato: stato
+            periodoStato: periodoBinder.statoPerLink()
           }));
           render(report);
           prevLoading.classList.add('hidden');

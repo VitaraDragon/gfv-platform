@@ -50,6 +50,11 @@ export function bindReportPeriodo(opts) {
   let urlWasValid = false;
   let authApplied = false;
   let suppressChange = false;
+  /**
+   * true solo se c’è un periodo da URL, da storage, o dopo un cambio utente.
+   * Default: i link (← Dashboard, dedicato, famiglia) restano senza parametri.
+   */
+  let sharePeriodo = false;
   /** Ultimo modo non-custom (per prefill Intervallo). */
   let lastNonCustom = { modo: 'agrarian', anno: null };
 
@@ -102,10 +107,14 @@ export function bindReportPeriodo(opts) {
 
   function updateDashboardLink(stato) {
     if (!els.dashboardLink) return;
-    els.dashboardLink.href = hrefWithPeriodo('./report-dashboard-standalone.html', stato);
+    els.dashboardLink.href = hrefWithPeriodo(
+      './report-dashboard-standalone.html',
+      sharePeriodo ? stato : null
+    );
   }
 
   function persist(stato) {
+    sharePeriodo = true;
     const ids = getAuthIds() || {};
     const key = reportPeriodoStorageKey(ids.tenantId, ids.uid);
     writePeriodoToStorage(key, stato, storage);
@@ -197,6 +206,13 @@ export function bindReportPeriodo(opts) {
 
   return {
     readStato: readStatoFromDom,
+    /**
+     * Stato da appendere ai link (Dashboard / dedicato / famiglia).
+     * null se il periodo è solo il default (nessuna scelta utente).
+     */
+    statoPerLink() {
+      return sharePeriodo ? readStatoFromDom() : null;
+    },
     syncLabel,
     syncGroups,
     /**
@@ -223,8 +239,8 @@ export function bindReportPeriodo(opts) {
         allowStorage: true
       });
       if (resolved.source !== 'storage') {
-        // Default: niente storage né replaceState — solo link Dashboard
-        updateDashboardLink(readStatoFromDom());
+        // Default: niente storage, replaceState, né parametri su ← Dashboard
+        updateDashboardLink(null);
         return false;
       }
       applyStatoToDom(resolved.stato);

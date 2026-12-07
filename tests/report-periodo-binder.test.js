@@ -125,7 +125,84 @@ describe('bindReportPeriodo — nessun persist sul default', () => {
     expect(applied).toBe(false);
     expect(replaceCalls).toHaveLength(0);
     expect(Object.keys(storage._map)).toHaveLength(0);
-    expect(els.dashboardLink.href).toMatch(/modo=agrarian/);
+    // Default: ← Dashboard senza parametri (non propagare il default all’hub)
+    expect(els.dashboardLink.href).toBe('./report-dashboard-standalone.html');
+    expect(binder.statoPerLink()).toBeNull();
+  });
+
+  it('pagina default → ← Dashboard senza query → hub card senza query', () => {
+    const storage = memoryStorage();
+    const els = makeEls();
+    const binder = bindReportPeriodo({
+      pageId: 'sintesi',
+      els,
+      storage,
+      locationRef: { search: '', pathname: '/report-sintesi-standalone.html', hash: '' },
+      historyRef: { state: {}, replaceState() {} },
+      getAuthIds: () => ({ tenantId: 't1', uid: 'u1' }),
+      now
+    });
+    binder.applyStorageAfterAuth();
+    expect(els.dashboardLink.href).toBe('./report-dashboard-standalone.html');
+
+    const dashSearch = els.dashboardLink.href.includes('?')
+      ? els.dashboardLink.href.slice(els.dashboardLink.href.indexOf('?'))
+      : '';
+    const hubResolved = resolvePeriodoStato({
+      pageId: 'terreni',
+      search: dashSearch,
+      storage,
+      tenantId: 't1',
+      uid: 'u1',
+      now
+    });
+    expect(hubResolved.source).toBe('default');
+    const periodo = (hubResolved.source === 'url' || hubResolved.source === 'storage')
+      ? hubResolved.stato
+      : null;
+    const cards = buildReportSectionCards(['vigneto', 'terreni', 'sintesi'], { periodo });
+    expect(cards.find((c) => c.id === 'vigneto').href).toBe('./report-standalone.html');
+    expect(cards.find((c) => c.id === 'terreni').href).toBe('./report-terreni-standalone.html');
+    expect(cards.find((c) => c.id === 'sintesi').href).toBe('./report-sintesi-standalone.html');
+  });
+
+  it('hub senza stato → card senza query → pagina non scrive in storage', () => {
+    const storage = memoryStorage();
+    const hubResolved = resolvePeriodoStato({
+      pageId: 'terreni',
+      search: '',
+      storage,
+      tenantId: 't1',
+      uid: 'u1',
+      now
+    });
+    expect(hubResolved.source).toBe('default');
+    const periodo = null;
+    const cards = buildReportSectionCards(['terreni'], { periodo });
+    const terreniHref = cards.find((c) => c.id === 'terreni').href;
+    expect(terreniHref).toBe('./report-terreni-standalone.html');
+
+    const cardSearch = terreniHref.includes('?')
+      ? terreniHref.slice(terreniHref.indexOf('?'))
+      : '';
+    const replaceCalls = [];
+    const els = makeEls();
+    const binder = bindReportPeriodo({
+      pageId: 'terreni',
+      els,
+      storage,
+      locationRef: { search: cardSearch, pathname: '/report-terreni-standalone.html', hash: '' },
+      historyRef: {
+        state: {},
+        replaceState(_s, _t, url) { replaceCalls.push(url); }
+      },
+      getAuthIds: () => ({ tenantId: 't1', uid: 'u1' }),
+      now
+    });
+    expect(binder.applyStorageAfterAuth()).toBe(false);
+    expect(Object.keys(storage._map)).toHaveLength(0);
+    expect(replaceCalls).toHaveLength(0);
+    expect(els.dashboardLink.href).toBe('./report-dashboard-standalone.html');
   });
 });
 
@@ -158,6 +235,8 @@ describe('bindReportPeriodo — storage e cambio', () => {
     expect(els.selMode.value).toBe('solar');
     expect(String(els.selYear.value)).toBe('2025');
     expect(replaceCalls.some((u) => /modo=solar/.test(u) && /anno=2025/.test(u))).toBe(true);
+    expect(els.dashboardLink.href).toMatch(/modo=solar/);
+    expect(binder.statoPerLink()).toMatchObject({ modo: 'solar', anno: 2025 });
 
     const before = replaceCalls.length;
     els.selYear.value = '2024';
@@ -167,6 +246,7 @@ describe('bindReportPeriodo — storage e cambio', () => {
     const stored = JSON.parse(storage.getItem(key));
     expect(stored.anno).toBe(2024);
     expect(stored.modo).toBe('solar');
+    expect(els.dashboardLink.href).toMatch(/anno=2024/);
   });
 
   it('URL valido all’apertura viene salvato', () => {

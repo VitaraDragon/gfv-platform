@@ -911,7 +911,7 @@
 
         let report = withVignetoExport(assembleVignetoReport({
           annate,
-          periodoStato: stato,
+          periodoStato: periodoBinder.statoPerLink(),
           vigneti: vignetiSel,
           vendemmie: bundle.vendemmie,
           vendemmieDisponibili: bundle.vendemmieDisponibili,
@@ -934,7 +934,7 @@
           if (seq !== refreshSeq) return;
           report = withVignetoExport(assembleVignetoReport({
           annate,
-          periodoStato: stato,
+          periodoStato: periodoBinder.statoPerLink(),
             vigneti: vignetiSel,
             vendemmie: bundle.vendemmie,
             vendemmieDisponibili: bundle.vendemmieDisponibili,
