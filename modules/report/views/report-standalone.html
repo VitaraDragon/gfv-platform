@@ -200,11 +200,11 @@
       <div>
         <h1>🍇 Report — Vigneto</h1>
         <p>
-          Produzione e resa dalle vendemmie; ricavi certi dal registro Vendite ed entrate (imponibile, <strong>IVA esclusa</strong>); quota stimata da acconti/saldi in colonna separata; costi come in Economici; margine solo sui ricavi certi. Conto terzi escluso. Confronto con le annate precedenti.
+          Produzione e resa dalle vendemmie; ricavi certi dal registro Vendite ed entrate (imponibile, <strong>IVA esclusa</strong>); quota stimata da acconti/saldi in colonna separata; costi come in Economici; margine solo sui ricavi certi. Conto terzi escluso. Confronto con i periodi precedenti.
         </p>
       </div>
       <div class="nav-row">
-        <a class="btn" href="./report-dashboard-standalone.html">← Dashboard</a>
+        <a class="btn" id="link-dashboard" href="./report-dashboard-standalone.html">← Dashboard</a>
         <a class="btn" href="../../../core/dashboard-standalone.html">Home</a>
         <button type="button" class="btn btn-accent" id="btn-export" disabled>Esporta Excel</button>
       </div>
@@ -219,12 +219,22 @@
             <label for="sel-mode">Tipo periodo</label>
             <select id="sel-mode">
               <option value="agrarian">Annata agraria (11 nov – 10 nov)</option>
+              <option value="campagna">Campagna (1 set – 31 ago)</option>
               <option value="solar">Anno solare</option>
+              <option value="custom">Intervallo personalizzato</option>
             </select>
           </div>
           <div class="filter-group" id="group-year">
             <label for="sel-year">Anno di riferimento</label>
             <select id="sel-year"></select>
+          </div>
+          <div class="filter-group hidden" id="group-from">
+            <label for="date-from">Da</label>
+            <input type="date" id="date-from" />
+          </div>
+          <div class="filter-group hidden" id="group-to">
+            <label for="date-to">A</label>
+            <input type="date" id="date-to" />
           </div>
           <div class="filter-group">
             <label for="sel-vigneto">Vigneto</label>
@@ -235,15 +245,15 @@
       </div>
 
       <div id="partial-banner" class="alert alert-warn hidden" role="status"></div>
-      <div id="prev-loading" class="alert alert-info hidden" role="status">Sto caricando i costi dell'annata precedente…</div>
+      <div id="prev-loading" class="alert alert-info hidden" role="status">Sto caricando i costi del periodo precedente…</div>
       <div id="kpi-host" class="kpi-grid"></div>
       <div class="charts-grid" id="charts-row">
         <div class="chart-card">
-          <h3>Produzione per annata (q)</h3>
+          <h3>Produzione per periodo (q)</h3>
           <div class="chart-wrap"><canvas id="chart-produzione"></canvas></div>
         </div>
         <div class="chart-card">
-          <h3>Ricavi certi per annata (per vigneto)</h3>
+          <h3>Ricavi certi per periodo (per vigneto)</h3>
           <div class="chart-wrap"><canvas id="chart-ricavi"></canvas></div>
         </div>
         <div class="chart-card">
@@ -310,16 +320,15 @@
       onAuthStateChanged,
       getDocumentData
     } from '../../../core/services/firebase-service.js';
-    import { initializeTenantService, setCurrentTenantId } from '../../../core/services/tenant-service.js';
+    import { initializeTenantService, setCurrentTenantId, getCurrentTenantId } from '../../../core/services/tenant-service.js';
     import { hasReportModuleAccess } from '../services/report-service.js';
     import { canAccessStrategicReports } from '../js/report-access.js';
     import { formatRangeIt } from '../js/report-time-range.js';
     import {
-      periodoModoReport,
-      periodoAnnoRiferimento,
       periodoBounds,
-      riempiSelectAnno
+      periodoSerie
     } from '../js/report-periodo.js';
+    import { bindReportPeriodo } from '../js/report-periodo-binder.js';
     import {
       resolveVignetoReportContext,
       loadVignetoRegistroBundle,
@@ -328,7 +337,6 @@
       selectVignetiPerAnnata,
       assembleVignetoReport,
       withVignetoExport,
-      buildAnnate,
       labelVigneto
     } from '../services/report-vigneto-service.js';
     import { setReportExportEnabled } from '../js/report-export-gate.js';
@@ -347,6 +355,12 @@
     const selYear = document.getElementById('sel-year');
     const selVigneto = document.getElementById('sel-vigneto');
     const periodLabel = document.getElementById('period-label');
+    const dateFrom = document.getElementById('date-from');
+    const dateTo = document.getElementById('date-to');
+    const groupYear = document.getElementById('group-year');
+    const groupFrom = document.getElementById('group-from');
+    const groupTo = document.getElementById('group-to');
+    const linkDashboard = document.getElementById('link-dashboard');
     const partialBanner = document.getElementById('partial-banner');
     const prevLoading = document.getElementById('prev-loading');
     const kpiHost = document.getElementById('kpi-host');
@@ -370,6 +384,7 @@
     let activeModules = [];
     let selectedId = null;
     let refreshSeq = 0;
+    let authUid = null;
     const sortState = { key: 'label', dir: 'asc' };
     /** @type {Record<string, any>} */
     const charts = {};
@@ -380,21 +395,33 @@
       mainContent.classList.add('hidden');
     }
 
-    function currentMode() {
-      return periodoModoReport(selMode.value);
-    }
-
-    function currentYear() {
-      return periodoAnnoRiferimento('vigneto', selMode.value, selYear.value);
-    }
-
     function currentPeriodBounds() {
-      return periodoBounds('vigneto', { modo: selMode.value, anno: selYear.value });
+      return periodoBounds('vigneto', periodoBinder.readStato());
     }
 
-    function fillYearSelect() {
-      riempiSelectAnno({ pageId: 'vigneto', selMode, selYear });
-    }
+    const periodoBinder = bindReportPeriodo({
+      pageId: 'vigneto',
+      els: {
+        selMode,
+        selYear,
+        groupYear,
+        groupFrom,
+        groupTo,
+        dateFrom,
+        dateTo,
+        periodLabel,
+        dashboardLink: linkDashboard
+      },
+      getAuthIds: () => ({ tenantId: getCurrentTenantId(), uid: authUid }),
+      onPeriodChange: () => { refreshReport(); },
+      formatLabel: (p, serie) => {
+        const cur = serie[0];
+        if (!cur) return p.label || '';
+        const corso = cur.inCorso ? ' · in corso' : '';
+        if (cur.senzaConfronto) return `${cur.label}${corso}`;
+        return `${cur.label}: ${formatRangeIt(new Date(cur.startIso + 'T00:00:00'), new Date(cur.endIso + 'T00:00:00'))}${corso}`;
+      }
+    });
 
     function fillVignetoSelect(list) {
       const cur = selVigneto.value;
@@ -405,12 +432,7 @@
     }
 
     function syncPeriodUi() {
-      const annate = buildAnnate(currentYear(), { modo: currentMode(), n: 4 });
-      const cur = annate[0];
-      if (cur) {
-        periodLabel.textContent = `${cur.label}: ${formatRangeIt(new Date(cur.startIso + 'T00:00:00'), new Date(cur.endIso + 'T00:00:00'))}`
-          + (cur.inCorso ? ' · in corso' : '');
-      }
+      periodoBinder.syncLabel();
     }
 
     function fmtEuro(v, partial) {
@@ -567,7 +589,7 @@
       const costi = data.chartCosti || [];
       const ctxC = document.getElementById('chart-costi');
       if (ctxC && costi.length) {
-        const corrLabel = (data.annataCorrente && data.annataCorrente.label) || 'Annata scelta';
+        const corrLabel = (data.annataCorrente && data.annataCorrente.label) || 'Periodo scelto';
         const prevLabel = (data.annataPrecedente && data.annataPrecedente.label) || 'Precedente';
         const catColors = costi.map((c) => {
           if (c.categoria === 'manodopera') return COLORS.mano;
@@ -657,7 +679,7 @@
           <col class="col-prodotti"><col class="col-carb"><col class="col-costi"><col class="col-marg">
         </colgroup>
         <thead><tr>
-        <th>Annata</th><th class="num">Produzione (q)</th><th class="num">Resa (q/ha)</th>
+        <th>Periodo</th><th class="num">Produzione (q)</th><th class="num">Resa (q/ha)</th>
         <th class="num">Ricavi certi</th><th class="num">Quota (stima)</th>
         <th class="num">Manodopera</th>${hasParco ? '<th class="num">Macchine</th>' : ''}
         <th class="num">Prodotti</th><th class="num">Carburante</th>
@@ -730,7 +752,7 @@
 
       return {
         title: row.label,
-        sub: 'Serie per annata · ricavi certi e quota stimata separati',
+        sub: 'Serie per periodo · ricavi certi e quota stimata separati',
         html
       };
     }
@@ -854,7 +876,8 @@
           showGate('Il modulo Vigneto non è attivo per questo account.');
           return;
         }
-        const annate = buildAnnate(currentYear(), { modo: currentMode(), n: 4 });
+        const stato = periodoBinder.readStato();
+        const annate = periodoSerie('vigneto', stato, { n: 4 });
         const overallStart = annate[annate.length - 1].startIso;
         const overallEnd = annate[0].endIso;
 
@@ -888,6 +911,7 @@
 
         let report = withVignetoExport(assembleVignetoReport({
           annate,
+          periodoStato: periodoBinder.statoPerLink(),
           vigneti: vignetiSel,
           vendemmie: bundle.vendemmie,
           vendemmieDisponibili: bundle.vendemmieDisponibili,
@@ -909,7 +933,8 @@
           });
           if (seq !== refreshSeq) return;
           report = withVignetoExport(assembleVignetoReport({
-            annate,
+          annate,
+          periodoStato: periodoBinder.statoPerLink(),
             vigneti: vignetiSel,
             vendemmie: bundle.vendemmie,
             vendemmieDisponibili: bundle.vendemmieDisponibili,
@@ -968,9 +993,9 @@
         wsV.addRow(row);
       }
 
-      const wsConf = wb.addWorksheet('Confronto annate');
+      const wsConf = wb.addWorksheet('Confronto periodi');
       meta.forEach((r) => wsConf.addRow(r));
-      wsConf.addRow(['Annata', 'In corso', 'Produzione (q)', 'Ricavi certi', 'Quota stimata (stima)', 'Costi', 'Margine']);
+      wsConf.addRow(['Periodo', 'In corso', 'Produzione (q)', 'Ricavi certi', 'Quota stimata (stima)', 'Costi', 'Margine']);
       for (const r of exportData.confrontoAnnate || []) {
         wsConf.addRow([r.annata, r.inCorso ? 'sì' : '', r.produzioneQ, r.ricaviCerti, r.quotaStimataStima, r.costi, r.margine]);
       }
@@ -1020,20 +1045,12 @@
     document.getElementById('drawer-next')?.addEventListener('click', () => navigateRow(1));
     btnExport.addEventListener('click', () => { exportExcel().catch((e) => console.error(LOG, e)); });
 
-    selMode.addEventListener('change', () => {
-      fillYearSelect();
-      syncPeriodUi();
-      refreshReport();
-    });
-    for (const el of [selYear, selVigneto]) {
-      el.addEventListener('change', () => { syncPeriodUi(); refreshReport(); });
-    }
+    selVigneto.addEventListener('change', () => { syncPeriodUi(); refreshReport(); });
     window.addEventListener('resize', () => {
       if (!selectedId || !cached) return;
       openDetail(selectedId);
     });
 
-    fillYearSelect();
     syncPeriodUi();
 
     onAuthStateChanged(auth, async (user) => {
@@ -1042,9 +1059,11 @@
         window.location.href = await loginPageUrl('../../../core/auth/login-standalone.html');
         return;
       }
+      authUid = user.uid;
       const userData = await getDocumentData('users', user.uid);
       if (!userData) { showGate('Profilo utente non trovato.'); return; }
       if (userData.tenantId) setCurrentTenantId(userData.tenantId);
+      periodoBinder.applyStorageAfterAuth();
 
       const okReport = await hasReportModuleAccess();
       if (!okReport) {

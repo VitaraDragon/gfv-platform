@@ -62,7 +62,7 @@ describe('confrontoAnnate / confrontoMetrica', () => {
 
   it('prima annata senza precedente', () => {
     const c = confrontoAnnate([{ ricaviCerti: 10, quotaStimata: 2, costi: 5, margine: 5 }]);
-    expect(c.messaggioPrecedente).toMatch(/Nessuna annata precedente/);
+    expect(c.messaggioPrecedente).toMatch(/Nessun periodo precedente/);
     expect(c.ricaviCerti.delta).toBeNull();
   });
 

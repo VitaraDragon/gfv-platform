@@ -29,6 +29,7 @@ import {
 } from './report-vigneto-aggregate.js';
 import { kgToQ } from './report-frutteto-aggregate.js';
 import { buildCampagne } from '../js/report-time-range.js';
+import { hrefWithPeriodo } from '../js/report-periodo-stato.js';
 
 export {
   buildCampagne,
@@ -48,11 +49,10 @@ export const FAMIGLIA_SENZA_COLTURA = 'senza_coltura';
 export const LABEL_SENZA_COLTURA = 'Senza coltura / altre colture';
 
 export const AVVISO_DIVERSO_SINTESI =
-  'Periodo e perimetro diversi dalla Sintesi: campagna set–ago invece di annata; '
-  + 'qui entrano tutti i terreni, anche senza campagna o con altra coltura, che la Sintesi conta in «Altri costi».';
+  'Perimetro diverso dalla Sintesi: qui entrano tutti i terreni, anche senza campagna o con altra coltura, che la Sintesi conta in «Altri costi». Il periodo è condiviso con gli altri report.';
 
 export const NOTA_CAMPAGNA_VS_ANNATA =
-  'Questa pagina conta per campagna (1 set–31 ago); gli altri report usano l\'annata agraria 11/11–10/11.';
+  'Il periodo è condiviso con Sintesi e Vigneto (stesso selettore). La differenza resta il perimetro: qui entrano tutti i terreni aziendali.';
 
 /** Destinazioni commerciali seminativo/orticole (avviso senza vendite). */
 export const DESTINAZIONI_COMMERCIALI = new Set([
@@ -636,9 +636,12 @@ export function buildTerreniCampagna(input = {}) {
       },
       raccolte: raccolteDettaglio,
       costiPerColtura,
-      hrefReportFamiglia: famigliaGruppo === 'vigneto'
-        ? './report-standalone.html'
-        : (famigliaGruppo === 'frutteto' ? './report-frutteto-standalone.html' : null)
+      hrefReportFamiglia: (() => {
+        const base = famigliaGruppo === 'vigneto'
+          ? './report-standalone.html'
+          : (famigliaGruppo === 'frutteto' ? './report-frutteto-standalone.html' : null);
+        return base ? hrefWithPeriodo(base, input.periodoStato || null) : null;
+      })()
     });
   }
 
@@ -718,7 +721,7 @@ export function buildTerreniCampagna(input = {}) {
   }
 
   if (!includeCosti) {
-    notes.push('Costi e margine non caricati per questa campagna (solo campagna scelta e precedente).');
+    notes.push('Costi e margine non caricati per questo periodo (solo periodo scelto e precedente).');
   } else if (!economiciDisponibili) {
     notes.push('Report Economici non leggibile: costi e margine non disponibili.');
   }
@@ -754,7 +757,7 @@ export function buildTerreniCampagna(input = {}) {
   const nSenzaVendite = byTerreno.filter((r) => r.senzaVendite).length;
   if (nSenzaVendite > 0 && entrateDisponibili) {
     notes.push(
-      `${nSenzaVendite} terreno/i senza vendite registrate nella campagna: ricavi e margine non calcolabili.`
+      `${nSenzaVendite} terreno/i senza vendite registrate nel periodo: ricavi e margine non calcolabili.`
     );
   }
   const notaOre = noteOreSenzaTariffa(oreSenzaTariffa);
@@ -993,7 +996,7 @@ export function prepareTerreniExportData(report = {}) {
     deltaQuotaStimata: confronto.quotaStimata && confronto.quotaStimata.delta,
     deltaCosti: confronto.costi && confronto.costi.delta,
     deltaMargine: confronto.margine && confronto.margine.delta,
-    annotazione: 'IVA esclusa; quota stimata non inclusa; campagna set–ago; Conto terzi escluso'
+    annotazione: 'IVA esclusa; quota stimata non inclusa; Conto terzi escluso'
   };
 
   const perTerreno = byTerreno.map((r) => {

@@ -48,12 +48,12 @@ describe('report-hub-cards', () => {
     expect(buildReportSectionCards(['parcomacchine']).map((c) => c.id)).toContain('macchine');
   });
 
-  it('card Terreni sempre presente (zero moduli e tutti) con testo campagna', () => {
+  it('card Terreni sempre presente (zero moduli e tutti) con testo periodi', () => {
     const empty = buildReportSectionCards([]).find((c) => c.id === 'terreni');
     expect(empty).toBeTruthy();
     expect(empty.href).toBe('./report-terreni-standalone.html');
     expect(empty.featured).toBe(true);
-    expect(empty.desc).toMatch(/campagna \(set–ago\)/i);
+    expect(empty.desc).toMatch(/periodi/i);
     expect(empty.desc).toMatch(/ricavi dal registro/i);
     expect(empty.desc).toMatch(/export Excel/i);
 
@@ -62,5 +62,14 @@ describe('report-hub-cards', () => {
     ]).find((c) => c.id === 'terreni');
     expect(all).toBeTruthy();
     expect(all.desc).toBe(empty.desc);
+  });
+
+  it('senza periodo gli href restano identici; con periodo aggiunge query', () => {
+    const bare = buildReportSectionCards(['vigneto']).find((c) => c.id === 'vigneto');
+    expect(bare.href).toBe('./report-standalone.html');
+    const withP = buildReportSectionCards(['vigneto'], {
+      periodo: { modo: 'agrarian', anno: 2026, da: '', a: '' }
+    }).find((c) => c.id === 'vigneto');
+    expect(withP.href).toBe('./report-standalone.html?modo=agrarian&anno=2026');
   });
 });

@@ -128,7 +128,7 @@ export function costiAltroVigneto(rowsVigneto, terrenoIdsInElenco, hasParco) {
  * Testo avviso vigneto senza vendite (annata scelta).
  */
 export const AVVISO_SENZA_VENDITE =
-  'Nessuna vendita registrata per questo vigneto nell\'annata: ricavi e margine non calcolabili. '
+  'Nessuna vendita registrata per questo vigneto nel periodo: ricavi e margine non calcolabili. '
   + 'Se l\'uva va in cantina o in conferimento, registra le vendite o gli acconti in Vendite ed entrate.';
 
 /**
@@ -415,7 +415,7 @@ export function buildVignetoAnnata(input = {}) {
   notes.push('Il costo della vendemmia non si somma ai costi (è già in Economici).');
 
   if (!includeCosti) {
-    notes.push('Costi e margine non caricati per questa annata (solo annata scelta e precedente).');
+    notes.push('Costi e margine non caricati per questo periodo (solo periodo scelto e precedente).');
   } else if (!economiciDisponibili) {
     notes.push('Report Economici non leggibile: costi e margine non disponibili.');
   }
@@ -449,7 +449,7 @@ export function buildVignetoAnnata(input = {}) {
   const nSenzaVendite = byVigneto.filter((r) => r.senzaVendite).length;
   if (nSenzaVendite > 0 && entrateDisponibili) {
     notes.push(
-      `${nSenzaVendite} vigneto/i senza vendite registrate nell'annata: ricavi e margine non calcolabili.`
+      `${nSenzaVendite} vigneto/i senza vendite registrate nel periodo: ricavi e margine non calcolabili.`
     );
   }
   const notaOre = noteOreSenzaTariffa(oreSenzaTariffa);

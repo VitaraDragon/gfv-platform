@@ -356,6 +356,10 @@ exports[`report-periodo markup > sintesi: markup periodo stabile 1`] = `
     "sel-mode",
     "group-year",
     "sel-year",
+    "group-from",
+    "date-from",
+    "group-to",
+    "date-to",
     "period-label",
   ],
   "labels": [
@@ -367,6 +371,14 @@ exports[`report-periodo markup > sintesi: markup periodo stabile 1`] = `
       "for": "sel-year",
       "text": "Anno di riferimento",
     },
+    {
+      "for": "date-from",
+      "text": "Da",
+    },
+    {
+      "for": "date-to",
+      "text": "A",
+    },
   ],
   "modeOptions": [
     {
@@ -376,8 +388,18 @@ exports[`report-periodo markup > sintesi: markup periodo stabile 1`] = `
     },
     {
       "selected": false,
+      "text": "Campagna (1 set – 31 ago)",
+      "value": "campagna",
+    },
+    {
+      "selected": false,
       "text": "Anno solare",
       "value": "solar",
+    },
+    {
+      "selected": false,
+      "text": "Intervallo personalizzato",
+      "value": "custom",
     },
   ],
 }
@@ -386,17 +408,55 @@ exports[`report-periodo markup > sintesi: markup periodo stabile 1`] = `
 exports[`report-periodo markup > terreni: markup periodo stabile 1`] = `
 {
   "ids": [
-    "group-campagna",
-    "sel-campagna",
+    "sel-mode",
+    "group-year",
+    "sel-year",
+    "group-from",
+    "date-from",
+    "group-to",
+    "date-to",
     "period-label",
   ],
   "labels": [
     {
-      "for": "sel-campagna",
-      "text": "Campagna",
+      "for": "sel-mode",
+      "text": "Tipo periodo",
+    },
+    {
+      "for": "sel-year",
+      "text": "Anno di riferimento",
+    },
+    {
+      "for": "date-from",
+      "text": "Da",
+    },
+    {
+      "for": "date-to",
+      "text": "A",
     },
   ],
-  "modeOptions": [],
+  "modeOptions": [
+    {
+      "selected": false,
+      "text": "Annata agraria (11 nov – 10 nov)",
+      "value": "agrarian",
+    },
+    {
+      "selected": false,
+      "text": "Campagna (1 set – 31 ago)",
+      "value": "campagna",
+    },
+    {
+      "selected": false,
+      "text": "Anno solare",
+      "value": "solar",
+    },
+    {
+      "selected": false,
+      "text": "Intervallo personalizzato",
+      "value": "custom",
+    },
+  ],
 }
 `;
 
@@ -406,6 +466,10 @@ exports[`report-periodo markup > vigneto: markup periodo stabile 1`] = `
     "sel-mode",
     "group-year",
     "sel-year",
+    "group-from",
+    "date-from",
+    "group-to",
+    "date-to",
     "period-label",
   ],
   "labels": [
@@ -417,6 +481,14 @@ exports[`report-periodo markup > vigneto: markup periodo stabile 1`] = `
       "for": "sel-year",
       "text": "Anno di riferimento",
     },
+    {
+      "for": "date-from",
+      "text": "Da",
+    },
+    {
+      "for": "date-to",
+      "text": "A",
+    },
   ],
   "modeOptions": [
     {
@@ -426,8 +498,18 @@ exports[`report-periodo markup > vigneto: markup periodo stabile 1`] = `
     },
     {
       "selected": false,
+      "text": "Campagna (1 set – 31 ago)",
+      "value": "campagna",
+    },
+    {
+      "selected": false,
       "text": "Anno solare",
       "value": "solar",
+    },
+    {
+      "selected": false,
+      "text": "Intervallo personalizzato",
+      "value": "custom",
     },
   ],
 }

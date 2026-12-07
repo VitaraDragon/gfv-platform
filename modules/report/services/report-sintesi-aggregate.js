@@ -16,6 +16,7 @@ import {
   getSolarYearBounds,
   labelAnnata
 } from '../js/report-time-range.js';
+import { hrefWithPeriodo } from '../js/report-periodo-stato.js';
 import { noteOreSenzaTariffa } from './report-labour-tariffe-resolve.js';
 import {
   aggregaRicaviPerModulo,
@@ -136,7 +137,7 @@ export function confrontoAnnate(serie) {
       quotaStimata: confrontoMetrica(corrente.quotaStimata, null),
       costi: confrontoMetrica(corrente.costi, null),
       margine: confrontoMetrica(corrente.margine, null),
-      messaggioPrecedente: 'Nessuna annata precedente con dati'
+      messaggioPrecedente: 'Nessun periodo precedente con dati'
     };
   }
   const margineCorr = corrente.margine;
@@ -465,7 +466,7 @@ export function buildSintesiAnnata(input = {}) {
   let costiCaricati = false;
 
   if (!includeCosti) {
-    notes.push('Costi e margine non caricati per questa annata (solo annata scelta e precedente).');
+    notes.push('Costi e margine non caricati per questo periodo (solo periodo scelto e precedente).');
   } else if (!economiciDisponibili) {
     notes.push('Report Economici non leggibile: costi e margine non disponibili.');
   } else {
@@ -703,12 +704,18 @@ export function labelAreaSintesi(areaId) {
   return map[areaId] || areaId;
 }
 
-export function hrefReportDedicato(areaId) {
-  if (areaId === 'frutteto') return './report-frutteto-standalone.html';
-  if (areaId === 'vigneto') return './report-standalone.html';
-  if (areaId === 'terreni') return './report-terreni-standalone.html';
-  if (areaId === 'altri') return './report-economici-standalone.html';
-  return './report-dashboard-standalone.html';
+/**
+ * @param {string} areaId
+ * @param {{ modo?: string, anno?: number|null, da?: string, a?: string }|null} [stato]
+ * @returns {string}
+ */
+export function hrefReportDedicato(areaId, stato) {
+  let href = './report-dashboard-standalone.html';
+  if (areaId === 'frutteto') href = './report-frutteto-standalone.html';
+  else if (areaId === 'vigneto') href = './report-standalone.html';
+  else if (areaId === 'terreni') href = './report-terreni-standalone.html';
+  else if (areaId === 'altri') href = './report-economici-standalone.html';
+  return hrefWithPeriodo(href, stato);
 }
 
 export default {

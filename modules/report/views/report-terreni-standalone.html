@@ -200,11 +200,11 @@
       <div>
         <h1>🗺️ Report — Terreni</h1>
         <p>
-          Produzione e resa per terreno; ricavi certi dal registro Vendite ed entrate (imponibile, <strong>IVA esclusa</strong>); quota stimata in colonna separata; costi come in Economici; margine solo sui ricavi certi. Periodo = <strong>campagna 1 set – 31 ago</strong> (diverso dalla Sintesi e dagli altri report, che usano l'annata agraria). Conto terzi escluso.
+          Produzione e resa per terreno; ricavi certi dal registro Vendite ed entrate (imponibile, <strong>IVA esclusa</strong>); quota stimata in colonna separata; costi come in Economici; margine solo sui ricavi certi. Periodo condiviso con Sintesi e Vigneto (annata, campagna set–ago, anno solare o intervallo). Il <strong>perimetro</strong> resta diverso dalla Sintesi: qui entrano tutti i terreni. Conto terzi escluso.
         </p>
       </div>
       <div class="nav-row">
-        <a class="btn" href="./report-dashboard-standalone.html">← Dashboard</a>
+        <a class="btn" id="link-dashboard" href="./report-dashboard-standalone.html">← Dashboard</a>
         <a class="btn" href="../../../core/dashboard-standalone.html">Home</a>
         <button type="button" class="btn btn-accent" id="btn-export" disabled>Esporta Excel</button>
       </div>
@@ -215,9 +215,26 @@
     <div id="main-content" class="hidden">
       <div class="panel">
         <div class="filters">
-          <div class="filter-group" id="group-campagna">
-            <label for="sel-campagna">Campagna</label>
-            <select id="sel-campagna"></select>
+          <div class="filter-group">
+            <label for="sel-mode">Tipo periodo</label>
+            <select id="sel-mode">
+              <option value="agrarian">Annata agraria (11 nov – 10 nov)</option>
+              <option value="campagna">Campagna (1 set – 31 ago)</option>
+              <option value="solar">Anno solare</option>
+              <option value="custom">Intervallo personalizzato</option>
+            </select>
+          </div>
+          <div class="filter-group" id="group-year">
+            <label for="sel-year">Anno di riferimento</label>
+            <select id="sel-year"></select>
+          </div>
+          <div class="filter-group hidden" id="group-from">
+            <label for="date-from">Da</label>
+            <input type="date" id="date-from" />
+          </div>
+          <div class="filter-group hidden" id="group-to">
+            <label for="date-to">A</label>
+            <input type="date" id="date-to" />
           </div>
           <div class="filter-group">
             <label for="sel-famiglia">Famiglia</label>
@@ -230,21 +247,20 @@
         </div>
         <div class="period-hint" id="period-label"></div>
         <div class="alert alert-info" id="campagna-note" style="margin-top:10px;">
-          Questa pagina conta per campagna (1 set–31 ago); gli altri report usano l'annata agraria 11/11–10/11.
-          Periodo e perimetro diversi dalla Sintesi: qui entrano tutti i terreni, anche senza campagna o con altra coltura, che la Sintesi conta in «Altri costi».
+          Il periodo è condiviso con Sintesi e Vigneto (stesso selettore). La differenza resta il perimetro: qui entrano tutti i terreni, anche senza campagna o con altra coltura, che la Sintesi conta in «Altri costi».
         </div>
       </div>
 
       <div id="partial-banner" class="alert alert-warn hidden" role="status"></div>
-      <div id="prev-loading" class="alert alert-info hidden" role="status">Sto caricando i costi della campagna precedente…</div>
+      <div id="prev-loading" class="alert alert-info hidden" role="status">Sto caricando i costi del periodo precedente…</div>
       <div id="kpi-host" class="kpi-grid"></div>
       <div class="charts-grid" id="charts-row">
         <div class="chart-card">
-          <h3>Produzione per campagna (q)</h3>
+          <h3>Produzione per periodo (q)</h3>
           <div class="chart-wrap"><canvas id="chart-produzione"></canvas></div>
         </div>
         <div class="chart-card">
-          <h3>Ricavi certi per campagna (per terreno)</h3>
+          <h3>Ricavi certi per periodo (per terreno)</h3>
           <div class="chart-wrap"><canvas id="chart-ricavi"></canvas></div>
         </div>
         <div class="chart-card">
@@ -311,18 +327,15 @@
       onAuthStateChanged,
       getDocumentData
     } from '../../../core/services/firebase-service.js';
-    import { initializeTenantService, setCurrentTenantId } from '../../../core/services/tenant-service.js';
+    import { initializeTenantService, setCurrentTenantId, getCurrentTenantId } from '../../../core/services/tenant-service.js';
     import { hasReportModuleAccess } from '../services/report-service.js';
     import { canAccessStrategicReports } from '../js/report-access.js';
+    import { formatRangeIt } from '../js/report-time-range.js';
     import {
-      formatRangeIt,
-      buildCampagne
-    } from '../js/report-time-range.js';
-    import {
-      periodoAnnoRiferimento,
       periodoBounds,
-      riempiSelectCampagna
+      periodoSerie
     } from '../js/report-periodo.js';
+    import { bindReportPeriodo } from '../js/report-periodo-binder.js';
     import {
       resolveTerreniReportContext,
       loadTerreniRegistroBundle,
@@ -343,10 +356,17 @@
     const gateBlocked = document.getElementById('gate-blocked');
     const gateMessage = document.getElementById('gate-message');
     const mainContent = document.getElementById('main-content');
-    const selCampagna = document.getElementById('sel-campagna');
+    const selMode = document.getElementById('sel-mode');
+    const selYear = document.getElementById('sel-year');
     const selFamiglia = document.getElementById('sel-famiglia');
     const selTerreno = document.getElementById('sel-terreno');
     const periodLabel = document.getElementById('period-label');
+    const dateFrom = document.getElementById('date-from');
+    const dateTo = document.getElementById('date-to');
+    const groupYear = document.getElementById('group-year');
+    const groupFrom = document.getElementById('group-from');
+    const groupTo = document.getElementById('group-to');
+    const linkDashboard = document.getElementById('link-dashboard');
     const partialBanner = document.getElementById('partial-banner');
     const prevLoading = document.getElementById('prev-loading');
     const kpiHost = document.getElementById('kpi-host');
@@ -369,6 +389,7 @@
     let activeModules = [];
     let selectedId = null;
     let refreshSeq = 0;
+    let authUid = null;
     const sortState = { key: 'label', dir: 'asc' };
     /** @type {Record<string, any>} */
     const charts = {};
@@ -379,16 +400,36 @@
       mainContent.classList.add('hidden');
     }
 
-    function currentAnnoFine() {
-      return periodoAnnoRiferimento('terreni', '', selCampagna.value);
-    }
-
     function currentPeriodBounds() {
-      return periodoBounds('terreni', { anno: selCampagna.value });
+      return periodoBounds('terreni', periodoBinder.readStato());
     }
 
-    function fillCampagnaSelect() {
-      riempiSelectCampagna({ pageId: 'terreni', selCampagna });
+    const periodoBinder = bindReportPeriodo({
+      pageId: 'terreni',
+      els: {
+        selMode,
+        selYear,
+        groupYear,
+        groupFrom,
+        groupTo,
+        dateFrom,
+        dateTo,
+        periodLabel,
+        dashboardLink: linkDashboard
+      },
+      getAuthIds: () => ({ tenantId: getCurrentTenantId(), uid: authUid }),
+      onPeriodChange: () => { refreshReport(); },
+      formatLabel: (p, serie) => {
+        const cur = serie[0];
+        if (!cur) return p.label || '';
+        const corso = cur.inCorso ? ' · in corso' : '';
+        if (cur.senzaConfronto) return `${cur.label}${corso}`;
+        return `${cur.label}: ${formatRangeIt(new Date(cur.startIso + 'T00:00:00'), new Date(cur.endIso + 'T00:00:00'))}${corso}`;
+      }
+    });
+
+    function syncPeriodUi() {
+      periodoBinder.syncLabel();
     }
 
     function fillFamigliaSelect(list) {
@@ -408,15 +449,6 @@
       ).join('');
       if (cur && [...selTerreno.options].some((o) => o.value === cur)) selTerreno.value = cur;
       else selTerreno.value = '';
-    }
-
-    function syncPeriodUi() {
-      const campagne = buildCampagne(currentAnnoFine(), { n: 4 });
-      const cur = campagne[0];
-      if (cur) {
-        periodLabel.textContent = `${cur.label}: ${formatRangeIt(new Date(cur.startIso + 'T00:00:00'), new Date(cur.endIso + 'T00:00:00'))}`
-          + (cur.inCorso ? ' · in corso' : '');
-      }
     }
 
     function fmtEuro(v, partial) {
@@ -600,7 +632,7 @@
       const costi = data.chartCosti || [];
       const ctxC = document.getElementById('chart-costi');
       if (ctxC && costi.length) {
-        const corrLabel = (data.campagnaCorrente && data.campagnaCorrente.label) || 'Campagna scelta';
+        const corrLabel = (data.campagnaCorrente && data.campagnaCorrente.label) || 'Periodo scelto';
         const prevLabel = (data.campagnaPrecedente && data.campagnaPrecedente.label) || 'Precedente';
         const catColors = costi.map((c) => {
           if (c.categoria === 'manodopera') return COLORS.mano;
@@ -692,7 +724,7 @@
           <col class="col-prodotti"><col class="col-carb"><col class="col-costi"><col class="col-marg">
         </colgroup>
         <thead><tr>
-        <th>Campagna</th><th class="num">Produzione (q)</th><th class="num">Resa (q/ha)</th>
+        <th>Periodo</th><th class="num">Produzione (q)</th><th class="num">Resa (q/ha)</th>
         <th class="num">Ricavi certi</th><th class="num">Quota (stima)</th>
         <th class="num">Manodopera</th>${hasParco ? '<th class="num">Macchine</th>' : ''}
         <th class="num">Prodotti</th><th class="num">Carburante</th>
@@ -745,9 +777,9 @@
       }
 
       const racc = row.raccolte || [];
-      html += '<h2 class="section">Raccolte / vendemmie della campagna</h2>';
+      html += '<h2 class="section">Raccolte / vendemmie del periodo</h2>';
       if (!racc.length) {
-        html += '<p class="muted">Nessuna raccolta nella campagna scelta.</p>';
+        html += '<p class="muted">Nessuna raccolta nel periodo scelto.</p>';
       } else {
         html += `<div class="table-wrap detail-table-desktop"><table class="data">
           <thead><tr>
@@ -919,7 +951,8 @@
       try {
         const ctx = await resolveTerreniReportContext();
         activeModules = ctx.mods || [];
-        const campagne = buildCampagne(currentAnnoFine(), { n: 4 });
+        const stato = periodoBinder.readStato();
+        const campagne = periodoSerie('terreni', stato, { n: 4 });
         const overallStart = campagne[campagne.length - 1].startIso;
         const overallEnd = campagne[0].endIso;
 
@@ -944,6 +977,7 @@
 
         let report = withTerreniExport(assembleTerreniReport({
           campagne,
+          periodoStato: periodoBinder.statoPerLink(),
           produzione,
           registro,
           economiciCorrente,
@@ -966,6 +1000,7 @@
           if (seq !== refreshSeq) return;
           report = withTerreniExport(assembleTerreniReport({
             campagne,
+            periodoStato: periodoBinder.statoPerLink(),
             produzione,
             registro,
             economiciCorrente,
@@ -992,7 +1027,7 @@
       const wb = new ExcelJS.Workbook();
       const meta = [
         ['Periodo', p.label || formatRangeIt(p.start, p.end)],
-        ['Annotazione', 'IVA esclusa; quota stimata non inclusa; campagna set–ago; Conto terzi escluso'],
+        ['Annotazione', 'IVA esclusa; quota stimata non inclusa; Conto terzi escluso'],
         []
       ];
 
@@ -1022,9 +1057,9 @@
         wsT.addRow(row);
       }
 
-      const wsConf = wb.addWorksheet('Confronto campagne');
+      const wsConf = wb.addWorksheet('Confronto periodi');
       meta.forEach((r) => wsConf.addRow(r));
-      wsConf.addRow(['Campagna', 'In corso', 'Produzione (q)', 'Ricavi certi', 'Quota stimata (stima)', 'Costi', 'Margine']);
+      wsConf.addRow(['Periodo', 'In corso', 'Produzione (q)', 'Ricavi certi', 'Quota stimata (stima)', 'Costi', 'Margine']);
       for (const r of exportData.confrontoCampagne || []) {
         wsConf.addRow([r.campagna, r.inCorso ? 'sì' : '', r.produzioneQ, r.ricaviCerti, r.quotaStimataStima, r.costi, r.margine]);
       }
@@ -1057,7 +1092,7 @@
       const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'report-terreni-' + ((p && p.label) || 'campagna').replace(/\s+/g, '_') + '.xlsx';
+      a.download = 'report-terreni-' + ((p && p.label) || 'periodo').replace(/\s+/g, '_') + '.xlsx';
       a.click();
       URL.revokeObjectURL(a.href);
     }
@@ -1087,7 +1122,7 @@
     document.getElementById('drawer-next')?.addEventListener('click', () => navigateRow(1));
     btnExport.addEventListener('click', () => { exportExcel().catch((e) => console.error(LOG, e)); });
 
-    selCampagna.addEventListener('change', () => { syncPeriodUi(); refreshReport(); });
+    // periodo: binder
     selFamiglia.addEventListener('change', () => {
       if (cached) fillTerrenoSelect(cached.terreniOptions || [], selFamiglia.value || '');
       refreshReport();
@@ -1098,7 +1133,6 @@
       openDetail(selectedId);
     });
 
-    fillCampagnaSelect();
     syncPeriodUi();
 
     onAuthStateChanged(auth, async (user) => {
@@ -1109,7 +1143,9 @@
       }
       const userData = await getDocumentData('users', user.uid);
       if (!userData) { showGate('Profilo utente non trovato.'); return; }
+      authUid = user.uid;
       if (userData.tenantId) setCurrentTenantId(userData.tenantId);
+      periodoBinder.applyStorageAfterAuth();
 
       const okReport = await hasReportModuleAccess();
       if (!okReport) {

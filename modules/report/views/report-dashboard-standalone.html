@@ -140,10 +140,11 @@
       onAuthStateChanged,
       getDocumentData
     } = await import('../../../core/services/firebase-service.js');
-    const { initializeTenantService, getCurrentTenant, setCurrentTenantId } = await import('../../../core/services/tenant-service.js');
+    const { initializeTenantService, getCurrentTenant, setCurrentTenantId, getCurrentTenantId } = await import('../../../core/services/tenant-service.js');
     const { hasReportModuleAccess } = await import('../services/report-service.js');
     const { canAccessStrategicReports } = await import('../js/report-access.js');
     const { buildReportSectionCards } = await import('../js/report-hub-cards.js');
+    const { resolvePeriodoStato } = await import('../js/report-periodo-stato.js');
 
     const auth = getAuthInstance();
     initializeTenantService();
@@ -159,8 +160,8 @@
       reportMain.classList.add('hidden');
     }
 
-    function buildSectionCards(activeModules) {
-      const rows = buildReportSectionCards(activeModules);
+    function buildSectionCards(activeModules, periodo) {
+      const rows = buildReportSectionCards(activeModules, { periodo: periodo || null });
 
       grid.innerHTML = '';
       for (const r of rows) {
@@ -212,7 +213,19 @@
       const { resolveEffectiveModules } = await import('../../../core/utils/module-access-resolver.js');
       const activeModules = resolveEffectiveModules(tenant);
 
-      buildSectionCards(activeModules);
+      // Validazione più ampia (12 anni come Vigneto/Terreni), non Sintesi (8)
+      const periodoResolved = resolvePeriodoStato({
+        pageId: 'terreni',
+        search: location.search || '',
+        storage: typeof localStorage !== 'undefined' ? localStorage : null,
+        tenantId: getCurrentTenantId(),
+        uid: user.uid || null
+      });
+      // Solo url/storage: default non mette parametri sulle card
+      const periodoPerCard = (periodoResolved.source === 'url' || periodoResolved.source === 'storage')
+        ? periodoResolved.stato
+        : null;
+      buildSectionCards(activeModules, periodoPerCard);
       reportMain.classList.remove('hidden');
     });
   </script>
