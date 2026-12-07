@@ -234,6 +234,22 @@ export function buildTerreniCampagna(input = {}) {
     impiantiByTerreno.set(tid, list);
   }
 
+  // Terreni «senza coltura / altre» (o senza anagrafica): ricavi non nei totali, ma in nota
+  /** @type {Set<string>} */
+  const terrenoIdsSenza = new Set();
+  for (const t of terreni) {
+    const id = terrenoIdOf(t);
+    if (!id) continue;
+    const famigliaClassificata = String(t.famiglia || '').toLowerCase() || null;
+    const famigliaGruppo = resolveFamigliaGruppo(famigliaClassificata, famiglieAttive);
+    const stato = String(t.stato || t.statoAnagrafica || '').toLowerCase();
+    const isSenza = famigliaGruppo === FAMIGLIA_SENZA_COLTURA
+      || stato === 'senza_anagrafica'
+      || stato === 'coltura_non_riconosciuta'
+      || stato === 'modulo_inattivo';
+    if (isSenza) terrenoIdsSenza.add(id);
+  }
+
   // —— Ricavi / quota (esclusi da una sola chiamata) ——
   /** @type {Map<string, number>} terrenoId → ricavi */
   const ricaviByTerreno = new Map();
@@ -241,20 +257,32 @@ export function buildTerreniCampagna(input = {}) {
   const quotaByTerreno = new Map();
   /** @type {object|null} */
   let esclusi = null;
+  /** Vendite su terreno senza coltura o non in elenco (non nei totali). */
+  const venditeFuoriTotali = { n: 0, importo: 0 };
   const quotaNotes = {
     nConferimentiSenzaConsegne: 0,
     importoSenzaConsegne: 0,
     nConsegneSenzaIncassi: 0
   };
 
-  const addRicavo = (tid, amount) => {
-    if (!tid || !terrenoIds.has(tid)) return;
+  /**
+   * @param {string} tid
+   * @param {number|null|undefined} amount
+   * @param {number} [nEntrate]
+   */
+  const addRicavo = (tid, amount, nEntrate = 1) => {
     const n = Number(amount);
     if (!Number.isFinite(n) || n <= 0) return;
+    const count = Math.max(1, Number(nEntrate) || 1);
+    if (!tid || !terrenoIds.has(tid) || terrenoIdsSenza.has(tid)) {
+      venditeFuoriTotali.n += count;
+      venditeFuoriTotali.importo = euro((venditeFuoriTotali.importo || 0) + n) || 0;
+      return;
+    }
     ricaviByTerreno.set(tid, euro((ricaviByTerreno.get(tid) || 0) + n) || 0);
   };
   const addQuota = (tid, amount) => {
-    if (!tid || !terrenoIds.has(tid)) return;
+    if (!tid || !terrenoIds.has(tid) || terrenoIdsSenza.has(tid)) return;
     const n = Number(amount);
     if (!Number.isFinite(n) || n <= 0) return;
     quotaByTerreno.set(tid, euro((quotaByTerreno.get(tid) || 0) + n) || 0);
@@ -267,18 +295,26 @@ export function buildTerreniCampagna(input = {}) {
     const seed = aggregaRicaviPerModulo(entrate, { startIso, endIso, modulo: 'terreno' });
     esclusi = seed.esclusi;
     for (const [id, bucket] of seed.perId.entries()) {
-      addRicavo(String(id), bucket && bucket.ricavi);
+      addRicavo(String(id), bucket && bucket.ricavi, bucket && bucket.nEntrate);
     }
     if (famiglieAttive.vigneto) {
       const aggV = aggregaRicaviPerModulo(entrate, { startIso, endIso, modulo: 'vigneto' });
       for (const [vid, bucket] of aggV.perId.entries()) {
-        addRicavo(vignetoToTerreno.get(String(vid)) || '', bucket && bucket.ricavi);
+        addRicavo(
+          vignetoToTerreno.get(String(vid)) || '',
+          bucket && bucket.ricavi,
+          bucket && bucket.nEntrate
+        );
       }
     }
     if (famiglieAttive.frutteto) {
       const aggF = aggregaRicaviPerModulo(entrate, { startIso, endIso, modulo: 'frutteto' });
       for (const [fid, bucket] of aggF.perId.entries()) {
-        addRicavo(fruttetoToTerreno.get(String(fid)) || '', bucket && bucket.ricavi);
+        addRicavo(
+          fruttetoToTerreno.get(String(fid)) || '',
+          bucket && bucket.ricavi,
+          bucket && bucket.nEntrate
+        );
       }
     }
   }
@@ -692,6 +728,11 @@ export function buildTerreniCampagna(input = {}) {
       `Vendite non collegate a un terreno: ${esclusi.nNonAttribuite} per € ${euro(esclusi.importoNonAttribuite) || 0} (imponibile, IVA esclusa).`
     );
   }
+  if (venditeFuoriTotali.n > 0) {
+    notes.push(
+      `Vendite collegate a terreni senza coltura o non in elenco: ${venditeFuoriTotali.n} per € ${euro(venditeFuoriTotali.importo) || 0}, non nei totali.`
+    );
+  }
   if (quotaNotes.nConferimentiSenzaConsegne > 0) {
     notes.push(
       `Conferimenti con acconti/saldi senza consegne utili: ${quotaNotes.nConferimentiSenzaConsegne} (€ ${euro(quotaNotes.importoSenzaConsegne) || 0}).`
@@ -747,6 +788,8 @@ export function buildTerreniCampagna(input = {}) {
       oreSenzaTariffa,
       nNonAttribuite: esclusi ? esclusi.nNonAttribuite : 0,
       importoNonAttribuite: esclusi ? (euro(esclusi.importoNonAttribuite) || 0) : 0,
+      nVenditeFuoriTotali: venditeFuoriTotali.n,
+      importoVenditeFuoriTotali: euro(venditeFuoriTotali.importo) || 0,
       nSenzaVendite,
       nSenzaCampagnaOColtura,
       nConPiuImpianti,

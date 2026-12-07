@@ -753,7 +753,7 @@ export const QUICK_BAR_CATALOG = {
     },
     reportTerreni: {
         label: 'Report terreni',
-        desc: 'Produzione, resa, ricavi dal registro, costi e margine per terreno, per campagna (set–ago), con export Excel.',
+        desc: 'Produzione, ricavi e costi per terreno e campagna',
         icon: '🗺️',
         href: '../modules/report/views/report-terreni-standalone.html',
         modules: ['report'],

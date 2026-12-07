@@ -217,6 +217,45 @@ describe('report-terreni-aggregate', () => {
     expect(built.totali.ricaviCerti).toBe(140);
   });
 
+  it('vendite su terreno senza coltura o non in elenco: nota n/€, non nei totali', () => {
+    const built = buildTerreniCampagna({
+      terreni: [
+        { terrenoId: 't-sem', terrenoNome: 'S', famiglia: 'seminativo', stato: 'attribuito', ettari: 1 },
+        {
+          terrenoId: 't-senza',
+          terrenoNome: 'Olivo',
+          famiglia: 'altro',
+          stato: 'coltura_non_riconosciuta',
+          ettari: 1,
+          coltura: 'Olivo'
+        }
+      ],
+      impianti: { vigneti: [], frutteti: [] },
+      raccolte: { seminativo: [], orticole: [], frutteto: [] },
+      vendemmie: [],
+      entrate: [
+        { id: 'e-ok', tipo: 'vendita_prodotto', terrenoId: 't-sem', data: '2026-03-01', importo: 100 },
+        { id: 'e-senza', tipo: 'vendita_prodotto', terrenoId: 't-senza', data: '2026-03-02', importo: 40 },
+        { id: 'e-out', tipo: 'vendita_prodotto', terrenoId: 't-archiviato', data: '2026-03-03', importo: 25 }
+      ],
+      consegne: [],
+      economiciRows: [],
+      famiglieAttive: famiglieAll,
+      hasParco: false,
+      startIso: '2025-09-01',
+      endIso: '2026-08-31',
+      includeCosti: false
+    });
+    expect(built.byTerreno.find((r) => r.id === 't-sem').ricaviCerti).toBe(100);
+    expect(built.byTerreno.find((r) => r.id === 't-senza').ricaviCerti).toBeNull();
+    expect(built.totali.ricaviCerti).toBe(100);
+    expect(built.meta.nVenditeFuoriTotali).toBe(2);
+    expect(built.meta.importoVenditeFuoriTotali).toBe(65);
+    expect(built.notes.some((n) => (
+      /Vendite collegate a terreni senza coltura o non in elenco: 2 per € 65, non nei totali/.test(n)
+    ))).toBe(true);
+  });
+
   it('campagna: 31/8 dentro, 1/9 nella successiva; due cicli orticoli; ettari 0 → resa null', () => {
     const b = getCampagnaBounds(2026);
     expect(b.start.getMonth()).toBe(8);
