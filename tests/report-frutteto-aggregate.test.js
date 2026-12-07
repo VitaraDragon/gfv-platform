@@ -184,6 +184,39 @@ describe('Report Frutteto — aggregazione', () => {
     expect(withQuota.kpi.quotaStimata).toBe(999);
   });
 
+  it('manodopera parziale: costi noti + oreSenzaTariffa per riga e in note', () => {
+    const report = assembleFruttetoReport({
+      frutteti,
+      raccolte: [{
+        id: 'r1',
+        fruttetoId: 'f1',
+        data: '2026-08-01',
+        specie: 'Melo',
+        varieta: 'Golden',
+        quantitaKg: 1000,
+        quantitaEttari: 1
+      }],
+      speseByFruttetoId: {
+        f1: {
+          costoTotale: 80,
+          speseManodopera: 80,
+          missingManodopera: true,
+          oreSenzaTariffa: 4,
+          speseMacchine: 0,
+          speseProdotti: 0,
+          partial: true
+        }
+      },
+      ...periodo
+    });
+    expect(report.byFrutteto[0].partialCosti).toBe(true);
+    expect(report.byFrutteto[0].oreSenzaTariffa).toBe(4);
+    expect(report.byFrutteto[0].margine).toBeNull();
+    expect(report.notes.some((n) => /4 h senza tariffa escluse/.test(n))).toBe(true);
+    const exp = prepareFruttetoExportData(report);
+    expect(exp.perFrutteto[0].oreSenzaTariffa).toBe(4);
+  });
+
   it('quota stimata non è mai sommata ai ricavi (KPI/export)', () => {
     const senza = assembleFruttetoReport({
       frutteti,

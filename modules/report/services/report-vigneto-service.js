@@ -110,6 +110,7 @@ export async function loadVignetoEconomiciSlice(start, end, opts = {}) {
     return {
       rows: assembled.rows || [],
       classificazioneTerreni: assembled.classificazioneTerreni || [],
+      oreSenzaTariffa: Number(assembled.oreSenzaTariffa) || 0,
       disponibili: true,
       startIso: formatLocalIsoDate(start),
       endIso: formatLocalIsoDate(end)
@@ -119,6 +120,7 @@ export async function loadVignetoEconomiciSlice(start, end, opts = {}) {
     return {
       rows: [],
       classificazioneTerreni: [],
+      oreSenzaTariffa: 0,
       disponibili: false,
       startIso: formatLocalIsoDate(start),
       endIso: formatLocalIsoDate(end),
@@ -289,13 +291,16 @@ export function assembleVignetoReport(input = {}) {
     const includeCosti = isCorrente || isPrecedente;
     let economiciRows = null;
     let economiciDisponibili = true;
+    let oreSenzaTariffa = 0;
 
     if (isCorrente && input.economiciCorrente) {
       economiciRows = input.economiciCorrente.rows;
       economiciDisponibili = input.economiciCorrente.disponibili !== false;
+      oreSenzaTariffa = Number(input.economiciCorrente.oreSenzaTariffa) || 0;
     } else if (isPrecedente && input.economiciPrecedente) {
       economiciRows = input.economiciPrecedente.rows;
       economiciDisponibili = input.economiciPrecedente.disponibili !== false;
+      oreSenzaTariffa = Number(input.economiciPrecedente.oreSenzaTariffa) || 0;
     } else if (includeCosti) {
       economiciDisponibili = false;
     }
@@ -313,7 +318,8 @@ export function assembleVignetoReport(input = {}) {
       hasParco,
       startIso: ann.startIso,
       endIso: ann.endIso,
-      vendemmieDisponibili
+      vendemmieDisponibili,
+      oreSenzaTariffa: includeCosti ? oreSenzaTariffa : 0
     });
 
     serieAnnate.push({

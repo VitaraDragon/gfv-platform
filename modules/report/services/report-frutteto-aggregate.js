@@ -226,7 +226,14 @@ export function prezzoMedioEuroKg(ricavo, quantitaKg) {
  * @returns {{ value: number|null, partial: boolean, breakdown: object }}
  */
 export function combineSpeseFrutteto(parts = {}) {
-  const mano = parts.missingManodopera ? null : (parts.speseManodopera == null ? 0 : Number(parts.speseManodopera));
+  // Manodopera: tiene i valori noti se partial; «—» solo senza alcun valore noto.
+  const manoRaw = parts.speseManodopera == null ? null : Number(parts.speseManodopera);
+  let mano;
+  if (parts.missingManodopera) {
+    mano = (manoRaw != null && !Number.isNaN(manoRaw) && manoRaw > 0) ? manoRaw : null;
+  } else {
+    mano = manoRaw == null || Number.isNaN(manoRaw) ? 0 : manoRaw;
+  }
   const mac = parts.missingMacchine ? null : (parts.speseMacchine == null ? 0 : Number(parts.speseMacchine));
   const prod = parts.missingProdotti ? null : (parts.speseProdotti == null ? 0 : Number(parts.speseProdotti));
 
@@ -485,7 +492,8 @@ export function aggregateByFrutteto(raccolte, speseByFruttetoId, fruttetoById, o
       margine,
       partialMargine,
       nRaccolte: b.nRaccolte,
-      breakdown: combined.breakdown
+      breakdown: combined.breakdown,
+      oreSenzaTariffa: euro(Number(speseRaw.oreSenzaTariffa) || 0) || 0
     });
   }
 
@@ -740,7 +748,8 @@ export function prepareFruttetoExportData(data) {
       quotaStimata: r.quotaStimata,
       margine: r.margine,
       senzaEntrate: !!r.senzaEntrate,
-      costiParziali: r.partialCosti
+      costiParziali: r.partialCosti,
+      oreSenzaTariffa: r.oreSenzaTariffa || 0
     })),
     raccolte: raccolte.map((r) => ({
       data: r.dataIso,
@@ -1018,6 +1027,15 @@ export function assembleFruttetoReport(input = {}, filters = {}) {
   const nPartialC = byFrutteto.filter((r) => r.partialCosti).length;
   if (nPartialC > 0) {
     notes.push(`${nPartialC} fruttet${nPartialC === 1 ? 'o' : 'i'} con costi parziali.`);
+  }
+  let oreSenzaTot = 0;
+  for (const [, sp] of (speseMap || new Map()).entries()) {
+    oreSenzaTot += Number(sp && sp.oreSenzaTariffa) || 0;
+  }
+  if (oreSenzaTot > 0) {
+    const rounded = euro(oreSenzaTot) || 0;
+    const nLabel = Number.isInteger(rounded) ? String(rounded) : String(rounded).replace('.', ',');
+    notes.push(`${nLabel} h senza tariffa escluse`);
   }
   for (const n of input.undatedNotes || []) {
     if (n) notes.push(n);

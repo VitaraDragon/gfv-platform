@@ -8,7 +8,12 @@
 import { getCurrentTenantId } from '../../../core/services/tenant-service.js';
 import { getAllLavori, getLavoro } from '../../../core/services/lavori-service.js';
 import { getFrutteto, updateFrutteto, getAllFrutteti } from './frutteti-service.js';
-import { getTariffaOperaio, getTariffaProprietario } from '../../../core/services/calcolo-compensi-service.js';
+import {
+  getTariffaOperaio,
+  getTariffaOperaioConfigurata,
+  getTariffaProprietario,
+  getTariffaProprietarioConfigurata
+} from '../../../core/services/calcolo-compensi-service.js';
 import {
   getCollectionData,
   getDb,
@@ -183,7 +188,9 @@ function emptySpeseFrutteto() {
     costoTotaleAnno: 0,
     costiMensili: [],
     undatedNotes: [],
-    vociMacchineIncomplete: []
+    vociMacchineIncomplete: [],
+    oreSenzaTariffa: 0,
+    missingManodopera: false
   };
 }
 
@@ -195,9 +202,11 @@ function emptySpeseFrutteto() {
  * @param {string} fruttetoId
  * @param {Date|string} start
  * @param {Date|string} end
+ * @param {{ soloTariffeConfigurate?: boolean }} [opts]
  * @returns {Promise<object>} Spese + costiMensili [{ym,costi}] + undatedNotes
  */
-async function aggregaSpeseFruttetoPeriodoImpl(fruttetoId, start, end) {
+async function aggregaSpeseFruttetoPeriodoImpl(fruttetoId, start, end, opts = {}) {
+  const soloTariffeConfigurate = !!(opts && opts.soloTariffeConfigurate);
   try {
     const frutteto = await getFrutteto(fruttetoId);
     if (!frutteto) {
@@ -227,6 +236,8 @@ async function aggregaSpeseFruttetoPeriodoImpl(fruttetoId, start, end) {
       speseTrattamentiAnno: 0,
       speseRaccoltaAnno: 0,
       speseTotaleAnno: 0,
+      oreSenzaTariffa: 0,
+      missingManodopera: false,
       /** @type {Array<object>} */
       vociMacchineIncomplete: []
     };
@@ -275,10 +286,14 @@ async function aggregaSpeseFruttetoPeriodoImpl(fruttetoId, start, end) {
     for (const lavoro of lavoriById.values()) {
       const costi = await calcolaCostiLavoro(lavoro.id, lavoro, {
         dataDa: startIso,
-        dataA: endIso
+        dataA: endIso,
+        soloTariffeConfigurate
       });
       if (!costiPeriodoRilevanti(costi)) continue;
       lavori.push(lavoro);
+
+      if (costi.missingManodopera) spese.missingManodopera = true;
+      spese.oreSenzaTariffa += Number(costi.oreSenzaTariffa) || 0;
 
       const risultato = await getCategoriaManodoperaPerTipoLavoro(
         lavoro.tipoLavoro,
@@ -361,11 +376,18 @@ async function aggregaSpeseFruttetoPeriodoImpl(fruttetoId, start, end) {
         });
 
         if (attivitaValide.length > 0) {
-          const tariffaProprietario = await getTariffaProprietario(tenantId);
+          const tariffaProprietario = soloTariffeConfigurate
+            ? await getTariffaProprietarioConfigurata(tenantId)
+            : await getTariffaProprietario(tenantId);
           for (const attivita of attivitaValide) {
             const oreNette = attivita.oreNette || 0;
             if (oreNette > 0) {
-              const costoManodopera = oreNette * tariffaProprietario;
+              if (soloTariffeConfigurate && (tariffaProprietario == null || Number.isNaN(Number(tariffaProprietario)))) {
+                spese.missingManodopera = true;
+                spese.oreSenzaTariffa += oreNette;
+                continue;
+              }
+              const costoManodopera = oreNette * Number(tariffaProprietario || 0);
               const risultato = await getCategoriaManodoperaPerTipoLavoro(
                 attivita.tipoLavoro,
                 attivita.sottocategoriaCodice,
@@ -496,13 +518,15 @@ async function aggregaSpeseFruttetoPeriodoImpl(fruttetoId, start, end) {
  * @param {string} fruttetoId
  * @param {Date|string} start
  * @param {Date|string} end
+ * @param {{ soloTariffeConfigurate?: boolean }} [opts]
  */
-export async function aggregaSpeseFruttetoPeriodo(fruttetoId, start, end) {
+export async function aggregaSpeseFruttetoPeriodo(fruttetoId, start, end, opts = {}) {
+  const solo = !!(opts && opts.soloTariffeConfigurate);
   const { startIso, endIso } = periodBoundsIso(start, end);
-  const key = `${String(fruttetoId)}|${startIso}|${endIso}`;
+  const key = `${String(fruttetoId)}|${startIso}|${endIso}|soloCfg:${solo ? 1 : 0}`;
   const existing = aggregaSpeseFruttetoInflight.get(key);
   if (existing) return existing;
-  const pending = aggregaSpeseFruttetoPeriodoImpl(fruttetoId, start, end).finally(() => {
+  const pending = aggregaSpeseFruttetoPeriodoImpl(fruttetoId, start, end, opts).finally(() => {
     aggregaSpeseFruttetoInflight.delete(key);
   });
   aggregaSpeseFruttetoInflight.set(key, pending);
@@ -644,7 +668,8 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
   const {
     includeDaValidarePerPrefill = false,
     dataDa = null,
-    dataA = null
+    dataA = null,
+    soloTariffeConfigurate = false
   } = options || {};
   try {
     const tenantId = getCurrentTenantId();
@@ -669,7 +694,9 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
         costoTotale: 0,
         oreValidate: 0,
         dateOreValidate: [],
-        vociMacchineIncomplete: []
+        vociMacchineIncomplete: [],
+        oreSenzaTariffa: 0,
+        missingManodopera: false
       };
     }
     
@@ -677,6 +704,8 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
     let costoMacchine = 0;
     let costoProdotti = 0;
     let oreValidate = 0;
+    let oreSenzaTariffa = 0;
+    let missingManodopera = false;
     /** @type {Array<object>} */
     const vociMacchineIncomplete = [];
     /** @type {Set<string>} */
@@ -753,18 +782,36 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
       try {
         // Carica dati operaio
         const operaioData = await getDocumentData('users', operaioId);
-        if (!operaioData) continue;
-        
-        // Recupera tariffa (usa la stessa logica del vigneto)
-        const tariffa = await getTariffaOperaio(tenantId, {
+        if (!operaioData) {
+          if (soloTariffeConfigurate) {
+            missingManodopera = true;
+            oreSenzaTariffa += Number(datiOre.oreTotali) || 0;
+          }
+          continue;
+        }
+
+        const operaioPayload = {
           tipoOperaio: operaioData.tipoOperaio || null,
           tariffaPersonalizzata: operaioData.tariffaPersonalizzata || null
-        });
-        
-        // Calcola costo
-        costoManodopera += datiOre.oreTotali * tariffa;
+        };
+        if (soloTariffeConfigurate) {
+          const tariffa = await getTariffaOperaioConfigurata(tenantId, operaioPayload);
+          if (tariffa == null) {
+            missingManodopera = true;
+            oreSenzaTariffa += Number(datiOre.oreTotali) || 0;
+            continue;
+          }
+          costoManodopera += datiOre.oreTotali * tariffa;
+        } else {
+          const tariffa = await getTariffaOperaio(tenantId, operaioPayload);
+          costoManodopera += datiOre.oreTotali * tariffa;
+        }
       } catch (error) {
         console.warn(`[LAVORI-FRUTTETO] Errore calcolo costo operaio ${operaioId}:`, error);
+        if (soloTariffeConfigurate) {
+          missingManodopera = true;
+          oreSenzaTariffa += Number(datiOre.oreTotali) || 0;
+        }
       }
     }
     
@@ -808,8 +855,18 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
           
           // Calcola costo manodopera proprietario
           if (oreTotaliProprietario > 0) {
-            const tariffaProprietario = await getTariffaProprietario(tenantId);
-            costoManodopera += oreTotaliProprietario * tariffaProprietario;
+            if (soloTariffeConfigurate) {
+              const tariffaProprietario = await getTariffaProprietarioConfigurata(tenantId);
+              if (tariffaProprietario == null) {
+                missingManodopera = true;
+                oreSenzaTariffa += oreTotaliProprietario;
+              } else {
+                costoManodopera += oreTotaliProprietario * tariffaProprietario;
+              }
+            } else {
+              const tariffaProprietario = await getTariffaProprietario(tenantId);
+              costoManodopera += oreTotaliProprietario * tariffaProprietario;
+            }
           }
         }
       } catch (error) {
@@ -865,7 +922,9 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
       costoTotale: costoTotale,
       oreValidate: parseFloat(oreValidate.toFixed(2)),
       dateOreValidate,
-      vociMacchineIncomplete
+      vociMacchineIncomplete,
+      oreSenzaTariffa: parseFloat(oreSenzaTariffa.toFixed(2)),
+      missingManodopera
     };
   } catch (error) {
     console.error('[LAVORI-FRUTTETO] Errore calcolo costi lavoro:', error);
@@ -877,7 +936,9 @@ export async function calcolaCostiLavoro(lavoroId, lavoro = null, options = {}) 
       costoTotale: 0,
       oreValidate: 0,
       dateOreValidate: [],
-      vociMacchineIncomplete: []
+      vociMacchineIncomplete: [],
+      oreSenzaTariffa: 0,
+      missingManodopera: false
     };
   }
 }

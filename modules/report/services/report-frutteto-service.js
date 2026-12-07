@@ -172,7 +172,9 @@ export async function loadFruttetoPeriodBundle(start, end, opts = {}) {
 
         let spese;
         try {
-          spese = await aggregaSpeseFruttetoPeriodo(f.id, start, end);
+          spese = await aggregaSpeseFruttetoPeriodo(f.id, start, end, {
+            soloTariffeConfigurate: true
+          });
         } catch (e) {
           console.warn('[report-frutteto] spese periodo', f.id, e && e.message);
           spese = {
@@ -232,26 +234,30 @@ export async function loadFruttetoPeriodBundle(start, end, opts = {}) {
           }
         }
 
+        const missingManodopera = !!spese.missingManodopera;
+        const oreSenzaTariffa = Number(spese.oreSenzaTariffa) || 0;
         const costoTotale = Number(spese.costoTotaleAnno ?? spese.speseTotaleAnno) || 0;
         const costiMensiliFru = (spese.costiMensili || []).map((m) => ({
           ym: m.ym,
           costi: euro(m.costi),
           partial: false
         }));
-        // Propaga partial mesi se macchine senza costoOra
-        if (missingMacchine) {
+        // Propaga partial mesi se macchine senza costoOra o manodopera incompleta
+        if (missingMacchine || missingManodopera) {
           for (const m of costiMensiliFru) m.partial = true;
         }
         speseByFruttetoId.set(String(f.id), {
           costoTotale: euro(costoTotale) || 0,
           speseManodopera: euro(Number(spese.speseManodoperaAnno) || 0) || 0,
+          missingManodopera,
+          oreSenzaTariffa: euro(oreSenzaTariffa) || 0,
           speseMacchine: missingMacchine ? null : (euro(Number(spese.speseMacchineAnno) || 0) || 0),
           missingMacchine,
           speseProdotti: euro(Number(spese.speseProdottiAnno) || 0) || 0,
           spesePotatura: euro(Number(spese.spesePotaturaAnno) || 0) || 0,
           speseTrattamenti: euro(Number(spese.speseTrattamentiAnno) || 0) || 0,
           speseRaccolta: euro(Number(spese.speseRaccoltaAnno) || 0) || 0,
-          partial: missingMacchine,
+          partial: missingMacchine || missingManodopera,
           costiMensili: costiMensiliFru
         });
       })

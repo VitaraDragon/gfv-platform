@@ -329,7 +329,13 @@
     import { initializeTenantService, setCurrentTenantId, getCurrentTenant } from '../../../core/services/tenant-service.js';
     import { hasReportModuleAccess } from '../services/report-service.js';
     import { canAccessStrategicReports } from '../js/report-access.js';
-    import { getAgrarianYearBounds, getSolarYearBounds, formatRangeIt } from '../js/report-time-range.js';
+    import {
+      getAgrarianBoundsByEndYear,
+      getSolarYearBounds,
+      formatRangeIt,
+      annoRiferimentoOptions,
+      annoRiferimentoCorrente
+    } from '../js/report-time-range.js';
     import {
       loadFruttetoPeriodBundle,
       assembleFruttetoFromBundle,
@@ -396,30 +402,34 @@
     }
 
     function fillYearSelect() {
-      const yNow = new Date().getFullYear();
+      const modo = selMode.value === 'solar' ? 'solare' : 'agraria';
+      const prev = selYear.value;
+      const opts = annoRiferimentoOptions(new Date(), modo, { n: 8 });
       selYear.innerHTML = '';
-      for (let y = yNow + 1; y >= yNow - 8; y -= 1) {
+      for (const opt of opts) {
         const o = document.createElement('option');
-        o.value = String(y);
-        o.textContent = String(y);
-        if (y === yNow) o.selected = true;
+        o.value = String(opt.value);
+        o.textContent = modo === 'agraria' ? `Annata agraria ${opt.label}` : opt.label;
         selYear.appendChild(o);
       }
+      if (prev && [...selYear.options].some((o) => o.value === prev)) selYear.value = prev;
+      else selYear.value = String(annoRiferimentoCorrente(new Date(), modo));
     }
 
     function currentPeriodBounds() {
       const mode = selMode.value;
-      const year = Number(selYear.value) || new Date().getFullYear();
+      const refY = parseInt(selYear.value, 10) || annoRiferimentoCorrente(new Date(), mode === 'solar' ? 'solare' : 'agraria');
       if (mode === 'solar') {
-        const b = getSolarYearBounds(new Date(year, 6, 1));
+        const b = getSolarYearBounds(new Date(refY, 6, 1));
         return { start: b.start, end: b.end, label: b.label || formatRangeIt(b.start, b.end) };
       }
       if (mode === 'custom') {
-        const from = dateFrom.value ? new Date(`${dateFrom.value}T00:00:00`) : getAgrarianYearBounds().start;
-        const to = dateTo.value ? new Date(`${dateTo.value}T23:59:59`) : getAgrarianYearBounds().end;
+        const curAnnata = getAgrarianBoundsByEndYear(annoRiferimentoCorrente(new Date(), 'agraria'));
+        const from = dateFrom.value ? new Date(`${dateFrom.value}T00:00:00`) : curAnnata.start;
+        const to = dateTo.value ? new Date(`${dateTo.value}T23:59:59`) : curAnnata.end;
         return { start: from, end: to, label: formatRangeIt(from, to) };
       }
-      const b = getAgrarianYearBounds(new Date(year, 0, 15));
+      const b = getAgrarianBoundsByEndYear(refY);
       return { start: b.start, end: b.end, label: b.label || formatRangeIt(b.start, b.end) };
     }
 
@@ -615,6 +625,13 @@
       openFruttetoDetail(ids[(idx + delta + ids.length) % ids.length]);
     }
 
+    function oreSenzaTariffaSuffix(oreSenzaTariffa) {
+      const n = Number(oreSenzaTariffa) || 0;
+      if (n <= 0) return '';
+      const nLabel = Number.isInteger(n) ? String(n) : String(n).replace('.', ',');
+      return ` · ${nLabel} h senza tariffa escluse`;
+    }
+
     function fmtBreakdown(bd, partial) {
       if (!bd) return '';
       const rows = [
@@ -688,7 +705,7 @@
       return {
         title: row ? row.fruttetoNome : 'Dettaglio frutteto',
         sub: row
-          ? `${row.nRaccolte} raccolt${row.nRaccolte === 1 ? 'a' : 'e'} · ${fmtNum(row.produzioneQ, 1)} q · costi ${fmtEuro(row.costi, row.partialCosti)} €`
+          ? `${row.nRaccolte} raccolt${row.nRaccolte === 1 ? 'a' : 'e'} · ${fmtNum(row.produzioneQ, 1)} q · costi ${fmtEuro(row.costi, row.partialCosti)} €${oreSenzaTariffaSuffix(row.oreSenzaTariffa)}`
           : '',
         html
       };
@@ -737,7 +754,7 @@
           <div class="title">${escapeHtml(r.fruttetoNome)}</div>
           <div class="meta">${escapeHtml(r.specieVarieta || '')} · ${escapeHtml(fmtNum(r.ettari, 2))} ha</div>
           <div class="tot">${escapeHtml(fmtNum(r.produzioneQ, 1))} q</div>
-          <div class="meta">Costi ${escapeHtml(fmtEuro(r.costi, r.partialCosti))} € · ricavi ${escapeHtml(fmtEuro(r.ricavi, false))} €</div>
+          <div class="meta">Costi ${escapeHtml(fmtEuro(r.costi, r.partialCosti))} € · ricavi ${escapeHtml(fmtEuro(r.ricavi, false))} €${escapeHtml(oreSenzaTariffaSuffix(r.oreSenzaTariffa))}</div>
           <div class="meta stima-text">Quota stimata (stima) ${escapeHtml(fmtEuro(r.quotaStimata, false))} €</div>
         </div>`;
         }).join('');
@@ -773,7 +790,7 @@
         const sel = selectedFruttetoId === id ? ' row-selected' : '';
         html += `<tr class="row-click${sel}" data-frutteto-id="${escapeHtml(id)}">
           <td>${escapeHtml(r.fruttetoNome)}</td>
-          <td>${escapeHtml(r.specieVarieta || '—')}</td>
+          <td>${escapeHtml((r.specieVarieta || '—') + oreSenzaTariffaSuffix(r.oreSenzaTariffa))}</td>
           <td class="num">${escapeHtml(fmtNum(r.ettari, 2))}</td>
           <td class="num">${escapeHtml(fmtNum(r.produzioneQ, 1))}</td>
           <td class="num">${escapeHtml(fmtNum(r.resaQHa, 1))}</td>
@@ -939,9 +956,9 @@
 
       const wsFru = wb.addWorksheet('Per frutteto');
       addMeta(wsFru);
-      wsFru.addRow(['Frutteto', 'Specie', 'Varietà', 'Ettari', 'Produzione q', 'Resa q/ha', 'Scarto %', 'Costi', '€/q', 'Ricavi', 'Quota stimata da acconti e saldi (STIMA)', 'Margine', 'Senza entrate', 'Costi parziali']);
+      wsFru.addRow(['Frutteto', 'Specie', 'Varietà', 'Ettari', 'Produzione q', 'Resa q/ha', 'Scarto %', 'Costi', '€/q', 'Ricavi', 'Quota stimata da acconti e saldi (STIMA)', 'Margine', 'Senza entrate', 'Costi parziali', 'Ore senza tariffa escluse']);
       for (const r of exportData.perFrutteto) {
-        wsFru.addRow([r.frutteto, r.specie, r.varieta, r.ettari, r.produzioneQ, r.resaQHa, r.scartoPct, r.costi, r.euroPerQ, r.ricavi, r.quotaStimata, r.margine, r.senzaEntrate ? 'sì' : '', r.costiParziali ? 'sì' : '']);
+        wsFru.addRow([r.frutteto, r.specie, r.varieta, r.ettari, r.produzioneQ, r.resaQHa, r.scartoPct, r.costi, r.euroPerQ, r.ricavi, r.quotaStimata, r.margine, r.senzaEntrate ? 'sì' : '', r.costiParziali ? 'sì' : '', r.oreSenzaTariffa || 0]);
       }
 
       const wsRac = wb.addWorksheet('Raccolte');
@@ -995,7 +1012,12 @@
     document.getElementById('drawer-next')?.addEventListener('click', () => navigateFrutteto(1));
     btnExport.addEventListener('click', () => { exportExcel().catch((e) => console.error(LOG, e)); });
 
-    for (const el of [selMode, selYear, dateFrom, dateTo]) {
+    selMode.addEventListener('change', () => {
+      fillYearSelect();
+      syncPeriodUi();
+      refreshReport({ forceReload: true });
+    });
+    for (const el of [selYear, dateFrom, dateTo]) {
       el.addEventListener('change', () => { syncPeriodUi(); refreshReport({ forceReload: true }); });
     }
     for (const el of [selFrutteto, selSpecie, selVarieta]) {

@@ -26,6 +26,7 @@ import {
   chartRicaviBarValue,
   buildAnnate
 } from './report-sintesi-aggregate.js';
+import { noteOreSenzaTariffa } from './report-labour-tariffe-resolve.js';
 
 export {
   buildAnnate,
@@ -146,7 +147,8 @@ export const AVVISO_SENZA_VENDITE =
  *   entrateDisponibili?: boolean,
  *   consegneDisponibili?: boolean,
  *   economiciDisponibili?: boolean,
- *   vendemmieDisponibili?: boolean
+ *   vendemmieDisponibili?: boolean,
+ *   oreSenzaTariffa?: number
  * }} input
  */
 export function buildVignetoAnnata(input = {}) {
@@ -158,6 +160,7 @@ export function buildVignetoAnnata(input = {}) {
   const consegneDisponibili = input.consegneDisponibili !== false;
   const economiciDisponibili = input.economiciDisponibili !== false;
   const vendemmieDisponibili = input.vendemmieDisponibili !== false;
+  const oreSenzaTariffa = Number(input.oreSenzaTariffa) || 0;
   const vigneti = Array.isArray(input.vigneti) ? input.vigneti : [];
   const vendemmieAll = Array.isArray(input.vendemmie) ? input.vendemmie : [];
   const entrate = Array.isArray(input.entrate) ? input.entrate : [];
@@ -430,6 +433,8 @@ export function buildVignetoAnnata(input = {}) {
       `${nSenzaVendite} vigneto/i senza vendite registrate nell'annata: ricavi e margine non calcolabili.`
     );
   }
+  const notaOre = noteOreSenzaTariffa(oreSenzaTariffa);
+  if (notaOre) notes.push(notaOre);
 
   /** Snapshot export: nessuna chiave che sommi ricavi+quota */
   const exportSnapshot = {
@@ -439,6 +444,7 @@ export function buildVignetoAnnata(input = {}) {
     quotaStimataStima: quotaStimataTotale,
     costi: costiTotali,
     margine: margineTotale,
+    oreSenzaTariffa: euro(oreSenzaTariffa) || 0,
     byVigneto: byVigneto.map((r) => ({
       vigneto: r.label,
       produzioneQ: r.produzioneQ,
@@ -463,7 +469,8 @@ export function buildVignetoAnnata(input = {}) {
       quotaStimata: quotaStimataTotale,
       costi: costiTotali,
       costiPartial,
-      margine: margineTotale
+      margine: margineTotale,
+      oreSenzaTariffa: euro(oreSenzaTariffa) || 0
     },
     notes,
     meta: {
@@ -475,6 +482,7 @@ export function buildVignetoAnnata(input = {}) {
       consegneDisponibili,
       economiciDisponibili,
       vendemmieDisponibili,
+      oreSenzaTariffa: euro(oreSenzaTariffa) || 0,
       nNonAttribuite: esclusi ? esclusi.nNonAttribuite : 0,
       importoNonAttribuite: esclusi ? (euro(esclusi.importoNonAttribuite) || 0) : 0,
       sharedTerrenoIds,

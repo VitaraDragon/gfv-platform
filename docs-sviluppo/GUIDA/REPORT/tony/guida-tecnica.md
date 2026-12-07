@@ -2,6 +2,8 @@
 
 Modulo: **`report`**. Hub: `modules/report/views/report-dashboard-standalone.html` (`hasReportModuleAccess`).
 
+**Regole comuni (2026-12-06):** `report-time-range.js` — `getAgrarianBoundsByEndYear` / `annoRiferimentoCorrente` / `labelAnnata` / `annoRiferimentoOptions` (anno rif. = fine annata; 2026 = 2025/26). Tariffe Report: `resolveTariffaOperaio*` senza default 10/12/15; ore senza tariffa escluse + `oreSenzaTariffa` / partial. Frutteto Report: `aggregaSpeseFruttetoPeriodo(..., { soloTariffeConfigurate: true })`. Compensi: `getTariffaOperaio` invariata.
+
 | Area | Path |
 |------|------|
 | Hub | `report-dashboard-standalone.html` |
