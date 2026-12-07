@@ -753,7 +753,7 @@ export const QUICK_BAR_CATALOG = {
     },
     reportTerreni: {
         label: 'Report terreni',
-        desc: 'Stato campi e confronti',
+        desc: 'Produzione, ricavi e costi per terreno e campagna',
         icon: '🗺️',
         href: '../modules/report/views/report-terreni-standalone.html',
         modules: ['report'],

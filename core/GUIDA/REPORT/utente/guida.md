@@ -43,9 +43,12 @@ Il modulo **Report** raccoglie viste e export per area (terreni, colture, …). 
 
 ## Mini-guida report Terreni
 
-1. Dall'hub toccate **Terreni**.  
-2. Esplorate stato campi, confronti di annata e input/ore sul terreno selezionato (come da etichette in pagina).  
-3. Se mancano dati, verificate **Terreni** e i registri di lavoro/diario.
+1. Dall'hub toccate **Terreni** (card sempre presente con il modulo Report).  
+2. Scegliete la **Campagna** (1 set – 31 ago; etichetta tipo «Campagna 2025/26»). La pagina si apre sulla campagna in corso; non ci sono campagne future. Filtrate per **Famiglia** (moduli attivi + «Senza coltura / altre colture») e **Terreno**.  
+3. In alto: KPI (produzione, resa, ricavi certi, quota stimata, costi, margine) con confronto alla campagna precedente; grafici; tabella o schede per terreno. Tocca una riga per il **cassetto** (campagne, raccolte/cicli, costi per coltura, link al report di famiglia se Vigneto/Frutteto).  
+4. **Periodo e perimetro diversi dalla Sintesi:** qui si conta per campagna set–ago e entrano **tutti** i terreni aziendali (anche senza campagna o con altra coltura); la Sintesi usa l'annata 11/11–10/11 e manda quei terreni in «Altri costi». I totali quindi possono non coincidere.  
+5. Ricavi certi solo dal registro (imponibile, IVA esclusa); quota stimata separata, mai sommata; margine solo sui ricavi certi. Ore senza tariffa escluse sul perimetro/filtro (costo *parziale*); niente tariffa di default. Avvisi se manca campagna/coltura o se c'è produzione commerciale senza vendite.  
+6. **Esporta Excel** replica KPI, per terreno, confronto campagne, raccolte, costi per coltura e Note.
 
 ---
 

@@ -18,7 +18,7 @@ export function buildReportSectionCards(activeModules) {
   rows.push({
     id: 'terreni',
     title: 'Terreni',
-    desc: 'Stato dei campi, confronti annata, input e ore sul terreno selezionato.',
+    desc: 'Produzione, resa, ricavi dal registro, costi e margine per terreno, per campagna (set–ago), con export Excel.',
     href: './report-terreni-standalone.html',
     icon: '🗺️',
     featured: true

@@ -47,4 +47,20 @@ describe('report-hub-cards', () => {
     expect(ids).not.toContain('macchine');
     expect(buildReportSectionCards(['parcomacchine']).map((c) => c.id)).toContain('macchine');
   });
+
+  it('card Terreni sempre presente (zero moduli e tutti) con testo campagna', () => {
+    const empty = buildReportSectionCards([]).find((c) => c.id === 'terreni');
+    expect(empty).toBeTruthy();
+    expect(empty.href).toBe('./report-terreni-standalone.html');
+    expect(empty.featured).toBe(true);
+    expect(empty.desc).toMatch(/campagna \(set–ago\)/i);
+    expect(empty.desc).toMatch(/ricavi dal registro/i);
+    expect(empty.desc).toMatch(/export Excel/i);
+
+    const all = buildReportSectionCards([
+      'vigneto', 'frutteto', 'seminativo', 'orticole', 'magazzino', 'manodopera', 'parcomacchine', 'contoterzi'
+    ]).find((c) => c.id === 'terreni');
+    expect(all).toBeTruthy();
+    expect(all.desc).toBe(empty.desc);
+  });
 });
