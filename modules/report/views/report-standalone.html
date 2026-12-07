@@ -125,17 +125,28 @@
     .detail-drawer.open { display: block; }
     .detail-drawer .detail-table-desktop { overflow-x: hidden; }
     .detail-drawer table.data { table-layout: fixed; width: 100%; font-size: 12px; }
-    .detail-drawer table.data col.col-ann { width: 16%; }
-    .detail-drawer table.data col.col-prod { width: 9%; }
-    .detail-drawer table.data col.col-resa { width: 8%; }
-    .detail-drawer table.data col.col-ric { width: 9%; }
-    .detail-drawer table.data col.col-quota { width: 9%; }
-    .detail-drawer table.data col.col-mano { width: 9%; }
-    .detail-drawer table.data col.col-mac { width: 8%; }
-    .detail-drawer table.data col.col-prodotti { width: 8%; }
-    .detail-drawer table.data col.col-carb { width: 9%; }
-    .detail-drawer table.data col.col-costi { width: 8%; }
-    .detail-drawer table.data col.col-marg { width: 8%; }
+    /* Annate cassetto: due set che sommano 100% (con/senza colonna Macchine) */
+    .detail-drawer table.data.has-macchine col.col-ann { width: 15%; }
+    .detail-drawer table.data.has-macchine col.col-prod { width: 9%; }
+    .detail-drawer table.data.has-macchine col.col-resa { width: 8%; }
+    .detail-drawer table.data.has-macchine col.col-ric { width: 9%; }
+    .detail-drawer table.data.has-macchine col.col-quota { width: 9%; }
+    .detail-drawer table.data.has-macchine col.col-mano { width: 9%; }
+    .detail-drawer table.data.has-macchine col.col-mac { width: 8%; }
+    .detail-drawer table.data.has-macchine col.col-prodotti { width: 8%; }
+    .detail-drawer table.data.has-macchine col.col-carb { width: 9%; }
+    .detail-drawer table.data.has-macchine col.col-costi { width: 8%; }
+    .detail-drawer table.data.has-macchine col.col-marg { width: 8%; }
+    .detail-drawer table.data.no-macchine col.col-ann { width: 16%; }
+    .detail-drawer table.data.no-macchine col.col-prod { width: 10%; }
+    .detail-drawer table.data.no-macchine col.col-resa { width: 8%; }
+    .detail-drawer table.data.no-macchine col.col-ric { width: 10%; }
+    .detail-drawer table.data.no-macchine col.col-quota { width: 10%; }
+    .detail-drawer table.data.no-macchine col.col-mano { width: 10%; }
+    .detail-drawer table.data.no-macchine col.col-prodotti { width: 9%; }
+    .detail-drawer table.data.no-macchine col.col-carb { width: 9%; }
+    .detail-drawer table.data.no-macchine col.col-costi { width: 9%; }
+    .detail-drawer table.data.no-macchine col.col-marg { width: 9%; }
     .detail-drawer table.data col.col-data { width: 92px; }
     .detail-drawer table.data col.col-qty { width: 64px; }
     .detail-drawer table.data col.col-ha { width: 52px; }
@@ -653,7 +664,7 @@
         html += '<div class="alert alert-warn" role="status">Costi non divisibili: più vigneti sullo stesso terreno. Il totale area li include.</div>';
       }
 
-      html += `<div class="table-wrap detail-table-desktop"><table class="data">
+      html += `<div class="table-wrap detail-table-desktop"><table class="data ${hasParco ? 'has-macchine' : 'no-macchine'}">
         <colgroup>
           <col class="col-ann"><col class="col-prod"><col class="col-resa">
           <col class="col-ric"><col class="col-quota"><col class="col-mano">

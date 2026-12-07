@@ -372,6 +372,7 @@ export function aggregateEconomiciRows(lines, filters = {}) {
         nonAttribuito,
         ettari: line.ettari != null ? Number(line.ettari) : null,
         ore: 0,
+        oreSenzaTariffa: 0,
         mano: emptyCostAcc(),
         mac: emptyCostAcc(),
         prod: emptyCostAcc(),
@@ -381,6 +382,7 @@ export function aggregateEconomiciRows(lines, filters = {}) {
     }
 
     row.ore += Number(line.ore) || 0;
+    row.oreSenzaTariffa += Number(line.oreSenzaTariffa) || 0;
     if (line.ettari != null && (row.ettari == null || row.ettari === 0)) {
       row.ettari = Number(line.ettari);
     }
@@ -451,6 +453,7 @@ export function aggregateEconomiciRows(lines, filters = {}) {
       nonAttribuito: !!r.nonAttribuito,
       ettari: r.ettari != null && !Number.isNaN(Number(r.ettari)) ? Number(r.ettari) : null,
       ore: euro(r.ore) || 0,
+      oreSenzaTariffa: euro(r.oreSenzaTariffa) || 0,
       costoManodopera: mano.value,
       costoMacchine: mac.value,
       costoProdotti: prod.value,
