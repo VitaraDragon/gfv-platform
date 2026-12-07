@@ -1,6 +1,15 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-06 — Report Vigneto sul layout comune (ricavi dal registro) + ritocchi Sintesi.**
+**Ultimo aggiornamento documentazione: 2026-12-07 — Report Terreni sul layout comune (campagna set–ago, tutti i terreni).**
+
+## 2026-12-07 — Report Terreni: layout comune, campagna set–ago, tutti i terreni, export Excel; guida Report
+
+Su `feat/report-terreni-layout` (PR bozza verso develop). Nessun merge, nessun deploy. Niente functions/rules/indici/Tony page-map.
+
+- Pagina `report-terreni-standalone.html` riscritta sul modello Vigneto: selettore Campagna (1 set–31 ago); filtri famiglia/terreno; KPI; grafici; tabella/schede; cassetto; Excel.
+- Aggregate/service: `report-terreni-aggregate.js`, `report-terreni-service.js`; helper campagna in `report-time-range.js` (`getCampagnaBounds`, `buildCampagne`, …); riuso ricavi/quota/Economici/vendemmie/raccolte.
+- Una riga per terreno aziendale; senza campagna/altra coltura nei totali costi/ore; avviso divergenza Sintesi; ore senza tariffa solo del perimetro/filtro.
+- Hub + quick bar: card Terreni sempre con Report, testo aggiornato. Guida REPORT (docs + mirror core).
 
 ## 2026-12-06 — Report Vigneto: layout comune (ricavi registro, costi Economici, annate, export); 3 ritocchi Sintesi; guida Report
 
