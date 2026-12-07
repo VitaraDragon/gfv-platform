@@ -89,28 +89,29 @@ describe('report-periodo invarianza vs fixture legacy', () => {
 
         if (pageFix.kind === 'campagna') {
           it(`campagna @ ${clockSnap.clock}`, () => {
-            const opts = periodoAnnoOptions(pageId, '', now).map((o) => ({
+            const modo = 'campagna';
+            const opts = periodoAnnoOptions(pageId, modo, now).map((o) => ({
               value: String(o.value),
               text: o.text
             }));
             expect(opts).toEqual(clockSnap.options);
-            expect(String(periodoAnnoDefault(pageId, '', now))).toEqual(clockSnap.defaultYear);
+            expect(String(periodoAnnoDefault(pageId, modo, now))).toEqual(clockSnap.defaultYear);
 
             const selCampagna = makeSelect('');
             riempiSelectCampagna({ pageId, selCampagna, now });
             expect(selCampagna.options.map((o) => ({ value: o.value, text: o.textContent }))).toEqual(clockSnap.options);
             expect(selCampagna.value).toEqual(clockSnap.defaultYear);
 
-            expect(serializeBounds(periodoBounds(pageId, { anno: clockSnap.defaultYear }, now)))
+            expect(serializeBounds(periodoBounds(pageId, { modo, anno: clockSnap.defaultYear }, now)))
               .toEqual(clockSnap.cases.default);
 
-            expect(periodoAnnoRiferimento(pageId, '', '', now)).toEqual(clockSnap.cases.empty.anno);
-            expect(serializeBounds(periodoBounds(pageId, { anno: '' }, now)))
+            expect(periodoAnnoRiferimento(pageId, modo, '', now)).toEqual(clockSnap.cases.empty.anno);
+            expect(serializeBounds(periodoBounds(pageId, { modo, anno: '' }, now)))
               .toEqual(clockSnap.cases.empty.bounds);
 
             for (const key of ['first', 'middle', 'last']) {
               const c = clockSnap.cases[key];
-              expect(serializeBounds(periodoBounds(pageId, { anno: c.anno }, now))).toEqual(c.bounds);
+              expect(serializeBounds(periodoBounds(pageId, { modo, anno: c.anno }, now))).toEqual(c.bounds);
             }
           });
           continue;
@@ -211,10 +212,10 @@ describe('report-periodo differenze preservate', () => {
     expect(serializeLocal(inv.end)).toBe('2026-03-01 23:59:59.000');
   });
 
-  it('Terreni solo campagna', () => {
-    expect(REPORT_PERIODO_PAGINE.terreni.campagna).toBe(true);
-    expect(REPORT_PERIODO_PAGINE.terreni.modi).toEqual([]);
-    const b = periodoBounds('terreni', { anno: 2026 }, now);
+  it('Terreni: 4 modalità; campagna come modo', () => {
+    expect(REPORT_PERIODO_PAGINE.terreni.campagna).toBeFalsy();
+    expect([...REPORT_PERIODO_PAGINE.terreni.modi]).toEqual(['agrarian', 'campagna', 'solar', 'custom']);
+    const b = periodoBounds('terreni', { modo: 'campagna', anno: 2026 }, now);
     expect(serializeLocal(b.start)).toBe('2025-09-01 00:00:00.000');
     expect(serializeLocal(b.end)).toBe('2026-08-31 23:59:59.999');
   });
@@ -270,6 +271,12 @@ function hasLocalFunction(source, name) {
   return new RegExp(`function\\s+${name}\\s*\\(`).test(source);
 }
 
+const PR2_PAGES = [
+  'modules/report/views/report-sintesi-standalone.html',
+  'modules/report/views/report-standalone.html',
+  'modules/report/views/report-terreni-standalone.html'
+];
+
 describe('report-periodo viste migrate', () => {
   it('ogni vista importa report-periodo.js e non contiene più le copie legacy', () => {
     const forbidden = [
@@ -288,6 +295,19 @@ describe('report-periodo viste migrate', () => {
       if (/function\s+fillYearSelect\s*\(\s*\)\s*\{[\s\S]*?annoRiferimentoOptions/.test(src)) {
         bad.push(`${rel}: fillYearSelect ancora locale con annoRiferimentoOptions`);
       }
+    }
+    expect(bad, bad.join('\n')).toEqual([]);
+  });
+
+  it('PR2: Sintesi/Vigneto/Terreni usano un solo binder e periodoSerie', () => {
+    const bad = [];
+    for (const rel of PR2_PAGES) {
+      const src = readFileSync(join(root, rel), 'utf8');
+      if (!/bindReportPeriodo\s*\(/.test(src)) bad.push(`${rel}: manca bindReportPeriodo`);
+      if (!/periodoSerie\s*\(/.test(src)) bad.push(`${rel}: manca periodoSerie`);
+      if (/buildAnnate\s*\(/.test(src)) bad.push(`${rel}: ancora buildAnnate`);
+      if (/buildCampagne\s*\(/.test(src)) bad.push(`${rel}: ancora buildCampagne`);
+      if (/sel-campagna/.test(src)) bad.push(`${rel}: ancora sel-campagna`);
     }
     expect(bad, bad.join('\n')).toEqual([]);
   });

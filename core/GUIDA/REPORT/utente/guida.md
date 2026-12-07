@@ -2,7 +2,7 @@
 
 Il modulo **Report** raccoglie viste e export per area (terreni, colture, …). Serve il modulo attivo in **Abbonamento** (o prova).
 
-**Anno di riferimento** (annata agraria): è l’anno in cui **finisce** l’annata. Esempio: **2026** = annata **2025/26** (11 nov 2025 – 10 nov 2026). L’etichetta «2025/26» compare nel selettore e nelle note; la pagina si apre sull’annata in corso. Stessa regola in **Vendite ed entrate**.
+**Periodo condiviso (Sintesi, Vigneto, Terreni):** quattro modalità nello stesso selettore — **Annata agraria** (11 nov–10 nov, default) · **Campagna** (1 set–31 ago) · **Anno solare** · **Intervallo**. **Anno di riferimento** = anno in cui **finisce** l’annata/campagna (2026 = 2025/26). Nessun anno futuro. Il periodo si ricorda nel **link (URL)** e sul **dispositivo** (non nel profilo). In Intervallo, se manca una data si usa l’annata in corso; date invertite si scambiano; non c’è confronto con periodi precedenti. I link tra Report portano il periodo corrente.
 
 **Ore senza tariffa:** nei report le ore senza tariffa oraria configurata **non** entrano nel costo (niente tariffa di default). Il costo resta sui valori noti, segnato **parziale** (*); in nota compare quante ore sono state escluse. «—» solo se non c’è alcun valore noto.
 
@@ -44,11 +44,11 @@ Il modulo **Report** raccoglie viste e export per area (terreni, colture, …). 
 ## Mini-guida report Terreni
 
 1. Dall'hub toccate **Terreni** (card sempre presente con il modulo Report).  
-2. Scegliete la **Campagna** (1 set – 31 ago; etichetta tipo «Campagna 2025/26»). La pagina si apre sulla campagna in corso; non ci sono campagne future. Filtrate per **Famiglia** (moduli attivi + «Senza coltura / altre colture») e **Terreno**.  
-3. In alto: KPI (produzione, resa, ricavi certi, quota stimata, costi, margine) con confronto alla campagna precedente; grafici; tabella o schede per terreno. Tocca una riga per il **cassetto** (campagne, raccolte/cicli, costi per coltura, link al report di famiglia se Vigneto/Frutteto).  
-4. **Periodo e perimetro diversi dalla Sintesi:** qui si conta per campagna set–ago e entrano **tutti** i terreni aziendali (anche senza campagna o con altra coltura); la Sintesi usa l'annata 11/11–10/11 e manda quei terreni in «Altri costi». I totali quindi possono non coincidere.  
-5. Ricavi certi solo dal registro (imponibile, IVA esclusa); quota stimata separata, mai sommata; margine solo sui ricavi certi. Ore senza tariffa escluse sul perimetro/filtro (costo *parziale*); niente tariffa di default. Avvisi se manca campagna/coltura o se c'è produzione commerciale senza vendite.  
-6. **Esporta Excel** replica KPI, per terreno, confronto campagne, raccolte, costi per coltura e Note.
+2. Scegliete il **tipo periodo** (come in Sintesi/Vigneto: annata, campagna set–ago, anno solare o intervallo). La pagina si apre sull’**annata** in corso; la campagna è una scelta. Filtrate per **Famiglia** (moduli attivi + «Senza coltura / altre colture») e **Terreno**.  
+3. In alto: KPI (produzione, resa, ricavi certi, quota stimata, costi, margine) con confronto al periodo precedente; grafici; tabella o schede per terreno. Tocca una riga per il **cassetto** (serie periodi, raccolte/cicli, costi per coltura, link al report di famiglia se Vigneto/Frutteto).  
+4. **Perimetro diverso dalla Sintesi:** il periodo è condiviso; qui entrano **tutti** i terreni aziendali (anche senza campagna o con altra coltura), mentre la Sintesi manda quelli senza coltura dedicata in «Altri costi». I totali quindi possono non coincidere.  
+5. Ricavi certi solo dal registro (imponibile, IVA esclusa); quota stimata separata, mai sommata; margine solo sui ricavi certi. Ore senza tariffa escluse sul perimetro/filtro e nel periodo scelto (costo *parziale*); niente tariffa di default. Avvisi se manca campagna/coltura in anagrafica o se c'è produzione commerciale senza vendite.  
+6. **Esporta Excel** replica KPI, per terreno, confronto periodi, raccolte, costi per coltura e Note.
 
 ---
 
@@ -74,12 +74,12 @@ Il modulo **Report** raccoglie viste e export per area (terreni, colture, …). 
 
 Compare solo se il modulo **Vigneto** è attivo. Dall’hub toccate **Vigneto** (riservata a Manager e Amministratore). Senza Vigneto la card non viene proposta.
 
-1. Scegliete il **tipo periodo** (annata agraria 11 nov–10 nov oppure anno solare), l’**anno di riferimento** (anno in cui finisce l’annata: 2026 = 2025/26) e, se serve, un **vigneto** (Tutti o singolo). Non c’è intervallo personalizzato.  
-2. In alto i **riquadri**: produzione (q), resa (q/ha), ricavi certi, quota stimata (stima), costi e margine, ciascuno con la variazione rispetto all’annata precedente. Produzione e resa arrivano dalle **vendemmie** dell’annata. I **ricavi certi** arrivano solo dal registro **Vendite ed entrate** (vendite di prodotto collegate al vigneto, imponibile, IVA esclusa). Senza vendite compare «—» e un **avviso** in pagina e nel cassetto. La **quota stimata** da acconti e saldi resta separata e **non** entra nei ricavi certi né nel margine.  
+1. Scegliete il **tipo periodo** (annata, campagna set–ago, anno solare o intervallo), l’**anno di riferimento** (fine annata/campagna: 2026 = 2025/26) e, se serve, un **vigneto** (Tutti o singolo).  
+2. In alto i **riquadri**: produzione (q), resa (q/ha), ricavi certi, quota stimata (stima), costi e margine, ciascuno con la variazione rispetto al periodo precedente (in Intervallo il confronto non c’è). Produzione e resa arrivano dalle **vendemmie** del periodo. I **ricavi certi** arrivano solo dal registro **Vendite ed entrate** (vendite di prodotto collegate al vigneto, imponibile, IVA esclusa). Senza vendite compare «—» e un **avviso** in pagina e nel cassetto. La **quota stimata** da acconti e saldi resta separata e **non** entra nei ricavi certi né nel margine.  
 3. Il **margine** è ricavi certi meno costi (allineati al Report Economici). Se mancano i ricavi, i costi sono parziali o condivisi tra più vigneti sullo stesso terreno, il margine resta «—».  
-4. I **grafici** mostrano produzione per annata, ricavi certi per annata (impilati per vigneto; senza vendite nessuna barra) e costi per categoria (annata scelta rispetto alla precedente). La categoria **Macchine** compare solo con **Parco Macchine**.  
-5. Tabella su desktop e **schede** sul telefono; toccando un vigneto si apre il **cassetto** con la serie per annata, i costi per categoria e l’elenco vendemmie (con «Costo vendemmia»).  
-6. **Esporta Excel** esporta ciò che vedete: fogli KPI, Per vigneto, Confronto annate, Vendemmie e Note (quota in colonne «stima»).
+4. I **grafici** mostrano produzione per periodo, ricavi certi per periodo (impilati per vigneto; senza vendite nessuna barra) e costi per categoria (scelto vs precedente). La categoria **Macchine** compare solo con **Parco Macchine**.  
+5. Tabella su desktop e **schede** sul telefono; toccando un vigneto si apre il **cassetto** con la serie per periodo, i costi per categoria e l’elenco vendemmie (con «Costo vendemmia»).  
+6. **Esporta Excel** esporta ciò che vedete: fogli KPI, Per vigneto, Confronto periodi, Vendemmie e Note (quota in colonne «stima»).
 
 ---
 
@@ -101,12 +101,12 @@ I clienti, i preventivi e le tariffe restano nel modulo **Conto terzi**; questa 
 
 Dall’hub toccate **Sintesi** (sempre presente se Report è attivo; riservata a Manager e Amministratore).
 
-1. Scegliete il **tipo periodo** (annata agraria 11 nov–10 nov oppure anno solare) e l’**anno di riferimento** (anno in cui finisce l’annata: 2026 = 2025/26). Non c’è intervallo personalizzato: i confronti usano periodi omogenei (annata scelta + tre precedenti).  
-2. In alto i **riquadri**: ricavi certi, quota stimata (stima), costi e margine, ciascuno con la variazione rispetto all’annata precedente. I **ricavi certi** arrivano solo dal registro **Vendite ed entrate** (vendite di prodotto collegate a un campo, imponibile, IVA esclusa). Senza vendite compare «—», non zero. La **quota stimata** da acconti e saldi resta in un riquadro e in una colonna separati, con la parola «stima», e **non** entra nei ricavi certi né nel margine.  
+1. Scegliete il **tipo periodo** (annata, campagna set–ago, anno solare o intervallo) e l’**anno di riferimento** (fine annata/campagna: 2026 = 2025/26). Nei confronti (non in Intervallo) si usano periodi omogenei (scelto + tre precedenti).  
+2. In alto i **riquadri**: ricavi certi, quota stimata (stima), costi e margine, ciascuno con la variazione rispetto al periodo precedente. I **ricavi certi** arrivano solo dal registro **Vendite ed entrate** (vendite di prodotto collegate a un campo, imponibile, IVA esclusa). Senza vendite compare «—», non zero. La **quota stimata** da acconti e saldi resta in un riquadro e in una colonna separati, con la parola «stima», e **non** entra nei ricavi certi né nel margine.  
 3. Il **margine** è ricavi certi meno costi. Se mancano i ricavi certi o i costi sono parziali (asterisco), il margine resta «—». Il margine totale usa i costi delle sole aree che hanno ricavi certi.  
 4. Le **aree** dipendono dai moduli attivi: Frutteto, Vigneto, Terreni (Seminativo e/o Orticole), più la riga **Altri costi** (costi non attribuiti a un’area attiva), così la somma costi coincide con il Totale azienda di Economici. Conto terzi non entra in Sintesi (ha il proprio report). La categoria **Macchine** nei costi compare solo se è attivo **Parco Macchine**.  
-5. I **grafici** mostrano i ricavi certi per annata (impilati per area) e i costi per categoria (annata scelta rispetto alla precedente). Tabella su desktop e **schede** sul telefono; toccando un’area si apre il **cassetto** con la serie per annata e il link al report dedicato.  
-6. **Esporta Excel** esporta ciò che vedete: fogli KPI, Per area, Confronto annate e Note (quota stimata in colonne separate, titolate «stima»).
+5. I **grafici** mostrano i ricavi certi per periodo (impilati per area) e i costi per categoria (scelto vs precedente). Tabella su desktop e **schede** sul telefono; toccando un’area si apre il **cassetto** con la serie per periodo e il link al report dedicato (con il periodo nel link).  
+6. **Esporta Excel** esporta ciò che vedete: fogli KPI, Per area, Confronto periodi e Note (quota stimata in colonne separate, titolate «stima»).
 
 ---
 

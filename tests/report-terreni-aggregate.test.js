@@ -450,7 +450,7 @@ describe('report-terreni-aggregate', () => {
     // Report Terreni: solo terreni in elenco → vigneto 100; non attribuiti fuori + in nota
     expect(sumFam('vigneto')).toBe(100);
     expect(terreniRep.notes.some((n) => /Costi non attribuiti/.test(n))).toBe(true);
-    expect(terreniRep.notes.some((n) => n.includes('Periodo e perimetro diversi dalla Sintesi'))).toBe(true);
+    expect(terreniRep.notes.some((n) => /[Pp]erimetro diverso dalla Sintesi/.test(n))).toBe(true);
     // Economici: Σ terreni + non attribuiti = totale aziendale sulle righe iniettate
     expect((terreniRep.totali.costi || 0) + (terreniRep.meta.costiNonAttribuitiEuro || 0)).toBe(302);
   });

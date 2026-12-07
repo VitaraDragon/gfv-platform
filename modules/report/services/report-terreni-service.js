@@ -352,7 +352,8 @@ export function assembleTerreniReport(input = {}) {
       startIso: camp.startIso,
       endIso: camp.endIso,
       vendemmieDisponibili: produzione.vendemmieDisponibili,
-      raccolteDisponibili: produzione.raccolteDisponibili
+      raccolteDisponibili: produzione.raccolteDisponibili,
+      periodoStato: input.periodoStato || null
     });
 
     serieCampagne.push({
@@ -409,11 +410,11 @@ export function assembleTerreniReport(input = {}) {
     }
   }
 
-  if (corrente && corrente.inCorso) {
-    notesExtra.push('Campagna in corso: il confronto è con campagne intere precedenti.');
+  if (corrente && corrente.inCorso && precedente) {
+    notesExtra.push('Periodo in corso: il confronto è con periodi interi precedenti.');
   }
   if (serieCampagne.length > 2) {
-    notesExtra.push('Costi e margine delle campagne più vecchie non sono caricati (solo scelta e precedente).');
+    notesExtra.push('Costi e margine dei periodi più vecchi non sono caricati (solo scelta e precedente).');
   }
 
   // Filtro solo vista
@@ -533,6 +534,10 @@ export function assembleTerreniReport(input = {}) {
       ettari: corrente ? corrente.ettari : null,
       oreSenzaTariffa: corrente ? corrente.oreSenzaTariffa : 0
     };
+  }
+
+  if (corrente && corrente.senzaConfronto && confronto) {
+    confronto.messaggioPrecedente = 'Nessun confronto in modalità Intervallo';
   }
 
   // Chart produzione: stacked per famiglia

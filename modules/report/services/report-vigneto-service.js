@@ -391,11 +391,11 @@ export function assembleVignetoReport(input = {}) {
     }
   }
 
-  if (corrente && corrente.inCorso) {
-    notesExtra.push('Annata in corso: il confronto è con annate intere precedenti.');
+  if (corrente && corrente.inCorso && precedente) {
+    notesExtra.push('Periodo in corso: il confronto è con periodi interi precedenti.');
   }
   if (serieAnnate.length > 2) {
-    notesExtra.push('Costi e margine delle annate più vecchie non sono caricati (solo scelta e precedente).');
+    notesExtra.push('Costi e margine dei periodi più vecchi non sono caricati (solo scelta e precedente).');
   }
 
   // Filtro solo sulla vista (KPI/grafici/Excel/righe): i numeri del vigneto restano quelli del calcolo completo.
@@ -473,6 +473,10 @@ export function assembleVignetoReport(input = {}) {
       costiPartial: corrente ? !!corrente.costiPartial : false,
       margine: corrente ? corrente.margine : null
     };
+  }
+
+  if (corrente && corrente.senzaConfronto && confronto) {
+    confronto.messaggioPrecedente = 'Nessun confronto in modalità Intervallo';
   }
 
   // Produzione per annata (cronologico) — con filtro: solo il vigneto scelto
