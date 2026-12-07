@@ -340,13 +340,11 @@
     import { initializeTenantService, setCurrentTenantId, getCurrentTenant } from '../../../core/services/tenant-service.js';
     import { hasReportModuleAccess } from '../services/report-service.js';
     import { canAccessStrategicReports } from '../js/report-access.js';
+    import { formatRangeIt } from '../js/report-time-range.js';
     import {
-      getAgrarianBoundsByEndYear,
-      getSolarYearBounds,
-      formatRangeIt,
-      annoRiferimentoOptions,
-      annoRiferimentoCorrente
-    } from '../js/report-time-range.js';
+      periodoBounds,
+      riempiSelectAnno
+    } from '../js/report-periodo.js';
     import {
       loadContoTerziPeriodBundle,
       assembleContoTerziFromBundle,
@@ -415,32 +413,16 @@
     }
 
     function fillYearSelect() {
-      const modo = selMode.value === 'solar' ? 'solare' : 'agraria';
-      const prev = selYear.value;
-      const opts = annoRiferimentoOptions(new Date(), modo, { n: 8 });
-      selYear.innerHTML = '';
-      for (const opt of opts) {
-        const o = document.createElement('option');
-        o.value = String(opt.value);
-        o.textContent = modo === 'agraria' ? `Annata agraria ${opt.label}` : opt.label;
-        selYear.appendChild(o);
-      }
-      if (prev && [...selYear.options].some((o) => o.value === prev)) selYear.value = prev;
-      else selYear.value = String(annoRiferimentoCorrente(new Date(), modo));
+      riempiSelectAnno({ pageId: 'conto-terzi', selMode, selYear });
     }
 
     function currentPeriodBounds() {
-      const mode = selMode.value;
-      if (mode === 'custom') {
-        const from = dateFrom.value ? new Date(dateFrom.value + 'T00:00:00') : new Date();
-        const to = dateTo.value ? new Date(dateTo.value + 'T23:59:59') : new Date();
-        return { start: from, end: to, label: formatRangeIt(from, to) };
-      }
-      const refY = parseInt(selYear.value, 10) || annoRiferimentoCorrente(new Date(), mode === 'solar' ? 'solare' : 'agraria');
-      if (mode === 'solar') {
-        return getSolarYearBounds(new Date(refY, 6, 1));
-      }
-      return getAgrarianBoundsByEndYear(refY);
+      return periodoBounds('conto-terzi', {
+        modo: selMode.value,
+        anno: selYear.value,
+        da: dateFrom.value,
+        a: dateTo.value
+      });
     }
 
     function syncPeriodUi() {

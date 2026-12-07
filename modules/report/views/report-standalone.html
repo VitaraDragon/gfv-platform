@@ -313,13 +313,13 @@
     import { initializeTenantService, setCurrentTenantId } from '../../../core/services/tenant-service.js';
     import { hasReportModuleAccess } from '../services/report-service.js';
     import { canAccessStrategicReports } from '../js/report-access.js';
+    import { formatRangeIt } from '../js/report-time-range.js';
     import {
-      formatRangeIt,
-      annoRiferimentoOptions,
-      annoRiferimentoCorrente,
-      getAgrarianBoundsByEndYear,
-      getSolarYearBounds
-    } from '../js/report-time-range.js';
+      periodoModoReport,
+      periodoAnnoRiferimento,
+      periodoBounds,
+      riempiSelectAnno
+    } from '../js/report-periodo.js';
     import {
       resolveVignetoReportContext,
       loadVignetoRegistroBundle,
@@ -381,34 +381,19 @@
     }
 
     function currentMode() {
-      return selMode.value === 'solar' ? 'solare' : 'agraria';
+      return periodoModoReport(selMode.value);
     }
 
     function currentYear() {
-      return Number(selYear.value) || annoRiferimentoCorrente(new Date(), currentMode());
+      return periodoAnnoRiferimento('vigneto', selMode.value, selYear.value);
     }
 
     function currentPeriodBounds() {
-      const refY = currentYear();
-      if (selMode.value === 'solar') {
-        return getSolarYearBounds(new Date(refY, 6, 1));
-      }
-      return getAgrarianBoundsByEndYear(refY);
+      return periodoBounds('vigneto', { modo: selMode.value, anno: selYear.value });
     }
 
     function fillYearSelect() {
-      const modo = currentMode();
-      const prev = selYear.value;
-      const opts = annoRiferimentoOptions(new Date(), modo, { n: 12 });
-      selYear.innerHTML = '';
-      for (const opt of opts) {
-        const o = document.createElement('option');
-        o.value = String(opt.value);
-        o.textContent = modo === 'agraria' ? `Annata agraria ${opt.label}` : opt.label;
-        selYear.appendChild(o);
-      }
-      if (prev && [...selYear.options].some((o) => o.value === prev)) selYear.value = prev;
-      else selYear.value = String(annoRiferimentoCorrente(new Date(), modo));
+      riempiSelectAnno({ pageId: 'vigneto', selMode, selYear });
     }
 
     function fillVignetoSelect(list) {

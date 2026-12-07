@@ -562,13 +562,11 @@
       getCurrentTenant
     } from '../services/tenant-service.js';
     import { resolveEffectiveModules } from '../utils/module-access-resolver.js';
+    import { formatRangeIt } from '../../modules/report/js/report-time-range.js';
     import {
-      getAgrarianBoundsByEndYear,
-      getSolarYearBounds,
-      formatRangeIt,
-      annoRiferimentoOptions,
-      annoRiferimentoCorrente
-    } from '../../modules/report/js/report-time-range.js';
+      periodoBounds,
+      riempiSelectAnno
+    } from '../../modules/report/js/report-periodo.js';
     import {
       getAllEntrate,
       createEntrata,
@@ -815,40 +813,20 @@
     }
 
     function fillYears() {
-      const mode = document.getElementById('sel-mode').value;
-      const modo = mode === 'solar' ? 'solare' : 'agraria';
-      const sel = document.getElementById('sel-year');
-      const prev = sel.value;
-      const opts = annoRiferimentoOptions(new Date(), modo, { n: 8 });
-      sel.innerHTML = '';
-      for (const opt of opts) {
-        const o = document.createElement('option');
-        o.value = String(opt.value);
-        o.textContent = modo === 'agraria' ? `Annata agraria ${opt.label}` : opt.label;
-        sel.appendChild(o);
-      }
-      if (prev && [...sel.options].some((o) => o.value === prev)) sel.value = prev;
-      else sel.value = String(annoRiferimentoCorrente(new Date(), modo));
+      riempiSelectAnno({
+        pageId: 'entrate',
+        selMode: document.getElementById('sel-mode'),
+        selYear: document.getElementById('sel-year')
+      });
     }
 
     function currentPeriod() {
-      const mode = document.getElementById('sel-mode').value;
-      const refY = Number(document.getElementById('sel-year').value)
-        || annoRiferimentoCorrente(new Date(), mode === 'solar' ? 'solare' : 'agraria');
-      if (mode === 'custom') {
-        const from = document.getElementById('date-from').value;
-        const to = document.getElementById('date-to').value;
-        const fallback = getAgrarianBoundsByEndYear(annoRiferimentoCorrente(new Date(), 'agraria'));
-        const start = from ? new Date(from + 'T00:00:00') : fallback.start;
-        const end = to ? new Date(to + 'T23:59:59') : fallback.end;
-        return { start, end, label: formatRangeIt(start, end) || 'Intervallo personalizzato' };
-      }
-      if (mode === 'solar') {
-        const b = getSolarYearBounds(new Date(refY, 6, 1));
-        return b;
-      }
-      const b = getAgrarianBoundsByEndYear(refY);
-      return b;
+      return periodoBounds('entrate', {
+        modo: document.getElementById('sel-mode').value,
+        anno: document.getElementById('sel-year').value,
+        da: document.getElementById('date-from').value,
+        a: document.getElementById('date-to').value
+      });
     }
 
     function syncPeriodUi() {

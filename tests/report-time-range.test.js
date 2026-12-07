@@ -201,46 +201,79 @@ describe('report-time-range', () => {
     expect(list[0].endIso).toBe('2026-11-10');
   });
 
-  it('view report + Entrate: niente getAgrarianYearBounds(…, 10, 15); usa helpers condivisi', () => {
+  it('modulo report-periodo + viste: niente getAgrarianYearBounds(…, 10, 15); helpers e import condivisi', () => {
     const htmlFiles = readdirSync(viewsDir).filter((f) => f.endsWith('.html'));
     expect(htmlFiles.length).toBeGreaterThan(0);
+    const periodoPath = join(root, 'modules/report/js/report-periodo.js');
+    const periodoSrc = readFileSync(periodoPath, 'utf8');
     const scanPaths = [
-      ...htmlFiles.map((f) => ({ label: f, path: join(viewsDir, f) })),
-      { label: 'entrate-standalone.html', path: join(root, 'core/admin/entrate-standalone.html') }
+      { label: 'report-periodo.js', path: periodoPath, source: periodoSrc },
+      ...htmlFiles.map((f) => ({
+        label: f,
+        path: join(viewsDir, f),
+        source: readFileSync(join(viewsDir, f), 'utf8')
+      })),
+      {
+        label: 'entrate-standalone.html',
+        path: join(root, 'core/admin/entrate-standalone.html'),
+        source: readFileSync(join(root, 'core/admin/entrate-standalone.html'), 'utf8')
+      }
     ];
 
+    const periodViews = new Set([
+      'report-sintesi-standalone.html',
+      'report-standalone.html',
+      'report-frutteto-standalone.html',
+      'report-terreni-standalone.html',
+      'report-economici-standalone.html',
+      'report-manodopera-standalone.html',
+      'report-macchine-standalone.html',
+      'report-magazzino-standalone.html',
+      'report-conto-terzi-standalone.html',
+      'entrate-standalone.html'
+    ]);
+
     const bad = [];
-    for (const { label, path } of scanPaths) {
-      const source = readFileSync(path, 'utf8');
+    for (const { label, source } of scanPaths) {
       if (/getAgrarianYearBounds\s*\(\s*new\s+Date\s*\(\s*[^)]*10\s*,\s*15/.test(source)) {
         bad.push(`${label}: getAgrarianYearBounds(…, 10, 15)`);
       }
       if (/yNow\s*\+\s*1/.test(source)) {
         bad.push(`${label}: yNow+1`);
       }
-      if (label === 'entrate-standalone.html') {
-        if (/new\s+Date\s*\(\s*refY\s*,\s*0\s*,\s*1\s*\)/.test(source)) {
-          bad.push(`${label}: fallback custom ancora su refY gen–dic`);
-        }
+      if (label === 'report-periodo.js') {
         if (!/getAgrarianBoundsByEndYear/.test(source)) {
           bad.push(`${label}: manca getAgrarianBoundsByEndYear`);
         }
-      }
-      // report-terreni: solo helper campagna (non annata come periodo principale)
-      if (label === 'report-terreni-standalone.html') {
-        if (!/getCampagnaBounds|buildCampagne|campagnaOptions|campagnaCorrente/.test(source)) {
+        if (!/getCampagnaBounds|campagnaOptions|campagnaCorrente/.test(source)) {
           bad.push(`${label}: manca helper campagna`);
+        }
+        for (const fn of ['getAgrarianYearBounds', 'getSolarYearBounds', 'getAgrarianBoundsByEndYear']) {
+          for (const args of callArgs(source, fn)) {
+            if (!args) continue;
+            if (/^new\s+Date\s*\(/.test(args)) continue;
+            if (fn === 'getAgrarianBoundsByEndYear') continue;
+            if (fn === 'getAgrarianYearBounds' && args) {
+              if (!/^new\s+Date\s*\(/.test(args)) bad.push(`${label}: ${fn}(${args})`);
+            }
+          }
         }
         continue;
       }
-      for (const fn of ['getAgrarianYearBounds', 'getSolarYearBounds', 'getAgrarianBoundsByEndYear']) {
-        for (const args of callArgs(source, fn)) {
-          if (!args) continue;
-          if (/^new\s+Date\s*\(/.test(args)) continue;
-          if (fn === 'getAgrarianBoundsByEndYear') continue;
-          if (fn === 'getAgrarianYearBounds' && args) {
-            if (!/^new\s+Date\s*\(/.test(args)) bad.push(`${label}: ${fn}(${args})`);
-          }
+      if (periodViews.has(label)) {
+        if (!/report-periodo\.js/.test(source)) {
+          bad.push(`${label}: manca import report-periodo.js`);
+        }
+      }
+      if (label === 'report-terreni-standalone.html') {
+        if (!/buildCampagne|report-periodo\.js/.test(source)) {
+          bad.push(`${label}: manca buildCampagne o report-periodo`);
+        }
+        continue;
+      }
+      if (label === 'entrate-standalone.html') {
+        if (/new\s+Date\s*\(\s*refY\s*,\s*0\s*,\s*1\s*\)/.test(source)) {
+          bad.push(`${label}: fallback custom ancora su refY gen–dic`);
         }
       }
     }
