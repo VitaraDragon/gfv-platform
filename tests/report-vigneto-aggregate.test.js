@@ -8,6 +8,7 @@ import {
   produzioneEResa,
   filterByVignetoForView,
   filterNotesForVignetoView,
+  oreSenzaTariffaForVignetoView,
   AVVISO_SENZA_VENDITE
 } from '../modules/report/services/report-vigneto-aggregate.js';
 import { chartRicaviBarValue } from '../modules/report/services/report-sintesi-aggregate.js';
@@ -446,5 +447,124 @@ describe('filtro vigneto solo visualizzazione', () => {
     expect(only.byVigneto[0].costiCondivisi).toBe(false);
     expect(only.byVigneto[0].costi.totale).toBe(100);
     expect(only.byVigneto[0].margine).toBe(400);
+  });
+});
+
+describe('buildVignetoAnnata — ore senza tariffa escluse', () => {
+  const baseOpts = {
+    vendemmie: [],
+    entrate: [],
+    consegne: [],
+    hasParco: false,
+    startIso: '2025-11-11',
+    endIso: '2026-11-10',
+    includeCosti: true
+  };
+
+  it('solo perimetro vigneto: ignora frutteto e totale aziendale 480', () => {
+    const rows = [
+      {
+        terrenoId: 't1',
+        statoAnagrafica: 'attribuito',
+        famigliaColtura: 'vigneto',
+        oreSenzaTariffa: 248,
+        costoManodopera: 0,
+        costoMacchine: 0,
+        costoProdotti: 0,
+        costoCarburante: 0
+      },
+      {
+        terrenoId: 'tFrutta',
+        statoAnagrafica: 'attribuito',
+        famigliaColtura: 'frutteto',
+        oreSenzaTariffa: 232,
+        costoManodopera: 0,
+        costoMacchine: 0,
+        costoProdotti: 0,
+        costoCarburante: 0
+      }
+    ];
+    const built = buildVignetoAnnata({
+      ...baseOpts,
+      vigneti,
+      economiciRows: rows,
+      // se passato, non deve prevalere sul perimetro rowsVigneto
+      oreSenzaTariffa: 480
+    });
+    expect(built.totali.oreSenzaTariffa).toBe(248);
+    expect(built.meta.oreSenzaTariffa).toBe(248);
+    expect(built.notes.some((n) => /248 h senza tariffa escluse/.test(n))).toBe(true);
+    expect(built.notes.some((n) => /480/.test(n))).toBe(false);
+    expect(built.byVigneto.find((r) => r.id === 'v1').oreSenzaTariffa).toBe(248);
+    expect(built.byVigneto.find((r) => r.id === 'v2').oreSenzaTariffa).toBe(0);
+  });
+
+  it('filtro singolo: solo ore del terreno del vigneto', () => {
+    const rows = [
+      {
+        terrenoId: 't1',
+        statoAnagrafica: 'attribuito',
+        famigliaColtura: 'vigneto',
+        oreSenzaTariffa: 100,
+        costoManodopera: 0,
+        costoMacchine: 0,
+        costoProdotti: 0,
+        costoCarburante: 0
+      },
+      {
+        terrenoId: 't2',
+        statoAnagrafica: 'attribuito',
+        famigliaColtura: 'vigneto',
+        oreSenzaTariffa: 148,
+        costoManodopera: 0,
+        costoMacchine: 0,
+        costoProdotti: 0,
+        costoCarburante: 0
+      }
+    ];
+    const full = buildVignetoAnnata({
+      ...baseOpts,
+      vigneti,
+      economiciRows: rows
+    });
+    expect(full.totali.oreSenzaTariffa).toBe(248);
+
+    const view = filterByVignetoForView(full.byVigneto, 'v1');
+    const oreView = oreSenzaTariffaForVignetoView(full, 'v1', view);
+    expect(oreView).toBe(100);
+    const notesView = filterNotesForVignetoView(full.notes, 'v1', { oreSenzaTariffa: oreView });
+    expect(notesView.some((n) => /100 h senza tariffa escluse/.test(n))).toBe(true);
+    expect(notesView.some((n) => /248 h senza tariffa/.test(n))).toBe(false);
+  });
+
+  it('terreno condiviso: ore non attribuite alla riga (come costi «—»), restano nei totali area', () => {
+    const shared = [
+      { id: 'va', varieta: 'A', terrenoId: 'tShared', superficieEttari: 1 },
+      { id: 'vb', varieta: 'B', terrenoId: 'tShared', superficieEttari: 1 }
+    ];
+    const rows = [{
+      terrenoId: 'tShared',
+      statoAnagrafica: 'attribuito',
+      famigliaColtura: 'vigneto',
+      oreSenzaTariffa: 90,
+      costoManodopera: 100,
+      costoMacchine: 0,
+      costoProdotti: 0,
+      costoCarburante: 0
+    }];
+    const full = buildVignetoAnnata({
+      ...baseOpts,
+      vigneti: shared,
+      economiciRows: rows
+    });
+    expect(full.totali.oreSenzaTariffa).toBe(90);
+    expect(full.byVigneto.every((r) => r.oreSenzaTariffa == null)).toBe(true);
+    expect(full.byVigneto.every((r) => r.costiCondivisi)).toBe(true);
+
+    const view = filterByVignetoForView(full.byVigneto, 'va');
+    const oreView = oreSenzaTariffaForVignetoView(full, 'va', view);
+    expect(oreView).toBe(0);
+    const notesView = filterNotesForVignetoView(full.notes, 'va', { oreSenzaTariffa: oreView });
+    expect(notesView.some((n) => /senza tariffa escluse/i.test(n))).toBe(false);
   });
 });

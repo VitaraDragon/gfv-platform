@@ -147,9 +147,11 @@ export const AVVISO_SENZA_VENDITE =
  *   entrateDisponibili?: boolean,
  *   consegneDisponibili?: boolean,
  *   economiciDisponibili?: boolean,
- *   vendemmieDisponibili?: boolean,
- *   oreSenzaTariffa?: number
+ *   vendemmieDisponibili?: boolean
  * }} input
+ *
+ * Ore senza tariffa: solo dal perimetro vigneto (`rowsVigneto`, «Altro» incluso nei totali area).
+ * Non usare il totale Economici aziendale passato dall'esterno.
  */
 export function buildVignetoAnnata(input = {}) {
   const hasParco = !!input.hasParco;
@@ -160,7 +162,6 @@ export function buildVignetoAnnata(input = {}) {
   const consegneDisponibili = input.consegneDisponibili !== false;
   const economiciDisponibili = input.economiciDisponibili !== false;
   const vendemmieDisponibili = input.vendemmieDisponibili !== false;
-  const oreSenzaTariffa = Number(input.oreSenzaTariffa) || 0;
   const vigneti = Array.isArray(input.vigneti) ? input.vigneti : [];
   const vendemmieAll = Array.isArray(input.vendemmie) ? input.vendemmie : [];
   const entrate = Array.isArray(input.entrate) ? input.entrate : [];
@@ -249,6 +250,15 @@ export function buildVignetoAnnata(input = {}) {
     costiAltro = costiAltroVigneto(rowsVigneto, terrenoIdsInElenco, hasParco);
   }
 
+  /** Ore senza tariffa: solo rowsVigneto (stesso perimetro dei costi; «Altro» incluso nei totali). */
+  let oreSenzaTariffa = 0;
+  if (includeCosti && economiciDisponibili) {
+    for (const r of rowsVigneto) {
+      oreSenzaTariffa += Number(r && r.oreSenzaTariffa) || 0;
+    }
+    oreSenzaTariffa = euro(oreSenzaTariffa) || 0;
+  }
+
   /** @type {object[]} */
   const byVigneto = [];
   /** @type {string[]} */
@@ -284,18 +294,26 @@ export function buildVignetoAnnata(input = {}) {
 
     let costi = costiAreaFromSum(null, hasParco);
     let costiCondivisi = false;
+    /** @type {number|null} */
+    let oreSenzaRiga = null;
     if (!includeCosti) {
-      // leave null costi
+      // leave null costi / ore
     } else if (!economiciDisponibili) {
       costi = costiAreaFromSum(null, hasParco);
     } else if (shared) {
       costiCondivisi = true;
       costi = costiAreaFromSum(null, hasParco);
+      // come i costi «—»: ore del terreno condiviso non attribuite alla riga
+      oreSenzaRiga = null;
     } else if (tid) {
       const list = rowsByTerreno.get(tid) || [];
       costi = costiAreaFromSum(sumCostsFromRows(list), hasParco);
+      let oreTid = 0;
+      for (const r of list) oreTid += Number(r && r.oreSenzaTariffa) || 0;
+      oreSenzaRiga = euro(oreTid) || 0;
     } else {
       costi = costiAreaFromSum(sumCostsFromRows([]), hasParco);
+      oreSenzaRiga = 0;
     }
 
     let margine = null;
@@ -317,6 +335,7 @@ export function buildVignetoAnnata(input = {}) {
       quotaStimata,
       costi,
       costiCondivisi,
+      oreSenzaTariffa: oreSenzaRiga,
       margine,
       senzaVendite,
       avvisoSenzaVendite: senzaVendite ? AVVISO_SENZA_VENDITE : null,
@@ -596,17 +615,50 @@ export function filterByVignetoForView(byVigneto, filterId) {
 
 /**
  * Note con filtro singolo: niente «Altro» né conteggi multi-vigneto.
+ * Sostituisce la nota ore senza tariffa con quella del perimetro filtrato
+ * (ore del terreno del vigneto; 0 / assente se terreno condiviso).
+ *
  * @param {string[]} notes
  * @param {string} filterId
+ * @param {{ oreSenzaTariffa?: number|null }} [opts]
  */
-export function filterNotesForVignetoView(notes, filterId) {
+export function filterNotesForVignetoView(notes, filterId, opts = {}) {
   if (!filterId) return [...(notes || [])];
-  return (notes || []).filter((n) => {
+  const replaceOre = Object.prototype.hasOwnProperty.call(opts, 'oreSenzaTariffa');
+  const out = (notes || []).filter((n) => {
     if (!n) return false;
     if (/Altri costi vigneto su terreni senza vigneto/i.test(n)) return false;
     if (/vigneto\/i senza vendite/i.test(n)) return false;
+    if (replaceOre && /h senza tariffa escluse/i.test(n)) return false;
     return true;
   });
+  if (replaceOre) {
+    const notaOre = noteOreSenzaTariffa(opts.oreSenzaTariffa);
+    if (notaOre) out.push(notaOre);
+  }
+  return out;
+}
+
+/**
+ * Ore senza tariffa per la vista (filtro singolo o totale area).
+ * Terreno condiviso → 0 (non attribuite, come costi «—»).
+ *
+ * @param {object|null|undefined} built output buildVignetoAnnata
+ * @param {string} [filterId]
+ * @param {Array<object>} [byVignetoView] righe già filtrate (opzionale)
+ * @returns {number}
+ */
+export function oreSenzaTariffaForVignetoView(built, filterId, byVignetoView) {
+  if (!filterId) {
+    return Number(built && built.totali && built.totali.oreSenzaTariffa) || 0;
+  }
+  const rows = Array.isArray(byVignetoView)
+    ? byVignetoView
+    : filterByVignetoForView(built && built.byVigneto, filterId);
+  if (rows.length !== 1) return 0;
+  const row = rows[0];
+  if (!row || row.costiCondivisi || row.oreSenzaTariffa == null) return 0;
+  return Number(row.oreSenzaTariffa) || 0;
 }
 
 export default {
@@ -615,5 +667,8 @@ export default {
   produzioneEResa,
   filterVendemmieInRange,
   chartRicaviBarValue,
+  filterByVignetoForView,
+  filterNotesForVignetoView,
+  oreSenzaTariffaForVignetoView,
   AVVISO_SENZA_VENDITE
 };

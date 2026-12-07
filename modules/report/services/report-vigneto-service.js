@@ -31,10 +31,11 @@ import {
   includeVignetoChiusoSeAttivo,
   labelVigneto,
   filterByVignetoForView,
-  filterNotesForVignetoView
+  filterNotesForVignetoView,
+  oreSenzaTariffaForVignetoView
 } from './report-vigneto-aggregate.js';
 
-export { filterByVignetoForView, filterNotesForVignetoView };
+export { filterByVignetoForView, filterNotesForVignetoView, oreSenzaTariffaForVignetoView };
 
 /**
  * @returns {Promise<{ mods: string[], hasVigneto: boolean, hasParco: boolean }>}
@@ -291,16 +292,13 @@ export function assembleVignetoReport(input = {}) {
     const includeCosti = isCorrente || isPrecedente;
     let economiciRows = null;
     let economiciDisponibili = true;
-    let oreSenzaTariffa = 0;
 
     if (isCorrente && input.economiciCorrente) {
       economiciRows = input.economiciCorrente.rows;
       economiciDisponibili = input.economiciCorrente.disponibili !== false;
-      oreSenzaTariffa = Number(input.economiciCorrente.oreSenzaTariffa) || 0;
     } else if (isPrecedente && input.economiciPrecedente) {
       economiciRows = input.economiciPrecedente.rows;
       economiciDisponibili = input.economiciPrecedente.disponibili !== false;
-      oreSenzaTariffa = Number(input.economiciPrecedente.oreSenzaTariffa) || 0;
     } else if (includeCosti) {
       economiciDisponibili = false;
     }
@@ -318,8 +316,7 @@ export function assembleVignetoReport(input = {}) {
       hasParco,
       startIso: ann.startIso,
       endIso: ann.endIso,
-      vendemmieDisponibili,
-      oreSenzaTariffa: includeCosti ? oreSenzaTariffa : 0
+      vendemmieDisponibili
     });
 
     serieAnnate.push({
@@ -573,7 +570,18 @@ export function assembleVignetoReport(input = {}) {
     }
   }
 
-  const uniqueNotes = [...new Set(filterNotesForVignetoView(notesExtra, filterId).filter(Boolean))];
+  const oreSenzaVista = oreSenzaTariffaForVignetoView(
+    corrente && corrente.built,
+    filterId,
+    byVigneto
+  );
+  const uniqueNotes = [...new Set(
+    filterNotesForVignetoView(
+      notesExtra,
+      filterId,
+      filterId ? { oreSenzaTariffa: oreSenzaVista } : {}
+    ).filter(Boolean)
+  )];
 
   return {
     ready: true,
@@ -588,6 +596,7 @@ export function assembleVignetoReport(input = {}) {
     chartRicavi,
     chartCosti,
     notes: uniqueNotes,
+    oreSenzaTariffa: oreSenzaVista,
     vendemmieExport,
     exportData: null
   };
