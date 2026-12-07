@@ -11,7 +11,9 @@ import {
   formatRangeIt,
   campagnaCorrente,
   campagnaOptions,
-  getCampagnaBounds
+  getCampagnaBounds,
+  labelAnnata,
+  labelCampagna
 } from './report-time-range.js';
 
 /**
@@ -28,19 +30,43 @@ import {
  *   custom: CustomConfig|null,
  *   campagna?: boolean
  * }} PaginaPeriodoConfig
+ * @typedef {{
+ *   id: string,
+ *   label: string,
+ *   startIso: string,
+ *   endIso: string,
+ *   inCorso: boolean,
+ *   annoRiferimento: number|null,
+ *   senzaConfronto?: boolean
+ * }} PeriodoSerieItem
  */
+
+/**
+ * Custom unificato per Sintesi / Vigneto / Terreni
+ * (Aperto 2: vuote → annata; scambio con orari normalizzati; fine .999).
+ * @typedef {CustomConfig & { scambiaConOrari?: boolean }} CustomConfigExt
+ */
+const CUSTOM_MIGRATE = Object.freeze({
+  mancanti: /** @type {CustomMancanti} */ ('annata'),
+  fineMs: /** @type {0|999} */ (999),
+  scambia: true,
+  scambiaConOrari: true,
+  labelVuota: null
+});
+
+const MODI_4 = Object.freeze(['agrarian', 'campagna', 'solar', 'custom']);
 
 /** @type {Readonly<Record<string, PaginaPeriodoConfig>>} */
 export const REPORT_PERIODO_PAGINE = Object.freeze({
   sintesi: Object.freeze({
-    modi: Object.freeze(['agrarian', 'solar']),
+    modi: MODI_4,
     anniN: 8,
-    custom: null
+    custom: CUSTOM_MIGRATE
   }),
   vigneto: Object.freeze({
-    modi: Object.freeze(['agrarian', 'solar']),
+    modi: MODI_4,
     anniN: 12,
-    custom: null
+    custom: CUSTOM_MIGRATE
   }),
   frutteto: Object.freeze({
     modi: Object.freeze(['agrarian', 'solar', 'custom']),
@@ -53,10 +79,9 @@ export const REPORT_PERIODO_PAGINE = Object.freeze({
     })
   }),
   terreni: Object.freeze({
-    modi: Object.freeze([]),
+    modi: MODI_4,
     anniN: 12,
-    custom: null,
-    campagna: true
+    custom: CUSTOM_MIGRATE
   }),
   economici: Object.freeze({
     modi: Object.freeze(['agrarian', 'solar', 'custom']),
@@ -132,11 +157,20 @@ function cfg(pageId) {
 
 /**
  * Valore select (`solar` / altro) → modo helper (`solare` / `agraria`).
+ * Non gestisce `campagna` (usare direttamente il valore select con periodoSerie).
  * @param {string} valore
  * @returns {'solare'|'agraria'}
  */
 export function periodoModoReport(valore) {
   return valore === 'solar' ? 'solare' : 'agraria';
+}
+
+/**
+ * @param {string} valoreModo
+ * @returns {boolean}
+ */
+export function isModoCampagna(valoreModo) {
+  return valoreModo === 'campagna';
 }
 
 /**
@@ -147,7 +181,7 @@ export function periodoModoReport(valore) {
  */
 export function periodoAnnoOptions(pageId, valoreModo, now = new Date()) {
   const c = cfg(pageId);
-  if (c.campagna) {
+  if (c.campagna || valoreModo === 'campagna') {
     return campagnaOptions(now, { n: c.anniN }).map((opt) => ({
       value: opt.value,
       label: opt.label,
@@ -170,7 +204,7 @@ export function periodoAnnoOptions(pageId, valoreModo, now = new Date()) {
  */
 export function periodoAnnoDefault(pageId, valoreModo, now = new Date()) {
   const c = cfg(pageId);
-  if (c.campagna) return campagnaCorrente(now);
+  if (c.campagna || valoreModo === 'campagna') return campagnaCorrente(now);
   return annoRiferimentoCorrente(now, periodoModoReport(valoreModo));
 }
 
@@ -183,7 +217,7 @@ export function periodoAnnoDefault(pageId, valoreModo, now = new Date()) {
  */
 export function periodoAnnoRiferimento(pageId, valoreModo, valoreAnno, now = new Date()) {
   const c = cfg(pageId);
-  if (c.campagna) {
+  if (c.campagna || valoreModo === 'campagna') {
     const n = Number(valoreAnno);
     return Number.isFinite(n) && n ? n : campagnaCorrente(now);
   }
@@ -215,9 +249,18 @@ function boundsCustom(da, a, custom, now) {
   }
 
   if (custom.scambia && start > end) {
-    const x = start;
-    start = end;
-    end = x;
+    if (custom.scambiaConOrari) {
+      // PR2: dopo scambio la data minore è 00:00, la maggiore 23:59:59(.999)
+      const endSuffixMs = custom.fineMs === 999 ? 999 : 0;
+      const lo = end;
+      const hi = start;
+      start = new Date(lo.getFullYear(), lo.getMonth(), lo.getDate(), 0, 0, 0, 0);
+      end = new Date(hi.getFullYear(), hi.getMonth(), hi.getDate(), 23, 59, 59, endSuffixMs);
+    } else {
+      const x = start;
+      start = end;
+      end = x;
+    }
   }
 
   // Entrate: formatRangeIt(...) || 'Intervallo personalizzato'; altrimenti solo formatRangeIt
@@ -249,12 +292,120 @@ export function periodoBounds(pageId, input = {}, now = new Date()) {
     return boundsCustom(input.da || '', input.a || '', c.custom, now);
   }
 
+  if (modo === 'campagna') {
+    const refY = periodoAnnoRiferimento(pageId, 'campagna', input.anno, now);
+    return getCampagnaBounds(refY);
+  }
+
   const refY = periodoAnnoRiferimento(pageId, modo, input.anno, now);
   if (modo === 'solar') {
     // (refY, 6, 1) e (refY, 5, 15) producono lo stesso anno solare
     return getSolarYearBounds(new Date(refY, 6, 1));
   }
   return getAgrarianBoundsByEndYear(refY);
+}
+
+/**
+ * Aperto 1 — default provvisorio B: solo il periodo scelto, nessun confronto.
+ * Cambiare qui in poche righe se Pier sceglie A o C.
+ * @returns {'solo-periodo'}
+ */
+export function periodoSerieCustomPolicy() {
+  return 'solo-periodo';
+}
+
+/**
+ * @param {Date} d
+ * @returns {string}
+ */
+function formatLocalIsoDate(d) {
+  if (!(d instanceof Date) || Number.isNaN(d.getTime())) return '';
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+/**
+ * Serie di confronto (forma di buildAnnate / buildCampagne).
+ * @param {string} pageId
+ * @param {{ modo?: string, anno?: string|number|null, da?: string, a?: string }} stato
+ * @param {{ n?: number, now?: Date }} [opts]
+ * @returns {PeriodoSerieItem[]}
+ */
+export function periodoSerie(pageId, stato = {}, opts = {}) {
+  const now = opts.now instanceof Date ? opts.now : new Date();
+  const n = Math.max(1, Math.min(20, Number(opts.n) || 4));
+  const modo = stato.modo || 'agrarian';
+
+  if (modo === 'custom') {
+    // Aperto 1 B — isolato in periodoSerieCustomPolicy
+    periodoSerieCustomPolicy();
+    const bounds = periodoBounds(pageId, stato, now);
+    const startIso = formatLocalIsoDate(bounds.start);
+    const endIso = formatLocalIsoDate(bounds.end);
+    const inCorso = now.getTime() >= bounds.start.getTime()
+      && now.getTime() <= bounds.end.getTime();
+    return [{
+      id: 'custom',
+      label: bounds.label || formatRangeIt(bounds.start, bounds.end) || 'Intervallo',
+      startIso,
+      endIso,
+      inCorso,
+      annoRiferimento: null,
+      senzaConfronto: true
+    }];
+  }
+
+  const y0 = periodoAnnoRiferimento(pageId, modo, stato.anno, now);
+  if (!Number.isFinite(y0)) return [];
+
+  /** @type {PeriodoSerieItem[]} */
+  const out = [];
+  for (let i = 0; i < n; i += 1) {
+    const y = y0 - i;
+    let bounds;
+    let id;
+    let label;
+    if (modo === 'solar') {
+      bounds = getSolarYearBounds(new Date(y, 6, 1));
+      id = String(y);
+      label = `Anno solare ${y}`;
+    } else if (modo === 'campagna') {
+      bounds = getCampagnaBounds(y);
+      const startY = bounds.start.getFullYear();
+      id = `${startY}/${startY + 1}`;
+      label = `Campagna ${labelCampagna(y)}`;
+    } else {
+      bounds = getAgrarianBoundsByEndYear(y);
+      const startY = bounds.start.getFullYear();
+      id = `${startY}/${startY + 1}`;
+      label = `Annata agraria ${labelAnnata(y)}`;
+    }
+    const startIso = formatLocalIsoDate(bounds.start);
+    const endIso = formatLocalIsoDate(bounds.end);
+    const inCorso = now.getTime() >= bounds.start.getTime()
+      && now.getTime() <= bounds.end.getTime();
+    out.push({
+      id,
+      label,
+      startIso,
+      endIso,
+      inCorso,
+      annoRiferimento: y
+    });
+  }
+  return out;
+}
+
+/**
+ * Messaggio KPI senza confronto (Aperto 1 / testi neutri).
+ * @param {{ senzaConfronto?: boolean }|null|undefined} head
+ * @returns {string}
+ */
+export function periodoMessaggioSenzaConfronto(head) {
+  if (head && head.senzaConfronto) return 'Nessun confronto in modalità Intervallo';
+  return 'Nessun periodo precedente con dati';
 }
 
 function createOptionEl() {
@@ -287,7 +438,7 @@ export function riempiSelectAnno(args) {
 }
 
 /**
- * Adattatore DOM per Report Terreni (solo campagna).
+ * Adattatore DOM legacy (solo campagna). Usa modo `campagna`.
  * @param {{ pageId?: string, selCampagna: { value: string, innerHTML: string, options: ArrayLike<{value:string}>, appendChild: Function }, now?: Date }} args
  */
 export function riempiSelectCampagna(args) {
@@ -295,7 +446,7 @@ export function riempiSelectCampagna(args) {
   const { selCampagna } = args;
   const now = args.now instanceof Date ? args.now : new Date();
   const prev = selCampagna.value;
-  const opts = periodoAnnoOptions(pageId, '', now);
+  const opts = periodoAnnoOptions(pageId, 'campagna', now);
   selCampagna.innerHTML = '';
   for (const opt of opts) {
     const o = createOptionEl();
@@ -305,5 +456,5 @@ export function riempiSelectCampagna(args) {
   }
   const values = [...selCampagna.options].map((o) => o.value);
   if (prev && values.some((v) => v === prev)) selCampagna.value = prev;
-  else selCampagna.value = String(periodoAnnoDefault(pageId, '', now));
+  else selCampagna.value = String(periodoAnnoDefault(pageId, 'campagna', now));
 }

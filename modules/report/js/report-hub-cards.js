@@ -3,14 +3,19 @@
  * @module modules/report/js/report-hub-cards
  */
 
+import { hrefWithPeriodo } from './report-periodo-stato.js';
+
 /**
  * @param {Iterable<string>|Set<string>|Array<string>} activeModules
+ * @param {{ periodo?: { modo?: string, anno?: number|null, da?: string, a?: string }|null }} [opts]
  * @returns {Array<{ id: string, title: string, desc: string, href: string, icon: string, featured?: boolean, soon?: boolean }>}
  */
-export function buildReportSectionCards(activeModules) {
+export function buildReportSectionCards(activeModules, opts = {}) {
   const mods = new Set(
     [...(activeModules || [])].map((m) => String(m || '').toLowerCase())
   );
+  const periodo = opts && opts.periodo ? opts.periodo : null;
+  const withP = (href) => hrefWithPeriodo(href, periodo);
 
   /** @type {Array<{ id: string, title: string, desc: string, href: string, icon: string, featured?: boolean, soon?: boolean }>} */
   const rows = [];
@@ -18,8 +23,8 @@ export function buildReportSectionCards(activeModules) {
   rows.push({
     id: 'terreni',
     title: 'Terreni',
-    desc: 'Produzione, resa, ricavi dal registro, costi e margine per terreno, per campagna (set–ago), con export Excel.',
-    href: './report-terreni-standalone.html',
+    desc: 'Produzione, resa, ricavi dal registro, costi e margine per terreno, con confronto fra periodi e export Excel.',
+    href: withP('./report-terreni-standalone.html'),
     icon: '🗺️',
     featured: true
   });
@@ -28,8 +33,8 @@ export function buildReportSectionCards(activeModules) {
     rows.push({
       id: 'vigneto',
       title: 'Vigneto',
-      desc: 'Produzione, resa, ricavi dal registro, costi e margine per vigneto, con confronto fra annate e export Excel.',
-      href: './report-standalone.html',
+      desc: 'Produzione, resa, ricavi dal registro, costi e margine per vigneto, con confronto fra periodi e export Excel.',
+      href: withP('./report-standalone.html'),
       icon: '🍇'
     });
   }
@@ -38,7 +43,7 @@ export function buildReportSectionCards(activeModules) {
       id: 'frutteto',
       title: 'Frutteto',
       desc: 'Produzione, resa, scarto, costi e ricavi dal registro per frutteto, con export Excel.',
-      href: './report-frutteto-standalone.html',
+      href: withP('./report-frutteto-standalone.html'),
       icon: '🌳'
     });
   }
@@ -47,7 +52,7 @@ export function buildReportSectionCards(activeModules) {
       id: 'magazzino',
       title: 'Magazzino',
       desc: 'Entrate, uscite, giacenze e valore per prodotto, con export Excel.',
-      href: './report-magazzino-standalone.html',
+      href: withP('./report-magazzino-standalone.html'),
       icon: '📦'
     });
   }
@@ -56,7 +61,7 @@ export function buildReportSectionCards(activeModules) {
       id: 'manodopera',
       title: 'Manodopera',
       desc: 'Ore e costi per operaio, squadra e terreno, con export Excel.',
-      href: './report-manodopera-standalone.html',
+      href: withP('./report-manodopera-standalone.html'),
       icon: '👷'
     });
   }
@@ -65,7 +70,7 @@ export function buildReportSectionCards(activeModules) {
       id: 'macchine',
       title: 'Macchine',
       desc: 'Ore, costi, carburante e guasti per mezzo, con export Excel.',
-      href: './report-macchine-standalone.html',
+      href: withP('./report-macchine-standalone.html'),
       icon: '🚜'
     });
   }
@@ -74,7 +79,7 @@ export function buildReportSectionCards(activeModules) {
       id: 'contoTerzi',
       title: 'Conto terzi',
       desc: 'Ricavi, costi e margine per cliente (lavori e preventivi), con export Excel.',
-      href: './report-conto-terzi-standalone.html',
+      href: withP('./report-conto-terzi-standalone.html'),
       icon: '💼'
     });
   }
@@ -82,15 +87,15 @@ export function buildReportSectionCards(activeModules) {
   rows.push({
     id: 'sintesi',
     title: 'Sintesi',
-    desc: 'Ricavi dal registro, costi e margine per area, con confronto fra annate e export Excel.',
-    href: './report-sintesi-standalone.html',
+    desc: 'Ricavi dal registro, costi e margine per area, con confronto fra periodi e export Excel.',
+    href: withP('./report-sintesi-standalone.html'),
     icon: '📈'
   });
   rows.push({
     id: 'economici',
     title: 'Economici',
     desc: 'Costi per terreno e coltura (manodopera, macchine, prodotti) con export Excel.',
-    href: './report-economici-standalone.html',
+    href: withP('./report-economici-standalone.html'),
     icon: '💶'
   });
 

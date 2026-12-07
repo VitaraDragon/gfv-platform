@@ -170,11 +170,11 @@
         <p>
           Ricavi certi dal registro Vendite ed entrate (imponibile, <strong>IVA esclusa</strong>),
           quota stimata da acconti/saldi in colonna separata, costi come in Economici e margine solo sui ricavi certi.
-          Conto terzi escluso. Confronto con le annate precedenti.
+          Conto terzi escluso. Confronto con i periodi precedenti.
         </p>
       </div>
       <div class="nav-row">
-        <a class="btn" href="./report-dashboard-standalone.html">← Dashboard</a>
+        <a class="btn" id="link-dashboard" href="./report-dashboard-standalone.html">← Dashboard</a>
         <a class="btn" href="../../../core/dashboard-standalone.html">Home</a>
         <button type="button" class="btn btn-accent" id="btn-export" disabled>Esporta Excel</button>
       </div>
@@ -189,23 +189,33 @@
             <label for="sel-mode">Tipo periodo</label>
             <select id="sel-mode">
               <option value="agrarian">Annata agraria (11 nov – 10 nov)</option>
+              <option value="campagna">Campagna (1 set – 31 ago)</option>
               <option value="solar">Anno solare</option>
+              <option value="custom">Intervallo personalizzato</option>
             </select>
           </div>
           <div class="filter-group" id="group-year">
             <label for="sel-year">Anno di riferimento</label>
             <select id="sel-year"></select>
           </div>
+          <div class="filter-group hidden" id="group-from">
+            <label for="date-from">Da</label>
+            <input type="date" id="date-from" />
+          </div>
+          <div class="filter-group hidden" id="group-to">
+            <label for="date-to">A</label>
+            <input type="date" id="date-to" />
+          </div>
         </div>
         <div class="period-hint" id="period-label"></div>
       </div>
 
       <div id="partial-banner" class="alert alert-warn hidden" role="status"></div>
-      <div id="prev-loading" class="alert alert-info hidden" role="status">Sto caricando i costi dell'annata precedente…</div>
+      <div id="prev-loading" class="alert alert-info hidden" role="status">Sto caricando i costi del periodo precedente…</div>
       <div id="kpi-host" class="kpi-grid"></div>
       <div class="charts-grid" id="charts-row">
         <div class="chart-card">
-          <h3>Ricavi certi per annata (per area)</h3>
+          <h3>Ricavi certi per periodo (per area)</h3>
           <div class="chart-wrap"><canvas id="chart-ricavi"></canvas></div>
         </div>
         <div class="chart-card">
@@ -272,23 +282,21 @@
       onAuthStateChanged,
       getDocumentData
     } from '../../../core/services/firebase-service.js';
-    import { initializeTenantService, setCurrentTenantId, getCurrentTenant } from '../../../core/services/tenant-service.js';
+    import { initializeTenantService, setCurrentTenantId, getCurrentTenant, getCurrentTenantId } from '../../../core/services/tenant-service.js';
     import { hasReportModuleAccess } from '../services/report-service.js';
     import { canAccessStrategicReports } from '../js/report-access.js';
     import { formatRangeIt } from '../js/report-time-range.js';
     import {
-      periodoModoReport,
-      periodoAnnoRiferimento,
       periodoBounds,
-      riempiSelectAnno
+      periodoSerie
     } from '../js/report-periodo.js';
+    import { bindReportPeriodo } from '../js/report-periodo-binder.js';
     import {
       resolveSintesiContext,
       loadRegistroConsegneBundle,
       loadSintesiEconomiciSlice,
       assembleSintesiReport,
-      withSintesiExport,
-      buildAnnate
+      withSintesiExport
     } from '../services/report-sintesi-service.js';
     import { setReportExportEnabled } from '../js/report-export-gate.js';
     import { readReportChartColors, chartColorsForItems } from '../js/report-chart-colors.js';
@@ -305,6 +313,12 @@
     const selMode = document.getElementById('sel-mode');
     const selYear = document.getElementById('sel-year');
     const periodLabel = document.getElementById('period-label');
+    const dateFrom = document.getElementById('date-from');
+    const dateTo = document.getElementById('date-to');
+    const groupYear = document.getElementById('group-year');
+    const groupFrom = document.getElementById('group-from');
+    const groupTo = document.getElementById('group-to');
+    const linkDashboard = document.getElementById('link-dashboard');
     const tablesHost = document.getElementById('tables-host');
     const mobileHost = document.getElementById('mobile-host');
     const kpiHost = document.getElementById('kpi-host');
@@ -328,6 +342,7 @@
     let sortState = { key: 'label', dir: 'asc' };
     let selectedAreaId = null;
     let activeModules = [];
+    let authUid = null;
     const charts = { ricavi: null, costi: null };
 
     function showGate(msg) {
@@ -336,28 +351,37 @@
       mainContent.classList.add('hidden');
     }
 
-    function fillYearSelect() {
-      riempiSelectAnno({ pageId: 'sintesi', selMode, selYear });
-    }
-
-    function currentMode() {
-      return periodoModoReport(selMode.value);
-    }
-
-    function currentYear() {
-      return periodoAnnoRiferimento('sintesi', selMode.value, selYear.value);
-    }
-
     function currentPeriodBounds() {
-      return periodoBounds('sintesi', { modo: selMode.value, anno: selYear.value });
+      return periodoBounds('sintesi', periodoBinder.readStato());
     }
+
+    const periodoBinder = bindReportPeriodo({
+      pageId: 'sintesi',
+      els: {
+        selMode,
+        selYear,
+        groupYear,
+        groupFrom,
+        groupTo,
+        dateFrom,
+        dateTo,
+        periodLabel,
+        dashboardLink: linkDashboard
+      },
+      getAuthIds: () => ({ tenantId: getCurrentTenantId(), uid: authUid }),
+      onPeriodChange: () => { refreshReport(); },
+      formatLabel: (p, serie) => {
+        const head = serie[0];
+        const corso = head && head.inCorso ? ' · in corso' : '';
+        const conf = head && head.senzaConfronto
+          ? ''
+          : (serie.length > 1 ? ' · confronto con periodi precedenti' : '');
+        return `${head ? head.label : (p.label || formatRangeIt(p.start, p.end))}${corso}${conf}`;
+      }
+    });
 
     function syncPeriodUi() {
-      const p = currentPeriodBounds();
-      const annate = buildAnnate(currentYear(), { modo: currentMode(), n: 4 });
-      const head = annate[0];
-      const corso = head && head.inCorso ? ' · in corso' : '';
-      periodLabel.textContent = `${head ? head.label : (p.label || formatRangeIt(p.start, p.end))}${corso} · confronto con 3 annate precedenti`;
+      periodoBinder.syncLabel();
     }
 
     function fmtEuro(v, partial) {
@@ -460,9 +484,9 @@
       const costi = data.chartCosti || [];
       const ctxC = document.getElementById('chart-costi');
       if (ctxC && costi.length) {
-        const corrLabel = (data.annataCorrente && data.annataCorrente.label) || 'Annata scelta';
+        const corrLabel = (data.annataCorrente && data.annataCorrente.label) || 'Periodo scelto';
         const prevLabel = (data.annataPrecedente && data.annataPrecedente.label) || 'Precedente';
-        // Due tinte distinte (annata vs precedente); etichette asse = categorie (mano/mac/prod/carb in legenda testo)
+        // Due tinte distinte (scelto vs precedente); etichette asse = categorie (mano/mac/prod/carb in legenda testo)
         const yearColors = chartColorsForItems([corrLabel, prevLabel], COLORS, {
           reservedColors: []
         });
@@ -539,7 +563,7 @@
       const hasParco = !!cached.hasParco;
       let html = '';
       html += `<div class="table-wrap detail-table-desktop"><table class="data"><thead><tr>
-        <th>Annata</th><th class="num">Ricavi certi</th><th class="num">Quota (stima)</th>
+        <th>Periodo</th><th class="num">Ricavi certi</th><th class="num">Quota (stima)</th>
         <th class="num">Manodopera</th>${hasParco ? '<th class="num">Macchine</th>' : ''}
         <th class="num">Prodotti</th><th class="num">Carburante</th>
         <th class="num">Costi</th><th class="num">Margine</th>
@@ -580,7 +604,7 @@
       }
       return {
         title: row.label,
-        sub: 'Serie per annata · ricavi certi e quota stimata separati',
+        sub: 'Serie per periodo · ricavi certi e quota stimata separati',
         html
       };
     }
@@ -687,7 +711,8 @@
         const ctx = await resolveSintesiContext();
         activeModules = ctx.mods || [];
         const areeAttive = ctx.areeAttive;
-        const annate = buildAnnate(currentYear(), { modo: currentMode(), n: 4 });
+        const stato = periodoBinder.readStato();
+        const annate = periodoSerie('sintesi', stato, { n: 4 });
         const hasColtura = !!(areeAttive.frutteto || areeAttive.vigneto || areeAttive.terreni);
 
         const registro = await loadRegistroConsegneBundle({ skip: !hasColtura });
@@ -709,7 +734,8 @@
           economiciCorrente,
           economiciPrecedente: null,
           areeAttive,
-          classificazioneTerreni: economiciCorrente.classificazioneTerreni
+          classificazioneTerreni: economiciCorrente.classificazioneTerreni,
+          periodoStato: stato
         }));
         render(report);
 
@@ -729,7 +755,8 @@
             economiciPrecedente,
             areeAttive,
             classificazioneTerreni: economiciCorrente.classificazioneTerreni
-              || economiciPrecedente.classificazioneTerreni
+              || economiciPrecedente.classificazioneTerreni,
+            periodoStato: stato
           }));
           render(report);
           prevLoading.classList.add('hidden');
@@ -777,9 +804,9 @@
         wsArea.addRow(row);
       }
 
-      const wsConf = wb.addWorksheet('Confronto annate');
+      const wsConf = wb.addWorksheet('Confronto periodi');
       meta.forEach((r) => wsConf.addRow(r));
-      wsConf.addRow(['Annata', 'In corso', 'Ricavi certi', 'Quota stimata (stima)', 'Costi', 'Margine']);
+      wsConf.addRow(['Periodo', 'In corso', 'Ricavi certi', 'Quota stimata (stima)', 'Costi', 'Margine']);
       for (const r of exportData.confrontoAnnate || []) {
         wsConf.addRow([r.annata, r.inCorso ? 'sì' : '', r.ricaviCerti, r.quotaStimataStima, r.costi, r.margine]);
       }
@@ -822,18 +849,11 @@
     document.getElementById('drawer-next')?.addEventListener('click', () => navigateArea(1));
     btnExport.addEventListener('click', () => { exportExcel().catch((e) => console.error(LOG, e)); });
 
-    selMode.addEventListener('change', () => {
-      fillYearSelect();
-      syncPeriodUi();
-      refreshReport();
-    });
-    selYear.addEventListener('change', () => { syncPeriodUi(); refreshReport(); });
     window.addEventListener('resize', () => {
       if (!selectedAreaId || !cached) return;
       openAreaDetail(selectedAreaId);
     });
 
-    fillYearSelect();
     syncPeriodUi();
 
     onAuthStateChanged(auth, async (user) => {
@@ -842,9 +862,11 @@
         window.location.href = await loginPageUrl('../../../core/auth/login-standalone.html');
         return;
       }
+      authUid = user.uid;
       const userData = await getDocumentData('users', user.uid);
       if (!userData) { showGate('Profilo utente non trovato.'); return; }
       if (userData.tenantId) setCurrentTenantId(userData.tenantId);
+      periodoBinder.applyStorageAfterAuth();
 
       const okReport = await hasReportModuleAccess();
       if (!okReport) {

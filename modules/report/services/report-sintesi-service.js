@@ -233,7 +233,7 @@ export function assembleSintesiReport(input = {}) {
       byArea.push({
         id,
         label: labelAreaSintesi(id),
-        hrefDedicato: hrefReportDedicato(id),
+        hrefDedicato: hrefReportDedicato(id, input.periodoStato || null),
         ricaviCerti: a.ricaviCerti,
         quotaStimata: a.quotaStimata,
         costi: a.costi,
@@ -255,11 +255,14 @@ export function assembleSintesiReport(input = {}) {
     }
   }
 
-  if (corrente && corrente.inCorso) {
-    notesExtra.push('Annata in corso: il confronto è con annate intere precedenti.');
+  if (corrente && corrente.inCorso && precedente) {
+    notesExtra.push('Periodo in corso: il confronto è con periodi interi precedenti.');
   }
   if (serieAnnate.length > 2) {
-    notesExtra.push('Costi e margine delle annate più vecchie non sono caricati (solo scelta e precedente).');
+    notesExtra.push('Costi e margine dei periodi più vecchi non sono caricati (solo scelta e precedente).');
+  }
+  if (corrente && corrente.senzaConfronto) {
+    confronto.messaggioPrecedente = 'Nessun confronto in modalità Intervallo';
   }
 
   const kpi = {
