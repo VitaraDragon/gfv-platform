@@ -226,6 +226,50 @@ describe('report-periodo differenze preservate', () => {
   });
 });
 
+/** Nomi esportati da report-time-range.js (devono essere importati se usati come `nome(`). */
+const TIME_RANGE_EXPORTS = [
+  'labelAnnata',
+  'getAgrarianYearBounds',
+  'getAgrarianBoundsByEndYear',
+  'getSolarYearBounds',
+  'annoRiferimentoCorrente',
+  'annoRiferimentoOptions',
+  'formatRangeIt',
+  'labelCampagna',
+  'getCampagnaBounds',
+  'campagnaCorrente',
+  'campagnaOptions',
+  'buildCampagne'
+];
+
+/**
+ * @param {string} source
+ * @returns {Set<string>}
+ */
+function importedNamesFromSource(source) {
+  const names = new Set();
+  const re = /import\s*\{([^}]*)\}\s*from\s*['"][^'"]+['"]/g;
+  let m;
+  while ((m = re.exec(source))) {
+    for (const part of m[1].split(',')) {
+      const raw = part.trim();
+      if (!raw) continue;
+      const id = raw.split(/\s+as\s+/i)[0].trim();
+      if (id) names.add(id);
+    }
+  }
+  return names;
+}
+
+/**
+ * @param {string} source
+ * @param {string} name
+ * @returns {boolean}
+ */
+function hasLocalFunction(source, name) {
+  return new RegExp(`function\\s+${name}\\s*\\(`).test(source);
+}
+
 describe('report-periodo viste migrate', () => {
   it('ogni vista importa report-periodo.js e non contiene più le copie legacy', () => {
     const forbidden = [
@@ -243,6 +287,21 @@ describe('report-periodo viste migrate', () => {
       }
       if (/function\s+fillYearSelect\s*\(\s*\)\s*\{[\s\S]*?annoRiferimentoOptions/.test(src)) {
         bad.push(`${rel}: fillYearSelect ancora locale con annoRiferimentoOptions`);
+      }
+    }
+    expect(bad, bad.join('\n')).toEqual([]);
+  });
+
+  it('ogni helper report-time-range usato come nome( è importato (o definito in locale)', () => {
+    const bad = [];
+    for (const rel of VIEW_PATHS) {
+      const src = readFileSync(join(root, rel), 'utf8');
+      const imported = importedNamesFromSource(src);
+      for (const name of TIME_RANGE_EXPORTS) {
+        const used = new RegExp(`\\b${name}\\s*\\(`).test(src);
+        if (!used) continue;
+        if (imported.has(name) || hasLocalFunction(src, name)) continue;
+        bad.push(`${rel}: usa ${name}( senza import né definizione locale`);
       }
     }
     expect(bad, bad.join('\n')).toEqual([]);
