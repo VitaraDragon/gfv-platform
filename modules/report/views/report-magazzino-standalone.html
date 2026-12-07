@@ -358,13 +358,11 @@
     import { initializeTenantService, setCurrentTenantId } from '../../../core/services/tenant-service.js';
     import { hasReportModuleAccess } from '../services/report-service.js';
     import { canAccessStrategicReports } from '../js/report-access.js';
+    import { formatRangeIt } from '../js/report-time-range.js';
     import {
-      getAgrarianBoundsByEndYear,
-      getSolarYearBounds,
-      formatRangeIt,
-      annoRiferimentoOptions,
-      annoRiferimentoCorrente
-    } from '../js/report-time-range.js';
+      periodoBounds,
+      riempiSelectAnno
+    } from '../js/report-periodo.js';
     import {
       loadMagazzinoPeriodBundle,
       assembleMagazzinoFromBundle,
@@ -438,33 +436,16 @@
     }
 
     function fillYearSelect() {
-      const modo = selMode.value === 'solar' ? 'solare' : 'agraria';
-      const prev = selYear.value;
-      const opts = annoRiferimentoOptions(new Date(), modo, { n: 8 });
-      selYear.innerHTML = '';
-      for (const opt of opts) {
-        const o = document.createElement('option');
-        o.value = String(opt.value);
-        o.textContent = modo === 'agraria' ? `Annata agraria ${opt.label}` : opt.label;
-        selYear.appendChild(o);
-      }
-      if (prev && [...selYear.options].some((o) => o.value === prev)) selYear.value = prev;
-      else selYear.value = String(annoRiferimentoCorrente(new Date(), modo));
+      riempiSelectAnno({ pageId: 'magazzino', selMode, selYear });
     }
 
     function currentPeriodBounds() {
-      const mode = selMode.value;
-      if (mode === 'custom') {
-        let a = dateFrom.value ? new Date(dateFrom.value + 'T00:00:00') : new Date();
-        let b = dateTo.value ? new Date(dateTo.value + 'T23:59:59.999') : new Date();
-        if (a > b) { const x = a; a = b; b = x; }
-        return { start: a, end: b, label: formatRangeIt(a, b) };
-      }
-      const refY = parseInt(selYear.value, 10) || annoRiferimentoCorrente(new Date(), mode === 'solar' ? 'solare' : 'agraria');
-      if (mode === 'solar') {
-        return getSolarYearBounds(new Date(refY, 5, 15));
-      }
-      return getAgrarianBoundsByEndYear(refY);
+      return periodoBounds('magazzino', {
+        modo: selMode.value,
+        anno: selYear.value,
+        da: dateFrom.value,
+        a: dateTo.value
+      });
     }
 
     function updatePeriodUi() {
