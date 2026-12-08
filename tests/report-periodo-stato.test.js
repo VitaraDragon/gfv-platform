@@ -209,6 +209,48 @@ describe('stato URL / storage precedenza', () => {
     expect(other.source).toBe('default');
   });
 
+  it('PR3: campagna e anno condiviso Vigneto/Terreni validi su Frutteto/Economici/Manodopera', () => {
+    const nowPr3 = noonLocal('2026-12-08');
+    for (const pageId of ['frutteto', 'economici', 'manodopera']) {
+      expect(validatePeriodoStato(pageId, { modo: 'campagna', anno: 2026 }, nowPr3)).toMatchObject({
+        modo: 'campagna',
+        anno: 2026
+      });
+      expect(validatePeriodoStato(pageId, { modo: 'agrarian', anno: 2016 }, nowPr3)).toMatchObject({
+        modo: 'agrarian',
+        anno: 2016
+      });
+      // oltre le 12 opzioni (es. 2013 con now 2026 → 14 anni fa)
+      expect(validatePeriodoStato(pageId, { modo: 'agrarian', anno: 2013 }, nowPr3)).toBeNull();
+
+      const key = reportPeriodoStorageKey('t1', 'u1');
+      const storage = memoryStorage({
+        [key]: JSON.stringify({ modo: 'agrarian', anno: 2016, da: '', a: '' })
+      });
+      const fromStore = resolvePeriodoStato({
+        pageId,
+        search: 'modo=nope&anno=2099',
+        storage,
+        tenantId: 't1',
+        uid: 'u1',
+        now: nowPr3
+      });
+      expect(fromStore.source).toBe('storage');
+      expect(fromStore.stato.anno).toBe(2016);
+
+      const fromUrl = resolvePeriodoStato({
+        pageId,
+        search: '?modo=agrarian&anno=2016',
+        storage: memoryStorage(),
+        tenantId: 't1',
+        uid: 'u1',
+        now: nowPr3
+      });
+      expect(fromUrl.source).toBe('url');
+      expect(fromUrl.stato.anno).toBe(2016);
+    }
+  });
+
   it('senza tenant/uid niente lettura/scrittura; storage che lancia', () => {
     expect(reportPeriodoStorageKey(null, 'u')).toBeNull();
     const throwing = {

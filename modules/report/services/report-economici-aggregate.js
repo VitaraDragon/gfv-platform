@@ -1656,7 +1656,8 @@ export function assembleEconomiciReport(input = {}, filters = {}) {
   const allVoci = input.voci || buildEconomiciVoci(input);
   const { rows, notes } = aggregateEconomiciRows(lines, filters);
   const voci = filterEconomiciVoci(allVoci, filters);
-  const oreSenzaLines = (lines || []).reduce((s, l) => s + (Number(l && l.oreSenzaTariffa) || 0), 0);
+  // Stesso perimetro della tabella filtrata (non tutte le lines grezze)
+  const oreSenzaLines = (rows || []).reduce((s, r) => s + (Number(r && r.oreSenzaTariffa) || 0), 0);
   /** @type {string[]} */
   const notesOut = [...(notes || [])];
   if (oreSenzaLines > 0) {
