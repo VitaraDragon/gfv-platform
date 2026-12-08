@@ -16,7 +16,8 @@ import {
 } from './report-economici-aggregate.js';
 import {
   aggregaRicaviPerModulo,
-  quotaStimataConferimenti
+  quotaStimataConferimenti,
+  NOTA_RICAVI_RACCOLTA
 } from './report-ricavi-registro.js';
 
 /** 1 quintale = 100 kg */
@@ -957,6 +958,7 @@ export function assembleFruttetoReport(input = {}, filters = {}) {
   /** @type {string[]} */
   const notes = [
     'Ricavi certi dal registro Vendite ed entrate (solo vendite di prodotto collegate, imponibile IVA esclusa; niente stime). Margine calcolato solo sui ricavi certi.',
+    NOTA_RICAVI_RACCOLTA,
     'Costi del periodo (stesse regole del modulo Frutteto, filtrate per data).'
   ];
 

@@ -282,7 +282,8 @@ export async function loadFruttetoPeriodBundle(start, end, opts = {}) {
   let entrateDisponibili = true;
   try {
     const { getAllEntrate } = await import('../../../core/services/entrate-service.js');
-    entrate = await getAllEntrate() || [];
+    const { arricchisciEntrateConDataRicavo } = await import('./report-ricavi-raccolta.js');
+    entrate = await arricchisciEntrateConDataRicavo(await getAllEntrate() || []);
   } catch (e) {
     console.warn('[report-frutteto] entrate', e && e.message);
     entrate = [];
