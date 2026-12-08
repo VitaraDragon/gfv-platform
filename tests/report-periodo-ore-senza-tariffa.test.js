@@ -17,6 +17,52 @@ import {
 } from '../modules/report/services/report-economici-aggregate.js';
 import { assembleManodoperaReport } from '../modules/report/services/report-manodopera-aggregate.js';
 import { assembleFruttetoReport } from '../modules/report/services/report-frutteto-aggregate.js';
+import { assembleMacchineReport } from '../modules/report/services/report-macchine-aggregate.js';
+import {
+  assembleContoTerziReport,
+  countPreventiviByStato
+} from '../modules/report/services/report-conto-terzi-aggregate.js';
+import {
+  assembleMagazzinoReport,
+  prepareMagazzinoExportData
+} from '../modules/report/services/report-magazzino-aggregate.js';
+import { filtraEntrate } from '../core/models/Entrata.js';
+
+/**
+ * Specchio della logica in assembleContoTerziFromBundle (service):
+ * enrichment su preventivi (anche collegati), KPI stato solo su preventiviInRange.
+ */
+function assembleContoTerziFromBundleLike(bundle, filters = {}) {
+  const report = assembleContoTerziReport({
+    lavori: bundle.lavori || [],
+    costiByLavoroId: bundle.costiByLavoroId || new Map(),
+    preventivi: bundle.preventivi || [],
+    clienti: bundle.clienti || [],
+    terreni: bundle.terreni || [],
+    movimenti: bundle.movimenti || [],
+    prodotti: bundle.prodotti || []
+  }, filters);
+  const preventiviKpi = Array.isArray(bundle.preventiviInRange)
+    ? bundle.preventiviInRange
+    : (bundle.preventivi || []);
+  const preventiviFiltrati = preventiviKpi.filter((p) => {
+    if (!p) return false;
+    if (filters.clienteId && String(p.clienteId || '') !== String(filters.clienteId)) return false;
+    if (filters.tipoLavoro && String(p.tipoLavoro || '') !== String(filters.tipoLavoro)) return false;
+    if (filters.statoPreventivo) {
+      if (filters.statoPreventivo === '__senza__') return false;
+      if (String(p.stato || '') !== String(filters.statoPreventivo)) return false;
+    }
+    return true;
+  });
+  const count = countPreventiviByStato(preventiviFiltrati);
+  if (report.kpi) {
+    report.kpi.preventiviInAttesa = count.inAttesa || 0;
+    report.kpi.preventiviAccettati = count.accettati || 0;
+    report.kpi.preventiviRifiutatiOScaduti = count.rifiutatiOScaduti || 0;
+  }
+  return report;
+}
 
 function noonLocal(ymd) {
   const [y, m, d] = ymd.split('-').map(Number);
@@ -237,9 +283,12 @@ describe('ore senza tariffa nel periodo — PR3 Frutteto/Economici/Manodopera', 
           expect(labour.oreSenzaTariffa).toBe(9);
         } else if (stato.modo === 'campagna') {
           expect(labour.oreSenzaTariffa).toBe(16);
-        } else {
-          // agrarian / solar: almeno le ore in-range (esclude 10h ago 2025)
-          expect(labour.oreSenzaTariffa).toBeLessThan(10 + 7 + 5 + 4 + 9);
+        } else if (stato.modo === 'agrarian') {
+          // 11/11/2025–10/11/2026: 4+5+9 = 18 (escluse 10 ago + 7 ott)
+          expect(labour.oreSenzaTariffa).toBe(18);
+        } else if (stato.modo === 'solar') {
+          // 2026: 5+9 = 14
+          expect(labour.oreSenzaTariffa).toBe(14);
         }
 
         if (pageId === 'economici') {
@@ -389,5 +438,249 @@ describe('ore senza tariffa nel periodo — PR3 Frutteto/Economici/Manodopera', 
     expect(byMele.rows).toHaveLength(1);
     expect(byMele.oreSenzaTariffa).toBe(7);
     expect(byMele.notes.some((n) => /7 h senza tariffa escluse/.test(n))).toBe(true);
+  });
+});
+
+describe('ore / periodo — PR4 Macchine/Magazzino/Conto terzi/Entrate', () => {
+  const now = noonLocal('2026-12-07');
+  const expectedByModo = {
+    agrarian: 18,
+    campagna: 16,
+    solar: 14,
+    custom: 9
+  };
+  const modi = [
+    { modo: 'agrarian', anno: 2026 },
+    { modo: 'campagna', anno: 2026 },
+    { modo: 'solar', anno: 2026 },
+    { modo: 'custom', da: '2025-12-15', a: '2026-01-15' }
+  ];
+
+  for (const pageId of ['macchine', 'magazzino', 'conto-terzi', 'entrate']) {
+    for (const stato of modi) {
+      const key = stato.modo === 'custom' ? 'custom' : stato.modo;
+      it(`${pageId} ${stato.modo}: ore fuori periodo escluse (= ${expectedByModo[key]})`, () => {
+        const b = periodoBounds(pageId, stato, now);
+        const periodo = isoBoundsFromPeriod(b.start, b.end);
+        const labour = costiFromOreBundle(lavoro, oreDocs, ctxNoTariff(), { periodo });
+        expect(labour.oreSenzaTariffa).toBe(expectedByModo[key]);
+      });
+    }
+  }
+
+  it('Conto terzi: ore senza tariffa per cliente nel filtro (caratterizzazione base)', () => {
+    const lavori = [
+      {
+        id: 'l1', clienteId: 'c1', terrenoId: 't1', tipoLavoro: 'A',
+        dataInizio: '2026-01-10', stato: 'completato', preventivoId: null
+      },
+      {
+        id: 'l2', clienteId: 'c2', terrenoId: 't1', tipoLavoro: 'B',
+        dataInizio: '2026-01-10', stato: 'completato', preventivoId: null
+      }
+    ];
+    const costiByLavoroId = new Map([
+      ['l1', { ore: 5, oreSenzaTariffa: 5, costoManodopera: null, missingManodopera: true, costoMacchine: 0, missingMacchine: false }],
+      ['l2', { ore: 7, oreSenzaTariffa: 7, costoManodopera: null, missingManodopera: true, costoMacchine: 0, missingMacchine: false }]
+    ]);
+    const clienti = [
+      { id: 'c1', ragioneSociale: 'Cliente 1' },
+      { id: 'c2', ragioneSociale: 'Cliente 2' }
+    ];
+    const all = assembleContoTerziReport({
+      lavori, costiByLavoroId, preventivi: [], clienti, terreni: [], movimenti: [], prodotti: []
+    });
+    expect(all.notes.some((n) => /12 h senza tariffa escluse/.test(n))).toBe(true);
+    expect(all.kpi.oreSenzaTariffa).toBe(12);
+
+    const c1 = assembleContoTerziReport({
+      lavori, costiByLavoroId, preventivi: [], clienti, terreni: [], movimenti: [], prodotti: []
+    }, { clienteId: 'c1' });
+    expect(c1.notes.some((n) => /5 h senza tariffa escluse/.test(n))).toBe(true);
+    expect(c1.kpi.oreSenzaTariffa).toBe(5);
+
+    const c2 = assembleContoTerziReport({
+      lavori, costiByLavoroId, preventivi: [], clienti, terreni: [], movimenti: [], prodotti: []
+    }, { clienteId: 'c2' });
+    expect(c2.notes.some((n) => /7 h senza tariffa escluse/.test(n))).toBe(true);
+    expect(c2.kpi.oreSenzaTariffa).toBe(7);
+  });
+
+  it('Macchine: filtro macchinaId → nota ore da validare solo del mezzo (caratterizzazione base)', () => {
+    const linesDaValidare = [
+      { macchinaId: 'm1', terrenoId: 't1', ore: 3, tipoMezzo: 'trattore', dataIso: '2026-01-10' },
+      { macchinaId: 'm2', terrenoId: 't1', ore: 4, tipoMezzo: 'trattore', dataIso: '2026-01-10' }
+    ];
+    const all = assembleMacchineReport({
+      lines: [],
+      linesDaValidare,
+      macchineMetaById: new Map([
+        ['m1', { nome: 'T1', tipo: 'trattore' }],
+        ['m2', { nome: 'T2', tipo: 'trattore' }]
+      ]),
+      carburanteByMacchinaId: new Map(),
+      guastiByMacchinaId: new Map()
+    });
+    expect(all.notes.some((n) => /7 ore macchina ancora da validare/.test(n))).toBe(true);
+
+    const m1 = assembleMacchineReport({
+      lines: [],
+      linesDaValidare,
+      macchineMetaById: new Map([
+        ['m1', { nome: 'T1', tipo: 'trattore' }],
+        ['m2', { nome: 'T2', tipo: 'trattore' }]
+      ]),
+      carburanteByMacchinaId: new Map(),
+      guastiByMacchinaId: new Map()
+    }, { macchinaId: 'm1' });
+    expect(m1.notes.some((n) => /^3 ore macchina ancora da validare/.test(n))).toBe(true);
+    expect(m1.notes.some((n) => /7 ore macchina/.test(n))).toBe(false);
+
+    const m2 = assembleMacchineReport({
+      lines: [],
+      linesDaValidare,
+      macchineMetaById: new Map([
+        ['m1', { nome: 'T1', tipo: 'trattore' }],
+        ['m2', { nome: 'T2', tipo: 'trattore' }]
+      ]),
+      carburanteByMacchinaId: new Map(),
+      guastiByMacchinaId: new Map()
+    }, { macchinaId: 'm2' });
+    expect(m2.notes.some((n) => /^4 ore macchina ancora da validare/.test(n))).toBe(true);
+  });
+
+  it('D5 Magazzino: nota giacenza attuale sempre presente (report + Excel Note)', () => {
+    const report = assembleMagazzinoReport({
+      movimenti: [],
+      prodotti: [],
+      usciteEscluseEconomici: []
+    });
+    expect(report.notes.some((n) => /giacenza attuale in anagrafica, non storica al periodo/.test(n))).toBe(true);
+    const exp = prepareMagazzinoExportData(report);
+    const noteText = JSON.stringify(exp);
+    expect(noteText).toMatch(/giacenza attuale in anagrafica, non storica al periodo/);
+  });
+
+  it('D6: lavoro nel periodo + preventivo fuori date → ricavo se collegato; KPI solo inRange', () => {
+    const prev = {
+      id: 'prev1',
+      numero: 'PREV-OUT',
+      clienteId: 'c1',
+      lavoroId: 'lav1',
+      stato: 'accettato_manager',
+      totale: 800,
+      dataAccettazione: '2025-10-15',
+      dataInvio: '2025-10-01',
+      tipoLavoro: 'Aratura'
+    };
+    const lav = {
+      id: 'lav1',
+      clienteId: 'c1',
+      terrenoId: 't1',
+      tipoLavoro: 'Aratura',
+      dataInizio: '2026-12-01',
+      preventivoId: 'prev1',
+      stato: 'completato',
+      superficieTotaleLavorata: 2
+    };
+    const costi = new Map([
+      ['lav1', {
+        ore: 2, oreSenzaTariffa: 0, costoManodopera: 20,
+        missingManodopera: false, costoMacchine: 0, missingMacchine: false
+      }]
+    ]);
+    const clienti = [{ id: 'c1', ragioneSociale: 'CT' }];
+    const terreni = [{ id: 't1', nome: 'Campo', superficie: 2 }];
+
+    // Sintomo base: senza preventivo nella lista → senza ricavo
+    const missing = assembleContoTerziFromBundleLike({
+      lavori: [lav],
+      costiByLavoroId: costi,
+      preventivi: [],
+      preventiviInRange: [],
+      clienti,
+      terreni,
+      movimenti: [],
+      prodotti: []
+    });
+    expect(missing.lavori[0].senzaPreventivo).toBe(true);
+    expect(missing.lavori[0].ricavo).toBeNull();
+
+    // Correzione: preventivo collegato presente → ricavo; KPI stato invariati (0 in range)
+    const fixed = assembleContoTerziFromBundleLike({
+      lavori: [lav],
+      costiByLavoroId: costi,
+      preventivi: [prev],
+      preventiviInRange: [],
+      clienti,
+      terreni,
+      movimenti: [],
+      prodotti: []
+    });
+    expect(fixed.lavori[0].senzaPreventivo).toBe(false);
+    expect(fixed.lavori[0].ricavo).toBe(800);
+    expect(fixed.kpi.preventiviAccettati).toBe(0);
+    expect(fixed.kpi.preventiviInAttesa).toBe(0);
+
+    const withRange = assembleContoTerziFromBundleLike({
+      lavori: [lav],
+      costiByLavoroId: costi,
+      preventivi: [prev],
+      preventiviInRange: [prev],
+      clienti,
+      terreni,
+      movimenti: [],
+      prodotti: []
+    });
+    expect(withRange.kpi.preventiviAccettati).toBe(1);
+  });
+
+  it('Entrate filtraEntrate: bounds 4 modalità, bordi inclusi; incassato indipendente da dataIncasso; invertito scambiato', () => {
+    const items = [
+      { data: '2025-11-10', tipo: 'altro', importo: 1, incassato: false },
+      { data: '2025-11-11', tipo: 'altro', importo: 2, incassato: true, dataIncasso: '2027-01-01' },
+      { data: '2026-11-10', tipo: 'altro', importo: 3, incassato: false, dataIncasso: '2025-01-01' },
+      { data: '2026-11-11', tipo: 'altro', importo: 4, incassato: true }
+    ];
+    const agrarian = periodoBounds('entrate', { modo: 'agrarian', anno: 2026 }, now);
+    const pa = isoBoundsFromPeriod(agrarian.start, agrarian.end);
+    expect(pa.isoFrom).toBe('2025-11-11');
+    expect(pa.isoTo).toBe('2026-11-10');
+    const listAgr = filtraEntrate(items, { start: pa.isoFrom, end: pa.isoTo });
+    expect(listAgr.map((i) => i.data)).toEqual(['2025-11-11', '2026-11-10']);
+    expect(listAgr.filter((i) => i.incassato).map((i) => i.data)).toEqual(['2025-11-11']);
+
+    const campagna = isoBoundsFromPeriod(
+      periodoBounds('entrate', { modo: 'campagna', anno: 2026 }, now).start,
+      periodoBounds('entrate', { modo: 'campagna', anno: 2026 }, now).end
+    );
+    expect(campagna.isoFrom).toBe('2025-09-01');
+    expect(campagna.isoTo).toBe('2026-08-31');
+
+    const solarB = periodoBounds('entrate', { modo: 'solar', anno: 2026 }, now);
+    const solar = isoBoundsFromPeriod(solarB.start, solarB.end);
+    const listS = filtraEntrate([
+      { data: '2025-12-31', importo: 1 },
+      { data: '2026-01-01', importo: 2 },
+      { data: '2026-12-31', importo: 3 },
+      { data: '2027-01-01', importo: 4 }
+    ], { start: solar.isoFrom, end: solar.isoTo });
+    expect(listS.map((i) => i.data)).toEqual(['2026-01-01', '2026-12-31']);
+
+    const inv = periodoBounds('entrate', {
+      modo: 'custom',
+      da: '2026-06-15',
+      a: '2026-03-01'
+    }, now);
+    const pi = isoBoundsFromPeriod(inv.start, inv.end);
+    expect(pi.isoFrom).toBe('2026-03-01');
+    expect(pi.isoTo).toBe('2026-06-15');
+    const listInv = filtraEntrate([
+      { data: '2026-02-28', importo: 1 },
+      { data: '2026-03-01', importo: 2 },
+      { data: '2026-06-15', importo: 3 },
+      { data: '2026-06-16', importo: 4 }
+    ], { start: pi.isoFrom, end: pi.isoTo });
+    expect(listInv.map((i) => i.data)).toEqual(['2026-03-01', '2026-06-15']);
   });
 });

@@ -89,44 +89,24 @@ export const REPORT_PERIODO_PAGINE = Object.freeze({
     custom: CUSTOM_MIGRATE
   }),
   macchine: Object.freeze({
-    modi: Object.freeze(['agrarian', 'solar', 'custom']),
-    anniN: 8,
-    custom: Object.freeze({
-      mancanti: 'oggi',
-      fineMs: 999,
-      scambia: true,
-      labelVuota: null
-    })
+    modi: MODI_4,
+    anniN: 12,
+    custom: CUSTOM_MIGRATE
   }),
   magazzino: Object.freeze({
-    modi: Object.freeze(['agrarian', 'solar', 'custom']),
-    anniN: 8,
-    custom: Object.freeze({
-      mancanti: 'oggi',
-      fineMs: 999,
-      scambia: true,
-      labelVuota: null
-    })
+    modi: MODI_4,
+    anniN: 12,
+    custom: CUSTOM_MIGRATE
   }),
   'conto-terzi': Object.freeze({
-    modi: Object.freeze(['agrarian', 'solar', 'custom']),
-    anniN: 8,
-    custom: Object.freeze({
-      mancanti: 'oggi',
-      fineMs: 0,
-      scambia: false,
-      labelVuota: null
-    })
+    modi: MODI_4,
+    anniN: 12,
+    custom: CUSTOM_MIGRATE
   }),
   entrate: Object.freeze({
-    modi: Object.freeze(['agrarian', 'solar', 'custom']),
-    anniN: 8,
-    custom: Object.freeze({
-      mancanti: 'annata',
-      fineMs: 0,
-      scambia: false,
-      labelVuota: 'Intervallo personalizzato'
-    })
+    modi: MODI_4,
+    anniN: 12,
+    custom: CUSTOM_MIGRATE
   })
 });
 

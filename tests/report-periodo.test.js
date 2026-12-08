@@ -75,8 +75,13 @@ const VIEW_PATHS = [
   'core/admin/entrate-standalone.html'
 ];
 
-/** PR3: Frutteto/Economici/Manodopera divergono dalla fixture (anni 8→12 + Intervallo CUSTOM_MIGRATE). */
+/**
+ * Pagine migrate a MODI_4 + CUSTOM_MIGRATE + anniN 12: divergono dalla fixture legacy
+ * (opzioni 8→12 e Intervallo). Sintesi resta nella fixture (anniN 8); Vigneto/Terreni già allineati.
+ */
 const PR3_PAGES = new Set(['frutteto', 'economici', 'manodopera']);
+const PR4_PAGES = new Set(['macchine', 'magazzino', 'conto-terzi', 'entrate']);
+const FIXTURE_SKIP = new Set([...PR3_PAGES, ...PR4_PAGES]);
 
 describe('report-periodo invarianza vs fixture legacy', () => {
   it('contiene tutte le 10 pagine della fixture', () => {
@@ -84,8 +89,8 @@ describe('report-periodo invarianza vs fixture legacy', () => {
   });
 
   for (const pageId of Object.keys(fixture.pages)) {
-    // Escluse: opzioni anno 12 vs 8 e Intervallo PR2 (CUSTOM_MIGRATE); vedi describe PR3 sotto.
-    if (PR3_PAGES.has(pageId)) continue;
+    // Escluse: opzioni anno 12 vs 8 e Intervallo PR2 (CUSTOM_MIGRATE); vedi describe PR3/PR4 sotto.
+    if (FIXTURE_SKIP.has(pageId)) continue;
     const pageFix = fixture.pages[pageId];
 
     describe(pageId, () => {
@@ -184,19 +189,15 @@ describe('report-periodo differenze preservate', () => {
     expect(periodoAnnoOptions('sintesi', 'agrarian', now)).toHaveLength(8);
   });
 
-  it('Frutteto/Entrate custom mancanti → annata corrente', () => {
-    // 2026-12-07 → anno rif. agraria 2027 → 11/11/2026 – 10/11/2027
-    const f = periodoBounds('frutteto', { modo: 'custom', da: '', a: '' }, now);
-    const e = periodoBounds('entrate', { modo: 'custom', da: '', a: '' }, now);
-    expect(serializeLocal(f.start)).toBe('2026-11-11 00:00:00.000');
-    expect(serializeLocal(f.end)).toBe('2027-11-10 23:59:59.999');
-    expect(serializeLocal(e.start)).toEqual(serializeLocal(f.start));
-    expect(serializeLocal(e.end)).toEqual(serializeLocal(f.end));
-  });
-
-  it('Economici/Manodopera: Intervallo PR2; Macchine/Magazzino restano legacy', () => {
-    // PR3: Economici/Manodopera = CUSTOM_MIGRATE (scambio con orari normalizzati)
-    for (const pageId of ['economici', 'manodopera']) {
+  it('tutte le 10 pagine seguono la regola PR2 (CUSTOM_MIGRATE); nessuna legacy', () => {
+    for (const pageId of Object.keys(REPORT_PERIODO_PAGINE)) {
+      expect([...REPORT_PERIODO_PAGINE[pageId].modi]).toEqual(['agrarian', 'campagna', 'solar', 'custom']);
+      expect(REPORT_PERIODO_PAGINE[pageId].custom).toMatchObject({
+        mancanti: 'annata',
+        fineMs: 999,
+        scambia: true,
+        labelVuota: null
+      });
       const inv = periodoBounds(pageId, {
         modo: 'custom',
         da: '2026-06-15',
@@ -208,30 +209,6 @@ describe('report-periodo differenze preservate', () => {
       expect(serializeLocal(empty.start)).toBe('2026-11-11 00:00:00.000');
       expect(serializeLocal(empty.end)).toBe('2027-11-10 23:59:59.999');
     }
-    // Legacy: Macchine/Magazzino — scambio grezzo + mancanti oggi
-    const invMac = periodoBounds('macchine', {
-      modo: 'custom',
-      da: '2026-06-15',
-      a: '2026-03-01'
-    }, now);
-    expect(serializeLocal(invMac.start)).toBe('2026-03-01 23:59:59.999');
-    expect(serializeLocal(invMac.end)).toBe('2026-06-15 00:00:00.000');
-    const emptyMac = periodoBounds('macchine', { modo: 'custom', da: '', a: '' }, now);
-    expect(serializeLocal(emptyMac.start)).toBe(serializeLocal(now));
-    expect(serializeLocal(emptyMac.end)).toBe(serializeLocal(now));
-    const emptyMag = periodoBounds('magazzino', { modo: 'custom', da: '', a: '' }, now);
-    expect(serializeLocal(emptyMag.start)).toBe(serializeLocal(now));
-    expect(serializeLocal(emptyMag.end)).toBe(serializeLocal(now));
-  });
-
-  it('Conto terzi: oggi, nessuno scambio, senza ms', () => {
-    const inv = periodoBounds('conto-terzi', {
-      modo: 'custom',
-      da: '2026-06-15',
-      a: '2026-03-01'
-    }, now);
-    expect(serializeLocal(inv.start)).toBe('2026-06-15 00:00:00.000');
-    expect(serializeLocal(inv.end)).toBe('2026-03-01 23:59:59.000');
   });
 
   it('Terreni: 4 modalità; campagna come modo', () => {
@@ -305,80 +282,91 @@ const PR3_VIEW_PATHS = [
   'modules/report/views/report-manodopera-standalone.html'
 ];
 
-describe('report-periodo PR3 Frutteto/Economici/Manodopera', () => {
-  const now = noonLocal('2026-12-07');
-  const pages = ['frutteto', 'economici', 'manodopera'];
+const PR4_VIEW_PATHS = [
+  'modules/report/views/report-macchine-standalone.html',
+  'modules/report/views/report-magazzino-standalone.html',
+  'modules/report/views/report-conto-terzi-standalone.html',
+  'core/admin/entrate-standalone.html'
+];
 
-  it('modi = 4 (agrarian, campagna, solar, custom)', () => {
+function assertModi4AndIntervalloLikeSintesi(pages, now) {
+  for (const pageId of pages) {
+    expect([...REPORT_PERIODO_PAGINE[pageId].modi]).toEqual(['agrarian', 'campagna', 'solar', 'custom']);
+  }
+  for (const modo of ['agrarian', 'campagna', 'solar']) {
+    const vignetoOpts = periodoAnnoOptions('vigneto', modo, now).map((o) => ({
+      value: String(o.value),
+      text: o.text
+    }));
+    expect(vignetoOpts).toHaveLength(12);
     for (const pageId of pages) {
-      expect([...REPORT_PERIODO_PAGINE[pageId].modi]).toEqual(['agrarian', 'campagna', 'solar', 'custom']);
-    }
-  });
-
-  it('opzioni anno = Vigneto (12) in annata/campagna/solare', () => {
-    for (const modo of ['agrarian', 'campagna', 'solar']) {
-      const vignetoOpts = periodoAnnoOptions('vigneto', modo, now).map((o) => ({
+      const opts = periodoAnnoOptions(pageId, modo, now).map((o) => ({
         value: String(o.value),
         text: o.text
       }));
-      expect(vignetoOpts).toHaveLength(12);
-      for (const pageId of pages) {
-        const opts = periodoAnnoOptions(pageId, modo, now).map((o) => ({
-          value: String(o.value),
-          text: o.text
-        }));
-        expect(opts).toEqual(vignetoOpts);
-      }
+      expect(opts).toEqual(vignetoOpts);
     }
-  });
-
-  it('bounds agrarian/solar invariati vs fixture (default/first/middle)', () => {
-    for (const pageId of pages) {
-      const pageFix = fixture.pages[pageId];
-      for (const clockSnap of pageFix.clocks) {
-        const clockNow = noonLocal(clockSnap.clock);
-        for (const modo of ['agrarian', 'solar']) {
-          const modeSnap = clockSnap.byMode[modo];
-          expect(serializeBounds(periodoBounds(pageId, {
-            modo,
-            anno: modeSnap.defaultYear
-          }, clockNow))).toEqual(modeSnap.cases.default);
-          for (const key of ['first', 'middle']) {
-            const c = modeSnap.cases[key];
-            expect(serializeBounds(periodoBounds(pageId, { modo, anno: c.year }, clockNow)))
-              .toEqual(c.bounds);
-          }
+  }
+  for (const pageId of pages) {
+    const pageFix = fixture.pages[pageId];
+    for (const clockSnap of pageFix.clocks) {
+      const clockNow = noonLocal(clockSnap.clock);
+      for (const modo of ['agrarian', 'solar']) {
+        const modeSnap = clockSnap.byMode[modo];
+        expect(serializeBounds(periodoBounds(pageId, {
+          modo,
+          anno: modeSnap.defaultYear
+        }, clockNow))).toEqual(modeSnap.cases.default);
+        for (const key of ['first', 'middle']) {
+          const c = modeSnap.cases[key];
+          expect(serializeBounds(periodoBounds(pageId, { modo, anno: c.year }, clockNow)))
+            .toEqual(c.bounds);
         }
       }
     }
-  });
-
-  it('Intervallo = Sintesi (vuote / una sola / entrambe / invertite)', () => {
-    const combos = {
-      bothEmpty: ['', ''],
-      onlyFrom: ['2026-03-01', ''],
-      onlyTo: ['', '2026-06-15'],
-      both: ['2026-03-01', '2026-06-15'],
-      inverted: ['2026-06-15', '2026-03-01']
-    };
-    for (const [name, [da, a]] of Object.entries(combos)) {
-      const sintesi = serializeBounds(periodoBounds('sintesi', {
-        modo: 'custom',
-        da,
-        a
-      }, now));
-      for (const pageId of pages) {
-        expect(serializeBounds(periodoBounds(pageId, { modo: 'custom', da, a }, now)))
-          .toEqual(sintesi);
-      }
-    }
-    const inv = periodoBounds('frutteto', {
+  }
+  const combos = {
+    bothEmpty: ['', ''],
+    onlyFrom: ['2026-03-01', ''],
+    onlyTo: ['', '2026-06-15'],
+    both: ['2026-03-01', '2026-06-15'],
+    inverted: ['2026-06-15', '2026-03-01']
+  };
+  for (const [, [da, a]] of Object.entries(combos)) {
+    const sintesi = serializeBounds(periodoBounds('sintesi', {
       modo: 'custom',
-      da: '2026-06-15',
-      a: '2026-03-01'
-    }, now);
-    expect(serializeLocal(inv.start)).toBe('2026-03-01 00:00:00.000');
-    expect(serializeLocal(inv.end)).toBe('2026-06-15 23:59:59.999');
+      da,
+      a
+    }, now));
+    for (const pageId of pages) {
+      expect(serializeBounds(periodoBounds(pageId, { modo: 'custom', da, a }, now)))
+        .toEqual(sintesi);
+    }
+  }
+  const inv = periodoBounds(pages[0], {
+    modo: 'custom',
+    da: '2026-06-15',
+    a: '2026-03-01'
+  }, now);
+  expect(serializeLocal(inv.start)).toBe('2026-03-01 00:00:00.000');
+  expect(serializeLocal(inv.end)).toBe('2026-06-15 23:59:59.999');
+  // Intervallo vuoto = annata corrente (now 2026-12-07 → 11/11/2026 – 10/11/2027)
+  const empty = periodoBounds(pages[0], { modo: 'custom', da: '', a: '' }, now);
+  expect(serializeLocal(empty.start)).toBe('2026-11-11 00:00:00.000');
+  expect(serializeLocal(empty.end)).toBe('2027-11-10 23:59:59.999');
+}
+
+describe('report-periodo PR3 Frutteto/Economici/Manodopera', () => {
+  const now = noonLocal('2026-12-07');
+  it('modi / anni / bounds / Intervallo = Sintesi', () => {
+    assertModi4AndIntervalloLikeSintesi(['frutteto', 'economici', 'manodopera'], now);
+  });
+});
+
+describe('report-periodo PR4 Macchine/Magazzino/Conto terzi/Entrate', () => {
+  const now = noonLocal('2026-12-07');
+  it('modi / anni / bounds / Intervallo = Sintesi (CUSTOM_MIGRATE)', () => {
+    assertModi4AndIntervalloLikeSintesi(['macchine', 'magazzino', 'conto-terzi', 'entrate'], now);
   });
 });
 
@@ -417,16 +405,19 @@ describe('report-periodo viste migrate', () => {
     expect(bad, bad.join('\n')).toEqual([]);
   });
 
-  it('PR3: Frutteto/Economici/Manodopera usano binder; niente prefill 3 mesi né listener periodo locali', () => {
+  it('PR3/PR4: viste migrate usano binder; niente listener periodo locali', () => {
     const bad = [];
-    for (const rel of PR3_VIEW_PATHS) {
+    const reportViews = [...PR3_VIEW_PATHS, ...PR4_VIEW_PATHS.filter((p) => !p.includes('entrate'))];
+    for (const rel of [...reportViews, ...PR4_VIEW_PATHS.filter((p) => p.includes('entrate'))]) {
       const src = readFileSync(join(root, rel), 'utf8');
       if (!/bindReportPeriodo\s*\(/.test(src)) bad.push(`${rel}: manca bindReportPeriodo`);
       if (!/applyStorageAfterAuth\s*\(/.test(src)) bad.push(`${rel}: manca applyStorageAfterAuth`);
-      if (!/id="link-dashboard"/.test(src)) bad.push(`${rel}: manca id link-dashboard`);
+      if (!/getCurrentTenantId/.test(src)) bad.push(`${rel}: manca getCurrentTenantId`);
+      if (!/formatRangeIt/.test(src)) bad.push(`${rel}: manca formatRangeIt`);
+      if (!/periodoBounds/.test(src)) bad.push(`${rel}: manca periodoBounds`);
       if (!/value="campagna"/.test(src)) bad.push(`${rel}: manca option campagna`);
-      if (/setMonth\s*\(\s*[^)]*-\s*3/.test(src) || /getMonth\(\)\s*-\s*3/.test(src)) {
-        bad.push(`${rel}: ancora prefill Intervallo «oggi − 3 mesi»`);
+      if (/function\s+fillYearSelect\s*\(/.test(src) || /function\s+fillYears\s*\(/.test(src)) {
+        bad.push(`${rel}: ancora fillYearSelect/fillYears locale`);
       }
       if (/selMode\.addEventListener\s*\(\s*['"]change['"]/.test(src)) {
         bad.push(`${rel}: listener periodo locale su selMode (deve gestirlo il binder)`);
@@ -434,8 +425,20 @@ describe('report-periodo viste migrate', () => {
       if (/dateFrom\.addEventListener\s*\(\s*['"]change['"]/.test(src)) {
         bad.push(`${rel}: listener periodo locale su dateFrom`);
       }
+      if (!rel.includes('entrate') && !/id="link-dashboard"/.test(src)) {
+        bad.push(`${rel}: manca id link-dashboard`);
+      }
     }
     expect(bad, bad.join('\n')).toEqual([]);
+  });
+
+  it('Entrate: ct-link usa hrefWithPeriodo e statoPerLink', () => {
+    const src = readFileSync(join(root, 'core/admin/entrate-standalone.html'), 'utf8');
+    expect(src).toMatch(/hrefWithPeriodo\s*\(/);
+    expect(src).toMatch(/statoPerLink\s*\(/);
+    expect(src).toMatch(/id="ct-link"/);
+    expect(src).toMatch(/ricavi dei lavori conto terzi nel periodo \(senza IVA\)/);
+    expect(src).toMatch(/data dell’entrata/);
   });
 
   it('ogni helper report-time-range usato come nome( è importato (o definito in locale)', () => {

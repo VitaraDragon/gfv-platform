@@ -160,6 +160,7 @@
             <label for="sel-mode">Tipo periodo</label>
             <select id="sel-mode">
               <option value="agrarian">Annata agraria (11 nov – 10 nov)</option>
+              <option value="campagna">Campagna (1 set – 31 ago)</option>
               <option value="solar">Anno solare</option>
               <option value="custom">Intervallo personalizzato</option>
             </select>
@@ -193,6 +194,9 @@
           </div>
         </div>
         <div class="period-hint" id="period-label"></div>
+        <p class="muted" style="margin-top:8px;" id="period-data-note">
+          Il filtro usa la <strong>data dell’entrata</strong> (non la data di incasso). «Di cui incassate» conta il flag incassato sulle entrate del periodo.
+        </p>
       </div>
 
       <div class="kpi-grid">
@@ -215,7 +219,7 @@
 
       <div id="ct-row" class="ct-row hidden">
         <div>
-          <strong>Conto terzi</strong> (sola lettura) — totale preventivi accettati/pianificati nel periodo
+          <strong>Conto terzi</strong> (sola lettura) — ricavi dei lavori conto terzi nel periodo (senza IVA)
           (preventivo condiviso contato una sola volta):
           <span id="ct-totale">—</span>
         </div>
@@ -559,14 +563,14 @@
     import {
       initializeTenantService,
       setCurrentTenantId,
-      getCurrentTenant
+      getCurrentTenant,
+      getCurrentTenantId
     } from '../services/tenant-service.js';
     import { resolveEffectiveModules } from '../utils/module-access-resolver.js';
     import { formatRangeIt } from '../../modules/report/js/report-time-range.js';
-    import {
-      periodoBounds,
-      riempiSelectAnno
-    } from '../../modules/report/js/report-periodo.js';
+    import { periodoBounds } from '../../modules/report/js/report-periodo.js';
+    import { bindReportPeriodo } from '../../modules/report/js/report-periodo-binder.js';
+    import { hrefWithPeriodo } from '../../modules/report/js/report-periodo-stato.js';
     import {
       getAllEntrate,
       createEntrata,
@@ -615,6 +619,17 @@
     } from './js/entrate-page-controllers.js';
 
     const LOG = '[entrate]';
+    const CT_LINK_BASE = '../../modules/report/views/report-conto-terzi-standalone.html';
+    const selMode = document.getElementById('sel-mode');
+    const selYear = document.getElementById('sel-year');
+    const groupYear = document.getElementById('group-year');
+    const groupFrom = document.getElementById('group-from');
+    const groupTo = document.getElementById('group-to');
+    const dateFrom = document.getElementById('date-from');
+    const dateTo = document.getElementById('date-to');
+    const periodLabel = document.getElementById('period-label');
+    const ctLink = document.getElementById('ct-link');
+
     let allEntrate = [];
     let allAcquirenti = [];
     let allConferimenti = [];
@@ -631,6 +646,7 @@
     let moduliAttivi = [];
     /** Token per ignorare risposte stale di loadContoTerziRow (chiamate concorrenti). */
     let contoTerziLoadToken = 0;
+    let authUid = null;
     /** @type {{ regime: string, aliquote: Array<object>, compensazione: Array<object> }} */
     let ivaConfig = mergeIvaConfig({});
     let skipAliquotaAuto = false;
@@ -812,31 +828,36 @@
       return `${y}-${m}-${day}`;
     }
 
-    function fillYears() {
-      riempiSelectAnno({
-        pageId: 'entrate',
-        selMode: document.getElementById('sel-mode'),
-        selYear: document.getElementById('sel-year')
-      });
-    }
-
     function currentPeriod() {
-      return periodoBounds('entrate', {
-        modo: document.getElementById('sel-mode').value,
-        anno: document.getElementById('sel-year').value,
-        da: document.getElementById('date-from').value,
-        a: document.getElementById('date-to').value
-      });
+      return periodoBounds('entrate', periodoBinder.readStato());
     }
 
-    function syncPeriodUi() {
-      const mode = document.getElementById('sel-mode').value;
-      document.getElementById('group-year').classList.toggle('hidden', mode === 'custom');
-      document.getElementById('group-from').classList.toggle('hidden', mode !== 'custom');
-      document.getElementById('group-to').classList.toggle('hidden', mode !== 'custom');
-      const p = currentPeriod();
-      document.getElementById('period-label').textContent = p.label || formatRangeIt(p.start, p.end);
+    function syncCtLink() {
+      if (!ctLink) return;
+      ctLink.href = hrefWithPeriodo(CT_LINK_BASE, periodoBinder.statoPerLink());
     }
+
+    const periodoBinder = bindReportPeriodo({
+      pageId: 'entrate',
+      els: {
+        selMode,
+        selYear,
+        groupYear,
+        groupFrom,
+        groupTo,
+        dateFrom,
+        dateTo,
+        periodLabel
+      },
+      getAuthIds: () => ({ tenantId: getCurrentTenantId(), uid: authUid }),
+      onPeriodChange: () => {
+        syncCtLink();
+        renderList();
+        loadContoTerziRow();
+      },
+      formatLabel: (p) => p.label || formatRangeIt(p.start, p.end)
+    });
+    syncCtLink();
 
     function filteredList() {
       const p = currentPeriod();
@@ -846,6 +867,17 @@
         tipo: document.getElementById('sel-tipo').value || null,
         coltura: document.getElementById('filtro-coltura').value || null
       });
+    }
+
+    function entrataFuoriPeriodo(dataIso) {
+      const d = dataIso ? String(dataIso).slice(0, 10) : '';
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return false;
+      const p = currentPeriod();
+      const start = isoFromDate(p.start);
+      const end = isoFromDate(p.end);
+      if (start && d < start) return true;
+      if (end && d > end) return true;
+      return false;
     }
 
     function renderKpi(list) {
@@ -1722,14 +1754,16 @@
       document.getElementById('gate-blocked').classList.add('hidden');
       document.getElementById('main-content').classList.remove('hidden');
 
+      authUid = user.uid;
+      periodoBinder.applyStorageAfterAuth();
+      syncCtLink();
+
       const tenant = await getCurrentTenant().catch(() => null);
       const moduli = resolveEffectiveModules(tenant || {}) || [];
       moduliAttivi = moduli;
       hasContoTerzi = moduli.map((m) => String(m || '').toLowerCase()).includes('contoterzi')
         || moduli.includes('contoTerzi');
 
-      fillYears();
-      syncPeriodUi();
       try {
         ivaConfig = await getIvaImpostazioni();
       } catch (errIva) {
@@ -1743,27 +1777,6 @@
       await reload();
     }
 
-    document.getElementById('sel-mode').addEventListener('change', () => {
-      fillYears();
-      syncPeriodUi();
-      renderList();
-      loadContoTerziRow();
-    });
-    document.getElementById('sel-year').addEventListener('change', () => {
-      syncPeriodUi();
-      renderList();
-      loadContoTerziRow();
-    });
-    document.getElementById('date-from').addEventListener('change', () => {
-      syncPeriodUi();
-      renderList();
-      loadContoTerziRow();
-    });
-    document.getElementById('date-to').addEventListener('change', () => {
-      syncPeriodUi();
-      renderList();
-      loadContoTerziRow();
-    });
     document.getElementById('sel-tipo').addEventListener('change', renderList);
     document.getElementById('filtro-coltura').addEventListener('input', renderList);
     document.getElementById('btn-nuova').addEventListener('click', openNew);
@@ -1997,8 +2010,12 @@
       try {
         if (editingId) await updateEntrata(editingId, payload);
         else await createEntrata(payload);
+        const fuori = entrataFuoriPeriodo(payload && payload.data);
         closeModal();
         await reload();
+        if (fuori) {
+          alert('Entrata salvata, ma fuori dal periodo mostrato');
+        }
       } catch (err) {
         alert(err.message || 'Errore salvataggio');
       }
