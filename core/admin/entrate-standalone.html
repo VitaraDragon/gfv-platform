@@ -272,11 +272,12 @@
               <select id="cf-acq"><option value="">Tutti</option></select>
             </div>
             <div class="filter-group">
-              <label for="cf-annata">Annata</label>
-              <select id="cf-annata"><option value="">Tutte</option></select>
+              <label for="cf-conf">Conferimento</label>
+              <select id="cf-conf"><option value="">— Seleziona —</option></select>
             </div>
           </div>
           <div id="cf-detail" class="period-hint">Seleziona un conferimento dai filtri.</div>
+          <div id="cf-detail-note" class="period-hint hidden" style="margin-top:4px;"></div>
           <div class="table-responsive desktop-only" style="margin-top:12px;">
             <table class="entrate-table">
               <thead>
@@ -619,7 +620,11 @@
       decideMigrazioneAcquirenteTesto,
       ripartoProvvisorioPerCampo,
       toIsoDate,
-      campiSourceForCategoria
+      campiSourceForCategoria,
+      conferimentiNelPeriodo,
+      conferimentoHaMovimentiFuoriPeriodo,
+      scegliConferimento,
+      testoAvvisoFuoriPeriodo
     } from './js/entrate-page-controllers.js';
 
     const LOG = '[entrate]';
@@ -861,6 +866,7 @@
         syncCtLink();
         renderList();
         loadContoTerziRow();
+        renderConferimentoVista();
       },
       formatLabel: (p) => p.label || formatRangeIt(p.start, p.end)
     });
@@ -895,8 +901,9 @@
       if (periodFuoriBanner) periodFuoriBanner.classList.add('hidden');
     }
 
-    function showFuoriPeriodoBanner() {
+    function showFuoriPeriodoBanner(tipo) {
       if (!periodFuoriBanner) return;
+      periodFuoriBanner.textContent = testoAvvisoFuoriPeriodo(tipo);
       periodFuoriBanner.classList.remove('hidden');
       if (periodFuoriTimer) clearTimeout(periodFuoriTimer);
       periodFuoriTimer = setTimeout(() => {
@@ -1080,9 +1087,8 @@
     function fillCfFilters() {
       const cat = document.getElementById('cf-cat').value;
       const acqSel = document.getElementById('cf-acq');
-      const annSel = document.getElementById('cf-annata');
+      const confSel = document.getElementById('cf-conf');
       const prevAcq = acqSel.value;
-      const prevAnn = annSel.value;
       const { list } = cascadeAcquirenti(allAcquirenti, cat, prevAcq);
       acqSel.innerHTML = '<option value="">Tutti</option>';
       for (const a of list) {
@@ -1096,29 +1102,40 @@
       let confs = allConferimenti.slice();
       if (cat) confs = confs.filter((c) => c.categoriaProdotto === cat);
       if (acqSel.value) confs = confs.filter((c) => c.acquirenteId === acqSel.value);
-      const annate = Array.from(new Set(confs.map((c) => c.annata).filter(Boolean))).sort().reverse();
-      annSel.innerHTML = '<option value="">Tutte</option>';
-      for (const a of annate) {
-        const opt = document.createElement('option');
-        opt.value = a;
-        opt.textContent = a;
-        annSel.appendChild(opt);
-      }
-      if (prevAnn) annSel.value = prevAnn;
+      const p = currentPeriod();
+      const startIso = isoFromDate(p.start);
+      const endIso = isoFromDate(p.end);
+      confs = conferimentiNelPeriodo(confs, allConsegne, allEntrate, startIso, endIso);
 
-      if (annSel.value) confs = confs.filter((c) => c.annata === annSel.value);
-      selectedConferimentoId = confs.length === 1 ? confs[0].id : (confs.find((c) => c.id === selectedConferimentoId) || confs[0] || {}).id || null;
+      confSel.innerHTML = '<option value="">— Seleziona —</option>';
+      for (const c of confs) {
+        const acq = allAcquirenti.find((x) => x.id === c.acquirenteId);
+        const opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = c.labelBreve(acq ? acq.nome : '');
+        confSel.appendChild(opt);
+      }
+      selectedConferimentoId = scegliConferimento(
+        confs.map((c) => c.id),
+        selectedConferimentoId
+      );
+      if (selectedConferimentoId) confSel.value = selectedConferimentoId;
     }
 
     async function renderConferimentoVista() {
       fillCfFilters();
       const detail = document.getElementById('cf-detail');
+      const detailNote = document.getElementById('cf-detail-note');
       const tbody = document.getElementById('cf-tbody');
       const mobile = document.getElementById('cf-mobile');
       tbody.innerHTML = '';
       mobile.innerHTML = '';
+      if (detailNote) {
+        detailNote.textContent = '';
+        detailNote.classList.add('hidden');
+      }
       if (!selectedConferimentoId) {
-        detail.textContent = 'Nessun conferimento con i filtri attuali.';
+        detail.textContent = 'Nessun conferimento nel periodo selezionato.';
         return;
       }
       if (!campiOptions.length) {
@@ -1144,6 +1161,18 @@
       const ivaConf = totaliIvaEntrate(entrate.map((e) => entrataPerDisplay(e)));
       if (ivaConf.ivaRegistrate > 0) {
         detail.innerHTML += ` · <span class="importo-iva-side">IVA ${euro(ivaConf.ivaRegistrate)}</span>`;
+      }
+
+      const p = currentPeriod();
+      const startIso = isoFromDate(p.start);
+      const endIso = isoFromDate(p.end);
+      if (
+        detailNote &&
+        conf &&
+        conferimentoHaMovimentiFuoriPeriodo(conf, allConsegne, allEntrate, startIso, endIso)
+      ) {
+        detailNote.textContent = 'Dettaglio completo del conferimento, anche fuori periodo';
+        detailNote.classList.remove('hidden');
       }
 
       riparto.perCampo.forEach((row, idx) => {
@@ -1831,11 +1860,15 @@
         if (id === 'cs-cat') syncCampoVsRaccolta();
       });
     });
-    ['cf-cat', 'cf-acq', 'cf-annata'].forEach((id) => {
+    ['cf-cat', 'cf-acq'].forEach((id) => {
       document.getElementById(id).addEventListener('change', () => {
         selectedConferimentoId = null;
         renderConferimentoVista();
       });
+    });
+    document.getElementById('cf-conf').addEventListener('change', () => {
+      selectedConferimentoId = document.getElementById('cf-conf').value || null;
+      renderConferimentoVista();
     });
     document.getElementById('cs-raccolta').addEventListener('change', () => {
       const meta = raccolteOptions.find((r) => r.key === document.getElementById('cs-raccolta').value);
@@ -1966,7 +1999,7 @@
         const fuoriCs = entrataFuoriPeriodo(csData);
         closeModalById('modal-consegna');
         await reload();
-        if (fuoriCs) showFuoriPeriodoBanner();
+        if (fuoriCs) showFuoriPeriodoBanner('consegna');
       } catch (err) {
         alert(err.message || 'Errore salvataggio consegna');
       }
