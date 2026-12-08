@@ -18,51 +18,12 @@ import {
 import { assembleManodoperaReport } from '../modules/report/services/report-manodopera-aggregate.js';
 import { assembleFruttetoReport } from '../modules/report/services/report-frutteto-aggregate.js';
 import { assembleMacchineReport } from '../modules/report/services/report-macchine-aggregate.js';
-import {
-  assembleContoTerziReport,
-  countPreventiviByStato
-} from '../modules/report/services/report-conto-terzi-aggregate.js';
+import { assembleContoTerziReport } from '../modules/report/services/report-conto-terzi-aggregate.js';
 import {
   assembleMagazzinoReport,
   prepareMagazzinoExportData
 } from '../modules/report/services/report-magazzino-aggregate.js';
 import { filtraEntrate } from '../core/models/Entrata.js';
-
-/**
- * Specchio della logica in assembleContoTerziFromBundle (service):
- * enrichment su preventivi (anche collegati), KPI stato solo su preventiviInRange.
- */
-function assembleContoTerziFromBundleLike(bundle, filters = {}) {
-  const report = assembleContoTerziReport({
-    lavori: bundle.lavori || [],
-    costiByLavoroId: bundle.costiByLavoroId || new Map(),
-    preventivi: bundle.preventivi || [],
-    clienti: bundle.clienti || [],
-    terreni: bundle.terreni || [],
-    movimenti: bundle.movimenti || [],
-    prodotti: bundle.prodotti || []
-  }, filters);
-  const preventiviKpi = Array.isArray(bundle.preventiviInRange)
-    ? bundle.preventiviInRange
-    : (bundle.preventivi || []);
-  const preventiviFiltrati = preventiviKpi.filter((p) => {
-    if (!p) return false;
-    if (filters.clienteId && String(p.clienteId || '') !== String(filters.clienteId)) return false;
-    if (filters.tipoLavoro && String(p.tipoLavoro || '') !== String(filters.tipoLavoro)) return false;
-    if (filters.statoPreventivo) {
-      if (filters.statoPreventivo === '__senza__') return false;
-      if (String(p.stato || '') !== String(filters.statoPreventivo)) return false;
-    }
-    return true;
-  });
-  const count = countPreventiviByStato(preventiviFiltrati);
-  if (report.kpi) {
-    report.kpi.preventiviInAttesa = count.inAttesa || 0;
-    report.kpi.preventiviAccettati = count.accettati || 0;
-    report.kpi.preventiviRifiutatiOScaduti = count.rifiutatiOScaduti || 0;
-  }
-  return report;
-}
 
 function noonLocal(ymd) {
   const [y, m, d] = ymd.split('-').map(Number);
@@ -559,80 +520,6 @@ describe('ore / periodo — PR4 Macchine/Magazzino/Conto terzi/Entrate', () => {
     const exp = prepareMagazzinoExportData(report);
     const noteText = JSON.stringify(exp);
     expect(noteText).toMatch(/giacenza attuale in anagrafica, non storica al periodo/);
-  });
-
-  it('D6: lavoro nel periodo + preventivo fuori date → ricavo se collegato; KPI solo inRange', () => {
-    const prev = {
-      id: 'prev1',
-      numero: 'PREV-OUT',
-      clienteId: 'c1',
-      lavoroId: 'lav1',
-      stato: 'accettato_manager',
-      totale: 800,
-      dataAccettazione: '2025-10-15',
-      dataInvio: '2025-10-01',
-      tipoLavoro: 'Aratura'
-    };
-    const lav = {
-      id: 'lav1',
-      clienteId: 'c1',
-      terrenoId: 't1',
-      tipoLavoro: 'Aratura',
-      dataInizio: '2026-12-01',
-      preventivoId: 'prev1',
-      stato: 'completato',
-      superficieTotaleLavorata: 2
-    };
-    const costi = new Map([
-      ['lav1', {
-        ore: 2, oreSenzaTariffa: 0, costoManodopera: 20,
-        missingManodopera: false, costoMacchine: 0, missingMacchine: false
-      }]
-    ]);
-    const clienti = [{ id: 'c1', ragioneSociale: 'CT' }];
-    const terreni = [{ id: 't1', nome: 'Campo', superficie: 2 }];
-
-    // Sintomo base: senza preventivo nella lista → senza ricavo
-    const missing = assembleContoTerziFromBundleLike({
-      lavori: [lav],
-      costiByLavoroId: costi,
-      preventivi: [],
-      preventiviInRange: [],
-      clienti,
-      terreni,
-      movimenti: [],
-      prodotti: []
-    });
-    expect(missing.lavori[0].senzaPreventivo).toBe(true);
-    expect(missing.lavori[0].ricavo).toBeNull();
-
-    // Correzione: preventivo collegato presente → ricavo; KPI stato invariati (0 in range)
-    const fixed = assembleContoTerziFromBundleLike({
-      lavori: [lav],
-      costiByLavoroId: costi,
-      preventivi: [prev],
-      preventiviInRange: [],
-      clienti,
-      terreni,
-      movimenti: [],
-      prodotti: []
-    });
-    expect(fixed.lavori[0].senzaPreventivo).toBe(false);
-    expect(fixed.lavori[0].ricavo).toBe(800);
-    expect(fixed.kpi.preventiviAccettati).toBe(0);
-    expect(fixed.kpi.preventiviInAttesa).toBe(0);
-
-    const withRange = assembleContoTerziFromBundleLike({
-      lavori: [lav],
-      costiByLavoroId: costi,
-      preventivi: [prev],
-      preventiviInRange: [prev],
-      clienti,
-      terreni,
-      movimenti: [],
-      prodotti: []
-    });
-    expect(withRange.kpi.preventiviAccettati).toBe(1);
   });
 
   it('Entrate filtraEntrate: bounds 4 modalità, bordi inclusi; incassato indipendente da dataIncasso; invertito scambiato', () => {

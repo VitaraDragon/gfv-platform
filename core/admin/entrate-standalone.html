@@ -81,6 +81,7 @@
     .empty { padding: 24px; text-align: center; color: #64748b; }
     .alert { padding: 12px 14px; border-radius: 8px; margin-bottom: 12px; }
     .alert-error { background: #fef2f2; color: #991b1b; }
+    .alert-warn { background: #fffbeb; color: #92400e; }
     .alert-info { background: #ecfeff; color: #155e75; }
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); display: none;
@@ -197,6 +198,9 @@
         <p class="muted" style="margin-top:8px;" id="period-data-note">
           Il filtro usa la <strong>data dell’entrata</strong> (non la data di incasso). «Di cui incassate» conta il flag incassato sulle entrate del periodo.
         </p>
+        <div id="period-fuori-banner" class="alert alert-warn hidden" role="status" style="margin-top:10px;">
+          Entrata salvata, ma fuori dal periodo mostrato
+        </div>
       </div>
 
       <div class="kpi-grid">
@@ -628,7 +632,9 @@
     const dateFrom = document.getElementById('date-from');
     const dateTo = document.getElementById('date-to');
     const periodLabel = document.getElementById('period-label');
+    const periodFuoriBanner = document.getElementById('period-fuori-banner');
     const ctLink = document.getElementById('ct-link');
+    let periodFuoriTimer = null;
 
     let allEntrate = [];
     let allAcquirenti = [];
@@ -851,6 +857,7 @@
       },
       getAuthIds: () => ({ tenantId: getCurrentTenantId(), uid: authUid }),
       onPeriodChange: () => {
+        hideFuoriPeriodoBanner();
         syncCtLink();
         renderList();
         loadContoTerziRow();
@@ -878,6 +885,24 @@
       if (start && d < start) return true;
       if (end && d > end) return true;
       return false;
+    }
+
+    function hideFuoriPeriodoBanner() {
+      if (periodFuoriTimer) {
+        clearTimeout(periodFuoriTimer);
+        periodFuoriTimer = null;
+      }
+      if (periodFuoriBanner) periodFuoriBanner.classList.add('hidden');
+    }
+
+    function showFuoriPeriodoBanner() {
+      if (!periodFuoriBanner) return;
+      periodFuoriBanner.classList.remove('hidden');
+      if (periodFuoriTimer) clearTimeout(periodFuoriTimer);
+      periodFuoriTimer = setTimeout(() => {
+        periodFuoriTimer = null;
+        periodFuoriBanner.classList.add('hidden');
+      }, 8000);
     }
 
     function renderKpi(list) {
@@ -1901,8 +1926,10 @@
           aliquotaIva: iva.aliquotaIva,
           naturaIva: iva.naturaIva
         });
+        const fuoriAc = entrataFuoriPeriodo(data);
         closeModalById('modal-acconto');
         await reload();
+        if (fuoriAc) showFuoriPeriodoBanner();
       } catch (err) {
         alert(err.message || 'Errore salvataggio acconto');
       }
@@ -1916,8 +1943,9 @@
         const campoMeta = !meta && campoKey
           ? campiOptions.find((c) => c.key === campoKey) || null
           : null;
+        const csData = document.getElementById('cs-data').value;
         await createConsegna({
-          data: document.getElementById('cs-data').value,
+          data: csData,
           numeroBolla: document.getElementById('cs-bolla').value,
           acquirenteId: document.getElementById('cs-acq').value,
           conferimentoId: document.getElementById('cs-conf').value || null,
@@ -1935,8 +1963,10 @@
           categoriaProdotto: document.getElementById('cs-cat').value,
           annata: annataCorrente()
         });
+        const fuoriCs = entrataFuoriPeriodo(csData);
         closeModalById('modal-consegna');
         await reload();
+        if (fuoriCs) showFuoriPeriodoBanner();
       } catch (err) {
         alert(err.message || 'Errore salvataggio consegna');
       }
@@ -2013,9 +2043,7 @@
         const fuori = entrataFuoriPeriodo(payload && payload.data);
         closeModal();
         await reload();
-        if (fuori) {
-          alert('Entrata salvata, ma fuori dal periodo mostrato');
-        }
+        if (fuori) showFuoriPeriodoBanner();
       } catch (err) {
         alert(err.message || 'Errore salvataggio');
       }

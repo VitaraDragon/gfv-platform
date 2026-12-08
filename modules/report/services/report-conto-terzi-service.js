@@ -139,6 +139,42 @@ function preventivoInRange(p, start, end) {
 }
 
 /**
+ * Preventivi per il bundle periodo: in-range (5 date) + collegati ai lavori del periodo
+ * (`lavoro.preventivoId` / `prev.lavoroId`). I KPI stato restano su `preventiviInRange`.
+ *
+ * @param {Array<object>} preventiviAll
+ * @param {Array<object>} lavoriCt lavori già filtrati nel periodo
+ * @param {Date} start
+ * @param {Date} end
+ * @returns {{ preventivi: object[], preventiviInRange: object[] }}
+ */
+export function selectPreventiviForPeriodBundle(preventiviAll, lavoriCt, start, end) {
+  const preventiviInRange = (preventiviAll || []).filter((p) => preventivoInRange(p, start, end));
+  const lavoroIds = new Set((lavoriCt || []).map((l) => String(l.id)));
+  const prevIdsFromLavori = new Set(
+    (lavoriCt || [])
+      .map((l) => (l && l.preventivoId ? String(l.preventivoId) : ''))
+      .filter(Boolean)
+  );
+  const byPrevId = new Map();
+  for (const p of preventiviInRange) {
+    if (p && p.id) byPrevId.set(String(p.id), p);
+  }
+  for (const p of preventiviAll || []) {
+    if (!p || !p.id) continue;
+    const id = String(p.id);
+    if (byPrevId.has(id)) continue;
+    const linkedById = prevIdsFromLavori.has(id);
+    const linkedByLavoro = p.lavoroId && lavoroIds.has(String(p.lavoroId));
+    if (linkedById || linkedByLavoro) byPrevId.set(id, p);
+  }
+  return {
+    preventivi: [...byPrevId.values()],
+    preventiviInRange
+  };
+}
+
+/**
  * Costo attività CT (diario) senza lavoroId — tariffa proprietario + macchine da attività.
  */
 function costiAttivitaCt(att, ctx) {
@@ -251,26 +287,12 @@ export async function loadContoTerziPeriodBundle(start, end, opts = {}) {
     return inRange(l.dataInizio || l.data, start, end);
   });
 
-  const preventiviInRange = (preventiviAll || []).filter((p) => preventivoInRange(p, start, end));
-  const lavoroIds = new Set(lavoriCt.map((l) => String(l.id)));
-  const prevIdsFromLavori = new Set(
-    lavoriCt
-      .map((l) => (l && l.preventivoId ? String(l.preventivoId) : ''))
-      .filter(Boolean)
+  const { preventivi, preventiviInRange } = selectPreventiviForPeriodBundle(
+    preventiviAll,
+    lavoriCt,
+    start,
+    end
   );
-  const byPrevId = new Map();
-  for (const p of preventiviInRange) {
-    if (p && p.id) byPrevId.set(String(p.id), p);
-  }
-  for (const p of preventiviAll || []) {
-    if (!p || !p.id) continue;
-    const id = String(p.id);
-    if (byPrevId.has(id)) continue;
-    const linkedById = prevIdsFromLavori.has(id);
-    const linkedByLavoro = p.lavoroId && lavoroIds.has(String(p.lavoroId));
-    if (linkedById || linkedByLavoro) byPrevId.set(id, p);
-  }
-  const preventivi = [...byPrevId.values()];
   timePhase(timings, 'preventivi', now() - t0);
 
   // Attività CT senza lavoroId (diario conto terzi)

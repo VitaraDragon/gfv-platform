@@ -432,13 +432,20 @@ describe('report-periodo viste migrate', () => {
     expect(bad, bad.join('\n')).toEqual([]);
   });
 
-  it('Entrate: ct-link usa hrefWithPeriodo e statoPerLink', () => {
+  it('Entrate: ct-link usa hrefWithPeriodo e statoPerLink; avviso fuori periodo non bloccante', () => {
     const src = readFileSync(join(root, 'core/admin/entrate-standalone.html'), 'utf8');
     expect(src).toMatch(/hrefWithPeriodo\s*\(/);
     expect(src).toMatch(/statoPerLink\s*\(/);
     expect(src).toMatch(/id="ct-link"/);
     expect(src).toMatch(/ricavi dei lavori conto terzi nel periodo \(senza IVA\)/);
     expect(src).toMatch(/data dell’entrata/);
+    expect(src).toMatch(/id="period-fuori-banner"/);
+    expect(src).toMatch(/showFuoriPeriodoBanner\s*\(/);
+    expect(src).toMatch(/hideFuoriPeriodoBanner\s*\(/);
+    expect(src).not.toMatch(/alert\(\s*['"]Entrata salvata, ma fuori dal periodo mostrato['"]\s*\)/);
+    // Banner anche da acconto e consegna
+    expect(src).toMatch(/form-acconto[\s\S]*showFuoriPeriodoBanner|showFuoriPeriodoBanner[\s\S]*form-acconto/);
+    expect(src.split('showFuoriPeriodoBanner').length - 1).toBeGreaterThanOrEqual(4);
   });
 
   it('ogni helper report-time-range usato come nome( è importato (o definito in locale)', () => {
