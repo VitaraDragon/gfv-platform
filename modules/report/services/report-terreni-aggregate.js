@@ -12,7 +12,8 @@ import {
 } from './report-economici-aggregate.js';
 import {
   aggregaRicaviPerModulo,
-  quotaStimataConferimenti
+  quotaStimataConferimenti,
+  NOTA_RICAVI_RACCOLTA
 } from './report-ricavi-registro.js';
 import {
   costiAreaFromSum,
@@ -710,6 +711,7 @@ export function buildTerreniCampagna(input = {}) {
   notes.push(AVVISO_DIVERSO_SINTESI);
   notes.push(NOTA_CAMPAGNA_VS_ANNATA);
   notes.push('Ricavi certi = vendite del registro Vendite ed entrate (imponibile, IVA esclusa).');
+  notes.push(NOTA_RICAVI_RACCOLTA);
   notes.push('Quota stimata da acconti e saldi: non inclusa nei ricavi certi né nel margine.');
   notes.push('Margine = ricavi certi − costi; non usa la quota stimata.');
   notes.push('Costi allineati al Report Economici (stesse righe terreno × coltura).');

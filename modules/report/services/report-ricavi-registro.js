@@ -14,6 +14,24 @@ import {
 } from '../../../core/services/conferimenti-riparto.js';
 import { euro, dataIsoFromAny } from './report-economici-aggregate.js';
 
+/** Nota fissa: ricavi certi collocati nel periodo della raccolta collegata. */
+export const NOTA_RICAVI_RACCOLTA =
+  'Ricavi certi: le vendite collegate a una raccolta contano nel periodo della data della raccolta; le altre alla data della vendita.';
+
+/**
+ * Data usata per collocare un ricavo certo nel periodo Report.
+ * Preferisce `dataRicavo` (ISO) se presente; altrimenti data entrata.
+ * @param {object|null|undefined} e
+ * @returns {string}
+ */
+export function dataRicavoEntrata(e) {
+  const dr = e && e.dataRicavo;
+  if (typeof dr === 'string' && /^\d{4}-\d{2}-\d{2}/.test(dr)) {
+    return dr.slice(0, 10);
+  }
+  return dataIsoFromAny(e && e.data);
+}
+
 /**
  * Parsing chiave composta raccoltaId: `frutteto:{fid}:{rid}`, `vendemmia:{vid}:{rid}`, …
  * @param {string|null|undefined} raw
@@ -142,7 +160,9 @@ export function aggregaRicaviPerModulo(entrate, opts = {}) {
       const tipo = String(e.tipo || '');
       const importo = Number(e.importo);
       const importoOk = Number.isFinite(importo) && importo > 0;
-      const dataIso = dataIsoFromAny(e.data);
+      const dataIso = tipo === 'vendita_prodotto'
+        ? dataRicavoEntrata(e)
+        : dataIsoFromAny(e.data);
       const inPeriod = dataIso
         && /^\d{4}-\d{2}-\d{2}$/.test(dataIso)
         && (!start || dataIso >= start)
@@ -405,5 +425,7 @@ export default {
   attribuzioneEntrata,
   isEntrataRicavoColtura,
   aggregaRicaviPerModulo,
-  quotaStimataConferimenti
+  quotaStimataConferimenti,
+  dataRicavoEntrata,
+  NOTA_RICAVI_RACCOLTA
 };
