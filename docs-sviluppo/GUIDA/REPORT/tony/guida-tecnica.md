@@ -14,7 +14,7 @@ Modulo: **`report`**. Hub: `modules/report/views/report-dashboard-standalone.htm
 | Frutteto | `report-frutteto-standalone.html` + `report-frutteto-service.js` / `report-frutteto-aggregate.js`; ricavi certi da `report-ricavi-registro.js` (`aggregaRicaviPerModulo`); quota stimata (`quotaStimataConferimenti`) separata. |
 | Magazzino / Manodopera | `report-magazzino-standalone.html` (binder `magazzino`; nota giacenza attuale), `report-manodopera-standalone.html` (se moduli attivi). |
 | Macchine | `report-macchine-standalone.html` + binder `macchine`; solo con `parcomacchine` / `parco-macchine`. |
-| Entrate (admin) | `core/admin/entrate-standalone.html` + binder `entrate` (stesso storage/URL); filtro su `data`; `ct-link` con periodo; avviso non bloccante se salvataggio fuori periodo. |
+| Entrate (admin) | `core/admin/entrate-standalone.html` + binder `entrate` (stesso storage/URL); filtro su `data`; `ct-link` con periodo; avviso non bloccante se salvataggio fuori periodo; la Vista conferimento segue il periodo (movimenti nel periodo, o annata se senza movimenti; dettaglio completo). |
 | Sintesi | `report-sintesi-standalone.html` + `services/report-sintesi-aggregate.js` + `services/report-sintesi-service.js` + riuso `report-ricavi-registro.js`. Serie `periodoSerie` (4 modi, n=4); ricavi certi / quota stimata / costi Economici / margine; Conto terzi escluso; Macchine categoria solo con Parco Macchine; export Excel. **Non ha ancora un target nel page-map Tony** (non aggiunto in questa consegna). |
 
 Card hub: Frutteto/Magazzino/Manodopera se modulo attivo; Macchine se Parco Macchine; Sintesi attiva (`report-sintesi-standalone.html`); Conto terzi se `contoterzi`.

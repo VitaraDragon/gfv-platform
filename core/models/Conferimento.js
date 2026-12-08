@@ -6,6 +6,7 @@
  */
 
 import { CATEGORIE_PRODOTTO } from './Acquirente.js';
+import { etichettaAnnataConferimento } from '../admin/js/entrate-utils.js';
 
 export const CONFERIMENTO_STATI = ['aperto', 'liquidato'];
 
@@ -36,7 +37,8 @@ export class Conferimento {
       ? this.categoriaProdotto.charAt(0).toUpperCase() + this.categoriaProdotto.slice(1)
       : 'Prodotto';
     const nome = acquirenteNome || 'Acquirente';
-    return `${cat}${this.prodotto ? ' ' + this.prodotto : ''} ${this.annata}, ${nome}`.replace(/\s+/g, ' ').trim();
+    const annataLabel = etichettaAnnataConferimento(this.annata);
+    return `${cat}${this.prodotto ? ' ' + this.prodotto : ''} ${annataLabel}, ${nome}`.replace(/\s+/g, ' ').trim();
   }
 
   validate() {
