@@ -3,7 +3,7 @@
 Modulo **`report`** (Report/Bilancio). Ingresso dal **pulsante moduli** → **Report**.
 
 ## Cosa c’è oggi
-- **Periodo condiviso** (Sintesi/Vigneto/Terreni): 4 modalità (annata default, campagna set–ago, anno solare, intervallo); anno rif. = fine (2026 = 2025/26); memoria in URL + dispositivo (non profilo); link Report portano il periodo. Intervallo: vuote→annata in corso, no confronto.
+- **Periodo condiviso** (Sintesi/Vigneto/Terreni/Frutteto/Economici/Manodopera): 4 modalità (annata default, campagna set–ago, anno solare, intervallo); anno rif. = fine (2026 = 2025/26); memoria in URL + dispositivo (non profilo); link Report portano il periodo. Intervallo: vuote→annata in corso, no confronto.
 - **Ore senza tariffa** escluse dal costo in tutti i report (niente default 10 €/h); costo parziale (*) e nota «N h senza tariffa escluse» sul perimetro/periodo.
 - Hub `report-dashboard`: card per area (href con periodo se presente).
 - **Terreni** (featured, sempre con Report) → `report-terreni-standalone.html`: produzione/resa/ricavi/costi/margine **per terreno**; apre sull’annata; tutti i terreni aziendali; export Excel. Perimetro diverso dalla Sintesi (terreni senza campagna/altra coltura in «Altri costi» in Sintesi).

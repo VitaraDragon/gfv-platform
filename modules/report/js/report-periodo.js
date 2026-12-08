@@ -69,14 +69,9 @@ export const REPORT_PERIODO_PAGINE = Object.freeze({
     custom: CUSTOM_MIGRATE
   }),
   frutteto: Object.freeze({
-    modi: Object.freeze(['agrarian', 'solar', 'custom']),
-    anniN: 8,
-    custom: Object.freeze({
-      mancanti: 'annata',
-      fineMs: 0,
-      scambia: false,
-      labelVuota: null
-    })
+    modi: MODI_4,
+    anniN: 12,
+    custom: CUSTOM_MIGRATE
   }),
   terreni: Object.freeze({
     modi: MODI_4,
@@ -84,24 +79,14 @@ export const REPORT_PERIODO_PAGINE = Object.freeze({
     custom: CUSTOM_MIGRATE
   }),
   economici: Object.freeze({
-    modi: Object.freeze(['agrarian', 'solar', 'custom']),
-    anniN: 8,
-    custom: Object.freeze({
-      mancanti: 'oggi',
-      fineMs: 999,
-      scambia: true,
-      labelVuota: null
-    })
+    modi: MODI_4,
+    anniN: 12,
+    custom: CUSTOM_MIGRATE
   }),
   manodopera: Object.freeze({
-    modi: Object.freeze(['agrarian', 'solar', 'custom']),
-    anniN: 8,
-    custom: Object.freeze({
-      mancanti: 'oggi',
-      fineMs: 999,
-      scambia: true,
-      labelVuota: null
-    })
+    modi: MODI_4,
+    anniN: 12,
+    custom: CUSTOM_MIGRATE
   }),
   macchine: Object.freeze({
     modi: Object.freeze(['agrarian', 'solar', 'custom']),

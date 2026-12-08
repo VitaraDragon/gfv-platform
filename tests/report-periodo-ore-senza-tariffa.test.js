@@ -1,6 +1,5 @@
 /**
- * Punto F PR2: ore senza tariffa filtrate dal periodo (campagna + Intervallo a cavallo d'anno)
- * a livello labour-ore + assemble Vigneto/Terreni.
+ * Ore senza tariffa filtrate dal periodo (PR2 Vigneto/Terreni + PR3 Frutteto/Economici/Manodopera).
  * @vitest-environment node
  */
 import { describe, expect, it } from 'vitest';
@@ -12,6 +11,12 @@ import {
   buildTerreniCampagna,
   prepareTerreniExportData
 } from '../modules/report/services/report-terreni-aggregate.js';
+import {
+  assembleEconomiciReport,
+  prepareEconomiciExportData
+} from '../modules/report/services/report-economici-aggregate.js';
+import { assembleManodoperaReport } from '../modules/report/services/report-manodopera-aggregate.js';
+import { assembleFruttetoReport } from '../modules/report/services/report-frutteto-aggregate.js';
 
 function noonLocal(ymd) {
   const [y, m, d] = ymd.split('-').map(Number);
@@ -193,5 +198,196 @@ describe('ore senza tariffa nel periodo — Vigneto e Terreni', () => {
     });
     expect(builtT.totali.oreSenzaTariffa).toBe(9);
     expect(builtT.notes.some((n) => /9 h senza tariffa escluse/.test(n))).toBe(true);
+  });
+});
+
+describe('ore senza tariffa nel periodo — PR3 Frutteto/Economici/Manodopera', () => {
+  const now = noonLocal('2026-12-07');
+  const pages = ['frutteto', 'economici', 'manodopera'];
+  const modi = [
+    { modo: 'agrarian', anno: 2026 },
+    { modo: 'campagna', anno: 2026 },
+    { modo: 'solar', anno: 2026 },
+    { modo: 'custom', da: '2025-12-15', a: '2026-01-15' }
+  ];
+
+  function labourForBounds(b) {
+    const periodo = isoBoundsFromPeriod(b.start, b.end);
+    return {
+      periodo,
+      labour: costiFromOreBundle(lavoro, oreDocs, ctxNoTariff(), { periodo })
+    };
+  }
+
+  for (const pageId of pages) {
+    for (const stato of modi) {
+      const label = stato.modo === 'custom'
+        ? `${pageId} Intervallo ${stato.da}→${stato.a}`
+        : `${pageId} ${stato.modo} ${stato.anno}`;
+      it(`${label}: ore fuori periodo escluse; nota presente`, () => {
+        const b = periodoBounds(pageId, stato, now);
+        const { periodo, labour } = labourForBounds(b);
+        expect(labour.oreSenzaTariffa).toBeGreaterThan(0);
+
+        // Fuori periodo: 10h (15/08/2025) non in intervallo né in campagna 2026 né solar 2026
+        // (solar 2026 = 1/1–31/12/2026 → 10h fuori; agrarian 2026 = 11/11/2025–10/11/2026 → 10h fuori)
+        if (stato.modo === 'custom') {
+          expect(periodo.isoFrom).toBe('2025-12-15');
+          expect(periodo.isoTo).toBe('2026-01-15');
+          expect(labour.oreSenzaTariffa).toBe(9);
+        } else if (stato.modo === 'campagna') {
+          expect(labour.oreSenzaTariffa).toBe(16);
+        } else {
+          // agrarian / solar: almeno le ore in-range (esclude 10h ago 2025)
+          expect(labour.oreSenzaTariffa).toBeLessThan(10 + 7 + 5 + 4 + 9);
+        }
+
+        if (pageId === 'economici') {
+          const report = assembleEconomiciReport({
+            lines: [{
+              terrenoId: 't1',
+              terrenoNome: 'Campo',
+              coltura: 'Uva',
+              ore: labour.oreSenzaTariffa,
+              oreSenzaTariffa: labour.oreSenzaTariffa,
+              costoManodopera: null,
+              costoMacchine: 0,
+              costoProdotti: 0,
+              costoCarburante: 0
+            }]
+          });
+          expect(report.oreSenzaTariffa).toBe(labour.oreSenzaTariffa);
+          expect(report.notes.some((n) => new RegExp(`${labour.oreSenzaTariffa} h senza tariffa`).test(n))).toBe(true);
+        }
+
+        if (pageId === 'manodopera') {
+          const report = assembleManodoperaReport({
+            lines: [{
+              operaioId: 'op1',
+              nome: 'Luigi Verdi',
+              tipo: 'fisso',
+              ore: labour.oreSenzaTariffa,
+              tariffa: null,
+              tariffaMissing: true,
+              costo: null,
+              terrenoId: 't1',
+              terrenoNome: 'Campo',
+              dataIso: periodo.isoFrom
+            }],
+            linesDaValidare: []
+          });
+          expect(report.notes.some((n) => new RegExp(`${labour.oreSenzaTariffa} h senza tariffa`).test(n))).toBe(true);
+        }
+
+        if (pageId === 'frutteto') {
+          const report = assembleFruttetoReport({
+            frutteti: [{ id: 'f1', nome: 'Melo Nord', specie: 'Melo' }],
+            raccolte: [],
+            speseByFruttetoId: new Map([
+              ['f1', {
+                costi: null,
+                partial: true,
+                oreSenzaTariffa: labour.oreSenzaTariffa,
+                mensile: []
+              }]
+            ]),
+            startIso: periodo.isoFrom,
+            endIso: periodo.isoTo,
+            entrate: [],
+            consegne: []
+          });
+          expect(report.notes.some((n) => new RegExp(`${labour.oreSenzaTariffa} h senza tariffa`).test(n))).toBe(true);
+        }
+      });
+    }
+  }
+
+  it('Manodopera: filtro terreno/operaio → nota solo del filtro', () => {
+    const lines = [
+      {
+        operaioId: 'op1', nome: 'A', tipo: 'fisso', ore: 5,
+        tariffaMissing: true, costo: null, terrenoId: 't1', terrenoNome: 'T1', dataIso: '2026-01-01'
+      },
+      {
+        operaioId: 'op2', nome: 'B', tipo: 'fisso', ore: 7,
+        tariffaMissing: true, costo: null, terrenoId: 't2', terrenoNome: 'T2', dataIso: '2026-01-01'
+      }
+    ];
+    const reportAll = assembleManodoperaReport({ lines, linesDaValidare: [] });
+    expect(reportAll.notes.some((n) => /12 h senza tariffa/.test(n))).toBe(true);
+
+    const byTerreno = assembleManodoperaReport({ lines, linesDaValidare: [] }, { terrenoId: 't1' });
+    expect(byTerreno.notes.some((n) => /5 h senza tariffa/.test(n))).toBe(true);
+    expect(byTerreno.notes.some((n) => /12 h senza tariffa/.test(n))).toBe(false);
+
+    const byOperaio = assembleManodoperaReport({ lines, linesDaValidare: [] }, { operaioId: 'op2' });
+    expect(byOperaio.notes.some((n) => /7 h senza tariffa/.test(n))).toBe(true);
+  });
+
+  it('Frutteto: filtro fruttetoId → nota solo del filtro', () => {
+    const input = {
+      frutteti: [
+        { id: 'f1', nome: 'Nord', specie: 'Melo' },
+        { id: 'f2', nome: 'Sud', specie: 'Pesco' }
+      ],
+      raccolte: [],
+      speseByFruttetoId: new Map([
+        ['f1', { costi: null, partial: true, oreSenzaTariffa: 5, mensile: [] }],
+        ['f2', { costi: null, partial: true, oreSenzaTariffa: 7, mensile: [] }]
+      ]),
+      startIso: '2025-11-11',
+      endIso: '2026-11-10',
+      entrate: [],
+      consegne: []
+    };
+    const all = assembleFruttetoReport(input);
+    expect(all.notes.some((n) => /12 h senza tariffa/.test(n))).toBe(true);
+    const filtered = assembleFruttetoReport(input, { fruttetoId: 'f1' });
+    expect(filtered.notes.some((n) => /5 h senza tariffa/.test(n))).toBe(true);
+    expect(filtered.notes.some((n) => /12 h senza tariffa/.test(n))).toBe(false);
+  });
+
+  it('Economici: nota ore senza tariffa rispetta filtro terreno/coltura', () => {
+    const lines = [
+      {
+        terrenoId: 't1',
+        terrenoNome: 'T1',
+        coltura: 'Uva',
+        ore: 5,
+        oreSenzaTariffa: 5,
+        costoManodopera: null,
+        costoMacchine: 0,
+        costoProdotti: 0,
+        costoCarburante: 0
+      },
+      {
+        terrenoId: 't2',
+        terrenoNome: 'T2',
+        coltura: 'Mele',
+        ore: 7,
+        oreSenzaTariffa: 7,
+        costoManodopera: null,
+        costoMacchine: 0,
+        costoProdotti: 0,
+        costoCarburante: 0
+      }
+    ];
+    const noFilter = assembleEconomiciReport({ lines });
+    expect(noFilter.rows).toHaveLength(2);
+    expect(noFilter.oreSenzaTariffa).toBe(12);
+    expect(noFilter.notes.some((n) => /12 h senza tariffa escluse/.test(n))).toBe(true);
+
+    const byT1 = assembleEconomiciReport({ lines }, { terrenoId: 't1' });
+    expect(byT1.rows).toHaveLength(1);
+    expect(byT1.oreSenzaTariffa).toBe(5);
+    expect(byT1.notes.some((n) => /5 h senza tariffa escluse/.test(n))).toBe(true);
+    expect(byT1.notes.some((n) => /12 h senza tariffa/.test(n))).toBe(false);
+    const exportT1 = prepareEconomiciExportData(byT1, { periodoLabel: 'test', terrenoId: 't1' });
+    expect(exportT1.noteRows.some((n) => /5 h senza tariffa escluse/.test(n))).toBe(true);
+
+    const byMele = assembleEconomiciReport({ lines }, { coltura: 'mele' });
+    expect(byMele.rows).toHaveLength(1);
+    expect(byMele.oreSenzaTariffa).toBe(7);
+    expect(byMele.notes.some((n) => /7 h senza tariffa escluse/.test(n))).toBe(true);
   });
 });

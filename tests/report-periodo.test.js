@@ -75,12 +75,17 @@ const VIEW_PATHS = [
   'core/admin/entrate-standalone.html'
 ];
 
+/** PR3: Frutteto/Economici/Manodopera divergono dalla fixture (anni 8→12 + Intervallo CUSTOM_MIGRATE). */
+const PR3_PAGES = new Set(['frutteto', 'economici', 'manodopera']);
+
 describe('report-periodo invarianza vs fixture legacy', () => {
   it('contiene tutte le 10 pagine della fixture', () => {
     expect(Object.keys(REPORT_PERIODO_PAGINE).sort()).toEqual(Object.keys(fixture.pages).sort());
   });
 
   for (const pageId of Object.keys(fixture.pages)) {
+    // Escluse: opzioni anno 12 vs 8 e Intervallo PR2 (CUSTOM_MIGRATE); vedi describe PR3 sotto.
+    if (PR3_PAGES.has(pageId)) continue;
     const pageFix = fixture.pages[pageId];
 
     describe(pageId, () => {
@@ -189,17 +194,34 @@ describe('report-periodo differenze preservate', () => {
     expect(serializeLocal(e.end)).toEqual(serializeLocal(f.end));
   });
 
-  it('Economici family: oggi + scambio + ms 999', () => {
-    const inv = periodoBounds('economici', {
+  it('Economici/Manodopera: Intervallo PR2; Macchine/Magazzino restano legacy', () => {
+    // PR3: Economici/Manodopera = CUSTOM_MIGRATE (scambio con orari normalizzati)
+    for (const pageId of ['economici', 'manodopera']) {
+      const inv = periodoBounds(pageId, {
+        modo: 'custom',
+        da: '2026-06-15',
+        a: '2026-03-01'
+      }, now);
+      expect(serializeLocal(inv.start)).toBe('2026-03-01 00:00:00.000');
+      expect(serializeLocal(inv.end)).toBe('2026-06-15 23:59:59.999');
+      const empty = periodoBounds(pageId, { modo: 'custom', da: '', a: '' }, now);
+      expect(serializeLocal(empty.start)).toBe('2026-11-11 00:00:00.000');
+      expect(serializeLocal(empty.end)).toBe('2027-11-10 23:59:59.999');
+    }
+    // Legacy: Macchine/Magazzino — scambio grezzo + mancanti oggi
+    const invMac = periodoBounds('macchine', {
       modo: 'custom',
       da: '2026-06-15',
       a: '2026-03-01'
     }, now);
-    expect(serializeLocal(inv.start)).toBe('2026-03-01 23:59:59.999');
-    expect(serializeLocal(inv.end)).toBe('2026-06-15 00:00:00.000');
-    const empty = periodoBounds('macchine', { modo: 'custom', da: '', a: '' }, now);
-    expect(serializeLocal(empty.start)).toBe(serializeLocal(now));
-    expect(serializeLocal(empty.end)).toBe(serializeLocal(now));
+    expect(serializeLocal(invMac.start)).toBe('2026-03-01 23:59:59.999');
+    expect(serializeLocal(invMac.end)).toBe('2026-06-15 00:00:00.000');
+    const emptyMac = periodoBounds('macchine', { modo: 'custom', da: '', a: '' }, now);
+    expect(serializeLocal(emptyMac.start)).toBe(serializeLocal(now));
+    expect(serializeLocal(emptyMac.end)).toBe(serializeLocal(now));
+    const emptyMag = periodoBounds('magazzino', { modo: 'custom', da: '', a: '' }, now);
+    expect(serializeLocal(emptyMag.start)).toBe(serializeLocal(now));
+    expect(serializeLocal(emptyMag.end)).toBe(serializeLocal(now));
   });
 
   it('Conto terzi: oggi, nessuno scambio, senza ms', () => {
@@ -277,6 +299,89 @@ const PR2_PAGES = [
   'modules/report/views/report-terreni-standalone.html'
 ];
 
+const PR3_VIEW_PATHS = [
+  'modules/report/views/report-frutteto-standalone.html',
+  'modules/report/views/report-economici-standalone.html',
+  'modules/report/views/report-manodopera-standalone.html'
+];
+
+describe('report-periodo PR3 Frutteto/Economici/Manodopera', () => {
+  const now = noonLocal('2026-12-07');
+  const pages = ['frutteto', 'economici', 'manodopera'];
+
+  it('modi = 4 (agrarian, campagna, solar, custom)', () => {
+    for (const pageId of pages) {
+      expect([...REPORT_PERIODO_PAGINE[pageId].modi]).toEqual(['agrarian', 'campagna', 'solar', 'custom']);
+    }
+  });
+
+  it('opzioni anno = Vigneto (12) in annata/campagna/solare', () => {
+    for (const modo of ['agrarian', 'campagna', 'solar']) {
+      const vignetoOpts = periodoAnnoOptions('vigneto', modo, now).map((o) => ({
+        value: String(o.value),
+        text: o.text
+      }));
+      expect(vignetoOpts).toHaveLength(12);
+      for (const pageId of pages) {
+        const opts = periodoAnnoOptions(pageId, modo, now).map((o) => ({
+          value: String(o.value),
+          text: o.text
+        }));
+        expect(opts).toEqual(vignetoOpts);
+      }
+    }
+  });
+
+  it('bounds agrarian/solar invariati vs fixture (default/first/middle)', () => {
+    for (const pageId of pages) {
+      const pageFix = fixture.pages[pageId];
+      for (const clockSnap of pageFix.clocks) {
+        const clockNow = noonLocal(clockSnap.clock);
+        for (const modo of ['agrarian', 'solar']) {
+          const modeSnap = clockSnap.byMode[modo];
+          expect(serializeBounds(periodoBounds(pageId, {
+            modo,
+            anno: modeSnap.defaultYear
+          }, clockNow))).toEqual(modeSnap.cases.default);
+          for (const key of ['first', 'middle']) {
+            const c = modeSnap.cases[key];
+            expect(serializeBounds(periodoBounds(pageId, { modo, anno: c.year }, clockNow)))
+              .toEqual(c.bounds);
+          }
+        }
+      }
+    }
+  });
+
+  it('Intervallo = Sintesi (vuote / una sola / entrambe / invertite)', () => {
+    const combos = {
+      bothEmpty: ['', ''],
+      onlyFrom: ['2026-03-01', ''],
+      onlyTo: ['', '2026-06-15'],
+      both: ['2026-03-01', '2026-06-15'],
+      inverted: ['2026-06-15', '2026-03-01']
+    };
+    for (const [name, [da, a]] of Object.entries(combos)) {
+      const sintesi = serializeBounds(periodoBounds('sintesi', {
+        modo: 'custom',
+        da,
+        a
+      }, now));
+      for (const pageId of pages) {
+        expect(serializeBounds(periodoBounds(pageId, { modo: 'custom', da, a }, now)))
+          .toEqual(sintesi);
+      }
+    }
+    const inv = periodoBounds('frutteto', {
+      modo: 'custom',
+      da: '2026-06-15',
+      a: '2026-03-01'
+    }, now);
+    expect(serializeLocal(inv.start)).toBe('2026-03-01 00:00:00.000');
+    expect(serializeLocal(inv.end)).toBe('2026-06-15 23:59:59.999');
+  });
+});
+
 describe('report-periodo viste migrate', () => {
   it('ogni vista importa report-periodo.js e non contiene più le copie legacy', () => {
     const forbidden = [
@@ -308,6 +413,27 @@ describe('report-periodo viste migrate', () => {
       if (/buildAnnate\s*\(/.test(src)) bad.push(`${rel}: ancora buildAnnate`);
       if (/buildCampagne\s*\(/.test(src)) bad.push(`${rel}: ancora buildCampagne`);
       if (/sel-campagna/.test(src)) bad.push(`${rel}: ancora sel-campagna`);
+    }
+    expect(bad, bad.join('\n')).toEqual([]);
+  });
+
+  it('PR3: Frutteto/Economici/Manodopera usano binder; niente prefill 3 mesi né listener periodo locali', () => {
+    const bad = [];
+    for (const rel of PR3_VIEW_PATHS) {
+      const src = readFileSync(join(root, rel), 'utf8');
+      if (!/bindReportPeriodo\s*\(/.test(src)) bad.push(`${rel}: manca bindReportPeriodo`);
+      if (!/applyStorageAfterAuth\s*\(/.test(src)) bad.push(`${rel}: manca applyStorageAfterAuth`);
+      if (!/id="link-dashboard"/.test(src)) bad.push(`${rel}: manca id link-dashboard`);
+      if (!/value="campagna"/.test(src)) bad.push(`${rel}: manca option campagna`);
+      if (/setMonth\s*\(\s*[^)]*-\s*3/.test(src) || /getMonth\(\)\s*-\s*3/.test(src)) {
+        bad.push(`${rel}: ancora prefill Intervallo «oggi − 3 mesi»`);
+      }
+      if (/selMode\.addEventListener\s*\(\s*['"]change['"]/.test(src)) {
+        bad.push(`${rel}: listener periodo locale su selMode (deve gestirlo il binder)`);
+      }
+      if (/dateFrom\.addEventListener\s*\(\s*['"]change['"]/.test(src)) {
+        bad.push(`${rel}: listener periodo locale su dateFrom`);
+      }
     }
     expect(bad, bad.join('\n')).toEqual([]);
   });

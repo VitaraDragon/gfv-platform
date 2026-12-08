@@ -208,7 +208,7 @@
         <p>Quanto hai raccolto in ogni frutteto, con che resa, quanto scarto e quanto ti è costato. Ricavi certi dal registro Vendite ed entrate; a parte, una quota stimata da acconti e saldi dei conferimenti; costi allineati al modulo Frutteto. Valori mancanti come —.</p>
       </div>
       <div class="nav-row">
-        <a class="btn" href="./report-dashboard-standalone.html">← Dashboard</a>
+        <a class="btn" id="link-dashboard" href="./report-dashboard-standalone.html">← Dashboard</a>
         <a class="btn" href="../../../core/dashboard-standalone.html">Home</a>
         <button type="button" class="btn btn-accent" id="btn-export" disabled>Esporta Excel</button>
       </div>
@@ -223,6 +223,7 @@
             <label for="sel-mode">Tipo periodo</label>
             <select id="sel-mode">
               <option value="agrarian">Annata agraria (11 nov – 10 nov)</option>
+              <option value="campagna">Campagna (1 set – 31 ago)</option>
               <option value="solar">Anno solare</option>
               <option value="custom">Intervallo personalizzato</option>
             </select>
@@ -326,14 +327,12 @@
       onAuthStateChanged,
       getDocumentData
     } from '../../../core/services/firebase-service.js';
-    import { initializeTenantService, setCurrentTenantId, getCurrentTenant } from '../../../core/services/tenant-service.js';
+    import { initializeTenantService, setCurrentTenantId, getCurrentTenant, getCurrentTenantId } from '../../../core/services/tenant-service.js';
     import { hasReportModuleAccess } from '../services/report-service.js';
     import { canAccessStrategicReports } from '../js/report-access.js';
     import { formatRangeIt } from '../js/report-time-range.js';
-    import {
-      periodoBounds,
-      riempiSelectAnno
-    } from '../js/report-periodo.js';
+    import { periodoBounds } from '../js/report-periodo.js';
+    import { bindReportPeriodo } from '../js/report-periodo-binder.js';
     import {
       loadFruttetoPeriodBundle,
       assembleFruttetoFromBundle,
@@ -362,6 +361,7 @@
     const partialBanner = document.getElementById('partial-banner');
     const btnExport = document.getElementById('btn-export');
     const periodLabel = document.getElementById('period-label');
+    const linkDashboard = document.getElementById('link-dashboard');
 
     const selMode = document.getElementById('sel-mode');
     const selYear = document.getElementById('sel-year');
@@ -385,6 +385,7 @@
     const detailBody = document.getElementById('detail-body');
     const detailClose = document.getElementById('detail-close');
 
+    let authUid = null;
     let periodBundle = null;
     let periodBundleKey = '';
     let cached = null;
@@ -399,31 +400,30 @@
       mainContent.classList.add('hidden');
     }
 
-    function fillYearSelect() {
-      riempiSelectAnno({ pageId: 'frutteto', selMode, selYear });
+    function currentPeriodBounds() {
+      return periodoBounds('frutteto', periodoBinder.readStato());
     }
 
-    function currentPeriodBounds() {
-      return periodoBounds('frutteto', {
-        modo: selMode.value,
-        anno: selYear.value,
-        da: dateFrom.value,
-        a: dateTo.value
-      });
-    }
+    const periodoBinder = bindReportPeriodo({
+      pageId: 'frutteto',
+      els: {
+        selMode,
+        selYear,
+        groupYear,
+        groupFrom,
+        groupTo,
+        dateFrom,
+        dateTo,
+        periodLabel,
+        dashboardLink: linkDashboard
+      },
+      getAuthIds: () => ({ tenantId: getCurrentTenantId(), uid: authUid }),
+      onPeriodChange: () => { refreshReport({ forceReload: true }); },
+      formatLabel: (p) => `Periodo: ${p.label}`
+    });
 
     function syncPeriodUi() {
-      const mode = selMode.value;
-      const custom = mode === 'custom';
-      groupYear.classList.toggle('hidden', custom);
-      groupFrom.classList.toggle('hidden', !custom);
-      groupTo.classList.toggle('hidden', !custom);
-      const p = currentPeriodBounds();
-      periodLabel.textContent = `Periodo: ${p.label}`;
-      if (!custom) {
-        dateFrom.value = '';
-        dateTo.value = '';
-      }
+      periodoBinder.syncLabel();
     }
 
     function currentFilters() {
@@ -991,14 +991,6 @@
     document.getElementById('drawer-next')?.addEventListener('click', () => navigateFrutteto(1));
     btnExport.addEventListener('click', () => { exportExcel().catch((e) => console.error(LOG, e)); });
 
-    selMode.addEventListener('change', () => {
-      fillYearSelect();
-      syncPeriodUi();
-      refreshReport({ forceReload: true });
-    });
-    for (const el of [selYear, dateFrom, dateTo]) {
-      el.addEventListener('change', () => { syncPeriodUi(); refreshReport({ forceReload: true }); });
-    }
     for (const el of [selFrutteto, selSpecie, selVarieta]) {
       el.addEventListener('change', applyLocalFilters);
     }
@@ -1007,7 +999,6 @@
       openFruttetoDetail(selectedFruttetoId);
     });
 
-    fillYearSelect();
     syncPeriodUi();
 
     onAuthStateChanged(auth, async (user) => {
@@ -1018,7 +1009,9 @@
       }
       const userData = await getDocumentData('users', user.uid);
       if (!userData) { showGate('Profilo utente non trovato.'); return; }
+      authUid = user.uid;
       if (userData.tenantId) setCurrentTenantId(userData.tenantId);
+      periodoBinder.applyStorageAfterAuth();
 
       const okReport = await hasReportModuleAccess();
       if (!okReport) {
