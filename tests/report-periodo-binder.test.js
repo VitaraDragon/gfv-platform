@@ -3,11 +3,17 @@
  */
 import { describe, expect, it } from 'vitest';
 import { bindReportPeriodo } from '../modules/report/js/report-periodo-binder.js';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
+  hrefWithPeriodo,
   reportPeriodoStorageKey,
   resolvePeriodoStato
 } from '../modules/report/js/report-periodo-stato.js';
 import { buildReportSectionCards } from '../modules/report/js/report-hub-cards.js';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 function noonLocal(ymd) {
   const [y, m, d] = ymd.split('-').map(Number);
@@ -327,12 +333,12 @@ describe('hub senza periodo salvato', () => {
   });
 });
 
-describe('bindReportPeriodo — PR3 Frutteto/Economici/Manodopera', () => {
+describe('bindReportPeriodo — PR3/PR4 pagine a 4 modalità', () => {
   const now = noonLocal('2026-12-07');
-  const pages = ['frutteto', 'economici', 'manodopera'];
+  const pages = ['frutteto', 'economici', 'manodopera', 'macchine', 'magazzino', 'conto-terzi', 'entrate'];
 
   for (const pageId of pages) {
-    it(`${pageId}: apertura senza URL né storage → storage vuoto, Dashboard senza query`, () => {
+    it(`${pageId}: apertura senza URL né storage → storage vuoto, statoPerLink null`, () => {
       const storage = memoryStorage();
       const replaceCalls = [];
       const els = makeEls();
@@ -380,8 +386,26 @@ describe('bindReportPeriodo — PR3 Frutteto/Economici/Manodopera', () => {
         now
       });
       expect(hubResolved.source).toBe('default');
-      const cards = buildReportSectionCards([pageId], { periodo: null });
-      const card = cards.find((c) => c.id === pageId);
+      const modsForCard = {
+        frutteto: ['frutteto'],
+        economici: ['economici'],
+        manodopera: ['manodopera'],
+        macchine: ['parcomacchine'],
+        magazzino: ['magazzino'],
+        'conto-terzi': ['contoterzi'],
+        entrate: ['contoterzi']
+      };
+      const cardIdByPage = {
+        frutteto: 'frutteto',
+        economici: 'economici',
+        manodopera: 'manodopera',
+        macchine: 'macchine',
+        magazzino: 'magazzino',
+        'conto-terzi': 'contoTerzi',
+        entrate: 'contoTerzi'
+      };
+      const cards = buildReportSectionCards(modsForCard[pageId] || [pageId], { periodo: null });
+      const card = cards.find((c) => c.id === cardIdByPage[pageId]);
       expect(card).toBeTruthy();
       expect(card.href.includes('?')).toBe(false);
 
@@ -390,7 +414,7 @@ describe('bindReportPeriodo — PR3 Frutteto/Economici/Manodopera', () => {
         pageId,
         els: pageEls,
         storage,
-        locationRef: { search: '', pathname: card.href.replace('./', '/'), hash: '' },
+        locationRef: { search: '', pathname: `/report-${pageId}-standalone.html`, hash: '' },
         historyRef: { state: {}, replaceState() {} },
         getAuthIds: () => ({ tenantId: 't1', uid: 'u1' }),
         now
@@ -399,13 +423,13 @@ describe('bindReportPeriodo — PR3 Frutteto/Economici/Manodopera', () => {
       expect(Object.keys(storage._map)).toHaveLength(0);
     });
 
-    it(`${pageId}: ?modo=campagna dall’hub applicato e salvato`, () => {
+    it(`${pageId}: ?modo=campagna dall’hub applicato e salvato; URL > storage`, () => {
       const storage = memoryStorage();
       const replaceCalls = [];
       const els = makeEls();
       // sel-mode nel harness ha solo agrarian di default; simula option campagna
       els.selMode.options.push({ value: 'campagna', textContent: 'Campagna' });
-      bindReportPeriodo({
+      const binder = bindReportPeriodo({
         pageId,
         els,
         storage,
@@ -428,6 +452,35 @@ describe('bindReportPeriodo — PR3 Frutteto/Economici/Manodopera', () => {
       expect(storage.getItem(key)).toBeTruthy();
       expect(JSON.parse(storage.getItem(key)).modo).toBe('campagna');
       expect(els.dashboardLink.href).toMatch(/modo=campagna/);
+      expect(binder.statoPerLink()).toMatchObject({ modo: 'campagna', anno: 2026 });
     });
   }
+
+  it('Entrate: ct-link senza query sul default e con query dopo scelta', () => {
+    const base = '../../modules/report/views/report-conto-terzi-standalone.html';
+    const storage = memoryStorage();
+    const els = makeEls();
+    const binder = bindReportPeriodo({
+      pageId: 'entrate',
+      els,
+      storage,
+      locationRef: { search: '', pathname: '/entrate-standalone.html', hash: '' },
+      historyRef: { state: {}, replaceState() {} },
+      getAuthIds: () => ({ tenantId: 't1', uid: 'u1' }),
+      now
+    });
+    binder.applyStorageAfterAuth();
+    expect(hrefWithPeriodo(base, binder.statoPerLink())).toBe(base);
+
+    els.selMode.options.push({ value: 'campagna', textContent: 'Campagna' });
+    els.selMode.value = 'campagna';
+    els.selMode.dispatchEvent('change');
+    const withQ = hrefWithPeriodo(base, binder.statoPerLink());
+    expect(withQ).toMatch(/\?/);
+    expect(withQ).toMatch(/modo=/);
+
+    const src = readFileSync(join(root, 'core/admin/entrate-standalone.html'), 'utf8');
+    expect(src).toMatch(/hrefWithPeriodo\s*\(/);
+    expect(src).toMatch(/statoPerLink\s*\(/);
+  });
 });

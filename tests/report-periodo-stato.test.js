@@ -209,19 +209,19 @@ describe('stato URL / storage precedenza', () => {
     expect(other.source).toBe('default');
   });
 
-  it('PR3: campagna e anno condiviso Vigneto/Terreni validi su Frutteto/Economici/Manodopera', () => {
-    const nowPr3 = noonLocal('2026-12-08');
-    for (const pageId of ['frutteto', 'economici', 'manodopera']) {
-      expect(validatePeriodoStato(pageId, { modo: 'campagna', anno: 2026 }, nowPr3)).toMatchObject({
+  it('PR3/PR4: campagna e anno condiviso 2016 validi; oltre 12 opzioni scartato; URL>storage>default', () => {
+    const nowPr = noonLocal('2026-12-08');
+    for (const pageId of ['frutteto', 'economici', 'manodopera', 'macchine', 'magazzino', 'conto-terzi', 'entrate']) {
+      expect(validatePeriodoStato(pageId, { modo: 'campagna', anno: 2026 }, nowPr)).toMatchObject({
         modo: 'campagna',
         anno: 2026
       });
-      expect(validatePeriodoStato(pageId, { modo: 'agrarian', anno: 2016 }, nowPr3)).toMatchObject({
+      expect(validatePeriodoStato(pageId, { modo: 'agrarian', anno: 2016 }, nowPr)).toMatchObject({
         modo: 'agrarian',
         anno: 2016
       });
       // oltre le 12 opzioni (es. 2013 con now 2026 → 14 anni fa)
-      expect(validatePeriodoStato(pageId, { modo: 'agrarian', anno: 2013 }, nowPr3)).toBeNull();
+      expect(validatePeriodoStato(pageId, { modo: 'agrarian', anno: 2013 }, nowPr)).toBeNull();
 
       const key = reportPeriodoStorageKey('t1', 'u1');
       const storage = memoryStorage({
@@ -233,7 +233,7 @@ describe('stato URL / storage precedenza', () => {
         storage,
         tenantId: 't1',
         uid: 'u1',
-        now: nowPr3
+        now: nowPr
       });
       expect(fromStore.source).toBe('storage');
       expect(fromStore.stato.anno).toBe(2016);
@@ -244,7 +244,7 @@ describe('stato URL / storage precedenza', () => {
         storage: memoryStorage(),
         tenantId: 't1',
         uid: 'u1',
-        now: nowPr3
+        now: nowPr
       });
       expect(fromUrl.source).toBe('url');
       expect(fromUrl.stato.anno).toBe(2016);
