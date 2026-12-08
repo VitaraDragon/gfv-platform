@@ -2,7 +2,7 @@
 
 Il modulo **Report** raccoglie viste e export per area (terreni, colture, …). Serve il modulo attivo in **Abbonamento** (o prova).
 
-**Periodo condiviso (Sintesi, Vigneto, Terreni, Frutteto, Economici, Manodopera):** quattro modalità nello stesso selettore — **Annata agraria** (11 nov–10 nov, default) · **Campagna** (1 set–31 ago) · **Anno solare** · **Intervallo**. **Anno di riferimento** = anno in cui **finisce** l’annata/campagna (2026 = 2025/26). Nessun anno futuro. Il periodo si ricorda nel **link (URL)** e sul **dispositivo** (non nel profilo). In Intervallo, se manca una data si usa l’annata in corso; date invertite si scambiano; non c’è confronto con periodi precedenti. I link tra Report portano il periodo corrente.
+**Periodo condiviso (Sintesi, Vigneto, Terreni, Frutteto, Economici, Manodopera, Macchine, Magazzino, Conto terzi):** quattro modalità nello stesso selettore — **Annata agraria** (11 nov–10 nov, default) · **Campagna** (1 set–31 ago) · **Anno solare** · **Intervallo**. **Anno di riferimento** = anno in cui **finisce** l’annata/campagna (2026 = 2025/26). Nessun anno futuro. Il periodo si ricorda nel **link (URL)** e sul **dispositivo** (non nel profilo). In Intervallo, se manca una data si usa l’annata in corso; date invertite si scambiano; non c’è confronto con periodi precedenti. I link tra Report portano il periodo corrente. (Il registro **Vendite ed entrate** usa lo stesso periodo condiviso; dettagli nella guida CORE.)
 
 **Ore senza tariffa:** nei report le ore senza tariffa oraria configurata **non** entrano nel costo (niente tariffa di default). Il costo resta sui valori noti, segnato **parziale** (*); in nota compare quante ore sono state escluse. «—» solo se non c’è alcun valore noto.
 
@@ -14,7 +14,7 @@ Il modulo **Report** raccoglie viste e export per area (terreni, colture, …). 
 2. Aprite **Terreni** (report campi). **[Impara qui](#mini-guida-report-terreni)**  
 3. Aprite **Economici** per i costi per terreno/coltura. **[Impara qui](#mini-guida-report-economici)**  
 4. Se avete **Vigneto**, usate la card **Vigneto** per produzione, ricavi dal registro, costi e margine. **[Impara qui](#mini-guida-report-vigneto)**  
-5. Se avete **Conto terzi**, aprite la card **Conto terzi** per i totali e i grafici dell’annata. **[Impara qui](#mini-guida-report-conto-terzi)**  
+5. Se avete **Conto terzi**, aprite la card **Conto terzi** per i totali e i grafici del periodo. **[Impara qui](#mini-guida-report-conto-terzi)**  
 6. Aprite **Sintesi** per ricavi, costi e margine per area con confronto fra annate. **[Impara qui](#mini-guida-report-sintesi)**  
 
 ---
@@ -87,13 +87,14 @@ Compare solo se il modulo **Vigneto** è attivo. Dall’hub toccate **Vigneto** 
 
 Compare se i moduli **Report** e **Conto terzi** sono attivi. Dall’hub toccate **Conto terzi**.
 
-1. Scegliete i **filtri** (periodo, cliente, tipo lavoro, stato preventivo) come da etichette in pagina.  
+1. Scegliete il **periodo** (annata agraria, campagna set–ago, anno solare o intervallo) e gli altri **filtri** (cliente, tipo lavoro, stato preventivo) come da etichette in pagina.  
 2. In alto vedete i **riquadri**: ricavi, costi, margine, **Superficie servita** (terreni contati una volta), **Ettari lavorati** (somma dei passaggi) e **€/ha**. Il **€/ha** è calcolato sugli **ettari lavorati** (non sulla superficie servita). Se gli ettari lavorati sono zero, il €/ha resta vuoto. Gli ettari in pagina hanno sempre due decimali (es. 7,00).  
 3. La tabella **Per cliente** e, sul telefono, le **schede** ripetono entrambe le misure di ettari. Aprendo un cliente, il **cassetto** elenca i lavori: la colonna **Preventivo** mostra intero il numero `PREV-…` (non si spezza sul trattino); «quota di» e «(n lavori)» possono andare a capo. Le colonne **Tipo** e **Terreno** vanno a capo (es. «Vendemmia Meccanica» su due righe); il badge **Senza prev.** resta su una riga.  
 4. I **grafici** usano la palette condivisa dei report: nel mensile **Ricavi** e **Costi** hanno due colori fissi e contrastanti; i clienti del grafico a barre usano gli altri colori senza ripetizioni nello stesso grafico («Altri» resta grigio).  
-5. **Esporta Excel** esporta ciò che vedete (KPI, Per cliente, Lavori, Note). Nei fogli KPI / Per cliente / Lavori gli ettari sono in formato `0.00`. Nel foglio **Note** leggete: «Superficie servita = terreni contati una volta; Ettari lavorati = somma dei passaggi; €/ha sugli ettari lavorati».
+5. **Esporta Excel** esporta ciò che vedete (KPI, Per cliente, Lavori, Note). Nei fogli KPI / Per cliente / Lavori gli ettari sono in formato `0.00`. Nel foglio **Note** leggete: «Superficie servita = terreni contati una volta; Ettari lavorati = somma dei passaggi; €/ha sugli ettari lavorati».  
+6. I **ricavi** di un lavoro usano il preventivo collegato anche se le date del preventivo cadono fuori dal periodo (es. accettato in un’annata e lavoro nella successiva). I KPI «in attesa / accettati / rifiutati» contano invece i preventivi con almeno una delle cinque date nel periodo (un preventivo può comparire in più periodi).
 
-I clienti, i preventivi e le tariffe restano nel modulo **Conto terzi**; questa pagina è solo il riepilogo dell’annata.
+I clienti, i preventivi e le tariffe restano nel modulo **Conto terzi**; questa pagina è solo il riepilogo del periodo scelto.
 
 ---
 
@@ -113,8 +114,8 @@ Dall’hub toccate **Sintesi** (sempre presente se Report è attivo; riservata a
 ## Aree disponibili
 
 - **Frutteto** (se il modulo è attivo): produzione, resa, costi e ricavi certi dal registro Vendite ed entrate, con quota stimata da acconti/saldi in colonna separata.  
-- **Magazzino** e **Manodopera** (se attivi): raccolgono dati e statistiche dell’area.  
-- **Macchine**: compare solo con **Parco Macchine** attivo.  
+- **Magazzino** e **Manodopera** (se attivi): report di area con lo stesso periodo a 4 modalità; in Magazzino valore e giacenza sono la giacenza attuale in anagrafica (non storica al periodo).  
+- **Macchine**: compare solo con **Parco Macchine** attivo; stesso periodo condiviso a 4 modalità.  
 - **Sintesi**: descritta nella [mini-guida Report Sintesi](#mini-guida-report-sintesi).  
 - **Conto terzi**: descritto nella [mini-guida Report Conto terzi](#mini-guida-report-conto-terzi).
 

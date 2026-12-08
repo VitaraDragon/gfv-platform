@@ -38,6 +38,11 @@ exports[`report-periodo markup > conto-terzi: markup periodo stabile 1`] = `
     },
     {
       "selected": false,
+      "text": "Campagna (1 set – 31 ago)",
+      "value": "campagna",
+    },
+    {
+      "selected": false,
       "text": "Anno solare",
       "value": "solar",
     },
@@ -140,6 +145,11 @@ exports[`report-periodo markup > entrate: markup periodo stabile 1`] = `
       "selected": false,
       "text": "Annata agraria (11 nov – 10 nov)",
       "value": "agrarian",
+    },
+    {
+      "selected": false,
+      "text": "Campagna (1 set – 31 ago)",
+      "value": "campagna",
     },
     {
       "selected": false,
@@ -248,6 +258,11 @@ exports[`report-periodo markup > macchine: markup periodo stabile 1`] = `
     },
     {
       "selected": false,
+      "text": "Campagna (1 set – 31 ago)",
+      "value": "campagna",
+    },
+    {
+      "selected": false,
       "text": "Anno solare",
       "value": "solar",
     },
@@ -295,6 +310,11 @@ exports[`report-periodo markup > magazzino: markup periodo stabile 1`] = `
       "selected": false,
       "text": "Annata agraria (11 nov – 10 nov)",
       "value": "agrarian",
+    },
+    {
+      "selected": false,
+      "text": "Campagna (1 set – 31 ago)",
+      "value": "campagna",
     },
     {
       "selected": false,

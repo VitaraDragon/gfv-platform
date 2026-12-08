@@ -38,6 +38,7 @@ import {
 import { costiFromOreBundle } from './report-economici-service.js';
 import {
   assembleContoTerziReport,
+  countPreventiviByStato,
   prepareContoTerziExportData,
   isContoTerziDataReady,
   buildClienteDetailRows,
@@ -135,6 +136,42 @@ function preventivoInRange(p, start, end) {
     if (inRange(c, start, end) || dataIsoInRange(c, start, end)) return true;
   }
   return false;
+}
+
+/**
+ * Preventivi per il bundle periodo: in-range (5 date) + collegati ai lavori del periodo
+ * (`lavoro.preventivoId` / `prev.lavoroId`). I KPI stato restano su `preventiviInRange`.
+ *
+ * @param {Array<object>} preventiviAll
+ * @param {Array<object>} lavoriCt lavori già filtrati nel periodo
+ * @param {Date} start
+ * @param {Date} end
+ * @returns {{ preventivi: object[], preventiviInRange: object[] }}
+ */
+export function selectPreventiviForPeriodBundle(preventiviAll, lavoriCt, start, end) {
+  const preventiviInRange = (preventiviAll || []).filter((p) => preventivoInRange(p, start, end));
+  const lavoroIds = new Set((lavoriCt || []).map((l) => String(l.id)));
+  const prevIdsFromLavori = new Set(
+    (lavoriCt || [])
+      .map((l) => (l && l.preventivoId ? String(l.preventivoId) : ''))
+      .filter(Boolean)
+  );
+  const byPrevId = new Map();
+  for (const p of preventiviInRange) {
+    if (p && p.id) byPrevId.set(String(p.id), p);
+  }
+  for (const p of preventiviAll || []) {
+    if (!p || !p.id) continue;
+    const id = String(p.id);
+    if (byPrevId.has(id)) continue;
+    const linkedById = prevIdsFromLavori.has(id);
+    const linkedByLavoro = p.lavoroId && lavoroIds.has(String(p.lavoroId));
+    if (linkedById || linkedByLavoro) byPrevId.set(id, p);
+  }
+  return {
+    preventivi: [...byPrevId.values()],
+    preventiviInRange
+  };
 }
 
 /**
@@ -242,15 +279,21 @@ export async function loadContoTerziPeriodBundle(start, end, opts = {}) {
   } catch (_) {
     preventiviAll = await getCollectionData('preventivi', { tenantId }).catch(() => []) || [];
   }
-  const preventivi = (preventiviAll || []).filter((p) => preventivoInRange(p, start, end));
-  timePhase(timings, 'preventivi', now() - t0);
-
   // Lavori CT nel periodo (invertito rispetto a Economici): con clienteId, non annullati
+  // (prima dei preventivi: servono gli id per includere preventivi collegati fuori range)
   const lavoriCt = (lavoriRaw || []).filter((l) => {
     if (!l || !l.clienteId || !String(l.clienteId).trim()) return false;
     if (l.stato === 'annullato') return false;
     return inRange(l.dataInizio || l.data, start, end);
   });
+
+  const { preventivi, preventiviInRange } = selectPreventiviForPeriodBundle(
+    preventiviAll,
+    lavoriCt,
+    start,
+    end
+  );
+  timePhase(timings, 'preventivi', now() - t0);
 
   // Attività CT senza lavoroId (diario conto terzi)
   const attivitaCt = (attivitaDocs || []).filter((a) => {
@@ -361,7 +404,10 @@ export async function loadContoTerziPeriodBundle(start, end, opts = {}) {
   const data = {
     lavori: [...lavoriCt, ...lavoriFromAttivita],
     costiByLavoroId,
+    /** In-range + collegati ai lavori del periodo (per ricavi). */
     preventivi,
+    /** Solo regola date: KPI stato preventivi (in attesa/accettati/rifiutati). */
+    preventiviInRange,
     clienti: clienti || [],
     terreni,
     movimenti,
@@ -403,7 +449,7 @@ export function assembleContoTerziFromBundle(bundle, filters = {}) {
       ready: false
     };
   }
-  return assembleContoTerziReport({
+  const report = assembleContoTerziReport({
     lavori: bundle.lavori || [],
     costiByLavoroId: bundle.costiByLavoroId || new Map(),
     preventivi: bundle.preventivi || [],
@@ -412,6 +458,29 @@ export function assembleContoTerziFromBundle(bundle, filters = {}) {
     movimenti: bundle.movimenti || [],
     prodotti: bundle.prodotti || []
   }, filters);
+
+  // KPI per stato: solo preventivi con almeno una delle 5 date nel periodo
+  // (i collegati fuori range restano disponibili per i ricavi dei lavori).
+  const preventiviKpi = Array.isArray(bundle.preventiviInRange)
+    ? bundle.preventiviInRange
+    : (bundle.preventivi || []);
+  const preventiviFiltrati = preventiviKpi.filter((p) => {
+    if (!p) return false;
+    if (filters.clienteId && String(p.clienteId || '') !== String(filters.clienteId)) return false;
+    if (filters.tipoLavoro && String(p.tipoLavoro || '') !== String(filters.tipoLavoro)) return false;
+    if (filters.statoPreventivo) {
+      if (filters.statoPreventivo === '__senza__') return false;
+      if (String(p.stato || '') !== String(filters.statoPreventivo)) return false;
+    }
+    return true;
+  });
+  const count = countPreventiviByStato(preventiviFiltrati);
+  if (report.kpi) {
+    report.kpi.preventiviInAttesa = count.inAttesa || 0;
+    report.kpi.preventiviAccettati = count.accettati || 0;
+    report.kpi.preventiviRifiutatiOScaduti = count.rifiutatiOScaduti || 0;
+  }
+  return report;
 }
 
 /**

@@ -856,7 +856,9 @@ export function assembleMagazzinoReport(input, filters = {}) {
   const chartMensile = aggregateMonthlyEntrateUscite(enriched);
 
   /** @type {string[]} */
-  const notes = [];
+  const notes = [
+    'Valore e giacenza: giacenza attuale in anagrafica, non storica al periodo'
+  ];
   if (kpi.partialEntrate || kpi.valoreEntrate == null) {
     notes.push('Alcune entrate non hanno prezzo (mostrate come —; totali con * se parziali).');
   }
