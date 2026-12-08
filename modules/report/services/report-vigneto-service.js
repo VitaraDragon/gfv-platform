@@ -14,6 +14,7 @@ import { getCurrentTenant } from '../../../core/services/tenant-service.js';
 import { resolveEffectiveModules } from '../../../core/utils/module-access-resolver.js';
 import { impiantiAperti } from '../../../shared/js/impianto-aperto.js';
 import { dataIsoFromAny, formatLocalIsoDate } from './report-economici-aggregate.js';
+import { dataRicavoEntrata } from './report-ricavi-registro.js';
 import {
   loadEconomiciPeriodBundle,
   assembleEconomiciFromBundle,
@@ -70,7 +71,8 @@ export async function loadVignetoRegistroBundle(opts = {}) {
   let entrateDisponibili = true;
   try {
     const { getAllEntrate } = await import('../../../core/services/entrate-service.js');
-    entrate = await getAllEntrate() || [];
+    const { arricchisciEntrateConDataRicavo } = await import('./report-ricavi-raccolta.js');
+    entrate = await arricchisciEntrateConDataRicavo(await getAllEntrate() || []);
   } catch (e) {
     console.warn('[report-vigneto] entrate', e && e.message);
     entrate = [];
@@ -222,7 +224,7 @@ export function selectVignetiPerAnnata(vignetiAll, opts = {}) {
   if (entrateDisponibili) {
     for (const e of entrate) {
       if (!e || String(e.tipo || '') !== 'vendita_prodotto') continue;
-      const iso = dataIsoFromAny(e.data);
+      const iso = dataRicavoEntrata(e);
       if (!iso || iso < startIso || iso > endIso) continue;
       if (e.vignetoId) hasRicavi.add(String(e.vignetoId));
       const rid = String(e.raccoltaId || '');
