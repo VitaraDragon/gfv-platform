@@ -2,7 +2,7 @@
 
 Il modulo **Report** raccoglie viste e export per area (terreni, colture, …). Serve il modulo attivo in **Abbonamento** (o prova).
 
-**Periodo condiviso (Sintesi, Vigneto, Terreni):** quattro modalità nello stesso selettore — **Annata agraria** (11 nov–10 nov, default) · **Campagna** (1 set–31 ago) · **Anno solare** · **Intervallo**. **Anno di riferimento** = anno in cui **finisce** l’annata/campagna (2026 = 2025/26). Nessun anno futuro. Il periodo si ricorda nel **link (URL)** e sul **dispositivo** (non nel profilo). In Intervallo, se manca una data si usa l’annata in corso; date invertite si scambiano; non c’è confronto con periodi precedenti. I link tra Report portano il periodo corrente.
+**Periodo condiviso (Sintesi, Vigneto, Terreni, Frutteto, Economici, Manodopera):** quattro modalità nello stesso selettore — **Annata agraria** (11 nov–10 nov, default) · **Campagna** (1 set–31 ago) · **Anno solare** · **Intervallo**. **Anno di riferimento** = anno in cui **finisce** l’annata/campagna (2026 = 2025/26). Nessun anno futuro. Il periodo si ricorda nel **link (URL)** e sul **dispositivo** (non nel profilo). In Intervallo, se manca una data si usa l’annata in corso; date invertite si scambiano; non c’è confronto con periodi precedenti. I link tra Report portano il periodo corrente.
 
 **Ore senza tariffa:** nei report le ore senza tariffa oraria configurata **non** entrano nel costo (niente tariffa di default). Il costo resta sui valori noti, segnato **parziale** (*); in nota compare quante ore sono state escluse. «—» solo se non c’è alcun valore noto.
 
@@ -55,7 +55,7 @@ Il modulo **Report** raccoglie viste e export per area (terreni, colture, …). 
 ## Mini-guida report Economici
 
 1. Dall'hub toccate **Economici**.  
-2. Scegliete il **periodo** (annata agraria, anno solare o intervallo), eventualmente **terreno** e **coltura**. Cambiando solo terreno/coltura la tabella si aggiorna subito senza ricaricare tutto il periodo.  
+2. Scegliete il **periodo** (annata agraria, campagna set–ago, anno solare o intervallo), eventualmente **terreno** e **coltura**. Cambiando solo terreno/coltura la tabella si aggiorna subito senza ricaricare tutto il periodo.  
 3. In alto vedete i **riquadri** (totale costi con barretta e percentuali per categoria che sommano a 100, €/ha sui terreni attribuiti allineato a tabella ed export, ore, voci incomplete), i **grafici** (ciambella per categoria, barre impilate per terreno, andamento mensile impilato per categoria) e poi la tabella. Su telefono la tabella diventa **schede** per terreno × coltura.  
 4. Le colonne di costo sono **Manodopera** (blu), **Macchine** (arancione), **Prodotti** (verde) e **Carburante** (giallo ambra). Uscite magazzino e prodotti trattamento riconosciuti come carburante finiscono in Carburante; il resto in Prodotti. Manodopera e macchine compaiono prima; prodotti e carburante possono arrivare un attimo dopo («Sto caricando i prodotti…»). Cambiando il **periodo** restano applicati terreno e coltura già scelti (tabella, grafici, riquadri ed export).  
 5. **Ore e costi manodopera:** contano solo le ore validate (con data dell'ora nel periodo), anche su lavori non ancora completati. Se un'ora non è validata o cade fuori dal periodo selezionato, non compare nei costi. Le ore **senza tariffa** configurata sono escluse dal costo e dichiarate in nota («N h senza tariffa escluse»).  

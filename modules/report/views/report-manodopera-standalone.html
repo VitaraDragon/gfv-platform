@@ -242,7 +242,7 @@
         <p>Ore e costi per operaio, squadra (caposquadra) e terreno. Solo ore validate; utile a paghe e controllo squadre.</p>
       </div>
       <div class="nav-row">
-        <a class="btn" href="./report-dashboard-standalone.html">← Dashboard</a>
+        <a class="btn" id="link-dashboard" href="./report-dashboard-standalone.html">← Dashboard</a>
         <a class="btn" href="../../../core/dashboard-standalone.html">Home</a>
         <button type="button" class="btn btn-accent" id="btn-export" disabled>Esporta Excel</button>
       </div>
@@ -257,6 +257,7 @@
             <label for="sel-mode">Tipo periodo</label>
             <select id="sel-mode">
               <option value="agrarian">Annata agraria (11 nov – 10 nov)</option>
+              <option value="campagna">Campagna (1 set – 31 ago)</option>
               <option value="solar">Anno solare</option>
               <option value="custom">Intervallo personalizzato</option>
             </select>
@@ -368,14 +369,12 @@
       onAuthStateChanged,
       getDocumentData
     } from '../../../core/services/firebase-service.js';
-    import { initializeTenantService, setCurrentTenantId } from '../../../core/services/tenant-service.js';
+    import { initializeTenantService, setCurrentTenantId, getCurrentTenantId } from '../../../core/services/tenant-service.js';
     import { hasReportModuleAccess } from '../services/report-service.js';
     import { canAccessStrategicReports } from '../js/report-access.js';
     import { formatRangeIt } from '../js/report-time-range.js';
-    import {
-      periodoBounds,
-      riempiSelectAnno
-    } from '../js/report-periodo.js';
+    import { periodoBounds } from '../js/report-periodo.js';
+    import { bindReportPeriodo } from '../js/report-periodo-binder.js';
     import {
       buildReportManodopera,
       loadManodoperaPeriodBundle,
@@ -413,6 +412,7 @@
     const dateFrom = document.getElementById('date-from');
     const dateTo = document.getElementById('date-to');
     const periodLabel = document.getElementById('period-label');
+    const linkDashboard = document.getElementById('link-dashboard');
     const selTerreno = document.getElementById('sel-terreno');
     const selOperaio = document.getElementById('sel-operaio');
     const selCapo = document.getElementById('sel-capo');
@@ -436,6 +436,7 @@
     const drawerClose = document.getElementById('drawer-close');
 
     let tenantId = null;
+    let authUid = null;
     /** @type {object|null} */
     let cached = null;
     /** @type {object|null} */
@@ -457,40 +458,34 @@
       mainContent.classList.add('hidden');
     }
 
-    function fillYearSelect() {
-      riempiSelectAnno({ pageId: 'manodopera', selMode, selYear });
+    function currentPeriodBounds() {
+      return periodoBounds('manodopera', periodoBinder.readStato());
     }
 
-    function currentPeriodBounds() {
-      return periodoBounds('manodopera', {
-        modo: selMode.value,
-        anno: selYear.value,
-        da: dateFrom.value,
-        a: dateTo.value
-      });
-    }
+    const periodoBinder = bindReportPeriodo({
+      pageId: 'manodopera',
+      els: {
+        selMode,
+        selYear,
+        groupYear,
+        groupFrom,
+        groupTo,
+        dateFrom,
+        dateTo,
+        periodLabel,
+        dashboardLink: linkDashboard
+      },
+      getAuthIds: () => ({ tenantId: getCurrentTenantId(), uid: authUid }),
+      onPeriodChange: () => {
+        if (mainContent && !mainContent.classList.contains('hidden') && tenantId) {
+          refreshReport({ forceReload: true });
+        }
+      },
+      formatLabel: (p) => p.label || formatRangeIt(p.start, p.end)
+    });
 
     function updatePeriodLabel() {
-      const mode = selMode.value;
-      if (mode === 'custom') {
-        groupYear.classList.add('hidden');
-        groupFrom.classList.remove('hidden');
-        groupTo.classList.remove('hidden');
-        if (!dateFrom.value) {
-          const t = new Date();
-          t.setMonth(t.getMonth() - 3);
-          dateFrom.value = t.toISOString().slice(0, 10);
-        }
-        if (!dateTo.value) {
-          dateTo.value = new Date().toISOString().slice(0, 10);
-        }
-      } else {
-        groupYear.classList.remove('hidden');
-        groupFrom.classList.add('hidden');
-        groupTo.classList.add('hidden');
-      }
-      const p = currentPeriodBounds();
-      periodLabel.textContent = p.label || formatRangeIt(p.start, p.end);
+      periodoBinder.syncLabel();
     }
 
     function fmtEuro(v, partial) {
@@ -1177,13 +1172,6 @@
       alertBox.innerHTML = `<div class="alert alert-info">Export completato: ${escapeHtml(fileName)} (filtri applicati)</div>`;
     }
 
-    function onPeriodChange() {
-      updatePeriodLabel();
-      if (mainContent && !mainContent.classList.contains('hidden') && tenantId) {
-        refreshReport({ forceReload: true });
-      }
-    }
-
     tablesHost.addEventListener('click', (ev) => {
       const th = ev.target.closest('th[data-sort]');
       if (th && cached) {
@@ -1239,19 +1227,11 @@
       if (selectedOperaioId) openOperaioDetail(selectedOperaioId);
     });
 
-    selMode.addEventListener('change', () => {
-      fillYearSelect();
-      onPeriodChange();
-    });
-    selYear.addEventListener('change', onPeriodChange);
-    dateFrom.addEventListener('change', onPeriodChange);
-    dateTo.addEventListener('change', onPeriodChange);
     selTerreno.addEventListener('change', () => applyLocalFilters());
     selOperaio.addEventListener('change', () => applyLocalFilters());
     selCapo.addEventListener('change', () => applyLocalFilters());
     btnExport.addEventListener('click', () => { exportExcel().catch((e) => console.error(e)); });
 
-    fillYearSelect();
     updatePeriodLabel();
 
     onAuthStateChanged(auth, async (user) => {
@@ -1265,10 +1245,12 @@
         showGate('Profilo utente non trovato.');
         return;
       }
+      authUid = user.uid;
       if (userData.tenantId) {
         setCurrentTenantId(userData.tenantId);
         tenantId = userData.tenantId;
       }
+      periodoBinder.applyStorageAfterAuth();
       const okReport = await hasReportModuleAccess();
       if (!okReport) {
         showGate('Il modulo Report non è attivo per questo account.');

@@ -213,10 +213,10 @@
     <div class="header">
       <div>
         <h1>📊 Report — Economici</h1>
-        <p>Costi per terreno e coltura nell’annata. Solo spese (niente ricavi/margine in questa vista).</p>
+        <p>Costi per terreno e coltura nel periodo. Solo spese (niente ricavi/margine in questa vista).</p>
       </div>
       <div class="nav-row">
-        <a class="btn" href="./report-dashboard-standalone.html">← Dashboard</a>
+        <a class="btn" id="link-dashboard" href="./report-dashboard-standalone.html">← Dashboard</a>
         <a class="btn" href="../../../core/dashboard-standalone.html">Home</a>
         <button type="button" class="btn btn-accent" id="btn-export">Esporta Excel</button>
       </div>
@@ -231,6 +231,7 @@
             <label for="sel-mode">Tipo periodo</label>
             <select id="sel-mode">
               <option value="agrarian">Annata agraria (11 nov – 10 nov)</option>
+              <option value="campagna">Campagna (1 set – 31 ago)</option>
               <option value="solar">Anno solare</option>
               <option value="custom">Intervallo personalizzato</option>
             </select>
@@ -324,14 +325,12 @@
       onAuthStateChanged,
       getDocumentData
     } from '../../../core/services/firebase-service.js';
-    import { initializeTenantService, setCurrentTenantId, getCurrentTenant } from '../../../core/services/tenant-service.js';
+    import { initializeTenantService, setCurrentTenantId, getCurrentTenant, getCurrentTenantId } from '../../../core/services/tenant-service.js';
     import { hasReportModuleAccess } from '../services/report-service.js';
     import { canAccessStrategicReports } from '../js/report-access.js';
     import { formatRangeIt } from '../js/report-time-range.js';
-    import {
-      periodoBounds,
-      riempiSelectAnno
-    } from '../js/report-periodo.js';
+    import { periodoBounds } from '../js/report-periodo.js';
+    import { bindReportPeriodo } from '../js/report-periodo-binder.js';
     import {
       buildReportEconomici,
       getEconomiciFilterOptions,
@@ -375,6 +374,7 @@
     const dateFrom = document.getElementById('date-from');
     const dateTo = document.getElementById('date-to');
     const periodLabel = document.getElementById('period-label');
+    const linkDashboard = document.getElementById('link-dashboard');
     const selTerreno = document.getElementById('sel-terreno');
     const selColtura = document.getElementById('sel-coltura');
     const tableHost = document.getElementById('table-host');
@@ -408,6 +408,7 @@
     const detailClose = document.getElementById('detail-close');
 
     let tenantId = null;
+    let authUid = null;
     /** @type {object|null} */
     let cached = null;
     /** @type {object|null} */
@@ -429,40 +430,34 @@
       mainContent.classList.add('hidden');
     }
 
-    function fillYearSelect() {
-      riempiSelectAnno({ pageId: 'economici', selMode, selYear });
+    function currentPeriodBounds() {
+      return periodoBounds('economici', periodoBinder.readStato());
     }
 
-    function currentPeriodBounds() {
-      return periodoBounds('economici', {
-        modo: selMode.value,
-        anno: selYear.value,
-        da: dateFrom.value,
-        a: dateTo.value
-      });
-    }
+    const periodoBinder = bindReportPeriodo({
+      pageId: 'economici',
+      els: {
+        selMode,
+        selYear,
+        groupYear,
+        groupFrom,
+        groupTo,
+        dateFrom,
+        dateTo,
+        periodLabel,
+        dashboardLink: linkDashboard
+      },
+      getAuthIds: () => ({ tenantId: getCurrentTenantId(), uid: authUid }),
+      onPeriodChange: () => {
+        if (mainContent && !mainContent.classList.contains('hidden') && tenantId) {
+          refreshReport({ forceReload: true });
+        }
+      },
+      formatLabel: (p) => p.label || formatRangeIt(p.start, p.end)
+    });
 
     function updatePeriodLabel() {
-      const mode = selMode.value;
-      if (mode === 'custom') {
-        groupYear.classList.add('hidden');
-        groupFrom.classList.remove('hidden');
-        groupTo.classList.remove('hidden');
-        if (!dateFrom.value) {
-          const t = new Date();
-          t.setMonth(t.getMonth() - 3);
-          dateFrom.value = t.toISOString().slice(0, 10);
-        }
-        if (!dateTo.value) {
-          dateTo.value = new Date().toISOString().slice(0, 10);
-        }
-      } else {
-        groupYear.classList.remove('hidden');
-        groupFrom.classList.add('hidden');
-        groupTo.classList.add('hidden');
-      }
-      const p = currentPeriodBounds();
-      periodLabel.textContent = p.label || formatRangeIt(p.start, p.end);
+      periodoBinder.syncLabel();
     }
 
     function fmtEuro(v, partial) {
@@ -1214,13 +1209,6 @@
       alertBox.innerHTML = `<div class="alert alert-info">Export completato: ${escapeHtml(fileName)} (filtri applicati)</div>`;
     }
 
-    function onPeriodChange() {
-      updatePeriodLabel();
-      if (mainContent && !mainContent.classList.contains('hidden') && tenantId) {
-        refreshReport({ forceReload: true });
-      }
-    }
-
     tableHost.addEventListener('click', (ev) => {
       const th = ev.target.closest('th[data-sort]');
       if (th) {
@@ -1271,13 +1259,6 @@
     }
     window.addEventListener('resize', () => { resizeCharts(); });
 
-    selMode.addEventListener('change', () => {
-      fillYearSelect();
-      onPeriodChange();
-    });
-    selYear.addEventListener('change', onPeriodChange);
-    dateFrom.addEventListener('change', onPeriodChange);
-    dateTo.addEventListener('change', onPeriodChange);
     selTerreno.addEventListener('change', () => {
       if (periodBundle && periodBundle.prodottiReady) applyLocalFilters();
       else refreshReport();
@@ -1288,7 +1269,6 @@
     });
     btnExport.addEventListener('click', exportExcel);
 
-    fillYearSelect();
     updatePeriodLabel();
 
     onAuthStateChanged(auth, async (user) => {
@@ -1302,11 +1282,13 @@
         showGate('Profilo utente non trovato.');
         return;
       }
+      authUid = user.uid;
       tenantId = userData.tenantId;
       if (tenantId) {
         setCurrentTenantId(tenantId);
         await getCurrentTenant();
       }
+      periodoBinder.applyStorageAfterAuth();
       if (!(await hasReportModuleAccess())) {
         showGate('Modulo Report non attivo.');
         return;

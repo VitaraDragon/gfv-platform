@@ -326,3 +326,108 @@ describe('hub senza periodo salvato', () => {
     expect(asTerreni.stato.anno).toBe(2017);
   });
 });
+
+describe('bindReportPeriodo — PR3 Frutteto/Economici/Manodopera', () => {
+  const now = noonLocal('2026-12-07');
+  const pages = ['frutteto', 'economici', 'manodopera'];
+
+  for (const pageId of pages) {
+    it(`${pageId}: apertura senza URL né storage → storage vuoto, Dashboard senza query`, () => {
+      const storage = memoryStorage();
+      const replaceCalls = [];
+      const els = makeEls();
+      const binder = bindReportPeriodo({
+        pageId,
+        els,
+        storage,
+        locationRef: { search: '', pathname: `/report-${pageId}-standalone.html`, hash: '' },
+        historyRef: {
+          state: {},
+          replaceState(_s, _t, url) { replaceCalls.push(url); }
+        },
+        getAuthIds: () => ({ tenantId: 't1', uid: 'u1' }),
+        now
+      });
+      expect(replaceCalls).toHaveLength(0);
+      expect(Object.keys(storage._map)).toHaveLength(0);
+      expect(binder.applyStorageAfterAuth()).toBe(false);
+      expect(Object.keys(storage._map)).toHaveLength(0);
+      expect(els.dashboardLink.href).toBe('./report-dashboard-standalone.html');
+      expect(binder.statoPerLink()).toBeNull();
+    });
+
+    it(`${pageId}: default → hub → card → pagina senza salvataggio`, () => {
+      const storage = memoryStorage();
+      const els = makeEls();
+      const binder = bindReportPeriodo({
+        pageId,
+        els,
+        storage,
+        locationRef: { search: '', pathname: `/report-${pageId}-standalone.html`, hash: '' },
+        historyRef: { state: {}, replaceState() {} },
+        getAuthIds: () => ({ tenantId: 't1', uid: 'u1' }),
+        now
+      });
+      binder.applyStorageAfterAuth();
+      expect(els.dashboardLink.href).toBe('./report-dashboard-standalone.html');
+
+      const hubResolved = resolvePeriodoStato({
+        pageId: 'sintesi',
+        search: '',
+        storage,
+        tenantId: 't1',
+        uid: 'u1',
+        now
+      });
+      expect(hubResolved.source).toBe('default');
+      const cards = buildReportSectionCards([pageId], { periodo: null });
+      const card = cards.find((c) => c.id === pageId);
+      expect(card).toBeTruthy();
+      expect(card.href.includes('?')).toBe(false);
+
+      const pageEls = makeEls();
+      const pageBinder = bindReportPeriodo({
+        pageId,
+        els: pageEls,
+        storage,
+        locationRef: { search: '', pathname: card.href.replace('./', '/'), hash: '' },
+        historyRef: { state: {}, replaceState() {} },
+        getAuthIds: () => ({ tenantId: 't1', uid: 'u1' }),
+        now
+      });
+      expect(pageBinder.applyStorageAfterAuth()).toBe(false);
+      expect(Object.keys(storage._map)).toHaveLength(0);
+    });
+
+    it(`${pageId}: ?modo=campagna dall’hub applicato e salvato`, () => {
+      const storage = memoryStorage();
+      const replaceCalls = [];
+      const els = makeEls();
+      // sel-mode nel harness ha solo agrarian di default; simula option campagna
+      els.selMode.options.push({ value: 'campagna', textContent: 'Campagna' });
+      bindReportPeriodo({
+        pageId,
+        els,
+        storage,
+        locationRef: {
+          search: '?modo=campagna&anno=2026',
+          pathname: `/report-${pageId}-standalone.html`,
+          hash: ''
+        },
+        historyRef: {
+          state: {},
+          replaceState(_s, _t, url) { replaceCalls.push(url); }
+        },
+        getAuthIds: () => ({ tenantId: 't1', uid: 'u1' }),
+        now
+      });
+      expect(els.selMode.value).toBe('campagna');
+      expect(String(els.selYear.value)).toBe('2026');
+      expect(replaceCalls.length).toBeGreaterThan(0);
+      const key = reportPeriodoStorageKey('t1', 'u1');
+      expect(storage.getItem(key)).toBeTruthy();
+      expect(JSON.parse(storage.getItem(key)).modo).toBe('campagna');
+      expect(els.dashboardLink.href).toMatch(/modo=campagna/);
+    });
+  }
+});
