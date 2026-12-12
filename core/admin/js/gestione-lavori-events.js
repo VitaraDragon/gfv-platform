@@ -49,6 +49,10 @@ import {
     chiediSemaforoPianificazione,
     collegaSemaforoPianificazione
 } from '../../../shared/js/registro-trattamenti-lavoro-semaforo.js';
+import {
+    isModuloTrattamentiAttivoAsync,
+    valutaAllineamentoTrattamentoCollegato
+} from '../../../shared/js/modulo-trattamenti-gate.js';
 
 async function caricaProdottiMiscela() {
     const terrenoId = document.getElementById('lavoro-terreno')?.value || '';
@@ -190,6 +194,11 @@ async function contestoSemaforoLavoro(state) {
 export async function aggiornaAvvisoCarenzaLavoro(state, sessione) {
     const box = document.getElementById('lavoro-avviso-carenza');
     if (!box) return;
+    if (!(await isModuloTrattamentiAttivoAsync())) {
+        box.hidden = true;
+        box.textContent = '';
+        return;
+    }
     if (sessione != null && sessione !== lavoroModalSessione) return;
     const sorgente = state || (typeof window !== 'undefined' ? window.lavoriState : null) || {};
     const { tipoLavoroRaccolta } = await import('../../../shared/js/semaforo-etichetta-pianificazione.js');
@@ -229,6 +238,9 @@ export async function aggiornaAvvisoCarenzaLavoro(state, sessione) {
 }
 
 export async function miscelaPrevistaPerSalvataggio(state, terrenoId, dataInizio, tipoLavoro, attrezzoId, extra = {}) {
+    if (!(await isModuloTrattamentiAttivoAsync(extra))) {
+        return { annullato: false, conserva: true, miscela: undefined, avvisi: [], conformita: null, confermatoIl: null };
+    }
     const { componiMiscelaDalForm, avvisiMiscelaLavoro, testoAnteprimaMiscela } = await import('../../../shared/js/registro-trattamenti-lavoro.js');
     const {
         avvisiSenzaConteggioDoppione,
@@ -2742,13 +2754,15 @@ export async function salvaLavoroCorpo(
             stato: nuovoStato
         });
         if (miscelaSalvata.annullato) return;
-        lavoroData.miscelaPrevista = miscelaSalvata.miscela;
-        lavoroData.registroAvvisi = miscelaSalvata.avvisi;
-        if (miscelaSalvata.conformita) {
-            lavoroData.conformitaPianificazione = {
-                colore: miscelaSalvata.conformita.colore || null,
-                confermatoIl: miscelaSalvata.confermatoIl || null
-            };
+        if (!miscelaSalvata.conserva) {
+            lavoroData.miscelaPrevista = miscelaSalvata.miscela;
+            lavoroData.registroAvvisi = miscelaSalvata.avvisi;
+            if (miscelaSalvata.conformita) {
+                lavoroData.conformitaPianificazione = {
+                    colore: miscelaSalvata.conformita.colore || null,
+                    confermatoIl: miscelaSalvata.confermatoIl || null
+                };
+            }
         }
 
         if (lavoroIdSalvataggio && lavoroSalvatoSenzaModifiche(lavoroOriginaleIniziale, lavoroData, dataInizio)) {
@@ -2825,7 +2839,12 @@ export async function salvaLavoroCorpo(
                     }
 
                     const { findPotaturaByLavoroId, updatePotatura, syncPotaturaFromLavoro } = await import('../../../modules/vigneto/services/potatura-vigneto-service.js');
-                    const { findTrattamentoByLavoroId, updateTrattamento, syncTrattamentoFromLavoro } = await import('../../../modules/vigneto/services/trattamenti-vigneto-service.js');
+                    const {
+                        findTrattamentoByLavoroId,
+                        updateTrattamento,
+                        syncTrattamentoFromLavoro,
+                        getCodiceCategoriaModuloTrattamentiColtura
+                    } = await import('../../../modules/vigneto/services/trattamenti-vigneto-service.js');
                     const potaturaV = await findPotaturaByLavoroId(lavoroIdSalvataggio);
                     const trattamentoV = await findTrattamentoByLavoroId(lavoroIdSalvataggio);
                     if (potaturaV) {
@@ -2846,6 +2865,13 @@ export async function salvaLavoroCorpo(
                         }
                     }
                     if (trattamentoV) {
+                        const allineamento = await valutaAllineamentoTrattamentoCollegato(
+                            lavoroData.tipoLavoro || (lavoroOriginale && lavoroOriginale.tipoLavoro) || '',
+                            getCodiceCategoriaModuloTrattamentiColtura
+                        );
+                        if (allineamento.salta) {
+                            console.info('[GESTIONE-LAVORI] Trattamento: modulo non attivo, record esistente non sincronizzato né scollegato');
+                        } else {
                         const azioneT = decidiAllineamentoRegistriDopoModifica({
                             ...baseDecisione,
                             registro: 'trattamento'
@@ -2860,6 +2886,7 @@ export async function salvaLavoroCorpo(
                                 '[GESTIONE-LAVORI] Trattamento:',
                                 motivoNessunAllineamentoRegistri(baseDecisione)
                             );
+                        }
                         }
                     }
                 }

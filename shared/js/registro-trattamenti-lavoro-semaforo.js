@@ -18,6 +18,7 @@ import {
 } from './registro-trattamenti-lavoro.js';
 import { testoDoseDaEtichetta, valutaTrattamentoPianificato } from './semaforo-etichetta-pianificazione.js';
 import { NOTA_PASSAGGIO_NON_REGISTRATO } from './registro-trattamenti.js';
+import { moduloTrattamentiAttivoNota } from './modulo-trattamenti-gate.js';
 
 let bannerSeq = 0;
 let letturaSeq = 0;
@@ -349,7 +350,14 @@ function eseguiLetturaSemaforo() {
   }).catch(() => null);
 }
 
-function programmaSemaforo(subito) {
+function programmaSemaforo(subito, opzioni) {
+  if (!moduloTrattamentiAttivoNota(opzioni || {})) {
+    if (timerSemaforo) clearTimeout(timerSemaforo);
+    timerSemaforo = null;
+    nascondiBanner();
+    scriviNotaPassaggio(false);
+    return Promise.resolve(null);
+  }
   if (!tipoLavoroETrattamento(nomeTipoLavoro())) {
     if (timerSemaforo) clearTimeout(timerSemaforo);
     timerSemaforo = null;
@@ -372,7 +380,7 @@ function programmaSemaforo(subito) {
 }
 
 export function chiediSemaforoPianificazione(opzioni = {}) {
-  return programmaSemaforo(!!(opzioni && opzioni.subito));
+  return programmaSemaforo(!!(opzioni && opzioni.subito), opzioni);
 }
 
 export function collegaSemaforoPianificazione(leggiContesto, opzioni = {}) {

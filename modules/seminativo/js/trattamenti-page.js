@@ -17,6 +17,13 @@ import { applyDiarioVsLavoroCta } from '../../../core/config/manodopera-diario-g
 import { etichettaTerrenoStorico } from '../../../shared/js/terreno-archivio.js';
 import { apriConAvviso, bindAzioniLista, mostraArchiviatiSelezionato, terreniPerFiltro } from '../../../shared/js/filtri-storico.js';
 import { htmlAzioniRegistro, isRegistroSolaLettura } from '../../../shared/js/storico-sola-lettura.js';
+import {
+  applicaColonneStoricoBase,
+  isModuloTrattamentiAttivoAsync,
+  nascondiExportRegistro,
+  registroFitosanitarioRidotto,
+  TESTO_STORICO_BASE_VUOTO
+} from '../../../shared/js/modulo-trattamenti-gate.js';
 import { aliasColturaScheda, colturaSchedaRegistro } from '../../../core/config/registro-trattamenti-specie.js';
 import {
   aziendaDaTenant,
@@ -99,6 +106,7 @@ let righe = [];
 let visible = [];
 let hasManodopera = false;
 let hasMagazzino = false;
+let moduloTrattamentiAttivo = true;
 let editingRow = null;
 let listProdottiAnagrafica = [];
 
@@ -146,6 +154,7 @@ function euro(value) {
 function buildTableData(rows) {
   const items = rows.map((row) => {
     const trattamento = row.trattamento;
+    const ridotto = registroFitosanitarioRidotto(registro.categoria, moduloTrattamentiAttivo);
     return {
       id: trattamento ? trattamento.id : (row.lavoroId || row.attivitaId),
       source: row.source,
@@ -154,8 +163,8 @@ function buildTableData(rows) {
       campagnaId: row.campagnaId,
       terreno: getTerrenoLabel(row.terrenoId),
       tipoLavoro: row.tipoLavoro,
-      prodotto: trattamento ? trattamento.prodotto : '',
-      costoTotale: trattamento ? trattamento.costoTotale : null
+      prodotto: ridotto ? '' : (trattamento ? trattamento.prodotto : ''),
+      costoTotale: ridotto ? null : (trattamento ? trattamento.costoTotale : null)
     };
   });
   return {
@@ -178,7 +187,7 @@ function applyFilters() {
         campagnaLabel(row),
         row.tipoLavoro,
         row.data,
-        row.trattamento && row.trattamento.prodotto
+        registroFitosanitarioRidotto(registro.categoria, moduloTrattamentiAttivo) ? '' : (row.trattamento && row.trattamento.prodotto)
       ].join(' ').toLowerCase();
       if (!blob.includes(ricerca)) return false;
     }
@@ -204,8 +213,9 @@ async function renderTable() {
   }
   if (emptyState) emptyState.style.display = 'none';
   if (table) table.style.display = 'table';
+  const ridotto = registroFitosanitarioRidotto(registro.categoria, moduloTrattamentiAttivo);
   let pacchetto = null;
-  if (registro.categoria === 'trattamenti') {
+  if (registro.categoria === 'trattamenti' && !ridotto) {
     const righeEtichetta = [];
     visible.forEach((row) => {
       const prodotti = row.trattamento && row.trattamento.prodotti;
@@ -224,7 +234,7 @@ async function renderTable() {
     const ref = row.source === 'lavoro'
       ? `<a class="btn btn-sm btn-secondary" href="${LAVORI_HREF}?lavoroId=${encodeURIComponent(row.lavoroId)}">🔗 Vedi Lavoro</a>`
       : `<a class="btn btn-sm btn-secondary" href="${DIARIO_HREF}?attivitaId=${encodeURIComponent(row.attivitaId || '')}">🔗 Vedi Attività</a>`;
-    const azioni = htmlAzioniRegistro(
+    const azioni = ridotto ? '' : htmlAzioniRegistro(
       isRegistroSolaLettura({
         registro: trattamento || row,
         terreno: terreni.find((item) => item.id === row.terrenoId)
@@ -234,7 +244,7 @@ async function renderTable() {
          <button type="button" class="btn btn-sm btn-danger" data-delete-row="${index}">Elimina</button>`
         : `<button type="button" class="btn btn-sm btn-success" data-completa-row="${index}">Completa</button>`
     );
-    const cella = avvisoHtml(row, pacchetto);
+    const cella = ridotto ? { html: '—', rowClass: '' } : avvisoHtml(row, pacchetto);
     return `<tr class="${cella.rowClass}">
       <td>${escapeHtml(row.data || '—')}</td>
       <td>${escapeHtml(campagnaLabel(row) || '—')}</td>
@@ -248,6 +258,10 @@ async function renderTable() {
       <td class="actions-cell">${azioni}</td>
     </tr>`;
   }).join('');
+  if (ridotto) {
+    applicaColonneStoricoBase(table);
+    nascondiExportRegistro(document);
+  }
   publishSeminativoTableData(buildTableData(visible));
 }
 
@@ -255,6 +269,11 @@ function aggiornaTestoStatoVuoto() {
   const emptyState = document.getElementById('empty-state');
   const p = emptyState && emptyState.querySelector('p:not([data-load-error])');
   if (!p) return;
+  if (registroFitosanitarioRidotto(registro.categoria, moduloTrattamentiAttivo)) {
+    p.textContent = TESTO_STORICO_BASE_VUOTO;
+    nascondiExportRegistro(document);
+    return;
+  }
   p.textContent = testoStatoVuotoRegistro({
     coltura: 'seminativo',
     categoria: registro.categoria,
@@ -563,6 +582,7 @@ async function salvaConfermaProdottoSeminativo(anag, specie, registroRiga) {
 }
 
 async function esportaRegistroSeminativo(formato) {
+  if (registroFitosanitarioRidotto(registro.categoria, moduloTrattamentiAttivo)) return;
   const { getCurrentTenant } = await import(resolvePath('../../../core/services/tenant-service.js'));
   const tenant = await getCurrentTenant().catch(() => null);
   const azienda = aziendaDaTenant(tenant || {});
@@ -626,6 +646,7 @@ async function loadProdottiAnagrafica() {
 }
 
 async function openModal(row) {
+  if (registroFitosanitarioRidotto(registro.categoria, moduloTrattamentiAttivo)) return;
   await apriConAvviso(() => compilaModuloTrattamento(row), (messaggio) => alert(messaggio));
 }
 
@@ -658,7 +679,8 @@ async function compilaModuloTrattamento(row) {
   if (operatoreGroup) operatoreGroup.style.display = hasManodopera ? '' : 'none';
   if (proprietario) proprietario.style.display = hasManodopera ? 'none' : '';
   const scaricoGroup = document.getElementById('trattamento-scarico-magazzino-group');
-  if (scaricoGroup) scaricoGroup.style.display = hasMagazzino ? '' : 'none';
+  const scaricoVisibile = hasMagazzino && !registroFitosanitarioRidotto(registro.categoria, moduloTrattamentiAttivo);
+  if (scaricoGroup) scaricoGroup.style.display = scaricoVisibile ? '' : 'none';
   const scarico = document.getElementById('trattamento-registra-scarico-magazzino');
   if (scarico) scarico.checked = !!(trattamento && trattamento.magazzinoMovimentoIds && trattamento.magazzinoMovimentoIds.length);
   let lavoroScheda = null;
@@ -807,7 +829,10 @@ async function onSubmit(event) {
       coperturaTerreno: document.getElementById('trattamento-copertura-terreno').value,
       operatore: leggiOperatoreDalForm(),
       magazzinoMovimentoIds: editingRow.trattamento ? editingRow.trattamento.magazzinoMovimentoIds : []
-    }, registra === undefined ? {} : { registraScaricoMagazzino: registra });
+    }, Object.assign(
+      registra === undefined ? {} : { registraScaricoMagazzino: registra },
+      registro.categoria === 'trattamenti' ? { categoriaRegistro: 'trattamenti' } : {}
+    ));
     closeModal();
     await loadRighe();
   } catch (err) {
@@ -830,6 +855,7 @@ function passaggiSeminativo(escludiId) {
 }
 
 async function confirmDelete(index) {
+  if (registroFitosanitarioRidotto(registro.categoria, moduloTrattamentiAttivo)) return;
   const row = visible[index];
   if (!row || !row.trattamento || !row.trattamento.id) return;
   const verdict = registro.categoria === 'trattamenti'
@@ -989,6 +1015,10 @@ async function bootRegistro() {
     const modules = resolveEffectiveModules(tenant);
     hasManodopera = modules.some((item) => String(item || '').toLowerCase() === 'manodopera');
     hasMagazzino = await hasModuleAccess('magazzino');
+    if (registro.categoria === 'trattamenti') {
+      moduloTrattamentiAttivo = await isModuloTrattamentiAttivoAsync();
+      if (!moduloTrattamentiAttivo) nascondiExportRegistro(document);
+    }
     if (!modules.some((item) => String(item || '').toLowerCase() === 'seminativo')) modules.push('seminativo');
     if (!modules.some((item) => String(item || '').toLowerCase() === 'tony')) modules.push('tony');
     syncTonyModules(modules);

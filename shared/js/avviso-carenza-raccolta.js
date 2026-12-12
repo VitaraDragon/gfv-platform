@@ -12,6 +12,13 @@ import {
   tipoLavoroRaccolta,
   verboRaccolta
 } from './semaforo-etichetta-pianificazione.js';
+import { isModuloTrattamentiAttivoAsync } from './modulo-trattamenti-gate.js';
+
+function nascondiBoxModuloSpento(box) {
+  if (!box) return;
+  box.hidden = true;
+  box.textContent = '';
+}
 
 function stileBox(box) {
   box.style.background = '#fff3cd';
@@ -275,9 +282,17 @@ export async function aggiornaAvvisoCarenzaRaccolta({
   terrenoId,
   lavori,
   tipoLavoro,
-  terrenoColtura
+  terrenoColtura,
+  gatingAttivo,
+  tenant,
+  now,
+  retrocompatAttiva
 } = {}) {
   if (!box) return null;
+  if (!(await isModuloTrattamentiAttivoAsync({ gatingAttivo, tenant, now, retrocompatAttiva }))) {
+    nascondiBoxModuloSpento(box);
+    return null;
+  }
   const idBox = box.id || 'avviso-carenza-raccolta';
   const seq = (seqAvvisoCarenza.get(idBox) || 0) + 1;
   seqAvvisoCarenza.set(idBox, seq);
@@ -315,6 +330,10 @@ export function installaAvvisoCarenzaVendemmia({ vigneti } = {}) {
   const aggiorna = async () => {
     const mio = ++seq;
     try {
+    if (!(await isModuloTrattamentiAttivoAsync())) {
+      nascondiBoxModuloSpento(document.getElementById('avviso-carenza-raccolta'));
+      return;
+    }
     const vignetoId = document.getElementById('vignetoId')?.value || '';
     const data = document.getElementById('data')?.value || '';
     const elenco = typeof vigneti === 'function' ? vigneti() : [];
@@ -356,6 +375,10 @@ export function installaAvvisoCarenzaFrutteto({ frutteti } = {}) {
   const aggiorna = async () => {
     const mio = ++seq;
     try {
+    if (!(await isModuloTrattamentiAttivoAsync())) {
+      nascondiBoxModuloSpento(document.getElementById('avviso-carenza-raccolta'));
+      return;
+    }
     const fruttetoId = document.getElementById('fruttetoId')?.value || '';
     const data = document.getElementById('data')?.value || '';
     const elenco = typeof frutteti === 'function' ? frutteti() : [];
@@ -391,7 +414,22 @@ export function installaAvvisoCarenzaFrutteto({ frutteti } = {}) {
   });
 }
 
-export async function aggiornaAvvisoCarenzaDaRiga({ box, dataRaccolta, terrenoId, campagnaId, coltura, verbo } = {}) {
+export async function aggiornaAvvisoCarenzaDaRiga({
+  box,
+  dataRaccolta,
+  terrenoId,
+  campagnaId,
+  coltura,
+  verbo,
+  gatingAttivo,
+  tenant,
+  now,
+  retrocompatAttiva
+} = {}) {
+  if (!(await isModuloTrattamentiAttivoAsync({ gatingAttivo, tenant, now, retrocompatAttiva }))) {
+    nascondiBoxModuloSpento(box);
+    return null;
+  }
   const trattamenti = await caricaTrattamentiPerCarenza({ terrenoId, campagnaId });
   return aggiornaAvvisoCarenzaRaccolta({
     box,
@@ -466,6 +504,10 @@ export function installaAvvisoCarenzaAttivita({ contoTerzi } = {}) {
     try {
     const box = document.getElementById('avviso-carenza-attivita');
     if (!box) return;
+    if (!(await isModuloTrattamentiAttivoAsync())) {
+      nascondiBoxModuloSpento(box);
+      return;
+    }
     if (typeof contoTerzi === 'function' && contoTerzi()) {
       scriviBoxCarenza(box, null);
       return;

@@ -1,6 +1,7 @@
 /**
- * Gate unico del modulo Trattamenti (Fase 1).
- * Puro: nessun Firestore. Nessun chiamante finché l'Opzione A resta spenta.
+ * Gate unico del modulo Trattamenti (Fase 1–2).
+ * La decisione è pura. La lettura del tenant, se l'interruttore è acceso, sta solo negli helper async.
+ * Con l'interruttore spento gli helper rispondono true senza leggere il tenant.
  * @module shared/js/modulo-trattamenti-gate
  */
 
@@ -43,4 +44,123 @@ export function isModuloTrattamentiAttivo(tenant, now = new Date(), options = {}
   if (retrocompatAttiva && retrocompatTrattamentiTenant(tenant)) return true;
 
   return false;
+}
+
+/** Cache di pagina: solo la lettura reale del tenant, non i tenant passati dai test. */
+let cachePagina;
+
+/**
+ * Con l'interruttore spento è true e non legge il tenant.
+ * Errore di lettura → false solo a interruttore acceso.
+ * `options.tenant` e `options.gatingAttivo` servono ai test.
+ * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean, tenant?: object|null, now?: Date }} [options]
+ * @returns {Promise<boolean>}
+ */
+export async function isModuloTrattamentiAttivoAsync(options = {}) {
+  const opts = options || {};
+  const gatingAttivo = opts.gatingAttivo ?? MODULO_TRATTAMENTI_GATING_ATTIVO;
+  if (!gatingAttivo) return true;
+  if (opts.tenant !== undefined) {
+    return isModuloTrattamentiAttivo(opts.tenant, opts.now, opts);
+  }
+  if (opts.gatingAttivo == null && cachePagina !== undefined) return cachePagina;
+  try {
+    const { getCurrentTenant } = await import('../../core/services/tenant-service.js');
+    const tenant = await getCurrentTenant();
+    const attivo = isModuloTrattamentiAttivo(tenant, opts.now, opts);
+    if (opts.gatingAttivo == null) cachePagina = attivo;
+    return attivo;
+  } catch (err) {
+    if (opts.gatingAttivo == null) cachePagina = false;
+    return false;
+  }
+}
+
+/**
+ * Lettura sincrona per la UI. Interruttore spento → true.
+ * Interruttore acceso e tenant non ancora noto → false, poi la pagina si aggiorna.
+ * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean, tenant?: object|null, now?: Date }} [options]
+ * @param {() => void} [onPronto]
+ * @returns {boolean}
+ */
+export function moduloTrattamentiAttivoNota(options = {}, onPronto) {
+  const opts = options || {};
+  const gatingAttivo = opts.gatingAttivo ?? MODULO_TRATTAMENTI_GATING_ATTIVO;
+  if (!gatingAttivo) return true;
+  if (opts.tenant !== undefined) return isModuloTrattamentiAttivo(opts.tenant, opts.now, opts);
+  if (cachePagina !== undefined) return cachePagina;
+  if (opts.gatingAttivo == null && typeof onPronto === 'function') {
+    void isModuloTrattamentiAttivoAsync().then(() => onPronto());
+  }
+  return false;
+}
+
+/**
+ * False solo per la categoria fitosanitaria `trattamenti` quando il modulo non è attivo.
+ * `concimazione` (e ogni altra categoria) resta consentita.
+ * @param {string|null|undefined} codiceCategoria
+ * @param {{ gatingAttivo?: boolean, tenant?: object|null, now?: Date }} [options]
+ * @returns {Promise<boolean>}
+ */
+export async function creaRecordFitosanitarioDaLavoroConsentito(codiceCategoria, options = {}) {
+  if (codiceCategoria !== 'trattamenti') return true;
+  return isModuloTrattamentiAttivoAsync(options);
+}
+
+/**
+ * Sync o scollega del record collegato dopo la modifica di un lavoro.
+ * Interruttore spento: non salta e non risolve la categoria.
+ * @param {string} tipoLavoro
+ * @param {(nome: string) => Promise<string|null>} [risolviCodice]
+ * @param {{ gatingAttivo?: boolean, codiceCategoria?: string|null, tenant?: object|null, now?: Date }} [options]
+ * @returns {Promise<{ salta: boolean }>}
+ */
+export async function valutaAllineamentoTrattamentoCollegato(tipoLavoro, risolviCodice, options = {}) {
+  const opts = options || {};
+  const gatingAttivo = opts.gatingAttivo ?? MODULO_TRATTAMENTI_GATING_ATTIVO;
+  if (!gatingAttivo) return { salta: false };
+  const codice = opts.codiceCategoria !== undefined
+    ? opts.codiceCategoria
+    : (typeof risolviCodice === 'function' ? await risolviCodice(tipoLavoro) : null);
+  if (codice !== 'trattamenti') return { salta: false };
+  const attivo = await isModuloTrattamentiAttivoAsync(opts);
+  return { salta: !attivo };
+}
+
+/**
+ * Storico base del registro fitosanitario: solo se la pagina è dei trattamenti e il modulo non è attivo.
+ * Le concimazioni non passano di qui.
+ * @param {string|null|undefined} categoria
+ * @param {boolean} moduloAttivo
+ * @returns {boolean}
+ */
+export function registroFitosanitarioRidotto(categoria, moduloAttivo) {
+  return categoria === 'trattamenti' && moduloAttivo === false;
+}
+
+/** Prodotto, costo, riferimento, avvisi, azioni. Restano data, impianto/campagna, lavoro, terreno, superficie. */
+export const INDICI_COLONNE_NASCOSTE_STORICO_BASE = Object.freeze([4, 6, 7, 8, 9]);
+
+export const TESTO_STORICO_BASE_VUOTO = 'Nessun lavoro o attività di trattamento in questo periodo.';
+
+/**
+ * @param {ParentNode|null|undefined} table
+ */
+export function applicaColonneStoricoBase(table) {
+  if (!table || typeof table.querySelectorAll !== 'function') return;
+  const nascondi = new Set(INDICI_COLONNE_NASCOSTE_STORICO_BASE);
+  table.querySelectorAll('tr').forEach((tr) => {
+    Array.from(tr.children).forEach((cell, i) => {
+      cell.style.display = nascondi.has(i) ? 'none' : '';
+    });
+  });
+}
+
+export function nascondiExportRegistro(doc) {
+  const root = doc || (typeof document !== 'undefined' ? document : null);
+  if (!root || typeof root.getElementById !== 'function') return;
+  ['btn-export-registro-csv', 'btn-export-registro-xml'].forEach((id) => {
+    const el = root.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
 }

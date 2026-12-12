@@ -108,7 +108,7 @@ import {
 } from '../../services/lavoro-delete-cascade.js';
 import { isOraDelCaposquadraSuLavoroSquadra } from '../../services/manodopera-ore-validazione-scope.js';
 import { syncPienoCampoSection, testoSegnapostoPieno } from './pieno-campo-ui.js';
-import { htmlMiscelaCampo } from '../../../shared/js/registro-trattamenti-campo.js';
+import { mostraMiscelaCampo } from '../../../shared/js/registro-trattamenti-campo.js';
 import { isLavoroSolaLettura, MESSAGGIO_ORE_SOLA_LETTURA } from '../../../shared/js/storico-sola-lettura.js';
 import { applicaLingua } from './field-ui-i18n-dom.js';
 import {
@@ -1132,9 +1132,7 @@ function syncMiscelaCampo() {
     const host = document.getElementById('miscela-lavoro-campo');
     if (!host) return;
     const miscela = selectedWork && selectedWork.raw ? selectedWork.raw.miscelaPrevista : null;
-    const html = htmlMiscelaCampo(miscela, (key, params) => t(key, linguaCorrente(), params));
-    host.innerHTML = html;
-    host.hidden = !html;
+    void mostraMiscelaCampo(host, miscela, (key, params) => t(key, linguaCorrente(), params));
 }
 
 function syncLavoroOperativoEmbeds() {

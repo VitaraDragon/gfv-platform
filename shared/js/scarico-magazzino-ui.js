@@ -6,6 +6,8 @@
  * @module shared/js/scarico-magazzino-ui
  */
 
+import { moduloTrattamentiAttivoNota } from './modulo-trattamenti-gate.js';
+
 export const NOTA_SCARICO_STORNATO = 'Scarico stornato da Movimenti';
 const NOTA_ID = 'trattamento-scarico-magazzino-nota';
 
@@ -40,7 +42,12 @@ export async function applyScaricoMagazzinoUi(t, opts) {
   const scaricoGrp = doc.getElementById('trattamento-scarico-magazzino-group');
   const scaricoCb = doc.getElementById('trattamento-registra-scarico-magazzino');
   if (!scaricoGrp || !scaricoCb) return;
-  const attivo = !!(opts && opts.hasMagazzinoModule);
+  const fitosanitario = opts && opts.categoria === 'trattamenti';
+  const moduloTrattamenti = !fitosanitario
+    || (opts.moduloTrattamentiAttivo !== undefined
+      ? !!opts.moduloTrattamentiAttivo
+      : moduloTrattamentiAttivoNota(opts));
+  const attivo = !!(opts && opts.hasMagazzinoModule) && moduloTrattamenti;
   scaricoGrp.style.display = attivo ? 'block' : 'none';
 
   let nota = doc.getElementById(NOTA_ID);
