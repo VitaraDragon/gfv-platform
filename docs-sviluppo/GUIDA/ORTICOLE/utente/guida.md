@@ -120,7 +120,7 @@ Come **Trattamenti**, ma per la categoria **Concimazione** a pieno campo: **Comp
 
 ## Statistiche e grafici
 
-Filtri **Terreno** e **Campagna**. Numeri: **Quintali raccolti**, **Resa effettiva (qli/ha)**, **Resa prevista (qli/ha)** (dall'anagrafica), **Manodopera e macchine (€)**, **Prodotti (€)**, **Costo totale (€)**, **Acqua (m³)** (somma dei volumi di irrigazione della campagna, senza costi). Tre grafici (produzione, rese prevista/effettiva, costi) e una tabella per campagna con anche la colonna **Acqua (m³)**. La resa effettiva divide i quintali raccolti per gli ettari della campagna. **Ore e costi manodopera:** contano solo le ore validate (con data dell'ora nel periodo), anche su lavori non ancora completati.
+Filtri **Terreno** e **Campagna**. Le statistiche seguono il periodo condiviso con Report e Statistiche: quattro modalità, predefinita l’annata agraria in corso. Una campagna entra se il suo intervallo dal 1 settembre al 31 agosto tocca il periodo, ed entra intera (i due cicli della stessa campagna insieme). **Pulisci filtri** azzera solo terreno e campagna, non il periodo. Numeri: **Quintali raccolti**, **Resa effettiva (qli/ha)**, **Resa prevista (qli/ha)** (dall'anagrafica), **Manodopera e macchine (€)**, **Prodotti (€)**, **Costo totale (€)**, **Acqua (m³)** (somma dei volumi di irrigazione della campagna, senza costi). Tre grafici (produzione, rese prevista/effettiva, costi) e una tabella per campagna con anche la colonna **Acqua (m³)**. La resa effettiva divide i quintali raccolti per gli ettari della campagna. **Ore e costi manodopera:** contano solo le ore validate (con data dell'ora nel periodo), anche su lavori non ancora completati.
 
 ## Collegamenti con altri moduli
 

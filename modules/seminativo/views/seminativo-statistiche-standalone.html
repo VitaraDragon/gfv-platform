@@ -12,6 +12,11 @@
     <link rel="stylesheet" href="../../report/styles/report-chart-palette.css">
     <link rel="stylesheet" href="seminativo-standalone.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        .hidden {
+            display: none !important;
+        }
+    </style>
 </head>
 <body data-seminativo-page="statistiche" data-page-type="statistiche_seminativo">
     <div class="container">
@@ -27,6 +32,27 @@
         <div class="content">
             <div class="filters">
                 <div class="filter-group">
+                    <label for="filter-modo-periodo">Periodo</label>
+                    <select id="filter-modo-periodo" class="form-control" aria-label="Tipo periodo">
+                        <option value="agrarian">Annata agraria (11 nov – 10 nov)</option>
+                        <option value="campagna">Campagna (1 set – 31 ago)</option>
+                        <option value="solar">Anno solare</option>
+                        <option value="custom">Intervallo</option>
+                    </select>
+                </div>
+                <div class="filter-group" id="group-year">
+                    <label for="filter-anno-moduli">Anno di riferimento</label>
+                    <select id="filter-anno-moduli" class="form-control" aria-label="Anno di riferimento"></select>
+                </div>
+                <div class="filter-group hidden" id="group-from">
+                    <label for="date-from">Da</label>
+                    <input type="date" id="date-from" class="form-control">
+                </div>
+                <div class="filter-group hidden" id="group-to">
+                    <label for="date-to">A</label>
+                    <input type="date" id="date-to" class="form-control">
+                </div>
+                <div class="filter-group">
                     <label for="filter-terreno">Terreno</label>
                     <select id="filter-terreno"><option value="">Tutti i terreni</option></select>
                 </div>
@@ -39,6 +65,7 @@
                     <button type="button" id="btn-reset-filtri" class="btn btn-secondary">Pulisci filtri</button>
                 </div>
             </div>
+            <div class="period-hint" id="period-label"></div>
             <div class="stats-grid">
                 <div class="stat-card"><div class="stat-value" id="kpi-produzione">—</div><div class="stat-label">Quintali raccolti</div></div>
                 <div class="stat-card"><div class="stat-value" id="kpi-resa-effettiva">—</div><div class="stat-label">Resa effettiva (qli/ha)</div></div>
@@ -56,8 +83,7 @@
             <div class="table-container table-responsive" data-gfv-pelle-list>
                 <div id="loading" class="loading">Caricamento statistiche...</div>
                 <div id="empty-state" class="empty-state" style="display: none;">
-                    <h3>Nessuna campagna</h3>
-                    <p>Le statistiche compaiono quando esiste almeno una campagna seminativo.</p>
+                    <h3>Nessuna campagna nel periodo scelto</h3>
                 </div>
                 <table id="statistiche-table" style="display: none;">
                     <thead>
