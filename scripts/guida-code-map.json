@@ -2576,6 +2576,13 @@
       "label": "Effetti del cambio coltura (famiglie speciali vigneto, frutteto, orticole)"
     },
     {
+      "prefix": "shared/js/modulo-trattamenti-gate.js",
+      "modules": [
+        "CORE"
+      ],
+      "label": "Modulo Trattamenti: gate unico isModuloTrattamentiAttivo, interruttore Opzione A spento (Fase 1)"
+    },
+    {
       "prefix": "core/js/module-page-guard.js",
       "modules": [
         "CORE",
