@@ -397,6 +397,14 @@
       "label": "Compensi operai"
     },
     {
+      "prefix": "core/services/calcolo-compensi-service.js",
+      "modules": [
+        "MANODOPERA",
+        "REPORT"
+      ],
+      "label": "Tariffe e compensi operai; tariffe solo configurate per i Report (ore senza tariffa escluse, #644)"
+    },
+    {
       "prefix": "core/statistiche-standalone",
       "modules": [
         "CORE"
@@ -804,6 +812,13 @@
         "MANODOPERA"
       ],
       "label": "Shortlist sostituti"
+    },
+    {
+      "prefix": "core/services/manodopera-impegni-giorno-logic.js",
+      "modules": [
+        "MANODOPERA"
+      ],
+      "label": "Logica pura Impegni giornalieri e shortlist sostituti (stesso grafo del giorno)"
     },
     {
       "prefix": "core/services/manodopera-assenze-",
@@ -2319,6 +2334,22 @@
         "SEMINATIVO"
       ],
       "label": "Sola lettura storico (terreno archiviato, cambio coltura): lavori, ore, registri"
+    },
+    {
+      "prefix": "shared/js/statistiche-campagne-periodo.js",
+      "modules": [
+        "SEMINATIVO",
+        "ORTICOLE"
+      ],
+      "label": "Statistiche Seminativo/Orticole: campagne il cui intervallo 1 set–31 ago tocca il periodo condiviso, incluse intere"
+    },
+    {
+      "prefix": "shared/js/statistiche-impianti-periodo.js",
+      "modules": [
+        "VIGNETO",
+        "FRUTTETO"
+      ],
+      "label": "Statistiche Vigneto/Frutteto: date e lavori dentro il periodo condiviso"
     },
     {
       "prefix": "core/services/colture-elimina-logic.js",
