@@ -129,6 +129,16 @@
             margin: 0;
         }
 
+        .hidden {
+            display: none !important;
+        }
+
+        .period-hint {
+            margin: -12px 0 24px;
+            color: #495057;
+            font-size: 14px;
+        }
+
         .filters input,
         .filters select {
             padding: 8px 12px;
@@ -570,12 +580,25 @@
             <!-- Filtri -->
             <div class="filters">
                 <div class="filter-group">
-                    <label>Periodo</label>
-                    <div class="filter-range">
-                        <input type="date" id="filter-data-da" class="form-control">
-                        <span class="filter-range-text">a</span>
-                        <input type="date" id="filter-data-a" class="form-control">
-                    </div>
+                    <label for="filter-modo-periodo">Periodo</label>
+                    <select id="filter-modo-periodo" class="form-control" aria-label="Tipo periodo">
+                        <option value="agrarian">Annata agraria (11 nov – 10 nov)</option>
+                        <option value="campagna">Campagna (1 set – 31 ago)</option>
+                        <option value="solar">Anno solare</option>
+                        <option value="custom">Intervallo</option>
+                    </select>
+                </div>
+                <div class="filter-group" id="group-year">
+                    <label for="filter-anno-moduli">Anno di riferimento</label>
+                    <select id="filter-anno-moduli" class="form-control" aria-label="Anno di riferimento"></select>
+                </div>
+                <div class="filter-group hidden" id="group-from">
+                    <label for="date-from">Da</label>
+                    <input type="date" id="date-from" class="form-control">
+                </div>
+                <div class="filter-group hidden" id="group-to">
+                    <label for="date-to">A</label>
+                    <input type="date" id="date-to" class="form-control">
                 </div>
                 <div class="filter-group">
                     <label>Terreno</label>
@@ -596,6 +619,7 @@
                     <button class="btn btn-secondary" onclick="resetFilters()">Reset</button>
                 </div>
             </div>
+            <div class="period-hint" id="period-label"></div>
 
             <div id="statistiche-index-warning" role="status" aria-live="polite"></div>
 
@@ -716,14 +740,6 @@
                 </div>
             </div>
 
-            <!-- Annata condivisa per blocchi Manodopera / Conto terzi / Magazzino -->
-            <div id="statistiche-annata-moduli-bar" style="display: none; margin-top: 40px; padding-top: 24px; border-top: 2px solid #e9ecef;">
-                <div class="filter-group" style="margin:0; max-width:180px;">
-                    <label for="filter-anno-moduli">Annata</label>
-                    <select id="filter-anno-moduli" class="form-control" aria-label="Annata moduli"></select>
-                </div>
-            </div>
-
             <!-- Blocco Manodopera compatto (solo se modulo manodopera attivo) -->
             <div id="statistiche-manodopera-section" style="display: none; margin-top: 24px; padding-top: 16px;">
                 <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom: 20px;">
@@ -733,7 +749,7 @@
                 <div class="metrics-grid" style="margin-bottom: 24px;">
                     <div class="metric-card" style="background: var(--report-chart-validate, #2563eb); color: white;">
                         <div class="metric-value" id="kpi-mano-ore-validate" style="color:white;">-</div>
-                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Ore validate (annata)</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Ore validate (periodo)</div>
                     </div>
                     <div class="metric-card" style="background: var(--report-chart-da-validare, #c2410c); color: white;">
                         <div class="metric-value" id="kpi-mano-ore-da-validare" style="color:white;">-</div>
@@ -741,11 +757,11 @@
                     </div>
                     <div class="metric-card" style="background: var(--report-chart-1); color: white;">
                         <div class="metric-value" id="kpi-mano-lavori-attivi" style="color:white;">-</div>
-                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Lavori attivi (annata)</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Lavori attivi (periodo)</div>
                     </div>
                     <div class="metric-card" style="background: var(--report-chart-4); color: white;">
                         <div class="metric-value" id="kpi-mano-lavori-completati" style="color:white;">-</div>
-                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Lavori completati (annata)</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Lavori completati (periodo)</div>
                         <div class="metric-subtitle" id="kpi-mano-annullati" style="color:rgba(255,255,255,0.85);"></div>
                     </div>
                     <div class="metric-card" style="background: var(--report-chart-5); color: white;">
@@ -755,7 +771,7 @@
                 </div>
 
                 <div style="margin-bottom: 20px;">
-                    <h3 style="color:#495057; font-size:16px; margin-bottom:12px;">Ore per tipo operaio (annata)</h3>
+                    <h3 style="color:#495057; font-size:16px; margin-bottom:12px;">Ore per tipo operaio (periodo)</h3>
                     <div id="manodopera-ore-per-tipo" class="mano-tipo-grid"></div>
                 </div>
 
@@ -797,7 +813,7 @@
                 <div class="metrics-grid" style="margin-bottom: 24px;">
                     <div class="metric-card" style="background: var(--report-chart-1); color: white;">
                         <div class="metric-value" id="kpi-ct-n-lavori" style="color:white;">-</div>
-                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Lavori clienti (annata)</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Lavori clienti (periodo)</div>
                     </div>
                     <div class="metric-card" style="background: var(--report-chart-3); color: white;">
                         <div class="metric-value" id="kpi-ct-clienti-attivi" style="color:white;">-</div>
@@ -839,15 +855,15 @@
                     </div>
                     <div class="metric-card" style="background: var(--report-chart-5); color: white;">
                         <div class="metric-value" id="kpi-mag-entrate" style="color:white;">-</div>
-                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Entrate (qty annata)</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Entrate (qty periodo)</div>
                     </div>
                     <div class="metric-card" style="background: var(--report-chart-2); color: white;">
                         <div class="metric-value" id="kpi-mag-uscite" style="color:white;">-</div>
-                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Uscite (qty annata)</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Uscite (qty periodo)</div>
                     </div>
                     <div class="metric-card" style="background: var(--report-chart-6); color: white;">
                         <div class="metric-value" id="kpi-mag-n-movimenti" style="color:white;">-</div>
-                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Movimenti (annata)</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Movimenti (periodo)</div>
                     </div>
                 </div>
 
@@ -897,7 +913,7 @@
                     </div>
                     <div class="metric-card" style="background: var(--report-chart-3); color: white;">
                         <div class="metric-value" id="kpi-vig-produzione" style="color:white;">-</div>
-                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Produzione (q.li annata)</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Produzione (q.li periodo)</div>
                     </div>
                     <div class="metric-card" style="background: var(--report-chart-5); color: white;">
                         <div class="metric-value" id="kpi-vig-resa" style="color:white;">-</div>
@@ -939,7 +955,7 @@
                     </div>
                     <div class="metric-card" style="background: var(--report-chart-3); color: white;">
                         <div class="metric-value" id="kpi-fru-produzione" style="color:white;">-</div>
-                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Produzione (kg annata)</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Produzione (kg periodo)</div>
                     </div>
                     <div class="metric-card" style="background: var(--report-chart-5); color: white;">
                         <div class="metric-value" id="kpi-fru-resa" style="color:white;">-</div>
@@ -977,7 +993,7 @@
                 <div class="metrics-grid" style="margin-bottom: 24px;">
                     <div class="metric-card" style="background: var(--report-chart-1); color: white;">
                         <div class="metric-value" id="kpi-sem-produzione" style="color:white;">-</div>
-                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Produzione (q.li annata)</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Produzione (q.li periodo)</div>
                     </div>
                     <div class="metric-card" style="background: var(--report-chart-3); color: white;">
                         <div class="metric-value" id="kpi-sem-resa-effettiva" style="color:white;">-</div>
@@ -989,7 +1005,7 @@
                     </div>
                     <div class="metric-card" style="background: var(--report-chart-6); color: white;">
                         <div class="metric-value" id="kpi-sem-n-campagne" style="color:white;">-</div>
-                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Campagne nell'annata</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Campagne nel periodo</div>
                     </div>
                 </div>
 
@@ -1019,7 +1035,7 @@
                 <div class="metrics-grid" style="margin-bottom: 24px;">
                     <div class="metric-card" style="background: var(--report-chart-1); color: white;">
                         <div class="metric-value" id="kpi-ort-produzione" style="color:white;">-</div>
-                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Produzione (q.li annata)</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Produzione (q.li periodo)</div>
                     </div>
                     <div class="metric-card" style="background: var(--report-chart-3); color: white;">
                         <div class="metric-value" id="kpi-ort-resa-effettiva" style="color:white;">-</div>
@@ -1031,11 +1047,11 @@
                     </div>
                     <div class="metric-card" style="background: var(--report-chart-4); color: white;">
                         <div class="metric-value" id="kpi-ort-acqua" style="color:white;">-</div>
-                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Acqua (m³ annata)</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Acqua (m³ periodo)</div>
                     </div>
                     <div class="metric-card" style="background: var(--report-chart-6); color: white;">
                         <div class="metric-value" id="kpi-ort-n-campagne" style="color:white;">-</div>
-                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Campagne nell'annata</div>
+                        <div class="metric-label" style="color:rgba(255,255,255,0.9);">Campagne nel periodo</div>
                     </div>
                 </div>
 
@@ -1153,14 +1169,13 @@
             loadStatistiche as loadStatisticheModule,
             loadStatisticheTerreni as loadStatisticheTerreniModule,
             loadStatisticheMacchine as loadStatisticheMacchineModule,
-            loadFilters as loadFiltersModule,
-            resolvePeriodoMacchineAnnata
+            loadFilters as loadFiltersModule
         } from './js/statistiche-controller.js';
-        import { boundsIsoAnnata } from './js/statistiche-ore-report.js';
-
+        import { bindReportPeriodo } from '../modules/report/js/report-periodo-binder.js';
+        import { hrefWithPeriodo } from '../modules/report/js/report-periodo-stato.js';
+        import { periodoIsoDaStato } from './js/statistiche-periodo.js';
 
         import {
-            populateAnnoSelect,
             renderManodoperaBlocco
         } from './js/statistiche-manodopera-section.js';
         import { renderContoTerziBlocco } from './js/statistiche-conto-terzi-section.js';
@@ -1217,8 +1232,19 @@
 
         // Variabili globali
         let currentTenantId = null;
+        let authUid = null;
         let hasParcoMacchineModule = false;
         let macchineList = [];
+        const moduliAttivi = {
+            manodopera: false,
+            contoTerzi: false,
+            magazzino: false,
+            vigneto: false,
+            frutteto: false,
+            seminativo: false,
+            orticole: false,
+            report: false
+        };
 
         // ============================================
         // STATE OBJECT
@@ -1553,6 +1579,61 @@
             resetFiltersModule(loadStatisticheWrapper);
         };
 
+        let periodoBinder = null;
+
+        async function reloadBlocchiModuli() {
+            if (!periodoBinder || !currentTenantId) return;
+            const periodo = periodoIsoDaStato(periodoBinder.readStato());
+            const uiBase = {
+                hasReportModule: moduliAttivi.report,
+                hrefReport: (href) => hrefWithPeriodo(href, periodoBinder.statoPerLink()),
+                chartState: statisticheState,
+                updateChartState: updateState
+            };
+            const jobs = [];
+            if (moduliAttivi.manodopera) {
+                jobs.push(renderManodoperaBlocco(currentTenantId, periodo, dependencies, uiBase));
+            }
+            if (moduliAttivi.contoTerzi) {
+                jobs.push(renderContoTerziBlocco(currentTenantId, periodo, dependencies, uiBase));
+            }
+            if (moduliAttivi.magazzino) {
+                jobs.push(renderMagazzinoBlocco(currentTenantId, periodo, dependencies, uiBase));
+            }
+            if (moduliAttivi.vigneto) {
+                jobs.push(renderVignetoBlocco(currentTenantId, periodo, dependencies, uiBase));
+            }
+            if (moduliAttivi.frutteto) {
+                jobs.push(renderFruttetoBlocco(currentTenantId, periodo, dependencies, uiBase));
+            }
+            if (moduliAttivi.seminativo) {
+                jobs.push(renderSeminativoBlocco(currentTenantId, periodo, dependencies, uiBase));
+            }
+            if (moduliAttivi.orticole) {
+                jobs.push(renderOrticoleBlocco(currentTenantId, periodo, dependencies, uiBase));
+            }
+            if (jobs.length) await Promise.all(jobs);
+        }
+
+        periodoBinder = bindReportPeriodo({ pageId: 'statistiche', els: {
+            selMode: document.getElementById('filter-modo-periodo'),
+            selYear: document.getElementById('filter-anno-moduli'),
+            groupYear: document.getElementById('group-year'),
+            groupFrom: document.getElementById('group-from'),
+            groupTo: document.getElementById('group-to'),
+            dateFrom: document.getElementById('date-from'),
+            dateTo: document.getElementById('date-to'),
+            periodLabel: document.getElementById('period-label')
+        }, getAuthIds: () => ({ tenantId: currentTenantId, uid: authUid }), onPeriodChange: () => {
+            loadStatisticheWrapper();
+            reloadBlocchiModuli();
+        }, formatLabel: (b) => b.label });
+
+        utils.getPeriodoIso = () => {
+            const iso = periodoIsoDaStato(periodoBinder.readStato());
+            return { dataDa: iso.isoFrom || '', dataA: iso.isoTo || '' };
+        };
+
         async function initAppWrapper() {
             await initAppModule(loadFiltersWrapper, loadStatisticheWrapper);
         }
@@ -1579,6 +1660,8 @@
                     document.getElementById('user-name').textContent = nomeCompleto || email || 'Utente';
                     
                     currentTenantId = userData.tenantId;
+                    authUid = user.uid;
+                    periodoBinder.applyStorageAfterAuth();
                     
                     // Imposta tenantId nel tenant-service per i servizi
                     try {
@@ -1635,68 +1718,15 @@
                                 initTonyContext();
                             }
 
-                            const needsAnnataModuli = hasManodoperaModule || hasContoTerziModule || hasMagazzinoModule
-                                || hasVignetoModule || hasFruttetoModule
-                                || hasSeminativoModule || hasOrticoleModule
-                                || hasParcoMacchineModule;
-                            const annoSelect = document.getElementById('filter-anno-moduli');
-                            const annataBar = document.getElementById('statistiche-annata-moduli-bar');
-                            const annoCorrente = new Date().getFullYear();
-                            if (needsAnnataModuli) {
-                                if (annataBar) annataBar.style.display = 'block';
-                                populateAnnoSelect(annoSelect, annoCorrente);
-                            } else if (annataBar) {
-                                annataBar.style.display = 'none';
-                            }
-
-                            const reloadBlocchiAnnata = async () => {
-                                const anno = Number(annoSelect && annoSelect.value) || annoCorrente;
-                                const uiBase = {
-                                    hasReportModule,
-                                    chartState: statisticheState,
-                                    updateChartState: updateState
-                                };
-                                const jobs = [];
-                                if (hasManodoperaModule) {
-                                    jobs.push(renderManodoperaBlocco(currentTenantId, anno, dependencies, uiBase));
-                                }
-                                if (hasContoTerziModule) {
-                                    jobs.push(renderContoTerziBlocco(currentTenantId, anno, dependencies, uiBase));
-                                }
-                                if (hasMagazzinoModule) {
-                                    jobs.push(renderMagazzinoBlocco(currentTenantId, anno, dependencies, uiBase));
-                                }
-                                if (hasVignetoModule) {
-                                    jobs.push(renderVignetoBlocco(currentTenantId, anno, dependencies, uiBase));
-                                }
-                                if (hasFruttetoModule) {
-                                    jobs.push(renderFruttetoBlocco(currentTenantId, anno, dependencies, uiBase));
-                                }
-                                if (hasSeminativoModule) {
-                                    jobs.push(renderSeminativoBlocco(currentTenantId, anno, dependencies, uiBase));
-                                }
-                                if (hasOrticoleModule) {
-                                    jobs.push(renderOrticoleBlocco(currentTenantId, anno, dependencies, uiBase));
-                                }
-                                if (hasParcoMacchineModule) {
-                                    const { isoFrom, isoTo } = boundsIsoAnnata(anno);
-                                    jobs.push(loadStatisticheMacchineWrapper(
-                                        resolvePeriodoMacchineAnnata(
-                                            { dataDa: isoFrom, dataA: isoTo },
-                                            { annoModuli: anno, getAnnoFromDom: false }
-                                        )
-                                    ));
-                                }
-                                await Promise.all(jobs);
-                            };
-
-                            if (needsAnnataModuli) {
-                                if (annoSelect && !annoSelect.dataset.bound) {
-                                    annoSelect.dataset.bound = '1';
-                                    annoSelect.addEventListener('change', () => { reloadBlocchiAnnata(); });
-                                }
-                                await reloadBlocchiAnnata();
-                            }
+                            moduliAttivi.manodopera = hasManodoperaModule;
+                            moduliAttivi.contoTerzi = hasContoTerziModule;
+                            moduliAttivi.magazzino = hasMagazzinoModule;
+                            moduliAttivi.vigneto = hasVignetoModule;
+                            moduliAttivi.frutteto = hasFruttetoModule;
+                            moduliAttivi.seminativo = hasSeminativoModule;
+                            moduliAttivi.orticole = hasOrticoleModule;
+                            moduliAttivi.report = hasReportModule;
+                            await reloadBlocchiModuli();
 
                             if (!hasManodoperaModule) {
                                 const manoSection = document.getElementById('statistiche-manodopera-section');

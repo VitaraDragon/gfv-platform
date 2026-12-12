@@ -4,7 +4,7 @@
  * @module core/js/statistiche-seminativo-blocco
  */
 
-import { dateLikeToLocalCalendarIso } from './date-format-it.js';
+import { dataInAnnoOPeriodo, isPeriodoIso } from './statistiche-periodo.js';
 import { topNConAltri } from './statistiche-conto-terzi-blocco.js';
 
 /**
@@ -31,13 +31,11 @@ function numero(value) {
  * @returns {boolean}
  */
 export function raccoltaInAnnata(row, anno) {
-  const iso = dateLikeToLocalCalendarIso((row && row.data) || null);
-  if (!iso) return false;
-  return iso.startsWith(`${Number(anno)}-`);
+  return dataInAnnoOPeriodo((row && row.data) || null, anno);
 }
 
 /**
- * KPI seminativo: quintali, rese, n. campagne con almeno una raccolta nell'annata.
+ * KPI seminativo: quintali, rese, n. campagne con almeno una raccolta nel periodo.
  *
  * @param {{
  *   campagne?: Array<object>,
@@ -47,7 +45,9 @@ export function raccoltaInAnnata(row, anno) {
  * }} input
  */
 export function calcolaBloccoSeminativoAnnata(input) {
-  const anno = Number(input && input.anno);
+  const periodo = isPeriodoIso(input && input.periodo) ? input.periodo : null;
+  const annoNum = Number(input && input.anno);
+  const anno = periodo || annoNum;
   const topNChart = (input && Number(input.topNChart) > 0) ? Number(input.topNChart) : 7;
   const campagne = (input && Array.isArray(input.campagne)) ? input.campagne : [];
   const raccolte = (input && Array.isArray(input.raccolte)) ? input.raccolte : [];
@@ -117,7 +117,8 @@ export function calcolaBloccoSeminativoAnnata(input) {
     : null;
 
   return {
-    anno,
+    anno: periodo ? null : annoNum,
+    periodo: periodo || null,
     nCampagne: campagneContate.length,
     superficieHa: round2(superficieHa),
     produzioneQli: round2(produzioneQli),

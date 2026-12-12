@@ -2,9 +2,16 @@
 
 Le **Statistiche** mostrano conteggi e ore aggregate per l'azienda. Accesso: graffetta in alto a sinistra → **Statistiche** (anche dalla dashboard se collegato).
 
-## Anno solare, nessun confronto anni
+## Periodo: come nei Report
 
-Le Statistiche mostrano dati solo per **anno solare** (1 gennaio - 31 dicembre). Non c'è confronto tra anni né annata agraria (disponibile solo nel Report Economici). Utile anche senza modulo Report, ma con meno dettaglio.
+Le Statistiche usano lo **stesso periodo dei Report** (la scelta resta sul dispositivo e nel link, e la ritrovi aprendo un Report). Quattro modi:
+
+- **Annata agraria** (11 novembre – 10 novembre): è quella che vedi aprendo la pagina
+- **Campagna** (1 settembre – 31 agosto)
+- **Anno solare** (1 gennaio – 31 dicembre)
+- **Intervallo**: due date; se le lasci vuote resta l’annata in corso
+
+Non c’è confronto tra periodi. Il riquadro in alto (attività, ore, terreni) e i blocchi dei moduli seguono quel periodo: all’apertura **non** vedi più tutto lo storico, solo l’annata in corso. Per lo storico completo scegli **Intervallo** e metti date larghe. I link per aprire il Report portano lo stesso periodo (se è quello di apertura, il link resta senza date in coda).
 
 ## Blocchi per modulo attivo
 
@@ -26,14 +33,15 @@ Se il modulo Report non è attivo, accanto ai blocchi compare un invito **«Vuoi
 ## Conteggi allineati a Economici
 
 I conteggi rispettano le stesse regole del Report Economici:
-- **Ore manodopera**: solo ore validate con data dell'ora nel periodo selezionato, anche su lavori non completati
+- **Ore manodopera**: solo ore validate con data dell'ora nel periodo scelto in alto (lo stesso dei Report), anche su lavori non completati
 - **Ore macchina**: senza doppio conteggio col Diario (con Manodopera attivo il Diario è storico)
 - **Ettari distinti**: conta terreni aziendali attivi (no archiviati, no clienti CT)
 - **Ore validate**: per data ora.data anche su lavori non completati nei quattro moduli coltura (Vigneto, Frutteto, Seminativo, Orticole)
 
 ## Filtri
 
-- **Anno**: seleziona l'anno solare da visualizzare
+- **Periodo**: come nei Report. Cambiarlo aggiorna subito i numeri. All’apertura è l’annata agraria in corso, non tutto lo storico
+- **Terreno** e **Tipo lavoro**: valgono per il riquadro in alto. **Applica filtri** ricalcola quel riquadro; **Reset** azzera solo terreno e tipo lavoro, non il periodo
 - **Non specificato**: mostra anche voci senza dettaglio specifico
 - **Archiviati**: include terreni archiviati nei conteggi (default: solo attivi)
 - **Date**: formato gg/mm/aaaa

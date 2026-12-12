@@ -11,7 +11,6 @@ import {
 } from '../../shared/js/terreno-archivio.js';
 import { formatIsoDateToItalianShort } from './date-format-it.js';
 import { fetchLavoriWithOreOperai } from '../services/manodopera-lavori-ore-loader.js';
-import { resolvePeriodoMacchineAnnata } from './statistiche-ore-report.js';
 import {
     periodoCacheKey,
     collectOreValidateFiltrate,
@@ -21,8 +20,6 @@ import {
     aggregaOreMacchinaVsLavoratore,
     aggregaOreMacchinePerMese
 } from './statistiche-macchine-aggregazioni.js';
-
-export { resolvePeriodoMacchineAnnata } from './statistiche-ore-report.js';
 
 function formatPeriodoFiltroText(dataDa, dataA) {
     if (dataDa && dataA) {
@@ -884,8 +881,7 @@ export async function loadStatistiche(currentTenantId, dependencies, callbacks, 
         resetStatisticheIndexWarning();
 
         // Ottieni filtri
-        const dataDa = document.getElementById('filter-data-da')?.value || '';
-        const dataA = document.getElementById('filter-data-a')?.value || '';
+        const { dataDa = '', dataA = '' } = utils.getPeriodoIso?.() || {};
         const terrenoId = document.getElementById('filter-terreno')?.value || '';
         const tipoLavoro = document.getElementById('filter-tipo-lavoro')?.value || '';
 
@@ -958,7 +954,7 @@ export async function loadStatistiche(currentTenantId, dependencies, callbacks, 
             sideLoads.push(callbacks.loadStatisticheTerreni());
         }
         if (hasParcoMacchineModule && callbacks.loadStatisticheMacchine) {
-            sideLoads.push(callbacks.loadStatisticheMacchine(resolvePeriodoMacchineAnnata(periodo)));
+            sideLoads.push(callbacks.loadStatisticheMacchine(periodo));
         }
         if (sideLoads.length) {
             await Promise.all(sideLoads);

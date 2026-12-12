@@ -5,6 +5,7 @@
  */
 
 import { calcolaBloccoContoTerziAnnata } from './statistiche-conto-terzi-blocco.js';
+import { campiPeriodoInput } from './statistiche-periodo.js';
 import {
   chartColorsForItems,
   readReportChartColors
@@ -86,7 +87,7 @@ function formatNum(n, digits = 1) {
  *   updateChartState?: Function
  * }} [ui]
  */
-export async function renderContoTerziBlocco(tenantId, anno, dependencies, ui = {}) {
+export async function renderContoTerziBlocco(tenantId, annoOPeriodo, dependencies, ui = {}) {
   const section = document.getElementById('statistiche-conto-terzi-section');
   if (!section) return null;
 
@@ -101,7 +102,7 @@ export async function renderContoTerziBlocco(tenantId, anno, dependencies, ui = 
       attivita: data.attivita,
       clientiById: data.clientiById,
       terreniById: data.terreniById,
-      anno,
+      ...campiPeriodoInput(annoOPeriodo),
       topN: 7
     });
 
@@ -117,7 +118,7 @@ export async function renderContoTerziBlocco(tenantId, anno, dependencies, ui = 
     if (ettariLabel) ettariLabel.textContent = kpi.ettariLabel || 'Superficie servita';
 
     renderLavoriPerClienteCards(kpi.lavoriPerCliente);
-    renderCtaReport(!!ui.hasReportModule);
+    renderCtaReport(!!ui.hasReportModule, ui.hrefReport);
 
     if (typeof ui.updateChartState === 'function') {
       updateChartContoTerziLavoriCliente(
@@ -141,7 +142,7 @@ function renderLavoriPerClienteCards(rows) {
   if (!host) return;
   const list = Array.isArray(rows) ? rows : [];
   if (!list.length) {
-    host.innerHTML = '<div class="empty-state" style="padding:12px;">Nessun lavoro conto terzi nell\'annata</div>';
+    host.innerHTML = '<div class="empty-state" style="padding:12px;">Nessun lavoro conto terzi nel periodo</div>';
     return;
   }
   const palette = readReportChartColors();
@@ -160,11 +161,12 @@ function renderLavoriPerClienteCards(rows) {
 /**
  * @param {boolean} hasReport
  */
-function renderCtaReport(hasReport) {
+function renderCtaReport(hasReport, hrefReport = (h) => h) {
   const el = document.getElementById('conto-terzi-report-cta');
   if (!el) return;
   if (hasReport) {
-    el.innerHTML = 'Per ricavi, costi, margine, preventivi e export apri <a href="../modules/report/views/report-conto-terzi-standalone.html">Report — Conto terzi</a>.';
+    const href = hrefReport('../modules/report/views/report-conto-terzi-standalone.html');
+    el.innerHTML = `Per ricavi, costi, margine, preventivi e export apri <a href="${href}">Report — Conto terzi</a>.`;
   } else {
     el.innerHTML = 'Vuoi ricavi, margine e export? <a href="admin/abbonamento-standalone.html">Attiva il modulo Report</a>.';
   }

@@ -5,6 +5,12 @@
  */
 
 import { dateLikeToLocalCalendarIso } from './date-format-it.js';
+import {
+  dataInAnnoOPeriodo,
+  isPeriodoIso,
+  isoInPeriodo,
+  mesiDelPeriodo
+} from './statistiche-periodo.js';
 import { isLavoroAziendalePerOreReport } from '../../modules/report/services/report-labour-ore-periodo.js';
 import {
   aggregaOrePerTipoDisplay,
@@ -61,13 +67,11 @@ export function isLavoroCompletatoStats(lavoro) {
  * @returns {boolean}
  */
 export function lavoroInAnnata(lavoro, anno) {
-  const iso = dateLikeToLocalCalendarIso((lavoro && (lavoro.dataInizio || lavoro.data)) || null);
-  if (!iso) return false;
-  return iso.startsWith(`${Number(anno)}-`);
+  return dataInAnnoOPeriodo((lavoro && (lavoro.dataInizio || lavoro.data)) || null, anno);
 }
 
 /**
- * Conta lavori nell'annata: annullati esclusi dai totali (conteggio a parte).
+ * Conta lavori nel periodo: annullati esclusi dai totali (conteggio a parte).
  *
  * @param {{ stato?: string, dataInizio?: *, data?: * }[]|null|undefined} lavori
  * @param {number} anno
@@ -174,7 +178,59 @@ export function calcolaMediaOreGiornoPerAnnata(oreRows, anno, oggi = new Date())
 }
 
 /**
- * Serie mensile ore validate per l'annata (12 bucket).
+ * Media ore/giorno sul periodo:
+ * oggi dentro → mese civile in corso ∩ periodo (etichetta «Mon AAAA»);
+ * oggi fuori → intero periodo, etichetta = label.
+ *
+ * @param {{ stato?: string, oreNette?: number, data?: * }[]|null|undefined} oreRows
+ * @param {{ isoFrom: string, isoTo: string, label?: string }} periodo
+ * @param {Date} [oggi]
+ */
+function calcolaMediaOreGiornoPerPeriodo(oreRows, periodo, oggi = new Date()) {
+  const todayIso = dateLikeToLocalCalendarIso(oggi);
+  if (todayIso && isoInPeriodo(todayIso, periodo)) {
+    const y = oggi.getFullYear();
+    const m = oggi.getMonth();
+    const monthFrom = `${y}-${String(m + 1).padStart(2, '0')}-01`;
+    const lastDay = new Date(y, m + 1, 0).getDate();
+    const monthTo = `${y}-${String(m + 1).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
+    const isoFrom = monthFrom > periodo.isoFrom ? monthFrom : periodo.isoFrom;
+    const isoTo = monthTo < periodo.isoTo ? monthTo : periodo.isoTo;
+    return mediaOreValidateInPeriodo(oreRows, isoFrom, isoTo, `${MESI_IT_BREVI[m]} ${y}`);
+  }
+  return mediaOreValidateInPeriodo(
+    oreRows,
+    periodo.isoFrom,
+    periodo.isoTo,
+    periodo.label || ''
+  );
+}
+
+/**
+ * Serie ore validate: un bucket per mese toccato dal periodo.
+ *
+ * @param {{ stato?: string, oreNette?: number, data?: * }[]|null|undefined} oreRows
+ * @param {{ isoFrom: string, isoTo: string }} periodo
+ */
+function aggregaOreValidateNeiMesi(oreRows, periodo) {
+  const buckets = mesiDelPeriodo(periodo);
+  const byKey = new Map(buckets.map((b) => [b.chiave, b]));
+  const lista = Array.isArray(oreRows) ? oreRows : [];
+  for (const ora of lista) {
+    if (!ora || isOraRifiutata(ora.stato)) continue;
+    if (String(ora.stato || '') !== 'validate') continue;
+    const iso = dateLikeToLocalCalendarIso(ora.data);
+    if (!iso || !isoInPeriodo(iso, periodo)) continue;
+    const bucket = byKey.get(iso.slice(0, 7));
+    if (!bucket) continue;
+    const oreNette = typeof ora.oreNette === 'number' && Number.isFinite(ora.oreNette) ? ora.oreNette : 0;
+    bucket.ore += oreNette;
+  }
+  return buckets;
+}
+
+/**
+ * Serie mensile ore validate per l'anno solare (12 bucket). API storica.
  *
  * @param {{ stato?: string, oreNette?: number, data?: * }[]|null|undefined} oreRows
  * @param {number} anno
@@ -233,7 +289,9 @@ export function aggregaOreValidatePerMeseAnnata(oreRows, anno) {
  * }} input
  */
 export function calcolaBloccoManodoperaAnnata(input) {
-  const anno = Number(input && input.anno);
+  const periodo = isPeriodoIso(input && input.periodo) ? input.periodo : null;
+  const annoNum = Number(input && input.anno);
+  const anno = periodo || annoNum;
   const oggi = (input && input.oggi instanceof Date) ? input.oggi : new Date();
   const topN = (input && Number(input.topN) > 0) ? Number(input.topN) : 5;
   const oreRows = (input && Array.isArray(input.oreRows)) ? input.oreRows : [];
@@ -262,7 +320,9 @@ export function calcolaBloccoManodoperaAnnata(input) {
     return input.usersById[String(userId)] || null;
   };
 
-  const { isoFrom, isoTo } = boundsIsoAnnata(anno);
+  const { isoFrom, isoTo } = periodo
+    ? { isoFrom: periodo.isoFrom, isoTo: periodo.isoTo }
+    : boundsIsoAnnata(annoNum);
   let oreDaValidare = 0;
   /** Validate + da_validare operative (no sola lettura, no CT) → stesso perimetro KPI/tipo/top */
   const oreAnnoPerOperai = [];
@@ -322,11 +382,16 @@ export function calcolaBloccoManodoperaAnnata(input) {
 
   const orePerTipo = aggregaOrePerTipoDisplay(operaiLista);
   const lavoriStats = calcolaLavoriAnnata(lavori, anno);
-  const mediaMese = calcolaMediaOreGiornoPerAnnata(oreValidateAziendali, anno, oggi);
-  const orePerMese = aggregaOreValidatePerMeseAnnata(oreValidateAziendali, anno);
+  const mediaMese = periodo
+    ? calcolaMediaOreGiornoPerPeriodo(oreValidateAziendali, periodo, oggi)
+    : calcolaMediaOreGiornoPerAnnata(oreValidateAziendali, annoNum, oggi);
+  const orePerMese = (isoFrom && isoTo)
+    ? aggregaOreValidateNeiMesi(oreValidateAziendali, { isoFrom, isoTo })
+    : aggregaOreValidatePerMeseAnnata(oreValidateAziendali, annoNum);
 
   return {
-    anno,
+    anno: periodo ? null : annoNum,
+    periodo: periodo || null,
     oreValidateAnno,
     oreDaValidare,
     lavoriAttiviAnno: lavoriStats.attivi,

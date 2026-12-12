@@ -328,13 +328,13 @@ Nella pagina **Statistiche** puoi leggere totali e grafici basati su ciò che av
 
 **Filtri in alto (da sinistra a destra, in genere):**
 
-- **Periodo:** due date, «da» e «a», per restringere il calcolo a un intervallo di giorni.
+- **Periodo:** come nei Report (annata agraria, campagna, anno solare o intervallo). All’apertura è l’annata agraria in corso: i totali in alto non comprendono tutto lo storico. Cambiare periodo aggiorna subito i numeri.
 - **Terreno:** «tutti i terreni» oppure un solo campo.
 - **Tipo di lavoro:** «tutti i tipi» oppure un solo tipo.
 
-Poi usa **Applica filtri** per aggiornare numeri e grafici. **Reset** riparte dall’impostazione larga (tutto incluso, secondo le etichette che vedi tu).
+Poi usa **Applica filtri** per aggiornare numeri e grafici del riquadro in alto (terreno e tipo di lavoro). **Reset** azzera solo terreno e tipo di lavoro: il periodo resta quello scelto.
 
-Se cambiate filtro e non succede nulla, controlla di aver premuto **Applica filtri** dopo aver scelto le opzioni.
+Se cambiate terreno o tipo di lavoro e non succede nulla, controlla di aver premuto **Applica filtri**.
 
 **Totali dei terreni:** **Terreni Totali** e le superfici (**Superficie Totale**, di proprietà e in affitto) contano solo i terreni **dell’azienda ancora attivi**. Un terreno archiviato esce da questi totali, ma i lavori e le attività fatti lì restano nello storico; i terreni dei clienti del Conto terzi non ci entrano.
 

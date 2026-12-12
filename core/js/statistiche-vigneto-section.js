@@ -5,6 +5,7 @@
  */
 
 import { calcolaBloccoVignetoAnnata } from './statistiche-vigneto-blocco.js';
+import { campiPeriodoInput } from './statistiche-periodo.js';
 import {
   chartColorsForItems,
   readReportChartColors
@@ -85,7 +86,7 @@ function formatNum(n, digits = 1) {
  *   updateChartState?: Function
  * }} [ui]
  */
-export async function renderVignetoBlocco(tenantId, anno, dependencies, ui = {}) {
+export async function renderVignetoBlocco(tenantId, annoOPeriodo, dependencies, ui = {}) {
   const section = document.getElementById('statistiche-vigneto-section');
   if (!section) return null;
 
@@ -98,7 +99,7 @@ export async function renderVignetoBlocco(tenantId, anno, dependencies, ui = {})
     const kpi = calcolaBloccoVignetoAnnata({
       vigneti: data.vigneti,
       vendemmie: data.vendemmie,
-      anno,
+      ...campiPeriodoInput(annoOPeriodo),
       topNChart: 7
     });
 
@@ -113,7 +114,7 @@ export async function renderVignetoBlocco(tenantId, anno, dependencies, ui = {})
     setText('kpi-vig-n-vigneti', String(kpi.nVigneti));
 
     renderProduzioneCards(kpi.produzionePerVarieta);
-    renderCta(!!ui.hasReportModule);
+    renderCta(!!ui.hasReportModule, ui.hrefReport);
 
     if (typeof ui.updateChartState === 'function') {
       updateChartVignetoProduzioneVarieta(
@@ -137,7 +138,7 @@ function renderProduzioneCards(rows) {
   if (!host) return;
   const list = Array.isArray(rows) ? rows : [];
   if (!list.length) {
-    host.innerHTML = '<div class="empty-state" style="padding:12px;">Nessuna vendemmia nell\'annata</div>';
+    host.innerHTML = '<div class="empty-state" style="padding:12px;">Nessuna vendemmia nel periodo</div>';
     return;
   }
   const palette = readReportChartColors();
@@ -155,12 +156,13 @@ function renderProduzioneCards(rows) {
 /**
  * @param {boolean} hasReport
  */
-function renderCta(hasReport) {
+function renderCta(hasReport, hrefReport = (h) => h) {
   const el = document.getElementById('vigneto-report-cta');
   if (!el) return;
   const dettaglio = '<a href="../modules/vigneto/views/vigneto-statistiche-standalone.html">Apri il dettaglio del modulo</a>';
   if (hasReport) {
-    el.innerHTML = `Per confronti tra anni, costi e export apri <a href="../modules/report/views/report-standalone.html">Report — Vigneto</a>. · ${dettaglio}`;
+    const href = hrefReport('../modules/report/views/report-standalone.html');
+    el.innerHTML = `Per confronti tra anni, costi e export apri <a href="${href}">Report — Vigneto</a>. · ${dettaglio}`;
   } else {
     el.innerHTML = `Vuoi confronti, costi e export? <a href="admin/abbonamento-standalone.html">Attiva il modulo Report</a>. · ${dettaglio}`;
   }
