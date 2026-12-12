@@ -17,12 +17,23 @@ import { etichettaTerrenoStorico, terreniOperativi } from '../../../shared/js/te
 import { listMacchineSenzaTariffaIds } from '../../report/services/report-economici-aggregate.js';
 import { hrefMacchineSenzaTariffa } from '../../report/services/report-macchine-shared.js';
 import { readReportChartColors } from '../../report/js/report-chart-colors.js';
+import { bindReportPeriodo } from '../../report/js/report-periodo-binder.js';
+import { periodoIsoDaStato } from '../../../core/js/statistiche-periodo.js';
+import { righeCampagneNelPeriodo } from '../../../shared/js/statistiche-campagne-periodo.js';
 
 const HREF_GESTIONE_MACCHINE = resolvePath('../../../core/admin/gestione-macchine-standalone.html');
 
 let terreni = [];
 let righe = [];
 let charts = {};
+let tenantId = null;
+let uid = null;
+let periodoBinder = null;
+
+function periodoCorrente() {
+  const stato = periodoBinder ? periodoBinder.readStato() : { modo: 'agrarian' };
+  return periodoIsoDaStato(stato);
+}
 
 function escapeHtml(value) {
   return String(value == null ? '' : value)
@@ -86,7 +97,7 @@ function fillSelect(el, options, placeholder) {
 function visibleRows() {
   const terrenoId = document.getElementById('filter-terreno')?.value || '';
   const campagnaId = document.getElementById('filter-campagna')?.value || '';
-  return righe.filter((row) => {
+  return righeCampagneNelPeriodo(righe, periodoCorrente()).filter((row) => {
     if (terrenoId && row.terrenoId !== terrenoId) return false;
     if (campagnaId && row.id !== campagnaId) return false;
     return true;
@@ -232,9 +243,10 @@ function populateFilters() {
     value: t.id,
     label: getTerrenoLabel(t.id)
   })), 'Tutti i terreni');
+  const nelPeriodo = righeCampagneNelPeriodo(righe, periodoCorrente());
   const opzioniCicli = opzioniFiltroCicliCampagna({
-    righe,
-    campagne: righe,
+    righe: nelPeriodo,
+    campagne: nelPeriodo,
     getTerrenoLabel
   });
   fillSelect(document.getElementById('filter-campagna'), opzioniCicli, 'Tutti i cicli');
@@ -267,6 +279,25 @@ export async function initStatistichePage() {
   const { getAuthInstance, getDb, onAuthStateChanged, getDoc, doc } = firebaseServiceModule;
   const { getCurrentTenantId, getCurrentTenant, initializeTenantService } = tenantServiceModule;
   initializeTenantService();
+  periodoBinder = bindReportPeriodo({
+    pageId: 'statistiche',
+    els: {
+      selMode: document.getElementById('filter-modo-periodo'),
+      selYear: document.getElementById('filter-anno-moduli'),
+      groupYear: document.getElementById('group-year'),
+      groupFrom: document.getElementById('group-from'),
+      groupTo: document.getElementById('group-to'),
+      dateFrom: document.getElementById('date-from'),
+      dateTo: document.getElementById('date-to'),
+      periodLabel: document.getElementById('period-label')
+    },
+    getAuthIds: () => ({ tenantId, uid }),
+    onPeriodChange: () => {
+      populateFilters();
+      render();
+    },
+    formatLabel: (b) => b.label
+  });
   ['filter-terreno', 'filter-campagna'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.addEventListener('change', render);
@@ -302,6 +333,9 @@ export async function initStatistichePage() {
     if (!modules.some((item) => String(item || '').toLowerCase() === 'orticole')) modules.push('orticole');
     if (!modules.some((item) => String(item || '').toLowerCase() === 'tony')) modules.push('tony');
     syncTonyModules(modules);
+    tenantId = getCurrentTenantId();
+    uid = user.uid;
+    periodoBinder.applyStorageAfterAuth();
     await load();
   });
 }
