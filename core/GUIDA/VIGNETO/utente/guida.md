@@ -231,7 +231,7 @@ Stessa struttura della pagina **Trattamenti**, con righe da lavori/attività con
 
 ### Statistiche e grafici
 
-Aprite **Statistiche e Grafici** dalla dashboard: impostate i **filtri** e usate i comandi di **aggiornamento** previsti in pagina prima di leggere tabelle e grafici. **Ore e costi manodopera:** contano solo le ore validate (con data dell'ora nel periodo), anche su lavori non ancora completati. Se un'ora non è validata o cade fuori dal periodo selezionato, non compare nei costi.
+Aprite **Statistiche e Grafici** dalla dashboard. Il periodo è condiviso con Report e le altre Statistiche, in quattro modalità: **Annata agraria** (11 novembre – 10 novembre, predefinita: l’annata in corso), **Campagna** (1 settembre – 31 agosto), **Anno solare** e **Intervallo**. **Anno solare** usa i numeri di oggi. Le spese manuali di cantina e altro, scritte in anagrafica senza una data, si sommano solo in **Anno solare**. I grafici **Ultimi 3 anni** restano sul confronto tra anni solari. **Ore e costi manodopera:** contano solo le ore validate (con data dell'ora nel periodo), anche su lavori non ancora completati. Se un'ora non è validata o cade fuori dal periodo selezionato, non compare nei costi.
 
 ### Pianifica nuovo impianto: passo per passo
 
