@@ -4,8 +4,7 @@
  * @module core/js/statistiche-magazzino-blocco
  */
 
-import { dateLikeToLocalCalendarIso } from './date-format-it.js';
-import { boundsIsoAnnata } from './statistiche-ore-report.js';
+import { dataInAnnoOPeriodo, isPeriodoIso } from './statistiche-periodo.js';
 import { topNConAltri } from './statistiche-conto-terzi-blocco.js';
 
 /**
@@ -22,11 +21,7 @@ export function tipoMovimentoNorm(mov) {
  * @returns {boolean}
  */
 export function movimentoInAnnata(mov, anno) {
-  const iso = dateLikeToLocalCalendarIso((mov && mov.data) || null);
-  if (!iso) return false;
-  const { isoFrom, isoTo } = boundsIsoAnnata(anno);
-  if (!isoFrom) return false;
-  return iso >= isoFrom && iso <= isoTo;
+  return dataInAnnoOPeriodo((mov && mov.data) || null, anno);
 }
 
 /**
@@ -58,7 +53,9 @@ export function nomeProdottoDisplay(prodotto, mov, prodottoId) {
  * }} input
  */
 export function calcolaBloccoMagazzinoAnnata(input) {
-  const anno = Number(input && input.anno);
+  const periodo = isPeriodoIso(input && input.periodo) ? input.periodo : null;
+  const annoNum = Number(input && input.anno);
+  const anno = periodo || annoNum;
   const topGiacenze = (input && Number(input.topGiacenze) > 0) ? Number(input.topGiacenze) : 5;
   const topNChart = (input && Number(input.topNChart) > 0) ? Number(input.topNChart) : 7;
   const prodotti = (input && Array.isArray(input.prodotti)) ? input.prodotti : [];
@@ -126,7 +123,8 @@ export function calcolaBloccoMagazzinoAnnata(input) {
   ].filter((x) => Number(x.valore) > 0);
 
   return {
-    anno,
+    anno: periodo ? null : annoNum,
+    periodo: periodo || null,
     nProdottiConGiacenza,
     giacenzePrincipali,
     nMovimenti,

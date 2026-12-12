@@ -401,7 +401,7 @@
       "modules": [
         "CORE"
       ],
-      "label": "Statistiche core: solo anno solare, nessun confronto anni né annata agraria (solo Report), utile senza Report ma meno dettaglio, blocchi per modulo attivo (Manodopera/CT/Magazzino/Vigneto/Frutteto/Seminativo/Orticole), CTA Abbonamento senza Report, conteggi allineati Economici (ore validate per data, ettari distinti, ore macchina senza doppio conteggio Diario), filtro Non specificato/archiviati, date gg/mm/aaaa, ingresso unico statistiche-standalone"
+      "label": "Statistiche core: periodo unico come i Report (annata agraria di default, campagna, anno solare, intervallo; all’apertura il Generale non è più tutto lo storico), utile senza Report ma meno dettaglio, blocchi per modulo attivo (Manodopera/CT/Magazzino/Vigneto/Frutteto/Seminativo/Orticole), CTA Abbonamento senza Report, conteggi allineati Economici (ore validate per data, ettari distinti, ore macchina senza doppio conteggio Diario), filtro Non specificato/archiviati, date gg/mm/aaaa, ingresso unico statistiche-standalone"
     },
     {
       "prefix": "modules/manodopera/",

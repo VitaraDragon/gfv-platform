@@ -5,6 +5,7 @@
  */
 
 import { calcolaBloccoMagazzinoAnnata } from './statistiche-magazzino-blocco.js';
+import { campiPeriodoInput } from './statistiche-periodo.js';
 import {
   chartColorsForItems,
   readReportChartColors
@@ -74,7 +75,7 @@ function formatQty(n, digits = 1) {
  *   updateChartState?: Function
  * }} [ui]
  */
-export async function renderMagazzinoBlocco(tenantId, anno, dependencies, ui = {}) {
+export async function renderMagazzinoBlocco(tenantId, annoOPeriodo, dependencies, ui = {}) {
   const section = document.getElementById('statistiche-magazzino-section');
   if (!section) return null;
 
@@ -87,7 +88,7 @@ export async function renderMagazzinoBlocco(tenantId, anno, dependencies, ui = {
     const kpi = calcolaBloccoMagazzinoAnnata({
       prodotti: data.prodotti,
       movimenti: data.movimenti,
-      anno,
+      ...campiPeriodoInput(annoOPeriodo),
       topGiacenze: 5,
       topNChart: 7
     });
@@ -104,7 +105,7 @@ export async function renderMagazzinoBlocco(tenantId, anno, dependencies, ui = {
 
     renderGiacenzePrincipali(kpi.giacenzePrincipali);
     renderMovimentiCards(kpi.movimentiPerProdotto);
-    renderCtaReport(!!ui.hasReportModule);
+    renderCtaReport(!!ui.hasReportModule, ui.hrefReport);
 
     if (typeof ui.updateChartState === 'function') {
       updateChartMagazzinoMovimentiProdotto(
@@ -167,7 +168,7 @@ function renderMovimentiCards(rows) {
   if (!host) return;
   const list = Array.isArray(rows) ? rows : [];
   if (!list.length) {
-    host.innerHTML = '<div class="empty-state" style="padding:12px;">Nessun movimento nell\'annata</div>';
+    host.innerHTML = '<div class="empty-state" style="padding:12px;">Nessun movimento nel periodo</div>';
     return;
   }
   const palette = readReportChartColors();
@@ -186,11 +187,12 @@ function renderMovimentiCards(rows) {
 /**
  * @param {boolean} hasReport
  */
-function renderCtaReport(hasReport) {
+function renderCtaReport(hasReport, hrefReport = (h) => h) {
   const el = document.getElementById('magazzino-report-cta');
   if (!el) return;
   if (hasReport) {
-    el.innerHTML = 'Per valori in euro, schede prodotto, confronti e export apri <a href="../modules/report/views/report-magazzino-standalone.html">Report — Magazzino</a>.';
+    const href = hrefReport('../modules/report/views/report-magazzino-standalone.html');
+    el.innerHTML = `Per valori in euro, schede prodotto, confronti e export apri <a href="${href}">Report — Magazzino</a>.`;
   } else {
     el.innerHTML = 'Vuoi valori in euro, confronti e export? <a href="admin/abbonamento-standalone.html">Attiva il modulo Report</a>.';
   }

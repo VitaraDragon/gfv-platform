@@ -23,13 +23,9 @@ export function applyFilters(loadStatisticheCallback) {
  * @param {Function} loadStatisticheCallback - Callback per caricare statistiche
  */
 export function resetFilters(loadStatisticheCallback) {
-    const filterDataDa = document.getElementById('filter-data-da');
-    const filterDataA = document.getElementById('filter-data-a');
     const filterTerreno = document.getElementById('filter-terreno');
     const filterTipoLavoro = document.getElementById('filter-tipo-lavoro');
-    
-    if (filterDataDa) filterDataDa.value = '';
-    if (filterDataA) filterDataA.value = '';
+
     if (filterTerreno) filterTerreno.value = '';
     if (filterTipoLavoro) filterTipoLavoro.value = '';
     

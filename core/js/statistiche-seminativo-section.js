@@ -9,6 +9,7 @@ import {
   SEMINATIVO_COLLECTION
 } from '../../modules/seminativo/config/seminativo-hub.js';
 import { calcolaBloccoSeminativoAnnata } from './statistiche-seminativo-blocco.js';
+import { campiPeriodoInput } from './statistiche-periodo.js';
 import {
   chartColorsForItems,
   readReportChartColors
@@ -77,7 +78,7 @@ function formatNum(n, digits = 1) {
  *   updateChartState?: Function
  * }} [ui]
  */
-export async function renderSeminativoBlocco(tenantId, anno, dependencies, ui = {}) {
+export async function renderSeminativoBlocco(tenantId, annoOPeriodo, dependencies, ui = {}) {
   const section = document.getElementById('statistiche-seminativo-section');
   if (!section) return null;
 
@@ -90,7 +91,7 @@ export async function renderSeminativoBlocco(tenantId, anno, dependencies, ui = 
     const kpi = calcolaBloccoSeminativoAnnata({
       campagne: data.campagne,
       raccolte: data.raccolte,
-      anno,
+      ...campiPeriodoInput(annoOPeriodo),
       topNChart: 7
     });
 
@@ -105,7 +106,7 @@ export async function renderSeminativoBlocco(tenantId, anno, dependencies, ui = 
     setText('kpi-sem-n-campagne', String(kpi.nCampagne));
 
     renderProduzioneCards(kpi.produzionePerColtura);
-    renderCta(!!ui.hasReportModule);
+    renderCta(!!ui.hasReportModule, ui.hrefReport);
 
     if (typeof ui.updateChartState === 'function') {
       updateChartSeminativoProduzioneColtura(
@@ -129,7 +130,7 @@ function renderProduzioneCards(rows) {
   if (!host) return;
   const list = Array.isArray(rows) ? rows : [];
   if (!list.length) {
-    host.innerHTML = '<div class="empty-state" style="padding:12px;">Nessuna raccolta nell\'annata</div>';
+    host.innerHTML = '<div class="empty-state" style="padding:12px;">Nessuna raccolta nel periodo</div>';
     return;
   }
   const palette = readReportChartColors();
@@ -147,12 +148,13 @@ function renderProduzioneCards(rows) {
 /**
  * @param {boolean} hasReport
  */
-function renderCta(hasReport) {
+function renderCta(hasReport, hrefReport = (h) => h) {
   const el = document.getElementById('seminativo-report-cta');
   if (!el) return;
   const dettaglio = '<a href="../modules/seminativo/views/seminativo-statistiche-standalone.html">Apri il dettaglio del modulo</a>';
   if (hasReport) {
-    el.innerHTML = `Per costi e export apri <a href="../modules/report/views/report-economici-standalone.html">Report — Economici</a>; la sezione dedicata arriverà. · ${dettaglio}`;
+    const href = hrefReport('../modules/report/views/report-economici-standalone.html');
+    el.innerHTML = `Per costi e export apri <a href="${href}">Report — Economici</a>; la sezione dedicata arriverà. · ${dettaglio}`;
   } else {
     el.innerHTML = `Vuoi costi e export? <a href="admin/abbonamento-standalone.html">Attiva il modulo Report</a>. · ${dettaglio}`;
   }

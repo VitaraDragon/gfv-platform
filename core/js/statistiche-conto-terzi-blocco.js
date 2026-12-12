@@ -4,7 +4,7 @@
  * @module core/js/statistiche-conto-terzi-blocco
  */
 
-import { dateLikeToLocalCalendarIso } from './date-format-it.js';
+import { dataInAnnoOPeriodo, isPeriodoIso } from './statistiche-periodo.js';
 import { resolveEttariDistintiTerreni } from '../../shared/js/ettari-distinti-terreni.js';
 
 export { resolveEttariDistintiTerreni } from '../../shared/js/ettari-distinti-terreni.js';
@@ -31,9 +31,7 @@ export function hasClienteId(row) {
  * @returns {boolean}
  */
 export function rowInAnnata(row, anno) {
-  const iso = dateLikeToLocalCalendarIso((row && (row.dataInizio || row.data)) || null);
-  if (!iso) return false;
-  return iso.startsWith(`${Number(anno)}-`);
+  return dataInAnnoOPeriodo((row && (row.dataInizio || row.data)) || null, anno);
 }
 
 /**
@@ -126,7 +124,9 @@ export function isAttivitaCtSenzaLavoroInAnnata(att, anno) {
  * }} input
  */
 export function calcolaBloccoContoTerziAnnata(input) {
-  const anno = Number(input && input.anno);
+  const periodo = isPeriodoIso(input && input.periodo) ? input.periodo : null;
+  const annoNum = Number(input && input.anno);
+  const anno = periodo || annoNum;
   const topN = (input && Number(input.topN) > 0) ? Number(input.topN) : 7;
   const lavori = (input && Array.isArray(input.lavori)) ? input.lavori : [];
   const attivita = (input && Array.isArray(input.attivita)) ? input.attivita : [];
@@ -189,7 +189,8 @@ export function calcolaBloccoContoTerziAnnata(input) {
   );
 
   return {
-    anno,
+    anno: periodo ? null : annoNum,
+    periodo: periodo || null,
     nLavori,
     clientiAttivi,
     ettari: ettariTot,

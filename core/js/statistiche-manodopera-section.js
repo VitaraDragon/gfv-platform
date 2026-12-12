@@ -10,6 +10,7 @@ import {
 } from '../services/manodopera-lavori-ore-loader.js';
 import { isLavoroSolaLettura } from '../../shared/js/storico-sola-lettura.js';
 import { calcolaBloccoManodoperaAnnata } from './statistiche-manodopera-blocco.js';
+import { campiPeriodoInput } from './statistiche-periodo.js';
 import {
   chartColorsForItems,
   readReportChartColors
@@ -21,33 +22,6 @@ import { formatOre, escapeHtml } from './statistiche-utils.js';
 let _cache = null;
 /** @type {string|null} */
 let _cacheTenantId = null;
-
-/**
- * @param {number} fromYear
- * @param {number} toYear
- * @returns {number[]}
- */
-export function buildAnniOptions(fromYear, toYear) {
-  const years = [];
-  const a = Math.min(fromYear, toYear);
-  const b = Math.max(fromYear, toYear);
-  for (let y = b; y >= a; y -= 1) years.push(y);
-  return years;
-}
-
-/**
- * @param {HTMLSelectElement|null} select
- * @param {number} selectedYear
- * @param {Date} [oggi]
- */
-export function populateAnnoSelect(select, selectedYear, oggi = new Date()) {
-  if (!select) return;
-  const current = oggi.getFullYear();
-  const years = buildAnniOptions(current - 8, current + 1);
-  select.innerHTML = years
-    .map((y) => `<option value="${y}"${y === selectedYear ? ' selected' : ''}>${y}</option>`)
-    .join('');
-}
 
 /**
  * @param {string} tenantId
@@ -97,16 +71,17 @@ export async function loadManodoperaBloccoBundle(tenantId, dependencies, options
 
 /**
  * @param {string} tenantId
- * @param {number} anno
+ * @param {object|number} annoOPeriodo
  * @param {object} dependencies
  * @param {{
  *   hasReportModule?: boolean,
+ *   hrefReport?: (href: string) => string,
  *   chartState?: object,
  *   updateChartState?: Function,
  *   oggi?: Date
  * }} [ui]
  */
-export async function renderManodoperaBlocco(tenantId, anno, dependencies, ui = {}) {
+export async function renderManodoperaBlocco(tenantId, annoOPeriodo, dependencies, ui = {}) {
   const section = document.getElementById('statistiche-manodopera-section');
   if (!section) return null;
 
@@ -126,7 +101,7 @@ export async function renderManodoperaBlocco(tenantId, anno, dependencies, ui = 
       lavori: data.lavori,
       terreniById: data.terreniById,
       usersById,
-      anno,
+      ...campiPeriodoInput(annoOPeriodo),
       oggi: ui.oggi instanceof Date ? ui.oggi : new Date(),
       isLavoroSolaLettura,
       topN: 5
@@ -155,7 +130,7 @@ export async function renderManodoperaBlocco(tenantId, anno, dependencies, ui = 
 
     renderOrePerTipo(kpi.orePerTipo);
     renderTopOperai(kpi.topOperai);
-    renderCtaReport(!!ui.hasReportModule);
+    renderCtaReport(!!ui.hasReportModule, ui.hrefReport);
 
     if (typeof ui.updateChartState === 'function') {
       updateChartManodoperaOreMese(
@@ -205,7 +180,7 @@ function renderTopOperai(top) {
 
   if (tableBody) {
     if (!list.length) {
-      tableBody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#999;padding:16px;">Nessun operaio nell\'annata</td></tr>';
+      tableBody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#999;padding:16px;">Nessun operaio nel periodo</td></tr>';
     } else {
       tableBody.innerHTML = list.map((o) => `
         <tr>
@@ -218,7 +193,7 @@ function renderTopOperai(top) {
 
   if (cardsHost) {
     if (!list.length) {
-      cardsHost.innerHTML = '<div class="empty-state" style="padding:12px;">Nessun operaio nell\'annata</div>';
+      cardsHost.innerHTML = '<div class="empty-state" style="padding:12px;">Nessun operaio nel periodo</div>';
     } else {
       cardsHost.innerHTML = list.map((o) => `
         <div class="mano-operaio-card">
@@ -232,12 +207,14 @@ function renderTopOperai(top) {
 
 /**
  * @param {boolean} hasReport
+ * @param {(href: string) => string} [hrefReport]
  */
-function renderCtaReport(hasReport) {
+function renderCtaReport(hasReport, hrefReport = (h) => h) {
   const el = document.getElementById('manodopera-report-cta');
   if (!el) return;
   if (hasReport) {
-    el.innerHTML = 'Per periodi a piacere, confronti, costi e per scaricare i dati apri <a href="../modules/report/views/report-manodopera-standalone.html">Report — Manodopera</a>.';
+    const href = hrefReport('../modules/report/views/report-manodopera-standalone.html');
+    el.innerHTML = `Per periodi a piacere, confronti, costi e per scaricare i dati apri <a href="${href}">Report — Manodopera</a>.`;
   } else {
     el.innerHTML = 'Vuoi periodi liberi, confronti e export? <a href="admin/abbonamento-standalone.html">Attiva il modulo Report</a>.';
   }

@@ -4,7 +4,7 @@
  * @module core/js/statistiche-orticole-blocco
  */
 
-import { dateLikeToLocalCalendarIso } from './date-format-it.js';
+import { dataInAnnoOPeriodo, isPeriodoIso } from './statistiche-periodo.js';
 import { topNConAltri } from './statistiche-conto-terzi-blocco.js';
 
 /**
@@ -31,13 +31,11 @@ function numero(value) {
  * @returns {boolean}
  */
 export function eventoInAnnata(row, anno) {
-  const iso = dateLikeToLocalCalendarIso((row && row.data) || null);
-  if (!iso) return false;
-  return iso.startsWith(`${Number(anno)}-`);
+  return dataInAnnoOPeriodo((row && row.data) || null, anno);
 }
 
 /**
- * KPI orticole: quintali, rese, acqua m³, n. campagne con raccolta o irrigazione nell'annata.
+ * KPI orticole: quintali, rese, acqua m³, n. campagne con raccolta o irrigazione nel periodo.
  *
  * @param {{
  *   campagne?: Array<object>,
@@ -48,7 +46,9 @@ export function eventoInAnnata(row, anno) {
  * }} input
  */
 export function calcolaBloccoOrticoleAnnata(input) {
-  const anno = Number(input && input.anno);
+  const periodo = isPeriodoIso(input && input.periodo) ? input.periodo : null;
+  const annoNum = Number(input && input.anno);
+  const anno = periodo || annoNum;
   const topNChart = (input && Number(input.topNChart) > 0) ? Number(input.topNChart) : 7;
   const campagne = (input && Array.isArray(input.campagne)) ? input.campagne : [];
   const raccolte = (input && Array.isArray(input.raccolte)) ? input.raccolte : [];
@@ -130,7 +130,8 @@ export function calcolaBloccoOrticoleAnnata(input) {
     : null;
 
   return {
-    anno,
+    anno: periodo ? null : annoNum,
+    periodo: periodo || null,
     nCampagne: campagneContate.length,
     superficieHa: round2(superficieHa),
     produzioneQli: round2(produzioneQli),
