@@ -3,6 +3,8 @@
  * @module shared/js/registro-trattamenti-campo
  */
 
+import { isModuloTrattamentiAttivoAsync } from './modulo-trattamenti-gate.js';
+
 function esc(value) {
   return String(value == null ? '' : value)
     .replace(/&/g, '&amp;')
@@ -58,4 +60,25 @@ export function htmlMiscelaCampo(miscela, traduci) {
     + '<ul>' + righe + '</ul>'
     + botte
     + '</section>';
+}
+
+/**
+ * Svuota e nasconde l'host se il modulo trattamenti non è attivo.
+ * @param {HTMLElement|null|undefined} host
+ * @param {object|null} miscela
+ * @param {(key: string, params?: object) => string} traduci
+ * @param {{ gatingAttivo?: boolean, tenant?: object|null }} [options]
+ */
+export async function mostraMiscelaCampo(host, miscela, traduci, options = {}) {
+  if (!host) return { visibile: false };
+  const attivo = await isModuloTrattamentiAttivoAsync(options);
+  if (!attivo) {
+    host.innerHTML = '';
+    host.hidden = true;
+    return { visibile: false };
+  }
+  const html = htmlMiscelaCampo(miscela, traduci);
+  host.innerHTML = html;
+  host.hidden = !html;
+  return { visibile: !!html };
 }

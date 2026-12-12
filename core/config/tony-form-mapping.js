@@ -169,10 +169,10 @@ REGOLE:
       'lavoro-trattore': { type: 'select', resolve: 'by_name', description: 'Trattore (opzionale)' },
       'lavoro-attrezzo': { type: 'select', resolve: 'by_name', description: 'Attrezzo (opzionale)' },
       'lavoro-operatore-macchina': { type: 'select', resolve: 'by_name', description: 'Chi guida la macchina (se autonomo e macchina: usa operaio)' },
-      'lavoro-acqua-hl-ha': { type: 'number', resolve: 'as_is', description: 'Acqua prevista del trattamento, ettolitri per ettaro. Solo se il tipo è un trattamento.' },
-      'lavoro-acqua-hl-tot': { type: 'number', resolve: 'as_is', description: 'Acqua prevista del trattamento, ettolitri totali sul campo. Solo se il tipo è un trattamento.' },
-      'lavoro-miscela-prodotto': { type: 'select', resolve: 'by_name', description: 'Prodotto della miscela prevista. Solo se il tipo è un trattamento.' },
-      'lavoro-miscela-dose-ha': { type: 'number', resolve: 'as_is', description: 'Dose per ettaro scelta dal responsabile. Solo se il tipo è un trattamento.' },
+      'lavoro-acqua-hl-ha': { type: 'number', resolve: 'as_is', richiedeModuloTrattamenti: true, description: 'Acqua prevista del trattamento, ettolitri per ettaro. Solo se il tipo è un trattamento.' },
+      'lavoro-acqua-hl-tot': { type: 'number', resolve: 'as_is', richiedeModuloTrattamenti: true, description: 'Acqua prevista del trattamento, ettolitri totali sul campo. Solo se il tipo è un trattamento.' },
+      'lavoro-miscela-prodotto': { type: 'select', resolve: 'by_name', richiedeModuloTrattamenti: true, description: 'Prodotto della miscela prevista. Solo se il tipo è un trattamento.' },
+      'lavoro-miscela-dose-ha': { type: 'number', resolve: 'as_is', richiedeModuloTrattamenti: true, description: 'Dose per ettaro scelta dal responsabile. Solo se il tipo è un trattamento.' },
       'lavoro-note': { type: 'text', resolve: 'as_is', description: 'Note' }
     }
   };

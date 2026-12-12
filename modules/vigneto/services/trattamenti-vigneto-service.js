@@ -27,6 +27,7 @@ import {
   trattamentoHaSoloRigaVuota,
   rigaDelFiltroImpianto
 } from '../../../shared/js/registro-trattamenti.js';
+import { creaRecordFitosanitarioDaLavoroConsentito } from '../../../shared/js/modulo-trattamenti-gate.js';
 
 const SUB_COLLECTION_NAME = 'trattamenti';
 
@@ -237,7 +238,7 @@ export async function updateTrattamento(vignetoId, trattamentoId, updates, optio
     if (registraOpt !== undefined) {
       const { syncScarichiMagazzinoTrattamento } = await import('../../magazzino/services/trattamento-scarico-magazzino-service.js');
       const merged = await getTrattamento(vignetoId, trattamentoId);
-      const { movimentoIds } = await syncScarichiMagazzinoTrattamento({
+      const esitoScarico = await syncScarichiMagazzinoTrattamento({
         modulo: 'vigneto',
         colturaId: vignetoId,
         trattamentoId,
@@ -246,17 +247,22 @@ export async function updateTrattamento(vignetoId, trattamentoId, updates, optio
         attivitaId: merged.attivitaId,
         prodotti: merged.prodotti,
         registraScaricoMagazzino: !!registraOpt,
-        previousMovimentoIds: prevMagazzinoIds
+        previousMovimentoIds: prevMagazzinoIds,
+        categoria: options.categoriaRegistro,
+        gatingAttivo: options.gatingAttivo,
+        tenant: options.tenant
       });
+      if (!esitoScarico.saltato) {
       await updateDocument(
         collectionPath,
         trattamentoId,
         {
-          magazzinoMovimentoIds: movimentoIds.length ? movimentoIds : [],
-          ...(movimentoIds.length ? { magazzinoScaricoStornatoIl: null } : {})
+          magazzinoMovimentoIds: esitoScarico.movimentoIds.length ? esitoScarico.movimentoIds : [],
+          ...(esitoScarico.movimentoIds.length ? { magazzinoScaricoStornatoIl: null } : {})
         },
         tenantId
       );
+      }
     }
   } catch (error) {
     console.error('Errore aggiornamento trattamento:', error);
@@ -404,7 +410,7 @@ const CODICI_CATEGORIA_MODULO_TRATTAMENTI_COLTURA = ['trattamenti', 'concimazion
  * @param {Map<string, string|null>|null} [cache] - nome tipo → 'trattamenti' | 'concimazione' | null
  * @returns {Promise<'trattamenti'|'concimazione'|null>}
  */
-async function getCodiceCategoriaModuloTrattamentiColtura(tipoLavoroNome, cache = null) {
+export async function getCodiceCategoriaModuloTrattamentiColtura(tipoLavoroNome, cache = null) {
   try {
     if (!tipoLavoroNome) return null;
     if (cache && cache.has(tipoLavoroNome)) return cache.get(tipoLavoroNome);
@@ -801,14 +807,15 @@ export async function findTrattamentoByAttivitaId(attivitaId) {
  * @param {string} lavoroId - ID lavoro
  * @returns {Promise<string|null>} ID trattamento creato o null
  */
-export async function createTrattamentoFromLavoro(lavoroId) {
+export async function createTrattamentoFromLavoro(lavoroId, options = {}) {
   try {
     const tenantId = getCurrentTenantId();
     if (!tenantId) return null;
     const { getLavoro } = await import('../../../core/services/lavori-service.js');
     const lavoro = await getLavoro(lavoroId);
     if (!lavoro) return null;
-    if (!(await isTipoLavoroCategoriaTrattamenti(lavoro.tipoLavoro || ''))) return null;
+    const codice = await getCodiceCategoriaModuloTrattamentiColtura(lavoro.tipoLavoro || '');
+    if (codice !== 'trattamenti' && codice !== 'concimazione') return null;
     const { getTerreno } = await import('../../../core/services/terreni-service.js');
     const terreno = await getTerreno(lavoro.terrenoId);
     if (!terreno || !(terreno.coltura || '').toLowerCase().includes('vite')) return null;
@@ -818,6 +825,9 @@ export async function createTrattamentoFromLavoro(lavoroId) {
     if (!vigneto) return null;
     const trattamentiEsistenti = await getTrattamenti(vigneto.id);
     const esistente = trattamentiEsistenti.find(t => t.lavoroId === lavoroId);
+    if (codice === 'trattamenti' && !(await creaRecordFitosanitarioDaLavoroConsentito(codice, options))) {
+      return esistente ? esistente.id : null;
+    }
     if (esistente) return esistente.id;
     const dataTrattamento = lavoro.dataInizio instanceof Date ? lavoro.dataInizio : (lavoro.dataInizio?.toDate ? lavoro.dataInizio.toDate() : new Date());
     const operatore = lavoro.caposquadraId || lavoro.operaioId || null;
@@ -861,14 +871,15 @@ export async function createTrattamentoFromLavoro(lavoroId) {
  * @param {string} attivitaId - ID attività
  * @returns {Promise<string|null>} ID trattamento creato o null
  */
-export async function createTrattamentoFromAttivita(attivitaId) {
+export async function createTrattamentoFromAttivita(attivitaId, options = {}) {
   try {
     const tenantId = getCurrentTenantId();
     if (!tenantId) return null;
     const { getAttivita } = await import('../../../core/services/attivita-service.js');
     const attivita = await getAttivita(attivitaId);
     if (!attivita) return null;
-    if (!(await isTipoLavoroCategoriaTrattamenti(attivita.tipoLavoro || ''))) return null;
+    const codice = await getCodiceCategoriaModuloTrattamentiColtura(attivita.tipoLavoro || '');
+    if (codice !== 'trattamenti' && codice !== 'concimazione') return null;
     const { getTerreno } = await import('../../../core/services/terreni-service.js');
     const terreno = await getTerreno(attivita.terrenoId);
     if (!terreno || !(terreno.coltura || '').toLowerCase().includes('vite')) return null;
@@ -878,6 +889,9 @@ export async function createTrattamentoFromAttivita(attivitaId) {
     if (!vigneto) return null;
     const trattamentiEsistenti = await getTrattamenti(vigneto.id);
     const esistente = trattamentiEsistenti.find(t => t.attivitaId === attivitaId);
+    if (codice === 'trattamenti' && !(await creaRecordFitosanitarioDaLavoroConsentito(codice, options))) {
+      return esistente ? esistente.id : null;
+    }
     if (esistente) return esistente.id;
     const dataTrattamento = attivita.data instanceof Date ? attivita.data : (attivita.data ? new Date(attivita.data) : new Date());
     const trattamentoData = {

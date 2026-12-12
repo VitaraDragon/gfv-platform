@@ -21,6 +21,7 @@ import {
   numeroFileEtichetta,
   preparaEtichetta
 } from './registro-trattamenti-etichetta.js';
+import { moduloTrattamentiAttivoNota } from './modulo-trattamenti-gate.js';
 
 function esc(value) {
   return String(value == null ? '' : value)
@@ -82,15 +83,30 @@ export function registraCaricamentoProdottiMiscela(fn) {
   return precedente;
 }
 
-export function aggiornaSezioneMiscelaLavoro() {
+export function aggiornaSezioneMiscelaLavoro(options = {}) {
   const section = document.getElementById('lavoro-miscela-section');
   if (!section) return { visibile: false };
+  const attivo = moduloTrattamentiAttivoNota(options, () => aggiornaSezioneMiscelaLavoro());
   const sel = document.getElementById('lavoro-tipo-lavoro');
   const nome = sel && sel.options && sel.selectedIndex >= 0
     ? (sel.options[sel.selectedIndex].text || sel.value)
     : '';
-  const visibile = tipoLavoroETrattamento(nome);
+  const visibile = attivo && tipoLavoroETrattamento(nome);
   section.style.display = visibile ? 'block' : 'none';
+  const btnScheda = document.getElementById('btn-leggi-scheda-miscela');
+  if (btnScheda) btnScheda.hidden = !attivo;
+  if (!attivo) {
+    const banner = document.getElementById('lavoro-semaforo-banner');
+    if (banner) {
+      banner.hidden = true;
+      banner.textContent = '';
+    }
+    const riga = document.getElementById('lavoro-semaforo-riga');
+    if (riga) riga.textContent = '';
+    document.querySelectorAll('#tbody-miscela-lavoro .lavoro-semaforo-pallino').forEach((el) => {
+      el.textContent = '';
+    });
+  }
   return { visibile };
 }
 

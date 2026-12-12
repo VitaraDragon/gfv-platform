@@ -166,7 +166,23 @@ describe('coerenza prova moduli e guard', () => {
     expect(nomeModuloLeggibile('trattamenti')).toBe('Trattamenti');
   });
 
-  it('nessun sorgente applicativo importa il gate', () => {
+  it('i chiamanti usano l’helper, non tenant.modules', () => {
+    const ammessi = [
+      'core/admin/js/gestione-lavori-events.js',
+      'core/js/tony-form-injector.js',
+      'modules/frutteto/services/trattamenti-frutteto-service.js',
+      'modules/magazzino/services/trattamento-scarico-magazzino-service.js',
+      'modules/orticole/js/trattamenti-page.js',
+      'modules/seminativo/js/trattamenti-page.js',
+      'modules/vigneto/services/trattamenti-vigneto-service.js',
+      'shared/js/avviso-carenza-raccolta.js',
+      'shared/js/registro-trattamenti-campo.js',
+      'shared/js/registro-trattamenti-lavoro-semaforo.js',
+      'shared/js/registro-trattamenti-lavoro.js',
+      'shared/js/scarico-magazzino-ui.js',
+      'shared/js/trattamento-campo-from-lavoro.js',
+      'shared/js/trattamenti-coltura-page.js',
+    ];
     const radici = ['core', 'modules', 'shared', 'functions', 'landing'];
     const hits = [];
     for (const radice of radici) {
@@ -178,7 +194,12 @@ describe('coerenza prova moduli e guard', () => {
         if (src.includes('modulo-trattamenti-gate')) hits.push(rel);
       }
     }
-    expect(hits).toEqual([]);
+    expect(hits.slice().sort()).toEqual(ammessi.slice().sort());
+    for (const rel of hits) {
+      const src = readFileSync(join(ROOT, rel), 'utf8');
+      expect(src).toMatch(/isModuloTrattamentiAttivo|creaRecordFitosanitarioDaLavoroConsentito|moduloTrattamentiAttivoNota|registroFitosanitarioRidotto/);
+      expect(src).not.toMatch(/tenant\??\s*\.\s*modules\s*\.\s*(includes|indexOf)\(\s*['"]trattamenti['"]\)/);
+    }
   });
 });
 

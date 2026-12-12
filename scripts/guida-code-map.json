@@ -2576,6 +2576,37 @@
       "label": "Effetti del cambio coltura (famiglie speciali vigneto, frutteto, orticole)"
     },
     {
+      "prefix": "shared/js/avviso-carenza-raccolta.js",
+      "modules": [
+        "VIGNETO",
+        "FRUTTETO",
+        "SEMINATIVO",
+        "ORTICOLE",
+        "MANODOPERA",
+        "CORE"
+      ],
+      "label": "Avviso carenza su vendemmia, raccolte, Diario e modale lavoro"
+    },
+    {
+      "prefix": "shared/js/trattamento-campo-from-lavoro.js",
+      "modules": [
+        "SEMINATIVO",
+        "ORTICOLE"
+      ],
+      "label": "Record trattamento/concimazione di campo creato dal lavoro"
+    },
+    {
+      "prefix": "shared/js/scarico-magazzino-ui.js",
+      "modules": [
+        "MAGAZZINO",
+        "VIGNETO",
+        "FRUTTETO",
+        "SEMINATIVO",
+        "ORTICOLE"
+      ],
+      "label": "Checkbox scarico magazzino nei registri trattamento"
+    },
+    {
       "prefix": "shared/js/modulo-trattamenti-gate.js",
       "modules": [
         "CORE"

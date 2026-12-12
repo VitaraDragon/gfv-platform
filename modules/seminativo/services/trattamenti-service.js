@@ -113,9 +113,9 @@ export async function listRigheTrattamento(options = {}) {
   };
 }
 
-async function syncScarico(trattamentoId, payload, registraScaricoMagazzino, previousIds) {
+async function syncScarico(trattamentoId, payload, registraScaricoMagazzino, previousIds, options = {}) {
   const { syncScarichiMagazzinoTrattamento } = await import('../../magazzino/services/trattamento-scarico-magazzino-service.js');
-  const { movimentoIds } = await syncScarichiMagazzinoTrattamento({
+  return syncScarichiMagazzinoTrattamento({
     modulo: 'seminativo',
     colturaId: payload.campagnaId,
     trattamentoId,
@@ -124,9 +124,11 @@ async function syncScarico(trattamentoId, payload, registraScaricoMagazzino, pre
     attivitaId: payload.attivitaId,
     prodotti: payload.prodotti,
     registraScaricoMagazzino: !!registraScaricoMagazzino,
-    previousMovimentoIds: previousIds
+    previousMovimentoIds: previousIds,
+    categoria: options.categoriaRegistro,
+    gatingAttivo: options.gatingAttivo,
+    tenant: options.tenant
   });
-  return movimentoIds;
 }
 
 export async function saveTrattamentoSeminativo(data, options = {}) {
@@ -143,15 +145,19 @@ export async function saveTrattamentoSeminativo(data, options = {}) {
       : [];
     await updateDocument(COLLECTION_NAME, trattamento.id, payload, tenantId);
     if (registra !== undefined) {
-      const movimentoIds = await syncScarico(trattamento.id, payload, registra, previousIds);
-      await updateDocument(COLLECTION_NAME, trattamento.id, { magazzinoMovimentoIds: movimentoIds }, tenantId);
+      const esitoScarico = await syncScarico(trattamento.id, payload, registra, previousIds, options);
+      if (!esitoScarico.saltato) {
+        await updateDocument(COLLECTION_NAME, trattamento.id, { magazzinoMovimentoIds: esitoScarico.movimentoIds }, tenantId);
+      }
     }
     return trattamento.id;
   }
   const createdId = await createDocument(COLLECTION_NAME, payload, tenantId);
   if (registra) {
-    const movimentoIds = await syncScarico(createdId, payload, true, []);
-    await updateDocument(COLLECTION_NAME, createdId, { magazzinoMovimentoIds: movimentoIds }, tenantId);
+    const esitoScarico = await syncScarico(createdId, payload, true, [], options);
+    if (!esitoScarico.saltato) {
+      await updateDocument(COLLECTION_NAME, createdId, { magazzinoMovimentoIds: esitoScarico.movimentoIds }, tenantId);
+    }
   }
   return createdId;
 }
@@ -200,7 +206,7 @@ export async function findTrattamentoByLavoroId(lavoroId) {
  * @param {string} lavoroId
  * @returns {Promise<string|null>}
  */
-export async function createTrattamentoFromLavoro(lavoroId) {
+export async function createTrattamentoFromLavoro(lavoroId, options = {}) {
   try {
     return await createTrattamentoCampoFromLavoro({
       collectionName: COLLECTION_NAME,
@@ -210,7 +216,8 @@ export async function createTrattamentoFromLavoro(lavoroId) {
       loadCampagne: () => getAllSeminativi().catch(() => []),
       intervalloCampagna,
       Model: SeminativoTrattamento,
-      mapDocs
+      mapDocs,
+      gate: options
     });
   } catch (error) {
     console.error(`[${LOG_PREFIX}] createTrattamentoFromLavoro:`, error);

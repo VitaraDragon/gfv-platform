@@ -12,6 +12,7 @@
 import { getDocumentData, updateDocument } from '../../../core/services/firebase-service.js';
 import { getCurrentTenantId, getCurrentUser } from '../../../core/services/tenant-service.js';
 import { hasModuleAccessFromTenant } from '../../../core/utils/module-access-resolver.js';
+import { isModuloTrattamentiAttivoAsync } from '../../../shared/js/modulo-trattamenti-gate.js';
 import { getProdotto } from './prodotti-service.js';
 import { setMovimentoConId, deleteMovimento } from './movimenti-service.js';
 
@@ -166,6 +167,11 @@ export async function syncScarichiMagazzinoTrattamento(params) {
   } = params;
 
   const prev = Array.isArray(previousMovimentoIds) ? previousMovimentoIds.filter(Boolean) : [];
+
+  if (params.categoria === 'trattamenti') {
+    const attivo = await isModuloTrattamentiAttivoAsync(params);
+    if (!attivo) return { movimentoIds: prev, saltato: true };
+  }
 
   const hasMod = await tenantHasMagazzinoModule();
   const righe = hasMod && registraScaricoMagazzino ? aggregaRigheProdotto(prodotti) : new Map();
