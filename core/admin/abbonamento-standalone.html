@@ -1587,6 +1587,7 @@
             // Filtra solo moduli NON attivi e NON in attesa di riattivazione (quelli sono in sezione dedicata)
             const purchasableIds = getPurchasableModuleIds();
             const availableModules = modules.filter(function(module) {
+                if (module.hidden === true) return false;
                 if (effectiveModules.includes(module.id)) return false;
                 if (isRevokedPendingAddon(module.id, 'module')) return false;
                 return true;

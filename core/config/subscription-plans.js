@@ -226,6 +226,15 @@ export const AVAILABLE_MODULES = [
     price: 1,
     available: true,
     category: 'utility'
+  },
+  {
+    id: 'trattamenti',
+    name: 'Trattamenti',
+    icon: '🧪',
+    description: 'Trattamenti fitosanitari dell\'azienda',
+    available: false,
+    hidden: true,
+    category: 'operativo'
   }
 ];
 
