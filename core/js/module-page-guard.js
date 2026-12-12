@@ -20,6 +20,7 @@ const DEFAULT_LABELS = {
   report: 'Report',
   tony: 'Tony Avanzato',
   vendemmiaMeccanica: 'Vendemmia Meccanica',
+  trattamenti: 'Trattamenti',
 };
 
 /**
