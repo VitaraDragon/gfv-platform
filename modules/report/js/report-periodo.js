@@ -1,5 +1,5 @@
 /**
- * Logica di periodo condivisa per le viste Report (+ Entrate).
+ * Logica di periodo condivisa per le viste Report (+ Entrate e Statistiche core).
  * Solo ciò che oggi differisce tra pagine è in REPORT_PERIODO_PAGINE.
  * Gli helper di confini restano in report-time-range.js (non modificarli qui).
  */
@@ -104,6 +104,11 @@ export const REPORT_PERIODO_PAGINE = Object.freeze({
     custom: CUSTOM_MIGRATE
   }),
   entrate: Object.freeze({
+    modi: MODI_4,
+    anniN: 12,
+    custom: CUSTOM_MIGRATE
+  }),
+  statistiche: Object.freeze({
     modi: MODI_4,
     anniN: 12,
     custom: CUSTOM_MIGRATE

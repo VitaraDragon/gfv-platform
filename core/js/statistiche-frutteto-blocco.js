@@ -4,7 +4,7 @@
  * @module core/js/statistiche-frutteto-blocco
  */
 
-import { dateLikeToLocalCalendarIso } from './date-format-it.js';
+import { dataInAnnoOPeriodo, isPeriodoIso } from './statistiche-periodo.js';
 import { isImpiantoAperto } from '../../shared/js/impianto-aperto.js';
 import { topNConAltri } from './statistiche-conto-terzi-blocco.js';
 
@@ -14,9 +14,7 @@ import { topNConAltri } from './statistiche-conto-terzi-blocco.js';
  * @returns {boolean}
  */
 export function raccoltaInAnnata(row, anno) {
-  const iso = dateLikeToLocalCalendarIso((row && row.data) || null);
-  if (!iso) return false;
-  return iso.startsWith(`${Number(anno)}-`);
+  return dataInAnnoOPeriodo((row && row.data) || null, anno);
 }
 
 /**
@@ -42,7 +40,9 @@ export function nomeFruttetoDisplay(frutteto) {
  * }} input
  */
 export function calcolaBloccoFruttetoAnnata(input) {
-  const anno = Number(input && input.anno);
+  const periodo = isPeriodoIso(input && input.periodo) ? input.periodo : null;
+  const annoNum = Number(input && input.anno);
+  const anno = periodo || annoNum;
   const topNChart = (input && Number(input.topNChart) > 0) ? Number(input.topNChart) : 7;
   const frutteti = (input && Array.isArray(input.frutteti)) ? input.frutteti : [];
   const raccolte = (input && Array.isArray(input.raccolte)) ? input.raccolte : [];
@@ -78,7 +78,8 @@ export function calcolaBloccoFruttetoAnnata(input) {
     : 0;
 
   return {
-    anno,
+    anno: periodo ? null : annoNum,
+    periodo: periodo || null,
     nFrutteti: aperti.length,
     superficieHa: Math.round(superficieHa * 100) / 100,
     produzioneKg: Math.round(produzioneKg * 100) / 100,

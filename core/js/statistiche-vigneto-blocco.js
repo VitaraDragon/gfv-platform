@@ -4,7 +4,7 @@
  * @module core/js/statistiche-vigneto-blocco
  */
 
-import { dateLikeToLocalCalendarIso } from './date-format-it.js';
+import { dataInAnnoOPeriodo, isPeriodoIso } from './statistiche-periodo.js';
 import { isImpiantoAperto } from '../../shared/js/impianto-aperto.js';
 import { topNConAltri } from './statistiche-conto-terzi-blocco.js';
 
@@ -14,9 +14,7 @@ import { topNConAltri } from './statistiche-conto-terzi-blocco.js';
  * @returns {boolean}
  */
 export function vendemmiaInAnnata(row, anno) {
-  const iso = dateLikeToLocalCalendarIso((row && row.data) || null);
-  if (!iso) return false;
-  return iso.startsWith(`${Number(anno)}-`);
+  return dataInAnnoOPeriodo((row && row.data) || null, anno);
 }
 
 /**
@@ -39,7 +37,9 @@ export function nomeVignetoDisplay(vigneto) {
  * }} input
  */
 export function calcolaBloccoVignetoAnnata(input) {
-  const anno = Number(input && input.anno);
+  const periodo = isPeriodoIso(input && input.periodo) ? input.periodo : null;
+  const annoNum = Number(input && input.anno);
+  const anno = periodo || annoNum;
   const topNChart = (input && Number(input.topNChart) > 0) ? Number(input.topNChart) : 7;
   const vigneti = (input && Array.isArray(input.vigneti)) ? input.vigneti : [];
   const vendemmie = (input && Array.isArray(input.vendemmie)) ? input.vendemmie : [];
@@ -75,7 +75,8 @@ export function calcolaBloccoVignetoAnnata(input) {
     : 0;
 
   return {
-    anno,
+    anno: periodo ? null : annoNum,
+    periodo: periodo || null,
     nVigneti: aperti.length,
     superficieHa: Math.round(superficieHa * 100) / 100,
     produzioneQli: Math.round(produzioneQli * 100) / 100,
