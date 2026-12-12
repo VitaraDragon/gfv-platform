@@ -738,7 +738,7 @@
       "modules": [
         "SEMINATIVO"
       ],
-      "label": "Modulo seminativo"
+      "label": "Modulo seminativo: statistiche con periodo unico"
     },
     {
       "prefix": "core/js/ui-pelle",
@@ -2500,7 +2500,7 @@
       "modules": [
         "ORTICOLE"
       ],
-      "label": "Modulo orticole (hub, anagrafica campagne, impianto, lavorazioni, irrigazione, trattamenti, concimazioni, raccolta, statistiche): irrigazione/trattamenti/raccolta ciclo da menu cicli attivi del terreno, prodotti revocati solo avviso nessun blocco, cambio coltura lavori aperti chiusi prima (decisione Pier 3 dic, difetto in attesa PR se non implementato)"
+      "label": "Modulo orticole (hub, anagrafica campagne, impianto, lavorazioni, irrigazione, trattamenti, concimazioni, raccolta, statistiche): irrigazione/trattamenti/raccolta ciclo da menu cicli attivi del terreno, prodotti revocati solo avviso nessun blocco, cambio coltura lavori aperti chiusi prima (decisione Pier 3 dic, difetto in attesa PR se non implementato); statistiche con periodo unico"
     },
     {
       "prefix": "tests/orticole-",

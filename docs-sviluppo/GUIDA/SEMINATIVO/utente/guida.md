@@ -207,7 +207,7 @@ Flusso **identico** alla pagina Trattamenti (stessa struttura di elenco, mappa e
 
 ### Statistiche e grafici
 
-Aprite **Statistiche e Grafici** dalla dashboard: impostate i **filtri** in pagina (campagna, anno, terreno) e usate i pulsanti di **aggiornamento** prima di leggere tabelle e grafici, così i numeri corrispondono al periodo e alla campagna scelti. Le statistiche mostrano:
+Aprite **Statistiche e Grafici** dalla dashboard. Le statistiche seguono il periodo condiviso con Report e Statistiche: quattro modalità, predefinita l’annata agraria in corso. Una campagna entra se il suo intervallo dal 1 settembre al 31 agosto tocca il periodo, ed entra intera. **Pulisci filtri** azzera solo terreno e campagna, non il periodo. Le statistiche mostrano:
 
 - **Quintali raccolti** (totale e per campagna)
 - **Resa effettiva (qli/ha)** calcolata dalle raccolte registrate (la resa prevista dell'anagrafica resta a parte)
