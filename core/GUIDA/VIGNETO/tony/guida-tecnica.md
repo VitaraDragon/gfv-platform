@@ -16,7 +16,7 @@ Non proporre vigneti con `statoImpianto: chiuso` (cambio coltura o terreno archi
 | Potatura | `potatura-standalone.html` |
 | Trattamenti | `trattamenti-standalone.html` |
 | Concimazioni | `concimazioni-standalone.html` |
-| Statistiche | `vigneto-statistiche-standalone.html` |
+| Statistiche | `vigneto-statistiche-standalone.html` (periodo unico condiviso: 4 modalità, default annata in corso) |
 | Pianifica impianto | `pianifica-impianto-standalone.html` (query `coltura=vigneto` dai link dashboard) |
 | Calcolo materiali | `calcolo-materiali-standalone.html` |
 
@@ -32,7 +32,7 @@ Logica pagina e wiring Tony (`currentTableData` / form) vivono in `modules/vigne
 - `concimazioni-page.js`
 - `potatura-page.js`
 - `vigneto-dashboard-page.js` (dashboard vigneto)
-- `vigneto-statistiche-page.js` (statistiche)
+- `vigneto-statistiche-page.js` (statistiche; Anno solare = numeri di oggi; spese manuali cantina/altro solo in Anno solare; grafici «Ultimi 3 anni» restano solari)
 - `calcolo-materiali-page.js` (calcolo materiali; stesso file per il frutteto con `?coltura=frutteto`)
 - `pianifica-impianto-page.js` (pianificazione impianto; stesso file per il frutteto con `?coltura=frutteto`)
 

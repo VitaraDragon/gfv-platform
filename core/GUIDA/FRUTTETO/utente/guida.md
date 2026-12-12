@@ -184,7 +184,7 @@ Gli strumenti **Pianifica nuovo impianto** e **Calcolo materiali** sono **condiv
 
 ### Statistiche e grafici
 
-Aprite **Statistiche e Grafici** dalla dashboard: impostate i **filtri** in pagina e usate i pulsanti di **aggiornamento** prima di leggere tabelle e grafici, così i numeri corrispondono al periodo e al frutteto scelti. **Ore e costi manodopera:** contano solo le ore validate (con data dell'ora nel periodo), anche su lavori non ancora completati. Se un'ora non è validata o cade fuori dal periodo selezionato, non compare nei costi.
+Aprite **Statistiche e Grafici** dalla dashboard. Il periodo è condiviso con Report e le altre Statistiche, in quattro modalità: **Annata agraria** (11 novembre – 10 novembre, predefinita: l’annata in corso), **Campagna** (1 settembre – 31 agosto), **Anno solare** e **Intervallo**. **Anno solare** usa i numeri di oggi. I grafici **Ultimi 3 anni** (produzione, costi e scarto) restano sul confronto tra anni solari. **Ore e costi manodopera:** contano solo le ore validate (con data dell'ora nel periodo), anche su lavori non ancora completati. Se un'ora non è validata o cade fuori dal periodo selezionato, non compare nei costi.
 
 ### Pianifica nuovo impianto: passo per passo
 

@@ -422,7 +422,7 @@
       "modules": [
         "VIGNETO"
       ],
-      "label": "Modulo vigneto: Tipo palo elenco fisso senza + né personalizzati (Acciaio zincato caldo/freddo, Corten, Legno castagno/pino trattato, Cemento precompresso, Altro), valori vecchi normalizzati, unità mancante semaforo grigio (anche Frutteto)"
+      "label": "Modulo vigneto: Tipo palo elenco fisso senza + né personalizzati (Acciaio zincato caldo/freddo, Corten, Legno castagno/pino trattato, Cemento precompresso, Altro), valori vecchi normalizzati, unità mancante semaforo grigio (anche Frutteto); statistiche con periodo unico"
     },
     {
       "prefix": "modules/vendemmia-meccanica/",
@@ -436,7 +436,7 @@
       "modules": [
         "FRUTTETO"
       ],
-      "label": "Modulo frutteto"
+      "label": "Modulo frutteto; statistiche con periodo unico"
     },
     {
       "prefix": "shared/js/trattamenti-coltura",

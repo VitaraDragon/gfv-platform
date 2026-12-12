@@ -17,6 +17,13 @@ import {
 import { listMacchineSenzaTariffaIds } from '../../report/services/report-economici-aggregate.js';
 import { hrefMacchineSenzaTariffa } from '../../report/services/report-macchine-shared.js';
 import { resolvePath } from '../../../core/js/gfv-path.js';
+import { bindReportPeriodo } from '../../report/js/report-periodo-binder.js';
+import { periodoIsoDaStato } from '../../../core/js/statistiche-periodo.js';
+import {
+    isPeriodoSolare,
+    chiaveCachePeriodo,
+    serieMensilePeriodo
+} from '../../../shared/js/statistiche-impianti-periodo.js';
 
 const HREF_GESTIONE_MACCHINE = resolvePath('../../../core/admin/gestione-macchine-standalone.html');
 
@@ -62,8 +69,9 @@ initializeTenantService();
 
 let currentUser = null;
 let currentTenantId = null;
+let uid = null;
 let currentFruttetoId = null;
-let currentAnno = null;
+let periodoBinder = null;
 let charts = {};
 let debounceTimer = null;
 const CACHE_TTL = 5 * 60 * 1000;
@@ -129,6 +137,29 @@ function ensureCanvas(chartId) {
     return canvas;
 }
 
+function statoPeriodo() {
+    return periodoBinder
+        ? periodoBinder.readStato()
+        : { modo: 'agrarian', anno: null, da: '', a: '' };
+}
+
+periodoBinder = bindReportPeriodo({
+    pageId: 'statistiche',
+    els: {
+        selMode: document.getElementById('filter-modo-periodo'),
+        selYear: document.getElementById('filter-anno-moduli'),
+        groupYear: document.getElementById('group-year'),
+        groupFrom: document.getElementById('group-from'),
+        groupTo: document.getElementById('group-to'),
+        dateFrom: document.getElementById('date-from'),
+        dateTo: document.getElementById('date-to'),
+        periodLabel: document.getElementById('period-label')
+    },
+    getAuthIds: () => ({ tenantId: currentTenantId, uid }),
+    onPeriodChange: () => loadCharts(),
+    formatLabel: (b) => b.label
+});
+
 onAuthStateChanged(auth, async (user) => {
     if (!user) user = await resolveAuthUser(auth);
     if (!user) {
@@ -174,7 +205,9 @@ onAuthStateChanged(auth, async (user) => {
         }
         if (!richiediModulo(tenant, 'frutteto')) return;
         const modules = resolveEffectiveModules(tenant);
+        uid = user.uid;
         await initFilters();
+        periodoBinder.applyStorageAfterAuth();
         await loadCharts();
     } catch (err) {
         showAlert('Errore: ' + err.message, 'error');
@@ -192,23 +225,8 @@ async function initFilters() {
         opt.textContent = f.specie || f.varieta || 'Frutteto';
         sel.appendChild(opt);
     });
-    const annoSelect = document.getElementById('filtro-anno');
-    const annoCorrente = new Date().getFullYear();
-    for (let i = 0; i < 10; i++) {
-        const a = annoCorrente - i;
-        const opt = document.createElement('option');
-        opt.value = a;
-        opt.textContent = a;
-        if (i === 0) opt.selected = true;
-        annoSelect.appendChild(opt);
-    }
-    currentAnno = annoCorrente;
     sel.addEventListener('change', (e) => {
         currentFruttetoId = e.target.value || null;
-        debouncedLoadCharts();
-    });
-    annoSelect.addEventListener('change', (e) => {
-        currentAnno = parseInt(e.target.value);
         debouncedLoadCharts();
     });
 }
@@ -218,9 +236,9 @@ function debouncedLoadCharts() {
     debounceTimer = setTimeout(() => loadCharts(), 400);
 }
 
-function getCacheKey(fruttetoId, anno, type) {
+function getCacheKey(fruttetoId, type) {
     const build = cacheBuildId || 'nobuild';
-    return `${CACHE_PREFIX}${build}_${fruttetoId || 'all'}_${anno}_${type}`;
+    return `${CACHE_PREFIX}${build}_${fruttetoId || 'all'}_${chiaveCachePeriodo(statoPeriodo())}_${type}`;
 }
 function getCached(key) {
     try {
@@ -248,17 +266,23 @@ async function loadCharts() {
         });
         const {
             getStatisticheFrutteto,
+            getStatisticheFruttetoPeriodo,
             getProduzioneTemporale,
             getQualitaFrutta,
+            getQualitaFruttaPeriodo,
             getCostiTemporale,
             getScartoTemporale
         } = await import('../services/frutteto-statistiche-service.js');
 
-        const kStats = getCacheKey(currentFruttetoId, currentAnno, 'stats');
-        const kProd = getCacheKey(currentFruttetoId, currentAnno, 'produzione');
-        const kQual = getCacheKey(currentFruttetoId, currentAnno, 'qualita');
-        const kCosti = getCacheKey(currentFruttetoId, currentAnno, 'costi');
-        const kScarto = getCacheKey(currentFruttetoId, currentAnno, 'scarto');
+        const stato = statoPeriodo();
+        const periodo = periodoIsoDaStato(stato);
+        const solare = isPeriodoSolare(stato);
+
+        const kStats = getCacheKey(currentFruttetoId, 'stats');
+        const kProd = getCacheKey(currentFruttetoId, 'produzione');
+        const kQual = getCacheKey(currentFruttetoId, 'qualita');
+        const kCosti = getCacheKey(currentFruttetoId, 'costi');
+        const kScarto = getCacheKey(currentFruttetoId, 'scarto');
 
         let stats = getCached(kStats);
         let produzioneTemporale = getCached(kProd);
@@ -276,9 +300,19 @@ async function loadCharts() {
         if (qualitaFrutta && !hasQualitaData(qualitaFrutta)) qualitaFrutta = null;
 
         const promises = [];
-        if (!stats) promises.push(getStatisticheFrutteto(currentFruttetoId, currentAnno).then(d => { stats = d; setCached(kStats, d); }));
+        if (!stats) {
+            const richiestaStats = solare
+                ? getStatisticheFrutteto(currentFruttetoId, stato.anno)
+                : getStatisticheFruttetoPeriodo(currentFruttetoId, periodo);
+            promises.push(richiestaStats.then(d => { stats = d; setCached(kStats, d); }));
+        }
         if (!produzioneTemporale) promises.push(getProduzioneTemporale(currentFruttetoId, 3).then(d => { produzioneTemporale = d; setCached(kProd, d); }));
-        if (!qualitaFrutta) promises.push(getQualitaFrutta(currentFruttetoId, currentAnno).then(d => { qualitaFrutta = d; setCached(kQual, d); }));
+        if (!qualitaFrutta) {
+            const richiestaQualita = solare
+                ? getQualitaFrutta(currentFruttetoId, stato.anno)
+                : getQualitaFruttaPeriodo(currentFruttetoId, periodo);
+            promises.push(richiestaQualita.then(d => { qualitaFrutta = d; setCached(kQual, d); }));
+        }
         if (!costiTemporale) promises.push(getCostiTemporale(currentFruttetoId, 3).then(d => { costiTemporale = d; setCached(kCosti, d); }));
         if (!scartoTemporale) promises.push(getScartoTemporale(currentFruttetoId, 3).then(d => { scartoTemporale = d; setCached(kScarto, d); }));
         if (promises.length) await Promise.all(promises);
@@ -286,9 +320,9 @@ async function loadCharts() {
         if (produzioneTemporale) updateChartProduzioneTempo(produzioneTemporale);
         if (stats) {
             updateChartResaSpecie(stats.resaPerSpecie);
-            updateChartProduzioneMensile(stats.produzionePerMese, currentAnno);
+            updateChartProduzioneMensile(serieMensilePeriodo(stats.produzionePerMese, periodo));
             updateChartSpeseCategoria(stats);
-            updateChartSpeseMensili(stats.spesePerMese, currentAnno);
+            updateChartSpeseMensili(serieMensilePeriodo(stats.spesePerMese, periodo));
             updateChartScartoCategoria(stats.scartoPerCategoria || {});
         }
         if (scartoTemporale) updateChartScartoTempo(scartoTemporale);
@@ -369,16 +403,12 @@ function updateChartResaSpecie(data) {
     });
 }
 
-function updateChartProduzioneMensile(data, anno) {
+function updateChartProduzioneMensile(serie) {
     if (charts.produzioneMensile) { try { charts.produzioneMensile.destroy(); } catch (e) {} charts.produzioneMensile = null; }
     const canvas = ensureCanvas('chart-produzione-mensile');
     if (!canvas) return;
-    const mesi = ['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'];
-    const valori = [];
-    for (let i = 1; i <= 12; i++) {
-        const k = `${anno}-${String(i).padStart(2,'0')}`;
-        valori.push((data && data[k]) || 0);
-    }
+    const mesi = (serie && serie.labels) || [];
+    const valori = (serie && serie.valori) || [];
     if (valori.every(v => v === 0)) {
         canvas.parentElement.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📅</div><p>Nessun dato</p></div>';
         return;
@@ -639,20 +669,16 @@ function updateChartSpeseCategoria(stats) {
     });
 }
 
-function updateChartSpeseMensili(data, anno) {
+function updateChartSpeseMensili(serie) {
     if (charts.speseMensili) { try { charts.speseMensili.destroy(); } catch (e) {} charts.speseMensili = null; }
     const canvas = ensureCanvas('chart-spese-mensili');
     if (!canvas) return;
-    if (!data || typeof data !== 'object') {
+    if (!serie || !Array.isArray(serie.labels)) {
         canvas.parentElement.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📊</div><p>Nessun dato</p></div>';
         return;
     }
-    const mesi = ['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'];
-    const valori = [];
-    for (let i = 1; i <= 12; i++) {
-        const k = `${anno}-${String(i).padStart(2,'0')}`;
-        valori.push((data[k]) || 0);
-    }
+    const mesi = serie.labels;
+    const valori = serie.valori || [];
     if (valori.every(v => v === 0)) {
         canvas.parentElement.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📊</div><p>Nessun dato</p></div>';
         return;

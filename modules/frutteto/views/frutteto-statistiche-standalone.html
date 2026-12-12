@@ -67,7 +67,11 @@
         }
         .filter-group { display: flex; flex-direction: column; gap: 5px; }
         .filter-group label { font-size: 14px; color: #666; font-weight: 500; }
-        .filter-group select {
+        .hidden {
+            display: none !important;
+        }
+        .filter-group select,
+        .filter-group input[type="date"] {
             padding: 8px 12px;
             border: 2px solid #FFCC80;
             border-radius: 8px;
@@ -75,8 +79,11 @@
             background: white;
             cursor: pointer;
         }
-        .filter-group select:hover { border-color: #FF6F00; }
-        .filter-group select:focus { outline: none; border-color: #FF6F00; }
+        .filter-group select:hover,
+        .filter-group input[type="date"]:hover { border-color: #FF6F00; }
+        .filter-group select:focus,
+        .filter-group input[type="date"]:focus { outline: none; border-color: #FF6F00; }
+        .period-hint { margin: 0 0 16px; color: #555; font-size: 14px; }
         .content {
             background: white;
             padding: 30px;
@@ -128,7 +135,8 @@
             .chart-container.full-height { height: 280px; }
             .filters { flex-direction: column; align-items: stretch; }
             .filter-group { width: 100%; min-width: 0; }
-            .filter-group select { width: 100%; min-width: 0; }
+            .filter-group select,
+            .filter-group input[type="date"] { width: 100%; min-width: 0; }
         }
         @media (max-width: 480px) {
             .container { padding: 8px; }
@@ -157,10 +165,28 @@
                 </select>
             </div>
             <div class="filter-group">
-                <label for="filtro-anno">Anno</label>
-                <select id="filtro-anno"></select>
+                <label for="filter-modo-periodo">Periodo</label>
+                <select id="filter-modo-periodo" aria-label="Tipo periodo">
+                    <option value="agrarian">Annata agraria (11 nov – 10 nov)</option>
+                    <option value="campagna">Campagna (1 set – 31 ago)</option>
+                    <option value="solar">Anno solare</option>
+                    <option value="custom">Intervallo</option>
+                </select>
+            </div>
+            <div class="filter-group" id="group-year">
+                <label for="filter-anno-moduli">Anno di riferimento</label>
+                <select id="filter-anno-moduli" aria-label="Anno di riferimento"></select>
+            </div>
+            <div class="filter-group hidden" id="group-from">
+                <label for="date-from">Da</label>
+                <input type="date" id="date-from">
+            </div>
+            <div class="filter-group hidden" id="group-to">
+                <label for="date-to">A</label>
+                <input type="date" id="date-to">
             </div>
         </div>
+        <div class="period-hint" id="period-label"></div>
 
         <div class="content">
             <div id="alert-container"></div>
