@@ -305,7 +305,7 @@ Il lavoro salvato e assegnato correttamente è quello che **operaio** e **caposq
 
 ### Foto della giornata
 
-Per vedere **chi è libero, impegnato, assente o spostato** in un giorno (senza modificare nulla), usa **Impegni giornalieri** — vedi [mini-guida dedicata](#mini-guida-impegni-giornalieri). Dalla stessa Gestione lavori puoi aprire **Impegni giorno** dalla barra in alto.
+Per vedere **chi è disponibile, non disponibile, assente o spostato** in un giorno (senza modificare nulla), usa **Impegni giornalieri** — vedi [mini-guida dedicata](#mini-guida-impegni-giornalieri). Dalla stessa Gestione lavori puoi aprire **Impegni giorno** dalla barra in alto.
 
 ### Modificare un lavoro già creato (procedura breve)
 
@@ -367,7 +367,7 @@ Quando un operaio **non c’è** sul lavoro di oggi, l’app vi aiuta a tenere i
 
 ### Dopo la sostituzione
 
-- Controllate **Impegni giornalieri** (libero / impegnato / assente / prestato / sostituto) e, se usate la mappa, il layer **Allarmi**.  
+- Controllate **Impegni giornalieri** (disponibile / non disponibile / assente / prestato / sostituto) e, se usate la mappa, il layer **Allarmi**.  
 - **Semaforo / pin allarmi:** in genere **rosso** = urgenza (es. standby assenza **senza** sostituto, o equipaggio sotto minimo senza sostituto); **giallo** = attenzione (es. ancora incompleto ma c’è già un sostituto, o «buco» da prestito). Verde/assenza allarme = situazione sotto controllo.  
 - In campo il caposquadra può vedere un avviso di **sostituzione attiva** (chi manca e chi sostituisce).  
 - Le **push** di assenza (e l’eventuale WhatsApp di escalation) si regolano in **Impostazioni → Notifiche**.
@@ -381,7 +381,7 @@ Quando un operaio **non c’è** sul lavoro di oggi, l’app vi aiuta a tenere i
 
 ## Mini-guida impegni giornalieri
 
-È la **foto della giornata** della manodopera: per ogni operaio attivo vedi se è **libero**, **impegnato** (su quale lavoro), **assente**, **prestato** ad altro lavoro o **sostituto**. C’è anche la vista **per lavoro** (chi era previsto in squadra, chi manca, chi sostituisce).
+È la **foto della giornata** della manodopera: per ogni operaio attivo vedi se è **disponibile**, **non disponibile** (su quale lavoro), **assente**, **prestato** ad altro lavoro o **sostituto**. C’è anche la vista **per lavoro** (chi era previsto in squadra, chi manca, chi sostituisce).
 
 **Impegni e scelta manuale:** la pagina mostra gli impegni e permette di scegliere il sostituto a mano con **Scegli manualmente…** (opzione avanzata). Per le sostituzioni normali, con la shortlist, vai in **Gestione lavori** — passo passo in [Assenze, standby e sostituzioni](#mini-guida-assenze-standby-e-sostituzioni). Con **notifiche push** attive, un’**assenza oggi** può avvisarti sul telefono (e il caposquadra in parallelo); opzionale escalation **WhatsApp** se configurata in Impostazioni.
 
