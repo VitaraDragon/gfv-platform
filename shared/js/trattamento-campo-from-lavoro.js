@@ -16,6 +16,7 @@ import {
   trattamentoHaSoloRigaVuota
 } from './registro-trattamenti.js';
 import { operatoreDaLavoro } from './registro-operatore.js';
+import { creaRecordFitosanitarioDaLavoroConsentito } from './modulo-trattamenti-gate.js';
 
 const CODICI_TRATTAMENTI = ['trattamenti', 'concimazione'];
 
@@ -46,25 +47,30 @@ function simCodiceCategoria(tipoLavoroNome) {
  * @param {string} tipoLavoroNome
  * @returns {Promise<boolean>}
  */
-export async function isTipoLavoroCategoriaTrattamentiCampo(tipoLavoroNome) {
+async function codiceCategoriaTrattamentiCampo(tipoLavoroNome) {
   try {
-    if (!tipoLavoroNome) return false;
+    if (!tipoLavoroNome) return null;
     const { getTipoLavoroByNome } = await import('../../core/services/tipi-lavoro-service.js');
     const { getCategoria } = await import('../../core/services/categorie-service.js');
     const tipo = await getTipoLavoroByNome(tipoLavoroNome);
-    if (!tipo || !tipo.categoriaId) return !!simCodiceCategoria(tipoLavoroNome);
+    if (!tipo || !tipo.categoriaId) return simCodiceCategoria(tipoLavoroNome);
     let cat = await getCategoria(tipo.categoriaId);
-    if (!cat) return !!simCodiceCategoria(tipoLavoroNome);
+    if (!cat) return simCodiceCategoria(tipoLavoroNome);
     if (cat.parentId) {
       cat = await getCategoria(cat.parentId);
-      if (!cat) return !!simCodiceCategoria(tipoLavoroNome);
+      if (!cat) return simCodiceCategoria(tipoLavoroNome);
     }
     const cod = String(cat.codice || '').toLowerCase();
-    if (CODICI_TRATTAMENTI.includes(cod)) return true;
-    return !!simCodiceCategoria(tipoLavoroNome);
+    if (CODICI_TRATTAMENTI.includes(cod)) return cod;
+    return simCodiceCategoria(tipoLavoroNome);
   } catch (_) {
-    return !!simCodiceCategoria(tipoLavoroNome);
+    return simCodiceCategoria(tipoLavoroNome);
   }
+}
+
+export async function isTipoLavoroCategoriaTrattamentiCampo(tipoLavoroNome) {
+  const cod = await codiceCategoriaTrattamentiCampo(tipoLavoroNome);
+  return cod === 'trattamenti' || cod === 'concimazione';
 }
 
 async function caricaAnagraficaProdotti(logPrefix) {
@@ -166,7 +172,8 @@ export async function createTrattamentoCampoFromLavoro(opts) {
   const { getLavoro } = await import('../../core/services/lavori-service.js');
   const lavoro = await getLavoro(lavoroId);
   if (!lavoro) return null;
-  if (!(await isTipoLavoroCategoriaTrattamentiCampo(lavoro.tipoLavoro || ''))) return null;
+  const codice = await codiceCategoriaTrattamentiCampo(lavoro.tipoLavoro || '');
+  if (codice !== 'trattamenti' && codice !== 'concimazione') return null;
   if (!lavoro.terrenoId) return null;
 
   const esistente = await findTrattamentoCampoByLavoroId({
@@ -175,6 +182,10 @@ export async function createTrattamentoCampoFromLavoro(opts) {
     tenantId,
     mapDocs
   });
+  const gate = opts.gate || {};
+  if (codice === 'trattamenti' && !(await creaRecordFitosanitarioDaLavoroConsentito(codice, gate))) {
+    return esistente ? esistente.trattamentoId : null;
+  }
   if (esistente) {
     await syncTrattamentoCampoFromLavoro({
       collectionName,

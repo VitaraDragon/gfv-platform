@@ -3481,6 +3481,21 @@
         continue;
       }
 
+      var metaCampo = mapConfig.fields && mapConfig.fields[fieldId];
+      if (metaCampo && metaCampo.richiedeModuloTrattamenti) {
+        var moduloTrattamentiOk = true;
+        try {
+          var gateTrattamenti = await import('../../shared/js/modulo-trattamenti-gate.js');
+          moduloTrattamentiOk = await gateTrattamenti.isModuloTrattamentiAttivoAsync();
+        } catch (gateTrattamentiErr) {
+          moduloTrattamentiOk = true;
+        }
+        if (!moduloTrattamentiOk) {
+          log('injectForm: salto ' + fieldId + ' (modulo trattamenti non attivo)');
+          continue;
+        }
+      }
+
       if (patchOnly && fieldAlreadyHasValue(fieldId) && !(forceFields && forceFields[fieldId])) {
         log('injectForm patchOnly: salto ' + fieldId + ' (già valorizzato in DOM)');
         continue;

@@ -1,6 +1,15 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-07 — Report Terreni sul layout comune (campagna set–ago, tutti i terreni).**
+**Ultimo aggiornamento documentazione: 2026-12-12 — Trattamenti Fase 2, gating Opzione A dietro interruttore spento.**
+
+## 2026-12-12 — Trattamenti Fase 2: gating Opzione A, interruttore ancora spento
+
+Su `feat/modulo-trattamenti-fase2` (PR bozza verso develop, base `64e090c3`). Nessun merge, nessun deploy. Niente functions, rules, indici, Stripe. Guide e mirror non toccati: con l'interruttore spento l'interfaccia non cambia.
+
+- `isModuloTrattamentiAttivoAsync`: se `MODULO_TRATTAMENTI_GATING_ATTIVO` è false risponde true senza leggere il tenant. Le due costanti restano false.
+- Interruttore acceso e modulo assente (solo nei test, via `options.gatingAttivo`): niente miscela, Leggi scheda, semaforo, carenza, nuovi record fitosanitari da lavoro/attività, scarico fitofarmaci. Lo storico base resta. `miscelaPrevista` già salvata non viene riscritta.
+- Concimazioni di Vigneto, Frutteto, Seminativo e Orticole non passano da questo confine.
+- Tony: le pagine «trattamenti …» e «concimazioni …» restano apribili. I campi miscela del form lavoro si saltano solo a interruttore acceso, dal flag `richiedeModuloTrattamenti`. Il prompt in `functions/index.js` non è stato modificato.
 
 ## 2026-12-07 — Report Terreni: layout comune, campagna set–ago, tutti i terreni, export Excel; guida Report
 
