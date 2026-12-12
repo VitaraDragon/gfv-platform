@@ -14,7 +14,7 @@ Tendina terreno: solo terreni attivi la cui coltura è da frutto (`isTerrenoFrut
 | Potatura | `potatura-standalone.html` |
 | Trattamenti | `trattamenti-standalone.html` |
 | Concimazioni | `concimazioni-standalone.html` |
-| Statistiche | `frutteto-statistiche-standalone.html` |
+| Statistiche | `frutteto-statistiche-standalone.html` (periodo unico condiviso: 4 modalità, default annata in corso) |
 
 
 
@@ -24,7 +24,7 @@ Logica pagina e wiring Tony (`currentTableData` / form) vivono in `modules/frutt
 
 - `frutteti-page.js` (anagrafica frutteti)
 - `frutteto-dashboard-page.js` (dashboard frutteto)
-- `frutteto-statistiche-page.js` (statistiche)
+- `frutteto-statistiche-page.js` (statistiche; Anno solare = numeri di oggi; grafici «Ultimi 3 anni» restano solari)
 - `raccolta-page.js` (raccolta frutta)
 - `trattamenti-page.js`
 - `concimazioni-page.js`

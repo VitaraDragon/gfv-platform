@@ -632,21 +632,38 @@ export async function getLavoriPerTerreno(terrenoId, options = {}) {
 }
 
 /**
- * Aggrega spese annuali per vigneto dai lavori e dalle attività dirette del diario
- * @param {string} vignetoId - ID vigneto
- * @param {number} anno - Anno (opzionale, default: anno corrente)
+ * True solo per un anno solare intero `AAAA-01-01` … `AAAA-12-31`.
+ * @param {string} isoFrom
+ * @param {string} isoTo
+ * @returns {boolean}
+ */
+function periodoSolareIntero(isoFrom, isoTo) {
+  const from = String(isoFrom || '');
+  const to = String(isoTo || '');
+  const match = /^(\d{4})-01-01$/.exec(from);
+  return !!(match && to === `${match[1]}-12-31`);
+}
+
+/**
+ * Aggrega spese vigneto nel periodo [isoFrom, isoTo] (inclusivo).
+ * Stessa scansione di un anno solare; le spese manuali cantina/altro (senza data)
+ * entrano solo se il periodo è l'anno solare intero.
+ * @param {string} vignetoId
+ * @param {string} isoFrom
+ * @param {string} isoTo
  * @returns {Promise<Object>} Spese aggregate per categoria
  */
-async function aggregaSpeseVignetoAnnoImpl(vignetoId, anno = null) {
+async function aggregaSpeseVignetoPeriodoImpl(vignetoId, isoFrom, isoTo) {
   try {
     const vigneto = await getVigneto(vignetoId);
     if (!vigneto) {
       throw new Error('Vigneto non trovato');
     }
-    
-    const annoTarget = anno || new Date().getFullYear();
-    const annoInizio = `${annoTarget}-01-01`;
-    const annoFine = `${annoTarget}-12-31`;
+
+    const annoInizio = String(isoFrom || '');
+    const annoFine = String(isoTo || '');
+    const includeManuali = periodoSolareIntero(annoInizio, annoFine);
+    const annoTarget = Number(annoInizio.slice(0, 4));
     
     // Perimetro Economici: ore validate per ora.data nell'anno, qualunque stato/dataInizio lavoro
     const lavori = await getLavoriPerTerreno(vigneto.terrenoId, {
@@ -667,9 +684,9 @@ async function aggregaSpeseVignetoAnnoImpl(vignetoId, anno = null) {
       speseMacchineAnno: 0,
       // Prodotti (per trattamenti)
       speseProdottiAnno: 0,
-      // Spese manuali (cantina, altro)
-      speseCantinaAnno: vigneto.speseCantinaAnno || 0,
-      speseAltroAnno: vigneto.speseAltroAnno || 0,
+      // Spese manuali (cantina, altro): solo anno solare intero, nessun prorata
+      speseCantinaAnno: includeManuali ? (vigneto.speseCantinaAnno || 0) : 0,
+      speseAltroAnno: includeManuali ? (vigneto.speseAltroAnno || 0) : 0,
       /** @type {Array<object>} voci per listMacchineSenzaTariffaIds (non persistite) */
       vociMacchineIncomplete: []
     };
@@ -767,8 +784,8 @@ async function aggregaSpeseVignetoAnnoImpl(vignetoId, anno = null) {
             attivitaScartate.noTipoLavoro++;
             return;
           }
-          
-          // Filtra per anno
+
+          // Filtra per periodo (estremi inclusi)
           if (attivita.data < annoInizio || attivita.data > annoFine) {
             attivitaScartate.fuoriAnno++;
             return;
@@ -908,15 +925,34 @@ async function aggregaSpeseVignetoAnnoImpl(vignetoId, anno = null) {
       }
     }
 
-    // Costi prodotti da trattamenti (vigneti/{vignetoId}/trattamenti) per l'anno
+    // Costi prodotti da trattamenti nel periodo.
+    // Anno solare intero: stessa query per anno di prima (stessi risultati).
     try {
       const { getTrattamenti } = await import('./trattamenti-vigneto-service.js');
-      const trattamenti = await getTrattamenti(vignetoId, { anno: annoTarget });
-      for (const t of trattamenti) {
-        const costoProdotti = (t.prodotti && t.prodotti.length)
-          ? t.prodotti.reduce((s, r) => s + (Number(r.costo) || 0), 0)
-          : (Number(t.costoProdotto) || 0);
-        spese.speseProdottiAnno += costoProdotti;
+      const costoDi = (t) => (t.prodotti && t.prodotti.length)
+        ? t.prodotti.reduce((s, r) => s + (Number(r.costo) || 0), 0)
+        : (Number(t.costoProdotto) || 0);
+      if (includeManuali && Number.isFinite(annoTarget)) {
+        const trattamenti = await getTrattamenti(vignetoId, { anno: annoTarget });
+        for (const t of trattamenti) spese.speseProdottiAnno += costoDi(t);
+      } else {
+        const y0 = Number(annoInizio.slice(0, 4));
+        const y1 = Number(annoFine.slice(0, 4));
+        if (Number.isFinite(y0) && Number.isFinite(y1) && y1 >= y0) {
+          const { dateLikeToLocalCalendarIso } = await import('../../../core/js/date-format-it.js');
+          const visti = new Set();
+          for (let y = y0; y <= y1; y += 1) {
+            const list = await getTrattamenti(vignetoId, { anno: y });
+            for (const t of list || []) {
+              const id = t && t.id ? String(t.id) : '';
+              if (id && visti.has(id)) continue;
+              const giorno = dateLikeToLocalCalendarIso(t && t.data);
+              if (!giorno || giorno < annoInizio || giorno > annoFine) continue;
+              if (id) visti.add(id);
+              spese.speseProdottiAnno += costoDi(t);
+            }
+          }
+        }
       }
     } catch (error) {
       console.warn('[LAVORI-VIGNETO] Errore caricamento costi prodotti da trattamenti:', error);
@@ -956,20 +992,32 @@ async function aggregaSpeseVignetoAnnoImpl(vignetoId, anno = null) {
 }
 
 /**
- * Aggrega spese annuali per vigneto (dedupe in-flight: una sola scansione per vista).
+ * Aggrega spese vigneto nel periodo (dedupe in-flight sulla coppia di date).
+ * @param {string} vignetoId
+ * @param {string} isoFrom
+ * @param {string} isoTo
+ */
+export async function aggregaSpeseVignetoPeriodo(vignetoId, isoFrom, isoTo) {
+  const from = String(isoFrom || '');
+  const to = String(isoTo || '');
+  const key = `${String(vignetoId)}|${from}|${to}`;
+  const existing = aggregaSpeseVignetoInflight.get(key);
+  if (existing) return existing;
+  const pending = aggregaSpeseVignetoPeriodoImpl(vignetoId, from, to).finally(() => {
+    aggregaSpeseVignetoInflight.delete(key);
+  });
+  aggregaSpeseVignetoInflight.set(key, pending);
+  return pending;
+}
+
+/**
+ * Aggrega spese annuali per vigneto (delega all'anno solare intero; stesso dedupe in-flight).
  * @param {string} vignetoId
  * @param {number|null} [anno]
  */
 export async function aggregaSpeseVignetoAnno(vignetoId, anno = null) {
   const annoTarget = anno || new Date().getFullYear();
-  const key = `${String(vignetoId)}|${annoTarget}`;
-  const existing = aggregaSpeseVignetoInflight.get(key);
-  if (existing) return existing;
-  const pending = aggregaSpeseVignetoAnnoImpl(vignetoId, annoTarget).finally(() => {
-    aggregaSpeseVignetoInflight.delete(key);
-  });
-  aggregaSpeseVignetoInflight.set(key, pending);
-  return pending;
+  return aggregaSpeseVignetoPeriodo(vignetoId, `${annoTarget}-01-01`, `${annoTarget}-12-31`);
 }
 
 /**

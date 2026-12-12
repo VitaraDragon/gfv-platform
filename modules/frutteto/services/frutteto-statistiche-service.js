@@ -8,7 +8,9 @@
 import { getCurrentTenantId } from '../../../core/services/tenant-service.js';
 import { getAllFrutteti, getFrutteto } from './frutteti-service.js';
 import { getRaccolte } from './raccolta-frutta-service.js';
-import { getLavoriPerTerreno, aggregaSpeseFruttetoAnno, getAttivitaDirettePerTerreno } from './lavori-frutteto-service.js';
+import { getLavoriPerTerreno, aggregaSpeseFruttetoAnno, aggregaSpeseFruttetoPeriodo, getAttivitaDirettePerTerreno } from './lavori-frutteto-service.js';
+import { dateLikeToLocalCalendarIso } from '../../../core/js/date-format-it.js';
+import { isoInPeriodoData } from '../../../shared/js/statistiche-impianti-periodo.js';
 import {
   getCollectionData,
   getDb,
@@ -656,12 +658,210 @@ export async function getScartoTemporale(fruttetoId = null, anniIndietro = 3) {
   }
 }
 
+function statsFruttetoVuote() {
+  return {
+    produzioneTotaleKg: 0,
+    resaMediaKgHa: 0,
+    speseRaccoltaAnno: 0,
+    speseTotaleAnno: 0,
+    costoTotaleAnno: 0,
+    numeroFrutteti: 0,
+    numeroRaccolte: 0,
+    dataUltimaRaccolta: null,
+    produzionePerMese: {},
+    resaPerSpecie: {},
+    spesePerMese: {},
+    superficieTotale: 0,
+    scartoTotaleKg: 0,
+    scartoPerCategoria: {}
+  };
+}
+
+function anniCopertiDalPeriodo(periodo) {
+  const y0 = Number(String(periodo && periodo.isoFrom || '').slice(0, 4));
+  const y1 = Number(String(periodo && periodo.isoTo || '').slice(0, 4));
+  if (!Number.isFinite(y0) || !Number.isFinite(y1) || y1 < y0) return null;
+  return { y0, y1 };
+}
+
+/**
+ * Statistiche frutteto sul periodo (mai l'aggregato annuale), scarto compreso.
+ * Stessa forma di getStatisticheFrutteto; chiavi mese `AAAA-MM`.
+ * @param {string|null} fruttetoId
+ * @param {{ isoFrom: string, isoTo: string }} periodo
+ */
+export async function getStatisticheFruttetoPeriodo(fruttetoId = null, periodo) {
+  try {
+    const tenantId = getCurrentTenantId();
+    if (!tenantId) throw new Error('Nessun tenant corrente disponibile');
+    const anni = anniCopertiDalPeriodo(periodo);
+    if (!anni) return statsFruttetoVuote();
+
+    let frutteti = [];
+    if (fruttetoId) {
+      const frutteto = await getFrutteto(fruttetoId);
+      if (frutteto) frutteti = [frutteto];
+    } else {
+      frutteti = await getAllFrutteti();
+    }
+    if (frutteti.length === 0) return statsFruttetoVuote();
+
+    const raccolteMap = await getRaccolteRange(frutteti.map((f) => f.id), anni.y0, anni.y1);
+
+    let produzioneTotaleKg = 0;
+    let speseRaccoltaAnno = 0;
+    let numeroRaccolte = 0;
+    let dataUltimaRaccolta = null;
+    const produzionePerMese = {};
+    const resaPerSpecie = {};
+    const spesePerMese = {};
+    const scartoPerCategoria = {};
+    let superficieTotale = 0;
+    let scartoTotaleKg = 0;
+
+    frutteti.forEach((frutteto) => {
+      superficieTotale += frutteto.superficieEttari || 0;
+      const raccolte = raccolteMap.get(frutteto.id) || [];
+      raccolte.forEach((raccolta) => {
+        if (!isoInPeriodoData(raccolta.data, periodo)) return;
+        const quantitaKg = raccolta.quantitaKg || 0;
+        const costoTotaleRaccolta = raccolta.costoTotale || 0;
+        produzioneTotaleKg += quantitaKg;
+        speseRaccoltaAnno += costoTotaleRaccolta;
+        scartoTotaleKg += raccolta.scartoTotaleKg || 0;
+        numeroRaccolte += 1;
+        const spc = raccolta.scartoPerCategoria || {};
+        Object.keys(spc).forEach((cat) => {
+          scartoPerCategoria[cat] = (scartoPerCategoria[cat] || 0) + (parseFloat(spc[cat]) || 0);
+        });
+
+        const iso = dateLikeToLocalCalendarIso(raccolta.data);
+        if (iso) {
+          const mese = iso.slice(0, 7);
+          produzionePerMese[mese] = (produzionePerMese[mese] || 0) + quantitaKg;
+          spesePerMese[mese] = (spesePerMese[mese] || 0) + costoTotaleRaccolta;
+        }
+
+        const specie = raccolta.specie || raccolta.varieta || 'Sconosciuta';
+        if (!resaPerSpecie[specie]) {
+          resaPerSpecie[specie] = { quantitaKg: 0, superficieHa: 0, resaKgHa: 0 };
+        }
+        resaPerSpecie[specie].quantitaKg += quantitaKg;
+        resaPerSpecie[specie].superficieHa += raccolta.quantitaEttari || 0;
+
+        const data = raccolta.data instanceof Date
+          ? raccolta.data
+          : (raccolta.data?.toDate ? raccolta.data.toDate() : new Date(raccolta.data));
+        if (data && !isNaN(data.getTime()) && (!dataUltimaRaccolta || data > dataUltimaRaccolta)) {
+          dataUltimaRaccolta = data;
+        }
+      });
+    });
+
+    Object.keys(resaPerSpecie).forEach((specie) => {
+      const dati = resaPerSpecie[specie];
+      if (dati.superficieHa > 0) {
+        dati.resaKgHa = parseFloat((dati.quantitaKg / dati.superficieHa).toFixed(2));
+      }
+    });
+    Object.keys(scartoPerCategoria).forEach((cat) => {
+      scartoPerCategoria[cat] = parseFloat(scartoPerCategoria[cat].toFixed(2));
+    });
+
+    const resaMediaKgHa = superficieTotale > 0
+      ? parseFloat((produzioneTotaleKg / superficieTotale).toFixed(2))
+      : 0;
+
+    let speseTotaleAnno = 0;
+    try {
+      const spese = await Promise.all(
+        frutteti.map((f) => aggregaSpeseFruttetoPeriodo(f.id, periodo.isoFrom, periodo.isoTo))
+      );
+      spese.forEach((sp) => { speseTotaleAnno += sp.costoTotaleAnno ?? sp.speseTotaleAnno ?? 0; });
+    } catch (e) {
+      console.warn('[FRUTTETO-STATISTICHE] Calcolo spese del periodo fallito:', e);
+    }
+
+    const costoTotaleAnno = parseFloat(speseTotaleAnno.toFixed(2));
+    return {
+      produzioneTotaleKg: parseFloat(produzioneTotaleKg.toFixed(2)),
+      resaMediaKgHa,
+      speseRaccoltaAnno: parseFloat(speseRaccoltaAnno.toFixed(2)),
+      speseTotaleAnno: costoTotaleAnno,
+      costoTotaleAnno,
+      numeroFrutteti: frutteti.length,
+      numeroRaccolte,
+      dataUltimaRaccolta,
+      produzionePerMese,
+      resaPerSpecie,
+      spesePerMese,
+      superficieTotale: parseFloat(superficieTotale.toFixed(2)),
+      scartoTotaleKg: parseFloat(scartoTotaleKg.toFixed(2)),
+      scartoPerCategoria: { ...scartoPerCategoria }
+    };
+  } catch (error) {
+    console.error('[FRUTTETO-STATISTICHE] Errore recupero statistiche periodo:', error);
+    throw new Error(`Errore recupero statistiche: ${error.message}`);
+  }
+}
+
+/**
+ * Qualità frutta sul periodo (stesse somme di getQualitaFrutta, senza aggregato).
+ * @param {string|null} fruttetoId
+ * @param {{ isoFrom: string, isoTo: string }} periodo
+ */
+export async function getQualitaFruttaPeriodo(fruttetoId = null, periodo) {
+  try {
+    const tenantId = getCurrentTenantId();
+    if (!tenantId) throw new Error('Nessun tenant corrente disponibile');
+    const anni = anniCopertiDalPeriodo(periodo);
+    if (!anni) return {};
+
+    let frutteti = [];
+    if (fruttetoId) {
+      const frutteto = await getFrutteto(fruttetoId);
+      if (frutteto) frutteti = [frutteto];
+    } else {
+      frutteti = await getAllFrutteti();
+    }
+    if (frutteti.length === 0) return {};
+
+    const raccolteMap = await getRaccolteRange(frutteti.map((f) => f.id), anni.y0, anni.y1);
+    const qualitaPerSpecie = {};
+    const trimVal = (v) => (typeof v === 'string' ? v.trim() : v) || null;
+    frutteti.forEach((frutteto) => {
+      const raccolte = raccolteMap.get(frutteto.id) || [];
+      raccolte.forEach((r) => {
+        if (!isoInPeriodoData(r.data, periodo)) return;
+        if (!r.quantitaKg || r.quantitaKg === 0) return;
+        const specie = r.specie || r.varieta || 'Sconosciuta';
+        if (!qualitaPerSpecie[specie]) {
+          qualitaPerSpecie[specie] = { calibro: {}, gradoMaturazione: {}, colore: {}, quantitaKg: 0 };
+        }
+        const q = qualitaPerSpecie[specie];
+        const cal = trimVal(r.calibro);
+        const mat = trimVal(r.gradoMaturazione);
+        const col = trimVal(r.colore);
+        if (cal) q.calibro[cal] = (q.calibro[cal] || 0) + (r.quantitaKg || 0);
+        if (mat) q.gradoMaturazione[mat] = (q.gradoMaturazione[mat] || 0) + (r.quantitaKg || 0);
+        if (col) q.colore[col] = (q.colore[col] || 0) + (r.quantitaKg || 0);
+        q.quantitaKg += r.quantitaKg || 0;
+      });
+    });
+    return qualitaPerSpecie;
+  } catch (error) {
+    return {};
+  }
+}
+
 export default {
   getStatisticheFrutteto,
+  getStatisticheFruttetoPeriodo,
   getRaccolteRecenti,
   getLavoriFrutteto,
   getProduzioneTemporale,
   getQualitaFrutta,
+  getQualitaFruttaPeriodo,
   getCostiTemporale,
   getScartoTemporale
 };

@@ -9,7 +9,9 @@ import { getCurrentTenantId } from '../../../core/services/tenant-service.js';
 import { getAllVigneti, getVigneto } from './vigneti-service.js';
 import { impiantiAperti } from '../../../shared/js/impianto-aperto.js';
 import { getVendemmie } from './vendemmia-service.js';
-import { getLavoriPerTerreno, getAttivitaDirettePerTerreno, aggregaSpeseVignetoAnno } from './lavori-vigneto-service.js';
+import { getLavoriPerTerreno, getAttivitaDirettePerTerreno, aggregaSpeseVignetoAnno, aggregaSpeseVignetoPeriodo } from './lavori-vigneto-service.js';
+import { dateLikeToLocalCalendarIso } from '../../../core/js/date-format-it.js';
+import { isoInPeriodoData } from '../../../shared/js/statistiche-impianti-periodo.js';
 import { 
   getCollectionData,
   getDb,
@@ -767,12 +769,204 @@ export async function getCostiTemporale(vignetoId = null, anniIndietro = 3) {
   }
 }
 
+function statsVignetoVuote() {
+  return {
+    produzioneTotaleQli: 0,
+    resaMediaQliHa: 0,
+    speseVendemmiaAnno: 0,
+    costoTotaleAnno: 0,
+    numeroVigneti: 0,
+    numeroVendemmie: 0,
+    dataUltimaVendemmia: null,
+    produzionePerMese: {},
+    resaPerVarieta: {},
+    spesePerMese: {},
+    superficieTotale: 0
+  };
+}
+
+function anniCopertiDalPeriodo(periodo) {
+  const y0 = Number(String(periodo && periodo.isoFrom || '').slice(0, 4));
+  const y1 = Number(String(periodo && periodo.isoTo || '').slice(0, 4));
+  if (!Number.isFinite(y0) || !Number.isFinite(y1) || y1 < y0) return null;
+  return { y0, y1 };
+}
+
+/**
+ * Statistiche vigneto sul periodo (mai l'aggregato annuale).
+ * Stessa forma di getStatisticheVigneto; chiavi mese `AAAA-MM`.
+ * @param {string|null} vignetoId
+ * @param {{ isoFrom: string, isoTo: string }} periodo
+ */
+export async function getStatisticheVignetoPeriodo(vignetoId = null, periodo) {
+  try {
+    const tenantId = getCurrentTenantId();
+    if (!tenantId) throw new Error('Nessun tenant corrente disponibile');
+    if (!anniCopertiDalPeriodo(periodo)) return statsVignetoVuote();
+
+    let vigneti = [];
+    if (vignetoId) {
+      const vigneto = await getVigneto(vignetoId);
+      if (vigneto) vigneti = [vigneto];
+    } else {
+      vigneti = impiantiAperti(await getAllVigneti());
+    }
+    if (vigneti.length === 0) return statsVignetoVuote();
+
+    const { y0, y1 } = anniCopertiDalPeriodo(periodo);
+    const vendemmieMap = await getVendemmieRange(vigneti.map((v) => v.id), y0, y1);
+
+    let produzioneTotaleQli = 0;
+    let speseVendemmiaAnno = 0;
+    let numeroVendemmie = 0;
+    let dataUltimaVendemmia = null;
+    const produzionePerMese = {};
+    const resaPerVarieta = {};
+    const spesePerMese = {};
+    let superficieTotale = 0;
+
+    vigneti.forEach((vigneto) => {
+      superficieTotale += vigneto.superficieEttari || 0;
+      const vendemmie = vendemmieMap.get(vigneto.id) || [];
+      vendemmie.forEach((vendemmia) => {
+        if (!isoInPeriodoData(vendemmia.data, periodo)) return;
+        produzioneTotaleQli += vendemmia.quantitaQli || 0;
+        speseVendemmiaAnno += vendemmia.costoTotale || 0;
+        numeroVendemmie += 1;
+
+        const iso = dateLikeToLocalCalendarIso(vendemmia.data);
+        const dataVendemmia = vendemmia.data instanceof Date
+          ? vendemmia.data
+          : (vendemmia.data?.toDate ? vendemmia.data.toDate() : new Date(vendemmia.data));
+        if (!dataUltimaVendemmia || dataVendemmia > dataUltimaVendemmia) {
+          dataUltimaVendemmia = dataVendemmia;
+        }
+        if (iso) {
+          const meseKey = iso.slice(0, 7);
+          produzionePerMese[meseKey] = (produzionePerMese[meseKey] || 0) + (vendemmia.quantitaQli || 0);
+          spesePerMese[meseKey] = (spesePerMese[meseKey] || 0) + (vendemmia.costoTotale || 0);
+        }
+
+        const varieta = vendemmia.varieta || 'Sconosciuta';
+        if (!resaPerVarieta[varieta]) {
+          resaPerVarieta[varieta] = { quantitaQli: 0, superficieEttari: 0, resaQliHa: 0 };
+        }
+        resaPerVarieta[varieta].quantitaQli += vendemmia.quantitaQli || 0;
+        resaPerVarieta[varieta].superficieEttari += vendemmia.quantitaEttari || 0;
+      });
+    });
+
+    Object.keys(resaPerVarieta).forEach((varieta) => {
+      const dati = resaPerVarieta[varieta];
+      if (dati.superficieEttari > 0) {
+        dati.resaQliHa = parseFloat((dati.quantitaQli / dati.superficieEttari).toFixed(2));
+      }
+    });
+
+    const resaMediaQliHa = superficieTotale > 0
+      ? parseFloat((produzioneTotaleQli / superficieTotale).toFixed(2))
+      : 0;
+
+    let costoTotaleAnno = 0;
+    try {
+      const spesePerVigneto = await Promise.all(
+        vigneti.map((v) => aggregaSpeseVignetoPeriodo(v.id, periodo.isoFrom, periodo.isoTo))
+      );
+      spesePerVigneto.forEach((sp) => { costoTotaleAnno += sp.costoTotaleAnno ?? 0; });
+    } catch (e) {
+      console.warn('[VIGNETO-STATISTICHE] Calcolo spese del periodo fallito:', e);
+    }
+
+    return {
+      produzioneTotaleQli: parseFloat(produzioneTotaleQli.toFixed(2)),
+      resaMediaQliHa,
+      speseVendemmiaAnno: parseFloat(speseVendemmiaAnno.toFixed(2)),
+      costoTotaleAnno: parseFloat(costoTotaleAnno.toFixed(2)),
+      numeroVigneti: vigneti.length,
+      numeroVendemmie,
+      dataUltimaVendemmia,
+      produzionePerMese,
+      resaPerVarieta,
+      spesePerMese,
+      superficieTotale: parseFloat(superficieTotale.toFixed(2))
+    };
+  } catch (error) {
+    throw new Error(`Errore recupero statistiche: ${error.message}`);
+  }
+}
+
+/**
+ * Qualità uva sul periodo (stesse medie di getQualitaUva, senza aggregato).
+ * @param {string|null} vignetoId
+ * @param {{ isoFrom: string, isoTo: string }} periodo
+ */
+export async function getQualitaUvaPeriodo(vignetoId = null, periodo) {
+  try {
+    const tenantId = getCurrentTenantId();
+    if (!tenantId) throw new Error('Nessun tenant corrente disponibile');
+    const anni = anniCopertiDalPeriodo(periodo);
+    if (!anni) return {};
+
+    let vigneti = [];
+    if (vignetoId) {
+      const vigneto = await getVigneto(vignetoId);
+      if (vigneto) vigneti = [vigneto];
+    } else {
+      vigneti = impiantiAperti(await getAllVigneti());
+    }
+    if (vigneti.length === 0) return {};
+
+    const vendemmieMap = await getVendemmieRange(vigneti.map((v) => v.id), anni.y0, anni.y1);
+    const qualitaPerVarieta = {};
+
+    vigneti.forEach((vigneto) => {
+      const vendemmie = vendemmieMap.get(vigneto.id) || [];
+      vendemmie.forEach((vendemmia) => {
+        if (!isoInPeriodoData(vendemmia.data, periodo)) return;
+        if (!vendemmia.quantitaQli || vendemmia.quantitaQli === 0) return;
+        const varieta = vendemmia.varieta || vigneto.varieta || 'Sconosciuta';
+        if (!qualitaPerVarieta[varieta]) {
+          qualitaPerVarieta[varieta] = { gradazione: [], acidita: [], pH: [], quantitaQli: 0 };
+        }
+        if (vendemmia.gradazione) qualitaPerVarieta[varieta].gradazione.push(vendemmia.gradazione);
+        if (vendemmia.acidita) qualitaPerVarieta[varieta].acidita.push(vendemmia.acidita);
+        if (vendemmia.ph !== undefined && vendemmia.ph !== null) {
+          qualitaPerVarieta[varieta].pH.push(vendemmia.ph);
+        }
+        qualitaPerVarieta[varieta].quantitaQli += vendemmia.quantitaQli || 0;
+      });
+    });
+
+    const risultato = {};
+    Object.keys(qualitaPerVarieta).forEach((varieta) => {
+      const dati = qualitaPerVarieta[varieta];
+      risultato[varieta] = {
+        gradazioneMedia: dati.gradazione.length > 0
+          ? parseFloat((dati.gradazione.reduce((a, b) => a + b, 0) / dati.gradazione.length).toFixed(2))
+          : null,
+        aciditaMedia: dati.acidita.length > 0
+          ? parseFloat((dati.acidita.reduce((a, b) => a + b, 0) / dati.acidita.length).toFixed(2))
+          : null,
+        pHMedio: dati.pH && dati.pH.length > 0
+          ? parseFloat((dati.pH.reduce((a, b) => a + b, 0) / dati.pH.length).toFixed(2))
+          : null,
+        quantitaQli: parseFloat(dati.quantitaQli.toFixed(2))
+      };
+    });
+    return risultato;
+  } catch (error) {
+    return {};
+  }
+}
+
 export default {
   getStatisticheVigneto,
+  getStatisticheVignetoPeriodo,
   getVendemmieRecenti,
   getLavoriVigneto,
   getVendemmieRange,
   getProduzioneTemporale,
   getQualitaUva,
+  getQualitaUvaPeriodo,
   getCostiTemporale
 };

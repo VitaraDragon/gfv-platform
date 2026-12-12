@@ -17,6 +17,13 @@ import {
 import { listMacchineSenzaTariffaIds } from '../../report/services/report-economici-aggregate.js';
 import { hrefMacchineSenzaTariffa } from '../../report/services/report-macchine-shared.js';
 import { resolvePath } from '../../../core/js/gfv-path.js';
+import { bindReportPeriodo } from '../../report/js/report-periodo-binder.js';
+import { periodoIsoDaStato } from '../../../core/js/statistiche-periodo.js';
+import {
+    isPeriodoSolare,
+    chiaveCachePeriodo,
+    serieMensilePeriodo
+} from '../../../shared/js/statistiche-impianti-periodo.js';
 
 const HREF_GESTIONE_MACCHINE = resolvePath('../../../core/admin/gestione-macchine-standalone.html');
 
@@ -63,8 +70,9 @@ initializeTenantService();
 
 let currentUser = null;
 let currentTenantId = null;
+let uid = null;
 let currentVignetoId = null;
-let currentAnno = null;
+let periodoBinder = null;
 let charts = {}; // Oggetto per memorizzare i grafici
 let debounceTimer = null; // Timer per debounce filtri
 const CACHE_TTL = 5 * 60 * 1000; // 5 minuti in millisecondi
@@ -97,6 +105,29 @@ async function ensureCacheBuildId() {
     }
     return cacheBuildId;
 }
+
+function statoPeriodo() {
+    return periodoBinder
+        ? periodoBinder.readStato()
+        : { modo: 'agrarian', anno: null, da: '', a: '' };
+}
+
+periodoBinder = bindReportPeriodo({
+    pageId: 'statistiche',
+    els: {
+        selMode: document.getElementById('filter-modo-periodo'),
+        selYear: document.getElementById('filter-anno-moduli'),
+        groupYear: document.getElementById('group-year'),
+        groupFrom: document.getElementById('group-from'),
+        groupTo: document.getElementById('group-to'),
+        dateFrom: document.getElementById('date-from'),
+        dateTo: document.getElementById('date-to'),
+        periodLabel: document.getElementById('period-label')
+    },
+    getAuthIds: () => ({ tenantId: currentTenantId, uid }),
+    onPeriodChange: () => debouncedLoadCharts(),
+    formatLabel: (b) => b.label
+});
 
 // Verifica autenticazione
 onAuthStateChanged(auth, async (user) => {
@@ -163,7 +194,9 @@ onAuthStateChanged(auth, async (user) => {
 
                 // Inizializza filtri
                 await initFilters();
-                
+                uid = user.uid;
+                periodoBinder.applyStorageAfterAuth();
+
                 // Carica grafici iniziali
                 await loadCharts();
                 
@@ -205,31 +238,9 @@ async function initFilters() {
             option.textContent = vigneto.varieta || 'Vigneto';
             vignetoSelect.appendChild(option);
         });
-        
-        // Popola dropdown anni (ultimi 10 anni)
-        const annoSelect = document.getElementById('filtro-anno');
-        const annoCorrente = new Date().getFullYear();
-        annoSelect.innerHTML = '';
-        
-        for (let i = 0; i < 10; i++) {
-            const anno = annoCorrente - i;
-            const option = document.createElement('option');
-            option.value = anno;
-            option.textContent = anno;
-            if (i === 0) option.selected = true;
-            annoSelect.appendChild(option);
-        }
-        
-        currentAnno = annoCorrente;
-        
-        // Event listeners per filtri con debounce
+
         vignetoSelect.addEventListener('change', (e) => {
             currentVignetoId = e.target.value || null;
-            debouncedLoadCharts();
-        });
-        
-        annoSelect.addEventListener('change', (e) => {
-            currentAnno = parseInt(e.target.value);
             debouncedLoadCharts();
         });
     } catch (error) {
@@ -248,9 +259,9 @@ function debouncedLoadCharts() {
 }
 
 // Funzioni per gestione cache
-function getCacheKey(vignetoId, anno, dataType) {
+function getCacheKey(vignetoId, dataType) {
     const build = cacheBuildId || 'nobuild';
-    return `${CACHE_PREFIX}${build}_${vignetoId || 'all'}_${anno}_${dataType}`;
+    return `${CACHE_PREFIX}${build}_${vignetoId || 'all'}_${chiaveCachePeriodo(statoPeriodo())}_${dataType}`;
 }
 
 function getCachedData(key) {
@@ -307,16 +318,22 @@ async function loadCharts() {
         
         const { 
             getStatisticheVigneto,
+            getStatisticheVignetoPeriodo,
             getProduzioneTemporale,
             getQualitaUva,
+            getQualitaUvaPeriodo,
             getCostiTemporale
         } = await import('../services/vigneto-statistiche-service.js');
+
+        const stato = statoPeriodo();
+        const periodo = periodoIsoDaStato(stato);
+        const solare = isPeriodoSolare(stato);
         
         // Genera chiavi cache
-        const cacheKeyStats = getCacheKey(currentVignetoId, currentAnno, 'stats');
-        const cacheKeyProduzione = getCacheKey(currentVignetoId, currentAnno, 'produzione');
-        const cacheKeyQualita = getCacheKey(currentVignetoId, currentAnno, 'qualita');
-        const cacheKeyCosti = getCacheKey(currentVignetoId, currentAnno, 'costi');
+        const cacheKeyStats = getCacheKey(currentVignetoId, 'stats');
+        const cacheKeyProduzione = getCacheKey(currentVignetoId, 'produzione');
+        const cacheKeyQualita = getCacheKey(currentVignetoId, 'qualita');
+        const cacheKeyCosti = getCacheKey(currentVignetoId, 'costi');
         
         // Prova a recuperare dalla cache
         let stats = getCachedData(cacheKeyStats);
@@ -328,8 +345,11 @@ async function loadCharts() {
         const promises = [];
         
         if (!stats) {
+            const richiestaStats = solare
+                ? getStatisticheVigneto(currentVignetoId, stato.anno)
+                : getStatisticheVignetoPeriodo(currentVignetoId, periodo);
             promises.push(
-                getStatisticheVigneto(currentVignetoId, currentAnno)
+                richiestaStats
                     .then(data => {
                         stats = data;
                         setCachedData(cacheKeyStats, data);
@@ -356,8 +376,11 @@ async function loadCharts() {
         }
         
         if (!qualitaUva) {
+            const richiestaQualita = solare
+                ? getQualitaUva(currentVignetoId, stato.anno)
+                : getQualitaUvaPeriodo(currentVignetoId, periodo);
             promises.push(
-                getQualitaUva(currentVignetoId, currentAnno)
+                richiestaQualita
                     .then(data => {
                         qualitaUva = data;
                         setCachedData(cacheKeyQualita, data);
@@ -400,9 +423,9 @@ async function loadCharts() {
         try {
             if (stats) {
                 updateChartResaVarieta(stats.resaPerVarieta);
-                updateChartProduzioneMensile(stats.produzionePerMese, currentAnno);
+                updateChartProduzioneMensile(serieMensilePeriodo(stats.produzionePerMese, periodo));
                 updateChartSpeseCategoria(stats);
-                updateChartSpeseMensili(stats.spesePerMese, currentAnno);
+                updateChartSpeseMensili(serieMensilePeriodo(stats.spesePerMese, periodo));
             }
         } catch (err) {
             // Ignora errori di rendering grafici
@@ -645,7 +668,7 @@ function updateChartResaVarieta(data) {
     });
 }
 
-function updateChartProduzioneMensile(data, anno) {
+function updateChartProduzioneMensile(serie) {
     // Distruggi grafico esistente PRIMA
     if (charts.produzioneMensile) {
         try {
@@ -659,13 +682,8 @@ function updateChartProduzioneMensile(data, anno) {
     const canvas = ensureCanvas('chart-produzione-mensile', '📅', 'Nessun dato disponibile');
     if (!canvas) return;
     
-    const mesi = ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'];
-    const datiMensili = [];
-    
-    for (let i = 1; i <= 12; i++) {
-        const meseKey = `${anno}-${String(i).padStart(2, '0')}`;
-        datiMensili.push(data[meseKey] || 0);
-    }
+    const mesi = (serie && serie.labels) || [];
+    const datiMensili = (serie && serie.valori) || [];
     
     if (datiMensili.every(v => v === 0)) {
         canvas.parentElement.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📅</div><p>Nessun dato disponibile</p></div>';
@@ -1073,7 +1091,7 @@ function updateChartSpeseCategoria(stats) {
     });
 }
 
-function updateChartSpeseMensili(data, anno) {
+function updateChartSpeseMensili(serie) {
     // Distruggi grafico esistente PRIMA
     if (charts.speseMensili) {
         try {
@@ -1087,18 +1105,13 @@ function updateChartSpeseMensili(data, anno) {
     const canvas = ensureCanvas('chart-spese-mensili', '📊', 'Nessun dato disponibile');
     if (!canvas) return;
     
-    if (!data || typeof data !== 'object') {
+    if (!serie || !Array.isArray(serie.labels)) {
         canvas.parentElement.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📊</div><p>Nessun dato disponibile</p></div>';
         return;
     }
     
-    const mesi = ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'];
-    const datiMensili = [];
-    
-    for (let i = 1; i <= 12; i++) {
-        const meseKey = `${anno}-${String(i).padStart(2, '0')}`;
-        datiMensili.push(data[meseKey] || 0);
-    }
+    const mesi = serie.labels;
+    const datiMensili = serie.valori || [];
     
     if (datiMensili.every(v => v === 0)) {
         canvas.parentElement.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📊</div><p>Nessun dato disponibile</p></div>';
