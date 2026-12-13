@@ -8,11 +8,14 @@ import { describe, expect, it } from 'vitest';
 import {
   MODULO_TRATTAMENTI_GATING_ATTIVO,
   MODULO_TRATTAMENTI_RETROCOMPAT_ATTIVA,
+  applicaSottotitoloPaginaTrattamenti,
   esitoHubTrattamenti,
   hubTrattamentiVisibile,
   hubTrattamentiVisibileAsync,
-  TESTO_HUB_TRATTAMENTI_NON_DISPONIBILE
+  TESTO_HUB_TRATTAMENTI_NON_DISPONIBILE,
+  TESTO_SOTTOTITOLO_TRATTAMENTI_MODULO_SPENTO
 } from '../shared/js/modulo-trattamenti-gate.js';
+import { resolveEffectiveModules } from '../core/utils/module-access-resolver.js';
 import { messaggioModuloDisattivo } from '../core/js/module-page-guard.js';
 import { REPORT_PERIODO_PAGINE } from '../modules/report/js/report-periodo.js';
 import {
@@ -229,7 +232,6 @@ describe('visibilità hub e voce dashboard', () => {
     const root = document.getElementById('root');
     expect(await applicaVoceDashboardTrattamenti(root, { tenant, now, ...spento })).toBe(false);
     expect(root.querySelector('[data-gfv-voce-trattamenti]')).toBeNull();
-    expect(leggi('core/js/dashboard-sections.js')).not.toContain('trattamenti-hub-standalone');
   });
 
   it('interruttore acceso e modulo attivo: voce visibile', async () => {
@@ -242,13 +244,49 @@ describe('visibilità hub e voce dashboard', () => {
     expect(root.querySelector('[data-gfv-voce-trattamenti]')).toBeTruthy();
   });
 
-  it('interruttore acceso senza modulo: guard con messaggio, voce assente', async () => {
+  it('prova gratuita attiva: voce dashboard e moduli effettivi includono trattamenti', async () => {
+    const tenant = {
+      modules: [],
+      moduleTrials: {
+        trattamenti: { status: 'active', endsAt: new Date('2027-01-12T12:00:00Z') }
+      }
+    };
+    expect(resolveEffectiveModules(tenant, now)).toContain('trattamenti');
+    expect(hubTrattamentiVisibile(tenant, now, acceso)).toBe(true);
+    document.body.innerHTML =
+      '<div id="root"><nav class="dashboard-module-menu__nav"></nav><div class="dashboard-module-entry-grid"></div></div>';
+    const root = document.getElementById('root');
+    expect(await applicaVoceDashboardTrattamenti(root, { ...acceso, tenant, now })).toBe(true);
+    expect(root.querySelectorAll('[data-gfv-voce-trattamenti]').length).toBe(2);
+    expect(await applicaVoceDashboardTrattamenti(root, { ...acceso, tenant, now })).toBe(true);
+    expect(root.querySelectorAll('[data-gfv-voce-trattamenti]').length).toBe(2);
+  });
+
+  it('modulo spento: voce assente; card dashboard solo se in availableModules', async () => {
     const tenant = { modules: ['vigneto'] };
     expect(esitoHubTrattamenti(tenant, now, acceso)).toBe('senza-modulo');
     expect(messaggioModuloDisattivo('trattamenti')).toMatch(/non è attivo/);
     document.body.innerHTML = '<div id="root"></div>';
     expect(await applicaVoceDashboardTrattamenti(document.getElementById('root'), { ...acceso, tenant, now })).toBe(false);
     expect(document.querySelector('[data-gfv-voce-trattamenti]')).toBeNull();
+    expect(leggi('core/js/dashboard-sections.js')).toContain('createTrattamentiCard');
+    expect(leggi('core/js/dashboard-sections.js')).toContain("mods.includes('trattamenti')");
+  });
+
+  it('sottotitolo coltura: a modulo spento cambia, a modulo attivo resta', () => {
+    const testoAttivo =
+      'Registro privato di compilazione. Qui l\'azienda inserisce o conferma coltura, dose, avversità e carenza.';
+    document.body.innerHTML = '<p data-trattamenti-page-subtitle>' + testoAttivo + '</p>';
+    applicaSottotitoloPaginaTrattamenti(document, true);
+    expect(document.querySelector('[data-trattamenti-page-subtitle]').textContent).toBe(testoAttivo);
+    applicaSottotitoloPaginaTrattamenti(document, false);
+    expect(document.querySelector('[data-trattamenti-page-subtitle]').textContent)
+      .toBe(TESTO_SOTTOTITOLO_TRATTAMENTI_MODULO_SPENTO);
+    expect(TESTO_SOTTOTITOLO_TRATTAMENTI_MODULO_SPENTO).toMatch(/sola lettura/);
+    expect(leggi('modules/vigneto/views/trattamenti-standalone.html')).toContain('data-trattamenti-page-subtitle');
+    expect(leggi('modules/frutteto/views/trattamenti-standalone.html')).toContain('data-trattamenti-page-subtitle');
+    expect(leggi('modules/seminativo/views/trattamenti-standalone.html')).toContain('data-trattamenti-page-subtitle');
+    expect(leggi('modules/orticole/views/trattamenti-standalone.html')).toContain('data-trattamenti-page-subtitle');
   });
 });
 

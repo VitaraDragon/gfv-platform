@@ -301,7 +301,10 @@ export async function renderDashboard(userData, availableModules = [], callbacks
 
     if (ruoli.length > 0) {
         try {
-            await applicaVoceDashboardTrattamenti(container);
+            // Usa i moduli già risolti (pagati + prova): evita cache tenant stale.
+            await applicaVoceDashboardTrattamenti(container, {
+                tenant: { modules: Array.isArray(availableModules) ? availableModules.slice() : [] }
+            });
         } catch (err) {
             console.warn('[dashboard] voce trattamenti non applicata');
         }

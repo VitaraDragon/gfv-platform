@@ -67,6 +67,7 @@ import {
 import { applyScaricoMagazzinoUi as applyScaricoMagazzinoUiShared } from './scarico-magazzino-ui.js';
 import {
     applicaColonneStoricoBase,
+    applicaSottotitoloPaginaTrattamenti,
     campiFase3TrattamentiVisibiliAsync,
     esitoExportTrattamentiAsync,
     isModuloTrattamentiAttivoAsync,
@@ -2010,6 +2011,7 @@ async function init() {
         document.getElementById('btn-clear-polygon-trattamento').addEventListener('click', () => window.eliminaPoligonoTrattamento && window.eliminaPoligonoTrattamento());
         document.getElementById('btn-conferma-polygon-trattamento').addEventListener('click', () => window.confermaPoligonoTrattamento && window.confermaPoligonoTrattamento());
         moduloTrattamentiAttivo = await isModuloTrattamentiAttivoAsync();
+        applicaSottotitoloPaginaTrattamenti(document, moduloTrattamentiAttivo);
         campiFase3Visibili = await campiFase3TrattamentiVisibiliAsync();
         await preparaCampiFase3NelForm(document, { visibile: campiFase3Visibili });
         collegaPatentinoOperatore(document, caricaPatentinoOperatore);

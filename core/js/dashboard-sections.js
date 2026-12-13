@@ -470,6 +470,7 @@ window.GFVDashboardSections.createDashboardModuleSidebar = function createDashbo
         if (mods.includes('frutteto')) appendCard(S.createFruttetoCard());
         if (mods.includes('seminativo')) appendCard(S.createSeminativoCard());
         if (mods.includes('orticole')) appendCard(S.createOrticoleCard());
+        if (mods.includes('trattamenti')) appendCard(S.createTrattamentiCard());
         if (mods.includes('magazzino')) appendCard(S.createMagazzinoCard(sotto));
         if (mods.includes('parcoMacchine')) {
             appendCard(S.createMacchineCard());
@@ -489,6 +490,7 @@ window.GFVDashboardSections.createDashboardModuleSidebar = function createDashbo
         if (mods.includes('frutteto')) appendCard(S.createFruttetoCard());
         if (mods.includes('seminativo')) appendCard(S.createSeminativoCard());
         if (mods.includes('orticole')) appendCard(S.createOrticoleCard());
+        if (mods.includes('trattamenti')) appendCard(S.createTrattamentiCard());
         if (mods.includes('magazzino')) appendCard(S.createMagazzinoCard(sotto));
         if (mods.includes('parcoMacchine')) {
             appendCard(S.createMacchineCard());
@@ -708,6 +710,7 @@ window.GFVDashboardSections.createDashboardModuleEntryTilesRow = function create
     if (mods.includes('frutteto')) appendTile(S.createFruttetoCard());
     if (mods.includes('seminativo')) appendTile(S.createSeminativoCard());
     if (mods.includes('orticole')) appendTile(S.createOrticoleCard());
+    if (mods.includes('trattamenti')) appendTile(S.createTrattamentiCard());
     if (mods.includes('magazzino')) appendTile(S.createMagazzinoCard(0));
     if (mods.includes('parcoMacchine')) {
         appendTile(S.createMacchineCard());
@@ -919,6 +922,24 @@ window.GFVDashboardSections.createMacchineCard = function createMacchineCard() {
     tonyGuastiAnchor.className = 'dashboard-tony-briefing-anchor';
     section.appendChild(tonyGuastiAnchor);
 
+    return section;
+};
+
+/**
+ * Card Trattamenti — hub registro unico (modulo pay-per-use / prova)
+ */
+window.GFVDashboardSections.createTrattamentiCard = function createTrattamentiCard() {
+    const section = document.createElement('div');
+    section.className = 'dashboard-section dashboard-section--module-tile';
+    section.innerHTML = `
+        <a href="../modules/trattamenti/views/trattamenti-hub-standalone.html" class="dashboard-module-tile" data-module="trattamenti" data-gfv-voce-trattamenti="1" style="--module-accent:#2E7D32;">
+            <span class="dashboard-module-tile__icon" aria-hidden="true">🌿</span>
+            <span class="dashboard-module-tile__body">
+                <span class="dashboard-module-tile__title">Trattamenti</span>
+                <span class="dashboard-module-tile__desc">Registro unico aziendale: colture, lavori e conformità.</span>
+            </span>
+        </a>
+    `;
     return section;
 };
 

@@ -25,6 +25,10 @@ const catalog = {
   terreni: { label: 'Terreni', href: 'terreni-standalone.html' },
   frutteto: { label: 'Frutteto', href: '../modules/frutteto/views/frutteto-dashboard-standalone.html' },
   manodopera: { label: 'Manodopera', href: '../modules/manodopera/views/manodopera-home-standalone.html' },
+  trattamenti: {
+    label: 'Trattamenti',
+    href: '../modules/trattamenti/views/trattamenti-hub-standalone.html'
+  },
   statistiche: {
     label: 'Statistiche',
     href: 'statistiche-standalone.html'
@@ -90,6 +94,7 @@ describe('ui-pelle stato', () => {
     expect(ids[0]).toBe('home');
     expect(ids).toContain('frutteto');
     expect(ids).not.toContain('lavori');
+    expect(ids).not.toContain('trattamenti');
     expect(ids).toContain('impostazioni');
     expect(ids).toContain('entrate');
     expect(moduleMenuEntries(entries).map((e) => e.id)).not.toContain('impostazioni');
@@ -103,6 +108,20 @@ describe('ui-pelle stato', () => {
     const frutteto = entries.find((e) => e.id === 'frutteto');
     expect(frutteto.href).toBe('../modules/frutteto/views/frutteto-dashboard-standalone.html');
     expect(frutteto.label).toBe('Frutteto');
+  });
+
+  test('Trattamenti compare nel menu moduli solo se attivo (pagato o in prova)', () => {
+    const spento = visibleShellEntries(catalog, ['vigneto'], undefined, ['manager']).map((e) => e.id);
+    expect(spento).not.toContain('trattamenti');
+
+    const attivo = visibleShellEntries(catalog, ['trattamenti'], undefined, ['manager']);
+    expect(attivo.map((e) => e.id)).toContain('trattamenti');
+    expect(moduleMenuEntries(attivo).map((e) => e.id)).toContain('trattamenti');
+    const voce = attivo.find((e) => e.id === 'trattamenti');
+    expect(voce.href).toBe('../modules/trattamenti/views/trattamenti-hub-standalone.html');
+    expect(voce.label).toBe('Trattamenti');
+    expect(moduleFromPath('/modules/trattamenti/views/trattamenti-hub-standalone.html')).toBe('trattamenti');
+    expect(PELLE_ACCENT.trattamenti).toBe('#2E7D32');
   });
 
   test('Vendite ed entrate solo per manager/admin', () => {
@@ -200,8 +219,10 @@ describe('icone a tratto', () => {
     expect(iconNameForModule('vigneto')).toBe('grape');
     expect(iconNameForModule('seminativo')).toBe('wheat');
     expect(iconNameForModule('orticole')).toBe('sprout');
+    expect(iconNameForModule('trattamenti')).toBe('flask');
     expect(iconNameForEmoji('🍎')).toBe('apple');
     expect(iconNameForEmoji('🥬')).toBe('sprout');
+    expect(iconNameForEmoji('🌿')).toBe('sprout');
     expect(iconNameForEmoji('👷‍♂️')).toBe('user');
     expect(iconNameForEmoji('sconosciuto')).toBe('mark');
     expect(iconSvg('apple')).toContain('<svg');
