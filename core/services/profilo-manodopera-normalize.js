@@ -33,6 +33,7 @@ export function normalizeProfiloManodopera(data) {
       skillDichiarate: [],
       skillCalcolate: [],
       notaProfilo: '',
+      numeroPatentino: null,
       aggiornatoIl: null,
       aggiornatoDa: null
     };
@@ -50,8 +51,35 @@ export function normalizeProfiloManodopera(data) {
     skillDichiarate,
     skillCalcolate,
     notaProfilo: data.notaProfilo || '',
+    numeroPatentino: normalizzaNumeroPatentino(data.numeroPatentino),
     aggiornatoIl: data.aggiornatoIl || null,
     aggiornatoDa: data.aggiornatoDa || null
+  };
+}
+
+/**
+ * Numero patentino opzionale. Vuoto → null. Non inventa un valore.
+ * @param {unknown} value
+ * @returns {string|null}
+ */
+export function normalizzaNumeroPatentino(value) {
+  if (value == null) return null;
+  const testo = String(value).trim();
+  return testo || null;
+}
+
+/**
+ * Patch del solo patentino. Non include skillDichiarate, notaProfilo, skillCalcolate.
+ * @param {string} userId
+ * @param {unknown} numeroPatentino
+ * @param {string} aggiornatoDa
+ * @returns {{ userId: string, numeroPatentino: string|null, aggiornatoDa: string }}
+ */
+export function patchProfiloPatentino(userId, numeroPatentino, aggiornatoDa) {
+  return {
+    userId,
+    numeroPatentino: normalizzaNumeroPatentino(numeroPatentino),
+    aggiornatoDa
   };
 }
 

@@ -17,10 +17,16 @@ import { getDefaultDeclaredSkillIdsForTipoOperaio } from '../config/manodopera-s
 import {
   normalizeProfiloManodopera,
   normalizeSkillDichiarateIds,
+  patchProfiloPatentino,
   summarizeProfiloForList
 } from './profilo-manodopera-normalize.js';
 
-export { normalizeSkillDichiarateIds, normalizeProfiloManodopera, summarizeProfiloForList };
+export {
+  normalizeSkillDichiarateIds,
+  normalizeProfiloManodopera,
+  patchProfiloPatentino,
+  summarizeProfiloForList
+};
 
 export const COLLECTION_NAME = 'profiliManodopera';
 
@@ -74,6 +80,7 @@ export async function saveProfiloManodoperaSkillDichiarate(userId, payload, tena
   const notaProfilo = payload.notaProfilo != null ? String(payload.notaProfilo).trim() : '';
 
   const existing = await getDocumentData(COLLECTION_NAME, userId, tid);
+  // numeroPatentino non entra qui: updateDocument unisce i campi e non lo azzera.
   const base = {
     userId,
     skillDichiarate,
@@ -100,4 +107,34 @@ export async function saveProfiloManodoperaSkillDichiarate(userId, payload, tena
     },
     tid
   );
+}
+
+/**
+ * Salva solo il numero patentino. Non sovrascrive skillDichiarate, notaProfilo, skillCalcolate.
+ * Il documento è leggibile da ogni membro del tenant (rules invariate).
+ * @param {string} userId
+ * @param {unknown} numeroPatentino
+ * @param {string} aggiornatoDa
+ * @param {string} [tenantId]
+ * @returns {Promise<void>}
+ */
+export async function saveProfiloManodoperaPatentino(userId, numeroPatentino, aggiornatoDa, tenantId = null) {
+  const tid = tenantId || getCurrentTenantId();
+  if (!tid || !userId) {
+    throw new Error('tenantId e userId obbligatori');
+  }
+  if (!aggiornatoDa) {
+    throw new Error('aggiornatoDa obbligatorio');
+  }
+
+  const patch = {
+    ...patchProfiloPatentino(userId, numeroPatentino, aggiornatoDa),
+    aggiornatoIl: serverTimestamp()
+  };
+  const existing = await getDocumentData(COLLECTION_NAME, userId, tid);
+  if (existing) {
+    await updateDocument(COLLECTION_NAME, userId, patch, tid);
+    return;
+  }
+  await setDocument(COLLECTION_NAME, userId, patch, tid);
 }

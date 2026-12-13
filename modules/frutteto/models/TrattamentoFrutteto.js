@@ -7,6 +7,7 @@
 
 import { Base } from '../../../core/models/Base.js';
 import { campiConfermaRiga, numeroFinito } from '../../../shared/js/registro-trattamenti.js';
+import { assegnaCampiUeAgea } from '../../../shared/js/trattamenti-campi-fase3.js';
 
 export class TrattamentoFrutteto extends Base {
   /**
@@ -71,6 +72,7 @@ export class TrattamentoFrutteto extends Base {
     this.dataRaccoltaMinima = data.dataRaccoltaMinima || null;
 
     this.parcella = data.parcella || null;
+    assegnaCampiUeAgea(this, data);
     this.note = data.note || '';
 
     /** Copertura del terreno: `completa` | `parziale` | `non_dichiarata` */
