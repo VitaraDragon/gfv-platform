@@ -454,6 +454,11 @@ export async function getLavoriAttivitaTrattamentiPerFrutteto(fruttetoId, anno, 
         terrenoLabel,
         terrenoStato: terreno && terreno.stato ? terreno.stato : null,
         fruttetoId,
+        note: lavoro.note || '',
+        operatore: lavoro.operatore || lavoro.operaioId || lavoro.caposquadraId || '',
+        superficieLavorata: lavoro.superficieTotaleLavorata != null ? lavoro.superficieTotaleLavorata : (lavoro.superficieLavorata != null ? lavoro.superficieLavorata : null),
+        macchinaId: lavoro.macchinaId || '',
+        macchinaNome: lavoro.macchinaNome || '',
         trattamento
       });
     }
@@ -472,6 +477,11 @@ export async function getLavoriAttivitaTrattamentiPerFrutteto(fruttetoId, anno, 
         terrenoLabel,
         terrenoStato: terreno && terreno.stato ? terreno.stato : null,
         fruttetoId,
+        note: att.note || '',
+        operatore: att.operatore || att.userId || '',
+        superficieLavorata: att.superficieTotaleLavorata != null ? att.superficieTotaleLavorata : (att.superficieLavorata != null ? att.superficieLavorata : null),
+        macchinaId: att.macchinaId || '',
+        macchinaNome: att.macchinaNome || '',
         trattamento
       });
     }

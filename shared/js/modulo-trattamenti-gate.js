@@ -1,5 +1,5 @@
 /**
- * Gate unico del modulo Trattamenti (Fase 1–4).
+ * Gate unico del modulo Trattamenti (Fase 1–5).
  * La decisione è pura. La lettura del tenant, se l'interruttore è acceso, sta solo negli helper async.
  * Con l'interruttore spento gli helper rispondono true senza leggere il tenant.
  * @module shared/js/modulo-trattamenti-gate
@@ -220,6 +220,74 @@ export async function esitoHubTrattamentiAsync(options = {}) {
   if (!gatingAttivo) return 'spento';
   const attivo = await isModuloTrattamentiAttivoAsync(opts);
   return attivo ? 'visibile' : 'senza-modulo';
+}
+
+/**
+ * Export nuovi (Fase 5).
+ * Interruttore spento: `spento`, nessun pulsante nuovo e nessuna lettura del tenant.
+ * Acceso senza modulo: `base` — solo i lavori, senza dati fitosanitari.
+ * Acceso con modulo: `registro` — registro UE/AGEA nell'hub.
+ * @param {object|null|undefined} tenant
+ * @param {Date} [now]
+ * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean }} [options]
+ * @returns {'spento'|'base'|'registro'}
+ */
+export function esitoExportTrattamenti(tenant, now = new Date(), options = {}) {
+  const opts = options || {};
+  const gatingAttivo = opts.gatingAttivo ?? MODULO_TRATTAMENTI_GATING_ATTIVO;
+  if (!gatingAttivo) return 'spento';
+  return isModuloTrattamentiAttivo(tenant, now, opts) ? 'registro' : 'base';
+}
+
+/**
+ * Excel/PDF dei lavori nello storico base. Falso con l'interruttore spento e con il modulo attivo.
+ * @param {object|null|undefined} tenant
+ * @param {Date} [now]
+ * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean }} [options]
+ * @returns {boolean}
+ */
+export function exportBaseTrattamentiVisibile(tenant, now = new Date(), options = {}) {
+  return esitoExportTrattamenti(tenant, now, options) === 'base';
+}
+
+/**
+ * Excel/PDF del registro UE/AGEA nell'hub. Falso con l'interruttore spento e senza modulo.
+ * @param {object|null|undefined} tenant
+ * @param {Date} [now]
+ * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean }} [options]
+ * @returns {boolean}
+ */
+export function exportRegistroUeVisibile(tenant, now = new Date(), options = {}) {
+  return esitoExportTrattamenti(tenant, now, options) === 'registro';
+}
+
+/**
+ * Come esitoExportTrattamenti. La lettura del tenant avviene solo a interruttore acceso.
+ * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean, tenant?: object|null, now?: Date }} [options]
+ * @returns {Promise<'spento'|'base'|'registro'>}
+ */
+export async function esitoExportTrattamentiAsync(options = {}) {
+  const opts = options || {};
+  const gatingAttivo = opts.gatingAttivo ?? MODULO_TRATTAMENTI_GATING_ATTIVO;
+  if (!gatingAttivo) return 'spento';
+  const attivo = await isModuloTrattamentiAttivoAsync(opts);
+  return attivo ? 'registro' : 'base';
+}
+
+/**
+ * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean, tenant?: object|null, now?: Date }} [options]
+ * @returns {Promise<boolean>}
+ */
+export async function exportBaseTrattamentiVisibileAsync(options = {}) {
+  return (await esitoExportTrattamentiAsync(options)) === 'base';
+}
+
+/**
+ * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean, tenant?: object|null, now?: Date }} [options]
+ * @returns {Promise<boolean>}
+ */
+export async function exportRegistroUeVisibileAsync(options = {}) {
+  return (await esitoExportTrattamentiAsync(options)) === 'registro';
 }
 
 /** Prodotto, costo, riferimento, avvisi, azioni. Restano data, impianto/campagna, lavoro, terreno, superficie. */
