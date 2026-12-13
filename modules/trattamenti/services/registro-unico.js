@@ -44,6 +44,32 @@ function nomeTipo(entity) {
   return testo(entity.tipoLavoro || entity.tipo);
 }
 
+/**
+ * Vigneto e Frutteto non salvano `tipoLavoro` sul documento.
+ * Senza il lavoro collegato la categoria resta ignota: il fertilizzante si riconosce dal tipo.
+ * @param {object|null|undefined} record
+ * @returns {boolean}
+ */
+export function eRecordFertilizzante(record) {
+  return testo(record && record.tipoTrattamento).toLowerCase() === 'fertilizzante';
+}
+
+/**
+ * userId → numero patentino non vuoto. I profili senza numero non entrano.
+ * @param {Array<{ id?: string, userId?: string, numeroPatentino?: unknown }>|null|undefined} profili
+ * @returns {Record<string, string>}
+ */
+export function mappaPatentiniDaProfili(profili) {
+  const mappa = {};
+  (profili || []).forEach((profilo) => {
+    if (!profilo) return;
+    const userId = testo(profilo.userId || profilo.id);
+    const numero = testo(profilo.numeroPatentino);
+    if (userId && numero) mappa[userId] = numero;
+  });
+  return mappa;
+}
+
 function chiaveNome(nome) {
   return testo(nome).toLowerCase();
 }
@@ -169,7 +195,7 @@ export function aggregaRegistroUnico(input = {}) {
   }
 
   function aggiungiRecord(fonte, record, impianto) {
-    if (!record) return;
+    if (!record || eRecordFertilizzante(record)) return;
     const lavoro = record.lavoroId ? lavoriById.get(String(record.lavoroId)) : null;
     const att = record.attivitaId ? attivitaById.get(String(record.attivitaId)) : null;
     const nome = nomeTipo(lavoro) || nomeTipo(att) || nomeTipo(record);

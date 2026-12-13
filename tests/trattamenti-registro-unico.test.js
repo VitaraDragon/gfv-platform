@@ -23,7 +23,8 @@ import {
 import {
   aggregaRegistroUnico,
   filtraRegistroUnico,
-  kpiRegistroUnico
+  kpiRegistroUnico,
+  mappaPatentiniDaProfili
 } from '../modules/trattamenti/services/registro-unico.js';
 import { leggiRegistroUnico } from '../modules/trattamenti/services/registro-unico-lettura.js';
 import { htmlDettaglioRiga } from '../modules/trattamenti/js/hub-trattamenti-page.js';
@@ -143,6 +144,28 @@ describe('aggregazione registro unico', () => {
     expect(righe.some((riga) => riga.attivitaId === 'a-conc')).toBe(false);
   });
 
+  it('esclude il fertilizzante di vigneto e frutteto anche senza lavoro collegato', () => {
+    const righe = aggregaRegistroUnico({
+      categoriaPerNomeTipo: {},
+      recordVigneto: [
+        {
+          impianto: { id: 'v1', varieta: 'Sangiovese', terrenoId: 't1' },
+          trattamento: { id: 'fert-v', data: '2026-04-01', tipoTrattamento: ' Fertilizzante ' }
+        },
+        {
+          impianto: { id: 'v1', varieta: 'Sangiovese', terrenoId: 't1' },
+          trattamento: { id: 'fit-v', data: '2026-04-03', tipoTrattamento: 'antiparassitario', specieUsata: 'Vite' }
+        }
+      ],
+      recordFrutteto: [{
+        impianto: { id: 'f1', specie: 'Melo', varieta: 'Golden', terrenoId: 't2' },
+        trattamento: { id: 'fert-f', data: '2026-04-02', tipoTrattamento: 'fertilizzante' }
+      }]
+    });
+    expect(righe.map((riga) => riga.id)).toEqual(['vigneto:fit-v']);
+    expect(righe.some((riga) => riga.id === 'vigneto:fert-v' || riga.id === 'frutteto:fert-f')).toBe(false);
+  });
+
   it('con solo Core mostra i lavori di trattamento e ignora le fonti colturali vuote', () => {
     const righe = aggregaRegistroUnico({
       categoriaPerNomeTipo: CATEGORIE,
@@ -247,6 +270,66 @@ describe('campi Fase 3 e sola lettura', () => {
     expect(dettaglioCon).toContain('Patentino operatore');
     expect(dettaglioCon).not.toContain('Parcella');
     expect(dettaglioCon).toContain('lv');
+  });
+
+  it('usa il patentino di anagrafica solo se il trattamento non ne ha uno', async () => {
+    const profili = [
+      { id: 'op1', userId: 'op1', numeroPatentino: 'PAT-99' },
+      { id: 'op-vuoto', numeroPatentino: '   ' },
+      { id: 'op-nullo', numeroPatentino: null }
+    ];
+    expect(mappaPatentiniDaProfili(profili)).toEqual({ op1: 'PAT-99' });
+
+    const lettriciVuote = {
+      frutteto: async () => [],
+      seminativo: async () => [],
+      orticole: async () => [],
+      attivita: async () => [],
+      terreni: async () => [{ id: 't1', nome: 'Nord' }],
+      macchine: async () => [],
+      campagneSeminativo: async () => [],
+      campagneOrticole: async () => [],
+      categoriaPerNomeTipo: async () => ({ trattamento: 'trattamenti' })
+    };
+    const lavori = async () => [
+      { id: 'lv', tipoLavoro: 'Trattamento', terrenoId: 't1', dataInizio: '2026-05-02', operaioId: 'op1', stato: 'completato' },
+      { id: 'lv2', tipoLavoro: 'Trattamento', terrenoId: 't1', dataInizio: '2026-05-03', operaioId: 'op1', stato: 'completato' }
+    ];
+    const vigneto = async () => ([
+      {
+        impianto: { id: 'v1', varieta: 'Sangiovese', terrenoId: 't1' },
+        trattamento: { id: 'tv-no', data: '2026-05-02', lavoroId: 'lv', tipoTrattamento: 'antiparassitario' }
+      },
+      {
+        impianto: { id: 'v1', varieta: 'Sangiovese', terrenoId: 't1' },
+        trattamento: {
+          id: 'tv-si',
+          data: '2026-05-03',
+          lavoroId: 'lv2',
+          tipoTrattamento: 'antiparassitario',
+          patentinoOperatore: 'GIA-SALVATO'
+        }
+      }
+    ]);
+    const righe = await leggiRegistroUnico({
+      lettrici: { ...lettriciVuote, vigneto, lavori, profili: async () => profili }
+    });
+    const senza = righe.find((riga) => riga.lavoroId === 'lv');
+    const conSalvato = righe.find((riga) => riga.lavoroId === 'lv2');
+    expect(senza.fase3.numeroPatentino).toBe('PAT-99');
+    expect(senza.fase3.patentinoOperatore).toBeUndefined();
+    expect(conSalvato.fase3.patentinoOperatore).toBe('GIA-SALVATO');
+    expect(conSalvato.fase3.numeroPatentino).toBeUndefined();
+
+    const senzaProfili = await leggiRegistroUnico({
+      lettrici: {
+        ...lettriciVuote,
+        vigneto,
+        lavori,
+        profili: async () => { throw new Error('profili non disponibili'); }
+      }
+    });
+    expect(senzaProfili.find((riga) => riga.lavoroId === 'lv').fase3).toEqual({});
   });
 
   it('una fonte che fallisce non blocca le altre e non scrive', async () => {

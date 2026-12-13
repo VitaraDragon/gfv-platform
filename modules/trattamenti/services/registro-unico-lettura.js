@@ -5,7 +5,7 @@
  * @module modules/trattamenti/services/registro-unico-lettura
  */
 
-import { aggregaRegistroUnico } from './registro-unico.js';
+import { aggregaRegistroUnico, mappaPatentiniDaProfili } from './registro-unico.js';
 
 /**
  * @param {string} nome
@@ -112,6 +112,13 @@ export function creaLettriciPredefinite() {
       const { getAllOrticole } = await import('../../orticole/services/orticole-service.js');
       return getAllOrticole();
     },
+    async profili() {
+      const { getCollectionData } = await import('../../../core/services/firebase-service.js');
+      const { getCurrentTenantId } = await import('../../../core/services/tenant-service.js');
+      const tenantId = getCurrentTenantId();
+      if (!tenantId) return [];
+      return getCollectionData('profiliManodopera', { tenantId });
+    },
     async categoriaPerNomeTipo(nomi) {
       const { getCodiceCategoriaModuloTrattamentiColtura } = await import('../../vigneto/services/trattamenti-vigneto-service.js');
       const cache = new Map();
@@ -173,5 +180,12 @@ export async function leggiRegistroUnico(opzioni = {}) {
     () => lettrici.categoriaPerNomeTipo(nomi),
     {}
   );
-  return aggregaRegistroUnico({ ...fonti, categoriaPerNomeTipo });
+  const profili = typeof lettrici.profili === 'function'
+    ? await prova('profili', () => lettrici.profili(), [])
+    : [];
+  return aggregaRegistroUnico({
+    ...fonti,
+    categoriaPerNomeTipo,
+    patentiniPerUtente: mappaPatentiniDaProfili(profili)
+  });
 }
