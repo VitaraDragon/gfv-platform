@@ -21,7 +21,7 @@ import {
   numeroFileEtichetta,
   preparaEtichetta
 } from './registro-trattamenti-etichetta.js';
-import { moduloTrattamentiAttivoNota } from './modulo-trattamenti-gate.js';
+import { leggiSchedaTrattamentiDisponibile, moduloTrattamentiAttivoNota } from './modulo-trattamenti-gate.js';
 
 function esc(value) {
   return String(value == null ? '' : value)
@@ -94,7 +94,12 @@ export function aggiornaSezioneMiscelaLavoro(options = {}) {
   const visibile = attivo && tipoLavoroETrattamento(nome);
   section.style.display = visibile ? 'block' : 'none';
   const btnScheda = document.getElementById('btn-leggi-scheda-miscela');
-  if (btnScheda) btnScheda.hidden = !attivo;
+  const optsScheda = options || {};
+  const schedaDisponibile = leggiSchedaTrattamentiDisponibile(optsScheda.tenant, optsScheda.now, optsScheda);
+  if (btnScheda) btnScheda.hidden = !schedaDisponibile;
+  section.querySelectorAll('.btn-leggi-scheda').forEach((btn) => {
+    btn.hidden = !schedaDisponibile;
+  });
   if (!attivo) {
     const banner = document.getElementById('lavoro-semaforo-banner');
     if (banner) {

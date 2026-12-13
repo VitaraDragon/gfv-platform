@@ -35,6 +35,7 @@ import {
   limitiDoseDaScheda,
   testoConsultaEtichetta
 } from './registro-trattamenti-etichetta.js';
+import { leggiSchedaTrattamentiDisponibile } from './modulo-trattamenti-gate.js';
 import {
   htmlBannerConformita,
   htmlPallinoCampo,
@@ -134,7 +135,15 @@ export function leggiRegistroRiga(tr) {
   }
 }
 
-export function htmlMetaRegistro(registro) {
+export function htmlMetaRegistro(registro, opzioni) {
+  const opts = opzioni && typeof opzioni === 'object' ? opzioni : {};
+  const categoria = opts.categoria;
+  const mostraScheda = categoria && categoria !== 'trattamenti'
+    ? true
+    : leggiSchedaTrattamentiDisponibile(opts.tenant, opts.now, opts);
+  const bottone = mostraScheda
+    ? '<div><button type="button" class="btn btn-sm btn-secondary btn-leggi-scheda">Leggi scheda</button></div>'
+    : '';
   const r = campiConfermaRiga(registro || {});
   const stato = rigaHaConferma(r)
     ? 'Confermato' + (r.avversita ? ': ' + r.avversita : '')
@@ -142,7 +151,7 @@ export function htmlMetaRegistro(registro) {
   return '<div class="registro-riga-meta" style="margin-top:4px;font-size:12px;color:#555;">'
     + esc(stato)
     + '<input type="hidden" class="registro-json" value="' + serializzaRegistroRiga(registro) + '">'
-    + '<div><button type="button" class="btn btn-sm btn-secondary btn-leggi-scheda">Leggi scheda</button></div>'
+    + bottone
     + '</div>';
 }
 
