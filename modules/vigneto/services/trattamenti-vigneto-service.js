@@ -556,6 +556,11 @@ export async function getLavoriAttivitaTrattamentiPerVigneto(vignetoId, anno, op
         terrenoLabel,
         terrenoStato: terreno && terreno.stato ? terreno.stato : null,
         vignetoId,
+        note: lavoro.note || '',
+        operatore: lavoro.operatore || lavoro.operaioId || lavoro.caposquadraId || '',
+        superficieLavorata: lavoro.superficieTotaleLavorata != null ? lavoro.superficieTotaleLavorata : (lavoro.superficieLavorata != null ? lavoro.superficieLavorata : null),
+        macchinaId: lavoro.macchinaId || '',
+        macchinaNome: lavoro.macchinaNome || '',
         trattamento
       });
     }
@@ -574,6 +579,11 @@ export async function getLavoriAttivitaTrattamentiPerVigneto(vignetoId, anno, op
         terrenoLabel,
         terrenoStato: terreno && terreno.stato ? terreno.stato : null,
         vignetoId,
+        note: att.note || '',
+        operatore: att.operatore || att.userId || '',
+        superficieLavorata: att.superficieTotaleLavorata != null ? att.superficieTotaleLavorata : (att.superficieLavorata != null ? att.superficieLavorata : null),
+        macchinaId: att.macchinaId || '',
+        macchinaNome: att.macchinaNome || '',
         trattamento
       });
     }

@@ -68,6 +68,7 @@ import { applyScaricoMagazzinoUi as applyScaricoMagazzinoUiShared } from './scar
 import {
     applicaColonneStoricoBase,
     campiFase3TrattamentiVisibiliAsync,
+    esitoExportTrattamentiAsync,
     isModuloTrattamentiAttivoAsync,
     nascondiExportRegistro,
     registroFitosanitarioRidotto,
@@ -526,6 +527,25 @@ function passaggiDallaLista(escludiId) {
             nome: p.prodotto
         }));
     });
+}
+
+function testoSelectFiltro(id) {
+    const el = document.getElementById(id);
+    if (!el || !el.value) return '';
+    const opt = el.options && el.selectedIndex >= 0 ? el.options[el.selectedIndex] : null;
+    const label = opt ? String(opt.textContent || '').trim() : '';
+    if (!label || /^tutti\b/i.test(label) || /^seleziona\b/i.test(label)) return '';
+    return label;
+}
+
+function testoAnnoFiltro() {
+    const anno = testoSelectFiltro('filter-anno');
+    return anno ? ('Anno ' + anno) : '';
+}
+
+function testoFiltroImpianto() {
+    const nome = testoSelectFiltro(cfg.filterId);
+    return nome ? ('Impianto: ' + nome) : '';
 }
 
 async function esportaRegistro(formato) {
@@ -1995,6 +2015,21 @@ async function init() {
         collegaPatentinoOperatore(document, caricaPatentinoOperatore);
         if (registroFitosanitarioRidotto('trattamenti', moduloTrattamentiAttivo)) {
             nascondiExportRegistro(document);
+        }
+        const esitoExport = await esitoExportTrattamentiAsync();
+        if (esitoExport === 'base') {
+            const { collegaExportLavori } = await import('../../modules/trattamenti/js/registro-export-file.js');
+            await collegaExportLavori(document, {
+                leggiRighe: () => listRows,
+                colturaDi: (row) => {
+                    const found = colture.find((v) => v.id === row[cfg.idKey]);
+                    return row[cfg.nomeKey] || (found ? cfg.optionLabel(found) : '') || row.vignetoNome || row.fruttetoNome || '';
+                },
+                leggiMeta: () => ({
+                    periodo: testoAnnoFiltro(),
+                    filtri: testoFiltroImpianto()
+                })
+            });
         }
         await loadTrattamenti();
     });

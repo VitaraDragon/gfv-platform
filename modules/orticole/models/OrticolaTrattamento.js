@@ -239,6 +239,11 @@ export function selezionaRigheTrattamento(input = {}) {
         stato: lavoro.stato || '',
         completatoIl: lavoro.completatoIl || null,
         approvatoIl: lavoro.approvatoIl || null,
+        note: lavoro.note || '',
+        operatore: lavoro.operatore || lavoro.operaioId || lavoro.caposquadraId || '',
+        superficieLavorata: lavoro.superficieTotaleLavorata != null ? lavoro.superficieTotaleLavorata : (lavoro.superficieLavorata != null ? lavoro.superficieLavorata : null),
+        macchinaId: lavoro.macchinaId || '',
+        macchinaNome: lavoro.macchinaNome || '',
         trattamento
       });
     });
@@ -264,6 +269,11 @@ export function selezionaRigheTrattamento(input = {}) {
       terrenoId,
       terrenoNome: nomeTerrenoRiga(terreniById, terrenoId),
       ...campiCampagnaRiga(campagna),
+      note: att.note || '',
+      operatore: att.operatore || att.userId || '',
+      superficieLavorata: att.superficieTotaleLavorata != null ? att.superficieTotaleLavorata : (att.superficieLavorata != null ? att.superficieLavorata : null),
+      macchinaId: att.macchinaId || '',
+      macchinaNome: att.macchinaNome || '',
       trattamento
     });
   });

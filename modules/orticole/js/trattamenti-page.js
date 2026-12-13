@@ -20,6 +20,7 @@ import { htmlAzioniRegistro, isRegistroSolaLettura } from '../../../shared/js/st
 import {
   applicaColonneStoricoBase,
   campiFase3TrattamentiVisibiliAsync,
+  esitoExportTrattamentiAsync,
   isModuloTrattamentiAttivoAsync,
   nascondiExportRegistro,
   registroFitosanitarioRidotto,
@@ -143,6 +144,24 @@ function getTerrenoLabel(id) {
   const terreno = terreni.find((item) => item.id === id);
   if (!terreno) return '—';
   return etichettaTerrenoStorico(terreno, 'Terreno senza nome');
+}
+
+function testoSelectFiltro(id) {
+  const el = document.getElementById(id);
+  if (!el || !el.value) return '';
+  const opt = el.options && el.selectedIndex >= 0 ? el.options[el.selectedIndex] : null;
+  const label = opt ? String(opt.textContent || '').trim() : '';
+  if (!label || /^tutti\b/i.test(label) || /^tutte\b/i.test(label)) return '';
+  return label;
+}
+
+function metaExportBase() {
+  const parti = [];
+  const terreno = testoSelectFiltro('filter-terreno');
+  const campagna = testoSelectFiltro('filter-campagna');
+  if (terreno) parti.push('Terreno: ' + terreno);
+  if (campagna) parti.push('Campagna: ' + campagna);
+  return { filtri: parti.join('; ') };
 }
 
 function campagnaLabel(row) {
@@ -1073,6 +1092,15 @@ async function bootRegistro() {
       await preparaCampiFase3NelForm(document, { visibile: campiFase3Visibili });
       collegaPatentinoOperatore(document, caricaPatentinoOperatore);
       if (!moduloTrattamentiAttivo) nascondiExportRegistro(document);
+      const esitoExport = await esitoExportTrattamentiAsync();
+      if (esitoExport === 'base') {
+        const { collegaExportLavori } = await import('../../trattamenti/js/registro-export-file.js');
+        await collegaExportLavori(document, {
+          leggiRighe: () => visible,
+          colturaDi: (row) => campagnaLabel(row),
+          leggiMeta: () => metaExportBase()
+        });
+      }
     }
     if (!modules.some((item) => String(item || '').toLowerCase() === 'orticole')) modules.push('orticole');
     if (!modules.some((item) => String(item || '').toLowerCase() === 'tony')) modules.push('tony');
