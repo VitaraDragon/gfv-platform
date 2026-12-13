@@ -25,7 +25,8 @@ export const MODULE_CATALOG = {
     parcoMacchine: { label: 'Parco Macchine', href: '../modules/macchine/views/macchine-dashboard-standalone.html', icon: '🚜' },
     report: { label: 'Report', href: '../modules/report/views/report-dashboard-standalone.html', icon: '📑' },
     entrate: { label: 'Vendite ed entrate', href: 'admin/entrate-standalone.html', icon: '💰' },
-    meteo: { label: 'Meteo', href: '../modules/meteo/views/meteo-dashboard-standalone.html', icon: '🌦️' }
+    meteo: { label: 'Meteo', href: '../modules/meteo/views/meteo-dashboard-standalone.html', icon: '🌦️' },
+    trattamenti: { label: 'Trattamenti', href: '../modules/trattamenti/views/trattamenti-hub-standalone.html', icon: '🌿' }
 };
 
 function pinsStorageKey(uid) {

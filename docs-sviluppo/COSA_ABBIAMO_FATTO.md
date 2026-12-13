@@ -1,6 +1,16 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-13 — Modulo Trattamenti attivabile a 4 €/mese, gate acceso.**
+**Ultimo aggiornamento documentazione: 2026-12-13 — Fix visibilità Trattamenti (dashboard + menu moduli) e sottotitolo a modulo spento.**
+
+## 2026-12-13 — Fix visibilità voce Trattamenti (dashboard/menu) e sottotitolo coltura
+
+Su `fix/trattamenti-visibilita-dashboard-menu` (PR verso develop, base `e6be709b`). Nessun merge, nessun deploy.
+
+- Causa: con pelle Proposta la card classica restava nel DOM ma nascosta via CSS; Trattamenti mancava da `MODULE_CATALOG` / `PELLE_SHELL_ORDER`.
+- Menu moduli + azioni rapide: voce `trattamenti` (optional) in catalogo, shell, accento, path e icona.
+- Dashboard classica: `createTrattamentiCard` in menu e griglia se in `availableModules`; `applicaVoceDashboardTrattamenti` usa i moduli già risolti e non duplica.
+- Sottotitolo pagine coltura: a modulo spento testo «sola lettura… attiva in Abbonamento»; a modulo attivo invariato.
+- Abbonamento: dopo `startModuleTrial` allinea subito log/UI dai `effectiveModules` della callable se getDoc è in ritardo.
 
 ## 2026-12-13 — Attivazione modulo Trattamenti (gate acceso, 4 €/mese)
 

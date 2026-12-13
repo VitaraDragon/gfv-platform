@@ -29,9 +29,10 @@ function creaCard() {
  */
 export async function applicaVoceDashboardTrattamenti(container, options = {}) {
   if (!container || typeof container.querySelector !== 'function') return false;
+  // Già presente (es. da createTrattamentiCard su availableModules): niente duplicati.
+  if (container.querySelector('[data-gfv-voce-trattamenti]')) return true;
   const visibile = await hubTrattamentiVisibileAsync(options);
   if (!visibile) return false;
-  if (container.querySelector('[data-gfv-voce-trattamenti]')) return true;
 
   const nav = container.querySelector('.dashboard-module-menu__nav');
   const grid = container.querySelector('.dashboard-module-entry-grid');
