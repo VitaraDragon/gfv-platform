@@ -1,5 +1,5 @@
 /**
- * Gate unico del modulo Trattamenti (Fase 1–2).
+ * Gate unico del modulo Trattamenti (Fase 1–3).
  * La decisione è pura. La lettura del tenant, se l'interruttore è acceso, sta solo negli helper async.
  * Con l'interruttore spento gli helper rispondono true senza leggere il tenant.
  * @module shared/js/modulo-trattamenti-gate
@@ -136,6 +136,33 @@ export async function valutaAllineamentoTrattamentoCollegato(tipoLavoro, risolvi
  */
 export function registroFitosanitarioRidotto(categoria, moduloAttivo) {
   return categoria === 'trattamenti' && moduloAttivo === false;
+}
+
+/**
+ * Campi Fase 3 (anagrafiche e UE/AGEA). Visibili solo con interruttore acceso e modulo attivo.
+ * Interruttore spento: false, senza leggere il tenant. I campi restano nascosti e fuori dal payload.
+ * @param {object|null|undefined} tenant
+ * @param {Date} [now]
+ * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean }} [options]
+ * @returns {boolean}
+ */
+export function campiFase3TrattamentiVisibili(tenant, now = new Date(), options = {}) {
+  const opts = options || {};
+  const gatingAttivo = opts.gatingAttivo ?? MODULO_TRATTAMENTI_GATING_ATTIVO;
+  if (!gatingAttivo) return false;
+  return isModuloTrattamentiAttivo(tenant, now, opts);
+}
+
+/**
+ * Come campiFase3TrattamentiVisibili. La lettura del tenant avviene solo a interruttore acceso.
+ * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean, tenant?: object|null, now?: Date }} [options]
+ * @returns {Promise<boolean>}
+ */
+export async function campiFase3TrattamentiVisibiliAsync(options = {}) {
+  const opts = options || {};
+  const gatingAttivo = opts.gatingAttivo ?? MODULO_TRATTAMENTI_GATING_ATTIVO;
+  if (!gatingAttivo) return false;
+  return isModuloTrattamentiAttivoAsync(opts);
 }
 
 /** Prodotto, costo, riferimento, avvisi, azioni. Restano data, impianto/campagna, lavoro, terreno, superficie. */

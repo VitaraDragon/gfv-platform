@@ -34,6 +34,7 @@ export class Macchina extends Base {
    * @param {number} data.kmProssimaManutenzione - Km al prossimo tagliando (flotta) - opzionale
    * @param {Date|Timestamp} data.prossimaRevisione - Data prossima revisione (trattori/flotta) - opzionale
    * @param {Date|Timestamp} data.prossimaAssicurazione - Data scadenza assicurazione (trattori/flotta) - opzionale
+   * @param {Date|Timestamp|null} [data.dataControlloFunzionale] - Data controllo funzionale irroratrice (opzionale, Fase 3)
    * @param {number} data.costoOra - Costo orario macchina in euro (opzionale, per calcolo costi nei compensi)
    * 
    * Campi specifici TRATTORE:
@@ -96,6 +97,14 @@ export class Macchina extends Base {
     this.prossimaAssicurazione = data.prossimaAssicurazione
       ? timestampToDate(data.prossimaAssicurazione)
       : null;
+
+    if (Object.prototype.hasOwnProperty.call(data, 'dataControlloFunzionale')) {
+      this.dataControlloFunzionale = data.dataControlloFunzionale
+        ? timestampToDate(data.dataControlloFunzionale)
+        : null;
+    } else {
+      this.dataControlloFunzionale = undefined;
+    }
     
     // Costo orario macchina (opzionale, per calcolo costi nei compensi)
     this.costoOra = data.costoOra !== undefined ? parseFloat(data.costoOra) : null;
@@ -458,6 +467,9 @@ export class Macchina extends Base {
     }
     if (this.prossimaAssicurazione instanceof Date) {
       data.prossimaAssicurazione = dateToTimestamp(this.prossimaAssicurazione);
+    }
+    if (this.dataControlloFunzionale instanceof Date) {
+      data.dataControlloFunzionale = dateToTimestamp(this.dataControlloFunzionale);
     }
     
     return data;

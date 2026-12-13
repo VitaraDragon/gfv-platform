@@ -168,7 +168,9 @@ describe('coerenza prova moduli e guard', () => {
 
   it('i chiamanti usano l’helper, non tenant.modules', () => {
     const ammessi = [
+      'core/admin/gestione-operai-standalone.html',
       'core/admin/js/gestione-lavori-events.js',
+      'core/admin/js/gestione-macchine-events.js',
       'core/js/tony-form-injector.js',
       'modules/frutteto/services/trattamenti-frutteto-service.js',
       'modules/magazzino/services/trattamento-scarico-magazzino-service.js',
@@ -197,7 +199,7 @@ describe('coerenza prova moduli e guard', () => {
     expect(hits.slice().sort()).toEqual(ammessi.slice().sort());
     for (const rel of hits) {
       const src = readFileSync(join(ROOT, rel), 'utf8');
-      expect(src).toMatch(/isModuloTrattamentiAttivo|creaRecordFitosanitarioDaLavoroConsentito|moduloTrattamentiAttivoNota|registroFitosanitarioRidotto/);
+      expect(src).toMatch(/isModuloTrattamentiAttivo|creaRecordFitosanitarioDaLavoroConsentito|moduloTrattamentiAttivoNota|registroFitosanitarioRidotto|campiFase3TrattamentiVisibili/);
       expect(src).not.toMatch(/tenant\??\s*\.\s*modules\s*\.\s*(includes|indexOf)\(\s*['"]trattamenti['"]\)/);
     }
   });

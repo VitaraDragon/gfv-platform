@@ -7,6 +7,7 @@
  */
 
 import { campiConfermaRiga, numeroFinito } from '../../../shared/js/registro-trattamenti.js';
+import { assegnaCampiUeAgea, assegnaParcellaOpzionale, omettiUndefined } from '../../../shared/js/trattamenti-campi-fase3.js';
 import { messaggiDoseFuoriProdotti } from '../../../shared/js/registro-trattamenti-conformita.js';
 import { etichettaTerrenoStorico } from '../../../shared/js/terreno-archivio.js';
 import { dataIsoLavorazione, isLavorazioneDiFilare } from './OrticolaLavorazione.js';
@@ -84,6 +85,8 @@ export class OrticolaTrattamento {
       ? data.magazzinoMovimentoIds.filter(Boolean)
       : [];
     this.operatore = data.operatore || '';
+    assegnaParcellaOpzionale(this, data);
+    assegnaCampiUeAgea(this, data);
   }
 
   get costoTotale() {
@@ -102,7 +105,7 @@ export class OrticolaTrattamento {
 
   toFirestore() {
     const prima = (this.prodotti || []).find((row) => String(row.prodotto || '').trim());
-    return {
+    return omettiUndefined({
       campagnaId: this.campagnaId,
       terrenoId: this.terrenoId,
       lavoroId: this.lavoroId,
@@ -128,8 +131,13 @@ export class OrticolaTrattamento {
       condizioniMeteo: this.condizioniMeteo,
       coperturaTerreno: this.coperturaTerreno,
       operatore: this.operatore,
-      magazzinoMovimentoIds: this.magazzinoMovimentoIds
-    };
+      magazzinoMovimentoIds: this.magazzinoMovimentoIds,
+      oraTrattamento: this.oraTrattamento,
+      parcella: this.parcella,
+      codiceColturaEppo: this.codiceColturaEppo,
+      stadioFenologicoBbch: this.stadioFenologicoBbch,
+      patentinoOperatore: this.patentinoOperatore
+    });
   }
 
   static fromData(data) {

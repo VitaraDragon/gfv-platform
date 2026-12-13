@@ -1481,6 +1481,13 @@
       "label": "Helper E2E simulatore (fake Google Maps, metadati scenari): di solito nessun testo guida"
     },
     {
+      "prefix": "scripts/guida-code-map.json",
+      "modules": [
+        "CORE"
+      ],
+      "label": "Mappa path del codice verso i moduli della guida"
+    },
+    {
       "prefix": "scripts/sim-e2e-run",
       "modules": [
         "MANODOPERA"
@@ -2612,6 +2619,35 @@
         "CORE"
       ],
       "label": "Modulo Trattamenti: gate unico isModuloTrattamentiAttivo, interruttore Opzione A spento (Fase 1)"
+    },
+    {
+      "prefix": "shared/js/trattamenti-campi-fase3.js",
+      "modules": [
+        "VIGNETO",
+        "FRUTTETO",
+        "SEMINATIVO",
+        "ORTICOLE",
+        "MANODOPERA",
+        "PARCO_MACCHINE"
+      ],
+      "label": "Campi opzionali UE/AGEA del registro trattamenti (Fase 3, interruttore spento)"
+    },
+    {
+      "prefix": "tests/trattamenti-campi-fase3.test.js",
+      "modules": [
+        "VIGNETO",
+        "FRUTTETO",
+        "SEMINATIVO",
+        "ORTICOLE"
+      ],
+      "label": "Test campi opzionali UE/AGEA (Fase 3)"
+    },
+    {
+      "prefix": "tests/modulo-trattamenti-gate.test.js",
+      "modules": [
+        "CORE"
+      ],
+      "label": "Test gate modulo Trattamenti"
     },
     {
       "prefix": "core/js/module-page-guard.js",

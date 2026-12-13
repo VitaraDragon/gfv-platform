@@ -604,6 +604,10 @@
                     <label for="scheda-nota">Nota profilo</label>
                     <textarea id="scheda-nota" placeholder="Es. esperienza pregressa, limitazioni, certificazioni..."></textarea>
                 </div>
+                <div class="form-group" id="scheda-patentino-group" hidden>
+                    <label for="scheda-numero-patentino">Numero patentino</label>
+                    <input type="text" id="scheda-numero-patentino" autocomplete="off" placeholder="Facoltativo">
+                </div>
                 <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
                     <button type="button" class="btn btn-secondary" onclick="closeSchedaModal()">Annulla</button>
                     <button type="submit" class="btn btn-primary">Salva scheda</button>
@@ -691,9 +695,11 @@
         } from '../config/manodopera-skills-config.js';
         import {
             getProfiloManodoperaOrDefaults,
+            saveProfiloManodoperaPatentino,
             saveProfiloManodoperaSkillDichiarate,
             summarizeProfiloForList
         } from '../services/profilo-manodopera-service.js';
+        import { campiFase3TrattamentiVisibiliAsync } from '../../shared/js/modulo-trattamenti-gate.js';
         import { recalculateSkillCalcolateForTenant } from '../services/profilo-manodopera-skill-batch-service.js';
         try {
             await window.GFVStandaloneReady;
@@ -1211,6 +1217,16 @@
                 renderSchedaSkillCheckboxes(profilo.skillDichiarate);
                 renderSchedaSkillCalcolate(profilo.skillCalcolate);
                 document.getElementById('scheda-nota').value = profilo.notaProfilo || '';
+                const patentinoVisibile = await campiFase3TrattamentiVisibiliAsync();
+                const patentinoGroup = document.getElementById('scheda-patentino-group');
+                const patentinoInput = document.getElementById('scheda-numero-patentino');
+                if (patentinoGroup) {
+                    if (patentinoVisibile) patentinoGroup.removeAttribute('hidden');
+                    else patentinoGroup.setAttribute('hidden', '');
+                }
+                if (patentinoInput) {
+                    patentinoInput.value = patentinoVisibile && profilo.numeroPatentino ? profilo.numeroPatentino : '';
+                }
 
                 document.getElementById('scheda-loading').style.display = 'none';
                 document.getElementById('scheda-form').style.display = 'block';
@@ -1252,6 +1268,15 @@
                     },
                     currentTenantId
                 );
+                const patentinoGroup = document.getElementById('scheda-patentino-group');
+                if (patentinoGroup && !patentinoGroup.hidden) {
+                    await saveProfiloManodoperaPatentino(
+                        userId,
+                        document.getElementById('scheda-numero-patentino').value,
+                        currentUser.uid,
+                        currentTenantId
+                    );
+                }
                 const refreshed = await getProfiloManodoperaOrDefaults(
                     userId,
                     schedaOperaioCorrente?.tipoOperaio,

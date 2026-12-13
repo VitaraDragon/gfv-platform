@@ -19,11 +19,17 @@ import { apriConAvviso, bindAzioniLista, mostraArchiviatiSelezionato, terreniPer
 import { htmlAzioniRegistro, isRegistroSolaLettura } from '../../../shared/js/storico-sola-lettura.js';
 import {
   applicaColonneStoricoBase,
+  campiFase3TrattamentiVisibiliAsync,
   isModuloTrattamentiAttivoAsync,
   nascondiExportRegistro,
   registroFitosanitarioRidotto,
   TESTO_STORICO_BASE_VUOTO
 } from '../../../shared/js/modulo-trattamenti-gate.js';
+import {
+  campiFase3DaInviare,
+  collegaPatentinoOperatore,
+  preparaCampiFase3NelForm
+} from '../../../shared/js/trattamenti-campi-fase3.js';
 import { etichettaCicloDaRiga, opzioniFiltroCicliCampagna } from '../models/OrticolaCampagna.js';
 import { leggiCampagnaIdDalForm, syncCicloCampagnaForm } from './ciclo-campagna-form.js';
 import { aliasColturaScheda, colturaSchedaRegistro } from '../../../core/config/registro-trattamenti-specie.js';
@@ -110,6 +116,17 @@ let visible = [];
 let hasManodopera = false;
 let hasMagazzino = false;
 let moduloTrattamentiAttivo = true;
+let campiFase3Visibili = false;
+
+async function caricaPatentinoOperatore(userId) {
+  try {
+    const { getProfiloManodopera } = await import(resolvePath('../../../core/services/profilo-manodopera-service.js'));
+    return await getProfiloManodopera(userId);
+  } catch (err) {
+    console.warn('[trattamenti] patentino:', err);
+    return null;
+  }
+}
 let editingRow = null;
 let cicloSync = null;
 let listProdottiAnagrafica = [];
@@ -730,6 +747,14 @@ async function compilaModuloTrattamento(row) {
   } catch (err) {
     console.warn('[trattamenti] operatore:', err);
   }
+  if (registro.categoria === 'trattamenti') {
+    await preparaCampiFase3NelForm(document, {
+      visibile: campiFase3Visibili,
+      dati: trattamento,
+      specie: specieSchedaCorrente(),
+      caricaProfilo: caricaPatentinoOperatore
+    });
+  }
   try {
     const { getDatiPrecompilazioneTrattamento } = await import(resolvePath('../../vigneto/services/trattamenti-vigneto-service.js'));
     const prefill = await getDatiPrecompilazioneTrattamento(null, trattamento || {
@@ -853,7 +878,8 @@ async function onSubmit(event) {
       condizioniMeteo: document.getElementById('trattamento-condizioni-meteo').value || null,
       coperturaTerreno: document.getElementById('trattamento-copertura-terreno').value,
       operatore: leggiOperatoreDalForm(),
-      magazzinoMovimentoIds: editingRow.trattamento ? editingRow.trattamento.magazzinoMovimentoIds : []
+      magazzinoMovimentoIds: editingRow.trattamento ? editingRow.trattamento.magazzinoMovimentoIds : [],
+      ...campiFase3DaInviare(document, registro.categoria, campiFase3Visibili)
     }, Object.assign(
       registra === undefined ? {} : { registraScaricoMagazzino: registra },
       registro.categoria === 'trattamenti' ? { categoriaRegistro: 'trattamenti' } : {}
@@ -1043,6 +1069,9 @@ async function bootRegistro() {
     hasMagazzino = await hasModuleAccess('magazzino');
     if (registro.categoria === 'trattamenti') {
       moduloTrattamentiAttivo = await isModuloTrattamentiAttivoAsync();
+      campiFase3Visibili = await campiFase3TrattamentiVisibiliAsync();
+      await preparaCampiFase3NelForm(document, { visibile: campiFase3Visibili });
+      collegaPatentinoOperatore(document, caricaPatentinoOperatore);
       if (!moduloTrattamentiAttivo) nascondiExportRegistro(document);
     }
     if (!modules.some((item) => String(item || '').toLowerCase() === 'orticole')) modules.push('orticole');
