@@ -203,6 +203,11 @@ export function selezionaRigheTrattamento(input = {}) {
         stato: lavoro.stato || '',
         completatoIl: lavoro.completatoIl || null,
         approvatoIl: lavoro.approvatoIl || null,
+        note: lavoro.note || '',
+        operatore: lavoro.operatore || lavoro.operaioId || lavoro.caposquadraId || '',
+        superficieLavorata: lavoro.superficieTotaleLavorata != null ? lavoro.superficieTotaleLavorata : (lavoro.superficieLavorata != null ? lavoro.superficieLavorata : null),
+        macchinaId: lavoro.macchinaId || '',
+        macchinaNome: lavoro.macchinaNome || '',
         trattamento: byLavoro.get(String(lavoro.id)) || null
       });
     });
@@ -229,9 +234,14 @@ export function selezionaRigheTrattamento(input = {}) {
       campagnaId: campagna.id,
       campagna: campagna.campagna,
       colturaNome: campagna.colturaNome || '',
-      superficieEttari: campagna.superficieEttari != null ? campagna.superficieEttari : null,
-      trattamento: byAttivita.get(String(att.id)) || null
-    });
+        superficieEttari: campagna.superficieEttari != null ? campagna.superficieEttari : null,
+        note: att.note || '',
+        operatore: att.operatore || att.userId || '',
+        superficieLavorata: att.superficieTotaleLavorata != null ? att.superficieTotaleLavorata : (att.superficieLavorata != null ? att.superficieLavorata : null),
+        macchinaId: att.macchinaId || '',
+        macchinaNome: att.macchinaNome || '',
+        trattamento: byAttivita.get(String(att.id)) || null
+      });
   });
 
   righe.sort((a, b) => String(b.data).localeCompare(String(a.data)));

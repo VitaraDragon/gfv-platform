@@ -129,6 +129,43 @@ function dataControlloSePresente(macchinaId, macchineById) {
   return dataIsoRegistro(macchina.dataControlloFunzionale) || testo(macchina.dataControlloFunzionale);
 }
 
+function numeroOpzionale(value) {
+  if (value == null || value === '') return null;
+  if (typeof value === 'number') return Number.isFinite(value) ? value : null;
+  const n = parseFloat(String(value).replace(',', '.'));
+  return Number.isFinite(n) ? n : null;
+}
+
+function superficieEntita(entity) {
+  if (!entity) return null;
+  const chiavi = ['superficieTotaleLavorata', 'superficieLavorata', 'superficieHa'];
+  for (let i = 0; i < chiavi.length; i += 1) {
+    const n = numeroOpzionale(entity[chiavi[i]]);
+    if (n != null) return n;
+  }
+  return null;
+}
+
+/**
+ * Superficie, note e carenza già presenti sul record o sul lavoro/attività collegato.
+ * Non legge l'anagrafe del terreno e non inventa un valore.
+ * @param {object|null|undefined} record
+ * @param {object|null|undefined} entity
+ */
+function campiOperativi(record, entity) {
+  const dalRecord = record ? numeroOpzionale(record.superficieTrattata) : null;
+  let giorni = null;
+  if (record && record.giorniCarenza != null && record.giorniCarenza !== '') {
+    const n = numeroOpzionale(record.giorniCarenza);
+    if (n != null && n >= 0) giorni = n;
+  }
+  return {
+    superficieTrattata: dalRecord != null ? dalRecord : superficieEntita(entity),
+    note: testo(record && record.note) || testo(entity && entity.note),
+    giorniCarenza: giorni
+  };
+}
+
 function campiFase3(record, extra) {
   const fase3 = {};
   const metti = (chiave, valore) => {
@@ -238,6 +275,7 @@ export function aggregaRegistroUnico(input = {}) {
       attivitaId: record.attivitaId ? String(record.attivitaId) : null,
       tipoLavoro: nome,
       prodotti: prodottiDi(record),
+      ...campiOperativi(record, lavoro || att),
       fase3: campiFase3(record, {
         dataControlloFunzionale: dataControlloSePresente(macchinaId, macchineById),
         numeroPatentino
@@ -301,6 +339,7 @@ function rigaSenzaRecord(fonte, entity, ctx) {
     attivitaId: fonte === 'attivita' && entity.id ? String(entity.id) : null,
     tipoLavoro: nomeTipo(entity),
     prodotti: [],
+    ...campiOperativi(null, entity),
     fase3: campiFase3(null, {
       dataControlloFunzionale: dataControlloSePresente(macchinaId, ctx.macchineById),
       numeroPatentino: personaId ? testo(ctx.patentini[personaId]) : ''
@@ -329,6 +368,9 @@ function rigaNormalizzata(bozza) {
     attivitaId: bozza.attivitaId || null,
     tipoLavoro: bozza.tipoLavoro || '',
     prodotti,
+    superficieTrattata: bozza.superficieTrattata == null ? null : bozza.superficieTrattata,
+    note: bozza.note || '',
+    giorniCarenza: bozza.giorniCarenza == null ? null : bozza.giorniCarenza,
     fase3: bozza.fase3 || {},
     conformita
   };

@@ -10,6 +10,7 @@ import { periodoBounds } from '../../report/js/report-periodo.js';
 import { htmlCellaAvvisi } from '../../../shared/js/registro-trattamenti-conformita.js';
 import {
   esitoHubTrattamenti,
+  exportRegistroUeVisibile,
   TESTO_HUB_TRATTAMENTI_NON_DISPONIBILE
 } from '../../../shared/js/modulo-trattamenti-gate.js';
 import {
@@ -239,6 +240,36 @@ function chiudiDettaglio() {
   else dialog.hidden = true;
 }
 
+function testoFiltro(id) {
+  const el = document.getElementById(id);
+  if (!el || !el.value) return '';
+  const opt = el.options && el.selectedIndex >= 0 ? el.options[el.selectedIndex] : null;
+  return opt ? String(opt.textContent || '').trim() : '';
+}
+
+function metaExportHub(tenant) {
+  const periodo = document.getElementById('period-label');
+  const parti = [];
+  const coltura = testoFiltro('filtro-coltura');
+  const terreno = testoFiltro('filtro-terreno');
+  if (coltura) parti.push('Coltura: ' + coltura);
+  if (terreno) parti.push('Terreno: ' + terreno);
+  return {
+    tenant,
+    periodo: periodo ? String(periodo.textContent || '').trim() : '',
+    filtri: parti.join('; ')
+  };
+}
+
+async function collegaExportSeVisibile(tenant) {
+  if (!exportRegistroUeVisibile(tenant)) return;
+  const { collegaExportRegistro } = await import('./registro-export-file.js');
+  await collegaExportRegistro(document, {
+    leggiRighe: () => righeMostrate(),
+    leggiMeta: () => metaExportHub(tenant)
+  });
+}
+
 function collegaDettaglio() {
   const root = document.getElementById('hub-app');
   if (!root || root.dataset.dettaglioCollegato === '1') return;
@@ -319,6 +350,7 @@ export async function avviaHubTrattamenti() {
     mostraRegistro();
     pubblicaTabella([], 'Caricamento dati in corso...');
     collegaDettaglio();
+    await collegaExportSeVisibile(tenant);
 
     let tenantId = '';
     try {

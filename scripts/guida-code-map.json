@@ -2635,6 +2635,13 @@
       "label": "Test registro unico trattamenti (Fase 4)"
     },
     {
+      "prefix": "tests/trattamenti-export-fase5.test.js",
+      "modules": [
+        "CORE"
+      ],
+      "label": "Test export base e registro UE/AGEA (Fase 5, interruttore spento)"
+    },
+    {
       "prefix": "shared/js/modulo-trattamenti-gate.js",
       "modules": [
         "CORE"

@@ -78,6 +78,13 @@ body {
   line-height: 1.5;
 }
 
+.hub-export {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 0;
+}
+
 .hub-kpi {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
