@@ -2614,6 +2614,27 @@
       "label": "Checkbox scarico magazzino nei registri trattamento"
     },
     {
+      "prefix": "modules/trattamenti/",
+      "modules": [
+        "CORE"
+      ],
+      "label": "Hub e registro unico trattamenti (Fase 4, interruttore spento, sola lettura)"
+    },
+    {
+      "prefix": "tests/report-periodo.test.js",
+      "modules": [
+        "REPORT"
+      ],
+      "label": "Test del periodo condiviso, incluso il pageId trattamenti"
+    },
+    {
+      "prefix": "tests/trattamenti-registro-unico.test.js",
+      "modules": [
+        "CORE"
+      ],
+      "label": "Test registro unico trattamenti (Fase 4)"
+    },
+    {
       "prefix": "shared/js/modulo-trattamenti-gate.js",
       "modules": [
         "CORE"

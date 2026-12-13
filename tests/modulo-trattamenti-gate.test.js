@@ -184,6 +184,8 @@ describe('coerenza prova moduli e guard', () => {
       'shared/js/scarico-magazzino-ui.js',
       'shared/js/trattamento-campo-from-lavoro.js',
       'shared/js/trattamenti-coltura-page.js',
+      'modules/trattamenti/js/hub-trattamenti-page.js',
+      'modules/trattamenti/js/voce-dashboard-trattamenti.js',
     ];
     const radici = ['core', 'modules', 'shared', 'functions', 'landing'];
     const hits = [];
@@ -199,7 +201,7 @@ describe('coerenza prova moduli e guard', () => {
     expect(hits.slice().sort()).toEqual(ammessi.slice().sort());
     for (const rel of hits) {
       const src = readFileSync(join(ROOT, rel), 'utf8');
-      expect(src).toMatch(/isModuloTrattamentiAttivo|creaRecordFitosanitarioDaLavoroConsentito|moduloTrattamentiAttivoNota|registroFitosanitarioRidotto|campiFase3TrattamentiVisibili/);
+      expect(src).toMatch(/isModuloTrattamentiAttivo|creaRecordFitosanitarioDaLavoroConsentito|moduloTrattamentiAttivoNota|registroFitosanitarioRidotto|campiFase3TrattamentiVisibili|hubTrattamentiVisibile|esitoHubTrattamenti/);
       expect(src).not.toMatch(/tenant\??\s*\.\s*modules\s*\.\s*(includes|indexOf)\(\s*['"]trattamenti['"]\)/);
     }
   });
