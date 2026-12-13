@@ -1,5 +1,5 @@
 /**
- * Gate unico del modulo Trattamenti (Fase 1–5).
+ * Gate unico del modulo Trattamenti (Fase 1–6).
  * La decisione è pura. La lettura del tenant, se l'interruttore è acceso, sta solo negli helper async.
  * Con l'interruttore spento gli helper rispondono true senza leggere il tenant.
  * @module shared/js/modulo-trattamenti-gate
@@ -206,6 +206,67 @@ export async function hubTrattamentiVisibileAsync(options = {}) {
   const opts = options || {};
   const gatingAttivo = opts.gatingAttivo ?? MODULO_TRATTAMENTI_GATING_ATTIVO;
   if (!gatingAttivo) return false;
+  return isModuloTrattamentiAttivoAsync(opts);
+}
+
+/**
+ * Gestione schede etichetta nell'hub.
+ * Interruttore spento: false, senza leggere il tenant. Nessuna voce nuova.
+ * Interruttore acceso: true solo se il modulo è attivo (moduli effettivi).
+ * @param {object|null|undefined} tenant
+ * @param {Date} [now]
+ * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean, tenant?: object|null }} [options]
+ * @returns {boolean}
+ */
+export function schedeEtichettaVisibili(tenant, now = new Date(), options = {}) {
+  const opts = options || {};
+  const gatingAttivo = opts.gatingAttivo ?? MODULO_TRATTAMENTI_GATING_ATTIVO;
+  if (!gatingAttivo) return false;
+  const soggetto = tenant !== undefined ? tenant : opts.tenant;
+  const istante = now instanceof Date ? now : (opts.now || new Date());
+  return isModuloTrattamentiAttivo(soggetto, istante, opts);
+}
+
+/**
+ * Come schedeEtichettaVisibili. La lettura del tenant avviene solo a interruttore acceso.
+ * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean, tenant?: object|null, now?: Date }} [options]
+ * @returns {Promise<boolean>}
+ */
+export async function schedeEtichettaVisibiliAsync(options = {}) {
+  const opts = options || {};
+  const gatingAttivo = opts.gatingAttivo ?? MODULO_TRATTAMENTI_GATING_ATTIVO;
+  if (!gatingAttivo) return false;
+  return isModuloTrattamentiAttivoAsync(opts);
+}
+
+/**
+ * «Leggi scheda» nella categoria trattamenti.
+ * Interruttore spento: disponibile, come oggi. Non legge il tenant.
+ * Interruttore acceso: solo con modulo attivo.
+ * Le concimazioni non passano di qui.
+ * @param {object|null|undefined} tenant
+ * @param {Date} [now]
+ * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean, tenant?: object|null }} [options]
+ * @returns {boolean}
+ */
+export function leggiSchedaTrattamentiDisponibile(tenant, now = new Date(), options = {}) {
+  const opts = options || {};
+  const gatingAttivo = opts.gatingAttivo ?? MODULO_TRATTAMENTI_GATING_ATTIVO;
+  if (!gatingAttivo) return true;
+  const soggetto = tenant !== undefined ? tenant : opts.tenant;
+  const istante = now instanceof Date ? now : (opts.now || new Date());
+  return isModuloTrattamentiAttivo(soggetto, istante, opts);
+}
+
+/**
+ * Come leggiSchedaTrattamentiDisponibile. La lettura del tenant avviene solo a interruttore acceso.
+ * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean, tenant?: object|null, now?: Date }} [options]
+ * @returns {Promise<boolean>}
+ */
+export async function leggiSchedaTrattamentiDisponibileAsync(options = {}) {
+  const opts = options || {};
+  const gatingAttivo = opts.gatingAttivo ?? MODULO_TRATTAMENTI_GATING_ATTIVO;
+  if (!gatingAttivo) return true;
   return isModuloTrattamentiAttivoAsync(opts);
 }
 

@@ -11,6 +11,7 @@ import { htmlCellaAvvisi } from '../../../shared/js/registro-trattamenti-conform
 import {
   esitoHubTrattamenti,
   exportRegistroUeVisibile,
+  schedeEtichettaVisibili,
   TESTO_HUB_TRATTAMENTI_NON_DISPONIBILE
 } from '../../../shared/js/modulo-trattamenti-gate.js';
 import {
@@ -270,6 +271,16 @@ async function collegaExportSeVisibile(tenant) {
   });
 }
 
+async function collegaSchedeSeVisibili(tenant) {
+  if (!schedeEtichettaVisibili(tenant)) return;
+  try {
+    const { montaSchedeEtichetta } = await import('./schede-etichetta-pagina.js');
+    await montaSchedeEtichetta(document, { tenant });
+  } catch (err) {
+    console.error('[trattamenti-hub] schede etichetta', err);
+  }
+}
+
 function collegaDettaglio() {
   const root = document.getElementById('hub-app');
   if (!root || root.dataset.dettaglioCollegato === '1') return;
@@ -351,6 +362,7 @@ export async function avviaHubTrattamenti() {
     pubblicaTabella([], 'Caricamento dati in corso...');
     collegaDettaglio();
     await collegaExportSeVisibile(tenant);
+    await collegaSchedeSeVisibili(tenant);
 
     let tenantId = '';
     try {

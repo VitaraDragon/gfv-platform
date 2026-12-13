@@ -94,7 +94,13 @@ export function aggiornaSezioneMiscelaLavoro(options = {}) {
   const visibile = attivo && tipoLavoroETrattamento(nome);
   section.style.display = visibile ? 'block' : 'none';
   const btnScheda = document.getElementById('btn-leggi-scheda-miscela');
-  if (btnScheda) btnScheda.hidden = !attivo;
+  // Stesso stato già risolto sopra (tenant nelle opzioni, oppure cache della lettura async).
+  // Una seconda chiamata senza tenant, a interruttore acceso, nasconderebbe il pulsante.
+  const schedaDisponibile = attivo;
+  if (btnScheda) btnScheda.hidden = !schedaDisponibile;
+  section.querySelectorAll('.btn-leggi-scheda').forEach((btn) => {
+    btn.hidden = !schedaDisponibile;
+  });
   if (!attivo) {
     const banner = document.getElementById('lavoro-semaforo-banner');
     if (banner) {

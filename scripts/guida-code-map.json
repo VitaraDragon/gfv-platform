@@ -2649,6 +2649,27 @@
       "label": "Modulo Trattamenti: gate unico isModuloTrattamentiAttivo, interruttore Opzione A spento (Fase 1)"
     },
     {
+      "prefix": "shared/js/scheda-etichetta-contratto.js",
+      "modules": [
+        "CORE"
+      ],
+      "label": "Contratto scheda etichetta indipendente dalla sorgente (Fase 6, interruttore spento)"
+    },
+    {
+      "prefix": "shared/js/scheda-etichetta-sorgenti.js",
+      "modules": [
+        "CORE"
+      ],
+      "label": "Sorgenti scheda etichetta: open data, azienda, fornitore esterno spento (Fase 6)"
+    },
+    {
+      "prefix": "tests/trattamenti-schede-fase6.test.js",
+      "modules": [
+        "CORE"
+      ],
+      "label": "Test schede etichetta e sorgenti (Fase 6, interruttore spento)"
+    },
+    {
       "prefix": "shared/js/trattamenti-campi-fase3.js",
       "modules": [
         "VIGNETO",
