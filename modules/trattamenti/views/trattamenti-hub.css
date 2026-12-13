@@ -205,3 +205,45 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+.schede-etichetta {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.schede-etichetta h2 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+}
+
+.schede-avviso {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff8e1;
+  color: #5d4037;
+}
+
+.schede-etichetta-elenco {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.schede-etichetta-sorgente,
+.schede-etichetta-voce {
+  color: #555;
+}
+
+.schede-etichetta-coltura {
+  margin-top: 12px;
+}
+
+.schede-etichetta-riga {
+  margin: 8px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee;
+}
