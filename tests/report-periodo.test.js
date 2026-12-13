@@ -84,9 +84,9 @@ const PR4_PAGES = new Set(['macchine', 'magazzino', 'conto-terzi', 'entrate']);
 const FIXTURE_SKIP = new Set([...PR3_PAGES, ...PR4_PAGES]);
 
 describe('report-periodo invarianza vs fixture legacy', () => {
-  it('contiene tutte le 10 pagine della fixture + statistiche', () => {
+  it('contiene tutte le 10 pagine della fixture + statistiche + trattamenti', () => {
     expect(Object.keys(REPORT_PERIODO_PAGINE).sort()).toEqual(
-      [...Object.keys(fixture.pages), 'statistiche'].sort()
+      [...Object.keys(fixture.pages), 'statistiche', 'trattamenti'].sort()
     );
   });
 

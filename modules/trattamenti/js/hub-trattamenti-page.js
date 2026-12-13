@@ -1,0 +1,369 @@
+/**
+ * Hub del registro unico trattamenti.
+ * Con interruttore spento mostra solo il messaggio e non carica dati.
+ * @module modules/trattamenti/js/hub-trattamenti-page
+ */
+
+import { mostraModuloDisattivo } from '../../../core/js/module-page-guard.js';
+import { bindReportPeriodo } from '../../report/js/report-periodo-binder.js';
+import { periodoBounds } from '../../report/js/report-periodo.js';
+import { htmlCellaAvvisi } from '../../../shared/js/registro-trattamenti-conformita.js';
+import {
+  esitoHubTrattamenti,
+  TESTO_HUB_TRATTAMENTI_NON_DISPONIBILE
+} from '../../../shared/js/modulo-trattamenti-gate.js';
+import {
+  filtraRegistroUnico,
+  kpiRegistroUnico,
+  opzioniFiltroRegistro
+} from '../services/registro-unico.js';
+import { leggiRegistroUnico } from '../services/registro-unico-lettura.js';
+
+const PAGE_ID = 'trattamenti';
+const PAGE_TYPE = 'trattamenti_hub';
+
+const ETICHETTE_FONTE = {
+  vigneto: 'Vigneto',
+  frutteto: 'Frutteto',
+  seminativo: 'Seminativo',
+  orticole: 'Orticole',
+  lavoro: 'Lavoro',
+  attivita: 'Diario'
+};
+
+const ETICHETTE_FASE3 = [
+  ['patentinoOperatore', 'Patentino operatore'],
+  ['numeroPatentino', 'Patentino in anagrafica'],
+  ['oraTrattamento', 'Ora'],
+  ['parcella', 'Parcella / appezzamento'],
+  ['codiceColturaEppo', 'Codice coltura EPPO'],
+  ['stadioFenologicoBbch', 'Stadio BBCH'],
+  ['dataControlloFunzionale', 'Controllo funzionale macchina']
+];
+
+let tutteLeRighe = [];
+let binder = null;
+
+function esc(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function isoGiorno(data) {
+  if (!(data instanceof Date) || Number.isNaN(data.getTime())) return '';
+  const p = (n) => String(n).padStart(2, '0');
+  return `${data.getFullYear()}-${p(data.getMonth() + 1)}-${p(data.getDate())}`;
+}
+
+function etichettaFonte(fonte) {
+  return ETICHETTE_FONTE[fonte] || fonte || '';
+}
+
+function testoOTrattino(value) {
+  const pulito = String(value || '').trim();
+  return pulito || '—';
+}
+
+/**
+ * Dettaglio riga. I campi Fase 3 compaiono solo se il valore c'è.
+ * @param {object} riga
+ * @returns {string}
+ */
+export function htmlDettaglioRiga(riga) {
+  if (!riga) return '';
+  const fase3 = riga.fase3 || {};
+  const campi = ETICHETTE_FASE3
+    .filter(([chiave]) => String(fase3[chiave] || '').trim())
+    .map(([chiave, etichetta]) => '<dt>' + esc(etichetta) + '</dt><dd>' + esc(fase3[chiave]) + '</dd>')
+    .join('');
+  const cella = htmlCellaAvvisi(riga.conformita);
+  const collegamento = riga.lavoroId
+    ? '<p>Collegato al lavoro <code>' + esc(riga.lavoroId) + '</code>'
+      + (riga.tipoLavoro ? ' · ' + esc(riga.tipoLavoro) : '') + '</p>'
+    : (riga.attivitaId ? '<p>Collegato all\'attività <code>' + esc(riga.attivitaId) + '</code></p>' : '<p>Nessun lavoro collegato.</p>');
+  const prodotti = (riga.prodotti || [])
+    .map((prodotto) => esc(prodotto && (prodotto.prodotto || prodotto.nome)))
+    .filter(Boolean);
+  return '<h3>' + esc(testoOTrattino(riga.coltura)) + '</h3>'
+    + '<p>' + (cella && cella.html ? cella.html : '') + '</p>'
+    + '<dl class="registro-dettaglio-fatti">'
+    + '<dt>Data</dt><dd>' + esc(testoOTrattino(riga.data)) + '</dd>'
+    + '<dt>Fonte</dt><dd>' + esc(etichettaFonte(riga.fonte)) + (riga.haRecord ? '' : ' · senza scheda fitosanitaria') + '</dd>'
+    + '<dt>Terreno</dt><dd>' + esc(testoOTrattino(riga.terrenoNome)) + '</dd>'
+    + '<dt>Operatore</dt><dd>' + esc(testoOTrattino(riga.operatore)) + '</dd>'
+    + '<dt>Macchina</dt><dd>' + esc(testoOTrattino(riga.macchinaNome)) + '</dd>'
+    + '</dl>'
+    + collegamento
+    + (prodotti.length ? '<p>Prodotti: ' + prodotti.join(', ') + '</p>' : '')
+    + (campi ? '<h4>Dati di registro</h4><dl class="registro-dettaglio-fase3">' + campi + '</dl>' : '');
+}
+
+function htmlRiga(riga) {
+  const cella = htmlCellaAvvisi(riga.conformita);
+  const classe = cella && cella.rowClass ? ' class="' + esc(cella.rowClass) + '"' : '';
+  return '<tr' + classe + '>'
+    + '<td>' + esc(testoOTrattino(riga.data)) + '</td>'
+    + '<td>' + esc(testoOTrattino(riga.coltura)) + '</td>'
+    + '<td>' + esc(testoOTrattino(riga.terrenoNome)) + '</td>'
+    + '<td>' + esc(testoOTrattino(riga.operatore)) + '</td>'
+    + '<td>' + esc(testoOTrattino(riga.macchinaNome)) + '</td>'
+    + '<td>' + esc(etichettaFonte(riga.fonte)) + '</td>'
+    + '<td>' + (cella && cella.html ? cella.html : '') + '</td>'
+    + '<td><button type="button" class="btn btn-secondary" data-riga-id="' + esc(riga.id) + '">Dettaglio</button></td>'
+    + '</tr>';
+}
+
+function htmlScheda(riga) {
+  const cella = htmlCellaAvvisi(riga.conformita);
+  return '<article class="registro-scheda">'
+    + '<header><strong>' + esc(testoOTrattino(riga.data)) + '</strong> · ' + esc(testoOTrattino(riga.coltura)) + '</header>'
+    + '<p>' + esc(testoOTrattino(riga.terrenoNome)) + '</p>'
+    + '<p>' + esc(etichettaFonte(riga.fonte)) + (riga.operatore ? ' · ' + esc(riga.operatore) : '') + '</p>'
+    + '<p>' + (cella && cella.html ? cella.html : '') + '</p>'
+    + '<button type="button" class="btn btn-secondary" data-riga-id="' + esc(riga.id) + '">Dettaglio</button>'
+    + '</article>';
+}
+
+function pubblicaTabella(righe, summary) {
+  const items = (righe || []).map((riga) => ({
+    fonte: riga.fonte,
+    coltura: riga.coltura,
+    terreno: riga.terrenoNome,
+    data: riga.data,
+    operatore: riga.operatore || '',
+    macchina: riga.macchinaNome || '',
+    lavoroId: riga.lavoroId || '',
+    haRecord: riga.haRecord === true
+  }));
+  window.currentTableData = {
+    pageType: PAGE_TYPE,
+    summary: summary,
+    items
+  };
+  const page = (window.Tony && window.Tony.context && window.Tony.context.page) || {};
+  if (window.Tony && typeof window.Tony.setContext === 'function') {
+    window.Tony.setContext('page', Object.assign({}, page, {
+      tableDataSummary: window.currentTableData.summary,
+      currentTableData: window.currentTableData
+    }));
+  }
+  window.dispatchEvent(new CustomEvent('table-data-ready', {
+    detail: { currentTableData: window.currentTableData }
+  }));
+}
+
+function periodoAttivo() {
+  if (!binder) return { dal: '', al: '' };
+  const bounds = periodoBounds(PAGE_ID, binder.readStato());
+  return { dal: isoGiorno(bounds.start), al: isoGiorno(bounds.end) };
+}
+
+function righeNelPeriodo() {
+  const periodo = periodoAttivo();
+  return filtraRegistroUnico(tutteLeRighe, periodo);
+}
+
+function valoreSelect(id) {
+  const el = document.getElementById(id);
+  return el ? el.value : '';
+}
+
+function righeMostrate() {
+  return filtraRegistroUnico(righeNelPeriodo(), {
+    coltura: valoreSelect('filtro-coltura'),
+    terrenoId: valoreSelect('filtro-terreno')
+  });
+}
+
+function riempiSelect(id, html, valorePrecedente) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.innerHTML = html;
+  if (valorePrecedente && Array.from(el.options).some((opt) => opt.value === valorePrecedente)) {
+    el.value = valorePrecedente;
+  }
+}
+
+function aggiornaFiltri() {
+  const base = righeNelPeriodo();
+  const opzioni = opzioniFiltroRegistro(base);
+  const colturaHtml = '<option value="">Tutte le colture</option>'
+    + opzioni.colture.map((nome) => '<option value="' + esc(nome) + '">' + esc(nome) + '</option>').join('')
+    + (opzioni.haSenzaColtura ? '<option value="__nessuna__">Senza coltura</option>' : '');
+  const terrenoHtml = '<option value="">Tutti i terreni</option>'
+    + opzioni.terreni.map((terreno) => '<option value="' + esc(terreno.id) + '">' + esc(terreno.nome) + '</option>').join('');
+  riempiSelect('filtro-coltura', colturaHtml, valoreSelect('filtro-coltura'));
+  riempiSelect('filtro-terreno', terrenoHtml, valoreSelect('filtro-terreno'));
+}
+
+function disegna() {
+  const righe = righeMostrate();
+  const kpi = kpiRegistroUnico(righe);
+  const set = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = String(value);
+  };
+  set('kpi-totale', kpi.totale);
+  set('kpi-scheda', kpi.conScheda);
+  set('kpi-senza', kpi.senzaScheda);
+  set('kpi-colture', kpi.colture);
+
+  const corpo = document.getElementById('registro-corpo');
+  const schede = document.getElementById('registro-schede');
+  const vuoto = document.getElementById('registro-vuoto');
+  if (corpo) corpo.innerHTML = righe.map(htmlRiga).join('');
+  if (schede) schede.innerHTML = righe.map(htmlScheda).join('');
+  if (vuoto) vuoto.hidden = righe.length > 0;
+  pubblicaTabella(
+    righe,
+    righe.length ? (righe.length + ' trattamenti nel registro') : 'Nessun trattamento nel periodo'
+  );
+}
+
+function apriDettaglio(riga) {
+  const corpo = document.getElementById('registro-dettaglio-corpo');
+  const dialog = document.getElementById('registro-dettaglio');
+  if (corpo) corpo.innerHTML = htmlDettaglioRiga(riga);
+  if (!dialog) return;
+  if (typeof dialog.showModal === 'function' && !dialog.open) dialog.showModal();
+  else dialog.hidden = false;
+}
+
+function chiudiDettaglio() {
+  const dialog = document.getElementById('registro-dettaglio');
+  if (!dialog) return;
+  if (typeof dialog.close === 'function' && dialog.open) dialog.close();
+  else dialog.hidden = true;
+}
+
+function collegaDettaglio() {
+  const root = document.getElementById('hub-app');
+  if (!root || root.dataset.dettaglioCollegato === '1') return;
+  root.dataset.dettaglioCollegato = '1';
+  root.addEventListener('click', (ev) => {
+    const bottone = ev.target && ev.target.closest ? ev.target.closest('[data-riga-id]') : null;
+    if (!bottone) return;
+    const id = bottone.getAttribute('data-riga-id');
+    const riga = tutteLeRighe.find((item) => item.id === id);
+    if (riga) apriDettaglio(riga);
+  });
+  const chiudi = document.getElementById('registro-dettaglio-chiudi');
+  if (chiudi) chiudi.addEventListener('click', chiudiDettaglio);
+}
+
+function mostraRegistro() {
+  const stato = document.getElementById('hub-stato');
+  const app = document.getElementById('hub-app');
+  if (stato) stato.hidden = true;
+  if (app) app.hidden = false;
+}
+
+function mostraNonDisponibile() {
+  const stato = document.getElementById('hub-stato');
+  const app = document.getElementById('hub-app');
+  if (app) app.hidden = true;
+  if (stato) {
+    stato.hidden = false;
+    stato.textContent = TESTO_HUB_TRATTAMENTI_NON_DISPONIBILE;
+  }
+}
+
+/**
+ * Avvio pagina. L'interruttore spento esce prima di qualsiasi lettura del registro.
+ */
+export async function avviaHubTrattamenti() {
+  const stato = document.getElementById('hub-stato');
+  try {
+    await window.GFVStandaloneReady;
+  } catch (err) {
+    console.error('[trattamenti-hub] bootstrap', err);
+    if (stato) stato.textContent = 'Accesso non disponibile.';
+    return;
+  }
+
+  if (esitoHubTrattamenti(null) === 'spento') {
+    mostraNonDisponibile();
+    return;
+  }
+
+  const { getAuthInstance, onAuthStateChanged } = await import('../../../core/services/firebase-service.js');
+  const { getCurrentTenant, initializeTenantService } = await import('../../../core/services/tenant-service.js');
+  const { resolveAuthUser, loginPageUrl } = await import('../../../core/js/simulator-standalone-page.js');
+  const { resolvePath } = await import('../../../core/js/gfv-path.js');
+
+  const auth = getAuthInstance();
+  initializeTenantService();
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) user = await resolveAuthUser(auth);
+    if (!user) {
+      window.location.href = await loginPageUrl(resolvePath('../../../core/auth/login-standalone.html'));
+      return;
+    }
+    const tenant = await getCurrentTenant().catch(() => null);
+    const esito = esitoHubTrattamenti(tenant);
+    if (esito === 'spento') {
+      mostraNonDisponibile();
+      return;
+    }
+    if (esito !== 'visibile') {
+      mostraModuloDisattivo('trattamenti');
+      return;
+    }
+
+    const nome = document.getElementById('user-name');
+    if (nome) nome.textContent = user.email || user.uid;
+    mostraRegistro();
+    pubblicaTabella([], 'Caricamento dati in corso...');
+    collegaDettaglio();
+
+    let tenantId = '';
+    try {
+      const { getCurrentTenantId } = await import('../../../core/services/tenant-service.js');
+      tenantId = getCurrentTenantId() || '';
+    } catch (err) {
+      tenantId = '';
+    }
+
+    if (!binder) {
+      binder = bindReportPeriodo({
+        pageId: PAGE_ID,
+        els: {
+          selMode: document.getElementById('filter-modo-periodo'),
+          selYear: document.getElementById('filter-anno'),
+          groupYear: document.getElementById('group-year'),
+          groupFrom: document.getElementById('group-from'),
+          groupTo: document.getElementById('group-to'),
+          dateFrom: document.getElementById('date-from'),
+          dateTo: document.getElementById('date-to'),
+          periodLabel: document.getElementById('period-label')
+        },
+        getAuthIds: () => ({ tenantId, uid: user.uid }),
+        onPeriodChange: () => {
+          aggiornaFiltri();
+          disegna();
+        }
+      });
+      ['filtro-coltura', 'filtro-terreno'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('change', disegna);
+      });
+    }
+
+    try {
+      tutteLeRighe = await leggiRegistroUnico();
+    } catch (err) {
+      console.error('[trattamenti-hub] lettura registro', err);
+      tutteLeRighe = [];
+      if (stato) {
+        stato.hidden = false;
+        stato.textContent = 'Il registro non è disponibile in questo momento.';
+      }
+    }
+    aggiornaFiltri();
+    disegna();
+  });
+}

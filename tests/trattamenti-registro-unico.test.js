@@ -1,0 +1,373 @@
+/**
+ * Fase 4 — registro unico in sola lettura, dietro interruttore spento.
+ * @vitest-environment jsdom
+ */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import {
+  MODULO_TRATTAMENTI_GATING_ATTIVO,
+  MODULO_TRATTAMENTI_RETROCOMPAT_ATTIVA,
+  esitoHubTrattamenti,
+  hubTrattamentiVisibile,
+  hubTrattamentiVisibileAsync,
+  TESTO_HUB_TRATTAMENTI_NON_DISPONIBILE
+} from '../shared/js/modulo-trattamenti-gate.js';
+import { messaggioModuloDisattivo } from '../core/js/module-page-guard.js';
+import { REPORT_PERIODO_PAGINE } from '../modules/report/js/report-periodo.js';
+import {
+  REPORT_PERIODO_STORAGE_PREFIX,
+  reportPeriodoStorageKey,
+  validatePeriodoStato
+} from '../modules/report/js/report-periodo-stato.js';
+import {
+  aggregaRegistroUnico,
+  filtraRegistroUnico,
+  kpiRegistroUnico,
+  mappaPatentiniDaProfili
+} from '../modules/trattamenti/services/registro-unico.js';
+import { leggiRegistroUnico } from '../modules/trattamenti/services/registro-unico-lettura.js';
+import { htmlDettaglioRiga } from '../modules/trattamenti/js/hub-trattamenti-page.js';
+import { applicaVoceDashboardTrattamenti } from '../modules/trattamenti/js/voce-dashboard-trattamenti.js';
+
+const root = process.cwd();
+const now = new Date('2026-06-15T12:00:00Z');
+const acceso = { gatingAttivo: true };
+
+function leggi(rel) {
+  return readFileSync(join(root, rel), 'utf8');
+}
+
+const CATEGORIE = {
+  trattamento: 'trattamenti',
+  'trattamento fitosanitario': 'trattamenti',
+  concimazione: 'concimazione'
+};
+
+function base() {
+  return {
+    categoriaPerNomeTipo: CATEGORIE,
+    terreni: [
+      { id: 't1', nome: 'Nord' },
+      { id: 't2', nome: 'Sud' }
+    ],
+    macchine: [
+      { id: 'm1', nome: 'Atomizzatore', dataControlloFunzionale: '2026-03-01' }
+    ],
+    recordVigneto: [{
+      impianto: { id: 'v1', varieta: 'Sangiovese', terrenoId: 't1' },
+      trattamento: {
+        id: 'tv1',
+        lavoroId: 'lv',
+        data: '2026-05-02',
+        specieUsata: 'Vite',
+        operatore: 'Mario',
+        macchinaId: 'm1',
+        prodotti: [{ prodotto: 'Rame' }],
+        patentinoOperatore: 'AB12',
+        oraTrattamento: '06:30'
+      }
+    }],
+    recordFrutteto: [{
+      impianto: { id: 'f1', specie: 'Melo', varieta: 'Golden', terrenoId: 't2' },
+      trattamento: {
+        id: 'tf1',
+        data: '2026-05-10',
+        operatore: 'Lucia',
+        prodotti: [{ prodotto: 'Zolfo' }]
+      }
+    }],
+    recordSeminativo: [{
+      id: 'ts1',
+      lavoroId: 'ls',
+      terrenoId: 't1',
+      tipoLavoro: 'Trattamento',
+      data: '2026-06-06',
+      specieUsata: 'Grano',
+      operatore: 'Anna'
+    }],
+    recordOrticole: [{
+      id: 'to1',
+      terrenoId: 't2',
+      tipoLavoro: 'Trattamento',
+      data: '2026-07-01',
+      specieUsata: 'Pomodoro'
+    }],
+    lavori: [
+      { id: 'lv', tipoLavoro: 'Trattamento', terrenoId: 't1', dataInizio: '2026-05-02', stato: 'completato' },
+      { id: 'ls', tipoLavoro: 'Trattamento', terrenoId: 't1', dataInizio: '2026-06-06', stato: 'completato' },
+      { id: 'l-solo', tipoLavoro: 'Trattamento', terrenoId: 't2', dataInizio: '2026-06-06', stato: 'assegnato', macchinaId: 'm1' },
+      { id: 'l-conc', tipoLavoro: 'Concimazione', terrenoId: 't1', dataInizio: '2026-04-01', stato: 'completato' },
+      { id: 'l-ann', tipoLavoro: 'Trattamento', terrenoId: 't1', dataInizio: '2026-05-01', stato: 'annullato' }
+    ],
+    attivita: [
+      { id: 'a1', tipoLavoro: 'Trattamento', terrenoId: 't1', data: '2026-08-01', coltura: 'Olivo' },
+      { id: 'a-lav', tipoLavoro: 'Trattamento', terrenoId: 't1', data: '2026-05-02', lavoroId: 'lv' },
+      { id: 'a-conc', tipoLavoro: 'Concimazione', terrenoId: 't1', data: '2026-04-02' }
+    ],
+    recordSeminativoConcime: undefined
+  };
+}
+
+describe('aggregazione registro unico', () => {
+  it('unisce le quattro fonti e i lavori o attività senza scheda, senza duplicare il collegamento', () => {
+    const righe = aggregaRegistroUnico(base());
+    const fonti = righe.map((riga) => riga.fonte).sort();
+    expect(fonti).toEqual(['attivita', 'frutteto', 'lavoro', 'orticole', 'seminativo', 'vigneto']);
+    expect(righe.filter((riga) => riga.lavoroId === 'lv')).toHaveLength(1);
+    expect(righe.find((riga) => riga.lavoroId === 'lv').haRecord).toBe(true);
+    expect(righe.find((riga) => riga.lavoroId === 'lv').fonte).toBe('vigneto');
+    expect(righe.find((riga) => riga.id === 'lavoro:l-solo').haRecord).toBe(false);
+    expect(righe.find((riga) => riga.attivitaId === 'a1').fonte).toBe('attivita');
+    expect(righe.some((riga) => riga.attivitaId === 'a-lav')).toBe(false);
+    expect(righe.some((riga) => riga.data === '2026-06-06')).toBe(true);
+  });
+
+  it('esclude le concimazioni, anche se stanno nella stessa collezione', () => {
+    const dati = base();
+    dati.recordSeminativo.push({
+      id: 'conc-rec',
+      lavoroId: 'l-conc',
+      terrenoId: 't1',
+      tipoLavoro: 'Concimazione',
+      data: '2026-04-01',
+      specieUsata: 'Grano',
+      prodotti: [{ prodotto: 'Urea' }]
+    });
+    dati.recordVigneto.push({
+      impianto: { id: 'v1', varieta: 'Sangiovese', terrenoId: 't1' },
+      trattamento: { id: 'tv-conc', lavoroId: 'l-conc', data: '2026-04-01', prodotti: [{ prodotto: 'Urea' }] }
+    });
+    const righe = aggregaRegistroUnico(dati);
+    expect(righe.some((riga) => riga.id === 'conc-rec' || riga.lavoroId === 'l-conc')).toBe(false);
+    expect(righe.some((riga) => String(riga.coltura).includes('Urea') || (riga.prodotti || []).some((p) => p.prodotto === 'Urea'))).toBe(false);
+    expect(righe.some((riga) => riga.attivitaId === 'a-conc')).toBe(false);
+  });
+
+  it('esclude il fertilizzante di vigneto e frutteto anche senza lavoro collegato', () => {
+    const righe = aggregaRegistroUnico({
+      categoriaPerNomeTipo: {},
+      recordVigneto: [
+        {
+          impianto: { id: 'v1', varieta: 'Sangiovese', terrenoId: 't1' },
+          trattamento: { id: 'fert-v', data: '2026-04-01', tipoTrattamento: ' Fertilizzante ' }
+        },
+        {
+          impianto: { id: 'v1', varieta: 'Sangiovese', terrenoId: 't1' },
+          trattamento: { id: 'fit-v', data: '2026-04-03', tipoTrattamento: 'antiparassitario', specieUsata: 'Vite' }
+        }
+      ],
+      recordFrutteto: [{
+        impianto: { id: 'f1', specie: 'Melo', varieta: 'Golden', terrenoId: 't2' },
+        trattamento: { id: 'fert-f', data: '2026-04-02', tipoTrattamento: 'fertilizzante' }
+      }]
+    });
+    expect(righe.map((riga) => riga.id)).toEqual(['vigneto:fit-v']);
+    expect(righe.some((riga) => riga.id === 'vigneto:fert-v' || riga.id === 'frutteto:fert-f')).toBe(false);
+  });
+
+  it('con solo Core mostra i lavori di trattamento e ignora le fonti colturali vuote', () => {
+    const righe = aggregaRegistroUnico({
+      categoriaPerNomeTipo: CATEGORIE,
+      terreni: [{ id: 't1', nome: 'Nord' }],
+      lavori: [
+        { id: 'l1', tipoLavoro: 'Trattamento', terrenoId: 't1', dataInizio: '2026-03-15', stato: 'completato' },
+        { id: 'l2', tipoLavoro: 'Concimazione', terrenoId: 't1', dataInizio: '2026-03-16', stato: 'completato' }
+      ],
+      attivita: []
+    });
+    expect(righe).toHaveLength(1);
+    expect(righe[0].fonte).toBe('lavoro');
+    expect(righe[0].terrenoNome).toBe('Nord');
+    expect(righe[0].haRecord).toBe(false);
+    expect(righe[0].fase3).toEqual({});
+  });
+
+  it('non modifica i dati in ingresso', () => {
+    const dati = base();
+    const prima = JSON.stringify(dati);
+    aggregaRegistroUnico(dati);
+    expect(JSON.stringify(dati)).toBe(prima);
+  });
+});
+
+describe('filtri e periodo condiviso', () => {
+  const righe = aggregaRegistroUnico(base());
+
+  it('filtra per coltura, terreno e periodo', () => {
+    expect(filtraRegistroUnico(righe, { coltura: 'Grano' }).map((riga) => riga.fonte)).toEqual(['seminativo']);
+    expect(filtraRegistroUnico(righe, { terrenoId: 't2' }).every((riga) => riga.terrenoId === 't2')).toBe(true);
+    const maggio = filtraRegistroUnico(righe, { dal: '2026-05-01', al: '2026-05-31' });
+    expect(maggio.map((riga) => riga.data).sort()).toEqual(['2026-05-02', '2026-05-10']);
+    expect(kpiRegistroUnico(maggio).totale).toBe(2);
+  });
+
+  it('usa la stessa chiave gfv_report_periodo_v1 e le stesse modalità di statistiche', () => {
+    expect(REPORT_PERIODO_STORAGE_PREFIX).toBe('gfv_report_periodo_v1');
+    expect(reportPeriodoStorageKey('tenant-a', 'uid-b')).toBe('gfv_report_periodo_v1:tenant-a:uid-b');
+    expect([...REPORT_PERIODO_PAGINE.trattamenti.modi]).toEqual([...REPORT_PERIODO_PAGINE.statistiche.modi]);
+    expect(REPORT_PERIODO_PAGINE.trattamenti.anniN).toBe(REPORT_PERIODO_PAGINE.statistiche.anniN);
+    expect(validatePeriodoStato('trattamenti', { modo: 'solar', anno: 2026 }, now))
+      .toEqual(validatePeriodoStato('statistiche', { modo: 'solar', anno: 2026 }, now));
+    expect(leggi('modules/trattamenti/js/hub-trattamenti-page.js')).toContain("pageId: PAGE_ID");
+    expect(leggi('modules/trattamenti/js/hub-trattamenti-page.js')).toContain("const PAGE_ID = 'trattamenti'");
+  });
+});
+
+describe('visibilità hub e voce dashboard', () => {
+  it('interruttore spento: hub e voce nascosti, anche se il modulo è nel tenant', async () => {
+    const tenant = { modules: ['trattamenti'] };
+    expect(MODULO_TRATTAMENTI_GATING_ATTIVO).toBe(false);
+    expect(MODULO_TRATTAMENTI_RETROCOMPAT_ATTIVA).toBe(false);
+    expect(esitoHubTrattamenti(tenant, now)).toBe('spento');
+    expect(hubTrattamentiVisibile(tenant, now)).toBe(false);
+    expect(await hubTrattamentiVisibileAsync({ tenant, now })).toBe(false);
+    expect(TESTO_HUB_TRATTAMENTI_NON_DISPONIBILE).toMatch(/non è ancora disponibile/);
+
+    document.body.innerHTML = '<div id="root"><div class="dashboard-module-entry-grid"></div></div>';
+    const root = document.getElementById('root');
+    expect(await applicaVoceDashboardTrattamenti(root, { tenant, now })).toBe(false);
+    expect(root.querySelector('[data-gfv-voce-trattamenti]')).toBeNull();
+    expect(leggi('core/js/dashboard-sections.js')).not.toContain('trattamenti-hub-standalone');
+  });
+
+  it('interruttore acceso e modulo attivo: voce visibile', async () => {
+    const tenant = { modules: ['trattamenti'] };
+    expect(esitoHubTrattamenti(tenant, now, acceso)).toBe('visibile');
+    expect(hubTrattamentiVisibile(tenant, now, acceso)).toBe(true);
+    document.body.innerHTML = '<div id="root"><nav class="dashboard-module-menu__nav"></nav></div>';
+    const root = document.getElementById('root');
+    expect(await applicaVoceDashboardTrattamenti(root, { ...acceso, tenant, now })).toBe(true);
+    expect(root.querySelector('[data-gfv-voce-trattamenti]')).toBeTruthy();
+  });
+
+  it('interruttore acceso senza modulo: guard con messaggio, voce assente', async () => {
+    const tenant = { modules: ['vigneto'] };
+    expect(esitoHubTrattamenti(tenant, now, acceso)).toBe('senza-modulo');
+    expect(messaggioModuloDisattivo('trattamenti')).toMatch(/non è attivo/);
+    document.body.innerHTML = '<div id="root"></div>';
+    expect(await applicaVoceDashboardTrattamenti(document.getElementById('root'), { ...acceso, tenant, now })).toBe(false);
+    expect(document.querySelector('[data-gfv-voce-trattamenti]')).toBeNull();
+  });
+});
+
+describe('campi Fase 3 e sola lettura', () => {
+  it('mostra i campi Fase 3 solo se presenti', () => {
+    const conCampi = aggregaRegistroUnico(base()).find((riga) => riga.fonte === 'vigneto');
+    expect(conCampi.fase3.patentinoOperatore).toBe('AB12');
+    expect(conCampi.fase3.oraTrattamento).toBe('06:30');
+    expect(conCampi.fase3.dataControlloFunzionale).toBe('2026-03-01');
+    expect(conCampi.fase3.parcella).toBeUndefined();
+    expect(conCampi.operatore).toBe('Mario');
+    expect(conCampi.macchinaNome).toBe('Atomizzatore');
+
+    const senza = aggregaRegistroUnico(base()).find((riga) => riga.fonte === 'frutteto');
+    expect(senza.fase3).toEqual({});
+    const dettaglioSenza = htmlDettaglioRiga(senza);
+    expect(dettaglioSenza).not.toMatch(/Patentino|EPPO|BBCH|Parcella|Controllo funzionale/);
+    const dettaglioCon = htmlDettaglioRiga(conCampi);
+    expect(dettaglioCon).toContain('AB12');
+    expect(dettaglioCon).toContain('Patentino operatore');
+    expect(dettaglioCon).not.toContain('Parcella');
+    expect(dettaglioCon).toContain('lv');
+  });
+
+  it('usa il patentino di anagrafica solo se il trattamento non ne ha uno', async () => {
+    const profili = [
+      { id: 'op1', userId: 'op1', numeroPatentino: 'PAT-99' },
+      { id: 'op-vuoto', numeroPatentino: '   ' },
+      { id: 'op-nullo', numeroPatentino: null }
+    ];
+    expect(mappaPatentiniDaProfili(profili)).toEqual({ op1: 'PAT-99' });
+
+    const lettriciVuote = {
+      frutteto: async () => [],
+      seminativo: async () => [],
+      orticole: async () => [],
+      attivita: async () => [],
+      terreni: async () => [{ id: 't1', nome: 'Nord' }],
+      macchine: async () => [],
+      campagneSeminativo: async () => [],
+      campagneOrticole: async () => [],
+      categoriaPerNomeTipo: async () => ({ trattamento: 'trattamenti' })
+    };
+    const lavori = async () => [
+      { id: 'lv', tipoLavoro: 'Trattamento', terrenoId: 't1', dataInizio: '2026-05-02', operaioId: 'op1', stato: 'completato' },
+      { id: 'lv2', tipoLavoro: 'Trattamento', terrenoId: 't1', dataInizio: '2026-05-03', operaioId: 'op1', stato: 'completato' }
+    ];
+    const vigneto = async () => ([
+      {
+        impianto: { id: 'v1', varieta: 'Sangiovese', terrenoId: 't1' },
+        trattamento: { id: 'tv-no', data: '2026-05-02', lavoroId: 'lv', tipoTrattamento: 'antiparassitario' }
+      },
+      {
+        impianto: { id: 'v1', varieta: 'Sangiovese', terrenoId: 't1' },
+        trattamento: {
+          id: 'tv-si',
+          data: '2026-05-03',
+          lavoroId: 'lv2',
+          tipoTrattamento: 'antiparassitario',
+          patentinoOperatore: 'GIA-SALVATO'
+        }
+      }
+    ]);
+    const righe = await leggiRegistroUnico({
+      lettrici: { ...lettriciVuote, vigneto, lavori, profili: async () => profili }
+    });
+    const senza = righe.find((riga) => riga.lavoroId === 'lv');
+    const conSalvato = righe.find((riga) => riga.lavoroId === 'lv2');
+    expect(senza.fase3.numeroPatentino).toBe('PAT-99');
+    expect(senza.fase3.patentinoOperatore).toBeUndefined();
+    expect(conSalvato.fase3.patentinoOperatore).toBe('GIA-SALVATO');
+    expect(conSalvato.fase3.numeroPatentino).toBeUndefined();
+
+    const senzaProfili = await leggiRegistroUnico({
+      lettrici: {
+        ...lettriciVuote,
+        vigneto,
+        lavori,
+        profili: async () => { throw new Error('profili non disponibili'); }
+      }
+    });
+    expect(senzaProfili.find((riga) => riga.lavoroId === 'lv').fase3).toEqual({});
+  });
+
+  it('una fonte che fallisce non blocca le altre e non scrive', async () => {
+    const scritture = [];
+    const righe = await leggiRegistroUnico({
+      lettrici: {
+        vigneto: async () => { throw new Error('permesso vigneto'); },
+        frutteto: async () => [],
+        seminativo: async () => [],
+        orticole: async () => [],
+        lavori: async () => [{ id: 'l1', tipoLavoro: 'Trattamento', terrenoId: 't1', dataInizio: '2026-03-01', stato: 'completato' }],
+        attivita: async () => [],
+        terreni: async () => [{ id: 't1', nome: 'Nord' }],
+        macchine: async () => [],
+        campagneSeminativo: async () => { throw new Error('modulo assente'); },
+        campagneOrticole: async () => [],
+        categoriaPerNomeTipo: async () => ({ trattamento: 'trattamenti' })
+      }
+    });
+    expect(righe).toHaveLength(1);
+    expect(righe[0].terrenoNome).toBe('Nord');
+    expect(scritture).toEqual([]);
+  });
+
+  it('i file del registro non contengono scritture né export nuovi', () => {
+    const file = [
+      'modules/trattamenti/services/registro-unico.js',
+      'modules/trattamenti/services/registro-unico-lettura.js',
+      'modules/trattamenti/js/hub-trattamenti-page.js',
+      'modules/trattamenti/views/trattamenti-hub-standalone.html'
+    ];
+    for (const rel of file) {
+      const src = leggi(rel);
+      expect(src).not.toMatch(/createDocument|updateDocument|setDoc|addDoc|deleteDocument|writeBatch|collectionGroup/);
+      expect(src).not.toMatch(/exceljs|jspdf|xlsx/i);
+    }
+    expect(leggi('modules/trattamenti/services/registro-unico-lettura.js')).toContain('getTrattamenti');
+    expect(leggi('modules/trattamenti/services/registro-unico-lettura.js')).toContain('getAllLavori');
+    expect(leggi('core/js/dashboard-controller.js')).toContain('applicaVoceDashboardTrattamenti');
+  });
+});

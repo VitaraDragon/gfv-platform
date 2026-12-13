@@ -1,5 +1,5 @@
 /**
- * Logica di periodo condivisa per le viste Report (+ Entrate e Statistiche core).
+ * Logica di periodo condivisa per le viste Report (+ Entrate, Statistiche e hub Trattamenti).
  * Solo ciò che oggi differisce tra pagine è in REPORT_PERIODO_PAGINE.
  * Gli helper di confini restano in report-time-range.js (non modificarli qui).
  */
@@ -109,6 +109,12 @@ export const REPORT_PERIODO_PAGINE = Object.freeze({
     custom: CUSTOM_MIGRATE
   }),
   statistiche: Object.freeze({
+    modi: MODI_4,
+    anniN: 12,
+    custom: CUSTOM_MIGRATE
+  }),
+  /** Hub registro unico. Stesse 4 modalità di statistiche; la chiave storage resta gfv_report_periodo_v1. */
+  trattamenti: Object.freeze({
     modi: MODI_4,
     anniN: 12,
     custom: CUSTOM_MIGRATE
