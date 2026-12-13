@@ -291,12 +291,15 @@ describe('visibilità con l’interruttore', () => {
   it('spento: nessun export nuovo; acceso: solo A senza modulo, B con modulo', async () => {
     const conModulo = { modules: ['trattamenti'] };
     const senza = { modules: ['vigneto'] };
-    expect(MODULO_TRATTAMENTI_GATING_ATTIVO).toBe(false);
+    const spento = { gatingAttivo: false };
+    expect(MODULO_TRATTAMENTI_GATING_ATTIVO).toBe(true);
     expect(MODULO_TRATTAMENTI_RETROCOMPAT_ATTIVA).toBe(false);
-    expect(esitoExportTrattamenti(conModulo, now)).toBe('spento');
-    expect(exportBaseTrattamentiVisibile(conModulo, now)).toBe(false);
-    expect(exportRegistroUeVisibile(conModulo, now)).toBe(false);
-    expect(await esitoExportTrattamentiAsync({ tenant: conModulo, now })).toBe('spento');
+    expect(esitoExportTrattamenti(conModulo, now)).toBe('registro');
+    expect(esitoExportTrattamenti(senza, now)).toBe('base');
+    expect(esitoExportTrattamenti(conModulo, now, spento)).toBe('spento');
+    expect(exportBaseTrattamentiVisibile(conModulo, now, spento)).toBe(false);
+    expect(exportRegistroUeVisibile(conModulo, now, spento)).toBe(false);
+    expect(await esitoExportTrattamentiAsync({ tenant: conModulo, now, ...spento })).toBe('spento');
 
     expect(esitoExportTrattamenti(senza, now, acceso)).toBe('base');
     expect(exportBaseTrattamentiVisibile(senza, now, acceso)).toBe(true);

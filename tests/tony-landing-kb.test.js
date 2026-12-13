@@ -280,7 +280,9 @@ describe('5 — Parole vietate e frasi pericolose', () => {
       expect(low).not.toContain('registro io');
     }
     expect(kb.TESTO_KB.toLowerCase()).not.toContain('trattament');
-    expect(kb.ELENCO_MODULI_KB.toLowerCase()).not.toContain('trattament');
+    expect(kb.ELENCO_MODULI_KB).toContain('Trattamenti:');
+    const altreRighe = kb.ELENCO_MODULI_KB.split('\n').filter((riga) => !riga.startsWith('- Trattamenti:'));
+    expect(altreRighe.join('\n').toLowerCase()).not.toContain('trattament');
     expect(kb.TESTO_KB).not.toContain('[DA CONFERMARE');
     expect(kb.TESTO_KB).not.toContain('{{');
     expect(kb.ELENCO_MODULI_KB).not.toContain('{{');

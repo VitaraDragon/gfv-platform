@@ -5,6 +5,11 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+vi.mock('../core/services/tenant-service.js', () => ({
+  getCurrentTenantId: () => 't1',
+  getCurrentTenant: async () => ({ modules: ['trattamenti'], moduleTrials: {} })
+}));
 import { dataGiorno } from '../shared/js/registro-trattamenti-conformita.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

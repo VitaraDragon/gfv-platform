@@ -77,7 +77,8 @@ describe('tipo/miscela dopo caricamento tipi tardivo', () => {
       new Map()
     );
     expect(document.getElementById('lavoro-tipo-lavoro').value).toBe('Trattamento Insetticida Manuale');
-    aggiornaSezioneMiscelaLavoro();
+    const conModulo = { tenant: { modules: ['trattamenti'], moduleTrials: {} } };
+    aggiornaSezioneMiscelaLavoro(conModulo);
     expect(document.getElementById('lavoro-miscela-section').style.display).toBe('block');
 
     scriviMiscelaNelForm({
@@ -94,7 +95,7 @@ describe('tipo/miscela dopo caricamento tipi tardivo', () => {
     expect(document.getElementById('tipo-lavoro-group').style.display).not.toBe('none');
     expect(document.getElementById('lavoro-miscela-prodotto').value).toBe('p1');
     expect(document.getElementById('lavoro-miscela-dose-ha').value).toBe('1.5');
-    aggiornaSezioneMiscelaLavoro();
+    aggiornaSezioneMiscelaLavoro(conModulo);
     expect(document.getElementById('lavoro-miscela-section').style.display).toBe('block');
   });
 

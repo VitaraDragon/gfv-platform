@@ -1,6 +1,6 @@
 /**
- * Fase 6 — schede etichetta e sorgenti, interruttore spento.
- * I casi con interruttore acceso passano options.gatingAttivo.
+ * Fase 6 — schede etichetta e sorgenti.
+ * I casi con interruttore spento passano gatingAttivo: false.
  * @vitest-environment jsdom
  */
 import { readFileSync } from 'node:fs';
@@ -49,6 +49,7 @@ import {
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const lettaIl = '2026-12-13T10:00:00.000Z';
+const spento = { gatingAttivo: false };
 const accesoSenza = { gatingAttivo: true, tenant: { modules: [], moduleTrials: {} } };
 const accesoCon = { gatingAttivo: true, tenant: { modules: ['trattamenti'], moduleTrials: {} } };
 
@@ -81,19 +82,19 @@ function schedaSporca() {
 }
 
 describe('gate Fase 6', () => {
-  it('costanti spente', () => {
-    expect(MODULO_TRATTAMENTI_GATING_ATTIVO).toBe(false);
+  it('interruttore acceso e retrocompatibilità spenta', () => {
+    expect(MODULO_TRATTAMENTI_GATING_ATTIVO).toBe(true);
     expect(MODULO_TRATTAMENTI_RETROCOMPAT_ATTIVA).toBe(false);
   });
 
   it('interruttore spento: nessuna gestione schede, Leggi scheda resta disponibile', async () => {
-    expect(schedeEtichettaVisibili(null)).toBe(false);
-    expect(schedeEtichettaVisibili({ modules: ['trattamenti'] })).toBe(false);
-    expect(leggiSchedaTrattamentiDisponibile(null)).toBe(true);
-    expect(leggiSchedaTrattamentiDisponibile({ modules: [] })).toBe(true);
-    expect(await schedeEtichettaVisibiliAsync()).toBe(false);
-    expect(await leggiSchedaTrattamentiDisponibileAsync()).toBe(true);
-    expect(htmlMetaRegistro({ avversita: 'Oidio' })).toContain('Leggi scheda');
+    expect(schedeEtichettaVisibili(null, new Date(), spento)).toBe(false);
+    expect(schedeEtichettaVisibili({ modules: ['trattamenti'] }, new Date(), spento)).toBe(false);
+    expect(leggiSchedaTrattamentiDisponibile(null, new Date(), spento)).toBe(true);
+    expect(leggiSchedaTrattamentiDisponibile({ modules: [] }, new Date(), spento)).toBe(true);
+    expect(await schedeEtichettaVisibiliAsync(spento)).toBe(false);
+    expect(await leggiSchedaTrattamentiDisponibileAsync(spento)).toBe(true);
+    expect(htmlMetaRegistro({ avversita: 'Oidio' }, spento)).toContain('Leggi scheda');
     expect(leggi('modules/trattamenti/views/trattamenti-hub-standalone.html')).not.toContain('Schede etichetta');
     expect(leggi('modules/trattamenti/views/trattamenti-hub-standalone.html')).not.toContain('schede-etichetta');
   });
@@ -126,7 +127,8 @@ describe('gate Fase 6', () => {
     expect(opzioniSenza.tenant).toBeUndefined();
     expect(htmlMetaRegistro({ prodotto: 'Rame' }, opzioniCon)).toContain('Leggi scheda');
     expect(htmlMetaRegistro({ prodotto: 'Rame' }, opzioniSenza)).not.toContain('Leggi scheda');
-    expect(htmlMetaRegistro({ prodotto: 'Rame' }, { categoria: 'trattamenti', moduloAttivo: false })).toContain('Leggi scheda');
+    expect(htmlMetaRegistro({ prodotto: 'Rame' }, { categoria: 'trattamenti', moduloAttivo: false })).not.toContain('Leggi scheda');
+    expect(htmlMetaRegistro({ prodotto: 'Rame' }, { categoria: 'trattamenti', moduloAttivo: false, ...spento })).toContain('Leggi scheda');
 
     expect(leggi('modules/orticole/js/trattamenti-page.js')).toContain(
       "registro.categoria === 'trattamenti' ? htmlMetaRegistro(row, { moduloAttivo: moduloTrattamentiAttivo })"
@@ -156,7 +158,7 @@ describe('gate Fase 6', () => {
     document.querySelectorAll('.btn-leggi-scheda').forEach((btn) => {
       expect(btn.hidden).toBe(true);
     });
-    aggiornaSezioneMiscelaLavoro();
+    aggiornaSezioneMiscelaLavoro(spento);
     document.querySelectorAll('.btn-leggi-scheda').forEach((btn) => {
       expect(btn.hidden).toBe(false);
     });
@@ -286,7 +288,7 @@ describe('sorgenti', () => {
 
   it('condivisione spenta e nessuna collezione globale letta o scritta', () => {
     expect(CONDIVISIONE_ETICHETTE_TRA_AZIENDE_ATTIVA).toBe(false);
-    expect(SCRITTURA_SCHEDE_ETICHETTA_PUBBLICATA).toBe(false);
+    expect(SCRITTURA_SCHEDE_ETICHETTA_PUBBLICATA).toBe(true);
     expect(accessoCollezioneEtichette('schedeEtichetta')).toEqual({
       eseguita: false,
       motivo: 'collezione non privata'
@@ -307,7 +309,15 @@ describe('sorgenti', () => {
 
     const sorgenti = leggi('shared/js/scheda-etichetta-sorgenti.js');
     expect(sorgenti).not.toMatch(/getDocs|getDoc|setDoc|addDoc|collection\(|firebase-service/);
-    expect(leggi('firestore.rules')).not.toContain('schedeEtichetta');
+    const rules = leggi('firestore.rules');
+    const dopoSchede = rules.split('match /tenants/{tenantId}/schedeEtichetta/{schedaId} {')[1];
+    expect(dopoSchede).toBeTruthy();
+    const bloccoSchede = dopoSchede.slice(0, dopoSchede.indexOf('\n    }'));
+    expect(bloccoSchede).toContain('allow read: if isAuthenticated() && belongsToTenant(tenantId);');
+    expect(bloccoSchede).toContain('allow create, update, delete: if isAuthenticated() && belongsToTenant(tenantId) && isManagerOrAdmin(tenantId);');
+    const dopoProfili = rules.split('match /tenants/{tenantId}/profiliManodopera/{userId} {')[1];
+    const bloccoProfili = dopoProfili.slice(0, dopoProfili.indexOf('\n    }'));
+    expect(bloccoProfili).toContain('isManagerOrAdmin(tenantId) || request.auth.uid == userId');
     expect(leggi('storage.rules')).not.toContain('schedeEtichetta');
   });
 });
@@ -335,7 +345,7 @@ describe('gestione schede e testi', () => {
 
   it('interruttore spento: non monta e non carica', async () => {
     const carica = vi.fn(async () => []);
-    const esito = await montaSchedeEtichetta(document, { caricaElenco: carica });
+    const esito = await montaSchedeEtichetta(document, { ...spento, caricaElenco: carica });
     expect(esito).toEqual({ montata: false, caricato: false });
     expect(carica).not.toHaveBeenCalled();
     expect(document.getElementById('schede-etichetta')).toBeNull();
