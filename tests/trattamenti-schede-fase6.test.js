@@ -10,9 +10,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AVVISO_ETICHETTA_FA_FEDE } from '../shared/js/registro-trattamenti-fonte.js';
 import { preparaEtichetta } from '../shared/js/registro-trattamenti-etichetta.js';
 import { htmlMetaRegistro } from '../shared/js/registro-trattamenti-form.js';
+import { aggiornaSezioneMiscelaLavoro } from '../shared/js/registro-trattamenti-lavoro.js';
 import {
   MODULO_TRATTAMENTI_GATING_ATTIVO,
   MODULO_TRATTAMENTI_RETROCOMPAT_ATTIVA,
+  isModuloTrattamentiAttivoAsync,
   leggiSchedaTrattamentiDisponibile,
   leggiSchedaTrattamentiDisponibileAsync,
   schedeEtichettaVisibili,
@@ -113,6 +115,51 @@ describe('gate Fase 6', () => {
     expect(senza).not.toContain('Leggi scheda');
     const concimazione = htmlMetaRegistro({}, { categoria: 'concimazione', ...accesoSenza });
     expect(concimazione).toContain('Leggi scheda');
+  });
+
+  it('le pagine usano lo stato già letto: Leggi scheda segue il modulo senza ridare il tenant al helper', async () => {
+    const conModulo = await isModuloTrattamentiAttivoAsync(accesoCon);
+    const senzaModulo = await isModuloTrattamentiAttivoAsync(accesoSenza);
+    const opzioniCon = { categoria: 'trattamenti', moduloAttivo: conModulo, gatingAttivo: true };
+    const opzioniSenza = { categoria: 'trattamenti', moduloAttivo: senzaModulo, gatingAttivo: true };
+    expect(opzioniCon.tenant).toBeUndefined();
+    expect(opzioniSenza.tenant).toBeUndefined();
+    expect(htmlMetaRegistro({ prodotto: 'Rame' }, opzioniCon)).toContain('Leggi scheda');
+    expect(htmlMetaRegistro({ prodotto: 'Rame' }, opzioniSenza)).not.toContain('Leggi scheda');
+    expect(htmlMetaRegistro({ prodotto: 'Rame' }, { categoria: 'trattamenti', moduloAttivo: false })).toContain('Leggi scheda');
+
+    expect(leggi('modules/orticole/js/trattamenti-page.js')).toContain(
+      "registro.categoria === 'trattamenti' ? htmlMetaRegistro(row, { moduloAttivo: moduloTrattamentiAttivo })"
+    );
+    expect(leggi('modules/seminativo/js/trattamenti-page.js')).toContain(
+      "registro.categoria === 'trattamenti' ? htmlMetaRegistro(row, { moduloAttivo: moduloTrattamentiAttivo })"
+    );
+    expect(leggi('shared/js/trattamenti-coltura-page.js')).toContain(
+      'htmlMetaRegistro(r, { moduloAttivo: moduloTrattamentiAttivo })'
+    );
+    expect(leggi('modules/vigneto/js/trattamenti-page.js')).toContain('trattamenti-coltura-page.js');
+    expect(leggi('modules/frutteto/js/trattamenti-page.js')).toContain('trattamenti-coltura-page.js');
+    expect(leggi('shared/js/registro-trattamenti-lavoro.js')).not.toContain('leggiSchedaTrattamentiDisponibile');
+
+    document.body.innerHTML = `
+      <section id="lavoro-miscela-section" style="display:block">
+        <button type="button" id="btn-leggi-scheda-miscela" class="btn-leggi-scheda">Leggi scheda</button>
+        <button type="button" class="btn-leggi-scheda">Leggi scheda</button>
+      </section>
+      <select id="lavoro-tipo-lavoro"><option selected>Trattamento antiparassitario</option></select>
+    `;
+    aggiornaSezioneMiscelaLavoro({ gatingAttivo: true, tenant: accesoCon.tenant });
+    document.querySelectorAll('.btn-leggi-scheda').forEach((btn) => {
+      expect(btn.hidden).toBe(false);
+    });
+    aggiornaSezioneMiscelaLavoro({ gatingAttivo: true, tenant: accesoSenza.tenant });
+    document.querySelectorAll('.btn-leggi-scheda').forEach((btn) => {
+      expect(btn.hidden).toBe(true);
+    });
+    aggiornaSezioneMiscelaLavoro();
+    document.querySelectorAll('.btn-leggi-scheda').forEach((btn) => {
+      expect(btn.hidden).toBe(false);
+    });
   });
 });
 
@@ -352,8 +399,8 @@ describe('confini', () => {
       expect(src).not.toContain('scheda-etichetta');
       expect(src).not.toContain('schedeEtichettaVisibili');
     });
-    expect(leggi('modules/orticole/js/trattamenti-page.js')).toContain("registro.categoria === 'trattamenti' ? htmlMetaRegistro(row)");
-    expect(leggi('modules/seminativo/js/trattamenti-page.js')).toContain("registro.categoria === 'trattamenti' ? htmlMetaRegistro(row)");
+    expect(leggi('modules/orticole/js/trattamenti-page.js')).toContain("registro.categoria === 'trattamenti' ? htmlMetaRegistro(row, { moduloAttivo: moduloTrattamentiAttivo })");
+    expect(leggi('modules/seminativo/js/trattamenti-page.js')).toContain("registro.categoria === 'trattamenti' ? htmlMetaRegistro(row, { moduloAttivo: moduloTrattamentiAttivo })");
   });
 
   it('i file nuovi non usano la parola consigliato', () => {

@@ -317,7 +317,7 @@ function renderProdottiTrattamento(rows, prodottiAnagrafica) {
                     <option value="">— Seleziona o Altro —</option>${opts}
                 </select>
                 <input type="text" class="prodotto-nome-altro" data-idx="${idx}" placeholder="Nome se Altro" value="${isAltro ? (r.prodotto || '').replace(/"/g, '&quot;') : ''}" style="margin-top: 4px; width: 100%; max-width: 180px; display: ${isAltro ? 'block' : 'none'};">
-                ${htmlMetaRegistro(r)}
+                ${htmlMetaRegistro(r, { moduloAttivo: moduloTrattamentiAttivo })}
             </td>
             <td style="padding: 6px 8px;"><input type="number" class="prodotto-dosaggio" data-idx="${idx}" min="0" step="0.001" value="${(r.dosaggio != null && Number.isFinite(Number(r.dosaggio))) ? r.dosaggio : ''}" style="width: 65px; max-width: 75px; box-sizing: border-box;"><span class="registro-pallino-riga" data-idx="${idx}"></span></td>
             <td style="padding: 6px 8px;"><span class="prodotto-unita" data-idx="${idx}">${unita}</span><select class="prodotto-unita-scelta" data-idx="${idx}" hidden aria-label="Unità della dose"><option value="">Unità</option><option value="kg">kg</option><option value="l">L</option><option value="g">g</option><option value="ml">ml</option></select></td>

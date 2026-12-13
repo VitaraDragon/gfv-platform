@@ -445,7 +445,7 @@ function renderProdottiTrattamento(rows) {
           <option value="">— Seleziona o Altro —</option>${opts}
         </select>
         <input type="text" class="prodotto-nome-altro" data-idx="${idx}" placeholder="Nome se Altro" value="${altro ? escapeHtml(row.prodotto) : ''}" style="margin-top:4px;display:${altro ? 'block' : 'none'};width:100%">
-        ${registro.categoria === 'trattamenti' ? htmlMetaRegistro(row) : ''}
+        ${registro.categoria === 'trattamenti' ? htmlMetaRegistro(row, { moduloAttivo: moduloTrattamentiAttivo }) : ''}
       </td>
       <td><input type="number" class="prodotto-dosaggio" data-idx="${idx}" min="0" step="0.001" value="${dose != null ? dose : ''}" style="width:75px"><span class="registro-pallino-riga" data-idx="${idx}"></span></td>
       <td><span class="prodotto-unita">${escapeHtml(unita)}</span><select class="prodotto-unita-scelta" data-idx="${idx}" hidden aria-label="Unità della dose"><option value="">Unità</option><option value="kg">kg</option><option value="l">L</option><option value="g">g</option><option value="ml">ml</option></select></td>

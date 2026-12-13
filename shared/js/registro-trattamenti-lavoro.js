@@ -21,7 +21,7 @@ import {
   numeroFileEtichetta,
   preparaEtichetta
 } from './registro-trattamenti-etichetta.js';
-import { leggiSchedaTrattamentiDisponibile, moduloTrattamentiAttivoNota } from './modulo-trattamenti-gate.js';
+import { moduloTrattamentiAttivoNota } from './modulo-trattamenti-gate.js';
 
 function esc(value) {
   return String(value == null ? '' : value)
@@ -94,8 +94,9 @@ export function aggiornaSezioneMiscelaLavoro(options = {}) {
   const visibile = attivo && tipoLavoroETrattamento(nome);
   section.style.display = visibile ? 'block' : 'none';
   const btnScheda = document.getElementById('btn-leggi-scheda-miscela');
-  const optsScheda = options || {};
-  const schedaDisponibile = leggiSchedaTrattamentiDisponibile(optsScheda.tenant, optsScheda.now, optsScheda);
+  // Stesso stato già risolto sopra (tenant nelle opzioni, oppure cache della lettura async).
+  // Una seconda chiamata senza tenant, a interruttore acceso, nasconderebbe il pulsante.
+  const schedaDisponibile = attivo;
   if (btnScheda) btnScheda.hidden = !schedaDisponibile;
   section.querySelectorAll('.btn-leggi-scheda').forEach((btn) => {
     btn.hidden = !schedaDisponibile;

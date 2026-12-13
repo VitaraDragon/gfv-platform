@@ -35,7 +35,10 @@ import {
   limitiDoseDaScheda,
   testoConsultaEtichetta
 } from './registro-trattamenti-etichetta.js';
-import { leggiSchedaTrattamentiDisponibile } from './modulo-trattamenti-gate.js';
+import {
+  MODULO_TRATTAMENTI_GATING_ATTIVO,
+  leggiSchedaTrattamentiDisponibile
+} from './modulo-trattamenti-gate.js';
 import {
   htmlBannerConformita,
   htmlPallinoCampo,
@@ -135,12 +138,28 @@ export function leggiRegistroRiga(tr) {
   }
 }
 
+/**
+ * Categoria trattamenti: se la pagina ha già letto il gate, usa quel flag.
+ * Senza tenant e senza flag, a interruttore acceso, il helper sincrono direbbe no.
+ * Interruttore spento: il pulsante resta, anche se il flag non c'è.
+ * @param {object} opts
+ * @returns {boolean}
+ */
+function leggiSchedaDaStatoPagina(opts) {
+  if (opts.tenant === undefined && Object.prototype.hasOwnProperty.call(opts, 'moduloAttivo')) {
+    const gatingAttivo = opts.gatingAttivo ?? MODULO_TRATTAMENTI_GATING_ATTIVO;
+    if (!gatingAttivo) return true;
+    return opts.moduloAttivo === true;
+  }
+  return leggiSchedaTrattamentiDisponibile(opts.tenant, opts.now, opts);
+}
+
 export function htmlMetaRegistro(registro, opzioni) {
   const opts = opzioni && typeof opzioni === 'object' ? opzioni : {};
   const categoria = opts.categoria;
   const mostraScheda = categoria && categoria !== 'trattamenti'
     ? true
-    : leggiSchedaTrattamentiDisponibile(opts.tenant, opts.now, opts);
+    : leggiSchedaDaStatoPagina(opts);
   const bottone = mostraScheda
     ? '<div><button type="button" class="btn btn-sm btn-secondary btn-leggi-scheda">Leggi scheda</button></div>'
     : '';
