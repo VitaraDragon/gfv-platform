@@ -1,6 +1,6 @@
 /**
  * Fase 2 — Opzione A dietro interruttore spento.
- * I casi con interruttore acceso passano options.gatingAttivo. Le costanti restano false.
+ * I casi con interruttore spento passano gatingAttivo: false. La costante di produzione è accesa.
  * @vitest-environment jsdom
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -164,7 +164,7 @@ async function apiFase2() {
   };
 }
 
-const spento = {};
+const spento = { gatingAttivo: false };
 const accesoSenza = { gatingAttivo: true, tenant: { modules: [], moduleTrials: {} } };
 const accesoCon = { gatingAttivo: true, tenant: { modules: ['trattamenti'], moduleTrials: {} } };
 const accesoProva = {
@@ -193,19 +193,18 @@ function lavoroBase(overrides = {}) {
 }
 
 describe('helper Fase 2', () => {
-  it('le costanti restano spente', () => {
-    expect(MODULO_TRATTAMENTI_GATING_ATTIVO).toBe(false);
+  it('interruttore acceso e retrocompatibilità spenta', () => {
+    expect(MODULO_TRATTAMENTI_GATING_ATTIVO).toBe(true);
     expect(MODULO_TRATTAMENTI_RETROCOMPAT_ATTIVA).toBe(false);
   });
 
   it('interruttore spento: true senza leggere il tenant', async () => {
     const fase2 = await apiFase2();
     getCurrentTenant.mockClear();
-    expect(await fase2.isModuloTrattamentiAttivoAsync()).toBe(true);
     expect(await fase2.isModuloTrattamentiAttivoAsync(spento)).toBe(true);
     expect(getCurrentTenant).not.toHaveBeenCalled();
-    expect(await fase2.creaRecordFitosanitarioDaLavoroConsentito('trattamenti')).toBe(true);
-    expect(await fase2.creaRecordFitosanitarioDaLavoroConsentito('concimazione')).toBe(true);
+    expect(await fase2.creaRecordFitosanitarioDaLavoroConsentito('trattamenti', spento)).toBe(true);
+    expect(await fase2.creaRecordFitosanitarioDaLavoroConsentito('concimazione', spento)).toBe(true);
   });
 
   it('acceso: pagato, prova e assente; errore di lettura → false', async () => {
@@ -240,7 +239,7 @@ describe('helper Fase 2', () => {
   it('allineamento: spento non salta e non risolve la categoria; acceso salta solo i fitosanitari', async () => {
     const fase2 = await apiFase2();
     const risolvi = vi.fn(async () => 'trattamenti');
-    expect(await fase2.valutaAllineamentoTrattamentoCollegato('x', risolvi)).toEqual({ salta: false });
+    expect(await fase2.valutaAllineamentoTrattamentoCollegato('x', risolvi, spento)).toEqual({ salta: false });
     expect(risolvi).not.toHaveBeenCalled();
     expect(await fase2.valutaAllineamentoTrattamentoCollegato('x', risolvi, { ...accesoSenza, codiceCategoria: 'trattamenti' })).toEqual({ salta: true });
     expect(await fase2.valutaAllineamentoTrattamentoCollegato('x', risolvi, { ...accesoSenza, codiceCategoria: 'concimazione' })).toEqual({ salta: false });
@@ -270,7 +269,7 @@ describe('modale lavoro', () => {
   });
 
   it('interruttore spento: la sezione miscela resta visibile', () => {
-    const esito = aggiornaSezioneMiscelaLavoro();
+    const esito = aggiornaSezioneMiscelaLavoro(spento);
     expect(esito.visibile).toBe(true);
     expect(document.getElementById('lavoro-miscela-section').style.display).toBe('block');
     expect(document.getElementById('btn-leggi-scheda-miscela').hidden).toBe(false);
@@ -295,7 +294,7 @@ describe('modale lavoro', () => {
     await chiediSemaforoPianificazione({ subito: true, ...accesoSenza });
     expect(document.getElementById('lavoro-semaforo-banner').hidden).toBe(true);
     document.body.innerHTML = '<select id="lavoro-tipo-lavoro"><option selected>Potatura</option></select><div id="lavoro-semaforo-banner"></div>';
-    const esito = await chiediSemaforoPianificazione({ subito: true });
+    const esito = await chiediSemaforoPianificazione({ subito: true, ...spento });
     expect(esito).toBeNull();
   });
 });
@@ -303,7 +302,7 @@ describe('modale lavoro', () => {
 describe('salvataggio miscela', () => {
   it('spento, tipo che non è un trattamento: nessun conserva', async () => {
     document.body.innerHTML = '<select id="lavoro-tipo-lavoro"><option selected>Potatura</option></select>';
-    const esito = await miscelaPrevistaPerSalvataggio({}, 't', '2026-08-01', 'Potatura', null, {});
+    const esito = await miscelaPrevistaPerSalvataggio({}, 't', '2026-08-01', 'Potatura', null, spento);
     expect(esito.annullato).toBe(false);
     expect(esito.conserva).toBeUndefined();
     expect(esito.miscela).toBeNull();
@@ -353,13 +352,13 @@ describe('creazione record', () => {
   });
 
   it('spento: seminativo crea ancora il record', async () => {
-    const id = await seminativo.createTrattamentoFromLavoro('lav-1');
+    const id = await seminativo.createTrattamentoFromLavoro('lav-1', spento);
     expect(id).toBe('trat-1');
     expect(createDocument).toHaveBeenCalledTimes(1);
   });
 
   it('acceso senza modulo: nessun nuovo fitosanitario; il record già collegato non si tocca', async () => {
-    const id = await seminativo.createTrattamentoFromLavoro('lav-1');
+    const id = await seminativo.createTrattamentoFromLavoro('lav-1', spento);
     createDocument.mockClear();
     updateDocument.mockClear();
     const diNuovo = await seminativo.createTrattamentoFromLavoro('lav-1', accesoSenza);
@@ -433,7 +432,7 @@ describe('creazione record', () => {
     mocks.lavoro = lavoroBase({ terrenoId: 'ter-pesco' });
     resetStore();
     expect(await frutteto.createTrattamentoFromLavoro('lav-1', accesoSenza)).toBeNull();
-    expect(await frutteto.createTrattamentoFromLavoro('lav-1')).toBeTruthy();
+    expect(await frutteto.createTrattamentoFromLavoro('lav-1', spento)).toBeTruthy();
 
     mocks.attivita = {
       id: 'att-1',
@@ -462,7 +461,8 @@ describe('carenza, campo, pagina, magazzino', () => {
       coltura: 'vite',
       trattamenti: [],
       terrenoId: 't1',
-      lavori: []
+      lavori: [],
+      ...spento
     });
     expect(spentoEsito).toBeTruthy();
 
@@ -496,7 +496,7 @@ describe('carenza, campo, pagina, magazzino', () => {
     const host = document.createElement('div');
     const miscela = { prodotti: [{ nome: 'Rame', dosePerEttaro: 1, quantita: 2 }], ettolitriPerEttaro: 3, ettolitriTotali: 6 };
     const traduci = (key) => key;
-    const visibile = await fase2.mostraMiscelaCampo(host, miscela, traduci);
+    const visibile = await fase2.mostraMiscelaCampo(host, miscela, traduci, spento);
     expect(visibile.visibile).toBe(true);
     expect(host.hidden).toBe(false);
     expect(host.innerHTML).toContain('Rame');
@@ -540,7 +540,7 @@ describe('carenza, campo, pagina, magazzino', () => {
     };
     deleteMovimento.mockClear();
     setMovimentoConId.mockClear();
-    const spentoScarico = await syncScarichiMagazzinoTrattamento({ ...base, categoria: 'trattamenti' });
+    const spentoScarico = await syncScarichiMagazzinoTrattamento({ ...base, categoria: 'trattamenti', ...spento });
     expect(spentoScarico.saltato).toBeUndefined();
     expect(spentoScarico.movimentoIds.length).toBeGreaterThan(0);
     expect(setMovimentoConId).toHaveBeenCalled();

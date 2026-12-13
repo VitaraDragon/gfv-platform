@@ -32,6 +32,7 @@ const AVAILABLE_MODULE_IDS = [
   "tony",
   "report",
   "meteo",
+  "trattamenti",
 ];
 
 /** Prerequisiti modulo — allineato a requiresModules in subscription-plans.js */

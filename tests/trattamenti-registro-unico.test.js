@@ -217,16 +217,17 @@ describe('filtri e periodo condiviso', () => {
 describe('visibilità hub e voce dashboard', () => {
   it('interruttore spento: hub e voce nascosti, anche se il modulo è nel tenant', async () => {
     const tenant = { modules: ['trattamenti'] };
-    expect(MODULO_TRATTAMENTI_GATING_ATTIVO).toBe(false);
+    const spento = { gatingAttivo: false };
+    expect(MODULO_TRATTAMENTI_GATING_ATTIVO).toBe(true);
     expect(MODULO_TRATTAMENTI_RETROCOMPAT_ATTIVA).toBe(false);
-    expect(esitoHubTrattamenti(tenant, now)).toBe('spento');
-    expect(hubTrattamentiVisibile(tenant, now)).toBe(false);
-    expect(await hubTrattamentiVisibileAsync({ tenant, now })).toBe(false);
+    expect(esitoHubTrattamenti(tenant, now, spento)).toBe('spento');
+    expect(hubTrattamentiVisibile(tenant, now, spento)).toBe(false);
+    expect(await hubTrattamentiVisibileAsync({ tenant, now, ...spento })).toBe(false);
     expect(TESTO_HUB_TRATTAMENTI_NON_DISPONIBILE).toMatch(/non è ancora disponibile/);
 
     document.body.innerHTML = '<div id="root"><div class="dashboard-module-entry-grid"></div></div>';
     const root = document.getElementById('root');
-    expect(await applicaVoceDashboardTrattamenti(root, { tenant, now })).toBe(false);
+    expect(await applicaVoceDashboardTrattamenti(root, { tenant, now, ...spento })).toBe(false);
     expect(root.querySelector('[data-gfv-voce-trattamenti]')).toBeNull();
     expect(leggi('core/js/dashboard-sections.js')).not.toContain('trattamenti-hub-standalone');
   });

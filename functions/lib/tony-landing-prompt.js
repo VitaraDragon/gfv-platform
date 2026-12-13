@@ -8,9 +8,9 @@
 
 const { TESTO_KB, ELENCO_MODULI_KB } = require("../config/tony-landing-kb");
 
-/** Frase fissa del brief 4.6 sui trattamenti. */
+/** Il modulo è in vendita: niente prezzo singolo e niente consigli sui prodotti. */
 const FRASE_TRATTAMENTI =
-  "È una funzione su cui stiamo lavorando: per ora non te la posso presentare.";
+  "Sì: in GFV c'è il modulo Trattamenti, con hub unico, export Excel e PDF e schede etichetta. Il prezzo lo vedi nella pagina Abbonamento, prima di pagare. Non do consigli sui prodotti.";
 
 /**
  * Regole di Tony sulla landing (una stringa per regola).

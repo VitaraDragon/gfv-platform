@@ -76,15 +76,18 @@ function formFinto(values = {}, hidden = true) {
 }
 
 describe('visibilità Fase 3', () => {
-  it('le costanti restano spente', () => {
-    expect(MODULO_TRATTAMENTI_GATING_ATTIVO).toBe(false);
+  it('interruttore acceso e retrocompatibilità spenta', () => {
+    expect(MODULO_TRATTAMENTI_GATING_ATTIVO).toBe(true);
     expect(MODULO_TRATTAMENTI_RETROCOMPAT_ATTIVA).toBe(false);
+    expect(campiFase3TrattamentiVisibili({ modules: ['trattamenti'] }, now)).toBe(true);
+    expect(campiFase3TrattamentiVisibili({ modules: ['vigneto'] }, now)).toBe(false);
   });
 
   it('interruttore spento nasconde i campi anche se il modulo risulterebbe attivo', async () => {
-    expect(campiFase3TrattamentiVisibili({ modules: ['trattamenti'] }, now)).toBe(false);
-    expect(campiFase3TrattamentiVisibili(null, now)).toBe(false);
-    expect(await campiFase3TrattamentiVisibiliAsync()).toBe(false);
+    const spento = { gatingAttivo: false };
+    expect(campiFase3TrattamentiVisibili({ modules: ['trattamenti'] }, now, spento)).toBe(false);
+    expect(campiFase3TrattamentiVisibili(null, now, spento)).toBe(false);
+    expect(await campiFase3TrattamentiVisibiliAsync(spento)).toBe(false);
   });
 
   it('interruttore acceso: visibili solo con il modulo', () => {

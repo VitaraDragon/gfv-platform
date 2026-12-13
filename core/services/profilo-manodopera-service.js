@@ -111,7 +111,7 @@ export async function saveProfiloManodoperaSkillDichiarate(userId, payload, tena
 
 /**
  * Salva solo il numero patentino. Non sovrascrive skillDichiarate, notaProfilo, skillCalcolate.
- * Il documento è leggibile da ogni membro del tenant (rules invariate).
+ * Lettura: manager/admin, oppure il proprio documento. Il numero patentino degli altri non è leggibile.
  * @param {string} userId
  * @param {unknown} numeroPatentino
  * @param {string} aggiornatoDa

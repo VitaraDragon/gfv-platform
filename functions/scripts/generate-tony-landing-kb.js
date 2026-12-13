@@ -106,10 +106,16 @@ function assertNienteVietato(testo, opts) {
       "Nel testo c'è una parola non ammessa: il file non è stato scritto."
     );
   }
-  if (o.controllaTrattament && minuscolo.indexOf(blocchi.trattament) !== -1) {
-    throw new Error(
-      "Nella descrizione di un modulo c'è una parola non ammessa: il file non è stato scritto."
-    );
+  if (o.controllaTrattament) {
+    let daControllare = minuscolo;
+    if (o.consentiModuloTrattamenti) {
+      daControllare = daControllare.split("trattamenti").join("");
+    }
+    if (daControllare.indexOf(blocchi.trattament) !== -1) {
+      throw new Error(
+        "Nella descrizione di un modulo c'è una parola non ammessa: il file non è stato scritto."
+      );
+    }
   }
   if (/\btenants\b/i.test(testo) || /\busers\b/i.test(testo)) {
     throw new Error(
@@ -225,7 +231,10 @@ function generaContenuto(args) {
     }
     const descrizione =
       typeof m.description === "string" ? m.description : "";
-    assertNienteVietato(descrizione, { controllaTrattament: true });
+    assertNienteVietato(descrizione, {
+      controllaTrattament: true,
+      consentiModuloTrattamenti: m.id === "trattamenti"
+    });
     const richiedeIds = Array.isArray(m.requiresModules) ? m.requiresModules : [];
     const richiede = [];
     for (let j = 0; j < richiedeIds.length; j++) {
@@ -324,7 +333,10 @@ function generaContenuto(args) {
     return baseRiga + " (richiede: " + m.richiede.join(", ") + ")";
   });
   const elencoModuli = elencoRighe.join("\n");
-  assertNienteVietato(elencoModuli, { controllaTrattament: true });
+  assertNienteVietato(elencoModuli, {
+    controllaTrattament: true,
+    consentiModuloTrattamenti: true
+  });
   assertNienteDatiVenditore(elencoModuli);
 
   const datiKb = {

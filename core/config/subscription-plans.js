@@ -231,9 +231,9 @@ export const AVAILABLE_MODULES = [
     id: 'trattamenti',
     name: 'Trattamenti',
     icon: '🧪',
-    description: 'Trattamenti fitosanitari dell\'azienda',
-    available: false,
-    hidden: true,
+    description: 'Trattamenti fitosanitari (UE 2023/564 e AGEA): hub unico, export Excel/PDF e gestione schede etichetta',
+    price: 4,
+    available: true,
     category: 'operativo'
   }
 ];

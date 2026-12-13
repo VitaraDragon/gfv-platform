@@ -39,19 +39,21 @@ function tenantProva(status, endsAt) {
 }
 
 describe('catalogo trattamenti', () => {
-  it('è registrato, non acquistabile, senza prezzo e nascosto', () => {
+  it('è acquistabile a 4 euro al mese e non è nascosto', () => {
     const cfg = getModuleConfig('trattamenti');
     expect(cfg).toBeTruthy();
     expect(cfg.name).toBe('Trattamenti');
-    expect(cfg.available).toBe(false);
-    expect(cfg.hidden).toBe(true);
-    expect(cfg).not.toHaveProperty('price');
+    expect(cfg.available).toBe(true);
+    expect(cfg.hidden).toBeUndefined();
+    expect(cfg.price).toBe(4);
     expect(cfg.badge).toBeUndefined();
-    expect(ALL_AVAILABLE_MODULE_IDS).not.toContain('trattamenti');
+    expect(cfg.description).toMatch(/UE 2023\/564/);
+    expect(cfg.description).toMatch(/AGEA/);
+    expect(cfg.description).toMatch(/Excel\/PDF/);
+    expect(ALL_AVAILABLE_MODULE_IDS).toContain('trattamenti');
 
     const esito = canActivateModule('base', 'trattamenti', []);
-    expect(esito.canActivate).toBe(false);
-    expect(esito.reason).toMatch(/non ancora disponibile/i);
+    expect(esito.canActivate).toBe(true);
   });
 
   it('Oliveto resta visibile come Prossimamente', () => {
@@ -87,17 +89,20 @@ describe('resolver — moduli effettivi', () => {
 });
 
 describe('helper isModuloTrattamentiAttivo', () => {
-  it('interruttore e retrocompatibilità sono spenti', async () => {
+  it('interruttore acceso e retrocompatibilità spenta', async () => {
     const gate = await caricaGate();
-    expect(gate.MODULO_TRATTAMENTI_GATING_ATTIVO).toBe(false);
+    expect(gate.MODULO_TRATTAMENTI_GATING_ATTIVO).toBe(true);
     expect(gate.MODULO_TRATTAMENTI_RETROCOMPAT_ATTIVA).toBe(false);
+    const { isModuloTrattamentiAttivo } = gate;
+    expect(isModuloTrattamentiAttivo({ modules: [] }, now)).toBe(false);
+    expect(isModuloTrattamentiAttivo({ modules: ['trattamenti'] }, now)).toBe(true);
   });
 
   it('interruttore spento → true anche senza modulo', async () => {
     const { isModuloTrattamentiAttivo } = await caricaGate();
-    expect(isModuloTrattamentiAttivo({ modules: [] }, now)).toBe(true);
-    expect(isModuloTrattamentiAttivo(null, now)).toBe(true);
-    expect(isModuloTrattamentiAttivo({ modules: [] }, now, { gatingAttivo: false })).toBe(true);
+    const spento = { gatingAttivo: false };
+    expect(isModuloTrattamentiAttivo({ modules: [] }, now, spento)).toBe(true);
+    expect(isModuloTrattamentiAttivo(null, now, spento)).toBe(true);
   });
 
   it('gating acceso segue i moduli effettivi (pagato, prova, bundle, assente)', async () => {
@@ -148,9 +153,9 @@ describe('helper isModuloTrattamentiAttivo', () => {
 });
 
 describe('coerenza prova moduli e guard', () => {
-  it('AVAILABLE_MODULE_IDS coincide con i moduli acquistabili, senza trattamenti né oliveto', () => {
+  it('AVAILABLE_MODULE_IDS coincide con i moduli acquistabili, con trattamenti e senza oliveto', () => {
     expect(AVAILABLE_MODULE_IDS).toEqual(ALL_AVAILABLE_MODULE_IDS);
-    expect(AVAILABLE_MODULE_IDS).not.toContain('trattamenti');
+    expect(AVAILABLE_MODULE_IDS).toContain('trattamenti');
     expect(AVAILABLE_MODULE_IDS).not.toContain('oliveto');
   });
 
