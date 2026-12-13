@@ -29,15 +29,16 @@ export const ID_FORNITORE_ESTERNO = 'fornitore_esterno';
 export const CONDIVISIONE_ETICHETTE_TRA_AZIENDE_ATTIVA = false;
 
 /**
- * Scrittura sulla collezione privata: spenta finché la regola Firestore non è pubblicata.
- * Oggi `firestore.rules` nega le sottocollezioni non elencate.
+ * Scrittura sulla collezione privata consentita dalle rules.
+ * Questa funzione non scrive: il flag dice ai chiamanti che la regola c'è.
+ * La condivisione tra aziende resta spenta.
  */
-export const SCRITTURA_SCHEDE_ETICHETTA_PUBBLICATA = false;
+export const SCRITTURA_SCHEDE_ETICHETTA_PUBBLICATA = true;
 
 export const PERCORSO_COLLEZIONE_PRIVATA = 'tenants/{tenantId}/schedeEtichetta/{schedaId}';
 
 /**
- * Regola proposta, non copiata in firestore.rules e non pubblicata.
+ * Stesso testo di `firestore.rules`. Non è ancora pubblicata su Firebase: il deploy rules è dopo il merge.
  * Storage: nessun file. Il PDF non si conserva.
  */
 export const REGOLA_FIRESTORE_SCHEDE_ETICHETTA_PROPOSTA = [
@@ -217,7 +218,7 @@ export async function risolviSchedaEtichetta(numero, opzioni = {}) {
 
 /**
  * Nessuna lettura e nessuna scrittura partono da qui.
- * Collezione globale o condivisa: rifiutata. Collezione privata: rifiutata finché la regola non è pubblicata.
+ * Collezione globale o condivisa: rifiutata. Questa funzione non esegue la lettura.
  * @param {string} percorso
  * @returns {{ eseguita: false, motivo: string, collezione?: string }}
  */

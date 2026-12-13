@@ -44,6 +44,7 @@ vi.mock('../core/services/firebase-service.js', () => ({
 vi.mock('../core/services/tenant-service.js', () => ({
   getCurrentTenantId: vi.fn(() => 't1'),
   getCurrentUser: vi.fn(() => ({ uid: 'u1' })),
+  getCurrentTenant: vi.fn(async () => ({ modules: ['trattamenti', 'magazzino'], moduleTrials: {} })),
 }));
 vi.mock('../modules/vigneto/services/vigneti-service.js', () => ({
   getVigneto: vi.fn(async () => ({ id: 'v1' })),

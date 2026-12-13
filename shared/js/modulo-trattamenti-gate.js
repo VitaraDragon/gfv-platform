@@ -9,8 +9,8 @@ import { hasModuleAccessFromTenant } from '../../core/utils/module-access-resolv
 
 export const MODULO_TRATTAMENTI_ID = 'trattamenti';
 
-/** Interruttore unico dell'Opzione A. Spento finché non si decidono prezzi e i tenant esistenti. */
-export const MODULO_TRATTAMENTI_GATING_ATTIVO = false;
+/** Interruttore unico dell'Opzione A. Acceso: il modulo segue i moduli effettivi (pagato, prova, bundle). */
+export const MODULO_TRATTAMENTI_GATING_ATTIVO = true;
 
 /** Regola di retrocompatibilità predisposta, non attiva. */
 export const MODULO_TRATTAMENTI_RETROCOMPAT_ATTIVA = false;

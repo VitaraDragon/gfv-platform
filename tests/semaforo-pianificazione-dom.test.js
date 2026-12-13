@@ -6,6 +6,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+vi.mock('../core/services/tenant-service.js', () => ({
+  getCurrentTenantId: () => 't1',
+  getCurrentTenant: async () => ({ modules: ['trattamenti'], moduleTrials: {} })
+}));
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dati = path.join(root, 'shared/data/fitofarmaci-etichette');
 const folpan = JSON.parse(readFileSync(path.join(dati, 'per-registrazione/008601.json'), 'utf8'));
@@ -272,7 +277,10 @@ describe('letture e apertura', () => {
       data: '2026-08-01'
     }));
     collegaSemaforoPianificazione(leggi);
-    await chiediSemaforoPianificazione({ subito: true });
+    await chiediSemaforoPianificazione({
+      subito: true,
+      tenant: { modules: ['trattamenti'], moduleTrials: {} }
+    });
     const banner = document.getElementById('lavoro-semaforo-banner');
     expect(leggi).toHaveBeenCalledTimes(1);
     expect(banner.hidden).toBe(false);

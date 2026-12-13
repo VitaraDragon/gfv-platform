@@ -1,6 +1,16 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-12 — Trattamenti Fase 2, gating Opzione A dietro interruttore spento.**
+**Ultimo aggiornamento documentazione: 2026-12-13 — Modulo Trattamenti attivabile a 4 €/mese, gate acceso.**
+
+## 2026-12-13 — Attivazione modulo Trattamenti (gate acceso, 4 €/mese)
+
+Su `feat/modulo-trattamenti-attivazione` (PR verso develop, base `d55c58a6`). Nessun merge, nessun deploy. Rules nel file, non pubblicate. Stripe live non toccato: il price id di prova si crea solo quando Pier lancia `functions/scripts/sync-stripe-catalog.js`.
+
+- Catalogo: `trattamenti` a 4 €/mese (48 €/anno), `available: true`, non più nascosto. Prova 30 giorni in `functions/module-trial.js`. Descrizione: hub, export Excel/PDF, schede etichetta, UE 2023/564 e AGEA.
+- `MODULO_TRATTAMENTI_GATING_ATTIVO = true`. Retrocompatibilità resta spenta. Senza modulo i fitosanitari si nascondono; le concimazioni restano.
+- Rules: `schedeEtichetta` lettura ai membri del tenant, scrittura solo manager/admin. `SCRITTURA_SCHEDE_ETICHETTA_PUBBLICATA = true`. Condivisione tra aziende spenta.
+- `profiliManodopera` in lettura solo per manager/admin o per il proprio uid. Il caposquadra non legge la collezione per la squadra (shortlist e scheda operai sono del manager). Il patentino altrui sul form, se la lettura è negata, resta vuoto e il salvataggio continua.
+- I test che davano per spento l'interruttore ora lo dicono con `gatingAttivo: false`, oppure passano un'azienda che ha il modulo.
 
 ## 2026-12-12 — Trattamenti Fase 2: gating Opzione A, interruttore ancora spento
 
