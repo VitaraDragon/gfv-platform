@@ -169,6 +169,24 @@ export async function campiFase3TrattamentiVisibiliAsync(options = {}) {
 export const TESTO_HUB_TRATTAMENTI_NON_DISPONIBILE =
   'Il registro unico dei trattamenti non è ancora disponibile.';
 
+/** Sottotitolo delle pagine coltura a modulo Trattamenti spento (storico base in sola lettura). */
+export const TESTO_SOTTOTITOLO_TRATTAMENTI_MODULO_SPENTO =
+  'Elenco in sola lettura dei lavori di trattamento svolti. Per gestire miscele, dosi, carenze e registro UE/AGEA attiva il modulo Trattamenti in Abbonamento.';
+
+/**
+ * Aggiorna il sottotitolo delle pagine trattamenti di coltura quando il modulo è spento.
+ * Con modulo attivo lascia il testo HTML invariato.
+ * @param {ParentNode|Document|null|undefined} root
+ * @param {boolean} moduloAttivo
+ */
+export function applicaSottotitoloPaginaTrattamenti(root, moduloAttivo) {
+  if (moduloAttivo) return;
+  const doc = root || (typeof document !== 'undefined' ? document : null);
+  if (!doc || typeof doc.querySelector !== 'function') return;
+  const el = doc.querySelector('[data-trattamenti-page-subtitle]');
+  if (el) el.textContent = TESTO_SOTTOTITOLO_TRATTAMENTI_MODULO_SPENTO;
+}
+
 /**
  * Hub, registro unico e voce in dashboard.
  * Interruttore spento: `spento`, senza leggere il tenant.

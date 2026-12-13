@@ -19,6 +19,7 @@ import { apriConAvviso, bindAzioniLista, mostraArchiviatiSelezionato, terreniPer
 import { htmlAzioniRegistro, isRegistroSolaLettura } from '../../../shared/js/storico-sola-lettura.js';
 import {
   applicaColonneStoricoBase,
+  applicaSottotitoloPaginaTrattamenti,
   campiFase3TrattamentiVisibiliAsync,
   esitoExportTrattamentiAsync,
   isModuloTrattamentiAttivoAsync,
@@ -1088,6 +1089,7 @@ async function bootRegistro() {
     hasMagazzino = await hasModuleAccess('magazzino');
     if (registro.categoria === 'trattamenti') {
       moduloTrattamentiAttivo = await isModuloTrattamentiAttivoAsync();
+      applicaSottotitoloPaginaTrattamenti(document, moduloTrattamentiAttivo);
       campiFase3Visibili = await campiFase3TrattamentiVisibiliAsync();
       await preparaCampiFase3NelForm(document, { visibile: campiFase3Visibili });
       collegaPatentinoOperatore(document, caricaPatentinoOperatore);
