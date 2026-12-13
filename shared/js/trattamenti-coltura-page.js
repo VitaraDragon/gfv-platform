@@ -67,11 +67,17 @@ import {
 import { applyScaricoMagazzinoUi as applyScaricoMagazzinoUiShared } from './scarico-magazzino-ui.js';
 import {
     applicaColonneStoricoBase,
+    campiFase3TrattamentiVisibiliAsync,
     isModuloTrattamentiAttivoAsync,
     nascondiExportRegistro,
     registroFitosanitarioRidotto,
     TESTO_STORICO_BASE_VUOTO
 } from './modulo-trattamenti-gate.js';
+import {
+    campiFase3DaInviare,
+    collegaPatentinoOperatore,
+    preparaCampiFase3NelForm
+} from './trattamenti-campi-fase3.js';
 
 export async function mountTrattamentiColturaPage(cfg) {
     try {
@@ -181,6 +187,18 @@ let listProdottiAnagrafica = [];
 let utenteRegistroNome = '';
 let hasMagazzinoModule = false;
 let moduloTrattamentiAttivo = true;
+let campiFase3Visibili = false;
+
+async function caricaPatentinoOperatore(userId) {
+    try {
+        const { getProfiloManodopera } = await import(resolvePath('../../../core/services/profilo-manodopera-service.js'));
+        return await getProfiloManodopera(userId);
+    } catch (err) {
+        console.warn(cfg.logTag + ' patentino:', err);
+        return null;
+    }
+}
+
 /** Superficie terreno (ha) da anagrafe, per checkbox "tutto il terreno" */
 let cachedTerrenoSuperficieHa = null;
 
@@ -1437,6 +1455,12 @@ async function openModalCompleta(idx) {
         }
         document.getElementById('trattamento-precedente-id').value = parentTrattamentoIdRipresa || '';
         await mostraOperatoreNelForm(t.operatore || '', { risolviNome: getDisplayNameForUserId });
+        await preparaCampiFase3NelForm(document, {
+            visibile: campiFase3Visibili,
+            dati: t,
+            specie: specieSchedaCorrente(),
+            caricaProfilo: caricaPatentinoOperatore
+        });
         document.getElementById('trattamento-operatore').removeAttribute('required');
         document.getElementById('trattamento-superficie').removeAttribute('required');
         if (lavoroRipresaDa && parentTrattamentoIdRipresa) {
@@ -1536,6 +1560,12 @@ async function apriModificaTrattamento(idx) {
     }
     document.getElementById('trattamento-precedente-id').value = parentIdEdit || '';
     await mostraOperatoreNelForm(t.operatore || '', { risolviNome: getDisplayNameForUserId });
+    await preparaCampiFase3NelForm(document, {
+        visibile: campiFase3Visibili,
+        dati: t,
+        specie: specieSchedaCorrente(),
+        caricaProfilo: caricaPatentinoOperatore
+    });
     if (row.lavoroId || row.attivitaId) {
         document.getElementById('trattamento-operatore').removeAttribute('required');
         document.getElementById('trattamento-superficie').removeAttribute('required');
@@ -1759,10 +1789,10 @@ async function saveTrattamento(e) {
         acquaEttolitriPerEttaro: acquaUsata.ettolitriPerEttaro,
         acquaEttolitriTotali: acquaUsata.ettolitriTotali,
         specieUsata: specieSchedaCorrente(),
-        parcella: null,
         note: document.getElementById('trattamento-note').value.trim() || null,
         condizioniMeteo: readCondizioniMeteoFromForm()
     };
+    Object.assign(data, campiFase3DaInviare(document, 'trattamenti', campiFase3Visibili));
     const copVal = document.getElementById('trattamento-copertura-terreno').value;
     data.coperturaTerreno = ['completa', 'parziale', 'non_dichiarata'].includes(copVal) ? copVal : 'non_dichiarata';
     const prosegueCb = document.getElementById('trattamento-prosegue-precedente');
@@ -1960,6 +1990,9 @@ async function init() {
         document.getElementById('btn-clear-polygon-trattamento').addEventListener('click', () => window.eliminaPoligonoTrattamento && window.eliminaPoligonoTrattamento());
         document.getElementById('btn-conferma-polygon-trattamento').addEventListener('click', () => window.confermaPoligonoTrattamento && window.confermaPoligonoTrattamento());
         moduloTrattamentiAttivo = await isModuloTrattamentiAttivoAsync();
+        campiFase3Visibili = await campiFase3TrattamentiVisibiliAsync();
+        await preparaCampiFase3NelForm(document, { visibile: campiFase3Visibili });
+        collegaPatentinoOperatore(document, caricaPatentinoOperatore);
         if (registroFitosanitarioRidotto('trattamenti', moduloTrattamentiAttivo)) {
             nascondiExportRegistro(document);
         }

@@ -7,6 +7,7 @@
 
 import { Base } from '../../../core/models/Base.js';
 import { campiConfermaRiga, numeroFinito } from '../../../shared/js/registro-trattamenti.js';
+import { assegnaCampiUeAgea } from '../../../shared/js/trattamenti-campi-fase3.js';
 
 export class TrattamentoVigneto extends Base {
   /**
@@ -102,8 +103,9 @@ export class TrattamentoVigneto extends Base {
     this.specieUsata = data.specieUsata || null;
     this.dataRaccoltaMinima = data.dataRaccoltaMinima || null;
     
-    // Note
+    // Note. parcella resta null se assente: è un campo già presente. I campi UE/AGEA restano undefined se assenti.
     this.parcella = data.parcella || null;
+    assegnaCampiUeAgea(this, data);
     this.note = data.note || '';
 
     /** Copertura del terreno in questo intervento: `completa` | `parziale` | `non_dichiarata` */

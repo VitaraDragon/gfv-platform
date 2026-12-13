@@ -13,12 +13,22 @@ import { isTipoFlotta } from '../../../modules/parco-macchine/lib/macchine-tipo-
 import { chiaveBadgeStatoGuasto } from '../../services/guasto-stati.js';
 import { stimaCostoOrario } from '../../services/stima-costo-orario.js';
 import { buildStoricoCostoOraOnChange } from '../../services/tariffa-macchina.js';
+import { campiFase3TrattamentiVisibiliAsync } from '../../../shared/js/modulo-trattamenti-gate.js';
 
 function dateInputValue(val) {
     if (!val) return '';
     const d = val.toDate ? val.toDate() : new Date(val);
     if (isNaN(d.getTime())) return '';
     return d.toISOString().split('T')[0];
+}
+
+async function applicaVisibilitaControlloFunzionale() {
+    const gruppo = document.getElementById('macchina-controllo-funzionale-group');
+    if (!gruppo) return false;
+    const visibile = await campiFase3TrattamentiVisibiliAsync();
+    if (visibile) gruppo.removeAttribute('hidden');
+    else gruppo.setAttribute('hidden', '');
+    return visibile;
 }
 
 function oggiIsoLocale() {
@@ -315,6 +325,7 @@ export async function openMacchinaModal(macchinaId, state, populateSottocategori
     const tipoFlottaRadio = document.getElementById('tipo-flotta');
     
     if (form) form.reset();
+    await applicaVisibilitaControlloFunzionale();
     if (macchinaIdInput) macchinaIdInput.value = macchinaId || '';
     
     // Reset radio buttons
@@ -415,6 +426,10 @@ export async function openMacchinaModal(macchinaId, state, populateSottocategori
                 const dataAcquisto = macchina.dataAcquisto.toDate ? macchina.dataAcquisto.toDate() : new Date(macchina.dataAcquisto);
                 dataAcquistoInput.value = dataAcquisto.toISOString().split('T')[0];
             }
+        }
+        const controlloFunzionaleInput = document.getElementById('macchina-data-controllo-funzionale');
+        if (controlloFunzionaleInput) {
+            controlloFunzionaleInput.value = dateInputValue(macchina.dataControlloFunzionale);
         }
         
         const oreInizialiInput = document.getElementById('macchina-ore-iniziali');
@@ -725,6 +740,13 @@ export async function handleSalvaMacchina(e, tenantId, userId, dependencies, sho
             macchinaData.oreIniziali = null;
             macchinaData.oreAttuali = null;
             macchinaData.oreProssimaManutenzione = null;
+        }
+
+        if (await campiFase3TrattamentiVisibiliAsync()) {
+            const controlloRaw = document.getElementById('macchina-data-controllo-funzionale')?.value || '';
+            macchinaData.dataControlloFunzionale = controlloRaw
+                ? Timestamp.fromDate(new Date(controlloRaw))
+                : null;
         }
 
         if (macchinaId) {
