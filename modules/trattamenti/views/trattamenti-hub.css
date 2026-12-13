@@ -1,0 +1,200 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f7f5;
+  color: #222;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #1b5e20;
+  color: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.header h1,
+.header p {
+  margin: 0 0 6px;
+}
+
+.header p {
+  opacity: 0.9;
+}
+
+.content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.btn {
+  display: inline-block;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-secondary {
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.header .btn-secondary {
+  background: #fff;
+  color: #1b5e20;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.hub-stato {
+  max-width: 520px;
+  margin: 48px auto;
+  padding: 24px;
+  border: 1px solid #c8e6c9;
+  border-radius: 10px;
+  background: #f1f8e9;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.hub-kpi {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.hub-kpi-card {
+  border-radius: 10px;
+  padding: 16px;
+  color: #fff;
+}
+
+.hub-kpi-card strong {
+  display: block;
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.hub-kpi-card span {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.hub-kpi-card--totale { background: #1b5e20; }
+.hub-kpi-card--scheda { background: #1565c0; }
+.hub-kpi-card--senza { background: #e65100; }
+.hub-kpi-card--colture { background: #6a1b9a; }
+
+.hub-filtri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 8px;
+}
+
+.hub-filtri label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.registro-tabella {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.registro-tabella th,
+.registro-tabella td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid #e0e0e0;
+  vertical-align: middle;
+}
+
+.registro-schede {
+  display: none;
+}
+
+.registro-vuoto {
+  padding: 24px 0;
+  color: #555;
+}
+
+.registro-dettaglio {
+  border: none;
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 520px;
+  width: calc(100% - 32px);
+}
+
+.registro-dettaglio::backdrop {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.registro-dettaglio-fatti,
+.registro-dettaglio-fase3 {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 6px 12px;
+}
+
+.registro-dettaglio dt {
+  color: #555;
+}
+
+.registro-dettaglio dd {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .hub-kpi {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .registro-tabella-wrap {
+    display: none;
+  }
+
+  .registro-schede {
+    display: grid;
+    gap: 12px;
+  }
+
+  .registro-scheda {
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 12px;
+    background: #fff;
+  }
+
+  .registro-dettaglio-fatti,
+  .registro-dettaglio-fase3 {
+    grid-template-columns: 1fr;
+  }
+}

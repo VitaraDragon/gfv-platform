@@ -1,0 +1,371 @@
+/**
+ * Registro unico aziendale dei trattamenti (Fase 4).
+ * Funzioni pure: uniscono dati già letti, non scrivono e non parlano con Firestore.
+ * Le concimazioni restano fuori. Un lavoro collegato a un record non viene ripetuto.
+ * @module modules/trattamenti/services/registro-unico
+ */
+
+import { valutaConformitaTrattamento } from '../../../shared/js/registro-trattamenti-conformita.js';
+import { etichettaTerrenoStorico } from '../../../shared/js/terreno-archivio.js';
+
+const FONTI_RECORD = Object.freeze(['vigneto', 'frutteto', 'seminativo', 'orticole']);
+
+/**
+ * @param {unknown} value
+ * @returns {string} yyyy-mm-dd nel fuso locale, oppure stringa vuota
+ */
+export function dataIsoRegistro(value) {
+  if (value == null || value === '') return '';
+  if (typeof value === 'string') {
+    const match = value.match(/^(\d{4}-\d{2}-\d{2})/);
+    return match ? match[1] : '';
+  }
+  if (value instanceof Date && !Number.isNaN(value.getTime())) return isoDaData(value);
+  if (typeof value === 'object' && value && typeof value.toDate === 'function') {
+    return dataIsoRegistro(value.toDate());
+  }
+  if (typeof value === 'object' && value && typeof value.seconds === 'number') {
+    return dataIsoRegistro(new Date(value.seconds * 1000));
+  }
+  return '';
+}
+
+function isoDaData(data) {
+  const p = (n) => String(n).padStart(2, '0');
+  return `${data.getFullYear()}-${p(data.getMonth() + 1)}-${p(data.getDate())}`;
+}
+
+function testo(value) {
+  return String(value == null ? '' : value).trim();
+}
+
+function nomeTipo(entity) {
+  if (!entity) return '';
+  return testo(entity.tipoLavoro || entity.tipo);
+}
+
+function chiaveNome(nome) {
+  return testo(nome).toLowerCase();
+}
+
+/**
+ * @param {Record<string, string|null|undefined>|Map<string, string|null>|null|undefined} mappa
+ * @param {string} nome
+ * @returns {'trattamenti'|'concimazione'|null}
+ */
+export function categoriaDaMappa(mappa, nome) {
+  const key = chiaveNome(nome);
+  if (!key || !mappa) return null;
+  const raw = mappa instanceof Map ? mappa.get(key) ?? mappa.get(nome) : (mappa[key] ?? mappa[nome]);
+  const cod = testo(raw).toLowerCase();
+  if (cod === 'trattamenti' || cod === 'concimazione') return cod;
+  return null;
+}
+
+function indexById(lista) {
+  const map = new Map();
+  (lista || []).forEach((item) => {
+    if (item && item.id != null && item.id !== '') map.set(String(item.id), item);
+  });
+  return map;
+}
+
+function prodottiDi(record) {
+  if (!record) return [];
+  if (Array.isArray(record.prodotti) && record.prodotti.length) {
+    return record.prodotti.filter(Boolean).map((riga) => ({ ...riga }));
+  }
+  const nome = testo(record.prodotto);
+  if (nome) return [{ prodotto: nome }];
+  return [];
+}
+
+function nomeTerreno(terrenoId, terreniById, fallback) {
+  const id = testo(terrenoId);
+  const terreno = id ? terreniById.get(id) : null;
+  if (terreno) return etichettaTerrenoStorico(terreno, fallback || id);
+  return testo(fallback) || id;
+}
+
+function nomeMacchina(macchinaId, macchineById) {
+  const id = testo(macchinaId);
+  if (!id) return '';
+  const macchina = macchineById.get(id);
+  if (!macchina) return '';
+  return testo(macchina.nome || macchina.modello || macchina.targa);
+}
+
+function dataControlloSePresente(macchinaId, macchineById) {
+  const id = testo(macchinaId);
+  if (!id) return '';
+  const macchina = macchineById.get(id);
+  if (!macchina || macchina.dataControlloFunzionale == null || macchina.dataControlloFunzionale === '') return '';
+  return dataIsoRegistro(macchina.dataControlloFunzionale) || testo(macchina.dataControlloFunzionale);
+}
+
+function campiFase3(record, extra) {
+  const fase3 = {};
+  const metti = (chiave, valore) => {
+    const pulito = testo(valore);
+    if (pulito) fase3[chiave] = pulito;
+  };
+  if (record) {
+    metti('patentinoOperatore', record.patentinoOperatore);
+    metti('oraTrattamento', record.oraTrattamento);
+    metti('parcella', record.parcella);
+    metti('codiceColturaEppo', record.codiceColturaEppo);
+    metti('stadioFenologicoBbch', record.stadioFenologicoBbch);
+  }
+  metti('dataControlloFunzionale', extra && extra.dataControlloFunzionale);
+  metti('numeroPatentino', extra && extra.numeroPatentino);
+  return fase3;
+}
+
+function colturaImpianto(fonte, impianto, record) {
+  const specie = testo(record && record.specieUsata);
+  if (specie) return specie;
+  if (fonte === 'vigneto') return testo(impianto && (impianto.varieta || impianto.nome)) || 'Vigneto';
+  if (fonte === 'frutteto') {
+    const specieImpianto = testo(impianto && impianto.specie);
+    const varieta = testo(impianto && impianto.varieta);
+    const unito = [specieImpianto, varieta].filter(Boolean).join(' ');
+    return unito || testo(impianto && impianto.nome) || 'Frutteto';
+  }
+  return '';
+}
+
+function colturaCampo(record, campagneById) {
+  const specie = testo(record && record.specieUsata);
+  if (specie) return specie;
+  const campagna = record && record.campagnaId ? campagneById.get(String(record.campagnaId)) : null;
+  return testo(campagna && (campagna.colturaNome || campagna.coltura || campagna.nome));
+}
+
+/**
+ * @param {object} input
+ * @returns {object[]}
+ */
+export function aggregaRegistroUnico(input = {}) {
+  const dati = input || {};
+  const lavori = Array.isArray(dati.lavori) ? dati.lavori : [];
+  const attivita = Array.isArray(dati.attivita) ? dati.attivita : [];
+  const lavoriById = indexById(lavori);
+  const attivitaById = indexById(attivita);
+  const terreniById = indexById(dati.terreni);
+  const macchineById = indexById(dati.macchine);
+  const personeById = indexById(dati.persone);
+  const campagneById = indexById([].concat(dati.campagneSeminativo || [], dati.campagneOrticole || []));
+  const patentini = dati.patentiniPerUtente || {};
+  const cat = (nome) => categoriaDaMappa(dati.categoriaPerNomeTipo, nome);
+
+  const righe = [];
+  const chiavi = new Set();
+  let progressivo = 0;
+
+  function rivendica(chiave) {
+    if (!chiave || chiavi.has(chiave)) return false;
+    chiavi.add(chiave);
+    return true;
+  }
+
+  function aggiungiRecord(fonte, record, impianto) {
+    if (!record) return;
+    const lavoro = record.lavoroId ? lavoriById.get(String(record.lavoroId)) : null;
+    const att = record.attivitaId ? attivitaById.get(String(record.attivitaId)) : null;
+    const nome = nomeTipo(lavoro) || nomeTipo(att) || nomeTipo(record);
+    const categoria = nome ? cat(nome) : null;
+    if (categoria === 'concimazione') return;
+
+    const chiave = record.lavoroId
+      ? `lavoro:${record.lavoroId}`
+      : (record.attivitaId ? `attivita:${record.attivitaId}` : `${fonte}:${record.id || ('n' + (progressivo += 1))}`);
+    if (!rivendica(chiave)) return;
+
+    const terrenoId = testo(
+      (impianto && impianto.terrenoId) || record.terrenoId || (lavoro && lavoro.terrenoId) || (att && att.terrenoId)
+    );
+    const macchinaId = testo(record.macchinaId || (lavoro && lavoro.macchinaId) || (att && att.macchinaId));
+    const coltura = FONTI_RECORD.includes(fonte) && (fonte === 'vigneto' || fonte === 'frutteto')
+      ? colturaImpianto(fonte, impianto, record)
+      : (colturaCampo(record, campagneById) || (fonte === 'seminativo' ? 'Seminativo' : fonte === 'orticole' ? 'Orticole' : ''));
+    const personaId = testo(
+      (lavoro && (lavoro.operaioId || lavoro.operatoreMacchinaId || lavoro.caposquadraId))
+      || (att && (att.operaioId || att.userId))
+    );
+    const persona = personaId ? personeById.get(personaId) : null;
+    const numeroPatentino = !testo(record.patentinoOperatore) && personaId
+      ? testo(patentini[personaId] || patentini[String(personaId)])
+      : '';
+
+    righe.push(rigaNormalizzata({
+      id: chiave,
+      fonte,
+      haRecord: true,
+      coltura,
+      terrenoId,
+      terrenoNome: nomeTerreno(terrenoId, terreniById, record.terrenoNome || (att && att.terrenoNome) || (impianto && impianto.terrenoNome)),
+      data: dataIsoRegistro(record.data || record.dataTrattamento || (lavoro && lavoro.dataInizio) || (att && att.data)),
+      operatore: testo(record.operatore) || testo(persona && (persona.nome || persona.displayName)),
+      macchinaId,
+      macchinaNome: nomeMacchina(macchinaId, macchineById),
+      lavoroId: record.lavoroId ? String(record.lavoroId) : null,
+      attivitaId: record.attivitaId ? String(record.attivitaId) : null,
+      tipoLavoro: nome,
+      prodotti: prodottiDi(record),
+      fase3: campiFase3(record, {
+        dataControlloFunzionale: dataControlloSePresente(macchinaId, macchineById),
+        numeroPatentino
+      })
+    }));
+  }
+
+  (dati.recordVigneto || []).forEach((item) => {
+    if (!item) return;
+    const record = item.trattamento || item.record || item;
+    const impianto = item.impianto || item.vigneto || null;
+    aggiungiRecord('vigneto', record, impianto);
+  });
+  (dati.recordFrutteto || []).forEach((item) => {
+    if (!item) return;
+    const record = item.trattamento || item.record || item;
+    const impianto = item.impianto || item.frutteto || null;
+    aggiungiRecord('frutteto', record, impianto);
+  });
+  (dati.recordSeminativo || []).forEach((record) => aggiungiRecord('seminativo', record, null));
+  (dati.recordOrticole || []).forEach((record) => aggiungiRecord('orticole', record, null));
+
+  lavori.forEach((lavoro) => {
+    if (!lavoro || lavoro.stato === 'annullato') return;
+    if (cat(nomeTipo(lavoro)) !== 'trattamenti') return;
+    const chiave = `lavoro:${lavoro.id}`;
+    if (!rivendica(chiave)) return;
+    righe.push(rigaSenzaRecord('lavoro', lavoro, { terreniById, macchineById, personeById, patentini, campagneById }));
+  });
+
+  attivita.forEach((att) => {
+    if (!att || att.lavoroId) return;
+    if (cat(nomeTipo(att)) !== 'trattamenti') return;
+    const chiave = `attivita:${att.id}`;
+    if (!rivendica(chiave)) return;
+    righe.push(rigaSenzaRecord('attivita', att, { terreniById, macchineById, personeById, patentini, campagneById }));
+  });
+
+  righe.sort((a, b) => String(b.data).localeCompare(String(a.data)) || String(a.coltura).localeCompare(String(b.coltura), 'it'));
+  return righe;
+}
+
+function rigaSenzaRecord(fonte, entity, ctx) {
+  const macchinaId = testo(entity.macchinaId);
+  const terrenoId = testo(entity.terrenoId);
+  const personaId = testo(entity.operaioId || entity.operatoreMacchinaId || entity.caposquadraId || entity.userId);
+  const persona = personaId ? ctx.personeById.get(personaId) : null;
+  const data = dataIsoRegistro(entity.dataInizio || entity.data);
+  return rigaNormalizzata({
+    id: `${fonte}:${entity.id}`,
+    fonte,
+    haRecord: false,
+    coltura: testo(entity.coltura) || colturaCampo({ campagnaId: entity.campagnaId, terrenoId, data }, ctx.campagneById),
+    terrenoId,
+    terrenoNome: nomeTerreno(terrenoId, ctx.terreniById, entity.terrenoNome),
+    data,
+    operatore: testo(entity.operatore) || testo(persona && (persona.nome || persona.displayName)),
+    macchinaId,
+    macchinaNome: nomeMacchina(macchinaId, ctx.macchineById),
+    lavoroId: fonte === 'lavoro' && entity.id ? String(entity.id) : (entity.lavoroId ? String(entity.lavoroId) : null),
+    attivitaId: fonte === 'attivita' && entity.id ? String(entity.id) : null,
+    tipoLavoro: nomeTipo(entity),
+    prodotti: [],
+    fase3: campiFase3(null, {
+      dataControlloFunzionale: dataControlloSePresente(macchinaId, ctx.macchineById),
+      numeroPatentino: personaId ? testo(ctx.patentini[personaId]) : ''
+    })
+  });
+}
+
+function rigaNormalizzata(bozza) {
+  const prodotti = bozza.prodotti || [];
+  const conformita = valutaConformitaTrattamento({
+    trattamento: { data: bozza.data },
+    righe: prodotti
+  });
+  return {
+    id: bozza.id,
+    fonte: bozza.fonte,
+    haRecord: bozza.haRecord === true,
+    coltura: bozza.coltura || '',
+    terrenoId: bozza.terrenoId || '',
+    terrenoNome: bozza.terrenoNome || '',
+    data: bozza.data || '',
+    operatore: bozza.operatore || '',
+    macchinaId: bozza.macchinaId || '',
+    macchinaNome: bozza.macchinaNome || '',
+    lavoroId: bozza.lavoroId || null,
+    attivitaId: bozza.attivitaId || null,
+    tipoLavoro: bozza.tipoLavoro || '',
+    prodotti,
+    fase3: bozza.fase3 || {},
+    conformita
+  };
+}
+
+/**
+ * @param {object[]} righe
+ * @param {{ coltura?: string, terrenoId?: string, dal?: string, al?: string }} [filtro]
+ * @returns {object[]}
+ */
+export function filtraRegistroUnico(righe, filtro = {}) {
+  const f = filtro || {};
+  const coltura = testo(f.coltura);
+  const terrenoId = testo(f.terrenoId);
+  const dal = testo(f.dal);
+  const al = testo(f.al);
+  return (righe || []).filter((riga) => {
+    if (!riga) return false;
+    if (coltura === '__nessuna__') {
+      if (testo(riga.coltura)) return false;
+    } else if (coltura && testo(riga.coltura) !== coltura) return false;
+    if (terrenoId && testo(riga.terrenoId) !== terrenoId) return false;
+    if (dal && (!riga.data || riga.data < dal)) return false;
+    if (al && (!riga.data || riga.data > al)) return false;
+    return true;
+  });
+}
+
+/**
+ * @param {object[]} righe
+ * @returns {{ totale: number, conScheda: number, senzaScheda: number, colture: number }}
+ */
+export function kpiRegistroUnico(righe) {
+  const lista = righe || [];
+  const colture = new Set(lista.map((riga) => testo(riga.coltura)).filter(Boolean));
+  const conScheda = lista.filter((riga) => riga && riga.haRecord).length;
+  return {
+    totale: lista.length,
+    conScheda,
+    senzaScheda: lista.length - conScheda,
+    colture: colture.size
+  };
+}
+
+/**
+ * @param {object[]} righe
+ * @returns {{ colture: string[], terreni: Array<{ id: string, nome: string }>, haSenzaColtura: boolean }}
+ */
+export function opzioniFiltroRegistro(righe) {
+  const colture = new Set();
+  const terreni = new Map();
+  let haSenzaColtura = false;
+  (righe || []).forEach((riga) => {
+    if (!riga) return;
+    const nome = testo(riga.coltura);
+    if (nome) colture.add(nome);
+    else haSenzaColtura = true;
+    const id = testo(riga.terrenoId);
+    if (id && !terreni.has(id)) terreni.set(id, testo(riga.terrenoNome) || id);
+  });
+  return {
+    colture: Array.from(colture).sort((a, b) => a.localeCompare(b, 'it')),
+    terreni: Array.from(terreni, ([id, nome]) => ({ id, nome })).sort((a, b) => a.nome.localeCompare(b.nome, 'it')),
+    haSenzaColtura
+  };
+}

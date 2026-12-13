@@ -1,0 +1,177 @@
+/**
+ * Lettura in sola lettura del registro unico.
+ * Ogni fonte è isolata: se un modulo colturale manca, le altre restano.
+ * Nessuna scrittura e nessuna collezione nuova. Gli impianti si leggono uno per uno.
+ * @module modules/trattamenti/services/registro-unico-lettura
+ */
+
+import { aggregaRegistroUnico } from './registro-unico.js';
+
+/**
+ * @param {string} nome
+ * @param {() => Promise<unknown>} fn
+ * @param {unknown} vuoto
+ */
+async function prova(nome, fn, vuoto) {
+  try {
+    const value = await fn();
+    return value == null ? vuoto : value;
+  } catch (err) {
+    console.warn('[registro-unico] fonte non disponibile:', nome);
+    return vuoto;
+  }
+}
+
+function nomiTipoPresenti(fonti) {
+  const nomi = new Set();
+  const aggiungi = (nome) => {
+    const pulito = String(nome || '').trim();
+    if (pulito) nomi.add(pulito);
+  };
+  (fonti.lavori || []).forEach((item) => aggiungi(item && item.tipoLavoro));
+  (fonti.attivita || []).forEach((item) => aggiungi(item && item.tipoLavoro));
+  const recordPiatti = [].concat(fonti.recordSeminativo || [], fonti.recordOrticole || []);
+  recordPiatti.forEach((item) => aggiungi(item && item.tipoLavoro));
+  (fonti.recordVigneto || []).forEach((item) => {
+    const record = item && (item.trattamento || item.record || item);
+    aggiungi(record && record.tipoLavoro);
+  });
+  (fonti.recordFrutteto || []).forEach((item) => {
+    const record = item && (item.trattamento || item.record || item);
+    aggiungi(record && record.tipoLavoro);
+  });
+  return Array.from(nomi);
+}
+
+/**
+ * Lettrici predefinite. Gli import dei servizi stanno dentro le funzioni,
+ * così i test possono sostituirle senza aprire Firestore.
+ * @returns {Record<string, Function>}
+ */
+export function creaLettriciPredefinite() {
+  return {
+    async vigneto() {
+      const { getAllVigneti } = await import('../../vigneto/services/vigneti-service.js');
+      const { getTrattamenti } = await import('../../vigneto/services/trattamenti-vigneto-service.js');
+      const vigneti = await getAllVigneti();
+      const liste = await Promise.all((vigneti || []).map((vigneto) => (
+        vigneto && vigneto.id ? getTrattamenti(vigneto.id).catch(() => []) : []
+      )));
+      const righe = [];
+      (vigneti || []).forEach((vigneto, index) => {
+        (liste[index] || []).forEach((trattamento) => {
+          righe.push({ impianto: vigneto, trattamento });
+        });
+      });
+      return righe;
+    },
+    async frutteto() {
+      const { getAllFrutteti } = await import('../../frutteto/services/frutteti-service.js');
+      const { getTrattamenti } = await import('../../frutteto/services/trattamenti-frutteto-service.js');
+      const frutteti = await getAllFrutteti();
+      const liste = await Promise.all((frutteti || []).map((frutteto) => (
+        frutteto && frutteto.id ? getTrattamenti(frutteto.id).catch(() => []) : []
+      )));
+      const righe = [];
+      (frutteti || []).forEach((frutteto, index) => {
+        (liste[index] || []).forEach((trattamento) => {
+          righe.push({ impianto: frutteto, trattamento });
+        });
+      });
+      return righe;
+    },
+    async seminativo() {
+      const { getAllTrattamentiSeminativo } = await import('../../seminativo/services/trattamenti-service.js');
+      return getAllTrattamentiSeminativo();
+    },
+    async orticole() {
+      const { getAllTrattamentiOrticole } = await import('../../orticole/services/trattamenti-service.js');
+      return getAllTrattamentiOrticole();
+    },
+    async lavori() {
+      const { getAllLavori } = await import('../../../core/services/lavori-service.js');
+      return getAllLavori();
+    },
+    async attivita() {
+      const { getAllAttivita } = await import('../../../core/services/attivita-service.js');
+      return getAllAttivita();
+    },
+    async terreni() {
+      const { getAllTerreni } = await import('../../../core/services/terreni-service.js');
+      return getAllTerreni({ includiArchiviati: true });
+    },
+    async macchine() {
+      const { getAllMacchine } = await import('../../parco-macchine/services/macchine-service.js');
+      return getAllMacchine();
+    },
+    async campagneSeminativo() {
+      const { getAllSeminativi } = await import('../../seminativo/services/seminativi-service.js');
+      return getAllSeminativi();
+    },
+    async campagneOrticole() {
+      const { getAllOrticole } = await import('../../orticole/services/orticole-service.js');
+      return getAllOrticole();
+    },
+    async categoriaPerNomeTipo(nomi) {
+      const { getCodiceCategoriaModuloTrattamentiColtura } = await import('../../vigneto/services/trattamenti-vigneto-service.js');
+      const cache = new Map();
+      const mappa = {};
+      for (const nome of nomi || []) {
+        const codice = await getCodiceCategoriaModuloTrattamentiColtura(nome, cache);
+        mappa[String(nome).trim().toLowerCase()] = codice;
+      }
+      return mappa;
+    }
+  };
+}
+
+/**
+ * @param {{ lettrici?: Record<string, Function> }} [opzioni]
+ * @returns {Promise<object[]>}
+ */
+export async function leggiRegistroUnico(opzioni = {}) {
+  const lettrici = (opzioni && opzioni.lettrici) || creaLettriciPredefinite();
+  const [
+    recordVigneto,
+    recordFrutteto,
+    recordSeminativo,
+    recordOrticole,
+    lavori,
+    attivita,
+    terreni,
+    macchine,
+    campagneSeminativo,
+    campagneOrticole
+  ] = await Promise.all([
+    prova('vigneto', () => lettrici.vigneto(), []),
+    prova('frutteto', () => lettrici.frutteto(), []),
+    prova('seminativo', () => lettrici.seminativo(), []),
+    prova('orticole', () => lettrici.orticole(), []),
+    prova('lavori', () => lettrici.lavori(), []),
+    prova('attivita', () => lettrici.attivita(), []),
+    prova('terreni', () => lettrici.terreni(), []),
+    prova('macchine', () => lettrici.macchine(), []),
+    prova('campagneSeminativo', () => lettrici.campagneSeminativo(), []),
+    prova('campagneOrticole', () => lettrici.campagneOrticole(), [])
+  ]);
+
+  const fonti = {
+    recordVigneto,
+    recordFrutteto,
+    recordSeminativo,
+    recordOrticole,
+    lavori,
+    attivita,
+    terreni,
+    macchine,
+    campagneSeminativo,
+    campagneOrticole
+  };
+  const nomi = nomiTipoPresenti(fonti);
+  const categoriaPerNomeTipo = await prova(
+    'categorie',
+    () => lettrici.categoriaPerNomeTipo(nomi),
+    {}
+  );
+  return aggregaRegistroUnico({ ...fonti, categoriaPerNomeTipo });
+}

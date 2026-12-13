@@ -5,6 +5,7 @@
  */
 
 import { dashboardPerfAsync } from './dashboard-perf.js';
+import { applicaVoceDashboardTrattamenti } from '../../modules/trattamenti/js/voce-dashboard-trattamenti.js';
 
 // ============================================
 // IMPORTS
@@ -296,6 +297,14 @@ export async function renderDashboard(userData, availableModules = [], callbacks
                 </div>
             </div>
         `;
+    }
+
+    if (ruoli.length > 0) {
+        try {
+            await applicaVoceDashboardTrattamenti(container);
+        } catch (err) {
+            console.warn('[dashboard] voce trattamenti non applicata');
+        }
     }
 
     // Setup tour

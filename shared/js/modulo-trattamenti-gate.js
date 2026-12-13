@@ -1,5 +1,5 @@
 /**
- * Gate unico del modulo Trattamenti (Fase 1–3).
+ * Gate unico del modulo Trattamenti (Fase 1–4).
  * La decisione è pura. La lettura del tenant, se l'interruttore è acceso, sta solo negli helper async.
  * Con l'interruttore spento gli helper rispondono true senza leggere il tenant.
  * @module shared/js/modulo-trattamenti-gate
@@ -163,6 +163,63 @@ export async function campiFase3TrattamentiVisibiliAsync(options = {}) {
   const gatingAttivo = opts.gatingAttivo ?? MODULO_TRATTAMENTI_GATING_ATTIVO;
   if (!gatingAttivo) return false;
   return isModuloTrattamentiAttivoAsync(opts);
+}
+
+/** Messaggio della pagina hub quando l'interruttore è spento. Nessun dato viene caricato. */
+export const TESTO_HUB_TRATTAMENTI_NON_DISPONIBILE =
+  'Il registro unico dei trattamenti non è ancora disponibile.';
+
+/**
+ * Hub, registro unico e voce in dashboard.
+ * Interruttore spento: `spento`, senza leggere il tenant.
+ * Interruttore acceso: `visibile` solo se il modulo è attivo, altrimenti `senza-modulo`.
+ * @param {object|null|undefined} tenant
+ * @param {Date} [now]
+ * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean }} [options]
+ * @returns {'spento'|'visibile'|'senza-modulo'}
+ */
+export function esitoHubTrattamenti(tenant, now = new Date(), options = {}) {
+  const opts = options || {};
+  const gatingAttivo = opts.gatingAttivo ?? MODULO_TRATTAMENTI_GATING_ATTIVO;
+  if (!gatingAttivo) return 'spento';
+  return isModuloTrattamentiAttivo(tenant, now, opts) ? 'visibile' : 'senza-modulo';
+}
+
+/**
+ * True solo con interruttore acceso e modulo attivo.
+ * Con l'interruttore spento è false e non legge il tenant.
+ * @param {object|null|undefined} tenant
+ * @param {Date} [now]
+ * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean }} [options]
+ * @returns {boolean}
+ */
+export function hubTrattamentiVisibile(tenant, now = new Date(), options = {}) {
+  return esitoHubTrattamenti(tenant, now, options) === 'visibile';
+}
+
+/**
+ * Come hubTrattamentiVisibile. La lettura del tenant avviene solo a interruttore acceso.
+ * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean, tenant?: object|null, now?: Date }} [options]
+ * @returns {Promise<boolean>}
+ */
+export async function hubTrattamentiVisibileAsync(options = {}) {
+  const opts = options || {};
+  const gatingAttivo = opts.gatingAttivo ?? MODULO_TRATTAMENTI_GATING_ATTIVO;
+  if (!gatingAttivo) return false;
+  return isModuloTrattamentiAttivoAsync(opts);
+}
+
+/**
+ * Come esitoHubTrattamenti. La lettura del tenant avviene solo a interruttore acceso.
+ * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean, tenant?: object|null, now?: Date }} [options]
+ * @returns {Promise<'spento'|'visibile'|'senza-modulo'>}
+ */
+export async function esitoHubTrattamentiAsync(options = {}) {
+  const opts = options || {};
+  const gatingAttivo = opts.gatingAttivo ?? MODULO_TRATTAMENTI_GATING_ATTIVO;
+  if (!gatingAttivo) return 'spento';
+  const attivo = await isModuloTrattamentiAttivoAsync(opts);
+  return attivo ? 'visibile' : 'senza-modulo';
 }
 
 /** Prodotto, costo, riferimento, avvisi, azioni. Restano data, impianto/campagna, lavoro, terreno, superficie. */

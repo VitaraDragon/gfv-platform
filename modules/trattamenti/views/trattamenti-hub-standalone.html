@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="it" data-gfv-pelle-host="1" data-gfv-pelle-place="Trattamenti" data-gfv-module="trattamenti">
+<head>
+<script>(function(){try{if(!/field-workspace|login-standalone|registrazione|reset-password|simulator-dev|prodotti-test|terreni-test|\/dev\//.test(location.pathname)){var gfvUltimoPelle="";try{gfvUltimoPelle=localStorage.getItem("gfv_ingresso_ultimo")||""}catch(gfvEp){}if(gfvUltimoPelle!=="workspace")document.documentElement.setAttribute("data-pelle","proposta")}}catch(e){}try{var p=location.pathname||"";if(/dashboard-standalone|field-workspace|login-standalone|registrazione|reset-password|impostazioni-standalone|segnatura-ore-standalone|lavori-caposquadra|validazione-ore-standalone|statistiche-lavoratore|segnalazione-guasti|guida-manodopera|simulator-dev|\/dev\//.test(p))return;var ultimo="";try{ultimo=localStorage.getItem("gfv_ingresso_ultimo")||""}catch(e1){}if(ultimo==="dashboard")return;var campo=ultimo==="workspace";if(!campo){try{var raw=sessionStorage.getItem("gfv_tony_utente_ruoli");var ruoli=raw?JSON.parse(raw):[];var low=(Array.isArray(ruoli)?ruoli:[]).map(function(r){return String(r||"").toLowerCase()});if(low.indexOf("manager")<0&&low.indexOf("amministratore")<0&&(low.indexOf("operaio")>=0||low.indexOf("caposquadra")>=0))campo=true;}catch(e2){}}if(!campo)return;var n=0;try{n=Number(sessionStorage.getItem("gfv_workspace_rimbalzi")||"0")||0}catch(e3){}if(n>=2)return;document.documentElement.setAttribute("data-ingresso","attesa");var st=document.createElement("style");st.id="gfv-ingresso-attesa-style";st.textContent="html[data-ingresso=attesa] body{visibility:hidden!important}html[data-ingresso=attesa]::before{content:\"Apro il tuo lavoro…\";visibility:visible;display:block;padding:24px;font:16px/1.4 system-ui,sans-serif;color:#1a1a1a}";document.head.appendChild(st);}catch(e4){}})();</script>
+<script>try{if(/[?&]emulator=1/.test(location.search)||localStorage.getItem('gfv_firebase_emulator')==='1')localStorage.setItem('gfv_firebase_emulator','1');}catch(e){}</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Registro trattamenti - GFV</title>
+    <link rel="stylesheet" href="../../../core/styles/responsive-standalone.css">
+    <link rel="stylesheet" href="../../../core/styles/manodopera-semaforo.css">
+    <link rel="stylesheet" href="trattamenti-hub.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1>Registro trattamenti</h1>
+                <p>Vista unica aziendale, in sola lettura.</p>
+                <div class="user-info"><span id="user-name"></span></div>
+            </div>
+            <div class="header-actions">
+                <a href="../../../core/dashboard-standalone.html" class="btn btn-secondary">← Dashboard</a>
+            </div>
+        </div>
+        <div class="content">
+            <p id="hub-stato" class="hub-stato" role="status">Verifica accesso…</p>
+            <div id="hub-app" hidden>
+                <div class="hub-filtri">
+                    <label>Periodo
+                        <select id="filter-modo-periodo" aria-label="Tipo periodo">
+                            <option value="agrarian">Annata agraria (11 nov – 10 nov)</option>
+                            <option value="campagna">Campagna (1 set – 31 ago)</option>
+                            <option value="solar">Anno solare</option>
+                            <option value="custom">Intervallo</option>
+                        </select>
+                    </label>
+                    <label id="group-year">Anno di riferimento
+                        <select id="filter-anno" aria-label="Anno di riferimento"></select>
+                    </label>
+                    <label id="group-from" class="hidden">Da
+                        <input type="date" id="date-from">
+                    </label>
+                    <label id="group-to" class="hidden">A
+                        <input type="date" id="date-to">
+                    </label>
+                    <label>Coltura
+                        <select id="filtro-coltura" aria-label="Coltura">
+                            <option value="">Tutte le colture</option>
+                        </select>
+                    </label>
+                    <label>Terreno
+                        <select id="filtro-terreno" aria-label="Terreno">
+                            <option value="">Tutti i terreni</option>
+                        </select>
+                    </label>
+                </div>
+                <p id="period-label" class="period-hint"></p>
+                <div class="hub-kpi" aria-label="Indicatori del registro">
+                    <div class="hub-kpi-card hub-kpi-card--totale"><strong id="kpi-totale">—</strong><span>Nel periodo</span></div>
+                    <div class="hub-kpi-card hub-kpi-card--scheda"><strong id="kpi-scheda">—</strong><span>Con scheda</span></div>
+                    <div class="hub-kpi-card hub-kpi-card--senza"><strong id="kpi-senza">—</strong><span>Solo lavoro o diario</span></div>
+                    <div class="hub-kpi-card hub-kpi-card--colture"><strong id="kpi-colture">—</strong><span>Colture</span></div>
+                </div>
+                <p id="registro-vuoto" class="registro-vuoto" hidden>Nessun trattamento nel periodo selezionato.</p>
+                <div class="registro-tabella-wrap table-container">
+                    <table class="registro-tabella">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Coltura</th>
+                                <th>Terreno</th>
+                                <th>Operatore</th>
+                                <th>Macchina</th>
+                                <th>Fonte</th>
+                                <th>Conformità</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="registro-corpo"></tbody>
+                    </table>
+                </div>
+                <div id="registro-schede" class="registro-schede"></div>
+            </div>
+        </div>
+    </div>
+    <dialog id="registro-dettaglio" class="registro-dettaglio" aria-label="Dettaglio trattamento">
+        <div id="registro-dettaglio-corpo"></div>
+        <button type="button" class="btn btn-secondary" id="registro-dettaglio-chiudi">Chiudi</button>
+    </dialog>
+    <script type="module" src="../../../core/js/standalone-bootstrap.js" data-config-base="../../../core"></script>
+    <script type="module">
+        import { avviaHubTrattamenti } from '../js/hub-trattamenti-page.js';
+        avviaHubTrattamenti();
+    </script>
+    <script type="module">
+        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        const swPath = window.location.pathname.includes('/gfv-platform/')
+            ? '/gfv-platform/service-worker.js'
+            : '../../../service-worker.js';
+        registraServiceWorker(swPath);
+    </script>
+</body>
+</html>
