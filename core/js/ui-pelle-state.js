@@ -75,7 +75,7 @@ export const PELLE_SHELL_ORDER = [
   { catalogId: 'terreni', hint: 'Anagrafica e mappa' },
   { id: 'lavori', label: 'Gestione lavori', hint: 'Lista e dettaglio', href: 'admin/gestione-lavori-standalone.html', requireManodopera: true },
   // Prima delle colture: con molti moduli attivi le Azioni rapide (max 6) non lo tagliano.
-  { catalogId: 'trattamenti', hint: 'Registro unico e conformità', optional: true },
+  { catalogId: 'trattamenti', hint: 'Registro unico e conformità', optional: true, requireManagerOrAdmin: true },
   { catalogId: 'vigneto', hint: 'Anagrafica e vendemmia', optional: true },
   { catalogId: 'frutteto', hint: 'Anagrafica e raccolta', optional: true },
   { catalogId: 'seminativo', hint: 'Campagne e raccolta', optional: true },

@@ -216,6 +216,7 @@ Nella stessa area **Gestione operai** potete aprire la **Scheda competenze** di 
 1. Indicate le **skill dichiarate** (competenze note in assunzione o da esperienza).  
 2. Le **stelline calcolate** si aggiornano da sole in base alle **ore validate** (finestra tipica ultimi 12 mesi); c’è anche un’azione per **ricalcolare** le stelline in batch se prevista.  
 3. Servono soprattutto quando scegliete un **sostituto**: la shortlist preferisce chi ha le competenze richieste dal lavoro.
+4. Con il modulo **Trattamenti** attivo compare anche **Numero patentino** (facoltativo): si salva insieme alla scheda, senza toccare skill e nota, e precompila il patentino quando l'operaio è scelto come operatore in un trattamento. Senza il modulo il campo non compare.
 
 ### Collegamento con il resto
 

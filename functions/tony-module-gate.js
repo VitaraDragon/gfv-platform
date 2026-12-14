@@ -15,6 +15,7 @@ const MODULE_LABELS = {
   orticole: "Orticole",
   report: "Report",
   meteo: "Meteo",
+  trattamenti: "Trattamenti",
 };
 
 /** Target APRI_PAGINA (chiave normalizzata) → modulo richiesto. Core = assente. */
@@ -158,6 +159,10 @@ const TARGET_REQUIRES_MODULE = {
   meteo: "meteo",
   "modulo meteo": "meteo",
   "previsioni meteo": "meteo",
+  trattamenti: "trattamenti",
+  "registro trattamenti": "trattamenti",
+  "hub trattamenti": "trattamenti",
+  "home trattamenti": "trattamenti",
 };
 
 const QUICK_REPLY_REQUIRES_MODULES = {

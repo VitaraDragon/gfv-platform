@@ -73,4 +73,14 @@ describe('tony-module-gate', () => {
     expect(isApriPaginaTargetAllowed('piano stagione', ['vendemmiaMeccanica'])).toBe(true);
   });
 
+  it('blocca APRI_PAGINA hub trattamenti senza modulo trattamenti', () => {
+    expect(isApriPaginaTargetAllowed('trattamenti', ['tony', 'vigneto'])).toBe(false);
+    expect(isApriPaginaTargetAllowed('registro trattamenti', ['tony'])).toBe(false);
+    expect(isApriPaginaTargetAllowed('trattamenti', ['tony', 'trattamenti'])).toBe(true);
+    expect(isApriPaginaTargetAllowed('hub trattamenti', ['trattamenti'])).toBe(true);
+    // pagine coltura restano sul modulo coltura
+    expect(isApriPaginaTargetAllowed('trattamenti vigneto', ['vigneto'])).toBe(true);
+    expect(isApriPaginaTargetAllowed('trattamenti vigneto', ['trattamenti'])).toBe(false);
+  });
+
 });

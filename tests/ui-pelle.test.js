@@ -162,6 +162,19 @@ describe('ui-pelle stato', () => {
     expect(spento.map((a) => a.id)).not.toContain('trattamenti');
   });
 
+  test('Trattamenti hub nascosto a operaio/caposquadra in menu e Azioni rapide', () => {
+    const mods = ['trattamenti', 'vigneto', 'manodopera'];
+    for (const ruolo of ['operaio', 'caposquadra']) {
+      const entries = visibleShellEntries(catalog, mods, undefined, [ruolo]);
+      expect(entries.map((e) => e.id)).not.toContain('trattamenti');
+      expect(moduleMenuEntries(entries).map((e) => e.id)).not.toContain('trattamenti');
+      expect(homeActionsFromShell(entries).map((a) => a.id)).not.toContain('trattamenti');
+    }
+    const manager = visibleShellEntries(catalog, mods, undefined, ['manager']);
+    expect(manager.map((e) => e.id)).toContain('trattamenti');
+    expect(homeActionsFromShell(manager).map((a) => a.id)).toContain('trattamenti');
+  });
+
   test('host con data-gfv-pelle-list=off escluso dalle schede; altri invariati', () => {
     const offHost = {
       getAttribute: (name) => (name === 'data-gfv-pelle-list' ? 'off' : null),

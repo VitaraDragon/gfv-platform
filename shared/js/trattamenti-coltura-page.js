@@ -2038,9 +2038,8 @@ async function init() {
             nascondiExportRegistro(document);
         }
         const esitoExport = await esitoExportTrattamentiAsync();
-        if (esitoExport === 'base') {
-            const { collegaExportLavori } = await import('../../modules/trattamenti/js/registro-export-file.js');
-            await collegaExportLavori(document, {
+        if (esitoExport === 'base' || esitoExport === 'registro') {
+            const exportApi = {
                 leggiRighe: () => listRows,
                 colturaDi: (row) => {
                     const found = colture.find((v) => v.id === row[cfg.idKey]);
@@ -2049,8 +2048,12 @@ async function init() {
                 leggiMeta: () => ({
                     periodo: testoAnnoFiltro(),
                     filtri: testoFiltroImpianto()
-                })
-            });
+                }),
+                onAvviso: (msg, tipo) => showAlert(msg, tipo || 'error')
+            };
+            const mod = await import('../../modules/trattamenti/js/registro-export-file.js');
+            if (esitoExport === 'base') await mod.collegaExportLavori(document, exportApi);
+            else await mod.collegaExportRegistroSuPulsantiBase(document, exportApi);
         }
         await loadTrattamenti();
     });

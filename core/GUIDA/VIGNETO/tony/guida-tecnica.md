@@ -86,3 +86,7 @@ Target utili (mappa comandi cloud): `vigneto`, `vigneti`, `statistiche vigneto`,
 ## Permessi
 
 `vigneto-dashboard-standalone.html` restringe l’accesso a ruoli che includono Manager o Amministratore; altre viste possono avere regole diverse.
+
+## Modulo Trattamenti (gate Opzione A)
+
+La pagina Trattamenti Vigneto (`shared/js/trattamenti-coltura-page.js`, `modules/vigneto/views/trattamenti-standalone.html`) legge `isModuloTrattamentiAttivoAsync()` (`shared/js/modulo-trattamenti-gate.js`). **Senza modulo**: storico base in sola lettura (`registroFitosanitarioRidotto('trattamenti', false)`; colonne `INDICI_COLONNE_NASCOSTE_STORICO_BASE`, cella prodotti = `prodottiUsatiTesto` via `htmlCellaProdottiLista`; niente Completa/Modifica/Elimina, conformità, `esportaRegistro` CSV/XML nascosti con `nascondiExportRegistro`), sottotitolo `data-trattamenti-page-subtitle` sostituito, export base Excel/PDF (`btn-export-base-excel`/`-pdf`, `collegaExportLavori`). Il record fitosanitario non si crea né si sincronizza dal lavoro (`creaRecordFitosanitarioDaLavoroConsentito`, `valutaAllineamentoTrattamentoCollegato`); `categoriaRegistro: 'trattamenti'` passato a `update`/scarico magazzino. **Con modulo**: campi Fase 3 (`trattamento-campi-fase3`) nel form. Le concimazioni non passano dal gate. Dettaglio: `TRATTAMENTI/tony/guida-tecnica.md`.

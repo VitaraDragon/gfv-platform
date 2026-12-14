@@ -453,7 +453,8 @@ Nella pagina **Abbonamento** (ingranaggio in alto a destra → **Abbonamento**) 
 
 - Terreni e attività **senza i limiti** del gratuito (secondo quanto indicato in pagina Abbonamento).
 - **Tony Guida**: assistente in chat per **orientarvi** (dove andare, cosa significa un’etichetta, passi da fare). Su questo piano Tony può anche suggerire **moduli utili** per la vostra azienda, in modo non invadente.
-- I **moduli verticali** (Vigneto, Frutteto, **Seminativo**, **Orticole**, Manodopera, Magazzino, Conto terzi, Parco macchine, Meteo, Vendemmia meccanica, Report, …) si **attivano a parte**, ciascuno con il suo prezzo (o in prova 30 giorni con il piano Base, un modulo alla volta e una sola volta per modulo): ogni modulo aggiunge voci al **pannello moduli** e nuove pagine.
+- I **moduli verticali** (Vigneto, Frutteto, **Seminativo**, **Orticole**, Manodopera, Magazzino, Conto terzi, Parco macchine, Meteo, Vendemmia meccanica, Report, **Trattamenti**, …) si **attivano a parte**, ciascuno con il suo prezzo (o in prova 30 giorni con il piano Base, un modulo alla volta e una sola volta per modulo): ogni modulo aggiunge voci al **pannello moduli** e nuove pagine.
+- Il modulo **Trattamenti** (🧪) si attiva a parte come gli altri (o in prova 30 giorni) e **non è incluso nei bundle**: aggiunge il **registro trattamenti** aziendale in dashboard, l'export Excel/PDF del registro UE/AGEA e le schede etichetta. **Senza** il modulo le concimazioni restano come sempre e i trattamenti fitosanitari restano consultabili in sola lettura. Vedi la guida modulo **Trattamenti**.
 - Il **modulo Tony Avanzato** (se lo attivate) aggiunge **automazioni**: aprire pagine, compilare schede, filtrare elenchi, **fotografare bolle e fatture** (Tony legge le cifre; voi confermate e i dati scendono in magazzino). È **distinto** da Tony Guida incluso nel Base: potete usare la guida senza acquistare le automazioni.
 
 ### Cosa fare in pratica

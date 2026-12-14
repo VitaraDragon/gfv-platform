@@ -1,6 +1,23 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-14 — Export trattamenti con grafica GFV + campo «Prodotti usati» (Opzione A).**
+**Ultimo aggiornamento documentazione: 2026-12-14 — Fix PR #689 pelle + Tony hub trattamenti.**
+
+## 2026-12-14 — Fix PR #689: pelle `requireManagerOrAdmin` + Tony PAGE_MAP hub
+
+Stesso branch `fix/trattamenti-export-coltura-intestazioni-hub-guida` (PR #689). Nessuna nuova PR, nessun deploy.
+
+- Pelle: `PELLE_SHELL_ORDER.trattamenti` con `requireManagerOrAdmin: true` (menu moduli + Azioni rapide).
+- Tony: `TONY_PAGE_MAP`/`LABEL` hub; gate client APRI_PAGINA (modulo + ruolo manager/admin); mirror `TARGET_REQUIRES_MODULE` in `tony-module-gate` client/CF.
+- Guida tecnica TRATTAMENTI allineata; deploy functions solo `tonyAsk,tonyAskStream`.
+
+## 2026-12-14 — Fix export coltura, intestazioni PDF, hub solo manager/admin, guida TRATTAMENTI, Tony
+
+Su `fix/trattamenti-export-coltura-intestazioni-hub-guida` (PR verso develop, base `c77d332b`). Nessun merge, nessun deploy. Rules/indici/Stripe/`simulator/manifest.json` non toccati. Functions: solo prompt APRI_PAGINA hub (deploy da fare a mano se serve).
+
+- **Causa punto 1**: `.btn { display:inline-flex|block }` batteva `[hidden]` → Excel/PDF visibili sulla pagina coltura senza handler quando il modulo era attivo (`esitoExport === 'registro'` cablava solo l’hub). Fix: `.btn[hidden]{display:none!important}`, `collegaExportRegistroSuPulsantiBase` + avvisi utente se export fallisce/vuoto.
+- PDF: intestazioni a capo solo tra parole (`spezzaSoloParole`, min larghezza = parola più lunga, abbreviazioni se serve). Excel invariato.
+- Hub registro: solo manager/amministratore (menu, Azioni rapide, URL → «Riservato a manager e amministratore»). Pagine coltura invariate.
+- Guida: patch TRATTAMENTI + allineamenti; Tony carica `GUIDA_LOAD`/`guida_sintesi_trattamenti` e route hub.
 
 ## 2026-12-14 — Export grafica GFV + «Prodotti usati» senza modulo Trattamenti
 

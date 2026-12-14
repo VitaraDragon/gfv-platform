@@ -87,3 +87,7 @@ Target utili già in uso nel sistema istruzioni: **`macchine`**, **`gestione mac
 - `core/admin/gestione-macchine-standalone.html`, `core/admin/js/gestione-macchine-*.js`
 - `core/admin/segnalazione-guasti-standalone.html`
 - `docs-sviluppo/STRATEGIA_MODULO_MACCHINE_CORE.md`
+
+## Controllo funzionale (modulo Trattamenti)
+
+`Macchina.dataControlloFunzionale` (Timestamp, facoltativo). Form `core/admin/gestione-macchine-standalone.html`: gruppo `macchina-controllo-funzionale-group`, input `macchina-data-controllo-funzionale`, mostrato/salvato da `core/admin/js/gestione-macchine-events.js` (`applicaVisibilitaControlloFunzionale`) solo se `campiFase3TrattamentiVisibiliAsync()`. Letto dal registro unico (`TRATTAMENTI/tony/guida-tecnica.md`).
