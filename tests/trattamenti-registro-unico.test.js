@@ -30,8 +30,9 @@ import {
   mappaPatentiniDaProfili
 } from '../modules/trattamenti/services/registro-unico.js';
 import { leggiRegistroUnico } from '../modules/trattamenti/services/registro-unico-lettura.js';
-import { htmlDettaglioRiga } from '../modules/trattamenti/js/hub-trattamenti-page.js';
+import { htmlDettaglioRiga, risolviOperatoriHub } from '../modules/trattamenti/js/hub-trattamenti-page.js';
 import { applicaVoceDashboardTrattamenti } from '../modules/trattamenti/js/voce-dashboard-trattamenti.js';
+import { etichettaOperatoreLista } from '../shared/js/registro-operatore.js';
 
 const root = process.cwd();
 const now = new Date('2026-06-15T12:00:00Z');
@@ -309,6 +310,17 @@ describe('campi Fase 3 e sola lettura', () => {
     expect(dettaglioCon).toContain('Patentino operatore');
     expect(dettaglioCon).not.toContain('Parcella');
     expect(dettaglioCon).toContain('lv');
+  });
+
+  it('hub: uid senza nome diventa «—», mai l’uid grezzo', async () => {
+    const uid = '8E6eFNpCZPfXsWYbfeNeZb8yuDg2';
+    expect(etichettaOperatoreLista(uid)).toBe('—');
+    const [risolta] = await risolviOperatoriHub([{ id: 'r1', operatore: uid, coltura: 'Vite' }]);
+    expect(risolta.operatore).toBe('');
+    expect(htmlDettaglioRiga(risolta)).toContain('<dt>Operatore</dt><dd>—</dd>');
+    expect(htmlDettaglioRiga(risolta)).not.toContain(uid);
+    const [giaNome] = await risolviOperatoriHub([{ id: 'r3', operatore: 'Lucia Bianchi', coltura: 'Melo' }]);
+    expect(giaNome.operatore).toBe('Lucia Bianchi');
   });
 
   it('usa il patentino di anagrafica solo se il trattamento non ne ha uno', async () => {

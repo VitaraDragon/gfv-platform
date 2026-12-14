@@ -1,6 +1,15 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-13 — Fix visibilità Trattamenti (dashboard + menu moduli) e sottotitolo a modulo spento.**
+**Ultimo aggiornamento documentazione: 2026-12-14 — Mini-PR Trattamenti (Azioni rapide, operatore, PDF) + README GitHub neutro.**
+
+## 2026-12-14 — Mini-PR rifiniture Trattamenti + README neutro GitHub
+
+Su `fix/trattamenti-mini-pr-readme-github` (PR verso develop, base `52c28162`). Nessun merge, nessun deploy. Niente functions/rules/indici/Stripe/`simulator/manifest.json`.
+
+- `.github/README.md`: testo neutro «Il progetto di Pier / Repository personale.» (GitHub lo mostra al posto del README radice). `README.md` in radice invariato.
+- Azioni rapide pelle Proposta: `trattamenti` prima delle colture in `PELLE_SHELL_ORDER`, così resta tra le max 6 scorciatoie con molte colture attive; a modulo spento assente.
+- Hub: colonna Operatore risolve l’uid in nome (`etichettaOperatoreLista`); senza nome → «—», mai l’uid.
+- PDF registro UE: nota SIAN solo in chiusura sotto la tabella; tolto il duplicato dal piè di pagina.
 
 ## 2026-12-13 — Fix visibilità voce Trattamenti (dashboard/menu) e sottotitolo coltura
 
