@@ -1,6 +1,14 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-14 — Fix export coltura, intestazioni PDF, hub manager/admin, guida e Tony Trattamenti.**
+**Ultimo aggiornamento documentazione: 2026-12-14 — Fix PR #689 pelle + Tony hub trattamenti.**
+
+## 2026-12-14 — Fix PR #689: pelle `requireManagerOrAdmin` + Tony PAGE_MAP hub
+
+Stesso branch `fix/trattamenti-export-coltura-intestazioni-hub-guida` (PR #689). Nessuna nuova PR, nessun deploy.
+
+- Pelle: `PELLE_SHELL_ORDER.trattamenti` con `requireManagerOrAdmin: true` (menu moduli + Azioni rapide).
+- Tony: `TONY_PAGE_MAP`/`LABEL` hub; gate client APRI_PAGINA (modulo + ruolo manager/admin); mirror `TARGET_REQUIRES_MODULE` in `tony-module-gate` client/CF.
+- Guida tecnica TRATTAMENTI allineata; deploy functions solo `tonyAsk,tonyAskStream`.
 
 ## 2026-12-14 — Fix export coltura, intestazioni PDF, hub solo manager/admin, guida TRATTAMENTI, Tony
 

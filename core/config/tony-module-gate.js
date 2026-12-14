@@ -14,7 +14,8 @@ const MODULE_LABELS = {
   seminativo: 'Seminativo',
   orticole: 'Orticole',
   report: 'Report',
-  meteo: 'Meteo'
+  meteo: 'Meteo',
+  trattamenti: 'Trattamenti'
 };
 
 const TARGET_REQUIRES_MODULE = {
@@ -103,7 +104,11 @@ const TARGET_REQUIRES_MODULE = {
   'calcoli salvati': 'vendemmiaMeccanica',
   'tariffe vm': 'vendemmiaMeccanica',
   'bilancio vm': 'vendemmiaMeccanica',
-  meteo: 'meteo'
+  meteo: 'meteo',
+  trattamenti: 'trattamenti',
+  'registro trattamenti': 'trattamenti',
+  'hub trattamenti': 'trattamenti',
+  'home trattamenti': 'trattamenti'
 };
 
 function normalizeTargetKey(raw) {
@@ -180,9 +185,72 @@ export function isApriPaginaTargetAllowed(rawTarget, moduliAttivi) {
   return hasActiveModule(moduliAttivi, mod);
 }
 
+/** Target hub registro trattamenti (non le pagine coltura). */
+var TARGET_REQUIRES_MANAGER_OR_ADMIN = {
+  trattamenti: true,
+  'registro trattamenti': true,
+  'hub trattamenti': true,
+  'home trattamenti': true,
+  'dashboard trattamenti': true,
+  'registro unico trattamenti': true
+};
+
+export var TESTO_HUB_TRATTAMENTI_TONY_RISERVATO =
+  'Il registro trattamenti è riservato a manager e amministratore.';
+
+export function isHubTrattamentiApriPaginaTarget(rawTarget) {
+  var t = normalizeTargetKey(rawTarget);
+  if (!t) return false;
+  if (Object.prototype.hasOwnProperty.call(TARGET_REQUIRES_MANAGER_OR_ADMIN, t)) return true;
+  return false;
+}
+
+export function getTonyUtenteRuoliForGate() {
+  try {
+    if (typeof window === 'undefined') return [];
+    var ctx = window.Tony && window.Tony.context;
+    var dash = ctx && ctx.dashboard;
+    var ruoli = (dash && dash.utente_corrente && dash.utente_corrente.ruoli) ||
+      (ctx && ctx.utente_corrente && ctx.utente_corrente.ruoli) ||
+      [];
+    if (Array.isArray(ruoli) && ruoli.length > 0) return ruoli.slice();
+    var stored = sessionStorage.getItem('gfv_tony_utente_ruoli');
+    if (stored) {
+      var parsed = JSON.parse(stored);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch (e) { /* ignore */ }
+  return [];
+}
+
+export function isManagerOrAdminRuoli(ruoli) {
+  var list = Array.isArray(ruoli) ? ruoli : [];
+  return list.some(function (r) {
+    var n = String(r || '').toLowerCase().trim();
+    return n === 'manager' || n === 'amministratore' || n.indexOf('manager') >= 0 || n.indexOf('amministratore') >= 0;
+  });
+}
+
+/** False solo per hub trattamenti se l'utente non è manager/amministratore. */
+export function isApriPaginaTargetRoleAllowed(rawTarget, ruoli) {
+  if (!isHubTrattamentiApriPaginaTarget(rawTarget)) return true;
+  return isManagerOrAdminRuoli(ruoli != null ? ruoli : getTonyUtenteRuoliForGate());
+}
+
 export function tonyNotifyModuleInactive(rawTarget, showMessageInChat, speakFn) {
   var mod = getRequiredModuleForTarget(rawTarget);
   var msg = moduleInactiveMessage(mod || []);
+  try {
+    if (typeof showMessageInChat === 'function') showMessageInChat(msg, 'tony');
+  } catch (e) { /* ignore */ }
+  try {
+    if (typeof speakFn === 'function') speakFn(msg);
+    else if (window.Tony && typeof window.Tony.speak === 'function') window.Tony.speak(msg);
+  } catch (e2) { /* ignore */ }
+}
+
+export function tonyNotifyHubTrattamentiRoleBlocked(showMessageInChat, speakFn) {
+  var msg = TESTO_HUB_TRATTAMENTI_TONY_RISERVATO;
   try {
     if (typeof showMessageInChat === 'function') showMessageInChat(msg, 'tony');
   } catch (e) { /* ignore */ }
