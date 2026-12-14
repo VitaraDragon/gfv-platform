@@ -3,6 +3,7 @@
 <head>
 <script>(function(){try{if(!/field-workspace|login-standalone|registrazione|reset-password|simulator-dev|prodotti-test|terreni-test|\/dev\//.test(location.pathname)){var gfvUltimoPelle="";try{gfvUltimoPelle=localStorage.getItem("gfv_ingresso_ultimo")||""}catch(gfvEp){}if(gfvUltimoPelle!=="workspace")document.documentElement.setAttribute("data-pelle","proposta")}}catch(e){}try{var p=location.pathname||"";if(/dashboard-standalone|field-workspace|login-standalone|registrazione|reset-password|impostazioni-standalone|segnatura-ore-standalone|lavori-caposquadra|validazione-ore-standalone|statistiche-lavoratore|segnalazione-guasti|guida-manodopera|simulator-dev|\/dev\//.test(p))return;var ultimo="";try{ultimo=localStorage.getItem("gfv_ingresso_ultimo")||""}catch(e1){}if(ultimo==="dashboard")return;var campo=ultimo==="workspace";if(!campo){try{var raw=sessionStorage.getItem("gfv_tony_utente_ruoli");var ruoli=raw?JSON.parse(raw):[];var low=(Array.isArray(ruoli)?ruoli:[]).map(function(r){return String(r||"").toLowerCase()});if(low.indexOf("manager")<0&&low.indexOf("amministratore")<0&&(low.indexOf("operaio")>=0||low.indexOf("caposquadra")>=0))campo=true;}catch(e2){}}if(!campo)return;var n=0;try{n=Number(sessionStorage.getItem("gfv_workspace_rimbalzi")||"0")||0}catch(e3){}if(n>=2)return;document.documentElement.setAttribute("data-ingresso","attesa");var st=document.createElement("style");st.id="gfv-ingresso-attesa-style";st.textContent="html[data-ingresso=attesa] body{visibility:hidden!important}html[data-ingresso=attesa]::before{content:\"Apro il tuo lavoro…\";visibility:visible;display:block;padding:24px;font:16px/1.4 system-ui,sans-serif;color:#1a1a1a}";document.head.appendChild(st);}catch(e4){}})();</script>
 <script>try{if(/[?&]emulator=1/.test(location.search)||localStorage.getItem('gfv_firebase_emulator')==='1')localStorage.setItem('gfv_firebase_emulator','1');}catch(e){}</script>
+<script>(function(){try{var p=new URLSearchParams(location.search);var t=p.get('tnyNotify');if(!t)return;try{sessionStorage.setItem('gfv_tny_notify_saluto',t);}catch(e1){}p.delete('tnyNotify');var q=p.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash);}catch(e2){}})();</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Registro trattamenti - GFV</title>
@@ -56,13 +57,14 @@
                 </div>
                 <p id="period-label" class="period-hint"></p>
                 <div class="hub-export">
-                    <button type="button" class="btn btn-secondary" id="btn-export-registro-ue-excel" hidden>Esporta Excel</button>
-                    <button type="button" class="btn btn-secondary" id="btn-export-registro-ue-pdf" hidden>Esporta PDF</button>
+                    <button type="button" class="btn btn-secondary" id="btn-export-registro-ue-excel" hidden>Scarica Excel</button>
+                    <button type="button" class="btn btn-secondary" id="btn-export-registro-ue-pdf" hidden>Scarica PDF</button>
                 </div>
+                <p class="hub-kpi-help period-hint">Compilati: hanno il trattamento registrato nella pagina Trattamenti della coltura. Da compilare: esistono solo come lavoro o attività del Diario attività.</p>
                 <div class="hub-kpi" aria-label="Indicatori del registro">
                     <div class="hub-kpi-card hub-kpi-card--totale"><strong id="kpi-totale">—</strong><span>Nel periodo</span></div>
-                    <div class="hub-kpi-card hub-kpi-card--scheda"><strong id="kpi-scheda">—</strong><span>Con scheda</span></div>
-                    <div class="hub-kpi-card hub-kpi-card--senza"><strong id="kpi-senza">—</strong><span>Solo lavoro o diario</span></div>
+                    <div class="hub-kpi-card hub-kpi-card--scheda"><strong id="kpi-scheda">—</strong><span>Compilati</span></div>
+                    <div class="hub-kpi-card hub-kpi-card--senza"><strong id="kpi-senza">—</strong><span>Da compilare</span></div>
                     <div class="hub-kpi-card hub-kpi-card--colture"><strong id="kpi-colture">—</strong><span>Colture</span></div>
                 </div>
                 <p id="registro-vuoto" class="registro-vuoto" hidden>Nessun trattamento nel periodo selezionato.</p>
@@ -75,7 +77,7 @@
                                 <th>Terreno</th>
                                 <th>Operatore</th>
                                 <th>Macchina</th>
-                                <th>Fonte</th>
+                                <th>Registrato in</th>
                                 <th>Conformità</th>
                                 <th></th>
                             </tr>

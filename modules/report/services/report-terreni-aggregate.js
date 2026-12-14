@@ -50,10 +50,10 @@ export const FAMIGLIA_SENZA_COLTURA = 'senza_coltura';
 export const LABEL_SENZA_COLTURA = 'Senza coltura / altre colture';
 
 export const AVVISO_DIVERSO_SINTESI =
-  'Perimetro diverso dalla Sintesi: qui entrano tutti i terreni, anche senza campagna o con altra coltura, che la Sintesi conta in «Altri costi». Il periodo è condiviso con gli altri report.';
+  'Qui sono contati tutti i terreni, anche quelli che la Sintesi mette in «Altri costi». Il periodo è condiviso con gli altri report.';
 
 export const NOTA_CAMPAGNA_VS_ANNATA =
-  'Il periodo è condiviso con Sintesi e Vigneto (stesso selettore). La differenza resta il perimetro: qui entrano tutti i terreni aziendali.';
+  'Il periodo è lo stesso della Sintesi; qui entrano tutti i terreni aziendali.';
 
 /** Destinazioni commerciali seminativo/orticole (avviso senza vendite). */
 export const DESTINAZIONI_COMMERCIALI = new Set([

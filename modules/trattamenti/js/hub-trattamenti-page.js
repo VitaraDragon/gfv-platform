@@ -26,6 +26,7 @@ import {
   opzioniFiltroRegistro
 } from '../services/registro-unico.js';
 import { leggiRegistroUnico } from '../services/registro-unico-lettura.js';
+import { formatIsoDateToItalianShort } from '../../../core/js/date-format-it.js';
 
 const PAGE_ID = 'trattamenti';
 const PAGE_TYPE = 'trattamenti_hub';
@@ -35,8 +36,8 @@ const ETICHETTE_FONTE = {
   frutteto: 'Frutteto',
   seminativo: 'Seminativo',
   orticole: 'Orticole',
-  lavoro: 'Lavoro',
-  attivita: 'Diario'
+  lavoro: 'Gestione lavori',
+  attivita: 'Diario attività'
 };
 
 const ETICHETTE_FASE3 = [
@@ -75,6 +76,15 @@ function testoOTrattino(value) {
   return pulito || '—';
 }
 
+function dataVisibile(value) {
+  const iso = String(value || '').trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(iso)) {
+    const it = formatIsoDateToItalianShort(iso.slice(0, 10));
+    if (it) return it;
+  }
+  return testoOTrattino(value);
+}
+
 /**
  * Risolve gli uid in nome (stessa logica export). Mai uid in tabella: senza nome → «—».
  * @param {object[]} righe
@@ -107,17 +117,18 @@ export function htmlDettaglioRiga(riga) {
     .join('');
   const cella = htmlCellaAvvisi(riga.conformita);
   const collegamento = riga.lavoroId
-    ? '<p>Collegato al lavoro <code>' + esc(riga.lavoroId) + '</code>'
-      + (riga.tipoLavoro ? ' · ' + esc(riga.tipoLavoro) : '') + '</p>'
-    : (riga.attivitaId ? '<p>Collegato all\'attività <code>' + esc(riga.attivitaId) + '</code></p>' : '<p>Nessun lavoro collegato.</p>');
+    ? '<p>Collegato al lavoro' + (riga.tipoLavoro ? ': ' + esc(riga.tipoLavoro) : ': un lavoro') + '</p>'
+    : (riga.attivitaId
+      ? '<p>Collegato a un\'attività del Diario attività</p>'
+      : '<p>Nessun lavoro collegato.</p>');
   const prodotti = (riga.prodotti || [])
     .map((prodotto) => esc(prodotto && (prodotto.prodotto || prodotto.nome)))
     .filter(Boolean);
   return '<h3>' + esc(testoOTrattino(riga.coltura)) + '</h3>'
     + '<p>' + (cella && cella.html ? cella.html : '') + '</p>'
     + '<dl class="registro-dettaglio-fatti">'
-    + '<dt>Data</dt><dd>' + esc(testoOTrattino(riga.data)) + '</dd>'
-    + '<dt>Fonte</dt><dd>' + esc(etichettaFonte(riga.fonte)) + (riga.haRecord ? '' : ' · senza scheda fitosanitaria') + '</dd>'
+    + '<dt>Data</dt><dd>' + esc(dataVisibile(riga.data)) + '</dd>'
+    + '<dt>Registrato in</dt><dd>' + esc(etichettaFonte(riga.fonte)) + (riga.haRecord ? '' : ' · da compilare') + '</dd>'
     + '<dt>Terreno</dt><dd>' + esc(testoOTrattino(riga.terrenoNome)) + '</dd>'
     + '<dt>Operatore</dt><dd>' + esc(testoOTrattino(riga.operatore)) + '</dd>'
     + '<dt>Macchina</dt><dd>' + esc(testoOTrattino(riga.macchinaNome)) + '</dd>'
@@ -131,7 +142,7 @@ function htmlRiga(riga) {
   const cella = htmlCellaAvvisi(riga.conformita);
   const classe = cella && cella.rowClass ? ' class="' + esc(cella.rowClass) + '"' : '';
   return '<tr' + classe + '>'
-    + '<td>' + esc(testoOTrattino(riga.data)) + '</td>'
+    + '<td>' + esc(dataVisibile(riga.data)) + '</td>'
     + '<td>' + esc(testoOTrattino(riga.coltura)) + '</td>'
     + '<td>' + esc(testoOTrattino(riga.terrenoNome)) + '</td>'
     + '<td>' + esc(testoOTrattino(riga.operatore)) + '</td>'
@@ -145,7 +156,7 @@ function htmlRiga(riga) {
 function htmlScheda(riga) {
   const cella = htmlCellaAvvisi(riga.conformita);
   return '<article class="registro-scheda">'
-    + '<header><strong>' + esc(testoOTrattino(riga.data)) + '</strong> · ' + esc(testoOTrattino(riga.coltura)) + '</header>'
+    + '<header><strong>' + esc(dataVisibile(riga.data)) + '</strong> · ' + esc(testoOTrattino(riga.coltura)) + '</header>'
     + '<p>' + esc(testoOTrattino(riga.terrenoNome)) + '</p>'
     + '<p>' + esc(etichettaFonte(riga.fonte)) + (riga.operatore ? ' · ' + esc(riga.operatore) : '') + '</p>'
     + '<p>' + (cella && cella.html ? cella.html : '') + '</p>'

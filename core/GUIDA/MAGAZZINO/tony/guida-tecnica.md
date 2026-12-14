@@ -10,7 +10,7 @@ Modulo tenant: tipicamente `magazzino` (minuscolo; verificare `tenant.modules`).
 | Hub carburante | `carburante-home-standalone.html` |
 | Anagrafica prodotti | `prodotti-standalone.html` |
 | Movimenti | `movimenti-standalone.html` |
-| Tracciabilità consumi | `tracciabilita-consumi-standalone.html` |
+| Consumi per categoria | `tracciabilita-consumi-standalone.html` |
 | Archivio documenti | `documenti-acquisiti-standalone.html` |
 
 ## pageType / liste Tony

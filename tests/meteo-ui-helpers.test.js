@@ -142,15 +142,15 @@ describe('buildTodayForecastCopy', () => {
       },
       now
     );
-    expect(copy.main).toMatch(/prob\. pioggia max \(ore restanti\): 3%/);
-    expect(copy.note).toMatch(/Prob\. pioggia in giornata \(modello OpenWeather\): 97%/);
+    expect(copy.main).toMatch(/pioggia nelle ore restanti: 3%/);
+    expect(copy.note).toMatch(/Probabilità di pioggia in giornata \(modello OpenWeather\): 97%/);
   });
 
   it('senza hourly mostra prob. in giornata', () => {
     const copy = buildTodayForecastCopy({
       today: { tempMin: 10, tempMax: 24, pop: 40, rainMm: 3.5 },
     });
-    expect(copy.main).toBe('Oggi 10–24°C · prob. pioggia in giornata: 40% · 3.5 mm previsti');
+    expect(copy.main).toBe('Oggi 10–24°C · pioggia in giornata: 40% · 3.5 mm previsti');
     expect(copy.note).toBe('');
   });
 });

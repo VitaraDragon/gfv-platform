@@ -191,7 +191,7 @@ describe('banner semaforo sul form', () => {
     }));
     await aggiornaBannerConformita(opts);
     expect(colore()).toBe('grigio');
-    expect(banner().textContent).toContain("Nessun dato d'etichetta");
+    expect(banner().textContent).toContain('Scheda etichetta non disponibile');
   });
 
   it('nella miscela il banner è il colore peggiore e ogni riga ha il suo pallino', async () => {

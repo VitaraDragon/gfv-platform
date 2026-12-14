@@ -910,7 +910,17 @@ export function applyFilters(lavoriList, filteredLavoriList, hasManodoperaModule
     filteredLavoriList.length = 0; // Pulisci array
     const tipoLavoroFilterNorm = tipoLavoroFilter ? tipoLavoroFilter.toString().trim().toLowerCase() : '';
     lavoriList.forEach(lavoro => {
-        if (statoFilter && lavoro.stato !== statoFilter) return;
+        if (statoFilter) {
+            const causa = String(lavoro.sospensioneCausa || '').trim().toLowerCase();
+            const isMaltempo = causa.startsWith('maltempo');
+            if (statoFilter === 'rinviato') {
+                if (lavoro.stato !== 'sospeso' || !isMaltempo) return;
+            } else if (statoFilter === 'sospeso') {
+                if (lavoro.stato !== 'sospeso' || isMaltempo) return;
+            } else if (lavoro.stato !== statoFilter) {
+                return;
+            }
+        }
         // Filtro caposquadra solo se Manodopera attivo e filtro selezionato
         if (hasManodoperaModule && caposquadraFilter && lavoro.caposquadraId !== caposquadraFilter) return;
         if (terrenoFilter && lavoro.terrenoId !== terrenoFilter) return;
@@ -969,11 +979,19 @@ export function clearFilters(lavoriList, filteredLavoriList, hasManodoperaModule
 // FUNZIONI MODAL LAVORO
 // ============================================
 
-/** Imposta la select Stato. `attivo` diventa In corso. Uno stato sconosciuto resta visibile e blocca il salvataggio. */
+/** Imposta la select Stato. `attivo` diventa In corso. Uno stato sconosciuto resta visibile e blocca il salvataggio.
+ * `in_standby` compare solo se il lavoro è già in quello stato. */
 export function applicaStatoModificaInSelect(select, stato) {
     if (!select) return;
     const vecchia = select.querySelector('option[data-stato-non-valido="1"]');
     if (vecchia) vecchia.remove();
+    const optStandby = select.querySelector('option[value="in_standby"]');
+    const statoNorm = String(stato || '').trim().toLowerCase();
+    const mostraStandby = statoNorm === 'in_standby';
+    if (optStandby) {
+        optStandby.hidden = !mostraStandby;
+        optStandby.disabled = !mostraStandby;
+    }
     const mapped = statoPerSelectModifica(stato);
     if (mapped.nonValido) {
         const opt = document.createElement('option');
@@ -1074,7 +1092,9 @@ export async function openCreaModal(
     }
     nascondiBlocchiImpiantoLavoro();
     if (lavoroIdInput) lavoroIdInput.value = '';
-    if (lavoroStatoSelect) lavoroStatoSelect.value = hasManodoperaModule ? 'assegnato' : 'in_corso';
+    if (lavoroStatoSelect) {
+        applicaStatoModificaInSelect(lavoroStatoSelect, hasManodoperaModule ? 'assegnato' : 'in_corso');
+    }
     
     // Assicura che categorie e tipi lavoro siano caricati
     if (loadCategorieLavoriCallback) await loadCategorieLavoriCallback();
@@ -2495,7 +2515,10 @@ export async function salvaLavoroCorpo(
     const statoSelect = document.getElementById('lavoro-stato');
     let stato = 'in_corso';
     if (state.hasManodoperaModule) {
-        const erroreStato = erroreSalvataggioStato(statoSelect?.value || '');
+        const lavoroOrigStato = lavoroIdSalvataggio && state.lavoriList
+            ? (state.lavoriList.find((l) => l.id === lavoroIdSalvataggio)?.stato || '')
+            : '';
+        const erroreStato = erroreSalvataggioStato(statoSelect?.value || '', lavoroOrigStato);
         if (erroreStato) {
             console.warn('[GESTIONE-LAVORI] salvataggio interrotto:', erroreStato);
             showAlert(erroreStato, 'error');

@@ -42,16 +42,16 @@ Il **caposquadra** non crea le squadre da zero: le configuri **tu** in **Gestion
 
 ---
 
-## Lavoro fermo: sospensione o standby per assenza
+## Lavoro fermo: sospensione operativa o sospensione per assenza
 
 Sono due cose diverse, anche se in entrambi i casi il lavoro si ferma.
 
-- **Sospensione (meteo, guasto o altro motivo esterno).** Il manager, in **Gestione lavori**, usa **⏳ Sospendi / Rinvia** sulla riga di un lavoro **assegnato** o **in corso**:  
-  1. sceglie il motivo **Maltempo**, **Guasto** o **Altro** (per **Altro** la nota è obbligatoria);  
+- **Sospensione o rinvio (meteo, guasto o altro motivo esterno).** Il manager, in **Gestione lavori**, sulla riga di un lavoro **assegnato** o **in corso** usa **⏳ Sospendi** (guasto o altro) oppure **🌧️ Rinvia** (maltempo):  
+  1. in **Rinvia** il motivo è **Maltempo**; in **Sospendi** **Guasto** o **Altro** (per **Altro** la nota è obbligatoria);  
   2. se indica una **data di ripresa**, l’app crea subito il **lavoro di ripresa**;  
-  3. senza data il lavoro resta **Sospeso** e la ripresa si crea dopo con **🔁 Crea ripresa** sulla riga.  
+  3. senza data il lavoro resta **Sospeso** o **Rinviato** (in lista 🌧️ **Rinviato** se il motivo è maltempo) e la ripresa si crea dopo con **🔁 Crea ripresa** sulla riga.  
   Anche il **caposquadra** può sospendere, dalla versione mobile o da **I miei lavori**, con **⏸️ Sospendi lavoro**: scrive il motivo a parole sue (testo libero). La ripresa la crea sempre il manager.
-- **Standby per assenza (manca qualcuno della squadra).** Il caposquadra usa **Segnala assenza**; il manager conferma da **Gestione lavori** con **Conferma e standby** e sceglie quali lavori di quel giorno fermare (il lavoro autonomo dell’assente è già spuntato, quelli di squadra no e proseguono senza chi manca), oppure ferma un singolo lavoro con **⏸️ Standby assenza** (operaio assente, tipo di assenza, giorno). Il lavoro passa in **Standby (assenza)** finché il manager non **assegna un sostituto** o non **ripristina** il lavoro: non si crea un lavoro di ripresa.
+- **Sospensione per assenza (manca qualcuno della squadra).** Il caposquadra usa **Segnala assenza**; il manager conferma da **Gestione lavori** con **Conferma e sospendi** e sceglie quali lavori di quel giorno fermare (il lavoro autonomo dell’assente è già spuntato, quelli di squadra no e proseguono senza chi manca), oppure ferma un singolo lavoro con **⏸️ Sospeso per assenza** (operaio assente, tipo di assenza, giorno). Il lavoro passa in **Sospeso per assenza** finché il manager non **assegna un sostituto** o non **ripristina** il lavoro: non si crea un lavoro di ripresa.
 
 I passi completi sono nelle guide **Manager** e **Caposquadra**.
 

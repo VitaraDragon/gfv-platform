@@ -5,6 +5,9 @@
  */
 
 import { showStandaloneAlert } from '../../js/standalone-alert.js';
+import { calcolaGiorniEffettiviLavoro } from './lavoro-giorni-effettivi.js';
+
+export { calcolaGiorniEffettiviLavoro, testoGiorniPrevistiLavoro } from './lavoro-giorni-effettivi.js';
 
 // ============================================
 // FUNZIONI UTILITY GENERICHE
@@ -163,18 +166,25 @@ export function primoCampoVisibileNonValido(form) {
 // FUNZIONI UTILITY STATO LAVORO
 // ============================================
 
+function sospensionePerMaltempo(sospensioneCausa) {
+    return String(sospensioneCausa || '').trim().toLowerCase().startsWith('maltempo');
+}
+
 /**
  * Formatta stato lavoro per visualizzazione
  * @param {string} stato - Stato lavoro
+ * @param {string} [sospensioneCausa] - Causa sospensione (opzionale, per etichetta maltempo)
  * @returns {string} Stato formattato con emoji
  */
-export function getStatoFormattato(stato) {
+export function getStatoFormattato(stato, sospensioneCausa) {
+    if (stato === 'sospeso') {
+        return sospensionePerMaltempo(sospensioneCausa) ? '🌧️ Rinviato' : '⏸️ Sospeso';
+    }
     const stati = {
         'da_pianificare': '📝 Da pianificare',
         'assegnato': '📋 Assegnato',
         'in_corso': '🔄 In corso',
-        'in_standby': '⏸️ Standby (assenza)',
-        'sospeso': '⏸️ Sospeso',
+        'in_standby': '⏸️ Sospeso per assenza',
         'completato': '✅ Completato',
         'completato_da_approvare': '⏳ In attesa approvazione',
         'annullato': '❌ Annullato',
@@ -186,9 +196,15 @@ export function getStatoFormattato(stato) {
 /**
  * Ottieni stato progresso formattato
  * @param {string} statoProgresso - Stato progresso lavoro
+ * @param {{ statoLavoro?: string }} [options]
  * @returns {string} Stato progresso formattato con emoji
  */
-export function getStatoProgressoFormattato(statoProgresso) {
+export function getStatoProgressoFormattato(statoProgresso, options) {
+    const statoLavoro = options && options.statoLavoro;
+    const completato = statoLavoro === 'completato' || statoLavoro === 'completato_da_approvare';
+    if (statoProgresso === 'in_ritardo' && completato) {
+        return 'Completato in ritardo';
+    }
     const stati = {
         'in_ritardo': '🔴 In ritardo',
         'in_tempo': '🟢 In tempo',
@@ -207,18 +223,11 @@ export function calcolaStatoProgresso(lavoro, terreno) {
     if (!lavoro.dataInizio || !lavoro.durataPrevista) {
         return null;
     }
-    
-    const dataInizio = lavoro.dataInizio instanceof Date 
-        ? lavoro.dataInizio 
-        : (lavoro.dataInizio?.toDate ? lavoro.dataInizio.toDate() : new Date(lavoro.dataInizio));
-    const oggi = new Date();
-    oggi.setHours(0, 0, 0, 0);
-    dataInizio.setHours(0, 0, 0, 0);
-    
-    const giorniEffettivi = Math.max(0, Math.floor((oggi - dataInizio) / (1000 * 60 * 60 * 24)) + 1);
-    
-    if (giorniEffettivi === 0) {
-        return null; // Lavoro non ancora iniziato
+
+    const giorniEffettivi = calcolaGiorniEffettiviLavoro(lavoro);
+
+    if (giorniEffettivi == null || giorniEffettivi === 0) {
+        return null; // Lavoro non ancora iniziato o date mancanti
     }
     
     const superficieTotale = terreno?.superficie || 0;

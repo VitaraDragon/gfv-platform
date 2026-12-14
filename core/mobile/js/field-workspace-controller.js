@@ -829,6 +829,7 @@ function syncTonyFieldWorkspaceTableData() {
                 label: w.label,
                 nome: raw.nome || w.label || '',
                 stato: raw.stato || '',
+                sospensioneCausa: raw.sospensioneCausa || '',
                 tipoLavoro: raw.tipoLavoro || '',
                 dataInizio: raw.dataInizio || raw.data || raw.dataLavoro || raw.dataInizioGiorno || '',
                 ripresaDaLavoroId: raw.ripresaDaLavoroId || ''

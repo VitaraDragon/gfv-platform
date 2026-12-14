@@ -3,7 +3,7 @@
  * Non riscrive i 100 già salvati e non cambia l'approvazione.
  */
 
-export const ETICHETTA_COMPLETATO_SENZA_ZONE = '✅ Completato (nessuna zona tracciata)';
+export const ETICHETTA_COMPLETATO_SENZA_ZONE = '✅ Completato (superficie non registrata)';
 
 function statoChiuso(lavoro) {
   const stato = lavoro && lavoro.stato;

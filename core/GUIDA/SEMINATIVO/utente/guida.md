@@ -86,7 +86,7 @@ Colonne tipiche: terreno, coltura, varietà, anno, superficie, resa prevista (qu
    - **Anno** (campagna).
    - **Coltura** (grano, mais, orzo, ecc. — potete aggiungere una coltura con il pulsante **+** se manca in elenco).
    - **Varietà** — anch'essa con pulsante **+** per valori nuovi.
-   - **Resa prevista (qli/ha)** — valore stimato; la resa effettiva si calcola dalle **raccolte** registrate.
+   - **Resa prevista (q.li/ha)** — valore stimato; la resa effettiva si calcola dalle **raccolte** registrate.
    - **Superficie (ha)** e **Note** opzionali.
 3. **Salva** per registrare. **Annulla** chiude senza salvare.
 
@@ -189,7 +189,7 @@ Flusso **identico** alla pagina Trattamenti (stessa struttura di elenco, mappa e
 ### Raccolta / mietitura
 
 1. Pagina **Raccolta / Mietitura**: elenco delle raccolte; potete creare **Nuova Raccolta** oppure ricevere righe generate da un'attività Diario di tipo **Raccolta** sul terreno a seminativo (messaggio in pagina quando l'elenco è vuoto).
-2. Nel modulo: **Campagna** (terreno, coltura e varietà si compilano in base alla campagna scelta), **Data raccolta**, **Quantità (quintali)** e **Superficie raccolta (ha)**; la **resa (qli/ha)** si aggiorna quando ha senso.
+2. Nel modulo: **Campagna** (terreno, coltura e varietà si compilano in base alla campagna scelta), **Data raccolta**, **Quantità (quintali)** e **Superficie raccolta (ha)**; la **resa (q.li/ha)** si aggiorna quando ha senso.
 3. **Traccia** sulla superficie per aprire la mappa e salvare l'area con **Salva area** / **Conferma e applica** nel riquadro mappa.
 4. Blocco **Parametri qualità** (umidità, impurità, peso specifico dove previsto) e **Note**.
 5. Se serve, **Operai** (tabella manuale dove previsto), **Macchine** in sola lettura se dal lavoro.
@@ -212,7 +212,7 @@ Flusso **identico** alla pagina Trattamenti (stessa struttura di elenco, mappa e
 Aprite **Statistiche e Grafici** dalla dashboard. Le statistiche seguono il periodo condiviso con Report e Statistiche: quattro modalità, predefinita l’annata agraria in corso. Una campagna entra se il suo intervallo dal 1 settembre al 31 agosto tocca il periodo, ed entra intera. **Pulisci filtri** azzera solo terreno e campagna, non il periodo. Le statistiche mostrano:
 
 - **Quintali raccolti** (totale e per campagna)
-- **Resa effettiva (qli/ha)** calcolata dalle raccolte registrate (la resa prevista dell'anagrafica resta a parte)
+- **Resa effettiva (q.li/ha)** calcolata dalle raccolte registrate (la resa prevista dell'anagrafica resta a parte)
 - **Costi di campagna** (semina, lavorazioni, trattamenti, concimazioni, raccolta). **Ore e costi manodopera:** contano solo le ore validate (con data dell'ora nel periodo), anche su lavori non ancora completati.
 - **Grafici** di confronto tra campagne, anni e colture
 

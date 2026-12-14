@@ -10,7 +10,7 @@ Se non sapete se è attivo, controllate **Abbonamento** o chiedete all’amminis
 
 1. **Pulsante moduli** (graffetta in alto a sinistra) → **Parco Macchine** → **hub** con numeri e azioni rapide. **[Impara qui: entrata](#da-dove-si-entra)**
 2. Per **censire in fretta** un trattore, un attrezzo o un mezzo di flotta usate le rispettive **elenchi** dal hub (pulsante **Nuovo** / **Nuova**). **[Trattori](#mini-guida-trattori-elenco-e-creazione-rapida)** · **[Attrezzi](#mini-guida-attrezzi-elenco-e-creazione-rapida)** · **[Flotta](#mini-guida-flotta-aziendale)**
-3. Per **modificare**, **cancellare**, cambiare **stato** o compilare **tutti i dettagli** (marca, targa, contatore, manutenzioni, costo orario…): usate **Gestione macchine**. **[Impara qui](#mini-guida-gestione-macchine-anagrafica-completa)**
+3. Per **modificare**, **cancellare**, cambiare **stato** o compilare **tutti i dettagli** (marca, targa, contatore, manutenzioni, costo orario…): usate **Anagrafica macchine**. **[Impara qui](#mini-guida-gestione-macchine-anagrafica-completa)**
 4. **Scadenze** (date, tagliandi km per flotta, ore limite per trattori/attrezzi) e **Guasti** (segnalazioni e chiusure) quando servono. **[Scadenze](#mini-guida-scadenze)** · **[Guasti](#mini-guida-officina-e-guasti)**
 
 ---
@@ -22,8 +22,8 @@ Se non sapete se è attivo, controllate **Abbonamento** o chiedete all’amminis
 | Cosa significa la colonna **Stato** | [Impara qui](#la-colonna-stato-cosa-indica) |
 | Trattori: elenco e creazione rapida | [Impara qui](#mini-guida-trattori-elenco-e-creazione-rapida) |
 | Attrezzi: CV minimi e categoria | [Impara qui](#mini-guida-attrezzi-elenco-e-creazione-rapida) |
-| Flotta aziendale | [Impara qui](#mini-guida-flotta-aziendale) |
-| Gestione macchine (modifica, elimina, stato, form completo) | [Impara qui](#mini-guida-gestione-macchine-anagrafica-completa) |
+| Automezzi aziendali | [Impara qui](#mini-guida-flotta-aziendale) |
+| Anagrafica macchine (modifica, elimina, stato, form completo) | [Impara qui](#mini-guida-gestione-macchine-anagrafica-completa) |
 | Scadenze (manutenzioni, tagliandi km, revisione, assicurazione) | [Impara qui](#mini-guida-scadenze) |
 | Officina e guasti | [Impara qui](#mini-guida-officina-e-guasti) |
 | Diario attività e mezzi | [Impara qui](#diario-attivita-e-mezzi) |
@@ -44,7 +44,7 @@ Da smartphone i passi sono gli stessi; i pulsanti possono andare a capo.
 ## Cosa trovi nell'hub
 
 - **Panoramica:** numeri riassuntivi per capire quanti mezzi avete registrato e se ci sono **scadenze** o **guasti** da tenere d’occhio. Per la **flotta aziendale** compare anche il totale **km** (non ore).
-- **Azioni rapide:** collegamenti a **Elenco Trattori**, **Elenco Attrezzature**, **Flotta aziendale**, **Gestione macchine**, **Scadenze**, **Officina & Guasti**.
+- **Azioni rapide:** collegamenti a **Elenco Trattori**, **Elenco Attrezzature**, **Automezzi aziendali**, **Anagrafica macchine**, **Scadenze**, **Officina & Guasti**.
 
 ---
 
@@ -62,9 +62,9 @@ Valori che trovate spesso (etichette e colori possono variare leggermente, ma il
 **Scelta in Diario e Gestione lavori (#337 B6):** un trattore o attrezzo **in uso** resta **selezionabile** nella tendina (etichetta tipo «Nome — in uso»), con un **avviso sotto** la tendina. Al **salvataggio** compare una **conferma** («…è già in uso in un’altra attività. Salvo lo stesso?»): OK salva, Annulla resta sul form. Non è disabilitato (`core/js/mezzo-in-uso-avviso.js`).
 | **In manutenzione** | **Fermo** per manutenzione pianificata o revisione; va gestito prima di riutilizzarlo. |
 | **Guasto** | **Non utilizzabile** finché non rimesso in sesto (può essere collegato a una segnalazione in officina). |
-| **Dismesso** | Mezzo **tolto dall’uso** in azienda (storico/conservazione dati); compare soprattutto in **Gestione macchine** con i filtri giusti. |
+| **Dismesso** | Mezzo **tolto dall’uso** in azienda (storico/conservazione dati); compare soprattutto in **Anagrafica macchine** con i filtri giusti. |
 
-**Dove si cambia lo stato:** non dalle sole tabelle “leggere” degli elenchi trattori/attrezzi/flotta (lì di solito vedete solo l’elenco). Per **impostare o modificare lo stato** aprite **Gestione macchine**, **Modifica** sulla riga del mezzo e scegliete lo **Stato** nel modulo, poi **Salva**.
+**Dove si cambia lo stato:** non dalle sole tabelle “leggere” degli elenchi trattori/attrezzi/flotta (lì di solito vedete solo l’elenco). Per **impostare o modificare lo stato** aprite **Anagrafica macchine**, **Modifica** sulla riga del mezzo e scegliete lo **Stato** nel modulo, poi **Salva**.
 
 ---
 
@@ -83,7 +83,7 @@ Pagina **Elenco Trattori** (dal hub → Azioni rapide).
 
 **Modificare, cancellare o cambiare stato**
 
-Da questa pagina **non** c’è il pulsante Modifica su ogni riga: serve la pagina **Gestione macchine** (vedi sezione dedicata). Lì potete anche aggiungere marca, modello, ore, manutenzioni, ecc.
+Da questa pagina **non** c’è il pulsante Modifica su ogni riga: serve la pagina **Anagrafica macchine** (vedi sezione dedicata). Lì potete anche aggiungere marca, modello, ore, manutenzioni, ecc.
 
 ---
 
@@ -101,12 +101,12 @@ Il campo **Cavalli minimi richiesti (CV)** indica **quanta potenza deve avere al
 
 1. **Nuova Attrezzatura**.
 2. **Nome** (almeno 3 caratteri).
-3. **Categoria:** aprite l’**elenco cliccabile** e scegliete una categoria (sono le categorie macchina **della vostra azienda** registrate in anagrafica). Se manca una voce, in **Gestione macchine** potete crearne una nuova dal flusso attrezzo (pulsante **Nuova** accanto alla categoria).
+3. **Categoria:** aprite l’**elenco cliccabile** e scegliete una categoria (sono le categorie macchina **della vostra azienda** registrate in anagrafica). Se manca una voce, in **Anagrafica macchine** potete crearne una nuova dal flusso attrezzo (pulsante **Nuova** accanto alla categoria).
 4. **Cavalli minimi richiesti (CV):** numero **obbligatorio** e realistico per il vostro uso.
 5. **Capacità botte (quintali):** solo se l’attrezzo ha un serbatoio (nebulizzatore, atomizzatore, barra, botte). 1 quintale = 100 litri. Lasciatelo vuoto su un aratro. Se lo scrivete deve essere maggiore di zero.
 6. **Salva**. **Annulla** chiude senza salvare.
 
-**Modifica, eliminazione, stato, altri campi:** da **Gestione macchine**, dove sugli attrezzi trovate anche **Capacità botte (quintali)** e nella scheda dell’attrezzo la voce **Botte (q)**.
+**Modifica, eliminazione, stato, altri campi:** da **Anagrafica macchine**, dove sugli attrezzi trovate anche **Capacità botte (quintali)** e nella scheda dell’attrezzo la voce **Botte (q)**.
 
 La capacità della botte serve ai lavori di **trattamento**: con la **miscela prevista** del lavoro l’app calcola quante botti piene servono, la dose a botte piena e l’ultima botte parziale, e la squadra le vede in campo.
 
@@ -114,7 +114,7 @@ La capacità della botte serve ai lavori di **trattamento**: con la **miscela pr
 
 ## Mini-guida: flotta aziendale
 
-Pagina **Flotta aziendale** per **automezzi, veicoli, furgoni** (non trattori agricoli nel senso dell’elenco trattori).
+Pagina **Automezzi aziendali** per **automezzi, veicoli, furgoni** (non trattori agricoli nel senso dell’elenco trattori).
 
 **Cosa vedete:** tabella con **Nome**, **Tipo**, **Targa**, **Km** (contatore chilometrico), **Stato**. I mezzi di flotta si gestiscono a **chilometri**, non a ore: tagliandi e contatore sono in km come in officina stradale.
 
@@ -125,13 +125,13 @@ Pagina **Flotta aziendale** per **automezzi, veicoli, furgoni** (non trattori ag
 3. **Tipo:** scegliete dall’elenco tra **Automezzo**, **Veicolo**, **Furgone**.
 4. **Salva**.
 
-Dettagli aggiuntivi (targa, km attuali, prossimo tagliando, revisione, assicurazione, stato, …): **Gestione macchine**.
+Dettagli aggiuntivi (targa, km attuali, prossimo tagliando, revisione, assicurazione, stato, …): **Anagrafica macchine**.
 
 ---
 
-## Mini-guida: Gestione macchine (anagrafica completa)
+## Mini-guida: Anagrafica macchine (anagrafica completa)
 
-Pagina **Gestione Macchine** (dal hub **Gestione macchine** o dal menu amministrativo, secondo i permessi). Qui gestite **tutto il parco** in un colpo solo: **filtri**, **nuovo**, **modifica**, **elimina**, **stato**, **manutenzioni**, **note**, **costo orario**, ecc.
+Pagina **Anagrafica macchine** (dal hub **Anagrafica macchine** o dal menu amministrativo, secondo i permessi). Qui gestite **tutto il parco** in un colpo solo: **filtri**, **nuovo**, **modifica**, **elimina**, **stato**, **manutenzioni**, **note**, **costo orario**, ecc.
 
 ### Filtri in alto
 
@@ -180,7 +180,7 @@ Per una macchina già salvata, in modifica può comparire uno **storico guasti**
 Pagina **Scadenze** (dal hub). Qui vedete **cosa sta per scadere o è già scaduto** in base ai dati registrati in anagrafica:
 
 - **Trattori e attrezzi:** prossima manutenzione per **data** e/o per **ore** contatore.
-- **Flotta aziendale** (furgone, automezzo, veicolo): **tagliando (km)** — confronto tra km attuali e soglia km del prossimo tagliando; in più **revisione** e **assicurazione** per **data** (come per i trattori).
+- **Automezzi aziendali** (furgone, automezzo, veicolo): **tagliando (km)** — confronto tra km attuali e soglia km del prossimo tagliando; in più **revisione** e **assicurazione** per **data** (come per i trattori).
 
 **Filtro Stato:** **Tutti** oppure **Solo scaduti** per concentrarvi sulle urgenze.
 
@@ -192,7 +192,7 @@ Pagina **Scadenze** (dal hub). Qui vedete **cosa sta per scadere o è già scadu
 2. Si apre un modulo: inserite la **nuova data** (manutenzione, revisione, assicurazione), le **nuove ore limite** (trattori/attrezzi) **oppure** il **nuovo limite km** del tagliando (flotta), a seconda del tipo di riga.
 3. **Salva** conferma. **Annulla** chiude senza salvare.
 
-Dopo il salvataggio, i dati del mezzo in **Gestione macchine** si aggiornano in modo coerente.
+Dopo il salvataggio, i dati del mezzo in **Anagrafica macchine** si aggiornano in modo coerente.
 
 ---
 
@@ -227,8 +227,8 @@ Con **Manodopera** attiva, gli stessi mezzi restano collegati anche ai flussi or
 ## Se qualcosa non compare
 
 - **Modulo non attivo** → niente voce **Parco Macchine** nel **pulsante moduli** (né riquadro in fondo pagina).
-- **Ruolo** → **Gestione macchine** e alcune azioni sono per chi ha permessi da manager/amministratore.
-- **Lista vuota** → create prima i mezzi da **Nuovo** negli elenchi o da **Gestione macchine**.
+- **Ruolo** → **Anagrafica macchine** e alcune azioni sono per chi ha permessi da manager/amministratore.
+- **Lista vuota** → create prima i mezzi da **Nuovo** negli elenchi o da **Anagrafica macchine**.
 - **Attrezzo non selezionabile con un trattore** → controllate **CV del trattore** e **CV minimi** dell’attrezzo in anagrafica.
 
 ---
@@ -252,6 +252,6 @@ Ogni volta che salvi un costo orario, l'app registra la **data di validità** de
 
 ## Avviso mezzi senza tariffa in Economici (#562-#566)
 
-Nel Report Economici, se ci sono **trattori o attrezzi senza tariffa**, in alto compare un avviso: **«N mezzi senza tariffa»** con link a **Gestione Macchine**. Toccando il link si apre la lista mezzi; toccando un id si apre la scheda del mezzo dove puoi inserire o aggiornare la tariffa.
+Nel Report Economici, se ci sono **trattori o attrezzi senza tariffa**, in alto compare un avviso: **«N mezzi senza tariffa»** con link a **Anagrafica macchine**. Toccando il link si apre la lista mezzi; toccando un id si apre la scheda del mezzo dove puoi inserire o aggiornare la tariffa.
 
 Nella colonna costi dei mezzi, dove manca la tariffa compare **«— tariffa mancante»** invece di 0%.

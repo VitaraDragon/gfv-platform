@@ -19,13 +19,13 @@ export async function runMagazzinoHomeAssertions(page, expect) {
 
   await expect(page.getByRole('link', { name: /Anagrafica Prodotti/i }).first()).toBeVisible();
   await expect(page.getByRole('link', { name: /Movimenti/i }).first()).toBeVisible();
-  await expect(page.getByRole('link', { name: /Tracciabilità consumi/i }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: /Consumi per categoria/i }).first()).toBeVisible();
 }
 
 export async function runTracciabilitaConsumiAssertions(page, expect) {
 
   await expect(page).toHaveURL(/tracciabilita-consumi-standalone\.html/);
-  await expect(page.locator('h1').filter({ hasText: 'Tracciabilità consumi' })).toBeVisible();
+  await expect(page.locator('h1').filter({ hasText: 'Consumi per categoria' })).toBeVisible();
 
   const container = page.locator('#tabella-container');
   await expect(container.locator('.loading')).toHaveCount(0);

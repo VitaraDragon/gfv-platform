@@ -145,9 +145,9 @@ Decisione prodotto 23/10/2026: un terreno si può salvare senza coltura. Il Diar
 - Testi utente della sintesi CORE (Coord 24/10 n.3): niente istruzioni per sviluppatori («non togliere l’obbligo»). Il vincolo resta qui: `required` su `#attivita-coltura-gerarchica` e alert «La coltura è obbligatoria» non si tolgono.
 - Intent Tony Guida: spiegare il recupero con Modifica, non bypassare il gate; nelle frasi utente zero `*` / «asterisco»; Podere solo se serve. Testi utente in `CORE/utente/guida.md` e `guida-sintesi.md` (niente path `.html`). Script click-per-click nel fallback `GUIDA_APP_PER_TONY` (`core/services/tony-guida-app.js`), blocco `ONBOARDING TITOLARE NUOVO`. Benvenuto prova Free: `tonyGuidaOnboardingWelcomeMessage` in `core/config/tony-guida-onboarding.js`. Il mirror `functions/tony-guida-onboarding.js` non va aggiornato insieme (vincolo Cloud Functions); eventuale allineamento del prompt nota «primi passi» solo su richiesta esplicita.
 
-## Terreni — filtro categoria con Ortive (#420)
+## Terreni — filtro categoria con Orticole (#420)
 
-`core/js/terreni-controller.js`: `getCategoriaFromColtura(terrenoOColtura)` (r. 52) accetta un terreno **o** un nome coltura e usa `famigliaColtura` (`shared/js/coltura-terreno.js` r. 37) con la mappa `CATEGORIA_DISPLAY` (r. 44: vigneto, frutteto, seminativo, **orticole → «Ortive»**); prima era un elenco fisso di nomi (ortive restavano senza categoria). `core/terreni-standalone.html` (e `terreni-test-bootstrap.html`): `#filter-categoria` ha l'opzione `Ortive`; il riempimento di `#filter-coltura` parte dai terreni della categoria (`getCategoriaFromColtura(t)`), non più dai soli nomi. Il filtro in elenco usa `getCategoriaFromColtura(terreno)` (controller r. 811). Test `tests/terreni-get-categoria.test.js`.
+`core/js/terreni-controller.js`: `getCategoriaFromColtura(terrenoOColtura)` (r. 52) accetta un terreno **o** un nome coltura e usa `famigliaColtura` (`shared/js/coltura-terreno.js` r. 37) con la mappa `CATEGORIA_DISPLAY` (r. 44: vigneto, frutteto, seminativo, **orticole → «Orticole»**); prima era un elenco fisso di nomi (ortive restavano senza categoria). `core/terreni-standalone.html` (e `terreni-test-bootstrap.html`): `#filter-categoria` ha l'opzione «Orticole» (valore legacy `Ortive`); il riempimento di `#filter-coltura` parte dai terreni della categoria (`getCategoriaFromColtura(t)`), non più dai soli nomi. Il filtro in elenco usa `getCategoriaFromColtura(terreno)` (controller r. 811). Test `tests/terreni-get-categoria.test.js`.
 
 ## Terreni — categorie coltura senza doppioni (#277)
 
@@ -186,7 +186,7 @@ Decisione prodotto 23/10/2026: un terreno si può salvare senza coltura. Il Diar
 - Nuove tile o voci pannello moduli: documentare sotto `GUIDA/<MODULO>/utente` e `tony`; aggiornare `MODULE_CATALOG` in `dashboard-hub.js` se serve pin/accessi rapidi.
 - Ogni nuova card dashboard modulare: documentare sotto `GUIDA/<MODULO>/utente` e `tony`, non sotto Core (salvo panoramica trasversale qui).
 
-## Notifiche push (FCM)
+## Notifiche sul telefono (FCM)
 
 Distinte dai segnali **Tony in-app** (`tony-proactive-signals.js` / briefing dashboard).
 

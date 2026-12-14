@@ -25,7 +25,7 @@ window.GFVDashboardSections.createCoreBaseSection = function createCoreBaseSecti
         </a>
         <a href="attivita-standalone.html" class="action-card">
             <span class="action-icon">📝</span>
-            <span class="action-title">Diario Attività</span>
+            <span class="action-title">Diario attività</span>
             <span class="action-description">Registra attività lavorative</span>
         </a>
         <a href="statistiche-standalone.html" class="action-card">
@@ -40,7 +40,7 @@ window.GFVDashboardSections.createCoreBaseSection = function createCoreBaseSecti
         actionsHTML += `
             <a href="admin/gestione-macchine-standalone.html" class="action-card">
                 <span class="action-icon">🚜</span>
-                <span class="action-title">Gestione Macchine</span>
+                <span class="action-title">Anagrafica macchine</span>
                 <span class="action-description">Gestisci parco macchine e manutenzioni</span>
             </a>
         `;
@@ -134,7 +134,7 @@ window.GFVDashboardSections.createAdminSection = function createAdminSection(use
         actionsHTML += `
             <a href="admin/gestione-macchine-standalone.html" class="action-card">
                 <span class="action-icon">🚜</span>
-                <span class="action-title">Gestione Macchine</span>
+                <span class="action-title">Anagrafica macchine</span>
                 <span class="action-description">Gestisci parco macchine e manutenzioni</span>
             </a>
         `;
@@ -230,7 +230,7 @@ window.GFVDashboardSections.createManagerSection = function createManagerSection
             </a>
             <a href="attivita-standalone.html" class="action-card">
                 <span class="action-icon">📝</span>
-                <span class="action-title">Diario Attività</span>
+                <span class="action-title">Diario attività</span>
                 <span class="action-description">Registra attività lavorative</span>
             </a>
             <a href="statistiche-standalone.html" class="action-card">
@@ -248,7 +248,7 @@ window.GFVDashboardSections.createManagerSection = function createManagerSection
             </a>
             <a href="attivita-standalone.html" class="action-card">
                 <span class="action-icon">📝</span>
-                <span class="action-title">Diario Attività</span>
+                <span class="action-title">Diario attività</span>
                 <span class="action-description">Registra attività lavorative</span>
             </a>
             <a href="statistiche-standalone.html" class="action-card">
@@ -309,7 +309,7 @@ window.GFVDashboardSections.createStatisticheCard = function createStatisticheCa
             <span class="dashboard-module-tile__icon" aria-hidden="true">📊</span>
             <span class="dashboard-module-tile__body">
                 <span class="dashboard-module-tile__title">Statistiche</span>
-                <span class="dashboard-module-tile__desc">KPI su attività, ore e terreni. Affitti e trend in sintesi per l'azienda.</span>
+                <span class="dashboard-module-tile__desc">Indicatori su attività, ore e terreni. Affitti e trend in sintesi per l'azienda.</span>
             </span>
         </a>
     `;

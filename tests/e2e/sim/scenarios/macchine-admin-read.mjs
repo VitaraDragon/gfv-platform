@@ -6,7 +6,7 @@
 export async function runGestioneMacchineAssertions(page, expect) {
 
   await expect(page).toHaveURL(/gestione-macchine-standalone\.html/);
-  await expect(page.locator('h1').filter({ hasText: 'Gestione Macchine' })).toBeVisible();
+  await expect(page.locator('h1').filter({ hasText: 'Anagrafica macchine' })).toBeVisible();
 
   const container = page.locator('#macchine-container');
   await expect(container.locator('.loading')).toHaveCount(0);

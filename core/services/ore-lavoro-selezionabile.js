@@ -179,7 +179,7 @@ export function lavoroSelezionabilePerOre({ lavoro, ruolo, oggi = new Date(), gi
         return esito(false, 'Il lavoro è annullato: non si possono segnare ore.');
     }
     if (stato === 'in_standby') {
-        return esito(false, 'Il lavoro è in standby: non si possono segnare ore.');
+        return esito(false, 'Il lavoro è sospeso per assenza: non si possono segnare ore.');
     }
     if (stato === 'sospeso') {
         return esito(false, 'Il lavoro è sospeso: non si possono segnare ore.');

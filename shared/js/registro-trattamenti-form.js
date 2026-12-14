@@ -616,7 +616,7 @@ export function htmlPannelloOpenData(input = {}) {
     '<div data-conformita-slot="1"></div>'
   ];
   if (!prodotti.length) {
-    parti.push('<p>Non trovo «' + esc(input.nome || 'questo prodotto') + '» negli open data del Ministero. Non invento numero, titolare, sostanze o stato.</p>');
+    parti.push('<p>Non trovo «' + esc(input.nome || 'questo prodotto') + '» nei dati del Ministero della Salute. Non invento numero, titolare, sostanze o stato.</p>');
     parti.push('<p><a href="' + URL_BANCA_FITOSANITARI + '" target="_blank" rel="noopener noreferrer">Apri la banca dati fitosanitari del Ministero</a></p>');
     parti.push('<p><label>Numero di registrazione <input class="registro-numero-manuale" type="text" inputmode="numeric" autocomplete="off" placeholder="es. 16273"></label> ');
     parti.push('<button type="button" class="btn btn-sm btn-secondary" data-riprova-numero="1">Cerca per numero</button></p>');
@@ -1312,12 +1312,12 @@ export function attaccaLetturaScheda(opts) {
         utente: opts.utente ? opts.utente() : ''
       });
       const esegui = async (richiesta) => {
-        scriviEsitoScheda('<p>Cerco il prodotto negli open data del Ministero…</p>');
+        scriviEsitoScheda('<p>Cerco il prodotto nei dati del Ministero della Salute…</p>');
         let esito = { prodotti: [], righe: [] };
         try {
           if (opts.leggiScheda) esito = await opts.leggiScheda(richiesta) || esito;
         } catch (err) {
-          scriviEsitoScheda('<p>Gli open data non si leggono. Non invento numero, titolare, sostanze, avversità, carenza, numero massimo né intervallo.</p>');
+          scriviEsitoScheda('<p>Non riesco a leggere i dati del Ministero. Non invento numero, titolare, sostanze, avversità, carenza, numero massimo né intervallo.</p>');
           return;
         }
         const prodotti = Array.isArray(esito.prodotti) ? esito.prodotti : [];

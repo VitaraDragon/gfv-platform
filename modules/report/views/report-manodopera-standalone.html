@@ -242,8 +242,8 @@
         <p>Ore e costi per operaio, squadra (caposquadra) e terreno. Solo ore validate; utile a paghe e controllo squadre.</p>
       </div>
       <div class="nav-row">
-        <a class="btn" id="link-dashboard" href="./report-dashboard-standalone.html">← Dashboard</a>
-        <a class="btn" href="../../../core/dashboard-standalone.html">Home</a>
+        <a class="btn" id="link-dashboard" href="./report-dashboard-standalone.html">← Tutti i report</a>
+        <a class="btn" href="../../../core/dashboard-standalone.html">Dashboard principale</a>
         <button type="button" class="btn btn-accent" id="btn-export" disabled>Esporta Excel</button>
       </div>
     </div>
@@ -289,7 +289,7 @@
         </div>
         <div class="period-hint" id="period-label"></div>
         <p class="muted" style="margin-top:10px;">
-          Contano solo le ore <strong>validate</strong>. Il filtro squadra usa il campo <code>caposquadraId</code> sul lavoro.
+          Contano solo le ore <strong>validate</strong>.
         </p>
       </div>
 
@@ -911,7 +911,7 @@
         html += '</tbody></table></div>';
       } else {
         html += '<h2 class="section desktop-only">Per squadra / caposquadra</h2>';
-        html += '<p class="muted desktop-only">Nessun lavoro con <code>caposquadraId</code> nel periodo filtrato.</p>';
+        html += '<p class="muted desktop-only">Nessun lavoro di questa squadra nel periodo.</p>';
       }
 
       html += '<h2 class="section desktop-only">Per terreno</h2>';
@@ -1112,7 +1112,7 @@
         ws.addRow([]);
       }
 
-      const wsKpi = wb.addWorksheet('KPI');
+      const wsKpi = wb.addWorksheet('Indicatori');
       addMeta(wsKpi);
       wsKpi.addRow(['Ore totali', exportData.kpi.oreTotali]);
       wsKpi.addRow(['Costo manodopera €', exportData.kpi.costoTotale]);

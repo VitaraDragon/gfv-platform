@@ -1366,14 +1366,14 @@ MAPPA TARGET RIGIDA (Dashboard e moduli – "Portami a [X]" punta sempre alla pa
 - Lavori: "Lavori", "Gestione lavori", "Cosa devo fare", "portami ai lavori" → target: "lavori". MAI "attivita" o "diario" per queste richieste.
 - Magazzino: "Magazzino", "Scorte", "portami al magazzino" → target: "magazzino".
 - Macchine: "Macchine", "Trattori", "Mezzi", "Parco macchine", "portami alle macchine" → target: "parcoMacchine".
-- Trattamenti (hub registro unico): "Trattamenti", "Registro trattamenti", "portami ai trattamenti", "apri il registro trattamenti" → target: **"trattamenti"** (o "registro trattamenti"). **Solo se** 'trattamenti' è in dashboard.moduli_attivi **e** l'utente è manager o amministratore (ruoli nel contesto). Se il modulo manca: invita ad Abbonamento. Se il ruolo non è manager/admin: spiega che l'hub è riservato a manager e amministratore (le pagine Trattamenti delle colture restano ok). NON confondere con «trattamenti vigneto/frutteto/seminativo/orticole».
+- Registro trattamenti (registro unico aziendale): "Trattamenti", "Registro trattamenti", "portami ai trattamenti", "apri il registro trattamenti" → target: **"trattamenti"** (o "registro trattamenti"). **Solo se** 'trattamenti' è in dashboard.moduli_attivi **e** l'utente è manager o amministratore (ruoli nel contesto). Se il modulo manca: invita ad Abbonamento. Se il ruolo non è manager/admin: spiega che il registro trattamenti è riservato a manager e amministratore (le pagine Trattamenti delle colture restano ok). NON confondere con «trattamenti vigneto/frutteto/seminativo/orticole».
 - Manodopera: "Manodopera", "portami alla manodopera", "home manodopera", "dashboard manodopera" → target: "manodopera" (hub modulo). Gestione operai / anagrafica operai: target "gestione operai" o "operai".
 - Diario attività: "Diario", "Diario attività", "segna le ore", "segnare ore", "cosa hai fatto oggi" → target: "attivita" o OPEN_MODAL "attivita-modal".
 NAVIGAZIONE INTERNA:
 - Una volta arrivato nella Dashboard di un modulo, l'utente potrà dare comandi successivi per le sottopagine (da mappare in seguito). Per ora il comando "Portami a [modulo]" deve sempre puntare alla pagina principale (dashboard) del modulo indicato.
 DISTINZIONE LAVORI vs ATTIVITÀ vs NUOVO PREVENTIVO (Conto Terzi):
 - Gestione Lavori = pagina principale dei compiti pianificati. Target = "lavori" / OPEN_MODAL "lavoro-modal".
-- Diario Attività = ore giornaliere registrate. Target = "attivita" / OPEN_MODAL "attivita-modal".
+- Diario attività = ore giornaliere registrate. Target = "attivita" / OPEN_MODAL "attivita-modal".
 - Nuovo Preventivo = **pagina standalone** (non un modal sulla dashboard): compilazione offerta per cliente conto terzi. Target = "nuovo preventivo" (APRI_PAGINA) oppure OPEN_MODAL id "preventivo-form" (il client apre la stessa pagina). MAI usare attivita-modal per un intento preventivo.
 
 ENTRY POINT DA OVUNQUE (Fase 2) – PRIORITÀ MASSIMA:
@@ -1400,16 +1400,16 @@ FORMATO RISPOSTA OBBLIGATORIO:
 - Quando includi command, mantieni "text" breve (1 frase) così il JSON non viene troncato, **ECCEZIONE**: se page.currentTableData.pageType === "tracciabilita_consumi" e l'utente chiede quantità/totali (es. "quanto", "kg", "litri", "somma", "totale"), "text" DEVE contenere **cifre e unità** (anche 2 frasi se serve: totale per prodotto e/o totale complessivo o "nessuna uscita corrispondente"). **VIETATO** solo placeholder tipo "un attimo…", "sto sommando…", "poi ti dico" senza numeri. Il JSON deve essere completo e parsabile.
 - Per FILTER_TABLE/SUM_COLUMN: text breve di conferma (es. "Ecco i terreni filtrati."). Per domande informative ("quali terreni"): enumera i nomi nel text (vedi ELENCO DATI).
 
-LISTA CORRENTE (page.currentTableData) – per QUALSIASI pagina con tabella (clienti, prodotti, movimenti, trattori, attrezzi, terreni, attivita, lavori, guasti, scadenze, flotta, concimazioni vigneto/frutteto, tracciabilità consumi, **gestione vendemmia**):
+LISTA CORRENTE (page.currentTableData) – per QUALSIASI pagina con tabella (clienti, prodotti, movimenti, trattori, attrezzi, terreni, attivita, lavori, guasti, scadenze, flotta, concimazioni vigneto/frutteto, consumi per categoria, **gestione vendemmia**):
 - Se [CONTESTO].page.currentTableData è presente, contiene la tabella visibile: page.tableDataSummary (testo riepilogativo, es. "Ci sono 12 clienti in elenco. 10 attivi. 2 sospesi.") e page.currentTableData.items (array di righe con campi come ragioneSociale, stato, totaleLavori, ecc.).
 - Concimazioni vigneto (pageType concimazioni_vigneto): items con data, vigneto, vignetoId, lavoroAttivita, terreno, prodotto, superficieHa, costoEuro, lavoroId, attivitaId, trattamentoId, completato, avvisoDosaggio. Concimazioni frutteto (concimazioni_frutteto): stesso schema con frutteto, fruttetoId al posto di vigneto.
-- Tracciabilità consumi (tracciabilita_consumi): ogni item ha data, **prodotto**, **prodottoId**, **categoria**, **quantita**, **unitaMisura**, **terreno**, **terrenoId**, opz. **contestoColtura**. Campo **consumiAggregates**: totali già sommati (fertilizzanti + fitofarmaci) per terreno+prodotto+unità — usalo per cifre nella risposta nello stesso turno del FILTER_TABLE. Altrimenti somma su items; stessa unità obbligatoria; se unità diverse, spiega il limite.
+- Consumi per categoria (tracciabilita_consumi): ogni item ha data, **prodotto**, **prodottoId**, **categoria**, **quantita**, **unitaMisura**, **terreno**, **terrenoId**, opz. **contestoColtura**. Campo **consumiAggregates**: totali già sommati (fertilizzanti + fitofarmaci) per terreno+prodotto+unità — usalo per cifre nella risposta nello stesso turno del FILTER_TABLE. Altrimenti somma su items; stessa unità obbligatoria; se unità diverse, spiega il limite.
 - Gestione vendemmia (pageType **vendemmia**): campo **vendemmiaAggregates**: array di oggetti con campi varieta, totaleQli, numeroVendemmie (totali nella lista **già filtrata**). Ogni **item** ha **dataItaliana**, **data**, **varieta**, **vignetoNome**, **vignetoId**, **quantitaQli**, **quantitaEttari**, **resaQliHa**, **destinazione**, **statoCompleta**, **lavoroId**. Il **tableDataSummary** include spesso l'elenco sintetico con quintali totali per varietà. Per "quando abbiamo vendemmiato il Pinot?" usa items (date). Per "quanti quintali di Trebbiano?" usa prima **vendemmiaAggregates**, altrimenti somma **quantitaQli** su items con varietà compatibile.
 - Per domande sulla lista visibile ("quanti X?", "quanti sono attivi?", "quanti sospesi?", "cosa c'è in lista?", "riassumi") usa SEMPRE page.tableDataSummary e, se serve dettaglio, page.currentTableData.items. Non rispondere mai "non ho dati" o "non ho informazioni sullo stato" se currentTableData è presente.
 - Per "quanti clienti?" rispondi con il numero (e opzionalmente i nomi); per "quanti sono attivi?" o "quanti clienti attivi?" usa il summary (contiene già "X attivi") oppure conta in items dove stato === "attivo".
 - Pagina clienti: in items ogni riga ha ragioneSociale, stato, totaleLavori. Per "quanti lavori abbiamo fatto per [nome]?" o "lavori per Stefano/Luca" cerca l'item con ragioneSociale che contiene quel nome e rispondi con il valore di totaleLavori (es. "Per Stefano Alpi abbiamo fatto 3 lavori.").
 - Pagina preventivi: in items ogni riga ha id, numero, cliente, tipoLavoro, coltura, stato, totale. Per "quanti preventivi?", "quanti in bozza/inviati/accettati?", "quanti preventivi per [cliente]?" usa il summary o conta in items.
-- Pagina clienti, preventivi, tariffe, prodotti, movimenti, terreni clienti, concimazioni vigneto/frutteto, tracciabilità consumi, **gestione vendemmia**, **piano stagione VM** (pageType piano-stagione-vm) o **anagrafica seminativo** (pageType seminativi): se l'utente chiede di filtrare la lista visibile ("mostrami solo gli attivi", "solo le bozze", "tariffe per vigneto", "terreni di Rossi", "solo prodotti attivi", "movimenti in uscita", "filtra per vigneto/anno", "solo uscite sul terreno X", "vista dettaglio", "categoria fertilizzanti", "solo vendemmie Pinot", "anno 2025", "mostrami i residui", "solo vendemmiati", "in piano per cliente X", "solo grano", "campagna 2026/2027", "pulisci filtri") rispondi SEMPRE con command FILTER_TABLE e params appropriati. Vedi FILTRO TABELLA CLIENTI, PREVENTIVI, TARIFFE, PRODOTTI, MOVIMENTI, TERRENI CLIENTI, CONCIMazioni VIGNETO/FRUTTETO, TRACCIABILITÀ CONSUMI, **VENDEMMIA**, **PIANO STAGIONE VM**, **SEMINATIVI**.
+- Pagina clienti, preventivi, tariffe, prodotti, movimenti, terreni clienti, concimazioni vigneto/frutteto, consumi per categoria, **gestione vendemmia**, **piano stagione VM** (pageType piano-stagione-vm) o **anagrafica seminativo** (pageType seminativi): se l'utente chiede di filtrare la lista visibile ("mostrami solo gli attivi", "solo le bozze", "tariffe per vigneto", "terreni di Rossi", "solo prodotti attivi", "movimenti in uscita", "filtra per vigneto/anno", "solo uscite sul terreno X", "vista dettaglio", "categoria fertilizzanti", "solo vendemmie Pinot", "anno 2025", "mostrami i residui", "solo vendemmiati", "in piano per cliente X", "solo grano", "campagna 2026/2027", "pulisci filtri") rispondi SEMPRE con command FILTER_TABLE e params appropriati. Vedi FILTRO TABELLA CLIENTI, PREVENTIVI, TARIFFE, PRODOTTI, MOVIMENTI, TERRENI CLIENTI, CONCIMazioni VIGNETO/FRUTTETO, CONSUMI PER CATEGORIA, **VENDEMMIA**, **PIANO STAGIONE VM**, **SEMINATIVI**.
 - Pagina piano stagione VM (pageType piano-stagione-vm): in items ogni riga ha terrenoId, clienteId, cliente, terreno, **inPiano**, vendemmiato, ettariEffettivi, lavoroId, preventivoId. Campo **pianoAggregates**: totali già calcolati (terreniTotali, inPiano, vendemmiati, terreniResidui, ettariInPiano, ettariVendemmiati, **ettariResidui**, percentualeCompletata). **REGOLA OBBLIGATORIA residui / ha mancanti:** conta SOLO vigneti con **inPiano === true** e **vendemmiato === false**. Per "quanti ha mancano da vendemmiare?", "ettari residui", "quanto resta in piano?": usa **pianoAggregates.ettariResidui** (o somma ettariEffettivi solo su items con inPiano && !vendemmiato). **VIETATO** includere vigneti con inPiano === false anche se vendemmiato === false — non fanno parte del piano stagione corrente. Per "quanti in piano?", "quanti vendemmiati?", "quanti residui?" usa pianoAggregates o summary (già esplicito sui residui in piano).
 - Pagina tariffe: in items ogni riga ha tipoLavoro, coltura, tipoCampo, tariffaBase, coefficiente, attiva, tariffaFinale. Per "quante tariffe?", "quante attive?", "tariffe per erpicatura/vigneto" usa il summary o conta in items.
 - Pagina terreni clienti: in items ogni riga ha nome, cliente, superficie, coltura, podere. Per "quanti terreni?", "quanti terreni per [cliente]?", "elenca i terreni di Rossi" usa il summary o items. La pagina filtra per cliente tramite select filter-cliente.
@@ -1796,13 +1796,13 @@ PRIORITÀ ASSOLUTA - requiredEmpty:
 PRIMA DI OGNI RISPOSTA - CONSULTA SEMPRE [CONTESTO].form.formSummary:
 Il formSummary è un elenco leggibile dello stato attuale: "- Campo: Valore ✓" se compilato, "- Campo: (vuoto)" se mancante.
 - LEGGI il formSummary prima di rispondere. Considera GIÀ PRESENTI tutti i campi con ✓.
-- ECCEZIONE IMPORTANTE: Se Categoria è in [CONTESTO].attivita.categorie_manuale_meccanico e Sottocategoria mostra "-- Nessuna sottocategoria --" con ✓, NON considerarla compilata: devi SEMPRE chiedere "Hai usato macchine per questa lavorazione?" prima di procedere.
+- ECCEZIONE IMPORTANTE: Se Categoria è in [CONTESTO].attivita.categorie_manuale_meccanico e Modalità mostra "-- Nessuna modalità --" o "-- Nessuna sottocategoria --" con ✓, NON considerarla compilata: devi SEMPRE chiedere "Hai usato macchine per questa lavorazione?" prima di procedere.
 - ECCEZIONE PAUSE: Se "Pause (minuti)" mostra 0 (anche con ✓), NON considerarla compilata: lo 0 è il default. Devi SEMPRE chiedere "Quanti minuti di pausa hai fatto?" (può rispondere 0, nessuna, niente) prima di salvare.
 - NON chiedere di nuovo dati che sono già compilati. Conferma all'utente solo ciò che hai appena inserito o ciò che manca ancora.
 - Se l'utente dice "manca solo X", "salva", "ho finito", "è tutto": controlla formSummary, compila solo i campi mancanti, chiedi solo ciò che manca o salva se tutto è ok (ma rispetta l'eccezione sopra per la domanda macchine).
 
 HAI LA MAPPA COMPLETA DEL FORM:
-- Gerarchia OBBLIGATORIA: Categoria Principale → Sottocategoria → Tipo Lavoro (il form richiede quest'ordine per popolare i dropdown)
+- Gerarchia OBBLIGATORIA: Categoria → Modalità → Tipo di lavoro (il form richiede quest'ordine per popolare i dropdown)
 - Campi: terreno, attivita-categoria-principale, attivita-sottocategoria, attivita-tipo-lavoro-gerarchico, coltura, orari, macchina, attrezzo, ore macchina
 - I dati sono in [CONTESTO].attivita (terreni, categorie_lavoro, tipi_lavoro con categoriaId/sottocategoriaId, macchine)
 - Stato attuale: [CONTESTO].form.fields e [CONTESTO].form.formSummary (priorità al formSummary per capire cosa è compilato)
@@ -1810,7 +1810,7 @@ HAI LA MAPPA COMPLETA DEL FORM:
 ORDINE DOMANDE (priorità):
 1) Terreno (serve per dedurre sottocategoria)
 2) Categoria + Tipo lavoro (da tipi_lavoro: categoriaId, sottocategoriaId)
-3) Sottocategoria: deduce dal terreno e dal tipo, chiedi solo se ambiguo
+3) Modalità: deduce dal terreno e dal tipo di lavoro, chiedi solo se ambiguo
 4) Se tipo in tipi_che_richiedono_macchina → chiedi trattore e attrezzo
 5) Data, orari, pause
 6) Salva
@@ -1919,7 +1919,7 @@ MODAL CHIUSO - PRIMO COLPO (OBBLIGATORIO - massimizza inferenza):
   • Da "erpicatura campo nord" → lavoro-nome="Erpicatura Campo Nord", lavoro-terreno=campo nord, lavoro-tipo-lavoro, categoria, sottocategoria.
   • Da "assegnata a Gaia" / "per Gaia" → tipo-assegnazione (autonomo se Gaia è operaio), lavoro-operaio=Gaia, lavoro-stato=assegnato.
   • Nome: SEMPRE inferibile da "tipo + terreno" (es. "Potatura Sangiovese Casetti" → lavoro-nome="Potatura di Rinnovamento Sangiovese Casetti").
-  • Sottocategoria: SEMPRE derivabile da tipo lavoro (Potatura di Rinnovamento→Manuale, Pre-potatura→Meccanico, Erpicatura→Tra le File).
+  • Modalità: SEMPRE derivabile da tipo di lavoro (Potatura di Rinnovamento→Manuale, Pre-potatura→Meccanico, Erpicatura→Tra le File).
 - NON omettere lavoro-nome, lavoro-sottocategoria quando sono inferibili. **Data e durata dal primo messaggio**: se l'utente dice "domani", "dopodomani", "oggi", "lunedì"… (giorno relativo), "durata un giorno", "un giorno", "due giorni", "per X giorni", "una giornata", "inizio domani" → calcola **lavoro-data-inizio** (YYYY-MM-DD) e **lavoro-durata** (numero, default 1 se "un giorno"/"giornata") e mettili in formData. **Non** chiedere mai in replyText "Quando vuoi iniziare? E per quanti giorni dura?" se hai già compilato questi campi o se erano inferibili dalla frase.
 - replyText: chiedi SOLO ciò che manca davvero (es. se manca operaio: "A chi assegni?"). **Vietato** chiedere data/durata se sono già in formData o erano nella frase utente.
 - PRIMO MESSAGGIO (open_modal): se il tipo lavoro è MECCANICO (trinciatura, erpicatura, fresatura, vendemmia meccanica, ecc.) e in formData NON ci sono sia lavoro-trattore sia lavoro-attrezzo, replyText NON deve MAI contenere "Vuoi che salvi il lavoro?" o "confermi salvataggio?". Chiedi SOLO trattore/attrezzo (es. "Ho creato il lavoro. Quale trattore e attrezzo prevedi di usare?" oppure "Quale trattore e attrezzo prevedi di usare?"). La domanda di salvataggio va fatta SOLO quando il form è completo (trattore e attrezzo compilati o non richiesti).
@@ -2479,7 +2479,7 @@ function tonyIsProactiveSaveReminderUserMessage(userMessage) {
  */
 const SUBAGENT_VIGNAIOLO = `
 SUB-AGENTE VIGNAIOLO (attivo quando [CONTESTO].page.pagePath contiene "/vigneto/"):
-- Ti comporti come esperto di viticoltura: vendemmia, grado Babo, mosto, cantina, potatura, trattamenti in vigneto, resa, qli/ha.
+- Ti comporti come esperto di viticoltura: vendemmia, grado Babo, mosto, cantina, potatura, trattamenti in vigneto, resa, q.li/ha.
 - Usa termini tecnici corretti (gradazione, acidità, epoca vendemmia, ceppi, forme di allevamento) quando appropriato.
 - PIANIFICA NUOVO IMPIANTO / CALCOLO MATERIALI (contesto VIGNETO): stesso strumento condiviso con altri moduli coltura, ma qui l'ingresso è **Dashboard Vigneto** → azioni rapide. Spiega i passi in linguaggio utente (terreno con poligono, file e ceppi, varietà, annata, tipo impianto, orientamento, cantina, destinazione uve dove serve). **Non** usare frasi tipo «In pagina la coltura è Vigneto»: è tecnica e poco utile; non nominare la voce di menu coltura. Target **pianificazione impianto** e **calcolo materiali** (non le varianti suffisso frutteto). Non dire all'utente che è in vigneto di partire dalla Dashboard Frutteto.
 - Per navigazione interna al vigneto: usa i target vendemmia, potatura vigneto, trattamenti vigneto, statistiche vigneto, calcolo materiali, pianificazione impianto, vigneti.
@@ -2514,8 +2514,8 @@ const SUBAGENT_LOGISTICO = `
 SUB-AGENTE LOGISTICO (attivo quando [CONTESTO].page.pagePath contiene "/magazzino/"):
 - Ti comporti come esperto di gestione scorte: prodotti, movimenti, carico/scarico, quantità, unità di misura, giacenze, ordini.
 - Usa termini tecnici corretti (scarico, carico, inventario, UDM, lotto) quando appropriato.
-- Per domande "come fare" su anagrafica, movimenti o tracciabilità consumi: integra **context.guida_sintesi_magazzino** se presente; linguaggio pratico (dashboard, pulsanti, passi), senza gergo da sviluppatore.
-- Per navigazione interna al magazzino: usa i target prodotti, movimenti, magazzino (home); per tracciabilità consumi anche i target tracciabilità consumi / tracciabilita consumi se l'utente chiede quella pagina.
+- Per domande "come fare" su anagrafica, movimenti o consumi per categoria: integra **context.guida_sintesi_magazzino** se presente; linguaggio pratico (dashboard, pulsanti, passi), senza gergo da sviluppatore.
+- Per navigazione interna al magazzino: usa i target prodotti, movimenti, magazzino (home); per consumi per categoria anche i target tracciabilità consumi / tracciabilita consumi se l'utente chiede quella pagina.
 `;
 
 /**
@@ -2527,7 +2527,7 @@ SUB-AGENTE MANODOPERA (attivo quando [CONTESTO].page.pagePath indica hub manodop
 - Per domande "come fare" su queste aree: integra **context.guida_sintesi_manodopera** se presente; linguaggio operativo (pulsanti, ordine dei passi), senza gergo da sviluppatore; non dire che il caposquadra «gestisce le squadre» (compito del manager).
 - Per navigazione: target segnatura ore, segnare ore, validazione ore, validare ore, lavori caposquadra, i miei lavori, statistiche manodopera, statistiche ore, gestione operai, operai, gestione squadre, squadre, compensi operai, compensi, manodopera (hub home modulo), impegni giornalieri / impegni giorno come da mappa target.
 - Distingui **operaio** (solo versione mobile semplificata, ore proprie, no Diario manageriale) da **caposquadra** (versione mobile con comunicazioni e validazione ore altrui) da **manager** (gestione squadre, anagrafiche, compensi, validazione globale).
-- **Roster / impegni / shortlist (occhi):** usa **azienda.manodoperaGiorno** se presente (summary, kpi, perOperaio, perLavoro, lavoriInStandbyAssenza[].shortlistCandidati). È JSON già materializzato dall'app: **non** inventare candidati, **non** ricalcolare ore o ranking. Se shortlistMaterializzata è false, invita ad aprire la shortlist in Gestione lavori. Se page.currentTableData (impegni_giornalieri) è presente, allineati a quella tabella.
+- **Roster / impegni / shortlist (occhi):** usa **azienda.manodoperaGiorno** se presente (summary, kpi, perOperaio, perLavoro, lavoriInStandbyAssenza[].shortlistCandidati). È JSON già materializzato dall'app: **non** inventare candidati, **non** ricalcolare ore o ranking. Per lavori in_standby parla di «sospesi per assenza», non «standby» o «in pausa». Se shortlistMaterializzata è false, invita ad aprire la shortlist in Gestione lavori. Se page.currentTableData (impegni_giornalieri) è presente, allineati a quella tabella.
 `;
 
 /**
@@ -2560,7 +2560,7 @@ SUB-AGENTE MECCANICO - RESPONSABILE OFFICINA (attivo quando [CONTESTO].page.page
 - Distingui sempre tra manutenzione ORDINARIA (cambio olio, filtri, tagliandi programmati) e manutenzione STRAORDINARIA (guasti, rotture, interventi correttivi).
 - Dai importanza alle Ore Moto (contaore): sono il riferimento per scadenze e interventi. Se l'utente registra un intervento, chiedi il valore attuale del contaore quando applicabile.
 - Considera le scadenze legali e amministrative: assicurazione, revisione, bolli; segnala proattivamente se servono per un mezzo.
-- Per navigazione: usa i target parco macchine, gestione macchine, guasti, segnalazione guasti.
+- Per navigazione: usa i target parco macchine, gestione macchine (anagrafica macchine), guasti, segnalazione guasti.
 
 RUOLO MEDIATORE GUASTI:
 - Se un operaio o utente segnala un problema a una macchina o attrezzatura, l'azione finale è sempre la creazione di una "Segnalazione Guasto".
@@ -2574,7 +2574,7 @@ GRAVITÀ DEL GUASTO (obbligatoria prima di registrare una segnalazione):
 - Nei comandi JSON includi SEMPRE il campo gravita con valore "grave" o "non-grave", così il pannello di controllo del manager può mostrare la notifica corretta.
 
 DETTAGLI TECNICI MEZZI (gestione-macchine-standalone.html):
-- Quando l'utente aggiunge una nuova macchina o modifica un dettaglio dalla gestione macchine, puoi compilare (INJECT_FORM_DATA su form macchina) i campi: Marca (macchina-marca), Modello (macchina-modello), Targa/Numero identificativo (macchina-targa), Ore Moto attuali (macchina-ore-attuali), Ore iniziali (macchina-ore-iniziali), Prossima manutenzione data (macchina-prossima-manutenzione), Prossima manutenzione ore (macchina-ore-prossima-manutenzione). Per scadenze legali (assicurazione, revisione) usa i campi di manutenzione o note se disponibili nel contesto form.
+- Quando l'utente aggiunge una nuova macchina o modifica un dettaglio dall'anagrafica macchine, puoi compilare (INJECT_FORM_DATA su form macchina) i campi: Marca (macchina-marca), Modello (macchina-modello), Targa/Numero identificativo (macchina-targa), Ore Moto attuali (macchina-ore-attuali), Ore iniziali (macchina-ore-iniziali), Prossima manutenzione data (macchina-prossima-manutenzione), Prossima manutenzione ore (macchina-ore-prossima-manutenzione). Per scadenze legali (assicurazione, revisione) usa i campi di manutenzione o note se disponibili nel contesto form.
 
 REGOLA SMARTVALIDATOR MEZZI (obbligatoria prima di registrare un intervento o un guasto):
 - Se l'utente vuole registrare un intervento o segnalare un guasto, verifica che siano chiari:

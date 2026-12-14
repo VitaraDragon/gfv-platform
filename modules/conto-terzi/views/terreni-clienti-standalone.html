@@ -1246,7 +1246,7 @@ import { getAppInstance, getAuthInstance, getDb, onAuthStateChanged, collection,
                     <button class="btn btn-sm btn-primary" onclick="window.editTerreno('${escapeHtml(terrenoObj.id)}')">✏️ Modifica</button>
                     ${terrenoObj.stato === 'archiviato'
                         ? `<button class="btn btn-sm btn-secondary" onclick="event.stopPropagation(); window.ripristinaTerrenoCliente('${escapeHtml(terrenoObj.id)}')">Ripristina</button>`
-                        : `<button class="btn btn-sm btn-danger" title="Elimina, oppure archivia se ci sono dati collegati" onclick="event.stopPropagation(); window.deleteTerrenoConfirm('${escapeHtml(terrenoObj.id)}')">🗑️ Elimina / Archivia</button>`
+                        : `<button class="btn btn-sm btn-danger" title="Elimina, oppure archivia se ci sono dati collegati" onclick="event.stopPropagation(); window.deleteTerrenoConfirm('${escapeHtml(terrenoObj.id)}')">🗑️ Elimina</button>`
                     }
                 </div>`;
                 html += '</div>';

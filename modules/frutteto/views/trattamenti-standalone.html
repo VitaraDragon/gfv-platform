@@ -75,13 +75,13 @@
         <header class="header">
             <div>
                 <h1>🧪 Trattamenti Frutteto</h1>
-                <p data-trattamenti-page-subtitle>Registro privato di compilazione. I trattamenti arrivano da lavori o attività con categoria <strong>Trattamenti</strong> (non concimazioni). Qui l'azienda inserisce o conferma coltura, dose, avversità e carenza. GFV non invia nulla al SIAN né al fascicolo.</p>
+                <p data-trattamenti-page-subtitle>Registro privato. I trattamenti arrivano dai lavori e dalle attività di categoria <strong>Trattamenti</strong> (non concimazioni). Qui completi coltura, dose, avversità e carenza. GFV non invia nulla al SIAN (il sistema informativo agricolo nazionale).</p>
             </div>
             <div class="header-actions">
-                <button type="button" class="btn btn-secondary" id="btn-export-registro-csv">Esporta CSV</button>
-                <button type="button" class="btn btn-secondary" id="btn-export-registro-xml">Esporta XML</button>
-                <button type="button" class="btn btn-secondary" id="btn-export-base-excel" hidden>Esporta Excel</button>
-                <button type="button" class="btn btn-secondary" id="btn-export-base-pdf" hidden>Esporta PDF</button>
+                <button type="button" class="btn btn-secondary" id="btn-export-base-excel" hidden>Scarica Excel</button>
+                <button type="button" class="btn btn-secondary" id="btn-export-base-pdf" hidden>Scarica PDF</button>
+                <button type="button" class="btn btn-secondary" id="btn-export-registro-csv" title="File per i programmi di gestione o per il tecnico">Scarica CSV</button>
+                <button type="button" class="btn btn-secondary" id="btn-export-registro-xml" title="File per i programmi di gestione o per il tecnico">Scarica XML</button>
                 <a href="frutteto-dashboard-standalone.html" class="btn btn-primary">← Dashboard</a>
             </div>
         </header>
@@ -90,7 +90,7 @@
             <div id="alert-container"></div>
             <section class="filters">
                 <div class="filter-group">
-                    <label for="filter-frutteto">Frutteto (filtro)</label>
+                    <label for="filter-frutteto">Frutteto</label>
                     <select id="filter-frutteto">
                         <option value="">Tutti i frutteti</option>
                     </select>

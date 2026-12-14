@@ -16,7 +16,7 @@ Traccia trattori, attrezzi, manutenzioni e guasti integrando il modulo Parco Mac
 
 ## 🧭 Percorsi principali
 
-- Dashboard → **Gestione Macchine**
+- Dashboard → **Anagrafica macchine**
 - Versione mobile → scheda **⚠️ Segnala un problema** (per operai/capisquadra)
 - Gestione Lavori → assegnazione trattori/attrezzi
 
@@ -30,13 +30,13 @@ Traccia trattori, attrezzi, manutenzioni e guasti integrando il modulo Parco Mac
 
 Gestisci categorie da:
 - `modules/parco-macchine/services/categorie-attrezzi-service.js`
-- UI dedicata in **Gestione Macchine**
+- UI dedicata in **Anagrafica macchine**
 
 ---
 
 ## ➕ Aggiungere una macchina
 
-1. Vai su **Gestione Macchine**
+1. Vai su **Anagrafica macchine**
 2. Seleziona tab **Trattori** o **Attrezzi**
 3. Clicca **Nuovo**
 4. Compila:
@@ -113,7 +113,7 @@ Finché il guasto è in attesa, chi l’ha segnalato può chiuderlo con **Risolt
 2. Filtro **Solo aperti** / **Tutti**
 3. Per chiudere un guasto: **Segna risolto** → note di risoluzione (facoltative) → **Segna risolto**. Il mezzo torna allo stato di prima
 4. I guasti ritirati da chi li ha segnalati compaiono con il badge **Annullato**, senza pulsanti
-5. Per fermare un lavoro: **Sospendi / Rinvia** in **Gestione Lavori**
+5. Per fermare un lavoro: **⏳ Sospendi** o **🌧️ Rinvia** in **Gestione Lavori** (pulsanti distinti)
 
 ---
 

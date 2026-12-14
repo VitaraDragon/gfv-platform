@@ -35,7 +35,7 @@ Senza il modulo attivo **non cambia nulla per le concimazioni** e **i vostri dat
 ## Attivare il modulo
 
 1. Dal menu aprite **Abbonamento**.
-2. Tra i moduli disponibili trovate **Trattamenti** (🧪): «Trattamenti fitosanitari (UE 2023/564 e AGEA): hub unico, export Excel/PDF e gestione schede etichetta». Condizioni e attivazione: **vedi Abbonamento**.
+2. Tra i moduli disponibili trovate **Trattamenti** (🧪): «Trattamenti fitosanitari (UE 2023/564 e AGEA): registro unico aziendale, export Excel/PDF e gestione schede etichetta». Condizioni e attivazione: **vedi Abbonamento**.
 3. Scegliete l'**attivazione** oppure la **prova gratuita di 30 giorni** (con il piano **Base**, un modulo alla volta, una sola volta per modulo: regole nella guida Core).
 4. Un modulo **in prova** funziona come uno pagato.
 
@@ -84,7 +84,7 @@ Pagina **Registro trattamenti** («Vista unica aziendale, in sola lettura»): ra
 
 ### Indicatori
 
-Quattro riquadri: **Nel periodo**, **Con scheda**, **Solo lavoro o diario**, **Colture**.
+Quattro riquadri: **Nel periodo**, **Compilati**, **Da compilare o diario**, **Colture**.
 
 ### Tabella
 
@@ -117,7 +117,7 @@ Scegliendo l'**Operatore** dalla tendina (operai e caposquadra dell'azienda, pi�
 ## Patentino e controllo funzionale
 
 - **Patentino dell'operatore**: in **Gestione operai** → **Scheda competenze** di un operaio compare, con il modulo attivo, **Numero patentino** (facoltativo). Si salva con la scheda, senza toccare le competenze.
-- **Controllo funzionale dell'irroratrice**: in **Gestione macchine**, nel form della macchina compare, con il modulo attivo, **Data controllo funzionale** (facoltativa). Il registro la mostra nel dettaglio e negli export.
+- **Controllo funzionale dell'irroratrice**: in **Anagrafica macchine**, nel form della macchina compare, con il modulo attivo, **Data controllo funzionale** (facoltativa). Il registro la mostra nel dettaglio e negli export.
 
 ---
 

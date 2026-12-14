@@ -6,6 +6,7 @@
 
 import { isTerrenoArchiviato } from '../../shared/js/terreno-archivio.js';
 import { famigliaColtura } from '../../shared/js/coltura-terreno.js';
+import { etichettaCategoriaColtura } from '../../shared/js/etichetta-categoria-coltura.js';
 
 // ============================================
 // IMPORTS
@@ -48,10 +49,11 @@ const CATEGORIA_DISPLAY = {
     orticole: 'Ortive'
 };
 
-/** Restituisce categoria display (Vigneto, Frutteto, Seminativo, Ortive) da terreno o nome coltura. */
+/** Restituisce categoria display (Vigneto, Frutteto, Seminativo, Orticole) da terreno o nome coltura. */
 export function getCategoriaFromColtura(terrenoOColtura) {
     if (!terrenoOColtura) return null;
-    return CATEGORIA_DISPLAY[famigliaColtura(terrenoOColtura)] || null;
+    const raw = CATEGORIA_DISPLAY[famigliaColtura(terrenoOColtura)] || null;
+    return raw ? etichettaCategoriaColtura(raw) : null;
 }
 
 /**
@@ -756,7 +758,7 @@ export function renderTerreni(terreni, terreniFiltrati, maybeAutoStartTerreniTou
                         ${isTerrenoArchiviato(terreno)
                             ? `<button onclick="ripristinaTerreno('${terreno.id}')" class="btn-edit-small" title="Ripristina">Ripristina</button>`
                             : `<button onclick="editTerreno('${terreno.id}')" class="btn-edit-small" title="Modifica">✏️</button>
-                        <button onclick="confirmDeleteTerreno('${terreno.id}')" class="btn-delete-small" title="Elimina, oppure archivia se ci sono dati collegati">🗑️ Elimina / Archivia</button>`
+                        <button onclick="confirmDeleteTerreno('${terreno.id}')" class="btn-delete-small" title="Elimina, oppure archivia se ci sono dati collegati">🗑️ Elimina</button>`
                         }
                         ${hasVignetoModule && escapedColtura && escapedColtura.toLowerCase().includes('vite') 
                             ? `<button onclick="gestisciVigneto('${terreno.id}')" class="btn-vigneto-small" title="Gestisci Vigneto">🍇</button>` 

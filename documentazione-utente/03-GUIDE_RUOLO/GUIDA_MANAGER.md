@@ -199,7 +199,7 @@ La dashboard mostra in tempo reale:
 
 ### Aggiungere Trattore
 
-1. Vai su **Gestione Macchine**
+1. Vai su **Anagrafica macchine**
 2. Clicca **Nuovo Trattore**
 3. Compila:
    - **Marca/Modello**: Es. "John Deere 6120M"
@@ -214,7 +214,7 @@ La dashboard mostra in tempo reale:
 
 ### Aggiungere Attrezzo
 
-1. Vai su **Gestione Macchine**
+1. Vai su **Anagrafica macchine**
 2. Clicca **Nuovo Attrezzo**
 3. Compila:
    - **Nome**: Nome identificativo
@@ -229,7 +229,7 @@ La dashboard mostra in tempo reale:
 2. Con il filtro **Stato** scegli **Solo aperti** o **Tutti**
 3. Per ogni guasto vedi mezzo o descrizione, gravità, data, stato e dettagli
 4. Per chiudere un guasto: **Segna risolto** → note di risoluzione (facoltative) → **Segna risolto**. Il mezzo torna allo stato di prima; se il guasto grave aveva fermato un lavoro, il lavoro riparte (se non riparte compare **Riprendi lavoro**)
-5. Se devi fermare un lavoro per un guasto, usa **Sospendi / Rinvia** in **Gestione Lavori** (motivo **Guasto**)
+5. Se devi fermare un lavoro per un guasto, usa **⏳ Sospendi** in **Gestione Lavori** (motivo **Guasto**); per il maltempo usa **🌧️ Rinvia**
 
 Chi ha segnalato, finché il guasto è in attesa, può chiuderlo da solo con **Risolto da me** (il guasto si chiude subito; le sue note le trovi nello **storico guasti** della scheda del mezzo, non in **Officina & Guasti**) o ritirarlo con **Annulla segnalazione**: in elenco lo vedi con il badge **Annullato**. Un guasto annullato o chiuso non si riapre: se serve, chi ha segnalato fa una nuova segnalazione.
 

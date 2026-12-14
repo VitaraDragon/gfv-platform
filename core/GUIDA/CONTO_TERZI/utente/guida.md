@@ -17,7 +17,7 @@ Il modulo va **attivato sull’abbonamento** dell’azienda. Se non trovi **Cont
 7. Dalla lista **Preventivi**: **inviare** al cliente, gestire **accettazione** o **rifiuto**, eventualmente **accettare come manager** se il flusso lo prevede. **[Impara qui](#mini-guida-gestione-preventivi)**  
 8. Dopo l’accettazione: **Pianifica** il lavoro; con **Manodopera** completate la pianificazione in **Gestione lavori**; senza Manodopera il lavoro è già **in corso** e le giornate si registrano nel **Diario Conto Terzi**. **[Impara qui](#mini-guida-da-preventivo-a-lavoro-pianificato)**  
 9. Seguire **lavori in corso** e **completati** e registrare **ore** e attività dal **Diario** filtrato per conto terzi. **[Impara qui](#mini-guida-lavori-e-diario-conto-terzi)**  
-10. Per i **totali e i grafici dell’annata** (superficie servita, ettari lavorati, €/ha, Excel): **pulsante moduli** → **Report** → **Conto terzi** (dettaglio nella guida Report).  
+10. Per i **totali e i grafici dell’annata** (superficie servita, ettari lavorati, €/ha, Scarica Excel): **pulsante moduli** → **Report** → **Conto terzi** (dettaglio nella guida Report).  
 
 ---
 
@@ -181,7 +181,7 @@ Se non hai mai salvato nulla, in **Tariffe** i valori predefiniti usati in autom
 Usa la **tariffa singola** quando vuoi una riga precisa per **una sola** morfologia (solo pianura, solo collina, ecc.) o quando vuoi coefficienti diversi dai default globali.
 
 1. Apri **Tariffe** dal modulo Conto Terzi e premi **Nuova tariffa** (o il pulsante equivalente).  
-2. **Categoria principale lavoro** — scegli la macro-categoria (es. lavorazione del terreno, trattamenti…).  
+2. **Categoria** — scegli la macro-categoria (es. lavorazione del terreno, trattamenti…).  
 3. **Sottocategoria** — se compare, puoi restringere (opzionale).  
 4. **Tipo lavoro** — scegli il tipo esatto dall’elenco. Se manca, usa il link per **aggiungere un nuovo tipo lavoro** come da schermata. Il testo del tipo lavoro deve essere **facilmente riconducibile** a quello che sceglierai sul **Nuovo preventivo** (il sistema fa abbinamenti anche se i nomi non sono identici al carattere, ma conviene evitare nomi troppo diversi).  
 5. **Categoria coltura** — obbligatoria.  
