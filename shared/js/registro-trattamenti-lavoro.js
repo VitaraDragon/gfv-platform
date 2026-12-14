@@ -83,24 +83,35 @@ export function registraCaricamentoProdottiMiscela(fn) {
   return precedente;
 }
 
+/**
+ * Miscela (modulo Trattamenti attivo) oppure testo libero «Prodotti usati» (Opzione A).
+ * Con modulo attivo e testo già salvato sul lavoro: il campo resta in sola lettura.
+ * @param {{ gatingAttivo?: boolean, tenant?: object|null, now?: Date, retrocompatAttiva?: boolean, prodottiUsatiTesto?: string }} [options]
+ * @returns {{ visibile: boolean, prodottiUsatiVisibile?: boolean, prodottiUsatiSolaLettura?: boolean }}
+ */
 export function aggiornaSezioneMiscelaLavoro(options = {}) {
   const section = document.getElementById('lavoro-miscela-section');
-  if (!section) return { visibile: false };
-  const attivo = moduloTrattamentiAttivoNota(options, () => aggiornaSezioneMiscelaLavoro());
+  const prodottiSection = document.getElementById('lavoro-prodotti-usati-section');
+  const prodottiInput = document.getElementById('lavoro-prodotti-usati');
+  if (!section && !prodottiSection) return { visibile: false };
+  const attivo = moduloTrattamentiAttivoNota(options, () => aggiornaSezioneMiscelaLavoro(options));
   const sel = document.getElementById('lavoro-tipo-lavoro');
   const nome = sel && sel.options && sel.selectedIndex >= 0
     ? (sel.options[sel.selectedIndex].text || sel.value)
     : '';
-  const visibile = attivo && tipoLavoroETrattamento(nome);
-  section.style.display = visibile ? 'block' : 'none';
+  const eTrattamento = tipoLavoroETrattamento(nome);
+  const visibile = !!(section && attivo && eTrattamento);
+  if (section) section.style.display = visibile ? 'block' : 'none';
   const btnScheda = document.getElementById('btn-leggi-scheda-miscela');
   // Stesso stato già risolto sopra (tenant nelle opzioni, oppure cache della lettura async).
   // Una seconda chiamata senza tenant, a interruttore acceso, nasconderebbe il pulsante.
   const schedaDisponibile = attivo;
   if (btnScheda) btnScheda.hidden = !schedaDisponibile;
-  section.querySelectorAll('.btn-leggi-scheda').forEach((btn) => {
-    btn.hidden = !schedaDisponibile;
-  });
+  if (section) {
+    section.querySelectorAll('.btn-leggi-scheda').forEach((btn) => {
+      btn.hidden = !schedaDisponibile;
+    });
+  }
   if (!attivo) {
     const banner = document.getElementById('lavoro-semaforo-banner');
     if (banner) {
@@ -113,7 +124,31 @@ export function aggiornaSezioneMiscelaLavoro(options = {}) {
       el.textContent = '';
     });
   }
-  return { visibile };
+
+  const testoEsistente = String(
+    (options && options.prodottiUsatiTesto != null)
+      ? options.prodottiUsatiTesto
+      : (prodottiInput && prodottiInput.value) || ''
+  ).trim();
+  const prodottiUsatiSolaLettura = !!(attivo && eTrattamento && testoEsistente);
+  const prodottiUsatiVisibile = !!(prodottiSection && eTrattamento && (!attivo || prodottiUsatiSolaLettura));
+  if (prodottiSection) {
+    prodottiSection.style.display = prodottiUsatiVisibile ? 'block' : 'none';
+  }
+  if (prodottiInput) {
+    prodottiInput.readOnly = prodottiUsatiSolaLettura;
+    if (prodottiUsatiSolaLettura && !String(prodottiInput.value || '').trim()) {
+      prodottiInput.value = testoEsistente;
+    }
+  }
+  const hint = document.getElementById('lavoro-prodotti-usati-hint');
+  if (hint) {
+    hint.textContent = prodottiUsatiSolaLettura
+      ? 'Testo salvato senza modulo Trattamenti: resta in sola lettura. La miscela non lo converte.'
+      : 'Testo libero, senza controllo etichetta né calcolo dose. Con il modulo Trattamenti attivo si usa la miscela.';
+  }
+
+  return { visibile, prodottiUsatiVisibile, prodottiUsatiSolaLettura };
 }
 
 /** La tendina si riempie solo a sezione visibile e select abilitata (modulo Magazzino). */

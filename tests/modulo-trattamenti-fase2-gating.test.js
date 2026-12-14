@@ -258,6 +258,10 @@ describe('helper Fase 2', () => {
 describe('modale lavoro', () => {
   beforeEach(() => {
     document.body.innerHTML = `
+      <section id="lavoro-prodotti-usati-section" style="display:none">
+        <textarea id="lavoro-prodotti-usati"></textarea>
+        <small id="lavoro-prodotti-usati-hint"></small>
+      </section>
       <section id="lavoro-miscela-section" style="display:block">
         <div id="lavoro-semaforo-banner">banner</div>
         <span id="lavoro-semaforo-riga">pallino</span>
@@ -273,12 +277,16 @@ describe('modale lavoro', () => {
     expect(esito.visibile).toBe(true);
     expect(document.getElementById('lavoro-miscela-section').style.display).toBe('block');
     expect(document.getElementById('btn-leggi-scheda-miscela').hidden).toBe(false);
+    expect(document.getElementById('lavoro-prodotti-usati-section').style.display).toBe('none');
   });
 
-  it('acceso senza modulo: miscela, semaforo e Leggi scheda nascosti; il tipo resta in elenco', () => {
+  it('acceso senza modulo: miscela nascosta e «Prodotti usati» editabile; il tipo resta in elenco', () => {
     const esito = aggiornaSezioneMiscelaLavoro(accesoSenza);
     expect(esito.visibile).toBe(false);
+    expect(esito.prodottiUsatiVisibile).toBe(true);
     expect(document.getElementById('lavoro-miscela-section').style.display).toBe('none');
+    expect(document.getElementById('lavoro-prodotti-usati-section').style.display).toBe('block');
+    expect(document.getElementById('lavoro-prodotti-usati').readOnly).toBe(false);
     expect(document.getElementById('btn-leggi-scheda-miscela').hidden).toBe(true);
     expect(document.getElementById('lavoro-semaforo-banner').hidden).toBe(true);
     expect(document.getElementById('lavoro-semaforo-riga').textContent).toBe('');
@@ -286,8 +294,14 @@ describe('modale lavoro', () => {
     expect(document.getElementById('lavoro-tipo-lavoro').options.length).toBe(1);
   });
 
-  it('acceso con modulo: la sezione torna visibile', () => {
+  it('acceso con modulo: miscela visibile e «Prodotti usati» nascosto (salvo testo storico)', () => {
     expect(aggiornaSezioneMiscelaLavoro(accesoCon).visibile).toBe(true);
+    expect(document.getElementById('lavoro-prodotti-usati-section').style.display).toBe('none');
+    const storico = aggiornaSezioneMiscelaLavoro({ ...accesoCon, prodottiUsatiTesto: 'Rame 300 g/hl' });
+    expect(storico.visibile).toBe(true);
+    expect(storico.prodottiUsatiVisibile).toBe(true);
+    expect(storico.prodottiUsatiSolaLettura).toBe(true);
+    expect(document.getElementById('lavoro-prodotti-usati').readOnly).toBe(true);
   });
 
   it('semaforo: acceso senza modulo non valuta; spento non prende la scorciatoia', async () => {
@@ -524,7 +538,8 @@ describe('carenza, campo, pagina, magazzino', () => {
     expect(celle[2].style.display).toBe('');
     expect(celle[3].style.display).toBe('');
     expect(celle[5].style.display).toBe('');
-    [4, 6, 7, 8, 9].forEach((i) => expect(celle[i].style.display).toBe('none'));
+    expect(celle[4].style.display).toBe('');
+    [6, 7, 8, 9].forEach((i) => expect(celle[i].style.display).toBe('none'));
   });
 
   it('scarico: spento scrive; acceso senza modulo non crea e non rimuove; concimazione scrive', async () => {

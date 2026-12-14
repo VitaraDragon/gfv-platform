@@ -3018,6 +3018,7 @@ export async function loadDettaglioOverview(
             </div>
             
             ${lavoro.note ? `<div style="margin-top: 20px;"><strong>Note:</strong><br>${escapeHtml(lavoro.note)}</div>` : ''}
+            ${lavoro.prodottiUsatiTesto ? `<div style="margin-top: 20px;"><strong>Prodotti usati:</strong><br>${escapeHtml(lavoro.prodottiUsatiTesto)}</div>` : ''}
             ${calcolatoreVmHtml}
             
             <div style="margin-top: 30px;">

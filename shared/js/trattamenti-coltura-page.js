@@ -1352,12 +1352,15 @@ async function loadTrattamenti() {
                 : `<button type="button" class="btn btn-success btn-sm" data-completa-row="${idx}">Completa</button>`
         );
         const colturaLabel = row[cfg.nomeKey] || (foundColtura ? cfg.optionLabel(foundColtura) : '') || row[cfg.idKey] || '-';
+        const prodottiCell = ridotto
+            ? (String(row.prodottiUsatiTesto || '').trim() || '—')
+            : (t ? (t.prodotti && t.prodotti.length ? t.prodotti.map(p => (p.prodotto || '-').trim()).filter(Boolean).join(', ') || '-' : (t.prodotto || '-')) : '-');
         return `<tr class="${cellaConformita.rowClass}">
             <td>${formatDate(row.data)}</td>
             <td>${colturaLabel}</td>
             <td>${(row.lavoroLabel || '').substring(0, 40)}${(row.lavoroLabel && row.lavoroLabel.length > 40) ? '…' : ''}</td>
             <td>${row.terrenoLabel || '-'}</td>
-            <td>${t ? (t.prodotti && t.prodotti.length ? t.prodotti.map(p => (p.prodotto || '-').trim()).filter(Boolean).join(', ') || '-' : (t.prodotto || '-')) : '-'}</td>
+            <td>${prodottiCell}</td>
             <td>${sup}</td>
             <td>${costo}</td>
             <td>${refCell}</td>

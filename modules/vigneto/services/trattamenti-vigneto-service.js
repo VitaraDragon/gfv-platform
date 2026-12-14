@@ -557,6 +557,7 @@ export async function getLavoriAttivitaTrattamentiPerVigneto(vignetoId, anno, op
         terrenoStato: terreno && terreno.stato ? terreno.stato : null,
         vignetoId,
         note: lavoro.note || '',
+        prodottiUsatiTesto: lavoro.prodottiUsatiTesto || '',
         operatore: lavoro.operatore || lavoro.operaioId || lavoro.caposquadraId || '',
         superficieLavorata: lavoro.superficieTotaleLavorata != null ? lavoro.superficieTotaleLavorata : (lavoro.superficieLavorata != null ? lavoro.superficieLavorata : null),
         macchinaId: lavoro.macchinaId || '',
