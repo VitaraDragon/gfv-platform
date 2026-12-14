@@ -168,14 +168,12 @@
       <div>
         <h1>📈 Report — Sintesi</h1>
         <p>
-          Ricavi certi dal registro Vendite ed entrate (imponibile, <strong>IVA esclusa</strong>),
-          quota stimata da acconti/saldi in colonna separata, costi come in Economici e margine solo sui ricavi certi.
-          Conto terzi escluso. Confronto con i periodi precedenti.
+          Ricavi già registrati in Vendite ed entrate, senza IVA. Le stime sono in una colonna a parte.
         </p>
       </div>
       <div class="nav-row">
-        <a class="btn" id="link-dashboard" href="./report-dashboard-standalone.html">← Dashboard</a>
-        <a class="btn" href="../../../core/dashboard-standalone.html">Home</a>
+        <a class="btn" id="link-dashboard" href="./report-dashboard-standalone.html">← Tutti i report</a>
+        <a class="btn" href="../../../core/dashboard-standalone.html">Dashboard principale</a>
         <button type="button" class="btn btn-accent" id="btn-export" disabled>Esporta Excel</button>
       </div>
     </div>
@@ -369,15 +367,7 @@
         dashboardLink: linkDashboard
       },
       getAuthIds: () => ({ tenantId: getCurrentTenantId(), uid: authUid }),
-      onPeriodChange: () => { refreshReport(); },
-      formatLabel: (p, serie) => {
-        const head = serie[0];
-        const corso = head && head.inCorso ? ' · in corso' : '';
-        const conf = head && head.senzaConfronto
-          ? ''
-          : (serie.length > 1 ? ' · confronto con periodi precedenti' : '');
-        return `${head ? head.label : (p.label || formatRangeIt(p.start, p.end))}${corso}${conf}`;
-      }
+      onPeriodChange: () => { refreshReport(); }
     });
 
     function syncPeriodUi() {
@@ -779,7 +769,7 @@
         []
       ];
 
-      const wsKpi = wb.addWorksheet('KPI');
+      const wsKpi = wb.addWorksheet('Indicatori');
       meta.forEach((r) => wsKpi.addRow(r));
       wsKpi.addRow(['Ricavi certi €', exportData.kpi.ricaviCerti]);
       wsKpi.addRow(['Quota stimata (stima) €', exportData.kpi.quotaStimataStima]);

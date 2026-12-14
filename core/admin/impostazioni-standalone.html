@@ -686,12 +686,12 @@
             <!-- Notifiche push (tutti i ruoli) — catalogo core/config/notification-catalog.js -->
             <div class="card" id="notifiche-section">
                 <h2>Notifiche</h2>
-                    <p class="info-text" style="margin-bottom: 18px;">Tony ti ricorda in app scorte, affitti e scadenze. Qui configuri le urgenze sul telefono: comunicazioni e lavori (ciclo operativo) e le assenze di oggi. WhatsApp parte solo se non apri la push in tempo.</p>
+                    <p class="info-text" style="margin-bottom: 18px;">Tony ti ricorda in app scorte, affitti e scadenze. Qui configuri le urgenze sul telefono: comunicazioni, lavori e assenze di oggi. WhatsApp parte solo se non apri la notifica in tempo.</p>
                     <form id="notifiche-form" onsubmit="handleSaveNotifiche(event)">
                     <div class="form-group">
                         <label class="notif-toggle" for="notif-push-enabled">
                             <input type="checkbox" id="notif-push-enabled" checked>
-                            <span>Notifiche push (ciclo lavoro)</span>
+                            <span>Notifiche sul telefono per comunicazioni e lavori</span>
                         </label>
                     </div>
                     <fieldset id="notifiche-orari-fieldset" style="border: none; padding: 0; margin: 0;">
@@ -706,7 +706,7 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <label for="notif-conferma-timeout">Reminder conferme mancanti (ore)</label>
+                            <label for="notif-conferma-timeout">Avvisa dopo (ore) se manca una conferma</label>
                             <input type="number" id="notif-conferma-timeout" min="1" max="24" step="1" value="6" required>
                             <div class="info-text">Se qualcuno non conferma la ricezione, avvisa il mittente dopo questo tempo (conteggiato solo tra gli orari sopra). Default 6 ore.</div>
                         </div>
@@ -714,7 +714,7 @@
                     <div class="form-group" style="margin-top: 18px;">
                         <label class="notif-toggle" for="notif-assenza-push-enabled">
                             <input type="checkbox" id="notif-assenza-push-enabled" checked>
-                            <span>Notifiche push (assenze oggi)</span>
+                            <span>Notifiche sul telefono per le assenze di oggi</span>
                         </label>
                         <div class="info-text">Avviso subito se manca qualcuno sul turno di oggi. Fuori orario resta in coda.</div>
                     </div>

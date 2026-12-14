@@ -6,7 +6,7 @@ import {
 
 describe('lavoroCompletatoSenzaZone', () => {
   it('l’etichetta è quella della barra', () => {
-    expect(ETICHETTA_COMPLETATO_SENZA_ZONE).toBe('✅ Completato (nessuna zona tracciata)');
+    expect(ETICHETTA_COMPLETATO_SENZA_ZONE).toBe('✅ Completato (superficie non registrata)');
   });
 
   it('vale solo se il lavoro è chiuso', () => {

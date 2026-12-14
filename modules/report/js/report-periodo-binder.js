@@ -14,6 +14,7 @@ import {
   serializePeriodoToSearch,
   writePeriodoToStorage
 } from './report-periodo-stato.js';
+import { formatIsoDateToItalianShort } from '../../../core/js/date-format-it.js';
 
 /**
  * @param {{
@@ -99,10 +100,19 @@ export function bindReportPeriodo(opts) {
     }
     const head = serie[0];
     const corso = head && head.inCorso ? ' · in corso' : '';
-    const conf = head && head.senzaConfronto
-      ? ''
-      : (serie.length > 1 ? ' · confronto con periodi precedenti' : '');
-    els.periodLabel.textContent = `${head ? head.label : (bounds.label || '')}${corso}${conf}`;
+    const isoDa = bounds.start instanceof Date && !Number.isNaN(bounds.start.getTime())
+      ? formatIsoDateToItalianShort(
+        `${bounds.start.getFullYear()}-${String(bounds.start.getMonth() + 1).padStart(2, '0')}-${String(bounds.start.getDate()).padStart(2, '0')}`
+      )
+      : '';
+    const isoA = bounds.end instanceof Date && !Number.isNaN(bounds.end.getTime())
+      ? formatIsoDateToItalianShort(
+        `${bounds.end.getFullYear()}-${String(bounds.end.getMonth() + 1).padStart(2, '0')}-${String(bounds.end.getDate()).padStart(2, '0')}`
+      )
+      : '';
+    const intervallo = isoDa && isoA ? ` (${isoDa} – ${isoA})` : '';
+    const titolo = head ? head.label : (bounds.label || '');
+    els.periodLabel.textContent = `${titolo}${intervallo}${corso}`;
   }
 
   function updateDashboardLink(stato) {

@@ -47,6 +47,7 @@ import {
     resolvePreserveCascadeSelection,
 } from '../../js/lavoro-cascade-filters.js';
 import { resolveRequiredSkillsForLavoro } from '../../config/manodopera-skills-config.js';
+import { calcolaGiorniEffettiviLavoro, testoGiorniPrevistiLavoro } from './lavoro-giorni-effettivi.js';
 import {
     evaluateEquipaggioMinimo,
     resolvePrevistiOperaioIds
@@ -838,6 +839,8 @@ function scriviValoreStat(id, testo, mancanti) {
  * @param {*} value
  * @returns {Date|null}
  */
+const CELLA_VUOTA = '—';
+
 function giornoLocale(value) {
     const data = value instanceof Date
         ? new Date(value.getTime())
@@ -851,12 +854,8 @@ function classificaProgresso(lavoro, superficieLavorataLavoro, superficieTotale)
     if (!lavoro.dataInizio || !lavoro.durataPrevista || lavoro.stato === 'completato' || lavoro.stato === 'annullato') {
         return null;
     }
-    const dataInizio = giornoLocale(lavoro.dataInizio);
-    if (!dataInizio) return null;
-    const oggi = new Date();
-    oggi.setHours(0, 0, 0, 0);
-    const giorniEffettivi = Math.max(0, Math.floor((oggi - dataInizio) / (1000 * 60 * 60 * 24)) + 1);
-    if (giorniEffettivi <= 0) return null;
+    const giorniEffettivi = calcolaGiorniEffettiviLavoro(lavoro);
+    if (giorniEffettivi == null) return null;
     const percentualeCompletamento = superficieTotale > 0 ? (superficieLavorataLavoro / superficieTotale * 100) : 0;
     const percentualeTempo = ((giorniEffettivi - 1) / lavoro.durataPrevista) * 100;
     const tolleranza = 10;
@@ -1356,7 +1355,7 @@ export function populateTerrenoFilter(terreniList) {
     terreniList.forEach(terreno => {
         const option = document.createElement('option');
         option.value = terreno.id;
-        option.textContent = terreno.nome || 'N/A';
+        option.textContent = terreno.nome || '—';
         select.appendChild(option);
     });
 }
@@ -1372,7 +1371,7 @@ export function populateCaposquadraFilter(caposquadraList) {
     caposquadraList.forEach(capo => {
         const option = document.createElement('option');
         option.value = capo.id;
-        const nomeCompleto = `${capo.nome || ''} ${capo.cognome || ''}`.trim() || capo.email || 'N/A';
+        const nomeCompleto = `${capo.nome || ''} ${capo.cognome || ''}`.trim() || capo.email || '—';
         option.textContent = nomeCompleto;
         select.appendChild(option);
     });
@@ -1387,7 +1386,7 @@ export function populateTipoLavoroFilter(tipiLavoroList) {
     if (!select) return;
     select.innerHTML = '<option value="">Tutti i tipi</option>';
     (tipiLavoroList || []).forEach(tipo => {
-        const nome = tipo.nome || 'N/A';
+        const nome = tipo.nome || '—';
         const option = document.createElement('option');
         option.value = nome;
         option.textContent = nome;
@@ -1406,7 +1405,7 @@ export function populateOperaioFilter(operaiList) {
     (operaiList || []).forEach(operaio => {
         const option = document.createElement('option');
         option.value = operaio.id;
-        const nomeCompleto = `${operaio.nome || ''} ${operaio.cognome || ''}`.trim() || operaio.email || 'N/A';
+        const nomeCompleto = `${operaio.nome || ''} ${operaio.cognome || ''}`.trim() || operaio.email || '—';
         option.textContent = nomeCompleto;
         select.appendChild(option);
     });
@@ -1448,7 +1447,7 @@ export function populateTerrenoDropdown(terreniList, selectedId = null, options 
         const superficieFormattata = terreno.superficie 
             ? ` (${parseFloat(terreno.superficie).toFixed(2).replace('.', ',')} Ha)` 
             : '';
-        option.textContent = `${terreno.nome || 'N/A'}${superficieFormattata}`;
+        option.textContent = `${terreno.nome || '—'}${superficieFormattata}`;
         if (selectedId === terreno.id) {
             option.selected = true;
         }
@@ -1504,7 +1503,7 @@ export function populateCaposquadraDropdown(caposquadraList, squadreList, select
     };
     
     caposquadraList.forEach(capo => {
-        const nomeCompleto = `${capo.nome || ''} ${capo.cognome || ''}`.trim() || capo.email || 'N/A';
+        const nomeCompleto = `${capo.nome || ''} ${capo.cognome || ''}`.trim() || capo.email || '—';
         const option = document.createElement('option');
         option.value = capo.id;
         option.textContent = nomeCompleto;
@@ -1627,7 +1626,7 @@ export function populateOperaiDropdown(operaiList, selectedId = null) {
     });
     
     operaiOrdinati.forEach(operaio => {
-        const nomeCompleto = `${operaio.nome || ''} ${operaio.cognome || ''}`.trim() || operaio.email || 'N/A';
+        const nomeCompleto = `${operaio.nome || ''} ${operaio.cognome || ''}`.trim() || operaio.email || '—';
         const tipoOperaio = operaio.tipoOperaio ? ` (${operaio.tipoOperaio})` : '';
         const option = document.createElement('option');
         option.value = operaio.id;
@@ -2271,18 +2270,13 @@ export async function renderLavori(
             
             // Calcola stato progresso se non presente o se necessario ricalcolarlo
             if (lavoroConProgressi.dataInizio && lavoroConProgressi.durataPrevista) {
-                const dataInizio = lavoroConProgressi.dataInizio instanceof Date 
-                    ? lavoroConProgressi.dataInizio 
-                    : (lavoroConProgressi.dataInizio?.toDate ? lavoroConProgressi.dataInizio.toDate() : new Date(lavoroConProgressi.dataInizio));
-                const oggi = new Date();
-                oggi.setHours(0, 0, 0, 0);
-                dataInizio.setHours(0, 0, 0, 0);
-                
-                const giorniEffettivi = Math.max(0, Math.floor((oggi - dataInizio) / (1000 * 60 * 60 * 24)) + 1);
-                const giorniRimanenti = Math.max(0, lavoroConProgressi.durataPrevista - giorniEffettivi);
+                const giorniEffettivi = calcolaGiorniEffettiviLavoro(lavoroConProgressi);
+                const giorniRimanenti = giorniEffettivi != null
+                    ? Math.max(0, lavoroConProgressi.durataPrevista - giorniEffettivi)
+                    : null;
                 
                 // Calcola stato progresso se non presente
-                if (!lavoroConProgressi.statoProgresso && giorniEffettivi > 0) {
+                if (!lavoroConProgressi.statoProgresso && giorniEffettivi != null && giorniEffettivi > 0) {
                     const superficieTotale = lavoroConProgressi.terreno?.superficie || 0;
                     const superficieLavorata = lavoroConProgressi.superficieTotaleLavorata || lavoroConProgressi.superficieLavorata || 0;
                     const percentualeCompletamento = superficieTotale > 0 ? (superficieLavorata / superficieTotale * 100) : 0;
@@ -2298,8 +2292,10 @@ export async function renderLavori(
                     }
                 }
                 
-                lavoroConProgressi.giorniEffettivi = giorniEffettivi;
-                lavoroConProgressi.giorniRimanenti = giorniRimanenti;
+                if (giorniEffettivi != null) {
+                    lavoroConProgressi.giorniEffettivi = giorniEffettivi;
+                    lavoroConProgressi.giorniRimanenti = giorniRimanenti;
+                }
             }
             
             return lavoroConProgressi;
@@ -2342,17 +2338,17 @@ export async function renderLavori(
         `;
 
         lavoriInAttesa.forEach(lavoro => {
-            const terrenoNome = nomeTerrenoPerStorico(lavoro.terreno, 'N/A');
+            const terrenoNome = nomeTerrenoPerStorico(lavoro.terreno, CELLA_VUOTA);
             
             // Determina responsabile: caposquadra (lavoro squadra) o operaio autonomo
-            let responsabileHtml = 'N/A';
+            let responsabileHtml = CELLA_VUOTA;
             if (lavoro.caposquadra) {
                 // Lavoro di squadra: mostra caposquadra con icona e colore blu
-                const caposquadraNome = `${lavoro.caposquadra.nome || ''} ${lavoro.caposquadra.cognome || ''}`.trim() || 'N/A';
+                const caposquadraNome = `${lavoro.caposquadra.nome || ''} ${lavoro.caposquadra.cognome || ''}`.trim() || CELLA_VUOTA;
                 responsabileHtml = `<span class="caposquadra-name" style="color: #1976D2; font-weight: 500;">👥 ${escapeHtml(caposquadraNome)}</span>`;
             } else if (lavoro.operaio) {
                 // Lavoro autonomo: mostra operaio con icona normale
-                const operaioNome = `${lavoro.operaio.nome || ''} ${lavoro.operaio.cognome || ''}`.trim() || 'N/A';
+                const operaioNome = `${lavoro.operaio.nome || ''} ${lavoro.operaio.cognome || ''}`.trim() || CELLA_VUOTA;
                 responsabileHtml = `👤 ${escapeHtml(operaioNome)}`;
             }
             
@@ -2369,7 +2365,7 @@ export async function renderLavori(
             
             html += `
                 <tr class="${rowClass}" style="${rowStyle}">
-                    <td><strong>${escapeHtml(lavoro.nome || 'N/A')}</strong></td>
+                    <td><strong>${escapeHtml(lavoro.nome || CELLA_VUOTA)}</strong></td>
                     <td>${escapeHtml(terrenoNome)}</td>
                     ${hasManodoperaModule ? `<td>${responsabileHtml}</td>` : ''}
                     <td>
@@ -2416,7 +2412,7 @@ export async function renderLavori(
                     <th>Data Inizio</th>
                     <th>Durata</th>
                     <th>Progressi</th>
-                    <th>Stato Progresso</th>
+                    <th>Rispetto ai tempi</th>
                     <th>Stato</th>
                     <th>Azioni</th>
                 </tr>
@@ -2425,26 +2421,26 @@ export async function renderLavori(
     `;
 
     altriLavori.forEach(lavoro => {
-        const terrenoNome = nomeTerrenoPerStorico(lavoro.terreno, 'N/A');
+        const terrenoNome = nomeTerrenoPerStorico(lavoro.terreno, CELLA_VUOTA);
         
         // Determina responsabile: caposquadra (lavoro squadra) o operaio autonomo
-        let responsabileHtml = 'N/A';
+        let responsabileHtml = CELLA_VUOTA;
         if (lavoro.caposquadra) {
             // Lavoro di squadra: mostra caposquadra con icona e colore blu
-            const caposquadraNome = `${lavoro.caposquadra.nome || ''} ${lavoro.caposquadra.cognome || ''}`.trim() || 'N/A';
+            const caposquadraNome = `${lavoro.caposquadra.nome || ''} ${lavoro.caposquadra.cognome || ''}`.trim() || CELLA_VUOTA;
             responsabileHtml = `<span class="caposquadra-name" style="color: #1976D2; font-weight: 500;">👥 ${escapeHtml(caposquadraNome)}</span>`;
         } else if (lavoro.operaio) {
             // Lavoro autonomo: mostra operaio con icona normale
-            const operaioNome = `${lavoro.operaio.nome || ''} ${lavoro.operaio.cognome || ''}`.trim() || 'N/A';
+            const operaioNome = `${lavoro.operaio.nome || ''} ${lavoro.operaio.cognome || ''}`.trim() || CELLA_VUOTA;
             responsabileHtml = `👤 ${escapeHtml(operaioNome)}`;
         }
         
         const dataInizioFormatted = lavoro.dataInizio
             ? formatDateLikeToItalianLongLocal(lavoro.dataInizio)
-            : 'N/A';
-        const durata = lavoro.durataPrevista ? `${lavoro.durataPrevista} giorni` : 'N/A';
+            : CELLA_VUOTA;
+        const durata = lavoro.durataPrevista ? `${lavoro.durataPrevista} giorni` : CELLA_VUOTA;
         const semaforo = renderManodoperaSemaforo(lavoro);
-        const statoBadge = `${semaforo.html}<span class="badge badge-${lavoro.stato || 'assegnato'}">${getStatoFormattato(lavoro.stato)}</span>${renderEquipaggioMinimoHint(lavoro)}`;
+        const statoBadge = `${semaforo.html}<span class="badge badge-${lavoro.stato || 'assegnato'}">${getStatoFormattato(lavoro.stato, lavoro.sospensioneCausa)}</span>${renderEquipaggioMinimoHint(lavoro)}`;
         
         // Calcola progressi
         const superficieTotale = lavoro.terreno?.superficie || 0;
@@ -2477,17 +2473,15 @@ export async function renderLavori(
         // Badge stato progresso
         let statoProgressoBadge = '';
         if (lavoro.statoProgresso && lavoro.durataPrevista && lavoro.dataInizio) {
+            const testoGiorni = testoGiorniPrevistiLavoro(lavoro.giorniEffettivi, lavoro.durataPrevista);
             statoProgressoBadge = `
                 <span class="badge badge-progresso-${lavoro.statoProgresso}" style="display: inline-block; margin-bottom: 5px;">
-                    ${getStatoProgressoFormattato(lavoro.statoProgresso)}
+                    ${getStatoProgressoFormattato(lavoro.statoProgresso, { statoLavoro: lavoro.stato })}
                 </span>
-                <div style="font-size: 11px; color: #666; margin-top: 3px;">
-                    ${lavoro.giorniEffettivi || 0}/${lavoro.durataPrevista} giorni
-                    ${lavoro.giorniRimanenti !== null && lavoro.giorniRimanenti >= 0 ? `(${lavoro.giorniRimanenti} rim.)` : ''}
-                </div>
+                ${testoGiorni ? `<div style="font-size: 11px; color: #666; margin-top: 3px;">${testoGiorni}</div>` : ''}
             `;
         } else {
-            statoProgressoBadge = '<span style="color: #999; font-size: 12px;">N/A</span>';
+            statoProgressoBadge = `<span style="color: #999; font-size: 12px;">${CELLA_VUOTA}</span>`;
         }
 
         // Info macchine (solo se modulo Parco Macchine attivo)
@@ -2517,7 +2511,7 @@ export async function renderLavori(
         
         html += `
             <tr id="lavoro-row-${lavoro.id}" class="${isContoTerzi ? 'lavoro-conto-terzi' : ''}${semaforo.rowClass}" data-lavoro-id="${lavoro.id}">
-                <td><strong>${escapeHtml(lavoro.nome || 'N/A')}</strong>${contoTerziBadge}${macchineInfo}</td>
+                <td><strong>${escapeHtml(lavoro.nome || CELLA_VUOTA)}</strong>${contoTerziBadge}${macchineInfo}</td>
                 <td>${escapeHtml(terrenoNome)}</td>
                 ${hasManodoperaModule ? `<td>${responsabileHtml}</td>` : ''}
                 <td>${dataInizioFormatted}</td>
@@ -2536,9 +2530,9 @@ export async function renderLavori(
                         <button class="btn btn-info btn-sm" onclick="openDettaglioModal('${lavoro.id}')">👁️ Dettagli</button>
                         ${renderCalcolatoreVmLink(lavoro)}
                         <button class="btn btn-info btn-sm" onclick="openModificaModal('${lavoro.id}')">✏️ Modifica</button>
-                        ${isLavoroStatoSospendibile(lavoro.stato) ? `<button type="button" class="btn btn-secondary btn-sm" onclick="openSospendiRinviaModal('${lavoro.id}')" title="Sospensione operativa (maltempo, guasto o altro). Non è un'assenza del personale.">⏳ Sospendi / Rinvia</button>` : ''}
+                        ${isLavoroStatoSospendibile(lavoro.stato) ? `<button type="button" class="btn btn-secondary btn-sm" onclick="openSospendiRinviaModal('${lavoro.id}', 'sospendi')" title="Ferma il lavoro per guasto o altro motivo. Non è un'assenza del personale.">⏳ Sospendi</button><button type="button" class="btn btn-secondary btn-sm" onclick="openSospendiRinviaModal('${lavoro.id}', 'rinvia')" title="Rimanda il lavoro a un altro giorno, per esempio per la pioggia.">🌧️ Rinvia</button>` : ''}
                         ${hasManodoperaModule && lavoro.stato === 'in_standby' ? `<button type="button" class="btn btn-success btn-sm" onclick="openSostitutoAssenzaModal('${lavoro.id}')" title="Scegli sostituto dalla shortlist">👤 Assegna sostituto</button><button type="button" class="btn btn-primary btn-sm" onclick="openStandbyAssenzaModal('${lavoro.id}')" title="Ripristina senza sostituto">▶️ Ripristina</button>` : ''}
-                        ${hasManodoperaModule && lavoro.stato !== 'completato' && lavoro.stato !== 'annullato' && lavoro.stato !== 'sospeso' && lavoro.stato !== 'in_standby' ? `<button type="button" class="btn btn-warning btn-sm" onclick="openStandbyAssenzaModal('${lavoro.id}')" title="Assenza operaio: metti il lavoro in standby">⏸️ Standby assenza</button>` : ''}
+                        ${hasManodoperaModule && lavoro.stato !== 'completato' && lavoro.stato !== 'annullato' && lavoro.stato !== 'sospeso' && lavoro.stato !== 'in_standby' ? `<button type="button" class="btn btn-warning btn-sm" onclick="openStandbyAssenzaModal('${lavoro.id}')" title="Assenza operaio: sospendi il lavoro per assenza">⏸️ Sospendi per assenza</button>` : ''}
                         ${lavoro.stato === 'sospeso' ? `<button type="button" class="btn btn-primary btn-sm" onclick="creaLavoroRipresa('${lavoro.id}')" title="Nuovo lavoro collegato per completare dopo la sospensione">🔁 Crea ripresa</button>` : ''}
                         <button class="btn btn-danger btn-sm" onclick="openEliminaModal('${lavoro.id}')">🗑️ Elimina</button>`;
                         })()}
@@ -2942,11 +2936,11 @@ export async function loadDettaglioOverview(
                 const operaioDoc = await getDoc(doc(db, 'users', operaioId));
                 if (operaioDoc.exists()) {
                     const operaioData = operaioDoc.data();
-                    operaiMap[operaioId] = `${operaioData.nome || ''} ${operaioData.cognome || ''}`.trim() || operaioData.email || 'N/A';
+                    operaiMap[operaioId] = `${operaioData.nome || ''} ${operaioData.cognome || ''}`.trim() || operaioData.email || '—';
                 }
             } catch (error) {
                 console.error('Errore caricamento operaio:', error);
-                operaiMap[operaioId] = 'N/A';
+                operaiMap[operaioId] = '—';
             }
         }
 
@@ -3001,19 +2995,19 @@ export async function loadDettaglioOverview(
             
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
                 <div>
-                    <strong>Terreno:</strong> ${nomeTerrenoPerStorico(terreno, 'N/A')}
+                    <strong>Terreno:</strong> ${nomeTerrenoPerStorico(terreno, CELLA_VUOTA)}
                 </div>
                 <div>
-                    <strong>Caposquadra:</strong> ${caposquadra ? `${caposquadra.nome || ''} ${caposquadra.cognome || ''}`.trim() : 'N/A'}
+                    <strong>Caposquadra:</strong> ${caposquadra ? `${caposquadra.nome || ''} ${caposquadra.cognome || ''}`.trim() : CELLA_VUOTA}
                 </div>
                 <div>
-                    <strong>Data Inizio:</strong> ${lavoro.dataInizio ? formatDateLikeToItalianLongLocal(lavoro.dataInizio) : 'N/A'}
+                    <strong>Data Inizio:</strong> ${lavoro.dataInizio ? formatDateLikeToItalianLongLocal(lavoro.dataInizio) : CELLA_VUOTA}
                 </div>
                 <div>
                     <strong>Durata Prevista:</strong> ${lavoro.durataPrevista || 0} giorni
                 </div>
                 <div>
-                    <strong>Stato:</strong> <span class="badge badge-${lavoro.stato || 'assegnato'}">${getStatoFormattato(lavoro.stato)}</span>
+                    <strong>Stato:</strong> <span class="badge badge-${lavoro.stato || 'assegnato'}">${getStatoFormattato(lavoro.stato, lavoro.sospensioneCausa)}</span>
                 </div>
             </div>
             
@@ -3027,7 +3021,7 @@ export async function loadDettaglioOverview(
                     <div style="display: grid; gap: 10px;">
                         ${Object.keys(orePerOperaio).map(operaioId => {
                             const ore = orePerOperaio[operaioId];
-                            const nomeOperaio = operaiMap[operaioId] || 'N/A';
+                            const nomeOperaio = operaiMap[operaioId] || CELLA_VUOTA;
                             return `
                                 <div style="padding: 15px; background: #f8f9fa; border-radius: 8px;">
                                     <strong>${escapeHtml(nomeOperaio)}</strong>
@@ -3144,11 +3138,11 @@ export async function loadDettaglioOre(
                 const operaioDoc = await getDoc(doc(db, 'users', operaioId));
                 if (operaioDoc.exists()) {
                     const operaioData = operaioDoc.data();
-                    operaiMap[operaioId] = `${operaioData.nome || ''} ${operaioData.cognome || ''}`.trim() || operaioData.email || 'N/A';
+                    operaiMap[operaioId] = `${operaioData.nome || ''} ${operaioData.cognome || ''}`.trim() || operaioData.email || '—';
                 }
             } catch (error) {
                 console.error('Errore caricamento operaio:', error);
-                operaiMap[operaioId] = 'N/A';
+                operaiMap[operaioId] = '—';
             }
         }
 
@@ -3172,7 +3166,7 @@ export async function loadDettaglioOre(
             <div style="display: grid; gap: 10px;">
                 ${Object.keys(orePerOperaio).map(operaioId => {
                     const ore = orePerOperaio[operaioId];
-                    const nomeOperaio = operaiMap[operaioId] || 'N/A';
+                    const nomeOperaio = operaiMap[operaioId] || CELLA_VUOTA;
                     return `
                         <div style="padding: 15px; background: #f8f9fa; border-radius: 8px;">
                             <strong>${escapeHtml(nomeOperaio)}</strong>

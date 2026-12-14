@@ -1,5 +1,5 @@
 /**
- * E2E — manager: Sospendi / Rinvia (sospensione operativa) distinta da Standby assenza.
+ * E2E — manager: Sospendi / Rinvia (sospensione operativa) distinta da Sospendi per assenza.
  * Copre il modal Modifica (stato → sospeso scrive sospensioneCausa) e l'azione riga
  * con data ripresa opzionale. Non scrive in_standby.
  * @module tests/e2e/sim/scenarios/gestione-lavori-sospendi-rinvia
@@ -149,9 +149,10 @@ export async function runGestioneLavoriSospendiRinviaAssertions(page, expect) {
 
   if (modifica.stato === 'assegnato' || modifica.stato === 'in_corso' || modifica.stato === 'attivo') {
     const row = page.locator(`#lavoro-row-${modificaId}`);
-    await expect(row.getByRole('button', { name: /Sospendi \/ Rinvia/ })).toBeVisible();
-    await expect(row.getByRole('button', { name: /Standby assenza/ })).toBeVisible();
-    await expect(row.getByRole('button', { name: /Sospendi \/ Rinvia/ })).toHaveAttribute(
+    await expect(row.getByRole('button', { name: /^Sospendi$/ })).toBeVisible();
+    await expect(row.getByRole('button', { name: /^Rinvia$/ })).toBeVisible();
+    await expect(row.getByRole('button', { name: /Sospendi per assenza/ })).toBeVisible();
+    await expect(row.getByRole('button', { name: /^Sospendi$/ })).toHaveAttribute(
       'title',
       /Non è un'assenza del personale/
     );
@@ -183,8 +184,9 @@ export async function runGestioneLavoriSospendiRinviaAssertions(page, expect) {
   assertNonStandby(expect, modifica);
   expect(modifica.sospensioneCausa === 'Guasto' || modifica.sospensioneCausa.startsWith('Guasto')).toBe(true);
   await expect(page.locator(`#lavoro-row-${modificaId}`).getByRole('button', { name: /Crea ripresa/ })).toBeVisible();
-  await expect(page.locator(`#lavoro-row-${modificaId}`).getByRole('button', { name: /Standby assenza/ })).toHaveCount(0);
-  await expect(page.locator(`#lavoro-row-${modificaId}`).getByRole('button', { name: /Sospendi \/ Rinvia/ })).toHaveCount(0);
+  await expect(page.locator(`#lavoro-row-${modificaId}`).getByRole('button', { name: /Sospendi per assenza/ })).toHaveCount(0);
+  await expect(page.locator(`#lavoro-row-${modificaId}`).getByRole('button', { name: /^Sospendi$/ })).toHaveCount(0);
+  await expect(page.locator(`#lavoro-row-${modificaId}`).getByRole('button', { name: /^Rinvia$/ })).toHaveCount(0);
 
   await page.evaluate(() => {
     if (typeof window.closeLavoroModal === 'function') window.closeLavoroModal();

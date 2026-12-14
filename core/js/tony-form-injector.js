@@ -3138,6 +3138,12 @@
 
     if (fieldId === 'terreno-coltura-categoria') {
       if (looksLikeFirestoreDocId(str)) return str;
+      var aliasMap = (window.TONY_FORM_MAPPING && window.TONY_FORM_MAPPING.LOOKUP_NAME_ALIASES &&
+        window.TONY_FORM_MAPPING.LOOKUP_NAME_ALIASES.categorie_coltura) || null;
+      if (aliasMap) {
+        var normAlias = _normalizeSearchTerreno(str);
+        if (aliasMap[normAlias]) str = aliasMap[normAlias];
+      }
       var categorie = Array.isArray(azienda.categorie) ? azienda.categorie : [];
       var catHit = categorie.find(function (c) {
         var n = _normalizeSearchTerreno(c.nome || '');

@@ -7,7 +7,7 @@
 var STATO_LAVORO_TONY_LABEL = {
   in_corso: 'in corso',
   assegnato: 'assegnato',
-  in_standby: 'in pausa',
+  in_standby: 'sospeso per assenza',
   sospeso: 'sospeso',
   completato_da_approvare: 'da approvare',
   completato: 'completato',
@@ -15,13 +15,22 @@ var STATO_LAVORO_TONY_LABEL = {
   annullato: 'annullato'
 };
 
+function sospensionePerMaltempo(sospensioneCausa) {
+  var c = String(sospensioneCausa || '').trim().toLowerCase();
+  return c.indexOf('maltempo') === 0;
+}
+
 /**
  * @param {string} stato
+ * @param {string} [sospensioneCausa]
  * @returns {string}
  */
-export function formatFieldWorkspaceJobStatoLabel(stato) {
+export function formatFieldWorkspaceJobStatoLabel(stato, sospensioneCausa) {
   var st = String(stato || '').trim();
   if (!st) return '';
+  if (st === 'sospeso' && sospensionePerMaltempo(sospensioneCausa)) {
+    return 'rinviato';
+  }
   if (Object.prototype.hasOwnProperty.call(STATO_LAVORO_TONY_LABEL, st)) {
     return STATO_LAVORO_TONY_LABEL[st];
   }

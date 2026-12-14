@@ -216,8 +216,8 @@
         <p>Quanto lavoro per ogni cliente, quanto rende e quanto costa. <strong>Ricavi senza IVA</strong>. Costi allineati a Manodopera, Macchine e Magazzino; valori mancanti come — e totali con * se parziali.</p>
       </div>
       <div class="nav-row">
-        <a class="btn" id="link-dashboard" href="./report-dashboard-standalone.html">← Dashboard</a>
-        <a class="btn" href="../../../core/dashboard-standalone.html">Home</a>
+        <a class="btn" id="link-dashboard" href="./report-dashboard-standalone.html">← Tutti i report</a>
+        <a class="btn" href="../../../core/dashboard-standalone.html">Dashboard principale</a>
         <button type="button" class="btn btn-accent" id="btn-export" disabled>Esporta Excel</button>
       </div>
     </div>
@@ -953,7 +953,7 @@
       const wsFiltri = wb.addWorksheet('Filtri');
       addMeta(wsFiltri);
 
-      const wsKpi = wb.addWorksheet('KPI');
+      const wsKpi = wb.addWorksheet('Indicatori');
       addMeta(wsKpi);
       wsKpi.addRow(['Ricavi €', exportData.kpi.ricavi]);
       wsKpi.addRow(['Costi €', exportData.kpi.costi]);

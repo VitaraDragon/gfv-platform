@@ -221,8 +221,8 @@ export function formatLavoroDeleteConfirmMessage(nome, counts) {
   if ((c.assenzeStandbyUnlink || 0) > 0) {
     lines.push(
       c.assenzeStandbyUnlink === 1
-        ? '1 assenza in standby verrà scollegata (l\'assenza resta).'
-        : `${c.assenzeStandbyUnlink} assenze in standby verranno scollegate (le assenze restano).`
+        ? '1 assenza collegata a un lavoro sospeso per assenza verrà scollegata (l\'assenza resta).'
+        : `${c.assenzeStandbyUnlink} assenze collegate a lavori sospesi per assenza verranno scollegate (le assenze restano).`
     );
   }
   lines.push('Questa azione non può essere annullata.');

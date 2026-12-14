@@ -11,7 +11,7 @@ Verificate **Abbonamento** o chiedete all'amministratore se il modulo non compar
 1. **Pulsante moduli** (graffetta in alto a sinistra) → **Magazzino** → **home magazzino** (numeri, azioni rapide). **[Impara qui](#da-dove-si-entra)**
 2. **Anagrafica prodotti** per censire prodotti, categorie, unità di misura e soglie. **[Impara qui](#mini-guida-anagrafica-prodotti)**
 3. **Movimenti** per entrate e uscite che aggiornano le **giacenze**. **[Impara qui](#mini-guida-movimenti)**
-4. **Tracciabilità consumi** per capire dove sono stati usati i prodotti (lettura e filtri). **[Impara qui](#tracciabilita-consumi)**
+4. **Consumi per categoria** per capire dove sono stati usati i prodotti (lettura e filtri). **[Impara qui](#tracciabilita-consumi)**
 5. Se usate **Vigneto** o **Frutteto**, gli scarichi da trattamenti o concimazioni possono aggiornare il magazzino quando la configurazione lo prevede. **[Impara qui](#collegamento-con-vigneto-e-frutteto)**
 6. Con **Tony Avanzato**, dalla chat potete **fotografare** una bolla o una fattura: Tony legge le cifre e, dopo la vostra conferma, i dati scendono in **Movimenti** e in **Archivio documenti**. **[Impara qui](#mini-guida-foto-bolla-o-fattura)**
 
@@ -25,7 +25,7 @@ Verificate **Abbonamento** o chiedete all'amministratore se il modulo non compar
 | Anagrafica prodotti (nuovo, filtri, categorie) | [Impara qui](#mini-guida-anagrafica-prodotti) |
 | Movimenti (entrate, uscite, salvataggio) | [Impara qui](#mini-guida-movimenti) |
 | Carburante (hub, carico cisterna, pieno mezzo, pieno con Tony) | [Impara qui](#mini-guida-carburante) |
-| Tracciabilità consumi | [Impara qui](#tracciabilita-consumi) |
+| Consumi per categoria | [Impara qui](#tracciabilita-consumi) |
 | Sotto scorta e avvisi | [Impara qui](#sotto-scorta) |
 | Collegamento Vigneto / Frutteto | [Impara qui](#collegamento-con-vigneto-e-frutteto) |
 | Foto bolla o fattura (Tony) | [Impara qui](#mini-guida-foto-bolla-o-fattura) |
@@ -37,7 +37,7 @@ Verificate **Abbonamento** o chiedete all'amministratore se il modulo non compar
 
 1. Dalla **dashboard principale** aprite il pulsante moduli (graffetta in alto a sinistra) e toccate **Magazzino** (📦). Se avete configurato **I miei accessi**, può esserci anche una scorciatoia lì.
 2. **Senza Manodopera**, scorrendo **in fondo** alla dashboard potete trovare un **riquadro** **Magazzino** (eventualmente con avviso ⚠ se ci sono prodotti **sotto scorta**): è un’extra opzionale. Con **Manodopera** attivo i moduli verticali sono **solo** nel **pulsante moduli** o nelle scorciatoie. In **Richiede attenzione** possono comparire alert su prodotti sotto scorta che aprono direttamente il magazzino.
-3. Arrivate alla **home del magazzino**: riepilogo con numeri (prodotti attivi, valore giacenza, eventuali **sotto scorta**), **azioni rapide** verso **Anagrafica prodotti**, **Movimenti**, **Tracciabilità consumi** e **Archivio documenti** (originali delle bolle/fatture acquisite con Tony).
+3. Arrivate alla **home del magazzino**: riepilogo con numeri (prodotti attivi, valore giacenza, eventuali **sotto scorta**), **azioni rapide** verso **Anagrafica prodotti**, **Movimenti**, **Consumi per categoria** e **Archivio documenti** (originali delle bolle/fatture acquisite con Tony).
 4. Da lì usate i pulsanti o le schede per aprire la sezione che vi serve. Il pulsante **← Dashboard Principale** riporta alla home generale. Dalle pagine interne (prodotti, movimenti, …) **← Dashboard** riporta all’hub Magazzino.
 
 ---
@@ -173,11 +173,11 @@ Dettaglio del gesto in campo: guida **Manodopera** (sezione operaio/caposquadra 
 
 ---
 
-## Tracciabilità consumi
+## Consumi per categoria
 
 Pagina di **consultazione** (non sostituisce i movimenti manuali): mostra come i prodotti sono stati **consumati** nel tempo, spesso collegati a **terreno**, **categoria** e contesto di utilizzo (lavori, trattamenti, ecc.).
 
-1. Aprire **Tracciabilità consumi** dalla home magazzino.
+1. Aprire **Consumi per categoria** dalla home magazzino.
 2. Impostare i **filtri** (categoria, terreno, vista **raggruppata** o **dettaglio**): usate i pulsanti di aggiornamento previsti in pagina prima di leggere i totali. **Mostra archiviati**, spento all’inizio, rimette nel filtro i terreni archiviati. In elenco il nome ha **(archiviato)**.
 3. Le tabelle e i totali dipendono dai **movimenti** e dagli scarichi collegati ai moduli di campo: se mancano registrazioni, i numeri saranno incompleti.
 

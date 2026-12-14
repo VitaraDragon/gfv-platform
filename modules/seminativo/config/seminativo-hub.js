@@ -68,7 +68,7 @@ export const SEMINATIVO_HUB_CARDS = [
   {
     id: 'lavorazioni',
     title: 'Lavorazioni terreno',
-    description: 'Arature ed erpicature lette dal diario e, con Manodopera, dai lavori.',
+    description: 'Arature, erpicature e altre lavorazioni registrate.',
     icon: '🚜',
     href: 'lavorazioni-standalone.html',
     tonyTarget: 'lavorazioni seminativo',
@@ -78,7 +78,7 @@ export const SEMINATIVO_HUB_CARDS = [
   {
     id: 'trattamenti',
     title: 'Trattamenti',
-    description: 'Trattamenti fitosanitari dal diario e, con Manodopera, dai lavori. Stesso completamento del vigneto: prodotti, dose, costi e scarico magazzino.',
+    description: 'Trattamenti fitosanitari registrati.',
     icon: '🧪',
     href: 'trattamenti-standalone.html',
     tonyTarget: 'trattamenti seminativo',

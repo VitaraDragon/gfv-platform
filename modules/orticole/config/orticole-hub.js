@@ -42,7 +42,7 @@ export const ORTICOLE_HUB_CARDS = [
   {
     id: 'anagrafica',
     title: 'Anagrafica campagne',
-    description: 'Campagne orticole sui terreni Ortive: coltura, varietà e fino a due cicli per annata.',
+    description: 'Campagne orticole sui terreni Orticole: coltura, varietà e fino a due cicli per annata.',
     icon: '🥬',
     href: 'orticole-anagrafica-standalone.html',
     tonyTarget: 'orticole anagrafica',
@@ -62,7 +62,7 @@ export const ORTICOLE_HUB_CARDS = [
   {
     id: 'lavorazioni',
     title: 'Lavorazioni terreno',
-    description: 'Arature ed erpicature lette dal diario e, con Manodopera, dai lavori.',
+    description: 'Arature, erpicature e altre lavorazioni registrate.',
     icon: '🚜',
     href: 'lavorazioni-standalone.html',
     tonyTarget: 'lavorazioni orticole',
@@ -72,7 +72,7 @@ export const ORTICOLE_HUB_CARDS = [
   {
     id: 'irrigazione',
     title: 'Irrigazione',
-    description: 'Interventi di irrigazione dal diario e dai lavori. Volume in m³ e metodo a tendina.',
+    description: 'Irrigazioni registrate: volume in m³ e metodo di irrigazione.',
     icon: '💧',
     href: 'irrigazione-standalone.html',
     tonyTarget: 'irrigazione orticole',
@@ -82,7 +82,7 @@ export const ORTICOLE_HUB_CARDS = [
   {
     id: 'trattamenti',
     title: 'Trattamenti',
-    description: 'Trattamenti fitosanitari dal diario e, con Manodopera, dai lavori. Prodotti, dose a ettaro e scarico magazzino.',
+    description: 'Trattamenti fitosanitari registrati.',
     icon: '🧪',
     href: 'trattamenti-standalone.html',
     tonyTarget: 'trattamenti orticole',
@@ -102,7 +102,7 @@ export const ORTICOLE_HUB_CARDS = [
   {
     id: 'raccolta',
     title: 'Raccolta',
-    description: 'Raccolta a pieno campo: quintali, superficie, resa q/ha e destinazione a tendina.',
+    description: 'Raccolta a pieno campo: quintali, superficie, resa q/ha e destinazione del raccolto.',
     icon: '📦',
     href: 'raccolta-standalone.html',
     tonyTarget: 'raccolta orticole',

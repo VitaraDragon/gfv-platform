@@ -348,7 +348,7 @@ function buildManodoperaGiornoSnapshot(input = {}) {
     `Manodopera ${giornoKey}: ${kpi.liberi} liberi, ${kpi.impegnati} impegnati, ` +
     `${kpi.assenti} assenti, ${kpi.prestati} prestati, ${kpi.lavoriGiorno} lavori` +
     (kpi.lavoriInStandbyAssenza
-      ? `, ${kpi.lavoriInStandbyAssenza} in standby per assenza` +
+      ? `, ${kpi.lavoriInStandbyAssenza} sospesi per assenza` +
         (kpi.shortlistMaterializzate
           ? ` (${kpi.shortlistMaterializzate} con shortlist salvata)`
           : "")
@@ -507,7 +507,7 @@ function formatManodoperaGiornoQuickReply(manodoperaGiorno, message) {
 
   if (/\bshortlist|candidati\s+sostitu|chi\s+posso\s+mettere|sostitu(ti|to)\b/.test(msg)) {
     if (!standby.length) {
-      return `${manodoperaGiorno.summary} Nessun lavoro in standby per assenza oggi; non c'è shortlist da leggere. Apri Gestione lavori se serve assegnare un sostituto.`;
+      return `${manodoperaGiorno.summary} Nessun lavoro sospeso per assenza oggi; non c'è shortlist da leggere. Apri Gestione lavori se serve assegnare un sostituto.`;
     }
     const lines = standby.map((l) => {
       if (l.shortlistMaterializzata && l.shortlistCandidati.length) {
@@ -521,7 +521,7 @@ function formatManodoperaGiornoQuickReply(manodoperaGiorno, message) {
       }
       return `«${l.lavoroNome}» (assente ${l.assenteNome || "?"}): shortlist non ancora salvata — apri la shortlist in Gestione lavori.`;
     });
-    return `Standby assenza oggi: ${lines.join(" | ")}`;
+    return `Sospeso per assenza oggi: ${lines.join(" | ")}`;
   }
 
   if (/\bliber/.test(msg)) {

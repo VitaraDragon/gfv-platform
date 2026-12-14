@@ -170,4 +170,14 @@ describe('statoPerSelectModifica', () => {
     expect(erroreSalvataggioStato('attivo')).toMatch(/stato valido/i);
     expect(erroreSalvataggioStato('in_corso')).toBe('');
   });
+
+  it('accetta in_standby solo se il lavoro è già in_standby', () => {
+    expect(statoPerSelectModifica('in_standby').valore).toBe('in_standby');
+    expect(statoPerSelectModifica('in_standby').nonValido).toBe(false);
+    expect(erroreSalvataggioStato('in_standby', 'in_standby')).toBe('');
+    expect(erroreSalvataggioStato('in_standby', 'assegnato')).toMatch(/stato valido/i);
+    expect(erroreSalvataggioStato('in_standby', 'in_corso')).toMatch(/stato valido/i);
+    expect(erroreSalvataggioStato('in_standby')).toMatch(/stato valido/i);
+    expect(erroreSalvataggioStato('assegnato', 'in_standby')).toBe('');
+  });
 });

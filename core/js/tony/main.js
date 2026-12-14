@@ -11694,9 +11694,17 @@ window.addEventListener('tony-module-updated', function(e) {
                         tentaSaluto();
                     })();
                     (function checkTnyNotifyGreeting() {
-                        var params = new URLSearchParams(window.location.search);
-                        var tny = params.get('tnyNotify');
+                        var tny = null;
+                        try {
+                            tny = sessionStorage.getItem('gfv_tny_notify_saluto');
+                            if (tny) sessionStorage.removeItem('gfv_tny_notify_saluto');
+                        } catch (eSs) { /* ignore */ }
+                        if (!tny) {
+                            var params = new URLSearchParams(window.location.search);
+                            tny = params.get('tnyNotify');
+                        }
                         if (!tny) return;
+                        var params = new URLSearchParams(window.location.search);
                         var label = TONY_LABEL_MAP[tny] || (tny.charAt(0).toUpperCase() + tny.slice(1).replace(/-/g, ' '));
                         var search = (window.location.search || '').replace(/([?&])tnyNotify=[^&]+&?|&tnyNotify=[^&]+/, '$1').replace(/[?&]$/, '') || '';
                         if (search === '?') search = '';

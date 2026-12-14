@@ -37,7 +37,7 @@ Se cambiate la **famiglia** di coltura del terreno (es. Vite → Melo, o Vite �
 3. Poi **Terreni**: premi **+ Aggiungi Terreno** e compila anche **Categoria Coltura** e **Coltura**. Se il terreno c’è già ma senza coltura, prima **✏️ Modifica**. **[Impara qui: Terreni](#mini-guida-aggiungere-o-modificare-un-terreno)**  
 4. Solo dopo registrate le giornate in campo. **Senza** il modulo **Manodopera**: nel **Diario attività** (senza coltura sul terreno, lì **Coltura** resta vuota). **Con** Manodopera: in **Gestione lavori** e **Segnatura ore**, non nel Diario (con Manodopera il Diario non serve per le giornate nuove e resta solo come **storico** da consultare). **[Impara qui: Diario](#mini-guida-compilare-il-diario-attivita)**  
 5. Usa la **mappa** e **Statistiche** per il quadro d’insieme e i grafici filtrati. **[Impara qui: Mappa](#mini-guida-la-mappa-in-dashboard)** · **[Impara qui: Statistiche](#mini-guida-statistiche-e-filtri)**  
-6. In **Impostazioni**, attiva o regola le **notifiche push** sul telefono (ciclo lavoro e assenze) se usate Manodopera in campo. **[Impara qui: Notifiche](#mini-guida-notifiche-push)**
+6. In **Impostazioni**, attiva o regola le **Notifiche sul telefono** sul telefono (ciclo lavoro e assenze) se usate Manodopera in campo. **[Impara qui: Notifiche](#mini-guida-notifiche-push)**
 
 ---
 
@@ -65,7 +65,7 @@ Se cambiate la **famiglia** di coltura del terreno (es. Vite → Melo, o Vite �
 | Abbonamento e piani | [Impara qui](#abbonamento-e-piani) |
 | Accedere, password e più aziende | [Impara qui](#mini-guida-accedere-password-e-aziende) |
 | Tony (assistente in chat) | [Impara qui](#tony-lassistente-in-chat) |
-| Notifiche push (telefono) | [Impara qui](#mini-guida-notifiche-push) |
+| Notifiche sul telefono (telefono) | [Impara qui](#mini-guida-notifiche-push) |
 | Installare l’app (PWA) | [Impara qui](#mini-guida-installare-lapp-pwa) |
 | «C’è una nuova versione»: aggiornare l’app | [Impara qui](#mini-guida-ce-una-nuova-versione) |
 
@@ -185,7 +185,7 @@ Con **Manodopera** attivo, dopo il login l’operaio e il caposquadra vanno **di
 
 **Solo con i moduli giusti (accenno):** le **tariffe orarie per tipo operaio** compaiono in Impostazioni **solo se il modulo Manodopera è attivo**. I **coefficienti di morfologia** (maggiorazioni per tipo di terreno rispetto alla pianura, usati nelle tariffe Conto terzi) compaiono **solo se il modulo Conto terzi è attivo**. Non entrano nel dettaglio in questa guida Core: quando attivate quei moduli, usate la documentazione dedicata a **Manodopera** e **Conto terzi**.
 
-**Per tutti gli utenti**, nello stesso **Impostazioni**, c’è il riquadro **Impostazioni Account Personale**: **Nome**, **Cognome**, **Email** (non si modifica), **Telefono**, poi **Salva Impostazioni Account** (mentre salva il pulsante dice «Salvataggio…»). **Nome** e **Cognome** non sono obbligatori: potete salvare anche lasciandoli vuoti. Finché sono vuoti, sotto compare il suggerimento «Aggiungi nome e cognome: compariranno nei registri e negli elenchi.», che sparisce appena ne scrivete uno. Senza nome e cognome, in alto nella dashboard al posto del vostro nome compare il nome dell’azienda (o, se manca anche quello, la prima parte della vostra email). Più sotto: **Cambio Password** e la scheda **Notifiche** (push sul telefono: ciclo lavoro, assenze, eventuale WhatsApp di escalation — vedi [mini-guida notifiche push](#mini-guida-notifiche-push)). Il **Telefono** nel box Account serve anche se attivate WhatsApp per le assenze.
+**Per tutti gli utenti**, nello stesso **Impostazioni**, c’è il riquadro **Impostazioni Account Personale**: **Nome**, **Cognome**, **Email** (non si modifica), **Telefono**, poi **Salva Impostazioni Account** (mentre salva il pulsante dice «Salvataggio…»). **Nome** e **Cognome** non sono obbligatori: potete salvare anche lasciandoli vuoti. Finché sono vuoti, sotto compare il suggerimento «Aggiungi nome e cognome: compariranno nei registri e negli elenchi.», che sparisce appena ne scrivete uno. Senza nome e cognome, in alto nella dashboard al posto del vostro nome compare il nome dell’azienda (o, se manca anche quello, la prima parte della vostra email). Più sotto: **Cambio Password** e la scheda **Notifiche** (push sul telefono: ciclo lavoro, assenze, eventuale WhatsApp di escalation — vedi [mini-guida Notifiche sul telefono](#mini-guida-notifiche-push)). Il **Telefono** nel box Account serve anche se attivate WhatsApp per le assenze.
 
 Quando torni in **Terreni**, nel modulo del singolo terreno potrai collegare il campo al podere giusto dal menu dedicato (se non compare nulla, torna in Impostazioni e verifica di aver salvato il podere).
 
@@ -291,7 +291,7 @@ Capita se il terreno è stato salvato senza **Categoria Coltura** e **Coltura** 
 2. Premi **➕ Aggiungi Attività**: si apre il riquadro.
 3. **Data:** giorno in cui è stato fatto l’intervento.
 4. **Terreno:** sceglilo dall’elenco (solo terreni già creati in Terreni).
-5. **Tipo di lavoro** e **coltura**, nell’ordine delle etichette: prima la **Categoria principale lavoro** (es. potatura, trattamenti); se la categoria ne ha, compare la **Sottocategoria** (facoltativa, es. manuale o meccanica); poi il **Tipo lavoro specifico**, che elenca solo i tipi di quella categoria e adatti alla **coltura del terreno** (es. **Vendemmia** solo su Vite; scuotitore su frutteto). Se il tipo che cercate non c’è, potete aggiungerlo con **➕ Nuovo** accanto all’elenco. Infine **Categoria Coltura** e **Coltura**. **Coltura** è obbligatoria: dopo che avete salvato categoria e coltura sul terreno, nel Diario la Coltura si riempie da sola; se resta vuota, manca la coltura sul terreno — apri **Terreni**, premi **✏️ Modifica** su quel terreno, scegli **Categoria Coltura** e **Coltura**, **Salva Terreno**, poi torna qui. Senza **Coltura** l’attività non si salva: compare «La coltura è obbligatoria».
+5. **Tipo di lavoro** e **coltura**, nell’ordine delle etichette: prima la **Categoria** (es. potatura, trattamenti); se la categoria ne ha, compare la **Sottocategoria** (facoltativa, es. manuale o meccanica); poi il **Tipo di lavoro**, che elenca solo i tipi di quella categoria e adatti alla **coltura del terreno** (es. **Vendemmia** solo su Vite; scuotitore su frutteto). Se il tipo che cercate non c’è, potete aggiungerlo con **➕ Nuovo** accanto all’elenco. Infine **Categoria Coltura** e **Coltura**. **Coltura** è obbligatoria: dopo che avete salvato categoria e coltura sul terreno, nel Diario la Coltura si riempie da sola; se resta vuota, manca la coltura sul terreno — apri **Terreni**, premi **✏️ Modifica** su quel terreno, scegli **Categoria Coltura** e **Coltura**, **Salva Terreno**, poi torna qui. Senza **Coltura** l’attività non si salva: compare «La coltura è obbligatoria».
 6. **Orari:** ora di inizio obbligatoria; ora di fine se hai finito il turno (aiuta anche il calcolo delle ore).
 7. **Pause (minuti):** indica le pause effettive; le **ore nette** si aggiornano in base a orari e pause.
 8. **Note:** cosa avete fatto, condizioni, nome del turno, ecc.
@@ -340,17 +340,17 @@ Se cambiate terreno o tipo di lavoro e non succede nulla, controlla di aver prem
 
 ---
 
-## Mini-guida: notifiche push
+## Mini-guida: Notifiche sul telefono
 
-Le **notifiche push** arrivano sul **telefono o browser** anche quando non avete la chat di Tony aperta. Servono soprattutto al **ciclo lavoro** e alle **assenze** (modulo Manodopera). I **promemoria di Tony in dashboard** (scorte, scadenze, guasti, meteo…) restano **in app**: non sono la stessa cosa delle push.
+Le **Notifiche sul telefono** arrivano sul **telefono o browser** anche quando non avete la chat di Tony aperta. Servono soprattutto al **ciclo lavoro** e alle **assenze** (modulo Manodopera). I **promemoria di Tony in dashboard** (scorte, scadenze, guasti, meteo…) restano **in app**: non sono la stessa cosa delle push.
 
 ### Dove si configurano
 
 1. Aprite **Impostazioni** (ingranaggio in alto).  
 2. Nella scheda **Notifiche** (visibile a **tutti i ruoli**):  
-   - **Notifiche push (ciclo lavoro)** — on/off e **fascia oraria** (default tipico **05:00–21:00**, fuso Europe/Rome).  
+   - **Notifiche sul telefono (ciclo lavoro)** — on/off e **fascia oraria** (default tipico **05:00–21:00**, fuso Europe/Rome).  
    - **Reminder conferme mancanti** — dopo quante ore avvisare il caposquadra se qualcuno non ha confermato una comunicazione (default **6**).  
-   - **Notifiche push (assenze oggi)** — on/off dedicato alle assenze.  
+   - **Notifiche sul telefono (assenze oggi)** — on/off dedicato alle assenze.  
    - **WhatsApp (escalation assenze)** — opzionale e **spento** di default: un solo messaggio dopo circa **10 minuti utili** in fascia WhatsApp se non aprite la push; serve il **telefono** compilato nell’account.  
 3. Salvate con **Salva preferenze notifiche**.
 
@@ -378,7 +378,7 @@ Fuori dalla fascia oraria le urgenze restano in coda e partono quando la finestr
 
 ## Mini-guida: installare l’app (PWA)
 
-Su alcuni browser (Chrome/Edge) in **login** o **registrazione da invito** può comparire un invito a **installare** GFV come app. Su iPhone spesso si usa **Aggiungi a Home** dal menu di Safari. Non è obbligatorio: l’app funziona anche solo nel browser. L’installazione aiuta le **notifiche push** e l’apertura rapida, ma dipende dal dispositivo e dai permessi.
+Su alcuni browser (Chrome/Edge) in **login** o **registrazione da invito** può comparire un invito a **installare** GFV come app. Su iPhone spesso si usa **Aggiungi a Home** dal menu di Safari. Non è obbligatorio: l’app funziona anche solo nel browser. L’installazione aiuta le **Notifiche sul telefono** e l’apertura rapida, ma dipende dal dispositivo e dai permessi.
 
 ---
 

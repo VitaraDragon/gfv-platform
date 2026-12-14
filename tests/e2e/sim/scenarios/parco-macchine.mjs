@@ -42,7 +42,7 @@ export async function runAttrezziListAssertions(page, expect) {
 export async function runFlottaListAssertions(page, expect) {
 
   await expect(page).toHaveURL(/flotta-list-standalone\.html/);
-  await expect(page.locator('h1').filter({ hasText: 'Flotta Aziendale' })).toBeVisible();
+  await expect(page.locator('h1').filter({ hasText: 'Automezzi aziendali' })).toBeVisible();
 
   const table = page.locator('#table-container .mezzi-table');
   await expect(table).toBeVisible();

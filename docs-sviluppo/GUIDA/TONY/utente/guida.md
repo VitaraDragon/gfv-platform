@@ -241,9 +241,9 @@ Dopo il login, sulla **dashboard** (manager o amministratore), il sistema può c
 - **guasti** aperti (se attivo),  
 - **meteo** e suggerimenti operativi (se avete il modulo **Meteo** e Tony Avanzato).
 
-### Notifiche push (non sono Tony)
+### Notifiche sul telefono (non sono Tony)
 
-Le **notifiche push** sul telefono (ciclo lavoro, assenze) si configurano in **Impostazioni → Notifiche** e sono documentate nella guida **Core**. **Non** confonderle con il **briefing** o i messaggi di Tony in chat: Tony parla **dentro** l’app; la push arriva sul dispositivo anche a schermo spento (se il browser/OS lo permette).
+Le **Notifiche sul telefono** sul telefono (ciclo lavoro, assenze) si configurano in **Impostazioni → Notifiche** e sono documentate nella guida **Core**. **Non** confonderle con il **briefing** o i messaggi di Tony in chat: Tony parla **dentro** l’app; la push arriva sul dispositivo anche a schermo spento (se il browser/OS lo permette).
 
 ### Voce vs chat
 
@@ -295,7 +295,7 @@ Con **Tony Avanzato**, su alcune pagine (soprattutto **Gestione lavori** e fluss
   - **Orari:** a fascia («dalle 7 alle 18»), a durata («segna 2 ore», «ho lavorato due ore e mezza»: ti chiede l'inizio e calcola la fine) o solo la fine («fino alle 12»: ti chiede l'inizio). **Senza inizio e fine Tony non ti chiede «Vuoi salvare?» e un «sì» non salva niente:** ti chiede i campi che mancano. Anche il modulo non si invia senza orari.
   - **Pausa:** se non l'hai detta Tony te la chiede; «nessuna pausa» vale zero.
   - **Ogni richiesta riparte da capo:** quando dici una nuova richiesta di ore («segna … ore su …») Tony chiude quella lasciata a metà, svuota inizio, fine e pausa del modulo e non riusa orari o pausa detti prima. La chat resta com'è. Dopo aver ricaricato la pagina, i messaggi che tornano in chat non contano come orari già detti: ridillo.
-  - Nella chat vedi il messaggio **come l'hai scritto**; e se Tony elenca i tuoi lavori, gli stati sono parole normali («in corso», «in pausa», «da approvare»).
+  - Nella chat vedi il messaggio **come l'hai scritto**; e se Tony elenca i tuoi lavori, gli stati sono parole normali («in corso», «sospeso per assenza», «da approvare»).
 
 ---
 

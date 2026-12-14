@@ -28,7 +28,7 @@ Archiviare un terreno (non cancellarlo) toglie il terreno da tendine, conteggio 
 
 | Modulo | Home / hub | Torna indietro con |
 |--------|------------|-------------------|
-| Manodopera | KPI + Pianificazione / Persone / Controllo | **← Dashboard** dalle pagine interne; **← Dashboard Principale** dall’hub |
+| Manodopera | indicatori + Pianificazione / Persone / Controllo | **← Dashboard** dalle pagine interne; **← Dashboard Principale** dall’hub |
 | Vigneto / Frutteto | Dashboard coltura (statistiche, azioni rapide) | **← Dashboard** dalle pagine interne; **← Dashboard Principale** dall’hub |
 | Orticole | Dashboard Orticole (panoramica campagne, azioni rapide, raccolte e lavori recenti) | **← Dashboard** dalle pagine interne; **← Dashboard Principale** dall’hub |
 | Magazzino | Riepilogo giacenze, azioni rapide, Archivio documenti | **← Dashboard** dalle pagine interne; **← Dashboard Principale** dall’hub |
@@ -59,9 +59,9 @@ Archiviare un terreno (non cancellarlo) toglie il terreno da tendine, conteggio 
 - **Core ↔ tutti i moduli:** ruoli, azienda selezionata, abbonamento e pannello moduli governano tutto.
 - **Terreni ↔ Lavori/Attività:** ogni lavoro nasce su un terreno; ore e attività ereditano quel contesto (Pulsante moduli → **Terreni** / **Diario** / **Manodopera** a seconda del passo).
 - **Terreni ↔ Vigneto/Frutteto:** anagrafiche coltura legate al terreno; icone grappolo/mela per anagrafica rapida.
-- **Terreni ↔ Orticole:** le campagne orticole si creano solo su terreni con coltura della categoria **Ortive**; lavori e attività Diario su quel terreno (tipi Irrigazione, Trattamenti, Concimazione, Raccolta, lavorazioni di campo aperto) compaiono nei registri Orticole se la data cade nell’annata di una campagna. Dettagli in `GUIDA/ORTICOLE`.
+- **Terreni ↔ Orticole:** le campagne orticole si creano solo su terreni con coltura della categoria **Orticole**; lavori e attività Diario su quel terreno (tipi Irrigazione, Trattamenti, Concimazione, Raccolta, lavorazioni di campo aperto) compaiono nei registri Orticole se la data cade nell’annata di una campagna. Dettagli in `GUIDA/ORTICOLE`.
 - **Lavori/Attività ↔ Vigneto/Frutteto:** trattamenti, concimazioni, potatura nascono da **lavoro** o **attività Diario** con categoria corretta; vendemmia/raccolta spesso dirette dal modulo coltura.
-- **Vigneto/Frutteto ↔ Magazzino:** prodotti, dosaggi, opzione scarico, movimenti uscita, **Tracciabilità consumi**.
+- **Vigneto/Frutteto ↔ Magazzino:** prodotti, dosaggi, opzione scarico, movimenti uscita, **Consumi per categoria**.
 - **Conto terzi ↔ Lavori:** preventivo accettato → lavoro da pianificare → **Gestione lavori** (Manodopera) → ore; elenco in corso/completati in **Gestione lavori** filtrata conto terzi (con Manodopera) o nel **Diario** filtrato (senza).
 - **Manodopera ↔ Diario:** con Manodopera il **Diario** è solo storico (nessuna attività nuova, niente modifica/elimina) e le giornate nuove vanno in **Gestione lavori**; senza Manodopera Gestione lavori è bloccata («Modulo Manodopera non attivo») e si usa il Diario.
 - **Parco Macchine ↔ Diario/Lavori:** trattore, attrezzo, ore macchina opzionali nel **Diario** (e flussi Manodopera se attivo).
@@ -90,7 +90,7 @@ Ruoli: manager/amministratore per preventivi e pianificazione; caposquadra/opera
 1. Creare prima **lavoro** (**Gestione lavori** / **Manodopera**) o **attività Diario** sul terreno con categoria **Trattamenti** / **Concimazione** / **Potatura**. Su un lavoro di **trattamento** il manager può indicare la **Miscela prevista** (acqua, prodotti, dose/ha); con la **capacità botte** sull’attrezzo (**Parco Macchine**) l’app calcola botti piene e ultima botte, e operaio/caposquadra la leggono nella scheda **Lavoro** in campo.
 2. Pulsante moduli → **Vigneto**, **Frutteto**, **Seminativo** o **Orticole** → pagina registro (**Trattamenti**, **Concimazioni**, **Potatura**; Orticole ha **Trattamenti** e **Concimazioni**, **Esporta CSV / XML** solo in Trattamenti) → riga in elenco → **Azioni** → completare prodotti, superficie, dosaggi. Sui trattamenti: **registro privato** — confermare avversità, dose e carenza della scheda pubblica (**Leggi scheda**: ricerca negli open data del Ministero per nome o per numero di registrazione, anche revocati; poi **Conferma** dei dati scritti dall’azienda), acqua usata, avvisi non bloccanti al Salva, **Esporta CSV / XML**. GFV non invia nulla al SIAN.
 3. Se modulo **Magazzino** attivo: spuntare **Registra scarico in magazzino** (se previsto) al salvataggio. I fitofarmaci in **Anagrafica prodotti** hanno il pallino sullo stato del prodotto (verde in commercio, rosso revocato/scaduto/sospeso, nessun pallino se non verificato) e conservano le conferme per coltura. Con **Orticole** lo scarico si registra da **Trattamenti** e **Concimazioni**.
-4. Pulsante moduli → **Magazzino** → **Movimenti** (verifica uscita) e **Tracciabilità consumi** (filtri prodotto/terreno). Cancellare un trattamento confermato non toglie i movimenti di magazzino.
+4. Pulsante moduli → **Magazzino** → **Movimenti** (verifica uscita) e **Consumi per categoria** (filtri prodotto/terreno). Cancellare un trattamento confermato non toglie i movimenti di magazzino.
 
 Ruoli: principalmente manager/amministratore.
 
@@ -109,12 +109,12 @@ Ruoli: principalmente manager/amministratore.
 
 ### 2.5 Assenza → sostituto → mappa
 
-1. Manager: **Manodopera** → **Gestione lavori** → segna **assenza** → lavoro in **standby** se sotto equipaggio minimo.
+1. Manager: **Manodopera** → **Gestione lavori** → segna **assenza** → lavoro **sospeso per assenza** se sotto equipaggio minimo.
 2. **Assegna sostituto** (shortlist con prossimità terreno/podere) oppure, eccezione, Impegni → **Scegli manualmente** (roster giorno).
-3. Controlla **Impegni giornalieri** (semaforo rosso/giallo, KPI allarmi).
+3. Controlla **Impegni giornalieri** (semaforo rosso/giallo, indicatori allarmi).
 4. **Mappa** aziendale: layer **Allarmi** (pin ! sul terreno del lavoro) → link a Gestione lavori.
 5. Tony Avanzato: «chi è libero?», «candidati sostituto» — legge shortlist/contesto giorno, non ricalcola.
-6. Dettaglio UX manager/capo/operaio: `GUIDA/MANODOPERA/utente/guida-manager.md` § assenze/standby/sostituzioni (+ guide capo/operaio).
+6. Dettaglio UX manager/capo/operaio: `GUIDA/MANODOPERA/utente/guida-manager.md` § assenze/sospensione per assenza/sostituzioni (+ guide capo/operaio).
 
 ### 2.6 Bolla o fattura magazzino (foto / PDF con Tony)
 
@@ -160,7 +160,7 @@ Path tipici (standalone): hub `modules/vendemmia-meccanica/views/vm-home-standal
 **Passi**
 1. Lavoro/attività con categoria corretta sul terreno del vigneto/frutteto.
 2. Pulsante moduli → **Vigneto**/**Frutteto** → **Trattamenti** o **Concimazioni** → completa riga → prodotti → conferma **scarico magazzino** se serve.
-3. Pulsante moduli → **Magazzino** → **Tracciabilità consumi** (filtra prodotto o terreno).
+3. Pulsante moduli → **Magazzino** → **Consumi per categoria** (filtra prodotto o terreno).
 
 **Controllo:** movimento uscita in **Movimenti**; intervento nel registro coltura.
 
@@ -202,11 +202,11 @@ Punto chiave: la stessa funzione può comportarsi in modo diverso in base al ruo
 - «Dal preventivo accettato al lavoro operativo»: elencare **Conto Terzi** → pianifica → **Manodopera** → **Gestione lavori** → ore → **Validazione ore**; con Avanzato, aprire i passaggi consentiti.
 - «Manca un operaio oggi»: **Gestione lavori** → assenza → shortlist → Impegni/semaforo → mappa Allarmi; Tony può elencare liberi/candidati dal contesto giorno.
 - «Ho una bolla da registrare»: foto/PDF in chat con Tony → revisione → Magazzino Movimenti + Archivio; prezzi in attesa se manca prezzo.
-- «Ho registrato trattamento, come verifico lo scarico?»: Pulsante moduli → **Magazzino** → **Tracciabilità consumi** (e **Movimenti**); ricordare che la riga trattamento nasce da lavoro/Diario con categoria corretta.
+- «Ho registrato trattamento, come verifico lo scarico?»: Pulsante moduli → **Magazzino** → **Consumi per categoria** (e **Movimenti**); ricordare che la riga trattamento nasce da lavoro/Diario con categoria corretta.
 - «Devo passare dal vigneto al magazzino»: non usare Terreni/grappolo per il riepilogo; Pulsante moduli → **Vigneto** per dashboard, Pulsante moduli → **Magazzino** per giacenze.
 - «Apri manodopera e validazione ore» / «apri impegni giornalieri»: intent valido per Avanzato; operaio/caposquadra → solo flussi mobile pertinenti al ruolo.
 
-## Notifiche push ↔ Manodopera / Core
+## Notifiche sul telefono ↔ Manodopera / Core
 
 - Preferenze e permesso browser: **Impostazioni** (Core) → scheda **Notifiche**.
 - Payload e destinatari: catalogo `notification-catalog.js`; trigger CF su comunicazioni / lavori / ore / assenze (Manodopera).

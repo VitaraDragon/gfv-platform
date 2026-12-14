@@ -5,7 +5,7 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Diario Attività - GFV</title>
+    <title>Diario attività - GFV</title>
     <link rel="icon" type="image/png" sizes="32x32" href="images/icon-32x32.png">
     <link rel="manifest" href="../manifest.json">
     <meta name="theme-color" content="#2E8B57">
@@ -645,7 +645,7 @@
                         if (statoFiltro === 'completato') {
                             headerTitle.textContent = '✅ Lavori Completati - Conto Terzi';
                         } else {
-                            headerTitle.textContent = 'Diario Attività - Conto Terzi';
+                            headerTitle.textContent = 'Diario attività - Conto Terzi';
                         }
                     }
                     
@@ -719,7 +719,7 @@
     <div class="container">
         <div class="header" id="main-header">
             <div>
-                <h1>📅 Diario Attività</h1>
+                <h1>📅 Diario attività</h1>
                 <p>Registra e gestisci le attività lavorative</p>
                 <div class="user-info">
                     <span id="user-info">Caricamento...</span>
@@ -898,7 +898,7 @@
                     <!-- Struttura gerarchica (quando Macchine o Manodopera attivo) -->
                     <div id="attivita-categoria-group" style="display: none;">
                         <div class="form-group">
-                            <label for="attivita-categoria-principale">Categoria Principale Lavoro *</label>
+                            <label for="attivita-categoria-principale">Categoria *</label>
                             <div style="display: flex; gap: 5px;">
                                 <select id="attivita-categoria-principale" style="flex: 1;">
                                     <option value="">-- Seleziona categoria principale --</option>
@@ -911,17 +911,17 @@
                         </div>
 
                         <div class="form-group" id="attivita-sottocategoria-group" style="display: none;">
-                            <label for="attivita-sottocategoria">Sottocategoria</label>
+                            <label for="attivita-sottocategoria">Modalità (se prevista)</label>
                             <select id="attivita-sottocategoria" style="flex: 1;">
                                 <option value="">-- Nessuna sottocategoria --</option>
                             </select>
                             <small style="color: #666; font-size: 12px; margin-top: 5px; display: block;">
-                                Sottocategoria specifica (opzionale, se disponibile)
+                                Per esempio manuale o meccanico, tra le file, sulla fila.
                             </small>
                         </div>
 
                         <div class="form-group" id="attivita-tipo-lavoro-gerarchico-group" style="display: none;">
-                            <label for="attivita-tipo-lavoro-gerarchico">Tipo Lavoro Specifico *</label>
+                            <label for="attivita-tipo-lavoro-gerarchico">Tipo di lavoro *</label>
                             <div style="display: flex; gap: 5px;">
                                 <select id="attivita-tipo-lavoro-gerarchico" style="flex: 1;">
                                     <option value="">-- Seleziona tipo lavoro --</option>
@@ -1478,7 +1478,7 @@
                     if (statoFiltro === 'completato') {
                         headerTitle.textContent = '✅ Lavori Completati - Conto Terzi';
                     } else {
-                        headerTitle.textContent = 'Diario Attività - Conto Terzi';
+                        headerTitle.textContent = 'Diario attività - Conto Terzi';
                     }
                 }
                 

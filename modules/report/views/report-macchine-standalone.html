@@ -200,11 +200,11 @@
     <div class="header">
       <div>
         <h1>🚜 Report — Macchine</h1>
-        <p>Ore, costi, carburante e guasti per mezzo. Ore macchina validate e Diario puro (senza doppio conteggio); costi allineati alla voce Macchine di Economici.</p>
+        <p>Ore, costi, carburante e guasti per mezzo. Ore macchina validate e ore registrate nel Diario attività, contate una sola volta; costi allineati alla voce Macchine di Economici.</p>
       </div>
       <div class="nav-row">
-        <a class="btn" id="link-dashboard" href="./report-dashboard-standalone.html">← Dashboard</a>
-        <a class="btn" href="../../../core/dashboard-standalone.html">Home</a>
+        <a class="btn" id="link-dashboard" href="./report-dashboard-standalone.html">← Tutti i report</a>
+        <a class="btn" href="../../../core/dashboard-standalone.html">Dashboard principale</a>
         <button type="button" class="btn btn-accent" id="btn-export" disabled>Esporta Excel</button>
       </div>
     </div>
@@ -254,7 +254,7 @@
         </div>
         <div class="period-hint" id="period-label"></div>
         <p class="muted" style="margin-top:10px;">
-          Contano le ore macchina <strong>validate</strong> e il <strong>Diario</strong> puro del periodo (KPI = ore di sessione, una volta). Carburante = pieni magazzino (non duplica Economici).
+          Contano le ore macchina <strong>validate</strong> e le ore registrate nel <strong>Diario attività</strong>, contate una sola volta. Carburante = pieni magazzino (non duplica Economici).
         </p>
       </div>
 
@@ -1003,7 +1003,7 @@
         ws.addRow(['Filtro tipo', exportData.filtroTipo]);
         ws.addRow([]);
       }
-      const wsKpi = wb.addWorksheet('KPI');
+      const wsKpi = wb.addWorksheet('Indicatori');
       addMeta(wsKpi);
       wsKpi.addRow(['Ore macchina', exportData.kpi.oreTotali]);
       wsKpi.addRow(['Costo €', exportData.kpi.costoTotale]);

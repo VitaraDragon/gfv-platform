@@ -12,7 +12,7 @@ Tenere sotto controllo mezzi e attrezzi, e gestire rapidamente i guasti per ridu
 
 ## 2. Dove si trova
 
-- Dashboard -> area `Parco Macchine` / `Gestione Macchine`
+- Dashboard -> area `Parco Macchine` / `Anagrafica macchine`
 - Sezioni tipiche:
   - Trattori
   - Attrezzi
@@ -48,7 +48,7 @@ Tenere sotto controllo mezzi e attrezzi, e gestire rapidamente i guasti per ridu
 
 ## 5. Se devi fare X, vai qui
 
-- **Devi inserire un nuovo mezzo:** `Gestione Macchine`.
+- **Devi inserire un nuovo mezzo:** `Anagrafica macchine`.
 - **Devi segnalare un problema urgente:** `Guasti`.
 - **Devi vedere cosa sta per scadere:** `Scadenze mezzi`.
 - **Devi riaprire un mezzo risolto male:** lista guasti -> stato.

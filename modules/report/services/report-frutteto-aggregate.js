@@ -957,7 +957,7 @@ export function assembleFruttetoReport(input = {}, filters = {}) {
 
   /** @type {string[]} */
   const notes = [
-    'Ricavi certi dal registro Vendite ed entrate (solo vendite di prodotto collegate, imponibile IVA esclusa; niente stime). Margine calcolato solo sui ricavi certi.',
+    'Ricavi già registrati in Vendite ed entrate, senza IVA. Le stime sono in una colonna a parte.',
     NOTA_RICAVI_RACCOLTA,
     'Costi del periodo (stesse regole del modulo Frutteto, filtrate per data).'
   ];

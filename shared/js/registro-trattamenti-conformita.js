@@ -38,7 +38,11 @@ const PAROLE = {
   grigio: 'Da completare'
 };
 
-const PAROLA_SENZA_SCHEDA = "Nessun dato d'etichetta";
+export const PAROLA_SENZA_SCHEDA = 'Scheda etichetta non disponibile';
+
+/** Aiuto unico per scheda mancante (title/aria, non ripetuto nel testo visibile breve). */
+export const AIUTO_SCHEDA_ETICHETTA_MANCANTE =
+  "GFV non ha la scheda etichetta di questo prodotto: non può controllare dose e carenza. Controlla l'etichetta autorizzata.";
 
 const CLASSI = {
   rosso: 'red',
@@ -278,7 +282,7 @@ export function trovaRigaEtichetta(input = {}) {
   if (!scheda || !Array.isArray(scheda.righe)) {
     return {
       riga: null,
-      blocco: motivo('scheda_mancante', 'grigio', null, PAROLA_SENZA_SCHEDA)
+      blocco: motivo('scheda_mancante', 'grigio', null, AIUTO_SCHEDA_ETICHETTA_MANCANTE)
     };
   }
   const id = idRigaOrigine(input.riga && input.riga.origineValori);
@@ -864,7 +868,7 @@ export function valutaConformitaEtichetta(input = {}) {
   const motivi = [];
   const trovato = trovaRigaEtichetta(input);
   if (trovato.blocco && trovato.blocco.codice === 'scheda_mancante') {
-    trovato.blocco.testo = PAROLA_SENZA_SCHEDA;
+    trovato.blocco.testo = AIUTO_SCHEDA_ETICHETTA_MANCANTE;
   }
   let doseOk = false;
   if (trovato.blocco) motivi.push(trovato.blocco);
@@ -914,7 +918,7 @@ export function valutaConformitaTrattamento(input = {}) {
   if (!righe.length) {
     return {
       colore: 'grigio',
-      motivi: [motivo('scheda_mancante', 'grigio', null, PAROLA_SENZA_SCHEDA)]
+      motivi: [motivo('scheda_mancante', 'grigio', null, AIUTO_SCHEDA_ETICHETTA_MANCANTE)]
     };
   }
   const esiti = righe.map((riga) => {
@@ -1121,8 +1125,11 @@ export function titoloBannerConformita(esito) {
 
 export function htmlSemaforoConformita(esito, opzioni = {}) {
   const colore = esito && CLASSI[esito.colore] ? esito.colore : 'grigio';
-  const testi = (esito && esito.motivi || []).map((m) => m && m.testo).filter(Boolean);
-  const label = [parolaConformita(esito), ...testi].join('. ');
+  const parola = parolaConformita(esito);
+  const testi = (esito && esito.motivi || [])
+    .map((m) => m && m.testo)
+    .filter((t) => t && t !== parola);
+  const label = [parola, ...testi].join('. ');
   let taglia = '';
   if (opzioni.taglia === 'banner') taglia = ' gfv-semaforo--banner';
   else if (opzioni.taglia === 'cella') taglia = ' gfv-semaforo--cella';
@@ -1172,7 +1179,7 @@ export function htmlPallinoCampo(esito, campo) {
 export function htmlCellaAvvisi(esito, extraTesti) {
   const base = esito && esito.colore ? esito : {
     colore: 'grigio',
-    motivi: [motivo('scheda_mancante', 'grigio', null, PAROLA_SENZA_SCHEDA)]
+    motivi: [motivo('scheda_mancante', 'grigio', null, AIUTO_SCHEDA_ETICHETTA_MANCANTE)]
   };
   const extra = (Array.isArray(extraTesti) ? extraTesti : String(extraTesti || '').split(';'))
     .map((t) => String(t || '').trim())

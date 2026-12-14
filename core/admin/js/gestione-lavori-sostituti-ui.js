@@ -254,7 +254,7 @@ async function confermaSostituto(candidato) {
       ? '\n\nAttenzione: il lavoro di origine rischia di restare sotto equipaggio minimo.'
       : '';
     const ok = window.confirm(
-      `${candidato.nome} risulta ${tipo}${candidato.impegnoLavoroNome ? ` su «${candidato.impegnoLavoroNome}»` : ''}.\n\nConfermi lo spostamento? Verrà registrato un doppio movimento (sostituzione qui + buco/standby sul lavoro di origine).${sotto}`
+      `${candidato.nome} risulta ${tipo}${candidato.impegnoLavoroNome ? ` su «${candidato.impegnoLavoroNome}»` : ''}.\n\nConfermi lo spostamento? Verrà registrato un doppio movimento (sostituzione qui + buco/sospensione per assenza sul lavoro di origine).${sotto}`
     );
     if (!ok) return;
   } else if (candidato.disponibilita === DISPONIBILITA_LIBERO) {

@@ -603,7 +603,7 @@
                         <option value="Vigneto">Vigneto</option>
                         <option value="Frutteto">Frutteto</option>
                         <option value="Seminativo">Seminativo</option>
-                        <option value="Ortive">Ortive</option>
+                        <option value="Ortive">Orticole</option>
                     </select>
                 </div>
                 <div class="filter-group" style="display: flex; flex-direction: column; gap: 5px;">
@@ -617,12 +617,12 @@
                     </select>
                 </div>
                 <div class="filter-group" style="display: flex; flex-direction: column; gap: 5px;">
-                    <label for="filter-alert" style="font-size: 12px; font-weight: 600; color: #495057;">Alert Scadenza</label>
+                    <label for="filter-alert" style="font-size: 12px; font-weight: 600; color: #495057;">Scadenza affitto</label>
                     <select id="filter-alert" style="padding: 8px 12px; border: 1px solid #ced4da; border-radius: 6px; font-size: 14px;" onchange="filterTerreni()">
                         <option value="">Tutti</option>
-                        <option value="red">Rosso (≤1 mese)</option>
-                        <option value="yellow">Giallo (1-6 mesi)</option>
-                        <option value="green">Verde (>6 mesi)</option>
+                        <option value="red">Entro 1 mese</option>
+                        <option value="yellow">Tra 1 e 6 mesi</option>
+                        <option value="green">Oltre 6 mesi</option>
                         <option value="grey">Scaduto</option>
                     </select>
                 </div>
@@ -660,7 +660,7 @@
                     <select id="terreno-coltura-categoria" onchange="updateColtureDropdownTerreni()">
                         <option value="">-- Seleziona categoria --</option>
                     </select>
-                    <small>Seleziona prima la categoria (es: Frutteto, Seminativo, Ortive)</small>
+                    <small>Seleziona prima la categoria (es: Frutteto, Seminativo, Orticole)</small>
                 </div>
                 
                 <div class="form-group">

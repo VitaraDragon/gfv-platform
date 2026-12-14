@@ -640,7 +640,7 @@ function updateChartResaVarieta(data) {
         data: {
             labels: varieta,
             datasets: [{
-                label: 'Resa (Qli/Ha)',
+                label: 'Resa (q.li/ha)',
                 data: varieta.map(v => data[v].resaQliHa || 0),
                 backgroundColor: chartColorsForItems(varieta, palette),
                 borderWidth: 1
@@ -659,7 +659,7 @@ function updateChartResaVarieta(data) {
                     beginAtZero: true,
                     ticks: {
                         callback: function(value) {
-                            return value.toFixed(1) + ' Qli/Ha';
+                            return value.toFixed(1) + ' q.li/ha';
                         }
                     }
                 }

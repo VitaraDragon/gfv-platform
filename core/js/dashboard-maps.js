@@ -146,7 +146,7 @@ export function createMappaAziendaleSection(userData, hasManodopera = false, loa
                 <div style="flex: 1;">
                     <h2 style="margin: 0;"><span class="section-icon">🗺️</span> Vista Mappa Aziendale</h2>
                     <p style="color: #666; margin-top: 5px; margin-bottom: 0; font-size: 14px;">
-                        Terreni geolocalizzati, progresso lavori e <strong>allarmi manodopera</strong> (standby / equipaggio) — senza tracking GPS sui dipendenti
+                        Terreni geolocalizzati, progresso lavori e <strong>allarmi manodopera</strong> (sospeso per assenza / equipaggio) — senza tracking GPS sui dipendenti
                     </p>
                 </div>
                 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
@@ -1137,7 +1137,7 @@ export async function loadMappaAziendale(userData, hasManodopera = false, depend
                                 : lavoro.stato === 'assegnato'
                                     ? '📋 Assegnato'
                                     : lavoro.stato === 'in_standby'
-                                        ? '⏸️ In standby'
+                                        ? '⏸️ Sospeso per assenza'
                                         : lavoro.stato;
 
                         const allarmeBlock = isAllarme
@@ -1310,7 +1310,7 @@ export async function loadMappaAziendale(userData, hasManodopera = false, depend
                             <strong style="font-size: 11px; color: #666;">Allarmi manodopera:</strong>
                             <div class="mappa-legenda-item">
                                 <span class="mappa-legenda-dot mappa-legenda-dot--red mappa-legenda-dot--pulse" aria-hidden="true"></span>
-                                <span>Rosso (pulsato): standby assenza / equipaggio scoperto${countAllarmiRossi ? ` · ${countAllarmiRossi}` : ''}</span>
+                                <span>Rosso (lampeggia): lavoro sospeso per assenza / squadra scoperta${countAllarmiRossi ? ` · ${countAllarmiRossi}` : ''}</span>
                             </div>
                             <div class="mappa-legenda-item">
                                 <span class="mappa-legenda-dot mappa-legenda-dot--yellow" aria-hidden="true"></span>

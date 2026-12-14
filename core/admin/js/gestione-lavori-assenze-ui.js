@@ -117,7 +117,7 @@ export async function refreshAssenzeSegnalateBanner() {
         const inStandby = a.lavoriInStandby || [];
         let azione = '';
         if (a.stato === 'segnalata') {
-          azione = `<button type="button" class="btn btn-warning btn-sm" style="margin-top:8px;" onclick="confermaSegnalazioneStandby('${escapeHtml(a.id)}')">Conferma e standby</button>`;
+          azione = `<button type="button" class="btn btn-warning btn-sm" style="margin-top:8px;" onclick="confermaSegnalazioneStandby('${escapeHtml(a.id)}')">Conferma e sospendi</button>`;
         } else if (inStandby.length && typeof window.openSostitutoAssenzaModal === 'function') {
           azione = inStandby
             .map((l) => {
@@ -126,7 +126,7 @@ export async function refreshAssenzeSegnalateBanner() {
             })
             .join('');
         } else {
-          azione = '<span style="display:block;margin-top:6px;font-size:12px;">Apri il lavoro e usa «Standby assenza» o «Scegli sostituto».</span>';
+          azione = '<span style="display:block;margin-top:6px;font-size:12px;">Apri il lavoro e usa «Sospendi per assenza» o «Scegli sostituto».</span>';
         }
         return `<li style="margin-top:10px;"><strong>${nome}</strong> — ${tipo} (${giorno})${azione}</li>`;
       })
@@ -217,10 +217,10 @@ export async function openStandbyAssenzaModal(lavoroId, options = {}) {
   if (titolo) {
     titolo.textContent =
       lavoro.stato === 'in_standby'
-        ? 'Standby per assenza — ripristino'
+        ? 'Sospensione per assenza — ripristino'
         : assenzaId
-          ? 'Standby per assenza — conferma segnalazione'
-          : 'Standby per assenza — conferma manager';
+          ? 'Sospensione per assenza — conferma segnalazione'
+          : 'Sospensione per assenza — conferma manager';
   }
 
   const formWrap = document.getElementById('standby-assenza-form-wrap');
@@ -234,7 +234,7 @@ export async function openStandbyAssenzaModal(lavoroId, options = {}) {
     if (ripristinaBtn) ripristinaBtn.style.display = 'inline-flex';
     if (info) {
       info.hidden = false;
-      info.textContent = `Lavoro in standby dal ${lavoro.standbyGiornoKey || '—'}. ${
+      info.textContent = `Lavoro sospeso per assenza dal ${lavoro.standbyGiornoKey || '—'}. ${
         lavoro.standbyNota ? `Nota: ${lavoro.standbyNota}` : ''
       }`;
     }
@@ -258,7 +258,7 @@ export async function openStandbyAssenzaModal(lavoroId, options = {}) {
       populateOperaiSelect(lavoro.operaioId || lavoro.standbyOperaioId || '');
       if (info) {
         info.hidden = false;
-        info.textContent = `Lavoro: ${lavoro.nome || lavoroId}. Lo stato passerà a «Standby (assenza)»; potrai cercare un sostituto in un secondo momento.`;
+        info.textContent = `Lavoro: ${lavoro.nome || lavoroId}. Lo stato passerà a «Sospeso per assenza»; potrai cercare un sostituto in un secondo momento.`;
       }
     }
   }
@@ -309,8 +309,8 @@ export async function submitStandbyAssenzaModal() {
       sceltaStandbyAttiva = false;
       showAlert(
         lavoroIds.length
-          ? 'Assenza confermata. In standby solo i lavori selezionati.'
-          : 'Assenza confermata. Nessun lavoro in standby.',
+          ? 'Assenza confermata. Sospesi per assenza solo i lavori selezionati.'
+          : 'Assenza confermata. Nessun lavoro sospeso per assenza.',
         'success'
       );
       closeStandbyAssenzaModal();
@@ -338,7 +338,7 @@ export async function submitStandbyAssenzaModal() {
         giornoKey: giorno
       });
     }
-    showAlert('Lavoro in standby. Scegli il sostituto.', 'success');
+    showAlert('Lavoro sospeso per assenza. Scegli il sostituto.', 'success');
     closeStandbyAssenzaModal();
     await refreshAssenzeSegnalateBanner();
     if (typeof assenzeUiDeps?.reloadLavori === 'function') {
@@ -351,7 +351,7 @@ export async function submitStandbyAssenzaModal() {
     }
   } catch (e) {
     console.error('[Gestione Lavori] standby assenza:', e);
-    showAlert(e.message || 'Errore standby', 'error');
+    showAlert(e.message || 'Errore sospensione per assenza', 'error');
   }
 }
 
@@ -362,7 +362,7 @@ export async function ripristinaDaStandbyModal() {
   if (!lavoroId || !managerId) return;
   try {
     await riportaLavoroDaStandbyAssenza(lavoroId, managerId);
-    showAlert('Lavoro ripristinato dallo standby', 'success');
+    showAlert('Lavoro ripristinato dalla sospensione per assenza', 'success');
     closeStandbyAssenzaModal();
     if (typeof assenzeUiDeps?.reloadLavori === 'function') {
       await assenzeUiDeps.reloadLavori();
@@ -418,7 +418,7 @@ export async function apriSceltaStandbyAssenza(assenzaId) {
   document.getElementById('standby-assenza-assenza-id').value = assenzaId;
 
   const titolo = document.getElementById('standby-assenza-modal-title');
-  if (titolo) titolo.textContent = 'Lavori da mettere in standby';
+  if (titolo) titolo.textContent = 'Lavori da sospendere per assenza';
   const formWrap = document.getElementById('standby-assenza-form-wrap');
   const ripristinaBtn = document.getElementById('standby-assenza-ripristina-btn');
   const submitBtn = document.getElementById('standby-assenza-submit-btn');
@@ -426,7 +426,7 @@ export async function apriSceltaStandbyAssenza(assenzaId) {
   if (ripristinaBtn) ripristinaBtn.style.display = 'none';
   if (submitBtn) {
     submitBtn.style.display = 'inline-flex';
-    submitBtn.textContent = 'Conferma assenza e standby';
+    submitBtn.textContent = 'Conferma assenza e sospendi';
   }
 
   const info = document.getElementById('standby-assenza-info');
@@ -446,7 +446,7 @@ export async function apriSceltaStandbyAssenza(assenzaId) {
         : '';
       return `<label style="display:block;margin:6px 0;"><input type="checkbox" name="standby-lavoro" value="${escapeHtml(lavoro.id)}"${checked}> ${escapeHtml(nomeLavoroAssenza(lavoro))}${nota}</label>`;
     }).join('');
-    box.innerHTML = `<p style="margin:0 0 8px;"><strong>Lavori da mettere in standby</strong></p>${righe || '<p>Nessun lavoro del giorno da mettere in standby.</p>'}`;
+    box.innerHTML = `<p style="margin:0 0 8px;"><strong>Lavori da sospendere per assenza</strong></p>${righe || '<p>Nessun lavoro del giorno da sospendere per assenza.</p>'}`;
   }
 
   modal.classList.add('active');

@@ -161,7 +161,7 @@ Alcuni report hanno pulsante **Esporta Excel** (es. Compensi Operai).
 ## 🚜 Parco Macchine
 
 ### Come aggiungo un trattore?
-1. Vai su **Gestione Macchine** (Manager)
+1. Vai su **Anagrafica macchine** (Manager)
 2. Clicca **Nuovo Trattore**
 3. Compila i dati (marca, modello, CV, targa, ecc.)
 4. Salva

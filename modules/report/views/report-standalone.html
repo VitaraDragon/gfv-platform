@@ -200,12 +200,12 @@
       <div>
         <h1>🍇 Report — Vigneto</h1>
         <p>
-          Produzione e resa dalle vendemmie; ricavi certi dal registro Vendite ed entrate (imponibile, <strong>IVA esclusa</strong>); quota stimata da acconti/saldi in colonna separata; costi come in Economici; margine solo sui ricavi certi. Conto terzi escluso. Confronto con i periodi precedenti.
+          Ricavi già registrati in Vendite ed entrate, senza IVA. Le stime sono in una colonna a parte.
         </p>
       </div>
       <div class="nav-row">
-        <a class="btn" id="link-dashboard" href="./report-dashboard-standalone.html">← Dashboard</a>
-        <a class="btn" href="../../../core/dashboard-standalone.html">Home</a>
+        <a class="btn" id="link-dashboard" href="./report-dashboard-standalone.html">← Tutti i report</a>
+        <a class="btn" href="../../../core/dashboard-standalone.html">Dashboard principale</a>
         <button type="button" class="btn btn-accent" id="btn-export" disabled>Esporta Excel</button>
       </div>
     </div>
@@ -965,7 +965,7 @@
         []
       ];
 
-      const wsKpi = wb.addWorksheet('KPI');
+      const wsKpi = wb.addWorksheet('Indicatori');
       meta.forEach((r) => wsKpi.addRow(r));
       wsKpi.addRow(['Produzione (q)', exportData.kpi.produzioneQ]);
       wsKpi.addRow(['Resa (q/ha)', exportData.kpi.resaQHa]);

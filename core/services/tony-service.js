@@ -456,7 +456,7 @@ function _tryFieldWorkspaceEnumerateJobsReply(userPrompt, safeContext, askOption
 
   var lines = items.map(function (it) {
     var title = String(it.label != null ? it.label : it.nome != null ? it.nome : it.titolo || '').trim() || 'Senza nome';
-    var st = formatFieldWorkspaceJobStatoLabel(it.stato);
+    var st = formatFieldWorkspaceJobStatoLabel(it.stato, it.sospensioneCausa);
     var tipo = String(it.tipoLavoro || '').trim();
     var bits = [title];
     if (tipo) bits.push(tipo);

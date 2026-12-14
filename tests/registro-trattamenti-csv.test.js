@@ -264,7 +264,7 @@ describe('esito nel form', () => {
     expect(html).toContain('16/11/2026');
     expect(html).toContain("Verifica sempre l'etichetta autorizzata: è quella che fa fede.");
     expect(NOTA_REGISTRO_PRIVATO).not.toMatch(/scheda pubblica/i);
-    expect(NOTA_REGISTRO_PRIVATO).toMatch(/non invia il file al SIAN/i);
+    expect(NOTA_REGISTRO_PRIVATO).toMatch(/non invia nulla al SIAN/i);
   });
 
   it('per un revocato, scaduto o sospeso mostra il banner e non propone dosi', () => {

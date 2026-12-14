@@ -389,7 +389,7 @@ function updateChartResaSpecie(data) {
         data: {
             labels: specie,
             datasets: [{
-                label: 'Resa (kg/Ha)',
+                label: 'Resa (kg/ha)',
                 data: specie.map(s => data[s].resaKgHa || 0),
                 backgroundColor: chartColorsForItems(specie, palette),
                 borderWidth: 1
@@ -398,7 +398,7 @@ function updateChartResaSpecie(data) {
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            scales: { y: { beginAtZero: true, ticks: { callback: v => v.toFixed(1) + ' kg/Ha' } } }
+            scales: { y: { beginAtZero: true, ticks: { callback: v => v.toFixed(1) + ' kg/ha' } } }
         }
     });
 }

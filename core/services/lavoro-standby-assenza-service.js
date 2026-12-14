@@ -64,11 +64,11 @@ export async function mettiLavoroInStandbyPerAssenza(options) {
   if (!lavoro) throw new Error('Lavoro non trovato');
 
   if (lavoro.stato === 'in_standby') {
-    throw new Error('Il lavoro è già in standby');
+    throw new Error('Il lavoro è già sospeso per assenza');
   }
   if (!LAVORO_STATI_STANDBY_AMMESSI.includes(lavoro.stato)) {
     throw new Error(
-      `Standby non consentito dallo stato attuale (${lavoro.stato || 'n/d'}). Usa sospensione per altri casi.`
+      `Sospensione per assenza non consentita dallo stato attuale (${lavoro.stato || 'n/d'}). Usa Sospendi o Rinvia per altri casi.`
     );
   }
 
@@ -131,10 +131,10 @@ export async function riportaLavoroDaStandbyAssenza(lavoroId, managerId, tenantI
   const lavoro = await getLavoro(lavoroId);
   if (!lavoro) throw new Error('Lavoro non trovato');
   if (lavoro.stato !== 'in_standby') {
-    throw new Error('Il lavoro non è in standby');
+    throw new Error('Il lavoro non è sospeso per assenza');
   }
   if (lavoro.standbyCausa && lavoro.standbyCausa !== LAVORO_STAND_BY_CAUSA_ASSENZA) {
-    throw new Error('Standby non legato ad assenza');
+    throw new Error('Il lavoro non è sospeso per assenza legato a un\'assenza');
   }
 
   const restore =
