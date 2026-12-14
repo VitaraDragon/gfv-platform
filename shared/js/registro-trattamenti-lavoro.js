@@ -6,20 +6,24 @@
 
 import {
   calcolaMiscela,
+  calcolaAcqua,
+  arrotonda,
+  numeroFinito,
   avvisoImpieghiEIntervallo,
   NOTA_REGISTRO_PRIVATO,
   confermaSpecieSalvata,
   stessoProdotto,
   messaggiUnici
 } from './registro-trattamenti.js';
-import { htmlCardProdottoAgganciato, htmlPannelloOpenData } from './registro-trattamenti-form.js';
+import { htmlCardProdottoAgganciato, htmlPannelloOpenData, valoreInputNumerico } from './registro-trattamenti-form.js';
 import { cercaProdottiEtichetta } from './registro-trattamenti-conformita.js';
 import {
   caricaIndiceEtichette,
   caricaSchedaEtichetta,
   caricaVocabolarioColture,
   numeroFileEtichetta,
-  preparaEtichetta
+  preparaEtichetta,
+  righePerColtura
 } from './registro-trattamenti-etichetta.js';
 import { moduloTrattamentiAttivoNota } from './modulo-trattamenti-gate.js';
 
@@ -53,8 +57,44 @@ export function assicuratiOpzioneSelect(select, value, label) {
   select.value = v;
 }
 
+const PAROLE_TIPO_TRATTAMENTO = [
+  'trattament',
+  'insetticida',
+  'anticrittogamico',
+  'fungicida',
+  'acaricida',
+  'diserbo',
+  'erbicida'
+];
+
+/** Vera se il tipo di lavoro è un trattamento fitosanitario (anche senza la parola «trattamento»). */
 export function tipoLavoroETrattamento(nome) {
-  return String(nome || '').toLowerCase().includes('trattament');
+  const n = String(nome || '').toLowerCase();
+  if (!n) return false;
+  return PAROLE_TIPO_TRATTAMENTO.some((p) => n.includes(p));
+}
+
+/** Chiave per confrontare tipi lavoro: minuscole, senza accenti né spazi. */
+export function chiaveNomeTipoLavoro(nome) {
+  let s = String(nome == null ? '' : nome).toLowerCase().trim();
+  try {
+    s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  } catch (e) { /* ambienti senza NFD */ }
+  return s.replace(/\s+/g, '');
+}
+
+/**
+ * Trova il valore dell'opzione tipo lavoro per id o testo (spazi/maiuscole non contano).
+ * @returns {string|null}
+ */
+export function valoreTipoLavoroDaOpzioni(options, currentValue, currentText) {
+  const list = Array.from(options || []);
+  const byValue = String(currentValue || '').trim();
+  if (byValue && list.some((opt) => String(opt.value || '') === byValue)) return byValue;
+  const chiave = chiaveNomeTipoLavoro(currentText || currentValue);
+  if (!chiave) return null;
+  const opt = list.find((o) => chiaveNomeTipoLavoro(o.text || o.value) === chiave);
+  return opt ? String(opt.value || '') : null;
 }
 
 export function configuraMiscelaPerModuli(moduli = []) {
@@ -241,9 +281,11 @@ function testoAttributo(nodo, nome) {
   return String(nodo.getAttribute(nome) || '').trim();
 }
 
-/** Legame proposto sulla riga libera. Con un prodotto di magazzino non si sovrascrive. */
-function legameDalNodo(nodo, prodottoId) {
-  if (prodottoId) return null;
+/**
+ * Legame proposto sulla riga (libero o magazzino).
+ * Su magazzino resta se l'utente ha scelto la scheda con «Leggi scheda».
+ */
+function legameDalNodo(nodo, _prodottoId) {
   const numero = numeroFileEtichetta(testoAttributo(nodo, 'data-numero-registrazione'));
   const nomeScheda = testoAttributo(nodo, 'data-nome-scheda');
   if (!numero && !nomeScheda) return null;
@@ -260,12 +302,11 @@ function legameDalNodo(nodo, prodottoId) {
 
 function scriviLegameSulNodo(nodo, prodotto) {
   if (!nodo) return;
-  const daMagazzino = !!(prodotto && prodotto.prodottoId);
-  const rif = !daMagazzino && prodotto && prodotto.riferimentoRiga;
-  const numero = daMagazzino
-    ? ''
-    : numeroFileEtichetta((prodotto && prodotto.numeroRegistrazioneLetto) || (rif && rif.numeroRegistrazione) || '');
-  const nomeScheda = daMagazzino ? '' : String((rif && rif.nomeProdotto) || '').trim();
+  const rif = prodotto && prodotto.riferimentoRiga;
+  const numero = numeroFileEtichetta(
+    (prodotto && prodotto.numeroRegistrazioneLetto) || (rif && rif.numeroRegistrazione) || ''
+  );
+  const nomeScheda = String((rif && rif.nomeProdotto) || '').trim();
   if (numero) nodo.setAttribute('data-numero-registrazione', numero);
   else nodo.removeAttribute('data-numero-registrazione');
   if (nomeScheda) nodo.setAttribute('data-nome-scheda', nomeScheda);
@@ -368,6 +409,146 @@ function leggiProdottiMiscelaDalForm() {
   return rows;
 }
 
+/**
+ * Ettari del terreno selezionato nel form lavoro (da window.lavoriState se c'è).
+ * @returns {number|null}
+ */
+export function ettariTerrenoLavoroDalForm(state) {
+  const terrenoId = document.getElementById('lavoro-terreno')?.value || '';
+  if (!terrenoId) return null;
+  const sorgente = state
+    || (typeof window !== 'undefined' ? window.lavoriState : null)
+    || {};
+  const terreno = (sorgente.terreniList || []).find((t) => t && t.id === terrenoId);
+  const ha = terreno && terreno.superficie != null ? Number(terreno.superficie) : null;
+  return Number.isFinite(ha) && ha > 0 ? ha : null;
+}
+
+export function colturaTerrenoLavoroDalForm(state) {
+  const terrenoId = document.getElementById('lavoro-terreno')?.value || '';
+  if (!terrenoId) return '';
+  const sorgente = state
+    || (typeof window !== 'undefined' ? window.lavoriState : null)
+    || {};
+  const terreno = (sorgente.terreniList || []).find((t) => t && t.id === terrenoId);
+  return terreno && terreno.coltura ? String(terreno.coltura).trim() : '';
+}
+
+/**
+ * Riempie l'altro campo acqua. Il campo scritto per ultimo comanda:
+ * non sovrascrive il valore che l'utente sta scrivendo.
+ * @param {'ha'|'tot'|null} sorgente
+ * @param {number|null} [ettari]
+ */
+export function ricalcolaAcquaCampiLavoro(sorgente, ettari) {
+  const perHa = document.getElementById('lavoro-acqua-hl-ha');
+  const tot = document.getElementById('lavoro-acqua-hl-tot');
+  if (!perHa || !tot) return null;
+  const ha = ettari != null ? numeroFinito(ettari) : ettariTerrenoLavoroDalForm();
+  const acqua = calcolaAcqua({
+    ettari: ha,
+    ettolitriPerEttaro: sorgente === 'tot' ? null : perHa.value,
+    ettolitriTotali: sorgente === 'ha' ? null : tot.value
+  });
+  // 2 decimali come chiesto sul form lavoro
+  const perHaOut = acqua.ettolitriPerEttaro != null ? arrotonda(acqua.ettolitriPerEttaro, 2) : null;
+  const totOut = acqua.ettolitriTotali != null ? arrotonda(acqua.ettolitriTotali, 2) : null;
+  if (sorgente !== 'ha' && perHaOut != null && document.activeElement !== perHa) {
+    perHa.value = valoreInputNumerico(perHaOut);
+  }
+  if (sorgente !== 'tot' && totOut != null && document.activeElement !== tot) {
+    tot.value = valoreInputNumerico(totOut);
+  }
+  return { ettolitriPerEttaro: perHaOut, ettolitriTotali: totOut };
+}
+
+function notaAcquaEtichetta(testo) {
+  let el = document.getElementById('lavoro-acqua-nota-etichetta');
+  const perHa = document.getElementById('lavoro-acqua-hl-ha');
+  if (!el && perHa && perHa.parentElement) {
+    el = document.createElement('small');
+    el.id = 'lavoro-acqua-nota-etichetta';
+    el.style.cssText = 'color:#666;font-size:12px;margin-top:5px;display:block;';
+    perHa.parentElement.appendChild(el);
+  }
+  if (el) el.textContent = testo || '';
+}
+
+/**
+ * Volume d'acqua dell'etichetta per la coltura → ettolitri per ettaro.
+ * Accetta l/ha (divide per 100) oppure hl/ha. Un solo valore univoco, altrimenti null.
+ * @returns {number|null}
+ */
+export function volumeAcquaEtichettaInHlHa(scheda, coltura, vocabolario) {
+  if (!scheda) return null;
+  const nome = String(coltura || '').trim();
+  const righe = nome ? righePerColtura(scheda, nome, vocabolario || null) : [];
+  const fonti = righe.length ? righe : (Array.isArray(scheda.righe) ? scheda.righe : []);
+  const valori = [];
+  fonti.forEach((riga) => {
+    (riga.volume_acqua || riga.volumeAcqua || []).forEach((v) => {
+      if (!v) return;
+      const min = numeroFinito(v.min);
+      const max = numeroFinito(v.max);
+      const n = min != null ? min : max;
+      if (n == null) return;
+      if (min != null && max != null && Math.abs(min - max) > 1e-9) return;
+      const unita = String(v.unita || 'l/ha').toLowerCase().replace(/\s+/g, '');
+      let hl = null;
+      if (unita === 'l/ha' || unita === 'lt/ha' || unita === 'litri/ha') hl = arrotonda(n / 100, 2);
+      else if (unita === 'hl/ha' || unita === 'ettolitri/ha') hl = arrotonda(n, 2);
+      if (hl != null) valori.push(hl);
+    });
+  });
+  const unici = Array.from(new Set(valori.map((v) => String(v))));
+  if (unici.length !== 1) return null;
+  return numeroFinito(unici[0]);
+}
+
+/**
+ * Propone gli hl/ha dall'etichetta solo se il campo è vuoto.
+ * @returns {number|null} valore proposto, o null
+ */
+export function proponiAcquaDaEtichettaSeVuoto(scheda, coltura, vocabolario) {
+  const perHa = document.getElementById('lavoro-acqua-hl-ha');
+  if (!perHa || String(perHa.value || '').trim()) {
+    return null;
+  }
+  const hl = volumeAcquaEtichettaInHlHa(scheda, coltura, vocabolario);
+  if (hl == null) return null;
+  perHa.value = valoreInputNumerico(hl);
+  notaAcquaEtichetta('dall\'etichetta');
+  ricalcolaAcquaCampiLavoro('ha');
+  return hl;
+}
+
+export function bindAcquaCampiLavoro() {
+  const perHa = document.getElementById('lavoro-acqua-hl-ha');
+  const tot = document.getElementById('lavoro-acqua-hl-tot');
+  if (!perHa || !tot || perHa.dataset.acquaLavoroBound === '1') return;
+  perHa.dataset.acquaLavoroBound = '1';
+  const toccaHa = () => {
+    notaAcquaEtichetta('');
+    ricalcolaAcquaCampiLavoro('ha');
+  };
+  const toccaTot = () => {
+    notaAcquaEtichetta('');
+    ricalcolaAcquaCampiLavoro('tot');
+  };
+  perHa.addEventListener('input', toccaHa);
+  tot.addEventListener('input', toccaTot);
+  const terreno = document.getElementById('lavoro-terreno');
+  if (terreno && terreno.dataset.acquaLavoroBound !== '1') {
+    terreno.dataset.acquaLavoroBound = '1';
+    terreno.addEventListener('change', () => {
+      const haVal = String(perHa.value || '').trim();
+      const totVal = String(tot.value || '').trim();
+      if (haVal) ricalcolaAcquaCampiLavoro('ha');
+      else if (totVal) ricalcolaAcquaCampiLavoro('tot');
+    });
+  }
+}
+
 export function componiMiscelaDalForm(ettari, attrezzo) {
   const quintali = attrezzo && attrezzo.capacitaBotteQuintali != null ? attrezzo.capacitaBotteQuintali : null;
   return calcolaMiscela({
@@ -414,10 +595,10 @@ export function scriviMiscelaNelForm(miscela) {
 }
 
 function attributiLegameHtml(p) {
-  if (p && p.prodottoId) return '';
   const rif = p && p.riferimentoRiga;
   const numero = numeroFileEtichetta((p && p.numeroRegistrazioneLetto) || (rif && rif.numeroRegistrazione) || '');
   const nomeScheda = String((rif && rif.nomeProdotto) || '').trim();
+  if (!numero && !nomeScheda) return '';
   return ' data-numero-registrazione="' + esc(numero) + '" data-nome-scheda="' + esc(nomeScheda) + '"';
 }
 
@@ -560,12 +741,53 @@ function scriviNomeScelto(nodo, nomeScheda) {
   }
 }
 
+function prodottoIdRigaLeggiScheda(nodo) {
+  if (!nodo) return '';
+  if (nodo.getAttribute && nodo.getAttribute('data-extra') != null) {
+    return String(nodo.getAttribute('data-prodotto-id') || '').trim();
+  }
+  return String(document.getElementById('lavoro-miscela-prodotto')?.value || '').trim();
+}
+
+function utentePuoSalvareAnagraficaMagazzino() {
+  try {
+    const tony = typeof window !== 'undefined' && window.Tony && window.Tony.context
+      ? window.Tony.context.utente_corrente
+      : null;
+    const ruoli = (tony && Array.isArray(tony.ruoli) ? tony.ruoli : [])
+      .map((r) => String(r || '').toLowerCase());
+    if (ruoli.includes('manager') || ruoli.includes('amministratore')) return true;
+  } catch (e) { /* ignora */ }
+  // Gestione lavori è già riservata a manager/admin: in dubbio proponi.
+  return true;
+}
+
+async function proponiSalvataggioNumeroSuMagazzino(prodottoId, numero, nomeScheda) {
+  if (!prodottoId || !numero || !utentePuoSalvareAnagraficaMagazzino()) return;
+  const ok = typeof window !== 'undefined' && typeof window.confirm === 'function'
+    ? window.confirm(
+      'Vuoi salvare il numero di registrazione'
+      + (nomeScheda ? ' di «' + nomeScheda + '»' : '')
+      + ' anche sul prodotto in magazzino? La volta dopo si aggancia da solo.'
+    )
+    : false;
+  if (!ok) return;
+  try {
+    const { updateProdotto } = await import('../../modules/magazzino/services/prodotti-service.js');
+    await updateProdotto(prodottoId, { numeroRegistrazione: numero });
+  } catch (e) {
+    console.warn('[miscela-lavoro] salvataggio numero su magazzino', e);
+  }
+}
+
 async function applicaProdottoScelto(prodotto) {
   if (!prodotto) return;
   const numero = numeroFileEtichetta(prodotto.numeroRegistrazione);
   const nomeScheda = String(prodotto.denominazione || '').trim();
   const nodo = rigaLeggiScheda || document.getElementById('lavoro-miscela-nome');
-  scriviNomeScelto(nodo, nomeScheda);
+  const prodottoId = prodottoIdRigaLeggiScheda(nodo);
+  // Sul magazzino non si rinomina la riga: resta il nome di magazzino.
+  if (!prodottoId) scriviNomeScelto(nodo, nomeScheda);
   scriviLegameSulNodo(nodo, {
     numeroRegistrazioneLetto: numero || null,
     riferimentoRiga: {
@@ -575,11 +797,14 @@ async function applicaProdottoScelto(prodotto) {
     }
   });
   let scheda = null;
+  let vocabolario = null;
   try {
     scheda = numero ? await caricaSchedaEtichetta(numero) : null;
     if (scheda) {
-      const vocabolario = await caricaVocabolarioColture();
-      preparaEtichetta({ scheda, coltura: '', vocabolario, avversitaScelta: '' });
+      vocabolario = await caricaVocabolarioColture();
+      const coltura = colturaTerrenoLavoroDalForm();
+      preparaEtichetta({ scheda, coltura, vocabolario, avversitaScelta: '' });
+      proponiAcquaDaEtichettaSeVuoto(scheda, coltura, vocabolario);
     }
   } catch (e) {
     scheda = null;
@@ -592,6 +817,9 @@ async function applicaProdottoScelto(prodotto) {
       colturaScheda: ''
     }
   }, scheda));
+  if (prodottoId && numero) {
+    await proponiSalvataggioNumeroSuMagazzino(prodottoId, numero, nomeScheda);
+  }
   const dose = document.getElementById('lavoro-miscela-dose-ha');
   if (dose) dose.dispatchEvent(new Event('change', { bubbles: true }));
 }
@@ -624,18 +852,18 @@ export function attaccaLeggiSchedaLavoro() {
     const btn = nodo.closest('.btn-leggi-scheda');
     if (!btn || !section.contains(btn)) return;
     const tr = btn.closest('tr[data-extra]');
-    const giaAgganciata = tr && (
-      String(tr.getAttribute('data-numero-registrazione') || '').trim()
-      || String(tr.getAttribute('data-nome-scheda') || '').trim()
-    );
-    if (tr && String(tr.getAttribute('data-prodotto-id') || '').trim() && !giaAgganciata) {
-      scriviEsitoLavoro('<p>Questo prodotto arriva dal magazzino: il numero già in anagrafica non si sostituisce.</p>');
-      return;
-    }
     rigaLeggiScheda = tr || null;
-    const nome = tr
-      ? String(tr.getAttribute('data-nome') || '').trim()
-      : String(document.getElementById('lavoro-miscela-nome')?.value || '').trim();
+    let nome = '';
+    if (tr) {
+      nome = String(tr.getAttribute('data-nome') || '').trim();
+    } else {
+      const idMag = String(document.getElementById('lavoro-miscela-prodotto')?.value || '').trim();
+      const sel = document.getElementById('lavoro-miscela-prodotto');
+      const nomeMag = idMag && sel && sel.selectedIndex >= 0
+        ? String(sel.options[sel.selectedIndex].text || '').trim()
+        : '';
+      nome = nomeMag || String(document.getElementById('lavoro-miscela-nome')?.value || '').trim();
+    }
     cercaEDisegna(nome);
   });
 }
@@ -645,6 +873,7 @@ export function installaMiscelaLavoro(opts = {}) {
   if (!form || form.dataset.miscelaRegistro === '1') return;
   form.dataset.miscelaRegistro = '1';
   attaccaLeggiSchedaLavoro();
+  bindAcquaCampiLavoro();
   const nota = document.getElementById('lavoro-miscela-nota');
   if (nota) nota.textContent = NOTA_REGISTRO_PRIVATO;
   form.addEventListener('change', (e) => {
@@ -694,8 +923,7 @@ export function installaMiscelaLavoro(opts = {}) {
       tr.setAttribute('data-dose-hl', (sel?.selectedOptions?.[0]?.getAttribute('data-dose-hl')) || '');
       tr.setAttribute('data-avversita', avversitaScelta);
       const nomeNodo = document.getElementById('lavoro-miscela-nome');
-      if (id) scriviLegameSulNodo(nomeNodo, null);
-      else copiaLegameTraNodi(nomeNodo, tr);
+      copiaLegameTraNodi(nomeNodo, tr);
       tr.innerHTML = celleExtraMiscela({ nome, dosePerEttaro: dose, avversita: avversitaScelta });
       tbody.appendChild(tr);
       puliscaCampiMiscela();

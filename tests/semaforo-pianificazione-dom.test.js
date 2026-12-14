@@ -490,9 +490,11 @@ describe('diario carenza', () => {
     sel.innerHTML = '<option value="">— Nessun prodotto —</option><option value="p1">Prodotto a magazzino</option>';
     sel.value = 'p1';
     document.getElementById('lavoro-miscela-nome').setAttribute('data-numero-registrazione', '008601');
+    document.getElementById('lavoro-miscela-nome').setAttribute('data-nome-scheda', 'FOLPAN 80 WDG');
     const daMagazzino = componiMiscelaDalForm(1, null).prodotti[0];
     expect(daMagazzino.prodottoId).toBe('p1');
-    expect(daMagazzino.numeroRegistrazioneLetto).toBeUndefined();
+    // Anche sul magazzino il numero scelto con «Leggi scheda» resta sulla riga.
+    expect(daMagazzino.numeroRegistrazioneLetto).toBe('008601');
   });
 
   it('dopo Scegli, Leggi scheda riapre la ricerca anche sulla riga già agganciata', async () => {
@@ -524,7 +526,10 @@ describe('diario carenza', () => {
 
     tbody.innerHTML = '<tr data-extra="1" data-prodotto-id="mag-1" data-nome="Prodotto a magazzino"><td><button type="button" class="btn btn-sm btn-secondary btn-leggi-scheda">Leggi scheda</button></td></tr>';
     tbody.querySelector('.btn-leggi-scheda').click();
-    expect(document.getElementById('lavoro-scheda-esito').textContent).toContain('arriva dal magazzino');
+    await vi.waitFor(() => {
+      expect(document.getElementById('lavoro-scheda-esito').textContent).toMatch(/Cerco|indice|Scegli|non si legge|Indica/i);
+    });
+    expect(document.getElementById('lavoro-scheda-esito').textContent).not.toContain('arriva dal magazzino');
   });
 
   it('cambiare il nome a mano stacca il legame e il semaforo torna grigio', async () => {
@@ -648,8 +653,9 @@ describe('diario carenza', () => {
     const extra = document.querySelector('#tbody-miscela-lavoro tr[data-extra]');
     expect(extra.getAttribute('data-prodotto-id')).toBe('p1');
     expect(extra.getAttribute('data-nome')).toBe('Prodotto a magazzino');
-    expect(extra.getAttribute('data-numero-registrazione')).toBeNull();
-    expect(extra.getAttribute('data-nome-scheda')).toBeNull();
+    // Il legame scelto con «Leggi scheda» passa sulla riga di magazzino.
+    expect(extra.getAttribute('data-numero-registrazione')).toBe('008601');
+    expect(extra.getAttribute('data-nome-scheda')).toBe('FOLPAN 80 WDG');
     expect(nome.getAttribute('data-numero-registrazione')).toBeNull();
   });
 

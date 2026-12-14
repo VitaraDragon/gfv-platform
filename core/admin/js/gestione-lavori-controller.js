@@ -15,7 +15,10 @@ import {
     filterTipiLavoroNascondiTipiGenericiTrattamenti,
     isCategoriaTrattamentiFitosanitari
 } from '../../config/trattamenti-lavoro-defaults.js';
-import { notificaSezioneMiscelaSeVisibile } from '../../../shared/js/registro-trattamenti-lavoro.js';
+import {
+    chiaveNomeTipoLavoro,
+    notificaSezioneMiscelaSeVisibile
+} from '../../../shared/js/registro-trattamenti-lavoro.js';
 
 import {
     dateLikeToIsoDateString,
@@ -2016,24 +2019,33 @@ export function populateTipoLavoroDropdown(
         return;
     }
 
-    let effectiveSelectedValue = selectedValue
-        || (previousTipo && tipiFiltrati.some((t) => t.nome === previousTipo) ? previousTipo : null);
+    const matchNomeInLista = (nome) => {
+        const chiave = chiaveNomeTipoLavoro(nome);
+        if (!chiave) return null;
+        const trovato = tipiFiltrati.find((t) => chiaveNomeTipoLavoro(t && t.nome) === chiave);
+        return trovato ? trovato.nome : null;
+    };
+    let effectiveSelectedValue = matchNomeInLista(selectedValue)
+        || matchNomeInLista(previousTipo)
+        || null;
     if (!effectiveSelectedValue && isCategoriaTrattamentiFitosanitari(categoriaId, categorieLavoriPrincipali, sottocategorieLavoriMap)) {
-        const matchDefault = tipiFiltrati.find(t => (t.nome || '') === DEFAULT_TIPO_LAVORO_TRATTAMENTO_GENERICO);
-        if (matchDefault) {
-            effectiveSelectedValue = matchDefault.nome;
-        }
+        // Predefinito catalogo, se presente nella lista filtrata; altrimenti resta il placeholder.
+        effectiveSelectedValue = matchNomeInLista(DEFAULT_TIPO_LAVORO_TRATTAMENTO_GENERICO);
     }
+    // Se non c'è un ripristino né un predefinito: resta sul placeholder, mai sulla prima voce.
     
     tipiFiltrati.forEach(tipo => {
         const option = document.createElement('option');
         option.value = tipo.nome; // Usa nome per retrocompatibilità con lavori esistenti
         option.textContent = tipo.nome;
-        if (effectiveSelectedValue === tipo.nome) {
+        if (effectiveSelectedValue && chiaveNomeTipoLavoro(effectiveSelectedValue) === chiaveNomeTipoLavoro(tipo.nome)) {
             option.selected = true;
         }
         select.appendChild(option);
     });
+    if (!effectiveSelectedValue) {
+        select.value = '';
+    }
     syncRequiredConVisibilita(document.getElementById('lavoro-form'));
     notificaSezioneMiscelaSeVisibile();
 }
