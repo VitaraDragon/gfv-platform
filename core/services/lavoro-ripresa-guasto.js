@@ -15,14 +15,23 @@ import { isGuastoAttivo, isGuastoChiuso } from './guasto-stati.js';
 /** Marcatore testabile: la pagina lo sostituisce con deleteField(). */
 export const AZZERA_CAMPO = Object.freeze({ __delete: true });
 
-export const STATI_SELECT_MODIFICA = Object.freeze([
+/** Stati sempre selezionabili in Modifica (senza in_standby). */
+export const STATI_SELECT_MODIFICA_BASE = Object.freeze([
   'da_pianificare',
   'assegnato',
   'in_corso',
   'sospeso',
-  'in_standby',
   'completato',
   'annullato'
+]);
+
+/**
+ * Tutti gli stati che la select può mostrare, incluso in_standby
+ * (visibile e salvabile solo se il lavoro è già in_standby).
+ */
+export const STATI_SELECT_MODIFICA = Object.freeze([
+  ...STATI_SELECT_MODIFICA_BASE,
+  'in_standby'
 ]);
 
 const MOTIVI_STORICI = Object.freeze(['Guasto macchina grave', 'Segnalazione grave']);
@@ -213,12 +222,23 @@ export function statoPerSelectModifica(stato) {
 
 /**
  * Messaggio se la select non ha uno stato ammesso. Stringa vuota = si può salvare.
+ * `in_standby` è accettato solo se lo stato originale del lavoro è già in_standby.
  * @param {string} valoreSelect
+ * @param {string} [statoOriginale]
  * @returns {string}
  */
-export function erroreSalvataggioStato(valoreSelect) {
+export function erroreSalvataggioStato(valoreSelect, statoOriginale) {
   const v = testo(valoreSelect);
-  if (!v || v === '__non_valido__' || !STATI_SELECT_MODIFICA.includes(v)) {
+  if (!v || v === '__non_valido__') {
+    return 'Seleziona uno stato valido prima di salvare.';
+  }
+  if (v === 'in_standby') {
+    if (testo(statoOriginale).toLowerCase() !== 'in_standby') {
+      return 'Seleziona uno stato valido prima di salvare.';
+    }
+    return '';
+  }
+  if (!STATI_SELECT_MODIFICA_BASE.includes(v)) {
     return 'Seleziona uno stato valido prima di salvare.';
   }
   return '';

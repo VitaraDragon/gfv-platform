@@ -47,7 +47,7 @@ import {
     resolvePreserveCascadeSelection,
 } from '../../js/lavoro-cascade-filters.js';
 import { resolveRequiredSkillsForLavoro } from '../../config/manodopera-skills-config.js';
-import { calcolaGiorniEffettiviLavoro } from './lavoro-giorni-effettivi.js';
+import { calcolaGiorniEffettiviLavoro, testoGiorniPrevistiLavoro } from './lavoro-giorni-effettivi.js';
 import {
     evaluateEquipaggioMinimo,
     resolvePrevistiOperaioIds
@@ -840,14 +840,6 @@ function scriviValoreStat(id, testo, mancanti) {
  * @returns {Date|null}
  */
 const CELLA_VUOTA = '—';
-
-function testoGiorniPrevistiLavoro(giorniEffettivi, durataPrevista) {
-    if (giorniEffettivi == null || !durataPrevista) return '';
-    let testo = `Giorno ${giorniEffettivi} su ${durataPrevista} previsto`;
-    const rimanenti = durataPrevista - giorniEffettivi;
-    if (rimanenti > 0) testo += ` · ne restano ${rimanenti}`;
-    return testo;
-}
 
 function giornoLocale(value) {
     const data = value instanceof Date

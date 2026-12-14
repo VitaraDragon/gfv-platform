@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { calcolaGiorniEffettiviLavoro } from '../../core/admin/js/lavoro-giorni-effettivi.js';
+import {
+  calcolaGiorniEffettiviLavoro,
+  testoGiorniPrevistiLavoro
+} from '../../core/admin/js/lavoro-giorni-effettivi.js';
 
 const giorno = (a, m, g) => new Date(a, m - 1, g);
 
@@ -64,5 +67,13 @@ describe('calcolaGiorniEffettiviLavoro', () => {
 
   it('senza dataInizio: null', () => {
     expect(calcolaGiorniEffettiviLavoro({ stato: 'in_corso' })).toBe(null);
+  });
+});
+
+describe('testoGiorniPrevistiLavoro', () => {
+  it('formatta giorno e rimanenti; vuoto se giorni null', () => {
+    expect(testoGiorniPrevistiLavoro(2, 5)).toBe('Giorno 2 su 5 previsto · ne restano 3');
+    expect(testoGiorniPrevistiLavoro(5, 5)).toBe('Giorno 5 su 5 previsto');
+    expect(testoGiorniPrevistiLavoro(null, 5)).toBe('');
   });
 });

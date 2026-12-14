@@ -827,6 +827,10 @@
             isFeatureEnabled,
             publishFeatureFlags
         } from '../config/feature-flags.js';
+        import {
+            calcolaGiorniEffettiviLavoro,
+            testoGiorniPrevistiLavoro
+        } from './js/lavoro-giorni-effettivi.js';
 
         try {
             await window.GFVStandaloneReady;
@@ -1626,22 +1630,17 @@
                     
                     // Calcola stato progresso se non presente o se necessario ricalcolarlo
                     let statoProgresso = lavoro.statoProgresso;
-                    let giorniEffettivi = lavoro.giorniEffettivi || 0;
+                    let giorniEffettivi = null;
                     let giorniRimanenti = null;
                     
                     if (lavoro.dataInizio && lavoro.durataPrevista) {
-                        const dataInizio = lavoro.dataInizio instanceof Date 
-                            ? lavoro.dataInizio 
-                            : (lavoro.dataInizio?.toDate ? lavoro.dataInizio.toDate() : new Date(lavoro.dataInizio));
-                        const oggi = new Date();
-                        oggi.setHours(0, 0, 0, 0);
-                        dataInizio.setHours(0, 0, 0, 0);
-                        
-                        giorniEffettivi = Math.max(0, Math.floor((oggi - dataInizio) / (1000 * 60 * 60 * 24)) + 1); // +1 per includere oggi
-                        giorniRimanenti = Math.max(0, lavoro.durataPrevista - giorniEffettivi);
-                        
+                        giorniEffettivi = calcolaGiorniEffettiviLavoro(lavoro);
+                        giorniRimanenti = giorniEffettivi != null
+                            ? Math.max(0, lavoro.durataPrevista - giorniEffettivi)
+                            : null;
+
                         // Calcola stato progresso se non presente o se giorni sono cambiati
-                        if (!statoProgresso || giorniEffettivi !== (lavoro.giorniEffettivi || 0)) {
+                        if (giorniEffettivi != null && (!statoProgresso || giorniEffettivi !== (lavoro.giorniEffettivi || 0))) {
                             const percentualeTempo = ((giorniEffettivi - 1) / lavoro.durataPrevista) * 100;
                             const percentualeCompletamentoNum = parseFloat(percentuale);
                             const tolleranza = 10; // Tolleranza del 10%
@@ -1753,19 +1752,18 @@
                                 <span>Lavorato: ${parseFloat(superficieLavorata).toFixed(2)} ha</span>
                                 <span>Totale: ${parseFloat(superficieTotale).toFixed(2)} ha</span>
                             </div>
-                            ${lavoro.durataPrevista && lavoro.dataInizio ? `
+                            ${lavoro.durataPrevista && lavoro.dataInizio && lavoro.giorniEffettivi != null ? `
                                 <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                                     <div style="flex: 1; min-width: 200px;">
                                         <div style="font-size: 12px; color: #666; margin-bottom: 5px;">Tabella di marcia</div>
                                         <div style="display: flex; align-items: center; gap: 10px;">
                                             ${lavoro.statoProgresso ? `
                                                 <span class="badge badge-progresso-${lavoro.statoProgresso}">
-                                                    ${getStatoProgressoFormattato(lavoro.statoProgresso)}
+                                                    ${getStatoProgressoFormattato(lavoro.statoProgresso, { statoLavoro: lavoro.stato })}
                                                 </span>
                                             ` : ''}
                                             <span style="font-size: 12px; color: #666;">
-                                                ${lavoro.giorniEffettivi || 0} / ${lavoro.durataPrevista} giorni
-                                                ${lavoro.giorniRimanenti !== null && lavoro.giorniRimanenti >= 0 ? `(${lavoro.giorniRimanenti} rimanenti)` : ''}
+                                                ${testoGiorniPrevistiLavoro(lavoro.giorniEffettivi, lavoro.durataPrevista)}
                                             </span>
                                         </div>
                                     </div>
@@ -1900,7 +1898,12 @@
         }
 
         // Ottieni stato progresso formattato
-        function getStatoProgressoFormattato(statoProgresso) {
+        function getStatoProgressoFormattato(statoProgresso, options) {
+            const statoLavoro = options && options.statoLavoro;
+            const completato = statoLavoro === 'completato' || statoLavoro === 'completato_da_approvare';
+            if (statoProgresso === 'in_ritardo' && completato) {
+                return 'Completato in ritardo';
+            }
             const stati = {
                 'in_ritardo': '🔴 In ritardo',
                 'in_tempo': '🟢 In tempo',

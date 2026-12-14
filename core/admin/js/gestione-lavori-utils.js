@@ -7,7 +7,7 @@
 import { showStandaloneAlert } from '../../js/standalone-alert.js';
 import { calcolaGiorniEffettiviLavoro } from './lavoro-giorni-effettivi.js';
 
-export { calcolaGiorniEffettiviLavoro } from './lavoro-giorni-effettivi.js';
+export { calcolaGiorniEffettiviLavoro, testoGiorniPrevistiLavoro } from './lavoro-giorni-effettivi.js';
 
 // ============================================
 // FUNZIONI UTILITY GENERICHE

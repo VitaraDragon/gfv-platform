@@ -65,3 +65,17 @@ export function calcolaGiorniEffettiviLavoro(lavoro) {
   if (giorni <= 0) return null;
   return Math.max(1, giorni);
 }
+
+/**
+ * Testo «Giorno X su Y previsto · ne restano N» (Gestione lavori / Caposquadra).
+ * @param {number|null|undefined} giorniEffettivi
+ * @param {number|null|undefined} durataPrevista
+ * @returns {string}
+ */
+export function testoGiorniPrevistiLavoro(giorniEffettivi, durataPrevista) {
+  if (giorniEffettivi == null || !durataPrevista) return '';
+  let testo = `Giorno ${giorniEffettivi} su ${durataPrevista} previsto`;
+  const rimanenti = durataPrevista - giorniEffettivi;
+  if (rimanenti > 0) testo += ` · ne restano ${rimanenti}`;
+  return testo;
+}

@@ -26,7 +26,7 @@ const CATALOG = [
   { id: "tony", type: "module", name: "GFV Tony Avanzato", description: "Assistente IA operativo", monthly: 5 },
   { id: "report", type: "module", name: "GFV Modulo Report", description: "Report e sintesi aziendali", monthly: 5 },
   { id: "meteo", type: "module", name: "GFV Modulo Meteo", description: "Meteo sede e terreni", monthly: 1 },
-  { id: "trattamenti", type: "module", name: "GFV Modulo Trattamenti", description: "Trattamenti fitosanitari: registro unico aziendale, scaricamento Excel/PDF e schede etichetta", monthly: 4 },
+  { id: "trattamenti", type: "module", name: "GFV Modulo Trattamenti", description: "Trattamenti fitosanitari: elenco unico dei trattamenti dell'azienda, scaricamento Excel/PDF e schede etichetta", monthly: 4 },
   { id: "vigneto-operativo", type: "bundle", name: "GFV Bundle Viticoltore Operativo", description: "Vigneto + Manodopera + Magazzino", monthly: 10 },
   { id: "operativo-vigneto", type: "bundle", name: "GFV Bundle Viticoltore Campo", description: "Vigneto + Manodopera + Parco Macchine", monthly: 10 },
   { id: "frutteto-operativo", type: "bundle", name: "GFV Bundle Frutteto Operativo", description: "Frutteto + Manodopera + Magazzino", monthly: 10 },
