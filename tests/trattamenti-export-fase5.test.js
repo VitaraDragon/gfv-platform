@@ -284,6 +284,12 @@ describe('formule, filtri e campi della riga', () => {
     expect(doc.chiusura[1]).toContain(FONTE_OPEN_DATA_FITOSANITARI);
     expect(doc.chiusura[1]).toContain('16/11/2026');
     expect(NOTA_EXPORT_PRIVATO).toBe('Registro privato. GFV non invia nulla al SIAN.');
+    // Una sola volta: in chiusura sotto la tabella, non anche nel piè di pagina.
+    expect(doc.chiusura.filter((riga) => riga === NOTA_EXPORT_PRIVATO)).toHaveLength(1);
+    const pdfSrc = leggi('modules/trattamenti/js/registro-export-file.js');
+    expect(pdfSrc).toContain('documento.chiusura');
+    expect(pdfSrc).not.toMatch(/doc\.text\(\s*NOTA_EXPORT_PRIVATO/);
+    expect(pdfSrc).not.toMatch(/pageHeight\s*-\s*8/);
   });
 });
 

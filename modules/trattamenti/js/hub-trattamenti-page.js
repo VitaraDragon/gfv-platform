@@ -15,6 +15,11 @@ import {
   TESTO_HUB_TRATTAMENTI_NON_DISPONIBILE
 } from '../../../shared/js/modulo-trattamenti-gate.js';
 import {
+  etichettaOperatoreLista,
+  risolviNomeUtente,
+  risolviNomiOperatoriExport
+} from '../../../shared/js/registro-operatore.js';
+import {
   filtraRegistroUnico,
   kpiRegistroUnico,
   opzioniFiltroRegistro
@@ -67,6 +72,24 @@ function etichettaFonte(fonte) {
 function testoOTrattino(value) {
   const pulito = String(value || '').trim();
   return pulito || '—';
+}
+
+/**
+ * Risolve gli uid in nome (stessa logica export). Mai uid in tabella: senza nome → «—».
+ * @param {object[]} righe
+ * @returns {Promise<object[]>}
+ */
+export async function risolviOperatoriHub(righe) {
+  const lista = Array.isArray(righe) ? righe : [];
+  const grezzi = lista.map((riga) => (riga && riga.operatore) || '');
+  const nomi = await risolviNomiOperatoriExport(grezzi, risolviNomeUtente);
+  return lista.map((riga) => {
+    if (!riga) return riga;
+    const etichetta = etichettaOperatoreLista(riga.operatore, nomi);
+    return Object.assign({}, riga, {
+      operatore: etichetta === '—' ? '' : etichetta
+    });
+  });
 }
 
 /**
@@ -398,7 +421,7 @@ export async function avviaHubTrattamenti() {
     }
 
     try {
-      tutteLeRighe = await leggiRegistroUnico();
+      tutteLeRighe = await risolviOperatoriHub(await leggiRegistroUnico());
     } catch (err) {
       console.error('[trattamenti-hub] lettura registro', err);
       tutteLeRighe = [];

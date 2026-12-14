@@ -6,7 +6,6 @@
 
 import { aziendaDaTenant } from '../../../shared/js/registro-trattamenti.js';
 import { risolviNomeUtente, risolviNomiOperatoriExport } from '../../../shared/js/registro-operatore.js';
-import { NOTA_EXPORT_PRIVATO } from '../services/registro-unico-export.js';
 import {
   dataLetturaRighe,
   operatoriGrezziExport,
@@ -141,15 +140,8 @@ async function scriviPdf(documento) {
   disegna(documento.intestazioni || [], 7, true);
   (documento.righe || []).forEach((riga) => disegna(riga, 7, false));
   y += 3;
+  // Nota SIAN e attribuzione Open Data: solo in chiusura sotto la tabella (niente piè di pagina).
   (documento.chiusura || []).forEach((riga) => scriviRighe(riga, 8, false));
-
-  const pagine = doc.internal.getNumberOfPages();
-  for (let i = 1; i <= pagine; i += 1) {
-    doc.setPage(i);
-    doc.setFontSize(8);
-    doc.setFont('helvetica', 'normal');
-    doc.text(NOTA_EXPORT_PRIVATO, margin, pageHeight - 8);
-  }
   scaricaBlob(doc.output('blob'), documento.nomeFile + '.pdf');
 }
 

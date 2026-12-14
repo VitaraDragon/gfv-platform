@@ -36,6 +36,18 @@ export function etichettaOperatoreExport(valore, nomiPerId = {}) {
 }
 
 /**
+ * Etichetta per liste/hub: mai uid grezzo. Senza nome risolto → «—».
+ * @param {*} valore
+ * @param {Map|Object} [nomiPerId]
+ * @returns {string}
+ */
+export function etichettaOperatoreLista(valore, nomiPerId = {}) {
+  const etichetta = etichettaOperatoreExport(valore, nomiPerId);
+  if (!etichetta || etichetta === OPERATORE_NON_DISPONIBILE) return '—';
+  return etichetta;
+}
+
+/**
  * Risolve gli uid in nomi per l'export. Se la lookup restituisce ancora l'uid o fallisce → fallback.
  * @param {string[]} valori
  * @param {(id: string) => Promise<string>} [risolviNome]
