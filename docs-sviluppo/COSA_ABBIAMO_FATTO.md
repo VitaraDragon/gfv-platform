@@ -1,6 +1,13 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-14 — Fix PR #689 pelle + Tony hub trattamenti.**
+**Ultimo aggiornamento documentazione: 2026-12-14 — Hotfix backtick prompt trattamenti in functions/index.js.**
+
+## 2026-12-14 — Hotfix: backtick in SYSTEM_INSTRUCTION_ADVANCED (deploy tonyAsk)
+
+Su `hotfix/functions-backtick-trattamenti` da `c80bc497`. Nessun deploy da questa PR. Rules/indici/Stripe/`simulator/manifest.json` non toccati.
+
+- Causa: in `functions/index.js` la riga hub Trattamenti usava `` `trattamenti` `` dentro il template literal → `SyntaxError` al deploy di `tonyAsk`/`tonyAskStream`.
+- Fix: apici semplici; CI `static-import-guard` aggiunge `node --check` su tutti i `.js` in `functions/` (escluso `node_modules`).
 
 ## 2026-12-14 — Fix PR #689: pelle `requireManagerOrAdmin` + Tony PAGE_MAP hub
 
