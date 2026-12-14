@@ -55,3 +55,7 @@ Ingresso 📷 chat (`document-capture.js`), non la lista archivio. CF `tonyExtra
 ## Permessi
 
 Di solito Manager/Amministratore per modifiche sensibili; verificare su installazioni con ruoli custom.
+
+## Gate modulo Trattamenti
+
+`modules/magazzino/services/trattamento-scarico-magazzino-service.js`: con `params.categoria === 'trattamenti'` (`categoriaRegistro` dal form) e `isModuloTrattamentiAttivoAsync()` falso restituisce `{ movimentoIds, saltato: true }`; le concimazioni non passano dal gate. `shared/js/scarico-magazzino-ui.js` nasconde la casella `trattamento-registra-scarico-magazzino` per `categoria: 'trattamenti'` senza modulo. Vedi `TRATTAMENTI/tony/guida-tecnica.md`.

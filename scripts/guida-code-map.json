@@ -8,6 +8,7 @@
     "FRUTTETO",
     "SEMINATIVO",
     "ORTICOLE",
+    "TRATTAMENTI",
     "CONTO_TERZI",
     "PARCO_MACCHINE",
     "METEO",
@@ -62,9 +63,10 @@
       "prefix": "core/admin/abbonamento",
       "modules": [
         "CORE",
-        "MANODOPERA"
+        "MANODOPERA",
+        "TRATTAMENTI"
       ],
-      "label": "Abbonamento, moduli e migrazione Manodopera"
+      "label": "Abbonamento, moduli (Trattamenti incluso) e migrazione Manodopera"
     },
     {
       "prefix": "core/services/tenant-service.js",
@@ -247,16 +249,18 @@
     {
       "prefix": "core/config/tony-form-mapping.js",
       "modules": [
-        "TONY"
+        "TONY",
+        "TRATTAMENTI"
       ],
-      "label": "Treasure Map form Tony"
+      "label": "Treasure Map form Tony (campi miscela con richiedeModuloTrattamenti)"
     },
     {
       "prefix": "core/js/tony-form-injector.js",
       "modules": [
-        "TONY"
+        "TONY",
+        "TRATTAMENTI"
       ],
-      "label": "Inject form Tony"
+      "label": "Inject form Tony (salta i campi che richiedono il modulo Trattamenti)"
     },
     {
       "prefix": "core/js/tony-form-save-local.js",
@@ -313,17 +317,19 @@
     {
       "prefix": "core/admin/gestione-lavori",
       "modules": [
-        "MANODOPERA"
+        "MANODOPERA",
+        "TRATTAMENTI"
       ],
-      "label": "Gestione lavori manager"
+      "label": "Gestione lavori manager (miscela vs «Prodotti usati» con gate modulo Trattamenti)"
     },
     {
       "prefix": "core/admin/js/gestione-lavori-",
       "modules": [
         "MANODOPERA",
-        "CORE"
+        "CORE",
+        "TRATTAMENTI"
       ],
-      "label": "Gestione lavori manager (controller, eventi, utils: modale Crea/Modifica, macchine, ore in ore e minuti)"
+      "label": "Gestione lavori manager (controller, eventi, utils: modale Crea/Modifica, macchine, ore in ore e minuti; miscela vs Prodotti usati)"
     },
     {
       "prefix": "core/services/lavori-service.js",
@@ -364,9 +370,10 @@
     {
       "prefix": "core/admin/gestione-operai",
       "modules": [
-        "MANODOPERA"
+        "MANODOPERA",
+        "TRATTAMENTI"
       ],
-      "label": "Operai"
+      "label": "Operai (Scheda competenze: numero patentino con modulo Trattamenti)"
     },
     {
       "prefix": "core/admin/validazione-ore",
@@ -459,7 +466,8 @@
       "modules": [
         "VIGNETO",
         "FRUTTETO",
-        "SEMINATIVO"
+        "SEMINATIVO",
+        "TRATTAMENTI"
       ],
       "label": "Registro trattamenti condiviso (etichetta e semaforo)"
     },
@@ -945,9 +953,10 @@
       "prefix": "functions/module-trial.js",
       "modules": [
         "CORE",
-        "MAGAZZINO"
+        "MAGAZZINO",
+        "TRATTAMENTI"
       ],
-      "label": "Trial moduli 30gg"
+      "label": "Trial moduli 30gg (include trattamenti)"
     },
     {
       "includes": "giacenza-utils",
@@ -1239,9 +1248,10 @@
     {
       "prefix": "core/admin/js/gestione-macchine-events",
       "modules": [
-        "PARCO_MACCHINE"
+        "PARCO_MACCHINE",
+        "TRATTAMENTI"
       ],
-      "label": "Gestione macchine: salvataggio scheda e storico guasti del mezzo"
+      "label": "Gestione macchine: salvataggio scheda, storico guasti, data controllo funzionale"
     },
     {
       "prefix": "core/js/dashboard-tony-briefing-text",
@@ -1827,9 +1837,10 @@
       "prefix": "core/config/subscription-plans.js",
       "modules": [
         "CORE",
-        "ORTICOLE"
+        "ORTICOLE",
+        "TRATTAMENTI"
       ],
-      "label": "Piani Free/Base, resolveTenantPlanId (#289)"
+      "label": "Piani Free/Base, resolveTenantPlanId (#289); modulo Trattamenti 4 €/mese (#682)"
     },
     {
       "prefix": "tests/accetta-invito",
@@ -2152,16 +2163,18 @@
     {
       "prefix": "functions/config/tony-landing-kb",
       "modules": [
-        "INTERSEZIONI"
+        "INTERSEZIONI",
+        "TRATTAMENTI"
       ],
-      "label": "Tony della landing: base di conoscenza generata (non app)"
+      "label": "Tony landing: base di conoscenza (Trattamenti)"
     },
     {
       "prefix": "functions/scripts/generate-tony-landing-kb.js",
       "modules": [
-        "INTERSEZIONI"
+        "INTERSEZIONI",
+        "TRATTAMENTI"
       ],
-      "label": "Generatore base di conoscenza Tony landing"
+      "label": "Generatore base di conoscenza landing (Trattamenti)"
     },
     {
       "prefix": "functions/scripts/anteprima-avvisi-tony-landing.cjs",
@@ -2590,17 +2603,19 @@
         "SEMINATIVO",
         "ORTICOLE",
         "MANODOPERA",
-        "CORE"
+        "CORE",
+        "TRATTAMENTI"
       ],
-      "label": "Avviso carenza su vendemmia, raccolte, Diario e modale lavoro"
+      "label": "Avviso carenza in raccolta (solo con modulo Trattamenti)"
     },
     {
       "prefix": "shared/js/trattamento-campo-from-lavoro.js",
       "modules": [
         "SEMINATIVO",
-        "ORTICOLE"
+        "ORTICOLE",
+        "TRATTAMENTI"
       ],
-      "label": "Record trattamento/concimazione di campo creato dal lavoro"
+      "label": "Record trattamento/concimazione di campo creato dal lavoro (trattamenti solo con modulo; concimazioni sempre)"
     },
     {
       "prefix": "shared/js/scarico-magazzino-ui.js",
@@ -2609,16 +2624,18 @@
         "VIGNETO",
         "FRUTTETO",
         "SEMINATIVO",
-        "ORTICOLE"
+        "ORTICOLE",
+        "TRATTAMENTI"
       ],
-      "label": "Checkbox scarico magazzino nei registri trattamento"
+      "label": "Casella scarico magazzino nei registri (trattamenti solo con modulo Trattamenti)"
     },
     {
       "prefix": "modules/trattamenti/",
       "modules": [
-        "CORE"
+        "CORE",
+        "TRATTAMENTI"
       ],
-      "label": "Hub e registro unico trattamenti (Fase 4, interruttore spento, sola lettura)"
+      "label": "Modulo Trattamenti (cartella): registro trattamenti aziendale in sola lettura, export Excel/PDF, schede etichetta, voce in dashboard"
     },
     {
       "prefix": "tests/report-periodo.test.js",
@@ -2630,44 +2647,57 @@
     {
       "prefix": "tests/trattamenti-registro-unico.test.js",
       "modules": [
-        "CORE"
+        "CORE",
+        "TRATTAMENTI"
       ],
-      "label": "Test registro unico trattamenti (Fase 4)"
+      "label": "Test registro unico trattamenti"
     },
     {
       "prefix": "tests/trattamenti-export-fase5.test.js",
       "modules": [
-        "CORE"
+        "CORE",
+        "TRATTAMENTI"
       ],
-      "label": "Test export base e registro UE/AGEA (Fase 5, interruttore spento)"
+      "label": "Test export base e registro UE/AGEA"
     },
     {
       "prefix": "shared/js/modulo-trattamenti-gate.js",
       "modules": [
-        "CORE"
+        "CORE",
+        "TRATTAMENTI",
+        "VIGNETO",
+        "FRUTTETO",
+        "SEMINATIVO",
+        "ORTICOLE",
+        "MAGAZZINO",
+        "MANODOPERA",
+        "INTERSEZIONI"
       ],
-      "label": "Modulo Trattamenti: gate unico isModuloTrattamentiAttivo, interruttore Opzione A spento (Fase 1)"
+      "label": "Gate modulo Trattamenti (Opzione A, interruttore acceso): con/senza modulo su lavoro, pagine coltura, hub, export, schede, scarico magazzino, avviso carenza; concimazioni escluse"
     },
     {
       "prefix": "shared/js/scheda-etichetta-contratto.js",
       "modules": [
-        "CORE"
+        "CORE",
+        "TRATTAMENTI"
       ],
-      "label": "Contratto scheda etichetta indipendente dalla sorgente (Fase 6, interruttore spento)"
+      "label": "Contratto scheda etichetta (valori strutturati, indipendente dalla sorgente)"
     },
     {
       "prefix": "shared/js/scheda-etichetta-sorgenti.js",
       "modules": [
-        "CORE"
+        "CORE",
+        "TRATTAMENTI"
       ],
-      "label": "Sorgenti scheda etichetta: open data, azienda, fornitore esterno spento (Fase 6)"
+      "label": "Sorgenti scheda etichetta (open data, scheda azienda, fornitore esterno spento)"
     },
     {
       "prefix": "tests/trattamenti-schede-fase6.test.js",
       "modules": [
-        "CORE"
+        "CORE",
+        "TRATTAMENTI"
       ],
-      "label": "Test schede etichetta e sorgenti (Fase 6, interruttore spento)"
+      "label": "Test schede etichetta e sorgenti"
     },
     {
       "prefix": "shared/js/trattamenti-campi-fase3.js",
@@ -2677,9 +2707,10 @@
         "SEMINATIVO",
         "ORTICOLE",
         "MANODOPERA",
-        "PARCO_MACCHINE"
+        "PARCO_MACCHINE",
+        "TRATTAMENTI"
       ],
-      "label": "Campi opzionali UE/AGEA del registro trattamenti (Fase 3, interruttore spento)"
+      "label": "Campi opzionali UE 2023/564 e AGEA (ora, parcella, EPPO, BBCH, patentino) visibili solo con modulo attivo"
     },
     {
       "prefix": "tests/trattamenti-campi-fase3.test.js",
@@ -2687,14 +2718,16 @@
         "VIGNETO",
         "FRUTTETO",
         "SEMINATIVO",
-        "ORTICOLE"
+        "ORTICOLE",
+        "TRATTAMENTI"
       ],
-      "label": "Test campi opzionali UE/AGEA (Fase 3)"
+      "label": "Test campi opzionali UE/AGEA"
     },
     {
       "prefix": "tests/modulo-trattamenti-gate.test.js",
       "modules": [
-        "CORE"
+        "CORE",
+        "TRATTAMENTI"
       ],
       "label": "Test gate modulo Trattamenti"
     },
@@ -2702,17 +2735,19 @@
       "prefix": "core/js/module-page-guard.js",
       "modules": [
         "CORE",
-        "ORTICOLE"
+        "ORTICOLE",
+        "TRATTAMENTI"
       ],
-      "label": "Guard pagine di modulo (messaggio modulo non attivo)"
+      "label": "Guard pagine di modulo (messaggio modulo non attivo, anche Trattamenti)"
     },
     {
       "prefix": "core/js/dashboard-",
       "modules": [
         "CORE",
-        "ORTICOLE"
+        "ORTICOLE",
+        "TRATTAMENTI"
       ],
-      "label": "Dashboard: hub moduli, riquadri, I miei accessi (anche Orticole)"
+      "label": "Dashboard: hub moduli, riquadri, voce Trattamenti, I miei accessi (anche Orticole)"
     },
     {
       "prefix": "core/config/tony-module-gate.js",
@@ -2750,9 +2785,10 @@
       "prefix": "functions/scripts/sync-stripe-catalog.js",
       "modules": [
         "CORE",
-        "ORTICOLE"
+        "ORTICOLE",
+        "TRATTAMENTI"
       ],
-      "label": "Catalogo Stripe moduli (Orticole)"
+      "label": "Catalogo Stripe moduli (Orticole, Trattamenti)"
     },
     {
       "prefix": "core/config/app-catalog-seed-data.js",
@@ -2766,9 +2802,10 @@
       "prefix": "modules/magazzino/services/trattamento-scarico-magazzino-service.js",
       "modules": [
         "MAGAZZINO",
-        "ORTICOLE"
+        "ORTICOLE",
+        "TRATTAMENTI"
       ],
-      "label": "Scarico magazzino da trattamenti (vigneto, frutteto, seminativo, orticole)"
+      "label": "Scarico magazzino da trattamenti (con modulo Trattamenti; concimazioni sempre)"
     },
     {
       "prefix": "functions/tony-tenant-auth.js",
@@ -2799,6 +2836,270 @@
         "MAGAZZINO"
       ],
       "label": "Tony: movimenti carburante (pieno) a voce, mezzo e disambiguazione"
+    },
+    {
+      "prefix": "modules/trattamenti/js/hub-trattamenti-page.js",
+      "modules": [
+        "TRATTAMENTI"
+      ],
+      "label": "Registro trattamenti aziendale: filtri periodo/coltura/terreno, indicatori, tabella, dettaglio, operatore col nome, tabella Tony trattamenti_hub"
+    },
+    {
+      "prefix": "modules/trattamenti/js/registro-export-file.js",
+      "modules": [
+        "TRATTAMENTI",
+        "VIGNETO",
+        "FRUTTETO",
+        "SEMINATIVO",
+        "ORTICOLE"
+      ],
+      "label": "Export Excel/PDF (lavori senza modulo, registro UE/AGEA con modulo): grafica GFV, «Prodotti usati», nota SIAN nel PDF"
+    },
+    {
+      "prefix": "modules/trattamenti/js/schede-etichetta-pagina.js",
+      "modules": [
+        "TRATTAMENTI"
+      ],
+      "label": "Schede etichetta nel registro trattamenti (elenco prodotti, valori in etichetta, avviso «fa fede l'etichetta»)"
+    },
+    {
+      "prefix": "modules/trattamenti/js/voce-dashboard-trattamenti.js",
+      "modules": [
+        "TRATTAMENTI",
+        "CORE"
+      ],
+      "label": "Voce Trattamenti in dashboard e pulsante moduli (solo con modulo effettivo)"
+    },
+    {
+      "prefix": "modules/trattamenti/services/registro-unico",
+      "modules": [
+        "TRATTAMENTI"
+      ],
+      "label": "Registro unico aziendale: aggregazione (concimazioni escluse, dedup lavoro↔scheda), lettura sola lettura delle fonti, righe e colonne export"
+    },
+    {
+      "prefix": "modules/trattamenti/views/trattamenti-hub",
+      "modules": [
+        "TRATTAMENTI"
+      ],
+      "label": "Pagina e stile del registro trattamenti aziendale"
+    },
+    {
+      "prefix": "shared/js/registro-operatore.js",
+      "modules": [
+        "TRATTAMENTI",
+        "VIGNETO",
+        "FRUTTETO",
+        "SEMINATIVO",
+        "ORTICOLE",
+        "MANODOPERA"
+      ],
+      "label": "Operatore del trattamento: tendina operai/caposquadra + «Altro», nome mai uid in hub ed export"
+    },
+    {
+      "prefix": "shared/js/trattamenti-coltura-page.js",
+      "modules": [
+        "TRATTAMENTI"
+      ],
+      "label": "Pagina Trattamenti Vigneto/Frutteto: storico base in sola lettura senza modulo, campi Fase 3, export base"
+    },
+    {
+      "prefix": "modules/vigneto/views/trattamenti-standalone.html",
+      "modules": [
+        "VIGNETO",
+        "TRATTAMENTI"
+      ],
+      "label": "Pagina Trattamenti vigneto: con/senza modulo Trattamenti, campi UE/AGEA, export base"
+    },
+    {
+      "prefix": "modules/frutteto/views/trattamenti-standalone.html",
+      "modules": [
+        "FRUTTETO",
+        "TRATTAMENTI"
+      ],
+      "label": "Pagina Trattamenti frutteto: con/senza modulo Trattamenti, campi UE/AGEA, export base"
+    },
+    {
+      "prefix": "modules/seminativo/views/trattamenti-standalone.html",
+      "modules": [
+        "SEMINATIVO",
+        "TRATTAMENTI"
+      ],
+      "label": "Pagina Trattamenti seminativo: con/senza modulo Trattamenti, campi UE/AGEA, export base"
+    },
+    {
+      "prefix": "modules/orticole/views/trattamenti-standalone.html",
+      "modules": [
+        "ORTICOLE",
+        "TRATTAMENTI"
+      ],
+      "label": "Pagina Trattamenti orticole: con/senza modulo Trattamenti, campi UE/AGEA, export base"
+    },
+    {
+      "prefix": "modules/seminativo/js/trattamenti-page.js",
+      "modules": [
+        "SEMINATIVO",
+        "TRATTAMENTI"
+      ],
+      "label": "Pagina Trattamenti: storico base senza modulo, export base, campi Fase 3"
+    },
+    {
+      "prefix": "modules/orticole/js/trattamenti-page.js",
+      "modules": [
+        "ORTICOLE",
+        "TRATTAMENTI"
+      ],
+      "label": "Pagina Trattamenti: storico base senza modulo, export base, campi Fase 3"
+    },
+    {
+      "prefix": "modules/vigneto/services/trattamenti-vigneto-service.js",
+      "modules": [
+        "VIGNETO",
+        "TRATTAMENTI"
+      ],
+      "label": "Servizio trattamenti vigneto: sync dal lavoro e «Prodotti usati» con gate modulo"
+    },
+    {
+      "prefix": "modules/vigneto/models/TrattamentoVigneto.js",
+      "modules": [
+        "VIGNETO",
+        "TRATTAMENTI"
+      ],
+      "label": "Modello trattamento: campi opzionali UE/AGEA e prodottiUsatiTesto"
+    },
+    {
+      "prefix": "modules/frutteto/services/trattamenti-frutteto-service.js",
+      "modules": [
+        "FRUTTETO",
+        "TRATTAMENTI"
+      ],
+      "label": "Servizio trattamenti frutteto: sync dal lavoro e «Prodotti usati» con gate modulo"
+    },
+    {
+      "prefix": "modules/frutteto/models/TrattamentoFrutteto.js",
+      "modules": [
+        "FRUTTETO",
+        "TRATTAMENTI"
+      ],
+      "label": "Modello trattamento: campi opzionali UE/AGEA e prodottiUsatiTesto"
+    },
+    {
+      "prefix": "modules/seminativo/models/SeminativoTrattamento.js",
+      "modules": [
+        "SEMINATIVO",
+        "TRATTAMENTI"
+      ],
+      "label": "Modello trattamento seminativo: campi opzionali UE/AGEA e prodottiUsatiTesto"
+    },
+    {
+      "prefix": "modules/seminativo/services/trattamenti-service.js",
+      "modules": [
+        "SEMINATIVO",
+        "TRATTAMENTI"
+      ],
+      "label": "Servizio trattamenti seminativo (gate modulo, campi Fase 3)"
+    },
+    {
+      "prefix": "modules/orticole/models/OrticolaTrattamento.js",
+      "modules": [
+        "ORTICOLE",
+        "TRATTAMENTI"
+      ],
+      "label": "Modello trattamento orticole: campi opzionali UE/AGEA e prodottiUsatiTesto"
+    },
+    {
+      "prefix": "modules/orticole/services/trattamenti-service.js",
+      "modules": [
+        "ORTICOLE",
+        "TRATTAMENTI"
+      ],
+      "label": "Servizio trattamenti orticole (gate modulo, campi Fase 3)"
+    },
+    {
+      "prefix": "modules/parco-macchine/models/Macchina.js",
+      "modules": [
+        "PARCO_MACCHINE",
+        "TRATTAMENTI"
+      ],
+      "label": "Macchina: dataControlloFunzionale (visibile con modulo Trattamenti)"
+    },
+    {
+      "prefix": "modules/report/js/report-periodo.js",
+      "modules": [
+        "REPORT",
+        "TRATTAMENTI"
+      ],
+      "label": "Periodo condiviso (include il registro trattamenti)"
+    },
+    {
+      "prefix": "core/js/ui-pelle-state.js",
+      "modules": [
+        "CORE",
+        "MANODOPERA",
+        "TRATTAMENTI"
+      ],
+      "label": "Barra moduli e Azioni rapide (Trattamenti prima delle colture); nascosta per profilo campo (nascondiShellPerProfiloCampo)"
+    },
+    {
+      "prefix": "core/js/ui-pelle-icons.js",
+      "modules": [
+        "CORE",
+        "TRATTAMENTI"
+      ],
+      "label": "Icone barra moduli (Trattamenti)"
+    },
+    {
+      "prefix": "core/services/profilo-manodopera-",
+      "modules": [
+        "MANODOPERA",
+        "TRATTAMENTI"
+      ],
+      "label": "Profilo manodopera: numero patentino (solo con modulo Trattamenti)"
+    },
+    {
+      "prefix": "core/admin/gestione-macchine",
+      "modules": [
+        "PARCO_MACCHINE",
+        "TRATTAMENTI"
+      ],
+      "label": "Gestione macchine (Data controllo funzionale con modulo Trattamenti)"
+    },
+    {
+      "prefix": "core/mobile/js/field-workspace-controller.js",
+      "modules": [
+        "MANODOPERA",
+        "TRATTAMENTI"
+      ],
+      "label": "Workspace campo: lavoro di trattamento e gate modulo Trattamenti"
+    },
+    {
+      "prefix": "functions/lib/tony-landing-prompt.js",
+      "modules": [
+        "INTERSEZIONI",
+        "TRATTAMENTI"
+      ],
+      "label": "Tony landing: risposta sul modulo Trattamenti in vendita"
+    },
+    {
+      "prefix": "tests/trattamenti-export-grafica-prodotti-usati.test.js",
+      "modules": [
+        "TRATTAMENTI"
+      ],
+      "label": "Test grafica export e Prodotti usati"
+    },
+    {
+      "prefix": "tests/modulo-trattamenti-fase2-gating.test.js",
+      "modules": [
+        "TRATTAMENTI"
+      ],
+      "label": "Test gating Opzione A (concimazioni escluse)"
+    },
+    {
+      "prefix": "tests/trattamento-scarico-magazzino-gate.test.js",
+      "modules": [
+        "TRATTAMENTI"
+      ],
+      "label": "Test scarico magazzino con gate Trattamenti"
     }
   ]
 }

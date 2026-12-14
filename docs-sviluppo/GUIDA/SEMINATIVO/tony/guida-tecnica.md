@@ -87,3 +87,7 @@ Meccanica condivisa vigneto / frutteto / seminativo in `shared/js/trattamenti-co
 ## Permessi
 
 Verificare su singole pagine (`seminativo-statistiche-standalone.html` può restringere a Manager/Amministratore; anagrafica e registri probabilmente più permissivi).
+
+## Modulo Trattamenti (gate Opzione A)
+
+La pagina Trattamenti Seminativo (`modules/seminativo/js/trattamenti-page.js`, `modules/seminativo/views/trattamenti-standalone.html`) legge `isModuloTrattamentiAttivoAsync()` (`shared/js/modulo-trattamenti-gate.js`). **Senza modulo**: storico base in sola lettura (`registroFitosanitarioRidotto('trattamenti', false)`; colonne `INDICI_COLONNE_NASCOSTE_STORICO_BASE`, cella prodotti = `prodottiUsatiTesto` via `htmlCellaProdottiLista`; niente Completa/Modifica/Elimina, conformità, `esportaRegistro` CSV/XML nascosti con `nascondiExportRegistro`), sottotitolo `data-trattamenti-page-subtitle` sostituito, export base Excel/PDF (`btn-export-base-excel`/`-pdf`, `collegaExportLavori`). Il record fitosanitario non si crea né si sincronizza dal lavoro (`creaRecordFitosanitarioDaLavoroConsentito`, `valutaAllineamentoTrattamentoCollegato`); `categoriaRegistro: 'trattamenti'` passato a `update`/scarico magazzino. **Con modulo**: campi Fase 3 (`trattamento-campi-fase3`) nel form. Le concimazioni non passano dal gate. Dettaglio: `TRATTAMENTI/tony/guida-tecnica.md`.

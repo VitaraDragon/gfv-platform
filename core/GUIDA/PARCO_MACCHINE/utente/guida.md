@@ -148,6 +148,7 @@ Ogni riga è un mezzo. Troverete pulsanti del tipo **Modifica** e **Elimina** (i
 
 1. Cliccate **Nuova Macchina** (o equivalente).
 2. **Tipo macchina:** scegliete **Trattore**, **Attrezzo** oppure **Mezzo aziendale** (flotta: furgone, automezzo, veicolo).
+   - Con il modulo **Trattamenti** attivo il form ha anche **Data controllo funzionale** (facoltativa, controllo funzionale dell'irroratrice): compare nel dettaglio e negli export del registro trattamenti. Senza il modulo il campo non compare.
 3. **Nome macchina** (obbligatorio): nome che riconoscete in azienda.
 4. **Stato** (obbligatorio): uno tra Disponibile, In uso, In manutenzione, Guasto, Dismesso — scegliete dalla situazione reale.
 5. Se avete scelto **Trattore:** compare **Potenza (CV)** — obbligatoria; contatore in **ore** (iniziali, attuali, prossima manutenzione per ore e/o data); opzionali **Prossima revisione** e **Scadenza assicurazione**.

@@ -8,7 +8,7 @@ Fonti codice prioritarie: [`core/config/subscription-plans.js`](../../../../core
 
 ## Moduli (id `AVAILABLE_MODULES`)
 
-`manodopera`, `parcoMacchine`, `contoTerzi`, `vigneto`, `frutteto`, `seminativo` (completo su **main**), `oliveto` (non disponibile), `magazzino`, `tony` (Tony Avanzato operativo), `report`, `meteo`, `vendemmiaMeccanica`.
+`manodopera`, `parcoMacchine`, `contoTerzi`, `vigneto`, `frutteto`, `seminativo` (completo su **main**), `oliveto` (non disponibile), `magazzino`, `tony` (Tony Avanzato operativo), `report`, `meteo`, `vendemmiaMeccanica`, **`trattamenti`** (🧪, 4 €/mese, `category: 'operativo'`, non in `BUNDLES`; prova 30 giorni via `startModuleTrial`; prezzo Stripe in `functions/scripts/sync-stripe-catalog.js`; guida in `GUIDA/TRATTAMENTI/`; voce dashboard `createTrattamentiCard` + `MODULE_CATALOG.trattamenti`; guard `module-page-guard.js`).
 
 ## Terreni archiviati
 
