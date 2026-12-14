@@ -1078,7 +1078,8 @@
                             hasContoTerzi,
                             availableModules: mods,
                             dependencies,
-                            countsSnapshot
+                            countsSnapshot,
+                            ruoli: (userData && Array.isArray(userData.ruoli) ? userData.ruoli : [])
                         })),
                         deadlinesRow && tid
                             ? dashboardPerfAsync('widgets.deadlines', () =>

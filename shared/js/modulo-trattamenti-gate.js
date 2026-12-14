@@ -187,28 +187,44 @@ export function applicaSottotitoloPaginaTrattamenti(root, moduloAttivo) {
   if (el) el.textContent = TESTO_SOTTOTITOLO_TRATTAMENTI_MODULO_SPENTO;
 }
 
+export const TESTO_HUB_TRATTAMENTI_RISERVATO =
+  'Riservato a manager e amministratore';
+
+/**
+ * Hub registro: solo manager e amministratore (stessa regola di Gestisci utenti).
+ * @param {string[]|null|undefined} ruoli
+ * @returns {boolean}
+ */
+export function hubTrattamentiConsentitoRuolo(ruoli) {
+  const low = (Array.isArray(ruoli) ? ruoli : []).map((r) => String(r || '').toLowerCase());
+  return low.indexOf('manager') >= 0 || low.indexOf('amministratore') >= 0;
+}
+
 /**
  * Hub, registro unico e voce in dashboard.
  * Interruttore spento: `spento`, senza leggere il tenant.
- * Interruttore acceso: `visibile` solo se il modulo è attivo, altrimenti `senza-modulo`.
+ * Interruttore acceso: `visibile` solo se il modulo è attivo e (se passati) i ruoli sono manager/admin;
+ * altrimenti `senza-modulo` o `riservato`.
  * @param {object|null|undefined} tenant
  * @param {Date} [now]
- * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean }} [options]
- * @returns {'spento'|'visibile'|'senza-modulo'}
+ * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean, ruoli?: string[]|null }} [options]
+ * @returns {'spento'|'visibile'|'senza-modulo'|'riservato'}
  */
 export function esitoHubTrattamenti(tenant, now = new Date(), options = {}) {
   const opts = options || {};
   const gatingAttivo = opts.gatingAttivo ?? MODULO_TRATTAMENTI_GATING_ATTIVO;
   if (!gatingAttivo) return 'spento';
-  return isModuloTrattamentiAttivo(tenant, now, opts) ? 'visibile' : 'senza-modulo';
+  if (!isModuloTrattamentiAttivo(tenant, now, opts)) return 'senza-modulo';
+  if (opts.ruoli !== undefined && !hubTrattamentiConsentitoRuolo(opts.ruoli)) return 'riservato';
+  return 'visibile';
 }
 
 /**
- * True solo con interruttore acceso e modulo attivo.
+ * True solo con interruttore acceso, modulo attivo e (se passati) ruolo manager/admin.
  * Con l'interruttore spento è false e non legge il tenant.
  * @param {object|null|undefined} tenant
  * @param {Date} [now]
- * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean }} [options]
+ * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean, ruoli?: string[]|null }} [options]
  * @returns {boolean}
  */
 export function hubTrattamentiVisibile(tenant, now = new Date(), options = {}) {
@@ -217,14 +233,30 @@ export function hubTrattamentiVisibile(tenant, now = new Date(), options = {}) {
 
 /**
  * Come hubTrattamentiVisibile. La lettura del tenant avviene solo a interruttore acceso.
- * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean, tenant?: object|null, now?: Date }} [options]
+ * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean, tenant?: object|null, now?: Date, ruoli?: string[]|null }} [options]
  * @returns {Promise<boolean>}
  */
 export async function hubTrattamentiVisibileAsync(options = {}) {
   const opts = options || {};
   const gatingAttivo = opts.gatingAttivo ?? MODULO_TRATTAMENTI_GATING_ATTIVO;
   if (!gatingAttivo) return false;
+  if (opts.ruoli !== undefined && !hubTrattamentiConsentitoRuolo(opts.ruoli)) return false;
   return isModuloTrattamentiAttivoAsync(opts);
+}
+
+/**
+ * Come esitoHubTrattamenti. La lettura del tenant avviene solo a interruttore acceso.
+ * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean, tenant?: object|null, now?: Date, ruoli?: string[]|null }} [options]
+ * @returns {Promise<'spento'|'visibile'|'senza-modulo'|'riservato'>}
+ */
+export async function esitoHubTrattamentiAsync(options = {}) {
+  const opts = options || {};
+  const gatingAttivo = opts.gatingAttivo ?? MODULO_TRATTAMENTI_GATING_ATTIVO;
+  if (!gatingAttivo) return 'spento';
+  const attivo = await isModuloTrattamentiAttivoAsync(opts);
+  if (!attivo) return 'senza-modulo';
+  if (opts.ruoli !== undefined && !hubTrattamentiConsentitoRuolo(opts.ruoli)) return 'riservato';
+  return 'visibile';
 }
 
 /**
@@ -286,19 +318,6 @@ export async function leggiSchedaTrattamentiDisponibileAsync(options = {}) {
   const gatingAttivo = opts.gatingAttivo ?? MODULO_TRATTAMENTI_GATING_ATTIVO;
   if (!gatingAttivo) return true;
   return isModuloTrattamentiAttivoAsync(opts);
-}
-
-/**
- * Come esitoHubTrattamenti. La lettura del tenant avviene solo a interruttore acceso.
- * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean, tenant?: object|null, now?: Date }} [options]
- * @returns {Promise<'spento'|'visibile'|'senza-modulo'>}
- */
-export async function esitoHubTrattamentiAsync(options = {}) {
-  const opts = options || {};
-  const gatingAttivo = opts.gatingAttivo ?? MODULO_TRATTAMENTI_GATING_ATTIVO;
-  if (!gatingAttivo) return 'spento';
-  const attivo = await isModuloTrattamentiAttivoAsync(opts);
-  return attivo ? 'visibile' : 'senza-modulo';
 }
 
 /**

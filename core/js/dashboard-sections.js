@@ -419,11 +419,17 @@ window.GFVDashboardSections.createAffittiScadenzaCard = function createAffittiSc
  * Menu a tendina compatto: elenco moduli attivi (pin hub compatibili).
  * @param {{ variant: 'core' | 'manodopera', availableModules?: string[], sottoScortaMagazzino?: number }} opts
  */
+function puoVedereHubTrattamenti(ruoli) {
+    const low = (Array.isArray(ruoli) ? ruoli : []).map((r) => String(r || '').toLowerCase());
+    return low.indexOf('manager') >= 0 || low.indexOf('amministratore') >= 0;
+}
+
 window.GFVDashboardSections.createDashboardModuleSidebar = function createDashboardModuleSidebar(opts) {
     const S = window.GFVDashboardSections;
     const mods = Array.isArray(opts && opts.availableModules) ? opts.availableModules : [];
     const variant = opts && opts.variant === 'manodopera' ? 'manodopera' : 'core';
     const sotto = opts && opts.sottoScortaMagazzino != null ? opts.sottoScortaMagazzino : 0;
+    const hubTrattamentiOk = puoVedereHubTrattamenti(opts && opts.ruoli);
 
     const menu = document.createElement('div');
     menu.className = 'dashboard-module-menu';
@@ -470,7 +476,7 @@ window.GFVDashboardSections.createDashboardModuleSidebar = function createDashbo
         if (mods.includes('frutteto')) appendCard(S.createFruttetoCard());
         if (mods.includes('seminativo')) appendCard(S.createSeminativoCard());
         if (mods.includes('orticole')) appendCard(S.createOrticoleCard());
-        if (mods.includes('trattamenti')) appendCard(S.createTrattamentiCard());
+        if (mods.includes('trattamenti') && hubTrattamentiOk) appendCard(S.createTrattamentiCard());
         if (mods.includes('magazzino')) appendCard(S.createMagazzinoCard(sotto));
         if (mods.includes('parcoMacchine')) {
             appendCard(S.createMacchineCard());
@@ -490,7 +496,7 @@ window.GFVDashboardSections.createDashboardModuleSidebar = function createDashbo
         if (mods.includes('frutteto')) appendCard(S.createFruttetoCard());
         if (mods.includes('seminativo')) appendCard(S.createSeminativoCard());
         if (mods.includes('orticole')) appendCard(S.createOrticoleCard());
-        if (mods.includes('trattamenti')) appendCard(S.createTrattamentiCard());
+        if (mods.includes('trattamenti') && hubTrattamentiOk) appendCard(S.createTrattamentiCard());
         if (mods.includes('magazzino')) appendCard(S.createMagazzinoCard(sotto));
         if (mods.includes('parcoMacchine')) {
             appendCard(S.createMacchineCard());
@@ -686,9 +692,13 @@ window.GFVDashboardSections.createDashboardPanoramaHubSection = function createD
  * @param {string[]} availableModules
  * @returns {HTMLElement|null}
  */
-window.GFVDashboardSections.createDashboardModuleEntryTilesRow = function createDashboardModuleEntryTilesRow(availableModules) {
+window.GFVDashboardSections.createDashboardModuleEntryTilesRow = function createDashboardModuleEntryTilesRow(availableModulesOrOpts, ruoliArg) {
     const S = window.GFVDashboardSections;
-    const mods = Array.isArray(availableModules) ? availableModules : [];
+    const opts = availableModulesOrOpts && !Array.isArray(availableModulesOrOpts)
+        ? availableModulesOrOpts
+        : { availableModules: availableModulesOrOpts, ruoli: ruoliArg };
+    const mods = Array.isArray(opts.availableModules) ? opts.availableModules : [];
+    const hubTrattamentiOk = puoVedereHubTrattamenti(opts.ruoli);
     const row = document.createElement('div');
     row.className = 'dashboard-section dashboard-module-entry-row';
     row.setAttribute('data-tour-section', 'moduli-attivi');
@@ -710,7 +720,7 @@ window.GFVDashboardSections.createDashboardModuleEntryTilesRow = function create
     if (mods.includes('frutteto')) appendTile(S.createFruttetoCard());
     if (mods.includes('seminativo')) appendTile(S.createSeminativoCard());
     if (mods.includes('orticole')) appendTile(S.createOrticoleCard());
-    if (mods.includes('trattamenti')) appendTile(S.createTrattamentiCard());
+    if (mods.includes('trattamenti') && hubTrattamentiOk) appendTile(S.createTrattamentiCard());
     if (mods.includes('magazzino')) appendTile(S.createMagazzinoCard(0));
     if (mods.includes('parcoMacchine')) {
         appendTile(S.createMacchineCard());

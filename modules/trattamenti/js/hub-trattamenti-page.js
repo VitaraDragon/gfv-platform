@@ -12,7 +12,8 @@ import {
   esitoHubTrattamenti,
   exportRegistroUeVisibile,
   schedeEtichettaVisibili,
-  TESTO_HUB_TRATTAMENTI_NON_DISPONIBILE
+  TESTO_HUB_TRATTAMENTI_NON_DISPONIBILE,
+  TESTO_HUB_TRATTAMENTI_RISERVATO
 } from '../../../shared/js/modulo-trattamenti-gate.js';
 import {
   etichettaOperatoreLista,
@@ -326,14 +327,18 @@ function mostraRegistro() {
   if (app) app.hidden = false;
 }
 
-function mostraNonDisponibile() {
+function mostraNonDisponibile(messaggio) {
   const stato = document.getElementById('hub-stato');
   const app = document.getElementById('hub-app');
   if (app) app.hidden = true;
   if (stato) {
     stato.hidden = false;
-    stato.textContent = TESTO_HUB_TRATTAMENTI_NON_DISPONIBILE;
+    stato.textContent = messaggio || TESTO_HUB_TRATTAMENTI_NON_DISPONIBILE;
   }
+}
+
+function mostraRiservato() {
+  mostraNonDisponibile(TESTO_HUB_TRATTAMENTI_RISERVATO);
 }
 
 /**
@@ -355,7 +360,12 @@ export async function avviaHubTrattamenti() {
   }
 
   const { getAuthInstance, onAuthStateChanged } = await import('../../../core/services/firebase-service.js');
-  const { getCurrentTenant, initializeTenantService } = await import('../../../core/services/tenant-service.js');
+  const {
+    getCurrentTenant,
+    getCurrentTenantId,
+    getUserRolesForTenant,
+    initializeTenantService
+  } = await import('../../../core/services/tenant-service.js');
   const { resolveAuthUser, loginPageUrl } = await import('../../../core/js/simulator-standalone-page.js');
   const { resolvePath } = await import('../../../core/js/gfv-path.js');
 
@@ -369,9 +379,20 @@ export async function avviaHubTrattamenti() {
       return;
     }
     const tenant = await getCurrentTenant().catch(() => null);
-    const esito = esitoHubTrattamenti(tenant);
+    let tenantId = '';
+    try {
+      tenantId = getCurrentTenantId() || '';
+    } catch (_) {
+      tenantId = '';
+    }
+    const ruoli = tenantId ? await getUserRolesForTenant(tenantId, user.uid).catch(() => []) : [];
+    const esito = esitoHubTrattamenti(tenant, new Date(), { ruoli });
     if (esito === 'spento') {
       mostraNonDisponibile();
+      return;
+    }
+    if (esito === 'riservato') {
+      mostraRiservato();
       return;
     }
     if (esito !== 'visibile') {
@@ -386,14 +407,6 @@ export async function avviaHubTrattamenti() {
     collegaDettaglio();
     await collegaExportSeVisibile(tenant);
     await collegaSchedeSeVisibili(tenant);
-
-    let tenantId = '';
-    try {
-      const { getCurrentTenantId } = await import('../../../core/services/tenant-service.js');
-      tenantId = getCurrentTenantId() || '';
-    } catch (err) {
-      tenantId = '';
-    }
 
     if (!binder) {
       binder = bindReportPeriodo({
