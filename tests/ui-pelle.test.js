@@ -149,6 +149,19 @@ describe('ui-pelle stato', () => {
     expect(actions[1].id).toBe('lavori');
   });
 
+  test('Trattamenti compare nelle Azioni rapide anche con molte colture attive', () => {
+    const mods = ['vigneto', 'frutteto', 'seminativo', 'orticole', 'trattamenti', 'manodopera'];
+    const entries = visibleShellEntries(catalog, mods, undefined, ['manager']);
+    expect(moduleMenuEntries(entries).map((e) => e.id)).toContain('trattamenti');
+    const actions = homeActionsFromShell(entries);
+    expect(actions.map((a) => a.id)).toContain('trattamenti');
+    expect(actions.filter((a) => a.id === 'trattamenti')).toHaveLength(1);
+    const spento = homeActionsFromShell(
+      visibleShellEntries(catalog, ['vigneto', 'frutteto', 'seminativo', 'orticole', 'manodopera'], undefined, ['manager'])
+    );
+    expect(spento.map((a) => a.id)).not.toContain('trattamenti');
+  });
+
   test('host con data-gfv-pelle-list=off escluso dalle schede; altri invariati', () => {
     const offHost = {
       getAttribute: (name) => (name === 'data-gfv-pelle-list' ? 'off' : null),

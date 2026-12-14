@@ -1,6 +1,24 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-13 — Fix visibilità Trattamenti (dashboard + menu moduli) e sottotitolo a modulo spento.**
+**Ultimo aggiornamento documentazione: 2026-12-14 — Export trattamenti con grafica GFV + campo «Prodotti usati» (Opzione A).**
+
+## 2026-12-14 — Export grafica GFV + «Prodotti usati» senza modulo Trattamenti
+
+Su `feat/export-grafica-prodotti-usati` (PR verso develop, base post-#686). Nessun merge, nessun deploy. Niente functions/rules/indici/Stripe/`simulator/manifest.json`.
+
+- Excel/PDF (export base lavori e registro UE/AGEA): intestazione verde GFV `#2E7D32`, testo bianco, righe alternate chiare, bordi, wrap, freeze+filtro Excel, PDF landscape con riquadro azienda, intestazione ripetuta e «Pagina X di Y». Stile condiviso in `registro-export-file.js` (ExcelJS già in uso, nessuna libreria nuova). Nota SIAN resta solo in chiusura.
+- Opzione A: a modulo Trattamenti non effettivo, sul lavoro di tipo trattamento compare il textarea «Prodotti usati» (`prodottiUsatiTesto`, separato dalle note). Con modulo attivo resta la miscela; testo storico in sola lettura nel form e nel dettaglio.
+- Lista colture in sola lettura: colonna «Prodotti usati» visibile. Export base: stessa colonna. Registro UE/AGEA: assente. Rules lavori: manager già senza whitelist campi → nessuna modifica rules.
+- Follow-up #687: `htmlCellaProdottiLista` escapa `prodottiUsatiTesto` e nomi miscela con `escapeHtml` di `gfv-page-utils` prima della `<td>` (test XSS `<img src=x onerror=alert(1)>`).
+
+## 2026-12-14 — Mini-PR rifiniture Trattamenti + README neutro GitHub
+
+Su `fix/trattamenti-mini-pr-readme-github` (PR verso develop, base `52c28162`). Nessun merge, nessun deploy. Niente functions/rules/indici/Stripe/`simulator/manifest.json`.
+
+- `.github/README.md`: testo neutro «Il progetto di Pier / Repository personale.» (GitHub lo mostra al posto del README radice). `README.md` in radice invariato.
+- Azioni rapide pelle Proposta: `trattamenti` prima delle colture in `PELLE_SHELL_ORDER`, così resta tra le max 6 scorciatoie con molte colture attive; a modulo spento assente.
+- Hub: colonna Operatore risolve l’uid in nome (`etichettaOperatoreLista`); senza nome → «—», mai l’uid.
+- PDF registro UE: nota SIAN solo in chiusura sotto la tabella; tolto il duplicato dal piè di pagina.
 
 ## 2026-12-13 — Fix visibilità voce Trattamenti (dashboard/menu) e sottotitolo coltura
 

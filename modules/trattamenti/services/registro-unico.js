@@ -162,6 +162,7 @@ function campiOperativi(record, entity) {
   return {
     superficieTrattata: dalRecord != null ? dalRecord : superficieEntita(entity),
     note: testo(record && record.note) || testo(entity && entity.note),
+    prodottiUsatiTesto: testo(entity && entity.prodottiUsatiTesto) || testo(record && record.prodottiUsatiTesto),
     giorniCarenza: giorni
   };
 }
@@ -370,6 +371,7 @@ function rigaNormalizzata(bozza) {
     prodotti,
     superficieTrattata: bozza.superficieTrattata == null ? null : bozza.superficieTrattata,
     note: bozza.note || '',
+    prodottiUsatiTesto: bozza.prodottiUsatiTesto || '',
     giorniCarenza: bozza.giorniCarenza == null ? null : bozza.giorniCarenza,
     fase3: bozza.fase3 || {},
     conformita

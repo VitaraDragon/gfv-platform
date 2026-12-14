@@ -21,7 +21,8 @@ import {
 } from '../shared/js/registro-trattamenti.js';
 import {
   OPERATORE_NON_DISPONIBILE,
-  etichettaOperatoreExport
+  etichettaOperatoreExport,
+  etichettaOperatoreLista
 } from '../shared/js/registro-operatore.js';
 
 describe('specie della scheda', () => {
@@ -259,6 +260,9 @@ describe('conservazione ed export', () => {
     expect(etichettaOperatoreExport(uid)).toBe(OPERATORE_NON_DISPONIBILE);
     expect(etichettaOperatoreExport(uid, { [uid]: 'Prova Operaio291' })).toBe('Prova Operaio291');
     expect(etichettaOperatoreExport('Mario Rossi')).toBe('Mario Rossi');
+    expect(etichettaOperatoreLista(uid)).toBe('—');
+    expect(etichettaOperatoreLista(uid, { [uid]: 'Prova Operaio291' })).toBe('Prova Operaio291');
+    expect(etichettaOperatoreLista('')).toBe('—');
     const [riga] = righeExportRegistro([{
       data: '2026-11-16',
       operatore: uid,

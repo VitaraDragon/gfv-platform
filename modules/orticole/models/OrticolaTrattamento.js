@@ -240,6 +240,7 @@ export function selezionaRigheTrattamento(input = {}) {
         completatoIl: lavoro.completatoIl || null,
         approvatoIl: lavoro.approvatoIl || null,
         note: lavoro.note || '',
+        prodottiUsatiTesto: lavoro.prodottiUsatiTesto || '',
         operatore: lavoro.operatore || lavoro.operaioId || lavoro.caposquadraId || '',
         superficieLavorata: lavoro.superficieTotaleLavorata != null ? lavoro.superficieTotaleLavorata : (lavoro.superficieLavorata != null ? lavoro.superficieLavorata : null),
         macchinaId: lavoro.macchinaId || '',

@@ -369,8 +369,11 @@ export async function exportRegistroUeVisibileAsync(options = {}) {
   return (await esitoExportTrattamentiAsync(options)) === 'registro';
 }
 
-/** Prodotto, costo, riferimento, avvisi, azioni. Restano data, impianto/campagna, lavoro, terreno, superficie. */
-export const INDICI_COLONNE_NASCOSTE_STORICO_BASE = Object.freeze([4, 6, 7, 8, 9]);
+/**
+ * Costo, riferimento, avvisi, azioni. Restano data, impianto/campagna, lavoro, terreno,
+ * prodotti usati (col 4), superficie.
+ */
+export const INDICI_COLONNE_NASCOSTE_STORICO_BASE = Object.freeze([6, 7, 8, 9]);
 
 export const TESTO_STORICO_BASE_VUOTO = 'Nessun lavoro o attività di trattamento in questo periodo.';
 
@@ -385,6 +388,8 @@ export function applicaColonneStoricoBase(table) {
       cell.style.display = nascondi.has(i) ? 'none' : '';
     });
   });
+  const th = table.querySelector('thead th:nth-child(5)');
+  if (th) th.textContent = 'Prodotti usati';
 }
 
 export function nascondiExportRegistro(doc) {
