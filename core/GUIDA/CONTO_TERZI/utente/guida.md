@@ -181,7 +181,7 @@ Se non hai mai salvato nulla, in **Tariffe** i valori predefiniti usati in autom
 Usa la **tariffa singola** quando vuoi una riga precisa per **una sola** morfologia (solo pianura, solo collina, ecc.) o quando vuoi coefficienti diversi dai default globali.
 
 1. Apri **Tariffe** dal modulo Conto Terzi e premi **Nuova tariffa** (o il pulsante equivalente).  
-2. **Categoria principale lavoro** — scegli la macro-categoria (es. lavorazione del terreno, trattamenti…).  
+2. **Categoria** — scegli la macro-categoria (es. lavorazione del terreno, trattamenti…).  
 3. **Sottocategoria** — se compare, puoi restringere (opzionale).  
 4. **Tipo lavoro** — scegli il tipo esatto dall’elenco. Se manca, usa il link per **aggiungere un nuovo tipo lavoro** come da schermata. Il testo del tipo lavoro deve essere **facilmente riconducibile** a quello che sceglierai sul **Nuovo preventivo** (il sistema fa abbinamenti anche se i nomi non sono identici al carattere, ma conviene evitare nomi troppo diversi).  
 5. **Categoria coltura** — obbligatoria.  

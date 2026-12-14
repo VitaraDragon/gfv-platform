@@ -30,18 +30,18 @@
       'attivita-ore-macchina',
       'attivita-note'
     ],
-    /** Gerarchia semantica per Gemini: Categoria → Sottocategoria → Tipo Lavoro */
+    /** Gerarchia semantica per Gemini: Categoria → Modalità → Tipo di lavoro */
     hierarchy: {
-      categoria: { fieldId: 'attivita-categoria-principale', description: 'Categoria principale lavoro (es. Lavorazione del Terreno, Raccolta)' },
-      sottocategoria: { fieldId: 'attivita-sottocategoria', description: 'Sottocategoria (es. Tra le File, Sulla Fila, Manuale, Meccanica)' },
-      tipoLavoro: { fieldId: 'attivita-tipo-lavoro-gerarchico', description: 'Tipo lavoro specifico (es. Trinciatura, Erpicatura, Vendemmia Manuale)' }
+      categoria: { fieldId: 'attivita-categoria-principale', description: 'Categoria (es. Lavorazione del Terreno, Raccolta)' },
+      sottocategoria: { fieldId: 'attivita-sottocategoria', description: 'Modalità (es. Tra le File, Sulla Fila, Manuale, Meccanica)' },
+      tipoLavoro: { fieldId: 'attivita-tipo-lavoro-gerarchico', description: 'Tipo di lavoro (es. Trinciatura, Erpicatura, Vendemmia Manuale)' }
     },
     /** Campi e come risolvere i valori (nome vs id) */
     fields: {
       'attivita-data': { type: 'date', resolve: 'as_is', description: 'Data attività (YYYY-MM-DD). Oggi = data odierna.' },
       'attivita-terreno': { type: 'select', resolve: 'by_name', lookup: 'terreni', description: 'Nome terreno (es. Sangiovese, Kaki, Seminativo)' },
       'attivita-categoria-principale': { type: 'select', resolve: 'by_name', lookup: 'categorie_lavoro', description: 'Categoria (derivabile da tipo lavoro)' },
-      'attivita-sottocategoria': { type: 'select', resolve: 'by_name', lookup: 'sottocategorie', description: 'Sottocategoria (derivabile da tipo lavoro)' },
+      'attivita-sottocategoria': { type: 'select', resolve: 'by_name', lookup: 'sottocategorie', description: 'Modalità (derivabile da tipo di lavoro)' },
       'attivita-tipo-lavoro-gerarchico': { type: 'select', resolve: 'by_name', lookup: 'tipi_lavoro', description: 'Tipo lavoro (usa NOME esatto, es. Trinciatura, Erpicatura Tra le File)' },
       'attivita-coltura-categoria': { type: 'select', resolve: 'by_name', lookup: 'categorie_coltura', description: 'Categoria coltura (Frutteto, Vite, Seminativo...)' },
       'attivita-coltura-gerarchica': { type: 'select', resolve: 'by_name', lookup: 'colture', description: 'Coltura (es. Kaki, Vite da Vino). Spesso derivabile da terreno.' },
@@ -102,7 +102,7 @@
   const SYSTEM_INSTRUCTION_ATTIVITA_STRUCTURED = `Ruolo: Tony, assistente compilazione dati per il form Attività GFV Platform.
 
 HAI LA MAPPA COMPLETA DEL FORM:
-- Gerarchia: Categoria Principale → Sottocategoria → Tipo Lavoro Specifico
+- Gerarchia: Categoria → Modalità → Tipo di lavoro
 - Campi: terreno (nome), tipo lavoro (nome esatto), data, orari, coltura, macchina, attrezzo, note
 - I dati contestuali (terreni, categorie, tipi lavoro, colture, macchine) sono in [CONTESTO].
 
@@ -150,14 +150,14 @@ REGOLE:
       'lavoro-note'
     ],
     hierarchy: {
-      categoria: { fieldId: 'lavoro-categoria-principale', description: 'Categoria principale lavoro' },
-      sottocategoria: { fieldId: 'lavoro-sottocategoria', description: 'Sottocategoria' },
-      tipoLavoro: { fieldId: 'lavoro-tipo-lavoro', description: 'Tipo lavoro specifico' }
+      categoria: { fieldId: 'lavoro-categoria-principale', description: 'Categoria' },
+      sottocategoria: { fieldId: 'lavoro-sottocategoria', description: 'Modalità' },
+      tipoLavoro: { fieldId: 'lavoro-tipo-lavoro', description: 'Tipo di lavoro' }
     },
     fields: {
       'lavoro-nome': { type: 'text', resolve: 'as_is', description: 'Nome lavoro (es. Potatura Campo Nord)' },
       'lavoro-categoria-principale': { type: 'select', resolve: 'by_name', description: 'Categoria (derivabile da tipo)' },
-      'lavoro-sottocategoria': { type: 'select', resolve: 'by_name', description: 'Sottocategoria (derivabile da tipo)' },
+      'lavoro-sottocategoria': { type: 'select', resolve: 'by_name', description: 'Modalità (derivabile da tipo di lavoro)' },
       'lavoro-tipo-lavoro': { type: 'select', resolve: 'by_name', description: 'Tipo lavoro (es. Trinciatura, Potatura)' },
       'lavoro-terreno': { type: 'select', resolve: 'by_name', description: 'Nome terreno' },
       'tipo-assegnazione': { type: 'radio', resolve: 'as_is', description: 'squadra o autonomo. Default squadra. Se utente nomina operaio singolo → autonomo' },
@@ -447,13 +447,13 @@ Se il form è già aperto sulla pagina: INJECT_FORM_DATA con formId corrisponden
       'terreno-note'
     ],
     hierarchy: {
-      colturaCategoria: { fieldId: 'terreno-coltura-categoria', description: 'Categoria coltura (Frutteto, Vite, Seminativo, Ortive, ecc.)' },
+      colturaCategoria: { fieldId: 'terreno-coltura-categoria', description: 'Categoria coltura (Frutteto, Vite, Seminativo, Orticole, ecc.)' },
       coltura: { fieldId: 'terreno-coltura', description: 'Coltura specifica (Vite da Vino, Albicocche, Kaki, Grano, ecc.). Selezionare prima la categoria.' }
     },
     fields: {
       'terreno-nome': { type: 'text', resolve: 'as_is', required: true, description: 'Nome identificativo del terreno (OBBLIGATORIO)' },
       'terreno-superficie': { type: 'number', resolve: 'as_is', description: 'Superficie in ettari (es. 2.5). Può essere calcolata dalla mappa.' },
-      'terreno-coltura-categoria': { type: 'select', resolve: 'by_name', lookup: 'categorie_coltura', description: 'Categoria coltura (Frutteto, Vite, Seminativo, Ortive)' },
+      'terreno-coltura-categoria': { type: 'select', resolve: 'by_name', lookup: 'categorie_coltura', description: 'Categoria coltura (Frutteto, Vite, Seminativo, Orticole)' },
       'terreno-coltura': { type: 'select', resolve: 'by_name', lookup: 'colture', description: 'Coltura specifica (Vite da Vino, Albicocche, Kaki, Grano)' },
       'terreno-podere': { type: 'select', resolve: 'by_name', lookup: 'poderi', description: 'Podere (es. Casetti, Barbavara Vecchia)' },
       'terreno-tipo-campo': {
@@ -480,6 +480,15 @@ Se il form è già aperto sulla pagina: INJECT_FORM_DATA con formId corrisponden
    * Fonte unica per SmartFormFiller e injector: evita patch sparse.
    * Estensibile: nuovo tipo → aggiungi pattern.
    */
+  /** Alias vocali/testuali → nome opzione in lookup (chiavi normalizzate lowercase senza accenti). */
+  const LOOKUP_NAME_ALIASES = {
+    categorie_coltura: {
+      ortive: 'Orticole',
+      ortivo: 'Orticole',
+      orto: 'Orticole'
+    }
+  };
+
   const TERRENO_SOTTOCATEGORIA_PREFERENCE = {
     /** Pattern coltura (lowercase, partial match) → sottocategoria default per lavorazioni meccaniche */
     traLeFile: ['vite', 'vigneto', 'frutteto', 'oliveto', 'arboreo', 'alberi'],
@@ -754,6 +763,7 @@ Se il form è già aperto sulla pagina: INJECT_FORM_DATA con formId corrisponden
     TERRENO_FORM_MAP,
     TERRENO_SOTTOCATEGORIA_PREFERENCE,
     getSottocategoriaPreferenceFromColtura,
+    LOOKUP_NAME_ALIASES,
     SYSTEM_INSTRUCTION_LAVORO_STRUCTURED,
     SYSTEM_INSTRUCTION_PREVENTIVO_STRUCTURED,
     PRODOTTO_FORM_MAP,

@@ -842,15 +842,16 @@
                         <option value="da_pianificare">📝 Da Pianificare</option>
                         <option value="assegnato">Assegnato</option>
                         <option value="in_corso">In corso</option>
+                        <option value="rinviato">🌧️ Rinviato</option>
                         <option value="sospeso">⏸️ Sospeso</option>
-                        <option value="in_standby">⏸️ Standby (assenza)</option>
+                        <option value="in_standby">⏸️ Sospeso per assenza</option>
                         <option value="completato_da_approvare">In attesa approvazione</option>
                         <option value="completato">Completato</option>
                         <option value="annullato">Annullato</option>
                     </select>
                 </div>
                 <div class="filter-group">
-                    <label for="filter-progresso">Filtra per Stato Progresso</label>
+                    <label for="filter-progresso">Filtra per Rispetto ai tempi</label>
                     <select id="filter-progresso" onchange="applyFilters()">
                         <option value="">Tutti</option>
                         <option value="in_ritardo">🔴 In ritardo</option>
@@ -967,7 +968,7 @@
     <div id="standby-assenza-modal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 id="standby-assenza-modal-title">Standby per assenza</h3>
+                <h3 id="standby-assenza-modal-title">Sospensione per assenza</h3>
                 <button type="button" class="close-btn" onclick="closeStandbyAssenzaModal()">&times;</button>
             </div>
             <input type="hidden" id="standby-assenza-lavoro-id">
@@ -993,7 +994,7 @@
                 </div>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
-                <button type="button" class="btn btn-warning" id="standby-assenza-submit-btn" onclick="submitStandbyAssenzaModal()">Conferma assenza e standby</button>
+                <button type="button" class="btn btn-warning" id="standby-assenza-submit-btn" onclick="submitStandbyAssenzaModal()">Conferma assenza e sospendi</button>
                 <button type="button" class="btn btn-primary" id="standby-assenza-ripristina-btn" style="display:none;" onclick="ripristinaDaStandbyModal()">Ripristina lavoro</button>
                 <button type="button" class="btn btn-secondary" onclick="closeStandbyAssenzaModal()">Annulla</button>
             </div>
@@ -1041,7 +1042,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="lavoro-categoria-principale">Categoria Principale Lavoro *</label>
+                    <label for="lavoro-categoria-principale">Categoria *</label>
                     <div style="display: flex; gap: 5px;">
                         <select id="lavoro-categoria-principale" required style="flex: 1;">
                             <option value="">-- Seleziona categoria principale --</option>
@@ -1054,17 +1055,17 @@
                 </div>
 
                 <div class="form-group" id="lavoro-sottocategoria-group" style="display: none;">
-                    <label for="lavoro-sottocategoria">Sottocategoria</label>
+                    <label for="lavoro-sottocategoria">Modalità (se prevista)</label>
                     <select id="lavoro-sottocategoria" style="flex: 1;">
                         <option value="">-- Nessuna sottocategoria --</option>
                     </select>
                     <small style="color: #666; font-size: 12px; margin-top: 5px; display: block;">
-                        Sottocategoria specifica (opzionale, se disponibile)
+                        Per esempio manuale o meccanico, tra le file, sulla fila.
                     </small>
                 </div>
 
                 <div class="form-group" id="tipo-lavoro-group" style="display: none;">
-                    <label for="lavoro-tipo-lavoro">Tipo Lavoro Specifico *</label>
+                    <label for="lavoro-tipo-lavoro">Tipo di lavoro *</label>
                     <div style="display: flex; gap: 5px;">
                         <select id="lavoro-tipo-lavoro" required style="flex: 1;">
                             <option value="">-- Seleziona tipo lavoro --</option>
@@ -1307,6 +1308,7 @@
                         <option value="assegnato">Assegnato</option>
                         <option value="in_corso">In corso</option>
                         <option value="sospeso">⏸️ Sospeso</option>
+                        <option value="in_standby">⏸️ Sospeso per assenza</option>
                         <option value="completato">Completato</option>
                         <option value="annullato">Annullato</option>
                     </select>
@@ -1321,7 +1323,7 @@
                         <option value="altro">Altro</option>
                     </select>
                     <small style="color: #666; font-size: 12px; margin-top: 5px; display: block;">
-                        Sospensione operativa (maltempo, guasto o altro). Non è lo standby per assenza del personale.
+                        Sospensione operativa (maltempo, guasto o altro). Non è la sospensione per assenza del personale.
                         Se scegli Altro, la nota è obbligatoria.
                     </small>
                     <label for="lavoro-sospensione-note" style="margin-top: 10px;">Note motivo</label>
@@ -1378,11 +1380,12 @@
                     <p id="lavoro-miscela-nota" style="color:#555;font-size:13px;"></p>
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="lavoro-acqua-hl-ha">Acqua prevista (hl/ha)</label>
+                            <label for="lavoro-acqua-hl-ha">Acqua per ettaro (hl/ha)</label>
                             <input type="number" id="lavoro-acqua-hl-ha" min="0" step="0.01" placeholder="Ettolitri per ettaro">
+                            <small style="color: #666; font-size: 12px; margin-top: 5px; display: block;">hl = ettolitri, cioè 100 litri</small>
                         </div>
                         <div class="form-group">
-                            <label for="lavoro-acqua-hl-tot">Acqua prevista (hl totali)</label>
+                            <label for="lavoro-acqua-hl-tot">Acqua totale (hl)</label>
                             <input type="number" id="lavoro-acqua-hl-tot" min="0" step="0.01" placeholder="Ettolitri sul campo">
                         </div>
                     </div>
@@ -1454,35 +1457,35 @@
         </div>
     </div>
 
-    <!-- Modal sospensione operativa (distinta da Standby assenza) -->
+    <!-- Modal sospensione operativa / rinvio (distinta da sospensione per assenza) -->
     <div id="sospendi-rinvia-modal" class="modal">
         <div class="modal-content" style="max-width: 480px;">
             <div class="modal-header">
-                <h3>Sospendi / Rinvia</h3>
+                <h3 id="sospendi-rinvia-modal-title">Sospendi lavoro</h3>
                 <button type="button" class="close-btn" onclick="closeSospendiRinviaModal()">&times;</button>
             </div>
-            <p style="margin-bottom: 12px; color: #555; font-size: 14px;">
-                Sospensione operativa del lavoro (maltempo, guasto o altro). Non mette il lavoro in standby per assenza del personale.
-                Se indichi una data di ripresa, dopo la sospensione viene creato subito il lavoro collegato.
+            <p id="sospendi-rinvia-modal-testo" style="margin-bottom: 12px; color: #555; font-size: 14px;">
+                Il lavoro si ferma per un guasto o un altro motivo. Non è un'assenza del personale.
             </p>
+            <input type="hidden" id="sospendi-rinvia-mode" value="sospendi" />
             <div class="form-group">
                 <label for="sospendi-rinvia-motivo">Motivo *</label>
                 <select id="sospendi-rinvia-motivo">
                     <option value="">-- Seleziona --</option>
-                    <option value="maltempo">Maltempo</option>
-                    <option value="guasto">Guasto</option>
+                    <option value="maltempo" data-mode="rinvia">Maltempo</option>
+                    <option value="guasto" data-mode="sospendi">Guasto</option>
                     <option value="altro">Altro</option>
                 </select>
             </div>
             <div class="form-group">
                 <label for="sospendi-rinvia-note">Note motivo</label>
-                <textarea id="sospendi-rinvia-note" placeholder="Facoltative per maltempo e guasto. Obbligatorie se il motivo è Altro."></textarea>
+                <textarea id="sospendi-rinvia-note" placeholder="Facoltative per guasto e maltempo. Obbligatorie se il motivo è Altro."></textarea>
             </div>
             <div class="form-group">
-                <label for="sospendi-rinvia-data">Data ripresa</label>
+                <label for="sospendi-rinvia-data">Data di ripresa (facoltativa)</label>
                 <input type="date" id="sospendi-rinvia-data" oninput="syncSospendiRinviaConfermaLabel()" />
                 <small style="color: #666; font-size: 12px; margin-top: 5px; display: block;">
-                    Facoltativa. Se la lasci vuota il lavoro resta sospeso e puoi creare la ripresa dopo, dalla riga.
+                    Facoltativa. Se la lasci vuota puoi creare la ripresa dopo, dalla riga.
                 </small>
             </div>
             <div style="display: flex; gap: 10px; margin-top: 20px;">
@@ -3224,18 +3227,51 @@
         }
 
         let sospendiRinviaPendingId = null;
+        let sospendiRinviaMode = 'sospendi';
+
+        function isSospendiRinviaModeRinvia() {
+            return sospendiRinviaMode === 'rinvia';
+        }
+
+        function syncSospendiRinviaMotiviOptions() {
+            const select = document.getElementById('sospendi-rinvia-motivo');
+            if (!select) return;
+            const mode = isSospendiRinviaModeRinvia() ? 'rinvia' : 'sospendi';
+            Array.from(select.options).forEach((opt) => {
+                if (!opt.value) {
+                    opt.hidden = false;
+                    return;
+                }
+                const optMode = opt.getAttribute('data-mode');
+                if (!optMode) {
+                    opt.hidden = false;
+                    return;
+                }
+                opt.hidden = optMode !== mode;
+            });
+            if (select.value && select.selectedOptions[0]?.hidden) {
+                select.value = '';
+            }
+        }
 
         function syncSospendiRinviaConfermaLabel() {
             const btn = document.getElementById('sospendi-rinvia-conferma-btn');
             const data = document.getElementById('sospendi-rinvia-data')?.value;
             if (!btn) return;
-            btn.textContent = data ? 'Sospendi e crea ripresa' : 'Sospendi';
+            if (isSospendiRinviaModeRinvia()) {
+                btn.textContent = data ? 'Rinvia e crea ripresa' : 'Rinvia';
+            } else {
+                btn.textContent = data ? 'Sospendi e crea ripresa' : 'Sospendi';
+            }
         }
 
         function closeSospendiRinviaModal() {
             const m = document.getElementById('sospendi-rinvia-modal');
             if (m) m.classList.remove('active');
             sospendiRinviaPendingId = null;
+            sospendiRinviaMode = 'sospendi';
+            const modeEl = document.getElementById('sospendi-rinvia-mode');
+            if (modeEl) modeEl.value = 'sospendi';
             const btn = document.getElementById('sospendi-rinvia-conferma-btn');
             if (btn) {
                 btn.disabled = false;
@@ -3243,8 +3279,24 @@
             }
         }
 
-        function openSospendiRinviaModal(lavoroId) {
+        function openSospendiRinviaModal(lavoroId, mode) {
             sospendiRinviaPendingId = lavoroId;
+            sospendiRinviaMode = mode === 'rinvia' ? 'rinvia' : 'sospendi';
+            const modeEl = document.getElementById('sospendi-rinvia-mode');
+            if (modeEl) modeEl.value = sospendiRinviaMode;
+            const titolo = document.getElementById('sospendi-rinvia-modal-title');
+            const testo = document.getElementById('sospendi-rinvia-modal-testo');
+            if (isSospendiRinviaModeRinvia()) {
+                if (titolo) titolo.textContent = 'Rinvia lavoro';
+                if (testo) {
+                    testo.textContent = 'Il lavoro si rimanda a un altro giorno, per esempio per la pioggia. Se indichi la data di ripresa, viene creato subito il lavoro che continua.';
+                }
+            } else {
+                if (titolo) titolo.textContent = 'Sospendi lavoro';
+                if (testo) {
+                    testo.textContent = 'Il lavoro si ferma per un guasto o un altro motivo. Non è un\'assenza del personale.';
+                }
+            }
             const motivo = document.getElementById('sospendi-rinvia-motivo');
             const note = document.getElementById('sospendi-rinvia-note');
             const data = document.getElementById('sospendi-rinvia-data');
@@ -3258,6 +3310,7 @@
                 data.removeAttribute('max');
                 data.value = '';
             }
+            syncSospendiRinviaMotiviOptions();
             syncSospendiRinviaConfermaLabel();
             const btn = document.getElementById('sospendi-rinvia-conferma-btn');
             if (btn) btn.disabled = false;
@@ -3267,6 +3320,7 @@
 
         async function confermaSospendiRinviaLavoro() {
             const lavoroId = sospendiRinviaPendingId;
+            const modeRinvia = isSospendiRinviaModeRinvia();
             const motivo = document.getElementById('sospendi-rinvia-motivo')?.value || '';
             const note = document.getElementById('sospendi-rinvia-note')?.value || '';
             const dataVal = (document.getElementById('sospendi-rinvia-data')?.value || '').trim();
@@ -3313,13 +3367,18 @@
                 await loadLavoriWrapper();
                 if (nuovoId) {
                     await afterRipresaCreata(nuovoId);
+                } else if (modeRinvia) {
+                    showAlertUtil('Lavoro rinviato. Quando vuoi, usa «Crea ripresa» sulla riga.', 'success');
                 } else {
                     showAlertUtil('Lavoro sospeso. Quando vuoi, usa «Crea ripresa» sulla riga.', 'success');
                 }
             } catch (e) {
                 console.error('[Gestione Lavori] sospendi/rinvia:', e);
                 if (suspended) {
-                    showAlertUtil(`${e.message || 'Errore'} Il lavoro è sospeso: puoi creare la ripresa dalla riga.`, 'error');
+                    const msgSospeso = modeRinvia
+                        ? 'Il lavoro è rinviato: puoi creare la ripresa dalla riga.'
+                        : 'Il lavoro è sospeso: puoi creare la ripresa dalla riga.';
+                    showAlertUtil(`${e.message || 'Errore'} ${msgSospeso}`, 'error');
                     closeSospendiRinviaModal();
                     try { await loadLavoriWrapper(); } catch (reloadErr) { /* lista già aggiornabile dopo */ }
                 } else {

@@ -341,7 +341,7 @@
         function renderLavori(rows) {
             const el = document.getElementById('impegni-lavori-container');
             if (!rows.length) {
-                el.innerHTML = '<div class="empty">Nessun lavoro copre questo giorno (assegnato / in corso / standby / sospeso).</div>';
+                el.innerHTML = '<div class="empty">Nessun lavoro copre questo giorno (assegnato / in corso / sospeso per assenza / sospeso).</div>';
                 return;
             }
             el.innerHTML = `

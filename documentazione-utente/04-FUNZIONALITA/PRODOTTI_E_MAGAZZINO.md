@@ -96,9 +96,9 @@ Solo Manager e Amministratore possono accedere al modulo Prodotti e Magazzino.
 
 ---
 
-## 🔍 Tracciabilità consumi (uscite da trattamenti)
+## 🔍 Consumi per categoria (uscite da trattamenti)
 
-Dalla **home Prodotti e Magazzino** è disponibile la voce **Tracciabilità consumi** (solo **Manager** e **Amministratore**): lettura delle **uscite** legate ai trattamenti (e altre uscite senza origine trattamento in coda), con filtro per **categoria prodotto**.
+Dalla **home Prodotti e Magazzino** è disponibile la voce **Consumi per categoria** (solo **Manager** e **Amministratore**): lettura delle **uscite** legate ai trattamenti (e altre uscite senza origine trattamento in coda), con filtro per **categoria prodotto**.
 
 - **Vista raggruppata (consigliata):** raggruppa in modo intelligente le uscite della stessa giornata operativa quando coinvolgono **appezzamenti diversi** con la stessa miscela e gli stessi riferimenti (operatore, attrezzatura, tipo intervento). Non sostituisce i registri Vigneto/Frutteto.
 - **Trattamenti in più tempi (sospensione / ripresa):** se due registri trattamento sono collegati con **«prosegue il trattamento precedente»**, in questa vista compaiono come **un’unica scheda** con la **data dell’ultimo passaggio** in evidenza e i **totali complessivi** dei prodotti; il pulsante **«Dettaglio per data e dosi»** mostra ogni passaggio con data e quantità usate.

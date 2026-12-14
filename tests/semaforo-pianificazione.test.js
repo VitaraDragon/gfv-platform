@@ -139,7 +139,7 @@ describe('valutaTrattamentoPianificato', () => {
   it('prodotto senza scheda è grigio, mai rosso', () => {
     const esito = pianifica({ scheda: null, nome: 'PRODOTTO SENZA SCHEDA' });
     expect(esito.colore).toBe('grigio');
-    expect(parolaConformita(esito)).toBe("Nessun dato d'etichetta");
+    expect(parolaConformita(esito)).toBe('Scheda etichetta non disponibile');
     expect(esito.motivi.some((m) => m.colore === 'rosso')).toBe(false);
   });
 

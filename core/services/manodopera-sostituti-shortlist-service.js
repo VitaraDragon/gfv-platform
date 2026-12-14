@@ -95,7 +95,7 @@ export async function buildShortlistSostitutiPerLavoroStandby(options) {
   const lavoro = await getLavoro(lavoroId);
   if (!lavoro) throw new Error('Lavoro non trovato');
   if (lavoro.stato !== 'in_standby') {
-    throw new Error('Il lavoro non è in standby per assenza');
+    throw new Error('Il lavoro non è sospeso per assenza');
   }
 
   const giornoKey = lavoro.standbyGiornoKey || toGiornoKey(new Date());

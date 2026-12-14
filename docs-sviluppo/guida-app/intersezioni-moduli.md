@@ -90,7 +90,7 @@ Quando un cliente conto terzi accetta un preventivo e vuoi arrivare a chiusura l
 - sulla riga: **Modifica** → **Modifica dati trattamento** (o concimazione);
 - prodotti e dosaggi nel form (se il lavoro aveva una miscela, arriva precompilata e si può modificare);
 - casella **Registra scarico in magazzino** (solo se Magazzino è attivo): lo scarico **non** è automatico, serve la spunta;
-- in Magazzino: **Movimenti** o **Tracciabilità consumi** per controllare l’uscita; da Movimenti si può stornare lo scarico collegato.
+- in Magazzino: **Movimenti** o **Consumi per categoria** per controllare l’uscita; da Movimenti si può stornare lo scarico collegato.
 
 **Passi operativi**
 1. Completa o correggi l’intervento (terreno, data, prodotti; dose fino a 3 decimali).

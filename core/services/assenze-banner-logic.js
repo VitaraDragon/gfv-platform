@@ -9,7 +9,7 @@
  * @module core/services/assenze-banner-logic
  */
 
-export const MSG_STANDBY_NON_VERIFICATO = 'Non riesco a controllare i lavori in standby, riprova.';
+export const MSG_STANDBY_NON_VERIFICATO = 'Non riesco a controllare i lavori sospesi per assenza, riprova.';
 
 /**
  * Lavori ancora in standby per ogni assenza.

@@ -257,7 +257,7 @@
                     </div>
                     <div class="stat-card" id="card-flotta">
                         <div class="stat-value" id="card-flotta-value">—</div>
-                        <div class="stat-label">Flotta Aziendale</div>
+                        <div class="stat-label">Automezzi aziendali</div>
                         <div class="stat-details" id="card-flotta-list"></div>
                     </div>
                     <div class="stat-card" id="card-manutenzioni">
@@ -293,12 +293,12 @@
                     </a>
                     <a href="flotta-list-standalone.html" class="action-card" aria-label="Flotta aziendale">
                         <span class="action-icon">🚚</span>
-                        <span class="action-title">Flotta Aziendale</span>
+                        <span class="action-title">Automezzi aziendali</span>
                         <span class="action-description">Automezzi, veicoli e furgoni</span>
                     </a>
                     <a href="../../../core/admin/gestione-macchine-standalone.html" class="action-card" aria-label="Gestione macchine">
                         <span class="action-icon">📋</span>
-                        <span class="action-title">Gestione Macchine</span>
+                        <span class="action-title">Anagrafica macchine</span>
                         <span class="action-description">Anagrafica completa e manutenzioni</span>
                     </a>
                     <a href="scadenze-list-standalone.html" class="action-card" aria-label="Scadenze">
@@ -330,6 +330,7 @@
     <script type="module">
         import { richiediModulo } from '../../../core/js/module-page-guard.js';
 import { escapeHtml } from '../../../core/js/gfv-page-utils.js';
+        import { fraseConteggio } from '../../../shared/js/plurale-it.js';
         import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
 
         (async function() {
@@ -430,7 +431,7 @@ import { escapeHtml } from '../../../core/js/gfv-page-utils.js';
                 const officinaValue = guastiAperti.length;
                 const officinaList = guastiAperti.length === 0
                     ? '<span class="card-empty">Nessun guasto aperto</span>'
-                    : '<span class="card-badge danger">' + guastiAperti.length + ' guasto/i aperto/i</span>';
+                    : '<span class="card-badge danger">' + fraseConteggio(guastiAperti.length, 'guasto aperto', 'guasti aperti') + '</span>';
                 renderCardValue('card-officina-value', officinaValue);
                 renderCardList('card-officina-list', officinaList);
             }

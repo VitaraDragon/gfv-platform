@@ -56,7 +56,7 @@ export const ORDINE_SORGENTI_DEFAULT = Object.freeze([
 ]);
 
 export const ETICHETTE_SORGENTE = Object.freeze({
-  [ID_OPENDATA_MINISTERO]: 'Open data del Ministero',
+  [ID_OPENDATA_MINISTERO]: 'Ministero della Salute',
   [ID_ETICHETTA_AZIENDA]: "Scheda dell'azienda",
   [ID_FORNITORE_ESTERNO]: 'Fornitore esterno'
 });

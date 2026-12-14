@@ -322,12 +322,16 @@ export class Lavoro extends Base {
    * @returns {string} Stato formattato
    */
   getStatoFormattato() {
+    const causa = this.sospensioneCausa;
+    if (this.stato === 'sospeso') {
+      const maltempo = String(causa || '').trim().toLowerCase().startsWith('maltempo');
+      return maltempo ? '🌧️ Rinviato' : '⏸️ Sospeso';
+    }
     const statiFormattati = {
       'da_pianificare': '📝 Da pianificare',
       'assegnato': '📋 Assegnato',
       'in_corso': '🔄 In corso',
-      'in_standby': '⏸️ Standby (assenza)',
-      'sospeso': '⏸️ Sospeso',
+      'in_standby': '⏸️ Sospeso per assenza',
       'completato': '✅ Completato',
       'completato_da_approvare': '⏳ In attesa approvazione',
       'annullato': '❌ Annullato'
@@ -351,7 +355,12 @@ export class Lavoro extends Base {
     if (!this.statoProgresso) {
       return '⏳ Non disponibile';
     }
-    
+
+    const completato = this.stato === 'completato' || this.stato === 'completato_da_approvare';
+    if (this.statoProgresso === 'in_ritardo' && completato) {
+      return 'Completato in ritardo';
+    }
+
     const statiFormattati = {
       'in_anticipo': '🟢 In anticipo',
       'in_tempo': '🟡 In tempo',

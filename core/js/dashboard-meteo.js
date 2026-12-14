@@ -135,8 +135,8 @@ function renderSideOperativita(snapshot) {
   return `<section class="dashboard-meteo-side-block dashboard-meteo-side-block--ops">
     <h3 class="dashboard-meteo-side-block__title">Operatività oggi</h3>
     <div class="dashboard-meteo-kpi-grid">
-      ${renderKpiCard('Programmati oggi', s.programmatiOggi, `${GESTIONE_LAVORI_HREF}`, s.programmatiOggi > 0 ? 'info' : '')}
-      ${renderKpiCard('In corso', s.inCorso, `${GESTIONE_LAVORI_HREF}?stato=in_corso`, s.inCorso > 0 ? 'active' : '')}
+      ${renderKpiCard('Lavori programmati oggi', s.programmatiOggi, `${GESTIONE_LAVORI_HREF}`, s.programmatiOggi > 0 ? 'info' : '')}
+      ${renderKpiCard('Lavori in corso', s.inCorso, `${GESTIONE_LAVORI_HREF}?stato=in_corso`, s.inCorso > 0 ? 'active' : '')}
       ${renderKpiCard('Ore da validare', s.oreDaValidare, VALIDAZIONE_ORE_HREF, s.oreDaValidare > 0 ? 'warn' : '')}
     </div>
   </section>`;

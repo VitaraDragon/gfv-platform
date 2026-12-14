@@ -161,7 +161,7 @@ describe('scelta lavori in standby per un\'assenza segnalata', () => {
         }]);
         await refreshAssenzeSegnalateBanner();
         const html = document.getElementById('assenze-segnalate-banner').innerHTML;
-        expect(html).toContain('Conferma e standby');
+        expect(html).toContain('Conferma e sospendi');
         expect(html).toContain("confermaSegnalazioneStandby('A1')");
         expect(html).not.toContain("confermaSegnalazioneStandby('A1',");
     });
@@ -359,7 +359,7 @@ describe('banner: lavori in standby come fonte, anche per assenze passate', () =
         await refreshAssenzeSegnalateBanner();
         const banner = document.getElementById('assenze-segnalate-banner');
         expect(banner.hidden).toBe(false);
-        expect(banner.innerHTML).toContain('Non riesco a controllare i lavori in standby, riprova.');
+        expect(banner.innerHTML).toContain('Non riesco a controllare i lavori sospesi per assenza, riprova.');
         expect(banner.innerHTML).toContain('Ion Rossi');
         expect(banner.innerHTML).toContain('Apri il lavoro');
     });

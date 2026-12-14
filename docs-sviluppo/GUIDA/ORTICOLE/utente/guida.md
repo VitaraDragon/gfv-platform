@@ -47,7 +47,7 @@ Il modulo è pensato per il **pieno campo**: non ha piano colturale né rotazion
 
 La campagna è il «contenitore» di un ciclo di coltivazione su un terreno: tutti gli altri registri si agganciano a lei.
 
-1. **Nuova campagna**. Compilate: **Terreno** (compaiono solo i terreni la cui coltura appartiene alla categoria **Ortive**), **Campagna** (annata, per esempio 2026/2027), **Ciclo** (1 o 2), **Coltura**, **Varietà** (facoltativa), **Superficie (ha)**, **Resa prevista (q/ha)**, **Tipo impianto** (trapianto o semina), **Impianto previsto** e **Raccolta prevista** (date), **Destinazione prevista** (industria, mercato, stoccaggio, uso aziendale), **Stato**, **Note**. Obbligatori: terreno, campagna, ciclo e coltura. Se nessun terreno ha una coltura del gruppo **Ortive**, sopra l’elenco e nel riquadro leggete «Nessun terreno con coltura ortiva. In Terreni crea un terreno nuovo oppure imposta una coltura del gruppo Ortive (per esempio pomodoro, melone o zucchina) su un terreno che hai già.» con il collegamento a **Terreni**. In **Terreni** il filtro **Categoria** ha anche la voce **Ortive**.
+1. **Nuova campagna**. Compilate: **Terreno** (compaiono solo i terreni la cui coltura appartiene alla categoria **Orticole**), **Campagna** (annata, per esempio 2026/2027), **Ciclo** (1 o 2), **Coltura**, **Varietà** (facoltativa), **Superficie (ha)**, **Resa prevista (q.li/ha)**, **Tipo impianto** (trapianto o semina), **Impianto previsto** e **Raccolta prevista** (date), **Destinazione prevista** (industria, mercato, stoccaggio, uso aziendale), **Stato**, **Note**. Obbligatori: terreno, campagna, ciclo e coltura. Se nessun terreno ha una coltura del gruppo **Orticole**, sopra l’elenco e nel riquadro leggete «Nessun terreno con coltura ortiva. In Terreni crea un terreno nuovo oppure imposta una coltura del gruppo Ortive (per esempio pomodoro, melone o zucchina) su un terreno che hai già.» con il collegamento a **Terreni**. In **Terreni** il filtro **Categoria** ha anche la voce **Orticole**.
 2. **Regole di unicità:** non potete avere due campagne con lo stesso terreno, la stessa annata e lo stesso ciclo, e al massimo **due cicli** per terreno nella stessa annata. In caso contrario leggete un messaggio che vi dice quale regola non è rispettata.
 3. **Stati della campagna:** Pianificato, Seminato, Trapiantato, In ciclo, Raccolto, Chiuso. Cambiano da soli quando registrate il primo impianto (diventa Seminato o Trapiantato) o la prima raccolta (diventa Raccolto); se togliete l'ultimo impianto o l'ultima raccolta, lo stato torna indietro. Una campagna **Chiusa** resta chiusa.
 4. In elenco filtrate per **Terreno**, **Campagna**, **Coltura**, **Stato** e **Ricerca**; **Pulisci filtri** azzera tutto.
@@ -118,24 +118,24 @@ Come **Trattamenti**, ma per la categoria **Concimazione** a pieno campo: **Comp
 
 1. Create un lavoro o un'attività del Diario con categoria **Raccolta** (a pieno campo) sul terreno della campagna e toccate **Completa**.
 2. Compilate **Varietà**, **Quantità raccolta (quintali)** e **Superficie raccolta (ha)** (oppure tutto il terreno), **Destinazione** (industria, mercato, stoccaggio, uso aziendale): quintali, superficie e destinazione sono obbligatori. Costi da lavoro o Diario, più **Note**.
-3. La **resa (qli/ha)** si calcola da sola. La prima raccolta porta la campagna a **Raccolto**.
+3. La **resa (q.li/ha)** si calcola da sola. La prima raccolta porta la campagna a **Raccolto**.
 
 ## Statistiche e grafici
 
-Filtri **Terreno** e **Campagna**. Le statistiche seguono il periodo condiviso con Report e Statistiche: quattro modalità, predefinita l’annata agraria in corso. Una campagna entra se il suo intervallo dal 1 settembre al 31 agosto tocca il periodo, ed entra intera (i due cicli della stessa campagna insieme). **Pulisci filtri** azzera solo terreno e campagna, non il periodo. Numeri: **Quintali raccolti**, **Resa effettiva (qli/ha)**, **Resa prevista (qli/ha)** (dall'anagrafica), **Manodopera e macchine (€)**, **Prodotti (€)**, **Costo totale (€)**, **Acqua (m³)** (somma dei volumi di irrigazione della campagna, senza costi). Tre grafici (produzione, rese prevista/effettiva, costi) e una tabella per campagna con anche la colonna **Acqua (m³)**. La resa effettiva divide i quintali raccolti per gli ettari della campagna. **Ore e costi manodopera:** contano solo le ore validate (con data dell'ora nel periodo), anche su lavori non ancora completati.
+Filtri **Terreno** e **Campagna**. Le statistiche seguono il periodo condiviso con Report e Statistiche: quattro modalità, predefinita l’annata agraria in corso. Una campagna entra se il suo intervallo dal 1 settembre al 31 agosto tocca il periodo, ed entra intera (i due cicli della stessa campagna insieme). **Pulisci filtri** azzera solo terreno e campagna, non il periodo. Numeri: **Quintali raccolti**, **Resa effettiva (q.li/ha)**, **Resa prevista (q.li/ha)** (dall'anagrafica), **Manodopera e macchine (€)**, **Prodotti (€)**, **Costo totale (€)**, **Acqua (m³)** (somma dei volumi di irrigazione della campagna, senza costi). Tre grafici (produzione, rese prevista/effettiva, costi) e una tabella per campagna con anche la colonna **Acqua (m³)**. La resa effettiva divide i quintali raccolti per gli ettari della campagna. **Ore e costi manodopera:** contano solo le ore validate (con data dell'ora nel periodo), anche su lavori non ancora completati.
 
 ## Collegamenti con altri moduli
 
 - **Manodopera:** con il modulo attivo compare **Nuovo lavoro** e le righe nascono anche dai lavori; senza, restano le attività del Diario.
 - **Magazzino:** prodotti e concimi si scelgono dall'anagrafica e si può registrare lo scarico dai Trattamenti e dalle Concimazioni.
-- **Terreni:** i terreni con coltura della categoria Ortive sono quelli utilizzabili; i terreni archiviati escono dalle tendine di inserimento.
+- **Terreni:** i terreni con coltura della categoria Orticole sono quelli utilizzabili; i terreni archiviati escono dalle tendine di inserimento.
 - **Abbonamento:** Orticole è un modulo a sé (3 € al mese come gli altri moduli coltura) e, per ora, **non è incluso** nel pacchetto «GFV Completo». **[Da chiarire con Pier]**
 - **Tony:** può aprire le pagine del modulo («trattamenti orticole», «raccolta orticole», «statistiche orticole», …) solo se il modulo è attivo. Non compila ancora i moduli di questo modulo a voce.
 
 ## Se qualcosa non compare
 
 - **Non vedo Orticole nel pulsante moduli** → il modulo non è attivo: **Abbonamento**.
-- **«Nessuna campagna trovata»** → create prima una campagna su un terreno con coltura della categoria Ortive.
+- **«Nessuna campagna trovata»** → create prima una campagna su un terreno con coltura della categoria Orticole.
 - **Una riga di irrigazione, trattamento, concimazione o raccolta non c'è** → controllate terreno ortivo e tipo di lavoro della categoria giusta (Diario o lavoro con Manodopera). Se la riga c’è ma in **Completa** non salvate: create il ciclo in **Anagrafica campagne**, oppure scegliete il ciclo quando ce ne sono due.
 - **Non trovo la mia varietà** → aggiungetela con **+**; vale solo su questo browser.
 

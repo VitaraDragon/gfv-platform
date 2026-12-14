@@ -53,7 +53,7 @@ export const FIELD_UI_STRINGS = {
     "pieno.liters": { it: "Litri", ro: "Litri", en: "Litres", sq: "Litra", fr: "Litres" },
     "pieno.submit": { it: "Registra pieno", ro: "Înregistrează alimentarea", en: "Save refuel", sq: "Regjistroni mbushjen", fr: "Enregistrer le plein" },
     "assenza.title": { it: "🚫 Segnala assenza", ro: "🚫 Semnalează absența", en: "🚫 Report absence", sq: "🚫 Njoftoni mungesën", fr: "🚫 Signaler une absence" },
-    "assenza.sub": { it: "Avvisa il manager: il lavoro passa in standby dopo la conferma.", ro: "Anunță managerul: lucrarea trece în standby după confirmare.", en: "Tell the manager: the job goes on standby after confirmation.", sq: "Lajmëroni menaxherin: puna kalon në standby pas konfirmimit.", fr: "Prévenez le manager : le travail passe en standby après confirmation." },
+    "assenza.sub": { it: "Avvisa il manager: il lavoro passa in sospeso per assenza dopo la conferma.", ro: "Anunță managerul: lucrarea trece în standby după confirmare.", en: "Tell the manager: the job goes on standby after confirmation.", sq: "Lajmëroni menaxherin: puna kalon në standby pas konfirmimit.", fr: "Prévenez le manager : le travail passe en standby après confirmation." },
     "assenza.worker": { it: "Operaio", ro: "Muncitor", en: "Worker", sq: "Punëtor", fr: "Ouvrier" },
     "assenza.type": { it: "Tipo", ro: "Tip", en: "Type", sq: "Lloji", fr: "Type" },
     "assenza.day": { it: "Giorno", ro: "Zi", en: "Day", sq: "Dita", fr: "Jour" },

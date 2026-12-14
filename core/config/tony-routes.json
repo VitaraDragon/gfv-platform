@@ -33,7 +33,7 @@
     {
       "target": "gestione macchine",
       "path": "core/admin/gestione-macchine-standalone.html",
-      "label": "Gestione Macchine",
+      "label": "Anagrafica macchine",
       "module": "core"
     },
     {
@@ -387,7 +387,7 @@
     {
       "target": "elenco flotta",
       "path": "modules/macchine/views/flotta-list-standalone.html",
-      "label": "Flotta List",
+      "label": "Automezzi aziendali",
       "module": "macchine"
     },
     {
@@ -447,7 +447,7 @@
     {
       "target": "tracciabilita consumi",
       "path": "modules/magazzino/views/tracciabilita-consumi-standalone.html",
-      "label": "Tracciabilita Consumi",
+      "label": "Consumi per categoria",
       "module": "magazzino"
     },
     {

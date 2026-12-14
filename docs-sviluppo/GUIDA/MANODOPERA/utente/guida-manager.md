@@ -15,7 +15,7 @@ Con Manodopera attivo la dashboard **non** elenca più tutte le funzioni in gran
 2. Organizzare **squadre** e **anagrafica operai** prima di assegnare i lavori. **[Impara qui](#mini-guida-gestione-squadre)** · **[Impara qui](#mini-guida-gestione-operai)**  
 3. Gestire utenti e inviti da **Gestisci utenti** (home Manodopera) e il piano da **Abbonamento** (ingranaggio in alto a destra); la pagina **Amministrazione** raccoglie le stesse voci. **[Impara qui](#mini-guida-pagina-amministrazione)**  
 4. Creare e seguire i **lavori** (assegnazioni, stati, date). **[Impara qui](#mini-guida-gestione-lavori)**  
-4b. Quando manca qualcuno in campo: **assenze**, **standby** e **sostituti** (o prestito da altro lavoro). **[Impara qui](#mini-guida-assenze-standby-e-sostituzioni)**  
+4b. Quando manca qualcuno in campo: **assenze**, **sospensione per assenza** e **sostituti** (o prestito da altro lavoro). **[Impara qui](#mini-guida-assenze-standby-e-sostituzioni)**  
 5. Controllare e **accettare le ore** (validazione). **[Impara qui](#mini-guida-validazione-ore-accettazione)**  
 6. Tenere d’occhio **statistiche** e **compensi** quando servono a bilanci e paghe. **[Impara qui](#mini-guida-statistiche-manodopera)** · **[Impara qui](#mini-guida-compensi-operai)**  
 7. Gestire **guasti** sui mezzi se avete il modulo **Parco Macchine**. **[Impara qui](#mini-guida-guasti-e-mezzi)**  
@@ -33,7 +33,7 @@ Con Manodopera attivo la dashboard **non** elenca più tutte le funzioni in gran
 | Gestione squadre | [Impara qui](#mini-guida-gestione-squadre) |
 | Gestione operai | [Impara qui](#mini-guida-gestione-operai) |
 | Gestione lavori | [Impara qui](#mini-guida-gestione-lavori) |
-| Assenze, standby e sostituzioni | [Impara qui](#mini-guida-assenze-standby-e-sostituzioni) |
+| Assenze, sospensione per assenza e sostituzioni | [Impara qui](#mini-guida-assenze-standby-e-sostituzioni) |
 | Impegni giornalieri | [Impara qui](#mini-guida-impegni-giornalieri) |
 | Validazione ore (accettazione) | [Impara qui](#mini-guida-validazione-ore-accettazione) |
 | Segnatura ore da ufficio (facoltativo) | [Impara qui](#mini-guida-segnatura-ore-da-ufficio) |
@@ -172,7 +172,7 @@ Sotto, una griglia di **funzioni** con titoli chiari. Quelli tipici sono:
 | **Gestione Squadre** | Crei le squadre, scegli il **caposquadra**, metti gli **operai** nella squadra (scorciatoia anche da home Manodopera). |
 | **Gestione Operai** | Scheda operai, contratti e scadenze dove previsto (scorciatoia anche da home Manodopera). |
 | **Compensi Operai** | Compensi legati a ore validate e tariffe (scorciatoia anche da home Manodopera). |
-| **Gestione Macchine** | Compare se il modulo **Parco Macchine** è attivo (mezzi, guasti, manutenzioni). |
+| **Anagrafica macchine** | Compare se il modulo **Parco Macchine** è attivo (mezzi, guasti, manutenzioni). |
 | **Abbonamento** | Piano dell’azienda e **attivazione moduli** (senza Manodopera molte funzioni manodopera non esistono). |
 
 Per tornare alla **dashboard principale** usa **← Dashboard Principale** dalla home Manodopera. Dalle pagine operative (**Gestione lavori**, **Validazione ore**, …) usa **← Dashboard** per la home del modulo.
@@ -317,14 +317,14 @@ Per vedere **chi è disponibile, non disponibile, assente o spostato** in un gio
 
 ### Sospendere o rinviare un lavoro (maltempo, guasto, altro)
 
-Se un lavoro **assegnato** o **in corso** si deve fermare per un motivo operativo, sulla sua riga in **Gestione lavori** usa **⏳ Sospendi / Rinvia**. Non è lo **standby per assenza** (vedi [mini-guida assenze](#mini-guida-assenze-standby-e-sostituzioni)): qui il lavoro si ferma per una causa esterna, non perché manca qualcuno della squadra.
+Se un lavoro **assegnato** o **in corso** si deve fermare per un motivo operativo, sulla sua riga in **Gestione lavori** hai due pulsanti distinti: **⏳ Sospendi** (guasto o altro) e **🌧️ Rinvia** (maltempo). Non è la **sospensione per assenza** (vedi [mini-guida assenze](#mini-guida-assenze-standby-e-sostituzioni)): qui il lavoro si ferma per una causa esterna, non perché manca qualcuno della squadra.
 
-1. Scegli il **Motivo**: **Maltempo**, **Guasto** o **Altro**.  
+1. Scegli il **Motivo**: in **Rinvia** solo **Maltempo**; in **Sospendi** **Guasto** o **Altro**.  
 2. **Note motivo**: facoltative per maltempo e guasto, **obbligatorie** se scegli **Altro**.  
 3. **Data ripresa** (facoltativa):  
-   - se la indichi, il pulsante diventa **Sospendi e crea ripresa**: il lavoro passa in **Sospeso** e l’app crea subito il **lavoro di ripresa** collegato, lo evidenzia in lista e ne apre la **Modifica** per controllare operaio e macchine prima di salvare;  
-   - se la lasci vuota, premi **Sospendi**: il lavoro resta **Sospeso** e la ripresa la crei quando vuoi con **🔁 Crea ripresa** sulla riga.  
-4. Macchine e attrezzi del lavoro sospeso tornano **disponibili**, salvo che siano ancora impegnati su un altro lavoro in corso.
+   - se la indichi, il pulsante diventa **Sospendi e crea ripresa** o **Rinvia e crea ripresa**: il lavoro passa in **Sospeso** o **Rinviato** e l’app crea subito il **lavoro di ripresa** collegato, lo evidenzia in lista e ne apre la **Modifica** per controllare operaio e macchine prima di salvare;  
+   - se la lasci vuota, premi **Sospendi** o **Rinvia**: il lavoro resta **Sospeso** o **Rinviato** e la ripresa la crei quando vuoi con **🔁 Crea ripresa** sulla riga.  
+4. Macchine e attrezzi del lavoro sospeso o rinviato tornano **disponibili**, salvo che siano ancora impegnati su un altro lavoro in corso.
 
 Puoi sospendere anche da **Modifica**: se porti lo **Stato** su **Sospeso** compaiono **Motivo sospensione** e **Note motivo**, da compilare prima di salvare (stesse regole). Se il lavoro era già sospeso trovi il motivo salvato e puoi correggerlo.
 
@@ -342,41 +342,43 @@ Dalla stessa lista puoi **eliminare** un lavoro (conferma in schermata). L’eli
 
 ---
 
-## Mini-guida assenze, standby e sostituzioni
+<a id="mini-guida-assenze-standby-e-sostituzioni"></a>
+
+## Mini-guida assenze, sospensione per assenza e sostituzioni
 
 Quando un operaio **non c’è** sul lavoro di oggi, l’app vi aiuta a tenere il lavoro in piedi senza cambiare a mano tutta la squadra anagrafica.
 
 ### Chi fa cosa
 
-- **Caposquadra** (versione mobile): può **Segnala assenza** — avvisa voi manager. La segnalazione vale per tutti i lavori aperti di quel giorno in cui l’operaio era previsto; nessun lavoro si ferma da solo: vanno in **standby** solo i lavori che scegliete voi quando confermate.  
-- **Manager / amministratore** (Gestione lavori): mettete in **standby** i lavori in due modi, confermando la segnalazione con **Conferma e standby** (scegliete voi quali lavori fermare) oppure direttamente sul singolo lavoro con **⏸️ Standby assenza**; poi **scegliete il sostituto** per ognuno.  
+- **Caposquadra** (versione mobile): può **Segnala assenza** — avvisa voi manager. La segnalazione vale per tutti i lavori aperti di quel giorno in cui l’operaio era previsto; nessun lavoro si ferma da solo: vanno in **sospeso per assenza** solo i lavori che scegliete voi quando confermate.  
+- **Manager / amministratore** (Gestione lavori): mettete i lavori in **sospeso per assenza** in due modi, confermando la segnalazione con **Conferma e sospendi** (scegliete voi quali lavori fermare) oppure direttamente sul singolo lavoro con **⏸️ Sospeso per assenza**; poi **scegliete il sostituto** per ognuno.  
 - **Operaio sostituto**: compare sul lavoro (e in **Impegni giornalieri** come sostituto); segna le ore come di consueto; il caposquadra le valida. Su un **lavoro autonomo** il sostituto segna anche le **zone lavorate** e vede quelle già segnate dal collega; su un lavoro di squadra le zone restano al caposquadra.
 
 ### Passi tipici da Gestione lavori
 
-1. Aprite **Home Manodopera** → **Gestione lavori** (o partite dalla **notifica push** «Assenza oggi» / alert in dashboard). In cima alla pagina il riquadro **📩 N assenze da gestire oggi** elenca le assenze ancora aperte: quelle segnalate dal caposquadra e quelle di oggi. Il numero conta anche le assenze dei **giorni precedenti** non ancora risolte: un lavoro in standby resta nel riquadro finché non è risolto (sostituto scelto o lavoro ripristinato). È normale, non è un errore.  
-2. **Primo modo, dalla segnalazione.** Su un’assenza **segnalata** dal caposquadra toccate **Conferma e standby**. Si apre la finestra **Lavori da mettere in standby** con un elenco di caselle: ci sono i lavori assegnati o in corso di quel giorno in cui l’operaio era previsto.  
+1. Aprite **Home Manodopera** → **Gestione lavori** (o partite dalla **notifica push** «Assenza oggi» / alert in dashboard). In cima alla pagina il riquadro **📩 N assenze da gestire oggi** elenca le assenze ancora aperte: quelle segnalate dal caposquadra e quelle di oggi. Il numero conta anche le assenze dei **giorni precedenti** non ancora risolte: un lavoro sospeso per assenza resta nel riquadro finché non è risolto (sostituto scelto o lavoro ripristinato). È normale, non è un errore.  
+2. **Primo modo, dalla segnalazione.** Su un’assenza **segnalata** dal caposquadra toccate **Conferma e sospendi**. Si apre la finestra **Lavori da sospendere per assenza** con un elenco di caselle: ci sono i lavori assegnati o in corso di quel giorno in cui l’operaio era previsto.  
    - Il lavoro **autonomo** di quell’operaio è già spuntato.  
    - I lavori **di squadra** non sono spuntati: se non li selezionate, la squadra continua a lavorare senza l’assente. Spuntateli solo se volete fermare anche quel lavoro.  
-   - Toccate **Conferma assenza e standby**. Leggete «Assenza confermata. In standby solo i lavori selezionati.», oppure, se non avete spuntato nulla, «Assenza confermata. Nessun lavoro in standby.».  
-   **Secondo modo, dal singolo lavoro.** Anche senza una segnalazione del caposquadra potete mettere in standby un lavoro dalla sua riga in Gestione lavori, con **⏸️ Standby assenza**: indicate l’operaio assente, il tipo di assenza e il giorno.  
-3. Un lavoro in **standby** resta fermo finché non c’è un sostituto (o non lo ripristinate).  
-4. Per un’assenza già confermata il riquadro mostra un pulsante **Scegli sostituto** per ogni lavoro ancora in standby (se sono più di uno, con il nome del lavoro: «Scegli sostituto — Potatura»). Lo stesso si fa con **👤 Assegna sostituto** sulla riga del lavoro. L’app vi propone una **shortlist** (di solito pochi candidati) tenendo conto di disponibilità, competenze dove previste e **vicinanza al terreno/podere** del lavoro, non del GPS del telefono. Chi è già previsto su quel lavoro non compare tra i candidati. Un operaio risulta impegnato solo se un altro suo lavoro copre proprio il giorno dell’assenza: un lavoro che finisce prima o inizia dopo non lo blocca. Dopo la scelta leggete «Sostituto assegnato: … Lavoro riattivato.».  
-5. L’assenza esce dal riquadro quando nessuno dei suoi lavori è più in standby. Se compare in rosso «Non riesco a controllare i lavori in standby, riprova.», l’app non è riuscita a leggere i lavori: l’elenco può essere incompleto, ricaricate la pagina.  
-6. Potete anche prendere qualcuno già su un altro lavoro (**prestito**): quel lavoro di origine può avere un «buco» / standby di prestito per la giornata; non modifica la composizione fissa della squadra in anagrafica.  
+   - Toccate **Conferma assenza e sospendi**. Leggete «Assenza confermata. Sospesi per assenza solo i lavori selezionati.», oppure, se non avete spuntato nulla, «Assenza confermata. Nessun lavoro sospeso per assenza.».  
+   **Secondo modo, dal singolo lavoro.** Anche senza una segnalazione del caposquadra potete mettere in sospensione per assenza un lavoro dalla sua riga in Gestione lavori, con **⏸️ Sospeso per assenza**: indicate l’operaio assente, il tipo di assenza e il giorno.  
+3. Un lavoro **sospeso per assenza** resta fermo finché non c’è un sostituto (o non lo ripristinate).  
+4. Per un’assenza già confermata il riquadro mostra un pulsante **Scegli sostituto** per ogni lavoro ancora sospeso per assenza (se sono più di uno, con il nome del lavoro: «Scegli sostituto — Potatura»). Lo stesso si fa con **👤 Assegna sostituto** sulla riga del lavoro. L’app vi propone una **shortlist** (di solito pochi candidati) tenendo conto di disponibilità, competenze dove previste e **vicinanza al terreno/podere** del lavoro, non del GPS del telefono. Chi è già previsto su quel lavoro non compare tra i candidati. Un operaio risulta impegnato solo se un altro suo lavoro copre proprio il giorno dell’assenza: un lavoro che finisce prima o inizia dopo non lo blocca. Dopo la scelta leggete «Sostituto assegnato: … Lavoro riattivato.».  
+5. L’assenza esce dal riquadro quando nessuno dei suoi lavori è più sospeso per assenza. Se compare in rosso «Non riesco a controllare i lavori sospeso per assenza, riprova.», l’app non è riuscita a leggere i lavori: l’elenco può essere incompleto, ricaricate la pagina.  
+6. Potete anche prendere qualcuno già su un altro lavoro (**prestito**): quel lavoro di origine può avere un «buco» da prestito per la giornata; non modifica la composizione fissa della squadra in anagrafica.  
 7. **Impegni giornalieri** mostra gli impegni del giorno e permette anche di scegliere il sostituto a mano: il pulsante **Scegli manualmente…** su un lavoro apre una finestra per aggiungere o togliere chi lavora quel giorno (la squadra in anagrafica non cambia). È un’opzione avanzata, non sostituisce la shortlist di **Scegli sostituto**. La finestra si chiude con la **×** in alto.
 
 ### Dopo la sostituzione
 
 - Controllate **Impegni giornalieri** (disponibile / non disponibile / assente / prestato / sostituto) e, se usate la mappa, il layer **Allarmi**.  
-- **Semaforo / pin allarmi:** in genere **rosso** = urgenza (es. standby assenza **senza** sostituto, o equipaggio sotto minimo senza sostituto); **giallo** = attenzione (es. ancora incompleto ma c’è già un sostituto, o «buco» da prestito). Verde/assenza allarme = situazione sotto controllo.  
+- **Semaforo / pin allarmi:** in genere **rosso** = urgenza (es. sospensione per assenza **senza** sostituto, o equipaggio sotto minimo senza sostituto); **giallo** = attenzione (es. ancora incompleto ma c’è già un sostituto, o «buco» da prestito). Verde/assenza allarme = situazione sotto controllo.  
 - In campo il caposquadra può vedere un avviso di **sostituzione attiva** (chi manca e chi sostituisce).  
 - Le **push** di assenza (e l’eventuale WhatsApp di escalation) si regolano in **Impostazioni → Notifiche**.
 
 ### Cosa non fare
 
 - Non usare **Scegli manualmente…** come strada normale per un’assenza: è un’opzione avanzata; di solito il sostituto si sceglie con **Scegli sostituto** / **👤 Assegna sostituto** in Gestione lavori, che usa la shortlist e riattiva il lavoro.  
-- Non confondere **standby per assenza** con la **sospensione** del lavoro (**Sospendi / Rinvia** per maltempo, guasto o altro: vedi [Sospendere o rinviare un lavoro](#sospendere-o-rinviare-un-lavoro-maltempo-guasto-altro)) o con l’eliminazione del lavoro.
+- Non confondere la **sospensione per assenza** con la **sospensione operativa** del lavoro (**⏳ Sospendi** / **🌧️ Rinvia** per guasto, maltempo o altro: vedi [Sospendere o rinviare un lavoro](#sospendere-o-rinviare-un-lavoro-maltempo-guasto-altro)) o con l’eliminazione del lavoro.
 
 ---
 
@@ -384,7 +386,7 @@ Quando un operaio **non c’è** sul lavoro di oggi, l’app vi aiuta a tenere i
 
 È la **foto della giornata** della manodopera: per ogni operaio attivo vedi se è **disponibile**, **non disponibile** (su quale lavoro), **assente**, **prestato** ad altro lavoro o **sostituto**. C’è anche la vista **per lavoro** (chi era previsto in squadra, chi manca, chi sostituisce).
 
-**Impegni e scelta manuale:** la pagina mostra gli impegni e permette di scegliere il sostituto a mano con **Scegli manualmente…** (opzione avanzata). Per le sostituzioni normali, con la shortlist, vai in **Gestione lavori** — passo passo in [Assenze, standby e sostituzioni](#mini-guida-assenze-standby-e-sostituzioni). Con **notifiche push** attive, un’**assenza oggi** può avvisarti sul telefono (e il caposquadra in parallelo); opzionale escalation **WhatsApp** se configurata in Impostazioni.
+**Impegni e scelta manuale:** la pagina mostra gli impegni e permette di scegliere il sostituto a mano con **Scegli manualmente…** (opzione avanzata). Per le sostituzioni normali, con la shortlist, vai in **Gestione lavori** — passo passo in [Assenze, sospensione per assenza e sostituzioni](#mini-guida-assenze-standby-e-sostituzioni). Con **Notifiche sul telefono** attive, un’**assenza oggi** può avvisarti sul telefono (e il caposquadra in parallelo); opzionale escalation **WhatsApp** se configurata in Impostazioni.
 
 ### Come entrarci
 
@@ -398,7 +400,7 @@ Quando un operaio **non c’è** sul lavoro di oggi, l’app vi aiuta a tenere i
 2. Leggi i **numeri in alto** (liberi, impegnati, assenti, …).  
 3. Nella tabella **Per operaio** controlla i badge e le note.  
 4. Nella tabella **Per lavoro** vedi previsti / assenti / sostituti e se l’equipaggio è sotto il minimo (dove applicabile).  
-5. In alto il riquadro **Assenze da gestire (N)** mostra le stesse assenze di Gestione lavori e conta anche quelle dei giorni precedenti non ancora risolte (con la data tra parentesi): un lavoro in standby resta nel riquadro finché non è risolto. Accanto a ogni assenza c’è un link **Scegli sostituto** per ogni lavoro in standby: porta in **Gestione lavori** e apre la scelta del sostituto per quel lavoro (per un’assenza ancora da confermare apre prima **Lavori da mettere in standby**). Se compare «Non riesco a controllare i lavori in standby, riprova.», ricaricate la pagina.  
+5. In alto il riquadro **Assenze da gestire (N)** mostra le stesse assenze di Gestione lavori e conta anche quelle dei giorni precedenti non ancora risolte (con la data tra parentesi): un lavoro sospeso per assenza resta nel riquadro finché non è risolto. Accanto a ogni assenza c’è un link **Scegli sostituto** per ogni lavoro sospeso per assenza: porta in **Gestione lavori** e apre la scelta del sostituto per quel lavoro (per un’assenza ancora da confermare apre prima **Lavori da sospendere per assenza**). Se compare «Non riesco a controllare i lavori sospeso per assenza, riprova.», ricaricate la pagina.  
 6. Nella tabella **Per lavoro** il pulsante **Scegli manualmente…** apre una finestra per aggiungere o togliere a mano chi lavora quel giorno su quel lavoro (opzione avanzata; la squadra in anagrafica non cambia). La finestra si chiude con la **×** in alto.  
 7. Per la sostituzione normale con la shortlist torna a **Gestione lavori** (link in pagina).
 
@@ -505,7 +507,7 @@ La **manodopera** non è il modulo officina: i **guasti** su trattori e attrezzi
 ### Gestione manager dei guasti aperti
 
 1. Apri **Officina & Guasti**. Con il filtro **Stato** scegli **Solo aperti** o **Tutti**; per ogni guasto vedi mezzo o descrizione, gravità, data, stato e dettagli.  
-2. Dai precedenza ai guasti **gravi** e a quelli che impattano lavori già pianificati. Se devi fermare un lavoro per un guasto, usa **⏳ Sospendi / Rinvia** in **Gestione lavori** con motivo **Guasto** (vedi [Sospendere o rinviare un lavoro](#sospendere-o-rinviare-un-lavoro-maltempo-guasto-altro)).  
+2. Dai precedenza ai guasti **gravi** e a quelli che impattano lavori già pianificati. Se devi fermare un lavoro per un guasto, usa **⏳ Sospendi** in **Gestione lavori** con motivo **Guasto**; per il maltempo usa **🌧️ Rinvia** (vedi [Sospendere o rinviare un lavoro](#sospendere-o-rinviare-un-lavoro-maltempo-guasto-altro)).  
 3. Quando il problema è sistemato, chiudi il guasto da **Officina & Guasti**: sulla sua riga tocca **Segna risolto**, nella finestra **Segna come risolto** scrivi se vuoi le **note di risoluzione** (facoltative) e conferma con **Segna risolto**. Se nel frattempo qualcun altro l’ha già chiuso leggi «Questo guasto è già stato chiuso.». Un guasto chiuso non si riapre da qui: se il problema torna, serve una nuova segnalazione.  
 4. Quando segni **risolto** un guasto grave che aveva sospeso un lavoro, il lavoro riparte da solo: torna **in corso** se era già stato fatto qualcosa, altrimenti **assegnato**. Se sullo stesso lavoro c’è ancora un altro guasto aperto, resta sospeso e l’app te lo dice. Se la ripresa non riesce, l’app ti chiede di riprendere il lavoro da **Gestione lavori**; nell’elenco guasti, accanto al guasto risolto, compare anche il pulsante **Riprendi lavoro**. Con **Segna risolto** in **Officina & Guasti** il mezzo torna allo stato che aveva prima della segnalazione (**disponibile** o **in uso**), se è ancora segnato come guasto e non ha altri guasti aperti.
 5. Chi ha segnalato può, **finché il guasto è in attesa**, chiuderlo da solo con **Risolto da me** (il guasto si chiude subito; le sue note le trovi nello **storico guasti** della scheda del mezzo, non in **Officina & Guasti**) oppure ritirarlo con **Annulla segnalazione**. Nell’elenco lo vedi come **Risolto** oppure con il badge **Annullato** (grigio, senza pulsanti). Un guasto annullato non si riapre: se l’annullamento è stato un errore, chi aveva segnalato fa una nuova segnalazione. Macchina e lavoro tornano come erano; se il lavoro restasse sospeso, accanto al guasto annullato compare **Riprendi lavoro**. I guasti annullati non contano più tra i **guasti aperti** (**Richiede attenzione**, panoramica **Parco Macchine**, riassunto di Tony) e con il filtro **Solo aperti** non compaiono. Quando il guasto non è più in attesa (per esempio **Continuazione approvata** o **Sospeso**), chi ha segnalato non può più chiuderlo né annullarlo: lo chiudi tu con **Segna risolto**.

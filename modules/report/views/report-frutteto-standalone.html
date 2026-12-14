@@ -205,11 +205,11 @@
     <div class="header">
       <div>
         <h1>🌳 Report — Frutteto</h1>
-        <p>Quanto hai raccolto in ogni frutteto, con che resa, quanto scarto e quanto ti è costato. Ricavi certi dal registro Vendite ed entrate; a parte, una quota stimata da acconti e saldi dei conferimenti; costi allineati al modulo Frutteto. Valori mancanti come —.</p>
+        <p>Quanto hai raccolto in ogni frutteto, con che resa, quanto scarto e quanto ti è costato. Ricavi già registrati in Vendite ed entrate, senza IVA. Le stime sono in una colonna a parte. Costi allineati al modulo Frutteto. Valori mancanti come —.</p>
       </div>
       <div class="nav-row">
-        <a class="btn" id="link-dashboard" href="./report-dashboard-standalone.html">← Dashboard</a>
-        <a class="btn" href="../../../core/dashboard-standalone.html">Home</a>
+        <a class="btn" id="link-dashboard" href="./report-dashboard-standalone.html">← Tutti i report</a>
+        <a class="btn" href="../../../core/dashboard-standalone.html">Dashboard principale</a>
         <button type="button" class="btn btn-accent" id="btn-export" disabled>Esporta Excel</button>
       </div>
     </div>
@@ -920,7 +920,7 @@
       const wsFiltri = wb.addWorksheet('Filtri');
       addMeta(wsFiltri);
 
-      const wsKpi = wb.addWorksheet('KPI');
+      const wsKpi = wb.addWorksheet('Indicatori');
       addMeta(wsKpi);
       wsKpi.addRow(['Produzione q', exportData.kpi.produzioneQ]);
       wsKpi.addRow(['Resa media q/ha', exportData.kpi.resaQHa]);

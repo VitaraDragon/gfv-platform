@@ -39,7 +39,7 @@ export function resolveLavoroManodoperaSeverita(input = {}) {
   if (standbyAssenza && !hasSostituto) {
     return {
       severita: SEVERITA_ROSSO,
-      motivo: 'Standby assenza senza sostituto',
+      motivo: 'Sospeso per assenza senza sostituto',
       pulse: true
     };
   }
@@ -71,7 +71,7 @@ export function resolveLavoroManodoperaSeverita(input = {}) {
   if (standbyAssenza && shortlistVuota) {
     return {
       severita: SEVERITA_GIALLO,
-      motivo: 'Standby senza candidati in shortlist',
+      motivo: 'Sospeso per assenza senza candidati in shortlist',
       pulse: false
     };
   }

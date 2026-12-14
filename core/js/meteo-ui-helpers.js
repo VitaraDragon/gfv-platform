@@ -289,7 +289,7 @@ export function buildTodayForecastCopy(meteo, now = new Date()) {
   const hasHourly = meteo && Array.isArray(meteo.hourly) && meteo.hourly.length > 0;
 
   if (hasHourly && maxRemaining != null) {
-    let main = `${tempPart} · prob. pioggia max (ore restanti): ${maxRemaining}%`;
+    let main = `${tempPart} · pioggia nelle ore restanti: ${maxRemaining}%`;
     const rainLabel = formatRainMmShort(today.rainMm);
     if (rainLabel) main += ` · ${rainLabel} previsti in giornata`;
     if (today.description) main += ` · ${today.description}`;
@@ -300,14 +300,14 @@ export function buildTodayForecastCopy(meteo, now = new Date()) {
       dailyPop - maxRemaining >= METEO_DAILY_POP_NOTE_DELTA
     ) {
       note =
-        `Prob. pioggia in giornata (modello OpenWeather): ${dailyPop}% — ` +
-        'può includere ore passate o differire dalle ore mostrate.';
+        `Probabilità di pioggia in giornata (modello OpenWeather): ${dailyPop}% — ` +
+        'può includere ore già passate.';
     }
     return { main, note };
   }
 
   if (dailyPop != null && Number.isFinite(dailyPop)) {
-    let main = `${tempPart} · prob. pioggia in giornata: ${dailyPop}%`;
+    let main = `${tempPart} · pioggia in giornata: ${dailyPop}%`;
     const rainLabel = formatRainMmShort(today.rainMm);
     if (rainLabel) main += ` · ${rainLabel} previsti`;
     return {

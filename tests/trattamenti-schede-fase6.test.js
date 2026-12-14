@@ -340,7 +340,7 @@ describe('gestione schede e testi', () => {
     expect(html.toLowerCase()).not.toContain('consigliat');
     expect(html).not.toMatch(/\.pdf|https?:/i);
     expect(html).toContain('Dose per ettaro in etichetta');
-    expect(html).toContain('Open data del Ministero');
+    expect(html).toContain('Ministero della Salute');
   });
 
   it('interruttore spento: non monta e non carica', async () => {

@@ -20,6 +20,7 @@ export const STATI_SELECT_MODIFICA = Object.freeze([
   'assegnato',
   'in_corso',
   'sospeso',
+  'in_standby',
   'completato',
   'annullato'
 ]);

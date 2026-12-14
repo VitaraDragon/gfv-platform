@@ -30,7 +30,7 @@ export {
   htmlAttribuzioneOpenData
 };
 export const ANNI_CONSERVAZIONE_REGISTRO = 3;
-export const NOTA_REGISTRO_PRIVATO = 'Registro privato di compilazione. Numero di registrazione, titolare, sostanze e stato del prodotto vengono dagli open data del Ministero della Salute. Coltura, avversità, dose e carenza le inserisce o conferma l\'azienda: fa fede l\'etichetta autorizzata. GFV non invia il file al SIAN né al fascicolo.';
+export const NOTA_REGISTRO_PRIVATO = 'Registro privato. Qui indichi prodotti, acqua, avversità e dose previsti; i dati del prodotto vengono dal Ministero della Salute. Fa fede l\'etichetta autorizzata. GFV non invia nulla al SIAN (il sistema informativo agricolo nazionale).';
 export const NOTA_PASSAGGIO_NON_REGISTRATO = 'Se un trattamento di ieri non è ancora stato registrato, questo avviso non lo vede.';
 
 export function numeroFinito(value) {

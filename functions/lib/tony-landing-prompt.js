@@ -10,7 +10,7 @@ const { TESTO_KB, ELENCO_MODULI_KB } = require("../config/tony-landing-kb");
 
 /** Il modulo è in vendita: niente prezzo singolo e niente consigli sui prodotti. */
 const FRASE_TRATTAMENTI =
-  "Sì: in GFV c'è il modulo Trattamenti, con hub unico, export Excel e PDF e schede etichetta. Il prezzo lo vedi nella pagina Abbonamento, prima di pagare. Non do consigli sui prodotti.";
+  "Sì: in GFV c'è il modulo Trattamenti, con registro unico aziendale, scaricamento Excel e PDF e schede etichetta. Il prezzo lo vedi nella pagina Abbonamento, prima di pagare. Non do consigli sui prodotti.";
 
 /**
  * Regole di Tony sulla landing (una stringa per regola).

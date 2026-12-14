@@ -629,7 +629,7 @@ export async function gotoAttrezziList(page) {
 export async function waitForFlottaListLoaded(page) {
   await waitForMezziTableLoaded(page, {
     urlPattern: /flotta-list-standalone\.html/,
-    h1Fragment: 'Flotta Aziendale',
+    h1Fragment: 'Automezzi aziendali',
     minRows: 4,
   });
 }
@@ -805,7 +805,7 @@ export async function gotoMagazzinoHome(page) {
 
 export async function waitForTracciabilitaConsumiLoaded(page) {
   await page.waitForURL(/tracciabilita-consumi-standalone\.html/, { timeout: simE2eTimeout(60_000) });
-  await page.locator('h1').filter({ hasText: 'Tracciabilità consumi' }).waitFor({ timeout: simE2eTimeout(60_000) });
+  await page.locator('h1').filter({ hasText: 'Consumi per categoria' }).waitFor({ timeout: simE2eTimeout(60_000) });
   await page.waitForFunction(() => {
     const container = document.getElementById('tabella-container');
     if (!container) return false;
@@ -1118,7 +1118,7 @@ export async function gotoVignetoStatistiche(page) {
 
 export async function waitForGestioneMacchineLoaded(page) {
   await page.waitForURL(/gestione-macchine-standalone\.html/, { timeout: simE2eTimeout(60_000) });
-  await page.locator('h1').filter({ hasText: 'Gestione Macchine' }).waitFor({ timeout: simE2eTimeout(60_000) });
+  await page.locator('h1').filter({ hasText: 'Anagrafica macchine' }).waitFor({ timeout: simE2eTimeout(60_000) });
   await page.waitForFunction(() => {
     const container = document.getElementById('macchine-container');
     if (!container) return false;

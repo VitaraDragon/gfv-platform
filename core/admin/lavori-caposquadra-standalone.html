@@ -1692,7 +1692,7 @@
                     ? (formatDateLikeToItalianLongLocal(lavoro.dataInizio) || 'N/A')
                     : 'N/A';
                 const durata = lavoro.durataPrevista ? `${lavoro.durataPrevista} giorni` : 'N/A';
-                const statoBadge = `<span class="badge badge-${lavoro.stato || 'assegnato'}">${getStatoFormattato(lavoro.stato)}</span>`;
+                const statoBadge = `<span class="badge badge-${lavoro.stato || 'assegnato'}">${getStatoFormattato(lavoro.stato, lavoro.sospensioneCausa)}</span>`;
                 
                 // Calcola percentuale completamento
                 const superficieLavorata = lavoro.superficieLavorata || lavoro.superficieTotaleLavorata || 0;
@@ -1777,14 +1777,14 @@
                         <div class="action-buttons">
                             ${lavoro.stato === 'sospeso' ? `
                                 <div style="background: #eceff1; padding: 12px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #607d8b;">
-                                    <strong>⏸️ Lavoro sospeso</strong><br>
-                                    <small>${lavoro.sospensioneCausa ? escapeHtml(String(lavoro.sospensioneCausa)) : 'In attesa del lavoro di ripresa dal Manager.'}</small>
+                                    <strong>${String(lavoro.sospensioneCausa || '').trim().toLowerCase().startsWith('maltempo') ? '🌧️ Lavoro rinviato' : '⏸️ Lavoro sospeso'}</strong><br>
+                                    <small>${lavoro.sospensioneCausa ? escapeHtml(String(lavoro.sospensioneCausa)) : 'In attesa del lavoro di ripresa dal manager.'}</small>
                                 </div>
                             ` : ''}
                             ${lavoro.stato === 'in_standby' ? `
                                 <div style="background: #fff8e1; padding: 12px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #ff9800;">
-                                    <strong>⏸️ Standby per assenza</strong><br>
-                                    <small>${lavoro.standbyNota ? escapeHtml(String(lavoro.standbyNota)) : 'In attesa di sostituto o ripristino dal Manager.'}</small>
+                                    <strong>⏸️ Sospeso per assenza</strong><br>
+                                    <small>${lavoro.standbyNota ? escapeHtml(String(lavoro.standbyNota)) : 'In attesa di sostituto o ripristino dal manager.'}</small>
                                 </div>
                             ` : ''}
                             ${lavoro.stato !== 'completato_da_approvare' && lavoro.stato !== 'completato' && lavoro.stato !== 'sospeso' && lavoro.stato !== 'in_standby' && puoSegnareZona(lavoro, currentUserData) ? `
@@ -1883,12 +1883,15 @@
         }
 
         // Ottieni stato formattato
-        function getStatoFormattato(stato) {
+        function getStatoFormattato(stato, sospensioneCausa) {
+            if (stato === 'sospeso') {
+                const causa = String(sospensioneCausa || '').trim().toLowerCase();
+                return causa.startsWith('maltempo') ? '🌧️ Rinviato' : '⏸️ Sospeso';
+            }
             const stati = {
                 'assegnato': '📋 Assegnato',
                 'in_corso': '🔄 In corso',
-                'sospeso': '⏸️ Sospeso',
-                'in_standby': '⏸️ Standby (assenza)',
+                'in_standby': '⏸️ Sospeso per assenza',
                 'completato': '✅ Completato',
                 'completato_da_approvare': '⏳ In attesa approvazione',
                 'annullato': '❌ Annullato'
@@ -3588,7 +3591,7 @@
                         console.warn('[CAPOSQUADRA] Liberazione macchine dopo sospensione:', liberaErr);
                     }
                 }
-                showAlert('Lavoro sospeso. Il Manager può creare il lavoro di ripresa da Gestione lavori.', 'success');
+                showAlert('Lavoro sospeso. Il manager può creare il lavoro di ripresa da Gestione lavori.', 'success');
                 await loadLavori();
                 try { window.__gfvSuspendDebug = { reason: 'ok' }; } catch (eOk) { /* ignore */ }
                 return true;

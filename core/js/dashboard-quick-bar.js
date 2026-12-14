@@ -85,7 +85,7 @@ export const QUICK_BAR_CATALOG = {
     },
     statisticheCore: {
         label: 'Statistiche',
-        desc: 'KPI e grafici aziendali',
+        desc: 'Indicatori e grafici aziendali',
         icon: '📊',
         href: 'statistiche-standalone.html',
         modules: [],
@@ -725,7 +725,7 @@ export const QUICK_BAR_CATALOG = {
         section: 'magazzino'
     },
     magazzinoTracciabilita: {
-        label: 'Tracciabilità consumi',
+        label: 'Consumi per categoria',
         desc: 'Uscite per categoria (lettura)',
         icon: '🔍',
         href: '../modules/magazzino/views/tracciabilita-consumi-standalone.html',

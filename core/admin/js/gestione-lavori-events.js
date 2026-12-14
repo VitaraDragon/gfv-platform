@@ -910,7 +910,17 @@ export function applyFilters(lavoriList, filteredLavoriList, hasManodoperaModule
     filteredLavoriList.length = 0; // Pulisci array
     const tipoLavoroFilterNorm = tipoLavoroFilter ? tipoLavoroFilter.toString().trim().toLowerCase() : '';
     lavoriList.forEach(lavoro => {
-        if (statoFilter && lavoro.stato !== statoFilter) return;
+        if (statoFilter) {
+            const causa = String(lavoro.sospensioneCausa || '').trim().toLowerCase();
+            const isMaltempo = causa.startsWith('maltempo');
+            if (statoFilter === 'rinviato') {
+                if (lavoro.stato !== 'sospeso' || !isMaltempo) return;
+            } else if (statoFilter === 'sospeso') {
+                if (lavoro.stato !== 'sospeso' || isMaltempo) return;
+            } else if (lavoro.stato !== statoFilter) {
+                return;
+            }
+        }
         // Filtro caposquadra solo se Manodopera attivo e filtro selezionato
         if (hasManodoperaModule && caposquadraFilter && lavoro.caposquadraId !== caposquadraFilter) return;
         if (terrenoFilter && lavoro.terrenoId !== terrenoFilter) return;

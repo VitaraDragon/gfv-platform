@@ -13,6 +13,7 @@ import { getDashboardCountsSnapshot, ORE_READY_EVENT } from './dashboard-counts-
 import { leggiCollezioneTenantCondivisa } from './dashboard-letture-condivise.js';
 import { dashboardPerfAsync } from './dashboard-perf.js';
 import { isTipoFlotta } from '../../modules/parco-macchine/lib/macchine-tipo-utils.js';
+import { fraseConteggio } from '../../shared/js/plurale-it.js';
 
 const MAX_RIGHE = 8;
 
@@ -259,7 +260,7 @@ export async function fetchInArrivoItems(tenantId, opts, dependencies, countsSna
                     colore: 'yellow',
                     tipoLabel: 'Lavori',
                     titolo: 'Da pianificare',
-                    dettaglio: `${n} lavoro/i in bozza da assegnare`,
+                    dettaglio: `${fraseConteggio(n, 'lavoro in bozza da assegnare', 'lavori in bozza da assegnare')}`,
                     href: 'admin/gestione-lavori-standalone.html?stato=da_pianificare'
                 });
             }
@@ -284,7 +285,7 @@ export async function fetchInArrivoItems(tenantId, opts, dependencies, countsSna
                     colore: 'red',
                     tipoLabel: 'Ore',
                     titolo: 'Validazione ore',
-                    dettaglio: `${n} registrazione/i da validare (lavori autonomi)`,
+                    dettaglio: `${fraseConteggio(n, 'registrazione da validare', 'registrazioni da validare')} (lavori autonomi)`,
                     href: 'admin/validazione-ore-standalone.html'
                 });
             }
@@ -342,7 +343,10 @@ export function renderDeadlineWidgetList(listEl, emptyEl, items, escapeHtml, opt
             emptyEl.hidden = false;
             const affittiTotal = items.filter((it) => it.tipoLabel === 'Affitto').length;
             if (affittiTotal > 0 && options.emptyMessageAffittiOk) {
-                emptyEl.textContent = options.emptyMessageAffittiOk.replace('{n}', String(affittiTotal));
+                emptyEl.textContent = options.emptyMessageAffittiOk.replace(
+                    '{n}',
+                    fraseConteggio(affittiTotal, 'terreno in affitto', 'terreni in affitto')
+                );
             } else {
                 emptyEl.textContent = options.emptyMessage || 'Nessuna voce urgente. Tutto in regola nelle verifiche automatiche.';
             }
@@ -413,7 +417,7 @@ export async function loadScadenzeAmministrazioneWidget(dependencies, tenantId, 
             footerHref,
             footerLabel,
             emptyMessage: 'Nessun affitto in scadenza e nessuna scadenza mezzo urgente. Aggiungi terreni in affitto da Terreni o date sui mezzi.',
-            emptyMessageAffittiOk: '{n} terreno/i in affitto: scadenze non urgenti. Apri Terreni per il dettaglio.'
+            emptyMessageAffittiOk: '{n}: scadenze non urgenti. Apri Terreni per il dettaglio.'
         });
     } catch (e) {
         console.warn('loadScadenzeAmministrazioneWidget:', e);

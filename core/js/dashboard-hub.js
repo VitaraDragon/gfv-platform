@@ -8,6 +8,7 @@ import {
     ORE_READY_EVENT,
 } from './dashboard-counts-snapshot.js';
 import { dashboardPerfAsync } from './dashboard-perf.js';
+import { fraseConteggio } from '../../shared/js/plurale-it.js';
 
 export const MODULE_CATALOG = {
     amministrazione: { label: 'Amministrazione', href: 'admin/amministrazione-standalone.html', icon: '👑' },
@@ -236,7 +237,7 @@ export async function initDashboardPanoramaHub(options) {
             if (sottoScorta > 0) {
                 items.push({
                     sev: 0,
-                    text: `${sottoScorta} prodotto/i sotto scorta minima in magazzino.`,
+                    text: `${fraseConteggio(sottoScorta, 'prodotto sotto scorta minima', 'prodotti sotto scorta minima')} in magazzino.`,
                     href: resolveModuleHref('magazzino'),
                     mod: 'magazzino'
                 });
@@ -244,7 +245,7 @@ export async function initDashboardPanoramaHub(options) {
             if (guasti > 0) {
                 items.push({
                     sev: 0,
-                    text: `${guasti} guasto/i aperti sul parco macchine.`,
+                    text: `${fraseConteggio(guasti, 'guasto aperto', 'guasti aperti')} sul parco macchine.`,
                     href: '../modules/macchine/views/guasti-list-standalone.html',
                     mod: 'parcoMacchine'
                 });
@@ -260,7 +261,7 @@ export async function initDashboardPanoramaHub(options) {
             if (affittiUrgent > 0) {
                 items.push({
                     sev: 1,
-                    text: `${affittiUrgent} scadenza/e amministrativa/e (es. affitti) da controllare.`,
+                    text: `${fraseConteggio(affittiUrgent, 'scadenza amministrativa', 'scadenze amministrative')} (es. affitti) da controllare.`,
                     href: '#scadenze-amministrazione-widget',
                     mod: 'terreni'
                 });
@@ -268,7 +269,7 @@ export async function initDashboardPanoramaHub(options) {
             if (daPianificare > 0) {
                 items.push({
                     sev: 2,
-                    text: `${daPianificare} lavoro/i in bozza da pianificare.`,
+                    text: `${fraseConteggio(daPianificare, 'lavoro in bozza da pianificare', 'lavori in bozza da pianificare')}.`,
                     href: 'admin/gestione-lavori-standalone.html?stato=da_pianificare',
                     mod: 'contoTerzi'
                 });

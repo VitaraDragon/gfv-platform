@@ -218,7 +218,7 @@ Stessa struttura della pagina **Trattamenti**, con righe da lavori/attività con
 ### Vendemmia (Gestione vendemmia)
 
 1. Pagina **Gestione vendemmia**: filtri **Vigneto**, **Varietà**, **Anno**; tabella delle vendemmie; pulsante **Nuova vendemmia** per aprire il modulo senza dover passare obbligatoriamente da un lavoro.
-2. **Vigneto**, **Data vendemmia**, **Varietà** (derivata dal vigneto), **Quantità (quintali)** e **Superficie vendemmiata (ha)**; **Resa (qli/ha)** quando calcolabile; **Traccia** per disegnare l’area sulla mappa (**Salva area** / conferma nel riquadro mappa).
+2. **Vigneto**, **Data vendemmia**, **Varietà** (derivata dal vigneto), **Quantità (quintali)** e **Superficie vendemmiata (ha)**; **Resa (q.li/ha)** quando calcolabile; **Traccia** per disegnare l’area sulla mappa (**Salva area** / conferma nel riquadro mappa).
 3. **Gradazione**, **acidità**, **pH** se li registrate; **Destinazione uva** obbligatoria (es. vino, vendita uva).
 4. **Operai:** a seconda della configurazione (modulo Manodopera attivo o meno) potete avere selezione multipla o tabella manuale; **Macchine** in sola lettura se i dati arrivano da attività/lavoro collegato.
 5. **Note**; **Posizione (opzionale)** con spunta e **Acquisisci posizione GPS** se serve un punto approssimativo.

@@ -170,10 +170,10 @@ export async function assegnaSostitutoDaStandby(options) {
   const lavoro = await getLavoro(lavoroId);
   if (!lavoro) throw new Error('Lavoro non trovato');
   if (lavoro.stato !== 'in_standby') {
-    throw new Error('Il lavoro non è in standby');
+    throw new Error('Il lavoro non è sospeso per assenza');
   }
   if (lavoro.standbyCausa && lavoro.standbyCausa !== LAVORO_STAND_BY_CAUSA_ASSENZA) {
-    throw new Error('Standby non legato ad assenza');
+    throw new Error('Il lavoro non è sospeso per assenza legato a un\'assenza');
   }
 
   const assenteId = lavoro.standbyOperaioId;
