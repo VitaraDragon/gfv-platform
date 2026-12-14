@@ -8,7 +8,7 @@ import { injectWidget, formatTonyChatHtml } from './ui.js';
 import { initTonyVoice } from './voice.js';
 import { TONY_PAGE_MAP, TONY_LABEL_MAP, resolveTarget, getUrlForTarget, isTonyMainDashboardPath, isTonyMainDashboardNavRequest, isTonyMeteoModulePath, cleanTextFromJsonResidue, normalizeTonyTextWhitespace, applyItalianVoiceQuestionPunctuation, normalizeItalianSttTranscript, collapseDuplicateVoiceTranscript, scoreItalianSttLexicon, extractTonyResponseFromString, normalizeTonyCommand, resolveTonyUserVisibleText, dropStaleJobCarryover, matchSegnaOraTimeRangeFromBlob, matchSegnaOraSingleTimeFromBlob, matchSegnaOraExplicitEndTimeFromBlob, matchSegnaOraBareHourFromBlob, matchSegnaOraTimeRangeFromUserTexts, collectSegnaOraAlleTimesFromUserTexts, matchSegnaOraIncompleteDallePausaFromBlob, normalizeSegnaOraSttBlob, isSegnaOraUntrustedPartialStart, repairSegnaOraVoiceTranscript, isTonySegnaOreIntent, TONY_MANODOPERA_SEGNA_ORE_MANAGER_TEXT, rewriteDiarioNavSpeechForGestioneLavori, alignApriPaginaSpeechToTarget } from './engine.js?v=2026-12-05c';
 import { resolveLavoroFattoNav, mapDiarioFieldsToLavoro, alignLavoroFattoSpeech } from './tony-lavoro-fatto-nav.js';
-import { hasActiveModule, getModuliAttiviFromTonyContext, isApriPaginaTargetAllowed, tonyNotifyModuleInactive } from '../../config/tony-module-gate.js';
+import { hasActiveModule, getModuliAttiviFromTonyContext, isApriPaginaTargetAllowed, isApriPaginaTargetRoleAllowed, getTonyUtenteRuoliForGate, tonyNotifyModuleInactive, tonyNotifyHubTrattamentiRoleBlocked } from '../../config/tony-module-gate.js';
 import { getTonyGuidaOnboardingFromWindow, tonyGuidaOnboardingWelcomeMessage } from '../../config/tony-guida-onboarding.js';
 import { decidiSalutoLanding, costruisciMessaggioSaluto, leggiStatoPercorsoLocale, salvaStatoPercorsoLocale, messaggioRiprendi, haPinSede, attendiPinSedeAutoPin, costruisciMessaggioPinTardivo } from './tony-landing-saluto.js?v=2026-12-05c';
 import {
@@ -6320,6 +6320,11 @@ if (typeof window !== 'undefined') {
                         tonyNotifyModuleInactive(target, showMessageInChat);
                         break;
                     }
+                    if (target && !isApriPaginaTargetRoleAllowed(target, getTonyUtenteRuoliForGate())) {
+                        console.warn('[Tony] APRI_PAGINA bloccato: ruolo non consentito per hub trattamenti', target);
+                        tonyNotifyHubTrattamentiRoleBlocked(showMessageInChat);
+                        break;
+                    }
                     if (target && tonyBlockApriSegnaturaIfOnFieldWorkspace(target, Object.assign({}, data, data.params && typeof data.params === 'object' ? data.params : {}))) {
                         break;
                     }
@@ -11487,6 +11492,11 @@ window.addEventListener('tony-module-updated', function(e) {
                             if (!isApriPaginaTargetAllowed(rawTarget, getModuliAttiviFromTonyContext())) {
                                 console.warn('[Tony] onAction APRI_PAGINA bloccato: modulo non attivo', rawTarget);
                                 tonyNotifyModuleInactive(rawTarget, appendMessage);
+                                return;
+                            }
+                            if (!isApriPaginaTargetRoleAllowed(rawTarget, getTonyUtenteRuoliForGate())) {
+                                console.warn('[Tony] onAction APRI_PAGINA bloccato: ruolo non consentito per hub trattamenti', rawTarget);
+                                tonyNotifyHubTrattamentiRoleBlocked(appendMessage);
                                 return;
                             }
                             

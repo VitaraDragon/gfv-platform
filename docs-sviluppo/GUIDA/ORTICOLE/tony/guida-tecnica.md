@@ -66,3 +66,7 @@ Rotte, gate modulo, consigliere e `pageType`: `GUIDA/TONY/tony/guida-tecnica.md`
 ## Test
 
 `tests/orticole-anagrafica.test.js`, `orticole-impianto.test.js`, `orticole-irrigazione.test.js`, `orticole-concimazioni.test.js`, `orticole-trattamenti.test.js`, `orticole-raccolta.test.js`, `orticole-varieta.test.js`, `orticole-module-skeleton.test.js`, `orticole-cicli-candidati.test.js`, `trattamento-campo-from-lavoro.test.js` (ramo orticole 0/1/2 cicli).
+
+## Modulo Trattamenti (gate Opzione A)
+
+La pagina Trattamenti Orticole (`modules/orticole/js/trattamenti-page.js`, `modules/orticole/views/trattamenti-standalone.html`) legge `isModuloTrattamentiAttivoAsync()` (`shared/js/modulo-trattamenti-gate.js`). **Senza modulo**: storico base in sola lettura (`registroFitosanitarioRidotto('trattamenti', false)`; colonne `INDICI_COLONNE_NASCOSTE_STORICO_BASE`, cella prodotti = `prodottiUsatiTesto` via `htmlCellaProdottiLista`; niente Completa/Modifica/Elimina, conformità, `esportaRegistro` CSV/XML nascosti con `nascondiExportRegistro`), sottotitolo `data-trattamenti-page-subtitle` sostituito, export base Excel/PDF (`btn-export-base-excel`/`-pdf`, `collegaExportLavori`). Il record fitosanitario non si crea né si sincronizza dal lavoro (`creaRecordFitosanitarioDaLavoroConsentito`, `valutaAllineamentoTrattamentoCollegato`); `categoriaRegistro: 'trattamenti'` passato a `update`/scarico magazzino. **Con modulo**: campi Fase 3 (`trattamento-campi-fase3`) nel form. Le concimazioni non passano dal gate. Dettaglio: `TRATTAMENTI/tony/guida-tecnica.md`.

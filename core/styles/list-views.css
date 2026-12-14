@@ -70,6 +70,11 @@ body {
     gap: 8px;
 }
 
+/* display:inline-flex sopra batte l'attributo HTML [hidden] senza !important */
+.btn[hidden] {
+    display: none !important;
+}
+
 .btn-primary {
     background: var(--list-accent);
     color: white;

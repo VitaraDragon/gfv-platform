@@ -16,3 +16,4 @@ Modulo **Magazzino** attivo sull'azienda. Linguaggio allineato alla guida utente
 - **Tony**: su **Prodotti** e **Movimenti** può spesso leggere l'**elenco tabellare** come lo vedi tu; su Movimenti può anche compilare un **pieno mezzo** da voce o chat (vedi **Carburante**); **foto bolla/fattura** dalla chat (fotocamera) → revisione → magazzino. Su **Tracciabilità consumi** vale lo stesso per la tabella dedicata; altrove preferire **passi procedurali** dalla guida lunga.
 
 Senza modulo **non** dare istruzioni come se il magazzino esistesse nell'azienda.
+- **Scarico da trattamento fitosanitario**: la casella **Registra scarico in magazzino** c'è solo con il modulo **Trattamenti** attivo (concimazioni invariate).

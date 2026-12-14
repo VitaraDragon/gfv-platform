@@ -55,3 +55,4 @@ Senza modulo **Manodopera** attivo, **non** descrivere schermate manodopera.
 ## Disattivazione Manodopera
 
 Si migrano in Diario **solo** i lavori con ore reali. I lavori mai eseguiti restano nello storico lavori (sola lettura), senza orari inventati. Al cambio coltura i lavori aperti si chiudono dopo conferma e non si validano più ore.
+- **Modulo Trattamenti**: sul lavoro di categoria Trattamenti, **senza** il modulo c'è il testo libero **Prodotti usati**, **con** il modulo la **miscela prevista**; in **Gestione operai** → **Scheda competenze** compare **Numero patentino** (facoltativo) solo con il modulo attivo.

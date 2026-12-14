@@ -172,3 +172,7 @@ Eventi Manodopera-centrici in `notification-catalog.js` (vedi anche `CORE/tony/g
 ## Riassunto contesto client
 
 - **`MANODOPERA/utente/guida-sintesi.md`** → **`context.guida_sintesi_manodopera`** (`tony-service.js`, dedup primo turno).
+
+## Patentino e trattamenti (modulo Trattamenti)
+
+In `gestione-operai-standalone.html` il gruppo `scheda-patentino-group` / input `scheda-numero-patentino` è visibile solo se `campiFase3TrattamentiVisibiliAsync()`; salvataggio con `saveProfiloManodoperaPatentino` (`core/services/profilo-manodopera-service.js`, `patchProfiloPatentino`: scrive solo `numeroPatentino` su `profiliManodopera/{userId}`). Il modulo Trattamenti governa anche la sezione miscela del lavoro (`aggiornaSezioneMiscelaLavoro`) vs testo libero `lavoro-prodotti-usati` (`prodottiUsatiTesto`) in `gestione-lavori-standalone.html`; senza modulo `gestione-lavori-events.js` conserva la miscela già salvata e non sincronizza il record collegato. Vedi `TRATTAMENTI/tony/guida-tecnica.md`.

@@ -170,6 +170,8 @@ Le pagine **Trattamenti**, **Concimazioni** e **Potatura** servono a **completar
 
 ### Trattamenti fitosanitari: passo per passo
 
+> **Modulo Trattamenti.** Quanto descritto qui vale con il modulo **Trattamenti** attivo (pagato o in prova). **Senza il modulo** la pagina **Trattamenti** è un **elenco in sola lettura** dei lavori di trattamento svolti (data, vigneto, lavoro, terreno, **Prodotti usati**, superficie): niente **Completa / Modifica / Elimina**, conformità, costi, scarico magazzino, campi UE/AGEA né **Esporta CSV / XML**; restano **Esporta Excel / PDF** dei lavori. Sul lavoro di trattamento si scrive solo il testo libero **Prodotti usati**. Le **concimazioni** non cambiano. I dati già salvati restano. Dettagli e registro unico aziendale: guida modulo **Trattamenti**.
+
 1. **Filtri:** **Vigneto** e **Anno** come richiesto in pagina per vedere l’elenco. Con **Mostra archiviati** il filtro include anche i vigneti chiusi.
 2. **Tabella:** per ogni riga vedete data, vigneto, **lavoro / attività**, terreno, prodotti, superficie, costo, riferimento, eventuali **Avvisi** (es. dosaggi), e **Azioni**. Se il terreno è archiviato, il nome ha **(archiviato)** e la riga resta in sola consultazione.
 3. **Aprire il modulo** da **Azioni**: in testa compaiono i **dati base del lavoro** (data, terreno, riferimento, eventuali **macchine**) in **sola lettura**. Sul telefono l’elenco è a schede: **Modifica** e **Completa** sulla scheda aprono lo stesso modulo della tabella. Se il modulo non si apre, compare un avviso con il motivo (per esempio «Non riesco ad aprire il trattamento.»).

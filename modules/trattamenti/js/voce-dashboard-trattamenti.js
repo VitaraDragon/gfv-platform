@@ -22,9 +22,9 @@ function creaCard() {
 }
 
 /**
- * Inserisce la voce solo se l'hub è visibile.
+ * Inserisce la voce solo se l'hub è visibile (modulo + manager/admin).
  * @param {ParentNode|null|undefined} container
- * @param {{ gatingAttivo?: boolean, tenant?: object|null, now?: Date }} [options]
+ * @param {{ gatingAttivo?: boolean, tenant?: object|null, now?: Date, ruoli?: string[]|null }} [options]
  * @returns {Promise<boolean>}
  */
 export async function applicaVoceDashboardTrattamenti(container, options = {}) {

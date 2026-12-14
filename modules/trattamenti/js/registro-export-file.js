@@ -195,6 +195,82 @@ async function scriviExcel(documento) {
   );
 }
 
+/** Intestazioni brevi solo nel PDF se lo spazio non basta per le parole intere. */
+export const INTESTAZIONI_PDF_BREVI = Object.freeze({
+  'N. registrazione': 'N. reg.',
+  'Appezzamento / parcella': 'Appezzamento',
+  'Codice coltura EPPO/AGEA': 'Cod. coltura',
+  'Stadio BBCH': 'BBCH',
+  'Superficie (ha)': 'Sup. (ha)',
+  'Quantità totale': 'Q.tà tot.',
+  'Controllo funzionale': 'Contr. funz.',
+  'Giorni di carenza': 'Carenza',
+  'Prodotti usati': 'Prodotti usati',
+  Patentino: 'Patentino',
+  Macchina: 'Macchina',
+  'Dose/ha': 'Dose/ha'
+});
+
+const ID_COLONNE_RIDUCIBILI_PDF = Object.freeze([
+  'appezzamento',
+  'avversita',
+  'note',
+  'prodottiUsati',
+  'codiceColtura',
+  'controlloFunzionale'
+]);
+
+/**
+ * Spezza solo tra parole (mai dentro una parola).
+ * @param {string} testo
+ * @param {number} maxWidthMm
+ * @param {{ getTextWidth: (s: string) => number }} misura
+ * @returns {string[]}
+ */
+export function spezzaSoloParole(testo, maxWidthMm, misura) {
+  const raw = String(testo == null ? '' : testo).trim();
+  if (!raw) return [''];
+  const maxW = Math.max(2, maxWidthMm || 2);
+  const getW = misura && typeof misura.getTextWidth === 'function'
+    ? (s) => misura.getTextWidth(s)
+    : (s) => String(s).length * 1.6;
+  const parole = raw.split(/\s+/);
+  const lines = [];
+  let corrente = '';
+  parole.forEach((parola) => {
+    const prova = corrente ? corrente + ' ' + parola : parola;
+    if (getW(prova) <= maxW || !corrente) {
+      corrente = prova;
+    } else {
+      lines.push(corrente);
+      corrente = parola;
+    }
+  });
+  if (corrente) lines.push(corrente);
+  return lines.length ? lines : [raw];
+}
+
+/**
+ * Larghezza minima = parola più lunga dell'intestazione (+ padding).
+ * @param {string} intestazione
+ * @param {{ getTextWidth: (s: string) => number }} misura
+ * @param {number} [paddingMm]
+ * @returns {number}
+ */
+export function minLarghezzaIntestazionePdf(intestazione, misura, paddingMm = 1.6) {
+  const getW = misura && typeof misura.getTextWidth === 'function'
+    ? (s) => misura.getTextWidth(s)
+    : (s) => String(s).length * 1.6;
+  const parti = String(intestazione == null ? '' : intestazione).trim().split(/\s+/).filter(Boolean);
+  if (!parti.length) return getW('—') + paddingMm;
+  let max = 0;
+  parti.forEach((p) => {
+    const w = getW(p);
+    if (w > max) max = w;
+  });
+  return max + paddingMm;
+}
+
 /**
  * Pesi relativi per larghezza colonne PDF (contenuto + tetto).
  * @param {string[]} intestazioni
@@ -203,6 +279,70 @@ async function scriviExcel(documento) {
  */
 export function pesiColonnePdf(intestazioni, righe) {
   return larghezzeColonneExport(intestazioni, righe);
+}
+
+/**
+ * Larghezze PDF: ogni colonna almeno la parola più lunga dell'intestazione;
+ * se non entra, intestazioni brevi; poi riduce Avversità/Appezzamento.
+ * @param {object} doc jsPDF
+ * @param {string[]} intestazioni
+ * @param {Array<Array<*>>} righe
+ * @param {number} usableMm
+ * @param {{ colonne?: Array<{ id: string, etichetta: string }>, fontSize?: number }} [opzioni]
+ * @returns {{ intestazioni: string[], colW: number[] }}
+ */
+export function larghezzeColonnePdfConMinIntestazione(doc, intestazioni, righe, usableMm, opzioni = {}) {
+  const fontSize = (opzioni && opzioni.fontSize) || 7;
+  const colonne = (opzioni && opzioni.colonne) || [];
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(fontSize);
+  const misura = { getTextWidth: (s) => doc.getTextWidth(String(s == null ? '' : s)) };
+
+  function prova(labels) {
+    const mins = labels.map((lab) => minLarghezzaIntestazionePdf(lab, misura));
+    const pesi = pesiColonnePdf(labels, righe || []);
+    const n = labels.length;
+    const sommaMin = mins.reduce((a, b) => a + b, 0);
+    if (sommaMin > usableMm && sommaMin > 0) {
+      return mins.map((m) => (usableMm * m) / sommaMin);
+    }
+    let resto = usableMm - sommaMin;
+    const extra = pesi.map((p, i) => Math.max(0, p - (mins[i] || 0)));
+    const sommaExtra = extra.reduce((a, b) => a + b, 0) || n;
+    return mins.map((m, i) => m + (resto * extra[i]) / sommaExtra);
+  }
+
+  let labels = (intestazioni || []).map((x) => String(x == null ? '' : x));
+  let widths = prova(labels);
+  const sommaMinPiena = labels.reduce((a, lab) => a + minLarghezzaIntestazionePdf(lab, misura), 0);
+  if (sommaMinPiena > usableMm + 0.01) {
+    labels = labels.map((lab) => INTESTAZIONI_PDF_BREVI[lab] || lab);
+    widths = prova(labels);
+  }
+
+  const riducibili = new Set();
+  labels.forEach((_, i) => {
+    const id = colonne[i] && colonne[i].id;
+    if (id && ID_COLONNE_RIDUCIBILI_PDF.indexOf(id) >= 0) riducibili.add(i);
+  });
+  let overflow = widths.reduce((a, b) => a + b, 0) - usableMm;
+  if (overflow > 0.05 && riducibili.size) {
+    const idx = Array.from(riducibili);
+    let budget = idx.reduce((a, i) => a + Math.max(0, widths[i] - minLarghezzaIntestazionePdf(labels[i], misura)), 0);
+    if (budget > 0) {
+      idx.forEach((i) => {
+        const floor = minLarghezzaIntestazionePdf(labels[i], misura);
+        const cedibile = Math.max(0, widths[i] - floor);
+        const taglio = Math.min(cedibile, (overflow * cedibile) / budget);
+        widths[i] -= taglio;
+      });
+    }
+  }
+  const somma = widths.reduce((a, b) => a + b, 0) || 1;
+  if (Math.abs(somma - usableMm) > 0.05) {
+    widths = widths.map((w) => (usableMm * w) / somma);
+  }
+  return { intestazioni: labels, colW: widths };
 }
 
 async function scriviPdf(documento) {
@@ -221,11 +361,15 @@ async function scriviPdf(documento) {
   const margin = 10;
   const bottom = 14;
   const usable = pageWidth - margin * 2;
-  const intestazioni = documento.intestazioni || [];
-  const cols = Math.max(1, intestazioni.length);
-  const pesi = pesiColonnePdf(intestazioni, documento.righe || []);
-  const sommaPesi = pesi.reduce((a, b) => a + b, 0) || cols;
-  const colW = pesi.map((p) => (usable * p) / sommaPesi);
+  const layout = larghezzeColonnePdfConMinIntestazione(
+    doc,
+    documento.intestazioni || [],
+    documento.righe || [],
+    usable,
+    { colonne: documento.colonne, fontSize: 7 }
+  );
+  const intestazioni = layout.intestazioni;
+  const colW = layout.colW;
   const verde = hexToRgb(EXPORT_VERDE_GFV);
   const chiaro = hexToRgb(EXPORT_VERDE_CHIARO);
   let y = margin;
@@ -249,19 +393,22 @@ async function scriviPdf(documento) {
     });
   }
 
-  function altezzaCelle(celle, font, widths) {
+  function altezzaCelle(celle, font, widths, soloParole) {
     doc.setFontSize(font);
     let max = 1;
     celle.forEach((cella, i) => {
       const w = Math.max(4, (widths[i] || colW[0]) - 1.5);
-      const lines = doc.splitTextToSize(String(cella == null ? '' : cella), w);
+      const lines = soloParole
+        ? spezzaSoloParole(cella, w, doc)
+        : doc.splitTextToSize(String(cella == null ? '' : cella), w);
       if (lines.length > max) max = lines.length;
     });
     return max * 3.4 + 2;
   }
 
   function disegnaIntestazione() {
-    const h = altezzaCelle(intestazioni, 7, colW);
+    doc.setFont('helvetica', 'bold');
+    const h = altezzaCelle(intestazioni, 7, colW, true);
     spazio(h);
     doc.setFillColor(verde.r, verde.g, verde.b);
     doc.rect(margin, y, usable, h, 'F');
@@ -271,7 +418,7 @@ async function scriviPdf(documento) {
     let x = margin;
     intestazioni.forEach((cella, i) => {
       const w = colW[i];
-      const lines = doc.splitTextToSize(String(cella == null ? '' : cella), Math.max(4, w - 1.5));
+      const lines = spezzaSoloParole(cella, Math.max(4, w - 1.5), doc);
       doc.text(lines, x + 0.8, y + 3.2);
       x += w;
     });
@@ -396,17 +543,86 @@ async function nomiOperatori(righe) {
   return risolviNomiOperatoriExport(operatoriGrezziExport(righe), risolviNomeUtente);
 }
 
-function collegaPulsanti(doc, idExcel, idPdf, esegui) {
+/**
+ * Mostra/nasconde un pulsante export. `.btn { display:inline-flex }` batte `[hidden]`
+ * senza !important: serve anche style.display (come nascondiExportRegistro).
+ * @param {HTMLElement|null|undefined} el
+ * @param {boolean} visibile
+ */
+export function impostaVisibilitaPulsanteExport(el, visibile) {
+  if (!el) return;
+  el.hidden = !visibile;
+  el.style.display = visibile ? '' : 'none';
+}
+
+/**
+ * Righe lista coltura (vigneto/frutteto/seminativo/orticole) → forma registro UE.
+ * @param {object[]} listRows
+ * @param {{ colturaDi?: (riga: object) => string }} [opzioni]
+ * @returns {object[]}
+ */
+export function righeRegistroDaListaColtura(listRows, opzioni = {}) {
+  const opts = opzioni || {};
+  const out = [];
+  (listRows || []).forEach((row, idx) => {
+    if (!row || !row.trattamento) return;
+    const t = row.trattamento;
+    const prodotti = Array.isArray(t.prodotti) ? t.prodotti.filter(Boolean).map((p) => ({ ...p })) : [];
+    if (!prodotti.length && testo(t.prodotto)) prodotti.push({ prodotto: testo(t.prodotto) });
+    const fase3 = {};
+    ['patentinoOperatore', 'oraTrattamento', 'parcella', 'codiceColturaEppo', 'stadioFenologicoBbch', 'numeroPatentino'].forEach((k) => {
+      const v = testo(t[k]);
+      if (v) fase3[k] = v;
+    });
+    const coltura = typeof opts.colturaDi === 'function'
+      ? testo(opts.colturaDi(row))
+      : testo(row.coltura || row.vignetoNome || row.fruttetoNome || row.campagnaNome);
+    out.push({
+      id: testo(t.id) || ('coltura:' + idx),
+      haRecord: true,
+      data: t.data || row.data || '',
+      coltura,
+      terrenoId: testo(row.terrenoId),
+      terrenoNome: testo(row.terrenoLabel || row.terrenoNome),
+      operatore: testo(t.operatore),
+      macchinaId: testo(t.macchinaId),
+      macchinaNome: testo(t.macchinaNome),
+      prodotti,
+      superficieTrattata: t.superficieTrattata != null ? t.superficieTrattata : null,
+      note: testo(t.note),
+      giorniCarenza: t.giorniCarenza != null ? t.giorniCarenza : null,
+      fase3
+    });
+  });
+  return out;
+}
+
+function avvisaExport(api, messaggio, tipo) {
+  if (api && typeof api.onAvviso === 'function') {
+    try {
+      api.onAvviso(messaggio, tipo || 'error');
+      return;
+    } catch (_) { /* fallback sotto */ }
+  }
+  if (typeof window !== 'undefined' && typeof window.alert === 'function') {
+    window.alert(messaggio);
+  }
+}
+
+function collegaPulsanti(doc, idExcel, idPdf, esegui, api) {
   const root = doc || document;
   const excel = root.getElementById(idExcel);
   const pdf = root.getElementById(idPdf);
-  if (excel) excel.hidden = false;
-  if (pdf) pdf.hidden = false;
+  impostaVisibilitaPulsanteExport(excel, true);
+  impostaVisibilitaPulsanteExport(pdf, true);
   const bind = (el, formato) => {
     if (!el || el.dataset.exportCollegato === '1') return;
     el.dataset.exportCollegato = '1';
     el.addEventListener('click', () => {
-      esegui(formato).catch((err) => console.error('[trattamenti-export]', err));
+      esegui(formato).catch((err) => {
+        console.error('[trattamenti-export]', err);
+        avvisaExport(api, (err && err.message) || 'Export non riuscito. Riprova.', 'error');
+      });
     });
   };
   bind(excel, 'excel');
@@ -416,11 +632,15 @@ function collegaPulsanti(doc, idExcel, idPdf, esegui) {
 /**
  * Pulsanti Excel/PDF dei lavori. Il chiamante li mostra solo con esito export `base`.
  * @param {Document} doc
- * @param {{ leggiRighe: () => object[], leggiMeta?: () => Promise<object>|object, colturaDi?: (riga: object) => string }} api
+ * @param {{ leggiRighe: () => object[], leggiMeta?: () => Promise<object>|object, colturaDi?: (riga: object) => string, onAvviso?: (msg: string, tipo?: string) => void }} api
  */
 export async function collegaExportLavori(doc, api) {
   const esegui = async (formato) => {
     const grezze = (api && api.leggiRighe ? api.leggiRighe() : []) || [];
+    if (!grezze.length) {
+      avvisaExport(api, 'Nessuna riga da esportare con i filtri attuali.', 'warning');
+      return;
+    }
     const conMacchine = await conNomiMacchina(grezze);
     const meta = (api && api.leggiMeta ? await api.leggiMeta() : {}) || {};
     const oggetti = righeExportBase(conMacchine, {
@@ -435,17 +655,21 @@ export async function collegaExportLavori(doc, api) {
     if (formato === 'pdf') await scriviPdf(documento);
     else await scriviExcel(documento);
   };
-  collegaPulsanti(doc, 'btn-export-base-excel', 'btn-export-base-pdf', esegui);
+  collegaPulsanti(doc, 'btn-export-base-excel', 'btn-export-base-pdf', esegui, api);
 }
 
 /**
- * Pulsanti Excel/PDF del registro UE/AGEA. Il chiamante li mostra solo con esito export `registro`.
+ * Pulsanti Excel/PDF del registro UE/AGEA sull'hub (id dedicati).
  * @param {Document} doc
- * @param {{ leggiRighe: () => object[], leggiMeta?: () => Promise<object>|object, colonne?: Array<{ id: string, etichetta: string }> }} api
+ * @param {{ leggiRighe: () => object[], leggiMeta?: () => Promise<object>|object, colonne?: Array<{ id: string, etichetta: string }>, onAvviso?: (msg: string, tipo?: string) => void }} api
  */
 export async function collegaExportRegistro(doc, api) {
   const esegui = async (formato) => {
     const grezze = (api && api.leggiRighe ? api.leggiRighe() : []) || [];
+    if (!grezze.length) {
+      avvisaExport(api, 'Nessuna riga da esportare con i filtri attuali.', 'warning');
+      return;
+    }
     const conMacchine = await conNomiMacchina(grezze);
     const meta = (api && api.leggiMeta ? await api.leggiMeta() : {}) || {};
     const oggetti = righeExportRegistroUe(conMacchine, { nomiOperatori: await nomiOperatori(conMacchine) });
@@ -459,5 +683,33 @@ export async function collegaExportRegistro(doc, api) {
     if (formato === 'pdf') await scriviPdf(documento);
     else await scriviExcel(documento);
   };
-  collegaPulsanti(doc, 'btn-export-registro-ue-excel', 'btn-export-registro-ue-pdf', esegui);
+  collegaPulsanti(doc, 'btn-export-registro-ue-excel', 'btn-export-registro-ue-pdf', esegui, api);
+}
+
+/**
+ * Stesso export registro UE, sui pulsanti Excel/PDF delle pagine coltura (btn-export-base-*).
+ * @param {Document} doc
+ * @param {{ leggiRighe: () => object[], leggiMeta?: () => Promise<object>|object, colturaDi?: (riga: object) => string, onAvviso?: (msg: string, tipo?: string) => void }} api
+ */
+export async function collegaExportRegistroSuPulsantiBase(doc, api) {
+  const esegui = async (formato) => {
+    const grezzeLista = (api && api.leggiRighe ? api.leggiRighe() : []) || [];
+    const grezze = righeRegistroDaListaColtura(grezzeLista, { colturaDi: api && api.colturaDi });
+    if (!grezze.length) {
+      avvisaExport(api, 'Nessun trattamento completato da esportare con i filtri attuali.', 'warning');
+      return;
+    }
+    const conMacchine = await conNomiMacchina(grezze);
+    const meta = (api && api.leggiMeta ? await api.leggiMeta() : {}) || {};
+    const oggetti = righeExportRegistroUe(conMacchine, { nomiOperatori: await nomiOperatori(conMacchine) });
+    const documento = preparaDocumentoExport('registro', oggetti, {
+      azienda: aziendaDi(meta),
+      periodo: meta.periodo,
+      filtri: meta.filtri,
+      dataLettura: dataLetturaRighe(conMacchine)
+    });
+    if (formato === 'pdf') await scriviPdf(documento);
+    else await scriviExcel(documento);
+  };
+  collegaPulsanti(doc, 'btn-export-base-excel', 'btn-export-base-pdf', esegui, api);
 }

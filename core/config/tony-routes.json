@@ -493,6 +493,18 @@
       "module": "report"
     },
     {
+      "target": "trattamenti",
+      "path": "modules/trattamenti/views/trattamenti-hub-standalone.html",
+      "label": "Registro trattamenti",
+      "module": "trattamenti"
+    },
+    {
+      "target": "registro trattamenti",
+      "path": "modules/trattamenti/views/trattamenti-hub-standalone.html",
+      "label": "Registro trattamenti",
+      "module": "trattamenti"
+    },
+    {
       "target": "calcolatore vendemmia meccanica",
       "path": "modules/vendemmia-meccanica/views/calcolatore-standalone.html",
       "label": "Calcolatore",

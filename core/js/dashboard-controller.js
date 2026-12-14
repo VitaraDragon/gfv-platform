@@ -111,7 +111,8 @@ export async function renderDashboard(userData, availableModules = [], callbacks
             const moduleMenu = createDashboardModuleSidebar({
                 variant: 'core',
                 availableModules,
-                sottoScortaMagazzino: 0
+                sottoScortaMagazzino: 0,
+                ruoli
             });
 
             const main = document.createElement('div');
@@ -145,7 +146,8 @@ export async function renderDashboard(userData, availableModules = [], callbacks
         const moduleMenu = createDashboardModuleSidebar({
             variant: 'manodopera',
             availableModules,
-            sottoScortaMagazzino: 0
+            sottoScortaMagazzino: 0,
+            ruoli
         });
 
         const main = document.createElement('div');
@@ -162,7 +164,7 @@ export async function renderDashboard(userData, availableModules = [], callbacks
         container.appendChild(layout);
 
         const entryTiles = createDashboardModuleEntryTilesRow
-            ? createDashboardModuleEntryTilesRow(availableModules)
+            ? createDashboardModuleEntryTilesRow({ availableModules, ruoli })
             : null;
         if (entryTiles) container.appendChild(entryTiles);
     }
@@ -303,7 +305,8 @@ export async function renderDashboard(userData, availableModules = [], callbacks
         try {
             // Usa i moduli già risolti (pagati + prova): evita cache tenant stale.
             await applicaVoceDashboardTrattamenti(container, {
-                tenant: { modules: Array.isArray(availableModules) ? availableModules.slice() : [] }
+                tenant: { modules: Array.isArray(availableModules) ? availableModules.slice() : [] },
+                ruoli: userData && userData.ruoli
             });
         } catch (err) {
             console.warn('[dashboard] voce trattamenti non applicata');

@@ -129,12 +129,15 @@ export async function initDashboardPanoramaHub(options) {
         hasContoTerzi,
         availableModules: rawModules,
         dependencies,
-        countsSnapshot: countsSnapshotOpt
+        countsSnapshot: countsSnapshotOpt,
+        ruoli: rawRuoli
     } = options;
 
     const countsSnapshot = countsSnapshotOpt || getDashboardCountsSnapshot();
 
     const availableModules = Array.isArray(rawModules) ? rawModules : [];
+    const ruoliLow = (Array.isArray(rawRuoli) ? rawRuoli : []).map((r) => String(r || '').toLowerCase());
+    const hubTrattamentiOk = ruoliLow.indexOf('manager') >= 0 || ruoliLow.indexOf('amministratore') >= 0;
 
     const esc = dependencies.escapeHtml || ((s) => String(s || ''));
     const root = document.getElementById('dashboard-content');
@@ -168,6 +171,7 @@ export async function initDashboardPanoramaHub(options) {
         pins.forEach((id) => {
             if (!MODULE_CATALOG[id] || seen.has(id)) return;
             if (hasManodopera && id === 'diarioAttivita') return;
+            if (id === 'trattamenti' && !hubTrattamentiOk) return;
             seen.add(id);
             chips.push({ id, kind: 'pin' });
         });
@@ -176,6 +180,7 @@ export async function initDashboardPanoramaHub(options) {
             const id = entry && entry.id;
             if (!id || !MODULE_CATALOG[id] || seen.has(id)) return;
             if (hasManodopera && id === 'diarioAttivita') return;
+            if (id === 'trattamenti' && !hubTrattamentiOk) return;
             seen.add(id);
             chips.push({ id, kind: 'recent' });
         });

@@ -198,6 +198,7 @@ Quando completate un **trattamento** o una **concimazione** e avete **spuntato**
 
 - I prodotti devono esistere in **anagrafica** con la stessa unità di misura che usate in campo.
 - Se lo scarico non compare, verificate permessi, magazzino attivo e che il prodotto sia selezionabile dal registro.
+- Per i **trattamenti fitosanitari** lo scarico da registro funziona solo con il modulo **Trattamenti** attivo (pagato o in prova): senza, la casella **Registra scarico in magazzino** non compare. Le **concimazioni** non dipendono dal modulo Trattamenti.
 
 ---
 
