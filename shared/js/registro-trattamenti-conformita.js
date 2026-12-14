@@ -124,12 +124,71 @@ export function nomeProdottoPerRicercaScheda(nome) {
   return s.replace(/[.,;:]+$/g, '').replace(/\s+/g, ' ').trim();
 }
 
+/** Minuscole, senza accenti, spazi singoli. Per confronti di nomi prodotto. */
 export function normalizzaNomeProdottoScheda(nome) {
-  return nomeProdottoPerRicercaScheda(nome).toLowerCase().replace(/\s+/g, ' ').trim();
+  let s = nomeProdottoPerRicercaScheda(nome).toLowerCase();
+  try {
+    s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  } catch (e) { /* ambienti senza NFD */ }
+  return s.replace(/\s+/g, ' ').trim();
+}
+
+/** Parole utili per un confronto a pezzi (ignora pezzi da 1 carattere). */
+export function paroleNomeProdottoScheda(nome) {
+  const q = normalizzaNomeProdottoScheda(nome);
+  if (!q) return [];
+  return q.split(' ').filter((p) => p.length >= 2);
+}
+
+/** Distanza di Levenshtein (tolleranza a piccoli errori di battitura). */
+export function distanzaBattitura(a, b) {
+  const x = String(a || '');
+  const y = String(b || '');
+  if (x === y) return 0;
+  const n = x.length;
+  const m = y.length;
+  if (!n) return m;
+  if (!m) return n;
+  const row = new Array(m + 1);
+  for (let j = 0; j <= m; j++) row[j] = j;
+  for (let i = 1; i <= n; i++) {
+    let prev = row[0];
+    row[0] = i;
+    for (let j = 1; j <= m; j++) {
+      const tmp = row[j];
+      const costo = x.charCodeAt(i - 1) === y.charCodeAt(j - 1) ? 0 : 1;
+      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + costo);
+      prev = tmp;
+    }
+  }
+  return row[m];
+}
+
+function tolleranzaBattitura(parola) {
+  const len = String(parola || '').length;
+  if (len < 4) return 0;
+  if (len < 7) return 1;
+  return 2;
+}
+
+/** Vera se la parola di ricerca coincide, è contenuta, o è a poca distanza da una parola del nome. */
+export function parolaCoincideNelNome(parolaQuery, nomeNormalizzato) {
+  const q = String(parolaQuery || '');
+  const nome = String(nomeNormalizzato || '');
+  if (!q || !nome) return false;
+  if (nome === q || nome.includes(q)) return true;
+  const pezzi = nome.split(' ').filter(Boolean);
+  const maxDist = tolleranzaBattitura(q);
+  return pezzi.some((p) => {
+    if (p === q || p.startsWith(q) || q.startsWith(p)) return true;
+    if (maxDist <= 0) return false;
+    return distanzaBattitura(q, p) <= maxDist;
+  });
 }
 
 /**
- * Cerca il nome nel indice delle etichette. Solo un risultato unico ed esatto.
+ * Cerca il nome nel indice delle etichette. Solo un risultato unico ed esatto
+ * (maiuscole, accenti e spazi non contano). Un nome solo simile non si aggancia da solo.
  * @returns {{ numero: string, esito: 'unica'|'ambigua'|'assente' }}
  */
 export function trovaRegistrazionePerNome(nome, indice) {
@@ -146,7 +205,7 @@ export function trovaRegistrazionePerNome(nome, indice) {
 
 /**
  * Prodotti dell'indice etichette per «Leggi scheda».
- * Il numero, se è solo cifre, vince. Altrimenti il nome esatto, poi il nome che contiene la ricerca.
+ * Il numero, se è solo cifre, vince. Poi nome esatto; poi contenuto; poi parole / battitura.
  * Una ricerca più corta di 3 caratteri non apre l'elenco parziale.
  * @returns {Array<{ nome_prodotto: string, numero_registrazione: string }>}
  */
@@ -163,7 +222,32 @@ export function cercaProdottiEtichetta(query, indice) {
   const esatti = prodotti.filter((p) => normalizzaNomeProdottoScheda(p && p.nome_prodotto) === q);
   if (esatti.length) return esatti;
   if (q.length < 3) return [];
-  return prodotti.filter((p) => normalizzaNomeProdottoScheda(p && p.nome_prodotto).includes(q));
+  const contenuti = prodotti.filter((p) => normalizzaNomeProdottoScheda(p && p.nome_prodotto).includes(q));
+  const parole = paroleNomeProdottoScheda(q);
+  // Parole lunghe: basta una (es. «folpan gold» → FOLPAN 80 WDG).
+  // Parole corte: devono tutte comparire, per non allargare troppo l'elenco.
+  const forti = parole.filter((p) => p.length >= 4);
+  const deboli = parole.filter((p) => p.length < 4);
+  const perParole = !parole.length ? [] : prodotti.filter((p) => {
+    const nome = normalizzaNomeProdottoScheda(p && p.nome_prodotto);
+    if (!nome) return false;
+    if (forti.length) {
+      return forti.some((parola) => parolaCoincideNelNome(parola, nome))
+        && deboli.every((parola) => parolaCoincideNelNome(parola, nome));
+    }
+    return deboli.every((parola) => parolaCoincideNelNome(parola, nome));
+  });
+  if (!contenuti.length && !perParole.length) return [];
+  const visti = new Set();
+  const out = [];
+  contenuti.concat(perParole).forEach((p) => {
+    const chiave = numeroFileEtichetta(p && p.numero_registrazione)
+      || normalizzaNomeProdottoScheda(p && p.nome_prodotto);
+    if (!chiave || visti.has(chiave)) return;
+    visti.add(chiave);
+    out.push(p);
+  });
+  return out;
 }
 
 function specUnita(unita) {

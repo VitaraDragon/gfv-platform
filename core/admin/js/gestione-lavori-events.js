@@ -42,7 +42,8 @@ import {
     registraCaricamentoProdottiMiscela,
     scriviMiscelaNelForm,
     testoAnteprimaMiscela,
-    tipoLavoroETrattamento
+    tipoLavoroETrattamento,
+    valoreTipoLavoroDaOpzioni
 } from '../../../shared/js/registro-trattamenti-lavoro.js';
 import {
     chiudiSemaforoPianificazione,
@@ -671,16 +672,15 @@ export function setupTipoAssegnazioneHandlers(hasManodoperaModule) {
 function restoreLavoroTipoSelection(currentTipoValue, currentTipoText) {
     const tipoSelect = document.getElementById('lavoro-tipo-lavoro');
     if (!tipoSelect) return;
-    if (currentTipoValue && Array.from(tipoSelect.options).some((opt) => opt.value === currentTipoValue)) {
-        tipoSelect.value = currentTipoValue;
+    const trovato = valoreTipoLavoroDaOpzioni(tipoSelect.options, currentTipoValue, currentTipoText);
+    if (trovato != null && trovato !== '') {
+        tipoSelect.value = trovato;
         return;
     }
-    if (currentTipoText) {
-        const search = currentTipoText.trim().toLowerCase();
-        const opt = Array.from(tipoSelect.options).find(
-            (o) => (o.text || '').trim().toLowerCase() === search
-        );
-        if (opt) tipoSelect.value = opt.value;
+    // Se il tipo non c'è più: lascia il predefinito già scelto da populate, altrimenti il placeholder.
+    // Mai forzare la prima voce della lista.
+    if (!String(tipoSelect.value || '').trim()) {
+        tipoSelect.value = '';
     }
 }
 
