@@ -755,22 +755,52 @@ function prodottoIdRigaLeggiScheda(nodo) {
   return String(document.getElementById('lavoro-miscela-prodotto')?.value || '').trim();
 }
 
+/** Ruoli da Tony / sessionStorage (Gestione lavori usa dashboard.utente_corrente). */
+export function leggiRuoliUtenteCorrente() {
+  try {
+    if (typeof window === 'undefined') return [];
+    const ctx = window.Tony && window.Tony.context ? window.Tony.context : null;
+    const daDashboard = ctx && ctx.dashboard && ctx.dashboard.utente_corrente
+      ? ctx.dashboard.utente_corrente.ruoli
+      : null;
+    if (Array.isArray(daDashboard) && daDashboard.length) return daDashboard.slice();
+    const daRoot = ctx && ctx.utente_corrente ? ctx.utente_corrente.ruoli : null;
+    if (Array.isArray(daRoot) && daRoot.length) return daRoot.slice();
+    if (typeof sessionStorage !== 'undefined') {
+      const raw = sessionStorage.getItem('gfv_tony_utente_ruoli');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    }
+  } catch (e) { /* ignora */ }
+  return [];
+}
+
 /** Solo manager/amministratore. Ruolo assente o sconosciuto → no. */
 export function utentePuoSalvareAnagraficaMagazzino(ruoliInput) {
-  let ruoli = ruoliInput;
-  if (ruoli == null) {
-    try {
-      const tony = typeof window !== 'undefined' && window.Tony && window.Tony.context
-        ? window.Tony.context.utente_corrente
-        : null;
-      ruoli = tony && Array.isArray(tony.ruoli) ? tony.ruoli : [];
-    } catch (e) {
-      ruoli = [];
-    }
-  }
+  const ruoli = ruoliInput != null ? ruoliInput : leggiRuoliUtenteCorrente();
   const lista = (Array.isArray(ruoli) ? ruoli : [])
     .map((r) => String(r || '').toLowerCase().trim());
   return lista.includes('manager') || lista.includes('amministratore');
+}
+
+/** Vera se sul prodotto c’è già un altro numero e occorre chiedere conferma. */
+export function deveConfermareSostituzioneNumero(numeroEsistente, numeroNuovo) {
+  const vecchio = numeroFileEtichetta(numeroEsistente);
+  const nuovo = numeroFileEtichetta(numeroNuovo);
+  if (!nuovo || !vecchio) return false;
+  return vecchio !== nuovo;
+}
+
+export function messaggioConfermaSostituzioneNumero(numeroEsistente, numeroNuovo, nomeScheda) {
+  const vecchio = numeroFileEtichetta(numeroEsistente);
+  const nuovo = numeroFileEtichetta(numeroNuovo);
+  const nome = String(nomeScheda || '').trim();
+  return 'Questo prodotto in magazzino ha già il numero ' + vecchio
+    + '. Vuoi sostituirlo con ' + nuovo
+    + (nome ? ' («' + nome + '»)' : '')
+    + '?';
 }
 
 /**
@@ -790,12 +820,29 @@ async function salvaNumeroRegistrazioneSuProdotto(prodottoId, numero) {
 
 async function proponiSalvataggioNumeroSuMagazzino(prodottoId, numero, nomeScheda) {
   if (!prodottoId || !numero || !utentePuoSalvareAnagraficaMagazzino()) return;
-  const ok = typeof window !== 'undefined' && typeof window.confirm === 'function'
-    ? window.confirm(
+  let numeroEsistente = '';
+  try {
+    const { getProdotto } = await import('../../modules/magazzino/services/prodotti-service.js');
+    const prodotto = await getProdotto(prodottoId);
+    numeroEsistente = prodotto && prodotto.numeroRegistrazione
+      ? String(prodotto.numeroRegistrazione).trim()
+      : '';
+  } catch (e) {
+    numeroEsistente = '';
+  }
+  if (numeroFileEtichetta(numeroEsistente) === numeroFileEtichetta(numero)) {
+    // Stesso numero già in anagrafica: niente da salvare.
+    return;
+  }
+  const domanda = deveConfermareSostituzioneNumero(numeroEsistente, numero)
+    ? messaggioConfermaSostituzioneNumero(numeroEsistente, numero, nomeScheda)
+    : (
       'Vuoi salvare il numero di registrazione'
       + (nomeScheda ? ' di «' + nomeScheda + '»' : '')
       + ' anche sul prodotto in magazzino? La volta dopo si aggancia da solo.'
-    )
+    );
+  const ok = typeof window !== 'undefined' && typeof window.confirm === 'function'
+    ? window.confirm(domanda)
     : false;
   if (!ok) return;
   try {

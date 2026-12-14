@@ -15,6 +15,8 @@ import {
   aggiornaSezioneMiscelaLavoro,
   bindAcquaCampiLavoro,
   chiaveNomeTipoLavoro,
+  deveConfermareSostituzioneNumero,
+  messaggioConfermaSostituzioneNumero,
   ricalcolaAcquaCampiLavoro,
   scriviMiscelaNelForm,
   tipoLavoroETrattamento,
@@ -198,6 +200,39 @@ describe('permessi e prodotti usati a modulo spento', () => {
     expect(utentePuoSalvareAnagraficaMagazzino(['operaio'])).toBe(false);
     expect(utentePuoSalvareAnagraficaMagazzino([])).toBe(false);
     expect(utentePuoSalvareAnagraficaMagazzino(null)).toBe(false);
+  });
+
+  it('legge i ruoli da Tony.context.dashboard.utente_corrente (struttura Gestione lavori)', () => {
+    window.Tony = {
+      context: {
+        dashboard: { utente_corrente: { ruoli: ['manager'] } },
+        utente_corrente: { ruoli: ['operaio'] }
+      }
+    };
+    expect(utentePuoSalvareAnagraficaMagazzino()).toBe(true);
+
+    window.Tony = {
+      context: {
+        dashboard: { utente_corrente: { ruoli: ['caposquadra'] } }
+      }
+    };
+    expect(utentePuoSalvareAnagraficaMagazzino()).toBe(false);
+
+    window.Tony = { context: { dashboard: { utente_corrente: { ruoli: ['sconosciuto'] } } } };
+    expect(utentePuoSalvareAnagraficaMagazzino()).toBe(false);
+
+    delete window.Tony;
+  });
+
+  it('chiede conferma se si sostituisce un numero già presente sul prodotto', () => {
+    expect(deveConfermareSostituzioneNumero('008601', '012940')).toBe(true);
+    expect(deveConfermareSostituzioneNumero('008601', '008601')).toBe(false);
+    expect(deveConfermareSostituzioneNumero('', '012940')).toBe(false);
+    const msg = messaggioConfermaSostituzioneNumero('008601', '012940', 'KARATHANE STAR');
+    expect(msg).toContain('008601');
+    expect(msg).toContain('012940');
+    expect(msg).toContain('KARATHANE STAR');
+    expect(msg).toMatch(/sostituirlo/i);
   });
 
   it('a modulo Trattamenti spento «Prodotti usati» resta solo su tipi con «trattament»', () => {
