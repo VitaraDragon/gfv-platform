@@ -9,6 +9,7 @@ Su `feat/export-grafica-prodotti-usati` (PR verso develop, base post-#686). Ness
 - Excel/PDF (export base lavori e registro UE/AGEA): intestazione verde GFV `#2E7D32`, testo bianco, righe alternate chiare, bordi, wrap, freeze+filtro Excel, PDF landscape con riquadro azienda, intestazione ripetuta e «Pagina X di Y». Stile condiviso in `registro-export-file.js` (ExcelJS già in uso, nessuna libreria nuova). Nota SIAN resta solo in chiusura.
 - Opzione A: a modulo Trattamenti non effettivo, sul lavoro di tipo trattamento compare il textarea «Prodotti usati» (`prodottiUsatiTesto`, separato dalle note). Con modulo attivo resta la miscela; testo storico in sola lettura nel form e nel dettaglio.
 - Lista colture in sola lettura: colonna «Prodotti usati» visibile. Export base: stessa colonna. Registro UE/AGEA: assente. Rules lavori: manager già senza whitelist campi → nessuna modifica rules.
+- Follow-up #687: `htmlCellaProdottiLista` escapa `prodottiUsatiTesto` e nomi miscela con `escapeHtml` di `gfv-page-utils` prima della `<td>` (test XSS `<img src=x onerror=alert(1)>`).
 
 ## 2026-12-14 — Mini-PR rifiniture Trattamenti + README neutro GitHub
 
