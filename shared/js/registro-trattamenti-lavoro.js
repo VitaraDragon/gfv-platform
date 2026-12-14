@@ -139,8 +139,12 @@ export function aggiornaSezioneMiscelaLavoro(options = {}) {
   const nome = sel && sel.options && sel.selectedIndex >= 0
     ? (sel.options[sel.selectedIndex].text || sel.value)
     : '';
-  const eTrattamento = tipoLavoroETrattamento(nome);
-  const visibile = !!(section && attivo && eTrattamento);
+  // Miscela (modulo acceso): riconoscimento allargato. «Prodotti usati» a modulo spento: solo «trattament».
+  const eTrattamentoMiscela = tipoLavoroETrattamento(nome);
+  const eTrattamentoProdottiUsati = attivo
+    ? eTrattamentoMiscela
+    : String(nome || '').toLowerCase().includes('trattament');
+  const visibile = !!(section && attivo && eTrattamentoMiscela);
   if (section) section.style.display = visibile ? 'block' : 'none';
   const btnScheda = document.getElementById('btn-leggi-scheda-miscela');
   // Stesso stato già risolto sopra (tenant nelle opzioni, oppure cache della lettura async).
@@ -170,8 +174,8 @@ export function aggiornaSezioneMiscelaLavoro(options = {}) {
       ? options.prodottiUsatiTesto
       : (prodottiInput && prodottiInput.value) || ''
   ).trim();
-  const prodottiUsatiSolaLettura = !!(attivo && eTrattamento && testoEsistente);
-  const prodottiUsatiVisibile = !!(prodottiSection && eTrattamento && (!attivo || prodottiUsatiSolaLettura));
+  const prodottiUsatiSolaLettura = !!(attivo && eTrattamentoMiscela && testoEsistente);
+  const prodottiUsatiVisibile = !!(prodottiSection && eTrattamentoProdottiUsati && (!attivo || prodottiUsatiSolaLettura));
   if (prodottiSection) {
     prodottiSection.style.display = prodottiUsatiVisibile ? 'block' : 'none';
   }
@@ -482,8 +486,9 @@ function notaAcquaEtichetta(testo) {
 export function volumeAcquaEtichettaInHlHa(scheda, coltura, vocabolario) {
   if (!scheda) return null;
   const nome = String(coltura || '').trim();
-  const righe = nome ? righePerColtura(scheda, nome, vocabolario || null) : [];
-  const fonti = righe.length ? righe : (Array.isArray(scheda.righe) ? scheda.righe : []);
+  if (!nome) return null;
+  const fonti = righePerColtura(scheda, nome, vocabolario || null);
+  if (!fonti.length) return null;
   const valori = [];
   fonti.forEach((riga) => {
     (riga.volume_acqua || riga.volumeAcqua || []).forEach((v) => {
@@ -588,7 +593,8 @@ export function scriviMiscelaNelForm(miscela) {
       avversita.value = '';
     }
   }
-  scriviLegameSulNodo(nome, primo && !primo.prodottoId ? primo : null);
+  // Anche il primo prodotto di magazzino ripristina il collegamento scheda (come le righe extra).
+  scriviLegameSulNodo(nome, primo || null);
   const tbody = document.getElementById('tbody-miscela-lavoro');
   if (!tbody) return;
   tbody.innerHTML = prodotti.slice(1).map((p) => rigaExtraMiscela(p)).join('');
@@ -749,17 +755,37 @@ function prodottoIdRigaLeggiScheda(nodo) {
   return String(document.getElementById('lavoro-miscela-prodotto')?.value || '').trim();
 }
 
-function utentePuoSalvareAnagraficaMagazzino() {
-  try {
-    const tony = typeof window !== 'undefined' && window.Tony && window.Tony.context
-      ? window.Tony.context.utente_corrente
-      : null;
-    const ruoli = (tony && Array.isArray(tony.ruoli) ? tony.ruoli : [])
-      .map((r) => String(r || '').toLowerCase());
-    if (ruoli.includes('manager') || ruoli.includes('amministratore')) return true;
-  } catch (e) { /* ignora */ }
-  // Gestione lavori è già riservata a manager/admin: in dubbio proponi.
-  return true;
+/** Solo manager/amministratore. Ruolo assente o sconosciuto → no. */
+export function utentePuoSalvareAnagraficaMagazzino(ruoliInput) {
+  let ruoli = ruoliInput;
+  if (ruoli == null) {
+    try {
+      const tony = typeof window !== 'undefined' && window.Tony && window.Tony.context
+        ? window.Tony.context.utente_corrente
+        : null;
+      ruoli = tony && Array.isArray(tony.ruoli) ? tony.ruoli : [];
+    } catch (e) {
+      ruoli = [];
+    }
+  }
+  const lista = (Array.isArray(ruoli) ? ruoli : [])
+    .map((r) => String(r || '').toLowerCase().trim());
+  return lista.includes('manager') || lista.includes('amministratore');
+}
+
+/**
+ * Scrive il numero di registrazione sul prodotto (stesso percorso di «Leggi scheda»
+ * sul registro coltura: updateDoc diretto; le rules lo consentono a manager/admin).
+ * updateProdotto lo scarterebbe perché è campo riservato al server nel service.
+ */
+async function salvaNumeroRegistrazioneSuProdotto(prodottoId, numero) {
+  const { getDb, doc, updateDoc } = await import('../../core/services/firebase-service.js');
+  const { getCurrentTenantId } = await import('../../core/services/tenant-service.js');
+  const tenantId = getCurrentTenantId();
+  if (!tenantId) throw new Error('Azienda non selezionata');
+  await updateDoc(doc(getDb(), 'tenants', tenantId, 'prodotti', prodottoId), {
+    numeroRegistrazione: numero
+  });
 }
 
 async function proponiSalvataggioNumeroSuMagazzino(prodottoId, numero, nomeScheda) {
@@ -773,10 +799,15 @@ async function proponiSalvataggioNumeroSuMagazzino(prodottoId, numero, nomeSched
     : false;
   if (!ok) return;
   try {
-    const { updateProdotto } = await import('../../modules/magazzino/services/prodotti-service.js');
-    await updateProdotto(prodottoId, { numeroRegistrazione: numero });
+    await salvaNumeroRegistrazioneSuProdotto(prodottoId, numero);
   } catch (e) {
     console.warn('[miscela-lavoro] salvataggio numero su magazzino', e);
+    const msg = 'Non sono riuscito a salvare il numero sul prodotto in magazzino. '
+      + 'Il collegamento resta solo su questo lavoro.';
+    if (typeof window !== 'undefined' && typeof window.alert === 'function') {
+      window.alert(msg);
+    }
+    scriviEsitoLavoro('<p>' + esc(msg) + '</p>');
   }
 }
 

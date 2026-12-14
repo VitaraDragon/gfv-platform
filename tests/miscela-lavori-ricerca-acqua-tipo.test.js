@@ -12,10 +12,13 @@ import {
   trovaRegistrazionePerNome
 } from '../shared/js/registro-trattamenti-conformita.js';
 import {
+  aggiornaSezioneMiscelaLavoro,
   bindAcquaCampiLavoro,
   chiaveNomeTipoLavoro,
   ricalcolaAcquaCampiLavoro,
+  scriviMiscelaNelForm,
   tipoLavoroETrattamento,
+  utentePuoSalvareAnagraficaMagazzino,
   valoreTipoLavoroDaOpzioni,
   volumeAcquaEtichettaInHlHa
 } from '../shared/js/registro-trattamenti-lavoro.js';
@@ -83,7 +86,7 @@ describe('acqua form lavoro', () => {
     expect(Number(perHa.value)).toBeCloseTo(5, 2);
   });
 
-  it('volume etichetta in l/ha diventa hl/ha', () => {
+  it('volume etichetta in l/ha diventa hl/ha solo per la coltura del terreno', () => {
     const scheda = {
       righe: [{
         coltura: 'Vite da vino',
@@ -92,6 +95,8 @@ describe('acqua form lavoro', () => {
       }]
     };
     expect(volumeAcquaEtichettaInHlHa(scheda, 'Vite da vino', null)).toBe(10);
+    expect(volumeAcquaEtichettaInHlHa(scheda, 'Mais', null)).toBeNull();
+    expect(volumeAcquaEtichettaInHlHa(scheda, '', null)).toBeNull();
   });
 });
 
@@ -158,5 +163,62 @@ describe('Leggi scheda anche su riga magazzino', () => {
     expect(karathane).toBeTruthy();
     expect(karathane.numeroRegistrazioneLetto).toBe('012940');
     expect(karathane.riferimentoRiga.nomeProdotto).toBe('KARATHANE STAR');
+  });
+
+  it('riapertura: scriviMiscelaNelForm ripristina il legame anche sul primo prodotto di magazzino', () => {
+    document.body.innerHTML = `
+      <select id="lavoro-miscela-prodotto"><option value="">—</option></select>
+      <input id="lavoro-miscela-nome">
+      <input id="lavoro-miscela-dose-ha">
+      <select id="lavoro-miscela-avversita"><option value="">—</option></select>
+      <input id="lavoro-acqua-hl-ha">
+      <input id="lavoro-acqua-hl-tot">
+      <table><tbody id="tbody-miscela-lavoro"></tbody></table>
+    `;
+    scriviMiscelaNelForm({
+      prodotti: [{
+        prodottoId: 'p1',
+        nome: 'Folpan Gold',
+        dosePerEttaro: 1.2,
+        numeroRegistrazioneLetto: '008601',
+        riferimentoRiga: { nomeProdotto: 'FOLPAN 80 WDG', numeroRegistrazione: '008601', colturaScheda: '' }
+      }]
+    });
+    const nome = document.getElementById('lavoro-miscela-nome');
+    expect(document.getElementById('lavoro-miscela-prodotto').value).toBe('p1');
+    expect(nome.getAttribute('data-numero-registrazione')).toBe('008601');
+    expect(nome.getAttribute('data-nome-scheda')).toBe('FOLPAN 80 WDG');
+  });
+});
+
+describe('permessi e prodotti usati a modulo spento', () => {
+  it('utentePuoSalvareAnagraficaMagazzino solo manager/admin', () => {
+    expect(utentePuoSalvareAnagraficaMagazzino(['manager'])).toBe(true);
+    expect(utentePuoSalvareAnagraficaMagazzino(['amministratore'])).toBe(true);
+    expect(utentePuoSalvareAnagraficaMagazzino(['operaio'])).toBe(false);
+    expect(utentePuoSalvareAnagraficaMagazzino([])).toBe(false);
+    expect(utentePuoSalvareAnagraficaMagazzino(null)).toBe(false);
+  });
+
+  it('a modulo Trattamenti spento «Prodotti usati» resta solo su tipi con «trattament»', () => {
+    document.body.innerHTML = `
+      <select id="lavoro-tipo-lavoro">
+        <option value="Insetticida" selected>Insetticida</option>
+      </select>
+      <div id="lavoro-miscela-section" style="display:none"></div>
+      <div id="lavoro-prodotti-usati-section" style="display:none">
+        <textarea id="lavoro-prodotti-usati"></textarea>
+        <small id="lavoro-prodotti-usati-hint"></small>
+      </div>
+    `;
+    const spento = { gatingAttivo: true, tenant: { modules: [], moduleTrials: {} } };
+    let esito = aggiornaSezioneMiscelaLavoro(spento);
+    expect(esito.prodottiUsatiVisibile).toBe(false);
+
+    document.getElementById('lavoro-tipo-lavoro').innerHTML =
+      '<option value="Trattamento Insetticida" selected>Trattamento Insetticida</option>';
+    esito = aggiornaSezioneMiscelaLavoro(spento);
+    expect(esito.prodottiUsatiVisibile).toBe(true);
+    expect(document.getElementById('lavoro-prodotti-usati-section').style.display).toBe('block');
   });
 });
