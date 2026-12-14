@@ -1072,13 +1072,16 @@ async function bootRegistro() {
       collegaPatentinoOperatore(document, caricaPatentinoOperatore);
       if (!moduloTrattamentiAttivo) nascondiExportRegistro(document);
       const esitoExport = await esitoExportTrattamentiAsync();
-      if (esitoExport === 'base') {
-        const { collegaExportLavori } = await import('../../trattamenti/js/registro-export-file.js');
-        await collegaExportLavori(document, {
+      if (esitoExport === 'base' || esitoExport === 'registro') {
+        const exportApi = {
           leggiRighe: () => visible,
           colturaDi: (row) => campagnaLabel(row),
-          leggiMeta: () => metaExportBase()
-        });
+          leggiMeta: () => metaExportBase(),
+          onAvviso: (msg) => alert(msg)
+        };
+        const mod = await import('../../trattamenti/js/registro-export-file.js');
+        if (esitoExport === 'base') await mod.collegaExportLavori(document, exportApi);
+        else await mod.collegaExportRegistroSuPulsantiBase(document, exportApi);
       }
     }
     if (!modules.some((item) => String(item || '').toLowerCase() === 'seminativo')) modules.push('seminativo');

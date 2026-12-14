@@ -341,6 +341,8 @@ describe('visibilità con l’interruttore', () => {
     [coltura, seminativo, orticole].forEach((src) => {
       expect(src).toContain("esitoExport === 'base'");
       expect(src).toContain('collegaExportLavori');
+      expect(src).toContain('collegaExportRegistroSuPulsantiBase');
+      expect(src).toContain("esitoExport === 'registro'");
     });
     expect(hubJs).toContain('exportRegistroUeVisibile');
     expect(hubJs).toContain('righeMostrate()');

@@ -20,6 +20,11 @@ body {
     padding-right: env(safe-area-inset-right, 0px);
 }
 
+/* .btn { display:inline-flex|block } nelle pagine batte [hidden] senza !important */
+.btn[hidden] {
+    display: none !important;
+}
+
 /* ========== 1024px – Tablet / desktop stretto ========== */
 @media (max-width: 1024px) {
     .container {
