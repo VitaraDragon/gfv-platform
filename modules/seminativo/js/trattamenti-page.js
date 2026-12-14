@@ -282,12 +282,15 @@ async function renderTable() {
         : `<button type="button" class="btn btn-sm btn-success" data-completa-row="${index}">Completa</button>`
     );
     const cella = ridotto ? { html: '—', rowClass: '' } : avvisoHtml(row, pacchetto);
+    const prodottiCell = ridotto
+      ? (String(row.prodottiUsatiTesto || '').trim() || '—')
+      : (trattamento ? trattamento.prodotto : '—');
     return `<tr class="${cella.rowClass}">
       <td>${escapeHtml(row.data || '—')}</td>
       <td>${escapeHtml(campagnaLabel(row) || '—')}</td>
       <td><strong>${escapeHtml(row.tipoLavoro || '—')}</strong></td>
       <td>${escapeHtml(getTerrenoLabel(row.terrenoId))}</td>
-      <td>${escapeHtml(trattamento ? trattamento.prodotto : '—')}</td>
+      <td>${escapeHtml(prodottiCell)}</td>
       <td>${trattamento && trattamento.superficieTrattata != null ? escapeHtml(formatSuperficieLista(trattamento.superficieTrattata)) : '—'}</td>
       <td>${trattamento ? euro(trattamento.costoTotale) : '—'}</td>
       <td>${ref}</td>

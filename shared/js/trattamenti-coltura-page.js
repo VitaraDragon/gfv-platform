@@ -6,7 +6,26 @@
  */
 
 import { formatDateLikeToItalianLongLocal } from '../../core/js/date-format-it.js';
-import { showAlert } from '../../core/js/gfv-page-utils.js';
+import { escapeHtml, showAlert } from '../../core/js/gfv-page-utils.js';
+
+/**
+ * Contenuto della colonna prodotti in lista, già escaped per innerHTML.
+ * Copre testo libero Opzione A e nomi della miscela.
+ * @param {object|null|undefined} row
+ * @param {boolean} ridotto
+ * @returns {string}
+ */
+export function htmlCellaProdottiLista(row, ridotto) {
+    const t = row && row.trattamento;
+    const grezzo = ridotto
+        ? (String((row && row.prodottiUsatiTesto) || '').trim() || '—')
+        : (t
+            ? (t.prodotti && t.prodotti.length
+                ? t.prodotti.map((p) => (p.prodotto || '-').trim()).filter(Boolean).join(', ') || '-'
+                : (t.prodotto || '-'))
+            : '-');
+    return escapeHtml(grezzo);
+}
 import { resolvePath, getBasePath } from '../../core/js/gfv-path.js';
 import { resolveAuthUser, loginPageUrl } from '../../core/js/simulator-standalone-page.js';
 import { htmlAzioniRegistro, isRegistroSolaLettura } from './storico-sola-lettura.js';
@@ -1357,7 +1376,7 @@ async function loadTrattamenti() {
             <td>${colturaLabel}</td>
             <td>${(row.lavoroLabel || '').substring(0, 40)}${(row.lavoroLabel && row.lavoroLabel.length > 40) ? '…' : ''}</td>
             <td>${row.terrenoLabel || '-'}</td>
-            <td>${t ? (t.prodotti && t.prodotti.length ? t.prodotti.map(p => (p.prodotto || '-').trim()).filter(Boolean).join(', ') || '-' : (t.prodotto || '-')) : '-'}</td>
+            <td>${htmlCellaProdottiLista(row, ridotto)}</td>
             <td>${sup}</td>
             <td>${costo}</td>
             <td>${refCell}</td>

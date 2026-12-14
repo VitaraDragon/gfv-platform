@@ -179,7 +179,7 @@ describe('export base e concimazioni', () => {
     const doc = preparaDocumentoExport('base', [riga]);
     expect(doc.chiusura).toEqual([NOTA_EXPORT_PRIVATO]);
     expect(doc.chiusura.join(' ')).not.toContain('Ministero');
-    expect(doc.orizzontale).toBe(false);
+    expect(doc.orizzontale).toBe(true);
   });
 
   it('esclude le concimazioni da A e da B', () => {

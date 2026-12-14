@@ -403,7 +403,8 @@ function fermaFlussoCreazioneLavoroTony() {
 const CAMPI_BOZZA_LAVORO = [
     'lavoro-nome', 'lavoro-terreno', 'lavoro-categoria-principale', 'lavoro-sottocategoria',
     'lavoro-tipo-lavoro', 'lavoro-caposquadra', 'lavoro-operaio', 'lavoro-operatore-macchina',
-    'lavoro-trattore', 'lavoro-attrezzo', 'lavoro-data-inizio', 'lavoro-durata', 'lavoro-stato', 'lavoro-note'
+    'lavoro-trattore', 'lavoro-attrezzo', 'lavoro-data-inizio', 'lavoro-durata', 'lavoro-stato',
+    'lavoro-note', 'lavoro-prodotti-usati'
 ];
 
 function leggiBozzaLavoroNonSalvata() {
@@ -524,7 +525,7 @@ function giornoSalvatoConfronto(valore) {
 function lavoroSalvatoSenzaModifiche(originale, lavoroData, dataInizioIso) {
     if (!originale) return false;
     const campi = [
-        'nome', 'terrenoId', 'tipoLavoro', 'durataPrevista', 'stato', 'note',
+        'nome', 'terrenoId', 'tipoLavoro', 'durataPrevista', 'stato', 'note', 'prodottiUsatiTesto',
         'caposquadraId', 'operaioId', 'macchinaId', 'attrezzoId', 'operatoreMacchinaId',
         'pianificazioneId'
     ];
@@ -1372,6 +1373,8 @@ export async function openModificaModal(
     if (lavoroIdInput) lavoroIdInput.value = lavoroId;
     if (lavoroNomeInput) lavoroNomeInput.value = lavoro.nome || '';
     if (lavoroNoteInput) lavoroNoteInput.value = lavoro.note || '';
+    const prodottiUsatiInput = document.getElementById('lavoro-prodotti-usati');
+    if (prodottiUsatiInput) prodottiUsatiInput.value = lavoro.prodottiUsatiTesto || '';
     applicaStatoModificaInSelect(lavoroStatoSelect, lavoro.stato);
     if ((lavoro.stato || '') === 'sospeso') {
         applySospensioneCausaToForm(lavoro.sospensioneCausa);
@@ -1443,6 +1446,10 @@ export async function openModificaModal(
         syncRequiredConVisibilita(document.getElementById('lavoro-form'));
     }
     avviaCalcoliAperturaLavoro(lavoro && lavoro.miscelaPrevista, sessioneApertura);
+    try {
+        const { aggiornaSezioneMiscelaLavoro } = await import('../../../shared/js/registro-trattamenti-lavoro.js');
+        aggiornaSezioneMiscelaLavoro({ prodottiUsatiTesto: lavoro.prodottiUsatiTesto || '' });
+    } catch (_) { /* sezione opzionale */ }
     const terreniLista = (state && state.terreniList) || (typeof window !== 'undefined' && window.lavoriState && window.lavoriState.terreniList) || [];
     const terrenoLavoro = trovaTerrenoPerId(terreniLista, lavoro.terrenoId);
     applicaSolaLetturaAlForm(document.getElementById('lavoro-form'), {
@@ -2763,6 +2770,18 @@ export async function salvaLavoroCorpo(
                     confermatoIl: miscelaSalvata.confermatoIl || null
                 };
             }
+        }
+
+        // Opzione A: testo libero solo a modulo Trattamenti non effettivo (e tipo trattamento).
+        // Con modulo attivo non si sovrascrive un eventuale testo storico.
+        const prodottiUsatiEl = document.getElementById('lavoro-prodotti-usati');
+        const prodottiUsatiSection = document.getElementById('lavoro-prodotti-usati-section');
+        const prodottiUsatiEditabile = prodottiUsatiSection
+            && prodottiUsatiSection.style.display !== 'none'
+            && prodottiUsatiEl
+            && !prodottiUsatiEl.readOnly;
+        if (prodottiUsatiEditabile) {
+            lavoroData.prodottiUsatiTesto = String(prodottiUsatiEl.value || '').trim() || null;
         }
 
         if (lavoroIdSalvataggio && lavoroSalvatoSenzaModifiche(lavoroOriginaleIniziale, lavoroData, dataInizio)) {

@@ -13,13 +13,14 @@ import { eRecordFertilizzante } from './registro-unico.js';
 
 export const NOTA_EXPORT_PRIVATO = 'Registro privato. GFV non invia nulla al SIAN.';
 
-/** Lavori di trattamento, senza prodotto, dose, carenza o altro dato fitosanitario. */
+/** Lavori di trattamento, senza dose/carenza/scheda. «Prodotti usati» è testo libero (Opzione A). */
 export const COLONNE_EXPORT_BASE = Object.freeze([
   { id: 'data', etichetta: 'Data' },
   { id: 'terreno', etichetta: 'Terreno' },
   { id: 'coltura', etichetta: 'Coltura' },
   { id: 'superficieHa', etichetta: 'Superficie (ha)' },
   { id: 'operatore', etichetta: 'Operatore' },
+  { id: 'prodottiUsati', etichetta: 'Prodotti usati' },
   { id: 'macchina', etichetta: 'Macchina' },
   { id: 'note', etichetta: 'Note' }
 ]);
@@ -170,6 +171,10 @@ function campiBaseDi(riga) {
       riga.superficieLavorata
     ),
     operatore: primoTesto(t && t.operatore, riga.operatore),
+    prodottiUsati: primoTesto(
+      riga.prodottiUsatiTesto,
+      t && t.prodottiUsatiTesto
+    ),
     macchina: primoTesto(t && t.macchinaNome, riga.macchinaNome),
     note: primoTesto(t && t.note, riga.note)
   };
@@ -182,6 +187,7 @@ function rigaBase(campi, nomiOperatori) {
     coltura: campi.coltura || '',
     superficieHa: superficieExport(campi.superficie),
     operatore: etichettaOperatoreExport(campi.operatore, nomiOperatori),
+    prodottiUsati: campi.prodottiUsati || '',
     macchina: campi.macchina || '',
     note: campi.note || ''
   };
@@ -377,7 +383,7 @@ export function preparaDocumentoExport(tipo, righeOggetto, meta = {}) {
     titolo: registro ? 'Registro trattamenti' : 'Lavori di trattamento',
     nomeFile: registro ? 'registro-trattamenti-ue' : 'lavori-trattamenti',
     foglio: registro ? 'Registro' : 'Lavori',
-    orizzontale: registro,
+    orizzontale: true,
     preambolo: righeMeta(meta),
     intestazioni: matrice.intestazioni,
     righe: matrice.righe,
