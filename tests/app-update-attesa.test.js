@@ -2,9 +2,14 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import {
     ATTESA_ATTIVAZIONE_MS,
+    INTERVALLO_RIPROVA_SKIP_MS,
+    MAX_PROLUNGAMENTO_ATTESA_MS,
     attesaAttivazioneMs,
     deveMostrareBarra,
+    deveNascondereBarraDopoAttivazione,
+    deveProlungareAttesaWorker,
     deveRicaricareDopoAttesa,
+    deveRicaricareSuControllerChange,
     puoRicaricare,
     urlPerRiprovaNavigazione,
 } from '../core/js/app-update.js';
@@ -50,13 +55,64 @@ describe('Aggiorna con worker nuovo ancora in attesa', () => {
         expect(corpo).toContain('mostraAggiornamentoInCorso(');
     });
 
-    it('attesa scaduta con worker ancora in attesa azzera aggiornaRichiesto (niente reload tardivo)', () => {
+    it('attesa scaduta con worker ancora in attesa prolunga senza azzerare aggiornaRichiesto', () => {
         const sorgente = readFileSync('core/js/app-update.js', 'utf8');
         const inizio = sorgente.indexOf('function attesaScaduta(');
-        const fine = sorgente.indexOf('\nfunction workerAncoraInAttesa(', inizio);
+        const fine = sorgente.indexOf('\nfunction prolungaAttesaWorker(', inizio);
         const corpo = sorgente.slice(inizio, fine);
         expect(corpo).toContain('Worker nuovo ancora in attesa');
-        expect(corpo).toContain('aggiornaRichiesto = false');
+        expect(corpo).toContain('prolungaAttesaWorker(');
+        expect(corpo).toContain('deveProlungareAttesaWorker(');
+        // Il ramo prolungamento non azzera aggiornaRichiesto (resta true per il reload tardivo).
+        const ramoProlunga = corpo.slice(corpo.indexOf('deveProlungareAttesaWorker('));
+        expect(ramoProlunga).not.toMatch(/aggiornaRichiesto\s*=\s*false/);
+        expect(sorgente).toContain('INTERVALLO_RIPROVA_SKIP_MS');
+        expect(sorgente).toContain('MAX_PROLUNGAMENTO_ATTESA_MS');
+        expect(INTERVALLO_RIPROVA_SKIP_MS).toBe(5_000);
+        expect(MAX_PROLUNGAMENTO_ATTESA_MS).toBe(60_000);
+    });
+
+    it('con form pulito dopo i 10 s non torna «Aggiorna»: si prolunga l’attesa', () => {
+        expect(deveProlungareAttesaWorker({
+            workerAncoraInAttesa: true,
+            formSporco: false,
+            salvataggioInCorso: false,
+            ricaricando: false
+        })).toBe(true);
+    });
+
+    it('con form sporco non prolunga: resta il comportamento «Aggiorna» senza reload', () => {
+        expect(deveProlungareAttesaWorker({
+            workerAncoraInAttesa: true,
+            formSporco: true
+        })).toBe(false);
+        expect(deveProlungareAttesaWorker({
+            workerAncoraInAttesa: true,
+            salvataggioInCorso: true
+        })).toBe(false);
+        expect(deveRicaricareDopoAttesa({ formSporco: true })).toBe(false);
+    });
+
+    it('controllerchange tardivo ricarica se aggiornaRichiesto è ancora vero', () => {
+        expect(deveRicaricareSuControllerChange({
+            aggiornaRichiesto: true,
+            ricaricando: false,
+            giaRicaricatoPerBuild: false
+        })).toBe(true);
+        expect(deveRicaricareSuControllerChange({
+            aggiornaRichiesto: false,
+            ricaricando: false,
+            giaRicaricatoPerBuild: false
+        })).toBe(false);
+    });
+
+    it('la barra sparisce se il worker è già attivo e non si sta ricaricando', () => {
+        expect(deveNascondereBarraDopoAttivazione({ waiting: false, staRicaricando: false })).toBe(true);
+        expect(deveNascondereBarraDopoAttivazione({ waiting: true, staRicaricando: false })).toBe(false);
+        expect(deveNascondereBarraDopoAttivazione({ waiting: false, staRicaricando: true })).toBe(false);
+        const sorgente = readFileSync('core/js/app-update.js', 'utf8');
+        expect(sorgente).toContain('togliBarraSeWorkerAttivo(');
+        expect(sorgente).toContain('deveNascondereBarraDopoAttivazione(');
     });
 
     it('senza una build nuova la barra non compare; con worker in attesa sì', () => {

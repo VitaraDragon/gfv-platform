@@ -76,4 +76,9 @@ describe('testoGiorniPrevistiLavoro', () => {
     expect(testoGiorniPrevistiLavoro(5, 5)).toBe('Giorno 5 su 5 previsto');
     expect(testoGiorniPrevistiLavoro(null, 5)).toBe('');
   });
+
+  it('oltre la durata prevista mostra il ritardo in giorni', () => {
+    expect(testoGiorniPrevistiLavoro(24, 1)).toBe('In ritardo di 23 giorni');
+    expect(testoGiorniPrevistiLavoro(6, 5)).toBe('In ritardo di 1 giorno');
+  });
 });

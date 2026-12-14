@@ -67,15 +67,21 @@ export function calcolaGiorniEffettiviLavoro(lavoro) {
 }
 
 /**
- * Testo «Giorno X su Y previsto · ne restano N» (Gestione lavori / Caposquadra).
+ * Testo «Giorno X su Y previsto · ne restano N» oppure «In ritardo di N giorni»
+ * (Gestione lavori / Caposquadra).
  * @param {number|null|undefined} giorniEffettivi
  * @param {number|null|undefined} durataPrevista
  * @returns {string}
  */
 export function testoGiorniPrevistiLavoro(giorniEffettivi, durataPrevista) {
   if (giorniEffettivi == null || !durataPrevista) return '';
-  let testo = `Giorno ${giorniEffettivi} su ${durataPrevista} previsto`;
   const rimanenti = durataPrevista - giorniEffettivi;
+  if (rimanenti < 0) {
+    const ritardo = giorniEffettivi - durataPrevista;
+    const unita = ritardo === 1 ? 'giorno' : 'giorni';
+    return `In ritardo di ${ritardo} ${unita}`;
+  }
+  let testo = `Giorno ${giorniEffettivi} su ${durataPrevista} previsto`;
   if (rimanenti > 0) testo += ` · ne restano ${rimanenti}`;
   return testo;
 }
