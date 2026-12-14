@@ -118,4 +118,29 @@ describe('tipo/miscela dopo caricamento tipi tardivo', () => {
 
     expect(document.getElementById('lavoro-tipo-lavoro').value).toBe('Trattamento Insetticida Manuale');
   });
+
+  it('se il tipo non è più in lista resta sul placeholder, non sulla prima voce', () => {
+    const tipiMeccanico = [
+      { id: 'tipo1', nome: 'Trattamento Insetticida Meccanico', categoriaId: 'cat-mec' },
+      { id: 'tipo2', nome: 'Trattamento Fungicida Meccanico', categoriaId: 'cat-mec' }
+    ];
+    const categorie = [
+      { id: 'cat-tratt', nome: 'Trattamenti fitosanitari', codice: 'trattamenti' },
+      { id: 'cat-mec', nome: 'Meccanico', parentId: 'cat-tratt', codice: 'meccanico' }
+    ];
+    const mappa = new Map([['cat-tratt', [categorie[1]]]]);
+
+    populateTipoLavoroDropdown(
+      'cat-mec',
+      'Trattamento Anticrittogamico Manuale',
+      tipiMeccanico,
+      tipiMeccanico,
+      categorie,
+      mappa
+    );
+    const sel = document.getElementById('lavoro-tipo-lavoro');
+    // Nessun default «Anticrittogamico Meccanico» in lista → placeholder, non Insetticida.
+    expect(sel.value).toBe('');
+    expect(sel.options[0].textContent).toMatch(/Seleziona tipo lavoro/i);
+  });
 });

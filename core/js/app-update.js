@@ -18,6 +18,10 @@ export const ATTRIBUTO_SENZA_AVVISO = 'data-gfv-senza-avviso';
 export const ATTESA_ATTIVAZIONE_MS = 10 * 1000;
 /** Su controllerchange, attesa massima se c'è un salvataggio/login in corso. */
 export const MAX_RINVIO_RELOAD_SALVATAGGIO_MS = 10 * 1000;
+/** Dopo i primi 10 s senza controllerchange, ripete skipWaiting ogni N ms. */
+export const INTERVALLO_RIPROVA_SKIP_MS = 5 * 1000;
+/** Quanto a lungo si resta su «Aggiornamento in corso…» riprovando skipWaiting. */
+export const MAX_PROLUNGAMENTO_ATTESA_MS = 60 * 1000;
 
 /**
  * In produzione resta ATTESA_ATTIVAZIONE_MS.
@@ -77,6 +81,8 @@ let timerSkip = 0;
 let statoBarra = 'disponibile';
 /** Un tentativo è scaduto senza reload (dati non salvati): il prossimo Aggiorna ricarica subito. */
 let tentativoScaduto = false;
+/** Ultima registration nota: serve a controllerchange per togliere la barra. */
+let registrationCorrente = null;
 
 /**
  * @param {string} hostname
@@ -211,6 +217,34 @@ export function deveRicaricareDopoAttesa({
 }
 
 /**
+ * Dopo i primi 10 s senza controllerchange, col form pulito si resta su
+ * «Aggiornamento in corso…» e si ripete skipWaiting invece di rimettere «Aggiorna».
+ * @param {{ workerAncoraInAttesa?: boolean, formSporco?: boolean, salvataggioInCorso?: boolean, ricaricando?: boolean }} stato
+ * @returns {boolean}
+ */
+export function deveProlungareAttesaWorker({
+    workerAncoraInAttesa = false,
+    formSporco = false,
+    salvataggioInCorso = false,
+    ricaricando: inCorso = false
+} = {}) {
+    return Boolean(workerAncoraInAttesa) && !formSporco && !salvataggioInCorso && !inCorso;
+}
+
+/**
+ * Se controllerchange (o un ritorno in foreground) non ricarica e non c'è più
+ * un worker in attesa, la barra va tolta.
+ * @param {{ waiting?: boolean, staRicaricando?: boolean }} stato
+ * @returns {boolean}
+ */
+export function deveNascondereBarraDopoAttivazione({
+    waiting = false,
+    staRicaricando = false
+} = {}) {
+    return !staRicaricando && !waiting;
+}
+
+/**
  * @param {string} buildId
  * @returns {string}
  */
@@ -314,10 +348,13 @@ async function avvia(swPath) {
         notaRegistrazione(registration);
         await pubblicaBuildAttiva();
         await promuoviAlCarico(registration);
+        registrationCorrente = registration;
         collegaBarra(registration);
         chiediAggiornamento(registration);
         document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'visible') chiediAggiornamento(registration);
+            if (document.visibilityState !== 'visible') return;
+            togliBarraSeWorkerAttivo(registration);
+            chiediAggiornamento(registration);
         });
         window.setInterval(() => chiediAggiornamento(registration), INTERVALLO_AGGIORNAMENTO_MS);
         return registration;
@@ -357,10 +394,16 @@ function installaControllerChange() {
     navigator.serviceWorker.addEventListener('controllerchange', () => {
         const build = buildInAttesa || '';
         const gia = giaRicaricatoPerBuild(build);
-        if (!deveRicaricareSuControllerChange({ aggiornaRichiesto, ricaricando, giaRicaricatoPerBuild: gia })) {
+        const ricarica = deveRicaricareSuControllerChange({
+            aggiornaRichiesto,
+            ricaricando,
+            giaRicaricatoPerBuild: gia
+        });
+        if (!ricarica) {
             if (aggiornaRichiesto && !ricaricando && gia) {
                 console.warn('[app-update] Ricaricamento già fatto per questa versione', build);
             }
+            togliBarraSeWorkerAttivo(registrationCorrente);
             return;
         }
         const avviaReload = () => {
@@ -369,11 +412,11 @@ function installaControllerChange() {
             if (timerSkip) window.clearInterval(timerSkip);
             timerSkip = 0;
             // Fuori dal turno di controllerchange: nello stesso turno il browser può ignorare il reload.
-            const ricarica = () => {
+            const ricaricaPagina = () => {
                 window.location.reload();
             };
-            window.setTimeout(ricarica, 0);
-            window.setTimeout(ricarica, 1500);
+            window.setTimeout(ricaricaPagina, 0);
+            window.setTimeout(ricaricaPagina, 1500);
         };
         const inizioAttesa = Date.now();
         const provaReload = () => {
@@ -390,6 +433,13 @@ function installaControllerChange() {
         };
         provaReload();
     });
+}
+
+function togliBarraSeWorkerAttivo(registration) {
+    const waiting = Boolean(registration && registration.waiting);
+    if (!deveNascondereBarraDopoAttivazione({ waiting, staRicaricando: ricaricando })) return;
+    statoBarra = 'disponibile';
+    nascondiBarra();
 }
 
 function giaRicaricatoPerBuild(build) {
@@ -702,9 +752,9 @@ async function preparaAggiornamento(registration) {
 /**
  * Nessun controllerchange entro ATTESA_ATTIVAZIONE_MS.
  * Se il worker nuovo è ancora in attesa non si ricarica: la navigazione resterebbe
- * sul worker vecchio, riaprirebbe fetch e il banner tornerebbe. skipWaiting è già
- * stato chiesto e aggiornaRichiesto resta vero, così il reload parte appena il
- * worker nuovo prende il controllo.
+ * sul worker vecchio, riaprirebbe fetch e il banner tornerebbe. Col form pulito
+ * aggiornaRichiesto resta vero e si ripete skipWaiting, così il reload parte
+ * appena il worker nuovo prende il controllo.
  */
 function pubblicaBuildAttiva() {
     const controller = navigator.serviceWorker && navigator.serviceWorker.controller;
@@ -755,19 +805,64 @@ function attesaScaduta(registration, waiting) {
         mostraBarra(registration, (registration && registration.waiting) || waiting);
         return;
     }
-    if (ancora) {
+    if (deveProlungareAttesaWorker({
+        workerAncoraInAttesa: ancora,
+        formSporco,
+        salvataggioInCorso,
+        ricaricando
+    })) {
         console.warn('[app-update] Worker nuovo ancora in attesa: niente reload sotto la versione vecchia');
-        // Niente reload tardivo su un controllerchange successivo a questa attesa scaduta.
-        aggiornaRichiesto = false;
-        tentativoScaduto = true;
-        ignoraAttesaCorrente = false;
-        statoBarra = 'disponibile';
-        mostraBarra(registration, (registration && registration.waiting) || waiting);
+        // aggiornaRichiesto resta true: un controllerchange tardivo deve ancora ricaricare.
+        prolungaAttesaWorker(registration, waiting);
         return;
     }
     if (deveRicaricareDopoAttesa({ ricaricando, formSporco, salvataggioInCorso })) {
         ricaricaSenzaControllerChange();
     }
+}
+
+/**
+ * Resta su «Aggiornamento in corso…» e rimanda GFV_SKIP_WAITING al waiting attuale
+ * ogni INTERVALLO_RIPROVA_SKIP_MS, fino a MAX_PROLUNGAMENTO_ATTESA_MS.
+ * Solo dopo torna «Aggiorna».
+ */
+function prolungaAttesaWorker(registration, waiting) {
+    mostraAggiornamentoInCorso(registration, (registration && registration.waiting) || waiting);
+    if (timerSkip) window.clearInterval(timerSkip);
+    const inizio = Date.now();
+    const inviaSkip = () => {
+        const target = (registration && registration.waiting) || waiting;
+        if (!target) return;
+        try {
+            target.postMessage({ type: 'GFV_SKIP_WAITING', paginaGestisceReload: true });
+        } catch (error) {
+            /* worker già sostituito */
+        }
+    };
+    inviaSkip();
+    timerSkip = window.setInterval(() => {
+        if (ricaricando) {
+            window.clearInterval(timerSkip);
+            timerSkip = 0;
+            return;
+        }
+        if (!workerAncoraInAttesa(registration, waiting)) {
+            window.clearInterval(timerSkip);
+            timerSkip = 0;
+            return;
+        }
+        if (Date.now() - inizio >= MAX_PROLUNGAMENTO_ATTESA_MS) {
+            window.clearInterval(timerSkip);
+            timerSkip = 0;
+            aggiornaRichiesto = false;
+            tentativoScaduto = true;
+            ignoraAttesaCorrente = false;
+            statoBarra = 'disponibile';
+            mostraBarra(registration, (registration && registration.waiting) || waiting);
+            return;
+        }
+        inviaSkip();
+    }, INTERVALLO_RIPROVA_SKIP_MS);
 }
 
 function workerAncoraInAttesa(registration, waiting) {
