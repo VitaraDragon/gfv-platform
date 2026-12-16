@@ -19,6 +19,8 @@
 | **5** | Grafici e report | ⏳ Parziale | APRI_PAGINA statistiche; MOSTRA_GRAFICO da fare |
 | **6** | Proattività e memoria | ⏳ Parziale | **§15.5–§15.6** ✅ v1 reminder (dashboard + 6 hub) + **`prezziInAttesa`** Magazzino (`2026-07-21b`); **§15.4** memoria storica da fare |
 
+**Registro trattamenti, suggerimenti ripetuti (2026-12-16):** in Gestione lavori, suggerimenti e «Leggi scheda» sulla miscela funzionano più volte nella stessa finestra (mousedown + ticket anti-corsa; elenco tolto al cambio nome). Nessun deploy.
+
 **Registro trattamenti, dose/ha e elenco (2026-12-16):** con dose/ha in etichetta il semaforo miscela/registro colora solo su quella; g/hl diversi = nota informativa, non giallo. Elenco «Leggi scheda» si chiude su scelta o cambio testo. Nessun deploy.
 
 **Registro trattamenti, ricerca unica miscela (2026-12-16):** «Leggi scheda» unisce sempre schede + elenco Ministero (stessa tolleranza; prefisso ≥5 con 1 errore); ordine dosi → autorizzati → revocati/scaduti/sospesi; niente fetch scheda se il numero non è in `indice.json`. Suggerimenti da 3 lettere sul nome libero (max 10), prioritari per coltura terreno via `colture-prodotti.json` (3711). Nessun deploy.
