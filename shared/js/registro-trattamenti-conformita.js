@@ -942,23 +942,23 @@ function controllaDoseHl(trattamento, riga, rigaEtichetta, motivi, doseHaOk) {
     const vis = perHl / spec.fattore;
     const unita = confrontabili[0].voce.unita || (unitaBreve(spec) + '/hl');
     const intervallo = testoIntervallo(confrontabili.map((c) => c.voce));
-    // Se c'è già la dose/ha in etichetta e la dose/ha della riga è ok → solo avviso giallo.
+    // Con dose/ha in etichetta il colore lo decide solo la dose/ha: g/hl è informativo.
     // Rosso per g/hl solo quando l'etichetta dà solo la dose per ettolitro.
     const soloHl = !etichettaHaDosePerEttaro(rigaEtichetta);
-    if (!soloHl && doseHaOk) {
-      const rif = volumeAcquaRiferimentoHlDaEtichetta(rigaEtichetta);
-      const mid = confrontabili.reduce((acc, c) => {
-        const a = c.baseMin != null ? c.baseMin : c.baseMax;
-        const b = c.baseMax != null ? c.baseMax : c.baseMin;
-        return acc + (((a != null ? a : 0) + (b != null ? b : 0)) / 2);
-      }, 0) / confrontabili.length;
-      const piuConcentrato = perHl > mid;
-      let testo = 'Con ' + formattaNumeroIt(hl) + ' hl/ha d\'acqua il prodotto è '
-        + (piuConcentrato ? 'più concentrato' : 'più diluito')
-        + ' di quanto indica l\'etichetta (' + intervallo;
-      if (rif != null) testo += ', riferiti a ' + formattaNumeroIt(rif) + ' hl/ha';
-      testo += '). Controlla l\'etichetta.';
-      motivi.push(motivo('dose_hl_fuori', 'giallo', 'doseHl', testo));
+    if (!soloHl) {
+      if (doseHaOk) {
+        const mid = confrontabili.reduce((acc, c) => {
+          const a = c.baseMin != null ? c.baseMin : c.baseMax;
+          const b = c.baseMax != null ? c.baseMax : c.baseMin;
+          return acc + (((a != null ? a : 0) + (b != null ? b : 0)) / 2);
+        }, 0) / confrontabili.length;
+        const piuConcentrata = perHl > mid;
+        const testo = 'Con ' + formattaNumeroIt(hl) + ' hl/ha d\'acqua la miscela è '
+          + (piuConcentrata ? 'più concentrata' : 'più diluita')
+          + ' (' + formattaNumeroIt(vis) + ' ' + unita
+          + '); la dose per ettaro è quella dell\'etichetta.';
+        motivi.push(motivo('dose_hl_info', null, 'doseHl', testo));
+      }
       return;
     }
     motivi.push(motivo(

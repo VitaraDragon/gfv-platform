@@ -121,17 +121,64 @@ describe('conformità etichetta FOLPAN', () => {
     expect(esito.motivi.some((m) => /unità diverse/i.test(m.testo))).toBe(true);
   });
 
-  it('1,4 kg/ha con 10 hl/ha è 140 g/hl, verde; con 5 hl/ha è giallo (dose/ha ok)', () => {
+  it('1,4 kg/ha con 10 hl/ha è verde; con 5 hl/ha resta verde (g/hl solo informativo)', () => {
     const verde = valuta({ trattamento: trattamento({ acquaEttolitriPerEttaro: 10 }) });
     expect(verde.colore).toBe('verde');
-    expect(verde.motivi.some((m) => m.codice === 'dose_hl_fuori')).toBe(false);
-    const giallo = valuta({ trattamento: trattamento({ acquaEttolitriPerEttaro: 5 }) });
-    expect(giallo.colore).toBe('giallo');
-    const motivoHl = giallo.motivi.find((m) => m.codice === 'dose_hl_fuori');
-    expect(motivoHl.colore).toBe('giallo');
-    expect(motivoHl.testo).toContain('più concentrato');
-    expect(motivoHl.testo).toContain('125–150 g/hl');
-    expect(motivoHl.testo).toContain('10 hl/ha');
+    expect(verde.motivi.some((m) => m.codice === 'dose_hl_fuori' || m.codice === 'dose_hl_info')).toBe(false);
+    const conPocaAcqua = valuta({ trattamento: trattamento({ acquaEttolitriPerEttaro: 5 }) });
+    expect(conPocaAcqua.colore).toBe('verde');
+    const motivoHl = conPocaAcqua.motivi.find((m) => m.codice === 'dose_hl_info');
+    expect(motivoHl).toBeTruthy();
+    expect(motivoHl.colore).toBeNull();
+    expect(motivoHl.testo).toContain('più concentrata');
+    expect(motivoHl.testo).toContain('280 g/hl');
+    expect(motivoHl.testo).toContain('dose per ettaro è quella dell\'etichetta');
+  });
+
+  it('1,25 kg/ha con 2 hl/ha (Sabbie Gialle): verde con nota 625 g/hl', () => {
+    const esito = valuta({
+      riga: riga({ dosaggio: 1.25 }),
+      trattamento: trattamento({ acquaEttolitriPerEttaro: 2 })
+    });
+    expect(esito.colore).toBe('verde');
+    const info = esito.motivi.find((m) => m.codice === 'dose_hl_info');
+    expect(info.colore).toBeNull();
+    expect(info.testo).toContain('2 hl/ha');
+    expect(info.testo).toContain('625 g/hl');
+    expect(info.testo).toContain('più concentrata');
+  });
+
+  it('1,6 kg/ha fuori dose resta rosso; sola dose/hl fuori range è rosso', () => {
+    const fuoriHa = valuta({
+      riga: riga({ dosaggio: 1.6 }),
+      trattamento: trattamento({ acquaEttolitriPerEttaro: 2 })
+    });
+    expect(fuoriHa.colore).toBe('rosso');
+    expect(fuoriHa.motivi.some((m) => m.codice === 'dose_fuori')).toBe(true);
+    expect(fuoriHa.motivi.some((m) => m.codice === 'dose_hl_fuori' && m.colore === 'rosso')).toBe(false);
+
+    const soloHl = {
+      id: 'solo-hl',
+      coltura: 'VITE',
+      colture: ['vite da vino'],
+      avversita: 'Peronospora (Plasmopara viticola)',
+      dose_ha: [],
+      dose_hl: [{ min: 125, max: 150, unita: 'g/hl' }],
+      carenza: [],
+      max_trattamenti: [],
+      intervallo_giorni: []
+    };
+    const rossoHl = valutaConformitaEtichetta({
+      trattamento: trattamento({ acquaEttolitriPerEttaro: 2 }),
+      riga: riga({ dosaggio: 1.25 }),
+      rigaEtichetta: soloHl,
+      scheda: { ...folpan, righe: [soloHl] },
+      vocabolario,
+      oggi: giorno('2026-11-21'),
+      controlli: { carenza: false, massimo: false, intervallo: false }
+    });
+    expect(rossoHl.colore).toBe('rosso');
+    expect(rossoHl.motivi.find((m) => m.codice === 'dose_hl_fuori').colore).toBe('rosso');
   });
 
   it('carenza: 20 giorni rosso, 30 verde, senza vendemmia solo il motivo informativo', () => {
@@ -367,8 +414,8 @@ describe('conformità etichetta FOLPAN', () => {
     });
     expect(rosso.colore).toBe('rosso');
     expect(rosso.motivi.find((m) => m.codice === 'dose_fuori').testo).toContain('1,25–1,5 kg/ha');
-    expect(rosso.motivi.find((m) => m.codice === 'dose_hl_fuori').testo).toContain('200 g/hl');
-    expect(rosso.motivi.find((m) => m.codice === 'dose_hl_fuori').testo).toContain('125–150 g/hl');
+    // Con dose/ha in etichetta i g/hl non colorano: il rosso viene dalla dose/ha.
+    expect(rosso.motivi.some((m) => m.codice === 'dose_hl_fuori' && m.colore === 'rosso')).toBe(false);
     senzaConsiglio(rosso);
   });
 
@@ -381,7 +428,7 @@ describe('conformità etichetta FOLPAN', () => {
     });
     expect(esito.colore).toBe('rosso');
     expect(esito.motivi.some((m) => /scegli l'avversit/i.test(m.testo))).toBe(true);
-    expect(esito.motivi.some((m) => /125–150 g\/hl/.test(m.testo))).toBe(true);
+    expect(esito.motivi.some((m) => /1,25–1,5 kg\/ha/.test(m.testo))).toBe(true);
   });
 
   it('unità kg e l insieme restano grigie, senza indovinare', () => {
