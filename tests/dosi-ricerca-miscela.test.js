@@ -23,6 +23,7 @@ import {
 import { testoDoseDaEtichetta } from '../shared/js/semaforo-etichetta-pianificazione.js';
 import {
   bindAcquaCampiLavoro,
+  copiaLegameTraNodi,
   ricalcolaAcquaCampiLavoro
 } from '../shared/js/registro-trattamenti-lavoro.js';
 
@@ -77,6 +78,12 @@ describe('ricerca stretta nomi prodotto', () => {
     expect(candidatoCoincideRicercaStretta('gold', 'RIDOMIL GOLD R WG')).toBe(false);
     expect(candidatoCoincideRicercaStretta('folpan gold', 'FOLPAN GOLD')).toBe(true);
   });
+
+  it('gold da solo non coincide dentro TIOGOLD (solo parola intera)', () => {
+    expect(parolaCoincideNelNome('gold', 'tiogold disperss')).toBe(false);
+    expect(cercaProdottiEtichetta('gold', indiceConClinic).map((p) => p.numero_registrazione))
+      .not.toContain('018181');
+  });
 });
 
 describe('elenco Ministero', () => {
@@ -103,6 +110,15 @@ describe('elenco Ministero', () => {
     expect(star.decorrenza_revoca).toBe('01/04/2025');
   });
 
+  it('kerathane propone i KARATHANE e non KELTHANE, PERTHANE o KORTHANE', () => {
+    const hits = cercaProdottiElencoMinistero('kerathane', elencoRaw);
+    const nomi = hits.map((p) => String(p.nome_prodotto || '').toUpperCase());
+    expect(nomi.some((n) => n.includes('KARATHANE'))).toBe(true);
+    expect(nomi.some((n) => n.includes('KELTHANE'))).toBe(false);
+    expect(nomi.some((n) => n.includes('PERTHANE'))).toBe(false);
+    expect(nomi.some((n) => n.includes('KORTHANE'))).toBe(false);
+  });
+
   it('senza scheda JSON: grigio con messaggio «non ancora disponibile»', () => {
     const esito = valutaConformitaEtichetta({
       riconoscimento: 'senza_json',
@@ -119,6 +135,31 @@ describe('elenco Ministero', () => {
     });
     expect(esito.colore).toBe('grigio');
     expect(esito.motivi.some((m) => m.testo === MSG_SCHEDA_NON_ANCORA_DISPONIBILE)).toBe(true);
+  });
+
+  it('MIMIC senza scheda resta grigio anche con autorizzazione in scadenza', () => {
+    const esito = valutaConformitaEtichetta({
+      riconoscimento: 'senza_json',
+      trattamento: { data: giorno('2026-12-16'), specieUsata: 'vite da vino' },
+      riga: {
+        prodotto: 'MIMIC',
+        dosaggio: 0.5,
+        unitaDosaggio: 'l',
+        numeroRegistrazioneLetto: '008836'
+      },
+      scheda: null,
+      statoProdotto: {
+        stato: 'Ri-registrato',
+        dataScadenzaAutorizzazione: '31/01/2027'
+      },
+      oggi: giorno('2026-12-16'),
+      controlli: { carenza: false }
+    });
+    expect(esito.colore).toBe('grigio');
+    const scadenza = esito.motivi.find((m) => m.codice === 'scadenza_vicina');
+    expect(scadenza).toBeTruthy();
+    expect(scadenza.colore).toBeNull();
+    expect(scadenza.testo).toContain('31/01/2027');
   });
 
   it('prodotto revocato in pianificazione: rosso «non si può usare»', () => {
@@ -208,5 +249,24 @@ describe('svuota acqua', () => {
     perHa.value = '';
     ricalcolaAcquaCampiLavoro('ha', 0.98);
     expect(tot.value).toBe('');
+  });
+});
+
+describe('copiaLegameTraNodi', () => {
+  it('copia anche stato, scadenza e revoca', () => {
+    document.body.innerHTML = '<input id="da"><div id="a"></div>';
+    const da = document.getElementById('da');
+    const a = document.getElementById('a');
+    da.setAttribute('data-numero-registrazione', '012886');
+    da.setAttribute('data-nome-scheda', 'KARATHANE STAR');
+    da.setAttribute('data-stato-scheda', 'Revocato');
+    da.setAttribute('data-scadenza-scheda', '31/03/2025');
+    da.setAttribute('data-revoca-scheda', '01/04/2025');
+    copiaLegameTraNodi(da, a);
+    expect(a.getAttribute('data-numero-registrazione')).toBe('012886');
+    expect(a.getAttribute('data-nome-scheda')).toBe('KARATHANE STAR');
+    expect(a.getAttribute('data-stato-scheda')).toBe('Revocato');
+    expect(a.getAttribute('data-scadenza-scheda')).toBe('31/03/2025');
+    expect(a.getAttribute('data-revoca-scheda')).toBe('01/04/2025');
   });
 });

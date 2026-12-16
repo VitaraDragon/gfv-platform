@@ -174,21 +174,33 @@ export function distanzaBattitura(a, b) {
   return row[m];
 }
 
-function tolleranzaBattitura(parola) {
+/**
+ * Tolleranza Levenshtein.
+ * Su elenco Ministero: max 1 lettera e solo per parole di almeno 6 lettere.
+ */
+function tolleranzaBattitura(parola, opzioni = {}) {
   const len = String(parola || '').length;
+  if (opzioni.elencoMinistero) {
+    if (len < 6) return 0;
+    return 1;
+  }
   if (len < 4) return 0;
   if (len < 7) return 1;
   return 2;
 }
 
 /** Vera se la parola di ricerca coincide, è contenuta, o è a poca distanza da una parola del nome. */
-export function parolaCoincideNelNome(parolaQuery, nomeNormalizzato) {
+export function parolaCoincideNelNome(parolaQuery, nomeNormalizzato, opzioni = {}) {
   const q = String(parolaQuery || '');
   const nome = String(nomeNormalizzato || '');
   if (!q || !nome) return false;
-  if (nome === q || nome.includes(q)) return true;
   const pezzi = nome.split(' ').filter(Boolean);
-  const maxDist = tolleranzaBattitura(q);
+  // gold/star/…: solo parola intera (non «gold» dentro TIOGOLD)
+  if (PAROLE_COMUNI_NOME_PRODOTTO.has(q)) {
+    return pezzi.some((p) => p === q);
+  }
+  if (nome === q || nome.includes(q)) return true;
+  const maxDist = tolleranzaBattitura(q, opzioni);
   return pezzi.some((p) => {
     if (p === q || p.startsWith(q)) return true;
     // «st» di CLINIC ST non deve agganciare «star»
@@ -221,7 +233,7 @@ function paroleQueryObbligatorie(query) {
  * Candidato valido per ricerca stretta: condivide la parola distintiva del nome
  * e tutte le parole digitate dall'utente compaiono nel nome.
  */
-export function candidatoCoincideRicercaStretta(query, nomeProdotto) {
+export function candidatoCoincideRicercaStretta(query, nomeProdotto, opzioni = {}) {
   const q = normalizzaNomeProdottoScheda(query);
   const nome = normalizzaNomeProdottoScheda(nomeProdotto);
   if (!q || !nome) return false;
@@ -232,11 +244,11 @@ export function candidatoCoincideRicercaStretta(query, nomeProdotto) {
   if (!qParole.length) return false;
   const haDistintiva = qParole.some((parola) => (
     parola === distintiva
-    || parolaCoincideNelNome(parola, distintiva)
-    || parolaCoincideNelNome(distintiva, parola)
-  )) || parolaCoincideNelNome(distintiva, q);
+    || parolaCoincideNelNome(parola, distintiva, opzioni)
+    || parolaCoincideNelNome(distintiva, parola, opzioni)
+  )) || parolaCoincideNelNome(distintiva, q, opzioni);
   if (!haDistintiva) return false;
-  return qParole.every((parola) => parolaCoincideNelNome(parola, nome));
+  return qParole.every((parola) => parolaCoincideNelNome(parola, nome, opzioni));
 }
 
 /**
@@ -263,7 +275,7 @@ export function trovaRegistrazionePerNome(nome, indice) {
  * Una ricerca più corta di 3 caratteri non apre l'elenco parziale.
  * @returns {Array<{ nome_prodotto: string, numero_registrazione: string }>}
  */
-export function cercaProdottiEtichetta(query, indice) {
+export function cercaProdottiEtichetta(query, indice, opzioni = {}) {
   const grezzo = String(query == null ? '' : query).trim();
   const q = normalizzaNomeProdottoScheda(grezzo);
   const prodotti = indice && Array.isArray(indice.prodotti) ? indice.prodotti : [];
@@ -278,9 +290,9 @@ export function cercaProdottiEtichetta(query, indice) {
   if (q.length < 3) return [];
   const contenuti = prodotti.filter((p) => {
     const nome = normalizzaNomeProdottoScheda(p && p.nome_prodotto);
-    return nome.includes(q) && candidatoCoincideRicercaStretta(q, nome);
+    return nome.includes(q) && candidatoCoincideRicercaStretta(q, nome, opzioni);
   });
-  const perParole = prodotti.filter((p) => candidatoCoincideRicercaStretta(q, p && p.nome_prodotto));
+  const perParole = prodotti.filter((p) => candidatoCoincideRicercaStretta(q, p && p.nome_prodotto, opzioni));
   if (!contenuti.length && !perParole.length) return [];
   const visti = new Set();
   const out = [];
@@ -296,11 +308,20 @@ export function cercaProdottiEtichetta(query, indice) {
 
 /**
  * Come cercaProdottiEtichetta, ma sull'elenco completo Ministero (tuple o oggetti).
+ * Battitura più stretta; oltre 8 candidati gli autorizzati vengono prima.
  * @returns {Array<{ nome_prodotto: string, numero_registrazione: string, stato?: string, scadenza?: string, decorrenza_revoca?: string }>}
  */
 export function cercaProdottiElencoMinistero(query, elenco) {
   const prodotti = normalizzaVociElencoMinistero(elenco);
-  return cercaProdottiEtichetta(query, { prodotti });
+  const hits = cercaProdottiEtichetta(query, { prodotti }, { elencoMinistero: true });
+  if (hits.length <= 8) return hits;
+  const autorizzati = [];
+  const altri = [];
+  hits.forEach((p) => {
+    if (classificaStatoAmministrativo(p && p.stato) === 'autorizzato') autorizzati.push(p);
+    else altri.push(p);
+  });
+  return autorizzati.concat(altri);
 }
 
 /** Converte le tuple open data in oggetti usati dalla ricerca. */
@@ -1080,9 +1101,12 @@ function controllaStato(input, motivi) {
   if (cls === 'autorizzato' && scadenza && oggi && giorniTra(oggi, scadenza) >= 0 && giorniTra(oggi, scadenza) <= GIORNI_AVVISO_SCADENZA) {
     const giaRosso = motivi.some((m) => m.codice === 'autorizzazione_scaduta');
     if (!giaRosso) {
+      // Senza scheda dosi: resta grigio; la scadenza è solo una riga di testo in più.
+      const senzaScheda = input.riconoscimento === 'senza_json'
+        || motivi.some((m) => m && m.codice === 'scheda_mancante');
       motivi.push(motivo(
         'scadenza_vicina',
-        'giallo',
+        senzaScheda ? null : 'giallo',
         null,
         'Autorizzazione in scadenza il ' + formattaDataIt(scadenza)
       ));

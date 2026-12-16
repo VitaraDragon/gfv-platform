@@ -13,6 +13,14 @@ Su `fix/dosi-ricerca-miscela` da `3da32436` (PR verso develop). Nessun merge, ne
 - «Da etichetta» mostra la condizione della fascia (es. MICROTHIOL 2 kg/ha).
 - Test: `tests/dosi-ricerca-miscela.test.js` + aggiornamenti conformita/miscela.
 
+## 2026-12-16 — Fix PR #698 ricerca (follow-up)
+
+Stesso branch `fix/dosi-ricerca-miscela`. Nessun merge/deploy.
+
+- Senza scheda: scadenza vicina resta testo informativo (colore null), pallino grigio; revocato/scaduto/sospeso restano rossi.
+- Elenco Ministero: battitura max 1 lettera e solo parole ≥6; oltre 8 candidati gli autorizzati prima; «kerathane»≠KELTHANE/PERTHANE/KORTHANE.
+- Parole comuni (gold/…) solo come parola intera; `copiaLegameTraNodi` copia anche stato/scadenza/revoca.
+
 ## 2026-12-14 — Hotfix: backtick in SYSTEM_INSTRUCTION_ADVANCED (deploy tonyAsk)
 
 Su `hotfix/functions-backtick-trattamenti` da `c80bc497`. Nessun deploy da questa PR. Rules/indici/Stripe/`simulator/manifest.json` non toccati.

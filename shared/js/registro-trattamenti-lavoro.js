@@ -377,9 +377,15 @@ function staccaLegameSeNomeDiverso(nodo) {
   if (dose) dose.dispatchEvent(new Event('change', { bubbles: true }));
 }
 
-function copiaLegameTraNodi(da, a) {
+export function copiaLegameTraNodi(da, a) {
   if (!da || !a) return;
-  ['data-numero-registrazione', 'data-nome-scheda'].forEach((attr) => {
+  [
+    'data-numero-registrazione',
+    'data-nome-scheda',
+    'data-stato-scheda',
+    'data-scadenza-scheda',
+    'data-revoca-scheda'
+  ].forEach((attr) => {
     const valore = testoAttributo(da, attr);
     if (valore) a.setAttribute(attr, valore);
     else a.removeAttribute(attr);
