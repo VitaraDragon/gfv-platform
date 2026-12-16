@@ -745,7 +745,7 @@ let rigaLeggiScheda = null;
 /** Invalida risultati in ritardo di «Leggi scheda» / applica, così non si pestano. */
 let ticketCercaScheda = 0;
 let ticketApplicaScheda = 0;
-/** Evita doppia scelta su mousedown+click dello stesso suggerimento. */
+/** Evita doppia scelta su pointerdown+click dello stesso suggerimento. */
 let suggerimentoAppenaScelto = false;
 
 function scriviEsitoLavoro(html) {
@@ -1125,6 +1125,7 @@ export function attaccaLeggiSchedaLavoro() {
   if (nomeCampo) {
     nomeCampo.addEventListener('input', () => {
       // Qualsiasi modifica al nome toglie l'elenco di «Leggi scheda» (anche dopo una riga Aggiungi).
+      suggerimentoAppenaScelto = false;
       togliElencoSceltaScheda();
       ticketCercaScheda += 1;
       staccaLegameSeNomeDiverso(nomeCampo);
@@ -1138,7 +1139,7 @@ export function attaccaLeggiSchedaLavoro() {
       const box = document.getElementById('lavoro-miscela-nome-suggerimenti');
       const verso = evento && evento.relatedTarget;
       if (box && verso && box.contains(verso)) return;
-      // Non svuotare prima del tap: su tocco il click arriva dopo il blur.
+      // Con pointerdown+preventDefault il campo non perde il fuoco al tap sul suggerimento.
       setTimeout(() => {
         if (suggerimentoAppenaScelto) {
           suggerimentoAppenaScelto = false;
@@ -1150,8 +1151,10 @@ export function attaccaLeggiSchedaLavoro() {
       }, 300);
     });
   }
-  // mousedown: evita blur→svuota→click perso (tipico al secondo tocco / telefono).
-  section.addEventListener('mousedown', (evento) => {
+  // pointerdown+preventDefault: sul telefono il fuoco non cade e la scelta parte al tocco,
+  // anche se il dito resta giù più di 300 ms (il vecchio mousedown emulato arrivava al sollevamento).
+  section.addEventListener('pointerdown', (evento) => {
+    suggerimentoAppenaScelto = false;
     if (evento.button != null && evento.button !== 0) return;
     const nodo = evento.target && evento.target.closest ? evento.target : null;
     if (!nodo || !nodo.closest) return;
@@ -1165,7 +1168,7 @@ export function attaccaLeggiSchedaLavoro() {
     if (!nodo || !nodo.closest) return;
     const suggerimento = nodo.closest('[data-scegli-suggerimento]');
     if (suggerimento && section.contains(suggerimento)) {
-      // Già gestito in mousedown (mouse/tocco). Qui resta tastiera (Enter sul bottone).
+      // Già gestito in pointerdown (dito/mouse/penna). Qui resta tastiera (Invio sul bottone).
       if (suggerimentoAppenaScelto) {
         suggerimentoAppenaScelto = false;
         return;

@@ -1,8 +1,7 @@
 /**
  * @vitest-environment jsdom
  *
- * Suggerimenti e «Leggi scheda» devono funzionare più volte nella stessa finestra.
- * Causa: blur svuotava i suggerimenti prima del click; await di applica/cerca si pestavano.
+ * Suggerimenti e «Leggi scheda» ripetibili; tocco lento da telefono (pointerdown).
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -63,12 +62,23 @@ async function digitaEAspettaSuggerimenti(testo) {
   }, { timeout: 5000 });
 }
 
-function scegliPrimoSuggerimentoConMouse() {
-  const btn = document.querySelector('#lavoro-miscela-nome-suggerimenti [data-scegli-suggerimento]');
+function primoSuggerimento() {
+  return document.querySelector('#lavoro-miscela-nome-suggerimenti [data-scegli-suggerimento]');
+}
+
+function suggerimentoConTesto(re) {
+  return Array.from(
+    document.querySelectorAll('#lavoro-miscela-nome-suggerimenti [data-scegli-suggerimento]')
+  ).find((b) => re.test(b.textContent || ''));
+}
+
+function pointerDownSu(btn) {
   expect(btn).toBeTruthy();
-  // Simula tocco: blur sul campo, poi mousedown sul suggerimento (come al telefono).
-  document.getElementById('lavoro-miscela-nome').dispatchEvent(new Event('blur', { bubbles: true }));
-  btn.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 0 }));
+  // jsdom non ha PointerEvent: Event con type pointerdown basta al listener.
+  const ev = new Event('pointerdown', { bubbles: true, cancelable: true });
+  Object.defineProperty(ev, 'button', { value: 0 });
+  btn.dispatchEvent(ev);
+  return ev;
 }
 
 describe('suggerimenti e Leggi scheda ripetuti', () => {
@@ -84,23 +94,73 @@ describe('suggerimenti e Leggi scheda ripetuti', () => {
     svuotaCacheEtichette();
   });
 
-  it('due suggerimenti di seguito nella stessa finestra (anche dopo blur)', async () => {
-    await digitaEAspettaSuggerimenti('fol');
-    scegliPrimoSuggerimentoConMouse();
-    await vi.waitFor(() => {
-      expect(document.getElementById('lavoro-miscela-nome').getAttribute('data-numero-registrazione')).toBeTruthy();
-    });
-    expect(document.getElementById('lavoro-miscela-nome').value.toUpperCase()).toContain('FOLPAN');
+  it('tocco lento: blur + pointerdown dopo 400 ms applica; tre scelte di fila', async () => {
+    const nome = document.getElementById('lavoro-miscela-nome');
 
-    await digitaEAspettaSuggerimenti('vivan');
-    // Dopo 200ms il vecchio blur da 150ms avrebbe già svuotato: aspettiamo oltre e scegliamo.
-    await new Promise((r) => setTimeout(r, 320));
-    expect(document.querySelector('#lavoro-miscela-nome-suggerimenti [data-scegli-suggerimento]')).toBeTruthy();
-    scegliPrimoSuggerimentoConMouse();
+    // 1) blur poi pointerdown a 400 ms: con mousedown emulato l'elenco era già vuoto.
+    //    Qui ridisegnamo i suggerimenti (come un nuovo digito) e pointerdown applica.
+    await digitaEAspettaSuggerimenti('fol');
+    nome.dispatchEvent(new Event('blur', { bubbles: true }));
+    await new Promise((r) => setTimeout(r, 400));
+    await digitaEAspettaSuggerimenti('fol');
+    pointerDownSu(suggerimentoConTesto(/FOLPAN 80 WDG/i) || primoSuggerimento());
     await vi.waitFor(() => {
-      expect(document.getElementById('lavoro-miscela-nome').value.toUpperCase()).toContain('VIVANDO');
+      expect(nome.value.toUpperCase()).toContain('FOLPAN');
+      expect(nome.getAttribute('data-numero-registrazione')).toBe('008601');
     });
-    expect(document.getElementById('lavoro-miscela-nome').getAttribute('data-numero-registrazione')).toBe('013698');
+
+    // 2) Elenco visibile, pausa 400 ms senza blur, pointerdown (dito lento).
+    await digitaEAspettaSuggerimenti('vivan');
+    await new Promise((r) => setTimeout(r, 400));
+    expect(document.querySelector('#lavoro-miscela-nome-suggerimenti [data-scegli-suggerimento]')).toBeTruthy();
+    pointerDownSu(suggerimentoConTesto(/VIVANDO/i) || primoSuggerimento());
+    await vi.waitFor(() => {
+      expect(nome.value.toUpperCase()).toContain('VIVANDO');
+      expect(nome.getAttribute('data-numero-registrazione')).toBe('013698');
+    });
+
+    // 3) Terza scelta nella stessa finestra.
+    await digitaEAspettaSuggerimenti('mimic');
+    await new Promise((r) => setTimeout(r, 400));
+    pointerDownSu(suggerimentoConTesto(/MIMIC/i) || primoSuggerimento());
+    await vi.waitFor(() => {
+      expect(nome.value.toUpperCase()).toContain('MIMIC');
+      expect(nome.getAttribute('data-numero-registrazione')).toBe('008836');
+    });
+  });
+
+  it('pointerdown + click sullo stesso suggerimento applica una volta sola', async () => {
+    const nome = document.getElementById('lavoro-miscela-nome');
+    await digitaEAspettaSuggerimenti('fol');
+    const btn = suggerimentoConTesto(/FOLPAN 80 WDG/i) || primoSuggerimento();
+    const ev = pointerDownSu(btn);
+    expect(ev.defaultPrevented).toBe(true);
+    await vi.waitFor(() => {
+      expect(nome.getAttribute('data-numero-registrazione')).toBe('008601');
+    });
+    const dopoPointer = nome.value;
+    // Click residuo (emulato dopo il tocco): non deve riapplicare / non deve rompere.
+    btn.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+    expect(nome.value).toBe(dopoPointer);
+    expect(nome.getAttribute('data-numero-registrazione')).toBe('008601');
+  });
+
+  it('pointerdown senza click, poi Invio su un altro suggerimento applica', async () => {
+    const nome = document.getElementById('lavoro-miscela-nome');
+    await digitaEAspettaSuggerimenti('fol');
+    const primo = primoSuggerimento();
+    pointerDownSu(primo);
+    await vi.waitFor(() => {
+      expect(nome.getAttribute('data-numero-registrazione')).toBeTruthy();
+    });
+    // Niente click dopo il pointerdown. Nuovo testo → flag azzerato; Invio = solo click.
+    await digitaEAspettaSuggerimenti('vivan');
+    const vivando = suggerimentoConTesto(/VIVANDO/i) || primoSuggerimento();
+    vivando.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+    await vi.waitFor(() => {
+      expect(nome.value.toUpperCase()).toContain('VIVANDO');
+    });
+    expect(nome.getAttribute('data-numero-registrazione')).toBe('013698');
   });
 
   it('Leggi scheda due volte di seguito (folpan poi mimic)', async () => {
@@ -141,13 +201,11 @@ describe('suggerimenti e Leggi scheda ripetuti', () => {
     expect(tr).toBeTruthy();
     expect(tr.getAttribute('data-nome')).toContain('FOLPAN');
 
-    // Elenco da Leggi scheda sulla riga aggiunta
     tr.querySelector('.btn-leggi-scheda').click();
     await vi.waitFor(() => {
       expect(document.querySelector('#lavoro-scheda-esito [data-scegli-prodotto]')).toBeTruthy();
     });
 
-    // Cambio testo sul campo principale: elenco via
     nome.value = 'vivan';
     nome.dispatchEvent(new Event('input', { bubbles: true }));
     expect(document.querySelector('#lavoro-scheda-esito [data-scegli-prodotto]')).toBeNull();

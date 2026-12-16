@@ -7,7 +7,7 @@
 Su `fix/suggerimenti-ripetuti` da `14bb12ed` (PR verso develop). Nessun merge, nessun deploy. Solo sito.
 
 - Causa: il `blur` svuotava i suggerimenti prima del click/tocco; le `await` di applica e «Leggi scheda» si sovrascrivevano.
-- Fix: scelta suggerimento su `mousedown` (evita blur), ticket anti-corsa, elenco tolto al cambio nome anche dopo Aggiungi prodotto.
+- Fix: scelta suggerimento su `pointerdown`+`preventDefault` (tocco lento da telefono), click solo per Invio; flag azzerato a ogni pointerdown e al cambio nome; ticket anti-corsa.
 - Test: `tests/suggerimenti-ripetuti.test.js`.
 
 ## 2026-12-16 — Dose ettaro e elenco Leggi scheda
