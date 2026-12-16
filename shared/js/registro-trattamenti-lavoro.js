@@ -746,6 +746,15 @@ function scriviEsitoLavoro(html) {
   return el;
 }
 
+/** Toglie l'elenco di scelta di «Leggi scheda» (resta la card se già agganciata). */
+export function togliElencoSceltaScheda() {
+  const el = document.getElementById('lavoro-scheda-esito');
+  if (!el) return false;
+  if (!el.querySelector('[data-scegli-prodotto], [data-riprova-numero]')) return false;
+  el.innerHTML = '';
+  return true;
+}
+
 function vociIndice(lista) {
   return (lista || []).map((p) => ({
     denominazione: p && p.nome_prodotto ? String(p.nome_prodotto) : '',
@@ -1028,6 +1037,9 @@ async function proponiSalvataggioNumeroSuMagazzino(prodottoId, numero, nomeSched
 
 async function applicaProdottoScelto(prodotto) {
   if (!prodotto) return;
+  // Subito: l'elenco di «Leggi scheda» non deve restare mentre carichiamo la scheda.
+  togliElencoSceltaScheda();
+  nascondiSuggerimentiNome();
   const numero = numeroFileEtichetta(prodotto.numeroRegistrazione);
   const nomeScheda = String(prodotto.denominazione || '').trim();
   const nodo = rigaLeggiScheda || document.getElementById('lavoro-miscela-nome');
@@ -1081,6 +1093,7 @@ export function attaccaLeggiSchedaLavoro() {
   const nomeCampo = document.getElementById('lavoro-miscela-nome');
   if (nomeCampo) {
     nomeCampo.addEventListener('input', () => {
+      togliElencoSceltaScheda();
       staccaLegameSeNomeDiverso(nomeCampo);
       if (timerSuggerimentiNome) clearTimeout(timerSuggerimentiNome);
       const testo = nomeCampo.value || '';

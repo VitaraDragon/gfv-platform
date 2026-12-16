@@ -1,6 +1,14 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-16 — Ricerca unica miscela + suggerimenti per coltura.**
+**Ultimo aggiornamento documentazione: 2026-12-16 — Dose/ha decide il verde; elenco Leggi scheda si chiude.**
+
+## 2026-12-16 — Dose ettaro e elenco Leggi scheda
+
+Su `fix/dose-ettaro-elenco` da `84f674e5` (PR verso develop). Nessun merge, nessun deploy. Solo sito.
+
+- Se l’etichetta ha la dose/ha, il colore del semaforo lo decide solo quella; g/hl fuori range → riga informativa (non gialla). Solo dose/hl in etichetta → fuori range resta rosso.
+- Elenco di «Leggi scheda»: si toglie subito su Scegli, suggerimento o cambio testo.
+- Test: `tests/dose-ettaro-elenco.test.js` + aggiornamenti conformita/dosi/semaforo.
 
 ## 2026-12-16 — Ricerca unica miscela (schede+Ministero, colture, niente 404)
 
