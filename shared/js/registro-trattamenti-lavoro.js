@@ -734,10 +734,19 @@ function puliscaCampiMiscela() {
     avversita.removeAttribute('data-avversita');
   }
   scriviLegameSulNodo(nome, null);
+  togliElencoSceltaScheda();
+  nascondiSuggerimentiNome();
+  ticketCercaScheda += 1;
+  ticketApplicaScheda += 1;
 }
 
 let prodottiLeggiScheda = [];
 let rigaLeggiScheda = null;
+/** Invalida risultati in ritardo di «Leggi scheda» / applica, così non si pestano. */
+let ticketCercaScheda = 0;
+let ticketApplicaScheda = 0;
+/** Evita doppia scelta su mousedown+click dello stesso suggerimento. */
+let suggerimentoAppenaScelto = false;
 
 function scriviEsitoLavoro(html) {
   const el = document.getElementById('lavoro-scheda-esito');
@@ -801,6 +810,9 @@ async function caricaContestoRicercaProdotti() {
 
 async function cercaEDisegna(nome) {
   const richiesto = String(nome || '').trim();
+  const ticket = ++ticketCercaScheda;
+  // Una nuova ricerca non deve essere cancellata dalla card di una scelta precedente ancora in volo.
+  ticketApplicaScheda += 1;
   if (!richiesto) {
     scriviEsitoLavoro('<p>Indica prima il nome del prodotto.</p>');
     return;
@@ -810,13 +822,16 @@ async function cercaEDisegna(nome) {
   try {
     contesto = await caricaContestoRicercaProdotti();
   } catch (e) {
+    if (ticket !== ticketCercaScheda) return;
     scriviEsitoLavoro('<p>L\'indice delle etichette non si legge. Non invento numero, titolare o stato.</p>');
     return;
   }
+  if (ticket !== ticketCercaScheda) return;
   const trovati = cercaProdottiUnificata(richiesto, contesto.indice, contesto.elenco, {
     categoriaTerreno: contesto.categoriaTerreno,
     mappaColture: contesto.mappaColture
   });
+  if (ticket !== ticketCercaScheda) return;
   prodottiLeggiScheda = vociIndice(trovati);
   disegnaSceltaIndice(richiesto);
 }
@@ -1037,6 +1052,9 @@ async function proponiSalvataggioNumeroSuMagazzino(prodottoId, numero, nomeSched
 
 async function applicaProdottoScelto(prodotto) {
   if (!prodotto) return;
+  const ticket = ++ticketApplicaScheda;
+  // Invalida una «Leggi scheda» ancora in corso: non deve riscrivere l'elenco sopra la card.
+  ticketCercaScheda += 1;
   // Subito: l'elenco di «Leggi scheda» non deve restare mentre carichiamo la scheda.
   togliElencoSceltaScheda();
   nascondiSuggerimentiNome();
@@ -1061,8 +1079,10 @@ async function applicaProdottoScelto(prodotto) {
   let vocabolario = null;
   try {
     scheda = numero ? await caricaSchedaEtichetta(numero) : null;
+    if (ticket !== ticketApplicaScheda) return;
     if (scheda) {
       vocabolario = await caricaVocabolarioColture();
+      if (ticket !== ticketApplicaScheda) return;
       const coltura = colturaTerrenoLavoroDalForm();
       preparaEtichetta({ scheda, coltura, vocabolario, avversitaScelta: '' });
       proponiAcquaDaEtichettaSeVuoto(scheda, coltura, vocabolario);
@@ -1070,6 +1090,7 @@ async function applicaProdottoScelto(prodotto) {
   } catch (e) {
     scheda = null;
   }
+  if (ticket !== ticketApplicaScheda) return;
   scriviEsitoLavoro(htmlCardProdottoAgganciato({
     numeroRegistrazioneLetto: numero || null,
     riferimentoRiga: {
@@ -1081,8 +1102,18 @@ async function applicaProdottoScelto(prodotto) {
   if (prodottoId && numero) {
     await proponiSalvataggioNumeroSuMagazzino(prodottoId, numero, nomeScheda);
   }
+  if (ticket !== ticketApplicaScheda) return;
   const dose = document.getElementById('lavoro-miscela-dose-ha');
   if (dose) dose.dispatchEvent(new Event('change', { bubbles: true }));
+}
+
+function scegliProdottoDaSuggerimento(prodotto, evento) {
+  if (!prodotto) return;
+  if (evento && typeof evento.preventDefault === 'function') evento.preventDefault();
+  suggerimentoAppenaScelto = true;
+  nascondiSuggerimentiNome();
+  rigaLeggiScheda = null;
+  applicaProdottoScelto(prodotto);
 }
 
 /** «Leggi scheda» sulla miscela prevista: stesso indice e stesso pannello del registro, senza conferma. */
@@ -1093,7 +1124,9 @@ export function attaccaLeggiSchedaLavoro() {
   const nomeCampo = document.getElementById('lavoro-miscela-nome');
   if (nomeCampo) {
     nomeCampo.addEventListener('input', () => {
+      // Qualsiasi modifica al nome toglie l'elenco di «Leggi scheda» (anche dopo una riga Aggiungi).
       togliElencoSceltaScheda();
+      ticketCercaScheda += 1;
       staccaLegameSeNomeDiverso(nomeCampo);
       if (timerSuggerimentiNome) clearTimeout(timerSuggerimentiNome);
       const testo = nomeCampo.value || '';
@@ -1101,21 +1134,44 @@ export function attaccaLeggiSchedaLavoro() {
         aggiornaSuggerimentiNome(testo);
       }, 180);
     });
-    nomeCampo.addEventListener('blur', () => {
-      // Lascia il click sul suggerimento completarsi prima di chiudere.
-      setTimeout(() => nascondiSuggerimentiNome(), 150);
+    nomeCampo.addEventListener('blur', (evento) => {
+      const box = document.getElementById('lavoro-miscela-nome-suggerimenti');
+      const verso = evento && evento.relatedTarget;
+      if (box && verso && box.contains(verso)) return;
+      // Non svuotare prima del tap: su tocco il click arriva dopo il blur.
+      setTimeout(() => {
+        if (suggerimentoAppenaScelto) {
+          suggerimentoAppenaScelto = false;
+          return;
+        }
+        const attivo = typeof document !== 'undefined' ? document.activeElement : null;
+        if (box && attivo && box.contains(attivo)) return;
+        nascondiSuggerimentiNome();
+      }, 300);
     });
   }
+  // mousedown: evita blur→svuota→click perso (tipico al secondo tocco / telefono).
+  section.addEventListener('mousedown', (evento) => {
+    if (evento.button != null && evento.button !== 0) return;
+    const nodo = evento.target && evento.target.closest ? evento.target : null;
+    if (!nodo || !nodo.closest) return;
+    const suggerimento = nodo.closest('[data-scegli-suggerimento]');
+    if (!suggerimento || !section.contains(suggerimento)) return;
+    const indice = Number(suggerimento.getAttribute('data-scegli-suggerimento'));
+    scegliProdottoDaSuggerimento(prodottiLeggiScheda[indice], evento);
+  });
   section.addEventListener('click', (evento) => {
     const nodo = evento.target && evento.target.closest ? evento.target : null;
     if (!nodo || !nodo.closest) return;
     const suggerimento = nodo.closest('[data-scegli-suggerimento]');
     if (suggerimento && section.contains(suggerimento)) {
+      // Già gestito in mousedown (mouse/tocco). Qui resta tastiera (Enter sul bottone).
+      if (suggerimentoAppenaScelto) {
+        suggerimentoAppenaScelto = false;
+        return;
+      }
       const indice = Number(suggerimento.getAttribute('data-scegli-suggerimento'));
-      const prodotto = prodottiLeggiScheda[indice];
-      nascondiSuggerimentiNome();
-      rigaLeggiScheda = null;
-      applicaProdottoScelto(prodotto);
+      scegliProdottoDaSuggerimento(prodottiLeggiScheda[indice], evento);
       return;
     }
     const scegli = nodo.closest('[data-scegli-prodotto]');
