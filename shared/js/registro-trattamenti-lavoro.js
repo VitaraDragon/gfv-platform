@@ -16,7 +16,7 @@ import {
   messaggiUnici
 } from './registro-trattamenti.js';
 import { htmlCardProdottoAgganciato, htmlPannelloOpenData, valoreInputNumerico } from './registro-trattamenti-form.js';
-import { cercaProdottiUnificata } from './registro-trattamenti-conformita.js';
+import { cercaProdottiSuggerimenti, cercaProdottiUnificata } from './registro-trattamenti-conformita.js';
 import { classificaStatoAmministrativo } from './registro-trattamenti-fonte.js';
 import {
   caricaIndiceEtichette,
@@ -889,7 +889,7 @@ async function aggiornaSuggerimentiNome(testo) {
     return;
   }
   if (ticket !== richiestaSuggerimenti) return;
-  const trovati = cercaProdottiUnificata(grezzo, contesto.indice, contesto.elenco, {
+  const trovati = cercaProdottiSuggerimenti(grezzo, contesto.indice, contesto.elenco, {
     categoriaTerreno: contesto.categoriaTerreno,
     mappaColture: contesto.mappaColture,
     limite: 10

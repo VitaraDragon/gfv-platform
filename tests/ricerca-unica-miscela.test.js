@@ -11,7 +11,9 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   cercaProdottiEtichetta,
   cercaProdottiElencoMinistero,
+  cercaProdottiSuggerimenti,
   cercaProdottiUnificata,
+  gradoPrefissoSuggerimento,
   parolaCoincideNelNome
 } from '../shared/js/registro-trattamenti-conformita.js';
 import {
@@ -20,6 +22,7 @@ import {
   numeroHaSchedaInIndice
 } from '../shared/js/registro-trattamenti-etichetta.js';
 import { categoriaColturaPerRicercaProdotti } from '../shared/js/coltura-terreno.js';
+import { classificaStatoAmministrativo } from '../shared/js/registro-trattamenti-fonte.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const elencoRaw = JSON.parse(
@@ -99,20 +102,56 @@ describe('ricerca unica sui dati veri', () => {
     ).toBe(true);
   });
 
-  it('su vigneto fol mette prima i FOLPAN per vite', () => {
-    const hits = cercaProdottiUnificata('fol', indiceRaw, elencoRaw, {
+  it('con 2 lettere non propone nulla', () => {
+    expect(cercaProdottiUnificata('fo', indiceRaw, elencoRaw)).toEqual([]);
+  });
+});
+
+describe('suggerimenti solo prefisso di parola', () => {
+  it('fol non propone SULFOLAC né PARIFOL; su vigneto primi i FOLPAN per vite', () => {
+    const hits = cercaProdottiSuggerimenti('fol', indiceRaw, elencoRaw, {
       categoriaTerreno: 'vite',
       mappaColture: coltureRaw,
       limite: 10
     });
+    const nomi = hits.map((p) => String(p.nome_prodotto || '').toUpperCase());
+    expect(nomi.some((n) => n.includes('SULFOLAC'))).toBe(false);
+    expect(nomi.some((n) => n.includes('PARIFOL'))).toBe(false);
     expect(hits.length).toBeGreaterThan(0);
     expect(hits.length).toBeLessThanOrEqual(10);
     expect(hits[0].adattoColtura).toBe(true);
-    expect(String(hits[0].nome_prodotto || '').toUpperCase()).toContain('FOLPAN');
+    expect(nomi[0]).toContain('FOLPAN');
   });
 
-  it('con 2 lettere non propone nulla', () => {
-    expect(cercaProdottiUnificata('fo', indiceRaw, elencoRaw)).toEqual([]);
+  it('viv non propone REVIVE II', () => {
+    const hits = cercaProdottiSuggerimenti('viv', indiceRaw, elencoRaw, { limite: 10 });
+    const nomi = hits.map((p) => String(p.nome_prodotto || '').toUpperCase());
+    expect(nomi.some((n) => n.includes('REVIVE'))).toBe(false);
+  });
+
+  it('vivan propone VIVANDO prima di SIVANTO PRIME', () => {
+    expect(gradoPrefissoSuggerimento('vivan', 'VIVANDO')).toBe(0);
+    expect(gradoPrefissoSuggerimento('vivan', 'SIVANTO PRIME')).toBe(1);
+    const hits = cercaProdottiSuggerimenti('vivan', indiceRaw, elencoRaw, { limite: 10 });
+    const numeri = hits.map((p) => numeroFileEtichetta(p.numero_registrazione));
+    const iVivando = numeri.indexOf('013698');
+    const iSivanto = numeri.indexOf('016273');
+    expect(iVivando).toBeGreaterThanOrEqual(0);
+    if (iSivanto >= 0) expect(iVivando).toBeLessThan(iSivanto);
+  });
+
+  it('karat propone i KARATHANE (revocati)', () => {
+    const hits = cercaProdottiSuggerimenti('karat', indiceRaw, elencoRaw, { limite: 10 });
+    const karat = hits.filter((p) => String(p.nome_prodotto || '').toUpperCase().includes('KARATHANE'));
+    expect(karat.length).toBeGreaterThan(0);
+    expect(karat.every((p) => classificaStatoAmministrativo(p.stato) === 'revocato')).toBe(true);
+  });
+
+  it('kar propone prima gli autorizzati; i KARATHANE possono non esserci', () => {
+    const hits = cercaProdottiSuggerimenti('kar', indiceRaw, elencoRaw, { limite: 10 });
+    expect(hits.length).toBeGreaterThan(0);
+    const primoBloccato = classificaStatoAmministrativo(hits[0].stato);
+    expect(['revocato', 'scaduto', 'sospeso']).not.toContain(primoBloccato);
   });
 });
 

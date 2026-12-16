@@ -408,6 +408,86 @@ export function cercaProdottiUnificata(query, indice, elenco, opzioni = {}) {
 }
 
 /**
+ * Suggerimenti mentre si digita: solo inizio di parola del nome
+ * (dalla 5ª lettera anche con 1 errore). Niente lettere in mezzo (fol ≠ SULFOLAC).
+ * @returns {0|1|2} 0 = prefisso esatto, 1 = solo con tolleranza, 2 = non coincide
+ */
+export function gradoPrefissoSuggerimento(query, nomeProdotto) {
+  const qParole = paroleNomeProdottoScheda(query);
+  const nome = normalizzaNomeProdottoScheda(nomeProdotto);
+  if (!qParole.length || !nome) return 2;
+  const pezzi = nome.split(' ').filter(Boolean);
+  let soloTolleranza = false;
+  for (let i = 0; i < qParole.length; i++) {
+    const parola = qParole[i];
+    if (pezzi.some((p) => p.startsWith(parola))) continue;
+    if (pezzi.some((p) => prefissoParolaConTolleranza(parola, p))) {
+      soloTolleranza = true;
+      continue;
+    }
+    return 2;
+  }
+  return soloTolleranza ? 1 : 0;
+}
+
+function rankStatoSuggerimento(p) {
+  if (p && p.haScheda) return 0;
+  const cls = classificaStatoAmministrativo(p && p.stato);
+  if (cls === 'autorizzato' || cls === 'non_verificato') return 1;
+  return 2;
+}
+
+/**
+ * Elenco suggerimenti (max 10): prefisso di parola, poi coltura, esattezza, stato.
+ */
+export function cercaProdottiSuggerimenti(query, indice, elenco, opzioni = {}) {
+  const grezzo = String(query == null ? '' : query).trim();
+  const q = normalizzaNomeProdottoScheda(grezzo);
+  if (!q || q.length < 3) return [];
+  const cifre = grezzo.replace(/\s+/g, '');
+  if (/^\d+$/.test(cifre)) {
+    return cercaProdottiUnificata(grezzo, indice, elenco, Object.assign({}, opzioni, {
+      limite: opzioni.limite > 0 ? opzioni.limite : 10
+    }));
+  }
+  const prodottiIndice = indice && Array.isArray(indice.prodotti) ? indice.prodotti : [];
+  const numeriScheda = new Set(
+    prodottiIndice.map((p) => numeroFileEtichetta(p && p.numero_registrazione)).filter(Boolean)
+  );
+  const daSchede = prodottiIndice.filter((p) => gradoPrefissoSuggerimento(q, p && p.nome_prodotto) < 2);
+  const daMinistero = normalizzaVociElencoMinistero(elenco)
+    .filter((p) => gradoPrefissoSuggerimento(q, p && p.nome_prodotto) < 2);
+  let unificati = unisciRisultatiRicercaProdotti(daSchede, daMinistero, numeriScheda);
+  const cat = String(opzioni.categoriaTerreno || '').trim().toLowerCase();
+  const mappa = (opzioni.mappaColture && opzioni.mappaColture.colture)
+    || opzioni.mappaColture
+    || {};
+  unificati = unificati.map((p) => {
+    const id = numeroFileEtichetta(p && p.numero_registrazione);
+    const cats = id && Array.isArray(mappa[id]) ? mappa[id] : (p.coltureCategorie || []);
+    const adatto = !!(cat && cats.map((c) => String(c || '').toLowerCase()).includes(cat));
+    return Object.assign({}, p, {
+      adattoColtura: adatto,
+      categoriaColtura: adatto ? cat : '',
+      _gradoPrefisso: gradoPrefissoSuggerimento(q, p && p.nome_prodotto)
+    });
+  });
+  unificati.sort((a, b) => {
+    const adA = a.adattoColtura ? 0 : 1;
+    const adB = b.adattoColtura ? 0 : 1;
+    if (adA !== adB) return adA - adB;
+    if (a._gradoPrefisso !== b._gradoPrefisso) return a._gradoPrefisso - b._gradoPrefisso;
+    return rankStatoSuggerimento(a) - rankStatoSuggerimento(b);
+  });
+  const limite = opzioni.limite > 0 ? opzioni.limite : 10;
+  return unificati.slice(0, limite).map((p) => {
+    const copia = Object.assign({}, p);
+    delete copia._gradoPrefisso;
+    return copia;
+  });
+}
+
+/**
  * Come cercaProdottiEtichetta, ma sull'elenco completo Ministero (tuple o oggetti).
  * Stessa tolleranza delle schede; oltre 8 candidati gli autorizzati vengono prima.
  * @returns {Array<{ nome_prodotto: string, numero_registrazione: string, stato?: string, scadenza?: string, decorrenza_revoca?: string }>}

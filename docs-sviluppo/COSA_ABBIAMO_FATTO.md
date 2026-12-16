@@ -12,6 +12,13 @@ Su `fix/ricerca-unica-miscela` da `f01a38fb` (PR verso develop). Nessun merge, n
 - Suggerimenti da 3 lettere sotto «Nome se non è in magazzino» (max 10), prima i prodotti della coltura del terreno; file `shared/data/fitofarmaci-etichette/colture-prodotti.json` (3711, vite/frutta/olivo/seminativi/orticole/altro).
 - Test: `tests/ricerca-unica-miscela.test.js` (dati veri).
 
+## 2026-12-16 — Fix PR #700 suggerimenti (prefisso + CI)
+
+Stesso branch `fix/ricerca-unica-miscela`. Nessun merge/deploy.
+
+- Suggerimenti solo inizio di parola (`cercaProdottiSuggerimenti`); ordine: coltura → prefisso esatto → dosi/autorizzati → revocati.
+- Test semaforo: indice simulato include 000001 + `svuotaCacheEtichette` (CI import-guard).
+
 ## 2026-12-16 — Fix dosi e ricerca miscela (g/hl, acqua, elenco Ministero)
 
 Su `fix/dosi-ricerca-miscela` da `3da32436` (PR verso develop). Nessun merge, nessun deploy. Solo sito: niente functions/rules/`simulator/manifest.json`.

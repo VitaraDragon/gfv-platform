@@ -40,6 +40,15 @@ let cacheIndice = null;
 let cacheElencoMinistero = null;
 let cacheColtureProdotti = null;
 
+/** Svuota le cache di caricamento (solo test / hot-reload). */
+export function svuotaCacheEtichette() {
+  cacheSchede.clear();
+  cacheVocabolario = null;
+  cacheIndice = null;
+  cacheElencoMinistero = null;
+  cacheColtureProdotti = null;
+}
+
 export function normalizzaNomeColtura(value) {
   return String(value == null ? '' : value)
     .normalize('NFD')
