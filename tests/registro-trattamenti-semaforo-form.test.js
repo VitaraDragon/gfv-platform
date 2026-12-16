@@ -17,11 +17,12 @@ import {
 } from '../shared/js/registro-trattamenti-form.js';
 import { messaggioDoseFuoriRiga, rigaHaConferma, righeProdottiPerForm, valutaCancellazioneRegistro } from '../shared/js/registro-trattamenti.js';
 import { numeroRegistrazioneRiga } from '../shared/js/registro-trattamenti-conformita.js';
+import { svuotaCacheEtichette } from '../shared/js/registro-trattamenti-etichetta.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dati = path.join(root, 'shared/data/fitofarmaci-etichette');
 const folpan = JSON.parse(readFileSync(path.join(dati, 'per-registrazione/008601.json'), 'utf8'));
-const indice = JSON.parse(readFileSync(path.join(dati, 'indice.json'), 'utf8'));
+const indiceBase = JSON.parse(readFileSync(path.join(dati, 'indice.json'), 'utf8'));
 const vocabolario = JSON.parse(readFileSync(path.join(dati, 'colture-vocabolario.json'), 'utf8'));
 
 const unitaAmbigua = {
@@ -40,6 +41,15 @@ const unitaAmbigua = {
     max_trattamenti: [],
     intervallo_giorni: []
   }]
+};
+
+/** Indice di test: include la scheda finta 000001 così caricaSchedaEtichetta la chiede. */
+const indice = {
+  ...indiceBase,
+  prodotti: [
+    ...(indiceBase.prodotti || []),
+    { numero_registrazione: '000001', nome_prodotto: 'Prova unità' }
+  ]
 };
 
 function fetchMock(url) {
@@ -114,11 +124,13 @@ function colore() {
 const opts = { specie: () => 'vite da vino' };
 
 beforeEach(() => {
+  svuotaCacheEtichette();
   globalThis.fetch = fetchMock;
 });
 
 afterEach(() => {
   document.body.innerHTML = '';
+  svuotaCacheEtichette();
 });
 
 describe('banner semaforo sul form', () => {
