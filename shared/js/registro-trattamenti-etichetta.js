@@ -37,6 +37,7 @@ const COLTURE_ORTIVE_EXTRA = ['fragola', 'insalata', 'bietola', 'cavolo'];
 const cacheSchede = new Map();
 let cacheVocabolario = null;
 let cacheIndice = null;
+let cacheElencoMinistero = null;
 
 export function normalizzaNomeColtura(value) {
   return String(value == null ? '' : value)
@@ -180,7 +181,7 @@ function stessaAvversitaScheda(riga, nome) {
  * Intervallo dose/ha della riga d'etichetta per coltura e avversità.
  * Senza avversità risponde solo se resta una riga sola. Unità diverse → null.
  */
-export function intervalloDoseHa(scheda, { coltura, avversita } = {}) {
+export function intervalloDoseHa(scheda, { coltura, avversita, dose } = {}) {
   if (!scheda || !Array.isArray(scheda.righe)) return null;
   let righe = righePerColtura(scheda, coltura || '', null);
   if (!righe.length) return null;
@@ -192,10 +193,39 @@ export function intervalloDoseHa(scheda, { coltura, avversita } = {}) {
   } else if (righe.length !== 1) {
     return null;
   }
+  const doseN = dose == null || dose === '' ? null : Number(dose);
+  const doseOk = Number.isFinite(doseN);
+  // Se c'è una dose scritta, preferisci la fascia che la contiene (con condizione).
+  if (doseOk) {
+    const fasce = [];
+    righe.forEach((riga) => {
+      (riga.dose_ha || []).forEach((voce) => {
+        if (!voce || (voce.min == null && voce.max == null)) return;
+        const vmin = voce.min != null && Number.isFinite(Number(voce.min)) ? Number(voce.min) : null;
+        const vmax = voce.max != null && Number.isFinite(Number(voce.max)) ? Number(voce.max) : null;
+        const dentro = (vmin == null || doseN + 1e-9 >= vmin) && (vmax == null || doseN - 1e-9 <= vmax);
+        if (!dentro) return;
+        fasce.push({
+          min: vmin,
+          max: vmax,
+          unita: String(voce.unita || '').trim(),
+          condizione: String(voce.condizione || '').trim()
+        });
+      });
+    });
+    if (fasce.length === 1) return fasce[0];
+    if (fasce.length > 1) {
+      const stessa = fasce.every((f) => f.min === fasce[0].min && f.max === fasce[0].max
+        && f.unita.toLowerCase() === fasce[0].unita.toLowerCase()
+        && f.condizione === fasce[0].condizione);
+      if (stessa) return fasce[0];
+    }
+  }
   let min = null;
   let max = null;
   let unita = '';
   let unitaMista = false;
+  const condizioni = [];
   righe.forEach((riga) => {
     (riga.dose_ha || []).forEach((voce) => {
       if (!voce || (voce.min == null && voce.max == null)) return;
@@ -212,10 +242,15 @@ export function intervalloDoseHa(scheda, { coltura, avversita } = {}) {
         const n = Number(voce.max);
         max = max == null ? n : Math.max(max, n);
       }
+      const cond = String(voce.condizione || '').trim();
+      if (cond) condizioni.push(cond);
     });
   });
   if (unitaMista || (min == null && max == null)) return null;
-  return { min, max, unita };
+  const condizioneUnica = condizioni.length === 1
+    ? condizioni[0]
+    : (condizioni.length > 1 && condizioni.every((c) => c === condizioni[0]) ? condizioni[0] : '');
+  return { min, max, unita, condizione: condizioneUnica || '' };
 }
 
 /** Minimo, massimo e unità da scrivere sulla riga prodotto alla Conferma. */
@@ -587,6 +622,10 @@ export function percorsoIndiceEtichette(base) {
   return basePulita(base) + '/shared/data/fitofarmaci-etichette/indice.json';
 }
 
+export function percorsoElencoProdottiMinistero(base) {
+  return basePulita(base) + '/shared/data/fitofarmaci-etichette/elenco-prodotti.json';
+}
+
 function baseDalBrowser() {
   if (typeof window === 'undefined') return '';
   return getBasePath();
@@ -654,5 +693,28 @@ export async function caricaIndiceEtichette(opzioni = {}) {
     return indice;
   } catch (e) {
     return { prodotti: [] };
+  }
+}
+
+/**
+ * Elenco completo open data Ministero (senza dosi). Caricato solo alla prima ricerca
+ * o al primo bisogno di stato amministrativo, una volta sola.
+ */
+export async function caricaElencoProdottiMinistero(opzioni = {}) {
+  const usaCache = !opzioni.fetch;
+  if (usaCache && cacheElencoMinistero) return cacheElencoMinistero;
+  const fetchFn = opzioni.fetch || globalThis.fetch;
+  const base = opzioni.basePath != null ? opzioni.basePath : baseDalBrowser();
+  const url = percorsoElencoProdottiMinistero(base);
+  if (typeof fetchFn !== 'function') return { meta: null, prodotti: [] };
+  try {
+    const res = await fetchFn(url);
+    if (!res || !res.ok) return { meta: null, prodotti: [] };
+    const json = await res.json();
+    const elenco = json && Array.isArray(json.prodotti) ? json : { meta: null, prodotti: [] };
+    if (usaCache) cacheElencoMinistero = elenco;
+    return elenco;
+  } catch (e) {
+    return { meta: null, prodotti: [] };
   }
 }

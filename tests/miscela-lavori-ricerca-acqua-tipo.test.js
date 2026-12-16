@@ -39,11 +39,16 @@ describe('ricerca tollerante etichette', () => {
     expect(normalizzaNomeProdottoScheda('  Karàthane   Star ')).toBe('karathane star');
   });
 
-  it('Leggi scheda: folpan gold propone FOLPAN 80 WDG e FOLPAN GOLD EXTRA', () => {
+  it('Leggi scheda: folpan gold non propone FOLPAN 80 WDG (manca gold); FOLPAN GOLD EXTRA sì', () => {
     const hits = cercaProdottiEtichetta('folpan gold', indice);
     const numeri = hits.map((p) => p.numero_registrazione);
-    expect(numeri).toContain('008601');
+    expect(numeri).not.toContain('008601');
     expect(numeri).toContain('009999');
+  });
+
+  it('Leggi scheda: folpan 80 trova FOLPAN 80 WDG', () => {
+    const hits = cercaProdottiEtichetta('folpan 80', indice);
+    expect(hits.map((p) => p.numero_registrazione)).toContain('008601');
   });
 
   it('Leggi scheda: kerathane trova Karathane (battitura)', () => {

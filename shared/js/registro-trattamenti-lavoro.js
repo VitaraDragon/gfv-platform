@@ -16,9 +16,13 @@ import {
   messaggiUnici
 } from './registro-trattamenti.js';
 import { htmlCardProdottoAgganciato, htmlPannelloOpenData, valoreInputNumerico } from './registro-trattamenti-form.js';
-import { cercaProdottiEtichetta } from './registro-trattamenti-conformita.js';
+import {
+  cercaProdottiEtichetta,
+  cercaProdottiElencoMinistero
+} from './registro-trattamenti-conformita.js';
 import {
   caricaIndiceEtichette,
+  caricaElencoProdottiMinistero,
   caricaSchedaEtichetta,
   caricaVocabolarioColture,
   numeroFileEtichetta,
@@ -301,6 +305,12 @@ function legameDalNodo(nodo, _prodottoId) {
     }
   };
   if (numero) legame.numeroRegistrazioneLetto = numero;
+  const stato = testoAttributo(nodo, 'data-stato-scheda');
+  const scadenza = testoAttributo(nodo, 'data-scadenza-scheda');
+  const revoca = testoAttributo(nodo, 'data-revoca-scheda');
+  if (stato) legame.statoAmministrativoScheda = stato;
+  if (scadenza) legame.dataScadenzaAutorizzazioneScheda = scadenza;
+  if (revoca) legame.dataDecorrenzaRevoca = revoca;
   return legame;
 }
 
@@ -315,6 +325,19 @@ function scriviLegameSulNodo(nodo, prodotto) {
   else nodo.removeAttribute('data-numero-registrazione');
   if (nomeScheda) nodo.setAttribute('data-nome-scheda', nomeScheda);
   else nodo.removeAttribute('data-nome-scheda');
+  const stato = String(
+    (prodotto && (prodotto.statoAmministrativoScheda || prodotto.stato)) || ''
+  ).trim();
+  const scadenza = String(
+    (prodotto && (prodotto.dataScadenzaAutorizzazioneScheda || prodotto.dataScadenzaAutorizzazione)) || ''
+  ).trim();
+  const revoca = String((prodotto && prodotto.dataDecorrenzaRevoca) || '').trim();
+  if (stato) nodo.setAttribute('data-stato-scheda', stato);
+  else nodo.removeAttribute('data-stato-scheda');
+  if (scadenza) nodo.setAttribute('data-scadenza-scheda', scadenza);
+  else nodo.removeAttribute('data-scadenza-scheda');
+  if (revoca) nodo.setAttribute('data-revoca-scheda', revoca);
+  else nodo.removeAttribute('data-revoca-scheda');
   if ((numero || nomeScheda) && nodo.tagName === 'INPUT') {
     const legato = String(nodo.value || '').trim();
     if (legato) nodo.setAttribute('data-nome-legato', legato);
@@ -354,9 +377,15 @@ function staccaLegameSeNomeDiverso(nodo) {
   if (dose) dose.dispatchEvent(new Event('change', { bubbles: true }));
 }
 
-function copiaLegameTraNodi(da, a) {
+export function copiaLegameTraNodi(da, a) {
   if (!da || !a) return;
-  ['data-numero-registrazione', 'data-nome-scheda'].forEach((attr) => {
+  [
+    'data-numero-registrazione',
+    'data-nome-scheda',
+    'data-stato-scheda',
+    'data-scadenza-scheda',
+    'data-revoca-scheda'
+  ].forEach((attr) => {
     const valore = testoAttributo(da, attr);
     if (valore) a.setAttribute(attr, valore);
     else a.removeAttribute(attr);
@@ -448,6 +477,19 @@ export function ricalcolaAcquaCampiLavoro(sorgente, ettari) {
   const perHa = document.getElementById('lavoro-acqua-hl-ha');
   const tot = document.getElementById('lavoro-acqua-hl-tot');
   if (!perHa || !tot) return null;
+  const haVal = String(perHa.value || '').trim();
+  const totVal = String(tot.value || '').trim();
+  // Se svuoti un campo che l'app aveva riempito, svuota anche l'altro.
+  if (sorgente === 'ha' && !haVal) {
+    if (document.activeElement !== tot) tot.value = '';
+    notaAcquaEtichetta('');
+    return { ettolitriPerEttaro: null, ettolitriTotali: null };
+  }
+  if (sorgente === 'tot' && !totVal) {
+    if (document.activeElement !== perHa) perHa.value = '';
+    notaAcquaEtichetta('');
+    return { ettolitriPerEttaro: null, ettolitriTotali: null };
+  }
   const ha = ettari != null ? numeroFinito(ettari) : ettariTerrenoLavoroDalForm();
   const acqua = calcolaAcqua({
     ettari: ha,
@@ -605,7 +647,14 @@ function attributiLegameHtml(p) {
   const numero = numeroFileEtichetta((p && p.numeroRegistrazioneLetto) || (rif && rif.numeroRegistrazione) || '');
   const nomeScheda = String((rif && rif.nomeProdotto) || '').trim();
   if (!numero && !nomeScheda) return '';
-  return ' data-numero-registrazione="' + esc(numero) + '" data-nome-scheda="' + esc(nomeScheda) + '"';
+  let html = ' data-numero-registrazione="' + esc(numero) + '" data-nome-scheda="' + esc(nomeScheda) + '"';
+  const stato = String((p && (p.statoAmministrativoScheda || p.stato)) || '').trim();
+  const scadenza = String((p && (p.dataScadenzaAutorizzazioneScheda || p.dataScadenzaAutorizzazione)) || '').trim();
+  const revoca = String((p && p.dataDecorrenzaRevoca) || '').trim();
+  if (stato) html += ' data-stato-scheda="' + esc(stato) + '"';
+  if (scadenza) html += ' data-scadenza-scheda="' + esc(scadenza) + '"';
+  if (revoca) html += ' data-revoca-scheda="' + esc(revoca) + '"';
+  return html;
 }
 
 function celleExtraMiscela(p) {
@@ -700,7 +749,14 @@ function scriviEsitoLavoro(html) {
 function vociIndice(lista) {
   return (lista || []).map((p) => ({
     denominazione: p && p.nome_prodotto ? String(p.nome_prodotto) : '',
-    numeroRegistrazione: numeroFileEtichetta(p && p.numero_registrazione) || ''
+    numeroRegistrazione: numeroFileEtichetta(p && p.numero_registrazione) || '',
+    stato: p && p.stato ? String(p.stato) : '',
+    dataScadenzaAutorizzazione: p && (p.scadenza || p.dataScadenzaAutorizzazione)
+      ? String(p.scadenza || p.dataScadenzaAutorizzazione)
+      : '',
+    dataDecorrenzaRevoca: p && (p.decorrenza_revoca || p.dataDecorrenzaRevoca)
+      ? String(p.decorrenza_revoca || p.dataDecorrenzaRevoca)
+      : ''
   })).filter((p) => p.denominazione || p.numeroRegistrazione);
 }
 
@@ -726,7 +782,18 @@ async function cercaEDisegna(nome) {
     scriviEsitoLavoro('<p>L\'indice delle etichette non si legge. Non invento numero, titolare o stato.</p>');
     return;
   }
-  prodottiLeggiScheda = vociIndice(cercaProdottiEtichetta(richiesto, indice));
+  let trovati = cercaProdottiEtichetta(richiesto, indice);
+  // Se le schede con le dosi non bastano, elenco completo Ministero (una volta sola).
+  if (!trovati.length) {
+    scriviEsitoLavoro('<p>Cerco anche nell\'elenco dei prodotti del Ministero…</p>');
+    try {
+      const elenco = await caricaElencoProdottiMinistero();
+      trovati = cercaProdottiElencoMinistero(richiesto, elenco);
+    } catch (e) {
+      trovati = [];
+    }
+  }
+  prodottiLeggiScheda = vociIndice(trovati);
   disegnaSceltaIndice(richiesto);
 }
 
@@ -868,6 +935,9 @@ async function applicaProdottoScelto(prodotto) {
   if (!prodottoId) scriviNomeScelto(nodo, nomeScheda);
   scriviLegameSulNodo(nodo, {
     numeroRegistrazioneLetto: numero || null,
+    statoAmministrativoScheda: prodotto.stato || '',
+    dataScadenzaAutorizzazioneScheda: prodotto.dataScadenzaAutorizzazione || '',
+    dataDecorrenzaRevoca: prodotto.dataDecorrenzaRevoca || '',
     riferimentoRiga: {
       nomeProdotto: nomeScheda,
       numeroRegistrazione: numero,
