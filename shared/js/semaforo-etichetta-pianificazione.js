@@ -292,9 +292,16 @@ export function valutaTrattamentoPianificato(input = {}) {
   };
 }
 
-/** Testo informativo accanto alla dose. Vuoto se la riga d'etichetta non è determinata. */
-export function testoDoseDaEtichetta(scheda, coltura, avversita) {
-  const intervallo = intervalloDoseHa(scheda, { coltura: coltura || '', avversita: avversita || '' });
+/**
+ * Testo informativo accanto alla dose. Vuoto se la riga d'etichetta non è determinata.
+ * Con `dose` indica la fascia che la contiene e, se c'è, la condizione.
+ */
+export function testoDoseDaEtichetta(scheda, coltura, avversita, dose) {
+  const intervallo = intervalloDoseHa(scheda, {
+    coltura: coltura || '',
+    avversita: avversita || '',
+    dose
+  });
   if (!intervallo) return '';
   let fascia;
   if (intervallo.min != null && intervallo.max != null) {
@@ -306,7 +313,13 @@ export function testoDoseDaEtichetta(scheda, coltura, avversita) {
   } else {
     fascia = 'almeno ' + formattaNumeroIt(intervallo.min);
   }
-  return 'Da etichetta: ' + fascia + (intervallo.unita ? ' ' + intervallo.unita : '');
+  let testo = 'Da etichetta: ' + fascia + (intervallo.unita ? ' ' + intervallo.unita : '');
+  const cond = String(intervallo.condizione || '').trim();
+  if (cond) {
+    const breve = cond.replace(/^in caso di\s+/i, 'con ').replace(/^in situazioni\s+/i, 'con ');
+    testo += ' (' + breve + ')';
+  }
+  return testo;
 }
 
 function firmaMiscela(miscela) {

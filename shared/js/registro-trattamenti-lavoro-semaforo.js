@@ -212,9 +212,30 @@ function riempiTendinaAvversita(select, scheda, coltura, vocabolario) {
   scriviSuggerimentoAvversita(select, lista);
 }
 
-function scriviDose(el, scheda, coltura, avversita) {
+function scriviDose(el, scheda, coltura, avversita, dose) {
   if (!el) return;
-  el.textContent = testoDoseDaEtichetta(scheda, coltura, avversita);
+  el.textContent = testoDoseDaEtichetta(scheda, coltura, avversita, dose);
+}
+
+function doseDaRigaMiscela(riga) {
+  if (!riga) return null;
+  if (riga.dosePerEttaro != null) return riga.dosePerEttaro;
+  if (riga.dosaggio != null) return riga.dosaggio;
+  return null;
+}
+
+/** Toglie il risultato vecchio e mostra «in controllo…» finché arriva il nuovo. */
+function mostraSemaforoInControllo() {
+  const banner = document.getElementById('lavoro-semaforo-banner');
+  if (banner) {
+    banner.hidden = false;
+    banner.innerHTML = '<p class="gfv-semaforo-banner-titolo" style="margin:0;padding:8px 10px;color:#555;">In controllo…</p>';
+  }
+  const principale = document.getElementById('lavoro-semaforo-riga');
+  if (principale) principale.innerHTML = '';
+  document.querySelectorAll('#tbody-miscela-lavoro .lavoro-semaforo-pallino').forEach((el) => {
+    el.innerHTML = '';
+  });
 }
 
 /**
@@ -290,7 +311,8 @@ export async function aggiornaSemaforoPianificazione(ctx = {}) {
     document.getElementById('lavoro-dose-etichetta'),
     schedaPrincipale,
     coltura,
-    selectPrincipale ? selectPrincipale.value : ''
+    selectPrincipale ? selectPrincipale.value : '',
+    doseDaRigaMiscela(principale)
   );
   const pallino = document.getElementById('lavoro-semaforo-riga');
   if (pallino) {
@@ -302,7 +324,13 @@ export async function aggiornaSemaforoPianificazione(ctx = {}) {
     const voce = esito.perRiga[haPrincipale ? index + 1 : index];
     const select = tr.querySelector('.miscela-avversita-extra');
     const scheda = voce ? legami.schedaPerRiga(voce.riga) : null;
-    scriviDose(tr.querySelector('.lavoro-dose-etichetta-extra'), scheda, coltura, select ? select.value : '');
+    scriviDose(
+      tr.querySelector('.lavoro-dose-etichetta-extra'),
+      scheda,
+      coltura,
+      select ? select.value : '',
+      doseDaRigaMiscela(voce && voce.riga)
+    );
     const punto = tr.querySelector('.lavoro-semaforo-pallino');
     if (punto) punto.innerHTML = voce ? htmlSemaforoConformita(voce.esito, { taglia: 'riga' }) : '';
   });
@@ -368,9 +396,11 @@ function programmaSemaforo(subito, opzioni) {
   if (subito) {
     if (timerSemaforo) clearTimeout(timerSemaforo);
     timerSemaforo = null;
+    mostraSemaforoInControllo();
     return eseguiLetturaSemaforo();
   }
   if (timerSemaforo) clearTimeout(timerSemaforo);
+  mostraSemaforoInControllo();
   return new Promise((resolve) => {
     timerSemaforo = setTimeout(() => {
       timerSemaforo = null;
