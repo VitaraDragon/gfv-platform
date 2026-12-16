@@ -19,6 +19,8 @@
 | **5** | Grafici e report | ⏳ Parziale | APRI_PAGINA statistiche; MOSTRA_GRAFICO da fare |
 | **6** | Proattività e memoria | ⏳ Parziale | **§15.5–§15.6** ✅ v1 reminder (dashboard + 6 hub) + **`prezziInAttesa`** Magazzino (`2026-07-21b`); **§15.4** memoria storica da fare |
 
+**Registro trattamenti, dose/ha e elenco (2026-12-16):** con dose/ha in etichetta il semaforo miscela/registro colora solo su quella; g/hl diversi = nota informativa, non giallo. Elenco «Leggi scheda» si chiude su scelta o cambio testo. Nessun deploy.
+
 **Registro trattamenti, ricerca unica miscela (2026-12-16):** «Leggi scheda» unisce sempre schede + elenco Ministero (stessa tolleranza; prefisso ≥5 con 1 errore); ordine dosi → autorizzati → revocati/scaduti/sospesi; niente fetch scheda se il numero non è in `indice.json`. Suggerimenti da 3 lettere sul nome libero (max 10), prioritari per coltura terreno via `colture-prodotti.json` (3711). Nessun deploy.
 
 **Registro trattamenti, dosi/ricerca miscela (2026-12-16):** in Gestione lavori, se la dose/ha è in fascia l’eventuale g/hl fuori dà solo giallo (riferito al volume d’acqua dell’etichetta se ricavabile); rosso g/hl solo con sola dose/hl. Ricerca «Leggi scheda» più stretta; lazy-load di `elenco-prodotti.json` (open data Ministero, 17754 al 30/11/2026, senza dosi): prodotto senza scheda → grigio «non ancora disponibile»; revocato/sospeso/scaduto → rosso. Condizione dose anche in «Da etichetta». Nessun deploy.

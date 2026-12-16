@@ -142,13 +142,12 @@ describe('banner semaforo sul form', () => {
     expect(document.getElementById('registro-scheda-esito').textContent).toBe('');
   });
 
-  it('2 kg scritti a mano con unità «-» sono rossi su ha e hl', async () => {
+  it('2 kg scritti a mano con unità «-» sono rossi sulla dose/ha', async () => {
     monta(rigaProdotto({ dose: '2', json: registro({ numeroRegistrazioneLetto: '008601' }) }));
     await aggiornaBannerConformita(opts);
     expect(colore()).toBe('rosso');
     expect(banner().textContent).toContain('1,25–1,5 kg/ha');
-    expect(banner().textContent).toContain('200 g/hl');
-    expect(banner().textContent).toContain('125–150 g/hl');
+    expect(banner().textContent).not.toContain('200 g/hl');
     expect(banner().textContent).not.toMatch(/\b(usa|riduci|aumenta|consigliat)/i);
   });
 
@@ -162,7 +161,7 @@ describe('banner semaforo sul form', () => {
     }));
     await aggiornaBannerConformita(opts);
     expect(colore()).toBe('rosso');
-    expect(banner().textContent).toContain('200 g/hl');
+    expect(banner().textContent).toContain('1,25–1,5 kg/ha');
   });
 
   it('un revocato ha un solo banner rosso, con la data', async () => {

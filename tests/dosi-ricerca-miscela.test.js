@@ -187,7 +187,7 @@ describe('elenco Ministero', () => {
 });
 
 describe('dose hl e dose ha', () => {
-  it('1,3 kg/ha in fascia: con 5 o 15 hl/ha non è mai rosso per g/hl', () => {
+  it('1,3 kg/ha in fascia: con 5 o 15 hl/ha resta verde; g/hl solo informativo', () => {
     const base = {
       rigaEtichetta: vino,
       scheda: folpan,
@@ -205,15 +205,16 @@ describe('dose hl e dose ha', () => {
       ...base,
       trattamento: { data: giorno('2026-05-10'), specieUsata: 'vite da vino', acquaEttolitriPerEttaro: 5 }
     });
-    expect(a5.colore).not.toBe('rosso');
-    expect(a5.motivi.find((m) => m.codice === 'dose_hl_fuori').colore).toBe('giallo');
+    expect(a5.colore).toBe('verde');
+    expect(a5.motivi.find((m) => m.codice === 'dose_hl_info').colore).toBeNull();
+    expect(a5.motivi.find((m) => m.codice === 'dose_hl_info').testo).toContain('più concentrata');
     const a15 = valutaConformitaEtichetta({
       ...base,
       trattamento: { data: giorno('2026-05-10'), specieUsata: 'vite da vino', acquaEttolitriPerEttaro: 15 }
     });
-    expect(a15.colore).not.toBe('rosso');
-    expect(a15.motivi.find((m) => m.codice === 'dose_hl_fuori').colore).toBe('giallo');
-    expect(a15.motivi.find((m) => m.codice === 'dose_hl_fuori').testo).toContain('più diluito');
+    expect(a15.colore).toBe('verde');
+    expect(a15.motivi.find((m) => m.codice === 'dose_hl_info').colore).toBeNull();
+    expect(a15.motivi.find((m) => m.codice === 'dose_hl_info').testo).toContain('più diluita');
   });
 
   it('volume di riferimento ricavato da dose/ha e dose/hl', () => {
