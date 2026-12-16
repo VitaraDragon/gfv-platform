@@ -1,6 +1,14 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-16 — Dose/ha decide il verde; elenco Leggi scheda si chiude.**
+**Ultimo aggiornamento documentazione: 2026-12-16 — Suggerimenti miscela ripetibili nella stessa finestra.**
+
+## 2026-12-16 — Suggerimenti e Leggi scheda ripetuti (stessa finestra)
+
+Su `fix/suggerimenti-ripetuti` da `14bb12ed` (PR verso develop). Nessun merge, nessun deploy. Solo sito.
+
+- Causa: il `blur` svuotava i suggerimenti prima del click/tocco; le `await` di applica e «Leggi scheda» si sovrascrivevano.
+- Fix: scelta suggerimento su `pointerdown`+`preventDefault` (tocco lento da telefono), click solo per Invio; flag azzerato a ogni pointerdown e al cambio nome; ticket anti-corsa.
+- Test: `tests/suggerimenti-ripetuti.test.js`.
 
 ## 2026-12-16 — Dose ettaro e elenco Leggi scheda
 
