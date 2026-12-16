@@ -1,6 +1,16 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-16 — Fix dosi e ricerca miscela + elenco Ministero.**
+**Ultimo aggiornamento documentazione: 2026-12-16 — Ricerca unica miscela + suggerimenti per coltura.**
+
+## 2026-12-16 — Ricerca unica miscela (schede+Ministero, colture, niente 404)
+
+Su `fix/ricerca-unica-miscela` da `f01a38fb` (PR verso develop). Nessun merge, nessun deploy. Solo sito: niente functions/rules/`simulator/manifest.json`.
+
+- «Leggi scheda» cerca sempre in schede (`indice.json`) e elenco Ministero, unite per numero; ordine: dosi disponibili → autorizzati → revocati/scaduti/sospesi; un solo risultato non si collega da solo.
+- Stessa tolleranza ovunque (max 1 lettera, parole ≥6); prefisso da 5 lettere anche con 1 errore («kerat»→KARATHANE).
+- Prima di `per-registrazione/<n>.json` si controlla l’indice: niente 404 in console.
+- Suggerimenti da 3 lettere sotto «Nome se non è in magazzino» (max 10), prima i prodotti della coltura del terreno; file `shared/data/fitofarmaci-etichette/colture-prodotti.json` (3711, vite/frutta/olivo/seminativi/orticole/altro).
+- Test: `tests/ricerca-unica-miscela.test.js` (dati veri).
 
 ## 2026-12-16 — Fix dosi e ricerca miscela (g/hl, acqua, elenco Ministero)
 

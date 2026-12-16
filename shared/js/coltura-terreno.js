@@ -71,6 +71,31 @@ export function isTerrenoVigneto(terreno) {
 }
 
 /**
+ * Categoria per ordinare i prodotti fitosanitari (colture-prodotti.json):
+ * vite | frutta | olivo | seminativi | orticole | altro.
+ * Stringa vuota se la coltura manca o non è riconoscibile → niente gruppo «adatti».
+ * @param {object|string|null|undefined} terrenoOColtura
+ * @returns {''|'vite'|'frutta'|'olivo'|'seminativi'|'orticole'|'altro'}
+ */
+export function categoriaColturaPerRicercaProdotti(terrenoOColtura) {
+  const terreno = terrenoOColtura && typeof terrenoOColtura === 'object' ? terrenoOColtura : null;
+  const categoria = String((terreno && terreno.colturaCategoria) || '').toLowerCase();
+  const nome = String(
+    (terreno && (terreno.colturaSottocategoria || terreno.coltura))
+    || (typeof terrenoOColtura === 'string' ? terrenoOColtura : '')
+  ).toLowerCase();
+  if (!nome && !categoria) return '';
+  if (categoria.includes('vite') || categoria.includes('vigneto') || isColturaVigneto(nome)) return 'vite';
+  if (categoria.includes('oliv') || nome.includes('oliv')) return 'olivo';
+  if (categoria.includes('frutt') || isColturaFrutteto(nome)) return 'frutta';
+  if (categoria.includes('semin') || SEMINATIVI.some((s) => nome.includes(s))) return 'seminativi';
+  if (categoria.includes('ortiv') || categoria.includes('orto') || ORTIVE.some((s) => nome.includes(s))) {
+    return 'orticole';
+  }
+  return '';
+}
+
+/**
  * Tendina: solo i terreni che passano il filtro, più sempre il terreno già collegato.
  * @param {Array} terreni
  * @param {{ filtro?: Function, idCorrente?: string }} [opzioni]

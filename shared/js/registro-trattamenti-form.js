@@ -635,12 +635,19 @@ export function htmlPannelloOpenData(input = {}) {
     prodotti.forEach((prodotto, i) => {
       const cls = classificaStatoAmministrativo(prodotto.stato);
       const nota = [];
+      if (prodotto.haScheda) nota.push('dosi disponibili');
+      if (prodotto.adattoColtura && prodotto.categoriaColtura) {
+        nota.push('per ' + prodotto.categoriaColtura);
+      }
       if (proposto && prodotto.numeroRegistrazione === proposto) nota.push('Proposta: ancora in commercio');
       if (cls === 'revocato' || cls === 'scaduto' || cls === 'sospeso') {
         const quando = dataRevocaOScadenza(prodotto);
         nota.push(etichettaStato(cls) + (quando ? ' ' + quando : ''));
       } else if (prodotto.stato) nota.push(prodotto.stato);
-      parti.push('<li style="margin:6px 0;"><button type="button" class="btn btn-sm btn-secondary" data-scegli-prodotto="' + i + '">Scegli</button> '
+      const stileBlocco = (cls === 'revocato' || cls === 'scaduto' || cls === 'sospeso')
+        ? ' style="color:#b00020;"'
+        : '';
+      parti.push('<li style="margin:6px 0;"' + stileBlocco + '><button type="button" class="btn btn-sm btn-secondary" data-scegli-prodotto="' + i + '">Scegli</button> '
         + esc([prodotto.denominazione, prodotto.numeroRegistrazione ? 'n. ' + prodotto.numeroRegistrazione : '', prodotto.titolare || ''].filter(Boolean).join(' — '))
         + (nota.length ? ' — ' + esc(nota.join(' — ')) : '')
         + '</li>');

@@ -38,6 +38,7 @@ const cacheSchede = new Map();
 let cacheVocabolario = null;
 let cacheIndice = null;
 let cacheElencoMinistero = null;
+let cacheColtureProdotti = null;
 
 export function normalizzaNomeColtura(value) {
   return String(value == null ? '' : value)
@@ -626,6 +627,18 @@ export function percorsoElencoProdottiMinistero(base) {
   return basePulita(base) + '/shared/data/fitofarmaci-etichette/elenco-prodotti.json';
 }
 
+export function percorsoColtureProdotti(base) {
+  return basePulita(base) + '/shared/data/fitofarmaci-etichette/colture-prodotti.json';
+}
+
+/** Vera se il numero ha una scheda locale (è in indice.json). */
+export function numeroHaSchedaInIndice(numero, indice) {
+  const id = numeroFileEtichetta(numero);
+  if (!id) return false;
+  const prodotti = indice && Array.isArray(indice.prodotti) ? indice.prodotti : [];
+  return prodotti.some((p) => numeroFileEtichetta(p && p.numero_registrazione) === id);
+}
+
 function baseDalBrowser() {
   if (typeof window === 'undefined') return '';
   return getBasePath();
@@ -636,6 +649,17 @@ export async function caricaSchedaEtichetta(numero, opzioni = {}) {
   if (!id) return null;
   const usaCache = !opzioni.fetch;
   if (usaCache && cacheSchede.has(id)) return cacheSchede.get(id);
+  // Evita 404: se l'indice è carico e il numero non c'è, non chiedere il JSON.
+  if (!opzioni.forzaFetch) {
+    const indice = opzioni.indice
+      || (usaCache && cacheIndice)
+      || await caricaIndiceEtichette(opzioni);
+    const prodottiIndice = indice && Array.isArray(indice.prodotti) ? indice.prodotti : [];
+    if (prodottiIndice.length && !numeroHaSchedaInIndice(id, indice)) {
+      if (usaCache) cacheSchede.set(id, null);
+      return null;
+    }
+  }
   const fetchFn = opzioni.fetch || globalThis.fetch;
   const base = opzioni.basePath != null ? opzioni.basePath : baseDalBrowser();
   const url = percorsoValoriEtichetta(numero, base);
@@ -716,5 +740,30 @@ export async function caricaElencoProdottiMinistero(opzioni = {}) {
     return elenco;
   } catch (e) {
     return { meta: null, prodotti: [] };
+  }
+}
+
+/**
+ * Mappa numero → categorie coltura (vite, frutta, …). Una volta sola, come l'elenco.
+ * @returns {{ meta?: object, colture: Record<string, string[]> }}
+ */
+export async function caricaColtureProdotti(opzioni = {}) {
+  const usaCache = !opzioni.fetch;
+  if (usaCache && cacheColtureProdotti) return cacheColtureProdotti;
+  const fetchFn = opzioni.fetch || globalThis.fetch;
+  const base = opzioni.basePath != null ? opzioni.basePath : baseDalBrowser();
+  const url = percorsoColtureProdotti(base);
+  if (typeof fetchFn !== 'function') return { colture: {} };
+  try {
+    const res = await fetchFn(url);
+    if (!res || !res.ok) return { colture: {} };
+    const json = await res.json();
+    const mappa = json && json.colture && typeof json.colture === 'object'
+      ? json
+      : { colture: {} };
+    if (usaCache) cacheColtureProdotti = mappa;
+    return mappa;
+  } catch (e) {
+    return { colture: {} };
   }
 }
