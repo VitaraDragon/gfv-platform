@@ -121,14 +121,17 @@ describe('conformità etichetta FOLPAN', () => {
     expect(esito.motivi.some((m) => /unità diverse/i.test(m.testo))).toBe(true);
   });
 
-  it('1,4 kg/ha con 10 hl/ha è 140 g/hl, verde; con 5 hl/ha è rosso', () => {
+  it('1,4 kg/ha con 10 hl/ha è 140 g/hl, verde; con 5 hl/ha è giallo (dose/ha ok)', () => {
     const verde = valuta({ trattamento: trattamento({ acquaEttolitriPerEttaro: 10 }) });
     expect(verde.colore).toBe('verde');
     expect(verde.motivi.some((m) => m.codice === 'dose_hl_fuori')).toBe(false);
-    const rosso = valuta({ trattamento: trattamento({ acquaEttolitriPerEttaro: 5 }) });
-    expect(rosso.colore).toBe('rosso');
-    expect(rosso.motivi.find((m) => m.codice === 'dose_hl_fuori').testo).toContain('280 g/hl');
-    expect(rosso.motivi.find((m) => m.codice === 'dose_hl_fuori').testo).toContain('125–150 g/hl');
+    const giallo = valuta({ trattamento: trattamento({ acquaEttolitriPerEttaro: 5 }) });
+    expect(giallo.colore).toBe('giallo');
+    const motivoHl = giallo.motivi.find((m) => m.codice === 'dose_hl_fuori');
+    expect(motivoHl.colore).toBe('giallo');
+    expect(motivoHl.testo).toContain('più concentrato');
+    expect(motivoHl.testo).toContain('125–150 g/hl');
+    expect(motivoHl.testo).toContain('10 hl/ha');
   });
 
   it('carenza: 20 giorni rosso, 30 verde, senza vendemmia solo il motivo informativo', () => {

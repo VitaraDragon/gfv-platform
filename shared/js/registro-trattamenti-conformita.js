@@ -20,7 +20,8 @@ import {
   righePerColtura,
   caricaSchedaEtichetta,
   caricaVocabolarioColture,
-  caricaIndiceEtichette
+  caricaIndiceEtichette,
+  caricaElencoProdottiMinistero
 } from './registro-trattamenti-etichetta.js';
 
 /** Copre una stagione di trattamenti e lascia il tempo di finire le scorte. */
@@ -43,6 +44,15 @@ export const PAROLA_SENZA_SCHEDA = 'Scheda etichetta non disponibile';
 /** Aiuto unico per scheda mancante (title/aria, non ripetuto nel testo visibile breve). */
 export const AIUTO_SCHEDA_ETICHETTA_MANCANTE =
   "GFV non ha la scheda etichetta di questo prodotto: non può controllare dose e carenza. Controlla l'etichetta autorizzata.";
+
+/** Prodotto agganciato dall'elenco Ministero, ma senza JSON delle dosi. */
+export const MSG_SCHEDA_NON_ANCORA_DISPONIBILE =
+  'Scheda etichetta non ancora disponibile: dosi da controllare sull\'etichetta';
+
+/** Parole di formulazione / marketing: da sole non bastano a proporre un prodotto. */
+export const PAROLE_COMUNI_NOME_PRODOTTO = new Set([
+  'gold', 'star', 'plus', 'extra', 'wg', 'wdg', 'sc', 'ec', 'disperss', 'micro'
+]);
 
 const CLASSI = {
   rosso: 'red',
@@ -180,10 +190,53 @@ export function parolaCoincideNelNome(parolaQuery, nomeNormalizzato) {
   const pezzi = nome.split(' ').filter(Boolean);
   const maxDist = tolleranzaBattitura(q);
   return pezzi.some((p) => {
-    if (p === q || p.startsWith(q) || q.startsWith(p)) return true;
+    if (p === q || p.startsWith(q)) return true;
+    // «st» di CLINIC ST non deve agganciare «star»
+    if (q.startsWith(p)) {
+      if (p.length < 4 && q.length > p.length) return false;
+      return true;
+    }
     if (maxDist <= 0) return false;
     return distanzaBattitura(q, p) <= maxDist;
   });
+}
+
+/** Prima parola non comune del nome commerciale (es. FOLPAN in FOLPAN 80 WDG). */
+export function parolaDistintivaNomeProdotto(nome) {
+  const parole = paroleNomeProdottoScheda(nome);
+  for (let i = 0; i < parole.length; i++) {
+    const p = parole[i];
+    if (PAROLE_COMUNI_NOME_PRODOTTO.has(p)) continue;
+    if (/^\d+$/.test(p)) continue;
+    return p;
+  }
+  return '';
+}
+
+function paroleQueryObbligatorie(query) {
+  return paroleNomeProdottoScheda(query);
+}
+
+/**
+ * Candidato valido per ricerca stretta: condivide la parola distintiva del nome
+ * e tutte le parole digitate dall'utente compaiono nel nome.
+ */
+export function candidatoCoincideRicercaStretta(query, nomeProdotto) {
+  const q = normalizzaNomeProdottoScheda(query);
+  const nome = normalizzaNomeProdottoScheda(nomeProdotto);
+  if (!q || !nome) return false;
+  if (nome === q) return true;
+  const distintiva = parolaDistintivaNomeProdotto(nome);
+  if (!distintiva) return false;
+  const qParole = paroleQueryObbligatorie(q);
+  if (!qParole.length) return false;
+  const haDistintiva = qParole.some((parola) => (
+    parola === distintiva
+    || parolaCoincideNelNome(parola, distintiva)
+    || parolaCoincideNelNome(distintiva, parola)
+  )) || parolaCoincideNelNome(distintiva, q);
+  if (!haDistintiva) return false;
+  return qParole.every((parola) => parolaCoincideNelNome(parola, nome));
 }
 
 /**
@@ -205,7 +258,8 @@ export function trovaRegistrazionePerNome(nome, indice) {
 
 /**
  * Prodotti dell'indice etichette per «Leggi scheda».
- * Il numero, se è solo cifre, vince. Poi nome esatto; poi contenuto; poi parole / battitura.
+ * Il numero, se è solo cifre, vince. Poi nome esatto; poi contenuto intero; poi ricerca stretta
+ * (parola distintiva del nome commerciale + tutte le parole digitate).
  * Una ricerca più corta di 3 caratteri non apre l'elenco parziale.
  * @returns {Array<{ nome_prodotto: string, numero_registrazione: string }>}
  */
@@ -222,21 +276,11 @@ export function cercaProdottiEtichetta(query, indice) {
   const esatti = prodotti.filter((p) => normalizzaNomeProdottoScheda(p && p.nome_prodotto) === q);
   if (esatti.length) return esatti;
   if (q.length < 3) return [];
-  const contenuti = prodotti.filter((p) => normalizzaNomeProdottoScheda(p && p.nome_prodotto).includes(q));
-  const parole = paroleNomeProdottoScheda(q);
-  // Parole lunghe: basta una (es. «folpan gold» → FOLPAN 80 WDG).
-  // Parole corte: devono tutte comparire, per non allargare troppo l'elenco.
-  const forti = parole.filter((p) => p.length >= 4);
-  const deboli = parole.filter((p) => p.length < 4);
-  const perParole = !parole.length ? [] : prodotti.filter((p) => {
+  const contenuti = prodotti.filter((p) => {
     const nome = normalizzaNomeProdottoScheda(p && p.nome_prodotto);
-    if (!nome) return false;
-    if (forti.length) {
-      return forti.some((parola) => parolaCoincideNelNome(parola, nome))
-        && deboli.every((parola) => parolaCoincideNelNome(parola, nome));
-    }
-    return deboli.every((parola) => parolaCoincideNelNome(parola, nome));
+    return nome.includes(q) && candidatoCoincideRicercaStretta(q, nome);
   });
+  const perParole = prodotti.filter((p) => candidatoCoincideRicercaStretta(q, p && p.nome_prodotto));
   if (!contenuti.length && !perParole.length) return [];
   const visti = new Set();
   const out = [];
@@ -248,6 +292,53 @@ export function cercaProdottiEtichetta(query, indice) {
     out.push(p);
   });
   return out;
+}
+
+/**
+ * Come cercaProdottiEtichetta, ma sull'elenco completo Ministero (tuple o oggetti).
+ * @returns {Array<{ nome_prodotto: string, numero_registrazione: string, stato?: string, scadenza?: string, decorrenza_revoca?: string }>}
+ */
+export function cercaProdottiElencoMinistero(query, elenco) {
+  const prodotti = normalizzaVociElencoMinistero(elenco);
+  return cercaProdottiEtichetta(query, { prodotti });
+}
+
+/** Converte le tuple open data in oggetti usati dalla ricerca. */
+export function normalizzaVociElencoMinistero(elenco) {
+  const grezze = elenco && Array.isArray(elenco.prodotti)
+    ? elenco.prodotti
+    : (Array.isArray(elenco) ? elenco : []);
+  return grezze.map((row) => {
+    if (!row) return null;
+    if (Array.isArray(row)) {
+      return {
+        numero_registrazione: row[0],
+        nome_prodotto: row[1],
+        stato: row[2] || '',
+        scadenza: row[3] || '',
+        decorrenza_revoca: row[4] || '',
+        attivita: row[5] || '',
+        sostanze: row[6] || ''
+      };
+    }
+    return {
+      numero_registrazione: row.numero_registrazione || row.numeroRegistrazione || '',
+      nome_prodotto: row.nome_prodotto || row.nomeProdotto || row.denominazione || '',
+      stato: row.stato || '',
+      scadenza: row.scadenza || row.dataScadenzaAutorizzazione || '',
+      decorrenza_revoca: row.decorrenza_revoca || row.dataDecorrenzaRevoca || '',
+      attivita: row.attivita || '',
+      sostanze: row.sostanze || ''
+    };
+  }).filter((p) => p && (p.nome_prodotto || p.numero_registrazione));
+}
+
+/** Voce elenco per numero di registrazione (lazy: riceve elenco già caricato). */
+export function voceElencoPerNumero(numero, elenco) {
+  const id = numeroFileEtichetta(numero);
+  if (!id) return null;
+  const prodotti = normalizzaVociElencoMinistero(elenco);
+  return prodotti.find((p) => numeroFileEtichetta(p.numero_registrazione) === id) || null;
 }
 
 function specUnita(unita) {
@@ -559,7 +650,55 @@ function controllaDoseHa(riga, rigaEtichetta, motivi) {
   return true;
 }
 
-function controllaDoseHl(trattamento, riga, rigaEtichetta, motivi) {
+/**
+ * Volume d'acqua di riferimento (hl/ha) se ricavabile da dose/ha e dose/hl della stessa riga,
+ * oppure dal campo volume_acqua.
+ * @returns {number|null}
+ */
+export function volumeAcquaRiferimentoHlDaEtichetta(rigaEtichetta) {
+  if (!rigaEtichetta) return null;
+  const volumi = Array.isArray(rigaEtichetta.volume_acqua) ? rigaEtichetta.volume_acqua : [];
+  for (let i = 0; i < volumi.length; i++) {
+    const v = volumi[i];
+    if (!v) continue;
+    const min = numeroFinito(v.min);
+    const max = numeroFinito(v.max);
+    const n = min != null ? min : max;
+    if (n == null) continue;
+    if (min != null && max != null && Math.abs(min - max) > 1e-9) continue;
+    const unita = String(v.unita || 'l/ha').toLowerCase().replace(/\s+/g, '');
+    if (unita === 'hl/ha' || unita === 'ettolitri/ha') return n;
+    if (unita === 'l/ha' || unita === 'lt/ha' || unita === 'litri/ha') return n / 100;
+  }
+  const doseHa = (rigaEtichetta.dose_ha || []).map(voceUtile).filter((v) => v && (v.min != null || v.max != null));
+  const doseHl = (rigaEtichetta.dose_hl || []).map(voceUtile).filter((v) => v && (v.min != null || v.max != null));
+  if (!doseHa.length || !doseHl.length) return null;
+  const ha = doseHa[0];
+  const hl = doseHl[0];
+  const specHa = specUnita(ha.unita || 'kg/ha');
+  const specHl = specUnita(hl.unita || 'g/hl');
+  if (!specHa || !specHl || specHa.fam !== specHl.fam) return null;
+  const midHa = ((ha.min != null ? Number(ha.min) : Number(ha.max))
+    + (ha.max != null ? Number(ha.max) : Number(ha.min))) / 2;
+  const midHl = ((hl.min != null ? Number(hl.min) : Number(hl.max))
+    + (hl.max != null ? Number(hl.max) : Number(hl.min))) / 2;
+  const baseHa = midHa * specHa.fattore;
+  const baseHl = midHl * specHl.fattore;
+  if (!(baseHl > 0) || !Number.isFinite(baseHa)) return null;
+  const rif = baseHa / baseHl;
+  if (!Number.isFinite(rif) || rif <= 0) return null;
+  return Math.round(rif * 100) / 100;
+}
+
+function etichettaHaDosePerEttaro(rigaEtichetta) {
+  const voci = (rigaEtichetta && rigaEtichetta.dose_ha) || [];
+  return voci.some((v) => {
+    const u = voceUtile(v);
+    return u && (u.min != null || u.max != null);
+  });
+}
+
+function controllaDoseHl(trattamento, riga, rigaEtichetta, motivi, doseHaOk) {
   const voci = (rigaEtichetta.dose_hl || []).map(voceUtile).filter((v) => v && (v.min != null || v.max != null));
   if (!voci.length) return;
   const hl = numeroFinito(trattamento && trattamento.acquaEttolitriPerEttaro);
@@ -600,11 +739,31 @@ function controllaDoseHl(trattamento, riga, rigaEtichetta, motivi) {
     const spec = confrontabili[0].spec;
     const vis = perHl / spec.fattore;
     const unita = confrontabili[0].voce.unita || (unitaBreve(spec) + '/hl');
+    const intervallo = testoIntervallo(confrontabili.map((c) => c.voce));
+    // Se c'è già la dose/ha in etichetta e la dose/ha della riga è ok → solo avviso giallo.
+    // Rosso per g/hl solo quando l'etichetta dà solo la dose per ettolitro.
+    const soloHl = !etichettaHaDosePerEttaro(rigaEtichetta);
+    if (!soloHl && doseHaOk) {
+      const rif = volumeAcquaRiferimentoHlDaEtichetta(rigaEtichetta);
+      const mid = confrontabili.reduce((acc, c) => {
+        const a = c.baseMin != null ? c.baseMin : c.baseMax;
+        const b = c.baseMax != null ? c.baseMax : c.baseMin;
+        return acc + (((a != null ? a : 0) + (b != null ? b : 0)) / 2);
+      }, 0) / confrontabili.length;
+      const piuConcentrato = perHl > mid;
+      let testo = 'Con ' + formattaNumeroIt(hl) + ' hl/ha d\'acqua il prodotto è '
+        + (piuConcentrato ? 'più concentrato' : 'più diluito')
+        + ' di quanto indica l\'etichetta (' + intervallo;
+      if (rif != null) testo += ', riferiti a ' + formattaNumeroIt(rif) + ' hl/ha';
+      testo += '). Controlla l\'etichetta.';
+      motivi.push(motivo('dose_hl_fuori', 'giallo', 'doseHl', testo));
+      return;
+    }
     motivi.push(motivo(
       'dose_hl_fuori',
       'rosso',
       'doseHl',
-      'Dose ' + formattaNumeroIt(vis) + ' ' + unita + " fuori dall'intervallo d'etichetta (" + testoIntervallo(confrontabili.map((c) => c.voce)) + ')'
+      'Dose ' + formattaNumeroIt(vis) + ' ' + unita + " fuori dall'intervallo d'etichetta (" + intervallo + ')'
     ));
     return;
   }
@@ -880,11 +1039,14 @@ function controllaStato(input, motivi) {
           'Prodotto ' + parola + (dal ? ' dal ' + dal : '') + ': smaltimento scorte fino al ' + formattaDataIt(smaltimento)
         ));
       } else {
+        const inPianificazione = !!(input.controlli && input.controlli.carenza === false);
         motivi.push(motivo(
           'prodotto_' + parola,
           'rosso',
           null,
-          'Prodotto ' + parola + (dal ? ' dal ' + dal : '') + ': il trattamento è del ' + quandoTrattamento
+          inPianificazione
+            ? ('Prodotto ' + parola + (dal ? ' dal ' + dal : '') + ': non si può usare')
+            : ('Prodotto ' + parola + (dal ? ' dal ' + dal : '') + ': il trattamento è del ' + quandoTrattamento)
         ));
       }
     } else {
@@ -955,12 +1117,17 @@ export function valutaConformitaEtichetta(input = {}) {
     trovato.blocco.testo = AIUTO_SCHEDA_ETICHETTA_MANCANTE;
   }
   let doseOk = false;
-  if (trovato.blocco) motivi.push(trovato.blocco);
+  if (trovato.blocco) {
+    if (trovato.blocco.codice === 'scheda_mancante' && input.riconoscimento === 'senza_json') {
+      trovato.blocco.testo = MSG_SCHEDA_NON_ANCORA_DISPONIBILE;
+    }
+    motivi.push(trovato.blocco);
+  }
   if (trovato.riga) {
     const rigaDose = rigaConUnita(input.riga || {}, [trovato.riga], motivi);
     const bloccoUnita = motivi.some((m) => m.codice === 'unita_mancante');
     if (!bloccoUnita) doseOk = controllaDoseHa(rigaDose, trovato.riga, motivi);
-    controllaDoseHl(input.trattamento || {}, rigaDose, trovato.riga, motivi);
+    controllaDoseHl(input.trattamento || {}, rigaDose, trovato.riga, motivi, doseOk);
     if (!(input.controlli && input.controlli.carenza === false)) {
       controllaCarenza(input.trattamento || {}, trovato.riga, input.dataRaccolta, motivi);
     }
@@ -975,7 +1142,7 @@ export function valutaConformitaEtichetta(input = {}) {
       gruppi.forEach((gruppo) => {
         const locali = [];
         const ok = controllaDoseHa(rigaDose, gruppo[0], locali);
-        controllaDoseHl(input.trattamento || {}, rigaDose, gruppo[0], locali);
+        controllaDoseHl(input.trattamento || {}, rigaDose, gruppo[0], locali, ok);
         if (!ok || locali.some((m) => m.colore === 'rosso' || m.colore === 'giallo' || m.colore === 'grigio')) tuttiOk = false;
         const prefisso = prefissoAvversita(gruppo);
         locali.forEach((m) => {
@@ -1118,11 +1285,38 @@ export async function caricaPacchettoPerRighe(righe, anagraficaDi) {
   const numeri = (righe || []).map((riga) => numeroRegistrazioneRiga(riga, anag(riga), indice)).filter(Boolean);
   const pacchetto = await caricaSchedeRegistrazione(numeri);
   pacchetto.indice = indice;
+  pacchetto.elenco = null;
+  const senzaScheda = numeri.some((n) => !pacchetto.schede || !pacchetto.schede.get(n));
+  if (senzaScheda) {
+    try {
+      pacchetto.elenco = await caricaElencoProdottiMinistero();
+    } catch (e) {
+      pacchetto.elenco = null;
+    }
+  }
   return pacchetto;
+}
+
+function statoDaVoceElenco(voce) {
+  if (!voce) return null;
+  const stato = String(voce.stato || '').trim();
+  if (!stato && !voce.scadenza && !voce.decorrenza_revoca) return null;
+  const cls = classificaStatoAmministrativo(stato);
+  return {
+    stato,
+    dataScadenzaAutorizzazione: voce.scadenza || '',
+    dataDecorrenzaRevoca: (cls === 'revocato' || cls === 'sospeso')
+      ? (voce.decorrenza_revoca || '')
+      : (voce.decorrenza_revoca || ''),
+    dataDecretoRevoca: '',
+    deroga: null,
+    smaltimentoScorteFino: null
+  };
 }
 
 export function legamiScheda(pacchetto, anagraficaDi) {
   const indice = pacchetto && pacchetto.indice;
+  const elenco = pacchetto && pacchetto.elenco;
   const anag = typeof anagraficaDi === 'function' ? anagraficaDi : () => null;
   const schede = pacchetto && pacchetto.schede;
   return {
@@ -1133,7 +1327,10 @@ export function legamiScheda(pacchetto, anagraficaDi) {
       return schede.get(n) || null;
     },
     statoPerRiga(riga) {
-      return statoProdottoDaAnagrafica(anag(riga) || riga);
+      const daAnag = statoProdottoDaAnagrafica(anag(riga) || riga);
+      if (daAnag) return daAnag;
+      const n = numeroRegistrazioneRiga(riga, anag(riga), indice);
+      return statoDaVoceElenco(voceElencoPerNumero(n, elenco));
     },
     riconoscimentoPerRiga(riga) {
       const n = numeroRegistrazioneRiga(riga, anag(riga), indice);

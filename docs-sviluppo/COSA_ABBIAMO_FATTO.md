@@ -1,6 +1,17 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-14 — Hotfix backtick prompt trattamenti in functions/index.js.**
+**Ultimo aggiornamento documentazione: 2026-12-16 — Fix dosi e ricerca miscela + elenco Ministero.**
+
+## 2026-12-16 — Fix dosi e ricerca miscela (g/hl, acqua, elenco Ministero)
+
+Su `fix/dosi-ricerca-miscela` da `3da32436` (PR verso develop). Nessun merge, nessun deploy. Solo sito: niente functions/rules/`simulator/manifest.json`.
+
+- Dose/hl: se la dose/ha è in fascia, g/hl fuori → solo giallo (con volume di riferimento se ricavabile); rosso g/hl solo se l’etichetta ha solo dose/hl.
+- Svuotare un campo acqua svuota anche l’altro; semaforo mostra «In controllo…» invece del risultato vecchio.
+- Ricerca stretta (parola distintiva + tutte le parole; «st»≠«star»; gold/star/… da sole non bastano).
+- Elenco Ministero `shared/data/fitofarmaci-etichette/elenco-prodotti.json` (17754, lazy); fallback dopo `indice.json`; senza scheda → grigio; revocato → rosso «non si può usare».
+- «Da etichetta» mostra la condizione della fascia (es. MICROTHIOL 2 kg/ha).
+- Test: `tests/dosi-ricerca-miscela.test.js` + aggiornamenti conformita/miscela.
 
 ## 2026-12-14 — Hotfix: backtick in SYSTEM_INSTRUCTION_ADVANCED (deploy tonyAsk)
 
