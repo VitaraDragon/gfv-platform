@@ -16,19 +16,19 @@ import {
   messaggiUnici
 } from './registro-trattamenti.js';
 import { htmlCardProdottoAgganciato, htmlPannelloOpenData, valoreInputNumerico } from './registro-trattamenti-form.js';
-import {
-  cercaProdottiEtichetta,
-  cercaProdottiElencoMinistero
-} from './registro-trattamenti-conformita.js';
+import { cercaProdottiSuggerimenti, cercaProdottiUnificata } from './registro-trattamenti-conformita.js';
+import { classificaStatoAmministrativo } from './registro-trattamenti-fonte.js';
 import {
   caricaIndiceEtichette,
   caricaElencoProdottiMinistero,
+  caricaColtureProdotti,
   caricaSchedaEtichetta,
   caricaVocabolarioColture,
   numeroFileEtichetta,
   preparaEtichetta,
   righePerColtura
 } from './registro-trattamenti-etichetta.js';
+import { categoriaColturaPerRicercaProdotti } from './coltura-terreno.js';
 import { moduloTrattamentiAttivoNota } from './modulo-trattamenti-gate.js';
 
 function esc(value) {
@@ -756,8 +756,20 @@ function vociIndice(lista) {
       : '',
     dataDecorrenzaRevoca: p && (p.decorrenza_revoca || p.dataDecorrenzaRevoca)
       ? String(p.decorrenza_revoca || p.dataDecorrenzaRevoca)
-      : ''
+      : '',
+    haScheda: !!(p && p.haScheda),
+    adattoColtura: !!(p && p.adattoColtura),
+    categoriaColtura: p && p.categoriaColtura ? String(p.categoriaColtura) : ''
   })).filter((p) => p.denominazione || p.numeroRegistrazione);
+}
+
+function terrenoLavoroDalForm(state) {
+  const terrenoId = document.getElementById('lavoro-terreno')?.value || '';
+  if (!terrenoId) return null;
+  const sorgente = state
+    || (typeof window !== 'undefined' ? window.lavoriState : null)
+    || {};
+  return (sorgente.terreniList || []).find((t) => t && t.id === terrenoId) || null;
 }
 
 function disegnaSceltaIndice(nome) {
@@ -768,33 +780,122 @@ function disegnaSceltaIndice(nome) {
   }));
 }
 
+async function caricaContestoRicercaProdotti() {
+  const [indice, elenco, mappaColture] = await Promise.all([
+    caricaIndiceEtichette(),
+    caricaElencoProdottiMinistero(),
+    caricaColtureProdotti()
+  ]);
+  const categoriaTerreno = categoriaColturaPerRicercaProdotti(terrenoLavoroDalForm());
+  return { indice, elenco, mappaColture, categoriaTerreno };
+}
+
 async function cercaEDisegna(nome) {
   const richiesto = String(nome || '').trim();
   if (!richiesto) {
     scriviEsitoLavoro('<p>Indica prima il nome del prodotto.</p>');
     return;
   }
-  scriviEsitoLavoro('<p>Cerco il prodotto nell\'indice delle etichette…</p>');
-  let indice = { prodotti: [] };
+  scriviEsitoLavoro('<p>Cerco il prodotto nelle schede e nell\'elenco del Ministero…</p>');
+  let contesto;
   try {
-    indice = await caricaIndiceEtichette();
+    contesto = await caricaContestoRicercaProdotti();
   } catch (e) {
     scriviEsitoLavoro('<p>L\'indice delle etichette non si legge. Non invento numero, titolare o stato.</p>');
     return;
   }
-  let trovati = cercaProdottiEtichetta(richiesto, indice);
-  // Se le schede con le dosi non bastano, elenco completo Ministero (una volta sola).
-  if (!trovati.length) {
-    scriviEsitoLavoro('<p>Cerco anche nell\'elenco dei prodotti del Ministero…</p>');
-    try {
-      const elenco = await caricaElencoProdottiMinistero();
-      trovati = cercaProdottiElencoMinistero(richiesto, elenco);
-    } catch (e) {
-      trovati = [];
-    }
-  }
+  const trovati = cercaProdottiUnificata(richiesto, contesto.indice, contesto.elenco, {
+    categoriaTerreno: contesto.categoriaTerreno,
+    mappaColture: contesto.mappaColture
+  });
   prodottiLeggiScheda = vociIndice(trovati);
   disegnaSceltaIndice(richiesto);
+}
+
+function assicuratiBoxSuggerimentiNome() {
+  let box = document.getElementById('lavoro-miscela-nome-suggerimenti');
+  if (box) return box;
+  const nomeCampo = document.getElementById('lavoro-miscela-nome');
+  if (!nomeCampo || !nomeCampo.parentNode) return null;
+  box = document.createElement('div');
+  box.id = 'lavoro-miscela-nome-suggerimenti';
+  box.setAttribute('role', 'listbox');
+  box.style.cssText = 'display:none;margin-top:6px;border:1px solid #ccc;border-radius:6px;background:#fff;max-height:220px;overflow:auto;';
+  nomeCampo.parentNode.insertBefore(box, nomeCampo.nextSibling);
+  return box;
+}
+
+function nascondiSuggerimentiNome() {
+  const box = document.getElementById('lavoro-miscela-nome-suggerimenti');
+  if (!box) return;
+  box.style.display = 'none';
+  box.innerHTML = '';
+}
+
+function dataStatoSuggerimento(prodotto) {
+  const cls = classificaStatoAmministrativo(prodotto && prodotto.stato);
+  if (cls === 'scaduto') {
+    return String(prodotto.dataScadenzaAutorizzazione || '').trim();
+  }
+  if (cls === 'revocato' || cls === 'sospeso') {
+    return String(prodotto.dataDecorrenzaRevoca || '').trim();
+  }
+  return '';
+}
+
+function disegnaSuggerimentiNome(lista) {
+  const box = assicuratiBoxSuggerimentiNome();
+  if (!box) return;
+  if (!lista.length) {
+    nascondiSuggerimentiNome();
+    return;
+  }
+  prodottiLeggiScheda = vociIndice(lista);
+  box.innerHTML = prodottiLeggiScheda.map((p, i) => {
+    const cls = classificaStatoAmministrativo(p.stato);
+    const bloccato = cls === 'revocato' || cls === 'scaduto' || cls === 'sospeso';
+    const quando = dataStatoSuggerimento(p);
+    const note = [];
+    if (p.haScheda) note.push('dosi disponibili');
+    if (p.adattoColtura && p.categoriaColtura) note.push('per ' + p.categoriaColtura);
+    if (bloccato) {
+      const etichetta = cls === 'revocato' ? 'Revocato' : (cls === 'scaduto' ? 'Scaduto' : 'Sospeso');
+      note.push(etichetta + (quando ? ' ' + quando : ''));
+    }
+    const colore = bloccato ? 'color:#b00020;' : '';
+    return '<button type="button" role="option" data-scegli-suggerimento="' + i + '" style="display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #eee;padding:8px 10px;background:#fff;cursor:pointer;' + colore + '">'
+      + esc([p.denominazione, p.numeroRegistrazione ? 'n. ' + p.numeroRegistrazione : ''].filter(Boolean).join(' — '))
+      + (note.length ? ' <span style="font-size:12px;opacity:0.85;">(' + esc(note.join(' · ')) + ')</span>' : '')
+      + '</button>';
+  }).join('');
+  box.style.display = 'block';
+}
+
+let timerSuggerimentiNome = null;
+let richiestaSuggerimenti = 0;
+
+async function aggiornaSuggerimentiNome(testo) {
+  const grezzo = String(testo || '').trim();
+  if (grezzo.length < 3) {
+    nascondiSuggerimentiNome();
+    return;
+  }
+  const ticket = ++richiestaSuggerimenti;
+  let contesto;
+  try {
+    contesto = await caricaContestoRicercaProdotti();
+  } catch (e) {
+    nascondiSuggerimentiNome();
+    return;
+  }
+  if (ticket !== richiestaSuggerimenti) return;
+  const trovati = cercaProdottiSuggerimenti(grezzo, contesto.indice, contesto.elenco, {
+    categoriaTerreno: contesto.categoriaTerreno,
+    mappaColture: contesto.mappaColture,
+    limite: 10
+  });
+  if (ticket !== richiestaSuggerimenti) return;
+  disegnaSuggerimentiNome(trovati);
 }
 
 function scriviNomeScelto(nodo, nomeScheda) {
@@ -979,11 +1080,31 @@ export function attaccaLeggiSchedaLavoro() {
   section.dataset.leggiScheda = '1';
   const nomeCampo = document.getElementById('lavoro-miscela-nome');
   if (nomeCampo) {
-    nomeCampo.addEventListener('input', () => staccaLegameSeNomeDiverso(nomeCampo));
+    nomeCampo.addEventListener('input', () => {
+      staccaLegameSeNomeDiverso(nomeCampo);
+      if (timerSuggerimentiNome) clearTimeout(timerSuggerimentiNome);
+      const testo = nomeCampo.value || '';
+      timerSuggerimentiNome = setTimeout(() => {
+        aggiornaSuggerimentiNome(testo);
+      }, 180);
+    });
+    nomeCampo.addEventListener('blur', () => {
+      // Lascia il click sul suggerimento completarsi prima di chiudere.
+      setTimeout(() => nascondiSuggerimentiNome(), 150);
+    });
   }
   section.addEventListener('click', (evento) => {
     const nodo = evento.target && evento.target.closest ? evento.target : null;
     if (!nodo || !nodo.closest) return;
+    const suggerimento = nodo.closest('[data-scegli-suggerimento]');
+    if (suggerimento && section.contains(suggerimento)) {
+      const indice = Number(suggerimento.getAttribute('data-scegli-suggerimento'));
+      const prodotto = prodottiLeggiScheda[indice];
+      nascondiSuggerimentiNome();
+      rigaLeggiScheda = null;
+      applicaProdottoScelto(prodotto);
+      return;
+    }
     const scegli = nodo.closest('[data-scegli-prodotto]');
     if (scegli && section.contains(scegli)) {
       const indice = Number(scegli.getAttribute('data-scegli-prodotto'));
@@ -1012,6 +1133,7 @@ export function attaccaLeggiSchedaLavoro() {
         : '';
       nome = nomeMag || String(document.getElementById('lavoro-miscela-nome')?.value || '').trim();
     }
+    nascondiSuggerimentiNome();
     cercaEDisegna(nome);
   });
 }
