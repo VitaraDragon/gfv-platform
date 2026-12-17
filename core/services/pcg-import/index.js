@@ -32,6 +32,12 @@ export {
 } from './pcg-overlap.js';
 export { buildProposteImport, buildPropostaRiga } from './pcg-propose.js';
 export {
+  trovaIncompletiSenzaTerreno,
+  contaRiepilogoProposte,
+  testoRiepilogoProposte,
+  messaggioAppezzamentiSenzaTerreno
+} from './pcg-summary.js';
+export {
   applyProposteImport,
   buildNuovoTerrenoPayload,
   buildUpdatePayload,

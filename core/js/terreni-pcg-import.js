@@ -9,7 +9,11 @@ import {
   AZIONE_NUOVO,
   AZIONE_ABBINA,
   AZIONE_IGNORA,
-  AZIONE_CONTROLLA
+  AZIONE_CONTROLLA,
+  trovaIncompletiSenzaTerreno,
+  contaRiepilogoProposte,
+  testoRiepilogoProposte,
+  messaggioAppezzamentiSenzaTerreno
 } from '../services/pcg-import/index.js';
 
 let state = {
@@ -284,39 +288,95 @@ function onRowChange(row) {
     else badge.textContent = 'da controllare';
   }
 
+  if (!isRigaIncompleta(p)) {
+    row.classList.remove('pcg-row-incomplete');
+  }
+
   updateSummary();
 }
 
 function updateSummary() {
   const summary = document.getElementById('pcg-summary');
   if (!summary) return;
-  let creati = 0;
-  let abbinati = 0;
-  let ignorati = 0;
-  state.proposte.forEach((p) => {
-    if (!p.selezionato || p.azione === AZIONE_IGNORA) {
-      ignorati += 1;
-      return;
-    }
-    if (p.azione === AZIONE_NUOVO) creati += 1;
-    else if (p.terrenoId) abbinati += 1;
-    else ignorati += 1;
+  summary.textContent = testoRiepilogoProposte(contaRiepilogoProposte(state.proposte));
+}
+
+/**
+ * Avviso a comparsa (sopra tutto), un solo pulsante «Ho capito».
+ * Usa il dialogo di conferma dell'app nascondendo Annulla solo per questo passaggio.
+ * @param {string} message
+ */
+async function showBlockAlert(message) {
+  const { showConfirmDialog } = await import('../../shared/js/confirm-dialog.js');
+  let cancelBtn = null;
+  let prevDisplay = '';
+  try {
+    await showConfirmDialog({
+      title: 'Non posso ancora salvare',
+      message,
+      confirmLabel: 'Ho capito',
+      icon: '⚠️',
+      prepare: () => {
+        cancelBtn = document.getElementById('gfv-confirm-cancel');
+        if (cancelBtn) {
+          prevDisplay = cancelBtn.style.display;
+          cancelBtn.style.display = 'none';
+        }
+        const ok = document.getElementById('gfv-confirm-ok');
+        if (ok) ok.focus();
+      }
+    });
+  } finally {
+    cancelBtn = document.getElementById('gfv-confirm-cancel');
+    if (cancelBtn) cancelBtn.style.display = prevDisplay || '';
+  }
+}
+
+function clearIncompleteHighlights() {
+  document.querySelectorAll('#pcg-rows .pcg-row.pcg-row-incomplete').forEach((el) => {
+    el.classList.remove('pcg-row-incomplete');
   });
-  summary.textContent = `In conferma: ${creati} da creare, ${abbinati} da abbinare, ${ignorati} da lasciare stare.`;
+}
+
+/**
+ * Evidenzia le righe incomplete e scorri sulla prima.
+ * @param {Array<object>} incompleti
+ */
+function highlightIncompleteRows(incompleti) {
+  clearIncompleteHighlights();
+  const ids = new Set(
+    (incompleti || []).map((p) => state.proposte.indexOf(p)).filter((i) => i >= 0)
+  );
+  let firstEl = null;
+  document.querySelectorAll('#pcg-rows .pcg-row').forEach((row) => {
+    const idx = Number(row.getAttribute('data-pcg-idx'));
+    if (!ids.has(idx)) return;
+    row.classList.add('pcg-row-incomplete');
+    if (!firstEl) firstEl = row;
+  });
+  if (firstEl && typeof firstEl.scrollIntoView === 'function') {
+    firstEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+function isRigaIncompleta(p) {
+  return (
+    p &&
+    p.selezionato &&
+    (p.azione === AZIONE_ABBINA || p.azione === AZIONE_CONTROLLA) &&
+    !p.terrenoId
+  );
 }
 
 async function confirmImport(deps) {
   if (state.busy || !state.proposte.length) return;
 
-  // Righe "abbina" senza terreno → blocca
-  const incompleti = state.proposte.filter(
-    (p) =>
-      p.selezionato &&
-      (p.azione === AZIONE_ABBINA || p.azione === AZIONE_CONTROLLA) &&
-      !p.terrenoId
-  );
+  const incompleti = trovaIncompletiSenzaTerreno(state.proposte);
   if (incompleti.length) {
-    setError('Per alcune righe hai scelto «abbina» ma non hai indicato il terreno. Completa o metti «da ignorare».');
+    setError('');
+    const msg = messaggioAppezzamentiSenzaTerreno(incompleti);
+    await showBlockAlert(msg);
+    highlightIncompleteRows(incompleti);
     return;
   }
 
@@ -327,6 +387,7 @@ async function confirmImport(deps) {
     confirmBtn.textContent = 'Sto salvando…';
   }
   setError('');
+  clearIncompleteHighlights();
 
   try {
     const result = await applyProposteImport(state.proposte);
@@ -338,13 +399,22 @@ async function confirmImport(deps) {
     parti.push(`${result.ignorati} lasciati stare`);
     let msg = `Fatto: ${parti.join(', ')}.`;
     if (result.errori && result.errori.length) {
-      msg += ` Attenzione: ${result.errori.length} righe non salvate (${result.errori[0].messaggio}).`;
+      const errMsg =
+        result.errori[0].messaggio ||
+        'Qualche riga non è stata salvata. Controlla e riprova.';
+      await showBlockAlert(
+        `Il salvataggio si è fermato: ${errMsg}`
+      );
+      if (deps.showAlert) deps.showAlert(msg, 'warning');
+      return;
     }
-    if (deps.showAlert) deps.showAlert(msg, result.errori?.length ? 'warning' : 'success');
+    if (deps.showAlert) deps.showAlert(msg, 'success');
     closeModal();
   } catch (err) {
     console.error('PCG import confirm:', err);
-    setError(err.message || 'Salvataggio non riuscito.');
+    const msg = err.message || 'Salvataggio non riuscito.';
+    setError(msg);
+    await showBlockAlert(msg);
   } finally {
     state.busy = false;
     if (confirmBtn) {
