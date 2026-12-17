@@ -50,7 +50,10 @@ import {
   AZIONE_NUOVO,
   AZIONE_ABBINA,
   AZIONE_IGNORA,
-  AZIONE_CONTROLLA
+  AZIONE_CONTROLLA,
+  contaRiepilogoProposte,
+  testoRiepilogoProposte,
+  messaggioAppezzamentiSenzaTerreno
 } from '../core/services/pcg-import/index.js';
 import {
   togliZeriIniziali,
@@ -155,11 +158,13 @@ describe('PCG lettura file mappa (campi CAA reali)', () => {
 });
 
 describe('PCG particelle', () => {
-  test('togli zeri e capitalizza comune', () => {
+  test('togli zeri e capitalizza comune (anche più parole)', () => {
     expect(togliZeriIniziali('00044')).toBe('44');
     expect(togliZeriIniziali('183')).toBe('183');
     expect(capitalizzaComune('faenza')).toBe('Faenza');
     expect(capitalizzaComune('BRISIGHELLA')).toBe('Brisighella');
+    expect(capitalizzaComune('castel bolognese')).toBe('Castel Bolognese');
+    expect(capitalizzaComune('RIOLO TERME')).toBe('Riolo Terme');
   });
 
   test('csv: zeri tolti, comune capitalizzato, nome 74', async () => {
@@ -330,7 +335,41 @@ describe('PCG sovrapposizione e proposte', () => {
     expect(proposte.find((p) => p.idAppezzamento === '74').azione).toBe(AZIONE_NUOVO);
     expect(proposte.find((p) => p.idAppezzamento === '73').terrenoNome).toBe('pinot');
     expect(proposte.find((p) => p.idAppezzamento === '99').azione).toBe(AZIONE_IGNORA);
-    expect(proposte.find((p) => p.idAppezzamento === '71').azione).toBe(AZIONE_CONTROLLA);
+    const p71 = proposte.find((p) => p.idAppezzamento === '71');
+    expect(p71.azione).toBe(AZIONE_CONTROLLA);
+    expect(p71.selezionato).toBe(false);
+  });
+
+  test('riepilogo conta a parte le righe spuntate senza terreno', () => {
+    const c = contaRiepilogoProposte([
+      { selezionato: true, azione: AZIONE_NUOVO },
+      { selezionato: true, azione: AZIONE_ABBINA, terrenoId: 't1' },
+      {
+        selezionato: true,
+        azione: AZIONE_CONTROLLA,
+        terrenoId: null,
+        idAppezzamento: '71'
+      },
+      { selezionato: false, azione: AZIONE_CONTROLLA, idAppezzamento: '70' },
+      { selezionato: false, azione: AZIONE_IGNORA }
+    ]);
+    expect(c.creati).toBe(1);
+    expect(c.abbinati).toBe(1);
+    expect(c.aspettanoTerreno).toBe(1);
+    expect(c.ignorati).toBe(2);
+    expect(testoRiepilogoProposte(c)).toContain(
+      '1 appezzamento aspetta che tu scelga il terreno'
+    );
+    expect(testoRiepilogoProposte(c)).not.toMatch(/aspettano.*da lasciare stare/);
+    expect(messaggioAppezzamentiSenzaTerreno([{ idAppezzamento: '71' }])).toBe(
+      "L'appezzamento 71 è spuntato, ma non hai ancora scelto a quale terreno abbinarlo. Scegli il terreno, oppure togli la spunta se non vuoi portarlo dentro."
+    );
+    expect(
+      messaggioAppezzamentiSenzaTerreno([
+        { idAppezzamento: '71' },
+        { idAppezzamento: '72' }
+      ])
+    ).toContain('Gli appezzamenti 71 e 72 sono spuntati');
   });
 
   test('terreni cliente e archiviati esclusi dal match', async () => {

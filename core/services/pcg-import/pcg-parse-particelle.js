@@ -284,12 +284,16 @@ export function togliZeriIniziali(raw) {
   return stripped === '' ? '0' : stripped;
 }
 
-/** faenza → Faenza (prima lettera maiuscola). */
+/** faenza → Faenza; castel bolognese → Castel Bolognese (ogni parola). */
 export function capitalizzaComune(raw) {
   if (raw == null || raw === '') return '';
   const s = String(raw).trim();
   if (!s) return '';
-  return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+  return s
+    .split(/\s+/)
+    .map((w) => (w ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : ''))
+    .filter(Boolean)
+    .join(' ');
 }
 
 function parseNumeroIt(raw) {

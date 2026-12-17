@@ -1,6 +1,15 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-17 — Correzioni import PCG (PR #706) dopo file CAA reali.**
+**Ultimo aggiornamento documentazione: 2026-12-17 — Import PCG: avviso a comparsa se il salvataggio si blocca.**
+
+## 2026-12-17 — Import PCG: avviso a comparsa se il salvataggio si blocca
+
+Su `fix/import-pcg-avviso-blocco` da `origin/develop` (`82123610`). PR verso develop. Nessun merge, nessun deploy. Solo sito.
+
+- Conferma bloccata (appezzamento spuntato senza terreno): dialogo centrato «Ho capito», poi scroll + bordo rosso sulla riga; stesso per errori di scrittura.
+- «Da controllare» parte senza spunta; riepilogo conta a parte «aspetta che tu scelga il terreno».
+- `capitalizzaComune` mette la maiuscola a ogni parola (es. Castel Bolognese).
+- Test: `tests/pcg-import.test.js`.
 
 ## 2026-12-17 — Correzioni import PCG (PR #706) dopo file CAA reali
 
