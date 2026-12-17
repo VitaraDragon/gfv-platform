@@ -123,7 +123,7 @@ export async function buildPropostaRiga(app, terreni, colture) {
     return {
       ...base,
       azione: AZIONE_CONTROLLA,
-      selezionato: true,
+      selezionato: false,
       etichettaProposta: 'da controllare'
     };
   }
