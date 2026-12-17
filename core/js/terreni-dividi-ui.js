@@ -284,7 +284,7 @@ async function confirmDividi(terreno) {
   const ok = await showConfirmDialog({
     title: 'Dividi terreno',
     message: MESSAGGIO_CONFERMA_DIVIDI,
-    confirmLabel: 'Confermi',
+    confirmLabel: 'Conferma',
     cancelLabel: 'Annulla'
   });
   if (!ok) return;

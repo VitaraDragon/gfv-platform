@@ -12,6 +12,12 @@ import { aggiornaStoricoColture } from '../../shared/js/effetti-salvataggio-terr
 export const MESSAGGIO_LINEA_NON_TAGLIA =
   "La linea deve attraversare tutto il terreno, da un bordo all'altro";
 
+export const MESSAGGIO_TAGLIO_PIU_DI_DUE =
+  'La linea taglia il terreno in più di due parti: tracciala in un punto dove lo divide in due.';
+
+export const MESSAGGIO_DIVIDI_NON_DISPONIBILE =
+  'Non riesco a dividere il terreno adesso: ricarica la pagina e riprova.';
+
 export const MESSAGGIO_CONFERMA_DIVIDI =
   'Il terreno resterà con i suoi lavori e il suo storico. La parte nuova partirà senza storico. Confermi?';
 
@@ -216,7 +222,7 @@ export async function dividiPoligonoConLinea(polygonCoords, linePoints, pcLib) {
 
   const pc = pcLib || (await loadPolygonClipping());
   if (!pc || typeof pc.difference !== 'function') {
-    return { ok: false, error: 'Calcolo del taglio non disponibile' };
+    return { ok: false, error: MESSAGGIO_DIVIDI_NON_DISPONIBILE };
   }
 
   const extended = estendiLineaOltrePoligono(linePoints, poly);
@@ -245,11 +251,6 @@ export async function dividiPoligonoConLinea(polygonCoords, linePoints, pcLib) {
   }
 
   const rings = multiToRings(diff);
-  if (rings.length < 2) {
-    return { ok: false, error: MESSAGGIO_LINEA_NON_TAGLIA };
-  }
-
-  // Se il taglio produce più di 2 pezzi (poligoni concavi), tieni i due più grandi
   const parti = rings
     .map((ring) => {
       const superficieHa = areaHa(ring);
@@ -265,23 +266,18 @@ export async function dividiPoligonoConLinea(polygonCoords, linePoints, pcLib) {
   if (parti.length < 2) {
     return { ok: false, error: MESSAGGIO_LINEA_NON_TAGLIA };
   }
-
-  const due = parti.slice(0, 2);
-  // Un taglio vero lascia due pezzi entrambi nettamente più piccoli dell'originale
-  if (
-    due[0].superficieHa > areaOriginaleHa * 0.98 ||
-    due[1].superficieHa > areaOriginaleHa * 0.98
-  ) {
-    return { ok: false, error: MESSAGGIO_LINEA_NON_TAGLIA };
+  if (parti.length > 2) {
+    return { ok: false, error: MESSAGGIO_TAGLIO_PIU_DI_DUE };
   }
-  const somma = due[0].superficieHa + due[1].superficieHa;
+
+  const somma = parti[0].superficieHa + parti[1].superficieHa;
   const relErr = Math.abs(somma - areaOriginaleHa) / areaOriginaleHa;
-  // La striscia toglie un filo d'erba: tolleranza un po' più larga del test di somma
-  if (relErr > 0.05) {
+  // Solo arrotondamenti / filo della striscia: sotto lo 0,5%
+  if (relErr > MAX_AREA_REL_ERR) {
     return { ok: false, error: MESSAGGIO_LINEA_NON_TAGLIA };
   }
 
-  return { ok: true, parti: due, areaOriginaleHa };
+  return { ok: true, parti, areaOriginaleHa };
 }
 
 /**

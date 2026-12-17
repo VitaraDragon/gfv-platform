@@ -1,6 +1,14 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-17 — PCG multi-terreno + Dividi terreno.**
+**Ultimo aggiornamento documentazione: 2026-12-17 — Correzioni PR #710 (slot vuoti + taglio >2 pezzi).**
+
+## 2026-12-17 — Correzioni PR #710 (PCG multi-terreno + Dividi terreno)
+
+Stessa PR `feat/pcg-piu-terreni-dividi`. Nessun merge, nessun deploy.
+
+- «+ aggiungi un altro terreno» tiene la casella vuota (`terrenoSlots`) finché non si sceglie o si toglie con ×; nascosta «sostituisci anche la superficie» sul multi-abbinamento.
+- Taglio in >2 pezzi rifiutato con messaggio dedicato; somma parti entro 0,5%; testi «Conferma» / ricarica pagina.
+- Test: U in 3 pezzi rifiutato; U in 2 accettato; `tests/pcg-import.test.js`, `tests/terreno-dividi.test.js`.
 
 ## 2026-12-17 — Import PCG: un appezzamento su più terreni + Dividi terreno
 

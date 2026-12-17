@@ -9,6 +9,7 @@ import {
   dividiPoligonoConLinea,
   buildPayloadsDividiTerreno,
   MESSAGGIO_LINEA_NON_TAGLIA,
+  MESSAGGIO_TAGLIO_PIU_DI_DUE,
   MAX_AREA_REL_ERR
 } from '../core/services/terreno-dividi.js';
 
@@ -28,6 +29,24 @@ function squareAround(center, halfM) {
     shiftMeters(center, -halfM, halfM)
   ];
   return corners.concat([corners[0]]);
+}
+
+/**
+ * Terreno a U (metri relativi al centro): due bracci e base.
+ * Taglio orizzontale attraverso i bracci → 3 pezzi; verticale al centro → 2.
+ */
+function uShapeAround(center) {
+  const pts = [
+    shiftMeters(center, -50, -50),
+    shiftMeters(center, 50, -50),
+    shiftMeters(center, 50, 50),
+    shiftMeters(center, 30, 50),
+    shiftMeters(center, 30, -10),
+    shiftMeters(center, -30, -10),
+    shiftMeters(center, -30, 50),
+    shiftMeters(center, -50, 50)
+  ];
+  return pts.concat([pts[0]]);
 }
 
 describe('Dividi terreno — geometria', () => {
@@ -141,5 +160,32 @@ describe('Dividi terreno — geometria', () => {
     const quota = piccola.superficieHa / result.areaOriginaleHa;
     expect(quota).toBeGreaterThan(0.01);
     expect(quota).toBeLessThan(0.08);
+  });
+
+  test('terreno a U tagliato in 3 pezzi: rifiutato con messaggio dedicato', async () => {
+    const u = uShapeAround(center);
+    // Orizzontale attraverso i due bracci → tre pezzi
+    const line = [
+      shiftMeters(center, -60, 20),
+      shiftMeters(center, 60, 20)
+    ];
+    const result = await dividiPoligonoConLinea(u, line, polygonClipping);
+    expect(result.ok).toBe(false);
+    expect(result.error).toBe(MESSAGGIO_TAGLIO_PIU_DI_DUE);
+  });
+
+  test('terreno a U tagliato in 2 pezzi: accettato, somma ≈ originale', async () => {
+    const u = uShapeAround(center);
+    // Verticale al centro: separa i due bracci lasciando la base su un lato → 2 pezzi
+    const line = [
+      shiftMeters(center, 0, -60),
+      shiftMeters(center, 0, 60)
+    ];
+    const result = await dividiPoligonoConLinea(u, line, polygonClipping);
+    expect(result.ok).toBe(true);
+    expect(result.parti).toHaveLength(2);
+    const somma = result.parti[0].superficieHa + result.parti[1].superficieHa;
+    const rel = Math.abs(somma - result.areaOriginaleHa) / result.areaOriginaleHa;
+    expect(rel).toBeLessThan(MAX_AREA_REL_ERR);
   });
 });

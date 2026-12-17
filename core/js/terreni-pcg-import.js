@@ -188,9 +188,21 @@ function optionsAzione(azione) {
   ].join('');
 }
 
-function renderTerrenoSelects(p, terreni) {
+/**
+ * Caselle UI (anche vuote) per scegliere i terreni della riga.
+ * @param {object} p
+ * @returns {string[]}
+ */
+function getTerrenoSlots(p) {
+  if (Array.isArray(p.terrenoSlots) && p.terrenoSlots.length > 0) {
+    return p.terrenoSlots.map((id) => (id ? String(id) : ''));
+  }
   const ids = elencoTerrenoIds(p);
-  const slots = ids.length > 0 ? ids : [''];
+  return ids.length > 0 ? ids.slice() : [''];
+}
+
+function renderTerrenoSelects(p, terreni) {
+  const slots = getTerrenoSlots(p);
   const rows = slots
     .map((selectedId, slotIdx) => {
       const usedElsewhere = new Set(slots.filter((id, i) => i !== slotIdx && id));
@@ -269,7 +281,7 @@ function renderRows(deps) {
             </div>
             <div class="pcg-overwrite" style="display:${showAbbina ? 'flex' : 'none'}">
               <label><input type="checkbox" data-pcg-field="overwriteNome" ${p.overwriteNome ? 'checked' : ''}> sostituisci anche il nome</label>
-              <label><input type="checkbox" data-pcg-field="overwriteSuperficie" ${p.overwriteSuperficie ? 'checked' : ''}> sostituisci anche la superficie</label>
+              <label class="pcg-overwrite-superficie" style="display:${getTerrenoSlots(p).length > 1 ? 'none' : 'flex'}"><input type="checkbox" data-pcg-field="overwriteSuperficie" ${p.overwriteSuperficie ? 'checked' : ''}> sostituisci anche la superficie</label>
               <label><input type="checkbox" data-pcg-field="overwriteConfine" ${p.overwriteConfine ? 'checked' : ''}> sostituisci anche i confini</label>
             </div>
           </div>
@@ -295,9 +307,9 @@ function bindRowEvents(row, deps) {
       const idx = Number(row.getAttribute('data-pcg-idx'));
       const p = state.proposte[idx];
       if (!p) return;
-      const ids = elencoTerrenoIds(p);
-      ids.push('');
-      syncTerrenoIds(p, ids, deps);
+      const slots = getTerrenoSlots(p);
+      slots.push('');
+      syncTerrenoIds(p, slots, deps);
       renderRows(deps);
       updateSummary();
     });
@@ -308,10 +320,10 @@ function bindRowEvents(row, deps) {
       const p = state.proposte[idx];
       if (!p) return;
       const slot = Number(btn.getAttribute('data-pcg-slot'));
-      const ids = elencoTerrenoIds(p);
-      if (ids.length <= 1) return;
-      ids.splice(slot, 1);
-      syncTerrenoIds(p, ids, deps);
+      const slots = getTerrenoSlots(p);
+      if (slots.length <= 1) return;
+      slots.splice(slot, 1);
+      syncTerrenoIds(p, slots, deps);
       renderRows(deps);
       updateSummary();
     });
@@ -319,6 +331,7 @@ function bindRowEvents(row, deps) {
 }
 
 /**
+ * Aggiorna slot UI (anche vuoti) e terrenoIds (solo scelti).
  * @param {object} p
  * @param {string[]} ids
  * @param {object} deps
@@ -326,23 +339,28 @@ function bindRowEvents(row, deps) {
 function syncTerrenoIds(p, ids, deps) {
   const terreni = terreniAziendali(deps);
   const byId = new Map(terreni.map((t) => [String(t.id), t]));
-  const unique = [];
+  const slots = [];
   const seen = new Set();
   for (const raw of ids) {
     const id = raw ? String(raw) : '';
     if (!id) {
-      unique.push('');
+      slots.push('');
       continue;
     }
     if (seen.has(id)) continue;
     seen.add(id);
-    unique.push(id);
+    slots.push(id);
   }
-  const filled = unique.filter(Boolean);
+  if (slots.length === 0) slots.push('');
+  p.terrenoSlots = slots;
+  const filled = slots.filter(Boolean);
   p.terrenoIds = filled;
   p.terrenoId = filled[0] || null;
   p.terrenoNomi = filled.map((id) => (byId.get(id) && byId.get(id).nome) || id);
   p.terrenoNome = p.terrenoNomi[0] || null;
+  if (slots.length > 1) {
+    p.overwriteSuperficie = false;
+  }
   if (filled.length > 1) {
     p.azione = AZIONE_ABBINA_PIU;
     p.etichettaProposta = testoAppezzamentoCopreTerreni(p.terrenoNomi);
@@ -353,7 +371,9 @@ function syncTerrenoIds(p, ids, deps) {
     p.etichettaProposta = `già presente: ${p.terrenoNome}`;
   } else if (isAzioneAbbina(p)) {
     p.etichettaProposta =
-      p.azione === AZIONE_ABBINA_PIU ? 'abbina a più terreni' : 'da controllare';
+      p.azione === AZIONE_ABBINA_PIU || slots.length > 1
+        ? 'abbina a più terreni'
+        : 'da controllare';
   }
 }
 
@@ -398,12 +418,19 @@ function onRowChange(row, deps) {
 
   const showAbbina = isAzioneAbbina(p);
   const showNuovo = p.azione === AZIONE_NUOVO;
+  const multiSlot = getTerrenoSlots(p).length > 1;
+  if (multiSlot) {
+    p.overwriteSuperficie = false;
+    if (owS) owS.checked = false;
+  }
   const abbina = row.querySelector('.pcg-abbina');
   const nuovo = row.querySelector('.pcg-nuovo');
   const overwrite = row.querySelector('.pcg-overwrite');
+  const owSupLabel = row.querySelector('.pcg-overwrite-superficie');
   if (abbina) abbina.style.display = showAbbina ? 'flex' : 'none';
   if (nuovo) nuovo.style.display = showNuovo ? 'flex' : 'none';
   if (overwrite) overwrite.style.display = showAbbina ? 'flex' : 'none';
+  if (owSupLabel) owSupLabel.style.display = multiSlot ? 'none' : 'flex';
 
   // Aggiorna badge
   const badge = row.querySelector('.pcg-badge');

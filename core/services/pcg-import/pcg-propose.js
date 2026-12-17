@@ -120,6 +120,7 @@ export async function buildPropostaRiga(app, terreni, colture) {
     candidati: [],
     terrenoId: null,
     terrenoIds: [],
+    terrenoSlots: [],
     terrenoNome: null,
     terrenoNomi: [],
     // Per abbinamenti: di base non si sovrascrive
@@ -157,6 +158,7 @@ export async function buildPropostaRiga(app, terreni, colture) {
       selezionato: true,
       terrenoId: hit.terreno.id,
       terrenoIds: [hit.terreno.id],
+      terrenoSlots: [hit.terreno.id],
       terrenoNome: hit.terreno.nome,
       terrenoNomi: [hit.terreno.nome],
       overwriteConfine: false,
@@ -174,6 +176,7 @@ export async function buildPropostaRiga(app, terreni, colture) {
       selezionato: true,
       terrenoId: ids[0],
       terrenoIds: ids,
+      terrenoSlots: ids.slice(),
       terrenoNome: nomi[0],
       terrenoNomi: nomi,
       overwriteConfine: false,
