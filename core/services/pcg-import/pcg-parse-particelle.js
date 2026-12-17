@@ -124,6 +124,8 @@ export async function parseParticelleXls(buffer) {
 /**
  * Abbina particelle agli appezzamenti per codice coltura + superficie (anche somma).
  * Solo se univoco.
+ * Caso inverso: una particella la cui superficie = somma di più appezzamenti
+ * (stessa coltura) → quella particella va a tutti quegli appezzamenti.
  * @param {Array<object>} appezzamenti
  * @param {Array<object>} particelle
  * @returns {Array<object>} appezzamenti arricchiti (copia)
@@ -133,33 +135,76 @@ export function abbinaParticelleAdAppezzamenti(appezzamenti, particelle) {
   const parts = (particelle || []).slice();
   if (!apps.length || !parts.length) return apps;
 
-  const used = new Set();
+  const usedParts = new Set();
+  const usedApps = new Set();
 
-  for (const app of apps) {
+  // 1) Una particella → più appezzamenti (somma superfici)
+  for (let pIdx = 0; pIdx < parts.length; pIdx += 1) {
+    if (usedParts.has(pIdx)) continue;
+    const p = parts[pIdx];
+    const codice = String(p.codColtura || '');
+    const target = Number(p.superficie);
+    if (!codice || !Number.isFinite(target) || target <= 0) continue;
+
+    const candidati = apps
+      .map((a, idx) => ({ a, idx }))
+      .filter(({ a, idx }) => {
+        if (usedApps.has(idx)) return false;
+        const c = a.colturaCodice || parseColturaCaa(a.colturaRaw).codice;
+        return String(c) === codice && Number(a.superficieGrafica) > 0;
+      });
+
+    const match = trovaCombinazioneUnivoca(
+      candidati.map(({ a, idx }) => ({
+        p: { superficie: a.superficieGrafica },
+        idx
+      })),
+      target
+    );
+    if (!match || match.indices.length < 2) continue;
+
+    usedParts.add(pIdx);
+    match.indices.forEach((appIdx) => {
+      usedApps.add(appIdx);
+      applicaCatasto(apps[appIdx], [p]);
+    });
+  }
+
+  // 2) Un appezzamento ← una o più particelle (somma)
+  for (let appIdx = 0; appIdx < apps.length; appIdx += 1) {
+    if (usedApps.has(appIdx)) continue;
+    const app = apps[appIdx];
     const codice = app.colturaCodice || parseColturaCaa(app.colturaRaw).codice;
     const target = Number(app.superficieGrafica);
     if (!codice || !Number.isFinite(target) || target <= 0) continue;
 
     const candidati = parts
       .map((p, idx) => ({ p, idx }))
-      .filter(({ p, idx }) => !used.has(idx) && String(p.codColtura) === String(codice));
+      .filter(({ p, idx }) => !usedParts.has(idx) && String(p.codColtura) === String(codice));
 
     const match = trovaCombinazioneUnivoca(candidati, target);
     if (!match) continue;
 
-    match.indices.forEach((idx) => used.add(idx));
-    const rows = match.indices.map((idx) => parts[idx]);
-    app.comuneCatastale = uniqueValues(rows.map((r) => r.comune)).join(', ') || null;
-    app.foglio = uniqueValues(rows.map((r) => r.foglio));
-    app.particella = uniqueValues(rows.map((r) => r.particella));
-    app.subalterno = uniqueValues(rows.map((r) => r.subalterno).filter(Boolean));
-    if (app.foglio.length === 1) app.foglio = app.foglio[0];
-    if (app.particella.length === 1) app.particella = app.particella[0];
-    if (app.subalterno.length === 0) app.subalterno = null;
-    else if (app.subalterno.length === 1) app.subalterno = app.subalterno[0];
+    match.indices.forEach((idx) => usedParts.add(idx));
+    usedApps.add(appIdx);
+    applicaCatasto(
+      app,
+      match.indices.map((idx) => parts[idx])
+    );
   }
 
   return apps;
+}
+
+function applicaCatasto(app, rows) {
+  app.comuneCatastale = uniqueValues(rows.map((r) => r.comune)).join(', ') || null;
+  app.foglio = uniqueValues(rows.map((r) => r.foglio));
+  app.particella = uniqueValues(rows.map((r) => r.particella));
+  app.subalterno = uniqueValues(rows.map((r) => r.subalterno).filter(Boolean));
+  if (app.foglio.length === 1) app.foglio = app.foglio[0];
+  if (app.particella.length === 1) app.particella = app.particella[0];
+  if (app.subalterno.length === 0) app.subalterno = null;
+  else if (app.subalterno.length === 1) app.subalterno = app.subalterno[0];
 }
 
 function trovaCombinazioneUnivoca(candidati, targetHa) {
@@ -210,8 +255,8 @@ function rowFromCols(cols, map) {
     if (idx == null) return '';
     return String(cols[idx] ?? '').trim();
   };
-  const foglio = get('foglio');
-  const particella = get('particella');
+  const foglio = togliZeriIniziali(get('foglio'));
+  const particella = togliZeriIniziali(get('particella'));
   if (!foglio && !particella) return null;
 
   const colturaRaw = get('codColtura');
@@ -220,14 +265,31 @@ function rowFromCols(cols, map) {
 
   return {
     provincia: get('provincia') || null,
-    comune: get('comune') || null,
+    comune: capitalizzaComune(get('comune')) || null,
     foglio,
     particella,
-    subalterno: get('subalterno') || null,
+    subalterno: togliZeriIniziali(get('subalterno')) || null,
     codColtura: parsed.codice || colturaRaw || null,
     colturaRaw: parsed.etichetta || colturaRaw || null,
     superficie: Number.isFinite(superficie) ? superficie : null
   };
+}
+
+/** 00044 → 44 (lascia vuoto se solo zeri). */
+export function togliZeriIniziali(raw) {
+  if (raw == null || raw === '') return '';
+  const s = String(raw).trim();
+  if (!/^\d+$/.test(s)) return s;
+  const stripped = s.replace(/^0+/, '');
+  return stripped === '' ? '0' : stripped;
+}
+
+/** faenza → Faenza (prima lettera maiuscola). */
+export function capitalizzaComune(raw) {
+  if (raw == null || raw === '') return '';
+  const s = String(raw).trim();
+  if (!s) return '';
+  return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
 }
 
 function parseNumeroIt(raw) {

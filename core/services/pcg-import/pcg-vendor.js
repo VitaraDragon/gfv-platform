@@ -6,11 +6,13 @@
 
 export const PROJ4_VENDOR_PATH = '../../../vendor/proj4-2.23.0.js';
 export const SHPJS_VENDOR_PATH = '../../../vendor/shpjs-6.2.0.min.js';
-export const XLSX_VENDOR_PATH = '../../../vendor/xlsx-0.18.5.mini.min.js';
+export const XLSX_VENDOR_PATH = '../../../vendor/xlsx-0.20.3.mini.min.js';
+export const JSZIP_VENDOR_PATH = '../../../vendor/jszip-3.10.1.min.js';
 
 let proj4Promise = null;
 let shpPromise = null;
 let xlsxPromise = null;
+let jszipPromise = null;
 
 /**
  * @param {string} src
@@ -108,9 +110,32 @@ export function loadXlsx() {
   return xlsxPromise;
 }
 
+/**
+ * @returns {Promise<object>}
+ */
+export function loadJszip() {
+  if (!jszipPromise) {
+    jszipPromise = (async () => {
+      if (typeof window !== 'undefined' && window.JSZip) return window.JSZip;
+      if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+        const href = new URL(JSZIP_VENDOR_PATH, import.meta.url).href;
+        const lib = await injectScript(href, 'data-gfv-jszip', 'JSZip');
+        if (lib) return lib;
+      }
+      const mod = await import('jszip');
+      return mod.default || mod;
+    })().catch((err) => {
+      jszipPromise = null;
+      throw err;
+    });
+  }
+  return jszipPromise;
+}
+
 /** Solo per test: reset cache lazy. */
 export function resetPcgVendorCache() {
   proj4Promise = null;
   shpPromise = null;
   xlsxPromise = null;
+  jszipPromise = null;
 }

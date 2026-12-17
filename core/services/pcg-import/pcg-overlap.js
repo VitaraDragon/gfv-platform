@@ -3,7 +3,7 @@
  * @module core/services/pcg-import/pcg-overlap
  */
 
-import { loadPolygonClipping } from '../zone-lavorate-area.js';
+import { loadPolygonClipping } from '../zone-lavorate-area.js?v=2026-10-20a';
 import { SOGLIA_SOVRAPPOSIZIONE } from './pcg-constants.js';
 
 const EARTH_RADIUS_M = 6378137;

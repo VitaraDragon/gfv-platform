@@ -1,6 +1,17 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-17 — Import terreni dal Piano Colturale Grafico (CAA).**
+**Ultimo aggiornamento documentazione: 2026-12-17 — Correzioni import PCG (PR #706) dopo file CAA reali.**
+
+## 2026-12-17 — Correzioni import PCG (PR #706) dopo file CAA reali
+
+Stessa PR `feat/import-pcg-terreni`. Nessun merge, nessun deploy.
+
+- Import `zone-lavorate-area.js?v=2026-10-20a` (CI import-guard).
+- Campi shapefile CAA: `ID_APPEZZ`, `COD_COLTUR`, `SUP_APPE`.
+- Zip: togli `.prj` prima di shpjs, riconverti con proj4 + `towgs84` (niente spostamento ~77 m).
+- Particelle: zeri iniziali via, comune capitalizzato; una particella → più appezzamenti se la superficie è la somma.
+- SheetJS `0.20.3` (cdn.sheetjs.com) al posto di xlsx 0.18.5; messaggi senza «zip»/«Coordinate».
+- Test: 80 appezzamenti geojson=zip stessi confini; `tests/pcg-import.test.js`.
 
 ## 2026-12-17 — Import terreni dal Piano Colturale Grafico (CAA)
 

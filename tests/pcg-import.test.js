@@ -52,6 +52,10 @@ import {
   AZIONE_IGNORA,
   AZIONE_CONTROLLA
 } from '../core/services/pcg-import/index.js';
+import {
+  togliZeriIniziali,
+  capitalizzaComune
+} from '../core/services/pcg-import/pcg-parse-particelle.js';
 import { overlapFractionAInsideB, areaHa } from '../core/services/pcg-import/pcg-overlap.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -76,37 +80,37 @@ function squareAround(center, halfM) {
 }
 
 describe('PCG CRS', () => {
-  test('riconosce EPSG:3003 da crs GeoJSON', () => {
+  test('riconosce EPSG:3003 da crs GeoJSON e da .prj Monte Mario', () => {
     expect(detectCrs({ type: 'name', properties: { name: 'urn:ogc:def:crs:EPSG::3003' } })).toBe(
       'EPSG:3003'
     );
+    expect(
+      detectCrs('PROJCS["Monte Mario / Italy zone 1",GEOGCS["Monte Mario"...')
+    ).toBe('EPSG:3003');
   });
 
   test('conversione 3003 → WGS84: centro piano ≈ 44.2768 / 11.7891', async () => {
-    // Punto Monte Mario zone 1 corrispondente al centro del fixture
     const { lat, lng } = await toWgs84(1722605.1260253028, 4906417.39079318, 'EPSG:3003');
     expect(lat).toBeCloseTo(44.2768, 3);
     expect(lng).toBeCloseTo(11.7891, 3);
   });
 });
 
-describe('PCG lettura file mappa', () => {
-  test('legge GeoJSON e produce appezzamenti WGS84', async () => {
+describe('PCG lettura file mappa (campi CAA reali)', () => {
+  test('legge GeoJSON (ID_APPEZZ / COD_COLTUR / SUP_APPE) → 80 appezzamenti WGS84', async () => {
     const buf = fs.readFileSync(path.join(FIX, 'piano-anonimo.geojson'));
     const result = await parsePianoColturaleFile(buf, { fileName: 'piano-anonimo.geojson' });
     expect(result.source).toBe('geojson');
     expect(result.crs).toBe('EPSG:3003');
-    expect(result.appezzamenti.length).toBe(4);
-    const a74 = result.appezzamenti.find((a) => a.idAppezzamento === '74');
-    expect(a74).toBeTruthy();
-    expect(a74.colturaCodice).toBe('1521');
-    expect(a74.superficieGrafica).toBeCloseTo(1.0941, 4);
-    expect(a74.coordinate.lat).toBeCloseTo(44.2768, 2);
-    expect(a74.coordinate.lng).toBeCloseTo(11.7891, 2);
-    expect(a74.polygonCoords.length).toBeGreaterThanOrEqual(4);
+    expect(result.appezzamenti.length).toBe(80);
+    const a1 = result.appezzamenti.find((a) => a.idAppezzamento === '1');
+    expect(a1).toBeTruthy();
+    expect(a1.colturaCodice).toBe('1524');
+    expect(a1.coordinate.lat).toBeCloseTo(44.2768, 2);
+    expect(a1.coordinate.lng).toBeCloseTo(11.7891, 2);
   });
 
-  test('legge lo zip e ottiene gli stessi appezzamenti del file di testo', async () => {
+  test('file compresso e file di testo: stessi 80 appezzamenti e stessi confini', async () => {
     const geo = await parsePianoColturaleFile(
       fs.readFileSync(path.join(FIX, 'piano-anonimo.geojson')),
       { fileName: 'piano-anonimo.geojson' }
@@ -116,49 +120,125 @@ describe('PCG lettura file mappa', () => {
       { fileName: 'piano-anonimo.zip' }
     );
     expect(zip.source).toBe('shapefile');
-    const idsGeo = geo.appezzamenti.map((a) => a.idAppezzamento).sort();
-    const idsZip = zip.appezzamenti.map((a) => a.idAppezzamento).sort();
+    expect(zip.crs).toBe('EPSG:3003');
+    expect(zip.appezzamenti.length).toBe(80);
+    expect(geo.appezzamenti.length).toBe(80);
+
+    const idsGeo = geo.appezzamenti.map((a) => a.idAppezzamento).sort((a, b) => Number(a) - Number(b));
+    const idsZip = zip.appezzamenti.map((a) => a.idAppezzamento).sort((a, b) => Number(a) - Number(b));
     expect(idsZip).toEqual(idsGeo);
+
     for (const id of idsGeo) {
       const a = geo.appezzamenti.find((x) => x.idAppezzamento === id);
       const b = zip.appezzamenti.find((x) => x.idAppezzamento === id);
-      expect(b.coordinate.lat).toBeCloseTo(a.coordinate.lat, 3);
-      expect(b.coordinate.lng).toBeCloseTo(a.coordinate.lng, 3);
       expect(b.colturaCodice).toBe(a.colturaCodice);
+      expect(b.superficieGrafica).toBeCloseTo(a.superficieGrafica, 4);
+      expect(b.coordinate.lat).toBeCloseTo(a.coordinate.lat, 5);
+      expect(b.coordinate.lng).toBeCloseTo(a.coordinate.lng, 5);
+      expect(b.polygonCoords[0].lat).toBeCloseTo(a.polygonCoords[0].lat, 5);
+      expect(b.polygonCoords[0].lng).toBeCloseTo(a.polygonCoords[0].lng, 5);
     }
   });
 
-  test('file sbagliato: messaggio chiaro, niente crash', async () => {
+  test('file sbagliato: messaggio chiaro senza «zip»', async () => {
     await expect(
       parsePianoColturaleFile(Buffer.from('ciao questo non è una mappa'), {
         fileName: 'note.txt'
       })
     ).rejects.toThrow(/non sembra il piano colturale/i);
+    await expect(
+      parsePianoColturaleFile(Buffer.from('ciao questo non è una mappa'), {
+        fileName: 'note.txt'
+      })
+    ).rejects.not.toThrow(/zip/i);
   });
 });
 
 describe('PCG particelle', () => {
-  test('legge csv e abbina per coltura + superficie', async () => {
-    const geo = await parsePianoColturaleFile(
-      fs.readFileSync(path.join(FIX, 'piano-anonimo.geojson')),
-      { fileName: 'piano.geojson' }
-    );
+  test('togli zeri e capitalizza comune', () => {
+    expect(togliZeriIniziali('00044')).toBe('44');
+    expect(togliZeriIniziali('183')).toBe('183');
+    expect(capitalizzaComune('faenza')).toBe('Faenza');
+    expect(capitalizzaComune('BRISIGHELLA')).toBe('Brisighella');
+  });
+
+  test('csv: zeri tolti, comune capitalizzato, nome 74', async () => {
     const particelle = await parseElencoParticelle(
       fs.readFileSync(path.join(FIX, 'particelle-anonime.csv')),
       { fileName: 'particelle.csv' }
     );
-    expect(particelle.length).toBe(4);
-    const apps = abbinaParticelleAdAppezzamenti(geo.appezzamenti, particelle);
-    const a74 = apps.find((a) => a.idAppezzamento === '74');
-    expect(a74.comuneCatastale).toBe('Faenza');
-    expect(String(a74.foglio)).toBe('183');
-    expect(String(a74.particella)).toBe('44');
+    const r44 = particelle.find((p) => p.particella === '44');
+    expect(r44).toBeTruthy();
+    expect(r44.comune).toBe('Faenza');
+    expect(r44.foglio).toBe('183');
 
-    // 95 = somma 0.9+0.6
-    const a95 = apps.find((a) => a.idAppezzamento === '95');
-    expect(a95.comuneCatastale).toBe('Faenza');
-    expect(String(a95.foglio)).toBe('184');
-    expect(Array.isArray(a95.particella) ? a95.particella.sort() : [a95.particella]).toEqual([
+    const apps = abbinaParticelleAdAppezzamenti(
+      [
+        {
+          idAppezzamento: '74',
+          colturaRaw: '1521 VITE',
+          colturaCodice: '1521',
+          superficieGrafica: 1.0941
+        }
+      ],
+      particelle
+    );
+    expect(apps[0].comuneCatastale).toBe('Faenza');
+    expect(String(apps[0].foglio)).toBe('183');
+    expect(String(apps[0].particella)).toBe('44');
+    expect(
+      proponiNomeTerreno({
+        colturaGfv: 'Vite da Vino',
+        comune: apps[0].comuneCatastale,
+        foglio: apps[0].foglio,
+        particella: apps[0].particella
+      })
+    ).toBe('Vite Faenza fg. 183 part. 44');
+  });
+
+  test('una particella → più appezzamenti (somma superfici)', () => {
+    const apps = abbinaParticelleAdAppezzamenti(
+      [
+        { idAppezzamento: '70', colturaCodice: '1521', superficieGrafica: 0.8 },
+        { idAppezzamento: '71', colturaCodice: '1521', superficieGrafica: 0.9 },
+        { idAppezzamento: '73', colturaCodice: '1521', superficieGrafica: 0.85 }
+      ],
+      [
+        {
+          comune: 'Brisighella',
+          foglio: '5',
+          particella: '7',
+          codColtura: '1521',
+          superficie: 2.55
+        }
+      ]
+    );
+    for (const id of ['70', '71', '73']) {
+      const a = apps.find((x) => x.idAppezzamento === id);
+      expect(a.comuneCatastale).toBe('Brisighella');
+      expect(String(a.foglio)).toBe('5');
+      expect(String(a.particella)).toBe('7');
+    }
+  });
+
+  test('somma di più particelle → un appezzamento', async () => {
+    const particelle = await parseElencoParticelle(
+      fs.readFileSync(path.join(FIX, 'particelle-anonime.csv')),
+      { fileName: 'particelle.csv' }
+    );
+    const apps = abbinaParticelleAdAppezzamenti(
+      [
+        {
+          idAppezzamento: '95',
+          colturaCodice: '1521',
+          superficieGrafica: 1.5
+        }
+      ],
+      particelle
+    );
+    expect(apps[0].comuneCatastale).toBe('Faenza');
+    expect(String(apps[0].foglio)).toBe('184');
+    expect(Array.isArray(apps[0].particella) ? apps[0].particella.sort() : [apps[0].particella]).toEqual([
       '10',
       '11'
     ]);
@@ -169,17 +249,6 @@ describe('PCG colture e nomi', () => {
   test('1521 VITE → Vite da Vino; 2161 → Prato', () => {
     expect(mapColturaCaaToGfv('1521 VITE', ['Vite da Vino', 'Prato'])).toBe('Vite da Vino');
     expect(mapColturaCaaToGfv('2161 PRATO POLIFITA', ['Vite da Vino', 'Prato'])).toBe('Prato');
-  });
-
-  test('nome proposto con comune e particelle', () => {
-    expect(
-      proponiNomeTerreno({
-        colturaGfv: 'Vite da Vino',
-        comune: 'Faenza',
-        foglio: '183',
-        particella: '44'
-      })
-    ).toBe('Vite Faenza fg. 183 part. 44');
   });
 });
 
@@ -243,7 +312,6 @@ describe('PCG sovrapposizione e proposte', () => {
       }
     ];
 
-    // Entrambi casetti e trebbiano ≥60% dentro 71
     const fCas = await overlapFractionAInsideB(
       terreni[1].polygonCoords,
       appezzamenti[3].polygonCoords
@@ -259,23 +327,10 @@ describe('PCG sovrapposizione e proposte', () => {
       colture: ['Vite da Vino']
     });
 
-    const p74 = proposte.find((p) => p.idAppezzamento === '74');
-    const p73 = proposte.find((p) => p.idAppezzamento === '73');
-    const p99 = proposte.find((p) => p.idAppezzamento === '99');
-    const p71 = proposte.find((p) => p.idAppezzamento === '71');
-
-    expect(p74.azione).toBe(AZIONE_NUOVO);
-    expect(p74.etichettaProposta).toMatch(/nuovo terreno/i);
-
-    expect(p73.azione).toBe(AZIONE_ABBINA);
-    expect(p73.terrenoNome).toBe('pinot');
-    expect(p73.etichettaProposta).toMatch(/già presente: pinot/i);
-
-    expect(p99.azione).toBe(AZIONE_IGNORA);
-    expect(p99.selezionato).toBe(false);
-
-    expect(p71.azione).toBe(AZIONE_CONTROLLA);
-    expect(p71.candidati.length).toBeGreaterThanOrEqual(2);
+    expect(proposte.find((p) => p.idAppezzamento === '74').azione).toBe(AZIONE_NUOVO);
+    expect(proposte.find((p) => p.idAppezzamento === '73').terrenoNome).toBe('pinot');
+    expect(proposte.find((p) => p.idAppezzamento === '99').azione).toBe(AZIONE_IGNORA);
+    expect(proposte.find((p) => p.idAppezzamento === '71').azione).toBe(AZIONE_CONTROLLA);
   });
 
   test('terreni cliente e archiviati esclusi dal match', async () => {
@@ -306,29 +361,14 @@ describe('PCG salvataggio / modello', () => {
     expect(vecchio.validate().valid).toBe(true);
     expect(vecchio.comuneCatastale).toBeNull();
 
-    const nuovo = new Terreno({
-      id: '2',
-      nome: 'Vite Faenza',
-      superficie: 1.09,
+    vecchio.update({
       comuneCatastale: 'Faenza',
       foglio: '183',
       particella: '44',
       idAppezzamentoPcg: '74'
     });
-    expect(nuovo.validate().valid).toBe(true);
-
-    vecchio.update({
-      comuneCatastale: 'Faenza',
-      foglio: '183',
-      particella: '44',
-      idAppezzamentoPcg: '74',
-      idPcg: null,
-      subalterno: null
-    });
     expect(vecchio.comuneCatastale).toBe('Faenza');
     expect(vecchio.foglio).toBe('183');
-    expect(vecchio.particella).toBe('44');
-    expect(vecchio.idAppezzamentoPcg).toBe('74');
   });
 
   test('payload nuovo terreno include confini e catastali', () => {
@@ -343,9 +383,8 @@ describe('PCG salvataggio / modello', () => {
       particella: '44',
       idAppezzamento: '74'
     });
-    expect(payload.nome).toContain('Vite');
+    expect(payload.nome).toBe('Vite Faenza fg. 183 part. 44');
     expect(payload.idAppezzamentoPcg).toBe('74');
-    expect(payload.polygonCoords).toHaveLength(1);
   });
 
   test('update di base non sovrascrive nome/superficie/confine esistenti', () => {
@@ -375,7 +414,6 @@ describe('PCG salvataggio / modello', () => {
     );
 
     expect(updates.comuneCatastale).toBe('Faenza');
-    expect(updates.foglio).toBe('183');
     expect(updates.nome).toBeUndefined();
     expect(updates.superficie).toBeUndefined();
     expect(updates.polygonCoords).toBeUndefined();

@@ -87,7 +87,7 @@ export async function toWgs84(x, y, fromCrs, proj4Lib) {
     const lng = Number(x);
     const lat = Number(y);
     if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
-      throw new Error('Coordinate non valide nel file del piano colturale');
+      throw new Error('Confini non validi nel file del piano colturale');
     }
     return { lat, lng };
   }

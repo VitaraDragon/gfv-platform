@@ -1,10 +1,11 @@
 /**
- * Lettura GeoJSON / shapefile (.zip) del Piano Colturale Grafico.
+ * Lettura GeoJSON / shapefile (file compresso) del Piano Colturale Grafico.
  * @module core/services/pcg-import/pcg-parse-geo
  */
 
+import { CRS_DEFAULT } from './pcg-constants.js';
 import { detectCrs, ringToWgs84, ensureCrsDefs } from './pcg-crs.js';
-import { loadProj4, loadShpjs } from './pcg-vendor.js';
+import { loadProj4, loadShpjs, loadJszip } from './pcg-vendor.js';
 import { parseColturaCaa } from './pcg-colture.js';
 
 /**
@@ -59,16 +60,58 @@ export async function parseGeoJsonBuffer(buffer) {
 }
 
 /**
+ * Shapefile: shpjs senza .prj lascia i metri; noi leggiamo il .prj e
+ * riconvertiamo con proj4 + towgs84 (Monte Mario), altrimenti i confini
+ * restano spostati di ~70–80 m.
  * @param {ArrayBuffer} buffer
  */
 export async function parseShapefileZip(buffer) {
+  const JSZip = await loadJszip();
+  let zip;
+  try {
+    zip = await JSZip.loadAsync(buffer);
+  } catch (_) {
+    throw new Error(
+      'Il file compresso non si apre come piano colturale. Controlla di aver scelto il file che ti ha dato il CAA.'
+    );
+  }
+
+  let prjText = null;
+  const toRemove = [];
+  Object.keys(zip.files).forEach((name) => {
+    if (zip.files[name].dir) return;
+    if (/\.prj$/i.test(name)) {
+      toRemove.push(name);
+    }
+  });
+
+  for (const name of toRemove) {
+    if (!prjText) {
+      try {
+        prjText = await zip.file(name).async('string');
+      } catch (_) {
+        prjText = null;
+      }
+    }
+    zip.remove(name);
+  }
+
+  let stripped;
+  try {
+    stripped = await zip.generateAsync({ type: 'arraybuffer' });
+  } catch (_) {
+    throw new Error(
+      'Il file compresso non si apre come piano colturale. Controlla di aver scelto il file che ti ha dato il CAA.'
+    );
+  }
+
   const shp = await loadShpjs();
   let geo;
   try {
-    geo = await shp(buffer);
+    geo = await shp(stripped);
   } catch (_) {
     throw new Error(
-      'Il file compresso non si apre come piano colturale. Controlla di aver scelto lo zip che ti ha dato il CAA.'
+      'Il file compresso non si apre come piano colturale. Controlla di aver scelto il file che ti ha dato il CAA.'
     );
   }
 
@@ -77,8 +120,15 @@ export async function parseShapefileZip(buffer) {
     throw new Error('Nel file compresso non trovo gli appezzamenti del piano colturale');
   }
 
-  // shpjs riproja in WGS84 se c'è il .prj; altrimenti restano metri.
-  const crs = coordsLookLikeDegrees(fc) ? 'EPSG:4326' : detectCrs(fc.crs);
+  let crs;
+  if (prjText) {
+    crs = detectCrs(prjText);
+  } else if (coordsLookLikeDegrees(fc)) {
+    crs = 'EPSG:4326';
+  } else {
+    crs = CRS_DEFAULT;
+  }
+
   return normalizeFeatureCollection(fc, crs, 'shapefile');
 }
 
@@ -128,11 +178,17 @@ async function featureToAppezzamento(feature, crs, proj4) {
   const polygonCoords = closeRing(outer);
 
   const colturaRaw =
-    props.coltura ?? props.COLTURA ?? props.Cod_Coltura ?? props.codColtura ?? '';
+    props.coltura ??
+    props.COLTURA ??
+    props.COD_COLTUR ??
+    props.Cod_Coltura ??
+    props.codColtura ??
+    '';
   const parsed = parseColturaCaa(colturaRaw);
   const superficie = Number(
     props.superficieGrafica ??
       props.SUPERFICIEGRAFICA ??
+      props.SUP_APPE ??
       props.superficie ?? // dbf max 10 caratteri
       props.SUPERFICIE ??
       NaN
@@ -140,6 +196,7 @@ async function featureToAppezzamento(feature, crs, proj4) {
 
   const idAppezzamento =
     props.idAppezzamento ??
+    props.ID_APPEZZ ??
     props.idAppezzam ?? // dbf truncato
     props.IDAPPEZZAMENTO ??
     props.id_appezzamento ??
