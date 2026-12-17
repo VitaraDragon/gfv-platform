@@ -1,0 +1,451 @@
+/**
+ * UI: porta dentro il piano colturale del CAA (pagina Terreni).
+ * @module core/js/terreni-pcg-import
+ */
+
+import {
+  preparaImportPcg,
+  applyProposteImport,
+  AZIONE_NUOVO,
+  AZIONE_ABBINA,
+  AZIONE_IGNORA,
+  AZIONE_CONTROLLA
+} from '../services/pcg-import/index.js';
+
+let state = {
+  proposte: [],
+  appezzamenti: [],
+  previewMap: null,
+  previewPolygons: [],
+  busy: false
+};
+
+/**
+ * @param {object} deps
+ * @param {() => Array} deps.getTerreni
+ * @param {() => Array} [deps.getColture]
+ * @param {() => Promise<void>} [deps.reloadTerreni]
+ * @param {(msg: string, type?: string) => void} [deps.showAlert]
+ * @param {boolean} [deps.canManage]
+ */
+export function initPcgImportUi(deps = {}) {
+  const btn = document.getElementById('pcg-import-button');
+  const modal = document.getElementById('pcg-import-modal');
+  if (!btn || !modal) return;
+
+  if (deps.canManage === false) {
+    btn.style.display = 'none';
+    return;
+  }
+  btn.style.display = '';
+
+  btn.addEventListener('click', () => openModal(deps));
+  modal.querySelectorAll('[data-pcg-close]').forEach((el) => {
+    el.addEventListener('click', () => closeModal());
+  });
+
+  const pianoInput = document.getElementById('pcg-piano-file');
+  const partInput = document.getElementById('pcg-particelle-file');
+  const analyzeBtn = document.getElementById('pcg-analyze-button');
+  const confirmBtn = document.getElementById('pcg-confirm-button');
+
+  if (analyzeBtn) {
+    analyzeBtn.addEventListener('click', () => analyzeFiles(deps, pianoInput, partInput));
+  }
+  if (confirmBtn) {
+    confirmBtn.addEventListener('click', () => confirmImport(deps));
+  }
+}
+
+function openModal(deps) {
+  const modal = document.getElementById('pcg-import-modal');
+  if (!modal) return;
+  resetUi();
+  modal.classList.add('active');
+  modal.style.display = 'flex';
+  // Prefetch lib in background
+  import('../services/pcg-import/pcg-vendor.js')
+    .then((m) => Promise.all([m.loadProj4(), m.loadShpjs()]))
+    .catch(() => {});
+}
+
+function closeModal() {
+  const modal = document.getElementById('pcg-import-modal');
+  if (modal) {
+    modal.classList.remove('active');
+    modal.style.display = 'none';
+  }
+  clearPreviewMap();
+}
+
+function resetUi() {
+  state.proposte = [];
+  state.appezzamenti = [];
+  state.busy = false;
+  const list = document.getElementById('pcg-rows');
+  if (list) list.innerHTML = '';
+  const summary = document.getElementById('pcg-summary');
+  if (summary) summary.textContent = '';
+  const err = document.getElementById('pcg-error');
+  if (err) {
+    err.textContent = '';
+    err.style.display = 'none';
+  }
+  const confirmBtn = document.getElementById('pcg-confirm-button');
+  if (confirmBtn) confirmBtn.disabled = true;
+  const pianoInput = document.getElementById('pcg-piano-file');
+  const partInput = document.getElementById('pcg-particelle-file');
+  if (pianoInput) pianoInput.value = '';
+  if (partInput) partInput.value = '';
+  clearPreviewMap();
+}
+
+function setError(msg) {
+  const err = document.getElementById('pcg-error');
+  if (!err) return;
+  err.textContent = msg || '';
+  err.style.display = msg ? 'block' : 'none';
+}
+
+async function analyzeFiles(deps, pianoInput, partInput) {
+  if (state.busy) return;
+  setError('');
+  const pianoFile = pianoInput && pianoInput.files && pianoInput.files[0];
+  if (!pianoFile) {
+    setError('Scegli prima il file del piano colturale che ti ha dato il CAA.');
+    return;
+  }
+
+  state.busy = true;
+  const analyzeBtn = document.getElementById('pcg-analyze-button');
+  if (analyzeBtn) {
+    analyzeBtn.disabled = true;
+    analyzeBtn.textContent = 'Sto leggendo il piano…';
+  }
+
+  try {
+    const terreni = (deps.getTerreni && deps.getTerreni()) || [];
+    const colture = (deps.getColture && deps.getColture()) || [];
+    const partFile = partInput && partInput.files && partInput.files[0];
+
+    const result = await preparaImportPcg({
+      pianoFile,
+      pianoFileName: pianoFile.name,
+      particelleFile: partFile || null,
+      particelleFileName: partFile ? partFile.name : undefined,
+      terreniGfv: terreni,
+      colture
+    });
+
+    state.appezzamenti = result.appezzamenti;
+    state.proposte = result.proposte;
+    renderRows(deps);
+    renderPreviewMap(deps);
+    const confirmBtn = document.getElementById('pcg-confirm-button');
+    if (confirmBtn) confirmBtn.disabled = false;
+    updateSummary();
+  } catch (err) {
+    console.error('PCG import analyze:', err);
+    setError(err.message || 'Non riesco a leggere il file del piano colturale.');
+    state.proposte = [];
+    const confirmBtn = document.getElementById('pcg-confirm-button');
+    if (confirmBtn) confirmBtn.disabled = true;
+  } finally {
+    state.busy = false;
+    if (analyzeBtn) {
+      analyzeBtn.disabled = false;
+      analyzeBtn.textContent = 'Prepara l’elenco';
+    }
+  }
+}
+
+function renderRows(deps) {
+  const container = document.getElementById('pcg-rows');
+  if (!container) return;
+  const terreni = ((deps.getTerreni && deps.getTerreni()) || []).filter(
+    (t) => t && !t.clienteId && t.stato !== 'archiviato'
+  );
+
+  container.innerHTML = state.proposte
+    .map((p, idx) => {
+      const checked = p.selezionato ? 'checked' : '';
+      const azione = p.azione || AZIONE_NUOVO;
+      const options = [
+        `<option value="${AZIONE_NUOVO}" ${azione === AZIONE_NUOVO ? 'selected' : ''}>nuovo terreno da creare</option>`,
+        `<option value="${AZIONE_ABBINA}" ${azione === AZIONE_ABBINA || azione === AZIONE_CONTROLLA ? 'selected' : ''}>abbina a un terreno</option>`,
+        `<option value="${AZIONE_IGNORA}" ${azione === AZIONE_IGNORA ? 'selected' : ''}>da ignorare</option>`
+      ].join('');
+
+      const terrenoOptions = [
+        `<option value="">— scegli —</option>`,
+        ...terreni.map(
+          (t) =>
+            `<option value="${escapeAttr(t.id)}" ${p.terrenoId === t.id ? 'selected' : ''}>${escapeHtml(t.nome || t.id)}</option>`
+        )
+      ].join('');
+
+      const showAbbina = azione === AZIONE_ABBINA || azione === AZIONE_CONTROLLA;
+      const showNuovo = azione === AZIONE_NUOVO;
+      const badge = escapeHtml(p.etichettaProposta || '');
+
+      return `
+        <div class="pcg-row" data-pcg-idx="${idx}">
+          <label class="pcg-check">
+            <input type="checkbox" data-pcg-field="selezionato" ${checked}>
+          </label>
+          <div class="pcg-row-main">
+            <div class="pcg-row-title">
+              <strong>Appezzamento ${escapeHtml(p.idAppezzamento || String(idx + 1))}</strong>
+              <span class="pcg-badge">${badge}</span>
+            </div>
+            <div class="pcg-row-meta">
+              ${escapeHtml(p.colturaRaw || '—')}
+              · ${(Number(p.superficieGrafica) || 0).toFixed(4)} ha
+              ${p.comuneCatastale ? ` · ${escapeHtml(String(p.comuneCatastale))}` : ''}
+              ${p.foglio != null ? ` · fg. ${escapeHtml(formatCatasto(p.foglio))}` : ''}
+              ${p.particella != null ? ` part. ${escapeHtml(formatCatasto(p.particella))}` : ''}
+            </div>
+            <div class="pcg-row-controls">
+              <label>Cosa fare
+                <select data-pcg-field="azione">${options}</select>
+              </label>
+              <label class="pcg-abbina" style="display:${showAbbina ? 'flex' : 'none'}">Terreno
+                <select data-pcg-field="terrenoId">${terrenoOptions}</select>
+              </label>
+              <label class="pcg-nuovo" style="display:${showNuovo ? 'flex' : 'none'}">Nome
+                <input type="text" data-pcg-field="nome" value="${escapeAttr(p.nome || p.nomeProposto || '')}">
+              </label>
+            </div>
+            <div class="pcg-overwrite" style="display:${showAbbina ? 'flex' : 'none'}">
+              <label><input type="checkbox" data-pcg-field="overwriteNome" ${p.overwriteNome ? 'checked' : ''}> sostituisci anche il nome</label>
+              <label><input type="checkbox" data-pcg-field="overwriteSuperficie" ${p.overwriteSuperficie ? 'checked' : ''}> sostituisci anche la superficie</label>
+              <label><input type="checkbox" data-pcg-field="overwriteConfine" ${p.overwriteConfine ? 'checked' : ''}> sostituisci anche i confini</label>
+            </div>
+          </div>
+        </div>`;
+    })
+    .join('');
+
+  container.querySelectorAll('.pcg-row').forEach((row) => {
+    row.querySelectorAll('[data-pcg-field]').forEach((el) => {
+      el.addEventListener('change', () => onRowChange(row));
+      if (el.tagName === 'INPUT' && el.type === 'text') {
+        el.addEventListener('input', () => onRowChange(row));
+      }
+    });
+  });
+}
+
+function onRowChange(row) {
+  const idx = Number(row.getAttribute('data-pcg-idx'));
+  const p = state.proposte[idx];
+  if (!p) return;
+
+  const get = (field) => row.querySelector(`[data-pcg-field="${field}"]`);
+  const sel = get('selezionato');
+  const azioneEl = get('azione');
+  const terrenoEl = get('terrenoId');
+  const nomeEl = get('nome');
+
+  p.selezionato = !!(sel && sel.checked);
+  p.azione = azioneEl ? azioneEl.value : p.azione;
+  if (p.azione === AZIONE_IGNORA) p.selezionato = false;
+  if (sel && p.azione === AZIONE_IGNORA) sel.checked = false;
+
+  if (terrenoEl) {
+    p.terrenoId = terrenoEl.value || null;
+    const opt = terrenoEl.selectedOptions && terrenoEl.selectedOptions[0];
+    p.terrenoNome = opt && p.terrenoId ? opt.textContent : null;
+  }
+  if (nomeEl) p.nome = nomeEl.value;
+
+  const owN = get('overwriteNome');
+  const owS = get('overwriteSuperficie');
+  const owC = get('overwriteConfine');
+  if (owN) p.overwriteNome = !!owN.checked;
+  if (owS) p.overwriteSuperficie = !!owS.checked;
+  if (owC) p.overwriteConfine = !!owC.checked;
+
+  const showAbbina = p.azione === AZIONE_ABBINA || p.azione === AZIONE_CONTROLLA;
+  const showNuovo = p.azione === AZIONE_NUOVO;
+  const abbina = row.querySelector('.pcg-abbina');
+  const nuovo = row.querySelector('.pcg-nuovo');
+  const overwrite = row.querySelector('.pcg-overwrite');
+  if (abbina) abbina.style.display = showAbbina ? 'flex' : 'none';
+  if (nuovo) nuovo.style.display = showNuovo ? 'flex' : 'none';
+  if (overwrite) overwrite.style.display = showAbbina ? 'flex' : 'none';
+
+  // Aggiorna badge
+  const badge = row.querySelector('.pcg-badge');
+  if (badge) {
+    if (p.azione === AZIONE_IGNORA) badge.textContent = 'da ignorare';
+    else if (p.azione === AZIONE_NUOVO) badge.textContent = 'nuovo terreno da creare';
+    else if (p.terrenoNome) badge.textContent = `già presente: ${p.terrenoNome}`;
+    else badge.textContent = 'da controllare';
+  }
+
+  updateSummary();
+}
+
+function updateSummary() {
+  const summary = document.getElementById('pcg-summary');
+  if (!summary) return;
+  let creati = 0;
+  let abbinati = 0;
+  let ignorati = 0;
+  state.proposte.forEach((p) => {
+    if (!p.selezionato || p.azione === AZIONE_IGNORA) {
+      ignorati += 1;
+      return;
+    }
+    if (p.azione === AZIONE_NUOVO) creati += 1;
+    else if (p.terrenoId) abbinati += 1;
+    else ignorati += 1;
+  });
+  summary.textContent = `In conferma: ${creati} da creare, ${abbinati} da abbinare, ${ignorati} da lasciare stare.`;
+}
+
+async function confirmImport(deps) {
+  if (state.busy || !state.proposte.length) return;
+
+  // Righe "abbina" senza terreno → blocca
+  const incompleti = state.proposte.filter(
+    (p) =>
+      p.selezionato &&
+      (p.azione === AZIONE_ABBINA || p.azione === AZIONE_CONTROLLA) &&
+      !p.terrenoId
+  );
+  if (incompleti.length) {
+    setError('Per alcune righe hai scelto «abbina» ma non hai indicato il terreno. Completa o metti «da ignorare».');
+    return;
+  }
+
+  state.busy = true;
+  const confirmBtn = document.getElementById('pcg-confirm-button');
+  if (confirmBtn) {
+    confirmBtn.disabled = true;
+    confirmBtn.textContent = 'Sto salvando…';
+  }
+  setError('');
+
+  try {
+    const result = await applyProposteImport(state.proposte);
+    if (deps.reloadTerreni) await deps.reloadTerreni();
+
+    const parti = [];
+    parti.push(`${result.creati} terreni creati`);
+    parti.push(`${result.abbinati} abbinati`);
+    parti.push(`${result.ignorati} lasciati stare`);
+    let msg = `Fatto: ${parti.join(', ')}.`;
+    if (result.errori && result.errori.length) {
+      msg += ` Attenzione: ${result.errori.length} righe non salvate (${result.errori[0].messaggio}).`;
+    }
+    if (deps.showAlert) deps.showAlert(msg, result.errori?.length ? 'warning' : 'success');
+    closeModal();
+  } catch (err) {
+    console.error('PCG import confirm:', err);
+    setError(err.message || 'Salvataggio non riuscito.');
+  } finally {
+    state.busy = false;
+    if (confirmBtn) {
+      confirmBtn.disabled = false;
+      confirmBtn.textContent = 'Conferma e porta dentro';
+    }
+  }
+}
+
+function renderPreviewMap(deps) {
+  clearPreviewMap();
+  const el = document.getElementById('pcg-preview-map');
+  if (!el || typeof google === 'undefined' || !google.maps) return;
+
+  const bounds = new google.maps.LatLngBounds();
+  let hasPoint = false;
+
+  state.previewMap = new google.maps.Map(el, {
+    mapTypeId: 'hybrid',
+    disableDefaultUI: true,
+    zoomControl: true,
+    gestureHandling: 'cooperative'
+  });
+
+  state.proposte.forEach((p) => {
+    if (!p.polygonCoords || p.polygonCoords.length < 3) return;
+    const path = p.polygonCoords.map((c) => ({ lat: c.lat, lng: c.lng }));
+    path.forEach((pt) => {
+      bounds.extend(pt);
+      hasPoint = true;
+    });
+    const color =
+      p.azione === AZIONE_IGNORA
+        ? '#999999'
+        : p.azione === AZIONE_NUOVO
+          ? '#2E8B57'
+          : '#1E90FF';
+    const poly = new google.maps.Polygon({
+      paths: path,
+      strokeColor: color,
+      strokeOpacity: 0.9,
+      strokeWeight: 2,
+      fillColor: color,
+      fillOpacity: 0.25,
+      map: state.previewMap
+    });
+    state.previewPolygons.push(poly);
+  });
+
+  const terreni = (deps.getTerreni && deps.getTerreni()) || [];
+  terreni.forEach((t) => {
+    if (!t || t.clienteId || t.stato === 'archiviato') return;
+    if (!t.polygonCoords || t.polygonCoords.length < 3) return;
+    const path = t.polygonCoords.map((c) => ({ lat: c.lat, lng: c.lng }));
+    path.forEach((pt) => {
+      bounds.extend(pt);
+      hasPoint = true;
+    });
+    const poly = new google.maps.Polygon({
+      paths: path,
+      strokeColor: '#FFD700',
+      strokeOpacity: 0.85,
+      strokeWeight: 2,
+      fillColor: '#FFD700',
+      fillOpacity: 0.12,
+      map: state.previewMap
+    });
+    state.previewPolygons.push(poly);
+  });
+
+  if (hasPoint) {
+    state.previewMap.fitBounds(bounds, 24);
+  } else {
+    state.previewMap.setCenter({ lat: 44.28, lng: 11.79 });
+    state.previewMap.setZoom(12);
+  }
+}
+
+function clearPreviewMap() {
+  state.previewPolygons.forEach((p) => {
+    try {
+      p.setMap(null);
+    } catch (_) {}
+  });
+  state.previewPolygons = [];
+  state.previewMap = null;
+}
+
+function formatCatasto(val) {
+  if (Array.isArray(val)) return val.join('+');
+  return String(val);
+}
+
+function escapeHtml(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function escapeAttr(s) {
+  return escapeHtml(s).replace(/'/g, '&#39;');
+}
