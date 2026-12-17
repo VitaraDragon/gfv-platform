@@ -1,6 +1,17 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-16 — Suggerimenti miscela ripetibili nella stessa finestra.**
+**Ultimo aggiornamento documentazione: 2026-12-17 — Import terreni dal Piano Colturale Grafico (CAA).**
+
+## 2026-12-17 — Import terreni dal Piano Colturale Grafico (CAA)
+
+Su `feat/import-pcg-terreni` da `origin/develop` (`3014b4f0`; `origin/main` = promote `a03cb49` dello stesso tip). PR verso develop. Nessun merge, nessun deploy. Solo sito: niente functions/rules/Stripe/`simulator/manifest.json`.
+
+- Pulsante in Terreni (manager/admin): «Porta dentro il piano colturale del CAA» — un solo flusso crea/abbina/ignora.
+- Lettura nel browser di mappa (.geojson / .zip) + elenco particelle facoltativo (.csv/.xls); CRS 3003/3004/6706/32632/32633→WGS84; vendor lazy `proj4`, `shpjs`, `xlsx` mini.
+- Proposte per sovrapposizione aree (≥60% del terreno GFV nell’appezzamento); tare/siepi già deselezionate; conferma obbligatoria; di base non si sovrascrivono nome/superficie/confini.
+- Campi facoltativi su `Terreno`: `comuneCatastale`, `foglio`, `particella`, `subalterno`, `idPcg`, `idAppezzamentoPcg`.
+- Test: `tests/pcg-import.test.js` + fixture anonime in `tests/fixtures/pcg/`.
+- Fuori PR: PDF domanda CAA; terreni clienti CT; guide utente. Rules Firestore: campi nuovi ok senza modifica (create/update già manager/admin).
 
 ## 2026-12-16 — Suggerimenti e Leggi scheda ripetuti (stessa finestra)
 

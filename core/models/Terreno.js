@@ -37,6 +37,12 @@ export class Terreno extends Base {
    * @param {string} [data.notaArchiviazione]
    * @param {Date|string} [data.colturaDal] - Inizio della coltura attuale (cambio coltura)
    * @param {Array} [data.storicoColture]
+   * @param {string|null} [data.comuneCatastale] - Comune catastale (PCG / catasto), facoltativo
+   * @param {string|number|Array|null} [data.foglio] - Foglio catastale (anche elenco)
+   * @param {string|number|Array|null} [data.particella] - Particella (anche elenco)
+   * @param {string|number|Array|null} [data.subalterno] - Subalterno (anche elenco)
+   * @param {string|null} [data.idPcg] - ID Piano Colturale Grafico se presente
+   * @param {string|null} [data.idAppezzamentoPcg] - idAppezzamento del PCG
    * @param {Date|Timestamp} data.creatoIl - Data creazione (alias createdAt)
    * @param {Date|Timestamp} data.aggiornatoIl - Data ultimo aggiornamento (alias updatedAt)
    */
@@ -81,6 +87,14 @@ export class Terreno extends Base {
     this.notaArchiviazione = data.notaArchiviazione || null;
     this.colturaDal = data.colturaDal || null;
     this.storicoColture = Array.isArray(data.storicoColture) ? data.storicoColture : [];
+
+    // Catasto / Piano Colturale Grafico (facoltativi; terreni vecchi restano validi)
+    this.comuneCatastale = data.comuneCatastale || null;
+    this.foglio = data.foglio != null && data.foglio !== '' ? data.foglio : null;
+    this.particella = data.particella != null && data.particella !== '' ? data.particella : null;
+    this.subalterno = data.subalterno != null && data.subalterno !== '' ? data.subalterno : null;
+    this.idPcg = data.idPcg || null;
+    this.idAppezzamentoPcg = data.idAppezzamentoPcg || null;
     
     // Alias per compatibilità
     this.creatoIl = this.createdAt;

@@ -564,6 +564,135 @@
         }
 
         /* Responsive header/modal: styles/responsive-standalone.css */
+
+        #pcg-import-modal .modal-content {
+            max-width: 960px;
+            width: 96%;
+            max-height: 92vh;
+            overflow: auto;
+        }
+        #pcg-import-modal .pcg-help {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 16px;
+            line-height: 1.45;
+        }
+        #pcg-import-modal .pcg-files {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+        #pcg-import-modal .pcg-files label {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            min-width: 240px;
+            flex: 1;
+        }
+        #pcg-import-modal .pcg-files input[type="file"] {
+            font-weight: 400;
+            font-size: 13px;
+        }
+        #pcg-import-modal #pcg-error {
+            display: none;
+            background: #f8d7da;
+            color: #721c24;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+        #pcg-import-modal #pcg-preview-map {
+            width: 100%;
+            height: 220px;
+            border-radius: 8px;
+            background: #e9ecef;
+            margin: 12px 0 16px;
+        }
+        #pcg-import-modal .pcg-legend {
+            font-size: 12px;
+            color: #666;
+            margin-top: -8px;
+            margin-bottom: 12px;
+        }
+        #pcg-import-modal #pcg-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        #pcg-import-modal .pcg-row {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            background: #fafbfc;
+        }
+        #pcg-import-modal .pcg-row-main { flex: 1; min-width: 0; }
+        #pcg-import-modal .pcg-row-title {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+        #pcg-import-modal .pcg-badge {
+            font-size: 12px;
+            background: #e8f5e9;
+            color: #1b5e20;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+        #pcg-import-modal .pcg-row-meta {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 8px;
+        }
+        #pcg-import-modal .pcg-row-controls,
+        #pcg-import-modal .pcg-overwrite {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: flex-end;
+        }
+        #pcg-import-modal .pcg-row-controls label,
+        #pcg-import-modal .pcg-overwrite label {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #444;
+        }
+        #pcg-import-modal .pcg-overwrite label {
+            flex-direction: row;
+            align-items: center;
+            font-weight: 500;
+        }
+        #pcg-import-modal .pcg-row-controls select,
+        #pcg-import-modal .pcg-row-controls input[type="text"] {
+            padding: 6px 8px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-size: 13px;
+            min-width: 160px;
+        }
+        #pcg-import-modal #pcg-summary {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 12px;
+        }
+        #pcg-import-modal .pcg-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: flex-end;
+        }
     </style>
 </head>
 <body>
@@ -580,6 +709,7 @@
                 </a>
                 <a href="dashboard-standalone.html" class="btn btn-secondary">← Dashboard</a>
                 <button class="btn btn-primary" id="terreni-tour-button" type="button" style="display: none;" hidden>🧭 Tour</button>
+                <button class="btn btn-primary" id="pcg-import-button" type="button" style="display: none;">Porta dentro il piano colturale del CAA</button>
                 <button class="btn btn-primary" id="add-terreno-button" onclick="openTerrenoModal()">+ Aggiungi Terreno</button>
             </div>
         </div>
@@ -763,6 +893,40 @@
         </div>
     </div>
 
+    <!-- Modal: porta dentro il piano colturale del CAA -->
+    <div id="pcg-import-modal" class="modal" style="display: none;" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Porta dentro il piano colturale del CAA</h2>
+                <button type="button" class="close-modal" data-pcg-close>&times;</button>
+            </div>
+            <div class="pcg-help">
+                Scegli il file della mappa che ti ha dato il CAA (il file di testo con le mappe oppure il file compresso).
+                Se vuoi, aggiungi anche l’elenco delle particelle. Controlli l’elenco, correggi dove serve e solo alla fine confermi: prima non viene salvato nulla.
+            </div>
+            <div class="pcg-files">
+                <label for="pcg-piano-file">File del piano colturale
+                    <input type="file" id="pcg-piano-file" accept=".geojson,.json,.zip,application/json,application/zip">
+                </label>
+                <label for="pcg-particelle-file">Elenco particelle (facoltativo)
+                    <input type="file" id="pcg-particelle-file" accept=".csv,.xls,.xlsx,text/csv,application/vnd.ms-excel">
+                </label>
+            </div>
+            <div class="pcg-actions" style="justify-content: flex-start; margin-bottom: 8px;">
+                <button type="button" class="btn btn-success" id="pcg-analyze-button">Prepara l’elenco</button>
+            </div>
+            <div id="pcg-error" role="alert"></div>
+            <div id="pcg-preview-map" aria-label="Anteprima appezzamenti e terreni"></div>
+            <div class="pcg-legend">In verde gli appezzamenti nuovi, in blu quelli già presenti, in giallo i tuoi terreni, in grigio quelli da ignorare.</div>
+            <div id="pcg-rows"></div>
+            <div id="pcg-summary"></div>
+            <div class="pcg-actions">
+                <button type="button" class="btn btn-secondary" data-pcg-close>Annulla</button>
+                <button type="button" class="btn btn-success" id="pcg-confirm-button" disabled>Conferma e porta dentro</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Placeholder per Tony: oggetto globale; .items aggiornato da Firestore/filtri -->
     <script>window.currentTableData = window.currentTableData || { pageType: 'terreni', summary: 'Caricamento terreni...', items: [] };</script>
     <script type="module" src="js/standalone-bootstrap.js" data-config-base=""></script>
@@ -816,6 +980,7 @@
         } from './js/terreni-events.js';
 
         import { formatIsoDateToItalianLong } from './js/date-format-it.js';
+        import { initPcgImportUi } from './js/terreni-pcg-import.js';
 
         function setupTerreniTourButtonModule() { /* tour disattivato: modulo resta in repo */ }
         function maybeAutoStartTerreniTourModule() {}
@@ -1558,18 +1723,23 @@
                     // Setup listener colore coltura
                     setupColturaColorListenerModule(terreniState, getColturaColorUtil);
                     
-                    // Mostra link impostazioni solo a Manager/Amministratore
+                    // Mostra link impostazioni / import PCG solo a Manager/Amministratore
+                    const ruoli = userData.ruoli || [];
+                    const isManager = ruoli.some(r => {
+                        const roleLower = r.toLowerCase();
+                        return roleLower.includes('manager') || roleLower.includes('amministratore');
+                    });
                     const impostazioniLink = document.getElementById('impostazioni-link');
-                    if (impostazioniLink) {
-                        const ruoli = userData.ruoli || [];
-                        const isManager = ruoli.some(r => {
-                            const roleLower = r.toLowerCase();
-                            return roleLower.includes('manager') || roleLower.includes('amministratore');
-                        });
-                        if (isManager) {
-                            impostazioniLink.style.display = 'inline-flex';
-                        }
+                    if (impostazioniLink && isManager) {
+                        impostazioniLink.style.display = 'inline-flex';
                     }
+                    initPcgImportUi({
+                        canManage: isManager,
+                        getTerreni: () => terreniState.terreni || [],
+                        getColture: () => (terreniState.colture || []).map((c) => (typeof c === 'string' ? c : c.nome)).filter(Boolean),
+                        reloadTerreni: () => loadTerreniWrapper(),
+                        showAlert: (msg, type) => showAlertUtil(msg, type || 'success')
+                    });
                 }
             } catch (error) {
                 console.error('Errore caricamento utente:', error);
