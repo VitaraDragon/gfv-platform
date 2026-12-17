@@ -10,13 +10,24 @@ import {
   getDocumentData, 
   updateDocument,
   deleteDocument,
-  getCollectionData 
+  getCollectionData,
+  getCollection,
+  getDocument,
+  writeBatch,
+  getDb,
+  serverTimestamp,
+  doc
 } from './firebase-service.js';
 import { getCurrentTenantId, getCurrentUser } from './tenant-service.js';
 import { Terreno } from '../models/Terreno.js';
 import { assertCanCreateTerreno } from './plan-limits-service.js';
 import { contaPianoStagione, MOTIVI_ARCHIVIAZIONE } from '../../shared/js/terreno-archivio.js';
 import { isLavoroChiuso } from '../../shared/js/storico-sola-lettura.js';
+import {
+  dividiPoligonoConLinea,
+  buildPayloadsDividiTerreno,
+  MESSAGGIO_LINEA_NON_TAGLIA
+} from './terreno-dividi.js';
 
 const COLLECTION_NAME = 'terreni';
 
@@ -417,7 +428,109 @@ export async function ripristinaTerreno(terrenoId) {
   }, tenantId);
 }
 
-// Export default
+/**
+ * Divide un terreno in due: la parte più grande tiene l'id originale;
+ * l'altra diventa un terreno nuovo. Scritture in un solo batch.
+ *
+ * @param {string} terrenoId
+ * @param {object} opts
+ * @param {Array<{lat:number,lng:number}>} opts.linePoints
+ * @param {string} [opts.nomeGrande]
+ * @param {string|null} [opts.colturaGrande]
+ * @param {string|null} [opts.colturaCategoriaGrande]
+ * @param {string} opts.nomeNuovo
+ * @param {string|null} [opts.colturaNuova]
+ * @param {string|null} [opts.colturaCategoriaNuova]
+ * @returns {Promise<{ terrenoId: string, nuovoId: string, parti: Array }>}
+ */
+export async function dividiTerreno(terrenoId, opts = {}) {
+  const tenantId = getCurrentTenantId();
+  if (!tenantId) throw new Error('Nessun tenant corrente disponibile');
+  if (!terrenoId) throw new Error('ID terreno obbligatorio');
+
+  const terreno = await getTerreno(terrenoId);
+  if (!terreno) throw new Error('Terreno non trovato');
+  if (terreno.clienteId) throw new Error('Non si possono dividere i terreni dei clienti');
+  if (terreno.stato === 'archiviato') throw new Error('Non si possono dividere i terreni archiviati');
+  if (!Array.isArray(terreno.polygonCoords) || terreno.polygonCoords.length < 3) {
+    throw new Error('Serve la mappa del terreno per dividerlo');
+  }
+
+  const taglio = await dividiPoligonoConLinea(terreno.polygonCoords, opts.linePoints);
+  if (!taglio.ok) {
+    const err = new Error(taglio.error || MESSAGGIO_LINEA_NON_TAGLIA);
+    err.lineaNonTaglia = true;
+    throw err;
+  }
+
+  const [parteGrande, parteNuova] = taglio.parti;
+  const { updatesOriginale, nuovo } = buildPayloadsDividiTerreno(
+    terreno,
+    parteGrande,
+    parteNuova,
+    {
+      nomeGrande: opts.nomeGrande,
+      colturaGrande: opts.colturaGrande,
+      colturaCategoriaGrande: opts.colturaCategoriaGrande,
+      nomeNuovo: opts.nomeNuovo,
+      colturaNuova: opts.colturaNuova,
+      colturaCategoriaNuova: opts.colturaCategoriaNuova
+    }
+  );
+
+  const limitCheck = await assertCanCreateTerreno(tenantId);
+  if (!limitCheck.ok) {
+    const err = new Error(limitCheck.message);
+    err.limitePiano = true;
+    throw err;
+  }
+
+  const nuovoModel = new Terreno(nuovo);
+  const validationNuovo = nuovoModel.validate();
+  if (!validationNuovo.valid) {
+    throw new Error(`Validazione fallita: ${validationNuovo.errors.join(', ')}`);
+  }
+
+  const previewOrig = Terreno.fromData({
+    ...(typeof terreno.toJSON === 'function' ? terreno.toJSON() : terreno),
+    id: terrenoId,
+    ...updatesOriginale
+  });
+  const validationOrig = previewOrig.validate();
+  if (!validationOrig.valid) {
+    throw new Error(`Validazione fallita: ${validationOrig.errors.join(', ')}`);
+  }
+
+  const db = getDb();
+  const batch = writeBatch(db);
+  const origRef = getDocument(COLLECTION_NAME, terrenoId, tenantId);
+  const nuovoRef = doc(getCollection(COLLECTION_NAME, tenantId));
+  const nowTs = serverTimestamp();
+
+  batch.set(
+    origRef,
+    {
+      ...updatesOriginale,
+      updatedAt: nowTs
+    },
+    { merge: true }
+  );
+  const nuovoData = nuovoModel.toFirestore();
+  delete nuovoData._originalData;
+  batch.set(nuovoRef, {
+    ...nuovoData,
+    createdAt: nowTs,
+    updatedAt: nowTs
+  });
+  await batch.commit();
+
+  return {
+    terrenoId,
+    nuovoId: nuovoRef.id,
+    parti: taglio.parti
+  };
+}
+
 export default {
   getAllTerreni,
   getTerreno,
@@ -427,6 +540,6 @@ export default {
   getNumeroAttivitaTerreno,
   getCollegamentiTerreno,
   archiviaTerreno,
-  ripristinaTerreno
+  ripristinaTerreno,
+  dividiTerreno
 };
-

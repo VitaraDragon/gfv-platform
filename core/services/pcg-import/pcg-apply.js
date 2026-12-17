@@ -9,10 +9,27 @@ import { assertCanCreateTerreno } from '../plan-limits-service.js';
 import { getCurrentTenantId } from '../tenant-service.js';
 import {
   AZIONE_ABBINA,
+  AZIONE_ABBINA_PIU,
   AZIONE_CONTROLLA,
   AZIONE_IGNORA,
   AZIONE_NUOVO
 } from './pcg-constants.js';
+import { elencoTerrenoIds } from './pcg-propose.js';
+
+/**
+ * @param {object} p
+ * @returns {boolean}
+ */
+function isAbbinaSelezionato(p) {
+  return (
+    p &&
+    p.selezionato &&
+    (p.azione === AZIONE_ABBINA ||
+      p.azione === AZIONE_ABBINA_PIU ||
+      p.azione === AZIONE_CONTROLLA) &&
+    elencoTerrenoIds(p).length > 0
+  );
+}
 
 /**
  * @param {Array<object>} proposte - righe con azione/selezione già scelte dall'utente
@@ -32,13 +49,7 @@ export async function applyProposteImport(proposte, opts = {}) {
   const daCreare = (proposte || []).filter(
     (p) => p && p.selezionato && p.azione === AZIONE_NUOVO
   );
-  const daAbbinare = (proposte || []).filter(
-    (p) =>
-      p &&
-      p.selezionato &&
-      (p.azione === AZIONE_ABBINA || p.azione === AZIONE_CONTROLLA) &&
-      p.terrenoId
-  );
+  const daAbbinare = (proposte || []).filter((p) => isAbbinaSelezionato(p));
   const ignorati = (proposte || []).filter(
     (p) => !p || !p.selezionato || p.azione === AZIONE_IGNORA
   );
@@ -74,24 +85,30 @@ export async function applyProposteImport(proposte, opts = {}) {
   }
 
   for (const riga of daAbbinare) {
+    const ids = elencoTerrenoIds(riga);
     if (dryRun) {
+      // Conta l'appezzamento, non i singoli terreni
       result.abbinati += 1;
       continue;
     }
-    try {
-      const updates = await buildUpdatePayload(riga);
-      if (Object.keys(updates).length > 0) {
-        await updateTerreno(riga.terrenoId, updates);
+    let ok = true;
+    for (const terrenoId of ids) {
+      try {
+        const updates = await buildUpdatePayload({ ...riga, terrenoId });
+        if (Object.keys(updates).length > 0) {
+          await updateTerreno(terrenoId, updates);
+        }
+      } catch (err) {
+        ok = false;
+        result.errori.push({
+          tipo: 'update',
+          idAppezzamento: riga.idAppezzamento,
+          terrenoId,
+          messaggio: err.message || String(err)
+        });
       }
-      result.abbinati += 1;
-    } catch (err) {
-      result.errori.push({
-        tipo: 'update',
-        idAppezzamento: riga.idAppezzamento,
-        terrenoId: riga.terrenoId,
-        messaggio: err.message || String(err)
-      });
     }
+    if (ok) result.abbinati += 1;
   }
 
   return result;
@@ -182,14 +199,8 @@ export function contaAzioniSelezionate(proposte) {
       return;
     }
     if (p.azione === AZIONE_NUOVO) creati += 1;
-    else if (
-      (p.azione === AZIONE_ABBINA || p.azione === AZIONE_CONTROLLA) &&
-      p.terrenoId
-    ) {
-      abbinati += 1;
-    } else {
-      ignorati += 1;
-    }
+    else if (isAbbinaSelezionato(p)) abbinati += 1;
+    else ignorati += 1;
   });
   return { creati, abbinati, ignorati };
 }

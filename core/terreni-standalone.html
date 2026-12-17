@@ -665,6 +665,35 @@
             gap: 12px;
             align-items: flex-end;
         }
+        #pcg-import-modal .pcg-abbina {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+        }
+        #pcg-import-modal .pcg-abbina-label {
+            font-size: 12px;
+            font-weight: 600;
+        }
+        #pcg-import-modal .pcg-abbina-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: flex-start;
+        }
+        #pcg-import-modal .pcg-terreno-slot {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        #pcg-import-modal .pcg-add-terreno {
+            padding: 4px 10px;
+            font-size: 12px;
+        }
+        #pcg-import-modal .pcg-remove-terreno {
+            padding: 2px 8px;
+            font-size: 14px;
+            line-height: 1;
+        }
         #pcg-import-modal .pcg-row-controls label,
         #pcg-import-modal .pcg-overwrite label {
             display: flex;
@@ -866,7 +895,11 @@
                             </div>
                             <button type="button" class="btn btn-success" id="btn-draw" onclick="toggleDrawing()">✏️ Traccia Confini</button>
                             <button type="button" class="btn btn-secondary" id="btn-undo-vertex" hidden disabled onclick="undoLastVertex()" title="Toglie l’ultimo punto">↩️ Togli ultimo</button>
+                            <button type="button" class="btn btn-primary" id="btn-dividi-terreno" style="display: none;">Dividi terreno</button>
+                            <button type="button" class="btn btn-secondary" id="btn-dividi-annulla" style="display: none;">Annulla</button>
+                            <button type="button" class="btn btn-secondary" id="btn-dividi-rifai" style="display: none;">Rifai la linea</button>
                             <button type="button" class="btn btn-danger" onclick="clearPolygon()">🗑️ Cancella</button>
+                            <div id="dividi-preview-info" class="map-info" style="display: none; margin-top: 8px;"></div>
                             <div class="map-gps-buttons">
                                 <button type="button" class="btn btn-secondary" onclick="centerMapOnMyLocation()" title="Centra la mappa sulla tua posizione">📍 Centra sulla mia posizione</button>
                                 <button type="button" class="btn btn-secondary" onclick="addGpsVertexToPolygon()" title="Aggiunge un vertice del poligono nella posizione GPS corrente">➕ Punto da GPS</button>
@@ -986,6 +1019,11 @@
 
         import { formatIsoDateToItalianLong } from './js/date-format-it.js';
         import { initPcgImportUi } from './js/terreni-pcg-import.js';
+        import {
+            initDividiTerrenoUi,
+            updateDividiButtonVisibility,
+            stopDividi as stopDividiTerrenoUi
+        } from './js/terreni-dividi-ui.js';
 
         function setupTerreniTourButtonModule() { /* tour disattivato: modulo resta in repo */ }
         function maybeAutoStartTerreniTourModule() {}
@@ -1438,12 +1476,18 @@
                 initMapWrapper,
                 loadExistingPolygonWrapper
             );
+            const terreno = terrenoId
+                ? (terreniState.terreni || []).find((t) => t.id === terrenoId)
+                : null;
+            updateDividiButtonVisibility(terreno || null);
         }
 
         // Wrapper per closeTerrenoModal
         function closeTerrenoModalWrapper() {
+            stopDividiTerrenoUi({ silent: true });
             closeTerrenoModalModule(terreniState, updateState);
             resetDrawSessionModule();
+            updateDividiButtonVisibility(null);
         }
 
         // Wrapper per handleSaveTerreno
@@ -1744,6 +1788,29 @@
                         getColture: () => (terreniState.colture || []).map((c) => (typeof c === 'string' ? c : c.nome)).filter(Boolean),
                         reloadTerreni: () => loadTerreniWrapper(),
                         showAlert: (msg, type) => showAlertUtil(msg, type || 'success')
+                    });
+                    initDividiTerrenoUi({
+                        canManage: isManager,
+                        getState: () => terreniState,
+                        showAlert: (msg, type) => showAlertUtil(msg, type || 'success'),
+                        reloadTerreni: () => loadTerreniWrapper(),
+                        closeModal: () => closeTerrenoModalWrapper(),
+                        getColtureOptionsHtml: (selected) => {
+                            const names = (terreniState.colture || [])
+                                .map((c) => (typeof c === 'string' ? c : c.nome))
+                                .filter(Boolean);
+                            const opts = ['<option value="">— nessuna —</option>'].concat(
+                                names.map((n) => {
+                                    const sel = n === selected ? 'selected' : '';
+                                    const esc = String(n)
+                                        .replace(/&/g, '&amp;')
+                                        .replace(/</g, '&lt;')
+                                        .replace(/"/g, '&quot;');
+                                    return `<option value="${esc}" ${sel}>${esc}</option>`;
+                                })
+                            );
+                            return opts.join('');
+                        }
                     });
                 }
             } catch (error) {

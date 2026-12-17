@@ -1,6 +1,14 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-17 — Import PCG: avviso a comparsa se il salvataggio si blocca.**
+**Ultimo aggiornamento documentazione: 2026-12-17 — PCG multi-terreno + Dividi terreno.**
+
+## 2026-12-17 — Import PCG: un appezzamento su più terreni + Dividi terreno
+
+Su `feat/pcg-piu-terreni-dividi` da `origin/develop` (`a80eaa20`). PR verso develop. Nessun merge, nessun deploy. Solo sito.
+
+- Import: se ≥2 terreni aziendali (non clienti/archiviati) hanno ciascuno ≥60% area dentro lo stesso appezzamento → proposta «abbina a più terreni» con elenco già scelto; a mano si possono aggiungere più terreni; catastali su tutti; riepilogo conta appezzamenti («6 da abbinare (uno su 2 terreni)»); avviso blocco anche senza terreno su abbina multiplo; dopo i «nuovo» suggerimento Dividi terreno.
+- Pulsante «Dividi terreno» in scheda (manager/admin, mappa presente): linea da bordo a bordo, anteprima due parti, la più grande tiene l’id (lavori/storico), la nuova copia catastali/podere senza storico; batch; ripetibile; niente superficie minima.
+- Test: `tests/pcg-import.test.js`, `tests/terreno-dividi.test.js`.
 
 ## 2026-12-17 — Import PCG: avviso a comparsa se il salvataggio si blocca
 

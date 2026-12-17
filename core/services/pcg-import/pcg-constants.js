@@ -19,6 +19,8 @@ export const SOGLIA_SOVRAPPOSIZIONE = 0.6;
 
 export const AZIONE_NUOVO = 'nuovo';
 export const AZIONE_ABBINA = 'abbina';
+/** Appezzamento che copre più terreni GFV: stessi dati catastali su tutti. */
+export const AZIONE_ABBINA_PIU = 'abbina_piu';
 export const AZIONE_IGNORA = 'ignora';
 export const AZIONE_CONTROLLA = 'controlla';
 
