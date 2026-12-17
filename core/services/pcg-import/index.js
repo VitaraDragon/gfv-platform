@@ -8,6 +8,7 @@ export {
   SOGLIA_SOVRAPPOSIZIONE,
   AZIONE_NUOVO,
   AZIONE_ABBINA,
+  AZIONE_ABBINA_PIU,
   AZIONE_IGNORA,
   AZIONE_CONTROLLA
 } from './pcg-constants.js';
@@ -30,12 +31,20 @@ export {
   overlapFractionAInsideB,
   findTerreniSovrapposti
 } from './pcg-overlap.js';
-export { buildProposteImport, buildPropostaRiga } from './pcg-propose.js';
+export {
+  buildProposteImport,
+  buildPropostaRiga,
+  elencoTerrenoIds,
+  testoAppezzamentoCopreTerreni
+} from './pcg-propose.js';
 export {
   trovaIncompletiSenzaTerreno,
   contaRiepilogoProposte,
   testoRiepilogoProposte,
-  messaggioAppezzamentiSenzaTerreno
+  testoConteggioAbbinati,
+  messaggioAppezzamentiSenzaTerreno,
+  messaggioSuggerimentoDividiTerreno,
+  isAzioneAbbina
 } from './pcg-summary.js';
 export {
   applyProposteImport,

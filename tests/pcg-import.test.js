@@ -49,12 +49,18 @@ import {
   proponiNomeTerreno,
   AZIONE_NUOVO,
   AZIONE_ABBINA,
+  AZIONE_ABBINA_PIU,
   AZIONE_IGNORA,
   AZIONE_CONTROLLA,
   contaRiepilogoProposte,
   testoRiepilogoProposte,
-  messaggioAppezzamentiSenzaTerreno
+  testoConteggioAbbinati,
+  messaggioAppezzamentiSenzaTerreno,
+  messaggioSuggerimentoDividiTerreno,
+  elencoTerrenoIds,
+  applyProposteImport
 } from '../core/services/pcg-import/index.js';
+import { getTerreno, updateTerreno } from '../core/services/terreni-service.js';
 import {
   togliZeriIniziali,
   capitalizzaComune
@@ -258,7 +264,7 @@ describe('PCG colture e nomi', () => {
 });
 
 describe('PCG sovrapposizione e proposte', () => {
-  test('già presente / nuovo / da ignorare / da controllare', async () => {
+  test('già presente / nuovo / da ignorare / abbina a più terreni', async () => {
     const center74 = { lat: 44.2768, lng: 11.7891 };
     const center73 = shiftMeters(center74, 250, 0);
     const half74 = Math.sqrt(1.0941 * 10000) / 2;
@@ -336,31 +342,50 @@ describe('PCG sovrapposizione e proposte', () => {
     expect(proposte.find((p) => p.idAppezzamento === '73').terrenoNome).toBe('pinot');
     expect(proposte.find((p) => p.idAppezzamento === '99').azione).toBe(AZIONE_IGNORA);
     const p71 = proposte.find((p) => p.idAppezzamento === '71');
-    expect(p71.azione).toBe(AZIONE_CONTROLLA);
-    expect(p71.selezionato).toBe(false);
+    expect(p71.azione).toBe(AZIONE_ABBINA_PIU);
+    expect(p71.selezionato).toBe(true);
+    expect(elencoTerrenoIds(p71).sort()).toEqual(['t-cas', 't-treb'].sort());
+    expect(p71.etichettaProposta).toBe(
+      'Questo appezzamento copre 2 tuoi terreni: sangiovese casetti e trebbiano'
+    );
   });
 
-  test('riepilogo conta a parte le righe spuntate senza terreno', () => {
+  test('riepilogo conta a parte le righe spuntate senza terreno (anche abbina a più)', () => {
     const c = contaRiepilogoProposte([
       { selezionato: true, azione: AZIONE_NUOVO },
       { selezionato: true, azione: AZIONE_ABBINA, terrenoId: 't1' },
       {
         selezionato: true,
+        azione: AZIONE_ABBINA_PIU,
+        terrenoIds: ['a', 'b'],
+        idAppezzamento: '71'
+      },
+      {
+        selezionato: true,
+        azione: AZIONE_ABBINA_PIU,
+        terrenoIds: [],
+        terrenoId: null,
+        idAppezzamento: '72'
+      },
+      {
+        selezionato: true,
         azione: AZIONE_CONTROLLA,
         terrenoId: null,
-        idAppezzamento: '71'
+        idAppezzamento: '73'
       },
       { selezionato: false, azione: AZIONE_CONTROLLA, idAppezzamento: '70' },
       { selezionato: false, azione: AZIONE_IGNORA }
     ]);
     expect(c.creati).toBe(1);
-    expect(c.abbinati).toBe(1);
-    expect(c.aspettanoTerreno).toBe(1);
+    expect(c.abbinati).toBe(2);
+    expect(c.aspettanoTerreno).toBe(2);
     expect(c.ignorati).toBe(2);
+    expect(c.multiSuTerreni).toEqual([2]);
+    expect(testoConteggioAbbinati(6, [2])).toBe('6 da abbinare (uno su 2 terreni)');
+    expect(testoRiepilogoProposte(c)).toContain('2 da abbinare (uno su 2 terreni)');
     expect(testoRiepilogoProposte(c)).toContain(
-      '1 appezzamento aspetta che tu scelga il terreno'
+      '2 appezzamenti aspettano che tu scelga il terreno'
     );
-    expect(testoRiepilogoProposte(c)).not.toMatch(/aspettano.*da lasciare stare/);
     expect(messaggioAppezzamentiSenzaTerreno([{ idAppezzamento: '71' }])).toBe(
       "L'appezzamento 71 è spuntato, ma non hai ancora scelto a quale terreno abbinarlo. Scegli il terreno, oppure togli la spunta se non vuoi portarlo dentro."
     );
@@ -370,6 +395,50 @@ describe('PCG sovrapposizione e proposte', () => {
         { idAppezzamento: '72' }
       ])
     ).toContain('Gli appezzamenti 71 e 72 sono spuntati');
+    expect(messaggioSuggerimentoDividiTerreno()).toBe(
+      'Se in un appezzamento hai più varietà, apri il terreno e usa Dividi terreno'
+    );
+  });
+
+  test('salvataggio multi-terreno scrive catastali su ognuno', async () => {
+    getTerreno.mockReset();
+    updateTerreno.mockReset();
+    getTerreno.mockImplementation(async (id) => ({
+      id,
+      nome: id,
+      polygonCoords: squareAround({ lat: 44.27, lng: 11.78 }, 40)
+    }));
+    updateTerreno.mockResolvedValue(undefined);
+
+    const riga = {
+      selezionato: true,
+      azione: AZIONE_ABBINA_PIU,
+      terrenoIds: ['t-cas', 't-treb'],
+      idAppezzamento: '71',
+      comuneCatastale: 'Brisighella',
+      foglio: '5',
+      particella: '7',
+      idPcg: 'pcg-1',
+      addCatastali: true,
+      addConfineSeManca: false,
+      overwriteConfine: false,
+      overwriteNome: false,
+      overwriteSuperficie: false
+    };
+
+    const result = await applyProposteImport([riga]);
+    expect(result.abbinati).toBe(1);
+    expect(updateTerreno).toHaveBeenCalledTimes(2);
+    const ids = updateTerreno.mock.calls.map((c) => c[0]).sort();
+    expect(ids).toEqual(['t-cas', 't-treb']);
+    for (const call of updateTerreno.mock.calls) {
+      expect(call[1].comuneCatastale).toBe('Brisighella');
+      expect(call[1].foglio).toBe('5');
+      expect(call[1].particella).toBe('7');
+      expect(call[1].idAppezzamentoPcg).toBe('71');
+      expect(call[1].nome).toBeUndefined();
+      expect(call[1].polygonCoords).toBeUndefined();
+    }
   });
 
   test('terreni cliente e archiviati esclusi dal match', async () => {
