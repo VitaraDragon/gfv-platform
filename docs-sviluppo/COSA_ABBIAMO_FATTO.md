@@ -1,6 +1,16 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-17 — Correzioni PR #710 (slot vuoti + taglio >2 pezzi).**
+**Ultimo aggiornamento documentazione: 2026-12-18 — Import PCG: tutti i formati CAA.**
+
+## 2026-12-18 — Import PCG: riconoscimento automatico di tutti i formati CAA
+
+Su `feat/pcg-tutti-formati-caa` da `origin/develop` (`5d515194`). PR verso develop. Nessun merge, nessun deploy. Solo sito.
+
+- Riconoscimento dal contenuto (non solo estensione): shapefile/GeoJSON/KML/KMZ/GML in file singoli o in `.zip` (anche sottocartelle, ignora `__MACOSX`); KMZ come archivio con KML; foglio particelle nel pacco abbinato in automatico se non caricato a parte.
+- Nuovo `pcg-parse-xml.js` (DOMParser / jsdom nei test): poligoni con buchi e multi-geometrie; attributi ExtendedData/SimpleData (KML) e figli feature (GML); CRS da `srsName` + swap lat/lon Italia in gradi.
+- Nomi campi e intestazioni particelle elastici (sinonimi AGREA/SIAN/regionali); particelle anche `.ods` e da `.zip`.
+- Messaggi: PDF domanda → «Il PDF della domanda non contiene i confini…»; file sconosciuto → «Non riconosco questo file…» (niente sigle tecniche in UI).
+- Test: `tests/pcg-import.test.js`, `tests/terreno-dividi.test.js`.
 
 ## 2026-12-17 — Correzioni PR #710 (PCG multi-terreno + Dividi terreno)
 
