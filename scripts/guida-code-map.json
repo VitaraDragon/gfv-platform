@@ -642,6 +642,34 @@
       "label": "Helper disegno confini 1b"
     },
     {
+      "prefix": "core/services/pcg-import/",
+      "modules": [
+        "CORE"
+      ],
+      "label": "Import piano colturale CAA (parse/abbinamento)"
+    },
+    {
+      "prefix": "core/js/terreni-pcg-import.js",
+      "modules": [
+        "CORE"
+      ],
+      "label": "UI import piano colturale CAA in Terreni"
+    },
+    {
+      "prefix": "core/services/terreno-dividi.js",
+      "modules": [
+        "CORE"
+      ],
+      "label": "Logica Dividi terreno"
+    },
+    {
+      "prefix": "core/js/terreni-dividi-ui.js",
+      "modules": [
+        "CORE"
+      ],
+      "label": "UI Dividi terreno"
+    },
+    {
       "prefix": "core/mappa-",
       "modules": [
         "CORE"
@@ -3100,6 +3128,45 @@
         "TRATTAMENTI"
       ],
       "label": "Test scarico magazzino con gate Trattamenti"
+    },
+    {
+      "prefix": "core/admin/js/lavoro-giorni-effettivi.js",
+      "modules": [
+        "MANODOPERA"
+      ],
+      "label": "Giorni effettivi lavoro (inizio → oggi/completamento)"
+    },
+    {
+      "prefix": "shared/js/semaforo-etichetta-pianificazione.js",
+      "modules": [
+        "TRATTAMENTI",
+        "MANODOPERA"
+      ],
+      "label": "Semaforo etichetta in pianificazione miscela lavoro"
+    },
+    {
+      "prefix": "core/models/Lavoro.js",
+      "modules": [
+        "MANODOPERA",
+        "TRATTAMENTI"
+      ],
+      "label": "Modello Lavoro (miscelaPrevista e campi lavoro)"
+    },
+    {
+      "prefix": "core/services/tony-guida-app.js",
+      "modules": [
+        "TONY",
+        "CORE"
+      ],
+      "label": "Fallback guida app condensata per Tony"
+    },
+    {
+      "prefix": "shared/js/plurale-it.js",
+      "modules": [
+        "CORE",
+        "REPORT"
+      ],
+      "label": "Plurale italiano per etichette UI (es. n lavori)"
     }
   ]
 }

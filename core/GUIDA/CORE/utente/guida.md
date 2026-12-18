@@ -57,6 +57,8 @@ Se cambiate la **famiglia** di coltura del terreno (es. Vite → Melo, o Vite �
 | Dati azienda e poderi | [Impara qui](#prima-cosa-dati-aziendali-e-poderi) |
 | Scegliere una voce dai menu dell’app | [Impara qui](#elenchi-cliccabili-menu-con-la-freccetta) |
 | Aggiungere o modificare un terreno (anche confini sulla mappa) | [Impara qui](#mini-guida-aggiungere-o-modificare-un-terreno) |
+| Portare dentro il piano colturale del CAA | [Impara qui](#mini-guida-porta-dentro-il-piano-colturale-del-caa) |
+| Dividere un terreno sulla mappa | [Impara qui](#mini-guida-dividi-terreno) |
 | Compilare il diario attività | [Impara qui](#mini-guida-compilare-il-diario-attivita) |
 | La mappa aziendale | [Impara qui](#mini-guida-la-mappa-in-dashboard) |
 | Statistiche e filtri | [Impara qui](#mini-guida-statistiche-e-filtri) |
@@ -270,6 +272,39 @@ Capita se il terreno è stato salvato senza **Categoria Coltura** e **Coltura** 
 
 ---
 
+## Mini-guida: porta dentro il piano colturale del CAA
+
+In alto nella pagina **Terreni**, **manager e amministratori** vedono **Porta dentro il piano colturale del CAA**. Serve sia se partite da zero sia se avete già i campi disegnati.
+
+**Cosa caricare**
+
+L’app riconosce da sola, dal contenuto del file, i formati tipici dei CAA: mappa (anche in un archivio compresso), oppure un archivio che contiene insieme mappa e foglio particelle. Per l’elenco particelle (facoltativo) accettate anche fogli Excel, CSV e LibreOffice, anche dentro lo stesso archivio. Il PDF della domanda **non** contiene i confini sulla mappa: se lo caricate, l’app vi spiega di chiedere al CAA il file della mappa.
+
+**Abbinamento ai terreni già presenti**
+
+Dopo la lettura propone di abbinare gli appezzamenti ai terreni dell’azienda già in elenco (restano fuori i terreni dei clienti e quelli archiviati). Se un appezzamento del CAA copre più varietà o più terreni separati (es. due vigneti vicini), l’import lo riconosce e propone **abbina a più terreni**; potete anche aggiungere o togliere terreni a mano con **+ aggiungi un altro terreno** e **×**.
+
+**Sicurezza dei dati**
+
+Non salva nulla senza conferma e non sovrascrive nome, superficie o confini senza una scelta esplicita. Aggiunge i dati catastali (comune, foglio, particella, subalterno) e il riferimento al piano del CAA.
+
+**Se qualcosa blocca il salvataggio**
+
+Le righe «da controllare» partono senza spunta. Se resta una riga spuntata senza terreno scelto, compare l’avviso a comparsa **Non posso ancora salvare** (visibile da qualsiasi punto della finestra) e l’elenco porta sulla riga evidenziata in rosso: scegliete il terreno oppure togliete la spunta.
+
+---
+
+## Mini-guida: Dividi terreno
+
+Solo **manager e amministratori**, su terreni **attivi dell’azienda** che hanno già la mappa disegnata (non sui terreni dei clienti né sugli archiviati). Vale per tutte le colture: vigneto, frutteto, oliveto, orticole, seminativo.
+
+1. Aprite il terreno e premete **Dividi terreno**.
+2. Tracciate una **linea da un bordo all’altro** del campo. Se la linea non attraversa il terreno o lo taglia in più di due parti, l’app avvisa e potete rifare la linea.
+3. Potete ripetere quante volte serve, anche per separare strisce strette di due o tre filari di varietà diverse.
+4. La parte **più grande** resta il terreno originale (tiene lavori, trattamenti, ore e storico). La parte **nuova** eredita podere, tipo di possesso e dati catastali/CAA, ma parte **senza storico** e **senza canone di affitto**, con la nota «Diviso da …». Prima di salvare l’app chiede conferma.
+
+---
+
 ## Mini-guida: compilare il diario attività
 
 **Quando usarla:** ogni volta che vuoi **documentare un intervento** in campo con il solo app base (senza il modulo strutturato sui «lavori»).
@@ -394,7 +429,7 @@ Quando pubblichiamo una versione nuova dell’app, in fondo allo schermo compare
 ### Passi
 
 1. Salvate quello che state scrivendo (ore, segnalazione, scheda…).  
-2. Toccate **Aggiorna**: il pulsante sparisce e la barra mostra **Aggiornamento in corso…** finché la pagina si ricarica con la versione nuova; poi la barra sparisce. Per la stessa versione non ricompare. Se dopo una decina di secondi la versione nuova non è ancora partita, la pagina si ricarica da sola, ma solo se non avete dati non salvati e nessun salvataggio è in corso. In quel caso la barra torna con **Aggiorna**: salvate e toccatelo di nuovo, la pagina si ricarica subito.  
+2. Toccate **Aggiorna**: il pulsante sparisce e la barra resta su **Aggiornamento in corso…** e riprova finché la pagina si ricarica con la versione nuova (fino a circa **60 secondi**); poi la barra sparisce. Per la stessa versione non ricompare. Se dopo quell’attesa la versione nuova non è ancora partita, la barra torna con **Aggiorna**: salvate e toccatelo di nuovo, la pagina si ricarica subito.  
 3. Se avete scritto qualcosa in un modulo della pagina, o un salvataggio è ancora in corso, prima compare la domanda **Hai dati non salvati: aggiorni lo stesso?** Dopo che avete salvato (per esempio le ore con **Segna ore** o nella scheda **Ore** del campo, o una segnalazione guasto inviata) la domanda non compare più.  
    - **Annulla**: non si ricarica nulla, i dati scritti restano e la barra resta in basso. Salvate e poi toccate di nuovo **Aggiorna**.  
    - **Aggiorna**: la pagina si ricarica subito e quello che non avevate salvato si perde.
