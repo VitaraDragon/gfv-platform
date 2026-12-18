@@ -14,12 +14,30 @@ export {
 } from './pcg-constants.js';
 
 export { detectCrs, toWgs84, ringToWgs84 } from './pcg-crs.js';
-export { parsePianoColturaleFile, parseGeoJsonBuffer, parseShapefileZip } from './pcg-parse-geo.js';
+export {
+  parsePianoColturaleFile,
+  parseGeoJsonBuffer,
+  parseShapefileZip,
+  parseArchiveBuffer,
+  parseKmlBuffer,
+  parseGmlBuffer,
+  pickProp,
+  normalizePropKey,
+  MSG_PDF,
+  MSG_NON_RICONOSCIUTO
+} from './pcg-parse-geo.js';
 export {
   parseElencoParticelle,
   parseParticelleCsv,
-  abbinaParticelleAdAppezzamenti
+  abbinaParticelleAdAppezzamenti,
+  normalizeHeaderKey
 } from './pcg-parse-particelle.js';
+export {
+  parseKmlToGeoJson,
+  parseGmlToGeoJson,
+  setXmlParser,
+  resetXmlParser
+} from './pcg-parse-xml.js';
 export {
   parseColturaCaa,
   isColturaDaIgnorare,
@@ -80,13 +98,21 @@ export async function preparaImportPcg({
   terreniGfv = [],
   colture = []
 } = {}) {
-  const parsed = await parsePianoColturaleFile(pianoFile, { fileName: pianoFileName });
+  const parsed = await parsePianoColturaleFile(pianoFile, {
+    fileName: pianoFileName,
+    skipEmbeddedParticelle: Boolean(particelleFile)
+  });
   let appezzamenti = parsed.appezzamenti;
 
+  let particelle = null;
   if (particelleFile) {
-    const particelle = await parseElencoParticelle(particelleFile, {
+    particelle = await parseElencoParticelle(particelleFile, {
       fileName: particelleFileName
     });
+  } else if (Array.isArray(parsed.particelle) && parsed.particelle.length) {
+    particelle = parsed.particelle;
+  }
+  if (particelle) {
     appezzamenti = abbinaParticelleAdAppezzamenti(appezzamenti, particelle);
   }
 

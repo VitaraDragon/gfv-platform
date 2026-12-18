@@ -35,6 +35,7 @@ vi.mock('../core/services/terreni-service.js', () => ({
 }));
 
 import { Terreno } from '../core/models/Terreno.js';
+import JSZip from 'jszip';
 import {
   detectCrs,
   toWgs84,
@@ -58,12 +59,18 @@ import {
   messaggioAppezzamentiSenzaTerreno,
   messaggioSuggerimentoDividiTerreno,
   elencoTerrenoIds,
-  applyProposteImport
+  applyProposteImport,
+  pickProp,
+  normalizePropKey,
+  MSG_PDF,
+  MSG_NON_RICONOSCIUTO,
+  preparaImportPcg
 } from '../core/services/pcg-import/index.js';
 import { getTerreno, updateTerreno } from '../core/services/terreni-service.js';
 import {
   togliZeriIniziali,
-  capitalizzaComune
+  capitalizzaComune,
+  normalizeHeaderKey
 } from '../core/services/pcg-import/pcg-parse-particelle.js';
 import { overlapFractionAInsideB, areaHa } from '../core/services/pcg-import/pcg-overlap.js';
 
@@ -149,17 +156,224 @@ describe('PCG lettura file mappa (campi CAA reali)', () => {
     }
   });
 
-  test('file sbagliato: messaggio chiaro senza «zip»', async () => {
+  test('file sbagliato: messaggio chiaro senza termini tecnici', async () => {
     await expect(
       parsePianoColturaleFile(Buffer.from('ciao questo non è una mappa'), {
         fileName: 'note.txt'
       })
-    ).rejects.toThrow(/non sembra il piano colturale/i);
+    ).rejects.toThrow(MSG_NON_RICONOSCIUTO);
     await expect(
       parsePianoColturaleFile(Buffer.from('ciao questo non è una mappa'), {
         fileName: 'note.txt'
       })
-    ).rejects.not.toThrow(/zip/i);
+    ).rejects.not.toThrow(/zip|kml|gml|geojson|crs/i);
+  });
+
+  test('PDF: messaggio dedicato senza sigle tecniche', async () => {
+    const pdf = Buffer.from('%PDF-1.4 fake domanda');
+    await expect(parsePianoColturaleFile(pdf, { fileName: 'domanda.pdf' })).rejects.toThrow(
+      MSG_PDF
+    );
+    await expect(parsePianoColturaleFile(pdf, { fileName: 'domanda.bin' })).rejects.toThrow(
+      MSG_PDF
+    );
+  });
+});
+
+describe('PCG KML / KMZ / GML', () => {
+  const SAMPLE_RING =
+    '11.7890,44.2767,0 11.7892,44.2767,0 11.7892,44.2769,0 11.7890,44.2769,0 11.7890,44.2767,0';
+
+  function sampleKml({ extended = true, simpleData = false } = {}) {
+    const dataBlock = simpleData
+      ? `<ExtendedData><SchemaData>
+          <SimpleData name="ID_APPEZZ">74</SimpleData>
+          <SimpleData name="COD_COLTUR">1521 VITE</SimpleData>
+          <SimpleData name="SUP_APPE">1.0941</SimpleData>
+          <SimpleData name="VARIETA">Sangiovese</SimpleData>
+        </SchemaData></ExtendedData>`
+      : extended
+        ? `<ExtendedData>
+          <Data name="id_appezzamento"><value>74</value></Data>
+          <Data name="cod_coltura"><value>1521 VITE</value></Data>
+          <Data name="superficie_grafica"><value>1.0941</value></Data>
+          <Data name="varieta"><value>Sangiovese</value></Data>
+        </ExtendedData>`
+        : '';
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <Placemark>
+      <name>Appezzamento 74</name>
+      ${dataBlock}
+      <Polygon>
+        <outerBoundaryIs><LinearRing><coordinates>${SAMPLE_RING}</coordinates></LinearRing></outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+  </Document>
+</kml>`;
+  }
+
+  test('KML con ExtendedData: stesso risultato concettuale di GeoJSON', async () => {
+    const result = await parsePianoColturaleFile(Buffer.from(sampleKml()), {
+      fileName: 'piano.kml'
+    });
+    expect(result.source).toBe('kml');
+    expect(result.crs).toBe('EPSG:4326');
+    expect(result.appezzamenti.length).toBe(1);
+    const a = result.appezzamenti[0];
+    expect(a.idAppezzamento).toBe('74');
+    expect(a.colturaCodice).toBe('1521');
+    expect(a.superficieGrafica).toBeCloseTo(1.0941, 4);
+    expect(a.varieta).toBe('Sangiovese');
+    expect(a.coordinate.lat).toBeCloseTo(44.2768, 3);
+    expect(a.coordinate.lng).toBeCloseTo(11.7891, 3);
+  });
+
+  test('KML con SimpleData', async () => {
+    const result = await parsePianoColturaleFile(
+      Buffer.from(sampleKml({ simpleData: true })),
+      { fileName: 'piano.kml' }
+    );
+    expect(result.appezzamenti[0].idAppezzamento).toBe('74');
+    expect(result.appezzamenti[0].colturaCodice).toBe('1521');
+  });
+
+  test('KMZ (archivio con doc.kml) → stesso appezzamento', async () => {
+    const zip = new JSZip();
+    zip.file('doc.kml', sampleKml());
+    const buf = await zip.generateAsync({ type: 'nodebuffer' });
+    const result = await parsePianoColturaleFile(buf, { fileName: 'piano.kmz' });
+    expect(result.source).toBe('kmz');
+    expect(result.appezzamenti[0].idAppezzamento).toBe('74');
+    expect(result.appezzamenti[0].colturaCodice).toBe('1521');
+  });
+
+  test('GML Polygon posList EPSG:3003', async () => {
+    const gml = `<?xml version="1.0" encoding="UTF-8"?>
+<gml:FeatureCollection xmlns:gml="http://www.opengis.net/gml/3.2"
+  xmlns:f="http://example.it/pcg">
+  <gml:featureMember>
+    <f:Appezzamento>
+      <f:id_appezz>74</f:id_appezz>
+      <f:cod_coltura>1521 VITE</f:cod_coltura>
+      <f:sup_appe>1.0941</f:sup_appe>
+      <gml:Polygon srsName="urn:ogc:def:crs:EPSG::3003">
+        <gml:exterior>
+          <gml:LinearRing>
+            <gml:posList>1722600 4906410 1722610 4906410 1722610 4906420 1722600 4906420 1722600 4906410</gml:posList>
+          </gml:LinearRing>
+        </gml:exterior>
+      </gml:Polygon>
+    </f:Appezzamento>
+  </gml:featureMember>
+</gml:FeatureCollection>`;
+    const result = await parsePianoColturaleFile(Buffer.from(gml), { fileName: 'piano.gml' });
+    expect(result.source).toBe('gml');
+    expect(result.crs).toBe('EPSG:3003');
+    expect(result.appezzamenti[0].idAppezzamento).toBe('74');
+    expect(result.appezzamenti[0].colturaCodice).toBe('1521');
+    expect(result.appezzamenti[0].coordinate.lat).toBeCloseTo(44.2768, 2);
+    expect(result.appezzamenti[0].coordinate.lng).toBeCloseTo(11.7891, 2);
+  });
+
+  test('GML EPSG:4326 con lat/lon invertite (Italia)', async () => {
+    const gml = `<?xml version="1.0" encoding="UTF-8"?>
+<FeatureCollection xmlns:gml="http://www.opengis.net/gml">
+  <featureMember>
+    <Appezzamento>
+      <id_parcella>10</id_parcella>
+      <macrouso>1521 VITE</macrouso>
+      <area_ha>0.5</area_ha>
+      <gml:Polygon srsName="EPSG:4326">
+        <gml:exterior>
+          <gml:LinearRing>
+            <gml:posList>44.2767 11.7890 44.2767 11.7892 44.2769 11.7892 44.2769 11.7890 44.2767 11.7890</gml:posList>
+          </gml:LinearRing>
+        </gml:exterior>
+      </gml:Polygon>
+    </Appezzamento>
+  </featureMember>
+</FeatureCollection>`;
+    const result = await parsePianoColturaleFile(Buffer.from(gml), { fileName: 'sian.xml' });
+    expect(result.crs).toBe('EPSG:4326');
+    const a = result.appezzamenti[0];
+    expect(a.idAppezzamento).toBe('10');
+    expect(a.colturaCodice).toBe('1521');
+    expect(a.coordinate.lat).toBeCloseTo(44.2768, 3);
+    expect(a.coordinate.lng).toBeCloseTo(11.7891, 3);
+  });
+});
+
+describe('PCG zip misto e campi elastici', () => {
+  test('zip misto: mappa in sottocartella + elenco particelle automatico', async () => {
+    const geo = {
+      type: 'FeatureCollection',
+      crs: { type: 'name', properties: { name: 'urn:ogc:def:crs:EPSG::4326' } },
+      features: [
+        {
+          type: 'Feature',
+          properties: {
+            ID_APPEZZ: '74',
+            COD_COLTUR: '1521 VITE',
+            SUP_APPE: 1.0941
+          },
+          geometry: {
+            type: 'Polygon',
+            coordinates: [
+              [
+                [11.7890, 44.2767],
+                [11.7892, 44.2767],
+                [11.7892, 44.2769],
+                [11.7890, 44.2769],
+                [11.7890, 44.2767]
+              ]
+            ]
+          }
+        }
+      ]
+    };
+    const csv = `Provincia;Comune;Foglio;Particella;Cod. Coltura;Superficie (ha)
+RA;faenza;183;44;1521;1.0941
+`;
+    const zip = new JSZip();
+    zip.file('export/mappa/piano.geojson', JSON.stringify(geo));
+    zip.file('export/particelle.csv', csv);
+    zip.folder('__MACOSX')?.file('._junk', 'x');
+    const buf = await zip.generateAsync({ type: 'nodebuffer' });
+
+    const prepared = await preparaImportPcg({
+      pianoFile: buf,
+      pianoFileName: 'pacco-caa.zip',
+      terreniGfv: [],
+      colture: ['Vite da Vino']
+    });
+    expect(prepared.appezzamenti.length).toBe(1);
+    expect(prepared.appezzamenti[0].comuneCatastale).toBe('Faenza');
+    expect(String(prepared.appezzamenti[0].foglio)).toBe('183');
+    expect(String(prepared.appezzamenti[0].particella)).toBe('44');
+  });
+
+  test('nomi campi con maiuscole/minuscole e sinonimi SIAN/regionali', () => {
+    expect(normalizePropKey('ID_Appezzamento')).toBe('idappezzamento');
+    expect(normalizePropKey('cod-coltur')).toBe('codcoltur');
+    expect(pickProp({ COD_COLTUR: '1521' }, ['cod_coltura', 'cod_coltur'])).toBe('1521');
+    expect(pickProp({ Id_Isola: '9' }, ['id_appezz', 'id_isola', 'fid'])).toBe('9');
+    expect(pickProp({ Macrouso: '2161 PRATO' }, ['coltura', 'macrouso'])).toBe('2161 PRATO');
+    expect(pickProp({ 'Area_Ha': '2.1' }, ['sup_appe', 'area_ha', 'area'])).toBe('2.1');
+    expect(normalizeHeaderKey('Cod. Coltura')).toBe('codcoltura');
+    expect(normalizeHeaderKey('superficie_ha')).toBe('superficieha');
+  });
+
+  test('particelle: intestazioni elastiche (punti e maiuscole)', async () => {
+    const csv = `FOGLIO;PART.;COD_COLTURA;SUPERFICIE_HA;COMUNE
+183;44;1521;1.1;brisighella
+`;
+    const rows = await parseElencoParticelle(Buffer.from(csv), { fileName: 'part.csv' });
+    expect(rows[0].foglio).toBe('183');
+    expect(rows[0].particella).toBe('44');
+    expect(rows[0].codColtura).toBe('1521');
+    expect(rows[0].comune).toBe('Brisighella');
   });
 });
 
