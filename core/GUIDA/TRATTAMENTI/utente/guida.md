@@ -51,7 +51,7 @@ Se disattivate il modulo, **i dati già inseriti restano salvati**: tornate alla
 
 | | **Senza il modulo** | **Con il modulo attivo** |
 |---|---|---|
-| **Lavoro di tipo trattamento** | Compare un campo di testo libero **Prodotti usati** (facoltativo): nessun controllo etichetta, nessun calcolo di dose. | Compare la **miscela prevista** (prodotti, dosi, acqua), con **semaforo** di conformità e **Leggi scheda**. |
+| **Lavoro di tipo trattamento** | Compare un campo di testo libero **Prodotti usati** (facoltativo): nessun controllo etichetta, nessun calcolo di dose. | Compare la **miscela prevista** (prodotti, dosi, acqua), con **semaforo** di conformità e **Leggi scheda**. In **Nome se non è in magazzino**, dalla 3ª lettera compaiono fino a 10 suggerimenti dalle schede etichetta e dall’elenco del Ministero (prima i prodotti adatti alla coltura del terreno, con «dosi disponibili» e «per …»; ultimi e in rosso con la data quelli revocati, scaduti o sospesi — il salvataggio non viene bloccato). Se l’etichetta ha una dose a ettaro, il colore del semaforo dipende solo da quella; la concentrazione a ettolitro fuori fascia resta solo informativa. Il rosso sui g/hl resta solo quando l’etichetta prevede unicamente la dose a ettolitro. |
 | **Pagina Trattamenti della coltura** (Vigneto, Frutteto, Seminativo, Orticole) | **Elenco in sola lettura** dei lavori di trattamento svolti: data, impianto o campagna, lavoro, terreno, **Prodotti usati**, superficie. Niente Modifica, Completa o Elimina, niente conformità, niente costi. | Registro completo: **Completa / Modifica**, prodotti e dosi, conformità all'etichetta, costi, scarico magazzino, registro privato con esportazioni. |
 | **Export** | **Esporta Excel** / **Esporta PDF** dei lavori di trattamento (con colonna **Prodotti usati**, senza dose/carenza/scheda), dalla pagina Trattamenti della coltura. | **Esporta Excel** / **Esporta PDF** del **registro UE/AGEA** dalla pagina Trattamenti della coltura (coltura/periodo filtrati) e dal **registro trattamenti** aziendale. |
 | **Registro trattamenti aziendale** | Non disponibile: compare «Modulo non attivo» con il pulsante **Vai ad Abbonamento**. | Disponibile dalla dashboard **solo per manager e amministratore**. |
@@ -144,7 +144,7 @@ Con il modulo attivo, in fondo al **Registro trattamenti** trovate **Schede etic
 
 Sono valori **di consultazione**: sotto compare sempre l'avviso che **fa fede l'etichetta** del prodotto. Dall'hub non si modificano le schede.
 
-Anche **Leggi scheda** nella miscela del lavoro è disponibile **solo con il modulo attivo**.
+Anche **Leggi scheda** nella miscela del lavoro è disponibile **solo con il modulo attivo**: cerca nelle schede etichetta e nell’elenco del Ministero, senza collegamento automatico forzato. Per i prodotti autorizzati senza scheda etichetta compare il riquadro neutro/grigio **Scheda etichetta non ancora disponibile: dosi da controllare sull'etichetta**.
 
 ---
 
