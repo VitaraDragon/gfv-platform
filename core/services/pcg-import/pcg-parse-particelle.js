@@ -1,19 +1,36 @@
 /**
- * Lettura elenco particelle (.xls / .csv) del CAA.
+ * Lettura elenco particelle (.xls / .xlsx / .ods / .csv, anche in .zip) del CAA.
  * @module core/services/pcg-import/pcg-parse-particelle
  */
 
-import { loadXlsx } from './pcg-vendor.js';
+import { loadXlsx, loadJszip } from './pcg-vendor.js';
 import { parseColturaCaa } from './pcg-colture.js';
 
 const HEADER_ALIASES = {
   provincia: ['provincia', 'prov'],
-  comune: ['comune', 'comune catastale', 'comune_catastale'],
+  comune: ['comune', 'comune catastale', 'comune_catastale', 'comune-catastale'],
   foglio: ['foglio', 'fg', 'fg.'],
   particella: ['particella', 'part', 'part.', 'mappale'],
   subalterno: ['subalterno', 'sub', 'sub.'],
-  codColtura: ['cod. coltura', 'cod coltura', 'codice coltura', 'coltura', 'cod_coltura'],
-  superficie: ['superficie (ha)', 'superficie', 'sup', 'sup (ha)', 'superficie ha']
+  codColtura: [
+    'cod. coltura',
+    'cod coltura',
+    'codice coltura',
+    'coltura',
+    'cod_coltura',
+    'cod-coltura',
+    'cod_coltur'
+  ],
+  superficie: [
+    'superficie (ha)',
+    'superficie',
+    'sup',
+    'sup (ha)',
+    'superficie ha',
+    'sup_ha',
+    'area_ha',
+    'area'
+  ]
 };
 
 /**
@@ -28,11 +45,27 @@ export async function parseElencoParticelle(input, opts = {}) {
     throw new Error("L'elenco delle particelle è vuoto o non si apre");
   }
 
+  const isNamedSheet =
+    fileName.endsWith('.xls') ||
+    fileName.endsWith('.xlsx') ||
+    fileName.endsWith('.ods');
+  const isNamedZipOnly = fileName.endsWith('.zip');
+
+  if (isNamedZipOnly || (looksLikeZip(buffer) && !isNamedSheet && !fileName.endsWith('.csv'))) {
+    const fromZip = await tryParseParticelleFromZip(buffer);
+    if (fromZip) return fromZip;
+    if (isNamedZipOnly) {
+      throw new Error(
+        "Nel file compresso non trovo l'elenco delle particelle. Usa il foglio del CAA, oppure lascia vuoto."
+      );
+    }
+  }
+
   if (fileName.endsWith('.csv') || looksLikeCsv(buffer)) {
     return parseParticelleCsv(new TextDecoder('utf-8').decode(buffer));
   }
 
-  if (fileName.endsWith('.xls') || fileName.endsWith('.xlsx') || looksLikeXls(buffer)) {
+  if (isNamedSheet || looksLikeXls(buffer)) {
     return parseParticelleXls(buffer);
   }
 
@@ -41,7 +74,7 @@ export async function parseElencoParticelle(input, opts = {}) {
     return parseParticelleCsv(new TextDecoder('utf-8').decode(buffer));
   } catch (_) {
     throw new Error(
-      "Questo file non sembra l'elenco delle particelle. Usa il foglio (.xls o .csv) del CAA, oppure lascia vuoto."
+      "Questo file non sembra l'elenco delle particelle. Usa il foglio del CAA, oppure lascia vuoto."
     );
   }
 }
@@ -239,14 +272,48 @@ function trovaCombinazioneUnivoca(candidati, targetHa) {
   return null;
 }
 
+/**
+ * Normalizza intestazione: minuscole, senza spazi/punti/trattini.
+ * @param {string} h
+ */
+export function normalizeHeaderKey(h) {
+  return String(h || '')
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\s._-]+/g, '');
+}
+
 function mapHeaders(headers) {
-  const norm = headers.map((h) => String(h || '').trim().toLowerCase());
+  const norm = headers.map((h) => normalizeHeaderKey(h));
   const map = {};
   Object.entries(HEADER_ALIASES).forEach(([key, aliases]) => {
-    const idx = norm.findIndex((h) => aliases.includes(h));
+    const aliasNorm = aliases.map((a) => normalizeHeaderKey(a));
+    const idx = norm.findIndex((h) => aliasNorm.includes(h));
     map[key] = idx >= 0 ? idx : null;
   });
   return map;
+}
+
+async function tryParseParticelleFromZip(buffer) {
+  const JSZip = await loadJszip();
+  let zip;
+  try {
+    zip = await JSZip.loadAsync(buffer);
+  } catch (_) {
+    return null;
+  }
+  const names = Object.keys(zip.files).filter((name) => {
+    const f = zip.files[name];
+    if (!f || f.dir) return false;
+    const n = name.replace(/\\/g, '/');
+    if (n.split('/').some((p) => p === '__MACOSX' || p.startsWith('._'))) return false;
+    return /\.(csv|xls|xlsx|ods)$/i.test(n);
+  });
+  if (!names.length) return null;
+  const partBuf = await zip.file(names[0]).async('arraybuffer');
+  return parseElencoParticelle(partBuf, { fileName: names[0] });
 }
 
 function rowFromCols(cols, map) {
@@ -364,4 +431,9 @@ function looksLikeXls(buffer) {
   if (u8.length >= 4 && u8[0] === 0xd0 && u8[1] === 0xcf) return true;
   if (u8.length >= 2 && u8[0] === 0x50 && u8[1] === 0x4b) return true;
   return false;
+}
+
+function looksLikeZip(buffer) {
+  const u8 = new Uint8Array(buffer);
+  return u8.length >= 4 && u8[0] === 0x50 && u8[1] === 0x4b;
 }
