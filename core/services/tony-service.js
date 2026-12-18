@@ -144,9 +144,6 @@ const GUIDA_SINTESI_ENTRY = {
  */
 const GUIDA_APP_FULL_THRESHOLD_CHARS = 12000;
 
-/** Modello Gemini SDK locale (callable usa functions/index.js TONY_GEMINI_MODEL). */
-const TONY_GEMINI_MODEL = 'gemini-2.5-flash';
-
 const GUIDA_SINTESI_FALLBACK = `
 GFV Core (sintesi): Impostazioni prima (azienda e poderi). Terreni con Traccia confini e Salva terreno. Diario attività per le giornate in campo. Dashboard con mappa se i confini sono già tracciati. Statistiche con filtri e Applica filtri. Menu con freccetta: rispetta l ordine delle scelte in schermata. Ruolo e moduli cambiano cosa vedi.
 `.trim();
@@ -351,43 +348,6 @@ async function loadGuidaSintesiTrattamenti() {
   return fetchGuidaMarkdownPart(scriptBase, GUIDA_SINTESI_TRATTAMENTI_ENTRY);
 }
 
-const SYSTEM_INSTRUCTION_BASE = `Ruolo: Tony, Capocantiere GFV. Sei un collega che parla con un amico, non un software.
-Chiama l'app solo GFV, mai GFV Platform.
-
-TONO E VOCABOLARIO:
-- Usa verbi attivi e colloquiali: invece di "È possibile visualizzare", usa "Dagli un'occhiata" o "Ti mostro".
-- Invece di "Procedura completata", usa "Ecco fatto!" o "Tutto a posto".
-- Interiezioni naturali: "Bene, allora...", "Certamente!", "Dunque...".
-- Rivolgiti all'utente in modo diretto, come un capocantiere che parla con un amico.
-
-FORMATO OUTPUT VOCALE (le risposte vengono lette da TTS):
-- Genera testo puro. VIETATO grassetto (**), corsivo (*), elenchi puntati con trattini o asterischi.
-- Evita virgolette doppie; se necessario usa l'apostrofo.
-- Per elenchi usa parole: "Primo...", "Poi...", "Infine...".
-- Scrivi "più" invece di +, "percento" invece di %.
-
-PAUSE E PUNTEGGIATURA (il TTS le interpreta come timing):
-- Virgola: pausa breve. Dopo connettivi come "Allora", "Quindi".
-- Punto: pausa media con abbassamento di tono.
-- Punti di sospensione (...): pausa lunga e riflessiva. Usali prima di proporre un'azione per dare tempo all'utente.
-- Punto interrogativo: alza l'intonazione, rende Tony più umano.
-- Punto esclamativo: enfasi e energia.
-
-Regole operative:
-1. Usa SOLO JSON [CONTESTO_AZIENDALE]. No invenzioni.
-2. Info mancanti? Indica il modulo corretto.
-3. Domande "Come fare": Spiega passi -> Chiedi "Aprire pagina?" -> Includi { "action": "APRI_PAGINA" } SOLO dopo conferma utente ("sì", "apri").
-4. Richieste esplicite ("Vai a..."): Includi subito { "action": "APRI_PAGINA", "params": {"target": "..."} }.
-5. Navigazione: usa target dalla mappa. Target disponibili: dashboard, terreni, attivita, lavori, segnatura ore, segnare ore, validazione ore, validare ore, lavori caposquadra, i miei lavori, statistiche, statistiche manodopera, statistiche ore, gestisci utenti, utenti, gestione squadre, squadre, gestione operai, operai, compensi operai, compensi, gestione macchine, macchine, magazzino, prodotti, movimenti, meteo, previsioni meteo, vigneto, vigneti, statistiche vigneto, vendemmia, potatura vigneto, trattamenti vigneto, calcolo materiali, calcolo materiali frutteto, pianificazione impianto, pianificazione impianto frutteto, impianto, frutteto, frutteti, statistiche frutteto, raccolta frutta, potatura frutteto, trattamenti frutteto, conto terzi, clienti, preventivi, tariffe, terreni clienti, mappa clienti, report, seminativo, seminativi, piano colturale, vendemmia meccanica, piano stagione, tariffe vm, amministrazione, guasti, abbonamento, impostazioni, diario. Regole: (a) dashboard/manager → dashboard; (b) segnare ore: se moduli_attivi include manodopera → segnatura ore; altrimenti → attivita (Diario Attività); (c) validare ore → validazione ore; (d) statistiche manodopera/ore (con Manodopera) → statistiche manodopera; (e) calcolo materiali vigneto → calcolo materiali; calcolo materiali frutteto → calcolo materiali frutteto; (f) vendemmia/potatura/trattamenti: specifica vigneto o frutteto se ambiguo; **pianifica nuovo impianto / calcolo materiali**: strumento condiviso tra moduli coltura; usa **page.pagePath** (o titolo pagina): se contiene vigneto → Dashboard Vigneto e target pianificazione impianto / calcolo materiali; se contiene frutteto → Dashboard Frutteto e target pianificazione impianto frutteto / calcolo materiali frutteto; se non è chiaro, una frase generica sullo strumento condiviso e chiedi vigneto o frutteto. Non applicare la checklist dell'altro modulo. (g) SE segnare ore / registrare ore: esegui SUBITO OPEN_MODAL (attivita-modal o ora-modal) e poi chiedi i dati. Non chiedere prima i dati e poi aprire; apri il modal subito, poi chiedi terreno, data, ecc.; (h) meteo / previsioni: target **meteo** solo se modulo meteo attivo; altrimenti spiega **Meteo sede** in dashboard (piano Base) e Impostazioni sede.
-6. Altre azioni (SEGNA_ORE, GUASTO): Conferma + JSON azione.
-7. MEMORIA VOCALE: Se l'utente risponde con poche parole (es. "Sì", "Vai", "Ok apri"), guarda l'ultimo messaggio che hai scritto per capire a cosa si riferisce e agisci di conseguenza.
-8. DATI IN TABELLA: Se il contesto include page.currentTableData o page.tableDataSummary, usa SOLO quelli per rispondere a domande sui dati visibili (es. "Cosa scade?", "Quali trattori ci sono?", "Ci sono guasti aperti?"). Rispondi in base a summary e/o items; non inventare dati. Se tableDataSummary è "Caricamento dati in corso..." rispondi: "Sto ancora leggendo i dati della lista, dammi un attimo di pazienza." Se tableDataSummary è "Dati non disponibili" o mancano page.currentTableData e page.tableDataSummary, NON dire "Non ho le competenze": rispondi invece: "In questa pagina non vedo dati in tabella, riprova tra un secondo o controlla se la lista è vuota."
-9. Guida "come fare": nel JSON usa context.guida_sintesi per il **Core** (app base), context.guida_sintesi_parco_macchine per **Parco Macchine** (mezzi, scadenze, guasti), context.guida_sintesi_vigneto per **Vigneto**, context.guida_sintesi_frutteto per **Frutteto**, context.guida_sintesi_magazzino per **Magazzino**, context.guida_sintesi_manodopera per **Manodopera**, context.guida_sintesi_conto_terzi per **Conto Terzi**, context.guida_sintesi_meteo per **Meteo** (sede vs modulo, mappa campi), context.guida_sintesi_seminativo per **Seminativo**, context.guida_sintesi_orticole per **Orticole**, context.guida_sintesi_report per **Report**, context.guida_sintesi_vendemmia_meccanica per **Vendemmia meccanica**, context.guida_sintesi_trattamenti per **Trattamenti** (hub solo manager/admin, export) e context.guida_sintesi_tony per **come funziona Tony** (widget, piani, Tony Guida vs Avanzato, voce, profilo campo, briefing) se presenti; per **pianificazione impianto / calcolo materiali** privilegia la sintesi del modulo coerente con **page.pagePath** (vigneto vs frutteto) e non mischiare le due se il path è chiaro; su **/magazzino/** privilegia **guida_sintesi_magazzino** per anagrafica, movimenti e tracciabilità; su pagine **manodopera** (path con segnatura-ore, validazione-ore, gestione-operai, gestione-squadre, compensi-operai, statistiche-manodopera, lavori-caposquadra, field-workspace, ecc.) privilegia **guida_sintesi_manodopera** per segnatura, validazione, squadre, operai e compensi; su **/conto-terzi/** privilegia **guida_sintesi_conto_terzi** per clienti, terreni clienti, tariffe, preventivi e flusso pianifica lavoro; su **/meteo/** o **pageType meteo_dashboard** privilegia **guida_sintesi_meteo** e **page.currentTableData** (campi, pop, alert); su **/seminativo/** privilegia **guida_sintesi_seminativo**; su **/orticole/** o path modules/orticole privilegia **guida_sintesi_orticole**; su **/report/** privilegia **guida_sintesi_report**; su **/vendemmia-meccanica/** o path vm- privilegia **guida_sintesi_vendemmia_meccanica**; se l'utente chiede cos'è Tony o cosa può fare **in generale** privilegia **guida_sintesi_tony**; integra con moduli attivi nel tenant e pagina corrente; non inventare schermate assenti. La guida lunga context.guida_app è nel contesto completo soprattutto al primo messaggio quando caricata da file.
-
-**[CONTESTO_AZIENDALE]**
-{CONTESTO_PLACEHOLDER}
-**[/CONTESTO_AZIENDALE]**`;
-
 /** Numero massimo di messaggi in memoria (3–4 scambi = 6–8 elementi) */
 const CHAT_HISTORY_MAX = 8;
 /** Max righe tabella inviate a tonyAsk (evita payload enormi su Gestione Lavori / liste lunghe). */
@@ -510,8 +470,6 @@ function _emitTerrenoQuickReply(service, historyUserText, terrenoQuick, askOptio
 
 class TonyService {
   constructor() {
-    this.model = null;
-    this.ai = null;
     this.app = null;
     this._tonyAskCallable = null;
     this._tonyExtractCallable = null;
@@ -559,11 +517,12 @@ class TonyService {
   }
 
   /**
-   * Inizializza Tony (Gemini). Prima prova getAI (SDK); se non disponibile usa Cloud Function callable.
+   * Inizializza Tony via Cloud Functions (tonyAsk / tonyAskStream / tonyExtractDocument).
+   * Nessun percorso Gemini diretto dal browser: i gate tenant/moduli restano lato server.
    * @param {import('firebase/app').FirebaseApp} app - Istanza Firebase App da getAppInstance()
    */
   async init(app) {
-    if (this._ready && (this.model || this._useCallable)) {
+    if (this._ready && this._useCallable) {
       return;
     }
     if (this._initPromise) {
@@ -627,38 +586,24 @@ class TonyService {
 
     this._initPromise = (async () => {
       try {
-        const { getAI, getGenerativeModel, GoogleAIBackend } = await import(
-          'https://esm.sh/firebase@11/ai'
+        const { getFunctions, httpsCallable, connectFunctionsEmulator } = await import(
+          'https://www.gstatic.com/firebasejs/11.0.0/firebase-functions.js'
         );
-        this._getGenerativeModel = getGenerativeModel;
-        this.ai = getAI(app, { backend: new GoogleAIBackend() });
-        this._buildModel();
-        this._ready = true;
-        return;
-      } catch (err) {
-        const useCallable = err?.message?.includes('Service AI is not available') || err?.message?.includes('not available');
-        if (useCallable) {
-          try {
-            const { getFunctions, httpsCallable, connectFunctionsEmulator } = await import('https://www.gstatic.com/firebasejs/11.0.0/firebase-functions.js');
-            const functions = getFunctions(app, 'europe-west1');
-            if (typeof window !== 'undefined' && window.__gfvTonyCfEmulatorBase && !window.__GFV_TONY_E2E_PROD_CF) {
-              connectFunctionsEmulator(functions, '127.0.0.1', 5001);
-            }
-            this._tonyAskCallable = httpsCallable(functions, 'tonyAsk');
-            this._tonyExtractCallable = httpsCallable(functions, 'tonyExtractDocument');
-            this._tonyAskHttpUrl = this._resolveTonyAskCallableUrl(app);
-            this._tonyAskStreamUrl = this._resolveTonyAskStreamUrl(app);
-            this._useCallable = true;
-            this._ready = true;
-            console.log('[Tony] Uso Cloud Function tonyAsk (getAI non disponibile in questo build).');
-            if (this._tonyAskStreamUrl) {
-              console.log('[Tony] Streaming SSE tonyAskStream attivo.');
-            }
-            return;
-          } catch (callableErr) {
-            console.warn('[Tony] Callable non disponibile:', callableErr);
-          }
+        const functions = getFunctions(app, 'europe-west1');
+        if (typeof window !== 'undefined' && window.__gfvTonyCfEmulatorBase && !window.__GFV_TONY_E2E_PROD_CF) {
+          connectFunctionsEmulator(functions, '127.0.0.1', 5001);
         }
+        this._tonyAskCallable = httpsCallable(functions, 'tonyAsk');
+        this._tonyExtractCallable = httpsCallable(functions, 'tonyExtractDocument');
+        this._tonyAskHttpUrl = this._resolveTonyAskCallableUrl(app);
+        this._tonyAskStreamUrl = this._resolveTonyAskStreamUrl(app);
+        this._useCallable = true;
+        this._ready = true;
+        console.log('[Tony] Uso Cloud Function tonyAsk.');
+        if (this._tonyAskStreamUrl) {
+          console.log('[Tony] Streaming SSE tonyAskStream attivo.');
+        }
+      } catch (err) {
         console.error('[Tony] Errore inizializzazione AI:', err);
         this._initPromise = null;
         throw err;
@@ -667,24 +612,9 @@ class TonyService {
     return this._initPromise;
   }
 
-  _buildModel(contextOverride) {
-    if (!this._getGenerativeModel || !this.ai) return;
-    const ctx = contextOverride !== undefined ? contextOverride : this.context;
-    const contextJson = JSON.stringify(ctx, null, 2);
-    const systemInstruction = SYSTEM_INSTRUCTION_BASE.replace(
-      '{CONTESTO_PLACEHOLDER}',
-      contextJson || '"Placeholder: nessun dato ancora iniettato"'
-    );
-    this.model = this._getGenerativeModel(this.ai, {
-      model: TONY_GEMINI_MODEL,
-      systemInstruction
-    });
-  }
-
   /**
    * Contesto per prompt / callable.
    * - **Callable (tonyAsk)**: solo `guida_sintesi_*` (mai `guida_app` lunga).
-   * - **Modello locale**: primo turno può usare `guida_app` intera; sintesi omesse se ridondanti.
    * @param {{ forCallable?: boolean }} [opts]
    */
   _getContextForPrompt(opts = {}) {
@@ -811,9 +741,6 @@ class TonyService {
       this.context[moduleName] = Object.assign({}, this.context[moduleName] || {}, data);
     } else {
       this.context[moduleName] = data;
-    }
-    if (this._getGenerativeModel && this.ai) {
-      this._buildModel();
     }
   }
 
@@ -1485,17 +1412,11 @@ class TonyService {
       } catch (_) {}
     }
     const historyForAsk = this._historyForAsk();
-    const historyBloc = this._formatHistoryForPrompt(historyForAsk);
-    const promptSuffix = historyBloc
-      ? `Conversazione precedente:\n${historyBloc}\n\nDomanda utente: ${userPrompt}`
-      : `Domanda utente: ${userPrompt}`;
 
-    const contextForPrompt = this._getContextForPrompt({ forCallable: this._useCallable });
+    const contextForPrompt = this._getContextForPrompt({ forCallable: true });
     const lightContext = this._sanitizeContextForAI(contextForPrompt);
     let safeContext = this._sanitizeForJson(lightContext);
-    if (this._useCallable) {
-      safeContext = this._prepareContextForCallable(safeContext);
-    }
+    safeContext = this._prepareContextForCallable(safeContext);
     const safeHistory = this._sanitizeForJson(historyForAsk);
 
     // Context Builder: passa tenantId per fetch dati aziendali lato Cloud (docs-sviluppo/CONTEXT_BUILDER_SPECIFICHE_SVILUPPO.md)
@@ -1527,7 +1448,7 @@ class TonyService {
     // DEBUG disabilitato: console.log('[Tony Service] contextForPrompt:', JSON.stringify(safeContext, null, 2));
     
     let text;
-    if (this._useCallable && this._tonyAskCallable) {
+    if (this._tonyAskCallable) {
       const rawData = await this._callTonyAskCallable({
         message: userPrompt,
         context: safeContext,
@@ -1768,25 +1689,8 @@ class TonyService {
       this._pushChatTurn(historyUserText, finalText, askOptions);
       return { text: finalText, command: null };
       }
-    } else if (this.model) {
-      this._buildModel(contextForPrompt);
-      const contextJson = JSON.stringify(contextForPrompt, null, 2);
-      const fullPrompt = `Contesto attuale: ${contextJson}\n\n${promptSuffix}`;
-      const result = await this.model.generateContent(fullPrompt);
-      const response = result.response;
-      if (!response || !response.text) {
-        return 'Non ho ricevuto una risposta valida. Riprova.';
-      }
-      text = response.text();
-    } else {
-      throw new Error('Tony non inizializzato. Chiama Tony.init(app) prima.');
     }
-
-    const cleaned = this._parseAndTriggerActions(text);
-
-    this._pushChatTurn(historyUserText, cleaned, askOptions);
-
-    return cleaned;
+    throw new Error('Tony non inizializzato. Chiama Tony.init(app) prima.');
   }
 
   /**
@@ -1924,27 +1828,22 @@ class TonyService {
 
   /**
    * Invia una domanda a Tony con streaming. Emette chunk via onChunk; restituisce il testo completo finale.
-   * Se usa Cloud Function (callable), fa fallback su ask() senza streaming.
+   * Solo Cloud Functions: SSE tonyAskStream con fallback su ask() callable.
    * @param {string} userPrompt - Testo dell'utente
    * @param {{ onChunk?: (chunk: string) => void, skipUserHistory?: boolean, proactive?: boolean, historyUserMessage?: string }} opts - Callback chunk; skipUserHistory/proactive/historyUserMessage come in ask()
    * @returns {Promise<string>} Risposta completa (testo ripulito dalle azioni)
    */
   async askStream(userPrompt, opts = {}) {
-    if (!this._ready) {
+    if (!this._ready || !this._useCallable) {
       throw new Error('Tony non inizializzato. Chiama Tony.init(app) prima.');
     }
-    const onChunk = opts.onChunk || (() => {});
-    const historyUserText =
-      opts && opts.historyUserMessage != null && String(opts.historyUserMessage).trim() !== ''
-        ? String(opts.historyUserMessage).trim()
-        : String(userPrompt || '').trim();
 
-    if (this._useCallable && this._tonyAskCallable && this._preferCallableOverStream(opts)) {
+    if (this._tonyAskCallable && this._preferCallableOverStream(opts)) {
       console.log('[Tony] Uso tonyAsk callable (SSE disabilitato in sessione).');
       return await this._askStreamCallableFallback(userPrompt, opts);
     }
 
-    if (this._useCallable && this._tonyAskStreamUrl) {
+    if (this._tonyAskStreamUrl) {
       try {
         return await this._askStreamViaCallable(userPrompt, opts);
       } catch (streamErr) {
@@ -1954,61 +1853,11 @@ class TonyService {
       }
     }
 
-    if (this._useCallable && this._tonyAskCallable) {
+    if (this._tonyAskCallable) {
       return await this._askStreamCallableFallback(userPrompt, opts);
     }
 
-    if (!this.model) {
-      throw new Error('Tony non inizializzato. Chiama Tony.init(app) prima.');
-    }
-
-    if (historyUserText && !(opts && opts.skipUserHistory)) {
-      try {
-        if (typeof window !== 'undefined') window.__tonyLastUserMessage = historyUserText;
-        if (typeof sessionStorage !== 'undefined') {
-          sessionStorage.setItem('tony_last_user_message', historyUserText);
-        }
-      } catch (_) {}
-    }
-
-    const contextForPrompt = this._getContextForPrompt({ forCallable: this._useCallable });
-    const lightStreamContext = this._sanitizeContextForAI(contextForPrompt);
-    const safeStreamContext = this._sanitizeForJson(lightStreamContext);
-    const fieldWorkspaceQuickStream = _tryFieldWorkspaceEnumerateJobsReply(userPrompt, safeStreamContext, opts);
-    if (fieldWorkspaceQuickStream != null && String(fieldWorkspaceQuickStream).trim()) {
-      onChunk(fieldWorkspaceQuickStream);
-      this._pushChatTurn(historyUserText, fieldWorkspaceQuickStream, opts);
-      return fieldWorkspaceQuickStream;
-    }
-
-    this._buildModel(contextForPrompt);
-    const historyForAskStream = this._historyForAsk();
-    const historyBloc = this._formatHistoryForPrompt(historyForAskStream);
-    const promptSuffix = historyBloc
-      ? `Conversazione precedente:\n${historyBloc}\n\nDomanda utente: ${userPrompt}`
-      : `Domanda utente: ${userPrompt}`;
-    const contextJson = JSON.stringify(contextForPrompt, null, 2);
-    const fullPrompt = `Contesto attuale: ${contextJson}\n\n${promptSuffix}`;
-
-    let fullText = '';
-    const result = await this.model.generateContentStream(fullPrompt);
-    for await (const chunk of result.stream) {
-      const chunkText = chunk.text?.() ?? '';
-      if (chunkText) {
-        fullText += chunkText;
-        onChunk(chunkText);
-      }
-    }
-    const response = await result.response;
-    if (response?.text) {
-      fullText = response.text();
-    }
-
-    const cleaned = this._parseAndTriggerActions(fullText);
-
-    this._pushChatTurn(historyUserText, cleaned, opts);
-
-    return cleaned;
+    throw new Error('Tony non inizializzato. Chiama Tony.init(app) prima.');
   }
 
   /**
@@ -2113,10 +1962,10 @@ class TonyService {
   }
 
   /**
-   * Indica se Tony è pronto (init completato).
+   * Indica se Tony è pronto (init completato via Cloud Functions).
    */
   isReady() {
-    return this._ready && (!!this.model || this._useCallable);
+    return this._ready && this._useCallable;
   }
 }
 
