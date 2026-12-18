@@ -27,33 +27,20 @@ export function resetXmlParser() {
  * @returns {Promise<Document>}
  */
 export async function parseXmlString(text) {
-  if (xmlParserOverride) {
-    return xmlParserOverride(text);
-  }
-  if (typeof DOMParser !== 'undefined') {
-    const doc = new DOMParser().parseFromString(String(text || ''), 'application/xml');
-    const err = doc.querySelector('parsererror');
-    if (err) {
-      throw new Error('Il file della mappa del piano colturale è rovinato o non si legge');
-    }
-    return doc;
-  }
-  try {
-    const { JSDOM } = await import('jsdom');
-    const dom = new JSDOM('');
-    const doc = new dom.window.DOMParser().parseFromString(
-      String(text || ''),
-      'application/xml'
-    );
-    const err = doc.querySelector('parsererror');
-    if (err) {
-      throw new Error('Il file della mappa del piano colturale è rovinato o non si legge');
-    }
-    return doc;
-  } catch (e) {
-    if (e && e.message && /rovinato|non si legge/i.test(e.message)) throw e;
+  const parse = xmlParserOverride
+    ? xmlParserOverride
+    : typeof DOMParser !== 'undefined'
+      ? (src) => new DOMParser().parseFromString(String(src || ''), 'application/xml')
+      : null;
+  if (!parse) {
     throw new Error('Non riesco a leggere il file della mappa del piano colturale');
   }
+  const doc = parse(text);
+  const err = doc && doc.querySelector && doc.querySelector('parsererror');
+  if (err) {
+    throw new Error('Il file della mappa del piano colturale è rovinato o non si legge');
+  }
+  return doc;
 }
 
 /**

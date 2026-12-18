@@ -3,10 +3,11 @@
  * Import Piano Colturale Grafico (CAA) — test mirati.
  */
 
-import { describe, test, expect, vi } from 'vitest';
+import { describe, test, expect, vi, beforeAll, afterAll } from 'vitest';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { JSDOM } from 'jsdom';
 
 vi.mock('../core/services/firebase-service.js', () => ({
   getCollectionData: vi.fn(),
@@ -64,7 +65,9 @@ import {
   normalizePropKey,
   MSG_PDF,
   MSG_NON_RICONOSCIUTO,
-  preparaImportPcg
+  preparaImportPcg,
+  setXmlParser,
+  resetXmlParser
 } from '../core/services/pcg-import/index.js';
 import { getTerreno, updateTerreno } from '../core/services/terreni-service.js';
 import {
@@ -76,6 +79,17 @@ import { overlapFractionAInsideB, areaHa } from '../core/services/pcg-import/pcg
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FIX = path.join(__dirname, 'fixtures', 'pcg');
+
+beforeAll(() => {
+  const dom = new JSDOM('');
+  setXmlParser((text) =>
+    new dom.window.DOMParser().parseFromString(String(text || ''), 'application/xml')
+  );
+});
+
+afterAll(() => {
+  resetXmlParser();
+});
 
 function shiftMeters(origin, eastM, northM) {
   const mLng = 111320 * Math.cos((origin.lat * Math.PI) / 180);

@@ -404,7 +404,11 @@ async function featureToAppezzamento(feature, crs, proj4) {
   const colturaRaw = pickProp(props, FIELD_COLTURA) ?? '';
   const parsed = parseColturaCaa(colturaRaw);
   const superficieRaw = pickProp(props, FIELD_SUPERFICIE);
-  const superficie = Number(superficieRaw);
+  let superficieGrafica = null;
+  if (superficieRaw != null && String(superficieRaw).trim() !== '') {
+    const superficie = Number(superficieRaw);
+    if (Number.isFinite(superficie)) superficieGrafica = superficie;
+  }
 
   const idAppezzamento = pickProp(props, FIELD_ID_APPEZZ);
   const idPcg = pickProp(props, FIELD_ID_PCG);
@@ -417,7 +421,7 @@ async function featureToAppezzamento(feature, crs, proj4) {
     colturaCodice: parsed.codice,
     colturaTesto: parsed.testo,
     varieta: varieta != null ? String(varieta) : null,
-    superficieGrafica: Number.isFinite(superficie) ? superficie : null,
+    superficieGrafica,
     polygonCoords,
     coordinate: centroid(polygonCoords)
   };
