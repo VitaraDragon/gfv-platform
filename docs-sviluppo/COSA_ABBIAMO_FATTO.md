@@ -1,6 +1,14 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-18 — Import PCG: tutti i formati CAA.**
+**Ultimo aggiornamento documentazione: 2026-12-18 — Tony solo Cloud Functions (niente Gemini browser).**
+
+## 2026-12-18 — Tony: solo Cloud Functions (rimozione percorso browser `firebase/ai`)
+
+Su `fix/tony-solo-cloud-functions` da `origin/develop` (`8a9e880a`). PR verso develop. Nessun merge, nessun deploy. Solo sito.
+
+- `tony-service.js`: niente più import `esm.sh/firebase@11/ai` / `getAI` / `GoogleAIBackend`; `init` collega sempre `tonyAsk` / `tonyAskStream` / `tonyExtractDocument` (`europe-west1`), con emulatore invariato.
+- Gate tenant/moduli (#590/#592) non più aggirabili dal browser; la chiave web può restare senza API Gemini/Firebase AI Logic.
+- Test: `tests/tony-solo-cloud-functions.test.js`; stub e2e `block-external-network.js` aggiornato (commento + stub innocuo).
 
 ## 2026-12-18 — Import PCG: riconoscimento automatico di tutti i formati CAA
 
