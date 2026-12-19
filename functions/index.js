@@ -3110,7 +3110,10 @@ async function handleTonyAskRequest(request, streamOpts) {
       String(pageTypeRouter || "") === "meteo_dashboard";
     const includeMagazzinoRules =
       contextTierNum >= 1 &&
-      (routerDomains.includes("magazzino") || pagePath.includes("/magazzino/") || needsFullPrompt);
+      (routerDomains.includes("magazzino") ||
+        routerDomains.includes("riepilogo") ||
+        pagePath.includes("/magazzino/") ||
+        needsFullPrompt);
     const includeTariffeRules =
       contextTierNum >= 2 && (routerDomains.includes("conto_terzi") || needsFullPrompt || isContoTerziContext);
     const includeTerreniMezziRules =
@@ -3159,6 +3162,10 @@ async function handleTonyAskRequest(request, streamOpts) {
           "\nI dati aziendali pertinenti al turno sono in [CONTESTO].azienda (tier " +
           normalizeTierMax(tierMaxFetch) +
           "). Usa solo le chiavi presenti nel JSON; se mancano dati necessari, informa l'utente e suggerisci di riprovare o aprire la pagina dedicata.\n";
+      }
+      if (routerDomains.includes("riepilogo") && ctxFinal && ctxFinal.globalStatus) {
+        extraBlocks +=
+          "\nUsa context.globalStatus. Riepilogo generale: solo aree da controllare e urgenze (ore da validare, guasti, assenze) in una o due frasi, omettendo ciò che è a zero. Se l'utente chiede il dettaglio, elenca tutte le voci con i summary. Se chiede una sola area, rispondi solo su quella.\n";
       }
       if (includeMagazzinoRules) {
         extraBlocks +=

@@ -136,7 +136,7 @@
       alertScript.src = (base ? base + sep : '') + 'js/standalone-alert-global.js';
       document.head.appendChild(alertScript);
       var tonyLoader = document.createElement('script');
-      tonyLoader.src = (base ? base + sep : '') + 'js/gfv-tony-loader.js?v=2026-12-05c';
+      tonyLoader.src = (base ? base + sep : '') + 'js/gfv-tony-loader.js?v=2026-12-19a';
       document.head.appendChild(tonyLoader);
     })();
     </script>
@@ -213,6 +213,7 @@
             attendiConLimite,
             salutoBriefingPerOra,
         } from './js/dashboard-briefing-helpers.js';
+        import { buildDashboardRiassuntoBreve } from './js/tony/meteo-dashboard-quick-reply-utils.js';
         import {
             buildRawProactiveCounts,
             collectProactiveSignals,
@@ -964,31 +965,19 @@
                     return;
                 }
 
-                var greeting = salutoBriefingPerOra(nowBriefing);
                 var followUp =
                     decision.action === 'delta'
                         ? pickProactiveOpenFollowUpFromDelta(decision.worsened)
                         : pickProactiveOpenFollowUp(collected.opsActive);
-                var speakCoreOps = formatProactiveOpsAttentionSnippet(collected.opsActive, followUp);
-                var speakMeteo =
-                    meteoBriefing && meteoBriefing.proactiveText
-                        ? ' ' + meteoBriefing.proactiveText
-                        : '';
                 var briefingText = '';
                 var openOffer = createProactiveOpenOffer(followUp);
                 if (decision.action === 'delta') {
                     briefingText = formatProactiveDeltaMessage(decision.worsened).trim();
-                } else if (collected.opsActive.length > 0) {
-                    briefingText = (greeting + speakCoreOps + speakMeteo).trim();
-                } else if (meteoBriefing && meteoBriefing.proactiveText) {
-                    briefingText = String(meteoBriefing.proactiveText).trim();
-                    openOffer = null;
-                } else if (decision.allowIdleFull) {
-                    var weatherIdle = meteoBriefing && meteoBriefing.weatherSummary
-                        ? ' ' + meteoBriefing.weatherSummary
-                        : ' Tutto sotto controllo in azienda.';
-                    briefingText = greeting + weatherIdle + ' Chiedimi un riassunto dettagliato quando vuoi.';
-                    openOffer = null;
+                } else {
+                    briefingText = buildDashboardRiassuntoBreve(window.tonyGlobalBriefing, { now: nowBriefing });
+                    if (collected.opsActive.length === 0) {
+                        openOffer = null;
+                    }
                 }
 
                 if (!briefingText) {
