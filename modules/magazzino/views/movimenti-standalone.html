@@ -259,6 +259,7 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
         import { eliminaMovimentoConStornoTrattamento } from '../services/trattamento-scarico-magazzino-service.js';
         import * as CarburanteMovimento from '../lib/carburante-movimento.js';
         import { etichettaAttivitaMovimento, etichettaLavoroMovimento } from '../../../shared/js/magazzino-etichette.js';
+        import { isMovimentoPrezzoInAttesa } from '../../../core/js/tony/document-register.js';
 
         window.GFVCarburanteMovimento = CarburanteMovimento;
 
@@ -708,8 +709,7 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
                     if (!linked) return false;
                 }
                 if (soloPrezzoAttesa) {
-                    if (m.tipo != null && m.tipo !== 'entrata') return false;
-                    if (!(m.prezzoInAttesa === true || m.prezzoUnitario == null)) return false;
+                    if (!isMovimentoPrezzoInAttesa(m)) return false;
                 }
                 return true;
             });
