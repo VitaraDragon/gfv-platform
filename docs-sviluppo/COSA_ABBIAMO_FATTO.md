@@ -1,6 +1,14 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-19 — Tony: quattro residui del ritest dal vivo.**
+**Ultimo aggiornamento documentazione: 2026-12-19 — Tony: sostituire caposquadra e doppio punto magazzino.**
+
+## 2026-12-19 — Tony: «chi può sostituire» un caposquadra e doppio punto magazzino
+
+Su `fix/tony-sostituire-e-punteggiatura` da `origin/develop`. PR verso develop. Functions in codice senza deploy (`tonyAsk` / `tonyAskStream` restano da autorizzare a parte). Niente rules, indici, Stripe, `simulator/manifest.json`.
+
+- «Chi può sostituire …?» trova anche il caposquadra (lavori del giorno e anagrafica), non solo gli operai in `perOperaio`. Se il nome non c’è, elenca comunque liberi e spostabili, senza fermarsi al solo conteggio.
+- Area magazzino: toglie il punto già presente in `summarySottoScorta` prima di unire le frasi, così non esce «impostata..».
+- Test: `tony-sostituire-e-punteggiatura`.
 
 ## 2026-12-19 — Tony: quattro residui del ritest dal vivo
 
