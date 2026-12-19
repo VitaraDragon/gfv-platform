@@ -11,7 +11,8 @@ export async function runVignetoStatisticheAssertions(page, expect) {
   const filtroVigneto = page.locator('#filtro-vigneto');
   expect(await filtroVigneto.locator('option:not([value=""])').count()).toBeGreaterThanOrEqual(1);
 
-  await expect(page.locator('#filtro-anno')).toBeVisible();
+  await expect(page.locator('#filter-modo-periodo')).toBeVisible();
+  await expect(page.locator('#filter-anno-moduli')).toBeVisible();
   await expect(page.locator('#alert-container')).toBeAttached();
 }
 
