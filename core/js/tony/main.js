@@ -6,11 +6,11 @@
 import { tonyDebugLog } from './debug.js';
 import { injectWidget, formatTonyChatHtml } from './ui.js';
 import { initTonyVoice } from './voice.js';
-import { TONY_PAGE_MAP, TONY_LABEL_MAP, resolveTarget, getUrlForTarget, isTonyMainDashboardPath, isTonyMainDashboardNavRequest, isTonyMeteoModulePath, cleanTextFromJsonResidue, normalizeTonyTextWhitespace, applyItalianVoiceQuestionPunctuation, normalizeItalianSttTranscript, collapseDuplicateVoiceTranscript, scoreItalianSttLexicon, extractTonyResponseFromString, normalizeTonyCommand, resolveTonyUserVisibleText, dropStaleJobCarryover, matchSegnaOraTimeRangeFromBlob, matchSegnaOraSingleTimeFromBlob, matchSegnaOraExplicitEndTimeFromBlob, matchSegnaOraBareHourFromBlob, matchSegnaOraTimeRangeFromUserTexts, collectSegnaOraAlleTimesFromUserTexts, matchSegnaOraIncompleteDallePausaFromBlob, normalizeSegnaOraSttBlob, isSegnaOraUntrustedPartialStart, repairSegnaOraVoiceTranscript, isTonySegnaOreIntent, TONY_MANODOPERA_SEGNA_ORE_MANAGER_TEXT, rewriteDiarioNavSpeechForGestioneLavori, alignApriPaginaSpeechToTarget } from './engine.js?v=2026-12-19a';
+import { TONY_PAGE_MAP, TONY_LABEL_MAP, resolveTarget, getUrlForTarget, isTonyMainDashboardPath, isTonyMainDashboardNavRequest, isTonyMeteoModulePath, cleanTextFromJsonResidue, normalizeTonyTextWhitespace, applyItalianVoiceQuestionPunctuation, normalizeItalianSttTranscript, collapseDuplicateVoiceTranscript, scoreItalianSttLexicon, extractTonyResponseFromString, normalizeTonyCommand, resolveTonyUserVisibleText, dropStaleJobCarryover, matchSegnaOraTimeRangeFromBlob, matchSegnaOraSingleTimeFromBlob, matchSegnaOraExplicitEndTimeFromBlob, matchSegnaOraBareHourFromBlob, matchSegnaOraTimeRangeFromUserTexts, collectSegnaOraAlleTimesFromUserTexts, matchSegnaOraIncompleteDallePausaFromBlob, normalizeSegnaOraSttBlob, isSegnaOraUntrustedPartialStart, repairSegnaOraVoiceTranscript, isTonySegnaOreIntent, TONY_MANODOPERA_SEGNA_ORE_MANAGER_TEXT, rewriteDiarioNavSpeechForGestioneLavori, alignApriPaginaSpeechToTarget } from './engine.js?v=2026-12-19b';
 import { resolveLavoroFattoNav, mapDiarioFieldsToLavoro, alignLavoroFattoSpeech } from './tony-lavoro-fatto-nav.js';
 import { hasActiveModule, getModuliAttiviFromTonyContext, isApriPaginaTargetAllowed, isApriPaginaTargetRoleAllowed, getTonyUtenteRuoliForGate, tonyNotifyModuleInactive, tonyNotifyHubTrattamentiRoleBlocked } from '../../config/tony-module-gate.js';
 import { getTonyGuidaOnboardingFromWindow, tonyGuidaOnboardingWelcomeMessage } from '../../config/tony-guida-onboarding.js';
-import { decidiSalutoLanding, costruisciMessaggioSaluto, leggiStatoPercorsoLocale, salvaStatoPercorsoLocale, messaggioRiprendi, haPinSede, attendiPinSedeAutoPin, costruisciMessaggioPinTardivo } from './tony-landing-saluto.js?v=2026-12-19a';
+import { decidiSalutoLanding, costruisciMessaggioSaluto, leggiStatoPercorsoLocale, salvaStatoPercorsoLocale, messaggioRiprendi, haPinSede, attendiPinSedeAutoPin, costruisciMessaggioPinTardivo } from './tony-landing-saluto.js?v=2026-12-19b';
 import {
     getTonyFieldProfileFromContext,
     isRawTonyApriPaginaAllowed,
@@ -40,7 +40,7 @@ import {
     findLastUserMessageIndex,
     getSegnaOraUserTurnTextsFromHistory,
     sliceChatHistoryForTonyAsk,
-} from './tony-segna-ora-local-engine.js?v=2026-12-19a';
+} from './tony-segna-ora-local-engine.js?v=2026-12-19b';
 import { formattaDataItaliana } from '../../services/ore-operai-logic.js';
 import {
     isAccontoUtterance,
@@ -64,14 +64,14 @@ import {
     etichettaDataRiepilogoOre,
     inserisciDataNelRiepilogo,
     eRichiestaOreNuova,
-} from './tony-ora-lavoro-match.js?v=2026-12-19a';
+} from './tony-ora-lavoro-match.js?v=2026-12-19b';
 import {
     accodaInvio,
     prossimoDaInviare,
     testoDaRimettereNelCampo,
     unisciChatRipristinata,
     LIMITE_ATTESA_MS,
-} from './tony-invio-coda.js?v=2026-12-19a';
+} from './tony-invio-coda.js?v=2026-12-19b';
 import {
     formReadyForTonySave,
     magazzinoFormReadyForTonySave,
@@ -109,6 +109,11 @@ import { applyStreamingTtsChunks, consumeCompleteStreamingSentences, getStreamin
 import { tonyWantsDashboardRiassunto, tonyWantsDashboardArea, buildDashboardRiassuntoText, buildDashboardAreaText, formatDashboardOpsBriefingText, isTonyMeteoModuleNavRequest, isTonyDashboardPagePath } from './meteo-dashboard-quick-reply-utils.js';
 import { checkFarewellIntent, getFarewellReplyText, tonyIsConfirmOrCourtesyConfirm } from './tony-congedo.js';
 import {
+    tonyComputeTonyOffriva as tonyComputeTonyOffrivaPure,
+    tonyLastTonyTextOffersRiassunto,
+    tonyResolveConfirmTurn,
+} from './tony-confirm-routing.js';
+import {
     tonyWantsProactiveOpenPage,
     isProactiveOpenOfferFresh,
     formatProactiveOpenAck,
@@ -119,7 +124,7 @@ import { initTonyDocumentCapture } from './document-capture.js';
 import { chooseSttEngine, createRecorderSpeechRecognition, isIosLikeDevice, isStandaloneDisplayMode } from './voice-recorder-stt.js';
 
     /** Bump con tony-widget-standalone.js TONY_LOADER_BUILD — verifica in console: [Tony] Client build */
-    export const TONY_CLIENT_BUILD = '2026-12-19a';
+    export const TONY_CLIENT_BUILD = '2026-12-19b';
     /** Kill switch: false = come prima, il messaggio prima del pronto viene scartato. */
     var TONY_QUEUE_ENABLED = true;
 if (typeof window !== 'undefined') {
@@ -6382,7 +6387,10 @@ if (typeof window !== 'undefined') {
                             if (tonyShouldSkipApriPaginaConfirm(target, data)) {
                                 runApriPaginaNavPc();
                             } else {
+                                window.__tonyPendingApriPagina = { target: target, label: label };
                                 window.showTonyConfirmDialog('Aprire la pagina "' + label + '"?').then(function(ok) {
+                                    window.__tonyPendingApriPagina = null;
+                                    window.__tonyConfirmDialogOpen = false;
                                     if (ok) runApriPaginaNavPc();
                                     else tonyDebugLog('[DEBUG CURSOR] processTonyCommand: Navigazione annullata dall\'utente');
                                 });
@@ -9228,33 +9236,46 @@ if (typeof window !== 'undefined') {
                 } catch (eMet) { /* ignore */ }
                 return false;
             }
-            function tonyLastTonyMessageOfferedRiassunto() {
+            function tonyLastTonyMessageText() {
                 try {
                     var histOffer = (window.Tony && window.Tony.chatHistory) ? window.Tony.chatHistory : [];
                     for (var j = histOffer.length - 1; j >= 0; j--) {
                         var entry = histOffer[j];
                         if (!entry || (entry.role !== 'model' && entry.role !== 'assistant' && entry.role !== 'tony')) continue;
-                        var txtOffer = entry.parts && entry.parts[0] && entry.parts[0].text ? String(entry.parts[0].text) : '';
-                        return /vuoi che ti faccia un riassunto|preferisci procedere tu|chiedimi il dettaglio/i.test(txtOffer);
+                        return entry.parts && entry.parts[0] && entry.parts[0].text ? String(entry.parts[0].text) : '';
                     }
                 } catch (_) { /* ignore */ }
-                return false;
+                return '';
+            }
+            function tonyLastTonyMessageOfferedRiassunto() {
+                return tonyLastTonyTextOffersRiassunto(tonyLastTonyMessageText());
+            }
+            function tonyConfirmRoutingOpts() {
+                var lastTonyText = tonyLastTonyMessageText();
+                var confirmOpen = false;
+                try {
+                    confirmOpen = window.__tonyConfirmDialogOpen === true;
+                    var overlay = document.getElementById('tony-confirm-overlay');
+                    if (overlay && overlay.style && overlay.style.display && overlay.style.display !== 'none') {
+                        confirmOpen = true;
+                    }
+                } catch (_) { /* ignore */ }
+                var pendingNav = window.__tonyPendingApriPagina || null;
+                var proactiveFresh = false;
+                try {
+                    proactiveFresh = isProactiveOpenOfferFresh(window.__tonyProactiveOpenOffer || null);
+                } catch (_) { /* ignore */ }
+                return {
+                    lastTonyText: lastTonyText,
+                    offeredRiassunto: tonyLastTonyMessageOfferedRiassunto(),
+                    proactiveOfferFresh: proactiveFresh,
+                    confirmDialogOpen: confirmOpen,
+                    pendingNavigation: pendingNav,
+                    tonyHaGiaRisposto: tonyHaGiaRispostoPrimaTurno
+                };
             }
             function tonyComputeTonyOffriva() {
-                if (tonyLastTonyMessageOfferedRiassunto()) return true;
-                try {
-                    if (isProactiveOpenOfferFresh(window.__tonyProactiveOpenOffer || null)) return true;
-                } catch (_) { /* ignore */ }
-                try {
-                    var histNav = (window.Tony && window.Tony.chatHistory) ? window.Tony.chatHistory : [];
-                    for (var k = histNav.length - 1; k >= 0; k--) {
-                        var entryNav = histNav[k];
-                        if (!entryNav || (entryNav.role !== 'model' && entryNav.role !== 'assistant' && entryNav.role !== 'tony')) continue;
-                        var txtNav = entryNav.parts && entryNav.parts[0] && entryNav.parts[0].text ? String(entryNav.parts[0].text) : '';
-                        return /vuoi che (ti )?(apra|porti)|ti porto |apro (la |il )?/i.test(txtNav);
-                    }
-                } catch (_) { /* ignore */ }
-                return false;
+                return tonyComputeTonyOffrivaPure(tonyConfirmRoutingOpts());
             }
             function tonyDeliverDashboardRiassunto(replyText, voiceOpts) {
                 voiceOpts = voiceOpts || {};
@@ -9303,11 +9324,49 @@ if (typeof window !== 'undefined') {
                 tonyDeliverDashboardRiassunto(buildDashboardAreaText(window.tonyGlobalBriefing, areaChiesta), { fromVoice: opts.fromVoice });
                 return;
             }
+            var confirmRoute = (!opts.proactive) ? tonyResolveConfirmTurn(text, tonyConfirmRoutingOpts()) : { kind: 'none' };
+            if (confirmRoute.kind === 'execute_pending') {
+                cancelTonyEarlyTyping();
+                removeTyping();
+                try {
+                    if (typeof window.__tonyAcceptConfirmDialog === 'function') {
+                        window.__tonyAcceptConfirmDialog();
+                    }
+                } catch (ePend) {
+                    console.warn('[Tony] conferma pagina in sospeso:', ePend);
+                }
+                saveTonyState();
+                clearVoiceTurnGuard();
+                _isSendingMessage = false;
+                sendBtn.disabled = false;
+                inputEl.disabled = false;
+                return;
+            }
+            if (confirmRoute.kind === 'open_meteo') {
+                var meteoAck = 'Ti porto al modulo Meteo.';
+                cancelTonyEarlyTyping();
+                removeTyping();
+                appendMessage(meteoAck, 'tony');
+                if (typeof speakWithTTS === 'function') {
+                    speakWithTTS(meteoAck, copyVoiceTtsOpts({ fromVoice: opts.fromVoice }));
+                }
+                saveTonyState();
+                clearVoiceTurnGuard();
+                _isSendingMessage = false;
+                sendBtn.disabled = false;
+                inputEl.disabled = false;
+                try {
+                    processTonyCommand({ type: 'APRI_PAGINA', target: 'meteo', _tonySkipConfirm: true });
+                } catch (eMeteoNav) {
+                    console.warn('[Tony] APRI_PAGINA meteo da conferma:', eMeteoNav);
+                }
+                return;
+            }
             // §15.6 Step 3: dopo briefing, «apri» → APRI_PAGINA sul target del catalogo (no auto-open).
             var proactiveOpenOffer = window.__tonyProactiveOpenOffer || null;
             var wantsOpenConfirm =
                 tonyWantsProactiveOpenPage(text, { offer: proactiveOpenOffer }) ||
-                (tonyIsConfirmOrCourtesyConfirm(text) && /^(vai|apri|procedi)\b/i.test(String(text || '').trim()));
+                tonyIsConfirmOrCourtesyConfirm(text);
             if (
                 !opts.proactive &&
                 isProactiveOpenOfferFresh(proactiveOpenOffer) &&
@@ -9347,9 +9406,20 @@ if (typeof window !== 'undefined') {
                 });
                 return;
             }
+            var lastTonyForRiassunto = tonyLastTonyMessageText();
             var wantsRiassunto = tonyWantsDashboardRiassunto(text, {
-                allowShortConfirm: !tonyIsPendingMeteoInterviewReply() && tonyLastTonyMessageOfferedRiassunto()
+                allowShortConfirm:
+                    !tonyIsPendingMeteoInterviewReply() &&
+                    tonyLastTonyMessageOfferedRiassunto() &&
+                    confirmRoute.kind !== 'open_meteo' &&
+                    confirmRoute.kind !== 'execute_pending'
             });
+            if (
+                tonyIsConfirmOrCourtesyConfirm(text) &&
+                /vuoi aprire il modulo meteo|modulo meteo/i.test(lastTonyForRiassunto)
+            ) {
+                wantsRiassunto = false;
+            }
             if (wantsRiassunto) {
                 if (!window.tonyGlobalBriefing) {
                     tonyDeliverDashboardRiassunto('Sto ancora caricando il riepilogo dashboard. Riprova tra qualche secondo.', { fromVoice: opts.fromVoice });
@@ -11085,27 +11155,34 @@ if (typeof window !== 'undefined') {
         var tonyConfirmOk = document.getElementById('tony-confirm-ok');
         var tonyConfirmResolve = null;
 
+        function tonyCloseConfirmDialog(ok) {
+            if (tonyConfirmResolve) {
+                tonyConfirmResolve(!!ok);
+                tonyConfirmResolve = null;
+            }
+            if (tonyConfirmOverlay) tonyConfirmOverlay.style.display = 'none';
+            window.__tonyConfirmDialogOpen = false;
+        }
         tonyConfirmCancel.addEventListener('click', function() {
-            if (tonyConfirmResolve) { tonyConfirmResolve(false); tonyConfirmResolve = null; }
-            tonyConfirmOverlay.style.display = 'none';
+            tonyCloseConfirmDialog(false);
         });
         tonyConfirmOk.addEventListener('click', function() {
-            if (tonyConfirmResolve) { tonyConfirmResolve(true); tonyConfirmResolve = null; }
-            tonyConfirmOverlay.style.display = 'none';
+            tonyCloseConfirmDialog(true);
         });
         tonyConfirmOverlay.addEventListener('click', function(e) {
-            if (e.target === tonyConfirmOverlay && tonyConfirmResolve) {
-                tonyConfirmResolve(false);
-                tonyConfirmResolve = null;
-                tonyConfirmOverlay.style.display = 'none';
-            }
+            if (e.target === tonyConfirmOverlay) tonyCloseConfirmDialog(false);
         });
+
+        window.__tonyAcceptConfirmDialog = function() {
+            tonyCloseConfirmDialog(true);
+        };
 
         window.showTonyConfirmDialog = function(message) {
             return new Promise(function(resolve) {
                 tonyConfirmResolve = resolve;
                 tonyConfirmMessage.textContent = message;
                 tonyConfirmOverlay.style.display = 'flex';
+                window.__tonyConfirmDialogOpen = true;
             });
         };
 
@@ -11611,7 +11688,10 @@ window.addEventListener('tony-module-updated', function(e) {
                             if (tonyShouldSkipApriPaginaConfirm(rawTarget, actualParams)) {
                                 runApriPaginaNavOn();
                             } else {
+                                window.__tonyPendingApriPagina = { target: rawTarget, label: label };
                                 window.showTonyConfirmDialog('Aprire la pagina "' + label + '"?').then(function(ok) {
+                                    window.__tonyPendingApriPagina = null;
+                                    window.__tonyConfirmDialogOpen = false;
                                     if (ok) runApriPaginaNavOn();
                                 });
                             }
