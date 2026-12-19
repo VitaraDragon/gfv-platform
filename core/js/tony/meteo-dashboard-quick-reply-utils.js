@@ -104,6 +104,16 @@ export function tonyWantsDashboardArea(text) {
   if (/\b(apri|portami|riportami|vai a|vai al|vai alla|vai alle|vai ai|naviga|crea|nuovo|compila|segna|programmare|pianifica)\b/.test(m)) {
     return null;
   }
+  // Domande su chi lavora / chi è libero / chi sistema un guasto: vanno a Tony, non al riepilogo dashboard.
+  if (/\b(liber|spostabil|sostitu|operai|chi lavora|chi c e|a potar|trattorist)\b/.test(m)) {
+    return null;
+  }
+  if (/\bguast/.test(m) && /\b(chi|qualcuno|liber|risolver|riparar|sistemare)\b/.test(m)) {
+    return null;
+  }
+  if (/\blavor/.test(m) && /\b(oggi|domani|dopodomani|ieri|lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica|\d{1,2})\b/.test(m)) {
+    return null;
+  }
   var words = m.split(' ').filter(Boolean);
   if (words.length > 12) return null;
   var looksLikeInfo =
