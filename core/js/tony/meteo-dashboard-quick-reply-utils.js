@@ -275,7 +275,10 @@ export function buildDashboardAreaText(briefing, area) {
           : pz + ' entrate ancora senza prezzo (bolle in attesa di fattura)'
       );
     }
-    return magParts.join('. ') + '.';
+    var magCleaned = magParts
+      .map(function (p) { return String(p || '').replace(/\.+$/g, '').trim(); })
+      .filter(Boolean);
+    return magCleaned.join('. ') + '.';
   }
   if (a === 'ore') {
     var ore = briefingHasManodopera(data) ? Number(data.oreDaValidare || 0) : 0;
