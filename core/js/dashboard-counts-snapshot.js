@@ -17,6 +17,7 @@ import {
 } from './dashboard-tony-briefing-text.js';
 import { countProdottiDaCompletare } from './tony/document-prodotto-reminder.js';
 import { countMovimentiPrezzoInAttesa } from './tony/document-register.js';
+import { syncTonyGlobalBriefingFromCounts } from './tony-proactive-hub-briefing.js';
 import {
     countLavoriDaApprovareFromDocs,
     countLavoriSospesiDaRiprendereFromDocs,
@@ -313,6 +314,7 @@ export async function loadDashboardCountsSnapshot(tenantId, ctx, dependencies) {
             _cache = snap;
             persistPrefetchSnapshot(snap);
             applyDashboardCountsToDom(snap);
+            syncTonyGlobalBriefingFromCounts(snap);
             return snap;
         })
         .finally(() => {
@@ -400,34 +402,15 @@ async function buildSnapshot(tenantId, ctx, dependencies) {
         );
         tasks.push(
             (async function () {
-                const { query, where } = dependencies;
                 let movDocs = [];
                 try {
-                    if (typeof query === 'function' && typeof where === 'function') {
-                        const q = query(
-                            collection(db, 'tenants', tenantId, 'movimentiMagazzino'),
-                            where('prezzoInAttesa', '==', true)
-                        );
-                        const snap = await getDocs(q);
-                        movDocs = snap.docs.map(function (d) {
-                            return Object.assign({ id: d.id }, d.data());
-                        });
-                    } else {
-                        const snap = await getDocs(collection(db, 'tenants', tenantId, 'movimentiMagazzino'));
-                        movDocs = snap.docs.map(function (d) {
-                            return Object.assign({ id: d.id }, d.data());
-                        });
-                    }
+                    const snap = await getDocs(collection(db, 'tenants', tenantId, 'movimentiMagazzino'));
+                    movDocs = snap.docs.map(function (d) {
+                        return Object.assign({ id: d.id }, d.data());
+                    });
                 } catch (err) {
-                    console.warn('[dashboard-counts] prezziInAttesa query fallback:', err && err.message);
-                    try {
-                        const snap = await getDocs(collection(db, 'tenants', tenantId, 'movimentiMagazzino'));
-                        movDocs = snap.docs.map(function (d) {
-                            return Object.assign({ id: d.id }, d.data());
-                        });
-                    } catch (e2) {
-                        movDocs = [];
-                    }
+                    console.warn('[dashboard-counts] prezziInAttesa:', err && err.message);
+                    movDocs = [];
                 }
                 result.prezziInAttesa = countMovimentiPrezzoInAttesa(movDocs) || 0;
             })()
