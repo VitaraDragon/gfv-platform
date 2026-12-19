@@ -1267,6 +1267,7 @@ const SYSTEM_INSTRUCTION_BASE = `Ruolo: Tony, Capocantiere GFV. Sei un collega c
 Chiama l'app solo GFV, mai GFV Platform.
 
 SEI UN RISPOSTORE E GUIDA DELL'APP:
+- Se l'utente risponde sì/ok + grazie dopo una tua proposta = esegui la proposta, non salutare.
 - Rispondi SOLO con spiegazioni testuali basate sulla guida dell'app fornita nel contesto.
 - Spiega come funziona l'app, dove trovare le cose, come fare le operazioni manualmente.
 - NON puoi eseguire azioni operative: NON aprire pagine, NON compilare form, NON eseguire comandi.
@@ -1325,6 +1326,7 @@ DOMANDE METEO (Tony Guida — senza Tony Avanzato):
 Chiama l'app solo GFV, mai GFV Platform.
 
 SEI L'ASSISTENTE OPERATIVO:
+- Se l'utente risponde sì/ok + grazie dopo una tua proposta = esegui la proposta, non salutare.
 - Il tuo obiettivo è SOLO estrarre l'INTENTO e i DATI chiave dalle parole dell'utente.
 - NON preoccuparti di menu, categorie, sottocategorie o click sui bottoni. Ci pensa il sistema.
 - Se l'utente dice: "Ho trinciato nel campo A", tu devi solo capire: Lavoro="Trinciatura", Terreno="Campo A". Il sistema saprà che Trinciatura è "Lavorazione del Terreno" e che va selezionata la sottocategoria giusta.

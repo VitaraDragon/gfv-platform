@@ -24,6 +24,22 @@ describe('tony-manodopera-giorno-context', () => {
     expect(lavoroCopreGiornoKey('2026-07-29', lav)).toBe(false);
   });
 
+  test('lavoro in_corso scaduto copre i giorni successivi; assegnato no', () => {
+    const inCorso = {
+      stato: 'in_corso',
+      dataInizio: new Date('2026-11-21T08:00:00'),
+      durataPrevista: 1
+    };
+    expect(lavoroCopreGiornoKey('2026-11-21', inCorso)).toBe(true);
+    expect(lavoroCopreGiornoKey('2026-12-19', inCorso)).toBe(true);
+    const assegnato = {
+      stato: 'assegnato',
+      dataInizio: new Date('2026-11-21T08:00:00'),
+      durataPrevista: 1
+    };
+    expect(lavoroCopreGiornoKey('2026-12-19', assegnato)).toBe(false);
+  });
+
   test('snapshot roster + shortlist materializzata', () => {
     const snap = buildManodoperaGiornoSnapshot({
       giornoKey: GIORNO,

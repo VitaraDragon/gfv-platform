@@ -22,6 +22,66 @@ import {
   saveProactiveBriefingState,
 } from './tony-proactive-briefing-policy.js';
 
+const BRIEFING_COUNT_KEYS = [
+  'oreDaValidare',
+  'lavoriDaApprovare',
+  'lavoriSospesiDaRiprendere',
+  'lavoriInCorso',
+  'lavoriDaPianificare',
+  'preventiviAperti',
+  'prodottiDaCompletare',
+  'prezziInAttesa',
+  'sottoScorta',
+  'affittiUrgenti',
+  'guastiAperti',
+  'scadenzeUrgenti',
+  'vendemmieIncomplete',
+  'raccolteIncomplete',
+  'meteoConsigli',
+  'meteoConsigliCount',
+];
+
+/**
+ * Unisce fingerprint hub nel briefing globale senza azzerare conteggi già presenti.
+ * @param {object|null|undefined} existing
+ * @param {object|null|undefined} fingerprint
+ * @param {{ availableModules?: string[], hubId?: string }} [extra]
+ * @returns {object}
+ */
+export function mergeTonyGlobalBriefingFromHub(existing, fingerprint, extra) {
+  const out = Object.assign({}, existing && typeof existing === 'object' ? existing : {});
+  const fp = fingerprint && typeof fingerprint === 'object' ? fingerprint : {};
+  BRIEFING_COUNT_KEYS.forEach(function (key) {
+    if (!Object.prototype.hasOwnProperty.call(fp, key) && key !== 'meteoConsigliCount') return;
+    var raw = key === 'meteoConsigliCount' && fp.meteoConsigliCount == null ? fp.meteoConsigli : fp[key];
+    if (raw == null || raw === '') return;
+    var n = Number(raw);
+    if (!Number.isFinite(n)) return;
+    n = Math.floor(n);
+    if (n > 0) {
+      out[key] = n;
+      if (key === 'meteoConsigli') out.meteoConsigliCount = n;
+      return;
+    }
+    if (!(Number(out[key]) > 0)) out[key] = n;
+  });
+  Object.keys(fp).forEach(function (key) {
+    if (BRIEFING_COUNT_KEYS.indexOf(key) >= 0) return;
+    if (fp[key] == null) return;
+    if (out[key] == null) out[key] = fp[key];
+  });
+  extra = extra || {};
+  if (Array.isArray(extra.availableModules)) {
+    out.availableModules = extra.availableModules.slice();
+  }
+  if (extra.hubId) out.hubId = extra.hubId;
+  var mods = Array.isArray(out.availableModules) ? out.availableModules : [];
+  if (out.hasMagazzino !== true && mods.indexOf('magazzino') >= 0) out.hasMagazzino = true;
+  if (out.hasParcoMacchine !== true && mods.indexOf('parcoMacchine') >= 0) out.hasParcoMacchine = true;
+  if (out.hasManodopera !== true && mods.indexOf('manodopera') >= 0) out.hasManodopera = true;
+  return out;
+}
+
 function hasTonyAdvanced(modules) {
   const mods = Array.isArray(modules) ? modules : [];
   return mods.some(function (m) {
@@ -103,11 +163,11 @@ export function runTonyProactiveHubBriefing(opts) {
 
   // Contesto per RIASSUNTO / «sì» anche da hub.
   try {
-    const briefing = Object.assign({}, collected.fingerprint, {
-      availableModules: modules.slice(),
-      hubId: hubId,
-    });
-    window.tonyGlobalBriefing = Object.assign({}, window.tonyGlobalBriefing || {}, briefing);
+    window.tonyGlobalBriefing = mergeTonyGlobalBriefingFromHub(
+      window.tonyGlobalBriefing || {},
+      collected.fingerprint,
+      { availableModules: modules.slice(), hubId: hubId }
+    );
     if (window.Tony && typeof window.Tony.setContext === 'function') {
       window.Tony.setContext('globalStatus', window.tonyGlobalBriefing);
       window.Tony.setContext('hubStatus', { hubId: hubId, fingerprint: collected.fingerprint });

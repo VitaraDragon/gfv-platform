@@ -82,7 +82,8 @@ const MESE_LABEL = Object.freeze([
 ]);
 
 const TIPO_LAVORO_FILTRI = Object.freeze([
-  { re: /\bpotar|\bpotatur/, keys: ["potatur", "potare"] },
+  { re: /\b(?:a|ad)\s+potar|\bpotar|\bpotatur/, keys: ["potatur", "potare"] },
+  { re: /\b(?:a|ad)\s+arat|\baratur|\barare/, keys: ["aratur", "arare"] },
   { re: /\bvendemm/, keys: ["vendemm"] },
   { re: /\btrattament|\btrattar/, keys: ["trattament"] },
   { re: /\braccolt|\braccoglier|\bvendemmi/, keys: ["raccolt", "vendemm"] },
@@ -90,6 +91,7 @@ const TIPO_LAVORO_FILTRI = Object.freeze([
   { re: /\btrinci/, keys: ["trinci"] },
   { re: /\bconcim/, keys: ["concim"] },
   { re: /\bdiserb/, keys: ["diserb"] },
+  { re: /\bsemin/, keys: ["semin"] },
 ]);
 
 const GUASTO_ELETTRICO_RE =
@@ -278,15 +280,17 @@ function lavoroCopreGiornoKey(giornoKey, lavoro) {
   }
 
   const startKey = toGiornoKeyLocal(di);
+  if (giornoKey < startKey) return false;
+  // Come Impegni giornalieri: in corso / in attesa restano sul campo anche oltre la durata prevista.
+  if (lavoro.stato === "in_corso" || lavoro.stato === "in_standby") {
+    return true;
+  }
   const dur = lavoro.durataPrevista != null ? Number(lavoro.durataPrevista) : NaN;
   if (!Number.isFinite(dur) || dur < 1) {
-    if (lavoro.stato === "in_corso" || lavoro.stato === "in_standby") {
-      return giornoKey >= startKey;
-    }
     return giornoKey === startKey;
   }
   const endKey = addDaysGiornoKey(startKey, dur - 1);
-  return giornoKey >= startKey && giornoKey <= endKey;
+  return giornoKey <= endKey;
 }
 
 /**
@@ -794,7 +798,7 @@ function buildCandidatiPerRuolo(snapshot, opts = {}) {
 
     const stelleMinime = skillIds.length
       ? getMinStelleSuSkillRichieste(profilo, skillIds)
-      : SHORTLIST_MIN_STELLE_DEFAULT;
+      : stelleMaxDaProfilo(profilo);
     const impegno = findImpegnoLavoroOperaio(operaioId, lavori, squadreMap, dest.id);
     const { disponibilita, richiedeConfermaSpostamento } = classifyDisponibilitaCandidato({
       impegno,
@@ -819,6 +823,7 @@ function buildCandidatiPerRuolo(snapshot, opts = {}) {
       nome: op.nome,
       tipoOperaio: op.tipoOperaio || null,
       stelleMinime,
+      stelleDisplay: formatStelleDisplay(stelleMinime),
       disponibilita,
       richiedeConfermaSpostamento,
       impegnoLavoroNome: impegno ? impegno.nome || impegno.tipoLavoro || null : null,
@@ -852,7 +857,14 @@ function findOperaioByNameInMessage(snapshot, message) {
       best = op;
       bestLen = nome.length;
     }
-    const first = nome.split(" ")[0];
+    const tokens = nome.split(/\s+/).filter((t) => t.length >= 3);
+    const allTokens =
+      tokens.length > 1 && tokens.every((t) => new RegExp(`\\b${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(msg));
+    if (allTokens && nome.length > bestLen) {
+      best = op;
+      bestLen = nome.length;
+    }
+    const first = tokens[0];
     if (first && first.length >= 3 && new RegExp(`\\b${first}\\b`).test(msg) && first.length > bestLen) {
       best = op;
       bestLen = first.length;
@@ -990,6 +1002,7 @@ function enrichManodoperaGiornoForMessage(snapshot, message, extras = {}) {
       nome: c.nome,
       tipoOperaio: c.tipoOperaio,
       stelleMinime: c.stelleMinime,
+      stelleDisplay: c.stelleDisplay || formatStelleDisplay(c.stelleMinime),
       disponibilita: c.disponibilita,
       impegnoLavoroNome: c.impegnoLavoroNome,
     }));
@@ -1006,6 +1019,7 @@ function enrichManodoperaGiornoForMessage(snapshot, message, extras = {}) {
       nome: c.nome,
       tipoOperaio: c.tipoOperaio,
       stelleMinime: c.stelleMinime,
+      stelleDisplay: c.stelleDisplay || formatStelleDisplay(c.stelleMinime),
       disponibilita: c.disponibilita,
       impegnoLavoroNome: c.impegnoLavoroNome,
     }));
@@ -1242,12 +1256,31 @@ async function fetchManodoperaGiornoContext(db, tenantId, options = {}) {
   return stripMotore(snapshot);
 }
 
+function stelleMaxDaProfilo(profilo) {
+  const calc = Array.isArray(profilo && profilo.skillCalcolate) ? profilo.skillCalcolate : [];
+  let max = 0;
+  for (const row of calc) {
+    const n = Number(row && (row.stelle != null ? row.stelle : row.stelleDisplay));
+    if (Number.isFinite(n) && n > max) max = n;
+  }
+  if (max > 0) return max;
+  const dich = Array.isArray(profilo && profilo.skillDichiarate) ? profilo.skillDichiarate : [];
+  return dich.length ? SHORTLIST_MIN_STELLE_DEFAULT : SHORTLIST_MIN_STELLE_DEFAULT;
+}
+
+function formatStelleDisplay(stelle) {
+  const n = Math.max(0, Math.min(5, Math.round(Number(stelle) || 0)));
+  return n > 0 ? "★".repeat(n) : "";
+}
+
 function formatCandidatiLine(list) {
   return (list || [])
     .map((c) => {
       const disp = c.disponibilita === "spostabile" ? "spostabile" : "libero";
       const dove = c.impegnoLavoroNome ? `, ora su ${c.impegnoLavoroNome}` : "";
-      return `${c.nome} (${disp}${dove})`;
+      const stelle = c.stelleDisplay || formatStelleDisplay(c.stelleMinime);
+      const stelleTxt = stelle ? ` ${stelle}` : "";
+      return `${c.nome}${stelleTxt} (${disp}${dove})`;
     })
     .join("; ");
 }
@@ -1312,7 +1345,7 @@ function formatManodoperaGiornoQuickReply(manodoperaGiorno, message) {
   }
 
   if (
-    /\b(quali\s+lavori|cosa\s+fanno|chi\s+c.?e|chi\s+lavor|a\s+potar|lavori\s+(di\s+)?(oggi|domani))/.test(
+    /\b(quali\s+lavori|cosa\s+fanno|chi\s+c.?e|chi\s+lavor|a\s+potar|ad\s+arat|a\s+arat|lavori\s+(di\s+)?(oggi|domani))/.test(
       msg
     )
   ) {
@@ -1329,7 +1362,21 @@ function formatManodoperaGiornoQuickReply(manodoperaGiorno, message) {
   }
 
   if (/\bliber/.test(msg)) {
-    const liberi = perOp.filter((r) => r.statoDisponibilita === "libero").slice(0, 12);
+    if (Array.isArray(manodoperaGiorno.candidatiPerRuolo) && manodoperaGiorno.candidatiPerRuolo.length) {
+      return `${capitalizeGiorno(quando)}: ${formatCandidatiLine(manodoperaGiorno.candidatiPerRuolo)}.`;
+    }
+    const snapForCand = manodoperaGiorno._motore ? manodoperaGiorno : null;
+    if (snapForCand) {
+      const cand = buildCandidatiPerRuolo(snapForCand, { skillIds: [] });
+      if (cand.length) {
+        return `${capitalizeGiorno(quando)}: ${formatCandidatiLine(cand)}.`;
+      }
+    }
+    const liberi = perOp
+      .filter((r) => r.statoDisponibilita === "libero")
+      .slice()
+      .sort((a, b) => String(a.nome || "").localeCompare(String(b.nome || ""), "it"))
+      .slice(0, 12);
     const names = liberi.map((r) => r.nome).join(", ");
     return names
       ? `${kpi.liberi || liberi.length} operai liberi ${quando}: ${names}${kpi.liberi > 12 ? "…" : ""}.`

@@ -22,6 +22,17 @@ describe('meteo-dashboard-quick-reply', () => {
     expect(isDashboardMeteoQuestion('apri il modulo meteo')).toBe(false);
   });
 
+  it('«chi c\'è oggi a potatura/aratura» non è meteo; «che tempo fa oggi» sì', () => {
+    expect(isDashboardMeteoQuestion('chi c\'è oggi a potatura?')).toBe(false);
+    expect(isDashboardMeteoQuestion('chi c\'è oggi ad aratura?')).toBe(false);
+    expect(isDashboardMeteoQuestion('chi c\'è oggi a potare?')).toBe(false);
+    expect(isDashboardMeteoQuestion('com\'è oggi la potatura?')).toBe(false);
+    expect(isDashboardMeteoQuestion('quali lavori ci sono oggi?')).toBe(false);
+    expect(isDashboardMeteoQuestion('operai liberi oggi?')).toBe(false);
+    expect(isDashboardMeteoQuestion('che tempo fa oggi?')).toBe(true);
+    expect(isDashboardMeteoQuestion('com\'è oggi?')).toBe(true);
+  });
+
   it('isTonyDashboardPagePath è solo la home ERP, non meteo/vigneto', () => {
     expect(isTonyDashboardPagePath({ location: { pathname: '/core/dashboard-standalone.html' } })).toBe(true);
     expect(isTonyDashboardPagePath({ location: { pathname: '/gfv-platform/core/dashboard-standalone.html' } })).toBe(true);
@@ -151,5 +162,39 @@ describe('meteo-dashboard-quick-reply', () => {
     expect(ops).toContain('Urea');
     expect(ops).toContain('Trattore T5');
     expect(ops).not.toContain('qualche guasto di troppo');
+  });
+
+  it('riepilogo dettagliato senza «..» e senza frasi meteo duplicate', () => {
+    var ops = formatDashboardOpsBriefingText({
+      hasManodopera: true,
+      hasMagazzino: true,
+      hasParcoMacchine: true,
+      lavoriInCorso: 0,
+      lavoriDaPianificare: 0,
+      prezziInAttesa: 3,
+      guastiAperti: 1,
+      summaryGuasti: 'C\'è 1 guasto aperto: Trattore T5 (grave).',
+      meteo: {
+        consigli: [
+          { motivo: 'Oggi alla sede: probabilità pioggia 90%, circa 8 mm previsti' },
+          { motivo: 'Oggi alla sede: probabilità pioggia 90%, circa 8 mm previsti' },
+          { motivo: 'Domani alla sede: probabilità pioggia 85%, circa 6 mm previsti' },
+        ],
+      },
+    });
+    expect(ops).not.toMatch(/\.\./);
+    expect(ops).toContain('grave');
+    var oggiHits = ops.split('Oggi alla sede: probabilità pioggia 90%').length - 1;
+    expect(oggiHits).toBe(1);
+    expect(ops).toMatch(/Domani alla sede/);
+    expect(ops).toMatch(/Per oggi non ci sono lavori programmati/);
+    expect(ops).toMatch(/3 entrate/);
+  });
+
+  it('area magazzino cita le entrate senza prezzo con le bolle', () => {
+    expect(buildDashboardAreaText({
+      hasMagazzino: true,
+      prezziInAttesa: 3,
+    }, 'magazzino')).toMatch(/3 entrate ancora senza prezzo \(bolle in attesa di fattura\)/);
   });
 });

@@ -1,6 +1,17 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-19 — Tony lavori del giorno, sostituti e guasti.**
+**Ultimo aggiornamento documentazione: 2026-12-19 — Tony: cinque correzioni dal vivo.**
+
+## 2026-12-19 — Tony: conferme cortesi, magazzino, persone in campo, riepilogo
+
+Su `fix/tony-5-bug-live` da `origin/develop`. PR verso develop. Functions in codice senza deploy (`tonyAsk` / `tonyAskStream` restano da autorizzare a parte). Niente rules, indici, Stripe, `simulator/manifest.json`.
+
+- Conferme: «ok grazie», «sì, va bene così», «Ok, grazie.», «sì grazie» dopo «Vuoi aprire il modulo Meteo…» o la finestra «Aprire la pagina…» eseguono l’azione. Non chiudono la chat e non rifanno il riepilogo. Congedo solo per «grazie ciao», «basta così», «ciao» senza proposta aperta. Prompt: sì/ok + grazie dopo una proposta = esegui, non salutare.
+- Magazzino: il merge dell’hub non azzera `prezziInAttesa` già presenti. Area e riepilogo dicono le entrate ancora senza prezzo (bolle in attesa di fattura).
+- «Chi c’è oggi a potatura/aratura?» non è una domanda sul tempo. Filtro tipo lavoro anche «a/ad potatura/aratura».
+- Operai: un lavoro ancora in corso oltre la durata prevista resta un impegno, come in Impegni giornalieri. «Chi è libero o spostabile» elenca nomi e stelline; «chi può sostituire Marco Bianchi?» dà nomi, non solo conteggi.
+- Riepilogo dettagliato: niente «..», una frase meteo per oggi e una per domani, «Per oggi non ci sono lavori programmati» se zero.
+- Build widget `2026-12-19b`. Test: `tony-confirm-routing`, `tony-proactive-hub-briefing-merge`, `tony-meteo-dashboard-quick-reply`, `tony-manodopera-giorno-context`, `tony-manodopera-giorno-data-candidati`, `manodopera-impegni-giorno`, `sostituti-impegno-per-giorno`.
 
 ## 2026-12-19 — Tony: lavori del giorno per data, operai liberi/spostabili, guasti
 
