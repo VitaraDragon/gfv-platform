@@ -2,7 +2,7 @@
   "templateId": "frutteto-solo-titolare",
   "descrizione": "Titolare unico, azienda frutticola, moduli core + frutteto + parco macchine + magazzino",
   "piano": "base",
-  "moduli": ["frutteto", "parcoMacchine", "magazzino"],
+  "moduli": ["frutteto", "parcoMacchine", "magazzino", "trattamenti"],
   "quantities": {
     "terreni": 4,
     "trattori": 1,

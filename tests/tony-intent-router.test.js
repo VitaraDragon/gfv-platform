@@ -82,6 +82,13 @@ describe("classifyTonyIntentShadow", () => {
     expect(r.tierUsed).not.toBe("T4_full");
   });
 
+  it("riepilogo e dimmi tutto → dominio riepilogo", () => {
+    const a = classifyTonyIntentShadow({ message: "riepilogo", ctx: ctxManager });
+    expect(a.domains).toContain("riepilogo");
+    const b = classifyTonyIntentShadow({ message: "dimmi tutto", ctx: ctxManager });
+    expect(b.domains).toContain("riepilogo");
+  });
+
   it("crea lavoro usa tierUsed T4", () => {
     const r = classifyTonyIntentShadow({
       message: "crea un lavoro di erpicatura nel casetti",

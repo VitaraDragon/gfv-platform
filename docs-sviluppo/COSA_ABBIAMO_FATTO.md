@@ -1,6 +1,15 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-18 — Tony solo Cloud Functions (niente Gemini browser).**
+**Ultimo aggiornamento documentazione: 2026-12-19 — Tony riepilogo breve / per area e congedo sulle conferme.**
+
+## 2026-12-19 — Tony: riepilogo breve, dettagliato, per area + congedo sulle conferme
+
+Su `feat/tony-riepilogo-breve` da `origin/develop`. PR verso develop. Nessun merge, nessun deploy. Functions in PR senza deploy (`tonyAsk` / `tonyAskStream` restano da autorizzare a parte). Niente rules, indici, Stripe, `simulator/manifest.json`.
+
+- Dashboard: il messaggio proattivo usa `buildDashboardRiassuntoBreve` (solo aree da controllare e urgenze; numeri solo per i guasti; se è tutto a zero «oggi è tutto in ordine»). Snapshot senza conteggi assenze/Vigneto/Frutteto: quei moduli non si inventano.
+- Su richiesta: «riepilogo» / «dimmi tutto» resta il dettaglio (`formatDashboardOpsBriefingText` + meteo); una domanda su una sola area risponde solo su quella. Hub invariati.
+- Congedo: «sì grazie», «ok grazie», «vai grazie» non chiudono più; se Tony aveva offerto pagina o riepilogo la conferma esegue l’azione. Restano congedi «grazie ciao», «basta così», «a posto così».
+- Build widget `2026-12-19a`. Test: `tony-meteo-dashboard-quick-reply`, `tony-congedo`, `tony-intent-router`, `dashboard-briefing-helpers`.
 
 ## 2026-12-18 — Tony: solo Cloud Functions (rimozione percorso browser `firebase/ai`)
 

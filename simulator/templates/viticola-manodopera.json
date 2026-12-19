@@ -3,7 +3,7 @@
   "descrizione": "Azienda viticola con manodopera: manager + caposquadra + operai, flusso lavori/ore/validazioni multi-persona",
   "extends": "solo-titolare-viticola",
   "piano": "base",
-  "moduli": ["vigneto", "parcoMacchine", "magazzino", "manodopera"],
+  "moduli": ["vigneto", "parcoMacchine", "magazzino", "manodopera", "trattamenti"],
   "quantities": {
     "terreni": 4,
     "trattori": 1,

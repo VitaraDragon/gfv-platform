@@ -18,7 +18,8 @@ const {
 const NAV_VERB_RE =
   /\b(apri|portami|riportami|torna|vai\s+a|vai\s+al|vai\s+alla|vai\s+alle|vai\s+ai|mandami|mostrami\s+la\s+pagina|naviga)\b/i;
 
-const RIASSUNTO_RE = /\b(riassunto|briefing|cosa\s+devo\s+fare\s+oggi)\b/i;
+const RIASSUNTO_RE =
+  /\b(riassunto|riepilogo|briefing|cosa\s+devo\s+fare(\s+oggi)?|dimmi\s+tutto|elencami(\s+tutto)?|quali\s+sono\s+i\s+problemi|cosa\s+c.?e\s+di\s+nuovo|cosa\s+(dobbiamo|devo)\s+controllare|situazione)\b/i;
 
 /** Frase → target canonico APRI_PAGINA (ordine: match più specifico prima). */
 const NAV_TARGET_RULES = [
