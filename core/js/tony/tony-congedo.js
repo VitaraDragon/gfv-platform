@@ -43,6 +43,41 @@ function looksLikeTaskOrQuestion(t) {
   return false;
 }
 
+function normalizeConfirmMsg(text) {
+  return normalizeFarewellText(text)
+    .replace(/[''`´’]/g, '')
+    .replace(/[?!.,;:]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+var CONFIRM_START_RE = /^(si|ok|okay|certo|vai|apri|procedi|va bene|daccordo|perfetto)\b/;
+var COURTESY_ONLY_RE = /^(grazie|a posto|va bene|va bene cosi|cosi|prego|dai|allora|pure)(\s+(grazie|a posto|va bene|va bene cosi|cosi|prego|dai|allora|pure))*$/;
+
+/**
+ * Conferma secca, oppure conferma seguita solo da cortesia («sì grazie»).
+ * @param {string} text
+ * @returns {boolean}
+ */
+export function tonyIsConfirmOrCourtesyConfirm(text) {
+  var m = normalizeConfirmMsg(text);
+  if (!m) return false;
+  if (/^(si|ok|okay|certo|vai|apri|procedi|va bene|daccordo|perfetto)$/.test(m)) return true;
+  var start = m.match(CONFIRM_START_RE);
+  if (!start) return false;
+  var rest = m.slice(start[0].length).trim();
+  return !!rest && COURTESY_ONLY_RE.test(rest);
+}
+
+function tonyStartsWithConfirmThenCourtesy(text) {
+  var m = normalizeConfirmMsg(text);
+  if (!m) return false;
+  var start = m.match(CONFIRM_START_RE);
+  if (!start) return false;
+  var rest = m.slice(start[0].length).trim();
+  return !!rest && COURTESY_ONLY_RE.test(rest);
+}
+
 function isStandaloneCiao(t, words) {
   if (words.length !== 1) return false;
   return /^ciao[.!?]*$/i.test(words[0]);
@@ -63,7 +98,7 @@ export function isFarewellInsult(text) {
 
 /**
  * @param {string} text
- * @param {{ tonyHaGiaRisposto?: boolean }} [opts]
+ * @param {{ tonyHaGiaRisposto?: boolean, tonyOffriva?: boolean }} [opts]
  * @returns {boolean}
  */
 export function checkFarewellIntent(text, opts) {
@@ -73,6 +108,8 @@ export function checkFarewellIntent(text, opts) {
   var words = t.split(/\s+/).filter(Boolean);
   if (words.length >= 8) return false;
   if (GREETING_HINTS.some(function (g) { return t.indexOf(g) !== -1; })) return false;
+  if (tonyStartsWithConfirmThenCourtesy(text)) return false;
+  if (opts.tonyOffriva && tonyIsConfirmOrCourtesyConfirm(text)) return false;
   if (looksLikeTaskOrQuestion(t)) return false;
 
   if (isFarewellInsult(text)) return true;

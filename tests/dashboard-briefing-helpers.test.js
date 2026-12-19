@@ -26,6 +26,7 @@ import {
   pickProactiveOpenFollowUpFromDelta,
   createProactiveOpenOffer,
 } from '../core/config/tony-proactive-signals.js';
+import { buildDashboardRiassuntoBreve } from '../core/js/tony/meteo-dashboard-quick-reply-utils.js';
 
 function alle(ore, minuti = 0) {
   return new Date(2026, 9, 22, ore, minuti, 0, 0);
@@ -149,6 +150,7 @@ function preparaCheckGlobalStatus(meteoPromise) {
     pickProactiveOpenFollowUp,
     pickProactiveOpenFollowUpFromDelta,
     formatProactiveOpsAttentionSnippet,
+    buildDashboardRiassuntoBreve,
     createProactiveOpenOffer,
     tonyDashboardBriefingVoiceAllowed: () => false,
     tonyDashboardPrefetchBriefingVoice: () => {},
@@ -187,7 +189,7 @@ describe('dashboard: checkGlobalStatus con meteo lento', () => {
     await vi.advanceTimersByTimeAsync(BRIEFING_METEO_ATTESA_MS + 3000);
     expect(p.consegne).toHaveLength(1);
     expect(p.consegne[0].t - t0).toBe(7000);
-    expect(p.consegne[0].testo).toBe('Buonasera! Tutto sotto controllo in azienda. Chiedimi un riassunto dettagliato quando vuoi.');
+    expect(p.consegne[0].testo).toBe('Buonasera, oggi è tutto in ordine. Se vuoi, chiedimi il dettaglio di tutto o di una sola cosa.');
     expect(p.win.tonyMeteoBriefing).toBeNull();
     expect(p.win.Tony.setContext).not.toHaveBeenCalledWith('meteoBriefing', expect.anything());
 
@@ -202,7 +204,7 @@ describe('dashboard: checkGlobalStatus con meteo lento', () => {
     expect(p.warn).not.toHaveBeenCalled();
   });
 
-  it('meteo subito: briefing a 3 s con il meteo, saluto del mattino', async () => {
+  it('meteo subito: briefing a 3 s con saluto del mattino', async () => {
     vi.useFakeTimers();
     vi.setSystemTime(alle(8, 0));
     const t0 = Date.now();
@@ -211,7 +213,7 @@ describe('dashboard: checkGlobalStatus con meteo lento', () => {
     await vi.advanceTimersByTimeAsync(3000);
     expect(p.consegne).toHaveLength(1);
     expect(p.consegne[0].t - t0).toBe(3000);
-    expect(p.consegne[0].testo).toBe('Buongiorno! Oggi a Sede: sereno. Chiedimi un riassunto dettagliato quando vuoi.');
+    expect(p.consegne[0].testo).toBe('Buongiorno, oggi è tutto in ordine. Se vuoi, chiedimi il dettaglio di tutto o di una sola cosa.');
     expect(p.win.tonyMeteoBriefing).toBe(meteoSereno);
     expect(p.win.Tony.setContext).toHaveBeenCalledWith('meteoBriefing', meteoSereno);
     expect(p.warn).not.toHaveBeenCalled();

@@ -4,7 +4,10 @@ import {
   isTonyDashboardPagePath,
   formatSedeMeteoReply,
   tonyWantsDashboardRiassunto,
+  tonyWantsDashboardArea,
   buildDashboardRiassuntoText,
+  buildDashboardRiassuntoBreve,
+  buildDashboardAreaText,
   formatDashboardOpsBriefingText,
 } from '../core/js/tony/meteo-dashboard-quick-reply-utils.js';
 import { pulisciTestoPerVoce } from '../core/js/tony/voice.js';
@@ -56,10 +59,67 @@ describe('meteo-dashboard-quick-reply', () => {
     expect(spoken).toMatch(/nuvoloso/i);
   });
 
-  it('tonyWantsDashboardRiassunto — esplicito sì, no ok grazie', () => {
+  it('tonyWantsDashboardRiassunto — esplicito sì, anche ok grazie dopo l\'offerta', () => {
     expect(tonyWantsDashboardRiassunto('fammi un riassunto')).toBe(true);
     expect(tonyWantsDashboardRiassunto('sì', { allowShortConfirm: true })).toBe(true);
-    expect(tonyWantsDashboardRiassunto('ok grazie', { allowShortConfirm: true })).toBe(false);
+    expect(tonyWantsDashboardRiassunto('ok grazie', { allowShortConfirm: true })).toBe(true);
+    expect(tonyWantsDashboardRiassunto('riepilogo dettagliato')).toBe(true);
+    expect(tonyWantsDashboardRiassunto('elencami tutto')).toBe(true);
+    expect(tonyWantsDashboardRiassunto('dimmi tutto')).toBe(true);
+    expect(tonyWantsDashboardRiassunto('quali sono i problemi')).toBe(true);
+    expect(tonyWantsDashboardRiassunto('cosa c\'è di nuovo')).toBe(true);
+    expect(tonyWantsDashboardRiassunto('cosa dobbiamo controllare')).toBe(true);
+    expect(tonyWantsDashboardRiassunto('cosa devo fare oggi?')).toBe(true);
+  });
+
+  it('buildDashboardRiassuntoBreve — aree, solo guasti, tutto a zero', () => {
+    var mattina = new Date(2026, 11, 19, 8, 0, 0);
+    var tutte = buildDashboardRiassuntoBreve({
+      hasMagazzino: true,
+      hasParcoMacchine: true,
+      hasManodopera: true,
+      sottoScorta: 2,
+      oreDaValidare: 3,
+      scadenzeUrgenti: 1,
+      guastiAperti: 2,
+    }, { now: mattina });
+    expect(tutte).toContain('Buongiorno');
+    expect(tutte).toContain('qualcosa in magazzino');
+    expect(tutte).toContain('ore da validare');
+    expect(tutte).toContain('scadenze dei mezzi');
+    expect(tutte).toContain('2 guasti da risolvere');
+    expect(tutte).not.toMatch(/\b2 prodotti\b/);
+    expect(tutte).toContain('chiedimi il dettaglio');
+
+    var soloGuasti = buildDashboardRiassuntoBreve({
+      hasParcoMacchine: true,
+      guastiAperti: 2,
+    }, { now: mattina });
+    expect(soloGuasti).toContain('2 guasti da risolvere');
+    expect(soloGuasti).not.toContain('magazzino');
+
+    var zero = buildDashboardRiassuntoBreve({
+      hasMagazzino: true,
+      hasParcoMacchine: true,
+      hasManodopera: true,
+    }, { now: mattina });
+    expect(zero).toBe('Buongiorno, oggi è tutto in ordine. Se vuoi, chiedimi il dettaglio di tutto o di una sola cosa.');
+  });
+
+  it('tonyWantsDashboardArea — magazzino e guasti sì, apri magazzino no', () => {
+    expect(tonyWantsDashboardArea('cosa mi dici del magazzino?')).toBe('magazzino');
+    expect(tonyWantsDashboardArea('dimmi dei guasti')).toBe('guasti');
+    expect(tonyWantsDashboardArea('apri il magazzino')).toBe(null);
+  });
+
+  it('buildDashboardAreaText — summary magazzino e area a zero', () => {
+    expect(buildDashboardAreaText({
+      hasMagazzino: true,
+      sottoScorta: 2,
+      summarySottoScorta: '2 prodotti sotto scorta: Urea, Glifosate.',
+    }, 'magazzino')).toContain('Urea');
+    expect(buildDashboardAreaText({ hasMagazzino: true, sottoScorta: 0 }, 'magazzino'))
+      .toBe('In magazzino oggi è tutto a posto.');
   });
 
   it('buildDashboardRiassuntoText unisce ops + meteo', () => {
