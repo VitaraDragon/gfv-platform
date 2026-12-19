@@ -749,6 +749,12 @@ function buildManodoperaGiornoSnapshot(input = {}) {
       })),
       macchine: macchine || [],
       assentiIds: [...assentiSet],
+      users: (operai || [])
+        .map((op) => {
+          const id = op.id || op.uid;
+          return id ? { id, nome: nomeOf(id) } : null;
+        })
+        .filter(Boolean),
     },
   };
 }
@@ -851,42 +857,73 @@ function stripMotore(snapshot) {
   return rest;
 }
 
-function findOperaioByNameInMessage(snapshot, message) {
-  const msg = normalizeMsg(message);
-  if (!msg || !snapshot) return null;
+function matchPersonaByName(msg, persone) {
   let best = null;
   let bestLen = 0;
-  for (const op of snapshot.perOperaio || []) {
-    const nome = normalizeMsg(op.nome || "");
-    if (!nome || nome.length < 3) continue;
+  for (const p of persone || []) {
+    const id = p && (p.operaioId || p.id || p.uid);
+    const nomeRaw = (p && p.nome) || "";
+    const nome = normalizeMsg(nomeRaw);
+    if (!id || !nome || nome.length < 3) continue;
     if (msg.includes(nome) && nome.length > bestLen) {
-      best = op;
+      best = { operaioId: id, nome: nomeRaw };
       bestLen = nome.length;
     }
     const tokens = nome.split(/\s+/).filter((t) => t.length >= 3);
     const allTokens =
-      tokens.length > 1 && tokens.every((t) => new RegExp(`\\b${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(msg));
+      tokens.length > 1 &&
+      tokens.every((t) => new RegExp(`\\b${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(msg));
     if (allTokens && nome.length > bestLen) {
-      best = op;
+      best = { operaioId: id, nome: nomeRaw };
       bestLen = nome.length;
     }
     const first = tokens[0];
     if (first && first.length >= 3 && new RegExp(`\\b${first}\\b`).test(msg) && first.length > bestLen) {
-      best = op;
+      best = { operaioId: id, nome: nomeRaw };
       bestLen = first.length;
     }
   }
   return best;
 }
 
+function collectPersoneAnagraficaGiorno(snapshot) {
+  const out = [];
+  const seen = new Set();
+  const push = (id, nome) => {
+    if (!id || seen.has(id)) return;
+    seen.add(id);
+    out.push({ operaioId: id, nome: nome || id });
+  };
+  for (const op of (snapshot && snapshot.perOperaio) || []) {
+    push(op.operaioId, op.nome);
+  }
+  for (const lav of (snapshot && snapshot.perLavoro) || []) {
+    if (lav && lav.caposquadraId) push(lav.caposquadraId, lav.caposquadraNome);
+  }
+  const users = snapshot && snapshot._motore && snapshot._motore.users;
+  for (const u of users || []) {
+    push(u && (u.id || u.operaioId || u.uid), u && u.nome);
+  }
+  return out;
+}
+
+function findOperaioByNameInMessage(snapshot, message) {
+  const msg = normalizeMsg(message);
+  if (!msg || !snapshot) return null;
+  return matchPersonaByName(msg, collectPersoneAnagraficaGiorno(snapshot));
+}
+
 function lavoroDiOperaio(snapshot, operaioId) {
   if (!snapshot || !operaioId) return null;
-  return (snapshot.perLavoro || []).find(
-    (r) =>
-      (r.attiviIds || []).includes(operaioId) ||
-      (r.previstiIds || []).includes(operaioId) ||
-      (r.sostitutiIds || []).includes(operaioId)
-  ) || null;
+  return (
+    (snapshot.perLavoro || []).find(
+      (r) =>
+        (r.attiviIds || []).includes(operaioId) ||
+        (r.previstiIds || []).includes(operaioId) ||
+        (r.sostitutiIds || []).includes(operaioId) ||
+        r.caposquadraId === operaioId
+    ) || null
+  );
 }
 
 function resolveRichiestaCandidati(snapshot, message) {
@@ -911,6 +948,13 @@ function resolveRichiestaCandidati(snapshot, message) {
         ruoloEtichetta: persona.nome,
         lavoroDestinazione: motoreLav || null,
         vuotoMessaggio: `Per ${snapshot.giornoEtichetta || "oggi"} non c'è nessuno libero o spostabile per sostituire ${persona.nome}.`,
+      };
+    }
+    if (/\bsostituire\b/.test(msg)) {
+      return {
+        skillIds: [],
+        ruoloEtichetta: "operaio",
+        vuotoMessaggio: `Per ${snapshot.giornoEtichetta || "oggi"} non c'è nessuno libero o spostabile.`,
       };
     }
   }
