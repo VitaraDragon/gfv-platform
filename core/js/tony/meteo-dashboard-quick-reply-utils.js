@@ -1,6 +1,6 @@
 /** Pure helpers — testabili senza Firebase. */
 
-import { isTonyMainDashboardPath } from './engine.js?v=2026-12-19a';
+import { isTonyMainDashboardPath } from './engine.js?v=2026-12-19b';
 
 export function normalizeMeteoMsg(text) {
   return String(text || '')
@@ -10,11 +10,19 @@ export function normalizeMeteoMsg(text) {
     .trim();
 }
 
+function isDashboardPeopleOrWorkQuestion(normalized) {
+  var m = String(normalized || '');
+  if (!m) return false;
+  // Stemmi del brief: «potatura», «lavori», «liberi» non sono parole intere uguali allo stem.
+  return /\b(chi|operai|operaio|lavor|squadra|liber|spostabil|sostitu|potat|arat|vendemm|trinciat|raccolt|tratt|semin|concim|diserb|guast)/.test(m);
+}
+
 export function isDashboardMeteoQuestion(text) {
   var m = normalizeMeteoMsg(text);
   if (!m) return false;
   // «portami al meteo» è navigazione, non una domanda sulle previsioni.
   if (isTonyMeteoModuleNavRequest(text)) return false;
+  if (isDashboardPeopleOrWorkQuestion(m)) return false;
   if (/\b(meteo|tempo|pioggia|piove|piovera|prevision|vento|temperatur|umidit|nuvol|sole|cielo)\b/.test(m)) {
     return true;
   }
@@ -260,7 +268,13 @@ export function buildDashboardAreaText(briefing, area) {
     if (st) magParts.push(st);
     else if (s > 0) magParts.push(s === 1 ? 'C\'è 1 prodotto sotto scorta' : 'Ci sono ' + s + ' prodotti sotto scorta');
     if (p > 0) magParts.push(p === 1 ? '1 prodotto da completare in anagrafica' : p + ' prodotti da completare in anagrafica');
-    if (pz > 0) magParts.push(pz === 1 ? '1 entrata ancora senza prezzo' : pz + ' entrate ancora senza prezzo');
+    if (pz > 0) {
+      magParts.push(
+        pz === 1
+          ? '1 entrata ancora senza prezzo (bolla in attesa di fattura)'
+          : pz + ' entrate ancora senza prezzo (bolle in attesa di fattura)'
+      );
+    }
     return magParts.join('. ') + '.';
   }
   if (a === 'ore') {
@@ -380,9 +394,31 @@ export function formatDashboardOpsBriefingText(data) {
 
   var meteoParts = [];
   if (data.meteo && Array.isArray(data.meteo.consigli) && data.meteo.consigli.length) {
-    data.meteo.consigli.slice(0, 3).forEach(function (c) {
-      if (c && c.motivo) meteoParts.push(c.motivo);
+    var seenMotivo = {};
+    var oggiMotivo = '';
+    var domaniMotivo = '';
+    var altriMotivi = [];
+    data.meteo.consigli.forEach(function (c) {
+      var motivo = c && c.motivo ? String(c.motivo).trim() : '';
+      if (!motivo) return;
+      var key = motivo.toLowerCase();
+      if (seenMotivo[key]) return;
+      seenMotivo[key] = true;
+      if (/^oggi\b/i.test(motivo)) {
+        if (!oggiMotivo) oggiMotivo = motivo;
+        return;
+      }
+      if (/^domani\b/i.test(motivo)) {
+        if (!domaniMotivo) domaniMotivo = motivo;
+        return;
+      }
+      altriMotivi.push(motivo);
     });
+    if (oggiMotivo) meteoParts.push(oggiMotivo);
+    if (domaniMotivo) meteoParts.push(domaniMotivo);
+    if (!oggiMotivo && !domaniMotivo) {
+      meteoParts = altriMotivi.slice(0, 2);
+    }
   }
 
   var parts = [];
@@ -405,6 +441,10 @@ export function formatDashboardOpsBriefingText(data) {
     parts.push(
       daPian === 1 ? '1 lavoro da pianificare' : daPian + ' lavori da pianificare'
     );
+  }
+
+  if (hasManodopera && inCorso <= 0 && daPian <= 0) {
+    parts.push('Per oggi non ci sono lavori programmati');
   }
 
   if (hasMagazzino && prodottiInc > 0) {
@@ -448,7 +488,11 @@ export function formatDashboardOpsBriefingText(data) {
   if (meteoParts.length) parts.push('Meteo: ' + meteoParts.join('. '));
 
   if (!parts.length) return 'Siamo in una botte di ferro, non vedo criticità.';
-  return parts.join('. ') + '.';
+  var cleaned = parts
+    .map(function (p) { return String(p || '').replace(/\.+$/g, '').trim(); })
+    .filter(Boolean);
+  if (!cleaned.length) return 'Siamo in una botte di ferro, non vedo criticità.';
+  return cleaned.join('. ') + '.';
 }
 
 function stripTempRangeFromMeteoDescription(desc) {

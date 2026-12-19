@@ -3,8 +3,8 @@
  *
  * Shortlist sostituti: un candidato è «impegnato» solo se il suo lavoro copre il giorno
  * dell'assenza (stessa regola di lavoroCopreGiornoKey della vista Impegni giornalieri).
- * Caso reale Uso Reale 20/10: candidati «Non disponibile (scelta manager)» per lavori iniziati il 19/10
- * con durata 1 e mai chiusi.
+ * Caso reale Uso Reale 20/10: un lavoro in corso iniziato il 19/10 con durata 1 e mai chiuso
+ * resta un impegno anche il giorno dopo, come nella vista Impegni giornalieri.
  */
 
 import { describe, test, expect, vi, beforeEach } from 'vitest';
@@ -74,12 +74,12 @@ describe('shortlist sostituti: impegno solo nel giorno dell\'assenza', () => {
     expect(c.disponibilita).toBe(DISPONIBILITA_LIBERO);
   });
 
-  test('lavoro concluso ieri per piano (19/10, durata 1) ma ancora in_corso → libero (caso Uso Reale)', async () => {
+  test('lavoro ancora in_corso oltre la durata prevista (19/10, durata 1) → impegnato', async () => {
     const c = await disponibilitaDi('paolo', [
       { id: 'dfjSm', nome: 'Controllo scoline', stato: 'in_corso', operaioId: 'paolo', dataInizio: giorno(19), durataPrevista: 1 }
     ]);
-    expect(c.disponibilita).toBe(DISPONIBILITA_LIBERO);
-    expect(c.impegnoLavoroId).toBeNull();
+    expect(c.disponibilita).toBe(DISPONIBILITA_IMPEGNATO);
+    expect(c.impegnoLavoroId).toBe('dfjSm');
   });
 
   test('lavoro in corso oggi → impegnato (override)', async () => {
@@ -97,9 +97,17 @@ describe('shortlist sostituti: impegno solo nel giorno dell\'assenza', () => {
     expect(c.disponibilita).toBe(DISPONIBILITA_IMPEGNATO);
   });
 
-  test('membro di squadra: il caposquadra ha un altro lavoro solo in altri giorni → libero', async () => {
+  test('membro di squadra: caposquadra ancora in_corso su un lavoro iniziato ieri → impegnato', async () => {
     const c = await disponibilitaDi('giorgio', [
       { id: 'VJkgi', nome: 'Aratura Campo del mais', stato: 'in_corso', caposquadraId: 'w1', dataInizio: giorno(19), durataPrevista: 1 },
+      { id: 'Lw1fut', stato: 'assegnato', caposquadraId: 'w1', dataInizio: giorno(23), durataPrevista: 2 }
+    ]);
+    expect(c.disponibilita).toBe(DISPONIBILITA_IMPEGNATO);
+  });
+
+  test('membro di squadra: il caposquadra ha un lavoro assegnato solo in altri giorni → libero', async () => {
+    const c = await disponibilitaDi('giorgio', [
+      { id: 'Lw1past', nome: 'Aratura Campo del mais', stato: 'assegnato', caposquadraId: 'w1', dataInizio: giorno(19), durataPrevista: 1 },
       { id: 'Lw1fut', stato: 'assegnato', caposquadraId: 'w1', dataInizio: giorno(23), durataPrevista: 2 }
     ]);
     expect(c.disponibilita).toBe(DISPONIBILITA_LIBERO);

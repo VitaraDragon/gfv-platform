@@ -23,7 +23,8 @@ const {
   isManodoperaGiornoQuestion,
   isGuastoManodoperaQuestion,
   formatManodoperaGiornoQuickReply,
-  resolveRuoloGuasto
+  resolveRuoloGuasto,
+  parseFiltroTipoLavoro
 } = require('../functions/tony-manodopera-giorno-context.js');
 const serverLogic = require('../functions/manodopera-shortlist-logic.js');
 const { classifyTonyIntentShadow } = require('../functions/tony-intent-router.js');
@@ -341,5 +342,122 @@ describe('router e isManodoperaGiornoQuestion', () => {
   test('guasto + chi/libero', () => {
     expect(isGuastoManodoperaQuestion('chi è libero per il guasto?')).toBe(true);
     expect(isManodoperaGiornoQuestion('chi può risolvere il guasto')).toBe(true);
+  });
+});
+
+describe('lavori in ritardo, liberi con stelline, sostituzione', () => {
+  test('lavoro in_corso scaduto → operaio impegnato, non libero', () => {
+    const snap = buildManodoperaGiornoSnapshot({
+      now: NOW,
+      giornoKey: '2026-12-19',
+      operai: [
+        { id: 'a', nome: 'Anna', cognome: 'Verdi' },
+        { id: 'lib', nome: 'Luca', cognome: 'Neri' }
+      ],
+      squadre: [{ caposquadraId: 'cap1', operai: ['a'] }],
+      assenze: [],
+      lavori: [
+        {
+          id: 'L-OLD',
+          nome: 'Potatura novembre',
+          tipoLavoro: 'Potatura',
+          stato: 'in_corso',
+          caposquadraId: 'cap1',
+          dataInizio: new Date('2026-11-21T08:00:00+01:00'),
+          durataPrevista: 2
+        }
+      ]
+    });
+    const anna = snap.perOperaio.find((r) => r.operaioId === 'a');
+    expect(anna.statoDisponibilita).toBe('impegnato');
+    expect(snap.kpi.liberi).toBe(1);
+    expect(snap.kpi.impegnati).toBeGreaterThanOrEqual(1);
+  });
+
+  test('«chi è libero o spostabile oggi?» → liberi poi spostabili con stelline', () => {
+    const snap = snapBase();
+    const enriched = enrichManodoperaGiornoForMessage(snap, 'chi è libero o spostabile oggi?');
+    const text = formatManodoperaGiornoQuickReply(enriched, 'chi è libero o spostabile oggi?');
+    expect(text).toMatch(/★/);
+    expect(text).not.toMatch(/Manodopera oggi: \d+ liberi/);
+    const idxLibero = text.toLowerCase().indexOf('liber');
+    const idxSpost = text.toLowerCase().indexOf('spostabil');
+    expect(idxLibero).toBeGreaterThanOrEqual(0);
+    if (idxSpost >= 0) expect(idxLibero).toBeLessThan(idxSpost);
+  });
+
+  test('«chi può sostituire Marco Bianchi?» → nomi, mai solo conteggi', () => {
+    const snap = buildManodoperaGiornoSnapshot({
+      now: NOW,
+      giornoKey: '2026-12-19',
+      operai: [
+        { id: 'mb', nome: 'Marco', cognome: 'Bianchi', tipoOperaio: 'semplice' },
+        { id: 'o1', nome: 'Anna', cognome: 'Verdi', tipoOperaio: 'semplice' },
+        { id: 'o2', nome: 'Luca', cognome: 'Neri', tipoOperaio: 'semplice' }
+      ],
+      profili: [
+        { userId: 'mb', skillDichiarate: ['potatura_manuale'], skillCalcolate: [{ skillId: 'potatura_manuale', stelle: 3 }] },
+        { userId: 'o1', skillDichiarate: ['potatura_manuale'], skillCalcolate: [{ skillId: 'potatura_manuale', stelle: 4 }] },
+        { userId: 'o2', skillDichiarate: ['potatura_manuale'], skillCalcolate: [{ skillId: 'potatura_manuale', stelle: 2 }] }
+      ],
+      squadre: [],
+      assenze: [],
+      lavori: [
+        {
+          id: 'L-MB',
+          nome: 'Potatura Sangiovese',
+          tipoLavoro: 'Potatura',
+          sottocategoriaCodice: 'potatura_manuale',
+          stato: 'in_corso',
+          operaioId: 'mb',
+          dataInizio: new Date('2026-12-19T08:00:00+01:00'),
+          durataPrevista: 1
+        }
+      ]
+    });
+    const msg = 'chi può sostituire Marco Bianchi?';
+    const enriched = enrichManodoperaGiornoForMessage(snap, msg);
+    const text = formatManodoperaGiornoQuickReply(enriched, msg);
+    expect(text).toMatch(/Anna|Luca/);
+    expect(text).toMatch(/★/);
+    expect(text).not.toMatch(/^Manodopera oggi: \d+ liberi/);
+  });
+
+  test('filtro «a potatura» e «ad aratura»', () => {
+    const snapPot = buildManodoperaGiornoSnapshot({
+      now: NOW,
+      giornoKey: '2026-12-19',
+      filtroTipoLavoro: { token: 'potatur', keys: ['potatur', 'potare'] },
+      operai: [{ id: 'a', nome: 'Anna' }],
+      squadre: [],
+      assenze: [],
+      lavori: [
+        {
+          id: 'L-POT',
+          nome: 'Potatura',
+          tipoLavoro: 'Potatura',
+          stato: 'in_corso',
+          operaioId: 'a',
+          dataInizio: new Date('2026-12-19T08:00:00+01:00'),
+          durataPrevista: 1
+        },
+        {
+          id: 'L-ARA',
+          nome: 'Aratura',
+          tipoLavoro: 'Aratura',
+          stato: 'in_corso',
+          operaioId: 'a',
+          dataInizio: new Date('2026-12-19T08:00:00+01:00'),
+          durataPrevista: 1
+        }
+      ]
+    });
+    expect(snapPot.perLavoro).toHaveLength(1);
+    expect(snapPot.perLavoro[0].lavoroId).toBe('L-POT');
+
+    const fPot = parseFiltroTipoLavoro('chi c\'è oggi a potatura?');
+    const fAra = parseFiltroTipoLavoro('chi c\'è oggi ad aratura?');
+    expect(fPot && fPot.keys.join(' ')).toMatch(/potar/);
+    expect(fAra && fAra.keys.join(' ')).toMatch(/arat/);
   });
 });

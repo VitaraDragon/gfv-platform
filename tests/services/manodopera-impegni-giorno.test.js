@@ -32,6 +32,16 @@ describe('manodopera-impegni-giorno-logic', () => {
     expect(lavoroCopreGiornoKey('2026-07-24', lav)).toBe(false);
   });
 
+  test('lavoroCopreGiornoKey: in_corso oltre la durata prevista resta coperto', () => {
+    const lav = {
+      stato: 'in_corso',
+      dataInizio: new Date('2026-07-21T12:00:00'),
+      durataPrevista: 1
+    };
+    expect(lavoroCopreGiornoKey('2026-07-21', lav)).toBe(true);
+    expect(lavoroCopreGiornoKey('2026-07-24', lav)).toBe(true);
+  });
+
   test('impegno via squadra + assente confermato non è libero', () => {
     const snap = buildImpegniGiornoSnapshot({
       giornoKey: GIORNO,
