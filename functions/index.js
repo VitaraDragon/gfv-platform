@@ -80,8 +80,10 @@ const {
 const {
   fetchManodoperaGiornoContext,
   isManodoperaGiornoQuestion,
+  isGuastoManodoperaQuestion,
   isManodoperaPagePath,
   formatManodoperaGiornoQuickReply,
+  parseGiornoRichiesto,
 } = require("./tony-manodopera-giorno-context");
 const {
   buildModuleRecommendationHints,
@@ -2527,7 +2529,10 @@ SUB-AGENTE MANODOPERA (attivo quando [CONTESTO].page.pagePath indica hub manodop
 - Per domande "come fare" su queste aree: integra **context.guida_sintesi_manodopera** se presente; linguaggio operativo (pulsanti, ordine dei passi), senza gergo da sviluppatore; non dire che il caposquadra «gestisce le squadre» (compito del manager).
 - Per navigazione: target segnatura ore, segnare ore, validazione ore, validare ore, lavori caposquadra, i miei lavori, statistiche manodopera, statistiche ore, gestione operai, operai, gestione squadre, squadre, compensi operai, compensi, manodopera (hub home modulo), impegni giornalieri / impegni giorno come da mappa target.
 - Distingui **operaio** (solo versione mobile semplificata, ore proprie, no Diario manageriale) da **caposquadra** (versione mobile con comunicazioni e validazione ore altrui) da **manager** (gestione squadre, anagrafiche, compensi, validazione globale).
-- **Roster / impegni / shortlist (occhi):** usa **azienda.manodoperaGiorno** se presente (summary, kpi, perOperaio, perLavoro, lavoriInStandbyAssenza[].shortlistCandidati). È JSON già materializzato dall'app: **non** inventare candidati, **non** ricalcolare ore o ranking. Per lavori in_standby parla di «sospesi per assenza», non «standby» o «in pausa». Se shortlistMaterializzata è false, invita ad aprire la shortlist in Gestione lavori. Se page.currentTableData (impegni_giornalieri) è presente, allineati a quella tabella.
+- **Roster / impegni / shortlist (occhi):** usa **azienda.manodoperaGiorno** se presente (summary, kpi, perOperaio, perLavoro, giornoEtichetta, candidatiPerRuolo, candidatiGuasto, lavoriInStandbyAssenza[].shortlistCandidati). È JSON già materializzato: **non** inventare nomi, **non** ricalcolare ore o ranking, **non** suggerire officine o persone fuori da questi elenchi. Per lavori in_standby parla di «sospesi per assenza», non «standby» o «in pausa». Se shortlistMaterializzata è false, invita ad aprire la shortlist in Gestione lavori. Se page.currentTableData (impegni_giornalieri) è presente, allineati a quella tabella.
+- **Lavori di una data:** elenca tipo, terreno, stato, caposquadra e chi è in campo (attivi/assenti/sostituti) da perLavoro. Se filtroTipoLavoro è valorizzato, parla solo di quei lavori. Se nessunLavoroMessaggio è presente, dillo così com'è.
+- **Liberi / spostabili / sostituzioni:** leggi **solo** candidatiPerRuolo (prima i liberi, poi gli spostabili). Se candidatiVuotoMessaggio è presente, dillo. Non ricalcolare le stelline.
+- **Guasti e chi può intervenire:** se candidatiGuasto è presente, proponi quelli (elettricista se il guasto è elettrico, altrimenti meccanico). Se candidatiGuastoVuotoMessaggio è presente, dillo chiaramente.
 `;
 
 /**
@@ -2809,16 +2814,29 @@ async function handleTonyAskRequest(request, streamOpts) {
       // Roster / impegni giorno + shortlist materializzata (modulo manodopera)
       try {
         const pagePathEarly = (ctx && ctx.page && ctx.page.pagePath) || "";
+        const domainsEarly =
+          tonyPerf.routerShadow && Array.isArray(tonyPerf.routerShadow.domains)
+            ? tonyPerf.routerShadow.domains
+            : [];
+        const wantGuastoManodopera =
+          isGuastoManodoperaQuestion(message) &&
+          (domainsEarly.includes("macchine") || /\bguast/i.test(String(message || "")));
         const wantManodoperaGiorno =
           hasActiveModule(moduliAttiviEarly, "manodopera") &&
           (isManodoperaGiornoQuestion(message) ||
             isManodoperaPagePath(pagePathEarly) ||
-            (tonyPerf.routerShadow &&
-              Array.isArray(tonyPerf.routerShadow.domains) &&
-              tonyPerf.routerShadow.domains.includes("manodopera")));
+            domainsEarly.includes("manodopera") ||
+            wantGuastoManodopera);
         if (wantManodoperaGiorno && tenantId) {
           const manodoperaStart = Date.now();
-          azienda.manodoperaGiorno = await fetchManodoperaGiornoContext(db, tenantId);
+          const giornoKey = parseGiornoRichiesto(message);
+          azienda.manodoperaGiorno = await fetchManodoperaGiornoContext(db, tenantId, {
+            giornoKey,
+            message,
+            terreni: azienda.terreni,
+            macchine: azienda.macchine,
+            guastiAperti: azienda.guastiAperti,
+          });
           tonyPerf.buildManodoperaGiornoMs = Date.now() - manodoperaStart;
         }
       } catch (manoErr) {
@@ -3201,7 +3219,11 @@ async function handleTonyAskRequest(request, streamOpts) {
       if (pagePath.includes("/magazzino/") || routerDomains.includes("magazzino")) {
         extraBlocks += SUBAGENT_LOGISTICO;
       }
-      if (isManodoperaContext || routerDomains.includes("manodopera")) {
+      if (
+        isManodoperaContext ||
+        routerDomains.includes("manodopera") ||
+        (ctxFinal.azienda && ctxFinal.azienda.manodoperaGiorno)
+      ) {
         extraBlocks += SUBAGENT_MANODOPERA;
       }
       if (isContoTerziContext || routerDomains.includes("conto_terzi")) {

@@ -110,6 +110,9 @@ describe('meteo-dashboard-quick-reply', () => {
     expect(tonyWantsDashboardArea('cosa mi dici del magazzino?')).toBe('magazzino');
     expect(tonyWantsDashboardArea('dimmi dei guasti')).toBe('guasti');
     expect(tonyWantsDashboardArea('apri il magazzino')).toBe(null);
+    expect(tonyWantsDashboardArea('quali lavori ci sono domani')).toBe(null);
+    expect(tonyWantsDashboardArea('chi è libero per il guasto?')).toBe(null);
+    expect(tonyWantsDashboardArea('chi lavora lunedì')).toBe(null);
   });
 
   it('buildDashboardAreaText — summary magazzino e area a zero', () => {
