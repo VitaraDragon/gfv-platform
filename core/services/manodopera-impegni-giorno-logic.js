@@ -74,20 +74,22 @@ export function lavoroCopreGiornoKey(giornoKey, lavoro) {
   const start = new Date(di);
   start.setHours(0, 0, 0, 0);
   const startKey = formatLocalGiornoKey(start);
+  if (giornoKey < startKey) return false;
+
+  // In corso / in attesa: coprono ogni giorno da inizio in poi, anche oltre la fine prevista.
+  if (lavoro.stato === 'in_corso' || lavoro.stato === 'in_standby') {
+    return true;
+  }
 
   const fine = getLavoroDataFinePrevista(lavoro);
   if (!fine) {
-    // Solo data inizio: include se giorno >= inizio, o se in_corso/standby
-    if (lavoro.stato === 'in_corso' || lavoro.stato === 'in_standby') {
-      return giornoKey >= startKey;
-    }
     return giornoKey === startKey;
   }
 
   const end = new Date(fine);
   end.setHours(0, 0, 0, 0);
   const endKey = formatLocalGiornoKey(end);
-  return giornoKey >= startKey && giornoKey <= endKey;
+  return giornoKey <= endKey;
 }
 
 /**
