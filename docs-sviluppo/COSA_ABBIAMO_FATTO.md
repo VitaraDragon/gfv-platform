@@ -1,6 +1,15 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-19 — Tony riepilogo breve / per area e congedo sulle conferme.**
+**Ultimo aggiornamento documentazione: 2026-12-19 — Tony lavori del giorno, sostituti e guasti.**
+
+## 2026-12-19 — Tony: lavori del giorno per data, operai liberi/spostabili, guasti
+
+Su `feat/tony-lavori-giorno-sostituti-guasti` da `origin/develop`. PR verso develop. Nessun merge, nessun deploy. Functions in PR senza deploy (`tonyAsk` / `tonyAskStream` restano da autorizzare a parte). Niente rules, indici, Stripe, `simulator/manifest.json`.
+
+- `azienda.manodoperaGiorno` si carica on-demand sulla data chiesta (`parseGiornoRichiesto`, fuso Europe/Rome: oggi/domani/ieri, sabato e domenica compresi, «20 dicembre», `20/12`). Snapshot con etichetta familiare, tipo lavoro, terreno, caposquadra, attivi/assenti/sostituti; filtro «a potare»; se non ci sono lavori: «Per domani non ci sono lavori programmati.»
+- Candidati per ruolo con la stessa disponibilità della shortlist (liberi, poi spostabili senza far scendere l’origine sotto il minimo, stelline). «Sostituire [nome]» usa le skill del lavoro di quella persona. Tony legge solo quegli elenchi.
+- Domande su chi sistema un guasto: elettricista se il guasto è elettrico, altrimenti meccanico, skill `manutenzione`. Nessuno disponibile: lo dice, senza inventare officine.
+- Cache in memoria `tenantId+giornoKey` (60 s). Il riepilogo dashboard non intercetta queste domande. Test: `tony-manodopera-giorno-data-candidati`, `tony-manodopera-giorno-context`, `tony-meteo-dashboard-quick-reply`.
 
 ## 2026-12-19 — Tony: riepilogo breve, dettagliato, per area + congedo sulle conferme
 
