@@ -208,6 +208,20 @@ function isLavoroPrestabile(lavoroOrigine, lavoroDestinazione) {
   return pOrig < pDest;
 }
 
+/**
+ * Senza lavoro di destinazione: spostabile se origine sospendibile/ritardabile
+ * o priorità non alta (non critico), come in Impegni giornalieri.
+ * @param {Object|null} lavoroOrigine
+ * @returns {boolean}
+ */
+function isLavoroPrestabileSenzaDestinazione(lavoroOrigine) {
+  if (!lavoroOrigine) return false;
+  if (lavoroOrigine.sospendibile === true || lavoroOrigine.ritardabile === true) {
+    return true;
+  }
+  return resolvePrioritaLavoro(lavoroOrigine) !== "critico";
+}
+
 function computeShortlistScore(candidato, weights = SOSTITUZIONE_SCORE_WEIGHTS) {
   let score = (candidato.stelleMinime || 0) * (weights.stelle || 0);
   if (candidato.disponibilita === "libero") score += weights.bonusLibero || 0;
@@ -464,6 +478,7 @@ module.exports = {
   resolveRequiredSkillsForLavoro,
   getDefaultDeclaredSkillIdsForTipoOperaio,
   isLavoroPrestabile,
+  isLavoroPrestabileSenzaDestinazione,
   computeShortlistScore,
   applyTipoOperaioDefaults,
   getMinStelleSuSkillRichieste,

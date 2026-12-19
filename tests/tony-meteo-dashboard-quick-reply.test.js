@@ -145,7 +145,7 @@ describe('meteo-dashboard-quick-reply', () => {
     }, 'Siamo in una botte di ferro, non vedo criticità.');
     expect(text).toContain('botte di ferro');
     expect(text).toContain('Domani a Sede');
-    expect(text).toContain('pioggia forte');
+    expect(text).not.toContain('pioggia forte');
   });
 
   it('formatDashboardOpsBriefingText elenca prodotti e guasti per nome', () => {

@@ -49,6 +49,18 @@ export function tonyLastTonyTextOffersRiassunto(text) {
 }
 
 /**
+ * Ultimo messaggio Tony è un riepilogo/area già consegnato (non una proposta da eseguire).
+ * @param {string} text
+ * @returns {boolean}
+ */
+export function tonyLastTonyTextLooksLikeRiassunto(text) {
+  var t = String(text || '');
+  if (!t) return false;
+  if (tonyLastTonyTextOffersOpen(t)) return false;
+  return /meteo\s*:|tutto in ordine|tutto a posto|da controllare oggi|senza prezzo|ore da validare|lavori in corso|non vedo criticit|botte di ferro|non ci sono lavori programmati|entrate ancora senza prezzo/i.test(t);
+}
+
+/**
  * @param {{
  *   lastTonyText?: string,
  *   offeredRiassunto?: boolean,
@@ -102,6 +114,15 @@ export function tonyResolveConfirmTurn(text, opts) {
     !tonyLastTonyTextOffersOpen(opts.lastTonyText)
   ) {
     return { kind: 'riassunto' };
+  }
+  if (
+    confirm &&
+    tonyLastTonyTextLooksLikeRiassunto(opts.lastTonyText) &&
+    !opts.confirmDialogOpen &&
+    !opts.pendingNavigation &&
+    !opts.proactiveOfferFresh
+  ) {
+    return { kind: 'courtesy_ack' };
   }
   if (checkFarewellIntent(text, { tonyHaGiaRisposto: opts.tonyHaGiaRisposto, tonyOffriva: offriva })) {
     return { kind: 'farewell' };

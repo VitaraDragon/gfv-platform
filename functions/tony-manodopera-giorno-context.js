@@ -6,7 +6,6 @@
  */
 
 const {
-  SHORTLIST_MIN_STELLE_DEFAULT,
   DISPONIBILITA_LIBERO,
   DISPONIBILITA_SPOSTABILE,
   SKILL_ID_GUIDA_TRATTORE,
@@ -21,6 +20,7 @@ const {
   classifyDisponibilitaCandidato,
   wouldOrigineFallBelowMin,
   rankCandidatiLiberiPoiSpostabili,
+  isLavoroPrestabileSenzaDestinazione,
 } = require("./manodopera-shortlist-logic");
 
 const LAVORO_STATI_VISTA = Object.freeze(["assegnato", "in_corso", "in_standby", "sospeso"]);
@@ -774,8 +774,9 @@ function buildCandidatiPerRuolo(snapshot, opts = {}) {
   const macchine = motore.macchine || [];
   const assentiSet = new Set(motore.assentiIds || []);
   const squadreMap = buildOperaioSquadreMap(squadre);
+  const destReale = opts.lavoroDestinazione || null;
   const dest =
-    opts.lavoroDestinazione ||
+    destReale ||
     ({
       id: "__ruolo__",
       prioritaOperativa: "normale",
@@ -797,12 +798,17 @@ function buildCandidatiPerRuolo(snapshot, opts = {}) {
     if (skillIds.length && !operaioQualificatoPerSkill(profilo, skillIds)) continue;
 
     const stelleMinime = skillIds.length
-      ? getMinStelleSuSkillRichieste(profilo, skillIds)
+      ? stelleCalcolateSuSkill(profilo, skillIds)
       : stelleMaxDaProfilo(profilo);
     const impegno = findImpegnoLavoroOperaio(operaioId, lavori, squadreMap, dest.id);
     const { disponibilita, richiedeConfermaSpostamento } = classifyDisponibilitaCandidato({
       impegno,
       lavoroDestinazione: dest,
+      isPrestabile: destReale
+        ? undefined
+        : function (origine) {
+            return isLavoroPrestabileSenzaDestinazione(origine);
+          },
     });
     if (disponibilita !== DISPONIBILITA_LIBERO && disponibilita !== DISPONIBILITA_SPOSTABILE) {
       continue;
@@ -1256,6 +1262,22 @@ async function fetchManodoperaGiornoContext(db, tenantId, options = {}) {
   return stripMotore(snapshot);
 }
 
+function stelleCalcolateSuSkill(profilo, skillIds) {
+  const calc = Array.isArray(profilo && profilo.skillCalcolate) ? profilo.skillCalcolate : [];
+  const byId = new Map(calc.map((r) => [r && r.skillId, r]));
+  let min = 5;
+  let any = false;
+  for (const skillId of skillIds || []) {
+    const row = byId.get(skillId);
+    const n = Number(row && (row.stelle != null ? row.stelle : row.stelleDisplay));
+    if (Number.isFinite(n) && n > 0) {
+      any = true;
+      min = Math.min(min, n);
+    }
+  }
+  return any ? min : 0;
+}
+
 function stelleMaxDaProfilo(profilo) {
   const calc = Array.isArray(profilo && profilo.skillCalcolate) ? profilo.skillCalcolate : [];
   let max = 0;
@@ -1263,9 +1285,7 @@ function stelleMaxDaProfilo(profilo) {
     const n = Number(row && (row.stelle != null ? row.stelle : row.stelleDisplay));
     if (Number.isFinite(n) && n > max) max = n;
   }
-  if (max > 0) return max;
-  const dich = Array.isArray(profilo && profilo.skillDichiarate) ? profilo.skillDichiarate : [];
-  return dich.length ? SHORTLIST_MIN_STELLE_DEFAULT : SHORTLIST_MIN_STELLE_DEFAULT;
+  return max;
 }
 
 function formatStelleDisplay(stelle) {
@@ -1293,6 +1313,14 @@ function formatCandidatiLine(list) {
  */
 function formatManodoperaGiornoQuickReply(manodoperaGiorno, message) {
   if (!manodoperaGiorno || !manodoperaGiorno.summary) return null;
+  if (
+    message &&
+    !manodoperaGiorno.candidatiPerRuolo &&
+    manodoperaGiorno._motore &&
+    resolveRichiestaCandidati(manodoperaGiorno, message)
+  ) {
+    manodoperaGiorno = enrichManodoperaGiornoForMessage(manodoperaGiorno, message);
+  }
   const msg = normalizeMsg(message);
   const kpi = manodoperaGiorno.kpi || {};
   const perOp = manodoperaGiorno.perOperaio || [];

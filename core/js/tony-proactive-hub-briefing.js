@@ -48,6 +48,22 @@ const BRIEFING_COUNT_KEYS = [
  * @param {{ availableModules?: string[], hubId?: string }} [extra]
  * @returns {object}
  */
+/**
+ * Quando lo snapshot conteggi arriva dopo il briefing, riallinea i numeri magazzino.
+ * @param {object|null|undefined} snap
+ * @param {object|null|undefined} [briefing]
+ */
+export function syncTonyGlobalBriefingFromCounts(snap, briefing) {
+  if (!snap || typeof snap !== 'object') return;
+  var b = briefing;
+  if (!b && typeof window !== 'undefined') b = window.tonyGlobalBriefing;
+  if (!b || typeof b !== 'object') return;
+  if (snap.prezziInAttesa != null) b.prezziInAttesa = Number(snap.prezziInAttesa) || 0;
+  if (snap.sottoScorta != null) b.sottoScorta = Number(snap.sottoScorta) || 0;
+  if (snap.prodottiDaCompletare != null) b.prodottiDaCompletare = Number(snap.prodottiDaCompletare) || 0;
+  if (snap.summarySottoScorta) b.summarySottoScorta = String(snap.summarySottoScorta);
+}
+
 export function mergeTonyGlobalBriefingFromHub(existing, fingerprint, extra) {
   const out = Object.assign({}, existing && typeof existing === 'object' ? existing : {});
   const fp = fingerprint && typeof fingerprint === 'object' ? fingerprint : {};
