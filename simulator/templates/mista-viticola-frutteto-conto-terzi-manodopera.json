@@ -2,7 +2,7 @@
   "templateId": "mista-viticola-frutteto-conto-terzi-manodopera",
   "descrizione": "Azienda mista viticola + frutteto con manodopera e conto terzi (terreni propri + clienti CT)",
   "extends": "viticola-conto-terzi-manodopera",
-  "moduli": ["vigneto", "frutteto", "parcoMacchine", "magazzino", "manodopera", "contoTerzi"],
+  "moduli": ["vigneto", "frutteto", "parcoMacchine", "magazzino", "manodopera", "contoTerzi", "trattamenti"],
   "quantities": {
     "terreni": 6,
     "terreniVigneto": 3,

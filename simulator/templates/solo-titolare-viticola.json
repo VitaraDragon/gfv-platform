@@ -2,7 +2,7 @@
   "templateId": "solo-titolare-viticola",
   "descrizione": "Titolare unico, azienda viticola, moduli core + vigneto + parco macchine + magazzino",
   "piano": "base",
-  "moduli": ["vigneto", "parcoMacchine", "magazzino"],
+  "moduli": ["vigneto", "parcoMacchine", "magazzino", "trattamenti"],
   "quantities": {
     "terreni": 4,
     "trattori": 1,
