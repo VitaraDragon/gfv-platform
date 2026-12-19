@@ -33,7 +33,7 @@ const DOMAIN_SIGNALS = [
   },
   { domain: "scadenze", tier: "T1", patterns: [/scaden/i, /affitt/i, /assicuraz/i] },
   { domain: "meteo", tier: "T3", patterns: [/meteo/i, /pioggia/i, /prevision/i, /tempo\b/i, /vento/i, /trattor/i] },
-  { domain: "riepilogo", tier: "T1", patterns: [/riassunto/i, /briefing/i, /cosa devo fare/i] },
+  { domain: "riepilogo", tier: "T1", patterns: [/riassunto/i, /briefing/i, /cosa devo fare/i, /riepilog/i, /dimmi tutto/i, /elencami/i, /cosa c.?e di nuovo/i, /quali sono i problemi/i, /cosa (dobbiamo|devo) controllare/i, /situazione/i] },
   { domain: "navigazione", tier: "T1", patterns: [/\b(apri|portami|vai a|mostrami la pagina|aprire)\b/i] },
 ];
 
@@ -54,6 +54,9 @@ const BINARIO_C_PATTERNS = [
 const BINARIO_B_PATTERNS = [
   /\b(apri|portami|vai a|mostrami la pagina|aprire|naviga)\b/i,
   /\briassunto\b/i,
+  /\briepilog/i,
+  /\bdimmi tutto\b/i,
+  /\belencami\b/i,
   /\b(filtra|mostra\s+solo|reset\s+filtri)\b/i,
   /\bFILTER_TABLE\b/i,
 ];

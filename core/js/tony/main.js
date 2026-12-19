@@ -6,11 +6,11 @@
 import { tonyDebugLog } from './debug.js';
 import { injectWidget, formatTonyChatHtml } from './ui.js';
 import { initTonyVoice } from './voice.js';
-import { TONY_PAGE_MAP, TONY_LABEL_MAP, resolveTarget, getUrlForTarget, isTonyMainDashboardPath, isTonyMainDashboardNavRequest, isTonyMeteoModulePath, cleanTextFromJsonResidue, normalizeTonyTextWhitespace, applyItalianVoiceQuestionPunctuation, normalizeItalianSttTranscript, collapseDuplicateVoiceTranscript, scoreItalianSttLexicon, extractTonyResponseFromString, normalizeTonyCommand, resolveTonyUserVisibleText, dropStaleJobCarryover, matchSegnaOraTimeRangeFromBlob, matchSegnaOraSingleTimeFromBlob, matchSegnaOraExplicitEndTimeFromBlob, matchSegnaOraBareHourFromBlob, matchSegnaOraTimeRangeFromUserTexts, collectSegnaOraAlleTimesFromUserTexts, matchSegnaOraIncompleteDallePausaFromBlob, normalizeSegnaOraSttBlob, isSegnaOraUntrustedPartialStart, repairSegnaOraVoiceTranscript, isTonySegnaOreIntent, TONY_MANODOPERA_SEGNA_ORE_MANAGER_TEXT, rewriteDiarioNavSpeechForGestioneLavori, alignApriPaginaSpeechToTarget } from './engine.js?v=2026-12-05c';
+import { TONY_PAGE_MAP, TONY_LABEL_MAP, resolveTarget, getUrlForTarget, isTonyMainDashboardPath, isTonyMainDashboardNavRequest, isTonyMeteoModulePath, cleanTextFromJsonResidue, normalizeTonyTextWhitespace, applyItalianVoiceQuestionPunctuation, normalizeItalianSttTranscript, collapseDuplicateVoiceTranscript, scoreItalianSttLexicon, extractTonyResponseFromString, normalizeTonyCommand, resolveTonyUserVisibleText, dropStaleJobCarryover, matchSegnaOraTimeRangeFromBlob, matchSegnaOraSingleTimeFromBlob, matchSegnaOraExplicitEndTimeFromBlob, matchSegnaOraBareHourFromBlob, matchSegnaOraTimeRangeFromUserTexts, collectSegnaOraAlleTimesFromUserTexts, matchSegnaOraIncompleteDallePausaFromBlob, normalizeSegnaOraSttBlob, isSegnaOraUntrustedPartialStart, repairSegnaOraVoiceTranscript, isTonySegnaOreIntent, TONY_MANODOPERA_SEGNA_ORE_MANAGER_TEXT, rewriteDiarioNavSpeechForGestioneLavori, alignApriPaginaSpeechToTarget } from './engine.js?v=2026-12-19a';
 import { resolveLavoroFattoNav, mapDiarioFieldsToLavoro, alignLavoroFattoSpeech } from './tony-lavoro-fatto-nav.js';
 import { hasActiveModule, getModuliAttiviFromTonyContext, isApriPaginaTargetAllowed, isApriPaginaTargetRoleAllowed, getTonyUtenteRuoliForGate, tonyNotifyModuleInactive, tonyNotifyHubTrattamentiRoleBlocked } from '../../config/tony-module-gate.js';
 import { getTonyGuidaOnboardingFromWindow, tonyGuidaOnboardingWelcomeMessage } from '../../config/tony-guida-onboarding.js';
-import { decidiSalutoLanding, costruisciMessaggioSaluto, leggiStatoPercorsoLocale, salvaStatoPercorsoLocale, messaggioRiprendi, haPinSede, attendiPinSedeAutoPin, costruisciMessaggioPinTardivo } from './tony-landing-saluto.js?v=2026-12-05c';
+import { decidiSalutoLanding, costruisciMessaggioSaluto, leggiStatoPercorsoLocale, salvaStatoPercorsoLocale, messaggioRiprendi, haPinSede, attendiPinSedeAutoPin, costruisciMessaggioPinTardivo } from './tony-landing-saluto.js?v=2026-12-19a';
 import {
     getTonyFieldProfileFromContext,
     isRawTonyApriPaginaAllowed,
@@ -40,7 +40,7 @@ import {
     findLastUserMessageIndex,
     getSegnaOraUserTurnTextsFromHistory,
     sliceChatHistoryForTonyAsk,
-} from './tony-segna-ora-local-engine.js?v=2026-12-05c';
+} from './tony-segna-ora-local-engine.js?v=2026-12-19a';
 import { formattaDataItaliana } from '../../services/ore-operai-logic.js';
 import {
     isAccontoUtterance,
@@ -64,14 +64,14 @@ import {
     etichettaDataRiepilogoOre,
     inserisciDataNelRiepilogo,
     eRichiestaOreNuova,
-} from './tony-ora-lavoro-match.js?v=2026-12-05c';
+} from './tony-ora-lavoro-match.js?v=2026-12-19a';
 import {
     accodaInvio,
     prossimoDaInviare,
     testoDaRimettereNelCampo,
     unisciChatRipristinata,
     LIMITE_ATTESA_MS,
-} from './tony-invio-coda.js?v=2026-12-05c';
+} from './tony-invio-coda.js?v=2026-12-19a';
 import {
     formReadyForTonySave,
     magazzinoFormReadyForTonySave,
@@ -106,8 +106,8 @@ import {
 } from '../tony-prodotto-create-local.js';
 import { enrichMovimentoFormDataFromCatalog } from '../movimento-prezzo-catalogo.js';
 import { applyStreamingTtsChunks, consumeCompleteStreamingSentences, getStreamingTtsRemainder, resolveVoiceTtsRemainder, reconcileUnspokenVoiceSegments, batchSentencesForTts, joinSentencesForItalianTts, speakTextInSentenceChunks } from './stream-tts-chunk.js';
-import { tonyWantsDashboardRiassunto, buildDashboardRiassuntoText, formatDashboardOpsBriefingText, isTonyMeteoModuleNavRequest } from './meteo-dashboard-quick-reply-utils.js';
-import { checkFarewellIntent, getFarewellReplyText } from './tony-congedo.js';
+import { tonyWantsDashboardRiassunto, tonyWantsDashboardArea, buildDashboardRiassuntoText, buildDashboardAreaText, formatDashboardOpsBriefingText, isTonyMeteoModuleNavRequest, isTonyDashboardPagePath } from './meteo-dashboard-quick-reply-utils.js';
+import { checkFarewellIntent, getFarewellReplyText, tonyIsConfirmOrCourtesyConfirm } from './tony-congedo.js';
 import {
     tonyWantsProactiveOpenPage,
     isProactiveOpenOfferFresh,
@@ -119,7 +119,7 @@ import { initTonyDocumentCapture } from './document-capture.js';
 import { chooseSttEngine, createRecorderSpeechRecognition, isIosLikeDevice, isStandaloneDisplayMode } from './voice-recorder-stt.js';
 
     /** Bump con tony-widget-standalone.js TONY_LOADER_BUILD — verifica in console: [Tony] Client build */
-    export const TONY_CLIENT_BUILD = '2026-12-05c';
+    export const TONY_CLIENT_BUILD = '2026-12-19a';
     /** Kill switch: false = come prima, il messaggio prima del pronto viene scartato. */
     var TONY_QUEUE_ENABLED = true;
 if (typeof window !== 'undefined') {
@@ -8323,7 +8323,7 @@ if (typeof window !== 'undefined') {
                 try { tonyFotoLavoroSceltoUtente(); } catch (eFoto) { /* ignore */ }
             }
             var tonyHaGiaRispostoPrimaTurno = tonyHasAlreadyRespondedInSession();
-            if (checkFarewellIntent(text, { tonyHaGiaRisposto: tonyHaGiaRispostoPrimaTurno })) opts.isClosingSession = true;
+            if (checkFarewellIntent(text, { tonyHaGiaRisposto: tonyHaGiaRispostoPrimaTurno, tonyOffriva: tonyComputeTonyOffriva() })) opts.isClosingSession = true;
             if (window.speechSynthesis) window.speechSynthesis.cancel();
             var userBubbleWritten = false;
             if (!opts.proactive && !opts._suppressUserBubble) {
@@ -9235,7 +9235,23 @@ if (typeof window !== 'undefined') {
                         var entry = histOffer[j];
                         if (!entry || (entry.role !== 'model' && entry.role !== 'assistant' && entry.role !== 'tony')) continue;
                         var txtOffer = entry.parts && entry.parts[0] && entry.parts[0].text ? String(entry.parts[0].text) : '';
-                        return /vuoi che ti faccia un riassunto|preferisci procedere tu/i.test(txtOffer);
+                        return /vuoi che ti faccia un riassunto|preferisci procedere tu|chiedimi il dettaglio/i.test(txtOffer);
+                    }
+                } catch (_) { /* ignore */ }
+                return false;
+            }
+            function tonyComputeTonyOffriva() {
+                if (tonyLastTonyMessageOfferedRiassunto()) return true;
+                try {
+                    if (isProactiveOpenOfferFresh(window.__tonyProactiveOpenOffer || null)) return true;
+                } catch (_) { /* ignore */ }
+                try {
+                    var histNav = (window.Tony && window.Tony.chatHistory) ? window.Tony.chatHistory : [];
+                    for (var k = histNav.length - 1; k >= 0; k--) {
+                        var entryNav = histNav[k];
+                        if (!entryNav || (entryNav.role !== 'model' && entryNav.role !== 'assistant' && entryNav.role !== 'tony')) continue;
+                        var txtNav = entryNav.parts && entryNav.parts[0] && entryNav.parts[0].text ? String(entryNav.parts[0].text) : '';
+                        return /vuoi che (ti )?(apra|porti)|ti porto |apro (la |il )?/i.test(txtNav);
                     }
                 } catch (_) { /* ignore */ }
                 return false;
@@ -9272,7 +9288,59 @@ if (typeof window !== 'undefined') {
                     }
                 }
             }
-            if (!opts.proactive && checkFarewellIntent(text, { tonyHaGiaRisposto: tonyHaGiaRispostoPrimaTurno })) {
+            var hubBriefIdEarly = window.tonyGlobalBriefing && window.tonyGlobalBriefing.hubId
+                ? String(window.tonyGlobalBriefing.hubId).trim()
+                : '';
+            var onDashboardBriefing = !hubBriefIdEarly || hubBriefIdEarly === 'dashboard';
+            var onDashboardPage = false;
+            try { onDashboardPage = isTonyDashboardPagePath(); } catch (_) { onDashboardPage = false; }
+            var areaChiesta = (!opts.proactive && onDashboardPage && onDashboardBriefing) ? tonyWantsDashboardArea(text) : null;
+            if (areaChiesta) {
+                if (!window.tonyGlobalBriefing) {
+                    tonyDeliverDashboardRiassunto('Sto ancora caricando il riepilogo dashboard. Riprova tra qualche secondo.', { fromVoice: opts.fromVoice });
+                    return;
+                }
+                tonyDeliverDashboardRiassunto(buildDashboardAreaText(window.tonyGlobalBriefing, areaChiesta), { fromVoice: opts.fromVoice });
+                return;
+            }
+            // §15.6 Step 3: dopo briefing, «apri» → APRI_PAGINA sul target del catalogo (no auto-open).
+            var proactiveOpenOffer = window.__tonyProactiveOpenOffer || null;
+            var wantsOpenConfirm =
+                tonyWantsProactiveOpenPage(text, { offer: proactiveOpenOffer }) ||
+                (tonyIsConfirmOrCourtesyConfirm(text) && /^(vai|apri|procedi)\b/i.test(String(text || '').trim()));
+            if (
+                !opts.proactive &&
+                isProactiveOpenOfferFresh(proactiveOpenOffer) &&
+                wantsOpenConfirm
+            ) {
+                var openTarget = String(proactiveOpenOffer.openPageTarget || '').trim();
+                var openAck = formatProactiveOpenAck(proactiveOpenOffer);
+                window.__tonyProactiveOpenOffer = null;
+                cancelTonyEarlyTyping();
+                removeTyping();
+                appendMessage(openAck, 'tony');
+                if (typeof speakWithTTS === 'function') {
+                    speakWithTTS(openAck, copyVoiceTtsOpts({ fromVoice: opts.fromVoice }));
+                }
+                saveTonyState();
+                clearVoiceTurnGuard();
+                _isSendingMessage = false;
+                sendBtn.disabled = false;
+                inputEl.disabled = false;
+                if (openTarget) {
+                    try {
+                        var openCmd = { type: 'APRI_PAGINA', target: openTarget };
+                        if (proactiveOpenOffer.openPageQuery) {
+                            openCmd.query = String(proactiveOpenOffer.openPageQuery).trim();
+                        }
+                        processTonyCommand(openCmd);
+                    } catch (eOpen) {
+                        console.warn('[Tony] proactive open APRI_PAGINA:', eOpen);
+                    }
+                }
+                return;
+            }
+            if (!opts.proactive && checkFarewellIntent(text, { tonyHaGiaRisposto: tonyHaGiaRispostoPrimaTurno, tonyOffriva: tonyComputeTonyOffriva() })) {
                 tonyDeliverDashboardRiassunto(getFarewellReplyText(text), {
                     fromVoice: opts.fromVoice,
                     isClosingSession: true
@@ -9303,40 +9371,6 @@ if (typeof window !== 'undefined') {
                 }
                 var fullReply = buildDashboardRiassuntoText(window.tonyGlobalBriefing, formatFriendlyBriefing(window.tonyGlobalBriefing));
                 tonyDeliverDashboardRiassunto(fullReply, { fromVoice: opts.fromVoice });
-                return;
-            }
-            // §15.6 Step 3: dopo briefing, «apri» → APRI_PAGINA sul target del catalogo (no auto-open).
-            var proactiveOpenOffer = window.__tonyProactiveOpenOffer || null;
-            if (
-                !opts.proactive &&
-                isProactiveOpenOfferFresh(proactiveOpenOffer) &&
-                tonyWantsProactiveOpenPage(text, { offer: proactiveOpenOffer })
-            ) {
-                var openTarget = String(proactiveOpenOffer.openPageTarget || '').trim();
-                var openAck = formatProactiveOpenAck(proactiveOpenOffer);
-                window.__tonyProactiveOpenOffer = null;
-                cancelTonyEarlyTyping();
-                removeTyping();
-                appendMessage(openAck, 'tony');
-                if (typeof speakWithTTS === 'function') {
-                    speakWithTTS(openAck, copyVoiceTtsOpts({ fromVoice: opts.fromVoice }));
-                }
-                saveTonyState();
-                clearVoiceTurnGuard();
-                _isSendingMessage = false;
-                sendBtn.disabled = false;
-                inputEl.disabled = false;
-                if (openTarget) {
-                    try {
-                        var openCmd = { type: 'APRI_PAGINA', target: openTarget };
-                        if (proactiveOpenOffer.openPageQuery) {
-                            openCmd.query = String(proactiveOpenOffer.openPageQuery).trim();
-                        }
-                        processTonyCommand(openCmd);
-                    } catch (eOpen) {
-                        console.warn('[Tony] proactive open APRI_PAGINA:', eOpen);
-                    }
-                }
                 return;
             }
             // Rileva intenti di apertura modulo
