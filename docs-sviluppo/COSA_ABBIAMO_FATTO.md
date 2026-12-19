@@ -1,6 +1,16 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-19 — Tony: cinque correzioni dal vivo.**
+**Ultimo aggiornamento documentazione: 2026-12-19 — Tony: quattro residui del ritest dal vivo.**
+
+## 2026-12-19 — Tony: quattro residui del ritest dal vivo
+
+Su `fix/tony-4-residui-live` da `origin/develop`. PR verso develop. Functions in codice senza deploy (`tonyAsk` / `tonyAskStream` restano da autorizzare a parte). Niente rules, indici, Stripe, `simulator/manifest.json`.
+
+- Dopo un riepilogo, «sì, va bene così» / «ok, va bene così» non chiudono la chat: risposta breve «Perfetto! Se ti serve altro, sono qui.» Congedo resta per «basta così» e «grazie ciao». Prompt: sì/ok + va bene così dopo un riepilogo = conferma, non salutare.
+- Magazzino: il conteggio dashboard legge tutte le entrate senza prezzo (anche senza flag `prezzoInAttesa`), come la pagina Movimenti. Se lo snapshot arriva dopo, aggiorna il briefing. Area e riepilogo citano le entrate ancora senza prezzo.
+- «Chi può sostituire …?» risponde con i nomi. Senza valutazioni non si mostrano stelline finte. Senza lavoro di destinazione è spostabile chi è su un lavoro sospendibile/ritardabile o di priorità non alta.
+- Riepilogo dettagliato: una sola frase meteo (niente weatherSummary/proactiveText se ops ha già «Meteo:»).
+- Build widget `2026-12-19c`. Test: `tony-4-residui-live`, `tony-confirm-routing`, `tony-meteo-dashboard-quick-reply`, `tony-manodopera-giorno-data-candidati`.
 
 ## 2026-12-19 — Tony: conferme cortesi, magazzino, persone in campo, riepilogo
 

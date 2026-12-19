@@ -53,7 +53,7 @@ export function isMovimentoPrezzoInAttesa(m) {
   // tipo assente: ok (lista già filtrata a entrate); solo escludi uscite esplicite
   if (m.tipo != null && m.tipo !== 'entrata') return false;
   if (m.prezzoInAttesa === true) return true;
-  return m.prezzoUnitario == null;
+  return m.prezzoUnitario == null || m.prezzoUnitario === '';
 }
 
 /**

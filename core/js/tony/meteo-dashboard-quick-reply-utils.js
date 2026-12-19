@@ -1,6 +1,6 @@
 /** Pure helpers — testabili senza Firebase. */
 
-import { isTonyMainDashboardPath } from './engine.js?v=2026-12-19b';
+import { isTonyMainDashboardPath } from './engine.js?v=2026-12-19c';
 
 export function normalizeMeteoMsg(text) {
   return String(text || '')
@@ -355,11 +355,12 @@ export function buildDashboardRiassuntoText(briefing, opsText) {
   var chunks = [];
   var ops = String(opsText || '').trim();
   if (ops) chunks.push(ops);
-  if (briefing && briefing.meteo) {
+  var opsHasMeteo = /meteo\s*:/i.test(ops);
+  if (!opsHasMeteo && briefing && briefing.meteo) {
     var ws = briefing.meteo.weatherSummary ? String(briefing.meteo.weatherSummary).trim() : '';
-    if (ws && (!ops || ops.indexOf(ws) === -1)) chunks.push(ws);
     var pt = briefing.meteo.proactiveText ? String(briefing.meteo.proactiveText).trim() : '';
-    if (pt && (!ops || ops.indexOf(pt) === -1) && (!ws || pt.indexOf(ws) === -1)) chunks.push(pt);
+    if (ws) chunks.push(ws);
+    else if (pt) chunks.push(pt);
   }
   return chunks.join(' ') || ops || 'Non ho dati aggiornati al momento.';
 }

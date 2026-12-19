@@ -353,8 +353,15 @@ const QUICK_REPLY_MAP = [
       if (!snap) {
         return "Non ho ancora il riepilogo manodopera del giorno nel contesto. Apri Impegni giornalieri o riprova tra poco.";
       }
-      const { formatManodoperaGiornoQuickReply } = require("./tony-manodopera-giorno-context");
-      return formatManodoperaGiornoQuickReply(snap, message);
+      const {
+        formatManodoperaGiornoQuickReply,
+        enrichManodoperaGiornoForMessage,
+      } = require("./tony-manodopera-giorno-context");
+      const enriched =
+        snap && !snap.candidatiPerRuolo && snap._motore
+          ? enrichManodoperaGiornoForMessage(snap, message)
+          : snap;
+      return formatManodoperaGiornoQuickReply(enriched, message);
     },
   },
   {
