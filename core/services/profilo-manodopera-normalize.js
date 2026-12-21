@@ -34,6 +34,7 @@ export function normalizeProfiloManodopera(data) {
       skillCalcolate: [],
       notaProfilo: '',
       numeroPatentino: null,
+      scadenzaPatentino: null,
       aggiornatoIl: null,
       aggiornatoDa: null
     };
@@ -52,6 +53,7 @@ export function normalizeProfiloManodopera(data) {
     skillCalcolate,
     notaProfilo: data.notaProfilo || '',
     numeroPatentino: normalizzaNumeroPatentino(data.numeroPatentino),
+    scadenzaPatentino: normalizzaScadenzaPatentino(data.scadenzaPatentino),
     aggiornatoIl: data.aggiornatoIl || null,
     aggiornatoDa: data.aggiornatoDa || null
   };
@@ -69,18 +71,57 @@ export function normalizzaNumeroPatentino(value) {
 }
 
 /**
+ * Scadenza patentino opzionale, data YYYY-MM-DD. Vuota o non valida → null.
+ * @param {unknown} value
+ * @returns {string|null}
+ */
+export function normalizzaScadenzaPatentino(value) {
+  if (value == null) return null;
+  const testo = String(value).trim();
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(testo);
+  if (!m) return null;
+  const anno = Number(m[1]);
+  const mese = Number(m[2]);
+  const giorno = Number(m[3]);
+  const d = new Date(Date.UTC(anno, mese - 1, giorno));
+  if (d.getUTCFullYear() !== anno || d.getUTCMonth() !== mese - 1 || d.getUTCDate() !== giorno) return null;
+  return testo;
+}
+
+/**
+ * Vero se la scadenza è prima di oggi (il giorno stesso il patentino vale ancora).
+ * @param {unknown} scadenzaPatentino
+ * @param {Date} [oggi]
+ * @returns {boolean}
+ */
+export function patentinoScaduto(scadenzaPatentino, oggi = new Date()) {
+  const iso = normalizzaScadenzaPatentino(scadenzaPatentino);
+  if (!iso) return false;
+  const y = oggi.getFullYear();
+  const m = String(oggi.getMonth() + 1).padStart(2, '0');
+  const d = String(oggi.getDate()).padStart(2, '0');
+  return iso < `${y}-${m}-${d}`;
+}
+
+/**
  * Patch del solo patentino. Non include skillDichiarate, notaProfilo, skillCalcolate.
+ * La scadenza entra nella patch solo se viene passata.
  * @param {string} userId
  * @param {unknown} numeroPatentino
  * @param {string} aggiornatoDa
- * @returns {{ userId: string, numeroPatentino: string|null, aggiornatoDa: string }}
+ * @param {unknown} [scadenzaPatentino]
+ * @returns {{ userId: string, numeroPatentino: string|null, aggiornatoDa: string, scadenzaPatentino?: string|null }}
  */
-export function patchProfiloPatentino(userId, numeroPatentino, aggiornatoDa) {
-  return {
+export function patchProfiloPatentino(userId, numeroPatentino, aggiornatoDa, scadenzaPatentino) {
+  const patch = {
     userId,
     numeroPatentino: normalizzaNumeroPatentino(numeroPatentino),
     aggiornatoDa
   };
+  if (scadenzaPatentino !== undefined) {
+    patch.scadenzaPatentino = normalizzaScadenzaPatentino(scadenzaPatentino);
+  }
+  return patch;
 }
 
 /**

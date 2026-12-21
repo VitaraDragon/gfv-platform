@@ -14,6 +14,10 @@ import { chiaveBadgeStatoGuasto } from '../../services/guasto-stati.js';
 import { stimaCostoOrario } from '../../services/stima-costo-orario.js';
 import { buildStoricoCostoOraOnChange } from '../../services/tariffa-macchina.js';
 import { campiFase3TrattamentiVisibiliAsync } from '../../../shared/js/modulo-trattamenti-gate.js';
+import {
+    suggerisciScadenzaTaratura,
+    campiTaraturaPerSalvataggio
+} from '../../../modules/parco-macchine/lib/macchina-taratura.js';
 
 function dateInputValue(val) {
     if (!val) return '';
@@ -29,6 +33,40 @@ async function applicaVisibilitaControlloFunzionale() {
     if (visibile) gruppo.removeAttribute('hidden');
     else gruppo.setAttribute('hidden', '');
     return visibile;
+}
+
+function aggiornaSuggerimentoScadenzaTaratura() {
+    const box = document.getElementById('macchina-scadenza-taratura-suggerimento');
+    const proposta = document.getElementById('macchina-scadenza-taratura-proposta');
+    const scadenza = document.getElementById('macchina-scadenza-taratura');
+    const controllo = document.getElementById('macchina-data-controllo-funzionale');
+    if (!box || !scadenza || !controllo) return;
+    const iso = scadenza.value ? '' : suggerisciScadenzaTaratura(controllo.value);
+    if (!iso) {
+        box.setAttribute('hidden', '');
+        box.dataset.iso = '';
+        return;
+    }
+    const [anno, mese, giorno] = iso.split('-');
+    if (proposta) proposta.textContent = `${giorno}/${mese}/${anno}`;
+    box.dataset.iso = iso;
+    box.removeAttribute('hidden');
+}
+
+function collegaSuggerimentoScadenzaTaratura() {
+    const gruppo = document.getElementById('macchina-controllo-funzionale-group');
+    if (!gruppo || gruppo.dataset.suggerimentoCollegato === '1') return;
+    gruppo.dataset.suggerimentoCollegato = '1';
+    document.getElementById('macchina-data-controllo-funzionale')
+        ?.addEventListener('input', aggiornaSuggerimentoScadenzaTaratura);
+    document.getElementById('macchina-scadenza-taratura')
+        ?.addEventListener('input', aggiornaSuggerimentoScadenzaTaratura);
+    document.getElementById('macchina-scadenza-taratura-usa')?.addEventListener('click', () => {
+        const box = document.getElementById('macchina-scadenza-taratura-suggerimento');
+        const scadenza = document.getElementById('macchina-scadenza-taratura');
+        if (box && scadenza && box.dataset.iso) scadenza.value = box.dataset.iso;
+        aggiornaSuggerimentoScadenzaTaratura();
+    });
 }
 
 function oggiIsoLocale() {
@@ -326,6 +364,7 @@ export async function openMacchinaModal(macchinaId, state, populateSottocategori
     
     if (form) form.reset();
     await applicaVisibilitaControlloFunzionale();
+    collegaSuggerimentoScadenzaTaratura();
     if (macchinaIdInput) macchinaIdInput.value = macchinaId || '';
     
     // Reset radio buttons
@@ -431,6 +470,12 @@ export async function openMacchinaModal(macchinaId, state, populateSottocategori
         if (controlloFunzionaleInput) {
             controlloFunzionaleInput.value = dateInputValue(macchina.dataControlloFunzionale);
         }
+        const numeroAttestatoInput = document.getElementById('macchina-numero-attestato-taratura');
+        if (numeroAttestatoInput) numeroAttestatoInput.value = macchina.numeroAttestatoTaratura || '';
+        const scadenzaTaraturaInput = document.getElementById('macchina-scadenza-taratura');
+        if (scadenzaTaraturaInput) scadenzaTaraturaInput.value = dateInputValue(macchina.scadenzaTaratura);
+        const centroProvaInput = document.getElementById('macchina-centro-prova-taratura');
+        if (centroProvaInput) centroProvaInput.value = macchina.centroProvaTaratura || '';
         
         const oreInizialiInput = document.getElementById('macchina-ore-iniziali');
         const oreAttualiInput = document.getElementById('macchina-ore-attuali');
@@ -493,6 +538,7 @@ export async function openMacchinaModal(macchinaId, state, populateSottocategori
     if (validoDalInput) validoDalInput.value = oggiIsoLocale();
     syncStimaGasolioVisibility();
     syncCostoOraValidoDalVisibility();
+    aggiornaSuggerimentoScadenzaTaratura();
 
     const modal = document.getElementById('macchina-modal');
     if (modal) modal.classList.add('active');
@@ -747,6 +793,18 @@ export async function handleSalvaMacchina(e, tenantId, userId, dependencies, sho
             macchinaData.dataControlloFunzionale = controlloRaw
                 ? Timestamp.fromDate(new Date(controlloRaw))
                 : null;
+            const macchinaSalvata = macchinaId && state && Array.isArray(state.macchine)
+                ? state.macchine.find((m) => m && m.id === macchinaId)
+                : null;
+            Object.assign(macchinaData, campiTaraturaPerSalvataggio(
+                {
+                    numeroAttestatoTaratura: document.getElementById('macchina-numero-attestato-taratura')?.value,
+                    scadenzaTaratura: document.getElementById('macchina-scadenza-taratura')?.value,
+                    centroProvaTaratura: document.getElementById('macchina-centro-prova-taratura')?.value
+                },
+                macchinaSalvata,
+                (iso) => Timestamp.fromDate(new Date(iso))
+            ));
         }
 
         if (macchinaId) {

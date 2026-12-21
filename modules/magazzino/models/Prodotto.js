@@ -6,6 +6,13 @@
  */
 
 import { Base } from '../../../core/models/Base.js';
+import {
+  CHIAVI_CONCIME,
+  CHIAVI_TITOLI,
+  isCategoriaConcime,
+  normalizzaTipoConcime,
+  normalizzaTitolo
+} from '../services/concime-nutrienti.js';
 
 export class Prodotto extends Base {
   /**
@@ -25,6 +32,10 @@ export class Prodotto extends Base {
    * @param {number} data.dosaggioMin - Dosaggio minimo per ha (opzionale; unità = unitaMisura, es. kg/ha o L/ha)
    * @param {number} data.dosaggioMax - Dosaggio massimo per ha (opzionale; deve essere >= dosaggioMin)
    * @param {number} data.giorniCarenza - Giorni di carenza pre-raccolta (opzionale; es. 30)
+   * @param {'organico'|'minerale'|null} [data.tipoConcime] - Solo fertilizzanti (Direttiva Nitrati)
+   * @param {number|null} [data.titoloN] - Azoto N % (0–100), solo fertilizzanti
+   * @param {number|null} [data.titoloP2O5] - Fosforo P2O5 % (0–100), solo fertilizzanti
+   * @param {number|null} [data.titoloK2O] - Potassio K2O % (0–100), solo fertilizzanti
    */
   constructor(data = {}) {
     super(data);
@@ -78,6 +89,15 @@ export class Prodotto extends Base {
     this.attivo = data.attivo !== undefined ? !!data.attivo : true;
     /** Tony Occhi — anagrafica creata in automatico, da completare in magazzino */
     this.daCompletare = data.daCompletare === true;
+    // Concimi: assenti nel documento → undefined, così non compaiono nel salvataggio
+    this.tipoConcime = Object.prototype.hasOwnProperty.call(data, 'tipoConcime')
+      ? normalizzaTipoConcime(data.tipoConcime)
+      : undefined;
+    for (const chiave of CHIAVI_TITOLI) {
+      this[chiave] = Object.prototype.hasOwnProperty.call(data, chiave)
+        ? normalizzaTitolo(data[chiave])
+        : undefined;
+    }
   }
 
   /**
@@ -144,6 +164,9 @@ export class Prodotto extends Base {
    */
   toFirestore() {
     const data = super.toFirestore();
+    if (!isCategoriaConcime(this.categoria)) {
+      for (const chiave of CHIAVI_CONCIME) delete data[chiave];
+    }
     return data;
   }
 

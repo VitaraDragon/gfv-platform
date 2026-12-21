@@ -605,8 +605,17 @@
                     <textarea id="scheda-nota" placeholder="Es. esperienza pregressa, limitazioni, certificazioni..."></textarea>
                 </div>
                 <div class="form-group" id="scheda-patentino-group" hidden>
-                    <label for="scheda-numero-patentino">Numero patentino</label>
-                    <input type="text" id="scheda-numero-patentino" autocomplete="off" placeholder="Facoltativo">
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <div style="flex: 1 1 180px;">
+                            <label for="scheda-numero-patentino">Numero patentino</label>
+                            <input type="text" id="scheda-numero-patentino" autocomplete="off" placeholder="Facoltativo">
+                        </div>
+                        <div style="flex: 1 1 160px;">
+                            <label for="scheda-scadenza-patentino">Scadenza patentino</label>
+                            <input type="date" id="scheda-scadenza-patentino">
+                        </div>
+                    </div>
+                    <p id="scheda-patentino-scaduto" style="color: #842029; margin: 6px 0 0; font-weight: 600;" hidden>Patentino scaduto</p>
                 </div>
                 <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
                     <button type="button" class="btn btn-secondary" onclick="closeSchedaModal()">Annulla</button>
@@ -699,6 +708,7 @@
             saveProfiloManodoperaSkillDichiarate,
             summarizeProfiloForList
         } from '../services/profilo-manodopera-service.js';
+        import { patentinoScaduto } from '../services/profilo-manodopera-normalize.js';
         import { campiFase3TrattamentiVisibiliAsync } from '../../shared/js/modulo-trattamenti-gate.js';
         import { recalculateSkillCalcolateForTenant } from '../services/profilo-manodopera-skill-batch-service.js';
         try {
@@ -1227,6 +1237,11 @@
                 if (patentinoInput) {
                     patentinoInput.value = patentinoVisibile && profilo.numeroPatentino ? profilo.numeroPatentino : '';
                 }
+                const scadenzaPatentinoInput = document.getElementById('scheda-scadenza-patentino');
+                if (scadenzaPatentinoInput) {
+                    scadenzaPatentinoInput.value = patentinoVisibile && profilo.scadenzaPatentino ? profilo.scadenzaPatentino : '';
+                }
+                aggiornaAvvisoPatentinoScaduto();
 
                 document.getElementById('scheda-loading').style.display = 'none';
                 document.getElementById('scheda-form').style.display = 'block';
@@ -1236,6 +1251,14 @@
                 closeSchedaModal();
             }
         }
+
+        function aggiornaAvvisoPatentinoScaduto() {
+            const avviso = document.getElementById('scheda-patentino-scaduto');
+            const input = document.getElementById('scheda-scadenza-patentino');
+            if (!avviso) return;
+            avviso.hidden = !(input && patentinoScaduto(input.value));
+        }
+        document.getElementById('scheda-scadenza-patentino')?.addEventListener('input', aggiornaAvvisoPatentinoScaduto);
 
         function closeSchedaModal() {
             document.getElementById('scheda-modal').classList.remove('active');
@@ -1270,11 +1293,14 @@
                 );
                 const patentinoGroup = document.getElementById('scheda-patentino-group');
                 if (patentinoGroup && !patentinoGroup.hidden) {
+                    const scadenzaRaw = document.getElementById('scheda-scadenza-patentino')?.value || '';
+                    const scadenzaSalvata = profiliManodoperaByUserId.get(userId)?.scadenzaPatentino || null;
                     await saveProfiloManodoperaPatentino(
                         userId,
                         document.getElementById('scheda-numero-patentino').value,
                         currentUser.uid,
-                        currentTenantId
+                        currentTenantId,
+                        scadenzaRaw || scadenzaSalvata ? scadenzaRaw : undefined
                     );
                 }
                 const refreshed = await getProfiloManodoperaOrDefaults(

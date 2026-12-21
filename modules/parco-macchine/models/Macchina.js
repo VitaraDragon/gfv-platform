@@ -34,7 +34,10 @@ export class Macchina extends Base {
    * @param {number} data.kmProssimaManutenzione - Km al prossimo tagliando (flotta) - opzionale
    * @param {Date|Timestamp} data.prossimaRevisione - Data prossima revisione (trattori/flotta) - opzionale
    * @param {Date|Timestamp} data.prossimaAssicurazione - Data scadenza assicurazione (trattori/flotta) - opzionale
-   * @param {Date|Timestamp|null} [data.dataControlloFunzionale] - Data controllo funzionale irroratrice (opzionale, Fase 3)
+   * @param {Date|Timestamp|null} [data.dataControlloFunzionale] - Data ultimo controllo funzionale irroratrice (opzionale, Fase 3)
+   * @param {string|null} [data.numeroAttestatoTaratura] - Numero attestato / ID taratura (opzionale)
+   * @param {Date|Timestamp|null} [data.scadenzaTaratura] - Scadenza taratura (opzionale, mai calcolata da sola)
+   * @param {string|null} [data.centroProvaTaratura] - Centro prova che ha fatto il controllo (opzionale)
    * @param {number} data.costoOra - Costo orario macchina in euro (opzionale, per calcolo costi nei compensi)
    * 
    * Campi specifici TRATTORE:
@@ -104,6 +107,21 @@ export class Macchina extends Base {
         : null;
     } else {
       this.dataControlloFunzionale = undefined;
+    }
+    if (Object.prototype.hasOwnProperty.call(data, 'scadenzaTaratura')) {
+      this.scadenzaTaratura = data.scadenzaTaratura
+        ? timestampToDate(data.scadenzaTaratura)
+        : null;
+    } else {
+      this.scadenzaTaratura = undefined;
+    }
+    for (const chiave of ['numeroAttestatoTaratura', 'centroProvaTaratura']) {
+      if (Object.prototype.hasOwnProperty.call(data, chiave)) {
+        const testo = data[chiave] != null ? String(data[chiave]).trim() : '';
+        this[chiave] = testo || null;
+      } else {
+        this[chiave] = undefined;
+      }
     }
     
     // Costo orario macchina (opzionale, per calcolo costi nei compensi)
@@ -470,6 +488,9 @@ export class Macchina extends Base {
     }
     if (this.dataControlloFunzionale instanceof Date) {
       data.dataControlloFunzionale = dateToTimestamp(this.dataControlloFunzionale);
+    }
+    if (this.scadenzaTaratura instanceof Date) {
+      data.scadenzaTaratura = dateToTimestamp(this.scadenzaTaratura);
     }
     
     return data;
