@@ -1,6 +1,16 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-21 — Quaderno di campagna PR A: catasto, taratura, patentino, concimi.**
+**Ultimo aggiornamento documentazione: 2026-12-21 — Quaderno di campagna PR B: export completo Excel/PDF in 11 fogli.**
+
+## 2026-12-21 — Quaderno di campagna, PR B: export completo Excel/PDF (11 fogli)
+
+Su `feature/quaderno-pr-b-export-multipagina` da `origin/main` @ `8d5c8994` (dopo il promote della PR A, #731/#732). PR verso develop. Niente rules, functions, `simulator/manifest.json`, dipendenze npm, deploy.
+
+- **Hub Trattamenti**: pulsanti `btn-export-quaderno-excel` / `btn-export-quaderno-pdf` («Quaderno di campagna completo (Excel/PDF)»), nascosti di default, accanto agli export del registro UE. Stesso gate `exportRegistroUeVisibile`; i campi Fase 3 (titoli concimi, taratura, patentino) solo con `campiFase3TrattamentiVisibili`, altrimenti «—». Il gate resta in `hub-trattamenti-page.js` (nessun file nuovo nell'elenco del test gate). Periodo unico dell'hub, senza filtri coltura/terreno. Attesa «Preparo il quaderno…» sul pulsante; errore «Non sono riuscito a preparare il quaderno, riprova».
+- **Servizio puro** `modules/trattamenti/services/quaderno-completo-export.js` → `costruisciQuadernoCompleto(dati, meta)`: 11 fogli fissi (`FOGLI_QUADERNO`), anche vuoti con nota. Trattamenti su colture = `righeExportRegistroUe` + Foglio/Particella/Subalterno/PCG; la quota nutrizione delle miscele (`separaMiscelaDifesaNutrizione`) va in fertilizzazione organica/minerale secondo `tipoConcime`, senza tipo → minerale «Da indicare (organico o minerale)». kg N/ha con `kgAzotoPerEttaro`, totale per terreno e nota ZVN oltre 170 (solo foglio organico). Irrigazioni: tipi «Irrigazione …» (categoria trattamenti nel catalogo) tolti dai trattamenti e messi nel registro irrigazioni, con volume da `irrigazioniOrticole`. Stoccaggio: giacenza fine periodo = attuale − movimenti successivi; inizio = fine − carichi + scarichi. Titolo foglio 4 «Trattamenti prodotti agricoli» (31 caratteri max di Excel).
+- **Lettura** `quaderno-completo-lettura.js`: riusa `creaLettriciPredefinite` del registro unico + prodotti, movimenti, impianti (varietà), irrigazioni orticole; `concimazioniDaFonti` (record fertilizzante o categoria Concimazione, lavori di concimazione senza record, senza doppioni). Nomi operatore risolti, mai uid.
+- **Scrittura** `registro-export-file.js`: `scaricaQuadernoCompletoExcel` / `scaricaQuadernoCompletoPdf` / `collegaExportQuadernoCompleto`. Riempimento foglio Excel e disegno tabella PDF estratti in helper condivisi: export base e registro UE escono identici byte per byte (verificato con ExcelJS 4.4.0 e jsPDF 2.5.1). Opzione `interi` in `larghezzeColonnePdfConMinIntestazione`, usata solo dal quaderno per non spezzare date e ore.
+- Guida utente Trattamenti (+ sintesi, mirror `core/GUIDA`). Test: `tests/quaderno-completo-export.test.js` (19 casi).
 
 ## 2026-12-21 — Quaderno di campagna, PR A: dati mancanti per l'export completo
 

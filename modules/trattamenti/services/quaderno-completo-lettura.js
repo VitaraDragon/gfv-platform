@@ -1,0 +1,290 @@
+/**
+ * Lettura in sola lettura dei dati del quaderno di campagna completo.
+ * Riusa le lettrici del registro unico; ogni fonte è isolata (se manca, le altre restano).
+ * Il periodo si applica nel servizio puro, con gli stessi limiti del registro.
+ * @module modules/trattamenti/services/quaderno-completo-lettura
+ */
+
+import { OPERATORE_NON_DISPONIBILE } from '../../../shared/js/registro-operatore.js';
+import { categoriaDaMappa, dataIsoRegistro, eRecordFertilizzante } from './registro-unico.js';
+import { creaLettriciPredefinite } from './registro-unico-lettura.js';
+
+async function prova(nome, fn, vuoto) {
+  try {
+    const value = await fn();
+    return value == null ? vuoto : value;
+  } catch (err) {
+    console.warn('[quaderno] fonte non disponibile:', nome);
+    return vuoto;
+  }
+}
+
+function testo(value) {
+  return String(value == null ? '' : value).trim();
+}
+
+function numero(value) {
+  if (value == null || value === '') return null;
+  const n = typeof value === 'number' ? value : parseFloat(String(value).replace(',', '.'));
+  return Number.isFinite(n) ? n : null;
+}
+
+function indexById(lista) {
+  const map = new Map();
+  (lista || []).forEach((item) => {
+    if (item && item.id != null && item.id !== '') map.set(String(item.id), item);
+  });
+  return map;
+}
+
+function superficieDi(record, entity) {
+  const chiavi = ['superficieTotaleLavorata', 'superficieLavorata', 'superficieHa'];
+  const dalRecord = numero(record && record.superficieTrattata);
+  if (dalRecord != null) return dalRecord;
+  for (let i = 0; i < chiavi.length; i += 1) {
+    const n = numero(entity && entity[chiavi[i]]);
+    if (n != null) return n;
+  }
+  return null;
+}
+
+function colturaDi(fonte, impianto, record, campagneById) {
+  const specie = testo(record && record.specieUsata);
+  if (specie) return specie;
+  if (fonte === 'vigneto') return testo(impianto && (impianto.varieta || impianto.nome)) || 'Vigneto';
+  if (fonte === 'frutteto') {
+    const unito = [testo(impianto && impianto.specie), testo(impianto && impianto.varieta)].filter(Boolean).join(' ');
+    return unito || testo(impianto && impianto.nome) || 'Frutteto';
+  }
+  const campagna = record && record.campagnaId ? campagneById.get(String(record.campagnaId)) : null;
+  const nome = testo(campagna && (campagna.colturaNome || campagna.coltura || campagna.nome));
+  if (nome) return nome;
+  return fonte === 'seminativo' ? 'Seminativo' : (fonte === 'orticole' ? 'Orticole' : '');
+}
+
+/**
+ * Concimazioni dalle stesse fonti del registro: record di coltura di tipo fertilizzante
+ * o di categoria Concimazione, più lavori e attività di Concimazione senza record.
+ * Un lavoro collegato a un record non viene ripetuto.
+ * @param {object} fonti
+ * @returns {object[]}
+ */
+export function concimazioniDaFonti(fonti = {}) {
+  const f = fonti || {};
+  const lavoriById = indexById(f.lavori);
+  const attivitaById = indexById(f.attivita);
+  const campagneById = indexById([].concat(f.campagneSeminativo || [], f.campagneOrticole || []));
+  const cat = (nome) => categoriaDaMappa(f.categoriaPerNomeTipo, nome);
+  const chiavi = new Set();
+  const out = [];
+
+  function aggiungi(fonte, record, impianto) {
+    if (!record) return;
+    const lavoro = record.lavoroId ? lavoriById.get(String(record.lavoroId)) : null;
+    const att = record.attivitaId ? attivitaById.get(String(record.attivitaId)) : null;
+    const nome = testo((lavoro && lavoro.tipoLavoro) || (att && att.tipoLavoro) || record.tipoLavoro);
+    if (!eRecordFertilizzante(record) && cat(nome) !== 'concimazione') return;
+    const chiave = record.lavoroId
+      ? 'lavoro:' + record.lavoroId
+      : (record.attivitaId ? 'attivita:' + record.attivitaId : fonte + ':' + (record.id || out.length));
+    if (chiavi.has(chiave)) return;
+    chiavi.add(chiave);
+    out.push({
+      id: chiave,
+      fonte,
+      data: dataIsoRegistro(record.data || record.dataTrattamento || (lavoro && lavoro.dataInizio) || (att && att.data)),
+      terrenoId: testo((impianto && impianto.terrenoId) || record.terrenoId || (lavoro && lavoro.terrenoId) || (att && att.terrenoId)),
+      terrenoNome: testo(record.terrenoNome || (att && att.terrenoNome)),
+      coltura: colturaDi(fonte, impianto, record, campagneById),
+      superficieHa: superficieDi(record, lavoro || att),
+      operatore: testo(record.operatore)
+        || testo(lavoro && (lavoro.operaioId || lavoro.operatoreMacchinaId || lavoro.caposquadraId))
+        || testo(att && (att.operaioId || att.userId)),
+      note: testo(record.note),
+      prodotti: Array.isArray(record.prodotti) && record.prodotti.length
+        ? record.prodotti.filter(Boolean)
+        : (testo(record.prodotto) ? [{ prodotto: testo(record.prodotto) }] : [])
+    });
+  }
+
+  (f.recordVigneto || []).forEach((item) => {
+    if (item) aggiungi('vigneto', item.trattamento || item.record || item, item.impianto || item.vigneto || null);
+  });
+  (f.recordFrutteto || []).forEach((item) => {
+    if (item) aggiungi('frutteto', item.trattamento || item.record || item, item.impianto || item.frutteto || null);
+  });
+  (f.recordSeminativo || []).forEach((record) => aggiungi('seminativo', record, null));
+  (f.recordOrticole || []).forEach((record) => aggiungi('orticole', record, null));
+
+  const senzaRecord = (fonte, entity) => {
+    const chiave = fonte + ':' + entity.id;
+    if (chiavi.has(chiave)) return;
+    chiavi.add(chiave);
+    out.push({
+      id: chiave,
+      fonte,
+      data: dataIsoRegistro(entity.dataInizio || entity.data),
+      terrenoId: testo(entity.terrenoId),
+      terrenoNome: testo(entity.terrenoNome),
+      coltura: testo(entity.coltura),
+      superficieHa: superficieDi(null, entity),
+      operatore: testo(entity.operatore || entity.operaioId || entity.operatoreMacchinaId || entity.caposquadraId || entity.userId),
+      note: testo(entity.note),
+      prodotti: []
+    });
+  };
+  (f.lavori || []).forEach((lavoro) => {
+    if (!lavoro || lavoro.stato === 'annullato' || lavoro.clienteId) return;
+    if (cat(lavoro.tipoLavoro) === 'concimazione') senzaRecord('lavoro', lavoro);
+  });
+  (f.attivita || []).forEach((att) => {
+    if (!att || att.lavoroId || att.clienteId) return;
+    if (cat(att.tipoLavoro) === 'concimazione') senzaRecord('attivita', att);
+  });
+  return out;
+}
+
+/** terrenoId → varietà degli impianti di vigneto e frutteto (più varietà separate da virgola). */
+export function varietaPerTerreno(vigneti, frutteti) {
+  const perTerreno = new Map();
+  [].concat(vigneti || [], frutteti || []).forEach((impianto) => {
+    const id = testo(impianto && impianto.terrenoId);
+    const varieta = testo(impianto && impianto.varieta);
+    if (!id || !varieta) return;
+    if (!perTerreno.has(id)) perTerreno.set(id, new Set());
+    perTerreno.get(id).add(varieta);
+  });
+  const mappa = {};
+  perTerreno.forEach((set, id) => { mappa[id] = Array.from(set).join(', '); });
+  return mappa;
+}
+
+/** Dati dell'azienda per il foglio Informazioni. CUAA: campo dedicato o codice fiscale. */
+export function aziendaQuaderno(tenant) {
+  const t = tenant || {};
+  return {
+    ragioneSociale: testo(t.ragioneSociale || t.nome),
+    cuaa: testo(t.cuaa || t.codiceFiscale),
+    partitaIva: testo(t.partitaIva),
+    indirizzo: testo(t.indirizzo || t.sede)
+  };
+}
+
+/**
+ * Lettrici del quaderno: quelle del registro più magazzino, impianti e irrigazioni.
+ * @returns {Record<string, Function>}
+ */
+export function creaLettriciQuaderno() {
+  return Object.assign({}, creaLettriciPredefinite(), {
+    async vigneti() {
+      const { getAllVigneti } = await import('../../vigneto/services/vigneti-service.js');
+      return getAllVigneti();
+    },
+    async frutteti() {
+      const { getAllFrutteti } = await import('../../frutteto/services/frutteti-service.js');
+      return getAllFrutteti();
+    },
+    async prodotti() {
+      const { getAllProdotti } = await import('../../magazzino/services/prodotti-service.js');
+      return getAllProdotti();
+    },
+    async movimenti() {
+      const { getAllMovimenti } = await import('../../magazzino/services/movimenti-service.js');
+      return getAllMovimenti({ orderDirection: 'asc' });
+    },
+    async irrigazioni() {
+      const { getAllIrrigazioniOrticole } = await import('../../orticole/services/irrigazione-service.js');
+      return getAllIrrigazioniOrticole();
+    },
+    async nomiOperatori(valori) {
+      const { risolviNomeUtente, risolviNomiOperatoriExport } = await import('../../../shared/js/registro-operatore.js');
+      return risolviNomiOperatoriExport(valori, risolviNomeUtente);
+    }
+  });
+}
+
+function nomiTipo(...liste) {
+  const nomi = new Set();
+  liste.forEach((lista) => (lista || []).forEach((item) => {
+    const record = item && (item.trattamento || item.record || item);
+    const nome = testo(record && record.tipoLavoro);
+    if (nome) nomi.add(nome);
+  }));
+  return Array.from(nomi);
+}
+
+/**
+ * @param {{ righeRegistro?: object[], tenant?: object|null, fase3Visibile?: boolean, magazzinoAttivo?: boolean,
+ *   lettrici?: Record<string, Function> }} opzioni
+ * @returns {Promise<object>} dati per costruisciQuadernoCompleto
+ */
+export async function leggiDatiQuaderno(opzioni = {}) {
+  const o = opzioni || {};
+  const lettrici = o.lettrici || creaLettriciQuaderno();
+  const leggi = (nome) => (typeof lettrici[nome] === 'function' ? prova(nome, () => lettrici[nome](), []) : Promise.resolve([]));
+  const magazzino = o.magazzinoAttivo !== false;
+  const [
+    recordVigneto, recordFrutteto, recordSeminativo, recordOrticole,
+    lavori, attivita, terreni, macchine, campagneSeminativo, campagneOrticole,
+    profili, vigneti, frutteti, prodotti, movimenti, irrigazioni
+  ] = await Promise.all([
+    leggi('vigneto'), leggi('frutteto'), leggi('seminativo'), leggi('orticole'),
+    leggi('lavori'), leggi('attivita'), leggi('terreni'), leggi('macchine'),
+    leggi('campagneSeminativo'), leggi('campagneOrticole'),
+    leggi('profili'), leggi('vigneti'), leggi('frutteti'),
+    magazzino ? leggi('prodotti') : Promise.resolve([]),
+    magazzino ? leggi('movimenti') : Promise.resolve([]),
+    leggi('irrigazioni')
+  ]);
+
+  const nomi = nomiTipo(lavori, attivita, recordVigneto, recordFrutteto, recordSeminativo, recordOrticole);
+  const categoriaPerNomeTipo = typeof lettrici.categoriaPerNomeTipo === 'function'
+    ? await prova('categorie', () => lettrici.categoriaPerNomeTipo(nomi), {})
+    : {};
+
+  const concimazioni = concimazioniDaFonti({
+    recordVigneto, recordFrutteto, recordSeminativo, recordOrticole,
+    lavori, attivita, campagneSeminativo, campagneOrticole, categoriaPerNomeTipo
+  });
+
+  const daRisolvere = [];
+  (lavori || []).forEach((l) => l && daRisolvere.push(l.operatore, l.operaioId, l.operatoreMacchinaId, l.caposquadraId));
+  (attivita || []).forEach((a) => a && daRisolvere.push(a.operatore, a.operaioId, a.userId));
+  concimazioni.forEach((c) => daRisolvere.push(c.operatore));
+  (profili || []).forEach((p) => p && daRisolvere.push(p.userId || p.id));
+  const valori = daRisolvere.map(testo).filter(Boolean);
+  const mappaNomi = typeof lettrici.nomiOperatori === 'function'
+    ? await prova('nomi', () => lettrici.nomiOperatori(valori), new Map())
+    : new Map();
+  const nomiPerId = mappaNomi instanceof Map ? Object.fromEntries(mappaNomi) : (mappaNomi || {});
+
+  const operai = (profili || []).filter(Boolean).map((p) => {
+    const id = testo(p.userId || p.id);
+    const nome = testo(nomiPerId[id]);
+    return {
+      id,
+      nome: nome && nome !== id && nome !== OPERATORE_NON_DISPONIBILE ? nome : '',
+      numeroPatentino: p.numeroPatentino,
+      scadenzaPatentino: p.scadenzaPatentino
+    };
+  });
+
+  return {
+    azienda: aziendaQuaderno(o.tenant),
+    terreni,
+    lavori,
+    attivita,
+    righeRegistro: o.righeRegistro || [],
+    concimazioni,
+    prodotti,
+    movimenti,
+    macchine,
+    operai,
+    irrigazioni,
+    categoriaPerNomeTipo,
+    nomiPerId,
+    varietaPerTerreno: varietaPerTerreno(vigneti, frutteti),
+    fase3Visibile: o.fase3Visibile !== false,
+    magazzinoAttivo: magazzino
+  };
+}
