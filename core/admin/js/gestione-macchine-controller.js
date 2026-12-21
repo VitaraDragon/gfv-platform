@@ -8,6 +8,7 @@
 // IMPORTS
 // ============================================
 import { formattaData, isManutenzioneInScadenza, isManutenzioneScaduta, escapeHtml } from './gestione-macchine-utils.js';
+import { taraturaScaduta } from '../../../modules/parco-macchine/lib/macchina-taratura.js';
 
 // ============================================
 // FUNZIONI CARICAMENTO CATEGORIE
@@ -593,6 +594,9 @@ export function renderMacchine(macchineList, state, maybeAutoStartMacchineTourCa
                 <div><strong>Targa:</strong> ${escapeHtml(macchina.targa || '-')}</div>
                 ${scadenzeExtra.length ? `<div><small style="color: #666;">${escapeHtml(scadenzeExtra.join(' · '))}</small></div>` : ''}
             `;
+        }
+        if (taraturaScaduta(macchina)) {
+            dettagliHTML += '<div><span class="badge badge-danger">⚠️ Taratura scaduta</span></div>';
         }
         
         const tipoIcons = {

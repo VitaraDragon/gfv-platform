@@ -178,6 +178,7 @@ describe('coerenza prova moduli e guard', () => {
       'core/admin/js/gestione-macchine-events.js',
       'core/js/tony-form-injector.js',
       'modules/frutteto/services/trattamenti-frutteto-service.js',
+      'modules/magazzino/js/prodotto-concime-form.js',
       'modules/magazzino/services/trattamento-scarico-magazzino-service.js',
       'modules/orticole/js/trattamenti-page.js',
       'modules/seminativo/js/trattamenti-page.js',

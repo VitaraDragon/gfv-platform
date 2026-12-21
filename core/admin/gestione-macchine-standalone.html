@@ -562,9 +562,32 @@
                 </div>
 
                 <div class="form-group" id="macchina-controllo-funzionale-group" hidden>
-                    <label for="macchina-data-controllo-funzionale">Data controllo funzionale</label>
-                    <input type="date" id="macchina-data-controllo-funzionale">
-                    <small>Controllo funzionale dell'irroratrice. Facoltativo.</small>
+                    <h4 style="margin: 0 0 8px;">Taratura dell'irroratrice</h4>
+                    <small style="display: block; margin-bottom: 8px;">Tutti i campi sono facoltativi.</small>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="macchina-numero-attestato-taratura">Numero attestato / ID taratura</label>
+                            <input type="text" id="macchina-numero-attestato-taratura" autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label for="macchina-data-controllo-funzionale">Data ultimo controllo funzionale</label>
+                            <input type="date" id="macchina-data-controllo-funzionale">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="macchina-scadenza-taratura">Scadenza taratura</label>
+                            <input type="date" id="macchina-scadenza-taratura">
+                            <small id="macchina-scadenza-taratura-suggerimento" hidden>
+                                Di solito vale 3 anni: <span id="macchina-scadenza-taratura-proposta"></span>
+                                <button type="button" class="btn btn-secondary btn-sm" id="macchina-scadenza-taratura-usa">Usa questa data</button>
+                            </small>
+                        </div>
+                        <div class="form-group">
+                            <label for="macchina-centro-prova-taratura">Centro prova che ha fatto il controllo</label>
+                            <input type="text" id="macchina-centro-prova-taratura" autocomplete="off">
+                        </div>
+                    </div>
                 </div>
 
                 <div class="form-row" id="gruppo-contatore-ore">
