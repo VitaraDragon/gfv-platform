@@ -788,10 +788,29 @@ function buildCandidatiPerRuolo(snapshot, opts = {}) {
       prioritaOperativa: "normale",
     });
 
+  const giaSuDestinazione = new Set();
+  if (destReale && destReale.id) {
+    const rowDest = (snapshot.perLavoro || []).find((r) => r && r.lavoroId === destReale.id);
+    if (rowDest) {
+      for (const id of rowDest.attiviIds || []) if (id) giaSuDestinazione.add(id);
+      for (const id of rowDest.previstiIds || []) if (id) giaSuDestinazione.add(id);
+      for (const id of rowDest.sostitutiIds || []) if (id) giaSuDestinazione.add(id);
+    }
+    if (destReale.operaioId) giaSuDestinazione.add(destReale.operaioId);
+    if (destReale.caposquadraId) {
+      for (const [operaioId, capi] of squadreMap.entries()) {
+        if (capi && capi.has(destReale.caposquadraId) && operaioId) {
+          giaSuDestinazione.add(operaioId);
+        }
+      }
+    }
+  }
+
   const candidati = [];
   for (const op of snapshot.perOperaio || []) {
     const operaioId = op.operaioId;
     if (!operaioId || operaioId === escludi) continue;
+    if (giaSuDestinazione.has(operaioId)) continue;
     if (assentiSet.has(operaioId) || op.statoDisponibilita === "assente") continue;
 
     const profilo = applyTipoOperaioDefaults(

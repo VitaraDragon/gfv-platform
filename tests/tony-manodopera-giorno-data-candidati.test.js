@@ -460,4 +460,66 @@ describe('lavori in ritardo, liberi con stelline, sostituzione', () => {
     expect(fPot && fPot.keys.join(' ')).toMatch(/potar/);
     expect(fAra && fAra.keys.join(' ')).toMatch(/arat/);
   });
+
+  test('«chi può sostituire Marco Bianchi?» non propone chi è già sulla sua squadra', () => {
+    const snap = buildManodoperaGiornoSnapshot({
+      now: NOW,
+      giornoKey: '2026-12-19',
+      operai: [
+        { id: 'mb', nome: 'Marco', cognome: 'Bianchi', ruoli: ['caposquadra'] },
+        { id: 'ip', nome: 'Ion', cognome: 'Popescu', tipoOperaio: 'semplice' },
+        { id: 'ff', nome: 'Francesca', cognome: 'Fontana', tipoOperaio: 'semplice' },
+        { id: 'sm', nome: 'Simone', cognome: 'Moretti', tipoOperaio: 'semplice' },
+        { id: 'pi1', nome: 'Prova', cognome: 'Invito', tipoOperaio: 'semplice' },
+        { id: 'pi2', nome: 'Prova', cognome: 'Invito283', tipoOperaio: 'semplice' },
+        { id: 'gr', nome: 'Giorgio', cognome: 'Rinaldi', tipoOperaio: 'semplice' }
+      ],
+      profili: [
+        { userId: 'gr', skillCalcolate: [{ skillId: 'potatura_manuale', stelle: 2 }] }
+      ],
+      squadre: [{ caposquadraId: 'mb', operai: ['ip', 'ff', 'sm'] }],
+      assenze: [],
+      lavori: [
+        {
+          id: 'L-222',
+          nome: 'PROVA guasti #222',
+          tipoLavoro: 'Guasti',
+          stato: 'in_corso',
+          caposquadraId: 'mb',
+          dataInizio: new Date('2026-12-19T08:00:00+01:00'),
+          durataPrevista: 1,
+          prioritaOperativa: 'normale',
+          equipaggioGiorno: {
+            '2026-12-19': {
+              partecipazioni: [
+                { operaioId: 'ip', stato: 'previsto', origine: 'squadra' },
+                { operaioId: 'ff', stato: 'previsto', origine: 'squadra' },
+                { operaioId: 'sm', stato: 'previsto', origine: 'squadra' }
+              ]
+            }
+          }
+        },
+        {
+          id: 'L-ALTRO',
+          nome: 'Potatura Collina',
+          tipoLavoro: 'Potatura',
+          sottocategoriaCodice: 'potatura_manuale',
+          stato: 'in_corso',
+          operaioId: 'gr',
+          dataInizio: new Date('2026-12-19T08:00:00+01:00'),
+          durataPrevista: 1,
+          prioritaOperativa: 'scalabile'
+        }
+      ]
+    });
+    const msg = 'chi può sostituire Marco Bianchi?';
+    const enriched = enrichManodoperaGiornoForMessage(snap, msg);
+    const text = formatManodoperaGiornoQuickReply(enriched, msg);
+    expect(text).not.toMatch(/Popescu|Fontana|Moretti/);
+    expect(text).toMatch(/Prova Invito/);
+    expect(text).toMatch(/Prova Invito283/);
+    const nomi = (enriched.candidatiPerRuolo || []).map((c) => c.nome);
+    expect(nomi.join(' ')).not.toMatch(/Popescu|Fontana|Moretti/);
+    expect(nomi).toEqual(expect.arrayContaining(['Prova Invito', 'Prova Invito283']));
+  });
 });
