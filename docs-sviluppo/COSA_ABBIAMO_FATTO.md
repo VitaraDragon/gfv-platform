@@ -1,6 +1,18 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-21 — Tony: sostituti senza chi è già su quel lavoro.**
+**Ultimo aggiornamento documentazione: 2026-12-21 — Quaderno di campagna PR A: catasto, taratura, patentino, concimi.**
+
+## 2026-12-21 — Quaderno di campagna, PR A: dati mancanti per l'export completo
+
+Su `feature/quaderno-pr-a-dati-campi` da `origin/main` @ `4bd7064b`. PR verso develop. Solo dati e campi di inserimento: l'export Excel/PDF arriva nella PR B. Niente rules, migrazioni, deploy. Tutti i campi nuovi sono facoltativi; un documento vecchio si legge e si salva senza ricevere chiavi nuove.
+
+- **Terreni**: sezione richiudibile «Dati catastali» (Foglio, Particella, Subalterno, Codice del piano colturale (PCG)) nel form e in `terreni-test-bootstrap.html`. Elenchi separati da virgola; un elemento → valore singolo, più elementi → array come `pcg-apply`. Svuotare un campo in modifica lo toglie (`deleteField`). Helper puro `core/js/terreno-catasto-form.js` (`catastoPerForm`, `catastoDaForm`, `chiaviCatastoSvuotate`). Sempre visibile.
+- **Macchine**: gruppo `macchina-controllo-funzionale-group` diventa «Taratura dell'irroratrice» con `numeroAttestatoTaratura`, «Data ultimo controllo funzionale», `scadenzaTaratura` (suggerimento controllo + 3 anni con pulsante «Usa questa data», mai salvato da solo), `centroProvaTaratura`. Modello `Macchina` come `dataControlloFunzionale` (`hasOwnProperty`, Timestamp). Badge «Taratura scaduta» in elenco. Helper `modules/parco-macchine/lib/macchina-taratura.js`.
+- **Operai**: `scadenzaPatentino` (ISO, non valida → null) accanto al numero nella Scheda competenze, avviso «Patentino scaduto». `patchProfiloPatentino` e `saveProfiloManodoperaPatentino` hanno un parametro opzionale in coda; senza, la patch resta identica.
+- **Concimi**: per i fertilizzanti `tipoConcime` (organico/minerale) e `titoloN`/`titoloP2O5`/`titoloK2O` (0–100) in `prodotti-standalone.html` e nel bootstrap di test. Helper puro `modules/magazzino/services/concime-nutrienti.js` (`normalizzaTipoConcime`, `kgAzotoPerEttaro`, `campiConcimePerSalvataggio`); riquadro in `modules/magazzino/js/prodotto-concime-form.js`. Non fertilizzanti: nessun campo.
+- **Visibilità**: taratura, patentino e concimi seguono `campiFase3TrattamentiVisibiliAsync`; i dati catastali no.
+- **Miscela**: nessun cambio di interfaccia. Test che blocca il fertilizzante tra le opzioni della tendina; helper `shared/js/miscela-categorie.js` → `separaMiscelaDifesaNutrizione` (righe libere in difesa) per la PR B.
+- Test: `terreno-catasto-form`, `macchina-taratura`, `profilo-manodopera-patentino-scadenza`, `concime-nutrienti`, `miscela-categorie`; `modulo-trattamenti-gate` ammette `prodotto-concime-form.js`.
 
 ## 2026-12-21 — Tony: «chi può sostituire» non propone chi lavora già su quel lavoro
 

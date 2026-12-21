@@ -720,6 +720,27 @@
                     <small>Traccia i confini del terreno sulla mappa per calcolare automaticamente la superficie</small>
                 </div>
 
+                <details class="form-group" id="terreno-catasto-section">
+                    <summary style="cursor: pointer; font-weight: 600;">Dati catastali</summary>
+                    <div class="form-group" style="margin-top: 10px;">
+                        <label for="terreno-foglio">Foglio</label>
+                        <input type="text" id="terreno-foglio" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="terreno-particella">Particella</label>
+                        <input type="text" id="terreno-particella" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="terreno-subalterno">Subalterno</label>
+                        <input type="text" id="terreno-subalterno" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="terreno-id-pcg">Codice del piano colturale (PCG)</label>
+                        <input type="text" id="terreno-id-pcg" autocomplete="off">
+                    </div>
+                    <small>Se sono più di uno, separali con una virgola (es. 12, 13).</small>
+                </details>
+
                 <div class="form-group">
                     <label for="terreno-note">Note</label>
                     <textarea id="terreno-note" placeholder="Note aggiuntive sul terreno..."></textarea>
