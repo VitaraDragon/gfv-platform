@@ -8,7 +8,9 @@ import { mostraModuloDisattivo } from '../../../core/js/module-page-guard.js';
 import { bindReportPeriodo } from '../../report/js/report-periodo-binder.js';
 import { periodoBounds } from '../../report/js/report-periodo.js';
 import { htmlCellaAvvisi } from '../../../shared/js/registro-trattamenti-conformita.js';
+import { hasModuleAccessFromTenant } from '../../../core/utils/module-access-resolver.js';
 import {
+  campiFase3TrattamentiVisibili,
   esitoHubTrattamenti,
   exportRegistroUeVisibile,
   schedeEtichettaVisibili,
@@ -297,12 +299,31 @@ function metaExportHub(tenant) {
   };
 }
 
+function metaQuadernoHub(tenant) {
+  const etichetta = document.getElementById('period-label');
+  const periodo = periodoAttivo();
+  return {
+    tenant,
+    periodo: {
+      inizio: periodo.dal,
+      fine: periodo.al,
+      etichetta: etichetta ? String(etichetta.textContent || '').trim() : ''
+    }
+  };
+}
+
 async function collegaExportSeVisibile(tenant) {
   if (!exportRegistroUeVisibile(tenant)) return;
-  const { collegaExportRegistro } = await import('./registro-export-file.js');
+  const { collegaExportRegistro, collegaExportQuadernoCompleto } = await import('./registro-export-file.js');
   await collegaExportRegistro(document, {
     leggiRighe: () => righeMostrate(),
     leggiMeta: () => metaExportHub(tenant)
+  });
+  await collegaExportQuadernoCompleto(document, {
+    leggiRighe: () => righeNelPeriodo(),
+    leggiMeta: () => metaQuadernoHub(tenant),
+    fase3Visibile: campiFase3TrattamentiVisibili(tenant),
+    magazzinoAttivo: hasModuleAccessFromTenant(tenant, 'magazzino')
   });
 }
 

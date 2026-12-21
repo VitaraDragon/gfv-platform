@@ -109,7 +109,8 @@ function stileBordoSottile() {
 /**
  * Applica intestazione verde, righe alternate, wrap, freeze e filtro.
  * @param {object} ws worksheet ExcelJS
- * @param {{ preamboloRighe: number, headerRow: number, dataCount: number, colCount: number }} meta
+ * Una seconda tabella sullo stesso foglio (`aggiuntiva`) riceve solo lo stile: niente freeze, filtro e preambolo.
+ * @param {{ preamboloRighe: number, headerRow: number, dataCount: number, colCount: number, aggiuntiva?: boolean }} meta
  */
 export function applicaStileTabellaExcel(ws, meta) {
   const m = meta || {};
@@ -120,7 +121,7 @@ export function applicaStileTabellaExcel(ws, meta) {
   const chiaro = EXPORT_VERDE_CHIARO.replace('#', '');
   const border = stileBordoSottile();
 
-  for (let r = 1; r < headerRow; r += 1) {
+  for (let r = 1; r < headerRow && !m.aggiuntiva; r += 1) {
     const row = ws.getRow(r);
     row.font = { bold: true, size: 11 };
   }
@@ -155,6 +156,7 @@ export function applicaStileTabellaExcel(ws, meta) {
     }
   }
 
+  if (m.aggiuntiva) return;
   ws.views = [{ state: 'frozen', ySplit: headerRow }];
   const lastData = headerRow + dataCount;
   if (dataCount >= 0) {
@@ -165,11 +167,26 @@ export function applicaStileTabellaExcel(ws, meta) {
   }
 }
 
-async function scriviExcel(documento) {
+async function nuovoWorkbook() {
   if (typeof globalThis.ExcelJS === 'undefined') await caricaScript(SRC_EXCEL);
   if (typeof globalThis.ExcelJS === 'undefined') throw new Error('Excel non disponibile');
-  const wb = new globalThis.ExcelJS.Workbook();
-  const ws = wb.addWorksheet(documento.foglio || 'Export');
+  return new globalThis.ExcelJS.Workbook();
+}
+
+async function scaricaWorkbook(wb, nomeFile) {
+  const buf = await wb.xlsx.writeBuffer();
+  scaricaBlob(
+    new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }),
+    nomeFile + '.xlsx'
+  );
+}
+
+/**
+ * Preambolo, tabella con stile verde e righe di chiusura su un foglio.
+ * @param {object} ws worksheet ExcelJS
+ * @param {{ preambolo?: Array, intestazioni?: string[], righe?: Array<Array<*>>, chiusura?: string[] }} documento
+ */
+function riempiFoglioExcel(ws, documento) {
   (documento.preambolo || []).forEach((riga) => {
     const values = Array.isArray(riga) ? riga : [riga];
     ws.addRow(values);
@@ -188,11 +205,12 @@ async function scriviExcel(documento) {
   });
   ws.addRow([]);
   (documento.chiusura || []).forEach((riga) => ws.addRow([riga]));
-  const buf = await wb.xlsx.writeBuffer();
-  scaricaBlob(
-    new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }),
-    documento.nomeFile + '.xlsx'
-  );
+}
+
+async function scriviExcel(documento) {
+  const wb = await nuovoWorkbook();
+  riempiFoglioExcel(wb.addWorksheet(documento.foglio || 'Export'), documento);
+  await scaricaWorkbook(wb, documento.nomeFile);
 }
 
 /** Intestazioni brevi solo nel PDF se lo spazio non basta per le parole intere. */
@@ -208,7 +226,19 @@ export const INTESTAZIONI_PDF_BREVI = Object.freeze({
   'Prodotti usati': 'Prodotti usati',
   Patentino: 'Patentino',
   Macchina: 'Macchina',
-  'Dose/ha': 'Dose/ha'
+  'Dose/ha': 'Dose/ha',
+  Particella: 'Part.',
+  Subalterno: 'Sub.',
+  'Codice PCG': 'PCG',
+  'Titolo N (%)': 'N %',
+  'Titolo P2O5 (%)': 'P2O5 %',
+  'Titolo K2O (%)': 'K2O %',
+  'kg N totali': 'kg N',
+  'Macchina / attrezzo': 'Macchina',
+  'Giacenza a inizio periodo': 'Inizio periodo',
+  'Giacenza a fine periodo': 'Fine periodo',
+  'N. attestato taratura': 'N. attestato',
+  'Ultimo controllo funzionale': 'Ultimo controllo'
 });
 
 const ID_COLONNE_RIDUCIBILI_PDF = Object.freeze([
@@ -288,18 +318,25 @@ export function pesiColonnePdf(intestazioni, righe) {
  * @param {string[]} intestazioni
  * @param {Array<Array<*>>} righe
  * @param {number} usableMm
- * @param {{ colonne?: Array<{ id: string, etichetta: string }>, fontSize?: number }} [opzioni]
+ * `interi`: id di colonne (date, ore) che non scendono sotto il loro contenuto più lungo.
+ * @param {{ colonne?: Array<{ id: string, etichetta: string }>, fontSize?: number, interi?: string[] }} [opzioni]
  * @returns {{ intestazioni: string[], colW: number[] }}
  */
 export function larghezzeColonnePdfConMinIntestazione(doc, intestazioni, righe, usableMm, opzioni = {}) {
   const fontSize = (opzioni && opzioni.fontSize) || 7;
   const colonne = (opzioni && opzioni.colonne) || [];
+  const interi = (opzioni && opzioni.interi) || [];
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(fontSize);
   const misura = { getTextWidth: (s) => doc.getTextWidth(String(s == null ? '' : s)) };
+  const minContenuto = colonne.map((colonna) => {
+    if (!colonna || interi.indexOf(colonna.id) < 0) return 0;
+    const i = colonne.indexOf(colonna);
+    return (righe || []).reduce((max, riga) => Math.max(max, misura.getTextWidth((riga || [])[i]) + 1.6), 0);
+  });
 
   function prova(labels) {
-    const mins = labels.map((lab) => minLarghezzaIntestazionePdf(lab, misura));
+    const mins = labels.map((lab, i) => Math.max(minLarghezzaIntestazionePdf(lab, misura), minContenuto[i] || 0));
     const pesi = pesiColonnePdf(labels, righe || []);
     const n = labels.length;
     const sommaMin = mins.reduce((a, b) => a + b, 0);
@@ -345,34 +382,44 @@ export function larghezzeColonnePdfConMinIntestazione(doc, intestazioni, righe, 
   return { intestazioni: labels, colW: widths };
 }
 
-async function scriviPdf(documento) {
+async function nuovoPdf() {
   if (typeof window === 'undefined' || !window.jspdf) await caricaScript(SRC_PDF);
   if (typeof window === 'undefined' || !window.jspdf || !window.jspdf.jsPDF) {
     throw new Error('PDF non disponibile');
   }
   const { jsPDF } = window.jspdf;
-  const doc = new jsPDF({
+  return new jsPDF({
     orientation: 'landscape',
     unit: 'mm',
     format: 'a4'
   });
+}
+
+/**
+ * Disegno PDF condiviso (A4 orizzontale, stile verde GFV): riquadro titolo, tabelle, righe di testo.
+ * @param {object} doc jsPDF
+ */
+function creaDisegnoPdf(doc) {
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
   const margin = 10;
   const bottom = 14;
   const usable = pageWidth - margin * 2;
-  const layout = larghezzeColonnePdfConMinIntestazione(
-    doc,
-    documento.intestazioni || [],
-    documento.righe || [],
-    usable,
-    { colonne: documento.colonne, fontSize: 7 }
-  );
-  const intestazioni = layout.intestazioni;
-  const colW = layout.colW;
   const verde = hexToRgb(EXPORT_VERDE_GFV);
   const chiaro = hexToRgb(EXPORT_VERDE_CHIARO);
   let y = margin;
+  let intestazioni = [];
+  let colW = [];
+
+  function layoutTabella(labels, righe, colonne, interi) {
+    return larghezzeColonnePdfConMinIntestazione(
+      doc,
+      labels || [],
+      righe || [],
+      usable,
+      interi ? { colonne, fontSize: 7, interi } : { colonne, fontSize: 7 }
+    );
+  }
 
   function spazio(h) {
     if (y + h > pageHeight - bottom) {
@@ -453,55 +500,87 @@ async function scriviPdf(documento) {
     y += h;
   }
 
-  // Intestazione aziendale in riquadro
-  const preambolo = documento.preambolo || [];
-  const titoli = [documento.titolo || ''].concat(
-    preambolo.map((coppia) => (Array.isArray(coppia) ? coppia[0] + ': ' + coppia[1] : String(coppia)))
-  );
-  doc.setFontSize(9);
-  doc.setFont('helvetica', 'bold');
-  let boxH = 4;
-  const boxLines = [];
-  titoli.forEach((t, i) => {
-    const size = i === 0 ? 12 : 9;
-    doc.setFontSize(size);
-    const lines = doc.splitTextToSize(String(t || ''), usable - 4);
-    boxLines.push({ lines, size, bold: true });
-    boxH += lines.length * (size === 12 ? 5 : 4) + 1;
-  });
-  boxH += 2;
-  doc.setDrawColor(verde.r, verde.g, verde.b);
-  doc.setLineWidth(0.4);
-  doc.setFillColor(255, 255, 255);
-  doc.roundedRect(margin, y, usable, boxH, 1.5, 1.5, 'FD');
-  let ty = y + 5;
-  boxLines.forEach((bl) => {
-    doc.setFontSize(bl.size);
+  /** Riquadro verde: la prima riga è il titolo (12 pt), le altre 9 pt. */
+  function riquadro(titoli) {
+    doc.setFontSize(9);
     doc.setFont('helvetica', 'bold');
-    doc.setTextColor(0, 0, 0);
-    bl.lines.forEach((line) => {
-      doc.text(line, margin + 2, ty);
-      ty += bl.size === 12 ? 5 : 4;
+    let boxH = 4;
+    const boxLines = [];
+    titoli.forEach((t, i) => {
+      const size = i === 0 ? 12 : 9;
+      doc.setFontSize(size);
+      const lines = doc.splitTextToSize(String(t || ''), usable - 4);
+      boxLines.push({ lines, size, bold: true });
+      boxH += lines.length * (size === 12 ? 5 : 4) + 1;
     });
-    ty += 1;
-  });
-  y += boxH + 3;
-
-  disegnaIntestazione();
-  (documento.righe || []).forEach((riga, idx) => disegnaRiga(riga, idx));
-  y += 3;
-  // Nota SIAN e attribuzione Open Data: solo in chiusura sotto la tabella (niente piè di pagina).
-  (documento.chiusura || []).forEach((riga) => scriviRighe(riga, 8, false));
-
-  const pagine = doc.internal.getNumberOfPages();
-  for (let p = 1; p <= pagine; p += 1) {
-    doc.setPage(p);
-    doc.setFontSize(8);
-    doc.setFont('helvetica', 'normal');
-    doc.setTextColor(80, 80, 80);
-    doc.text('Pagina ' + p + ' di ' + pagine, pageWidth / 2, pageHeight - 6, { align: 'center' });
+    boxH += 2;
+    spazio(boxH);
+    doc.setDrawColor(verde.r, verde.g, verde.b);
+    doc.setLineWidth(0.4);
+    doc.setFillColor(255, 255, 255);
+    doc.roundedRect(margin, y, usable, boxH, 1.5, 1.5, 'FD');
+    let ty = y + 5;
+    boxLines.forEach((bl) => {
+      doc.setFontSize(bl.size);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(0, 0, 0);
+      bl.lines.forEach((line) => {
+        doc.text(line, margin + 2, ty);
+        ty += bl.size === 12 ? 5 : 4;
+      });
+      ty += 1;
+    });
+    y += boxH + 3;
   }
 
+  function tabella(layout, righe) {
+    intestazioni = layout.intestazioni;
+    colW = layout.colW;
+    disegnaIntestazione();
+    (righe || []).forEach((riga, idx) => disegnaRiga(riga, idx));
+  }
+
+  function nuovaPagina() {
+    doc.addPage();
+    y = margin;
+  }
+
+  function numeraPagine() {
+    const pagine = doc.internal.getNumberOfPages();
+    for (let p = 1; p <= pagine; p += 1) {
+      doc.setPage(p);
+      doc.setFontSize(8);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(80, 80, 80);
+      doc.text('Pagina ' + p + ' di ' + pagine, pageWidth / 2, pageHeight - 6, { align: 'center' });
+    }
+  }
+
+  return {
+    layoutTabella,
+    riquadro,
+    tabella,
+    scriviRighe,
+    nuovaPagina,
+    numeraPagine,
+    avanza: (mm) => { y += mm; }
+  };
+}
+
+async function scriviPdf(documento) {
+  const doc = await nuovoPdf();
+  const disegno = creaDisegnoPdf(doc);
+  const layout = disegno.layoutTabella(documento.intestazioni, documento.righe, documento.colonne);
+  // Intestazione aziendale in riquadro
+  const preambolo = documento.preambolo || [];
+  disegno.riquadro([documento.titolo || ''].concat(
+    preambolo.map((coppia) => (Array.isArray(coppia) ? coppia[0] + ': ' + coppia[1] : String(coppia)))
+  ));
+  disegno.tabella(layout, documento.righe);
+  disegno.avanza(3);
+  // Nota SIAN e attribuzione Open Data: solo in chiusura sotto la tabella (niente piè di pagina).
+  (documento.chiusura || []).forEach((riga) => disegno.scriviRighe(riga, 8, false));
+  disegno.numeraPagine();
   scaricaBlob(doc.output('blob'), documento.nomeFile + '.pdf');
 }
 
@@ -712,4 +791,142 @@ export async function collegaExportRegistroSuPulsantiBase(doc, api) {
     else await scriviExcel(documento);
   };
   collegaPulsanti(doc, 'btn-export-base-excel', 'btn-export-base-pdf', esegui, api);
+}
+
+export const TESTO_ATTESA_QUADERNO = 'Preparo il quaderno…';
+const COLONNE_PDF_INTERE = ['data', 'ora', 'controllo', 'scadenza', 'controlloFunzionale'];
+export const TESTO_ERRORE_QUADERNO = 'Non sono riuscito a preparare il quaderno, riprova';
+
+function righeIntestazioneQuaderno(meta) {
+  const m = meta || {};
+  const out = [];
+  if (testo(m.azienda)) out.push(['Azienda', testo(m.azienda)]);
+  if (testo(m.periodo)) out.push(['Periodo', testo(m.periodo)]);
+  return out;
+}
+
+/**
+ * Excel del quaderno completo: un foglio per sezione, nello stesso ordine del PDF.
+ * @param {{ fogli: object[] }} quaderno da costruisciQuadernoCompleto
+ * @param {{ azienda?: string, periodo?: string, nomeFile: string }} meta
+ */
+export async function scaricaQuadernoCompletoExcel(quaderno, meta) {
+  const wb = await nuovoWorkbook();
+  ((quaderno && quaderno.fogli) || []).forEach((foglio) => {
+    const ws = wb.addWorksheet(foglio.titolo);
+    const preambolo = [[foglio.titolo]].concat(righeIntestazioneQuaderno(meta));
+    if (foglio.nota) preambolo.push([foglio.nota]);
+    riempiFoglioExcel(ws, {
+      preambolo,
+      intestazioni: foglio.intestazioni,
+      righe: foglio.righe,
+      chiusura: []
+    });
+    (foglio.tabelleExtra || []).forEach((extra) => {
+      ws.addRow([extra.titolo]).font = { bold: true, size: 11 };
+      if (extra.nota) ws.addRow([extra.nota]);
+      const headerRow = ws.rowCount + 1;
+      ws.addRow(extra.intestazioni || []);
+      (extra.righe || []).forEach((riga) => ws.addRow(riga));
+      applicaStileTabellaExcel(ws, {
+        headerRow,
+        dataCount: (extra.righe || []).length,
+        colCount: Math.max(1, (extra.intestazioni || []).length),
+        aggiuntiva: true
+      });
+      ws.addRow([]);
+    });
+    (foglio.chiusura || []).forEach((riga) => ws.addRow([riga]));
+  });
+  await scaricaWorkbook(wb, (meta && meta.nomeFile) || 'quaderno-di-campagna');
+}
+
+/**
+ * PDF del quaderno completo: ogni sezione parte su pagina nuova con il suo titolo.
+ * @param {{ fogli: object[] }} quaderno da costruisciQuadernoCompleto
+ * @param {{ azienda?: string, periodo?: string, nomeFile: string }} meta
+ */
+export async function scaricaQuadernoCompletoPdf(quaderno, meta) {
+  const doc = await nuovoPdf();
+  const disegno = creaDisegnoPdf(doc);
+  ((quaderno && quaderno.fogli) || []).forEach((foglio, indice) => {
+    if (indice > 0) disegno.nuovaPagina();
+    disegno.riquadro([foglio.titolo].concat(
+      righeIntestazioneQuaderno(meta).map((coppia) => coppia[0] + ': ' + coppia[1])
+    ));
+    if (foglio.nota) {
+      disegno.scriviRighe(foglio.nota, 9, false);
+      disegno.avanza(1);
+    }
+    disegno.tabella(disegno.layoutTabella(foglio.intestazioni, foglio.righe, foglio.colonne, COLONNE_PDF_INTERE), foglio.righe);
+    (foglio.tabelleExtra || []).forEach((extra) => {
+      disegno.avanza(4);
+      disegno.scriviRighe(extra.titolo, 10, true);
+      if (extra.nota) disegno.scriviRighe(extra.nota, 9, false);
+      disegno.avanza(1);
+      disegno.tabella(disegno.layoutTabella(extra.intestazioni, extra.righe, extra.colonne, COLONNE_PDF_INTERE), extra.righe);
+    });
+    if ((foglio.chiusura || []).length) {
+      disegno.avanza(3);
+      foglio.chiusura.forEach((riga) => disegno.scriviRighe(riga, 8, false));
+    }
+  });
+  disegno.numeraPagine();
+  scaricaBlob(doc.output('blob'), ((meta && meta.nomeFile) || 'quaderno-di-campagna') + '.pdf');
+}
+
+/**
+ * Pulsanti del quaderno di campagna completo nell'hub. Il chiamante li collega solo con il gate del registro UE.
+ * @param {Document} doc
+ * @param {{ leggiRighe: () => object[], leggiMeta: () => Promise<object>|object, fase3Visibile?: boolean,
+ *   magazzinoAttivo?: boolean, onAvviso?: (msg: string, tipo?: string) => void }} api
+ */
+export async function collegaExportQuadernoCompleto(doc, api) {
+  const root = doc || document;
+  const esegui = async (formato) => {
+    const [{ leggiDatiQuaderno }, { costruisciQuadernoCompleto, nomeFileQuaderno }] = await Promise.all([
+      import('../services/quaderno-completo-lettura.js'),
+      import('../services/quaderno-completo-export.js')
+    ]);
+    const meta = (api && api.leggiMeta ? await api.leggiMeta() : {}) || {};
+    const periodo = meta.periodo || {};
+    const dati = await leggiDatiQuaderno({
+      righeRegistro: (api && api.leggiRighe ? api.leggiRighe() : []) || [],
+      tenant: meta.tenant,
+      fase3Visibile: !!(api && api.fase3Visibile),
+      magazzinoAttivo: !(api && api.magazzinoAttivo === false)
+    });
+    const oggi = new Date();
+    const quaderno = costruisciQuadernoCompleto(dati, { periodo, dataGenerazione: oggi, oggi });
+    const intestazione = {
+      azienda: dati.azienda.ragioneSociale,
+      periodo: periodo.etichetta,
+      nomeFile: nomeFileQuaderno(dati.azienda.ragioneSociale, periodo.etichetta)
+    };
+    if (formato === 'pdf') await scaricaQuadernoCompletoPdf(quaderno, intestazione);
+    else await scaricaQuadernoCompletoExcel(quaderno, intestazione);
+  };
+  const bind = (el, formato) => {
+    if (!el) return;
+    impostaVisibilitaPulsanteExport(el, true);
+    if (el.dataset.exportCollegato === '1') return;
+    el.dataset.exportCollegato = '1';
+    el.addEventListener('click', async () => {
+      if (el.disabled) return;
+      const etichetta = el.textContent;
+      el.disabled = true;
+      el.textContent = TESTO_ATTESA_QUADERNO;
+      try {
+        await esegui(formato);
+      } catch (err) {
+        console.error('[quaderno-export]', err);
+        avvisaExport(api, TESTO_ERRORE_QUADERNO, 'error');
+      } finally {
+        el.disabled = false;
+        el.textContent = etichetta;
+      }
+    });
+  };
+  bind(root.getElementById('btn-export-quaderno-excel'), 'excel');
+  bind(root.getElementById('btn-export-quaderno-pdf'), 'pdf');
 }
