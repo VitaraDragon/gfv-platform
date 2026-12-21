@@ -110,15 +110,16 @@ export async function saveProfiloManodoperaSkillDichiarate(userId, payload, tena
 }
 
 /**
- * Salva solo il numero patentino. Non sovrascrive skillDichiarate, notaProfilo, skillCalcolate.
+ * Salva solo il patentino (numero e, se passata, scadenza). Non sovrascrive skillDichiarate, notaProfilo, skillCalcolate.
  * Lettura: manager/admin, oppure il proprio documento. Il numero patentino degli altri non è leggibile.
  * @param {string} userId
  * @param {unknown} numeroPatentino
  * @param {string} aggiornatoDa
  * @param {string} [tenantId]
+ * @param {unknown} [scadenzaPatentino] - YYYY-MM-DD; se omessa la scadenza salvata non cambia
  * @returns {Promise<void>}
  */
-export async function saveProfiloManodoperaPatentino(userId, numeroPatentino, aggiornatoDa, tenantId = null) {
+export async function saveProfiloManodoperaPatentino(userId, numeroPatentino, aggiornatoDa, tenantId = null, scadenzaPatentino) {
   const tid = tenantId || getCurrentTenantId();
   if (!tid || !userId) {
     throw new Error('tenantId e userId obbligatori');
@@ -128,7 +129,7 @@ export async function saveProfiloManodoperaPatentino(userId, numeroPatentino, ag
   }
 
   const patch = {
-    ...patchProfiloPatentino(userId, numeroPatentino, aggiornatoDa),
+    ...patchProfiloPatentino(userId, numeroPatentino, aggiornatoDa, scadenzaPatentino),
     aggiornatoIl: serverTimestamp()
   };
   const existing = await getDocumentData(COLLECTION_NAME, userId, tid);

@@ -184,6 +184,31 @@
                         <span class="form-hint">Giorni prima della raccolta consentita (es. 30).</span>
                     </div>
                 </div>
+                <div id="prodotto-concime-group" hidden>
+                    <div class="form-group">
+                        <label for="prodotto-tipo-concime">Tipo di concime</label>
+                        <select id="prodotto-tipo-concime">
+                            <option value="">— Non indicato —</option>
+                            <option value="organico">Organico (letame, liquame, digestato, compost)</option>
+                            <option value="minerale">Minerale (chimico, compresi i fogliari)</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prodotto-titolo-n">Azoto N %</label>
+                            <input type="number" id="prodotto-titolo-n" min="0" max="100" step="0.01" placeholder="Es. 46">
+                        </div>
+                        <div class="form-group">
+                            <label for="prodotto-titolo-p2o5">Fosforo P₂O₅ %</label>
+                            <input type="number" id="prodotto-titolo-p2o5" min="0" max="100" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="prodotto-titolo-k2o">Potassio K₂O %</label>
+                            <input type="number" id="prodotto-titolo-k2o" min="0" max="100" step="0.01">
+                        </div>
+                    </div>
+                    <span class="form-hint">Facoltativi. Servono per contare l'azoto distribuito (Direttiva Nitrati).</span>
+                </div>
                 <div class="form-group">
                     <label for="prodotto-note">Note</label>
                     <textarea id="prodotto-note" placeholder="Note..."></textarea>
@@ -205,6 +230,13 @@
     <!-- Modulo di pagina: attende GFVStandaloneReady poi logica prodotti -->
     <script type="module">
         import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, doc, getDoc, addDoc, updateDoc, query, orderBy, serverTimestamp } from '../../../core/services/firebase-service.js';
+        import { campiConcimePerSalvataggio } from '../services/concime-nutrienti.js';
+        import {
+            collegaConcimeAlForm,
+            campiConcimeAttivi,
+            scriviConcimeNelForm,
+            leggiConcimeDalForm
+        } from '../js/prodotto-concime-form.js';
 
         try {
             await window.GFVStandaloneReady;
@@ -250,6 +282,7 @@
                 document.getElementById('filter-categoria').onchange = renderProdotti;
                 document.getElementById('filter-search').oninput = renderProdotti;
                 document.getElementById('prodotto-form').onsubmit = saveProdotto;
+                await collegaConcimeAlForm();
                 await loadProdotti();
             } catch (e) {
                 console.error(e);
@@ -392,6 +425,7 @@
             document.getElementById('prodotto-dosaggio-max').value = p.dosaggioMax != null ? p.dosaggioMax : '';
             document.getElementById('prodotto-giorni-carenza').value = p.giorniCarenza != null ? p.giorniCarenza : '';
             document.getElementById('prodotto-note').value = p.note || '';
+            scriviConcimeNelForm(p);
             document.getElementById('prodotto-modal').classList.add('active');
         };
 
@@ -424,6 +458,7 @@
             document.getElementById('prodotto-dosaggio-min').value = '';
             document.getElementById('prodotto-dosaggio-max').value = '';
             document.getElementById('prodotto-giorni-carenza').value = '';
+            scriviConcimeNelForm(null);
             document.getElementById('prodotto-modal').classList.add('active');
         }
 
@@ -457,6 +492,10 @@
                 attivo: true
             };
             if (!data.nome) { showAlert('Nome obbligatorio.', 'error'); return; }
+            if (campiConcimeAttivi()) {
+                const esistente = id ? prodotti.find(x => x.id === id) : null;
+                Object.assign(data, campiConcimePerSalvataggio(leggiConcimeDalForm(), esistente, data.categoria));
+            }
             try {
                 if (id) {
                     await updateDoc(doc(db, 'tenants', currentTenantId, 'prodotti', id), { ...data, updatedAt: serverTimestamp() });

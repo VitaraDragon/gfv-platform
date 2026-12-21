@@ -10,6 +10,35 @@
 import { showAlert } from './terreni-utils.js';
 import { isVoceTutti } from './terreni-categorie-colture.js';
 import { raggruppaCategorie, trovaCategoriaPerColtura, dedupePerNome } from './catalogo-dedupe.js';
+import { catastoPerForm, catastoDaForm, chiaviCatastoSvuotate } from './terreno-catasto-form.js';
+
+const CAMPI_CATASTO_FORM = {
+    foglio: 'terreno-foglio',
+    particella: 'terreno-particella',
+    subalterno: 'terreno-subalterno',
+    idPcg: 'terreno-id-pcg'
+};
+
+function scriviCatastoNelForm(terreno) {
+    const valori = catastoPerForm(terreno);
+    let presenti = false;
+    for (const [chiave, id] of Object.entries(CAMPI_CATASTO_FORM)) {
+        const input = document.getElementById(id);
+        if (input) input.value = valori[chiave];
+        if (valori[chiave]) presenti = true;
+    }
+    const sezione = document.getElementById('terreno-catasto-section');
+    if (sezione) sezione.open = presenti;
+}
+
+function leggiCatastoDalForm() {
+    const valori = {};
+    for (const [chiave, id] of Object.entries(CAMPI_CATASTO_FORM)) {
+        const input = document.getElementById(id);
+        valori[chiave] = input ? input.value : '';
+    }
+    return catastoDaForm(valori);
+}
 
 // ============================================
 // FUNZIONI EVENT HANDLERS
@@ -104,6 +133,7 @@ export async function openTerrenoModal(
             
             const noteInput = document.getElementById('terreno-note');
             if (noteInput) noteInput.value = terreno.note || '';
+            scriviCatastoNelForm(terreno);
             
             // Carica tipo possesso e campi affitto
             const tipoPossesso = terreno.tipoPossesso || 'proprieta';
@@ -168,6 +198,7 @@ export async function openTerrenoModal(
         if (tipoCampoSelect) tipoCampoSelect.value = '';
         const tipoPossessoSelect = document.getElementById('terreno-tipo-possesso');
         if (tipoPossessoSelect) tipoPossessoSelect.value = 'proprieta';
+        scriviCatastoNelForm(null);
         
         if (toggleDataScadenzaAffittoCallback) {
             toggleDataScadenzaAffittoCallback(); // Nascondi campi affitto
@@ -263,7 +294,8 @@ export async function handleSaveTerreno(
     const canoneInput = document.getElementById('terreno-canone-affitto');
     const canoneAffitto = canoneInput ? canoneInput.value : '';
     
-    const { serverTimestamp, Timestamp, doc, setDoc, addDoc, collection, getDocs, query, where, updateDoc } = await import('../services/firebase-service.js');
+    const { serverTimestamp, Timestamp, doc, setDoc, addDoc, collection, getDocs, query, where, updateDoc, deleteField } = await import('../services/firebase-service.js');
+    const catasto = leggiCatastoDalForm();
     
     // Prepara dati terreno
     const terrenoData = {
@@ -274,6 +306,7 @@ export async function handleSaveTerreno(
         tipoCampo: tipoCampo,
         note: note || null,
         tipoPossesso: tipoPossesso || 'proprieta',
+        ...catasto,
         updatedAt: serverTimestamp()
     };
     
@@ -427,6 +460,9 @@ export async function handleSaveTerreno(
                 cleanedData.colturaDal = effetti.storico.colturaDal;
                 cleanedData.storicoColture = effetti.storico.storicoColture;
                 if (effetti.storico.colturaCategoria) cleanedData.colturaCategoria = effetti.storico.colturaCategoria;
+            }
+            for (const chiave of chiaviCatastoSvuotate(esistente, catasto)) {
+                cleanedData[chiave] = deleteField();
             }
             const terrenoRef = doc(terreniCollection, state.currentTerrenoId);
             await setDoc(terrenoRef, cleanedData, { merge: true });
