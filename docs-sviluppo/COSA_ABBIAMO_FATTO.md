@@ -1,6 +1,13 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-19 — Tony: sostituire caposquadra e doppio punto magazzino.**
+**Ultimo aggiornamento documentazione: 2026-12-21 — Tony: sostituti senza chi è già su quel lavoro.**
+
+## 2026-12-21 — Tony: «chi può sostituire» non propone chi lavora già su quel lavoro
+
+Su `fix/tony-sostituti-gia-assegnati` da `origin/develop`. PR verso develop. Functions in codice senza deploy (`tonyAsk` / `tonyAskStream` restano da autorizzare a parte). Niente rules, indici, Stripe, `simulator/manifest.json`.
+
+- «Chi può sostituire …?» non elenca più come liberi o spostabili gli operai già assegnati al lavoro della persona da coprire (squadra, previsti, attivi, sostituti). Restano i veri liberi, le stelline (0 = nessuna stella) e gli spostabili da un altro lavoro.
+- Test: `tony-manodopera-giorno-data-candidati`.
 
 ## 2026-12-19 — Tony: «chi può sostituire» un caposquadra e doppio punto magazzino
 
