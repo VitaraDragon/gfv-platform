@@ -54,6 +54,19 @@ import {
     isModuloTrattamentiAttivoAsync,
     valutaAllineamentoTrattamentoCollegato
 } from '../../../shared/js/modulo-trattamenti-gate.js';
+import {
+    aggiornaCampoVolumeIrrigazione,
+    campiVolumeIrrigazione,
+    installaCampoVolumeIrrigazione,
+    scriviVolumeIrrigazioneNelForm
+} from '../../../shared/js/irrigazione-volume-form.js';
+
+const CAMPO_VOLUME_IRRIGAZIONE_LAVORO = {
+    formId: 'lavoro-form',
+    tipoSelectIds: ['lavoro-tipo-lavoro'],
+    gruppoId: 'lavoro-volume-irrigazione-group',
+    idsCambio: ['lavoro-categoria-principale', 'lavoro-sottocategoria']
+};
 
 async function caricaProdottiMiscela() {
     const terrenoId = document.getElementById('lavoro-terreno')?.value || '';
@@ -101,6 +114,7 @@ async function avvisiLavoroAllApertura(sessione) {
 
 /** Miscela, semaforo e carenza partono a modale già aperto. Un errore non lo chiude. */
 function avviaCalcoliAperturaLavoro(miscela, sessione) {
+    installaCampoVolumeIrrigazione(CAMPO_VOLUME_IRRIGAZIONE_LAVORO);
     // Prima i valori salvati (prodotto/dose/avversità): non dipendono da magazzino/etichetta.
     installaMiscelaLavoro();
     if (miscela) {
@@ -528,7 +542,7 @@ function lavoroSalvatoSenzaModifiche(originale, lavoroData, dataInizioIso) {
     const campi = [
         'nome', 'terrenoId', 'tipoLavoro', 'durataPrevista', 'stato', 'note', 'prodottiUsatiTesto',
         'caposquadraId', 'operaioId', 'macchinaId', 'attrezzoId', 'operatoreMacchinaId',
-        'pianificazioneId'
+        'pianificazioneId', 'volumeM3'
     ];
     for (const campo of campi) {
         if (campoSalvatoConfronto(originale[campo]) !== campoSalvatoConfronto(lavoroData[campo])) {
@@ -1395,6 +1409,7 @@ export async function openModificaModal(
     if (lavoroNoteInput) lavoroNoteInput.value = lavoro.note || '';
     const prodottiUsatiInput = document.getElementById('lavoro-prodotti-usati');
     if (prodottiUsatiInput) prodottiUsatiInput.value = lavoro.prodottiUsatiTesto || '';
+    scriviVolumeIrrigazioneNelForm('lavoro-volume-irrigazione', lavoro);
     applicaStatoModificaInSelect(lavoroStatoSelect, lavoro.stato);
     if ((lavoro.stato || '') === 'sospeso') {
         applySospensioneCausaToForm(lavoro.sospensioneCausa);
@@ -1522,6 +1537,7 @@ export async function openModificaModal(
                 if (anteprima) anteprima.textContent = testoAnteprimaMiscela(lavoro.miscelaPrevista);
             }
         }
+        aggiornaCampoVolumeIrrigazione(CAMPO_VOLUME_IRRIGAZIONE_LAVORO);
         syncRequiredConVisibilita(document.getElementById('lavoro-form'));
     }, 350);
 }
@@ -2602,6 +2618,12 @@ export async function salvaLavoroCorpo(
     const lavoroOriginaleIniziale = lavoroIdSalvataggio
         ? (state.lavoriList || []).find((l) => l.id === lavoroIdSalvataggio) || null
         : null;
+    const volumeIrrigazioneValore = document.getElementById('lavoro-volume-irrigazione')?.value;
+    const volumeIrrigazioneControllo = campiVolumeIrrigazione({ tipoLavoro, valore: volumeIrrigazioneValore });
+    if (volumeIrrigazioneControllo.errore) {
+        showAlert(volumeIrrigazioneControllo.errore, 'error');
+        return;
+    }
     // I campi macchina si leggono ora: un await successivo può riaprire il modale e svuotare i select.
     const macchineScelte = {
         macchinaId: valoreMacchinaScelto('lavoro-trattore', lavoroOriginaleIniziale?.macchinaId),
@@ -2686,6 +2708,12 @@ export async function salvaLavoroCorpo(
             aggiornatoIl: serverTimestamp(),
             pianificazioneId: pianificazioneId || null // Collegamento a pianificazione impianto
         };
+        Object.assign(lavoroData, campiVolumeIrrigazione({
+            tipoLavoro,
+            valore: volumeIrrigazioneValore,
+            originale: lavoroOriginaleIniziale,
+            eliminaCampo: deleteField
+        }).campi);
 
         if (sospensionePlan.fields && sospensionePlan.fields.clearSospensione) {
             lavoroData.sospensioneCausa = deleteField();

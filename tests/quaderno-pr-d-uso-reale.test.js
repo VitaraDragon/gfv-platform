@@ -130,12 +130,13 @@ describe('1. il quaderno aspetta il registro', () => {
     });
   });
 
-  it('hub: pulsanti in attesa dopo il collegamento, liberi solo dopo la lettura del registro', () => {
+  it('hub: pulsanti in attesa prima del collegamento, liberi solo dopo la lettura del registro', () => {
     const js = readFileSync(join(process.cwd(), 'modules/trattamenti/js/hub-trattamenti-page.js'), 'utf8');
     expect(js).toContain('attendiDati: attendiRegistro');
     const attesa = js.indexOf('impostaAttesaPulsantiExport(document, true)');
-    const collega = js.indexOf('collegaExportQuadernoCompleto(document');
-    expect(attesa).toBeGreaterThan(collega);
+    const collega = js.indexOf('collegaExportRegistro(document');
+    expect(attesa).toBeGreaterThan(-1);
+    expect(attesa).toBeLessThan(collega);
     const lettura = js.indexOf('tutteLeRighe = await risolviOperatoriHub(await leggiRegistroUnico())');
     const risolto = js.indexOf('registroPronto.risolvi(letto)');
     expect(risolto).toBeGreaterThan(lettura);

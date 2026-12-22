@@ -442,8 +442,8 @@ describe('quaderno completo — retrocompatibilità, periodo, stoccaggio', () =>
 describe('hub: pulsanti e gate', () => {
   it('pulsanti nascosti di default, collegati solo dietro il gate del registro UE', () => {
     const html = readFileSync(join(process.cwd(), 'modules/trattamenti/views/trattamenti-hub-standalone.html'), 'utf8');
-    expect(html).toContain('id="btn-export-quaderno-excel" hidden>Quaderno di campagna completo (Excel)</button>');
-    expect(html).toContain('id="btn-export-quaderno-pdf" hidden>Quaderno di campagna completo (PDF)</button>');
+    expect(html).toContain('id="btn-export-quaderno-excel" hidden disabled>Quaderno di campagna completo (Excel)</button>');
+    expect(html).toContain('id="btn-export-quaderno-pdf" hidden disabled>Quaderno di campagna completo (PDF)</button>');
     const js = readFileSync(join(process.cwd(), 'modules/trattamenti/js/hub-trattamenti-page.js'), 'utf8');
     const gate = js.indexOf('if (!exportRegistroUeVisibile(tenant)) return;');
     expect(gate).toBeGreaterThan(-1);

@@ -1426,6 +1426,11 @@
                     <p id="lavoro-registro-avviso" style="color:#8a5a00;font-size:13px;"></p>
                 </div>
 
+                <div class="form-group" id="lavoro-volume-irrigazione-group" style="display: none;">
+                    <label for="lavoro-volume-irrigazione">Acqua distribuita (m³)</label>
+                    <input type="number" id="lavoro-volume-irrigazione" min="0" step="any" inputmode="decimal" placeholder="Facoltativo, metri cubi">
+                </div>
+
                 <div class="form-group">
                     <label for="lavoro-note">Note</label>
                     <textarea id="lavoro-note" placeholder="Note aggiuntive sul lavoro (opzionale)"></textarea>
@@ -1809,7 +1814,7 @@
             closeTipoLavoroModal as closeTipoLavoroModalModule,
             handleSalvaTipoLavoro as handleSalvaTipoLavoroModule,
             syncLavoroSospensioneFields as syncLavoroSospensioneFieldsModule
-        } from './js/gestione-lavori-events.js?v=2026-10-18b';
+        } from './js/gestione-lavori-events.js?v=2026-12-22a';
 
         import {
             initGestioneLavoriAssenzeUi,

@@ -16,7 +16,7 @@ import { separaMiscelaDifesaNutrizione } from '../../../shared/js/miscela-catego
 import { testoAttribuzioneOpenData } from '../../../shared/js/registro-trattamenti-fonte.js';
 import { normalizeCategoriaProdottoId } from '../../magazzino/config/categorie-prodotto.js';
 import { kgAzotoPerEttaro, normalizzaTipoConcime, normalizzaTitolo } from '../../magazzino/services/concime-nutrienti.js';
-import { isTipoIrrigazione } from '../../orticole/models/OrticolaIrrigazione.js';
+import { isTipoIrrigazione, volumeM3DaRecord } from '../../orticole/models/OrticolaIrrigazione.js';
 import { taraturaScaduta } from '../../parco-macchine/lib/macchina-taratura.js';
 import { etichettaOperatoreLista } from '../../../shared/js/registro-operatore.js';
 import { categoriaDaMappa, dataIsoRegistro, filtraRegistroUnico } from './registro-unico.js';
@@ -76,6 +76,12 @@ export const NOTA_MAGAZZINO_NON_IN_USO = 'Magazzino non in uso';
 export const VOCE_SEZIONI_OMESSE = 'Sezioni senza dati nel periodo (non aggiunte come fogli)';
 
 export const TUTTE_LE_SEZIONI_CON_DATI = 'Tutte le sezioni hanno dati';
+
+export const VOCE_IRRIGAZIONI_SENZA_VOLUME = 'Irrigazioni senza volume d\'acqua';
+
+export const VOCE_DA_SISTEMARE = 'Da sistemare';
+
+export const TESTO_SISTEMA_TIPO_CONCIME = 'Indicare organico o minerale nel prodotto in Magazzino oppure usare il tipo di lavoro «Concimazione organica» / «Concimazione minerale»';
 
 const RE_PRODOTTI_AGRICOLI = /post[\s-]?raccolta|derrat/i;
 const RE_SEMENTI = /concia|sement/i;
@@ -334,6 +340,7 @@ function interventiNelPeriodo(dati, ctx) {
       macchinaId: lavoro.macchinaId,
       attrezzoId: lavoro.attrezzoId,
       ore: numero(lavoro.oreTotali),
+      volumeM3: volumeM3DaRecord(lavoro),
       note: testo(lavoro.note)
     });
   });
@@ -353,6 +360,7 @@ function interventiNelPeriodo(dati, ctx) {
       macchinaId: att.macchinaId,
       attrezzoId: att.attrezzoId,
       ore: numero(att.oreNette) || null,
+      volumeM3: volumeM3DaRecord(att),
       note: testo(att.note)
     });
   });
@@ -403,13 +411,14 @@ function foglioIrrigazioni(interventi, dati, ctx) {
     .map((i) => {
       const rec = perChiave.get(i.fonte + ':' + i.id) || null;
       if (rec) usati.add(rec);
+      const delRecord = volumeM3DaRecord(rec);
       return {
         dataIso: i.dataIso,
         terrenoId: i.terrenoId,
         terrenoNome: i.terrenoNome,
         coltura: colturaTerreno(i, ctx),
         tipoLavoro: i.tipoLavoro,
-        volume: rec ? numero(rec.volumeM3) : null,
+        volume: delRecord != null ? delRecord : i.volumeM3,
         ore: i.ore,
         operatore: operatore(i.operatore, ctx),
         note: i.note || testo(rec && rec.note)
@@ -425,7 +434,7 @@ function foglioIrrigazioni(interventi, dati, ctx) {
       terrenoNome: '',
       coltura: '',
       tipoLavoro: testo(rec.tipoLavoro),
-      volume: numero(rec.volumeM3),
+      volume: volumeM3DaRecord(rec),
       ore: null,
       operatore: '',
       note: testo(rec.note)
@@ -441,7 +450,9 @@ function foglioIrrigazioni(interventi, dati, ctx) {
     operatore: v.operatore,
     note: v.note
   }, v.terrenoId, ctx)));
-  return foglio('irrigazioni', COLONNE_IRRIGAZIONI, righe);
+  const f = foglio('irrigazioni', COLONNE_IRRIGAZIONI, righe);
+  f.senzaVolume = voci.filter((v) => v.volume == null).length;
+  return f;
 }
 
 /**
@@ -544,13 +555,16 @@ export function tipoConcimeDaLavoro(tipoLavoro) {
   return null;
 }
 
+/** Ettari con al massimo 4 decimali, come formatEttari. */
+const DECIMALI_ETTARI = 4;
+
 /** Superficie della concimazione; se manca o è 0, quella del terreno. Altrimenti nessun valore. */
 function superficieConcimazione(rec, ctx) {
   const propria = numero(rec.superficieHa);
-  if (propria != null && propria > 0) return propria;
+  if (propria != null && propria > 0) return arrotonda(propria, DECIMALI_ETTARI);
   const terreno = ctx.terreniById.get(testo(rec.terrenoId));
   const delTerreno = numero(terreno && terreno.superficie);
-  return delTerreno != null && delTerreno > 0 ? delTerreno : null;
+  return delTerreno != null && delTerreno > 0 ? arrotonda(delTerreno, DECIMALI_ETTARI) : null;
 }
 
 /** Una voce per prodotto. Le concimazioni senza prodotti restano, con prodotto «—». */
@@ -641,9 +655,10 @@ function rigaTotale(colonne, totale, conZvn) {
   });
 }
 
-function foglioFertilizzazione(id, colonne, voci, conZvn) {
+/** I totali per ettaro contano solo le voci di `vociTotali` (di norma tutte). */
+function foglioFertilizzazione(id, colonne, voci, conZvn, vociTotali = voci) {
   const righe = voci.map((v) => riga(colonne, v.oggetto));
-  const totali = totaliAzotoPerTerreno(voci);
+  const totali = totaliAzotoPerTerreno(vociTotali);
   totali.forEach((t) => righe.push(rigaTotale(colonne, t, conZvn)));
   const f = foglio(id, colonne, righe, { nota: voci.length ? '' : NOTE_FOGLIO_VUOTO[id] });
   f.totali = totali;
@@ -915,10 +930,14 @@ function foglioInformazioni(dati, meta, conteggi, sezioni) {
     ['Prodotti di difesa senza numero di registrazione', conteggi.senzaNumeroRegistrazione],
     ['Lavorazioni di campo', conteggi.eventi],
     ['Concimazioni', conteggi.concimazioni],
-    ['Fertilizzanti senza tipo (organico o minerale da indicare)', conteggi.senzaTipo],
+    ['Fertilizzanti senza tipo (organico o minerale da indicare)', conteggi.senzaTipo]
+  );
+  if (conteggi.senzaTipo > 0) voci.push([VOCE_DA_SISTEMARE, TESTO_SISTEMA_TIPO_CONCIME]);
+  voci.push(
     ['kg di azoto organico per ettaro, massimo per terreno', conteggi.maxKgNHa],
     ['Terreni oltre 170 kg di azoto organico per ettaro', conteggi.terreniOltreZvn],
     ['Irrigazioni', conteggi.irrigazioni],
+    [VOCE_IRRIGAZIONI_SENZA_VOLUME, conteggi.irrigazioniSenzaVolume],
     ['Macchine con taratura scaduta', conteggi.tarature],
     ['Tarature in scadenza entro ' + GIORNI_PREAVVISO_SCADENZA + ' giorni', conteggi.taratureInScadenza],
     ['Patentini scaduti', conteggi.patentini],
@@ -950,7 +969,9 @@ export function costruisciQuadernoCompleto(dati, meta) {
   const voci = vociConcimazione(d, diviso.nutrizione, ctx);
   const organiche = voci.filter((v) => v.tipo === 'organico');
   // «Da indicare» in coda al minerale, con il tipo scritto: senza tipo non c'è un foglio più adatto.
-  const minerali = voci.filter((v) => v.tipo === 'minerale')
+  // Restano fuori dai totali per ettaro del minerale.
+  const soloMinerali = voci.filter((v) => v.tipo === 'minerale');
+  const minerali = soloMinerali
     .concat(voci.filter((v) => v.tipo !== 'organico' && v.tipo !== 'minerale'))
     .map((v) => {
       v.oggetto.tipo = v.tipo === 'minerale' ? 'Minerale' : TIPO_CONCIME_DA_INDICARE;
@@ -963,7 +984,7 @@ export function costruisciQuadernoCompleto(dati, meta) {
   const prodottiAgricoli = foglioTrattamenti('trattamentiProdotti', diviso.prodottiAgricoli, ctx);
   const sementi = foglioTrattamenti('trattamentiSementi', diviso.sementi, ctx);
   const organica = foglioFertilizzazione('fertilizzazioneOrganica', COLONNE_ORGANICA, organiche, true);
-  const minerale = foglioFertilizzazione('fertilizzazioneMinerale', COLONNE_MINERALE, minerali, false);
+  const minerale = foglioFertilizzazione('fertilizzazioneMinerale', COLONNE_MINERALE, minerali, false, soloMinerali);
   const irrigazioni = foglioIrrigazioni(interventi, d, ctx);
   const stoccaggio = foglioStoccaggio(d, ctx);
   const macchine = foglioMacchine(d, macchineUsate, ctx);
@@ -1001,6 +1022,7 @@ export function costruisciQuadernoCompleto(dati, meta) {
     maxKgNHa: valoriTotali.length ? Math.max(...valoriTotali) : null,
     terreniOltreZvn: valoriTotali.filter((n) => n > LIMITE_AZOTO_ZVN).length,
     irrigazioni: irrigazioni.righe.length,
+    irrigazioniSenzaVolume: irrigazioni.senzaVolume,
     tarature: macchine.scadute,
     taratureInScadenza: macchine.inScadenza,
     patentini: operatori.scaduti,

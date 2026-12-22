@@ -1,6 +1,17 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-22 — Quaderno di campagna PR D: correzioni dopo la prova di Uso Reale.**
+**Ultimo aggiornamento documentazione: 2026-12-22 — Quaderno di campagna PR E: voci mancanti, irrigazione in m³ e rifiniture.**
+
+## 2026-12-22 — Quaderno di campagna, PR E: voci mancanti, irrigazione in m³ e rifiniture dopo la riprova PR D
+
+Su `feature/quaderno-pr-e` da `origin/develop` @ `ea3a3db2`. PR verso develop. Niente rules, functions, indici, Stripe, `simulator/manifest.json`, dipendenze npm, deploy, script o migrazioni.
+
+- **Tipi di lavoro predefiniti** (`app-catalog-seed-data.js`): «Difesa post-raccolta» e «Concia sementi» (categoria trattamenti, senza sottocategoria come le irrigazioni), «Concimazione organica» e «Concimazione minerale» (categoria concimazione). Le aziende esistenti li ricevono da `initializeTipiLavoroPredefiniti`, che Gestione lavori e Diario attività chiamano all'apertura e che aggiunge per nome i tipi mancanti (un tipo personalizzato con lo stesso nome resta e non viene duplicato). `tipoLavoroETrattamento` riconosce `post-raccolta` e `concia`: sul lavoro compaiono miscela, dose e n. registrazione come per ogni trattamento. Orticole e Seminativo filtrano per sottocategoria e non li vedono tra i loro tipi di campo.
+- **Irrigazione in m³**: campo facoltativo «Acqua distribuita (m³)» su form lavoro e Diario attività, visibile solo se `isTipoIrrigazione`; salva `volumeM3` + `unitaVolume: 'm3'` (costanti di `OrticolaIrrigazione.js`), in modifica un campo svuotato toglie i valori (`deleteField`). Helper `shared/js/irrigazione-volume-form.js`; `volumeM3Valido` / `volumeM3DaRecord` in `OrticolaIrrigazione.js`. `firestore.rules`: `lavori` per manager/admin e `attivita` non hanno un elenco chiuso di campi, quindi nessuna regola toccata. Quaderno: volume da record `irrigazioniOrticole` collegato → `volumeM3` del lavoro/attività → vecchio `volume` se numerico → «—»; riepilogo «Irrigazioni senza volume d'acqua».
+- **Superfici**: `superficieConcimazione` arrotonda a 4 decimali (1,8483 per «Vigna alta»). PDF del quaderno: le colonne «Superficie (ha)» passano per `formatEttari` (virgola, `righePdfQuaderno`); Excel resta numerico. `numeroExportRegistro` restituisce un numero con al massimo 3 decimali e il punto: export UE/AGEA invariato.
+- **Concimazioni senza tipo**: restano in fondo al foglio minerale con «Da indicare (organico o minerale)» ma escono dai totali per ettaro del minerale; nel riepilogo «Da sistemare» spiega come indicare il tipo (solo se ce ne sono). Nessuna lettura delle note.
+- **Hub**: i 4 pulsanti di export partono `disabled` nell'HTML e `impostaAttesaPulsantiExport(document, true)` gira prima di `collegaExportRegistro` / `collegaExportQuadernoCompleto`. `gestione-lavori-events.js?v=2026-12-22a`.
+- Guida Trattamenti (utente, sintesi, tecnica, mirror `core/GUIDA`). Test: nuovo `tests/quaderno-pr-e.test.js` (18 casi, 14 falliscono su develop), aggiornati `tests/quaderno-completo-export.test.js` e `tests/quaderno-pr-d-uso-reale.test.js` (ordine dell'attesa e `disabled`).
 
 ## 2026-12-22 — Quaderno di campagna, PR D: correzioni dopo la prova completa di Uso Reale
 
