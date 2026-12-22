@@ -1,6 +1,14 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-21 — Quaderno di campagna PR B: export completo Excel/PDF in 11 fogli.**
+**Ultimo aggiornamento documentazione: 2026-12-22 — Quaderno di campagna PR C: nomi GFV, nuovo ordine, niente fogli vuoti.**
+
+## 2026-12-22 — Quaderno di campagna, PR C: nomi propri, nuovo ordine e niente fogli vuoti
+
+Su `feature/quaderno-pr-c-identita-gfv` da `origin/main` @ `dd91c9c1` (tag `v2026-12-21-quaderno-pr-b-export-multipagina`). PR verso develop. Niente rules, functions, `simulator/manifest.json`, dipendenze npm, deploy. Export base e registro UE/AGEA invariati; nessuna modifica a calcoli (catasto, titoli N-P-K, ZVN, tarature, patentini, miscele).
+
+- **`quaderno-completo-export.js`**: `FOGLI_QUADERNO` con nuovi titoli e ordine (stessi `id`): Riepilogo aziendale, Difesa colture, Concimazione organica, Concimazione minerale, Irrigazioni, Lavorazioni di campo, Magazzino prodotti, Macchine e tarature, Operai e patentini, Difesa post-raccolta, Concia sementi (max 21 caratteri). `costruisciQuadernoCompleto` restituisce sempre il riepilogo e poi solo le sezioni con dati, nell'ordine di `FOGLI_QUADERNO`; concimazioni contate sulle voci effettive (non sulle righe di totale); magazzino solo se attivo e con almeno una giacenza o un movimento. Nuovo campo `omesse` (titoli senza dati). Nel riepilogo la voce `VOCE_SEZIONI_OMESSE` elenca le sezioni omesse (o «Tutte le sezioni hanno dati») e, con magazzino spento, «Magazzino prodotti: Magazzino non in uso». Voci di conteggio e `NOTE_FOGLIO_VUOTO` riscritte con la terminologia GFV.
+- **`registro-export-file.js`**: nessuna modifica, gli export iterano già `quaderno.fogli`. Prova fuori repo con ExcelJS 4 e jsPDF 2.5.1 su caso parziale: 4 fogli Excel, 4 pagine PDF.
+- Guida utente Trattamenti (+ sintesi, mirror `core/GUIDA`). Test: `tests/quaderno-completo-export.test.js` (24 casi).
 
 ## 2026-12-21 — Quaderno di campagna, PR B: export completo Excel/PDF (11 fogli)
 

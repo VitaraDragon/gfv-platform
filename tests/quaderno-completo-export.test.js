@@ -1,5 +1,5 @@
 /**
- * Quaderno di campagna completo (PR B): 11 fogli, funzioni pure.
+ * Quaderno di campagna completo (PR B + PR C): riepilogo sempre, poi solo le sezioni con dati. Funzioni pure.
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -11,6 +11,8 @@ import {
   NOTE_FOGLIO_VUOTO,
   TIPO_CONCIME_DA_INDICARE,
   TRATTINO,
+  TUTTE_LE_SEZIONI_CON_DATI,
+  VOCE_SEZIONI_OMESSE,
   costruisciQuadernoCompleto,
   nomeFileQuaderno
 } from '../modules/trattamenti/services/quaderno-completo-export.js';
@@ -25,17 +27,17 @@ const meta = {
 };
 
 const TITOLI_ATTESI = [
-  'Informazioni',
-  'Eventi colturali',
-  'Trattamenti su colture',
-  'Trattamenti prodotti agricoli',
-  'Trattamenti su sementi',
-  'Fertilizzazione organica',
-  'Fertilizzazione minerale',
-  'Registro irrigazioni',
-  'Stoccaggio',
+  'Riepilogo aziendale',
+  'Difesa colture',
+  'Concimazione organica',
+  'Concimazione minerale',
+  'Irrigazioni',
+  'Lavorazioni di campo',
+  'Magazzino prodotti',
   'Macchine e tarature',
-  'Operatori e patentini'
+  'Operai e patentini',
+  'Difesa post-raccolta',
+  'Concia sementi'
 ];
 
 function rigaRegistro(extra = {}) {
@@ -131,12 +133,40 @@ function tutteLeCelle(quaderno) {
   return celle;
 }
 
+function voceRiepilogo(quaderno, voce) {
+  const r = foglio(quaderno, 'informazioni').righe.find((x) => x[0] === voce);
+  return r ? r[1] : undefined;
+}
+
+function datiConTutteLeSezioni() {
+  const dati = datiCompleti();
+  dati.righeRegistro.push(
+    rigaRegistro({ id: 'lavoro:l-post', tipoLavoro: 'Trattamento post-raccolta', data: '2026-09-01', prodotti: [{ prodottoId: 'p-rame', prodotto: 'Rame', quantita: 1, unita: 'kg' }] }),
+    rigaRegistro({ id: 'lavoro:l-concia', tipoLavoro: 'Concia sementi', data: '2026-10-01', prodotti: [{ prodottoId: 'p-rame', prodotto: 'Rame', quantita: 1, unita: 'kg' }] })
+  );
+  return dati;
+}
+
+function datiParziali(extra = {}) {
+  return {
+    terreni: [{ id: 't1', nome: 'Vigna Alta', coltura: 'Vite', superficie: 2 }],
+    righeRegistro: [rigaRegistro({ macchinaId: '', prodotti: [{ prodotto: 'Rame', quantita: 4, unita: 'kg' }] })],
+    concimazioni: [{ id: 'c-letame', data: '2026-02-01', terrenoId: 't1', superficieHa: 2, prodotti: [{ prodottoId: 'p-letame', prodotto: 'Letame', quantita: 1000 }] }],
+    prodotti: [{ id: 'p-letame', nome: 'Letame', categoria: 'fertilizzanti', tipoConcime: 'organico', titoloN: 0.5, unitaMisura: 'kg', attivo: false }],
+    operai: [{ id: 'u1', nome: 'Mario Rossi', numeroPatentino: 'PAT-1', scadenzaPatentino: '2026-12-31' }],
+    magazzinoAttivo: true,
+    ...extra
+  };
+}
+
 describe('quaderno completo — struttura', () => {
-  it('con dati completi: 11 fogli, ordine e titoli giusti, titoli ≤ 31 caratteri', () => {
-    const q = costruisciQuadernoCompleto(datiCompleti(), meta);
+  it('con tutte le sezioni con dati: 11 fogli nel nuovo ordine, titoli ≤ 31 caratteri', () => {
+    const q = costruisciQuadernoCompleto(datiConTutteLeSezioni(), meta);
     expect(q.fogli).toHaveLength(11);
     expect(q.fogli.map((f) => f.titolo)).toEqual(TITOLI_ATTESI);
     expect(FOGLI_QUADERNO.map((f) => f.titolo)).toEqual(TITOLI_ATTESI);
+    expect(q.omesse).toEqual([]);
+    expect(voceRiepilogo(q, VOCE_SEZIONI_OMESSE)).toBe(TUTTE_LE_SEZIONI_CON_DATI);
     q.fogli.forEach((f) => {
       expect(f.titolo.length).toBeLessThanOrEqual(31);
       expect(f.intestazioni.length).toBeGreaterThan(0);
@@ -144,28 +174,63 @@ describe('quaderno completo — struttura', () => {
     });
   });
 
-  it('con dati vuoti: 11 fogli, ognuno con intestazioni e la nota giusta', () => {
+  it('con dati vuoti: solo il Riepilogo aziendale, che elenca le sezioni omesse', () => {
     const q = costruisciQuadernoCompleto({}, meta);
-    expect(q.fogli).toHaveLength(11);
-    q.fogli.forEach((f) => {
-      expect(f.intestazioni.length).toBeGreaterThan(0);
-      if (f.id === 'informazioni') {
-        expect(f.righe.length).toBeGreaterThan(0);
-        return;
-      }
-      expect(f.righe).toEqual([]);
-      expect(f.nota).toBe(NOTE_FOGLIO_VUOTO[f.id]);
-    });
-    expect(foglio(q, 'trattamentiProdotti').nota).toBe('Nessun trattamento su prodotti agricoli nel periodo');
-    expect(foglio(q, 'trattamentiSementi').nota).toBe('Nessun trattamento sulle sementi nel periodo');
-    expect(foglio(q, 'irrigazioni').nota).toBe('Nessuna irrigazione nel periodo');
+    expect(q.fogli.map((f) => f.titolo)).toEqual(['Riepilogo aziendale']);
+    expect(q.fogli[0].righe.length).toBeGreaterThan(0);
+    expect(q.omesse).toEqual(TITOLI_ATTESI.slice(1));
+    expect(voceRiepilogo(q, VOCE_SEZIONI_OMESSE)).toBe(TITOLI_ATTESI.slice(1).join(', '));
+    expect(voceRiepilogo(q, 'Magazzino prodotti')).toBeUndefined();
   });
 
-  it('magazzino non attivo: nota «Magazzino non in uso»', () => {
-    const q = costruisciQuadernoCompleto(datiCompleti({ magazzinoAttivo: false }), meta);
-    const s = foglio(q, 'stoccaggio');
-    expect(s.righe).toEqual([]);
-    expect(s.nota).toBe(NOTA_MAGAZZINO_NON_IN_USO);
+  it('con dati vuoti e magazzino spento: «Magazzino non in uso» nel riepilogo', () => {
+    const q = costruisciQuadernoCompleto({ magazzinoAttivo: false }, meta);
+    expect(q.fogli).toHaveLength(1);
+    expect(voceRiepilogo(q, 'Magazzino prodotti')).toBe(NOTA_MAGAZZINO_NON_IN_USO);
+    expect(q.omesse).not.toContain('Magazzino prodotti');
+    expect(voceRiepilogo(q, VOCE_SEZIONI_OMESSE)).toBe(TITOLI_ATTESI.slice(1).filter((t) => t !== 'Magazzino prodotti').join(', '));
+  });
+
+  it('dati parziali: solo le sezioni con dati, nel nuovo ordine', () => {
+    const q = costruisciQuadernoCompleto(datiParziali(), meta);
+    expect(q.fogli.map((f) => f.titolo)).toEqual(['Riepilogo aziendale', 'Difesa colture', 'Concimazione organica', 'Operai e patentini']);
+    q.fogli.slice(1).forEach((f) => expect(f.righe.length).toBeGreaterThan(0));
+    expect(q.omesse).toEqual(['Concimazione minerale', 'Irrigazioni', 'Lavorazioni di campo', 'Magazzino prodotti', 'Macchine e tarature', 'Difesa post-raccolta', 'Concia sementi']);
+    expect(voceRiepilogo(q, VOCE_SEZIONI_OMESSE)).toBe(q.omesse.join(', '));
+  });
+
+  it('concimazioni: le sole righe di totale non bastano, serve una concimazione', () => {
+    const q = costruisciQuadernoCompleto(datiParziali({ concimazioni: [] }), meta);
+    expect(foglio(q, 'fertilizzazioneOrganica')).toBeUndefined();
+    expect(foglio(q, 'fertilizzazioneMinerale')).toBeUndefined();
+  });
+
+  it('magazzino: spento → assente con nota; attivo ma vuoto → assente; con un movimento o una giacenza → presente', () => {
+    const spento = costruisciQuadernoCompleto(datiParziali({ magazzinoAttivo: false }), meta);
+    expect(foglio(spento, 'stoccaggio')).toBeUndefined();
+    expect(voceRiepilogo(spento, 'Magazzino prodotti')).toBe(NOTA_MAGAZZINO_NON_IN_USO);
+
+    const vuoto = costruisciQuadernoCompleto(datiParziali(), meta);
+    expect(foglio(vuoto, 'stoccaggio')).toBeUndefined();
+    expect(voceRiepilogo(vuoto, 'Magazzino prodotti')).toBeUndefined();
+
+    const conMovimento = costruisciQuadernoCompleto(datiParziali({
+      movimenti: [{ prodottoId: 'p-letame', tipo: 'entrata', quantita: 500, data: '2026-01-15' }]
+    }), meta);
+    const s = foglio(conMovimento, 'stoccaggio');
+    expect(s.titolo).toBe('Magazzino prodotti');
+    expect(s.tabelleExtra[0].righe).toHaveLength(1);
+
+    const conGiacenza = costruisciQuadernoCompleto(datiParziali({
+      prodotti: [{ id: 'p-letame', nome: 'Letame', categoria: 'fertilizzanti', tipoConcime: 'organico', titoloN: 0.5, unitaMisura: 'kg', giacenza: 200 }]
+    }), meta);
+    expect(foglio(conGiacenza, 'stoccaggio').righe).toHaveLength(1);
+  });
+
+  it('note dei fogli vuoti senza la terminologia di altri software', () => {
+    Object.values(NOTE_FOGLIO_VUOTO).forEach((nota) => {
+      expect(nota).not.toMatch(/eventi colturali|stoccaggio|fertilizzazione|prodotti agricoli/i);
+    });
   });
 
   it('nome file con azienda e periodo', () => {
