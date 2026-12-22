@@ -1380,7 +1380,7 @@ async function saveTrattamento(e) {
         }
     }
 
-    const rowsProdotti = getProdottiRowsFromTable();
+    const rowsProdotti = getProdottiRowsFromTable().filter(r => r.prodottoId || (r.prodotto || '').trim());
     if (!rowsProdotti.length || !rowsProdotti.some(r => (r.prodotto || '').trim())) {
         showAlert('Aggiungi almeno una riga prodotto con nome.', 'error');
         return;

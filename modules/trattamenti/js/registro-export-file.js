@@ -318,28 +318,40 @@ export function pesiColonnePdf(intestazioni, righe) {
  * @param {string[]} intestazioni
  * @param {Array<Array<*>>} righe
  * @param {number} usableMm
- * `interi`: id di colonne (date, ore) che non scendono sotto il loro contenuto più lungo.
- * @param {{ colonne?: Array<{ id: string, etichetta: string }>, fontSize?: number, interi?: string[] }} [opzioni]
- * @returns {{ intestazioni: string[], colW: number[] }}
+ * `interi`: id di colonne (date, ore, codici) che non scendono sotto il loro contenuto più lungo.
+ * `paroleIntere`: id di colonne di testo che non scendono sotto la parola più lunga del contenuto.
+ * @param {{ colonne?: Array<{ id: string, etichetta: string }>, fontSize?: number, interi?: string[], paroleIntere?: string[] }} [opzioni]
+ * @returns {{ intestazioni: string[], colW: number[], compresso: boolean }} compresso = i minimi non entravano nella pagina
  */
 export function larghezzeColonnePdfConMinIntestazione(doc, intestazioni, righe, usableMm, opzioni = {}) {
   const fontSize = (opzioni && opzioni.fontSize) || 7;
   const colonne = (opzioni && opzioni.colonne) || [];
   const interi = (opzioni && opzioni.interi) || [];
+  const paroleIntere = (opzioni && opzioni.paroleIntere) || [];
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(fontSize);
   const misura = { getTextWidth: (s) => doc.getTextWidth(String(s == null ? '' : s)) };
-  const minContenuto = colonne.map((colonna) => {
-    if (!colonna || interi.indexOf(colonna.id) < 0) return 0;
-    const i = colonne.indexOf(colonna);
-    return (righe || []).reduce((max, riga) => Math.max(max, misura.getTextWidth((riga || [])[i]) + 1.6), 0);
+  const minContenuto = colonne.map((colonna, i) => {
+    if (!colonna) return 0;
+    const celle = (righe || []).map((riga) => String(((riga || [])[i]) == null ? '' : (riga || [])[i]));
+    if (interi.indexOf(colonna.id) >= 0) {
+      return celle.reduce((max, cella) => Math.max(max, misura.getTextWidth(cella) + 1.6), 0);
+    }
+    if (paroleIntere.indexOf(colonna.id) >= 0) {
+      return celle.reduce((max, cella) => cella.split(/\s+/).filter(Boolean)
+        .reduce((m, parola) => Math.max(m, misura.getTextWidth(parola) + 1.6), max), 0);
+    }
+    return 0;
   });
+  const minimo = (lab, i) => Math.max(minLarghezzaIntestazionePdf(lab, misura), minContenuto[i] || 0);
 
+  let compresso = false;
   function prova(labels) {
-    const mins = labels.map((lab, i) => Math.max(minLarghezzaIntestazionePdf(lab, misura), minContenuto[i] || 0));
+    const mins = labels.map((lab, i) => minimo(lab, i));
     const pesi = pesiColonnePdf(labels, righe || []);
     const n = labels.length;
     const sommaMin = mins.reduce((a, b) => a + b, 0);
+    compresso = sommaMin > usableMm + 0.01;
     if (sommaMin > usableMm && sommaMin > 0) {
       return mins.map((m) => (usableMm * m) / sommaMin);
     }
@@ -365,10 +377,10 @@ export function larghezzeColonnePdfConMinIntestazione(doc, intestazioni, righe, 
   let overflow = widths.reduce((a, b) => a + b, 0) - usableMm;
   if (overflow > 0.05 && riducibili.size) {
     const idx = Array.from(riducibili);
-    let budget = idx.reduce((a, i) => a + Math.max(0, widths[i] - minLarghezzaIntestazionePdf(labels[i], misura)), 0);
+    let budget = idx.reduce((a, i) => a + Math.max(0, widths[i] - minimo(labels[i], i)), 0);
     if (budget > 0) {
       idx.forEach((i) => {
-        const floor = minLarghezzaIntestazionePdf(labels[i], misura);
+        const floor = minimo(labels[i], i);
         const cedibile = Math.max(0, widths[i] - floor);
         const taglio = Math.min(cedibile, (overflow * cedibile) / budget);
         widths[i] -= taglio;
@@ -379,7 +391,25 @@ export function larghezzeColonnePdfConMinIntestazione(doc, intestazioni, righe, 
   if (Math.abs(somma - usableMm) > 0.05) {
     widths = widths.map((w) => (usableMm * w) / somma);
   }
-  return { intestazioni: labels, colW: widths };
+  return { intestazioni: labels, colW: widths, compresso };
+}
+
+/**
+ * Layout delle tabelle del quaderno: codici interi, testo a capo tra le parole.
+ * Se i minimi non entrano con il carattere 7, si riprova con il 6 prima di comprimere.
+ * @param {object} doc jsPDF
+ * @param {string[]} intestazioni
+ * @param {Array<Array<*>>} righe
+ * @param {number} usableMm
+ * @param {Array<{ id: string, etichetta: string }>} colonne
+ * @returns {{ intestazioni: string[], colW: number[], compresso: boolean, fontSize: number }}
+ */
+export function layoutTabellaQuadernoPdf(doc, intestazioni, righe, usableMm, colonne) {
+  const opzioni = { colonne, interi: COLONNE_PDF_INTERE, paroleIntere: COLONNE_PDF_PAROLE_INTERE };
+  const a7 = larghezzeColonnePdfConMinIntestazione(doc, intestazioni, righe, usableMm, Object.assign({ fontSize: 7 }, opzioni));
+  if (!a7.compresso) return Object.assign(a7, { fontSize: 7 });
+  const a6 = larghezzeColonnePdfConMinIntestazione(doc, intestazioni, righe, usableMm, Object.assign({ fontSize: 6 }, opzioni));
+  return Object.assign(a6, { fontSize: 6 });
 }
 
 async function nuovoPdf() {
@@ -410,15 +440,15 @@ function creaDisegnoPdf(doc) {
   let y = margin;
   let intestazioni = [];
   let colW = [];
+  let fontTabella = 7;
 
-  function layoutTabella(labels, righe, colonne, interi) {
-    return larghezzeColonnePdfConMinIntestazione(
-      doc,
-      labels || [],
-      righe || [],
-      usable,
-      interi ? { colonne, fontSize: 7, interi } : { colonne, fontSize: 7 }
-    );
+  function layoutTabella(labels, righe, colonne, quaderno) {
+    if (quaderno) return layoutTabellaQuadernoPdf(doc, labels || [], righe || [], usable, colonne || []);
+    return larghezzeColonnePdfConMinIntestazione(doc, labels || [], righe || [], usable, { colonne, fontSize: 7 });
+  }
+
+  function altezzaRiga() {
+    return fontTabella <= 6 ? 2.9 : 3.4;
   }
 
   function spazio(h) {
@@ -450,16 +480,16 @@ function creaDisegnoPdf(doc) {
         : doc.splitTextToSize(String(cella == null ? '' : cella), w);
       if (lines.length > max) max = lines.length;
     });
-    return max * 3.4 + 2;
+    return max * altezzaRiga() + 2;
   }
 
   function disegnaIntestazione() {
     doc.setFont('helvetica', 'bold');
-    const h = altezzaCelle(intestazioni, 7, colW, true);
+    const h = altezzaCelle(intestazioni, fontTabella, colW, true);
     spazio(h);
     doc.setFillColor(verde.r, verde.g, verde.b);
     doc.rect(margin, y, usable, h, 'F');
-    doc.setFontSize(7);
+    doc.setFontSize(fontTabella);
     doc.setFont('helvetica', 'bold');
     doc.setTextColor(255, 255, 255);
     let x = margin;
@@ -474,7 +504,7 @@ function creaDisegnoPdf(doc) {
   }
 
   function disegnaRiga(celle, idx) {
-    const h = altezzaCelle(celle, 7, colW);
+    const h = altezzaCelle(celle, fontTabella, colW);
     if (y + h > pageHeight - bottom) {
       doc.addPage();
       y = margin;
@@ -487,7 +517,7 @@ function creaDisegnoPdf(doc) {
     doc.setDrawColor(189, 189, 189);
     doc.setLineWidth(0.1);
     doc.rect(margin, y, usable, h);
-    doc.setFontSize(7);
+    doc.setFontSize(fontTabella);
     doc.setFont('helvetica', 'normal');
     doc.setTextColor(0, 0, 0);
     let x = margin;
@@ -536,6 +566,7 @@ function creaDisegnoPdf(doc) {
   function tabella(layout, righe) {
     intestazioni = layout.intestazioni;
     colW = layout.colW;
+    fontTabella = layout.fontSize || 7;
     disegnaIntestazione();
     (righe || []).forEach((riga, idx) => disegnaRiga(riga, idx));
   }
@@ -794,8 +825,53 @@ export async function collegaExportRegistroSuPulsantiBase(doc, api) {
 }
 
 export const TESTO_ATTESA_QUADERNO = 'Preparo il quaderno…';
-const COLONNE_PDF_INTERE = ['data', 'ora', 'controllo', 'scadenza', 'controlloFunzionale'];
 export const TESTO_ERRORE_QUADERNO = 'Non sono riuscito a preparare il quaderno, riprova';
+export const TESTO_REGISTRO_NON_DISPONIBILE = 'Il registro non è disponibile in questo momento, riprova';
+export const TESTO_ATTESA_DATI = 'Caricamento dati in corso…';
+
+/** Pulsanti di export dell'hub che dipendono dal registro già letto. */
+export const ID_PULSANTI_EXPORT_HUB = Object.freeze([
+  'btn-export-registro-ue-excel',
+  'btn-export-registro-ue-pdf',
+  'btn-export-quaderno-excel',
+  'btn-export-quaderno-pdf'
+]);
+
+/**
+ * Disattiva i pulsanti finché i dati non sono pronti, poi rimette il testo originale.
+ * @param {Document} doc
+ * @param {boolean} inAttesa
+ * @param {string[]} [ids]
+ */
+export function impostaAttesaPulsantiExport(doc, inAttesa, ids = ID_PULSANTI_EXPORT_HUB) {
+  const root = doc || document;
+  ids.forEach((id) => {
+    const el = root.getElementById(id);
+    if (!el) return;
+    if (inAttesa) {
+      if (el.dataset.testoOriginale == null) el.dataset.testoOriginale = el.textContent;
+      el.disabled = true;
+      el.textContent = TESTO_ATTESA_DATI;
+      el.title = TESTO_ATTESA_DATI;
+      return;
+    }
+    if (el.dataset.testoOriginale != null) {
+      el.textContent = el.dataset.testoOriginale;
+      delete el.dataset.testoOriginale;
+    }
+    el.disabled = false;
+    el.removeAttribute('title');
+  });
+}
+
+/** Codici: mai spezzati, la colonna è larga almeno quanto il codice più lungo. */
+export const COLONNE_PDF_INTERE = Object.freeze([
+  'data', 'ora', 'controllo', 'scadenza', 'controlloFunzionale',
+  'idPcg', 'patentino', 'numeroRegistrazione', 'codiceColtura', 'foglio', 'particella', 'attestato'
+]);
+
+/** Testo: a capo tra le parole, la colonna è larga almeno quanto la parola più lunga. */
+export const COLONNE_PDF_PAROLE_INTERE = Object.freeze(['coltura', 'avversita', 'prodotto', 'operatore', 'macchina']);
 
 function righeIntestazioneQuaderno(meta) {
   const m = meta || {};
@@ -858,13 +934,13 @@ export async function scaricaQuadernoCompletoPdf(quaderno, meta) {
       disegno.scriviRighe(foglio.nota, 9, false);
       disegno.avanza(1);
     }
-    disegno.tabella(disegno.layoutTabella(foglio.intestazioni, foglio.righe, foglio.colonne, COLONNE_PDF_INTERE), foglio.righe);
+    disegno.tabella(disegno.layoutTabella(foglio.intestazioni, foglio.righe, foglio.colonne, true), foglio.righe);
     (foglio.tabelleExtra || []).forEach((extra) => {
       disegno.avanza(4);
       disegno.scriviRighe(extra.titolo, 10, true);
       if (extra.nota) disegno.scriviRighe(extra.nota, 9, false);
       disegno.avanza(1);
-      disegno.tabella(disegno.layoutTabella(extra.intestazioni, extra.righe, extra.colonne, COLONNE_PDF_INTERE), extra.righe);
+      disegno.tabella(disegno.layoutTabella(extra.intestazioni, extra.righe, extra.colonne, true), extra.righe);
     });
     if ((foglio.chiusura || []).length) {
       disegno.avanza(3);
@@ -876,33 +952,60 @@ export async function scaricaQuadernoCompletoPdf(quaderno, meta) {
 }
 
 /**
+ * Quaderno pronto da scaricare. Aspetta prima il registro (`attendiDati`): un clic anticipato
+ * non produce un quaderno vuoto. Se il registro non c'è avvisa e restituisce null.
+ * @param {{ leggiRighe: () => object[], leggiMeta?: () => Promise<object>|object, attendiDati?: () => Promise<void>,
+ *   fase3Visibile?: boolean, magazzinoAttivo?: boolean, lettrici?: Record<string, Function>,
+ *   onAvviso?: (msg: string, tipo?: string) => void }} api
+ * @returns {Promise<{ quaderno: object, intestazione: object }|null>}
+ */
+export async function preparaQuadernoCompleto(api) {
+  if (api && typeof api.attendiDati === 'function') {
+    try {
+      await api.attendiDati();
+    } catch (err) {
+      console.error('[quaderno-export] registro', err);
+      avvisaExport(api, TESTO_REGISTRO_NON_DISPONIBILE, 'error');
+      return null;
+    }
+  }
+  const [{ leggiDatiQuaderno }, { costruisciQuadernoCompleto, nomeFileQuaderno }] = await Promise.all([
+    import('../services/quaderno-completo-lettura.js'),
+    import('../services/quaderno-completo-export.js')
+  ]);
+  const meta = (api && api.leggiMeta ? await api.leggiMeta() : {}) || {};
+  const periodo = meta.periodo || {};
+  const dati = await leggiDatiQuaderno({
+    righeRegistro: (api && api.leggiRighe ? api.leggiRighe() : []) || [],
+    tenant: meta.tenant,
+    fase3Visibile: !!(api && api.fase3Visibile),
+    magazzinoAttivo: !(api && api.magazzinoAttivo === false),
+    lettrici: api && api.lettrici
+  });
+  const oggi = new Date();
+  const quaderno = costruisciQuadernoCompleto(dati, { periodo, dataGenerazione: oggi, oggi });
+  return {
+    quaderno,
+    intestazione: {
+      azienda: dati.azienda.ragioneSociale,
+      periodo: periodo.etichetta,
+      nomeFile: nomeFileQuaderno(dati.azienda.ragioneSociale, periodo.etichetta)
+    }
+  };
+}
+
+/**
  * Pulsanti del quaderno di campagna completo nell'hub. Il chiamante li collega solo con il gate del registro UE.
  * @param {Document} doc
- * @param {{ leggiRighe: () => object[], leggiMeta: () => Promise<object>|object, fase3Visibile?: boolean,
- *   magazzinoAttivo?: boolean, onAvviso?: (msg: string, tipo?: string) => void }} api
+ * @param {{ leggiRighe: () => object[], leggiMeta: () => Promise<object>|object, attendiDati?: () => Promise<void>,
+ *   fase3Visibile?: boolean, magazzinoAttivo?: boolean, onAvviso?: (msg: string, tipo?: string) => void }} api
  */
 export async function collegaExportQuadernoCompleto(doc, api) {
   const root = doc || document;
   const esegui = async (formato) => {
-    const [{ leggiDatiQuaderno }, { costruisciQuadernoCompleto, nomeFileQuaderno }] = await Promise.all([
-      import('../services/quaderno-completo-lettura.js'),
-      import('../services/quaderno-completo-export.js')
-    ]);
-    const meta = (api && api.leggiMeta ? await api.leggiMeta() : {}) || {};
-    const periodo = meta.periodo || {};
-    const dati = await leggiDatiQuaderno({
-      righeRegistro: (api && api.leggiRighe ? api.leggiRighe() : []) || [],
-      tenant: meta.tenant,
-      fase3Visibile: !!(api && api.fase3Visibile),
-      magazzinoAttivo: !(api && api.magazzinoAttivo === false)
-    });
-    const oggi = new Date();
-    const quaderno = costruisciQuadernoCompleto(dati, { periodo, dataGenerazione: oggi, oggi });
-    const intestazione = {
-      azienda: dati.azienda.ragioneSociale,
-      periodo: periodo.etichetta,
-      nomeFile: nomeFileQuaderno(dati.azienda.ragioneSociale, periodo.etichetta)
-    };
+    const pronto = await preparaQuadernoCompleto(api);
+    if (!pronto) return;
+    const { quaderno, intestazione } = pronto;
     if (formato === 'pdf') await scaricaQuadernoCompletoPdf(quaderno, intestazione);
     else await scaricaQuadernoCompletoExcel(quaderno, intestazione);
   };

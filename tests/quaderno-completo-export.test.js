@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  ETICHETTA_TOTALE_PER_ETTARO,
   FOGLI_QUADERNO,
   NOTA_MAGAZZINO_NON_IN_USO,
   NOTA_ZVN,
@@ -276,7 +277,7 @@ describe('quaderno completo — miscele e fertilizzazione', () => {
     const f = foglio(costruisciQuadernoCompleto(datiCompleti(), meta), 'fertilizzazioneOrganica');
     const note = colonna(f, 'Note');
     const prodotti = colonna(f, 'Prodotto');
-    const totale = prodotti.indexOf('Totale kg N/ha nel periodo');
+    const totale = prodotti.indexOf(ETICHETTA_TOTALE_PER_ETTARO);
     expect(totale).toBeGreaterThan(-1);
     expect(colonna(f, 'kg N/ha')[totale]).toBe(200);
     expect(note[totale]).toBe(NOTA_ZVN);
@@ -284,7 +285,7 @@ describe('quaderno completo — miscele e fertilizzazione', () => {
     const sotto = datiCompleti();
     sotto.concimazioni[1].prodotti[0].quantita = 30000;
     const g = foglio(costruisciQuadernoCompleto(sotto, meta), 'fertilizzazioneOrganica');
-    const iTot = colonna(g, 'Prodotto').indexOf('Totale kg N/ha nel periodo');
+    const iTot = colonna(g, 'Prodotto').indexOf(ETICHETTA_TOTALE_PER_ETTARO);
     expect(colonna(g, 'kg N/ha')[iTot]).toBe(150);
     expect(colonna(g, 'Note')[iTot]).not.toBe(NOTA_ZVN);
   });

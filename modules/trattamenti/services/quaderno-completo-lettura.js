@@ -101,6 +101,7 @@ export function concimazioniDaFonti(fonti = {}) {
         || testo(lavoro && (lavoro.operaioId || lavoro.operatoreMacchinaId || lavoro.caposquadraId))
         || testo(att && (att.operaioId || att.userId)),
       note: testo(record.note),
+      tipoLavoro: nome,
       prodotti: Array.isArray(record.prodotti) && record.prodotti.length
         ? record.prodotti.filter(Boolean)
         : (testo(record.prodotto) ? [{ prodotto: testo(record.prodotto) }] : [])
@@ -130,6 +131,7 @@ export function concimazioniDaFonti(fonti = {}) {
       superficieHa: superficieDi(null, entity),
       operatore: testo(entity.operatore || entity.operaioId || entity.operatoreMacchinaId || entity.caposquadraId || entity.userId),
       note: testo(entity.note),
+      tipoLavoro: testo(entity.tipoLavoro),
       prodotti: []
     });
   };

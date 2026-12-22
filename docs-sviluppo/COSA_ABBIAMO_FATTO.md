@@ -1,6 +1,17 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-22 — Quaderno di campagna PR C: nomi GFV, nuovo ordine, niente fogli vuoti.**
+**Ultimo aggiornamento documentazione: 2026-12-22 — Quaderno di campagna PR D: correzioni dopo la prova di Uso Reale.**
+
+## 2026-12-22 — Quaderno di campagna, PR D: correzioni dopo la prova completa di Uso Reale
+
+Su `feature/quaderno-pr-d-fix-uso-reale` da `origin/develop` @ `ffea510f`. PR verso develop. Niente rules, functions, indici, Stripe, `simulator/manifest.json`, dipendenze npm, deploy, campi nuovi salvati o migrazioni.
+
+- **Hub**: promessa «registro pronto» (risolta anche se la lettura fallisce). Pulsanti quaderno e registro UE/AGEA spenti con «Caricamento dati in corso…» finché il registro non è letto (`impostaAttesaPulsantiExport`). `collegaExportQuadernoCompleto` accetta `attendiDati` e lo aspetta prima di `leggiRighe()` (`preparaQuadernoCompleto`, esportata); se il registro non c'è: «Il registro non è disponibile in questo momento, riprova», nessun file. Era la causa dell'Excel senza «Difesa colture».
+- **Registro unico**: `attrezzoId` / `attrezzoNome` (record → lavoro → attività); `macchinaNome` = «Trattore + Attrezzo»; controllo funzionale prima dell'attrezzo, poi della macchina. Effetto anche su hub, export base e registro UE/AGEA (colonna Macchina e Controllo funzionale), stesse colonne. `macchineUsate` del quaderno include l'attrezzo.
+- **Quaderno**: N. registrazione mancante preso da `prodotti[].numeroRegistrazione` in Magazzino (solo quaderno), contatore «Prodotti di difesa senza numero di registrazione». Concimazioni: righe prodotto vuote scartate, tipo organico/minerale dal tipo di lavoro se il prodotto non lo dice, «Da indicare» in coda al foglio minerale, superficie dal terreno se manca o è 0. Colonne kg P2O5/ha e kg K2O/ha (organico e minerale) e totali per terreno («Totale per ettaro nel periodo»). «In scadenza» entro `GIORNI_PREAVVISO_SCADENZA` = 30 per patentini e tarature, con contatori nel riepilogo; trattori senza taratura «Non richiesta». «Conce delle sementi» → «Sementi conciate (interventi)».
+- **PDF quaderno**: `COLONNE_PDF_INTERE` con i codici (PCG, patentino, N. registrazione, codice coltura, foglio, particella, attestato); colonne di testo larghe almeno la parola più lunga; carattere 6 prima di comprimere (`layoutTabellaQuadernoPdf`). Registro UE/AGEA: larghezze identiche a develop (verificato con jsPDF 2.5.1).
+- **Form Concimazioni** Vigneto e Frutteto: al salvataggio scartate le righe senza prodotto e senza nome.
+- Guida utente Trattamenti (+ sintesi, mirror `core/GUIDA`). Test: `tests/quaderno-pr-d-uso-reale.test.js` (17 casi), `tests/quaderno-completo-export.test.js` aggiornato.
 
 ## 2026-12-22 — Quaderno di campagna, PR C: nomi propri, nuovo ordine e niente fogli vuoti
 
