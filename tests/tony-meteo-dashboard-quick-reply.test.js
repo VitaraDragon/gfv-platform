@@ -9,10 +9,22 @@ import {
   buildDashboardRiassuntoBreve,
   buildDashboardAreaText,
   formatDashboardOpsBriefingText,
+  shouldUseDashboardMeteoQuickReply,
 } from '../core/js/tony/meteo-dashboard-quick-reply-utils.js';
 import { pulisciTestoPerVoce } from '../core/js/tony/voice.js';
 
 describe('meteo-dashboard-quick-reply', () => {
+  it('risposta meteo locale solo con Tony Avanzato attivo', () => {
+    var base = { isDashboard: true, isMeteoQuestion: true };
+    expect(shouldUseDashboardMeteoQuickReply(Object.assign({}, base, { tonyAdvancedActive: true }))).toBe(true);
+    expect(shouldUseDashboardMeteoQuickReply(Object.assign({}, base, { tonyAdvancedActive: false }))).toBe(false);
+    // stato moduli non ancora caricato
+    expect(shouldUseDashboardMeteoQuickReply(base)).toBe(false);
+    expect(shouldUseDashboardMeteoQuickReply(undefined)).toBe(false);
+    expect(shouldUseDashboardMeteoQuickReply({ isDashboard: false, isMeteoQuestion: true, tonyAdvancedActive: true })).toBe(false);
+    expect(shouldUseDashboardMeteoQuickReply({ isDashboard: true, isMeteoQuestion: false, tonyAdvancedActive: true })).toBe(false);
+  });
+
   it('riconosce domanda meteo domani, non la navigazione al modulo', () => {
     expect(isDashboardMeteoQuestion("Com'è il meteo domani")).toBe(true);
     expect(isDashboardMeteoQuestion('previsioni pioggia')).toBe(true);

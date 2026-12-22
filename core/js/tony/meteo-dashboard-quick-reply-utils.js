@@ -33,6 +33,17 @@ export function isDashboardMeteoQuestion(text) {
 }
 
 /**
+ * Risposta meteo locale solo con Tony Avanzato confermato attivo: con Tony Guida la domanda va al server,
+ * così «oggi» e «martedì prossimo» ricevono la stessa risposta.
+ * @param {{ isDashboard?: boolean, isMeteoQuestion?: boolean, tonyAdvancedActive?: boolean }} state
+ * @returns {boolean}
+ */
+export function shouldUseDashboardMeteoQuickReply(state) {
+  var s = state || {};
+  return s.tonyAdvancedActive === true && s.isDashboard === true && s.isMeteoQuestion === true;
+}
+
+/**
  * «Apri / portami / torna al meteo» → pagina modulo, non forecast parlato.
  * @param {string} text
  * @returns {boolean}

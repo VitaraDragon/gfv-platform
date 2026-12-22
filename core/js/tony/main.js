@@ -106,7 +106,7 @@ import {
 } from '../tony-prodotto-create-local.js';
 import { enrichMovimentoFormDataFromCatalog } from '../movimento-prezzo-catalogo.js';
 import { applyStreamingTtsChunks, consumeCompleteStreamingSentences, getStreamingTtsRemainder, resolveVoiceTtsRemainder, reconcileUnspokenVoiceSegments, batchSentencesForTts, joinSentencesForItalianTts, speakTextInSentenceChunks } from './stream-tts-chunk.js';
-import { tonyWantsDashboardRiassunto, tonyWantsDashboardArea, buildDashboardRiassuntoText, buildDashboardAreaText, formatDashboardOpsBriefingText, isTonyMeteoModuleNavRequest, isTonyDashboardPagePath } from './meteo-dashboard-quick-reply-utils.js';
+import { tonyWantsDashboardRiassunto, tonyWantsDashboardArea, buildDashboardRiassuntoText, buildDashboardAreaText, formatDashboardOpsBriefingText, isTonyMeteoModuleNavRequest, isTonyDashboardPagePath, shouldUseDashboardMeteoQuickReply } from './meteo-dashboard-quick-reply-utils.js';
 import { checkFarewellIntent, getFarewellReplyText, tonyIsConfirmOrCourtesyConfirm } from './tony-congedo.js';
 import {
     tonyComputeTonyOffriva as tonyComputeTonyOffrivaPure,
@@ -10594,19 +10594,20 @@ if (typeof window !== 'undefined') {
             }
             }
 
-            if (!opts.proactive && !opts._displayOnly) {
+            if (!opts.proactive && !opts._displayOnly && isTonyAdvancedActive === true) {
                 _codaRispostaInArrivo = true;
                 import('./meteo-dashboard-quick-reply.js').then(function(meteoMod) {
-                    if (!meteoMod.isTonyDashboardPagePath || !meteoMod.isTonyDashboardPagePath()) {
-                        tonyFinalizeSendToCf();
-                        return;
-                    }
-                    if (!meteoMod.isDashboardMeteoQuestion || !meteoMod.isDashboardMeteoQuestion(text)) {
+                    var useMeteoQuick = shouldUseDashboardMeteoQuickReply({
+                        isDashboard: !!(meteoMod.isTonyDashboardPagePath && meteoMod.isTonyDashboardPagePath()),
+                        isMeteoQuestion: !!(meteoMod.isDashboardMeteoQuestion && meteoMod.isDashboardMeteoQuestion(text)),
+                        tonyAdvancedActive: isTonyAdvancedActive
+                    });
+                    if (!useMeteoQuick) {
                         tonyFinalizeSendToCf();
                         return;
                     }
                     tonyDebugLog('[Tony] Meteo dashboard: risposta locale (cache client)');
-                    return meteoMod.tryDashboardMeteoQuickReply(text).then(function(localMeteo) {
+                    return meteoMod.tryDashboardMeteoQuickReply(text, { tonyAdvancedActive: isTonyAdvancedActive }).then(function(localMeteo) {
                         if (localMeteo && localMeteo.handled && localMeteo.text) {
                             tonyFinishLocalVoiceReply(localMeteo.text);
                             return;

@@ -13,7 +13,7 @@ GFV Platform è una piattaforma modulare pay-per-use per la gestione completa di
 - **Ruoli e Permessi**: Sistema completo di gestione accessi
 - **Real-time**: Sincronizzazione dati in tempo reale
 - **Scalabile**: Architettura pronta per crescita
-- **Tony (assistente IA)**: Capocantiere digitale integrato (Gemini via Cloud Function); risponde a domande e comandi testuali; estensibile a voce e azioni nell’app. Vedi `docs-sviluppo/GUIDA_SVILUPPO_TONY.md` e `functions/README.md`.
+- **Tony (assistente IA)**: Assistente di campagna integrato (Gemini via Cloud Function); risponde a domande e comandi testuali; estensibile a voce e azioni nell’app. Vedi `docs-sviluppo/GUIDA_SVILUPPO_TONY.md` e `functions/README.md`.
 
 ## 🏗️ Architettura
 

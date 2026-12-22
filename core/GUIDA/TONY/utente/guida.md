@@ -46,7 +46,7 @@ Se cerchi solo una riga su «cos’è quella icona», vedi anche la **guida Core
 
 ### In due parole
 
-Tony è il **capocantiere digitale** dell’app: parla in modo **semplice e diretto** (come un collega), conosce le **sezioni** di GFV (terreni, diario, magazzino, preventivi, lavori, ecc. **secondo i moduli attivi** sul tuo abbonamento) e può:
+Tony è l’**assistente di campagna** dell’app: parla in modo **semplice e diretto** (come un collega), conosce le **sezioni** di GFV (terreni, diario, magazzino, preventivi, lavori, ecc. **secondo i moduli attivi** sul tuo abbonamento) e può:
 
 - **Spiegare** dove andare e cosa premere (**Tony Guida** — disponibile sul piano che include l’assistente testuale, con i limiti del tuo contratto).  
 - **Eseguire azioni** nell’interfaccia quando hai **Tony Avanzato** attivato come **modulo** sull’abbonamento: aprire una pagina, aprire una scheda (modale), **compilare campi**, proporre **filtri** sulle tabelle, in linea con le regole di sicurezza del tuo **ruolo**.
