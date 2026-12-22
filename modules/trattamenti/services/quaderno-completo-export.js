@@ -1,7 +1,8 @@
 /**
- * Quaderno di campagna completo: 11 fogli, stesso ordine in Excel e PDF.
+ * Quaderno di campagna completo: stesso ordine in Excel e PDF.
  * Funzioni pure: nessun accesso a Firestore o al DOM.
- * Ogni foglio c'è sempre, anche vuoto (intestazioni + nota). Un dato assente diventa «—».
+ * Il Riepilogo aziendale c'è sempre; le altre sezioni solo se hanno dati nel periodo,
+ * quelle omesse sono elencate nel riepilogo. Un dato assente diventa «—».
  * @module modules/trattamenti/services/quaderno-completo-export
  */
 
@@ -37,33 +38,37 @@ export const TIPO_CONCIME_DA_INDICARE = 'Da indicare (organico o minerale)';
 
 /** L'ordine di questo elenco è l'ordine dei fogli. Titoli al massimo 31 caratteri (limite Excel). */
 export const FOGLI_QUADERNO = Object.freeze([
-  { id: 'informazioni', titolo: 'Informazioni' },
-  { id: 'eventi', titolo: 'Eventi colturali' },
-  { id: 'trattamentiColture', titolo: 'Trattamenti su colture' },
-  { id: 'trattamentiProdotti', titolo: 'Trattamenti prodotti agricoli' },
-  { id: 'trattamentiSementi', titolo: 'Trattamenti su sementi' },
-  { id: 'fertilizzazioneOrganica', titolo: 'Fertilizzazione organica' },
-  { id: 'fertilizzazioneMinerale', titolo: 'Fertilizzazione minerale' },
-  { id: 'irrigazioni', titolo: 'Registro irrigazioni' },
-  { id: 'stoccaggio', titolo: 'Stoccaggio' },
+  { id: 'informazioni', titolo: 'Riepilogo aziendale' },
+  { id: 'trattamentiColture', titolo: 'Difesa colture' },
+  { id: 'fertilizzazioneOrganica', titolo: 'Concimazione organica' },
+  { id: 'fertilizzazioneMinerale', titolo: 'Concimazione minerale' },
+  { id: 'irrigazioni', titolo: 'Irrigazioni' },
+  { id: 'eventi', titolo: 'Lavorazioni di campo' },
+  { id: 'stoccaggio', titolo: 'Magazzino prodotti' },
   { id: 'macchine', titolo: 'Macchine e tarature' },
-  { id: 'operatori', titolo: 'Operatori e patentini' }
+  { id: 'operatori', titolo: 'Operai e patentini' },
+  { id: 'trattamentiProdotti', titolo: 'Difesa post-raccolta' },
+  { id: 'trattamentiSementi', titolo: 'Concia sementi' }
 ]);
 
 export const NOTE_FOGLIO_VUOTO = Object.freeze({
-  eventi: 'Nessun evento colturale nel periodo',
-  trattamentiColture: 'Nessun trattamento sulle colture nel periodo',
-  trattamentiProdotti: 'Nessun trattamento su prodotti agricoli nel periodo',
-  trattamentiSementi: 'Nessun trattamento sulle sementi nel periodo',
-  fertilizzazioneOrganica: 'Nessuna fertilizzazione organica nel periodo',
-  fertilizzazioneMinerale: 'Nessuna fertilizzazione minerale nel periodo',
+  eventi: 'Nessuna lavorazione di campo nel periodo',
+  trattamentiColture: 'Nessun intervento di difesa sulle colture nel periodo',
+  trattamentiProdotti: 'Nessun intervento di difesa post-raccolta nel periodo',
+  trattamentiSementi: 'Nessuna concia delle sementi nel periodo',
+  fertilizzazioneOrganica: 'Nessuna concimazione organica nel periodo',
+  fertilizzazioneMinerale: 'Nessuna concimazione minerale nel periodo',
   irrigazioni: 'Nessuna irrigazione nel periodo',
-  stoccaggio: 'Nessun prodotto fitosanitario o fertilizzante in magazzino',
+  stoccaggio: 'Nessun fitosanitario o concime in magazzino nel periodo',
   macchine: 'Nessuna irroratrice o attrezzo da tarare',
-  operatori: 'Nessun operatore nei trattamenti del periodo'
+  operatori: 'Nessun operaio nei trattamenti del periodo'
 });
 
 export const NOTA_MAGAZZINO_NON_IN_USO = 'Magazzino non in uso';
+
+export const VOCE_SEZIONI_OMESSE = 'Sezioni senza dati nel periodo (non aggiunte come fogli)';
+
+export const TUTTE_LE_SEZIONI_CON_DATI = 'Tutte le sezioni hanno dati';
 
 const RE_PRODOTTI_AGRICOLI = /post[\s-]?raccolta|derrat/i;
 const RE_SEMENTI = /concia|sement/i;
@@ -804,7 +809,12 @@ function foglioOperatori(dati, righeTrattamenti, ctx) {
   return f;
 }
 
-function foglioInformazioni(dati, meta, conteggi) {
+function testoSezioniOmesse(omesse, magazzinoAttivo) {
+  if (omesse.length) return omesse.join(', ');
+  return magazzinoAttivo ? TUTTE_LE_SEZIONI_CON_DATI : 'Tutte le altre sezioni hanno dati';
+}
+
+function foglioInformazioni(dati, meta, conteggi, sezioni) {
   const azienda = dati.azienda || {};
   const periodo = (meta && meta.periodo) || {};
   const voci = [
@@ -814,10 +824,14 @@ function foglioInformazioni(dati, meta, conteggi) {
     ['Indirizzo', azienda.indirizzo],
     ['Periodo', testo(periodo.etichetta) || [dataQuaderno(periodo.inizio), dataQuaderno(periodo.fine)].join(' – ')],
     ['Data di generazione', dataQuaderno((meta && meta.dataGenerazione) || (meta && meta.oggi))],
-    ['Eventi colturali', conteggi.eventi],
-    ['Trattamenti su colture', conteggi.trattamenti],
-    ['Trattamenti su prodotti agricoli', conteggi.trattamentiProdotti],
-    ['Trattamenti su sementi', conteggi.trattamentiSementi],
+    [VOCE_SEZIONI_OMESSE, testoSezioniOmesse(sezioni.omesse, sezioni.magazzinoAttivo)]
+  ];
+  if (!sezioni.magazzinoAttivo) voci.push(['Magazzino prodotti', NOTA_MAGAZZINO_NON_IN_USO]);
+  voci.push(
+    ['Interventi di difesa sulle colture', conteggi.trattamenti],
+    ['Interventi di difesa post-raccolta', conteggi.trattamentiProdotti],
+    ['Conce delle sementi', conteggi.trattamentiSementi],
+    ['Lavorazioni di campo', conteggi.eventi],
     ['Concimazioni', conteggi.concimazioni],
     ['Fertilizzanti senza tipo (organico o minerale da indicare)', conteggi.senzaTipo],
     ['kg di azoto organico per ettaro, massimo per terreno', conteggi.maxKgNHa],
@@ -825,7 +839,7 @@ function foglioInformazioni(dati, meta, conteggi) {
     ['Irrigazioni', conteggi.irrigazioni],
     ['Macchine con taratura scaduta', conteggi.tarature],
     ['Patentini scaduti', conteggi.patentini]
-  ];
+  );
   return foglio('informazioni', COLONNE_INFORMAZIONI, voci.map(([voce, valore]) => [voce, cellaQuaderno(valore)]), {
     nota: '',
     chiusura: [NOTA_EXPORT_PRIVATO]
@@ -838,7 +852,7 @@ function foglioInformazioni(dati, meta, conteggi) {
  *   irrigazioni?: object[], categoriaPerNomeTipo?: object, nomiPerId?: object, varietaPerTerreno?: object,
  *   fase3Visibile?: boolean, magazzinoAttivo?: boolean }} dati
  * @param {{ periodo?: { inizio?: string, fine?: string, etichetta?: string }, dataGenerazione?: Date|string, oggi?: Date }} meta
- * @returns {{ fogli: object[] }}
+ * @returns {{ fogli: object[], omesse: string[] }} omesse = titoli delle sezioni senza dati, nell'ordine dei fogli
  */
 export function costruisciQuadernoCompleto(dati, meta) {
   const d = dati || {};
@@ -868,6 +882,26 @@ export function costruisciQuadernoCompleto(dati, meta) {
   const macchine = foglioMacchine(d, macchineUsate, ctx);
   const operatori = foglioOperatori(d, diviso.colture.concat(diviso.prodottiAgricoli, diviso.sementi), ctx);
 
+  const magazzinoAttivo = d.magazzinoAttivo !== false;
+  const sezioni = [
+    { foglio: trattamenti, conDati: trattamenti.righe.length > 0 },
+    { foglio: organica, conDati: organiche.length > 0 },
+    { foglio: minerale, conDati: minerali.length > 0 },
+    { foglio: irrigazioni, conDati: irrigazioni.righe.length > 0 },
+    { foglio: eventi, conDati: eventi.righe.length > 0 },
+    {
+      foglio: stoccaggio,
+      conDati: magazzinoAttivo && (stoccaggio.righe.length > 0 || stoccaggio.tabelleExtra.some((t) => t.righe.length > 0))
+    },
+    { foglio: macchine, conDati: macchine.righe.length > 0 },
+    { foglio: operatori, conDati: operatori.righe.length > 0 },
+    { foglio: prodottiAgricoli, conDati: prodottiAgricoli.righe.length > 0 },
+    { foglio: sementi, conDati: sementi.righe.length > 0 }
+  ].sort((a, b) => posizioneFoglio(a.foglio.id) - posizioneFoglio(b.foglio.id));
+  const omesse = sezioni
+    .filter((s) => !s.conDati && !(s.foglio.id === 'stoccaggio' && !magazzinoAttivo))
+    .map((s) => s.foglio.titolo);
+
   const valoriTotali = organica.totali.map((t) => t.kgNHa).filter((n) => typeof n === 'number');
   const informazioni = foglioInformazioni(d, meta, {
     eventi: eventi.righe.length,
@@ -881,23 +915,16 @@ export function costruisciQuadernoCompleto(dati, meta) {
     irrigazioni: irrigazioni.righe.length,
     tarature: macchine.scadute,
     patentini: operatori.scaduti
-  });
+  }, { omesse, magazzinoAttivo });
 
   return {
-    fogli: [
-      informazioni,
-      eventi,
-      trattamenti,
-      prodottiAgricoli,
-      sementi,
-      organica,
-      minerale,
-      irrigazioni,
-      stoccaggio,
-      macchine,
-      operatori
-    ]
+    fogli: [informazioni].concat(sezioni.filter((s) => s.conDati).map((s) => s.foglio)),
+    omesse
   };
+}
+
+function posizioneFoglio(id) {
+  return FOGLI_QUADERNO.findIndex((f) => f.id === id);
 }
 
 /**
