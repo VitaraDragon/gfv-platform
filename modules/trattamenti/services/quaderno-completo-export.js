@@ -36,6 +36,13 @@ export const NOTA_ZVN = 'Oltre 170 kg di azoto per ettaro: limite per le zone vu
 
 export const TIPO_CONCIME_DA_INDICARE = 'Da indicare (organico o minerale)';
 
+/** Patentini e tarature diventano «In scadenza» quando mancano questi giorni o meno (calendario, festivi inclusi). */
+export const GIORNI_PREAVVISO_SCADENZA = 30;
+
+export const ETICHETTA_TOTALE_PER_ETTARO = 'Totale per ettaro nel periodo';
+
+export const STATO_TARATURA_NON_RICHIESTA = 'Non richiesta';
+
 /** L'ordine di questo elenco è l'ordine dei fogli. Titoli al massimo 31 caratteri (limite Excel). */
 export const FOGLI_QUADERNO = Object.freeze([
   { id: 'informazioni', titolo: 'Riepilogo aziendale' },
@@ -113,6 +120,8 @@ const COLONNE_ORGANICA = Object.freeze([
   { id: 'titoloN', etichetta: 'Titolo N (%)' },
   { id: 'kgN', etichetta: 'kg N totali' },
   { id: 'kgNHa', etichetta: 'kg N/ha' },
+  { id: 'kgP2O5Ha', etichetta: 'kg P2O5/ha' },
+  { id: 'kgK2OHa', etichetta: 'kg K2O/ha' },
   { id: 'operatore', etichetta: 'Operatore' },
   { id: 'note', etichetta: 'Note' }
 ]);
@@ -132,6 +141,8 @@ const COLONNE_MINERALE = Object.freeze([
   { id: 'titoloK2O', etichetta: 'Titolo K2O (%)' },
   { id: 'kgN', etichetta: 'kg N totali' },
   { id: 'kgNHa', etichetta: 'kg N/ha' },
+  { id: 'kgP2O5Ha', etichetta: 'kg P2O5/ha' },
+  { id: 'kgK2OHa', etichetta: 'kg K2O/ha' },
   { id: 'operatore', etichetta: 'Operatore' },
   { id: 'note', etichetta: 'Note' }
 ]);
@@ -461,14 +472,30 @@ function dividiRegistro(righeRegistro, ctx) {
   return { colture, prodottiAgricoli, sementi, nutrizione };
 }
 
+/** Stessi prodotti, nello stesso ordine, delle righe di righeExportRegistroUe. */
+function prodottiConScheda(r) {
+  return r.haRecord === true && Array.isArray(r.prodotti) ? r.prodotti.filter(Boolean) : [];
+}
+
+/** Il numero salvato nella riga vince; se manca, quello del prodotto in Magazzino. */
+function numeroRegistrazioneDaAnagrafica(prodotto, ctx) {
+  if (!prodotto || prodotto.prodottoId == null || prodotto.prodottoId === '') return '';
+  const anagrafica = ctx.prodottiById.get(String(prodotto.prodottoId));
+  return testo(anagrafica && anagrafica.numeroRegistrazione);
+}
+
 function foglioTrattamenti(id, righe, ctx) {
   const ordinate = righe.slice().sort((a, b) => String(a.data || '').localeCompare(String(b.data || '')));
   const out = [];
+  const senzaNumero = new Set();
   ordinate.forEach((r) => {
-    righeExportRegistroUe([r]).forEach((oggetto) => {
+    const prodotti = prodottiConScheda(r);
+    righeExportRegistroUe([r]).forEach((oggetto, i) => {
       const voce = Object.assign({}, catastoDi(r.terrenoId, ctx), oggetto, {
         data: dataQuaderno(r.data)
       });
+      if (!voce.numeroRegistrazione) voce.numeroRegistrazione = numeroRegistrazioneDaAnagrafica(prodotti[i], ctx);
+      if (!voce.numeroRegistrazione && voce.prodotto) senzaNumero.add(voce.prodotto.toLowerCase());
       if (!ctx.fase3) {
         voce.patentino = '';
         voce.controlloFunzionale = '';
@@ -481,7 +508,9 @@ function foglioTrattamenti(id, righe, ctx) {
   const chiusura = id === 'trattamentiColture' && righe.length
     ? [testoAttribuzioneOpenData(dataLetturaRighe(righe))]
     : [];
-  return foglio(id, COLONNE_TRATTAMENTI, out, { chiusura });
+  const f = foglio(id, COLONNE_TRATTAMENTI, out, { chiusura });
+  f.senzaNumero = senzaNumero;
+  return f;
 }
 
 function unitaSenzaEttaro(unita) {
@@ -501,6 +530,29 @@ function quantitaEUnita(prodotto, anagrafica, superficieHa) {
   return { quantita: null, unita: unitaSenzaEttaro(unitaRiga) || testo(anagrafica && anagrafica.unitaMisura) };
 }
 
+/** Riga prodotto vuota (nessun prodotto scelto, nessun nome, nessuna quantità): non è una concimazione. */
+function eProdottoConcimazione(p) {
+  if (!p || typeof p !== 'object') return false;
+  return testo(p.prodottoId) !== '' || testo(p.prodotto || p.nome) !== '' || numero(p.quantita) != null;
+}
+
+/** Se il prodotto non dice il tipo, lo dice il tipo di lavoro («Concimazione organica»). */
+export function tipoConcimeDaLavoro(tipoLavoro) {
+  const t = testo(tipoLavoro).toLowerCase();
+  if (/organic/.test(t)) return 'organico';
+  if (/minerale/.test(t)) return 'minerale';
+  return null;
+}
+
+/** Superficie della concimazione; se manca o è 0, quella del terreno. Altrimenti nessun valore. */
+function superficieConcimazione(rec, ctx) {
+  const propria = numero(rec.superficieHa);
+  if (propria != null && propria > 0) return propria;
+  const terreno = ctx.terreniById.get(testo(rec.terrenoId));
+  const delTerreno = numero(terreno && terreno.superficie);
+  return delTerreno != null && delTerreno > 0 ? delTerreno : null;
+}
+
 /** Una voce per prodotto. Le concimazioni senza prodotti restano, con prodotto «—». */
 function vociConcimazione(dati, nutrizioneMiscele, ctx) {
   const voci = [];
@@ -508,7 +560,7 @@ function vociConcimazione(dati, nutrizioneMiscele, ctx) {
     if (!rec) return;
     const dataIso = dataIsoRegistro(rec.data);
     if (!nelPeriodo(dataIso, ctx.periodo)) return;
-    const prodotti = Array.isArray(rec.prodotti) ? rec.prodotti.filter(Boolean) : [];
+    const prodotti = Array.isArray(rec.prodotti) ? rec.prodotti.filter(eProdottoConcimazione) : [];
     (prodotti.length ? prodotti : [null]).forEach((p) => voci.push({ rec, dataIso, prodotto: p }));
   });
   nutrizioneMiscele.forEach(({ origine, prodotto }) => {
@@ -519,7 +571,8 @@ function vociConcimazione(dati, nutrizioneMiscele, ctx) {
         coltura: origine.coltura,
         superficieHa: origine.superficieTrattata,
         operatore: origine.operatore,
-        note: origine.note
+        note: origine.note,
+        tipoLavoro: origine.tipoLavoro
       },
       dataIso: dataIsoRegistro(origine.data),
       prodotto
@@ -529,13 +582,15 @@ function vociConcimazione(dati, nutrizioneMiscele, ctx) {
     const anagrafica = v.prodotto && v.prodotto.prodottoId != null
       ? ctx.prodottiById.get(String(v.prodotto.prodottoId)) || null
       : null;
-    const superficieHa = numero(v.rec.superficieHa);
+    const superficieHa = superficieConcimazione(v.rec, ctx);
     const { quantita, unita } = quantitaEUnita(v.prodotto, anagrafica, superficieHa);
-    const titoloN = ctx.fase3 ? normalizzaTitolo(anagrafica && anagrafica.titoloN) : null;
-    const kgNHa = ctx.fase3 ? kgAzotoPerEttaro({ quantita, unita, titoloN, superficieHa }) : null;
-    const kgN = ctx.fase3 ? kgAzotoPerEttaro({ quantita, unita, titoloN, superficieHa: 1 }) : null;
+    const titolo = (chiave) => (ctx.fase3 ? normalizzaTitolo(anagrafica && anagrafica[chiave]) : null);
+    const titoloN = titolo('titoloN');
+    const titoloP2O5 = titolo('titoloP2O5');
+    const titoloK2O = titolo('titoloK2O');
+    const perEttaro = (t) => (ctx.fase3 ? kgAzotoPerEttaro({ quantita, unita, titoloN: t, superficieHa }) : null);
     return {
-      tipo: normalizzaTipoConcime(anagrafica && anagrafica.tipoConcime),
+      tipo: normalizzaTipoConcime(anagrafica && anagrafica.tipoConcime) || tipoConcimeDaLavoro(v.rec.tipoLavoro),
       terrenoChiave: testo(v.rec.terrenoId) || testo(v.rec.terrenoNome),
       oggetto: oggettoConCatasto({
         data: dataQuaderno(v.dataIso),
@@ -546,10 +601,12 @@ function vociConcimazione(dati, nutrizioneMiscele, ctx) {
         quantita,
         unita,
         titoloN,
-        titoloP2O5: ctx.fase3 ? normalizzaTitolo(anagrafica && anagrafica.titoloP2O5) : null,
-        titoloK2O: ctx.fase3 ? normalizzaTitolo(anagrafica && anagrafica.titoloK2O) : null,
-        kgN,
-        kgNHa,
+        titoloP2O5,
+        titoloK2O,
+        kgN: ctx.fase3 ? kgAzotoPerEttaro({ quantita, unita, titoloN, superficieHa: 1 }) : null,
+        kgNHa: perEttaro(titoloN),
+        kgP2O5Ha: perEttaro(titoloP2O5),
+        kgK2OHa: perEttaro(titoloK2O),
         operatore: operatore(v.rec.operatore, ctx),
         note: testo(v.rec.note)
       }, v.rec.terrenoId, ctx)
@@ -557,17 +614,19 @@ function vociConcimazione(dati, nutrizioneMiscele, ctx) {
   });
 }
 
-/** Totale kg N/ha per terreno, nell'ordine di prima comparsa. */
+const CHIAVI_TOTALI_PER_ETTARO = ['kgNHa', 'kgP2O5Ha', 'kgK2OHa'];
+
+/** Totali kg/ha (N, P2O5, K2O) per terreno, nell'ordine di prima comparsa. */
 export function totaliAzotoPerTerreno(voci) {
   const totali = new Map();
   (voci || []).forEach((v) => {
     const chiave = v.terrenoChiave || v.oggetto.terreno;
-    if (!totali.has(chiave)) totali.set(chiave, { terreno: v.oggetto.terreno, kgNHa: null });
-    const kg = v.oggetto.kgNHa;
-    if (typeof kg === 'number' && Number.isFinite(kg)) {
-      const t = totali.get(chiave);
-      t.kgNHa = arrotonda((t.kgNHa || 0) + kg, 2);
-    }
+    if (!totali.has(chiave)) totali.set(chiave, { terreno: v.oggetto.terreno, kgNHa: null, kgP2O5Ha: null, kgK2OHa: null });
+    const t = totali.get(chiave);
+    CHIAVI_TOTALI_PER_ETTARO.forEach((k) => {
+      const kg = v.oggetto[k];
+      if (typeof kg === 'number' && Number.isFinite(kg)) t[k] = arrotonda((t[k] || 0) + kg, 2);
+    });
   });
   return Array.from(totali.values());
 }
@@ -575,8 +634,8 @@ export function totaliAzotoPerTerreno(voci) {
 function rigaTotale(colonne, totale, conZvn) {
   return colonne.map((colonna) => {
     if (colonna.id === 'terreno') return cellaQuaderno(totale.terreno);
-    if (colonna.id === 'prodotto') return 'Totale kg N/ha nel periodo';
-    if (colonna.id === 'kgNHa') return cellaQuaderno(totale.kgNHa);
+    if (colonna.id === 'prodotto') return ETICHETTA_TOTALE_PER_ETTARO;
+    if (CHIAVI_TOTALI_PER_ETTARO.includes(colonna.id)) return cellaQuaderno(totale[colonna.id]);
     if (colonna.id === 'note') return conZvn && totale.kgNHa != null && totale.kgNHa > LIMITE_AZOTO_ZVN ? NOTA_ZVN : '';
     return '';
   });
@@ -702,14 +761,31 @@ function haDatiTaratura(m) {
 }
 
 /**
- * «Valida», «Scaduta» o «Da indicare» rispetto a oggi.
+ * Vero se la scadenza (yyyy-mm-dd) cade da oggi a GIORNI_PREAVVISO_SCADENZA giorni di calendario.
+ * @param {string} iso
+ * @param {Date} oggi
+ * @returns {boolean}
+ */
+export function inScadenza(iso, oggi) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(testo(iso));
+  if (!m || !(oggi instanceof Date)) return false;
+  const scadenza = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  const giorno = Date.UTC(oggi.getFullYear(), oggi.getMonth(), oggi.getDate());
+  const giorni = Math.round((scadenza - giorno) / 86400000);
+  return giorni >= 0 && giorni <= GIORNI_PREAVVISO_SCADENZA;
+}
+
+/**
+ * «Valida», «In scadenza», «Scaduta» o «Da indicare» rispetto a oggi.
  * @param {object} macchina
  * @param {Date} oggi
  * @param {boolean} [fase3]
  */
 export function statoTaratura(macchina, oggi, fase3 = true) {
-  if (!fase3 || !macchina || !dataIsoRegistro(macchina.scadenzaTaratura)) return 'Da indicare';
-  return taraturaScaduta(macchina, oggi) ? 'Scaduta' : 'Valida';
+  const iso = macchina ? dataIsoRegistro(macchina.scadenzaTaratura) : '';
+  if (!fase3 || !iso) return 'Da indicare';
+  if (taraturaScaduta(macchina, oggi)) return 'Scaduta';
+  return inScadenza(iso, oggi) ? 'In scadenza' : 'Valida';
 }
 
 function foglioMacchine(dati, macchineUsate, ctx) {
@@ -726,9 +802,11 @@ function foglioMacchine(dati, macchineUsate, ctx) {
     .slice()
     .sort((a, b) => testo(a.nome).localeCompare(testo(b.nome), 'it'))
     .map((m) => {
-      const stato = statoTaratura(m, ctx.oggi, ctx.fase3);
-      stati.push(stato);
       const tipo = testo(m.tipoMacchina || m.tipo).toLowerCase();
+      const stato = tipo === 'trattore' && !haDatiTaratura(m)
+        ? STATO_TARATURA_NON_RICHIESTA
+        : statoTaratura(m, ctx.oggi, ctx.fase3);
+      stati.push(stato);
       return riga(COLONNE_MACCHINE, {
         nome: testo(m.nome || m.modello || m.targa),
         tipo: tipo === 'trattore' ? 'Trattore' : (tipo === 'attrezzo' ? 'Attrezzo' : tipo),
@@ -741,11 +819,12 @@ function foglioMacchine(dati, macchineUsate, ctx) {
     });
   const f = foglio('macchine', COLONNE_MACCHINE, righe);
   f.scadute = stati.filter((s) => s === 'Scaduta').length;
+  f.inScadenza = stati.filter((s) => s === 'In scadenza').length;
   return f;
 }
 
 /**
- * «Valido», «Scaduto» o «Da indicare» rispetto a oggi.
+ * «Valido», «In scadenza», «Scaduto» o «Da indicare» rispetto a oggi.
  * @param {{ numeroPatentino?: unknown, scadenzaPatentino?: unknown }} operaio
  * @param {Date} oggi
  * @param {boolean} [fase3]
@@ -755,7 +834,8 @@ export function statoPatentino(operaio, oggi, fase3 = true) {
   const numeroP = normalizzaNumeroPatentino(operaio.numeroPatentino);
   const scadenza = normalizzaScadenzaPatentino(operaio.scadenzaPatentino);
   if (!numeroP || !scadenza) return 'Da indicare';
-  return patentinoScaduto(scadenza, oggi) ? 'Scaduto' : 'Valido';
+  if (patentinoScaduto(scadenza, oggi)) return 'Scaduto';
+  return inScadenza(scadenza, oggi) ? 'In scadenza' : 'Valido';
 }
 
 function foglioOperatori(dati, righeTrattamenti, ctx) {
@@ -806,6 +886,7 @@ function foglioOperatori(dati, righeTrattamenti, ctx) {
     });
   const f = foglio('operatori', COLONNE_OPERATORI, righe);
   f.scaduti = stati.filter((s) => s === 'Scaduto').length;
+  f.inScadenza = stati.filter((s) => s === 'In scadenza').length;
   return f;
 }
 
@@ -830,7 +911,8 @@ function foglioInformazioni(dati, meta, conteggi, sezioni) {
   voci.push(
     ['Interventi di difesa sulle colture', conteggi.trattamenti],
     ['Interventi di difesa post-raccolta', conteggi.trattamentiProdotti],
-    ['Conce delle sementi', conteggi.trattamentiSementi],
+    ['Sementi conciate (interventi)', conteggi.trattamentiSementi],
+    ['Prodotti di difesa senza numero di registrazione', conteggi.senzaNumeroRegistrazione],
     ['Lavorazioni di campo', conteggi.eventi],
     ['Concimazioni', conteggi.concimazioni],
     ['Fertilizzanti senza tipo (organico o minerale da indicare)', conteggi.senzaTipo],
@@ -838,7 +920,9 @@ function foglioInformazioni(dati, meta, conteggi, sezioni) {
     ['Terreni oltre 170 kg di azoto organico per ettaro', conteggi.terreniOltreZvn],
     ['Irrigazioni', conteggi.irrigazioni],
     ['Macchine con taratura scaduta', conteggi.tarature],
-    ['Patentini scaduti', conteggi.patentini]
+    ['Tarature in scadenza entro ' + GIORNI_PREAVVISO_SCADENZA + ' giorni', conteggi.taratureInScadenza],
+    ['Patentini scaduti', conteggi.patentini],
+    ['Patentini in scadenza entro ' + GIORNI_PREAVVISO_SCADENZA + ' giorni', conteggi.patentiniInScadenza]
   );
   return foglio('informazioni', COLONNE_INFORMAZIONI, voci.map(([voce, valore]) => [voce, cellaQuaderno(valore)]), {
     nota: '',
@@ -865,11 +949,14 @@ export function costruisciQuadernoCompleto(dati, meta) {
   const diviso = dividiRegistro(registro, ctx);
   const voci = vociConcimazione(d, diviso.nutrizione, ctx);
   const organiche = voci.filter((v) => v.tipo === 'organico');
-  const minerali = voci.filter((v) => v.tipo !== 'organico').map((v) => {
-    v.oggetto.tipo = v.tipo === 'minerale' ? 'Minerale' : TIPO_CONCIME_DA_INDICARE;
-    return v;
-  });
-  const macchineUsate = new Set(registro.map((r) => testo(r.macchinaId)).filter(Boolean));
+  // «Da indicare» in coda al minerale, con il tipo scritto: senza tipo non c'è un foglio più adatto.
+  const minerali = voci.filter((v) => v.tipo === 'minerale')
+    .concat(voci.filter((v) => v.tipo !== 'organico' && v.tipo !== 'minerale'))
+    .map((v) => {
+      v.oggetto.tipo = v.tipo === 'minerale' ? 'Minerale' : TIPO_CONCIME_DA_INDICARE;
+      return v;
+    });
+  const macchineUsate = new Set(registro.flatMap((r) => [testo(r.macchinaId), testo(r.attrezzoId)]).filter(Boolean));
 
   const eventi = foglioEventi(interventi, ctx);
   const trattamenti = foglioTrattamenti('trattamentiColture', diviso.colture, ctx);
@@ -908,13 +995,16 @@ export function costruisciQuadernoCompleto(dati, meta) {
     trattamenti: diviso.colture.length,
     trattamentiProdotti: diviso.prodottiAgricoli.length,
     trattamentiSementi: diviso.sementi.length,
+    senzaNumeroRegistrazione: new Set([...trattamenti.senzaNumero, ...prodottiAgricoli.senzaNumero, ...sementi.senzaNumero]).size,
     concimazioni: voci.length,
     senzaTipo: voci.filter((v) => v.tipo == null).length,
     maxKgNHa: valoriTotali.length ? Math.max(...valoriTotali) : null,
     terreniOltreZvn: valoriTotali.filter((n) => n > LIMITE_AZOTO_ZVN).length,
     irrigazioni: irrigazioni.righe.length,
     tarature: macchine.scadute,
-    patentini: operatori.scaduti
+    taratureInScadenza: macchine.inScadenza,
+    patentini: operatori.scaduti,
+    patentiniInScadenza: operatori.inScadenza
   }, { omesse, magazzinoAttivo });
 
   return {

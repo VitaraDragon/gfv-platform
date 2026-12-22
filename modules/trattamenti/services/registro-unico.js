@@ -129,6 +129,22 @@ function dataControlloSePresente(macchinaId, macchineById) {
   return dataIsoRegistro(macchina.dataControlloFunzionale) || testo(macchina.dataControlloFunzionale);
 }
 
+/**
+ * Trattore e attrezzo come in «Lavorazioni di campo». Il controllo funzionale è quello
+ * dell'attrezzo; se manca, quello della macchina principale (irroratrice semovente).
+ */
+function campiMezzi(macchinaId, attrezzoId, macchineById) {
+  const attrezzoNome = nomeMacchina(attrezzoId, macchineById);
+  return {
+    macchinaId,
+    attrezzoId,
+    attrezzoNome,
+    macchinaNome: [nomeMacchina(macchinaId, macchineById), attrezzoNome].filter(Boolean).join(' + '),
+    dataControlloFunzionale: dataControlloSePresente(attrezzoId, macchineById)
+      || dataControlloSePresente(macchinaId, macchineById)
+  };
+}
+
 function numeroOpzionale(value) {
   if (value == null || value === '') return null;
   if (typeof value === 'number') return Number.isFinite(value) ? value : null;
@@ -248,7 +264,11 @@ export function aggregaRegistroUnico(input = {}) {
     const terrenoId = testo(
       (impianto && impianto.terrenoId) || record.terrenoId || (lavoro && lavoro.terrenoId) || (att && att.terrenoId)
     );
-    const macchinaId = testo(record.macchinaId || (lavoro && lavoro.macchinaId) || (att && att.macchinaId));
+    const mezzi = campiMezzi(
+      testo(record.macchinaId || (lavoro && lavoro.macchinaId) || (att && att.macchinaId)),
+      testo(record.attrezzoId || (lavoro && lavoro.attrezzoId) || (att && att.attrezzoId)),
+      macchineById
+    );
     const coltura = FONTI_RECORD.includes(fonte) && (fonte === 'vigneto' || fonte === 'frutteto')
       ? colturaImpianto(fonte, impianto, record)
       : (colturaCampo(record, campagneById) || (fonte === 'seminativo' ? 'Seminativo' : fonte === 'orticole' ? 'Orticole' : ''));
@@ -270,15 +290,17 @@ export function aggregaRegistroUnico(input = {}) {
       terrenoNome: nomeTerreno(terrenoId, terreniById, record.terrenoNome || (att && att.terrenoNome) || (impianto && impianto.terrenoNome)),
       data: dataIsoRegistro(record.data || record.dataTrattamento || (lavoro && lavoro.dataInizio) || (att && att.data)),
       operatore: testo(record.operatore) || testo(persona && (persona.nome || persona.displayName)),
-      macchinaId,
-      macchinaNome: nomeMacchina(macchinaId, macchineById),
+      macchinaId: mezzi.macchinaId,
+      macchinaNome: mezzi.macchinaNome,
+      attrezzoId: mezzi.attrezzoId,
+      attrezzoNome: mezzi.attrezzoNome,
       lavoroId: record.lavoroId ? String(record.lavoroId) : null,
       attivitaId: record.attivitaId ? String(record.attivitaId) : null,
       tipoLavoro: nome,
       prodotti: prodottiDi(record),
       ...campiOperativi(record, lavoro || att),
       fase3: campiFase3(record, {
-        dataControlloFunzionale: dataControlloSePresente(macchinaId, macchineById),
+        dataControlloFunzionale: mezzi.dataControlloFunzionale,
         numeroPatentino
       })
     }));
@@ -320,7 +342,7 @@ export function aggregaRegistroUnico(input = {}) {
 }
 
 function rigaSenzaRecord(fonte, entity, ctx) {
-  const macchinaId = testo(entity.macchinaId);
+  const mezzi = campiMezzi(testo(entity.macchinaId), testo(entity.attrezzoId), ctx.macchineById);
   const terrenoId = testo(entity.terrenoId);
   const personaId = testo(entity.operaioId || entity.operatoreMacchinaId || entity.caposquadraId || entity.userId);
   const persona = personaId ? ctx.personeById.get(personaId) : null;
@@ -334,15 +356,17 @@ function rigaSenzaRecord(fonte, entity, ctx) {
     terrenoNome: nomeTerreno(terrenoId, ctx.terreniById, entity.terrenoNome),
     data,
     operatore: testo(entity.operatore) || testo(persona && (persona.nome || persona.displayName)),
-    macchinaId,
-    macchinaNome: nomeMacchina(macchinaId, ctx.macchineById),
+    macchinaId: mezzi.macchinaId,
+    macchinaNome: mezzi.macchinaNome,
+    attrezzoId: mezzi.attrezzoId,
+    attrezzoNome: mezzi.attrezzoNome,
     lavoroId: fonte === 'lavoro' && entity.id ? String(entity.id) : (entity.lavoroId ? String(entity.lavoroId) : null),
     attivitaId: fonte === 'attivita' && entity.id ? String(entity.id) : null,
     tipoLavoro: nomeTipo(entity),
     prodotti: [],
     ...campiOperativi(null, entity),
     fase3: campiFase3(null, {
-      dataControlloFunzionale: dataControlloSePresente(macchinaId, ctx.macchineById),
+      dataControlloFunzionale: mezzi.dataControlloFunzionale,
       numeroPatentino: personaId ? testo(ctx.patentini[personaId]) : ''
     })
   });
@@ -365,6 +389,8 @@ function rigaNormalizzata(bozza) {
     operatore: bozza.operatore || '',
     macchinaId: bozza.macchinaId || '',
     macchinaNome: bozza.macchinaNome || '',
+    attrezzoId: bozza.attrezzoId || '',
+    attrezzoNome: bozza.attrezzoNome || '',
     lavoroId: bozza.lavoroId || null,
     attivitaId: bozza.attivitaId || null,
     tipoLavoro: bozza.tipoLavoro || '',
