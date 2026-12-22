@@ -143,7 +143,7 @@ Push FCM / catalogo / Impostazioni: vedi **`GUIDA/CORE/tony/guida-tecnica.md`** 
 
 - Config: `functions/tony-nav-quick-reply.js` (+ gate moduli). Verbi anche `riportami` / `torna`.
 - **Dashboard** = solo home ERP `core/dashboard-standalone.html` (`pageType` `dashboard`): le `*-dashboard-standalone` di modulo (meteo, vigneto, …) **non** contano come già sulla dashboard.
-- Target **meteo**: `meteo_dashboard` / `meteo-dashboard-standalone` — «apri meteo» naviga al modulo; domanda previsioni in dashboard resta quick-reply meteo senza aprire pagine sbagliate (`meteo-dashboard-quick-reply-utils.js`, `isTonyMainDashboardPath` in `engine.js`).
+- Target **meteo**: `meteo_dashboard` / `meteo-dashboard-standalone` — «apri meteo» naviga al modulo; domanda previsioni in dashboard resta quick-reply meteo senza aprire pagine sbagliate (`meteo-dashboard-quick-reply-utils.js`, `isTonyMainDashboardPath` in `engine.js`). La quick-reply meteo locale vale **solo con Tony Avanzato confermato attivo** (`shouldUseDashboardMeteoQuickReply`, `isTonyAdvancedActive === true`; stato moduli non ancora caricato = spenta); con Tony Guida ogni domanda meteo va alla Cloud Function e riceve `TONY_GUIDA_METEO_REPLY` (stessa risposta per «oggi» e per altri giorni).
 
 
 ## Modulo Orticole: rotte, gate e consigliere (#414)
