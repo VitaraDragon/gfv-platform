@@ -335,6 +335,8 @@ async function collegaExportSeVisibile(tenant) {
   if (!exportRegistroUeVisibile(tenant)) return;
   moduloExport = await import('./registro-export-file.js');
   const { collegaExportRegistro, collegaExportQuadernoCompleto, impostaAttesaPulsantiExport } = moduloExport;
+  // Prima di renderli visibili: mai cliccabili con i contatori ancora a «—».
+  impostaAttesaPulsantiExport(document, true);
   await collegaExportRegistro(document, {
     leggiRighe: () => righeMostrate(),
     leggiMeta: () => metaExportHub(tenant)
@@ -346,7 +348,6 @@ async function collegaExportSeVisibile(tenant) {
     fase3Visibile: campiFase3TrattamentiVisibili(tenant),
     magazzinoAttivo: hasModuleAccessFromTenant(tenant, 'magazzino')
   });
-  impostaAttesaPulsantiExport(document, true);
 }
 
 function fineAttesaExport() {

@@ -10,7 +10,19 @@
 // Le importazioni Firebase verranno fatte nel file HTML principale
 // Questo modulo assume che db, auth, currentTenantId siano disponibili globalmente
 
-import { Timestamp } from '../services/firebase-service.js';
+import { Timestamp, deleteField } from '../services/firebase-service.js';
+import {
+    campiVolumeIrrigazione,
+    installaCampoVolumeIrrigazione,
+    scriviVolumeIrrigazioneNelForm
+} from '../../shared/js/irrigazione-volume-form.js';
+
+const CAMPO_VOLUME_IRRIGAZIONE_ATTIVITA = {
+    formId: 'attivita-form',
+    tipoSelectIds: ['attivita-tipo-lavoro-gerarchico', 'attivita-tipo-lavoro'],
+    gruppoId: 'attivita-volume-irrigazione-group',
+    idsCambio: ['attivita-categoria-principale', 'attivita-sottocategoria']
+};
 import { dateLikeToLocalCalendarIso } from './date-format-it.js';
 import {
     getCurrentPositionGeo,
@@ -762,6 +774,7 @@ export async function openAttivitaModal(params) {
             document.getElementById('attivita-orario-fine').value = attivita.orarioFine || '';
             document.getElementById('attivita-pause').value = attivita.pauseMinuti || 0;
             document.getElementById('attivita-note').value = attivita.note || '';
+            scriviVolumeIrrigazioneNelForm('attivita-volume-irrigazione', attivita);
             
             // Popola categoria e coltura gerarchica se presenti
             if (attivita.coltura) {
@@ -937,6 +950,7 @@ export async function openAttivitaModal(params) {
         }
     }
     
+    installaCampoVolumeIrrigazione(CAMPO_VOLUME_IRRIGAZIONE_ATTIVITA);
     modal.classList.add('active');
     aggiornaAvvisoCarenzaAttivitaOra();
 }
@@ -1147,6 +1161,18 @@ export async function handleSaveAttivita(params) {
         showAlert(MESSAGGIO_SOLA_LETTURA, 'error');
         return;
     }
+    const volumeIrrigazione = isContoTerziMode
+        ? { campi: {}, errore: null }
+        : campiVolumeIrrigazione({
+            tipoLavoro,
+            valore: document.getElementById('attivita-volume-irrigazione')?.value,
+            originale: recordAttivita,
+            eliminaCampo: deleteField
+        });
+    if (volumeIrrigazione.errore) {
+        showAlert(volumeIrrigazione.errore, 'error');
+        return;
+    }
     
     // Campi macchina (solo se modulo Parco Macchine attivo)
     const macchinaId = hasParcoMacchineModule ? document.getElementById('attivita-macchina').value || null : null;
@@ -1226,7 +1252,8 @@ export async function handleSaveAttivita(params) {
         pauseMinuti: pauseMinuti,
         oreNette: oreNette,
         note: note || null,
-        updatedAt: serverTimestamp()
+        updatedAt: serverTimestamp(),
+        ...volumeIrrigazione.campi
     };
     
     // Aggiungi campi Conto Terzi se modalità attiva
