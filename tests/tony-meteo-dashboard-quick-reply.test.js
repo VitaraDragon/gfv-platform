@@ -10,6 +10,7 @@ import {
   buildDashboardAreaText,
   formatDashboardOpsBriefingText,
   shouldUseDashboardMeteoQuickReply,
+  tonyResolveDashboardAreaReply,
 } from '../core/js/tony/meteo-dashboard-quick-reply-utils.js';
 import { pulisciTestoPerVoce } from '../core/js/tony/voice.js';
 
@@ -23,6 +24,20 @@ describe('meteo-dashboard-quick-reply', () => {
     expect(shouldUseDashboardMeteoQuickReply(undefined)).toBe(false);
     expect(shouldUseDashboardMeteoQuickReply({ isDashboard: false, isMeteoQuestion: true, tonyAdvancedActive: true })).toBe(false);
     expect(shouldUseDashboardMeteoQuickReply({ isDashboard: true, isMeteoQuestion: false, tonyAdvancedActive: true })).toBe(false);
+  });
+
+  it('area meteo del riepilogo solo con Tony Avanzato attivo; altre aree sempre', () => {
+    var domanda = 'Com\'è il meteo oggi è martedì prossimo';
+    expect(tonyWantsDashboardArea(domanda)).toBe('meteo');
+    expect(tonyResolveDashboardAreaReply(tonyWantsDashboardArea(domanda), { tonyAdvancedActive: false })).toBe(null);
+    expect(tonyResolveDashboardAreaReply('meteo', {})).toBe(null);
+    expect(tonyResolveDashboardAreaReply('meteo', undefined)).toBe(null);
+    expect(tonyResolveDashboardAreaReply('meteo', { tonyAdvancedActive: true })).toBe('meteo');
+    ['magazzino', 'ore', 'lavori', 'scadenze', 'guasti', 'affitti', 'assenze', 'vigneto', 'frutteto'].forEach(function (area) {
+      expect(tonyResolveDashboardAreaReply(area, { tonyAdvancedActive: false })).toBe(area);
+      expect(tonyResolveDashboardAreaReply(area, { tonyAdvancedActive: true })).toBe(area);
+    });
+    expect(tonyResolveDashboardAreaReply(null, { tonyAdvancedActive: true })).toBe(null);
   });
 
   it('riconosce domanda meteo domani, non la navigazione al modulo', () => {

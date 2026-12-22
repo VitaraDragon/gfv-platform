@@ -27,7 +27,7 @@ export function tonyLastTonyTextOffersOpen(text) {
 }
 
 /**
- * Offerta specifica: aprire il modulo Meteo.
+ * Offerta specifica: aprire il modulo Meteo. «Dal menu puoi aprire il modulo Meteo» è un'istruzione, non un'offerta.
  * @param {string} text
  * @returns {boolean}
  */
@@ -35,7 +35,18 @@ export function tonyLastTonyTextOffersMeteoModule(text) {
   var t = normalizeOfferText(text);
   if (!t) return false;
   if (!/\bmeteo\b/.test(t)) return false;
-  return tonyLastTonyTextOffersOpen(text) || /aprire il modulo meteo|modulo meteo/.test(t);
+  if (tonyLastTonyTextOffersOpen(text)) return true;
+  if (/\bdal menu\b/.test(t)) return false;
+  return /\b(vuoi|preferisci|posso|ti va)\b[^.!?]{0,60}\bmodulo meteo\b|\bmodulo meteo\s*\?/.test(t);
+}
+
+/**
+ * Tony ha appena parlato del modulo o del riquadro Meteo (anche solo per spiegare come aprirlo a mano).
+ * @param {string} text
+ * @returns {boolean}
+ */
+export function tonyLastTonyTextMentionsMeteoModule(text) {
+  return /\b(modulo|riquadro) meteo\b/.test(normalizeOfferText(text));
 }
 
 /**
@@ -90,7 +101,8 @@ export function tonyComputeTonyOffriva(opts) {
  *   proactiveOfferFresh?: boolean,
  *   confirmDialogOpen?: boolean,
  *   pendingNavigation?: object|null,
- *   tonyHaGiaRisposto?: boolean
+ *   tonyHaGiaRisposto?: boolean,
+ *   tonyAdvancedActive?: boolean
  * }} [opts]
  * @returns {{ kind: string, pending?: object|null }}
  */
@@ -102,7 +114,11 @@ export function tonyResolveConfirmTurn(text, opts) {
   if (confirm && (opts.confirmDialogOpen || opts.pendingNavigation)) {
     return { kind: 'execute_pending', pending: opts.pendingNavigation || null };
   }
-  if (confirm && tonyLastTonyTextOffersMeteoModule(opts.lastTonyText)) {
+  // Senza Tony Avanzato confermato attivo Tony non apre pagine: «ok grazie» dopo il meteo è solo cortesia.
+  if (confirm && opts.tonyAdvancedActive !== true && tonyLastTonyTextMentionsMeteoModule(opts.lastTonyText)) {
+    return { kind: 'courtesy_ack' };
+  }
+  if (confirm && opts.tonyAdvancedActive === true && tonyLastTonyTextOffersMeteoModule(opts.lastTonyText)) {
     return { kind: 'open_meteo' };
   }
   if (confirm && opts.proactiveOfferFresh) {
