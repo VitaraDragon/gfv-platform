@@ -68,7 +68,11 @@ const PAROLE_TIPO_TRATTAMENTO = [
   'fungicida',
   'acaricida',
   'diserbo',
-  'erbicida'
+  'erbicida',
+  'post-raccolta',
+  'post raccolta',
+  'postraccolta',
+  'concia'
 ];
 
 /** Vera se il tipo di lavoro è un trattamento fitosanitario (anche senza la parola «trattamento»). */

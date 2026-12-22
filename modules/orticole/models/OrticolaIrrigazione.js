@@ -38,6 +38,31 @@ export function isTipoIrrigazione(nome) {
   return k.includes('irrigazione') && !k.includes('manutenzione');
 }
 
+/**
+ * Metri cubi maggiori di zero, da numero o da testo solo numerico («120», «12,5»); altrimenti null.
+ * @param {unknown} value
+ * @returns {number|null}
+ */
+export function volumeM3Valido(value) {
+  if (value == null || value === '') return null;
+  let n = null;
+  if (typeof value === 'number') n = value;
+  else if (/^\s*\d+(?:[.,]\d+)?\s*$/.test(String(value))) n = parseFloat(String(value).replace(',', '.'));
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+/**
+ * Volume in m³ di un record irrigazione, lavoro o attività: `volumeM3`, poi il vecchio `volume`.
+ * Un valore senza unità vale m³.
+ * @param {object|null|undefined} record
+ * @returns {number|null}
+ */
+export function volumeM3DaRecord(record) {
+  if (!record) return null;
+  const v = volumeM3Valido(record.volumeM3);
+  return v != null ? v : volumeM3Valido(record.volume);
+}
+
 export function nomiSeedIrrigazioneCampo() {
   const fromCatalog = nomiSeedCategoriaCampo('trattamenti')
     .filter((nome) => isTipoIrrigazione(nome) && !isLavorazioneDiFilare(nome));

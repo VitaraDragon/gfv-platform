@@ -6,6 +6,7 @@
  */
 
 import { aziendaDaTenant } from '../../../shared/js/registro-trattamenti.js';
+import { formatEttari } from '../../../shared/js/formato-importi.js';
 import { risolviNomeUtente, risolviNomiOperatoriExport } from '../../../shared/js/registro-operatore.js';
 import {
   dataLetturaRighe,
@@ -917,6 +918,23 @@ export async function scaricaQuadernoCompletoExcel(quaderno, meta) {
   await scaricaWorkbook(wb, (meta && meta.nomeFile) || 'quaderno-di-campagna');
 }
 
+/** Colonne in ettari: nel PDF del quaderno con la virgola («3,841»), in Excel restano numeri. */
+const COLONNE_PDF_ETTARI = Object.freeze(['superficieHa']);
+
+/**
+ * Righe per il PDF del quaderno: le superfici numeriche diventano testo italiano.
+ * @param {Array<{ id: string }>} colonne
+ * @param {Array<Array<*>>} righe
+ * @returns {Array<Array<*>>}
+ */
+export function righePdfQuaderno(colonne, righe) {
+  const ettari = (colonne || []).map((c) => COLONNE_PDF_ETTARI.includes(c && c.id));
+  if (!ettari.some(Boolean)) return righe || [];
+  return (righe || []).map((riga) => (riga || []).map((cella, i) => (
+    ettari[i] && typeof cella === 'number' && Number.isFinite(cella) ? formatEttari(cella) : cella
+  )));
+}
+
 /**
  * PDF del quaderno completo: ogni sezione parte su pagina nuova con il suo titolo.
  * @param {{ fogli: object[] }} quaderno da costruisciQuadernoCompleto
@@ -934,7 +952,8 @@ export async function scaricaQuadernoCompletoPdf(quaderno, meta) {
       disegno.scriviRighe(foglio.nota, 9, false);
       disegno.avanza(1);
     }
-    disegno.tabella(disegno.layoutTabella(foglio.intestazioni, foglio.righe, foglio.colonne, true), foglio.righe);
+    const righe = righePdfQuaderno(foglio.colonne, foglio.righe);
+    disegno.tabella(disegno.layoutTabella(foglio.intestazioni, righe, foglio.colonne, true), righe);
     (foglio.tabelleExtra || []).forEach((extra) => {
       disegno.avanza(4);
       disegno.scriviRighe(extra.titolo, 10, true);

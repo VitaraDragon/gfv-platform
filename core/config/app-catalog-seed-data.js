@@ -379,6 +379,9 @@ export const TIPI_LAVORO_PREDEFINITI = [
   // Concimazione - Meccanico
   { nome: 'Concimazione meccanica sulla fila', sottocategoriaCodice: 'concimazione_meccanico', descrizione: 'Distribuzione meccanica lungo la fila' },
   { nome: 'Concimazione meccanica a pieno campo', sottocategoriaCodice: 'concimazione_meccanico', descrizione: 'Distribuzione meccanica su tutta la superficie' },
+  // Concimazione - tipo di concime (il quaderno li mette nel foglio organico o minerale)
+  { nome: 'Concimazione organica', categoriaCodice: 'concimazione', descrizione: 'Letame, compost, concimi organici' },
+  { nome: 'Concimazione minerale', categoriaCodice: 'concimazione', descrizione: 'Concimi minerali (chimici)' },
   // Potatura - Manuale
   { nome: 'Potatura', sottocategoriaCodice: 'potatura_manuale', descrizione: 'Potatura eseguita manualmente' },
   { nome: 'Potatura di Formazione', sottocategoriaCodice: 'potatura_manuale', descrizione: 'Potatura di formazione per giovani piante' },
@@ -446,6 +449,9 @@ export const TIPI_LAVORO_PREDEFINITI = [
   { nome: 'Irrigazione a goccia', categoriaCodice: 'trattamenti', descrizione: 'Irrigazione a goccia' },
   { nome: 'Irrigazione a aspersione', categoriaCodice: 'trattamenti', descrizione: 'Irrigazione a aspersione' },
   { nome: 'Irrigazione a scorrimento', categoriaCodice: 'trattamenti', descrizione: 'Irrigazione a scorrimento' },
+  // Difesa fuori dal campo (fogli dedicati del quaderno di campagna)
+  { nome: 'Difesa post-raccolta', categoriaCodice: 'trattamenti', descrizione: 'Trattamenti sui prodotti raccolti in magazzino' },
+  { nome: 'Concia sementi', categoriaCodice: 'trattamenti', descrizione: 'Trattamento del seme prima della semina' },
   // Altro
   { nome: 'Altro', categoriaCodice: 'altro', descrizione: 'Altri tipi di lavoro' }
 ];
