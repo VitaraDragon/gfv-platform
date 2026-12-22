@@ -1,6 +1,16 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-22 — Tony: meteo coerente con Tony Guida e lessico agricolo.**
+**Ultimo aggiornamento documentazione: 2026-12-22 — Tony Guida: chiusi tre buchi residui su meteo, «martedì prossimo» e «Ok grazie».**
+
+## 2026-12-22 — Tony Guida: tre buchi residui su meteo, «martedì prossimo» e «Ok grazie»
+
+Su `feature/tony-guida-tre-buchi-meteo` da `origin/develop` @ `4cbc622a` (dopo PR #741). PR verso develop. Niente rules, indici, Stripe, `simulator/manifest.json`, dipendenze npm, `.github/README.md`, deploy. Controllo `shouldUseDashboardMeteoQuickReply` e regola lessico agricolo invariati.
+
+- **Area meteo del riepilogo dashboard**: nuova funzione pura `tonyResolveDashboardAreaReply(area, { tonyAdvancedActive })` in `meteo-dashboard-quick-reply-utils.js`; in `main.js` l'area `meteo` risponde in locale solo con `isTonyAdvancedActive === true`. Con Tony Guida «Com'è il meteo oggi…» va alla Cloud Function e riceve `TONY_GUIDA_METEO_REPLY` (prima: «Sul meteo oggi non ho un avviso particolare.»). Le altre aree (magazzino, ore, lavori, scadenze, guasti, affitti, assenze, vigneto, frutteto) restano invariate.
+- **«martedì prossimo»**: `isTonyMeteoDayFollowUpQuestion` (`functions/meteo-service.js`) accetta dopo il giorno della settimana anche `prossimo/a`, `scorso/a`, `che viene`, `passato/a` (tutti i 7 giorni, sabato e domenica compresi), quindi `isTonyMeteoQuestion` è vero e Tony Guida risponde con `TONY_GUIDA_METEO_REPLY`. Guard iniziali (creazione lavoro, segna ore) invariati.
+- **P.S. Abbonamento**: in `SYSTEM_INSTRUCTION_BASE` il P.S. su Tony Avanzato va solo nei veri saluti di chiusura, mai in risposta a una domanda né se la risposta nomina già Tony Avanzato o la pagina Abbonamento.
+- **«Ok grazie» dopo il meteo**: `tonyResolveConfirmTurn` riceve `tonyAdvancedActive` (da `tonyConfirmRoutingOpts()` in `main.js`). Senza Tony Avanzato confermato attivo, una conferma dopo un messaggio che cita il modulo o il riquadro Meteo dà `courtesy_ack` («Perfetto! Se ti serve altro, sono qui.»), mai `open_meteo` né «Ti porto al modulo Meteo.». Con Tony Avanzato l'apertura resta, ma `tonyLastTonyTextOffersMeteoModule` non scambia più «dal menu puoi aprire il modulo Meteo» per un'offerta.
+- Test: `tests/tony/tony-confirm-routing.test.js` (casi Tony Guida e istruzione «dal menu»; i casi `open_meteo` ora passano `tonyAdvancedActive: true`), `tests/tony-meteo-dashboard-quick-reply.test.js` (regola area meteo), `tests/meteo-tony-quick-reply.test.js` (giorni con «prossimo» e simili; segna ore e creazione lavoro restano fuori).
 
 ## 2026-12-22 — Tony: meteo coerente con Tony Guida e via «capocantiere»
 

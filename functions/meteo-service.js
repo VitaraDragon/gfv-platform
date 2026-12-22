@@ -1033,14 +1033,20 @@ function isTonyMeteoSchedulaGiornoQuestion(message) {
   return !!parseMeteoDayQuery(message);
 }
 
-/** Follow-up breve su un giorno nel filo operativo: «e sabato?», «e il 28?». */
+/** Follow-up breve su un giorno nel filo operativo: «e sabato?», «e il 28?», «martedì prossimo». */
 function isTonyMeteoDayFollowUpQuestion(message) {
   if (!parseMeteoDayQuery(message)) return false;
   if (isTonyMeteoConsigliaDataQuestion(message) || isTonyMeteoSchedulaGiornoQuestion(message)) return false;
   const m = fixWeekdayTyposInMsg(normalizeMeteoMsg(message)).trim();
   if (isTonyMeteoOperationalQuestion(message)) return false;
   if (/^(e|ed|anche)\s+/.test(m)) return true;
-  if (/^(lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)(\s+\d{1,2})?\s*\??$/.test(m)) return true;
+  if (
+    /^(lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)(\s+(prossim[oa]|scors[oa]|che\s+viene|passat[oa]))?(\s+\d{1,2})?\s*\??$/.test(
+      m
+    )
+  ) {
+    return true;
+  }
   if (/^il\s+\d{1,2}\s*\??$/.test(m)) return true;
   return false;
 }

@@ -1051,3 +1051,30 @@ describe('tryMeteoPreventivoDateQuickReply', () => {
     expect(isTonyPreventivoDateMeteoEval('ok facciamo martedì', preventivoCtx)).toBe(true);
   });
 });
+
+describe('isTonyMeteoQuestion — giorno della settimana con «prossimo» e simili', () => {
+  it.each([
+    'martedì prossimo',
+    'martedì prossimo?',
+    'e martedì prossimo?',
+    'anche martedì prossimo',
+    'lunedì che viene',
+    'mercoledì scorso',
+    'giovedì passato',
+    'venerdì prossimo',
+    'sabato prossimo',
+    'domenica prossima',
+    'domenica scorsa',
+    'sabato prossimo 29',
+  ])('meteo: %s', (frase) => {
+    expect(isTonyMeteoQuestion(frase)).toBe(true);
+  });
+
+  it.each([
+    'segna le ore di martedì prossimo',
+    'crea un lavoro per martedì prossimo',
+    'martedì prossimo vado dal medico',
+  ])('non meteo: %s', (frase) => {
+    expect(isTonyMeteoQuestion(frase)).toBe(false);
+  });
+});
