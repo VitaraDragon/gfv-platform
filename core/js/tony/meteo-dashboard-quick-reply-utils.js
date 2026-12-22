@@ -158,6 +158,20 @@ export function tonyWantsDashboardArea(text) {
   return hits[0];
 }
 
+/**
+ * Area del riepilogo da servire in locale. Il meteo solo con Tony Avanzato confermato attivo:
+ * con Tony Guida la domanda va al server, come tutte le altre domande meteo.
+ * @param {string|null} area - esito di tonyWantsDashboardArea
+ * @param {{ tonyAdvancedActive?: boolean }} [opts]
+ * @returns {string|null}
+ */
+export function tonyResolveDashboardAreaReply(area, opts) {
+  if (!area) return null;
+  var o = opts || {};
+  if (area === 'meteo' && o.tonyAdvancedActive !== true) return null;
+  return area;
+}
+
 function briefingHasMagazzino(data) {
   var mods = Array.isArray(data && data.availableModules) ? data.availableModules : [];
   return data && (data.hasMagazzino === true || (data.hasMagazzino == null && mods.indexOf('magazzino') >= 0));

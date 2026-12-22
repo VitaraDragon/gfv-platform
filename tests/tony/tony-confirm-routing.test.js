@@ -17,6 +17,17 @@ describe('tony-confirm-routing — conferme cortesi', () => {
     expect(tonyLastTonyTextOffersOpen('Vuoi che ti apra il magazzino?')).toBe(true);
   });
 
+  it('«dal menu puoi aprire il modulo Meteo» è un\'istruzione, non un\'offerta di apertura', () => {
+    expect(tonyLastTonyTextOffersMeteoModule('Dal menu puoi aprire il modulo Meteo.')).toBe(false);
+    expect(tonyLastTonyTextOffersMeteoModule('Se vuoi, dal menu apri il modulo Meteo.')).toBe(false);
+    expect(tonyLastTonyTextOffersMeteoModule('Vuoi che apra il modulo Meteo?')).toBe(true);
+    expect(tonyLastTonyTextOffersMeteoModule('Preferisci il modulo Meteo?')).toBe(true);
+    expect(tonyResolveConfirmTurn('ok grazie', {
+      lastTonyText: 'Dal menu puoi aprire il modulo Meteo.',
+      tonyAdvancedActive: true,
+    }).kind).not.toBe('open_meteo');
+  });
+
   it('tonyComputeTonyOffriva vede offerta, conferma aperta e follow-up proattivo', () => {
     expect(tonyComputeTonyOffriva({
       lastTonyText: 'Vuoi aprire il modulo Meteo o approfondire in chat?',
@@ -34,7 +45,7 @@ describe('tony-confirm-routing — conferme cortesi', () => {
   });
 
   FRASI_CONFERMA.forEach((frase) => {
-    it(`«${frase}» con offerta Meteo → apre il modulo, non congedo né riepilogo`, () => {
+    it(`«${frase}» con offerta Meteo e Tony Avanzato → apre il modulo, non congedo né riepilogo`, () => {
       const last = 'Meteo sede: Oggi pioggia. Vuoi aprire il modulo Meteo o approfondire in chat?';
       const offriva = tonyComputeTonyOffriva({ lastTonyText: last });
       expect(offriva).toBe(true);
@@ -42,10 +53,24 @@ describe('tony-confirm-routing — conferme cortesi', () => {
       const route = tonyResolveConfirmTurn(frase, {
         lastTonyText: last,
         offeredRiassunto: true,
+        tonyAdvancedActive: true,
       });
       expect(route.kind).toBe('open_meteo');
       expect(route.kind).not.toBe('farewell');
       expect(route.kind).not.toBe('riassunto');
+    });
+
+    it(`«${frase}» dopo il modulo Meteo con Tony Guida → solo cortesia, mai apertura`, () => {
+      const testi = [
+        'Meteo sede: Oggi pioggia. Vuoi aprire il modulo Meteo o approfondire in chat?',
+        'Dal menu puoi aprire il modulo Meteo per vedere le previsioni dei prossimi giorni.',
+        'Ti porto al modulo Meteo.',
+        'Per le previsioni meteo usa il riquadro Meteo in dashboard: lì trovi temperatura e previsioni per la sede aziendale.',
+      ];
+      testi.forEach((last) => {
+        expect(tonyResolveConfirmTurn(frase, { lastTonyText: last }).kind).toBe('courtesy_ack');
+        expect(tonyResolveConfirmTurn(frase, { lastTonyText: last, tonyAdvancedActive: false }).kind).toBe('courtesy_ack');
+      });
     });
 
     it(`«${frase}» con finestra conferma aperta → esegue APRI_PAGINA`, () => {
