@@ -1,6 +1,14 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-22 — Quaderno di campagna PR E: voci mancanti, irrigazione in m³ e rifiniture.**
+**Ultimo aggiornamento documentazione: 2026-12-22 — Tony: meteo coerente con Tony Guida e lessico agricolo.**
+
+## 2026-12-22 — Tony: meteo coerente con Tony Guida e via «capocantiere»
+
+Su `feature/tony-guida-meteo-e-lessico-agricolo` da `origin/develop` @ `67acaf11`. PR verso develop. Niente rules, indici, Stripe, `simulator/manifest.json`, dipendenze npm, `.github/README.md`, deploy.
+
+- **Meteo in dashboard**: la risposta locale dal riquadro meteo (`tryDashboardMeteoQuickReply`) parte solo se `isTonyAdvancedActive === true`; decisione nella funzione pura `shouldUseDashboardMeteoQuickReply` (`meteo-dashboard-quick-reply-utils.js`), e `tryDashboardMeteoQuickReply(text, { tonyAdvancedActive })` restituisce `handled: false` senza il flag. Con Tony Guida, o con i moduli del tenant non ancora caricati, la domanda va alla Cloud Function che risponde con `TONY_GUIDA_METEO_REPLY` già esistente: «oggi» e «martedì prossimo» ricevono la stessa risposta. Logica server e briefing meteo invariati.
+- **Lessico**: in `SYSTEM_INSTRUCTION_BASE` e `SYSTEM_INSTRUCTION_ADVANCED` «Capocantiere GFV» → «l'assistente di campagna di GFV», «come un capocantiere» → «come un collega di campagna», più la regola «in campo / in azienda / in vigna, mai cantiere». «capocantiere digitale» → «assistente di campagna» in guida utente TONY (sorgente + mirror) e `README.md`; aggiornata anche la copia di appunti `tony-code-per-gemini.html` (non usata in produzione).
+- Guide tecniche TONY e METEO (sorgente + mirror `core/GUIDA`). Test: nuovo caso in `tests/tony-meteo-dashboard-quick-reply.test.js`, nuovo `tests/tony-lessico-agricolo.test.js`.
 
 ## 2026-12-22 — Quaderno di campagna, PR E: voci mancanti, irrigazione in m³ e rifiniture dopo la riprova PR D
 

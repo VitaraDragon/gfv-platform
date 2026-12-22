@@ -11,7 +11,11 @@ import {
   formatSedeMeteoReply,
 } from './meteo-dashboard-quick-reply-utils.js';
 
-export { isDashboardMeteoQuestion, isTonyDashboardPagePath } from './meteo-dashboard-quick-reply-utils.js';
+export {
+  isDashboardMeteoQuestion,
+  isTonyDashboardPagePath,
+  shouldUseDashboardMeteoQuickReply,
+} from './meteo-dashboard-quick-reply-utils.js';
 
 async function resolveTenantId() {
   try {
@@ -23,9 +27,11 @@ async function resolveTenantId() {
 
 /**
  * @param {string} text
+ * @param {{ tonyAdvancedActive?: boolean }} [opts]
  * @returns {Promise<{ handled: boolean, text?: string, voiceText?: string }>}
  */
-export async function tryDashboardMeteoQuickReply(text) {
+export async function tryDashboardMeteoQuickReply(text, opts) {
+  if (!opts || opts.tonyAdvancedActive !== true) return { handled: false };
   if (!isDashboardMeteoQuestion(text)) return { handled: false };
   var tenantId = await resolveTenantId();
   if (!tenantId) return { handled: false };
