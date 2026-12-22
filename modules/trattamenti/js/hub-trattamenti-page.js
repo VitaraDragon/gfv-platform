@@ -54,6 +54,25 @@ const ETICHETTE_FASE3 = [
 
 let tutteLeRighe = [];
 let binder = null;
+let moduloExport = null;
+
+/**
+ * Attesa della lettura del registro: si risolve sempre, con l'esito (`true` se letto).
+ * @returns {{ promessa: Promise<boolean>, risolvi: (letto: boolean) => void }}
+ */
+function creaAttesaRegistro() {
+  let risolvi = () => {};
+  const promessa = new Promise((resolve) => { risolvi = resolve; });
+  return { promessa, risolvi };
+}
+
+let registroPronto = creaAttesaRegistro();
+
+/** Per gli export: aspetta il registro; se la lettura è fallita, errore (niente quaderno vuoto). */
+export async function attendiRegistro() {
+  const letto = await registroPronto.promessa;
+  if (!letto) throw new Error('Registro non disponibile');
+}
 
 function esc(value) {
   return String(value == null ? '' : value)
@@ -314,7 +333,8 @@ function metaQuadernoHub(tenant) {
 
 async function collegaExportSeVisibile(tenant) {
   if (!exportRegistroUeVisibile(tenant)) return;
-  const { collegaExportRegistro, collegaExportQuadernoCompleto } = await import('./registro-export-file.js');
+  moduloExport = await import('./registro-export-file.js');
+  const { collegaExportRegistro, collegaExportQuadernoCompleto, impostaAttesaPulsantiExport } = moduloExport;
   await collegaExportRegistro(document, {
     leggiRighe: () => righeMostrate(),
     leggiMeta: () => metaExportHub(tenant)
@@ -322,9 +342,15 @@ async function collegaExportSeVisibile(tenant) {
   await collegaExportQuadernoCompleto(document, {
     leggiRighe: () => righeNelPeriodo(),
     leggiMeta: () => metaQuadernoHub(tenant),
+    attendiDati: attendiRegistro,
     fase3Visibile: campiFase3TrattamentiVisibili(tenant),
     magazzinoAttivo: hasModuleAccessFromTenant(tenant, 'magazzino')
   });
+  impostaAttesaPulsantiExport(document, true);
+}
+
+function fineAttesaExport() {
+  if (moduloExport) moduloExport.impostaAttesaPulsantiExport(document, false);
 }
 
 async function collegaSchedeSeVisibili(tenant) {
@@ -436,6 +462,7 @@ export async function avviaHubTrattamenti() {
     if (nome) nome.textContent = user.email || user.uid;
     mostraRegistro();
     pubblicaTabella([], 'Caricamento dati in corso...');
+    registroPronto = creaAttesaRegistro();
     collegaDettaglio();
     await collegaExportSeVisibile(tenant);
     await collegaSchedeSeVisibili(tenant);
@@ -465,8 +492,10 @@ export async function avviaHubTrattamenti() {
       });
     }
 
+    let letto = false;
     try {
       tutteLeRighe = await risolviOperatoriHub(await leggiRegistroUnico());
+      letto = true;
     } catch (err) {
       console.error('[trattamenti-hub] lettura registro', err);
       tutteLeRighe = [];
@@ -477,5 +506,7 @@ export async function avviaHubTrattamenti() {
     }
     aggiornaFiltri();
     disegna();
+    registroPronto.risolvi(letto);
+    fineAttesaExport();
   });
 }
