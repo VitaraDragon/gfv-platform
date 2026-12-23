@@ -1,0 +1,1157 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017696",
+ "nome_prodotto": "SUPRACAFFARO 30 WG",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017696-00001",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Plasmopara viticola). Azione collaterale contro: Escoriosi (Phomopsis viticola), Marciume nero degli acini o Black-rot (Guignardia bidwellii)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,4-1,8 kg/ha",
+     "min": 1.4,
+     "max": 1.8,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "140-180 g/hl",
+     "min": 140,
+     "max": 180,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "21 giorni per la vite per applicazioni in post-fioritura",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": "per applicazioni in post-fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 6 applicazioni per ciclo colturale",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Trattamenti cadenzati a 7-8 giorni",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017696-00002",
+   "coltura": "Pomacee (Melo, Pero, Cotogno)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Ticchiolatura (Venturia inaequalis = Endostigma inaequalis e V. pyrina = Endostigma pyrina), Cancro rameale da Nectria (Nectria galligena), Cancro rameale da Sphaeropsis (Sphaeropsis malorum), Cancro rameale da Phomopsis (Phomopsis mali), Muffa a circoli (Monilia fructigena), Marciume del colletto (Phytophthora cactorum), Colpo di fuoco batterico del pero (Erwinia amylovora)",
+   "epoca": "trattamenti autunno-invernali e cancri",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,860-2,475 kg/ha",
+     "min": 1.86,
+     "max": 2.475,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "155-165 g/hl",
+     "min": 155,
+     "max": 165,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 3 applicazioni per ciclo colturale",
+     "numero": 3,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017696-00003",
+   "coltura": "Pomacee (Melo, Pero, Cotogno)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Ticchiolatura (Venturia inaequalis = Endostigma inaequalis e V. pyrina = Endostigma pyrina), Cancro rameale da Nectria (Nectria galligena), Cancro rameale da Sphaeropsis (Sphaeropsis malorum), Cancro rameale da Phomopsis (Phomopsis mali), Muffa a circoli (Monilia fructigena), Marciume del colletto (Phytophthora cactorum), Colpo di fuoco batterico del pero (Erwinia amylovora)",
+   "epoca": "trattamenti alla ripresa vegetativa (ingrossamento gemme, punte verdi, mazzetti chiusi)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,380-1,8 kg/ha",
+     "min": 1.38,
+     "max": 1.8,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "115-120 g/hl",
+     "min": 115,
+     "max": 120,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 4 applicazioni per ciclo colturale",
+     "numero": 4,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017696-00004",
+   "coltura": "Pomacee (Melo, Pero, Cotogno)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Colpo di fuoco batterico del pero (Erwinia amylovora)",
+   "epoca": "trattamenti autunnali-inizio primavera",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,540-0,825 kg/ha",
+     "min": 0.54,
+     "max": 0.825,
+     "unita": "kg/ha",
+     "condizione": "su cv. non cuprosensibili"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "45-55 g/hl",
+     "min": 45,
+     "max": 55,
+     "unita": "g/hl",
+     "condizione": "su cv. non cuprosensibili"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 4 applicazioni per ciclo colturale",
+     "numero": 4,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017696-00005",
+   "coltura": "Pomacee (Melo, Pero, Cotogno)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Marciume del colletto (Phytophthora cactorum)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "massimo 2,280 kg/ha",
+     "min": 2.28,
+     "max": 2.28,
+     "unita": "kg/ha",
+     "condizione": "massimo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "20-35 g/hl",
+     "min": 20,
+     "max": 35,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Una sola applicazione per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017696-00006",
+   "coltura": "Nespolo",
+   "colture": [
+    "nespolo"
+   ],
+   "gruppo": null,
+   "avversita": "Brusone o Ticchiolatura (Fusicladium eriobotryae)",
+   "epoca": "Trattamenti autunno-invernali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,5-2,4 kg/ha",
+     "min": 1.5,
+     "max": 2.4,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150-200 g/hl",
+     "min": 150,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 4 applicazioni per ciclo colturale",
+     "numero": 4,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017696-00007",
+   "coltura": "Drupacee (Pesco, Albicocco, Ciliegio, Susino)",
+   "colture": [
+    "pesco",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Bolla del pesco (Taphrina deformans), Corineo (Stigmina carpophila = Coryneum beijerinkii), Moniliosi (Monilia laxa, M. fructigena), Nerume o Cladosporiosi (Cladosporium carpophilum), Cilindrosporiosi del ciliegio (Cylindrosporium padi), Scopazzi del ciliegio (Taphrina cerasi), Bozzacchioni del susino (Taphrina pruni). Attività collaterale contro Cancro batterico delle drupacee (Xanthomonas campestris pv. pruni), Deperimento batterico del pesco (Pseudomonas syringae pv. persicae), Scabbia batterica dell'albicocco (Pseudomonas syringae pv. syringae)",
+   "epoca": "Solo trattamenti autunno-invernali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,7-2,160 kg/ha",
+     "min": 1.7,
+     "max": 2.16,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "170-180 g/hl",
+     "min": 170,
+     "max": 180,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 4 applicazioni per ciclo colturale",
+     "numero": 4,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017696-00008",
+   "coltura": "Drupacee (Pesco, Albicocco, Ciliegio, Susino)",
+   "colture": [
+    "pesco",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Marciume del colletto (Phytophthora cactorum)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "massimo 2 kg/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": "massimo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "25-50 g/hl",
+     "min": 25,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Una sola applicazione per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017696-00009",
+   "coltura": "Olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Occhio di pavone o Cicloconio (Spilocaea oleagina = Cycloconium oleaginum), Rogna (Pseudomonas syringae subsp. savastanoi), Fumaggine (Capnodium sp., Cladosporium sp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,5-2,150 kg/ha",
+     "min": 1.5,
+     "max": 2.15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150-215 g/hl",
+     "min": 150,
+     "max": 215,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "14 giorni prima della raccolta per olivo",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 3 applicazioni per ciclo colturale",
+     "numero": 3,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017696-00010",
+   "coltura": "Actinidia",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "Marciume del colletto (Phytophthora cactorum, Phytophthora spp.), Alternaria (Alternaria alternata), Maculatura batterica (Pseudomonas viridiflava), Cancro batterico (Pseudomonas syringae pv, actinidiae)",
+   "epoca": "interventi sul bruno",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2,3 kg/ha",
+     "min": 2.3,
+     "max": 2.3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "230 g/hl",
+     "min": 230,
+     "max": 230,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 2 applicazioni sul bruno",
+     "numero": 2,
+     "periodo": "sul bruno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017696-00011",
+   "coltura": "Actinidia",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "Marciume del colletto (Phytophthora cactorum)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "massimo 4,5 kg/ha",
+     "min": 4.5,
+     "max": 4.5,
+     "unita": "kg/ha",
+     "condizione": "massimo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "60-110 g/hl",
+     "min": 60,
+     "max": 110,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Una sola applicazione per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017696-00012",
+   "coltura": "Fruttiferi a guscio (Noce, Nocciolo, Castagno e Mandorlo)",
+   "colture": [
+    "noce",
+    "nocciolo",
+    "castagno",
+    "mandorlo"
+   ],
+   "gruppo": null,
+   "avversita": "Mal dello stacco del nocciolo (Cytospora corylicola), Fersa del castagno (Mycosphaerella maculiformis). Attività collaterale contro Macchie nere del noce (Xanthomonas campestris pv. juglandis), Necrosi batterica del nocciolo (Xanthomonas campestris pv. corylina), Cancro batterico del nocciolo (Pseudomonas syringae pv. avellanae)",
+   "epoca": "Trattamenti autunno-invernali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,75-1,850 kg/ha",
+     "min": 1.75,
+     "max": 1.85,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "175-185 g/hl",
+     "min": 175,
+     "max": 185,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 2 applicazioni per ciclo colturale",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017696-00013",
+   "coltura": "Mandorlo",
+   "colture": [
+    "mandorlo"
+   ],
+   "gruppo": null,
+   "avversita": "Mal dello stacco del nocciolo (Cytospora corylicola), Fersa del castagno (Mycosphaerella maculiformis). Attività collaterale contro Macchie nere del noce (Xanthomonas campestris pv. juglandis), Necrosi batterica del nocciolo (Xanthomonas campestris pv. corylina), Cancro batterico del nocciolo (Pseudomonas syringae pv. avellanae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,7-2,16 kg/ha",
+     "min": 1.7,
+     "max": 2.16,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "170-180 g/hl",
+     "min": 170,
+     "max": 180,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 4 applicazioni per ciclo colturale",
+     "numero": 4,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017696-00014",
+   "coltura": "Fruttiferi minori e Piccoli frutti (Mirtillo, Ribes, Lampone, Mora, Uva spina)",
+   "colture": [
+    "mirtillo",
+    "ribes",
+    "lampone",
+    "mora di rovo",
+    "uva spina"
+   ],
+   "gruppo": null,
+   "avversita": "Septoriosi del rovo (Mycosphaerella rubi)",
+   "epoca": "Trattamenti autunno-invernali e inizio di ripresa vegetativa",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,360-1,9 kg/ha",
+     "min": 1.36,
+     "max": 1.9,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "170-190 g/hl",
+     "min": 170,
+     "max": 190,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 2 applicazioni per ciclo colturale",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017696-00015",
+   "coltura": "Pomodoro",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora del pomodoro (Phytophthora infestans), Marciume zonato (Phytophthora nicotianae var. parasitica), Picchiettatura batterica (Pseudomonas syringae pv. tomato), Maculatura batterica (Xanthomonas campestris pv. vesicatoria)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,5-1,6 kg/ha",
+     "min": 1.5,
+     "max": 1.6,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150-160 g/hl",
+     "min": 150,
+     "max": 160,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "3 giorni prima della raccolta per pomodoro da mensa",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "pomodoro da mensa"
+    },
+    {
+     "pagina": 3,
+     "citazione": "10 giorni per il pomodoro da industria",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": "pomodoro da industria"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 4 applicazioni per ciclo colturale",
+     "numero": 4,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017696-00016",
+   "coltura": "Melanzana",
+   "colture": [
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Vaiolatura dei frutti o Antracnosi (Colletotrichum coccodes)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,2-1,65 kg/ha",
+     "min": 1.2,
+     "max": 1.65,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "120-165 g/hl",
+     "min": 120,
+     "max": 165,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 2 applicazioni per ciclo colturale",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017696-00017",
+   "coltura": "Cucurbitacee con buccia commestibile (Cetriolo, Cetriolino, Zucchino) in serra e in campo Cucurbitacee con buccia non commestibile (Anguria, Melone, Zucca) solo in campo",
+   "colture": [
+    "cetriolo",
+    "cetriolino",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora delle cucurbitacee (Pseudoperonospora cubensis), Antracnosi (Colletotrichum lagenarium), Maculatura angolare (Pseudomonas syringae pv. lachrymans)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,96-1,650 kg/ha",
+     "min": 0.96,
+     "max": 1.65,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "120-165 g/hl",
+     "min": 120,
+     "max": 165,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "3 giorni prima della raccolta per ... cucurbitacee a buccia edibile",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "cucurbitacee a buccia edibile"
+    },
+    {
+     "pagina": 3,
+     "citazione": "7 giorni prima della raccolta per cucurbitacee a buccia inedibile",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "cucurbitacee a buccia inedibile"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 2 applicazioni per ciclo colturale",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017696-00018",
+   "coltura": "ORTAGGI A BULBO (Aglio, Cipolla, Cipolline, Scalogno)",
+   "colture": [
+    "aglio",
+    "cipolla",
+    "cipollina",
+    "scalogno"
+   ],
+   "gruppo": "ortaggi a bulbo",
+   "avversita": "Peronospora (Peronospora schleideni)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,720-1,5 kg/ha",
+     "min": 0.72,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "120-150 g/hl",
+     "min": 120,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "3 giorni prima della raccolta per ... ortaggi a bulbo",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 5 applicazioni per ciclo colturale",
+     "numero": 5,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017696-00019",
+   "coltura": "LEGUMI FRESCHI E DA GRANELLA (Fagiolino, Fagiolo)",
+   "colture": [
+    "fagiolino",
+    "fagiolo"
+   ],
+   "gruppo": null,
+   "avversita": "Antracnosi del fagiolo (Colletotrichum limdemuthianum), Peronospora del fagiolo (Phytophthora phaseoli), Peronospora del pisello (Peronospora pisi), Antracnosi del pisello (Ascochyta pisi), Antracnosi della fava (Ascochyta fabae), Attività collaterale contro Batteriosi: Maculatura ad alone del fagiolo (Pseudomonas syringae pv. phaseolicola), Maculatura comune del fagiolo (Xanthomonas campestris pv. phaseoli), Maculatura batterica del pisello (Pseudomonas syringae pv. pisi)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,720-1,5 kg/ha",
+     "min": 0.72,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "120-150 g/hl",
+     "min": 120,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "3 giorni prima della raccolta per ... legumi",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 5 applicazioni per ciclo colturale",
+     "numero": 5,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017696-00020",
+   "coltura": "FLOREALI (Rosa, Garofano, Geranio, Crisantemo, ecc.), ORNAMENTALI (Oleandro, Lauroceraso, ecc), FORESTALI (Cipresso, ecc.)",
+   "colture": [
+    "floreali",
+    "ornamentali",
+    "forestali"
+   ],
+   "gruppo": "floreali",
+   "avversita": "Peronospora della rosa (Peronospora sparsa), Ticchiolatura della rosa (Marssonina rosae), Alternariosi del garofano (Alternaria dianthi), disseccamento del lauroceraso (Sphaeropsis malorum). Attività collaterale contro Fumaggini e Batteriosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,720-1,6 kg/ha",
+     "min": 0.72,
+     "max": 1.6,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "120-160 g/hl",
+     "min": 120,
+     "max": 160,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 2 applicazioni per ciclo colturale",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017696-00021",
+   "coltura": "Cipresso",
+   "colture": [
+    "cipresso"
+   ],
+   "gruppo": null,
+   "avversita": "Cancro del cipresso (Coryneum=Seiridium cardinale)",
+   "epoca": "Trattamenti preventivi al fusto e chioma da effettuarsi in primavera e autunno",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "2,4-3,2 kg/ha",
+     "min": 2.4,
+     "max": 3.2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "300-320 g/hl",
+     "min": 300,
+     "max": 320,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Massimo 3 applicazioni per ciclo colturale",
+     "numero": 3,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017696-00022",
+   "coltura": "PATATA",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora infestans), Alternariosi (Alternaria porri f.sp. solani). Attività collaterale contro Batteriosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "1,6-1,7 kg/ha",
+     "min": 1.6,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "160-170 g/hl",
+     "min": 160,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "14 giorni prima della raccolta per ... patata",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Massimo 4 applicazioni per ciclo colturale",
+     "numero": 4,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017696-00023",
+   "coltura": "TABACCO",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora del tabacco (Peronospora tabacina) e Marciume basale del fusto (Phytophthora nicotianae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "1,3-1,6 kg/ha",
+     "min": 1.3,
+     "max": 1.6,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "130-160 g/hl",
+     "min": 130,
+     "max": 160,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Massimo 2 applicazioni per ciclo colturale",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "NUFARM ITALIA S.R.L.",
+ "data_etichetta": "22/07/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17696",
+ "etichetta_id": "43462",
+ "data_download": "2026-11-23"
+}

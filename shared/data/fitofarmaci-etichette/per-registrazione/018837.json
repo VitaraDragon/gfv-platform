@@ -1,0 +1,265 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018837",
+ "nome_prodotto": "CONSERVE® GRAIN",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018837-00001",
+   "coltura": "Trattamento dei cereali in granella: (Avena, orzo, segale, grano, triticale, grano saraceno, mais, miglio, sorgo, riso)",
+   "colture": [
+    "avena",
+    "orzo",
+    "segale",
+    "frumento",
+    "triticale",
+    "grano saraceno",
+    "mais",
+    "miglio",
+    "sorgo",
+    "riso"
+   ],
+   "gruppo": null,
+   "avversita": "Sitophilus granarius",
+   "epoca": "al momento dello stoccaggio o durante un travaso",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "1 giorno",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018837-00002",
+   "coltura": "Trattamento dei cereali in granella: (Avena, orzo, segale, grano, triticale, grano saraceno, mais, miglio, sorgo, riso)",
+   "colture": [
+    "avena",
+    "orzo",
+    "segale",
+    "frumento",
+    "triticale",
+    "grano saraceno",
+    "mais",
+    "miglio",
+    "sorgo",
+    "riso"
+   ],
+   "gruppo": null,
+   "avversita": "Sitophilus oryzae",
+   "epoca": "al momento dello stoccaggio o durante un travaso",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "1 giorno",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018837-00003",
+   "coltura": "Trattamento dei cereali in granella: (Avena, orzo, segale, grano, triticale, grano saraceno, mais, miglio, sorgo, riso)",
+   "colture": [
+    "avena",
+    "orzo",
+    "segale",
+    "frumento",
+    "triticale",
+    "grano saraceno",
+    "mais",
+    "miglio",
+    "sorgo",
+    "riso"
+   ],
+   "gruppo": null,
+   "avversita": "Sitophilus zeamais",
+   "epoca": "al momento dello stoccaggio o durante un travaso",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "1 giorno",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018837-00004",
+   "coltura": "Trattamento dei cereali in granella: (Avena, orzo, segale, grano, triticale, grano saraceno, mais, miglio, sorgo, riso)",
+   "colture": [
+    "avena",
+    "orzo",
+    "segale",
+    "frumento",
+    "triticale",
+    "grano saraceno",
+    "mais",
+    "miglio",
+    "sorgo",
+    "riso"
+   ],
+   "gruppo": null,
+   "avversita": "Rhyzopertha dominica",
+   "epoca": "al momento dello stoccaggio o durante un travaso",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "1 giorno",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018837-00005",
+   "coltura": "USO NON AGRICOLO: Trattamento dei locali vuoti adibiti allo stoccaggio delle granaglie e di tutte le attrezzature",
+   "colture": [
+    "uso non agricolo",
+    "trattamento dei locali vuoti adibiti allo stoccaggio delle granaglie",
+    "di tutte le attrezzature"
+   ],
+   "gruppo": null,
+   "avversita": "Plodia interpunctella",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "1 giorno",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018837-00006",
+   "coltura": "USO NON AGRICOLO: Trattamento dei locali vuoti adibiti allo stoccaggio delle granaglie e di tutte le attrezzature",
+   "colture": [
+    "uso non agricolo",
+    "trattamento dei locali vuoti adibiti allo stoccaggio delle granaglie",
+    "di tutte le attrezzature"
+   ],
+   "gruppo": null,
+   "avversita": "Tribolium castaneum",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "1 giorno",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "CORTEVA AGRISCIENCE ITALIA S.R.L.",
+ "data_etichetta": "22/09/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18837",
+ "etichetta_id": "45254",
+ "data_download": "2026-12-22"
+}

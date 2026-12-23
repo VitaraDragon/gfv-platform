@@ -1,0 +1,243 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017296",
+ "nome_prodotto": "TARLYS",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017296-00001",
+   "coltura": "MELO",
+   "colture": [
+    "melo"
+   ],
+   "gruppo": null,
+   "avversita": "ticchiolatura (Venturia inaequalis)",
+   "epoca": "fino alla fase di frutto noce",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "50 – 100 ml in 100 l d’acqua (massimo 0,75 l/ha)",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "50 – 100 ml in 100 l d’acqua",
+     "min": 50,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 60 giorni per pero e melo",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "MELO Ticchiolatura (Venturia inaequalis) ... 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Intervenire con trattamenti preventivi ogni 7 – 8 giorni fino alla fase di frutto noce.",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017296-00002",
+   "coltura": "PERO",
+   "colture": [
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "ticchiolatura (Venturia pyrina), maculatura bruna (Stemphylium vesicarium)",
+   "epoca": "fino alla fase di frutto noce",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "50 – 100 ml in 100 L di acqua (0,75 l/ha)",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "50 – 100 ml in 100 L di acqua",
+     "min": 50,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 60 giorni per pero e melo",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "PERO Ticchiolatura ... Maculatura bruna ... 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Intervenire con trattamenti preventivi ogni 7 – 8 giorni fino alla fase di frutto noce.",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017296-00003",
+   "coltura": "VITE DA VINO",
+   "colture": [
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "botrite (Botrytis cinerea)",
+   "epoca": "da pre-chiusura ad invaiatura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "75 – 250 ml in 100 l d’acqua (0,75 – 1,25 l/ha)",
+     "min": 0.75,
+     "max": 1.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "75 – 250 ml in 100 l d’acqua",
+     "min": 75,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "21 giorni per vite da vino e per vite da tavola",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "VITE DA VINO Botrite (Botrytis cinerea) ... 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017296-00004",
+   "coltura": "VITE DA TAVOLA",
+   "colture": [
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "botrite (Botrytis cinerea)",
+   "epoca": "da pre-chiusura ad invaiatura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "75 – 250 ml in 100 l d’acqua (0,75 – 1,25 l/ha)",
+     "min": 0.75,
+     "max": 1.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "75 – 250 ml in 100 l d’acqua",
+     "min": 75,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "21 giorni per vite da vino e per vite da tavola",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "VITE DA TAVOLA Botrite (Botrytis cinerea) ... 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "NUFARM ITALIA S.R.L.",
+ "data_etichetta": "22/07/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17296",
+ "etichetta_id": "43445",
+ "data_download": "2026-12-22"
+}

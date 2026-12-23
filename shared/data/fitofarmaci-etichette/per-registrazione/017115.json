@@ -1,0 +1,315 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017115",
+ "nome_prodotto": "ZETROLA",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017115-00001",
+   "coltura": "Melo, Pero, Nespolo del Giappone, Cotogno, Pesco, Nettarino, Albicocco, Susino, Ciliegio, Vite, Arancio, Clementino, Mandarino, Limone, Pompelmo, Chinotto, Bergamotto, Cedro, Frutta a guscio, Vivai di fruttiferi, Pomodoro, Melanzana, Cocomero, Melone, Zucca, Broccoli, Cavolfiore, Cavolo cappuccio, Lino, Colza, Girasole, Soia, Cotone, Barbabietola da zucchero e da foraggio, Piante ornamentali, Vivai e piante forestali, Tabacco",
+   "colture": [
+    "melo",
+    "pero",
+    "nespolo",
+    "cotogno",
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "susino",
+    "ciliegio",
+    "vite",
+    "arancio",
+    "clementino",
+    "mandarino",
+    "limone",
+    "pompelmo",
+    "chinotto",
+    "bergamotto",
+    "cedro",
+    "vivai",
+    "pomodoro",
+    "melanzana",
+    "cocomero",
+    "melone",
+    "zucca",
+    "cavolo broccolo",
+    "cavolfiore",
+    "cavolo cappuccio",
+    "lino",
+    "colza",
+    "girasole",
+    "soia",
+    "cotone",
+    "barbabietola da zucchero",
+    "piante ornamentali",
+    "forestali",
+    "tabacco",
+    "barbabietola da foraggio",
+    "noce",
+    "nocciolo",
+    "castagno",
+    "mandorlo",
+    "pistacchio",
+    "pecan"
+   ],
+   "gruppo": "frutta a guscio",
+   "avversita": "infestanti",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Intervenire alla dose di 0,8-2,0 l/ha adattando il dosaggio in funzione delle malerbe presenti e del loro stadio di sviluppo.",
+     "min": 0.8,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Colza, girasole, soia, lino 90",
+     "giorni": 90,
+     "non_necessario": false,
+     "condizione": "Colza, girasole, soia, lino"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Melone, cocomero e zucca 65",
+     "giorni": 65,
+     "non_necessario": false,
+     "condizione": "Melone, cocomero e zucca"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Cotone 60",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": "Cotone"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Barbabietola da zucchero, barbabietola da foraggio, veccia, trifoglio ed erba medica 45",
+     "giorni": 45,
+     "non_necessario": false,
+     "condizione": "Barbabietola da zucchero, barbabietola da foraggio"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Pisello e fagiolo (con e senza baccello per consumo fresco), patata e tabacco 40",
+     "giorni": 40,
+     "non_necessario": false,
+     "condizione": "Tabacco"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Agrumi, frutta a guscio, melo, pero, nespolo del Giappone, cotogno, pesco, nettarino, albicocco, susino, ciliegio, vite, carota, radici di prezzemolo, cipolla, aglio, scalogno, pomodoro, melanzana, cavolo cappuccio, broccolo, cavolfiore, asparago, finocchio, lattuga, spinacio 30",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": "Agrumi, frutta a guscio, melo, pero, nespolo del Giappone, cotogno, pesco, nettarino, albicocco, susino, ciliegio, vite, pomodoro, melanzana, cavolo cappuccio, broccolo, cavolfiore"
+    },
+    {
+     "pagina": 1,
+     "citazione": "In caso di coltura portaseme, e comunque non destinata in alcuna sua parte a fini alimentari, non è necessario mantenere il tempo di carenza indicato.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": "coltura portaseme o non destinata a fini alimentari"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "In tutte le applicazioni è consentito 1 solo trattamento all’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017115-00002",
+   "coltura": "Patata, Carota, Prezzemolo a grossa radice, Aglio, Cipolla, Scalogno, Spinacio, Fagiolo (per consumo fresco con o senza baccello e secco), Pisello (per consumo fresco con o senza baccello e secco), Cece, Favino, Fava, Lenticchia, Lupino, Erba medica, Trifoglio, Veccia",
+   "colture": [
+    "patata",
+    "carota",
+    "prezzemolo",
+    "aglio",
+    "cipolla",
+    "scalogno",
+    "spinacio",
+    "fagiolo",
+    "pisello",
+    "cece",
+    "favino",
+    "fava",
+    "lenticchia",
+    "lupino",
+    "erba medica",
+    "trifoglio",
+    "veccia"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Intervenire alla dose di 0,8-1,5 l/ha adattando il dosaggio in funzione delle malerbe presenti e del loro stadio di sviluppo.",
+     "min": 0.8,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Pisello e fagiolo (per consumo secco), cece, lenticchia, lupino, fava, favino 50",
+     "giorni": 50,
+     "non_necessario": false,
+     "condizione": "Pisello e fagiolo (per consumo secco), cece, lenticchia, lupino, fava, favino"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Barbabietola da zucchero, barbabietola da foraggio, veccia, trifoglio ed erba medica 45",
+     "giorni": 45,
+     "non_necessario": false,
+     "condizione": "Erba medica, trifoglio, veccia"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Pisello e fagiolo (con e senza baccello per consumo fresco), patata e tabacco 40",
+     "giorni": 40,
+     "non_necessario": false,
+     "condizione": "Pisello e fagiolo (con e senza baccello per consumo fresco), patata"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Agrumi, frutta a guscio, melo, pero, nespolo del Giappone, cotogno, pesco, nettarino, albicocco, susino, ciliegio, vite, carota, radici di prezzemolo, cipolla, aglio, scalogno, pomodoro, melanzana, cavolo cappuccio, broccolo, cavolfiore, asparago, finocchio, lattuga, spinacio 30",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": "Carota, radici di prezzemolo, cipolla, aglio, scalogno, spinacio"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "In tutte le applicazioni è consentito 1 solo trattamento all’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017115-00003",
+   "coltura": "Lattuga, Asparago, Finocchio",
+   "colture": [
+    "lattuga",
+    "asparago",
+    "finocchio"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Intervenire alla dose di 0,8-1,2 l/ha adattando il dosaggio in funzione delle malerbe presenti e del loro stadio di sviluppo",
+     "min": 0.8,
+     "max": 1.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Agrumi, frutta a guscio, melo, pero, nespolo del Giappone, cotogno, pesco, nettarino, albicocco, susino, ciliegio, vite, carota, radici di prezzemolo, cipolla, aglio, scalogno, pomodoro, melanzana, cavolo cappuccio, broccolo, cavolfiore, asparago, finocchio, lattuga, spinacio 30",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "In tutte le applicazioni è consentito 1 solo trattamento all’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017115-00004",
+   "coltura": "Riso",
+   "colture": [
+    "riso"
+   ],
+   "gruppo": null,
+   "avversita": "riso crodo e giavone (Echinochloa crus-galli)",
+   "epoca": "pre-semina, dopo l’emergenza di riso crodo e giavone",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Impiegare 1-1,2 l/ha di prodotto da solo oppure 0,75-1 l/ha in miscela con Glifosate",
+     "min": 1,
+     "max": 1.2,
+     "unita": "l/ha",
+     "condizione": "da solo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Impiegare 1-1,2 l/ha di prodotto da solo oppure 0,75-1 l/ha in miscela con Glifosate",
+     "min": 0.75,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "in miscela con Glifosate"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "In tutte le applicazioni è consentito 1 solo trattamento all’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ADAMA ITALIA S.R.L.",
+ "data_etichetta": "10/03/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17115",
+ "etichetta_id": "45629",
+ "data_download": "2026-11-24"
+}

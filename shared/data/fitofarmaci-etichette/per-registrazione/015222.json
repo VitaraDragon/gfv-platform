@@ -1,0 +1,346 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "015222",
+ "nome_prodotto": "FOLICUR® COMBI WG",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "015222-00001",
+   "coltura": "VITE DA VINO",
+   "colture": [
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "VITE DA VINO Oidio 220 1000 2,2",
+     "min": 2.2,
+     "max": 2.2,
+     "unita": "kg/ha",
+     "condizione": "Dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "VITE DA VINO Oidio 220 1000 2,2",
+     "min": 220,
+     "max": 220,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni per melo, pero, vite da vino",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3 trattamenti all’anno su vite da vino, melo e pero",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015222-00002",
+   "coltura": "MELO e PERO",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Ticchiolatura",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "MELO e PERO Ticchiolatura 220 – 280 1000-1200 3,3",
+     "min": 3.3,
+     "max": 3.3,
+     "unita": "kg/ha",
+     "condizione": "Dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "MELO e PERO Ticchiolatura 220 – 280 1000-1200 3,3",
+     "min": 220,
+     "max": 280,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni per melo, pero, vite da vino",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3 trattamenti all’anno su vite da vino, melo e pero",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015222-00003",
+   "coltura": "PESCO",
+   "colture": [
+    "pesco"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio, Monilia",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "PESCO Oidio, Monilia 280 – 410 1000-1500 6,15",
+     "min": 6.15,
+     "max": 6.15,
+     "unita": "kg/ha",
+     "condizione": "Dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "PESCO Oidio, Monilia 280 – 410 1000-1500 6,15",
+     "min": 280,
+     "max": 410,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per pesco, melone, cocomero e zucca",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 trattamenti all’anno su pesco",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015222-00004",
+   "coltura": "PESCO",
+   "colture": [
+    "pesco"
+   ],
+   "gruppo": null,
+   "avversita": "Bolla",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Bolla 440 6,6",
+     "min": 6.6,
+     "max": 6.6,
+     "unita": "kg/ha",
+     "condizione": "Dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Bolla 440 6,6",
+     "min": 440,
+     "max": 440,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per pesco, melone, cocomero e zucca",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 trattamenti all’anno su pesco",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015222-00005",
+   "coltura": "FRUMENTO ed ORZO",
+   "colture": [
+    "frumento",
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio, Septoriosi, Ruggini, Fusarium, Mal del piede",
+   "epoca": "fino a fine fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "5 - 5,5 kg/ha",
+     "min": 5,
+     "max": 5.5,
+     "unita": "kg/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "300 5,5",
+     "min": 5.5,
+     "max": 5.5,
+     "unita": "kg/ha",
+     "condizione": "Dose massima"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "su cereali sospendere i trattamenti a fine fioritura.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "sospendere i trattamenti a fine fioritura",
+     "testo": "sospendere i trattamenti a fine fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1 trattamento all’anno su frumento e orzo.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015222-00006",
+   "coltura": "ORTICOLE (Melone, Cetriolo, Cocomero, Zucca, Zucchino)",
+   "colture": [
+    "melone",
+    "cetriolo",
+    "cocomero",
+    "zucca",
+    "zucchino"
+   ],
+   "gruppo": "orticole",
+   "avversita": "Oidio, Ruggini, Stemphylium",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "280 1000 2,8",
+     "min": 2.8,
+     "max": 2.8,
+     "unita": "kg/ha",
+     "condizione": "Dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "280 1000 2,8",
+     "min": 280,
+     "max": 280,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per pesco, melone, cocomero e zucca",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "melone, cocomero e zucca"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3 giorni per cetriolo e zucchino",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "cetriolo e zucchino"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 4 trattamenti all’anno su cetriolo, zucchino, melone, cocomero e zucca",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BAYER CROPSCIENCE S.R.L.",
+ "data_etichetta": "08/09/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 15222",
+ "etichetta_id": "47020",
+ "data_download": "2026-11-23"
+}

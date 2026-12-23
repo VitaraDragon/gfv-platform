@@ -1,0 +1,393 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016237",
+ "nome_prodotto": "GOLBEX WG",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016237-00001",
+   "coltura": "Agrumi (arancio, limone, mandarino, pompelmi, limette)",
+   "colture": [
+    "arancio",
+    "limone",
+    "mandarino",
+    "pompelmo",
+    "limetta"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Allupatura, Gommosi (Phytophthora spp.)",
+   "epoca": "1°: Aprile-Maggio 2°: Luglio-Agosto 3°: Ottobre-Dicembre",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "300",
+     "min": 300,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima del raccolto su agrumi",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1-3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "30 giorni",
+     "min": 30,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016237-00002",
+   "coltura": "Pomacee",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Marciume da Phytophthora cactorum",
+   "epoca": "Trattamenti preventivi: 1°: Aprile-Maggio 2°: Giugno-Luglio 3°: Ottobre",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "300-375",
+     "min": 300,
+     "max": 375,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "15 giorni prima del raccolto su pomacee e lattughe e altre insalate, comprese le brassicacee",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1-3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "30 giorni",
+     "min": 30,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "016237-00003",
+   "coltura": "Pomacee",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Batteriosi (Pseudomonas syringae)",
+   "epoca": "Trattamenti preventivi: Alla caduta petali (BBCH 69-71)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "300-375",
+     "min": 300,
+     "max": 375,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "15 giorni prima del raccolto su pomacee e lattughe e altre insalate, comprese le brassicacee",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1-2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "30 giorni",
+     "min": 30,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "016237-00004",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Plasmopara viticola)",
+   "epoca": "Dall’inizio sviluppo foglie a 28 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "250",
+     "min": 250,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "28 giorni prima del raccolto su vite",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1-3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "10 giorni",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016237-00005",
+   "coltura": "Cetriolo (in serra)",
+   "colture": [
+    "cetriolo"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Pseudoperonospora cubensis)",
+   "epoca": "Trattamenti preventivi e curative a partire dalla fase di germogliamento",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "250",
+     "min": 250,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima del raccolto su cetriolo e pomodoro",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1-4",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "10 giorni",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016237-00006",
+   "coltura": "Pomodoro (in campo e in serra)",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora infestans)",
+   "epoca": "Trattamenti preventivi e curative a partire dalla fase di germogliamento",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "250",
+     "min": 250,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima del raccolto su cetriolo e pomodoro",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1-4",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "10 giorni",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016237-00007",
+   "coltura": "Lattughe e altre insalate, comprese le brassicacee (in campo)",
+   "colture": [
+    "lattuga",
+    "altre insalate",
+    "brassicacee"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Bremia lactucae)",
+   "epoca": "Trattamenti preventivi e curative a partire dalla fase di germogliamento",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "250",
+     "min": 250,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "15 giorni prima del raccolto su pomacee e lattughe e altre insalate, comprese le brassicacee",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1-4",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "10 giorni",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "RAINBOW AGROSCIENCES EUROPE S.A.U.",
+ "data_etichetta": "27/11/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16237",
+ "etichetta_id": "45754",
+ "data_download": "2026-11-23"
+}

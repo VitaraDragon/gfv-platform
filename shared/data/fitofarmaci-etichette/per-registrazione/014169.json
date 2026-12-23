@@ -1,0 +1,340 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "014169",
+ "nome_prodotto": "PERGADO R",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "014169-00001",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Plasmopara viticola)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "4-5 kg/ha per la vite",
+     "min": 4,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "400-500",
+     "min": 400,
+     "max": 500,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 21 giorni prima della raccolta per la vite",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 4 trattamenti/anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo tra i trattamenti: 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014169-00002",
+   "coltura": "POMODORO (pieno campo e serra)",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Fitoftora (Phytophthora infestans)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "5 kg/ha per il pomodoro",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "500",
+     "min": 500,
+     "max": 500,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "10 giorni prima della raccolta per il pomodoro destinato alla trasformazione industriale",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": "destinato alla trasformazione industriale"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima della raccolta per il pomodoro destinato al consumo fresco",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "destinato al consumo fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 4 trattamenti/anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo tra i trattamenti: 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014169-00003",
+   "coltura": "MELONE (pieno campo e serra)",
+   "colture": [
+    "melone"
+   ],
+   "gruppo": null,
+   "avversita": "Pseudoperonospora (Pseudoperonospora cubensis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "5",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "500",
+     "min": 500,
+     "max": 500,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima della raccolta per melone",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 4 trattamenti/anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo tra i trattamenti: 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014169-00004",
+   "coltura": "ZUCCHINO (solo pieno campo)",
+   "colture": [
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Pseudoperonospora (Pseudoperonospora cubensis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "5",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "500",
+     "min": 500,
+     "max": 500,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima della raccolta per il pomodoro destinato al consumo fresco e zucchino.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 4 trattamenti/anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo tra i trattamenti: 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014169-00005",
+   "coltura": "LATTUGA (solo serra), SCAROLA, INDIVIA, CICORIA, RADICCHIO, RUCOLA, SENAPE JUNCEA (pieno campo e serra)",
+   "colture": [
+    "lattuga",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "senape juncea"
+   ],
+   "gruppo": null,
+   "avversita": "Bremia (Bremia lactucae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "5",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "500",
+     "min": 500,
+     "max": 500,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima della raccolta per melone, lattuga, scarola, indivia, cicoria, radicchio, rucola e senape juncea",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "In campo: massimo 4 trattamenti/anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": "in campo"
+    },
+    {
+     "pagina": 1,
+     "citazione": "in serra: massimo 4 trattamenti/anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": "in serra"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con intervallo di 7-10 giorni tra un trattamento e il successivo",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SYNGENTA ITALIA S.P.A.",
+ "data_etichetta": "26/09/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 14169",
+ "etichetta_id": "45236",
+ "data_download": "2026-12-13"
+}

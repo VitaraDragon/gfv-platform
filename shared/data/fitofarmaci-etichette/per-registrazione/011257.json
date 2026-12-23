@@ -1,0 +1,2064 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "011257",
+ "nome_prodotto": "CoStar® WG",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "011257-00001",
+   "coltura": "AGRUMI",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Tignola (Prays citri)",
+   "epoca": "a partire dalla fine della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.5-1.5",
+     "min": 0.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "100",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "011257-00002",
+   "coltura": "POMACEE (MELO, PERO)",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Ricamatori (Archips spp., Pandemis spp., Adoxophyes reticulana, Argyrotaenia pulchellana, Cydia pomonella), Falene defogliatrici (Operophthera brumata, Hyponomeuta spp., Hybernia defoliaria, Orgya antiqua), Nottuidi (Orthosia incerta)",
+   "epoca": "dopo l’emergenza dell’infiorescenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.5-1.5",
+     "min": 0.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "100",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00003",
+   "coltura": "DRUPACEE (PESCO, NETTARINE, SUSINO, CILIEGIO, ALBICOCCO)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "susino",
+    "ciliegio",
+    "albicocco"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Tignole (Grapholita molesta, Anarsia lineatella), Falene (Operophthera brumata), Orgia (Orgyia antiqua), Ragna del susino (Hyponomeuta padellus), Tignola delle susine (Laspeyresia funebrana)",
+   "epoca": "a partire dalla fine della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.75-1.5",
+     "min": 0.75,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "100",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00004",
+   "coltura": "ACTINIDIA",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "Ricamatori (Argyrotaenia pulchellana)",
+   "epoca": "a partire dalla fine della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.5-1.5",
+     "min": 0.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "100",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00005",
+   "coltura": "OLIVO",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola (Prays oleae), Margaronia (Palpita vitrealis)",
+   "epoca": "a partire dalla fine della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.5-1.5",
+     "min": 0.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "100",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00006",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Tignole (Lobesia botrana, Eupoecilia ambiguella, Cryptoblabes gnidiella)",
+   "epoca": "dopo l’emergenza dell’infiorescenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.5-1.0",
+     "min": 0.5,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "100",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00007",
+   "coltura": "FRAGOLA",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Ricamatori (Argyrotaenia pulchellana, Pandemis spp.)",
+   "epoca": "dallo stadio di 2 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.3-1.0",
+     "min": 0.3,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "100",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00008",
+   "coltura": "POMODORO, PEPERONE, MELANZANA",
+   "colture": [
+    "pomodoro",
+    "peperone",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Heliothis armigera, Spodoptera spp., Plusia spp.), Tignola (Tuta absoluta), Piralide (Ostrinia nubilalis)",
+   "epoca": "dallo stadio di 2 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.3-1.0",
+     "min": 0.3,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "200",
+     "min": 200,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00009",
+   "coltura": "CUCURBITACEE (COCOMERO, MELONE, ZUCCHINO, ZUCCA, CETRIOLO)",
+   "colture": [
+    "cocomero",
+    "melone",
+    "zucchino",
+    "zucca",
+    "cetriolo"
+   ],
+   "gruppo": "cucurbitacee",
+   "avversita": "Nottue (Mamestra brassicae, Authographa gamma, Spodoptera littoralis, Heliotis armigera)",
+   "epoca": "dallo stadio di 2 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.3-1.0",
+     "min": 0.3,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "200",
+     "min": 200,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00010",
+   "coltura": "CAVOLI",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo",
+    "cavolo cappuccio",
+    "cavolo verza",
+    "cavoletti di bruxelles"
+   ],
+   "gruppo": "cavoli",
+   "avversita": "Nottue del cavolo (Mamestra brassicae, Spodoptera spp), Cavolaie (Pieris spp.), Tignola (Plutella xylostella)",
+   "epoca": "dallo stadio di 2 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.3-1.0",
+     "min": 0.3,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "100",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "011257-00011",
+   "coltura": "RAVANELLO",
+   "colture": [
+    "ravanello"
+   ],
+   "gruppo": null,
+   "avversita": "Rapaiola (Pieris spp.)",
+   "epoca": "dallo stadio di 2 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.5-1.0",
+     "min": 0.5,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "100",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00012",
+   "coltura": "BASILICO",
+   "colture": [
+    "basilico"
+   ],
+   "gruppo": null,
+   "avversita": "Piralide (Ostrinia spp.)",
+   "epoca": "dallo stadio di 2 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.5-1.0",
+     "min": 0.5,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "100",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00013",
+   "coltura": "ORTAGGI A FOGLIA (LATTUGHE E INSALATE, SPINACIO, BIETOLE DA FOGLIA E DA COSTA, CARDO, FINOCCHIO, PREZZEMOLO, ERBA CIPOLLINA, ERBE FRESCHE)",
+   "colture": [
+    "lattuga",
+    "spinacio",
+    "bietola da foglia",
+    "cardo",
+    "finocchio",
+    "prezzemolo",
+    "erbe fresche",
+    "bietola da costa",
+    "erba cipollina",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione"
+   ],
+   "gruppo": "ortaggi a foglia",
+   "avversita": "Nottue (Mamestra brassicae, Autographa gamma, Spodoptera littoralis, Heliothis armigera), Depressaria delle ombrellifere (Depressaria spp.)",
+   "epoca": "dallo stadio di 2 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.3-1.0",
+     "min": 0.3,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "200",
+     "min": 200,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "011257-00014",
+   "coltura": "PORRO",
+   "colture": [
+    "porro"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Mamestra brassicae, Autographa gamma, Spodoptera littoralis, Heliothis armigera), Depressaria delle ombrellifere (Depressaria spp.)",
+   "epoca": "dallo stadio di 2 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.5-1.0",
+     "min": 0.5,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00015",
+   "coltura": "SEDANO",
+   "colture": [
+    "sedano"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Spodoptera spp.)",
+   "epoca": "dallo stadio di 2 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.3-1.0",
+     "min": 0.3,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "200",
+     "min": 200,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00016",
+   "coltura": "SEDANO",
+   "colture": [
+    "sedano"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Mamestra brassicae, Autographa gamma, Spodoptera littoralis, Heliothis armigera), Depressaria delle ombrellifere (Depressaria spp.)",
+   "epoca": "dallo stadio di 2 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.5-1.0",
+     "min": 0.5,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00017",
+   "coltura": "FAGIOLO, FAGIOLINO, RAVIZZONE",
+   "colture": [
+    "fagiolo",
+    "fagiolino",
+    "ravizzone"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola (Ostrinia nubilalis), Nottue (Gortyna spp., Mamestra brassicae, Autographa gamma, Spodoptera littoralis, Heliothis armigera), Pieride (Pieris spp.), Depressaria delle ombrellifere (Depressaria spp.)",
+   "epoca": "dallo stadio di 2 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.75-1.0",
+     "min": 0.75,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00018",
+   "coltura": "CARCIOFO, COLZA",
+   "colture": [
+    "carciofo",
+    "colza"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Gortyna spp.)",
+   "epoca": "dallo stadio di 2 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.3-1.0",
+     "min": 0.3,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00019",
+   "coltura": "CARCIOFO, COLZA",
+   "colture": [
+    "carciofo",
+    "colza"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola (Ostrinia nubilalis), Nottue (Mamestra brassicae, Autographa gamma, Spodoptera littoralis, Heliothis armigera), Pieride (Pieris spp.), Depressaria delle ombrellifere (Depressaria spp.)",
+   "epoca": "dallo stadio di 2 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.75-1.0",
+     "min": 0.75,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00020",
+   "coltura": "RAPA",
+   "colture": [
+    "rapa"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Gortyna spp.)",
+   "epoca": "dallo stadio di 2 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.3-1.0",
+     "min": 0.3,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00021",
+   "coltura": "SOIA",
+   "colture": [
+    "soia"
+   ],
+   "gruppo": null,
+   "avversita": "Tortricide (Choristoneura lafauryana)",
+   "epoca": "dallo stadio di 2 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.5-1.0",
+     "min": 0.5,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00022",
+   "coltura": "GIRASOLE",
+   "colture": [
+    "girasole"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Mamestra brassicae, Autographa gamma, Spodoptera littoralis, Heliothis armigera)",
+   "epoca": "dallo stadio di 2 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.5-1.0",
+     "min": 0.5,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00023",
+   "coltura": "PATATA",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola (Phthorimea operculella), Nottue (Mamestra brassicae, Autographa gamma, Spodoptera littoralis, Heliothis armigera), Pieride (Pieris spp.), Depressaria delle ombrellifere (Depressaria spp.)",
+   "epoca": "dallo stadio di 2 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.5-1.0",
+     "min": 0.5,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00024",
+   "coltura": "MAIS",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "Piralide (Ostrinia nubilalis)",
+   "epoca": "dallo stadio di 2 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.5-1.0",
+     "min": 0.5,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00025",
+   "coltura": "BARBABIETOLA DA ZUCCHERO",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Mamestra brassicae, Peridroma saucia)",
+   "epoca": "dallo stadio di 2 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.5-1.0",
+     "min": 0.5,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00026",
+   "coltura": "TABACCO",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Mamestra brassicae, Peridroma saucia, Helicoverpa armigera))",
+   "epoca": "dallo stadio di 2 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.5-1.0",
+     "min": 0.5,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00027",
+   "coltura": "COTONE",
+   "colture": [
+    "cotone"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Heliotis armigera), Verme rosso del cotone (Pectinophora gossypiella)",
+   "epoca": "dallo stadio di 2 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.5-1.0",
+     "min": 0.5,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "200",
+     "min": 200,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00028",
+   "coltura": "CASTAGNO",
+   "colture": [
+    "castagno"
+   ],
+   "gruppo": null,
+   "avversita": "Carpocapsa (Laspeyresia splendana)",
+   "epoca": "a partire dalla fine della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1.0-1.5",
+     "min": 1,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00029",
+   "coltura": "BANANA",
+   "colture": [
+    "banana"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Chrydoixis chelcites, Spodoptera littoralis)",
+   "epoca": "a partire dalla fine della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.5-1.05",
+     "min": 0.5,
+     "max": 1.05,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "70",
+     "min": 70,
+     "max": 70,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00030",
+   "coltura": "FLOREALI, ORNAMENTALI, VIVAI, TAPPETI ERBOSI",
+   "colture": [
+    "floreali",
+    "ornamentali",
+    "vivai",
+    "tappeti erbosi"
+   ],
+   "gruppo": "floreali",
+   "avversita": "Larve di lepidotteri",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.5-2.0",
+     "min": 0.5,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "200",
+     "min": 200,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento dopo 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00031",
+   "coltura": "FORESTALI",
+   "colture": [
+    "forestali"
+   ],
+   "gruppo": "forestali",
+   "avversita": "Lepidotteri defogliatori (Thaumetopea spp., Lymantria spp., ecc.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1.0-1.5",
+     "min": 1,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento dopo 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00032",
+   "coltura": "PIOPPO",
+   "colture": [
+    "pioppo"
+   ],
+   "gruppo": null,
+   "avversita": "Ifantria (Hyphantria cunea)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1.0-1.5",
+     "min": 1,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento dopo 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00033",
+   "coltura": "TAPPETI ERBOSI DI GIARDINI PUBBLICI O PRIVATI, CAMPI SPORTIVI",
+   "colture": [
+    "tappeti erbosi di giardini pubblici",
+    "tappeti privati",
+    "campi sportivi"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Spodoptera spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1.0-1.5",
+     "min": 1,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento dopo 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011257-00034",
+   "coltura": "VERDE URBANO",
+   "colture": [
+    "verde urbano"
+   ],
+   "gruppo": null,
+   "avversita": "Ifantria Hyphantria cunea), Limantria (Lymantria dispar)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1.0-1.5",
+     "min": 1,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento dopo 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "MITSUI AGRISCIENCE INTERNATIONAL S.A./N.V.",
+ "data_etichetta": "18/09/2023",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 11257",
+ "etichetta_id": "41664",
+ "data_download": "2026-11-27"
+}

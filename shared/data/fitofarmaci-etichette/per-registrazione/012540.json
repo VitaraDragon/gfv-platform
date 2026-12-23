@@ -1,0 +1,168 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "012540",
+ "nome_prodotto": "REGRAN EXTRA",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "012540-00001",
+   "coltura": "CEREALI (Frumento, orzo, segale, triticale, avena)",
+   "colture": [
+    "frumento",
+    "orzo",
+    "segale",
+    "triticale",
+    "avena"
+   ],
+   "gruppo": "cereali",
+   "avversita": "erbe infestanti dicotiledoni",
+   "epoca": "tra l'accestimento e l'inizio della levata",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "CEREALI (Frumento, orzo, segale, triticale, avena): 1,6 - 2 litri per ettaro",
+     "min": 1.6,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "70 giorni prima della raccolta per mais e cereali;",
+     "giorni": 70,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo di trattamenti: 1 per ogni anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012540-00002",
+   "coltura": "MAIS",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "erbe infestanti dicotiledoni",
+   "epoca": "quando la coltura è allo stadio di 4 foglie",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "MAIS: 1,6 litri per ettaro",
+     "min": 1.6,
+     "max": 1.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "70 giorni prima della raccolta per mais e cereali;",
+     "giorni": 70,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo di trattamenti: 1 per ogni anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012540-00003",
+   "coltura": "AGRUMI, OLIVO, MELO e PERO",
+   "colture": [
+    "olivo",
+    "melo",
+    "pero",
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "erbe infestanti dicotiledoni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "AGRUMI, OLIVO, MELO e PERO: 2,4 litri per ettaro",
+     "min": 2.4,
+     "max": 2.4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "80 giorni prima della raccolta per melo, pero, agrumi e olivo;",
+     "giorni": 80,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo di trattamenti: 1 per ogni anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  }
+ ],
+ "titolare": "NUFARM ITALIA S.R.L.",
+ "data_etichetta": "22/07/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 12540",
+ "etichetta_id": "43243",
+ "data_download": "2026-11-26"
+}

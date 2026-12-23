@@ -1,0 +1,1398 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016832",
+ "nome_prodotto": "MARKATE PLUS 100 CS",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016832-00001",
+   "coltura": "Drupacee (Pesco, Nettarino)",
+   "colture": [
+    "pesco",
+    "nettarina"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Afidi (foglie non accartocciate)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi (foglie non accartocciate) 10 - 15 100-150 1 -",
+     "min": 100,
+     "max": 150,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi (foglie non accartocciate) 10 - 15 100-150 1 -",
+     "min": 10,
+     "max": 15,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Pesco, Albicocco, Nettarine 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi (foglie non accartocciate) 10 - 15 100-150 1 -",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016832-00002",
+   "coltura": "Drupacee (Pesco, Nettarino)",
+   "colture": [
+    "pesco",
+    "nettarina"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Mosca della frutta",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Mosca della frutta 15 – 17,5 150-175 2 14 giorni",
+     "min": 150,
+     "max": 175,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Mosca della frutta 15 – 17,5 150-175 2 14 giorni",
+     "min": 15,
+     "max": 17.5,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Pesco, Albicocco, Nettarine 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Mosca della frutta 15 – 17,5 150-175 2 14 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Mosca della frutta 15 – 17,5 150-175 2 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016832-00003",
+   "coltura": "Drupacee (Albicocco)",
+   "colture": [
+    "albicocco"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Afidi (foglie non accartocciate)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi (foglie non accartocciate) 15 – 25 150-250 1 -",
+     "min": 150,
+     "max": 250,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi (foglie non accartocciate) 15 – 25 150-250 1 -",
+     "min": 15,
+     "max": 25,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Pesco, Albicocco, Nettarine 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi (foglie non accartocciate) 15 – 25 150-250 1 -",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016832-00004",
+   "coltura": "Drupacee (Albicocco)",
+   "colture": [
+    "albicocco"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Mosca della frutta",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Mosca della frutta 15 – 25 150-250 1 -",
+     "min": 150,
+     "max": 250,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Mosca della frutta 15 – 25 150-250 1 -",
+     "min": 15,
+     "max": 25,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Pesco, Albicocco, Nettarine 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Mosca della frutta 15 – 25 150-250 1 -",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016832-00005",
+   "coltura": "Pomacee (Melo, Pero)",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Afidi (foglie non accartocciate)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi (foglie non accartocciate) 15 150 1 -",
+     "min": 150,
+     "max": 150,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi (foglie non accartocciate) 15 150 1 -",
+     "min": 15,
+     "max": 15,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Melo, pero 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi (foglie non accartocciate) 15 150 1 -",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016832-00006",
+   "coltura": "Pomacee (Melo, Pero)",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Carpocapsa",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Carpocapsa 15 150 1-2 14 giorni",
+     "min": 150,
+     "max": 150,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Carpocapsa 15 150 1-2 14 giorni",
+     "min": 15,
+     "max": 15,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Melo, pero 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Carpocapsa 15 150 1-2 14 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Carpocapsa 15 150 1-2 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016832-00007",
+   "coltura": "Pomacee (Melo, Pero)",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Psilla del pero",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Psilla del pero 15 150 1-2 14 giorni",
+     "min": 150,
+     "max": 150,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Psilla del pero 15 150 1-2 14 giorni",
+     "min": 15,
+     "max": 15,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Melo, pero 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Psilla del pero 15 150 1-2 14 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Psilla del pero 15 150 1-2 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016832-00008",
+   "coltura": "Nocciolo",
+   "colture": [
+    "nocciolo"
+   ],
+   "gruppo": null,
+   "avversita": "Balanino",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Balanino 20 - 25 200-250 1 -",
+     "min": 200,
+     "max": 250,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Balanino 20 - 25 200-250 1 -",
+     "min": 20,
+     "max": 25,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Nocciolo 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Balanino 20 - 25 200-250 1 -",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016832-00009",
+   "coltura": "Vite (da vino)",
+   "colture": [
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola e tignoletta",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Tignola e tignoletta 25 - 30 250-300 1 -",
+     "min": 250,
+     "max": 300,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Tignola e tignoletta 25 - 30 250-300 1 -",
+     "min": 25,
+     "max": 30,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Vite 21 giorni",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Tignola e tignoletta 25 - 30 250-300 1 -",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016832-00010",
+   "coltura": "Vite (da vino)",
+   "colture": [
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "Cicaline",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Cicaline 15 - 25 150-250 1 -",
+     "min": 150,
+     "max": 250,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Cicaline 15 - 25 150-250 1 -",
+     "min": 15,
+     "max": 25,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Vite 21 giorni",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Cicaline 15 - 25 150-250 1 -",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016832-00011",
+   "coltura": "Vite (da tavola)",
+   "colture": [
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "Cicaline",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Cicaline 15 150 1 -",
+     "min": 150,
+     "max": 150,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Cicaline 15 150 1 -",
+     "min": 15,
+     "max": 15,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Vite 21 giorni",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Cicaline 15 150 1 -",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016832-00012",
+   "coltura": "Cereali (Avena, Frumento, Orzo)",
+   "colture": [
+    "avena",
+    "frumento",
+    "orzo"
+   ],
+   "gruppo": "cereali",
+   "avversita": "Afidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi 15-20 150-200 1 -",
+     "min": 150,
+     "max": 200,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi 15-20 150-200 1 -",
+     "min": 15,
+     "max": 20,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Avena, Frumento, Orzo 30 giorni",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi 15-20 150-200 1 -",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016832-00013",
+   "coltura": "Mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "Piralide",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Piralide 20-25 200-250 1 -",
+     "min": 200,
+     "max": 250,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Piralide 20-25 200-250 1 -",
+     "min": 20,
+     "max": 25,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Mais 28 giorni",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Piralide 20-25 200-250 1 -",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016832-00014",
+   "coltura": "Mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi 15-20 150-200 1 -",
+     "min": 150,
+     "max": 200,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi 15-20 150-200 1 -",
+     "min": 15,
+     "max": 20,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Mais 28 giorni",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi 15-20 150-200 1 -",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016832-00015",
+   "coltura": "Mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Nottue 10-12,5 100-125 1 -",
+     "min": 100,
+     "max": 125,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Nottue 10-12,5 100-125 1 -",
+     "min": 10,
+     "max": 12.5,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Mais 28 giorni",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Nottue 10-12,5 100-125 1 -",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016832-00016",
+   "coltura": "Zucchini",
+   "colture": [
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi 10-15 100-150 1 -",
+     "min": 100,
+     "max": 150,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi 10-15 100-150 1 -",
+     "min": 10,
+     "max": 15,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro, Zucchino 3 giorni",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi 10-15 100-150 1 -",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016832-00017",
+   "coltura": "Pomodoro (pieno campo)",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Lepidotteri",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Lepidotteri 15-20 150-200 1-2 14 giorni",
+     "min": 150,
+     "max": 200,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Lepidotteri 15-20 150-200 1-2 14 giorni",
+     "min": 15,
+     "max": 20,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro, Zucchino 3 giorni",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Lepidotteri 15-20 150-200 1-2 14 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Lepidotteri 15-20 150-200 1-2 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016832-00018",
+   "coltura": "Pomodoro (pieno campo)",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi 10-15 100-150 1-2 14 giorni",
+     "min": 100,
+     "max": 150,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi 10-15 100-150 1-2 14 giorni",
+     "min": 10,
+     "max": 15,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro, Zucchino 3 giorni",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi 10-15 100-150 1-2 14 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi 10-15 100-150 1-2 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016832-00019",
+   "coltura": "Pomodoro (pieno campo)",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue defogliatrici",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Nottue defogliatrici 10-12,5 100-125 1-2 14 giorni",
+     "min": 100,
+     "max": 125,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Nottue defogliatrici 10-12,5 100-125 1-2 14 giorni",
+     "min": 10,
+     "max": 12.5,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro, Zucchino 3 giorni",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Nottue defogliatrici 10-12,5 100-125 1-2 14 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Nottue defogliatrici 10-12,5 100-125 1-2 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016832-00020",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Dorifora",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dorifora 15-20 150-200 1-2 14 giorni",
+     "min": 150,
+     "max": 200,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dorifora 15-20 150-200 1-2 14 giorni",
+     "min": 15,
+     "max": 20,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Patata 15 giorni",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Dorifora 15-20 150-200 1-2 14 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Dorifora 15-20 150-200 1-2 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016832-00021",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue defogliatrici",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Nottue defogliatrici 10-12,5 100-125 1 -",
+     "min": 100,
+     "max": 125,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Nottue defogliatrici 10-12,5 100-125 1 -",
+     "min": 10,
+     "max": 12.5,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Patata 15 giorni",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Nottue defogliatrici 10-12,5 100-125 1 -",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016832-00022",
+   "coltura": "Brassicaceae (cavolfiore, cavolo broccolo)",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo"
+   ],
+   "gruppo": null,
+   "avversita": "Lepidotteri",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Lepidotteri 15-20 150-200 1 -",
+     "min": 150,
+     "max": 200,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Lepidotteri 15-20 150-200 1 -",
+     "min": 15,
+     "max": 20,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Cavolfiore, Cavolo broccolo 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Lepidotteri 15-20 150-200 1 -",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016832-00023",
+   "coltura": "Brassicaceae (cavolfiore, cavolo broccolo)",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi 10-15 100-150 1 -",
+     "min": 100,
+     "max": 150,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi 10-15 100-150 1 -",
+     "min": 10,
+     "max": 15,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Cavolfiore, Cavolo broccolo 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi 10-15 100-150 1 -",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016832-00024",
+   "coltura": "Brassicaceae (cavolfiore, cavolo broccolo)",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue defogliatrici",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Nottue defogliatrici 10-12,5 100-125 1 -",
+     "min": 100,
+     "max": 125,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Nottue defogliatrici 10-12,5 100-125 1 -",
+     "min": 10,
+     "max": 12.5,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Cavolfiore, Cavolo broccolo 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Nottue defogliatrici 10-12,5 100-125 1 -",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016832-00025",
+   "coltura": "Floreali ed ornamentali",
+   "colture": [
+    "floreali ed ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi 10-15 100-150 1 -",
+     "min": 100,
+     "max": 150,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi 10-15 100-150 1 -",
+     "min": 10,
+     "max": 15,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi 10-15 100-150 1 -",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ASCENZA AGRO S.A.",
+ "data_etichetta": "06/02/2019",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16832",
+ "etichetta_id": "32481",
+ "data_download": "2026-12-22"
+}

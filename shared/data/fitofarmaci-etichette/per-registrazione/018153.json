@@ -1,0 +1,1173 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018153",
+ "nome_prodotto": "ERADICOAT® MAX",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018153-00001",
+   "coltura": "Agrumi",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Acari (Tetranychus urticae, Panonychus citri, etc.), Cocciniglie (Planococcus spp., Icerya purchasi, Delottococcus aberia), Aleurodidi (Aleurocanthus spiniferus)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "45",
+     "min": 45,
+     "max": 45,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "1-1.5",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo tra le applicazioni: 5-10 giorni",
+     "min": 5,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "018153-00002",
+   "coltura": "Pomacee (melo, melo cotogno, nespolo)",
+   "colture": [
+    "melo",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Acari, Cocciniglie (Pseudococcus comstocki), Eriofidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "30",
+     "min": 30,
+     "max": 30,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "1.5-2",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo tra le applicazioni: 5-7 giorni",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018153-00003",
+   "coltura": "Pero",
+   "colture": [
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Acari, Psilla del pero (Cacopsylla pyri), Cocciniglie (Pseudococcus comstocki), Eriofidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "30",
+     "min": 30,
+     "max": 30,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "1.5-2",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo tra le applicazioni: 5-7 giorni",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018153-00004",
+   "coltura": "Drupacee (pesco, nettarino, albicocco, susino, ciliegio)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "susino",
+    "ciliegio"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Acari, Cocciniglie",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "30",
+     "min": 30,
+     "max": 30,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "1.5-2",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo tra le applicazioni: 5-7 giorni",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018153-00005",
+   "coltura": "Vite da tavola e da vino",
+   "colture": [
+    "vite da tavola",
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "Acari, Eriofidi, Cocciniglie, S. Titanus, Aleurocanthus spiniferus",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "22.5",
+     "min": 22.5,
+     "max": 22.5,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "1-1.5",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo tra le applicazioni: 5-7 giorni",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018153-00006",
+   "coltura": "Pomodoro, peperone e melanzana (pieno campo)",
+   "colture": [
+    "pomodoro",
+    "peperone",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Aleurodidi (Bemisia tabaci, Trialeurodes vaporariorum), Acari (Tetranychus urticae, Aculops lycopersici)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "30",
+     "min": 30,
+     "max": 30,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "1.5-2",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo tra le applicazioni: 3-7 giorni",
+     "min": 3,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018153-00007",
+   "coltura": "Orticole con buccia edibile e non edibile (serra e tunnel)",
+   "colture": [
+    "orticole con buccia edibile",
+    "non edibile"
+   ],
+   "gruppo": null,
+   "avversita": "Acari (forme adulte e giovanili), Afidi (forme adulte e giovanili), Aleurodidi (forme adulte, larve e uova)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "60",
+     "min": 60,
+     "max": 60,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "min": 2,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "20",
+     "numero": 20,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo tra le applicazioni: 3 giorni",
+     "min": 3,
+     "max": 3,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018153-00008",
+   "coltura": "Zucchino e cetriolo (pieno campo)",
+   "colture": [
+    "zucchino",
+    "cetriolo"
+   ],
+   "gruppo": null,
+   "avversita": "Aleurodidi (Bemisia tabaci, Trialeurodes vaporariorum)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "30",
+     "min": 30,
+     "max": 30,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "1.5-2",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo tra le applicazioni: 3-7 giorni",
+     "min": 3,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018153-00009",
+   "coltura": "Melone, anguria e zucca (pieno campo)",
+   "colture": [
+    "melone",
+    "cocomero",
+    "zucca"
+   ],
+   "gruppo": null,
+   "avversita": "Aleurodidi (Bemisia tabaci, Trialeurodes vaporariorum), Acari (Tetranychus urticae), Afidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "30",
+     "min": 30,
+     "max": 30,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "1.5-2",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo tra le applicazioni: 3-7 giorni",
+     "min": 3,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018153-00010",
+   "coltura": "Lattughe e insalate, foglie di spinaci e simili, erbe fresche (pieno campo)",
+   "colture": [
+    "lattuga",
+    "erbe fresche",
+    "foglie di spinaci",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "Afidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "30",
+     "min": 30,
+     "max": 30,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "1.5-2",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo tra le applicazioni: 3-7 giorni",
+     "min": 3,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "018153-00011",
+   "coltura": "Asparago",
+   "colture": [
+    "asparago"
+   ],
+   "gruppo": null,
+   "avversita": "Acari",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "30",
+     "min": 30,
+     "max": 30,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "1.5-2",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo tra le applicazioni: 3-7 giorni",
+     "min": 3,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018153-00012",
+   "coltura": "Fragola (pieno campo, serra e tunnel)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Acari",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "30",
+     "min": 30,
+     "max": 30,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "1.5-2",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "intervallo tra le applicazioni: 3-7 giorni",
+     "min": 3,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018153-00013",
+   "coltura": "Frutti di piante arbustive, altra piccola frutta e bacche (pieno campo, serra e tunnel)",
+   "colture": [
+    "frutti di piante arbustive",
+    "altra piccola frutta",
+    "bacche"
+   ],
+   "gruppo": null,
+   "avversita": "Acari",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "30",
+     "min": 30,
+     "max": 30,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "1.5-2",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "intervallo tra le applicazioni: 3-7 giorni",
+     "min": 3,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018153-00014",
+   "coltura": "Nocciolo",
+   "colture": [
+    "nocciolo"
+   ],
+   "gruppo": null,
+   "avversita": "Acari, Cocciniglie",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "30",
+     "min": 30,
+     "max": 30,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "1-2",
+     "min": 1,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "intervallo tra le applicazioni: 5-7 giorni",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018153-00015",
+   "coltura": "Mandorlo, noce e pistacchio",
+   "colture": [
+    "mandorlo",
+    "noce",
+    "pistacchio"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglie",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "45",
+     "min": 45,
+     "max": 45,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "1-1.5",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "intervallo tra le applicazioni: 5-10 giorni",
+     "min": 5,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018153-00016",
+   "coltura": "Kiwi",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglie, Acari",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "30",
+     "min": 30,
+     "max": 30,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "1.5-2",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "intervallo tra le applicazioni: 5-7 giorni",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018153-00017",
+   "coltura": "Kaki",
+   "colture": [
+    "kaki"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglie",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "30",
+     "min": 30,
+     "max": 30,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "1.5-2",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "intervallo tra le applicazioni: 5-7 giorni",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018153-00018",
+   "coltura": "Melograno",
+   "colture": [
+    "melograno"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Acari",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "30",
+     "min": 30,
+     "max": 30,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "1.5-2",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "intervallo tra le applicazioni: 5-7 giorni",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018153-00019",
+   "coltura": "Fico",
+   "colture": [
+    "fico"
+   ],
+   "gruppo": null,
+   "avversita": "Acari, Cocciniglie, Psille",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "30",
+     "min": 30,
+     "max": 30,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "1.5-2",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "intervallo tra le applicazioni: 5-7 giorni",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018153-00020",
+   "coltura": "Banana, mango, ananas, papaya, avocado",
+   "colture": [
+    "mango",
+    "ananas",
+    "papaya",
+    "avocado",
+    "banana"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglie",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "45",
+     "min": 45,
+     "max": 45,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "1-1.5",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "intervallo tra le applicazioni: 5-10 giorni",
+     "min": 5,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018153-00021",
+   "coltura": "Floreali ed ornamentali (pieno campo, serra e tunnel)",
+   "colture": [
+    "floreali ed ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Acari (forme adulte e giovanili), Afidi (forme adulte e giovanili), Aleurodidi (forme adulte, larve e uova)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "60",
+     "min": 60,
+     "max": 60,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "2",
+     "min": 2,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "20",
+     "numero": 20,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "intervallo tra le applicazioni: 3 giorni",
+     "min": 3,
+     "max": 3,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "CERTIS BELCHIM B.V.",
+ "data_etichetta": "25/02/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18153",
+ "etichetta_id": "45717",
+ "data_download": "2026-12-20"
+}

@@ -1,0 +1,347 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016101",
+ "nome_prodotto": "TOPAS COMBI LIQUIDO",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016101-00001",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Uncinula necator)",
+   "epoca": "pre e post-fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "150–200 ml/hl (1,5-2 l/ha) intervenendo ogni 12-14 giorni",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "intervallo 12-14 giorni"
+    },
+    {
+     "pagina": 1,
+     "citazione": "100–150 ml/hl (1-1,5 l/ha) effettuando il trattamento ogni 7-10 giorni",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "intervallo 7-10 giorni"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "150–200 ml/hl (1,5-2 l/ha) intervenendo ogni 12-14 giorni",
+     "min": 150,
+     "max": 200,
+     "unita": "ml/hl",
+     "condizione": "intervallo 12-14 giorni"
+    },
+    {
+     "pagina": 1,
+     "citazione": "100–150 ml/hl (1-1,5 l/ha) effettuando il trattamento ogni 7-10 giorni",
+     "min": 100,
+     "max": 150,
+     "unita": "ml/hl",
+     "condizione": "intervallo 7-10 giorni"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 14 GIORNI PRIMA DELLA RACCOLTA.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero di trattamenti: 3-4.",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervenendo ogni 12-14 giorni",
+     "min": 12,
+     "max": 14,
+     "condizione": "alla dose di 150-200 ml/hl"
+    },
+    {
+     "pagina": 1,
+     "citazione": "effettuando il trattamento ogni 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": "alla dose di 100-150 ml/hl"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016101-00002",
+   "coltura": "PESCO (comprese le Nettarine ed ibridi simili)",
+   "colture": [
+    "pesco"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Sphaerotheca pannosa), Monilia (Monilia laxa)",
+   "epoca": "dalla caduta petali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "250–340 ml/hl (2,5-3,4 l/ha)",
+     "min": 2.5,
+     "max": 3.4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "250–340 ml/hl (2,5-3,4 l/ha)",
+     "min": 250,
+     "max": 340,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 14 GIORNI PRIMA DELLA RACCOLTA.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero di trattamenti: 2-3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ogni 10-14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": "zone dove il rischio di infezione è alto"
+    },
+    {
+     "pagina": 1,
+     "citazione": "In zone a minor rischio intervenire ogni 14-21 giorni.",
+     "min": 14,
+     "max": 21,
+     "condizione": "zone a minor rischio"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016101-00003",
+   "coltura": "PESCO (comprese le Nettarine ed ibridi simili)",
+   "colture": [
+    "pesco"
+   ],
+   "gruppo": null,
+   "avversita": "Malattie da conservazione (Monilia fructigena, Penicillium spp.)",
+   "epoca": "in pre-raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "340 ml/ hl (3,4 l/ha)",
+     "min": 3.4,
+     "max": 3.4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "340 ml/ hl (3,4 l/ha)",
+     "min": 340,
+     "max": 340,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 14 GIORNI PRIMA DELLA RACCOLTA.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare 2 trattamenti a cadenza settimanale",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare 2 trattamenti a cadenza settimanale",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016101-00004",
+   "coltura": "ORTICOLTURA (in campo e in serra): MELONE; ZUCCHINO; ZUCCA; CETRIOLO; CARCIOFO (solo campo)",
+   "colture": [
+    "melone",
+    "zucchino",
+    "zucca",
+    "cetriolo",
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe cichoracearum,Sphaerotheca pannosa, Leiveillula taurica)",
+   "epoca": "In pieno campo o dopo la rimozione del telo di protezione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "170–340 ml/hl (1,35-2 l/ha)",
+     "min": 1.35,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "170–340 ml/hl (1,35-2 l/ha)",
+     "min": 170,
+     "max": 340,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 14 GIORNI PRIMA DELLA RACCOLTA.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fare da 2 a 4 trattamenti",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ogni 10-14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016101-00005",
+   "coltura": "COLTURE ORNAMENTALI E DA FIORE (in campo e in serra)",
+   "colture": [
+    "colture ornamentali",
+    "colture da fiore"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio e ruggini",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "240–340 ml/ hl (1,9-2 l/ha)",
+     "min": 1.9,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "240–340 ml/ hl (1,9-2 l/ha)",
+     "min": 240,
+     "max": 340,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "con 2-4 trattamenti",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ogni 10-14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "DIACHEM S.P.A.",
+ "data_etichetta": "28/09/2021",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16101",
+ "etichetta_id": "37500",
+ "data_download": "2026-11-19"
+}

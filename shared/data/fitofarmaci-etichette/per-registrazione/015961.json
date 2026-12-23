@@ -1,0 +1,385 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "015961",
+ "nome_prodotto": "RETENGO® NEW",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "015961-00001",
+   "coltura": "Frumento (tenero, duro e triticale)",
+   "colture": [
+    "frumento"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Blumeria graminis f. sp. tritici), Ruggine gialla (Puccinia striiformis), Ruggine bruna (Puccinia recondita f. sp. tritici), Septoriosi (Septoria tritici e S. nodorum), Fusariosi (Fusarium spp.)",
+   "epoca": "fra la fine dell’accestimento e la fine della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1-1.25",
+     "min": 1,
+     "max": 1.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 35 GIORNI PRIMA DELLA RACCOLTA NEL CASO DI FRUMENTO (tenero, duro e triticale) ED ORZO",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo di trattamenti per anno 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Almeno 21 giorni",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015961-00002",
+   "coltura": "Orzo",
+   "colture": [
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Blumeria graminis f. sp. hordei), Ruggine bruna (Puccinia hordei), Rincosporiosi (Rhynchosporium secalis), Maculatura (Pyrenophora teres)",
+   "epoca": "fra la fine dell’accestimento e la fine della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1-1.25",
+     "min": 1,
+     "max": 1.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 35 GIORNI PRIMA DELLA RACCOLTA NEL CASO DI FRUMENTO (tenero, duro e triticale) ED ORZO",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo di trattamenti per anno 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Almeno 21 giorni",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015961-00003",
+   "coltura": "Mais e Sorgo",
+   "colture": [
+    "mais",
+    "sorgo"
+   ],
+   "gruppo": null,
+   "avversita": "Elmintosporiosi (Helminthosporium spp.), Ruggine (Puccinia spp.)",
+   "epoca": "fra la levata e la piena fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1.0",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SU MAIS E SORGO TRATTARE FINO A PIENA FIORITURA COMPRESA.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "fino a piena fioritura compresa",
+     "testo": "fino a piena fioritura compresa"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015961-00004",
+   "coltura": "Girasole",
+   "colture": [
+    "girasole"
+   ],
+   "gruppo": null,
+   "avversita": "Stelo nero (Phoma macdonaldii)",
+   "epoca": "fra la sesta foglia distesa e il raggiungimento delle dimensioni finali da parte dei semi sul terzo centrale dell’infiorescenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1.0",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "21 GIORNI PRIMA DELLA RACCOLTA SU GIRASOLE, SOIA",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015961-00005",
+   "coltura": "Fagiolo",
+   "colture": [
+    "fagiolo"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite (Botrytis cinerea), Sclerotinia (Sclerotinia spp.), Ruggine (Uromyces spp.)",
+   "epoca": "tra l’inizio della fioritura ed il pieno sviluppo dei baccelli",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.5",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "28 GIORNI PRIMA DELLA RACCOLTA SU FAGIOLO, PISELLO, CECE",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015961-00006",
+   "coltura": "Pisello",
+   "colture": [
+    "pisello"
+   ],
+   "gruppo": null,
+   "avversita": "Antracnosi (Ascochyta pisi), Ruggine (Uromyces pisi)",
+   "epoca": "tra l’inizio della fioritura ed il pieno sviluppo dei baccelli",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.5",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "28 GIORNI PRIMA DELLA RACCOLTA SU FAGIOLO, PISELLO, CECE",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015961-00007",
+   "coltura": "Cece",
+   "colture": [
+    "cece"
+   ],
+   "gruppo": null,
+   "avversita": "Antracnosi o rabbia (Ascochyta sojaecola = Mycosphaerella rabiei)",
+   "epoca": "tra l’inizio della fioritura ed il pieno sviluppo dei baccelli",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.5",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "28 GIORNI PRIMA DELLA RACCOLTA SU FAGIOLO, PISELLO, CECE",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015961-00008",
+   "coltura": "Soia",
+   "colture": [
+    "soia"
+   ],
+   "gruppo": null,
+   "avversita": "Marciume carbonioso del culmo (Sclerotium bataticola), Cancro dello stelo della soia (Diaporthe phaseolorum), Antracnosi (Ascochyta sojaecola)",
+   "epoca": "tra l’inizio della fioritura ed il pieno sviluppo dei baccelli",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.5-1",
+     "min": 0.5,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "Nel caso della soia impiegare la dose più bassa (0,5 L/ha) su varietà meno suscettibili alle malattie."
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "21 GIORNI PRIMA DELLA RACCOLTA SU GIRASOLE, SOIA",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BASF AGRICULTURAL SOLUTIONS ITALY S.R.L.",
+ "data_etichetta": "22/06/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 15961",
+ "etichetta_id": "47077",
+ "data_download": "2026-11-26"
+}

@@ -1,0 +1,322 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016889",
+ "nome_prodotto": "ELECTIS ZR WDG",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016889-00001",
+   "coltura": "Vite da tavola e da vino",
+   "colture": [
+    "vite da tavola",
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Plasmopara viticola)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare g 270-300 di prodotto ogni 100 litri di acqua (2.7 – 3 kg/ha)",
+     "min": 2.7,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare g 270-300 di prodotto ogni 100 litri di acqua (2.7 – 3 kg/ha)",
+     "min": 270,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "sospendere i trattamenti 28 giorni prima della raccolta per la vite",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non applicare questo prodotto per più di 4 volte nell’arco della stagione",
+     "numero": 4,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 8-10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016889-00002",
+   "coltura": "Vite da tavola e da vino",
+   "colture": [
+    "vite da tavola",
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "botrite del grappolo (Botrytis cinerea)",
+   "epoca": "dall’allegagione in poi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare g 270-300 di prodotto ogni 100 litri di acqua (2.7 – 3 kg/ha)",
+     "min": 2.7,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare g 270-300 di prodotto ogni 100 litri di acqua (2.7 – 3 kg/ha)",
+     "min": 270,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "sospendere i trattamenti 28 giorni prima della raccolta per la vite",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non applicare questo prodotto per più di 4 volte nell’arco della stagione",
+     "numero": 4,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 8-10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016889-00003",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora infestans)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare g 270-300 di prodotto ogni 100 litri di acqua (2.7 – 3 kg/ha)",
+     "min": 2.7,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare g 270-300 di prodotto ogni 100 litri di acqua (2.7 – 3 kg/ha)",
+     "min": 270,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni per la patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non applicare questo prodotto per più di 4 volte nell’arco della stagione",
+     "numero": 4,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "a intervalli di 8-10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016889-00004",
+   "coltura": "Pomodoro",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora infestans)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare g 270-300 di prodotto ogni 100 litri di acqua (2.7 – 3 kg/ha)",
+     "min": 2.7,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare g 270-300 di prodotto ogni 100 litri di acqua (2.7 – 3 kg/ha)",
+     "min": 270,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3 giorni per il pomodoro",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non applicare questo prodotto per più di 4 volte nell’arco della stagione",
+     "numero": 4,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 8-10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016889-00005",
+   "coltura": "Pomodoro",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Alternaria (Alternaria spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare g 270-300 di prodotto ogni 100 litri di acqua (2.7 – 3 kg/ha)",
+     "min": 2.7,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare g 270-300 di prodotto ogni 100 litri di acqua (2.7 – 3 kg/ha)",
+     "min": 270,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3 giorni per il pomodoro",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non applicare questo prodotto per più di 4 volte nell’arco della stagione",
+     "numero": 4,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 8-10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "GOWAN ITALIA S.R.L.",
+ "data_etichetta": "06/06/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16889",
+ "etichetta_id": "44796",
+ "data_download": "2026-12-22"
+}

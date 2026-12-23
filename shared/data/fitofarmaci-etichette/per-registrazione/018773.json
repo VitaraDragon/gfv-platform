@@ -1,0 +1,490 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018773",
+ "nome_prodotto": "WANAX 800 SC",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018773-00001",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe necator)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "3-4 l/ha",
+     "min": 3,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 8 trattamenti",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervenendo ogni 7 giorni (intervallo minimo).",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018773-00002",
+   "coltura": "Pomacee",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Ticchiolatura (Venturia inaequalis, Venturia pyrina), Oidio (Podosphaera leucotricha, Phyllactinia mali), Eriofidi (Eriophyes pyri)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "3-4 l/ha",
+     "min": 3,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 8 trattamenti",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervenendo ogni 7 giorni (intervallo minimo).",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "018773-00003",
+   "coltura": "Drupacee",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Oidio (Podosphaera sp.), Bolla (Taphrina deformans)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "3-4 l/ha",
+     "min": 3,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 8 trattamenti",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervenendo ogni 7 giorni (intervallo minimo).",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "018773-00004",
+   "coltura": "Nocciolo",
+   "colture": [
+    "nocciolo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Phillactina corylicola), Eriofidi (Phytoptus avellanae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "3-4 l/ha",
+     "min": 3,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 8 trattamenti",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervenendo ogni 7 giorni (intervallo minimo).",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018773-00005",
+   "coltura": "Pomodoro e altri ortaggi a frutto (Solanacee, Cucurbitacee con buccia commestibile e non commestibile) in pieno campo e serra",
+   "colture": [
+    "cucurbitacee con buccia commestibile",
+    "non commestibile",
+    "pomodoro",
+    "melanzana",
+    "peperone"
+   ],
+   "gruppo": "solanacee",
+   "avversita": "Oidio (Leveillula taurica, Golovinomyces sp., Podosphaera sp., Sphaerotheca fuliginea)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "2 l/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 6 trattamenti",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervenendo ogni 10 giorni (intervallo minimo).",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "018773-00006",
+   "coltura": "Cavoli, Ortaggi a stelo",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo",
+    "cavolo cappuccio",
+    "cavolo verza",
+    "cavoletti di bruxelles",
+    "carciofo",
+    "cardo",
+    "sedano",
+    "finocchio",
+    "asparago",
+    "porro"
+   ],
+   "gruppo": "cavoli",
+   "avversita": "Odio (Erysiphe cruciferarum, Leveillula taurica)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "2 l/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 6 trattamenti",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervenendo ogni 10 giorni (intervallo minimo).",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "018773-00007",
+   "coltura": "Legumi freschi e da granella",
+   "colture": [
+    "legumi freschi",
+    "legumi da granella"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe pisi)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "2 l/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 6 trattamenti",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervenendo ogni 10 giorni (intervallo minimo).",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018773-00008",
+   "coltura": "Floreali ed Ornamentali in pieno campo e serra, Forestali",
+   "colture": [
+    "floreali",
+    "ornamentali",
+    "forestali"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Sphaeroteca spp., Oidium chrysanthemi, Microsphaera spp., Leveillula spp., Erysiphe spp., Phyllactinia sp., Podosphaera sp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "3 l/ha",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 5 trattamenti",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervenendo ogni 10 giorni (intervallo minimo).",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018773-00009",
+   "coltura": "Cereali",
+   "colture": [
+    "frumento tenero",
+    "frumento duro",
+    "orzo",
+    "avena",
+    "segale",
+    "triticale",
+    "farro"
+   ],
+   "gruppo": "cereali",
+   "avversita": "Oidio (Blumeria graminis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "8-10 l/ha",
+     "min": 8,
+     "max": 10,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 4 trattamenti",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con cadenza di 10 giorni (intervallo minimo).",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "018773-00010",
+   "coltura": "Riso",
+   "colture": [
+    "riso"
+   ],
+   "gruppo": null,
+   "avversita": "Brusone (Pyricularia oryzae)",
+   "epoca": "nel periodo compreso tra la formazione del panicolo (BBCH 31) e la maturazione lattea (BBCH 75)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "4-8 l/ha",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 3 trattamenti",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ogni 8-10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "DIACHEM S.P.A.",
+ "data_etichetta": "29/10/2024",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18773",
+ "etichetta_id": "43574",
+ "data_download": "2026-11-23"
+}

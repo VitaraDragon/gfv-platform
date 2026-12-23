@@ -1,0 +1,357 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018654",
+ "nome_prodotto": "CARDIS",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018654-00001",
+   "coltura": "Cetriolo e Zucchino in serra",
+   "colture": [
+    "cetriolo",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Pseudoperonospora cubensis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 4 kg/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "kg/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "Si raccomanda la dose ridotta di 1 kg/ha subito dopo il trapianto",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": "subito dopo il trapianto"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "cetrioli, zucchine: 3 giorni;",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo d'applicazioni: 2-4 applicazioni ogni 10-14 giorni dal trapianto",
+     "numero": 4,
+     "periodo": "",
+     "condizione": "2-4 applicazioni dal trapianto"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ogni 10-14 giorni dal trapianto",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018654-00002",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Plasmopara viticola)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 250 g prodotto/hl",
+     "min": 250,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "uve: 28 giorni;",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo d'applicazioni: 6 applicazioni, iniziando preventivamente in fase di attiva crescita poi ogni 10-14 giorni",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "poi ogni 10-14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018654-00003",
+   "coltura": "Arancio, Limone, Mandarino, Pompelmo",
+   "colture": [
+    "arancio",
+    "limone",
+    "mandarino",
+    "pompelmo"
+   ],
+   "gruppo": null,
+   "avversita": "Gommosi (Phytophthora spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 225-300 g prodotto/hl",
+     "min": 225,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "arance, limoni, mandarini, pompelmi, meloni, cocomeri, lattughe e simili: 15 giorni;",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo d'applicazioni: 4 applicazioni fogliari seguendo la pratica locale",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con 21-35 giorni tra applicazioni consecutive",
+     "min": 21,
+     "max": 35,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018654-00004",
+   "coltura": "Melone e Cocomero in campo e serra",
+   "colture": [
+    "melone",
+    "cocomero"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Pseudoperonospora cubensis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 2,5-3,0 kg di prodotto/ha.",
+     "min": 2.5,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "In caso di forte pressione della malattia è consentito un trattamento alla dose massima di 4 kg/ha.",
+     "min": 4,
+     "max": 4,
+     "unita": "kg/ha",
+     "condizione": "in caso di forte pressione della malattia"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Si raccomanda la dose ridotta 1,0 kg prodotto/ha subito dopo il trapianto",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": "subito dopo il trapianto"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "arance, limoni, mandarini, pompelmi, meloni, cocomeri, lattughe e simili: 15 giorni;",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo d'applicazioni: 4 applicazioni ogni 10-14 giorni dal trapianto",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ogni 10-14 giorni dal trapianto",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018654-00005",
+   "coltura": "Lattughe e simili in campo e serra",
+   "colture": [
+    "lattuga"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Bremia lactucae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 2,0-3,0 Kg prodotto/ha",
+     "min": 2,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "arance, limoni, mandarini, pompelmi, meloni, cocomeri, lattughe e simili: 15 giorni;",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo d'applicazioni: 1-2 applicazioni ogni 10-14 giorni dal trapianto",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "1-2 applicazioni dal trapianto"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ogni 10-14 giorni dal trapianto",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018654-00006",
+   "coltura": "Melo, Pero",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Ticchiolatura (Venturia inaequalis, Venturia pyrina)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 150 g di prodotto/hl.",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "mele, pere: 40 giorni",
+     "giorni": 40,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo d'applicazioni: 6 applicazioni, iniziando preventivamente in fase di attiva crescita poi ogni 10-14 giorni",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "poi ogni 10-14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "INDUSTRIAS AFRASA S.A",
+ "data_etichetta": "21/09/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18654",
+ "etichetta_id": "43016",
+ "data_download": "2026-11-23"
+}

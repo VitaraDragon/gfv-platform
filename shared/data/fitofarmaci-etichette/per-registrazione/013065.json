@@ -1,0 +1,915 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "013065",
+ "nome_prodotto": "DOMARK 125",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "013065-00001",
+   "coltura": "CEREALI (frumento)",
+   "colture": [
+    "frumento"
+   ],
+   "gruppo": "cereali",
+   "avversita": "Oidio (Erysiphe graminis), Ruggini (bruna, gialla, nera - Puccinia spp.), Septoriosi (Septoria spp)",
+   "epoca": "a partire dallo stadio 1-2 nodi, e comunque entro la fine della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 0,9-1 litri/ettaro in 200 - 600 litri di acqua.",
+     "min": 0.9,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Per frumento sospendere il trattamento a fine fioritura.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "sospendere il trattamento a fine fioritura",
+     "testo": "sospendere il trattamento a fine fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Il prodotto è autorizzato per un trattamento/anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013065-00002",
+   "coltura": "BARBABIETOLA DA ZUCCHERO",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "Cercospora (Cercospora beticola), Oidio (Erysiphe betae), Ramularia (Ramularia beticola) e Ruggine (Uromyces betae)",
+   "epoca": "alla comparsa dei sintomi da fine sviluppo fogliare alla fase di pre fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 0,8 litri/ettaro in 400 - 600 litri di acqua.",
+     "min": 0.8,
+     "max": 0.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni per barbabietola da zucchero, melo, pero, pesco;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013065-00003",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "in pre e postfioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 20-25 ml/ettolitro (240 ml/ha).",
+     "min": 240,
+     "max": 240,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 20-25 ml/ettolitro (240 ml/ha).",
+     "min": 20,
+     "max": 25,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 giorni per vite",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "da 2 a 3 applicazioni trattamenti in pre e postfioritura",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "da 2 a 3 applicazioni"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "distanziati di 12 - 14 giorni.",
+     "min": 12,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013065-00004",
+   "coltura": "MELO",
+   "colture": [
+    "melo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "trattamenti primaverili ed estivi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 16-24 ml/ettolitro (190-240 ml/ha).",
+     "min": 190,
+     "max": 240,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 16-24 ml/ettolitro (190-240 ml/ha).",
+     "min": 16,
+     "max": 24,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni per barbabietola da zucchero, melo, pero, pesco;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "da 2 a 3 applicazioni trattamenti primaverili ed estivi",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "da 2 a 3 applicazioni"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "distanziati di 12 - 14 giorni.",
+     "min": 12,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013065-00005",
+   "coltura": "MELO e PERO",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Ticchiolatura",
+   "epoca": "a partire dal verificarsi delle condizioni favorevoli all'infezione primaria e fino alla fase di frutto noce",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 24ml/ettolitro (240ml/ha)",
+     "min": 240,
+     "max": 240,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 24ml/ettolitro (240ml/ha)",
+     "min": 24,
+     "max": 24,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni per barbabietola da zucchero, melo, pero, pesco;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Trattamenti bloccanti (in presenza di sintomi): eseguire 2 trattamenti",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "Trattamenti bloccanti"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "trattare ogni 7 giorni a partire dal verificarsi delle condizioni favorevoli all'infezione primaria e fino alla fase di frutto noce",
+     "min": 7,
+     "max": 7,
+     "condizione": "fino alla fase di frutto noce"
+    },
+    {
+     "pagina": 1,
+     "citazione": "proseguire successivamente con intervalli di 10 giorni fra ciascuna applicazione.",
+     "min": 10,
+     "max": 10,
+     "condizione": "successivamente a frutto noce"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Trattamenti bloccanti (in presenza di sintomi): eseguire 2 trattamenti a distanza di 5 - 7 giorni",
+     "min": 5,
+     "max": 7,
+     "condizione": "Trattamenti bloccanti"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013065-00006",
+   "coltura": "PESCO (Nettarine, Percoche, etc.)",
+   "colture": [
+    "nettarina",
+    "pesco"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "alla caduta dei petali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 30 ml/ettolitro (300 ml/ha)",
+     "min": 300,
+     "max": 300,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 30 ml/ettolitro (300 ml/ha)",
+     "min": 30,
+     "max": 30,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni per barbabietola da zucchero, melo, pero, pesco;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3 applicazioni iniziare i trattamenti alla caduta dei petali",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetendo le irrorazioni ad intervalli di 12 - 14 giorni nelle aree ad elevata pressione di infezione",
+     "min": 12,
+     "max": 14,
+     "condizione": "nelle aree ad elevata pressione di infezione"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Dove l'incidenza della malattia è minore intervenire ogni 14 - 21 giorni.",
+     "min": 14,
+     "max": 21,
+     "condizione": "dove l'incidenza della malattia è minore"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013065-00007",
+   "coltura": "FRAGOLA (trattamenti in serra)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "oidio",
+   "epoca": "alla comparsa dei primi sintomi dell’infezione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 400 ml/ha in 1000 litri di acqua (40 ml/ettolitro)",
+     "min": 400,
+     "max": 400,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 400 ml/ha in 1000 litri di acqua (40 ml/ettolitro)",
+     "min": 40,
+     "max": 40,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "1 giorno per fragola.",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "eseguire al massimo 3 trattamenti",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "eseguire al massimo 3 trattamenti distanziati almeno 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013065-00008",
+   "coltura": "CUCURBITACEE A BUCCIA NON EDIBLE (melone, cocomero) (trattamenti in pieno campo)",
+   "colture": [
+    "melone",
+    "cocomero"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "alla comparsa dei primi sintomi della malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 50 ml/ettolitro ovvero 0, 4 l/ettaro",
+     "min": 0.4,
+     "max": 0.4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 50 ml/ettolitro ovvero 0, 4 l/ettaro",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per melone, cocomero, carciofo",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "eseguendo da 2 a 3 trattamenti",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "da 2 a 3 trattamenti"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "distanziati di 10 - 15 giorni.",
+     "min": 10,
+     "max": 15,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013065-00009",
+   "coltura": "CUCURBITACEE A BUCCIA EDIBLE (cetriolo, zucchino) (trattamenti in serra e pieno campo)",
+   "colture": [
+    "cetriolo",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "alla comparsa dei primi sintomi della malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 50 ml/ettolitro ovvero 0, 4 l/ettaro",
+     "min": 0.4,
+     "max": 0.4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 50 ml/ettolitro ovvero 0, 4 l/ettaro",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni per cetriolo, zucchino, pomodoro e melanzana;",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "eseguendo da 2 a 3 trattamenti",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "da 2 a 3 trattamenti"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "distanziati di 10 - 15 giorni.",
+     "min": 10,
+     "max": 15,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013065-00010",
+   "coltura": "CARCIOFO (trattamenti in pieno campo)",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "alla prima comparsa della malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 20 - 30 ml/ettolitro (200-300 ml/ha)",
+     "min": 200,
+     "max": 300,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 20 - 30 ml/ettolitro (200-300 ml/ha)",
+     "min": 20,
+     "max": 30,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per melone, cocomero, carciofo",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "da 2 a 3 applicazioni",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "da 2 a 3 applicazioni"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetendo le applicazioni ogni 15 giorni se necessario.",
+     "min": 15,
+     "max": 15,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013065-00011",
+   "coltura": "POMODORO e MELANZANA (trattamenti in pieno campo)",
+   "colture": [
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "alla comparsa dei primi sintomi dell’infezione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Oidio: dose 0.2-0.36 l/ettaro in 1000 litri d’acqua",
+     "min": 0.2,
+     "max": 0.36,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "(20-36 ml per ettolitro).",
+     "min": 20,
+     "max": 36,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni per cetriolo, zucchino, pomodoro e melanzana;",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "eseguire 2 – 3 trattamenti",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "2 – 3 trattamenti"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "eseguire 2 – 3 trattamenti ogni 8 – 12 giorni.",
+     "min": 8,
+     "max": 12,
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "In caso di applicazioni curative ridurre l’intervallo a 8 – 10 giorni.",
+     "min": 8,
+     "max": 10,
+     "condizione": "in caso di applicazioni curative"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013065-00012",
+   "coltura": "POMODORO e MELANZANA (trattamenti in pieno campo)",
+   "colture": [
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Cladosporiosi",
+   "epoca": "alla comparsa dei primi sintomi dell’infezione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Cladosporiosi: dose 0.4-0.6 l/ha in 1000 litri di acqua",
+     "min": 0.4,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "(40-60 ml per ettolitro)",
+     "min": 40,
+     "max": 60,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni per cetriolo, zucchino, pomodoro e melanzana;",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "eseguire 2 – 3 trattamenti",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "2 – 3 trattamenti"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "eseguire 2 – 3 trattamenti ogni 8 – 12 giorni.",
+     "min": 8,
+     "max": 12,
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "In caso di applicazioni curative ridurre l’intervallo a 8 – 10 giorni.",
+     "min": 8,
+     "max": 10,
+     "condizione": "in caso di applicazioni curative"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013065-00013",
+   "coltura": "ROSA",
+   "colture": [
+    "rosa"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "ROSA contro Oidio 20 – 40 ml/ettolitro",
+     "min": 20,
+     "max": 40,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013065-00014",
+   "coltura": "ROSA",
+   "colture": [
+    "rosa"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggine",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "contro Ruggine: 40 ml/ettolitro.",
+     "min": 40,
+     "max": 40,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013065-00015",
+   "coltura": "CRISANTEMO",
+   "colture": [
+    "crisantemo"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggine",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "CRISANTEMO contro Ruggine: 60 – 75ml/ettolitro",
+     "min": 60,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013065-00016",
+   "coltura": "GAROFANO",
+   "colture": [
+    "garofano"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggine",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "GAROFANO, contro Ruggine: 60 – 75ml/ettolitro.",
+     "min": 60,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013065-00017",
+   "coltura": "PELARGONIO (Geranio)",
+   "colture": [
+    "pelargonio"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggine",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "PELARGONIO (Geranio) contro Ruggine: 75 ml/ettolitro",
+     "min": 75,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013065-00018",
+   "coltura": "GLADIOLO",
+   "colture": [
+    "gladiolo"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggine",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "GLADIOLO contro Ruggine: 75 ml/ettolitro.",
+     "min": 75,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "GOWAN ITALIA S.R.L.",
+ "data_etichetta": "06/06/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 13065",
+ "etichetta_id": "44667",
+ "data_download": "2026-12-15"
+}

@@ -1,0 +1,357 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "014969",
+ "nome_prodotto": "HOPPER™ 480",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "014969-00001",
+   "coltura": "AGRUMI (Arancio, Bergamotto, Arancio amaro, Chinotto, Mandarino, Clementino, Kumquat, Tangerino, Limone, Cedro, Lime, Pompelmo, Tangelo), POMACEE (Melo, Pero, Melo cotogno, Melo selvatico, Nespolo, Nespolo del Giappone, Nashi), NOCE, NOCCIOLO, CASTAGNO, PINO DA PINOLI, PISTACCHIO, NOCE DI PECAN e OLIVO (escluse le olive raccolte da terra)",
+   "colture": [
+    "arancio",
+    "bergamotto",
+    "arancio amaro",
+    "chinotto",
+    "mandarino",
+    "clementino",
+    "kumquat",
+    "tangerino",
+    "limone",
+    "cedro",
+    "limetta",
+    "pompelmo",
+    "tangelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Infestanti graminacee e dicotiledoni annuali e biennali",
+   "epoca": "Post-emergenza delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,5 - 3 L/ha (la dose più bassa è da utilizzare su infestanti ai primi stadi di sviluppo)",
+     "min": 1.5,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "dose più bassa su infestanti ai primi stadi di sviluppo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Su annuali e biennali: 0,8 - 1,2 litri",
+     "min": 0.8,
+     "max": 1.2,
+     "unita": "l/hl",
+     "condizione": "interventi localizzati per 100 litri di acqua"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "nel caso di trattamenti in piazzola di olivo da tavola sospendere l’applicazione 7 giorni prima della raccolta.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "trattamenti in piazzola di olivo da tavola"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014969-00002",
+   "coltura": "AGRUMI (Arancio, Bergamotto, Arancio amaro, Chinotto, Mandarino, Clementino, Kumquat, Tangerino, Limone, Cedro, Lime, Pompelmo, Tangelo), POMACEE (Melo, Pero, Melo cotogno, Melo selvatico, Nespolo, Nespolo del Giappone, Nashi), NOCE, NOCCIOLO, CASTAGNO, PINO DA PINOLI, PISTACCHIO, NOCE DI PECAN e OLIVO (escluse le olive raccolte da terra)",
+   "colture": [
+    "arancio",
+    "bergamotto",
+    "arancio amaro",
+    "chinotto",
+    "mandarino",
+    "clementino",
+    "kumquat",
+    "tangerino",
+    "limone",
+    "cedro",
+    "limetta",
+    "pompelmo",
+    "tangelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Infestanti perenni",
+   "epoca": "Post-emergenza delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "3 - 3,8 L/ha",
+     "min": 3,
+     "max": 3.8,
+     "unita": "l/ha",
+     "condizione": "in presenza di assenzio selvatico, bambagiona, cacciadiavoli, gramigna comune, piantaggine, potentilla, pratolina comune, riso selvatico, sorghetta, stoppione, tarassaco comune, trifoglio"
+    },
+    {
+     "pagina": 2,
+     "citazione": "contro acetosella (Oxalis spp.), agrostide bianca (Agrostis stolonifera), canna (Arundo donax), cannuccia (Phragmites communis), ferula (Ferula spp.), ortica (Urtica spp.), romice (Rumex spp.), sparganio (Sparganium erectum), tifa (Typha): 4,2 – 4,75 L/ha",
+     "min": 4.2,
+     "max": 4.75,
+     "unita": "l/ha",
+     "condizione": "contro acetosella, agrostide bianca, canna, cannuccia, ferula, ortica, romice, sparganio, tifa"
+    },
+    {
+     "pagina": 2,
+     "citazione": "contro cipero (Cyperus rotundus), epilobio (Epilobium spp.), felce (Pteris spp.), paspalo (Paspalum distichum), rubia (Rubbia peregrina), vilucchio comune (Convolvulus arvensis): 4,5 – 4,75 L/ha",
+     "min": 4.5,
+     "max": 4.75,
+     "unita": "l/ha",
+     "condizione": "contro cipero, epilobio, felce, paspalo, rubia, vilucchio comune"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Su perenni: 1,5 - 3,0 litri",
+     "min": 1.5,
+     "max": 3,
+     "unita": "l/hl",
+     "condizione": "interventi localizzati per 100 litri di acqua"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "nel caso di trattamenti in piazzola di olivo da tavola sospendere l’applicazione 7 giorni prima della raccolta.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "trattamenti in piazzola di olivo da tavola"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014969-00003",
+   "coltura": "DRUPACEE (Albicocco, Ciliegio, Mandorlo, Nettarina, Pesco, Susino, Amareno, Mirabolano) e ACTINIDIA",
+   "colture": [
+    "albicocco",
+    "ciliegio",
+    "mandorlo",
+    "nettarina",
+    "pesco",
+    "susino",
+    "amareno",
+    "mirabolano"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Infestanti annuali, biennali e perenni",
+   "epoca": "Post-emergenza delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,5 - 3 L/ha",
+     "min": 1.5,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "su infestanti annuali e biennali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3 - 3,8 L/ha",
+     "min": 3,
+     "max": 3.8,
+     "unita": "l/ha",
+     "condizione": "su infestanti perenni"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014969-00004",
+   "coltura": "VIVAI DI ORNAMENTALI, FORESTALI E PIOPPO",
+   "colture": [
+    "forestali",
+    "pioppo",
+    "vivai di ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti annuali, biennali e perenni",
+   "epoca": "Diserbo nelle interfile con attrezzature schermate",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,5 - 3 L/ha",
+     "min": 1.5,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "su infestanti annuali e biennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014969-00005",
+   "coltura": "VIVAI E SEMENZAI DI FLOREALI",
+   "colture": [
+    "vivai",
+    "semenzai di floreali"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti annuali, biennali e perenni",
+   "epoca": "Pre-semina, pre-emergenza o post-raccolto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,5 - 3 L/ha",
+     "min": 1.5,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "su infestanti annuali e biennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014969-00006",
+   "coltura": "ASPARAGO, ORTAGGI A BULBO (Cipolla, Aglio, Scalogno), MAIS, SORGO e BARBABIETOLA DA ZUCCHERO, PRATI, SPEZIE",
+   "colture": [
+    "cipolla",
+    "aglio",
+    "scalogno"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti emerse",
+   "epoca": "Prima della loro emergenza (per mais, sorgo e barbabietola da zucchero entro 3 giorni dalla semina)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,5 - 3 L/ha",
+     "min": 1.5,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "su infestanti annuali e biennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014969-00007",
+   "coltura": "TERRENI IN ASSENZA DI COLTURE",
+   "colture": [
+    "terreni in assenza di colture"
+   ],
+   "gruppo": null,
+   "avversita": "Malerbe emerse",
+   "epoca": "Prima della semina, del trapianto, dopo il raccolto o a fine ciclo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,5 - 3 L/ha",
+     "min": 1.5,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "su infestanti annuali e biennali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3 - 3,8 L/ha",
+     "min": 3,
+     "max": 3.8,
+     "unita": "l/ha",
+     "condizione": "su infestanti perenni"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014969-00008",
+   "coltura": "USO NON AGRICOLO: Aree rurali ed Industriali, Aree ed opere civili, Sedi ferroviarie, Argini di canali, fossi e scoline in asciutta",
+   "colture": [
+    "uso non agricolo",
+    "aree rurali",
+    "aree industriali",
+    "aree",
+    "opere civili",
+    "sedi ferroviarie",
+    "argini di canali",
+    "fossi",
+    "scoline in asciutta"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti annuali, biennali e perenni",
+   "epoca": "Post-emergenza delle infestanti (almeno 30 giorni prima dell'immissione dell'acqua negli argini)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,5 - 3 L/ha",
+     "min": 1.5,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "su infestanti annuali e biennali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3 - 3,8 L/ha",
+     "min": 3,
+     "max": 3.8,
+     "unita": "l/ha",
+     "condizione": "su infestanti perenni"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ALBAUGH TKI D.O.O",
+ "data_etichetta": "Etichetta 1 del 21/06/2024 Etichetta 2 del 21/06/2024",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 14969",
+ "etichetta_id": "42846",
+ "data_download": "2026-11-21"
+}

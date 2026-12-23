@@ -1,0 +1,724 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "010199",
+ "nome_prodotto": "LERAM HI BIO®",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "010199-00001",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Plasmopara viticola). Azione collaterale contro: Escoriosi (Phomopsis viticola), Marciume nero degli acini o Black-rot (Guignardia bidwellii), Melanosi (Septoria ampelina), Rossore parassitario (Pseudopeziza tracheiphila)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 170-210 g/hl (1,7-2,1 kg/ha)",
+     "min": 1.7,
+     "max": 2.1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 170-210 g/hl (1,7-2,1 kg/ha)",
+     "min": 170,
+     "max": 210,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "vite 21 giorni",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo di applicazioni in campo aperto: 6.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Trattamenti cadenzati a 7-8 giorni in funzione preventiva.",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010199-00002",
+   "coltura": "PATATA",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora infestans), batteriosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 170 - 210 g/hl (1,7 – 2,1 kg/ha)",
+     "min": 1.7,
+     "max": 2.1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 170 - 210 g/hl (1,7 – 2,1 kg/ha)",
+     "min": 170,
+     "max": 210,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "patata, lattuga e altre insalate 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo di applicazioni in campo aperto: 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "010199-00003",
+   "coltura": "Pomodoro",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora del pomodoro (Phytophthora infestans), Marciume zonato (Phytophthora nicotianae var. parasitica), Septoria (Septoria lycopersici), Cladosporiosi (Cladosporium fulvum), Alternariosi (Alternaria porri f. sp. solani), Nerume del pomodoro (Alternaria alternata), Necrosi del midollo o Midollo nero (Pseudomonas corrugata), Picchiettatura batterica (Pseudomonas syringae pv, tornato), Maculatura batterica (Xanthomonas campestris pv. vesicatoria). Attività collaterale contro Cancro batterico (Clavibacter michiganensis subsp. michiganensis), Muffa grigia (Botrytis cinerea)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 170-210 g/hl (1,7-2,1 kg/ha)",
+     "min": 1.7,
+     "max": 2.1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 170-210 g/hl (1,7-2,1 kg/ha)",
+     "min": 170,
+     "max": 210,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "pomodoro per trasformazione industriale 10 giorni",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": "pomodoro per trasformazione industriale"
+    },
+    {
+     "pagina": 2,
+     "citazione": "altri ortaggi non indicati sopra 3 giorni",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "altri usi"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo di applicazioni in campo aperto: 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "010199-00004",
+   "coltura": "Melanzana",
+   "colture": [
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Marciume pedale del fusto (Phoma lycopersici), Vaiolatura dei frutti o Antracnosi (Colletotrichum coccodes). Attività collaterale contro Marciume molle batterico e Muffa grigia",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 110-150 g/hl (1,1-1,5 kg/ha)",
+     "min": 1.1,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 110-150 g/hl (1,1-1,5 kg/ha)",
+     "min": 110,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "altri ortaggi non indicati sopra 3 giorni",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo di applicazioni in campo aperto: 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "010199-00005",
+   "coltura": "Peperone",
+   "colture": [
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 110-150 g/hl (1,1-1,5 kg/ha)",
+     "min": 1.1,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 110-150 g/hl (1,1-1,5 kg/ha)",
+     "min": 110,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "altri ortaggi non indicati sopra 3 giorni",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di applicazioni in campo aperto: 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "010199-00006",
+   "coltura": "Cetriolo, Cetriolino, Zucchino",
+   "colture": [
+    "cetriolo",
+    "cetriolino",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora delle cucurbitacee (Pseudoperonospora cubensis), Antracnosi (Colletotrichum lagenarium), Maculatura angolare (Pseudomonas syringae pv. lachrymans). Attività collaterale contro Marciume molle batterico e Muffa grigia",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 110-150 g/hl (0,9 -1,5 kg/ha)",
+     "min": 0.9,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 110-150 g/hl (0,9 -1,5 kg/ha)",
+     "min": 110,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "altri ortaggi non indicati sopra 3 giorni",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di applicazioni in campo aperto: 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "010199-00007",
+   "coltura": "Carciofo",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora del carciofo e del cardo (Bremia lactucae). Attività collaterale contro Marciume molle batterico e Muffa grigia",
+   "epoca": "dopo la raccolta del turione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 110-150 g/hl (0,7-1,5 kg/ha)",
+     "min": 0.7,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 110-150 g/hl (0,7-1,5 kg/ha)",
+     "min": 110,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "altri ortaggi non indicati sopra 3 giorni",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di applicazioni:3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "010199-00008",
+   "coltura": "Lattuga, Scarola, Indivia, Cicoria, Radicchio, Rucola",
+   "colture": [
+    "lattuga",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora della lattuga (Bremia lactucae), Cercosporiosi delle insalate (Cercospora longissima), Alternariosi delle crucifere (Alternaria porri f.sp. cichorii), Antracnosi delle insalate (Marssonina panottoniana), Marciume batterico della lattuga (Pseudomonas cichorii), Maculatura batterica della lattuga (Xanthomonas campestris pv. vitians)",
+   "epoca": "oltre lo stadio di otto foglie",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 110-150 g/hl (0,7-1,5 kg/ha)",
+     "min": 0.7,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 110-150 g/hl (0,7-1,5 kg/ha)",
+     "min": 110,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "patata, lattuga e altre insalate 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di applicazioni in campo aperto: 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "010199-00009",
+   "coltura": "Cavolfiore, Cavolo broccolo",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora delle crocifere (Peronospora brassicae), Micosferella del cavolo (Mycosphaerella brassicicola), Ruggine bianca delle crocifere (Albugo candida). Attività collaterale contro Marciume nero del cavolo (Xanthomonas campestris pv. campestris)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 110-150 g/hl (0,7-1,5 kg/ha)",
+     "min": 0.7,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 110-150 g/hl (0,7-1,5 kg/ha)",
+     "min": 110,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "broccoli e cavolfiori 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di applicazioni: 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "010199-00010",
+   "coltura": "Fagiolino, Fagiolo, Pisello, Fava",
+   "colture": [
+    "fagiolino",
+    "fagiolo",
+    "pisello",
+    "fava"
+   ],
+   "gruppo": null,
+   "avversita": "Antracnosi del fagiolo (Colletotrichum limdemuthianum), Ruggine del fagiolo (Uromyces appendiculatus), Peronospora del fagiolo (Phytophthora phaseoli), Peronospora del pisello (Peronospora pisi), Antracnosi del pisello (Ascochyta pisi), Antracnosi della fava (Ascochyta fabae), Ruggine della fava (Uromyces fabae). Attività collaterale contro Batteriosi: Maculatura ad alone del fagiolo (Pseudomonas syringae pv. phaseolicola), Maculatura comune del fagiolo (Xanthomonas campestris pv. phaseoli), Maculatura batterica del pisello (Pseudomonas syringae pv. pisi)",
+   "epoca": "prima della formazione della parte edibile",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 110-150 g/hl (0,7-1,5 kg/ha)",
+     "min": 0.7,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 110-150 g/hl (0,7-1,5 kg/ha)",
+     "min": 110,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "altri ortaggi non indicati sopra 3 giorni",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di applicazioni: 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "010199-00011",
+   "coltura": "FLOREALI, Rosa, Garofano, Geranio, Ciclamino, Crisantemo, ecc. (solo in campo); ORNAMENTALI, Oleandro, Lauroceraso, ecc. (solo in campo)",
+   "colture": [
+    "floreali",
+    "rosa",
+    "crisantemo",
+    "ornamentali",
+    "oleandro",
+    "garofano",
+    "geranio",
+    "ciclamino",
+    "ecc solo",
+    "lauroceraso"
+   ],
+   "gruppo": "floreali",
+   "avversita": "Peronospora della rosa (Peronospora sparsa), Ruggine della rosa (Phragmidium subcorticium), Ticchiolatura della rosa (Marssonina rosae), Ruggine del garofano (Uromyces caryophyllinus), Ruggine bianca del crisantemo (Puccinia horiana), Disseccamento del lauroceraso (Sphaeropsis malorum), Maculatura fogliare della palma (Stigmina palmivora). Attività collaterale contro Fumaggini e Batteriosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 110-150 g/hl (0,7- 1,5 kg/ha)",
+     "min": 0.7,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 110-150 g/hl (0,7- 1,5 kg/ha)",
+     "min": 110,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di applicazioni: 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "010199-00012",
+   "coltura": "FORESTALI, Cipresso, ecc.",
+   "colture": [
+    "forestali",
+    "cipresso"
+   ],
+   "gruppo": "forestali",
+   "avversita": "Cancro del cipresso (Coryneum=Seiridium cardinale)",
+   "epoca": "in primavera e autunno",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 290-360 g/hl (2,3-3,6 kg/ha)",
+     "min": 2.3,
+     "max": 3.6,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 290-360 g/hl (2,3-3,6 kg/ha)",
+     "min": 290,
+     "max": 360,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di applicazioni: 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "010199-00013",
+   "coltura": "TABACCO",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora del tabacco (Peronospora tabacina)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 140-180 g/hl (1,1-1,8 kg/ha)",
+     "min": 1.1,
+     "max": 1.8,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 140-180 g/hl (1,1-1,8 kg/ha)",
+     "min": 140,
+     "max": 180,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "tabacco 20 giorni",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di applicazioni: 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ALBAUGH TKI D.O.O",
+ "data_etichetta": "28/06/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 10199",
+ "etichetta_id": "42813",
+ "data_download": "2026-11-26"
+}

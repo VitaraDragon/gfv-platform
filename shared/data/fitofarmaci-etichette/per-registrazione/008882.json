@@ -1,0 +1,426 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "008882",
+ "nome_prodotto": "ULTRA FINE OIL®",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "008882-00001",
+   "coltura": "Drupacee",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "cocciniglie, afidi, acari",
+   "epoca": "In primavera-estate (BBCH 69-85)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1-2",
+     "min": 1,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 1 GIORNO PRIMA DELLA RACCOLTA",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "consigliate 2 applicazioni, con intervallo di 60 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "consigliate 2 applicazioni, con intervallo di 60 giorni.",
+     "min": 60,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "008882-00002",
+   "coltura": "Drupacee",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "cocciniglie, afidi, acari",
+   "epoca": "In inverno (BBCH 00-11)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1,25-2,5",
+     "min": 1.25,
+     "max": 2.5,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 1 GIORNO PRIMA DELLA RACCOLTA",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "consigliate 2 applicazioni, con intervallo di 60 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "consigliate 2 applicazioni, con intervallo di 60 giorni.",
+     "min": 60,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "008882-00003",
+   "coltura": "Pomacee",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "cocciniglie, afidi, acari, psilla",
+   "epoca": "In primavera-estate (BBCH 69-85)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1-2",
+     "min": 1,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 1 GIORNO PRIMA DELLA RACCOLTA",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "consigliate 2 applicazioni, con intervallo di 60 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "consigliate 2 applicazioni, con intervallo di 60 giorni.",
+     "min": 60,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "008882-00004",
+   "coltura": "Pomacee",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "cocciniglie, afidi, acari, psilla",
+   "epoca": "In inverno (BBCH 00-11)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1,25-2,5",
+     "min": 1.25,
+     "max": 2.5,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 1 GIORNO PRIMA DELLA RACCOLTA",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "consigliate 2 applicazioni, con intervallo di 60 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "consigliate 2 applicazioni, con intervallo di 60 giorni.",
+     "min": 60,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "008882-00005",
+   "coltura": "Agrumi",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "cocciniglie, afidi, acari",
+   "epoca": "In primavera-estate (BBCH 69-85)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1-2",
+     "min": 1,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 1 GIORNO PRIMA DELLA RACCOLTA",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "consigliate 2 applicazioni, con intervallo di 60 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "consigliate 2 applicazioni, con intervallo di 60 giorni.",
+     "min": 60,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "008882-00006",
+   "coltura": "Agrumi",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "cocciniglie, afidi, acari",
+   "epoca": "In inverno (BBCH 00-69)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1-1,5",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 1 GIORNO PRIMA DELLA RACCOLTA",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "consigliate 2 applicazioni, con intervallo di 60 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "consigliate 2 applicazioni, con intervallo di 60 giorni.",
+     "min": 60,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "008882-00007",
+   "coltura": "Vite (uva da vino e da tavola)",
+   "colture": [
+    "vite da vino",
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "cocciniglie, afidi, acari",
+   "epoca": "In inverno (BBCH 00-11)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "2,5",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 1 GIORNO PRIMA DELLA RACCOLTA",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "consigliate 2 applicazioni, con intervallo di 60 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "consigliate 2 applicazioni, con intervallo di 60 giorni.",
+     "min": 60,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "CBC (EUROPE) S.R.L.",
+ "data_etichetta": "28/04/2025",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 8882",
+ "etichetta_id": "44426",
+ "data_download": "2026-11-25"
+}

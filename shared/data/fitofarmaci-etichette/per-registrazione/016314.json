@@ -1,0 +1,616 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016314",
+ "nome_prodotto": "ZOXIS 250 SC",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016314-00001",
+   "coltura": "Anguria, cetriolino, cetriolo, melone, zucca, zucchino (tutte in pieno campo e in serra)",
+   "colture": [
+    "cocomero",
+    "cetriolino",
+    "cetriolo",
+    "melone",
+    "zucca",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora, didimella e oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.8 l/ha in 800 l/ha d'acqua",
+     "min": 0.8,
+     "max": 0.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 GIORNI PRIMA DELLA RACCOLTA PER ANGURIA, CETRIOLINO, CETRIOLO, MELONE, ZUCCA, ZUCCHINO",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti almeno ogni 5 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti almeno ogni 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016314-00002",
+   "coltura": "Melanzana, peperone, pomodoro (tutte in pieno campo e in serra)",
+   "colture": [
+    "melanzana",
+    "peperone",
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora, cladosporiosi e alternaria",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.8 l/ha in 800 l/ha d'acqua",
+     "min": 0.8,
+     "max": 0.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "MELANZANA, PEPERONE, POMODORO",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti almeno ogni 7 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti almeno ogni 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016314-00003",
+   "coltura": "Aglio, cipolla, porro, scalogno",
+   "colture": [
+    "aglio",
+    "cipolla",
+    "porro",
+    "scalogno"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora, alternaria e ruggini",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1 l/ha in 300-600 l/ha d'acqua",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 GIORNI PER CAROTA, FAGIOLINO, AGLIO, CIPOLLA, SCALOGNO, CARCIOFO",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "Aglio, cipolla, scalogno"
+    },
+    {
+     "pagina": 2,
+     "citazione": "15 GIORNI PER PORRO",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": "Porro"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti almeno ogni 7 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti almeno ogni 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016314-00004",
+   "coltura": "Carciofo",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1 l/ha in 800-1000 l/ha d'acqua",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 GIORNI PER CAROTA, FAGIOLINO, AGLIO, CIPOLLA, SCALOGNO, CARCIOFO",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti almeno ogni 7 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti almeno ogni 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016314-00005",
+   "coltura": "Frumento e triticale, Orzo",
+   "colture": [
+    "frumento",
+    "triticale",
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "ruggini, rincosporiosi, oidio, elmintosporiosi, septoria",
+   "epoca": "tra la fase di 2° nodo e la fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1 l/ha in 200-400 l/ha d'acqua",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "35 GIORNI PER GRANO, ORZO, TRITICALE",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti minimo ogni 10 giorni tra la fase di 2° nodo e la fioritura.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti minimo ogni 10 giorni tra la fase di 2° nodo e la fioritura.",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016314-00006",
+   "coltura": "Riso (applicare su risaia allagata con circa 10 cm di acqua)",
+   "colture": [
+    "riso"
+   ],
+   "gruppo": null,
+   "avversita": "brusone, elmintosporiosi",
+   "epoca": "tra la fase di botticella e la spigatura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1 l/ha in 200-400 l/ha d'acqua",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "28 GIORNI PER RISO",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti minimo ogni 10 giorni tra la fase di botticella e la spigatura.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti minimo ogni 10 giorni tra la fase di botticella e la spigatura.",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016314-00007",
+   "coltura": "Carota",
+   "colture": [
+    "carota"
+   ],
+   "gruppo": null,
+   "avversita": "alternaria (Alternaria dauci)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1 l/ha in 300-600 l/ha d'acqua",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 GIORNI PER CAROTA, FAGIOLINO, AGLIO, CIPOLLA, SCALOGNO, CARCIOFO",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti minimo ogni 10 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti minimo ogni 10 giorni.",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016314-00008",
+   "coltura": "Asparago",
+   "colture": [
+    "asparago"
+   ],
+   "gruppo": null,
+   "avversita": "ruggine e stemfiliosi",
+   "epoca": "dopo la raccolta dei turioni",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1 l/ha in 600-800 l/ha d'acqua",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SU ASPARAGO TRATTARE DOPO LA RACCOLTA DEI TURIONI",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": "Trattare dopo la raccolta dei turioni"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti almeno ogni 10 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti almeno ogni 10 giorni.",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016314-00009",
+   "coltura": "cavoletti di Bruxelles",
+   "colture": [
+    "cavoletti di bruxelles"
+   ],
+   "gruppo": null,
+   "avversita": "alternaria e micosferella",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1 l/ha in 600-800 l/ha d'acqua",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 GIORNI PER CAVOLETTI DI BRUXELLES, FAGIOLO, PISELLO, PISELLO PROTEICO",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti almeno ogni 10 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti almeno ogni 10 giorni.",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016314-00010",
+   "coltura": "fagiolino, fagiolo, pisello, pisello proteico",
+   "colture": [
+    "fagiolino",
+    "fagiolo",
+    "pisello",
+    "pisello proteico"
+   ],
+   "gruppo": null,
+   "avversita": "antracnosi, muffa grigia, oidio e ruggini",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1 l/ha in 600-800 l/ha d'acqua",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 GIORNI PER CAROTA, FAGIOLINO, AGLIO, CIPOLLA, SCALOGNO, CARCIOFO",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "Fagiolino"
+    },
+    {
+     "pagina": 2,
+     "citazione": "14 GIORNI PER CAVOLETTI DI BRUXELLES, FAGIOLO, PISELLO, PISELLO PROTEICO",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": "Fagiolo, pisello, pisello proteico"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti almeno ogni 10 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti almeno ogni 10 giorni.",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016314-00011",
+   "coltura": "Fragola",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1 l/ha in 600-800 l/ha d'acqua",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 GIORNI PRIMA DELLA RACCOLTA PER ... FRAGOLA",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti almeno ogni 7 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti almeno ogni 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ARYSTA LIFESCIENCE BENELUX SPRL",
+ "data_etichetta": "14/05/2019",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16314",
+ "etichetta_id": "33257",
+ "data_download": "2026-12-12"
+}

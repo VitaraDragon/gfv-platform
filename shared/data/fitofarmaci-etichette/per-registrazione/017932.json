@@ -1,0 +1,3505 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017932",
+ "nome_prodotto": "ORO-QUIN®",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017932-00001",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Uncinula necator)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,6 l/ha",
+     "min": 1.6,
+     "max": 1.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00002",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora con sporulazione in atto (Plasmopara viticola), Tripidi (Drepanothrips reuteri), Cicaline (Empoasca vitis, Scaphoideus titanus ecc.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,6 l/ha",
+     "min": 1.6,
+     "max": 1.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00003",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Erinosi (Colomerus vitis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2 l/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "1000 ml/hl",
+     "min": 1000,
+     "max": 1000,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "2 trattamenti per Ribes e Lampone su Ragnetto rosso e Eriofidi, per Vite su Erinosi;",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00004",
+   "coltura": "POMODORO, MELANZANA, PEPERONE (in pieno campo ed in serra)",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Aleurodidi (Bemisia tabaci, Trialeurodes vaporariorum)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2 l/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "400 ml/hl",
+     "min": 400,
+     "max": 400,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00005",
+   "coltura": "POMODORO, MELANZANA, PEPERONE (in pieno campo ed in serra)",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Tripidi (Thrips spp. ecc.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "4 l/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00006",
+   "coltura": "POMODORO (in pieno campo ed in serra)",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora infestans)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "3 l/ha",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "400/600 ml/hl",
+     "min": 400,
+     "max": 600,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00007",
+   "coltura": "POMODORO (in pieno campo ed in serra)",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Acari (Tetranychus urticae, Aculops lycopersici)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "4 l/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "400/600 ml/hl",
+     "min": 400,
+     "max": 600,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00008",
+   "coltura": "CAROTA (in pieno campo ed in serra)",
+   "colture": [
+    "carota"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe heraclei)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2,4 l/ha",
+     "min": 2.4,
+     "max": 2.4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "600 ml/hl",
+     "min": 600,
+     "max": 600,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00009",
+   "coltura": "CETRIOLO (in pieno campo ed in serra)",
+   "colture": [
+    "cetriolo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe cichoracearum, Sphaerotheca fuliginea), Tripidi (Thrips spp. ecc.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "8 l/ha",
+     "min": 8,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00010",
+   "coltura": "CETRIOLO (in pieno campo ed in serra)",
+   "colture": [
+    "cetriolo"
+   ],
+   "gruppo": null,
+   "avversita": "Aleurodidi (Bemisia tabaci, Trialeurodes vaporariorum ecc.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "4 l/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "400 ml/hl",
+     "min": 400,
+     "max": 400,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "3 trattamenti per Actinidia, Agrumi, Cetriolo, Melone, Zucchino su Aleurodidi",
+     "numero": 3,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00011",
+   "coltura": "ZUCCHINO, CETRIOLINO (in pieno campo ed in serra)",
+   "colture": [
+    "zucchino",
+    "cetriolino"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe cichoracearum, Sphaerotheca fuliginea)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "4 l/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00012",
+   "coltura": "ZUCCHINO, CETRIOLINO (in pieno campo ed in serra)",
+   "colture": [
+    "zucchino",
+    "cetriolino"
+   ],
+   "gruppo": null,
+   "avversita": "Aleurodidi (Bemisia tabaci, Trialeurodes vaporariorum ecc.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2 l/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "400 ml/hl",
+     "min": 400,
+     "max": 400,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "3 trattamenti per Actinidia, Agrumi, Cetriolo, Melone, Zucchino su Aleurodidi",
+     "numero": 3,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00013",
+   "coltura": "MELONE (in pieno campo ed in serra)",
+   "colture": [
+    "melone"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe cichoracearum, Sphaerotheca fuliginea), Tripidi (Thrips spp. ecc)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "8 l/ha",
+     "min": 8,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00014",
+   "coltura": "MELONE (in pieno campo ed in serra)",
+   "colture": [
+    "melone"
+   ],
+   "gruppo": null,
+   "avversita": "Aleurodidi (Bemisia tabaci, Trialeurodes vaporariorum ecc.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2 l/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "400 ml/hl",
+     "min": 400,
+     "max": 400,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "3 trattamenti per Actinidia, Agrumi, Cetriolo, Melone, Zucchino su Aleurodidi",
+     "numero": 3,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00015",
+   "coltura": "LATTUGA (in pieno campo ed in serra)",
+   "colture": [
+    "lattuga"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe cichoracearum), Peronospora (Bremia lactucae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "3 l/ha",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "600 ml/hl",
+     "min": 600,
+     "max": 600,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00016",
+   "coltura": "LATTUGA (in pieno campo ed in serra)",
+   "colture": [
+    "lattuga"
+   ],
+   "gruppo": null,
+   "avversita": "Aleurodidi (Bemisia tabaci, Trialeurodes vaporariorum)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2 l/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "400 ml/hl",
+     "min": 400,
+     "max": 400,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00017",
+   "coltura": "PORRO",
+   "colture": [
+    "porro"
+   ],
+   "gruppo": null,
+   "avversita": "Tripidi (Thrips tabaci)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "6,4 l/ha",
+     "min": 6.4,
+     "max": 6.4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "4 trattamenti per Pesco, Porro, Rosa ed altre colture floreali ed ornamentali, Spinacio, Bietola, Sedano;",
+     "numero": 4,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00018",
+   "coltura": "CAVOLI (a inforescenza, a testa, cavolo rapa) (in pieno campo ed in serra)",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo",
+    "cavolo cappuccio",
+    "cavolo verza",
+    "cavoletti di bruxelles"
+   ],
+   "gruppo": "cavoli",
+   "avversita": "Aleurodidi (Aleyrodes brassicae, Aleyrodes proletella, ecc.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2 l/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "400 ml/hl",
+     "min": 400,
+     "max": 400,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017932-00019",
+   "coltura": "CAVOLI (a inforescenza, a testa, cavolo rapa) (in pieno campo ed in serra)",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo",
+    "cavolo cappuccio",
+    "cavolo verza",
+    "cavoletti di bruxelles"
+   ],
+   "gruppo": "cavoli",
+   "avversita": "Tripidi (Thrips spp. ecc.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "4 l/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017932-00020",
+   "coltura": "CAVOLI a foglia",
+   "colture": [
+    "cavoli a foglia"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggine bianca (Albugo candida)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2 l/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "500 ml/hl",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00021",
+   "coltura": "LEGUMINOSE da GRANELLA (Fagiolo, Pisello, Cece, Lenticchia, Fava)",
+   "colture": [
+    "fagiolo",
+    "pisello",
+    "cece",
+    "lenticchia",
+    "fava"
+   ],
+   "gruppo": null,
+   "avversita": "Tripidi (Thrips spp. ecc.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "4 l/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00022",
+   "coltura": "CIPOLLA, AGLIO, SCALOGNO",
+   "colture": [
+    "cipolla",
+    "aglio",
+    "scalogno"
+   ],
+   "gruppo": null,
+   "avversita": "Tripidi (Thrips tabaci ecc.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "3,2 l/ha",
+     "min": 3.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00023",
+   "coltura": "VALERIANELLA, PREZZEMOLO (in pieno campo ed in serra)",
+   "colture": [
+    "dolcetta",
+    "prezzemolo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe sp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,8 l/ha",
+     "min": 1.8,
+     "max": 1.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "600 ml/hl",
+     "min": 600,
+     "max": 600,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00024",
+   "coltura": "SCAROLA RICCIA (in pieno campo ed in serra)",
+   "colture": [
+    "scarola riccia"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe cichoracearum)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "3 l/ha",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "600 ml/hl",
+     "min": 600,
+     "max": 600,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00025",
+   "coltura": "SCORZONERA e BARBA DI BECCO",
+   "colture": [
+    "scorzonera",
+    "barba di becco"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe cichoracearum)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "3 l/ha",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "600 ml/hl",
+     "min": 600,
+     "max": 600,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00026",
+   "coltura": "RAVANELLO",
+   "colture": [
+    "ravanello"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Peronospora parasiticae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "3,2 l/ha",
+     "min": 3.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "400 ml/hl",
+     "min": 400,
+     "max": 400,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00027",
+   "coltura": "TABACCO",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe spp.), Peronospora (Peronospora tabacina)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "3 l/ha",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "600 ml/hl",
+     "min": 600,
+     "max": 600,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00028",
+   "coltura": "TABACCO",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Aleurodidi (Bemisia tabaci)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "2 l/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "400 ml/hl",
+     "min": 400,
+     "max": 400,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00029",
+   "coltura": "TABACCO",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Tripidi (Thrips tabaci ecc.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "3,2 l/ha",
+     "min": 3.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00030",
+   "coltura": "RIBES, LAMPONE, MORA, UVA SPINA",
+   "colture": [
+    "ribes",
+    "lampone",
+    "mora di rovo",
+    "uva spina"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Sphaerotheca spp.), Cicaline (Metcalfa pruinosa ecc.), Psilla e Cercopidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "2,4 l/ha",
+     "min": 2.4,
+     "max": 2.4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00031",
+   "coltura": "RIBES, LAMPONE, MORA, UVA SPINA",
+   "colture": [
+    "ribes",
+    "lampone",
+    "mora di rovo",
+    "uva spina"
+   ],
+   "gruppo": null,
+   "avversita": "Ragnetto rosso (Tetranychus urticae ecc.) ed Eriofidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "2 l/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "1000 ml/hl",
+     "min": 1000,
+     "max": 1000,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "2 trattamenti per Ribes e Lampone su Ragnetto rosso e Eriofidi, per Vite su Erinosi;",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00032",
+   "coltura": "FRAGOLA",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Sphaerotheca spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "3 l/ha",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "600 ml/hl",
+     "min": 600,
+     "max": 600,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00033",
+   "coltura": "FRAGOLA",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Tripidi (Frankliniella occidentalis ecc.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "4 l/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00034",
+   "coltura": "MELO, PERO, COTOGNO",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno"
+   ],
+   "gruppo": null,
+   "avversita": "Psille del melo (Cacopsylla mali), Cicaline e Cercopidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "4 l/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00035",
+   "coltura": "MELO, PERO, COTOGNO",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno"
+   ],
+   "gruppo": null,
+   "avversita": "Psilla del pero (Psylla pyri ecc.), Oidio (Podosphaera leucotricha)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "2,8 l/ha",
+     "min": 2.8,
+     "max": 2.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "400 ml/hl",
+     "min": 400,
+     "max": 400,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00036",
+   "coltura": "MELO, PERO, COTOGNO",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno"
+   ],
+   "gruppo": null,
+   "avversita": "Ticchiolatura (Venturia inaeaqualis, Venturia pyrina)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "3 l/ha",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "250/300 ml/hl",
+     "min": 250,
+     "max": 300,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00037",
+   "coltura": "PESCO",
+   "colture": [
+    "pesco"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Sphaerotheca pannosa)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "6 l/ha",
+     "min": 6,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "600 ml/hl",
+     "min": 600,
+     "max": 600,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "4 trattamenti per Pesco, Porro, Rosa ed altre colture floreali ed ornamentali, Spinacio, Bietola, Sedano;",
+     "numero": 4,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00038",
+   "coltura": "ACTINIDIA",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "Cicaline (Empoasca spp., Metcalfa pruinosa), Cercopidi (Cercopis spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "8 l/ha",
+     "min": 8,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00039",
+   "coltura": "AGRUMI (arancio, limone, pompelmo, mandarino, clementino, cedro, bergamotto, chinotto, kumquat, limetta, lime)",
+   "colture": [
+    "arancio",
+    "limone",
+    "pompelmo",
+    "mandarino",
+    "clementino",
+    "cedro",
+    "bergamotto",
+    "chinotto",
+    "kumquat",
+    "limetta"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Cicaline (Empoasca spp., ecc.), Cercopidi (Cercopis spp.), Psilla (Psylla citrus), Cocciniglie (Aonidiella auranti ecc.), Aleurodidi (Aleurocantus spinferus), Tripidi (Heliothrips spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "8 l/ha",
+     "min": 8,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "3 trattamenti per Actinidia, Agrumi, Cetriolo, Melone, Zucchino su Aleurodidi",
+     "numero": 3,
+     "periodo": "ciclo",
+     "condizione": "su Aleurodidi"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00040",
+   "coltura": "AGRUMI (arancio, limone, pompelmo, mandarino, clementino, cedro, bergamotto, chinotto, kumquat, limetta, lime)",
+   "colture": [
+    "arancio",
+    "limone",
+    "pompelmo",
+    "mandarino",
+    "clementino",
+    "cedro",
+    "bergamotto",
+    "chinotto",
+    "kumquat",
+    "limetta"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Acari (Panonychus citri, Tetranychus urticae ecc.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "6 l/ha",
+     "min": 6,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "600 ml/hl",
+     "min": 600,
+     "max": 600,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00041",
+   "coltura": "ANANAS",
+   "colture": [
+    "ananas"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglie (Diaspis bromelia ecc.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "8 l/ha",
+     "min": 8,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00042",
+   "coltura": "AVOCADO",
+   "colture": [
+    "avocado"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglie, Aleurododi, Tripidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,8 l/ha",
+     "min": 0.8,
+     "max": 0.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00043",
+   "coltura": "AVOCADO",
+   "colture": [
+    "avocado"
+   ],
+   "gruppo": null,
+   "avversita": "Tigre (Pseudacysta perseae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "1 l/ha",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "1000 ml/hl",
+     "min": 1000,
+     "max": 1000,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00044",
+   "coltura": "BANANO",
+   "colture": [
+    "banano"
+   ],
+   "gruppo": null,
+   "avversita": "Aleurodidi, Cocciniglie, Tripidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "2 l/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00045",
+   "coltura": "FRUTTO della PASSIONE",
+   "colture": [
+    "frutto della passione"
+   ],
+   "gruppo": null,
+   "avversita": "Acari, Cocciniglie, Tripidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "8 l/ha",
+     "min": 8,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00046",
+   "coltura": "GUAIAVE",
+   "colture": [
+    "guaiave"
+   ],
+   "gruppo": null,
+   "avversita": "Aleurodidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "8 l/ha",
+     "min": 8,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00047",
+   "coltura": "MANGO",
+   "colture": [
+    "mango"
+   ],
+   "gruppo": null,
+   "avversita": "Aleurodidi, Cocciniglie, Oidio, Tripidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "8 l/ha",
+     "min": 8,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00048",
+   "coltura": "PALME alimentari",
+   "colture": [
+    "palme alimentari"
+   ],
+   "gruppo": null,
+   "avversita": "Aleurododi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "8 l/ha",
+     "min": 8,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00049",
+   "coltura": "PAPAYA",
+   "colture": [
+    "papaya"
+   ],
+   "gruppo": null,
+   "avversita": "Acari, Cocciniglie, Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "8 l/ha",
+     "min": 8,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00050",
+   "coltura": "LUPPOLO",
+   "colture": [
+    "luppolo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "6 l/ha",
+     "min": 6,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "600 ml/hl",
+     "min": 600,
+     "max": 600,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00051",
+   "coltura": "PIANTE OFFICINALI da INFUSIONE",
+   "colture": [
+    "piante officinali da infusione"
+   ],
+   "gruppo": null,
+   "avversita": "Malattie fungine",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "3 l/ha",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "600 ml/hl",
+     "min": 600,
+     "max": 600,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00052",
+   "coltura": "CRISANTEMO",
+   "colture": [
+    "crisantemo"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggine bianca (Puccinia oriana)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "10 l/ha",
+     "min": 10,
+     "max": 10,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "1000 ml/hl",
+     "min": 1000,
+     "max": 1000,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "3 trattamenti per Actinidia, Agrumi, Cetriolo, Melone, Zucchino su Aleurodidi, per Crisantemo su Ruggine, Olivo;",
+     "numero": 3,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00053",
+   "coltura": "FLOREALI ed ORNAMENTALI",
+   "colture": [
+    "floreali ed ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 4,
+     "citazione": "6 l/ha",
+     "min": 6,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 4,
+     "citazione": "600 ml/hl",
+     "min": 600,
+     "max": 600,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "4 trattamenti per Pesco, Porro, Rosa ed altre colture floreali ed ornamentali, Spinacio, Bietola, Sedano;",
+     "numero": 4,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00054",
+   "coltura": "FLOREALI ed ORNAMENTALI",
+   "colture": [
+    "floreali ed ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Tripidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 4,
+     "citazione": "6,4 l/ha",
+     "min": 6.4,
+     "max": 6.4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 4,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "4 trattamenti per Pesco, Porro, Rosa ed altre colture floreali ed ornamentali, Spinacio, Bietola, Sedano;",
+     "numero": 4,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00055",
+   "coltura": "FLOREALI ed ORNAMENTALI",
+   "colture": [
+    "floreali ed ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Aleurodidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 4,
+     "citazione": "4 l/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 4,
+     "citazione": "400 ml/hl",
+     "min": 400,
+     "max": 400,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "4 trattamenti per Pesco, Porro, Rosa ed altre colture floreali ed ornamentali, Spinacio, Bietola, Sedano;",
+     "numero": 4,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00056",
+   "coltura": "ROSA",
+   "colture": [
+    "rosa"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Sphaerotheca pannosa)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 4,
+     "citazione": "6 l/ha",
+     "min": 6,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 4,
+     "citazione": "600 ml/hl",
+     "min": 600,
+     "max": 600,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "4 trattamenti per Pesco, Porro, Rosa ed altre colture floreali ed ornamentali, Spinacio, Bietola, Sedano;",
+     "numero": 4,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00057",
+   "coltura": "ROSA",
+   "colture": [
+    "rosa"
+   ],
+   "gruppo": null,
+   "avversita": "Aleurodidi (Bemisia tabaci, Trialeurodes vaporariorum)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 4,
+     "citazione": "4 l/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 4,
+     "citazione": "400 ml/hl",
+     "min": 400,
+     "max": 400,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "4 trattamenti per Pesco, Porro, Rosa ed altre colture floreali ed ornamentali, Spinacio, Bietola, Sedano;",
+     "numero": 4,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00058",
+   "coltura": "ROSA",
+   "colture": [
+    "rosa"
+   ],
+   "gruppo": null,
+   "avversita": "Tripidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 4,
+     "citazione": "8 l/ha",
+     "min": 8,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 4,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "4 trattamenti per Pesco, Porro, Rosa ed altre colture floreali ed ornamentali, Spinacio, Bietola, Sedano;",
+     "numero": 4,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00059",
+   "coltura": "ALBERI ed ARBUSTI ornamentali",
+   "colture": [
+    "alberi ed arbusti ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Sphaerotheca pannosa)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 4,
+     "citazione": "6 l/ha",
+     "min": 6,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 4,
+     "citazione": "600 ml/hl",
+     "min": 600,
+     "max": 600,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00060",
+   "coltura": "ALBERI ed ARBUSTI ornamentali",
+   "colture": [
+    "alberi ed arbusti ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Tripidi (Thrips spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 4,
+     "citazione": "6,4 l/ha",
+     "min": 6.4,
+     "max": 6.4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 4,
+     "citazione": "800 ml/hl",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00061",
+   "coltura": "ALBERI ed ARBUSTI ornamentali",
+   "colture": [
+    "alberi ed arbusti ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Cicaline, Psille, Cimici",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 4,
+     "citazione": "8 l/ha",
+     "min": 8,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 4,
+     "citazione": "800 ml/l",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00062",
+   "coltura": "GENZIANA, DRAGONCELLO",
+   "colture": [
+    "genziana",
+    "dragoncello"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Sphaerotheca pannosa)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 4,
+     "citazione": "3 l/ha",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 4,
+     "citazione": "400-600 ml/hl",
+     "min": 400,
+     "max": 600,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00063",
+   "coltura": "olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "mosca olearia",
+   "epoca": "dal 1 Agosto al 29 Novembre 2024",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "3 trattamenti per Actinidia, Agrumi, Cetriolo, Melone, Zucchino su Aleurodidi, per Crisantemo su Ruggine, Olivo;",
+     "numero": 3,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 4,
+     "citazione": "l'applicazione deve essere ripetuta dopo 7/10 giorni.",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00064",
+   "coltura": "sedano",
+   "colture": [
+    "sedano"
+   ],
+   "gruppo": null,
+   "avversita": "malattie, afidi e tripidi",
+   "epoca": "dal 1 Agosto al 29 Novembre 2024",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "4 trattamenti per Pesco, Porro, Rosa ed altre colture floreali ed ornamentali, Spinacio, Bietola, Sedano;",
+     "numero": 4,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00065",
+   "coltura": "bietola da costa/foglia",
+   "colture": [
+    "bietola da costa",
+    "bietola foglia"
+   ],
+   "gruppo": null,
+   "avversita": "malattie, afidi e tripidi",
+   "epoca": "dal 1 Agosto al 29 Novembre 2024",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "4 trattamenti per Pesco, Porro, Rosa ed altre colture floreali ed ornamentali, Spinacio, Bietola, Sedano;",
+     "numero": 4,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017932-00066",
+   "coltura": "spinacio",
+   "colture": [
+    "spinacio"
+   ],
+   "gruppo": null,
+   "avversita": "malattie, afidi e tripidi",
+   "epoca": "dal 30 Agosto al 28 Dicembre 2024",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "4 trattamenti per Pesco, Porro, Rosa ed altre colture floreali ed ornamentali, Spinacio, Bietola, Sedano;",
+     "numero": 4,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ORO AGRI EUROPE S.A.",
+ "data_etichetta": "19/10/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17932",
+ "etichetta_id": "47353",
+ "data_download": "2026-11-23"
+}

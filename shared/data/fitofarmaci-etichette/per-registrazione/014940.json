@@ -1,0 +1,299 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "014940",
+ "nome_prodotto": "TAKUMI",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "014940-00001",
+   "coltura": "Melone, Cocomero e Zucca",
+   "colture": [
+    "melone",
+    "cocomero",
+    "zucca"
+   ],
+   "gruppo": null,
+   "avversita": "oidio",
+   "epoca": "Iniziare i trattamenti in maniera preventiva oppure non oltre la prima comparsa dei sintomi della malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare il prodotto alla dose di 150 mL/ha",
+     "min": 150,
+     "max": 150,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "(10-30 mL/hL)",
+     "min": 10,
+     "max": 30,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "1 giorno prima della raccolta di melone, cocomero, zucca, cetriolo zucchino, pomodoro e peperone",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "In pieno campo non effettuare più di 2 trattamenti per stagione.",
+     "numero": 2,
+     "periodo": "stagione",
+     "condizione": "in pieno campo"
+    },
+    {
+     "pagina": 1,
+     "citazione": "In serra, non effettuare più di 2 trattamenti/anno per coltura.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "in serra"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetendo il trattamento dopo 7 giorni, se necessario.",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014940-00002",
+   "coltura": "Cetriolo e Zucchino",
+   "colture": [
+    "cetriolo",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "oidio",
+   "epoca": "Iniziare i trattamenti in maniera preventiva oppure non oltre la prima comparsa dei sintomi della malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare il prodotto alla dose di 150 mL/ha",
+     "min": 150,
+     "max": 150,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "(10-30 mL/hL)",
+     "min": 10,
+     "max": 30,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "1 giorno prima della raccolta di melone, cocomero, zucca, cetriolo zucchino, pomodoro e peperone",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "In pieno campo non effettuare più di 2 trattamenti per stagione.",
+     "numero": 2,
+     "periodo": "stagione",
+     "condizione": "in pieno campo"
+    },
+    {
+     "pagina": 1,
+     "citazione": "In serra, non effettuare più di 2 trattamenti/anno per coltura.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "in serra"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetendo il trattamento dopo 7 giorni, se necessario.",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014940-00003",
+   "coltura": "Pomodoro e Peperone",
+   "colture": [
+    "pomodoro",
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "oidio",
+   "epoca": "Iniziare i trattamenti in maniera preventiva oppure non oltre la prima comparsa dei sintomi della malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare il prodotto alla dose di 150 mL/ha",
+     "min": 150,
+     "max": 150,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "(10-30 mL/hL)",
+     "min": 10,
+     "max": 30,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "1 giorno prima della raccolta di melone, cocomero, zucca, cetriolo zucchino, pomodoro e peperone",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "In pieno campo non effettuare più di 2 trattamenti per stagione.",
+     "numero": 2,
+     "periodo": "stagione",
+     "condizione": "in pieno campo"
+    },
+    {
+     "pagina": 1,
+     "citazione": "In serra, non effettuare più di 2 trattamenti/anno per coltura.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "in serra"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetendo il trattamento dopo 7 giorni, se necessario.",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014940-00004",
+   "coltura": "Fragola",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "oidio",
+   "epoca": "Iniziare i trattamenti in maniera preventiva oppure non oltre la prima comparsa dei sintomi della malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare il prodotto alla dose di 150 mL/ha",
+     "min": 150,
+     "max": 150,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "(15-75 ml/hl)",
+     "min": 15,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": "in pieno campo"
+    },
+    {
+     "pagina": 1,
+     "citazione": "(10-75 ml/hl)",
+     "min": 10,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": "in serra o ambiente protetto"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima della raccolta di fragola.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "In pieno campo non effettuare più di 2 trattamenti per stagione.",
+     "numero": 2,
+     "periodo": "stagione",
+     "condizione": "in pieno campo"
+    },
+    {
+     "pagina": 1,
+     "citazione": "In serra, non effettuare più di 2 trattamenti/anno per coltura.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "in serra"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetendo il trattamento dopo 10 giorni, se necessario.",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "NISSO CHEMICAL EUROPE GMBH",
+ "data_etichetta": "23/09/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 14940",
+ "etichetta_id": "47036",
+ "data_download": "2026-12-20"
+}

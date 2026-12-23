@@ -1,0 +1,281 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017880",
+ "nome_prodotto": "AZULEO",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017880-00001",
+   "coltura": "PATATA",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora",
+   "epoca": "al manifestarsi delle condizioni climatiche favorevoli allo sviluppo della malattia, generalmente quando le piante chiudono le file.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose d’impiego: 0,5 L/ha.",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni prima della raccolta su patata, cipolla, aglio, scalogno.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Sulle colture di patata, pomodoro, cucurbitacee e tabacco non eseguire più di 4 trattamenti nell’arco della stagione",
+     "numero": 4,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "i trattamenti devono essere ripetuti ogni 5-7 giorni.",
+     "min": 5,
+     "max": 7,
+     "condizione": "Durante i periodi di forte attacco della malattia e durante il periodo di maggiore sviluppo della coltura"
+    },
+    {
+     "pagina": 1,
+     "citazione": "i trattamenti devono essere ripetuti almeno ogni 10 giorni.",
+     "min": 10,
+     "max": null,
+     "condizione": "In caso di debole attacco della malattia, specialmente dopo la fioritura"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017880-00002",
+   "coltura": "CIPOLLA, AGLIO, SCALOGNO",
+   "colture": [
+    "cipolla",
+    "aglio",
+    "scalogno"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora",
+   "epoca": "al manifestarsi delle condizioni climatiche favorevoli allo sviluppo della malattia, a partire da quando la coltura si trova nello stadio di 2-3 foglie vere.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose d’impiego: 0,5 to 0,625 L/ha.",
+     "min": 0.5,
+     "max": 0.625,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni prima della raccolta su patata, cipolla, aglio, scalogno.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "su quelle di aglio, cipolla e scalogno non più di 3 per stagione.",
+     "numero": 3,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni.",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017880-00003",
+   "coltura": "POMODORO (in pieno campo e in serra)",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora",
+   "epoca": "al manifestarsi delle condizioni climatiche favorevoli allo sviluppo della malattia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose d’impiego: 0,5 L/ha.",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta su pomodoro e cucurbitacee",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Sulle colture di patata, pomodoro, cucurbitacee e tabacco non eseguire più di 4 trattamenti nell’arco della stagione",
+     "numero": 4,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ogni 7-10 giorni.",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017880-00004",
+   "coltura": "CUCURBITACEE (cetriolo, cetriolino, zucchino, zucca, melone, cocomero) (in pieno campo e in serra)",
+   "colture": [
+    "cetriolo",
+    "cetriolino",
+    "zucchino",
+    "zucca",
+    "melone",
+    "cocomero"
+   ],
+   "gruppo": "cucurbitacee",
+   "avversita": "Peronospora",
+   "epoca": "al manifestarsi delle condizioni climatiche favorevoli allo sviluppo della malattia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose d’impiego: 0,5 L/ha.",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta su pomodoro e cucurbitacee",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Sulle colture di patata, pomodoro, cucurbitacee e tabacco non eseguire più di 4 trattamenti nell’arco della stagione",
+     "numero": 4,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Ripetere i trattamenti ogni 7-10 giorni.",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017880-00005",
+   "coltura": "TABACCO",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora",
+   "epoca": "al manifestarsi delle condizioni climatiche favorevoli allo sviluppo della malattia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose d’impiego: 0,5 L/ha.",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Sulle colture di patata, pomodoro, cucurbitacee e tabacco non eseguire più di 4 trattamenti nell’arco della stagione",
+     "numero": 4,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ogni 7-10 giorni.",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ISK BIOSCIENCES EUROPE N.V.",
+ "data_etichetta": "22/10/2022",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17880",
+ "etichetta_id": "39487",
+ "data_download": "2026-12-20"
+}

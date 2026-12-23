@@ -1,0 +1,533 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018160",
+ "nome_prodotto": "PYROGAL",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018160-00001",
+   "coltura": "VITE DA TAVOLA",
+   "colture": [
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "muffa grigia (Botrytis cinerea)",
+   "epoca": "a partire dall’inizio della fioritura fino all’inizio della maturazione degli acini (BBCH 62-81)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "VITE DA TAVOLA: contro muffa grigia (Botrytis cinerea) applicare alla dose di 2,5 l/ha",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "21 giorni prima della raccolta su vite;",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare massimo 2 trattamenti per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di almeno 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018160-00002",
+   "coltura": "VITE DA VINO",
+   "colture": [
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "muffa grigia (Botrytis cinerea)",
+   "epoca": "a partire dall’inizio della fioritura fino all’inizio della maturazione degli acini (BBCH 62-81)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "VITE DA VINO: contro muffa grigia (Botrytis cinerea) applicare alla dose di 2,5 l/ha",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "21 giorni prima della raccolta su vite;",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare 1 trattamento per anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018160-00003",
+   "coltura": "POMACEE (melo, pero)",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "ticchiolatura (Venturia spp.)",
+   "epoca": "a partire dalla comparsa dei mazzetti fiorali (BBCH 53)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "POMACEE (melo, pero): contro ticchiolatura (Venturia spp.) applicare alla dose di 1,5 l/ha",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "56 giorni per la raccolta di melo e pero.",
+     "giorni": 56,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando 3 applicazioni l’anno",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "distanziate di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018160-00004",
+   "coltura": "DRUPACEE (pesco e nettarino, albicocco)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "monilia (Monilia spp.)",
+   "epoca": "il primo trattamento va effettuato tra l’inizio e la fine della fioritura (BBCH 60-69), il secondo alla maturazione dei frutti (BBCH 81-85)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "DRUPACEE (pesco e nettarino, albicocco): contro monilia (Monilia spp.) applicare alla dose di 2,0 l/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima della raccolta di lattuga, pesche, nettarine, albicocche;",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare massimo 2 trattamenti per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018160-00005",
+   "coltura": "CIPOLLA, AGLIO",
+   "colture": [
+    "cipolla",
+    "aglio"
+   ],
+   "gruppo": null,
+   "avversita": "botrite (Botrytis spp.)",
+   "epoca": "dall’inizio dello sviluppo fogliare e fino alla fine dello sviluppo della parte edule",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "CIPOLLA, AGLIO: contro botrite (Botrytis spp.) e sclerotinia (Sclerotium spp.) applicare alla dose di 2,0 l/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima della raccolta di cipolla e aglio;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando 2 applicazioni l’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "distanziate di 10-12 giorni",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018160-00006",
+   "coltura": "CIPOLLA, AGLIO",
+   "colture": [
+    "cipolla",
+    "aglio"
+   ],
+   "gruppo": null,
+   "avversita": "sclerotinia (Sclerotium spp.)",
+   "epoca": "dall’inizio dello sviluppo fogliare e fino alla fine dello sviluppo della parte edule",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "CIPOLLA, AGLIO: contro botrite (Botrytis spp.) e sclerotinia (Sclerotium spp.) applicare alla dose di 2,0 l/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima della raccolta di cipolla e aglio;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando 2 applicazioni l’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "distanziate di 10-12 giorni",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018160-00007",
+   "coltura": "FRAGOLA (in campo e serra)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "muffa grigia (Botrytis cinerea)",
+   "epoca": "tra l’inizio della fioritura e fino a 3 giorni prima della raccolta (BBCH 60-89)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "FRAGOLA (in campo e serra): contro muffa grigia (Botrytis cinerea) applicare alla dose di 2,0 l/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima della raccolta di fragola, pomodoro, melanzana e peperone;",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando 2 applicazioni l’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "distanziate di 10-12 giorni (12 giorni per serra)",
+     "min": 10,
+     "max": 12,
+     "condizione": "in campo"
+    },
+    {
+     "pagina": 1,
+     "citazione": "(12 giorni per serra)",
+     "min": 12,
+     "max": 12,
+     "condizione": "in serra"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018160-00008",
+   "coltura": "POMODORO, MELANZANA, PEPERONE (in serra)",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "muffa grigia (Botrytis cinerea)",
+   "epoca": "tra l’inizio della fioritura e fino a 3 giorni prima della raccolta (BBCH 60-89)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "POMODORO, MELANZANA, PEPERONE (in serra): contro muffa grigia (Botrytis cinerea) applicare alla dose di 2,0 l/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima della raccolta di fragola, pomodoro, melanzana e peperone;",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando 2 applicazioni l’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "distanziate di 10-12 giorni",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018160-00009",
+   "coltura": "LATTUGA (in campo e in serra)",
+   "colture": [
+    "lattuga"
+   ],
+   "gruppo": null,
+   "avversita": "muffa grigia (Botrytis cinerea)",
+   "epoca": "tra l’inizio dello sviluppo fogliare e il completo sviluppo della parte edule (BBCH 10-49)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "LATTUGA (in campo e in serra): contro muffa grigia (Botrytis cinerea) e marciume del colletto (Sclerotinia spp.) applicare alla dose di 2,0 l/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima della raccolta di lattuga, pesche, nettarine, albicocche;",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando 2 applicazioni l’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "distanziate di 10-12 giorni",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018160-00010",
+   "coltura": "LATTUGA (in campo e in serra)",
+   "colture": [
+    "lattuga"
+   ],
+   "gruppo": null,
+   "avversita": "marciume del colletto (Sclerotinia spp.)",
+   "epoca": "tra l’inizio dello sviluppo fogliare e il completo sviluppo della parte edule (BBCH 10-49)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "LATTUGA (in campo e in serra): contro muffa grigia (Botrytis cinerea) e marciume del colletto (Sclerotinia spp.) applicare alla dose di 2,0 l/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima della raccolta di lattuga, pesche, nettarine, albicocche;",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando 2 applicazioni l’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "distanziate di 10-12 giorni",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "GALENIKA-FITOFARMACIJA D.O.O.",
+ "data_etichetta": "29/09/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18160",
+ "etichetta_id": "45285",
+ "data_download": "2026-12-15"
+}

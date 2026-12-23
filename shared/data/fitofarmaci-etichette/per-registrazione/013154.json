@@ -1,0 +1,127 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "013154",
+ "nome_prodotto": "MONDAK 480 S",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "013154-00001",
+   "coltura": "Mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "in post-emergenza del mais dallo stadio da 2 fino a 8 foglie",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi : 0,3-0,6 l/ha.",
+     "min": 0.3,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013154-00002",
+   "coltura": "Sorgo",
+   "colture": [
+    "sorgo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "in post-emergenza prima che le piantine di sorgo abbiano superato la 5° foglia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 0,35-0,44 l/ ha.",
+     "min": 0.35,
+     "max": 0.44,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013154-00003",
+   "coltura": "Frumento (incluso frumento duro)",
+   "colture": [
+    "frumento"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "in post-emergenza della coltura dallo stadio di 4-5 foglie fino all'inizio della levata",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 0,25 l/ha",
+     "min": 0.25,
+     "max": 0.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013154-00004",
+   "coltura": "Stoppie",
+   "colture": [
+    "stoppie"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti dicotiledoni annuali e perennanti",
+   "epoca": "in post-emergenza delle infestanti dicotiledoni annuali e perennanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 0,6 l/ha",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SYNGENTA ITALIA S.P.A.",
+ "data_etichetta": "13/05/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 13154",
+ "etichetta_id": "44473",
+ "data_download": "2026-11-24"
+}

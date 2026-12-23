@@ -1,0 +1,1320 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016458",
+ "nome_prodotto": "OSSICLOR 30 GREEN",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016458-00001",
+   "coltura": "POMACEE (Melo, Pero, Cotogno)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Ticchiolatura (Venturia inaequalis), Cancri rameali (Nectria galligena), Batteriosi (Pseudomonas spp), Colpo di fuoco (Erwinia amilovora)",
+   "epoca": "trattamenti autunnali, trattamenti di fine inverno",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "2,5-4,0 Kg",
+     "min": 2.5,
+     "max": 4,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "250-400 g/hl",
+     "min": 250,
+     "max": 400,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "21 giorni per le altre colture.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "trattamenti autunnali e di fine inverno"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7-21",
+     "min": 7,
+     "max": 21,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016458-00002",
+   "coltura": "POMACEE (Melo, Pero, Cotogno)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Ticchiolatura (Venturia inaequalis), Cancri rameali (Nectria galligena), Batteriosi (Pseudomonas spp), Colpo di fuoco (Erwinia amilovora)",
+   "epoca": "trattamenti post-fiorali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,7-1,7 Kg",
+     "min": 0.7,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "70-170 g/hl",
+     "min": 70,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "21 giorni per le altre colture.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "4",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": "trattamenti post-fiorali"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7-21",
+     "min": 7,
+     "max": 21,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016458-00003",
+   "coltura": "DRUPACEE (- Pesco, Albicocco, Susino, Ciliegio, Nespolo per trattamenti pre fioritura e di chiusura. - Solo Pesco, ciliegio e nettarine per trattamenti post fioritura.)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Bolla (Taphrina deformans), Corineo (Coryneum, Stygmina carpophila), Monilia (Monilia spp.), Batteriosi (Pseudomonas spp), Cancri rameali (Cytospora leucostoma)",
+   "epoca": "trattamenti autunnali, trattamenti di fine inverno",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "2,5-4,2 Kg",
+     "min": 2.5,
+     "max": 4.2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "250-420 g/hl",
+     "min": 250,
+     "max": 420,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "21 giorni per le altre colture.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "trattamenti autunnali e di fine inverno"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "14-21",
+     "min": 14,
+     "max": 21,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "016458-00004",
+   "coltura": "DRUPACEE (- Pesco, Albicocco, Susino, Ciliegio, Nespolo per trattamenti pre fioritura e di chiusura. - Solo Pesco, ciliegio e nettarine per trattamenti post fioritura.)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Bolla (Taphrina deformans), Corineo (Coryneum, Stygmina carpophila), Monilia (Monilia spp.), Batteriosi (Pseudomonas spp), Cancri rameali (Cytospora leucostoma)",
+   "epoca": "trattamenti post fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,7-1,3 Kg",
+     "min": 0.7,
+     "max": 1.3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "70-130 g/hl",
+     "min": 70,
+     "max": 130,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "21 giorni per le altre colture.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "anno",
+     "condizione": "trattamenti post fioritura"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "14-21",
+     "min": 14,
+     "max": 21,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "016458-00005",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Plasmopara viticola), Batteriosi (Xanthomonas spp., Pseudomonas spp.), Antracnosi",
+   "epoca": "trattamenti pre-fiorali, trattamenti post-fiorali, trattamenti di “chiusura”",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,7-4,0 Kg",
+     "min": 1.7,
+     "max": 4,
+     "unita": "kg/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "Massimo 20 Kg/ha di prodotto per anno",
+     "min": 20,
+     "max": 20,
+     "unita": "kg/ha",
+     "condizione": "Massimo per anno"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "170-400 g/hl",
+     "min": 170,
+     "max": 400,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "21 giorni per le altre colture.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "8",
+     "numero": 8,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7-14",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016458-00006",
+   "coltura": "OLIVO",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Occhio di Pavone (Spilocaea oleagina); Lebbra (Gloeosporium Olivarum), Batteriosi (Pseudomonas savastanoi), Fumaggine",
+   "epoca": "trattamenti da fine inverno all’invaiatura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "2,5-4,2 Kg",
+     "min": 2.5,
+     "max": 4.2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "250-420 g/hl",
+     "min": 250,
+     "max": 420,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni per cavoli, agrumi, olivo, ortaggi a radice, frutta a guscio",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "4",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "14-30",
+     "min": 14,
+     "max": 30,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016458-00007",
+   "coltura": "CARCIOFO",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Bremia spp.), Batteriosi",
+   "epoca": "al verificarsi delle condizioni favorevoli alla malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,7-3,3 Kg",
+     "min": 1.7,
+     "max": 3.3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "160-660 g/hl",
+     "min": 160,
+     "max": 660,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per fragola, pomodoro da mensa, melanzana, cucurbitacee cetriolo, zucchino, ortaggi a bulbo, carciofo, fagiolo, pisello",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7-14",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016458-00008",
+   "coltura": "AGRUMI (Arancio, Limone, Mandarino, ecc.)",
+   "colture": [
+    "arancio",
+    "limone",
+    "mandarino"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Alternaria (Alternaria citricola), Gommosi (Phytophtora citricola), Batteriosi (Pseudomonas syringae)",
+   "epoca": "trattamenti a partire da fine inverno",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "2,7-3,3 Kg",
+     "min": 2.7,
+     "max": 3.3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "180-220 g/hl",
+     "min": 180,
+     "max": 220,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni per cavoli, agrumi, olivo, ortaggi a radice, frutta a guscio",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7-14",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016458-00009",
+   "coltura": "NOCE, NOCCIOLO E ALTRI FRUTTIFERI A GUSCIO, FRUTTIFERI MINORI",
+   "colture": [
+    "noce",
+    "nocciolo",
+    "altri fruttiferi a guscio",
+    "fruttiferi minori"
+   ],
+   "gruppo": null,
+   "avversita": "Batteriosi (Xanthomonas spp., Pseudomonas spp.), Cytospora",
+   "epoca": "trattamenti primaverili-estivi e trattamenti autunnali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,7-6,7 Kg",
+     "min": 1.7,
+     "max": 6.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "115-450 g/hl",
+     "min": 115,
+     "max": 450,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni per cavoli, agrumi, olivo, ortaggi a radice, frutta a guscio",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": "frutta a guscio"
+    },
+    {
+     "pagina": 2,
+     "citazione": "21 giorni per le altre colture.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": "fruttiferi minori"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2-3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "14-21",
+     "min": 14,
+     "max": 21,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016458-00010",
+   "coltura": "LATTUGHE, INSALATE e altri ORTAGGI A FOGLIA in campo e serra",
+   "colture": [
+    "lattuga",
+    "altri ortaggi a foglia",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "Peronospora (Bremia lactucae), Alternaria (Alternaria spp.), Batteriosi",
+   "epoca": "al verificarsi delle condizioni favorevoli alla malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2,3-3,3 Kg",
+     "min": 2.3,
+     "max": 3.3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "285-660 g/hl",
+     "min": 285,
+     "max": 660,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per lattughe e altre insalate, patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "7-14",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "016458-00011",
+   "coltura": "CAVOLI A INFIORESCENZA (broccoli, cavolfiore) in campo",
+   "colture": [
+    "cavolo broccolo",
+    "cavolfiore"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora brassicae),Batteriosi (Xanthomonas spp., Pseudomonas spp.)",
+   "epoca": "al verificarsi delle condizioni favorevoli alla malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,7-3,3 Kg",
+     "min": 1.7,
+     "max": 3.3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "210-660 g/hl",
+     "min": 210,
+     "max": 660,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni per cavoli, agrumi, olivo, ortaggi a radice, frutta a guscio",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "7-14",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016458-00012",
+   "coltura": "CUCURBITACEE (cetriolo, zucca, zucchino, melone, cocomero) in campo e serra",
+   "colture": [
+    "cetriolo",
+    "zucca",
+    "zucchino",
+    "melone",
+    "cocomero"
+   ],
+   "gruppo": "cucurbitacee",
+   "avversita": "Peronospora (Peronospora cubensis), Alternaria (Alternaria spp.), Batteriosi (Xanthomonas spp., Pseudomonas spp.), Antracnosi (Colletotrichum spp.)",
+   "epoca": "al verificarsi delle condizioni favorevoli alla malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,7-3,3 Kg",
+     "min": 1.7,
+     "max": 3.3,
+     "unita": "kg/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "Massimo 20 kg/ha di prodotto per anno",
+     "min": 20,
+     "max": 20,
+     "unita": "kg/ha",
+     "condizione": "Massimo per anno"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "210-660 g/hl",
+     "min": 210,
+     "max": 660,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per fragola, pomodoro da mensa, melanzana, cucurbitacee cetriolo, zucchino, ortaggi a bulbo, carciofo, fagiolo, pisello",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "cetriolo, zucchino"
+    },
+    {
+     "pagina": 2,
+     "citazione": "21 giorni per le altre colture.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": "zucca, melone, cocomero"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3-4 per cetriolo e zucchino",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": "cetriolo e zucchino"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3-6 per zucca, melone e cocomero",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": "zucca, melone e cocomero"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "7-14",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016458-00013",
+   "coltura": "PEPERONE in campo e serra",
+   "colture": [
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophtora spp.), Alternaria (Alternaria spp.), Batteriosi (Xanthomonas spp., Pseudomonas spp.), Antracnosi (Colletotrichum spp.)",
+   "epoca": "al verificarsi delle condizioni favorevoli alla malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,7-3,3 Kg",
+     "min": 1.7,
+     "max": 3.3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "210-660 g/hl",
+     "min": 210,
+     "max": 660,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "21 giorni per le altre colture.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3-5",
+     "numero": 5,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "7-14",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016458-00014",
+   "coltura": "FRAGOLA in campo",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Vaiolatura rossa (Mycospherella fragariae), Batteriosi (Xanthomonas fragariae)",
+   "epoca": "al verificarsi delle condizioni favorevoli alla malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2,5-3,3 Kg",
+     "min": 2.5,
+     "max": 3.3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "300-650 g/hl",
+     "min": 300,
+     "max": 650,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per fragola",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "7",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016458-00015",
+   "coltura": "POMODORO, MELANZANA in campo e serra",
+   "colture": [
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophtora spp.), Alternaria (Alternaria porri), Antracnosi (Colletotrichum spp.), Batteriosi (Xanthomonas spp., Pseudomonas spp.)",
+   "epoca": "al verificarsi delle condizioni favorevoli alla malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,7-4,2 Kg",
+     "min": 1.7,
+     "max": 4.2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "210-840 g/hl",
+     "min": 210,
+     "max": 840,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per fragola, pomodoro da mensa, melanzana",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "pomodoro da mensa, melanzana"
+    },
+    {
+     "pagina": 2,
+     "citazione": "10 giorni per pomodoro da industria",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": "pomodoro da industria"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "6",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "7-14",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016458-00016",
+   "coltura": "PATATA",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophtora infestans), Batteriosi (Xanthomonas spp., Pseudomonas spp.), Alternaria (Alternaria spp.), Antracnosi (Colletotrichum spp.)",
+   "epoca": "al verificarsi delle condizioni favorevoli alla malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2,5-4,2 Kg",
+     "min": 2.5,
+     "max": 4.2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "310-840 g/hl",
+     "min": 310,
+     "max": 840,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per lattughe e altre insalate, patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "6",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "7-14",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016458-00017",
+   "coltura": "ORTAGGI A RADICE (carota, bietola rossa, rapa, pastinaca, sedano rapa, ravanello, salsefrica, rutabaga, cicoria da radice, ecc) (con esclusione di barbabietola da zucchero)",
+   "colture": [
+    "carota",
+    "ravanello",
+    "rapa",
+    "barbabietola rossa",
+    "sedano rapa",
+    "pastinaca",
+    "rafano",
+    "salsefrica"
+   ],
+   "gruppo": "ortaggi a radice",
+   "avversita": "Alternaria (Alternaria spp.), Cercosporiosi (Cercospora spp.), Batteriosi (Xanthomonas spp., Pseudomonas spp.)",
+   "epoca": "al verificarsi delle condizioni favorevoli alla malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,7-3,3 Kg",
+     "min": 1.7,
+     "max": 3.3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "210-660 g/hl",
+     "min": 210,
+     "max": 660,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni per cavoli, agrumi, olivo, ortaggi a radice, frutta a guscio",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "7-14",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "016458-00018",
+   "coltura": "FAGIOLO, PISELLO e altri LEGUMI",
+   "colture": [
+    "fagiolo",
+    "pisello",
+    "altri legumi"
+   ],
+   "gruppo": null,
+   "avversita": "Antracnosi (Colletotrichum limdemuthiatum), Peronospora (Phytophtora phaseoli-pisi), Septoria (Septoria spp.), Batteriosi (Xanthomonas spp., Pseudomonas spp.)",
+   "epoca": "al verificarsi delle condizioni favorevoli alla malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,7-3,3 Kg",
+     "min": 1.7,
+     "max": 3.3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "210-660 g/hl",
+     "min": 210,
+     "max": 660,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per fragola, pomodoro da mensa, melanzana, cucurbitacee cetriolo, zucchino, ortaggi a bulbo, carciofo, fagiolo, pisello",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "7-14",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016458-00019",
+   "coltura": "ORTAGGI A BULBO (aglio, cipolla, cipollina, scalogno)",
+   "colture": [
+    "aglio",
+    "cipolla",
+    "cipollina",
+    "scalogno"
+   ],
+   "gruppo": "ortaggi a bulbo",
+   "avversita": "Alternaria (Alternaria spp.), Antracnosi, Batteriosi (Xanthomonas spp., Pseudomonas spp.), Peronospora (Peronospora destructor), Stemphyllium spp",
+   "epoca": "al verificarsi delle condizioni favorevoli alla malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2,3-3,3 Kg",
+     "min": 2.3,
+     "max": 3.3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "285-660 g/hl",
+     "min": 285,
+     "max": 660,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per fragola, pomodoro da mensa, melanzana, cucurbitacee cetriolo, zucchino, ortaggi a bulbo, carciofo, fagiolo, pisello",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "7-14",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016458-00020",
+   "coltura": "FLOREALI, ORNAMENTALI E FORESTALI in campo e serra",
+   "colture": [
+    "floreali",
+    "ornamentali",
+    "forestali"
+   ],
+   "gruppo": "floreali",
+   "avversita": "Peronospora (Peronospora spp.), Septoria (Septoria spp.), Antracnosi (Colletotrichum spp), Ruggine (Puccinia spp.), Marciumi (Monilia spp.)",
+   "epoca": "al verificarsi delle condizioni favorevoli alla malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2,3-3,3 Kg",
+     "min": 2.3,
+     "max": 3.3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "155-220 g/hl",
+     "min": 155,
+     "max": 220,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "7-14",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "MANICA S.P.A.",
+ "data_etichetta": "01/04/2019",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16458",
+ "etichetta_id": "33327",
+ "data_download": "2026-11-27"
+}

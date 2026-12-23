@@ -1,0 +1,242 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "012961",
+ "nome_prodotto": "HEREU®",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "012961-00001",
+   "coltura": "VITE - POMACEE - DRUPACEE - NOCCIOLO - ARANCIO - LIMONE- POMPELMO",
+   "colture": [
+    "vite",
+    "nocciolo",
+    "arancio",
+    "limone",
+    "pompelmo",
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo",
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "",
+   "epoca": "pre - emergenza delle malerbe",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 1,875 L/ha di superficie effettivamente trattata",
+     "min": 1.875,
+     "max": 1.875,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "012961-00002",
+   "coltura": "VITE - POMACEE - DRUPACEE - NOCCIOLO - ARANCIO - LIMONE- POMPELMO",
+   "colture": [
+    "vite",
+    "nocciolo",
+    "arancio",
+    "limone",
+    "pompelmo",
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo",
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "",
+   "epoca": "post - emergenza delle malerbe",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 1,875 L/ha di superficie effettivamente trattata",
+     "min": 1.875,
+     "max": 1.875,
+     "unita": "l/ha",
+     "condizione": "in miscela con altri principi attivi"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "012961-00003",
+   "coltura": "GIRASOLE",
+   "colture": [
+    "girasole"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza della coltura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Intervenire in pre-emergenza della coltura a 1 L/ha di superficie effettivamente trattata",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012961-00004",
+   "coltura": "CARCIOFO",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre–emergenza della coltura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 1-1,5 L/ha di superficie effettivamente trattata",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012961-00005",
+   "coltura": "CARCIOFO",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "post-emergenza della coltura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "ed in post-emergenza della coltura alla dose di 1,875 L/ha di superficie effettivamente trattata",
+     "min": 1.875,
+     "max": 1.875,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012961-00006",
+   "coltura": "VIVAI FORESTALI E ORNAMENTALI",
+   "colture": [
+    "vivai",
+    "forestali",
+    "ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti annuali",
+   "epoca": "pre - emergenza delle infestanti annuali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 1,875 L/ha di superficie effettivamente trattata",
+     "min": 1.875,
+     "max": 1.875,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012961-00007",
+   "coltura": "VIVAI FORESTALI E ORNAMENTALI",
+   "colture": [
+    "vivai",
+    "forestali",
+    "ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Convolvolus",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Per combattere il Convolvolus fare due trattamenti",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "per combattere il Convolvolus"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ASCENZA AGRO S.A.",
+ "data_etichetta": "08/02/2023",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 12961",
+ "etichetta_id": "40381",
+ "data_download": "2026-12-18"
+}

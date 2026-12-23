@@ -1,0 +1,91 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016064",
+ "nome_prodotto": "CREDIT® 540",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016064-00001",
+   "coltura": "USO NON AGRICOLO: sedi ferroviarie, bordi stradali, boschi, argini di canali, fossi e scoline in asciutta, aree industriali, aree ed opere civili, bonifica selettiva in aree urbane (con l’esclusione di parchi, giardini, campi sportivi e aree ricreative, cortili e aree verdi all’interno di plessi scolastici, aree gioco per bambini e aree adiacenti alle strutture sanitarie)",
+   "colture": [
+    "uso non agricolo",
+    "sedi ferroviarie",
+    "bordi stradali",
+    "boschi",
+    "argini di canali",
+    "fossi",
+    "scoline in asciutta",
+    "aree industriali",
+    "aree",
+    "opere civili",
+    "bonifica selettiva in aree urbane"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti annuali nei primi stadi (entro i 15 – 20 cm di sviluppo): Avena spp (Avena), Lolium spp. (Loglio), Echinocloa spp. (Giavone), Amaranthus spp.(Amaranto), Chenopodium spp. (Farinaccio), Raphanus spp. (Rafano selvatico), Senecio spp. (Senecio), Sinapis spp. (Senape), Solanum nigrum (Erba morella).",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2 – 3 litri",
+     "min": 2,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016064-00002",
+   "coltura": "USO NON AGRICOLO: sedi ferroviarie, bordi stradali, boschi, argini di canali, fossi e scoline in asciutta, aree industriali, aree ed opere civili, bonifica selettiva in aree urbane (con l’esclusione di parchi, giardini, campi sportivi e aree ricreative, cortili e aree verdi all’interno di plessi scolastici, aree gioco per bambini e aree adiacenti alle strutture sanitarie)",
+   "colture": [
+    "uso non agricolo",
+    "sedi ferroviarie",
+    "bordi stradali",
+    "boschi",
+    "argini di canali",
+    "fossi",
+    "scoline in asciutta",
+    "aree industriali",
+    "aree",
+    "opere civili",
+    "bonifica selettiva in aree urbane"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti biennali: Silybum marianum (Cardo mariano), Malva spp. (Malva), Picris spp. (Lattajola).",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "3 – 4 litri",
+     "min": 3,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "NUFARM ITALIA S.R.L.",
+ "data_etichetta": "17/12/2025",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16064",
+ "etichetta_id": "45454",
+ "data_download": "2026-11-19"
+}

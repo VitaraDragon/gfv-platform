@@ -1,0 +1,176 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018009",
+ "nome_prodotto": "PORTENTO®",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018009-00001",
+   "coltura": "Cetriolo, zucchine, cetriolini e altre cucurbitacee con buccia commestibile (In serra)",
+   "colture": [
+    "cetriolo",
+    "zucchino",
+    "cetriolino",
+    "altre cucurbitacee con buccia commestibile"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Mal Bianco)",
+   "epoca": "dalla 7^ foglia vera sino alla raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.5-1.5 kg/ha",
+     "min": 0.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 1 giorno prima della raccolta di Cetriolo, zucchine, cetriolini e altre cucurbitacee con buccia commestibile (in serra)",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "5*",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "5-7 giorni",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018009-00002",
+   "coltura": "Mele, Pere, Cotogne, Nespole, Pere (Nashi), Mela selvatica",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo",
+    "mela selvatica"
+   ],
+   "gruppo": null,
+   "avversita": "Ticchiolatura (Venturia inaequalis)",
+   "epoca": "Dalla fase orecchiette di topo all’allegagione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.5-1.5 kg/ha",
+     "min": 0.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "8**",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018009-00003",
+   "coltura": "Lattuga, Cicoria, Scarola, Indivia riccia, Dolcetta, Rucola e altre Insalate (pieno campo)",
+   "colture": [
+    "lattuga",
+    "cicoria",
+    "scarola",
+    "dolcetta",
+    "rucola",
+    "indivia riccia",
+    "altre insalate"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora",
+   "epoca": "Dall’inizio dello sviluppo vegetativo al raggiungimento del 60% della dimensione finale",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.4-1.2 kg/ha",
+     "min": 0.4,
+     "max": 1.2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 1 giorno prima della raccolta di [...] Lattuga, Cicoria, Scarola, Indivia riccia, Dolcetta, Rucola e altre Insalate (pieno campo).",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "GRUPO AGROTECNOLOGIA",
+ "data_etichetta": "09/03/2022",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18009",
+ "etichetta_id": "38517",
+ "data_download": "2026-12-22"
+}

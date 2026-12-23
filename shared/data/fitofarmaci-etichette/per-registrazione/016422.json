@@ -1,0 +1,142 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016422",
+ "nome_prodotto": "SPIROSTAR",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016422-00001",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "oidio (Uncinula necator)",
+   "epoca": "inizio germogliamento",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Ad inizio germogliamento effettuare un trattamento ad una dose non inferiore a 0,4 litri/ha.",
+     "min": 0.4,
+     "max": 0.4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 35 giorni prima del raccolto per l’uva da vino e 14 giorni prima del raccolto per l’uva da tavola.",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": "uva da vino"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 35 giorni prima del raccolto per l’uva da vino e 14 giorni prima del raccolto per l’uva da tavola.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": "uva da tavola"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non applicare SPIROSTAR (o altri prodotti contenenti spiroxamina) più di 3 volte nel corso dell’anno",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo di 10 - 14 giorni tra i trattamenti",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016422-00002",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "oidio (Uncinula necator)",
+   "epoca": "successivamente",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "In caso di impiego con attrezzature a basso o ultra-basso volume, le concentrazioni del prodotto devono essere aumentate in modo da garantire lo stesso dosaggio per ettaro (0,6-0,8 l/ha).",
+     "min": 0.6,
+     "max": 0.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Successivamente intervenire alla dose di 60 - 80 ml/hl.",
+     "min": 60,
+     "max": 80,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 35 giorni prima del raccolto per l’uva da vino e 14 giorni prima del raccolto per l’uva da tavola.",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": "uva da vino"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 35 giorni prima del raccolto per l’uva da vino e 14 giorni prima del raccolto per l’uva da tavola.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": "uva da tavola"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non applicare SPIROSTAR (o altri prodotti contenenti spiroxamina) più di 3 volte nel corso dell’anno",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo di 10 - 14 giorni tra i trattamenti",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ARYSTA LIFESCIENCE BENELUX SPRL",
+ "data_etichetta": "29/06/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16422",
+ "etichetta_id": "46339",
+ "data_download": "2026-12-12"
+}

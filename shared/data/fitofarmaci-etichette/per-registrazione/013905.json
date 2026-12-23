@@ -1,0 +1,495 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "013905",
+ "nome_prodotto": "BANJO",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "013905-00001",
+   "coltura": "Melo, Cotogno, Nespolo giapponese ed europeo",
+   "colture": [
+    "melo",
+    "cotogno",
+    "nespolo giapponese",
+    "nespolo europeo"
+   ],
+   "gruppo": null,
+   "avversita": "ticchiolatura (Venturia inaequalis)",
+   "epoca": "dopo la fase di bottoni rosa",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "senza superare la dose massima di 1 l/ha",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 70-100 ml/hl",
+     "min": 70,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 GIORNI PRIMA DELLA RACCOLTA DELLE POMACEE",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 3 trattamenti all’anno",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo minimo di 14 giorni tra le applicazioni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013905-00002",
+   "coltura": "Melo, Cotogno, Nespolo giapponese ed europeo",
+   "colture": [
+    "melo",
+    "cotogno",
+    "nespolo giapponese",
+    "nespolo europeo"
+   ],
+   "gruppo": null,
+   "avversita": "alternaria (Alternaria mali)",
+   "epoca": "dopo la fase di bottoni rosa",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "senza superare la dose massima di 1 l/ha",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 70-100 ml/hl",
+     "min": 70,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 GIORNI PRIMA DELLA RACCOLTA DELLE POMACEE",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 3 trattamenti all’anno",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo minimo di 14 giorni tra le applicazioni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013905-00003",
+   "coltura": "Pero, Nashi",
+   "colture": [
+    "pero",
+    "nashi"
+   ],
+   "gruppo": null,
+   "avversita": "ticchiolatura (Venturia pyrina)",
+   "epoca": "dopo la fase di bottoni rosa",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "senza superare la dose massima di 1 l/ha",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 70-100 ml/hl",
+     "min": 70,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 GIORNI PRIMA DELLA RACCOLTA DELLE POMACEE",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 3 trattamenti all’anno",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo minimo di 14 giorni tra le applicazioni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013905-00004",
+   "coltura": "Pero, Nashi",
+   "colture": [
+    "pero",
+    "nashi"
+   ],
+   "gruppo": null,
+   "avversita": "alternaria (Alternaria mali)",
+   "epoca": "dopo la fase di bottoni rosa",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "senza superare la dose massima di 1 l/ha",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 70-100 ml/hl",
+     "min": 70,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 GIORNI PRIMA DELLA RACCOLTA DELLE POMACEE",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 3 trattamenti all’anno",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo minimo di 14 giorni tra le applicazioni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013905-00005",
+   "coltura": "Pero, Nashi",
+   "colture": [
+    "pero",
+    "nashi"
+   ],
+   "gruppo": null,
+   "avversita": "maculatura bruna (Stemphylium vesicarium)",
+   "epoca": "dopo la fase di bottoni rosa",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "senza superare la dose massima di 1 l/ha",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 70-100 ml/hl",
+     "min": 70,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 GIORNI PRIMA DELLA RACCOLTA DELLE POMACEE",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 3 trattamenti all’anno",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo minimo di 14 giorni tra le applicazioni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013905-00006",
+   "coltura": "Vite (da vino)",
+   "colture": [
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora (Plasmopara viticola)",
+   "epoca": "dalla fase di bottoni fiorali separati (prefioritura) fino a 21 giorni dalla raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "senza superare la dose massima di 1,5 L/ha",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "applicare preventivamente alla dose di 100-150 ml/hl",
+     "min": 100,
+     "max": 150,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "21 GIORNI PRIMA DELLA RACCOLTA DELL’UVA",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "È consentita una sola applicazione all’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013905-00007",
+   "coltura": "Vite (da vino)",
+   "colture": [
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "muffa grigia (Botrytis cinerea)",
+   "epoca": "fine fioritura, pre-chiusura del grappolo, invaiatura o prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "senza superare la dose massima di 1,5 L/ha",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "applicare preventivamente alla dose di 100-150 ml/hl",
+     "min": 100,
+     "max": 150,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "21 GIORNI PRIMA DELLA RACCOLTA DELL’UVA",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "È consentita una sola applicazione all’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013905-00008",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora (Phytophthora infestans)",
+   "epoca": "quando si verificano condizioni idonee per l’infezione (normalmente quando le piante hanno raggiunto l’altezza di 10-15 cm)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare preventivamente alla dose di 0,3-0,4 L/ha",
+     "min": 0.3,
+     "max": 0.4,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "senza superare la dose massima di 0,4 L/ha",
+     "min": 0.4,
+     "max": 0.4,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 GIORNI PRIMA DELLA RACCOLTA DELLA PATATA",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Eseguire un massimo di 10 trattamenti all’anno",
+     "numero": 10,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Adottare un intervallo di 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ADAMA MAKHTESHIM LTD",
+ "data_etichetta": "20/07/2022",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 13905",
+ "etichetta_id": "38821",
+ "data_download": "2026-11-26"
+}

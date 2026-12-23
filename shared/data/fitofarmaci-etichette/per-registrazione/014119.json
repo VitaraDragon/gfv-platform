@@ -1,0 +1,639 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "014119",
+ "nome_prodotto": "VISIR PENCOTECH",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "014119-00001",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Uncinula necator)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "ml 25 - 30 hl in pre post-fioritura intervenendo ogni 14-16 giorni",
+     "min": 25,
+     "max": 30,
+     "unita": "ml/hl",
+     "condizione": "Trattamenti preventivi"
+    },
+    {
+     "pagina": 1,
+     "citazione": "ml 15 - 20 hl in pre e post-fioritura effettuando : trattamenti ogni 7-10 giorni",
+     "min": 15,
+     "max": 20,
+     "unita": "ml/hl",
+     "condizione": "Trattamenti preventivi"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Con attacchi in atto (primi sintomi) fare 2 trattamenti ogni 5 - 7 giorni alla dose di ml 50 hl",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": "Con attacchi in atto"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 14 giorni prima della raccolta.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fare 2 trattamenti ogni 5 - 7 giorni alla dose di ml 50 hl",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "Con attacchi in atto"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervenendo ogni 14-16 giorni",
+     "min": 14,
+     "max": 16,
+     "condizione": "Dose 25-30 ml/hl"
+    },
+    {
+     "pagina": 1,
+     "citazione": "effettuando : trattamenti ogni 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": "Dose 15-20 ml/hl"
+    },
+    {
+     "pagina": 1,
+     "citazione": "fare 2 trattamenti ogni 5 - 7 giorni alla dose di ml 50 hl",
+     "min": 5,
+     "max": 7,
+     "condizione": "Con attacchi in atto"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014119-00002",
+   "coltura": "MELO",
+   "colture": [
+    "melo"
+   ],
+   "gruppo": null,
+   "avversita": "Ticchiolatura (Venturia inaequalis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "ml 30 - 40 hl ogni 6 - 8 giorni fino alla fase di frutto noce",
+     "min": 30,
+     "max": 40,
+     "unita": "ml/hl",
+     "condizione": "Trattamenti preventivi"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Trattamenti curativi : ml 40 - 50 hl si può intervenire entro 100 ore",
+     "min": 40,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": "Trattamenti curativi"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Trattamenti bloccanti (in presenza di sintomi) : ml 40 - 45 hl effettuando 2 applicazioni",
+     "min": 40,
+     "max": 45,
+     "unita": "ml/hl",
+     "condizione": "Trattamenti bloccanti"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 14 giorni prima della raccolta.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando 2 applicazioni ogni 5 - 7 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "Trattamenti bloccanti"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ogni 6 - 8 giorni fino alla fase di frutto noce",
+     "min": 6,
+     "max": 8,
+     "condizione": "Preventivi fino a frutto noce"
+    },
+    {
+     "pagina": 1,
+     "citazione": "poi ogni 10-15 giorni",
+     "min": 10,
+     "max": 15,
+     "condizione": "Preventivi dopo frutto noce"
+    },
+    {
+     "pagina": 1,
+     "citazione": "effettuando 2 applicazioni ogni 5 - 7 giorni",
+     "min": 5,
+     "max": 7,
+     "condizione": "Trattamenti bloccanti"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014119-00003",
+   "coltura": "MELO",
+   "colture": [
+    "melo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Podosphaera leucotricha)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "in primavera ml 30 - 40 hl ogni 10 giorni",
+     "min": 30,
+     "max": 40,
+     "unita": "ml/hl",
+     "condizione": "Trattamenti preventivi"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Trattamenti bloccanti (in presenza di sintomi): ml 30 - 35 hl ogni settimana",
+     "min": 30,
+     "max": 35,
+     "unita": "ml/hl",
+     "condizione": "Trattamenti bloccanti"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 14 giorni prima della raccolta.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "con un totale di 3 - 4",
+     "numero": 4,
+     "periodo": "",
+     "condizione": "Trattamenti bloccanti"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "in primavera ml 30 - 40 hl ogni 10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": "Trattamenti preventivi in primavera"
+    },
+    {
+     "pagina": 1,
+     "citazione": "nei trattamenti estivi ogni 10 - 14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": "Trattamenti preventivi estivi"
+    },
+    {
+     "pagina": 1,
+     "citazione": "ogni settimana, con un totale di 3 - 4",
+     "min": 7,
+     "max": 7,
+     "condizione": "Trattamenti bloccanti"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014119-00004",
+   "coltura": "MELO",
+   "colture": [
+    "melo"
+   ],
+   "gruppo": null,
+   "avversita": "Malattie da conservazione :(Monilia fructigena, Penicillium spp.)",
+   "epoca": "pre-raccolto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "fare in totale 2 - 3 trattamenti a cadenza settimanale in pre-raccolto alla dose di 40-45 ml/hl",
+     "min": 40,
+     "max": 45,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 14 giorni prima della raccolta.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "fare in totale 2 - 3 trattamenti a cadenza settimanale in pre-raccolto",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "in pre-raccolto"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "a cadenza settimanale in pre-raccolto",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014119-00005",
+   "coltura": "PERO",
+   "colture": [
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Ticchiolatura (Venturia pinna)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Trattamenti preventivi: ml 25 - 35 hl ogni 10 - 12 giorni",
+     "min": 25,
+     "max": 35,
+     "unita": "ml/hl",
+     "condizione": "Trattamenti preventivi"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Trattamenti curativi: ml 30 - 40 hl trattando entro massimo 100 ore",
+     "min": 30,
+     "max": 40,
+     "unita": "ml/hl",
+     "condizione": "Trattamenti curativi"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Trattamenti bloccanti: (in presenza di sintomi) ml 30 - 40 hl con 2 trattamenti",
+     "min": 30,
+     "max": 40,
+     "unita": "ml/hl",
+     "condizione": "Trattamenti bloccanti"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 14 giorni prima della raccolta.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "con 2 trattamenti ogni 5 - 7 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "Trattamenti bloccanti"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ogni 10 - 12 giorni",
+     "min": 10,
+     "max": 12,
+     "condizione": "Trattamenti preventivi"
+    },
+    {
+     "pagina": 2,
+     "citazione": "con 2 trattamenti ogni 5 - 7 giorni",
+     "min": 5,
+     "max": 7,
+     "condizione": "Trattamenti bloccanti"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014119-00006",
+   "coltura": "PESCO",
+   "colture": [
+    "pesco"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "trattare a ml 40 - 50 hl dalla caduta petali ed ogni 10 - 14 giorni",
+     "min": 40,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": "In zone ad alto rischio"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 14 giorni prima della raccolta.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ed ogni 10 - 14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": "In zone ad alto rischio"
+    },
+    {
+     "pagina": 2,
+     "citazione": "In zone a minor rischio intervenire ogni 14-21 giorni",
+     "min": 14,
+     "max": 21,
+     "condizione": "In zone a minor rischio"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014119-00007",
+   "coltura": "PESCO",
+   "colture": [
+    "pesco"
+   ],
+   "gruppo": null,
+   "avversita": "Malattie da conservazione (Monilia fructigena, Penicillium spp.)",
+   "epoca": "pre-raccolto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "fare 2 - 3 interventi a cadenza settimanale in pre-raccolto alla dose di 50 ml/hl",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 14 giorni prima della raccolta.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "fare 2 - 3 interventi a cadenza settimanale in pre-raccolto",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "in pre-raccolto"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "a cadenza settimanale in pre-raccolto",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014119-00008",
+   "coltura": "TABACCO",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "ml 35 - 50 hl facendo da 2 a 4 trattamenti in modo preventivo",
+     "min": 35,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 14 giorni prima della raccolta.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "facendo da 2 a 4 trattamenti in modo preventivo",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 10-14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014119-00009",
+   "coltura": "MELONE - ZUCCHINO -ZUCCA - CETRIOLO - CARCIOFO - PEPERONE (solo in pieno campo) - POMODORO (solo in pieno campo) – PISELLO",
+   "colture": [
+    "melone",
+    "zucchino",
+    "zucca",
+    "cetriolo",
+    "carciofo",
+    "pomodoro",
+    "pisello",
+    "peperone solo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "fare da 2 a 4 trattamenti ogni 14 - 16 giorni a ml 25 - 50 hl",
+     "min": 25,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 14 giorni prima della raccolta.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "fare da 2 a 4 trattamenti ogni 14 - 16 giorni",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ogni 14 - 16 giorni",
+     "min": 14,
+     "max": 16,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014119-00010",
+   "coltura": "COLTURE ORNAMENTALI E DA FIORE",
+   "colture": [
+    "colture ornamentali",
+    "colture da fiore"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio e ruggini",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "ml 25 - 50 ml/hl ogni 10 - 14 giorni",
+     "min": 25,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 14 giorni prima della raccolta.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ogni 10 - 14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ASCENZA ITALIA S.R.L.",
+ "data_etichetta": "19/11/2018",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 14119",
+ "etichetta_id": "31797",
+ "data_download": "2026-12-15"
+}

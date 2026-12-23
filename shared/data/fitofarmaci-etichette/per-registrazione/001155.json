@@ -1,0 +1,207 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "001155",
+ "nome_prodotto": "CHEMOL 90 EL",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "001155-00001",
+   "coltura": "Frutticoltura",
+   "colture": [
+    "frutticoltura"
+   ],
+   "gruppo": "frutticoltura",
+   "avversita": "",
+   "epoca": "a gemme chiuse",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Frutticoltura a gemme chiuse 1,5-2 litri / hl",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo che deve essere rispettato dall’ultimo trattamento alla raccolta: 20 giorni se impiagato da solo",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": "se impiegato da solo"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Su piante trattate con polisolfuri o zolfi distanziare i trattamenti con CHEMOL 90 EL di 15 giorni.",
+     "min": 15,
+     "max": null,
+     "condizione": "su piante trattate con polisolfuri o zolfi"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "001155-00002",
+   "coltura": "Frutticoltura",
+   "colture": [
+    "frutticoltura"
+   ],
+   "gruppo": "frutticoltura",
+   "avversita": "",
+   "epoca": "al verde",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Frutticoltura al verde 1-1,5 litri / hl",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo che deve essere rispettato dall’ultimo trattamento alla raccolta: 20 giorni se impiagato da solo",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": "se impiegato da solo"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Su piante trattate con polisolfuri o zolfi distanziare i trattamenti con CHEMOL 90 EL di 15 giorni.",
+     "min": 15,
+     "max": null,
+     "condizione": "su piante trattate con polisolfuri o zolfi"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "001155-00003",
+   "coltura": "Agrumicoltura e olivicoltura",
+   "colture": [
+    "olivo",
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Agrumicoltura e olivicoltura 1,5-2 litri / hl",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo che deve essere rispettato dall’ultimo trattamento alla raccolta: 20 giorni se impiagato da solo",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": "se impiegato da solo"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Su piante trattate con polisolfuri o zolfi distanziare i trattamenti con CHEMOL 90 EL di 15 giorni.",
+     "min": 15,
+     "max": null,
+     "condizione": "su piante trattate con polisolfuri o zolfi"
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "001155-00004",
+   "coltura": "Floricoltura (rose - oleandro)",
+   "colture": [
+    "rosa",
+    "oleandro"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Floricoltura (rose - oleandro) 1-1,5 litri / hl",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo che deve essere rispettato dall’ultimo trattamento alla raccolta: 20 giorni se impiagato da solo",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": "se impiegato da solo"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Su piante trattate con polisolfuri o zolfi distanziare i trattamenti con CHEMOL 90 EL di 15 giorni.",
+     "min": 15,
+     "max": null,
+     "condizione": "su piante trattate con polisolfuri o zolfi"
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "CHEMIA S.P.A.",
+ "data_etichetta": "29/10/2021",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 1155",
+ "etichetta_id": "37817",
+ "data_download": "2026-11-23"
+}

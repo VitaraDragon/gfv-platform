@@ -1,0 +1,443 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "013741",
+ "nome_prodotto": "SELECTA DISPERSS",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "013741-00001",
+   "coltura": "POMACEE*",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Ticchiolatura (Venturia spp.), Batteriosi (Pseudomonas spp.; Xanthomonas spp.; Erwinia amylovora), Cancri rameali (Nectria spp.)",
+   "epoca": "Da mazzetti divaricati a raccolta.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,0 - 5,0",
+     "min": 1,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "70 - 330",
+     "min": 70,
+     "max": 330,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo minimo: 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "013741-00002",
+   "coltura": "POMACEE*",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Ticchiolatura (Venturia spp.), Batteriosi (Pseudomonas spp.; Xanthomonas spp.; Erwinia amylovora), Cancri rameali (Nectria spp.)",
+   "epoca": "Dall’inizio della caduta delle foglie alla comparsa dei mazzetti fiorali.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "2,5 - 7,5",
+     "min": 2.5,
+     "max": 7.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "170 - 500",
+     "min": 170,
+     "max": 500,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo minimo: 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "013741-00003",
+   "coltura": "DRUPACEE",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Bolla del pesco (Taphrina deformans), Monilia** (Monilina spp.), Corineo (Coryneum beiyerinckii), Batteriosi (Pseudomonas spp.; Xanthomonas spp.); Cancri (Leucostoma, Fusicoccum amygdali, Cytospora spp.); Nerume (Stigmina carpophila); Cilindrosporiosi (Blumeriella jaapii)",
+   "epoca": "Trattamenti da inizio a fine caduta foglie.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "2,5 - 5,0",
+     "min": 2.5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "170 - 330",
+     "min": 170,
+     "max": 330,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo minimo: 5 giorni",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "013741-00004",
+   "coltura": "DRUPACEE",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Bolla del pesco (Taphrina deformans), Monilia** (Monilina spp.), Corineo (Coryneum beiyerinckii), Batteriosi (Pseudomonas spp.; Xanthomonas spp.); Cancri (Leucostoma, Fusicoccum amygdali, Cytospora spp.); Nerume (Stigmina carpophila); Cilindrosporiosi (Blumeriella jaapii)",
+   "epoca": "Dalla caduta foglie alla prefioritura.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "4,0 - 7,0",
+     "min": 4,
+     "max": 7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "270 - 470",
+     "min": 270,
+     "max": 470,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo minimo: 5 giorni",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "013741-00005",
+   "coltura": "DRUPACEE",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Bolla del pesco (Taphrina deformans), Monilia** (Monilina spp.), Corineo (Coryneum beiyerinckii), Batteriosi (Pseudomonas spp.; Xanthomonas spp.); Cancri (Leucostoma, Fusicoccum amygdali, Cytospora spp.); Nerume (Stigmina carpophila); Cilindrosporiosi (Blumeriella jaapii)",
+   "epoca": "Trattamenti in vegetazione.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,0 - 2,0",
+     "min": 1,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "200 - 600",
+     "min": 200,
+     "max": 600,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "21",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Max 6 applicazioni per stagione.",
+     "numero": 6,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo minimo: 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "013741-00006",
+   "coltura": "ACTINIDIA",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "Batteriosi (Pseudomonas spp.)",
+   "epoca": "Da caduta foglie alla ripresa vegetativa.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "5,0 - 7,4",
+     "min": 5,
+     "max": 7.4,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "500 - 740",
+     "min": 500,
+     "max": 740,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo minimo: 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013741-00007",
+   "coltura": "ACTINIDIA",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "Batteriosi (Pseudomonas spp.)",
+   "epoca": "Da ripresa vegetativa alla raccolta.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1 - 2,5",
+     "min": 1,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "100 - 250",
+     "min": 100,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "15",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo minimo: 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013741-00008",
+   "coltura": "CAVOLI (pieno campo) Cavolfiore, Cavolo broccolo, Cavolini di Bruxelles",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo",
+    "cavoletti di bruxelles",
+    "cavolo cappuccio",
+    "cavolo verza"
+   ],
+   "gruppo": "cavoli",
+   "avversita": "Peronospora (Peronospora brassicae), Batteriosi (Xanthomonas spp., Pseudomonas spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2,5 - 5,0",
+     "min": 2.5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "250 - 500",
+     "min": 250,
+     "max": 500,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo: 5 giorni",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  }
+ ],
+ "titolare": "UPL HOLDINGS COÃPERATIEF U.A.",
+ "data_etichetta": "29/11/2021",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 13741",
+ "etichetta_id": "37996",
+ "data_download": "2026-11-23"
+}

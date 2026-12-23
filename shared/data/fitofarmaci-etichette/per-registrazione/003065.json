@@ -1,0 +1,445 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "003065",
+ "nome_prodotto": "OLIOCIN",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "003065-00001",
+   "coltura": "agrumi (arancio, mandarancio, mandarino, limone, pompelmo)",
+   "colture": [
+    "arancio",
+    "mandarino",
+    "limone",
+    "pompelmo",
+    "mandarancio"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "cocciniglie, uova di afidi e di ragnetti rossi",
+   "epoca": "trattamenti primaverili-estivi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1,5-2 % (oppure 1% in miscela con esteri fosforici) per trattamenti primaverili-estivi agli agrumi",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "1,5-2 % (oppure 1% in miscela con esteri fosforici) per trattamenti primaverili-estivi agli agrumi",
+     "min": 1,
+     "max": 1,
+     "unita": "l/hl",
+     "condizione": "in miscela con esteri fosforici"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima del raccolto",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "per gli agrumi si consigliano due trattamenti",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "003065-00002",
+   "coltura": "piante ornamentali in pieno campo",
+   "colture": [
+    "piante ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "cocciniglie, uova di afidi e di ragnetti rossi",
+   "epoca": "trattamenti primaverili-estivi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1,5-2 % (oppure 1% in miscela con esteri fosforici) per trattamenti primaverili-estivi [...] ed alle piante ornamentali in pieno campo.",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "1,5-2 % (oppure 1% in miscela con esteri fosforici) per trattamenti primaverili-estivi [...] ed alle piante ornamentali in pieno campo.",
+     "min": 1,
+     "max": 1,
+     "unita": "l/hl",
+     "condizione": "in miscela con esteri fosforici"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima del raccolto",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "003065-00003",
+   "coltura": "pero e melo",
+   "colture": [
+    "pero",
+    "melo"
+   ],
+   "gruppo": null,
+   "avversita": "cocciniglie, uova di afidi e di ragnetti rossi",
+   "epoca": "trattamenti di fine inverno (ingrossamento, apertura delle gemme)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "3-3,5% (oppure 3% in miscela con esteri fosforici) per trattamenti di fine inverno per pero e melo (ingrossamento, apertura delle gemme)",
+     "min": 3,
+     "max": 3.5,
+     "unita": "l/hl",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "3-3,5% (oppure 3% in miscela con esteri fosforici) per trattamenti di fine inverno per pero e melo (ingrossamento, apertura delle gemme)",
+     "min": 3,
+     "max": 3,
+     "unita": "l/hl",
+     "condizione": "in miscela con esteri fosforici"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima del raccolto",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "003065-00004",
+   "coltura": "vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "cocciniglie, uova di afidi e di ragnetti rossi",
+   "epoca": "trattamenti di fine inverno alla fase dell'ingrossamento delle gemme",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "3-3,5% (oppure 3% in miscela con esteri fosforici) per trattamenti di fine inverno [...] vite",
+     "min": 3,
+     "max": 3.5,
+     "unita": "l/hl",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "3-3,5% (oppure 3% in miscela con esteri fosforici) per trattamenti di fine inverno [...] vite",
+     "min": 3,
+     "max": 3,
+     "unita": "l/hl",
+     "condizione": "in miscela con esteri fosforici"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima del raccolto",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "003065-00005",
+   "coltura": "drupacee (pesco, susino, albicocco e ciliegio)",
+   "colture": [
+    "pesco",
+    "susino",
+    "albicocco",
+    "ciliegio"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "cocciniglie, uova di afidi e di ragnetti rossi",
+   "epoca": "trattamenti di fine inverno alla fase dell'ingrossamento delle gemme",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "3-3,5% (oppure 3% in miscela con esteri fosforici) per trattamenti di fine inverno [...] drupacee (pesco, susino, albicocco e ciliegio)",
+     "min": 3,
+     "max": 3.5,
+     "unita": "l/hl",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "3-3,5% (oppure 3% in miscela con esteri fosforici) per trattamenti di fine inverno [...] drupacee (pesco, susino, albicocco e ciliegio)",
+     "min": 3,
+     "max": 3,
+     "unita": "l/hl",
+     "condizione": "in miscela con esteri fosforici"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima del raccolto",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "003065-00006",
+   "coltura": "pero, melo, pesco, nettarino, percoche, susino, ciliegio, albicocco",
+   "colture": [
+    "pero",
+    "melo",
+    "pesco",
+    "nettarina",
+    "susino",
+    "ciliegio",
+    "albicocco"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglia di San Josè (Quadraspidiotus perniciosus) e cocciniglia bianca del pesco (Diaspis pentagona)",
+   "epoca": "trattamenti a completa caduta foglie",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "3-3,5% per trattamenti a completa caduta foglie contro Cocciniglia di San Josè (Quadraspidiotus perniciosus) e cocciniglia bianca del pesco",
+     "min": 3,
+     "max": 3.5,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima del raccolto",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "003065-00007",
+   "coltura": "olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "cocciniglie (Saissetia oleae, Parlatoria oleae, Lichtensia viburnii, Euphilippia olivina)",
+   "epoca": "trattamenti estivi (agosto-settembre)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1-1,5 % contro cocciniglie (Saissetia oleae, Parlatoria oleae, Lichtensia viburnii, Euphilippia olivina) per trattamenti estivi (agosto-settembre)",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima del raccolto",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "003065-00008",
+   "coltura": "olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "cocciniglie (Saissetia oleae, Parlatoria oleae, Lichtensia viburnii, Euphilippia olivina), Euphyllura olivina, Prays oleae, Phloeotribus scarabaeoides",
+   "epoca": "invernali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1-1,5 % [...] o in alternativa invernali",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/hl",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "(oppure 1% in miscela con esteri fosforici, con azione anche contro Euphyllura olivina, Prays oleae, Phloeotribus scarabaeoides)",
+     "min": 1,
+     "max": 1,
+     "unita": "l/hl",
+     "condizione": "in miscela con esteri fosforici"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima del raccolto",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "003065-00009",
+   "coltura": "bietole da zucchero",
+   "colture": [
+    "bietole da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alle dosi di l 1-2/ha per barbabietola da zucchero",
+     "min": 1,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "in miscela con diserbanti"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima del raccolto",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "003065-00010",
+   "coltura": "mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "e l 6-10/ha per mais.",
+     "min": 6,
+     "max": 10,
+     "unita": "l/ha",
+     "condizione": "in miscela con diserbanti"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima del raccolto",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BAYER CROPSCIENCE S.R.L.",
+ "data_etichetta": "08/09/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 3065",
+ "etichetta_id": "46933",
+ "data_download": "2026-12-20"
+}

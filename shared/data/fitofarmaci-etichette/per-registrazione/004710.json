@@ -1,0 +1,1042 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "004710",
+ "nome_prodotto": "ALIETTE",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "004710-00001",
+   "coltura": "ARANCIO LIMONE MANDARINO POMPELMO",
+   "colture": [
+    "arancio",
+    "limone",
+    "mandarino",
+    "pompelmo"
+   ],
+   "gruppo": null,
+   "avversita": "Phytophthora spp.",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "3 – 6",
+     "min": 3,
+     "max": 6,
+     "unita": "kg/ha",
+     "condizione": "Colture in pieno campo"
+    },
+    {
+     "pagina": 1,
+     "citazione": "5",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": "Colture in vivaio"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "200 – 300",
+     "min": 200,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": "Colture in pieno campo"
+    },
+    {
+     "pagina": 1,
+     "citazione": "400",
+     "min": 400,
+     "max": 400,
+     "unita": "g/hl",
+     "condizione": "Colture in vivaio"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "15 giorni prima del raccolto su arancio, limone, mandarino, pompelmo;",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2 irrorazioni fogliari preventive",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "Colture in pieno campo"
+    },
+    {
+     "pagina": 1,
+     "citazione": "2 irrorazioni fogliari preventive",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "Colture in vivaio"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo minimo di 30 giorni",
+     "min": 30,
+     "max": null,
+     "condizione": "Colture in pieno campo"
+    },
+    {
+     "pagina": 1,
+     "citazione": "intervallo minimo di 60 giorni",
+     "min": 60,
+     "max": null,
+     "condizione": "Colture in vivaio"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "004710-00002",
+   "coltura": "MELO PERO",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Phytophthora cactorum",
+   "epoca": "da sfioritura a preraccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "2,5 – 3,75",
+     "min": 2.5,
+     "max": 3.75,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "250",
+     "min": 250,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "28 giorni prima del raccolto su melo, pero, melo cotogno, vite;",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1-2 irrorazioni fogliari preventive",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo minimo di 30 giorni",
+     "min": 30,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "004710-00003",
+   "coltura": "KIWI",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "Phytophthora cactorum",
+   "epoca": "da sfioritura a preraccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "3,75 – 5",
+     "min": 3.75,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "250",
+     "min": 250,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "40 giorni prima del raccolto su kiwi.",
+     "giorni": 40,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1-2 irrorazioni fogliari preventive",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo minimo di 30 giorni",
+     "min": 30,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "004710-00004",
+   "coltura": "MELO PERO KIWI",
+   "colture": [
+    "melo",
+    "pero",
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "Phytophthora cactorum",
+   "epoca": "da sfioritura a preraccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "28 giorni prima del raccolto su melo, pero, melo cotogno, vite;",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": "melo, pero"
+    },
+    {
+     "pagina": 3,
+     "citazione": "40 giorni prima del raccolto su kiwi.",
+     "giorni": 40,
+     "non_necessario": false,
+     "condizione": "kiwi"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1-2 irrigazioni localizzate alla base delle piante",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo minimo di 30 giorni",
+     "min": 30,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "004710-00005",
+   "coltura": "VIVAI DI FRUTTIFERI",
+   "colture": [
+    "vivai"
+   ],
+   "gruppo": null,
+   "avversita": "Phytophthora cactorum, Phytophthora cinnamomi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2,5–3",
+     "min": 2.5,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "250",
+     "min": 250,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3 irrorazioni fogliari preventive",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo minimo di 30 giorni",
+     "min": 30,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "004710-00006",
+   "coltura": "ORNAMENTALI (pieno campo e serra)",
+   "colture": [
+    "ornamentali"
+   ],
+   "gruppo": "ornamentali",
+   "avversita": "Phytophthora cinnamomi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50-100",
+     "min": 50,
+     "max": 100,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3 applicazioni localizzate alla base delle piante",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo minimo di 30 giorni",
+     "min": 30,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "004710-00007",
+   "coltura": "MELO, PERO",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Venturia spp.",
+   "epoca": "da prefioritura a sviluppo dei frutti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,5 – 3,75",
+     "min": 1.5,
+     "max": 3.75,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150-250",
+     "min": 150,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "28 giorni prima del raccolto su melo, pero, melo cotogno, vite;",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 irrorazioni fogliari preventive",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo di 7-12 giorni",
+     "min": 7,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "004710-00008",
+   "coltura": "MELO, PERO",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Stemphylium vesicarium, Erwinia amylovora",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2,5 - 3,75",
+     "min": 2.5,
+     "max": 3.75,
+     "unita": "kg/ha",
+     "condizione": "alta dose"
+    },
+    {
+     "pagina": 2,
+     "citazione": "0,5 - 0,75",
+     "min": 0.5,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": "bassa dose"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "250",
+     "min": 250,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": "alta dose"
+    },
+    {
+     "pagina": 2,
+     "citazione": "50",
+     "min": 50,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": "bassa dose"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "28 giorni prima del raccolto su melo, pero, melo cotogno, vite;",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 irrorazioni fogliari preventive",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "alta dose"
+    },
+    {
+     "pagina": 2,
+     "citazione": "8 irrorazioni fogliari",
+     "numero": 8,
+     "periodo": "",
+     "condizione": "bassa dose"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "004710-00009",
+   "coltura": "MELO, PERO",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Pseudomonas syringae",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2 – 3,75",
+     "min": 2,
+     "max": 3.75,
+     "unita": "kg/ha",
+     "condizione": "alta dose"
+    },
+    {
+     "pagina": 2,
+     "citazione": "0,5 – 0,75",
+     "min": 0.5,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": "bassa dose"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "200 – 250",
+     "min": 200,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": "alta dose"
+    },
+    {
+     "pagina": 2,
+     "citazione": "50",
+     "min": 50,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": "bassa dose"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "28 giorni prima del raccolto su melo, pero, melo cotogno, vite;",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 irrorazioni fogliari preventive",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "alta dose"
+    },
+    {
+     "pagina": 2,
+     "citazione": "6-8 irrorazioni fogliari",
+     "numero": 8,
+     "periodo": "",
+     "condizione": "bassa dose"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "004710-00010",
+   "coltura": "MELO COTOGNO, ROSACEE ORNAMENTALI (pieno campo)",
+   "colture": [
+    "cotogno",
+    "rosacee ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Erwinia amylovora",
+   "epoca": "da inizio fioritura a sviluppo dei frutti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2,5 – 3,75",
+     "min": 2.5,
+     "max": 3.75,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "250",
+     "min": 250,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "28 giorni prima del raccolto su melo, pero, melo cotogno, vite;",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": "melo cotogno"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 irrorazioni fogliari preventive",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "004710-00011",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Plasmopara viticola",
+   "epoca": "da prefioritura a prechiusura grappolo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,5 – 2,5",
+     "min": 1.5,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "250",
+     "min": 250,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "28 giorni prima del raccolto su melo, pero, melo cotogno, vite;",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "4 irrorazioni fogliari preventive",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo di 7-12 giorni",
+     "min": 7,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "004710-00012",
+   "coltura": "FRAGOLA (pieno campo e serra)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Phytophthora cactorum, Phytophthora fragariae",
+   "epoca": "Post trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "250",
+     "min": 250,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": "Post trapianto"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "14 giorni prima del raccolto su lattughe e altre insalate, comprese le brassicacee e fragola;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1 applicazione per immersione delle piantine",
+     "numero": 1,
+     "periodo": "",
+     "condizione": "Pre trapianto"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3 irrorazioni fogliari",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "Post trapianto"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "a 8-10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": "Post trapianto"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "004710-00013",
+   "coltura": "LATTUGHE E ALTRE INSALATE, COMPRESE LE BRASSICACEE (pieno campo e serra)",
+   "colture": [
+    "lattuga",
+    "altre insalate",
+    "brassicacee"
+   ],
+   "gruppo": null,
+   "avversita": "Bremia lactucae",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2 - 3",
+     "min": 2,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "200 – 300",
+     "min": 200,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "14 giorni prima del raccolto su lattughe e altre insalate, comprese le brassicacee e fragola;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2-3 irrorazioni fogliari preventive",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo di 10-14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "004710-00014",
+   "coltura": "CARCIOFO (pieno campo e serra)",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "min": 2,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "200",
+     "min": 200,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "21 giorni prima del raccolto su carciofo;",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3-4 irrorazioni fogliari preventive",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo di 10-14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "004710-00015",
+   "coltura": "CETRIOLO (pieno campo e serra)",
+   "colture": [
+    "cetriolo"
+   ],
+   "gruppo": null,
+   "avversita": "Pseudoperonospora cubensis",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2 - 3",
+     "min": 2,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "200 – 300",
+     "min": 200,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "3 giorni prima del raccolto su cetriolo, melone e cocomero;",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2-3 irrorazioni fogliari preventive",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo di 8-10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "004710-00016",
+   "coltura": "MELONE, COCOMERO, (pieno campo e serra)",
+   "colture": [
+    "melone",
+    "cocomero"
+   ],
+   "gruppo": null,
+   "avversita": "Pseudoperonospora cubensis",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2 - 3",
+     "min": 2,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "200 – 300",
+     "min": 200,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "3 giorni prima del raccolto su cetriolo, melone e cocomero;",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 irrorazioni fogliari preventive",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo di 8-10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BAYER CROPSCIENCE S.R.L.",
+ "data_etichetta": "08/09/2026",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 4710",
+ "etichetta_id": "46935",
+ "data_download": "2026-11-21"
+}

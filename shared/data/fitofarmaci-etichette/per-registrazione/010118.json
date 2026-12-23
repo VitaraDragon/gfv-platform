@@ -1,0 +1,262 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "010118",
+ "nome_prodotto": "AMISTAR",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "010118-00001",
+   "coltura": "Frumento, Triticale, Segale",
+   "colture": [
+    "frumento",
+    "triticale",
+    "segale"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggini (Puccinia recondita, Puccinia striiformis, Puccinia hordei, Puccinia coronata), Septoriosi (Leptosphaeria nodorum), Rincosporiosi (Rhynchosporium secalis), Oidio (Erysiphe spp.)",
+   "epoca": "a partire da inizio levata fino a fine fioritura per frumento, triticale e segale",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.8-1 l/ha",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "35 giorni",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2 (14 giorni di intervallo tra un trattamento e l’altro)",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "14 giorni di intervallo tra un trattamento e l’altro",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010118-00002",
+   "coltura": "Orzo, Avena",
+   "colture": [
+    "orzo",
+    "avena"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggini (Puccinia recondita, Puccinia striiformis, Puccinia hordei, Puccinia coronata), Septoriosi (Leptosphaeria nodorum), Rincosporiosi (Rhynchosporium secalis), Oidio (Erysiphe spp.)",
+   "epoca": "a partire da inizio levata fino a fine spigatura per orzo e avena",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.8-1 l/ha",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "35 giorni",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2 (14 giorni di intervallo tra un trattamento e l’altro)",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "14 giorni di intervallo tra un trattamento e l’altro",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010118-00003",
+   "coltura": "Riso",
+   "colture": [
+    "riso"
+   ],
+   "gruppo": null,
+   "avversita": "Brusone (Piricularia oryzae), Elmintosporiosi (Helminthosporium oryzae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1 l/ha",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "28 giorni",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2 (14 giorni di intervallo tra un trattamento e l’altro)",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "14 giorni di intervallo tra un trattamento e l’altro",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010118-00004",
+   "coltura": "Mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "Elmintosporiosi (Helminthosporium turcicum), Ruggine (Puccinia sorghi)",
+   "epoca": "Applicare tra lo stadio d’inizio levata e lo stadio di piena fioritura.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1 l/ha",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Non necessario",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "010118-00005",
+   "coltura": "Mais dolce",
+   "colture": [
+    "mais dolce"
+   ],
+   "gruppo": null,
+   "avversita": "Elmintosporiosi (Helminthosporium turcicum)",
+   "epoca": "Effettuare una applicazione fino all’inizio della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1 l/ha",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Non necessario",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare una applicazione fino all’inizio della fioritura",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SYNGENTA ITALIA S.P.A.",
+ "data_etichetta": "11/11/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 10118",
+ "etichetta_id": "43612",
+ "data_download": "2026-12-15"
+}

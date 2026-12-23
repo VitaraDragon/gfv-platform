@@ -1,0 +1,68 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "012453",
+ "nome_prodotto": "MILDICUT",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "012453-00001",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Plasmopara viticola)",
+   "epoca": "a partire dalla 5° foglia distesa fino a 21 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 3,5-4,5 L/ha",
+     "min": 3.5,
+     "max": 4.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "corrispondenti a 350-450 ml/hl - impiegando volumi d’acqua di 10 hl/ha",
+     "min": 350,
+     "max": 450,
+     "unita": "ml/hl",
+     "condizione": "impiegando volumi d’acqua di 10 hl/ha"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 21 giorni prima della raccolta su VITE",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare 1 solo trattamento per anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ISK BIOSCIENCES EUROPE N.V.",
+ "data_etichetta": "24/05/2023",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 12453",
+ "etichetta_id": "40851",
+ "data_download": "2026-12-08"
+}

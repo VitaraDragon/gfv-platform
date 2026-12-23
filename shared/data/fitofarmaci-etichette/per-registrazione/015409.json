@@ -1,0 +1,1935 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "015409",
+ "nome_prodotto": "SUPER DELTA",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "015409-00001",
+   "coltura": "melo",
+   "colture": [
+    "melo"
+   ],
+   "gruppo": null,
+   "avversita": "psilla",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "psilla 0.75 L/ha per melo, pesco, albicocco",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "3 GIORNI SULLE ALTRE COLTURE",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00002",
+   "coltura": "pesco",
+   "colture": [
+    "pesco"
+   ],
+   "gruppo": null,
+   "avversita": "psilla",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "psilla 0.75 L/ha per melo, pesco, albicocco",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "3 GIORNI SULLE ALTRE COLTURE",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00003",
+   "coltura": "albicocco",
+   "colture": [
+    "albicocco"
+   ],
+   "gruppo": null,
+   "avversita": "psilla",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "psilla 0.75 L/ha per melo, pesco, albicocco",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "3 GIORNI SULLE ALTRE COLTURE",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00004",
+   "coltura": "pero",
+   "colture": [
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "psilla",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.70 L/ha per pero",
+     "min": 0.7,
+     "max": 0.7,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "7 GIORNI SU PERO",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00005",
+   "coltura": "Frutticoltura (melo, pero, pesco, albicocco)",
+   "colture": [
+    "melo",
+    "pero",
+    "pesco",
+    "albicocco"
+   ],
+   "gruppo": "frutticoltura",
+   "avversita": "afide verde del melo, afide del pesco (Myzus spp., Hyalopterus spp., Brachycaudus persicae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "afide verde del melo, afide del pesco (Myzus spp., Hyalopterus spp., Brachycaudus persicae) L/ha 0.3-0.5",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "7 GIORNI SU PERO, OLIVO, PORRO, LATTUGA IN CAMPO E PATATA, 3 GIORNI SULLE ALTRE COLTURE.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "3 giorni tranne pero (7 giorni)"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00006",
+   "coltura": "Frutticoltura (melo, pero, pesco, albicocco)",
+   "colture": [
+    "melo",
+    "pero",
+    "pesco",
+    "albicocco"
+   ],
+   "gruppo": "frutticoltura",
+   "avversita": "cocciniglia di S. Josè",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "cocciniglia di S. Josè 0.5-0.75 L/ha (in trattamenti estivi contro neanidi mobili)",
+     "min": 0.5,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": "in trattamenti estivi contro neanidi mobili"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "7 GIORNI SU PERO, OLIVO, PORRO, LATTUGA IN CAMPO E PATATA, 3 GIORNI SULLE ALTRE COLTURE.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "3 giorni tranne pero (7 giorni)"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00007",
+   "coltura": "Frutticoltura (melo, pero, pesco, albicocco)",
+   "colture": [
+    "melo",
+    "pero",
+    "pesco",
+    "albicocco"
+   ],
+   "gruppo": "frutticoltura",
+   "avversita": "carpocapsa",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Contro carpocapsa 0.30 L/ha",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "7 GIORNI SU PERO, OLIVO, PORRO, LATTUGA IN CAMPO E PATATA, 3 GIORNI SULLE ALTRE COLTURE.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "3 giorni tranne pero (7 giorni)"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00008",
+   "coltura": "Frutticoltura (melo, pero, pesco, albicocco)",
+   "colture": [
+    "melo",
+    "pero",
+    "pesco",
+    "albicocco"
+   ],
+   "gruppo": "frutticoltura",
+   "avversita": "cidia e anarsia",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "cidia e anarsia 0.50-0.70 L/ha",
+     "min": 0.5,
+     "max": 0.7,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "7 GIORNI SU PERO, OLIVO, PORRO, LATTUGA IN CAMPO E PATATA, 3 GIORNI SULLE ALTRE COLTURE.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "3 giorni tranne pero (7 giorni)"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00009",
+   "coltura": "Frutticoltura (melo, pero, pesco, albicocco)",
+   "colture": [
+    "melo",
+    "pero",
+    "pesco",
+    "albicocco"
+   ],
+   "gruppo": "frutticoltura",
+   "avversita": "capua, cacoecia ed altri tortricidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "capua, cacoecia ed altri tortricidi 0.30-0.50 L/ha",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "7 GIORNI SU PERO, OLIVO, PORRO, LATTUGA IN CAMPO E PATATA, 3 GIORNI SULLE ALTRE COLTURE.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "3 giorni tranne pero (7 giorni)"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00010",
+   "coltura": "melo",
+   "colture": [
+    "melo"
+   ],
+   "gruppo": null,
+   "avversita": "micro lepidotteri del melo e del pero",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "micro lepidotteri del melo e del pero 0.30-0.50 L/ha",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "3 GIORNI SULLE ALTRE COLTURE",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00011",
+   "coltura": "pero",
+   "colture": [
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "micro lepidotteri del melo e del pero",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "micro lepidotteri del melo e del pero 0.30-0.50 L/ha",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "7 GIORNI SU PERO",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00012",
+   "coltura": "Frutticoltura (melo, pero, pesco, albicocco)",
+   "colture": [
+    "melo",
+    "pero",
+    "pesco",
+    "albicocco"
+   ],
+   "gruppo": "frutticoltura",
+   "avversita": "antonomo, maggiolino, tentredini, tripidi, cecidomidi e mosca della frutta",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Contro antonomo, maggiolino, tentredini, tripidi, cecidomidi e mosca della frutta 0.30-0.50 L/ha",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "7 GIORNI SU PERO, OLIVO, PORRO, LATTUGA IN CAMPO E PATATA, 3 GIORNI SULLE ALTRE COLTURE.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "3 giorni tranne pero (7 giorni)"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00013",
+   "coltura": "Viticoltura",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "tignole",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "contro tignole 0.40-0.60 L/ha",
+     "min": 0.4,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "3 GIORNI SULLE ALTRE COLTURE",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00014",
+   "coltura": "Viticoltura",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "piralide, nottue, cicaline, afidi, sigaraio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "piralide, nottue, cicaline, afidi, sigaraio 0.30-0.50 L/ha",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "3 GIORNI SULLE ALTRE COLTURE",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00015",
+   "coltura": "Olivicoltura",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Saissetia",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "contro Saissetia 0.40-0.60 L/ha",
+     "min": 0.4,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "7 GIORNI SU PERO, OLIVO, PORRO",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00016",
+   "coltura": "Olivicoltura",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "tignola (Prays oleae) e tripide",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "tignola (Prays oleae) e tripide 0.50 L/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "7 GIORNI SU PERO, OLIVO, PORRO",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00017",
+   "coltura": "Olivicoltura",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "mosca delle olive",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "mosca delle olive 0.50 L/ha, in trattamento preventivo",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": "in trattamento preventivo"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "7 GIORNI SU PERO, OLIVO, PORRO",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00018",
+   "coltura": "Orticoltura (lattughe ed insalate (escluso la scarola e le baby leaf di cicoria, spinacio e bietola da foglia), cipolla, porro, cetrioli, melanzane, pomodori, peperoni, piselli, fagioli, fagiolini, fave, carote, patate – solo uso in campo, fragole)",
+   "colture": [
+    "lattuga",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "dorifora, altiche, cavolaia, nottue, tripidi e tentredini",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "contro dorifora, altiche, cavolaia, nottue, tripidi e tentredini 0.30 L/ha",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "14 GIORNI SU LATTUGA IN SERRA, 7 GIORNI SU PERO, OLIVO, PORRO, LATTUGA IN CAMPO E PATATA, 3 GIORNI SULLE ALTRE COLTURE.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "14 gg per lattuga in serra, 7 gg per porro, lattuga in campo e patata, 3 gg per altre orticole"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg (7 gg in serra per tutte le colture eccetto fragola e fagioli/fagiolini).",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "distanza di 14 gg (7 gg in serra per tutte le colture eccetto fragola e fagioli/fagiolini)",
+     "min": 14,
+     "max": null,
+     "condizione": "in campo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "distanza di 14 gg (7 gg in serra per tutte le colture eccetto fragola e fagioli/fagiolini)",
+     "min": 7,
+     "max": null,
+     "condizione": "in serra (eccetto fragola e fagioli/fagiolini)"
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "015409-00019",
+   "coltura": "Orticoltura (lattughe ed insalate (escluso la scarola e le baby leaf di cicoria, spinacio e bietola da foglia), cipolla, porro, cetrioli, melanzane, pomodori, peperoni, piselli, fagioli, fagiolini, fave, carote, patate – solo uso in campo, fragole)",
+   "colture": [
+    "lattuga",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "afidi, aleurodidi, cimici, piralide, casside, tignola, mosca e depressaria",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "afidi, aleurodidi, cimici, piralide, casside, tignola, mosca e depressaria 0.50 L/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "14 GIORNI SU LATTUGA IN SERRA, 7 GIORNI SU PERO, OLIVO, PORRO, LATTUGA IN CAMPO E PATATA, 3 GIORNI SULLE ALTRE COLTURE.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "14 gg per lattuga in serra, 7 gg per porro, lattuga in campo e patata, 3 gg per altre orticole"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg (7 gg in serra per tutte le colture eccetto fragola e fagioli/fagiolini).",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "distanza di 14 gg (7 gg in serra per tutte le colture eccetto fragola e fagioli/fagiolini)",
+     "min": 14,
+     "max": null,
+     "condizione": "in campo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "distanza di 14 gg (7 gg in serra per tutte le colture eccetto fragola e fagioli/fagiolini)",
+     "min": 7,
+     "max": null,
+     "condizione": "in serra (eccetto fragola e fagioli/fagiolini)"
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "015409-00020",
+   "coltura": "Mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "nottue e tripidi",
+   "epoca": "trattamenti primaverili-estivi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "contro nottue e tripidi 0.30 L/ha",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "3 GIORNI SULLE ALTRE COLTURE",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00021",
+   "coltura": "Mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "afidi, cimici, piralide e diabrotica",
+   "epoca": "trattamenti primaverili-estivi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "afidi, cimici, piralide e diabrotica 0.50 L/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "3 GIORNI SULLE ALTRE COLTURE",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00022",
+   "coltura": "Frumento",
+   "colture": [
+    "frumento"
+   ],
+   "gruppo": null,
+   "avversita": "nottue, tripidi e afidi",
+   "epoca": "trattamenti primaverili-estivi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "contro nottue, tripidi e afidi 0.30 L/ha",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "30 GIORNI PRIMA DELLA RACCOLTA SU COLZA E FRUMENTO",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00023",
+   "coltura": "Frumento",
+   "colture": [
+    "frumento"
+   ],
+   "gruppo": null,
+   "avversita": "cimici",
+   "epoca": "trattamenti primaverili-estivi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "cimici 0.50 L/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "30 GIORNI PRIMA DELLA RACCOLTA SU COLZA E FRUMENTO",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00024",
+   "coltura": "Frumento",
+   "colture": [
+    "frumento"
+   ],
+   "gruppo": null,
+   "avversita": "afidi vettori del nanismo giallo",
+   "epoca": "trattamenti autunnali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "contro afidi vettori del nanismo giallo 0,3-0,5 L/ha, allo stadio di 1-3 foglie",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": "allo stadio di 1-3 foglie"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "30 GIORNI PRIMA DELLA RACCOLTA SU COLZA E FRUMENTO",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ripetendo, se necessario, il trattamento dopo 15 giorni circa.",
+     "min": 15,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00025",
+   "coltura": "orzo",
+   "colture": [
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "afidi vettori del nanismo giallo",
+   "epoca": "trattamenti autunnali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "contro afidi vettori del nanismo giallo 0,3-0,5 L/ha, allo stadio di 1-3 foglie",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": "allo stadio di 1-3 foglie"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "3 GIORNI SULLE ALTRE COLTURE",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ripetendo, se necessario, il trattamento dopo 15 giorni circa.",
+     "min": 15,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00026",
+   "coltura": "Colza",
+   "colture": [
+    "colza"
+   ],
+   "gruppo": null,
+   "avversita": "altiche e meligete",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "contro altiche e meligete 0.30 L/ha",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "30 GIORNI PRIMA DELLA RACCOLTA SU COLZA E FRUMENTO",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00027",
+   "coltura": "Colza",
+   "colture": [
+    "colza"
+   ],
+   "gruppo": null,
+   "avversita": "afidi e punteruoli",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "afidi e punteruoli 0.50 L/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "30 GIORNI PRIMA DELLA RACCOLTA SU COLZA E FRUMENTO",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00028",
+   "coltura": "Tabacco",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "nottue, afidi, tripidi, pulce (Epitrix)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "contro nottue, afidi, tripidi, pulce (Epitrix) 0.30-0.50 L/ha",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "3 GIORNI SULLE ALTRE COLTURE",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00029",
+   "coltura": "Cotone (solo per uso tessile)",
+   "colture": [
+    "cotone"
+   ],
+   "gruppo": null,
+   "avversita": "nottue, piralide, tignola, cicalina, tripidi, lygus",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "contro nottue, piralide, tignola, cicalina, tripidi, lygus 0.30 L/ha",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "3 GIORNI SULLE ALTRE COLTURE",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00030",
+   "coltura": "Medicai",
+   "colture": [
+    "medicai"
+   ],
+   "gruppo": null,
+   "avversita": "cavallette",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "contro cavallette 0.50 L/ha, intervenendo sui nuovi ricacci, 5-10 giorni dopo lo sfalcio",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": "intervenendo sui nuovi ricacci, 5-10 giorni dopo lo sfalcio"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "15 GIORNI SU ERBA MEDICA",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00031",
+   "coltura": "Floricoltura (in campo o in serra)",
+   "colture": [
+    "floreali"
+   ],
+   "gruppo": null,
+   "avversita": "afidi, aleurodidi, tripidi, cetonie, maggiolino",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "contro afidi, aleurodidi, tripidi, cetonie, maggiolino 0.50 L/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00032",
+   "coltura": "Floricoltura (in campo o in serra)",
+   "colture": [
+    "floreali"
+   ],
+   "gruppo": null,
+   "avversita": "tortricidi dei garofani (Bega e Epicoristode)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "tortricidi dei garofani (Bega e Epicoristode) 0.50-1.0 L/ha",
+     "min": 0.5,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00033",
+   "coltura": "Vivai e colture ornamentali in campo o in serra",
+   "colture": [
+    "vivai",
+    "colture ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "afidi, cimice del platano (Corythuca), larve di lepidotteri, maggiolino",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "contro afidi, cimice del platano (Corythuca), larve di lepidotteri, maggiolino 0.50 L/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg (di 7 gg in serra).",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "distanza di 14 gg (di 7 gg in serra)",
+     "min": 14,
+     "max": null,
+     "condizione": "in campo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "distanza di 14 gg (di 7 gg in serra)",
+     "min": 7,
+     "max": null,
+     "condizione": "in serra"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00034",
+   "coltura": "Pioppo",
+   "colture": [
+    "pioppo"
+   ],
+   "gruppo": null,
+   "avversita": "gemmaiola e tarlo vespa",
+   "epoca": "in vivaio",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "contro gemmaiola e tarlo vespa 0.50 L/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": "in vivaio"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00035",
+   "coltura": "Pioppo",
+   "colture": [
+    "pioppo"
+   ],
+   "gruppo": null,
+   "avversita": "criptorrinco",
+   "epoca": "in vivaio",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "criptorrinco 1.0 L/ha",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "in vivaio"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni a distanza di 14 gg.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00036",
+   "coltura": "Pioppo",
+   "colture": [
+    "pioppo"
+   ],
+   "gruppo": null,
+   "avversita": "criptorrinco",
+   "epoca": "in piantagione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "contro criptorrinco 1.0 L/ha",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "in piantagione"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00037",
+   "coltura": "Pioppo",
+   "colture": [
+    "pioppo"
+   ],
+   "gruppo": null,
+   "avversita": "saperda",
+   "epoca": "in piantagione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "saperda 2.0 L/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "in piantagione"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015409-00038",
+   "coltura": "Pioppo",
+   "colture": [
+    "pioppo"
+   ],
+   "gruppo": null,
+   "avversita": "crisomelidi defogliatori (crisomela, crisomelidi minori e stilp- notiae)",
+   "epoca": "in piantagione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "crisomelidi defogliatori (crisomela, crisomelidi minori e stilp- notiae) 0.30-0.50 L/ha.",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": "in piantagione"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SHARDA CROPCHEM ESPANA S.L.",
+ "data_etichetta": "20/07/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 15409",
+ "etichetta_id": "46452",
+ "data_download": "2026-11-27"
+}

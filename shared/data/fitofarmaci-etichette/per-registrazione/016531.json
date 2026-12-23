@@ -1,0 +1,513 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016531",
+ "nome_prodotto": "TEMPORIS STAR",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016531-00001",
+   "coltura": "Viticoltura",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "tignole e cicalina verde",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "60-80 ml/hl (0,67-0,83 L/ha)",
+     "min": 0.67,
+     "max": 0.83,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "60-80 ml/hl (0,67-0,83 L/ha)",
+     "min": 60,
+     "max": 80,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "15 giorni su uva da vino",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": "uva da vino"
+    },
+    {
+     "pagina": 1,
+     "citazione": "7 giorni su uva da tavola",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "uva da tavola"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 3 trattamenti per anno.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016531-00002",
+   "coltura": "Viticoltura",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "scafoideo",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "50-80 ml/hl (0,5-0,83 L/ha)",
+     "min": 0.5,
+     "max": 0.83,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "50-80 ml/hl (0,5-0,83 L/ha)",
+     "min": 50,
+     "max": 80,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "15 giorni su uva da vino",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": "uva da vino"
+    },
+    {
+     "pagina": 1,
+     "citazione": "7 giorni su uva da tavola",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "uva da tavola"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 3 trattamenti per anno.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016531-00003",
+   "coltura": "mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "piralide e sesamia",
+   "epoca": "nella fase di allungamento del fusto (BBCH 31-39)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "133 ml/hl (1,33 L/ha)",
+     "min": 1.33,
+     "max": 1.33,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "133 ml/hl (1,33 L/ha)",
+     "min": 133,
+     "max": 133,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "30 giorni su cereali",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 3 per O. nubilalis, 2 per S. nonagrioides.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "per O. nubilalis"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Massimo 3 per O. nubilalis, 2 per S. nonagrioides.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "per S. nonagrioides"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016531-00004",
+   "coltura": "mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "piralide e sesamia",
+   "epoca": "alla comparsa del pennacchio (BBCH 51-59)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "80 ml/hl (0,83 L/ha)",
+     "min": 0.83,
+     "max": 0.83,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "80 ml/hl (0,83 L/ha)",
+     "min": 80,
+     "max": 80,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "30 giorni su cereali",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 3 per O. nubilalis, 2 per S. nonagrioides.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "per O. nubilalis"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Massimo 3 per O. nubilalis, 2 per S. nonagrioides.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "per S. nonagrioides"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016531-00005",
+   "coltura": "frumento",
+   "colture": [
+    "frumento"
+   ],
+   "gruppo": null,
+   "avversita": "afidi",
+   "epoca": "trattamenti primaverili-estivi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "50 ml/hl (0,5 L/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "50 ml/hl (0,5 L/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "30 giorni su cereali",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Trattamenti: Massimo 3.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016531-00006",
+   "coltura": "frumento, orzo",
+   "colture": [
+    "frumento",
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "afidi vettori del nanismo giallo",
+   "epoca": "trattamenti autunnali, allo stadio di 1-3 foglie",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "50 ml/hl (0,5 litri/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "50 ml/hl (0,5 litri/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "30 giorni su cereali",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Trattamenti: Massimo 3.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016531-00007",
+   "coltura": "Pomodoro, Peperone, Melanzana, Cucurbitacee (Cetriolo, Zucchino)",
+   "colture": [
+    "cetriolo",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "nottue, mamestra, spodoptera, minatrice fogliare, afidi, dorifora, cimice verde, tripidi, aleurodidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "80 ml/hl (0,83 L/ha)",
+     "min": 0.83,
+     "max": 0.83,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "80 ml/hl (0,83 L/ha)",
+     "min": 80,
+     "max": 80,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3 giorni su ortive (pomodoro, peperone, melanzana, cetriolo, zucchino, melone, cocomero, zucca)",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Trattamenti: massimo 3 per anno.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Su peperone in campo, intervallo minimo tra le applicazioni di 14 giorni.",
+     "min": 14,
+     "max": null,
+     "condizione": "su peperone in campo"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Su peperone in serra, intervallo minimo tra le applicazioni di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": "su peperone in serra"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016531-00008",
+   "coltura": "Melone, Cocomero e Zucca",
+   "colture": [
+    "melone",
+    "cocomero",
+    "zucca"
+   ],
+   "gruppo": null,
+   "avversita": "nottue, mamestra, spodoptera, minatrice fogliare, afidi, dorifora, cimice verde, tripidi, aleurodidi",
+   "epoca": "applicazioni solo in campo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose 80 ml/hl (0.83 L/ha",
+     "min": 0.83,
+     "max": 0.83,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dose 80 ml/hl (0.83 L/ha",
+     "min": 80,
+     "max": 80,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3 giorni su ortive (pomodoro, peperone, melanzana, cetriolo, zucchino, melone, cocomero, zucca)",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Trattamenti: massimo 3 per anno.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016531-00009",
+   "coltura": "colza",
+   "colture": [
+    "colza"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 45 giorni prima della raccolta su colza",
+     "giorni": 45,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ALBAUGH TKI D.O.O",
+ "data_etichetta": "06/12/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16531",
+ "etichetta_id": "43745",
+ "data_download": "2026-12-18"
+}

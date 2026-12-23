@@ -1,0 +1,1111 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017398",
+ "nome_prodotto": "DOMITREL 400 CS",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017398-00001",
+   "coltura": "Agrumi",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "infestanti",
+   "epoca": "da post-raccolta fino ad inizio allegagione, in pre-emergenza delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Agrumi, Pomacee (Melo, Pero, Cotogno, Nespolo), Drupacee (Pesco, Nettarino, Albicocco, Ciliegio, Susino): 3 l/ha da post-raccolta fino ad inizio allegagione, in pre-emergenza delle infestanti.",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017398-00002",
+   "coltura": "Pomacee (Melo, Pero, Cotogno, Nespolo)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "infestanti",
+   "epoca": "da post-raccolta fino ad inizio allegagione, in pre-emergenza delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Agrumi, Pomacee (Melo, Pero, Cotogno, Nespolo), Drupacee (Pesco, Nettarino, Albicocco, Ciliegio, Susino): 3 l/ha da post-raccolta fino ad inizio allegagione, in pre-emergenza delle infestanti.",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017398-00003",
+   "coltura": "Drupacee (Pesco, Nettarino, Albicocco, Ciliegio, Susino)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "infestanti",
+   "epoca": "da post-raccolta fino ad inizio allegagione, in pre-emergenza delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Agrumi, Pomacee (Melo, Pero, Cotogno, Nespolo), Drupacee (Pesco, Nettarino, Albicocco, Ciliegio, Susino): 3 l/ha da post-raccolta fino ad inizio allegagione, in pre-emergenza delle infestanti.",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017398-00004",
+   "coltura": "Frutta a guscio (Mandorlo, Nocciolo, Castagno, Noce, Pistacchio)",
+   "colture": [
+    "mandorlo",
+    "nocciolo",
+    "castagno",
+    "noce",
+    "pistacchio"
+   ],
+   "gruppo": "frutta a guscio",
+   "avversita": "infestanti",
+   "epoca": "da post-raccolta fino ad inizio allegagione, in pre-emergenza delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Frutta a guscio (Mandorlo, Nocciolo, Castagno, Noce, Pistacchio): 3 l/ha da post-raccolta fino ad inizio allegagione, in pre-emergenza delle infestanti.",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017398-00005",
+   "coltura": "Vite (uve da vino e da tavola)",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti",
+   "epoca": "da post-raccolta fino a bottoni fiorali separati, in pre-emergenza delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Vite (uve da vino e da tavola): 3 l/ha da post-raccolta fino a bottoni fiorali separati, in pre-emergenza delle infestanti.",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017398-00006",
+   "coltura": "Fragola",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "in pre-trapianto o, durante il periodo invernale, in post-trapianto tra le file",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Fragola: 3 l/ha in pre-trapianto o, durante il periodo invernale, in post-trapianto tra le file.",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017398-00007",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "in pre-emergenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Patata: 3 l/ha in pre-emergenza",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017398-00008",
+   "coltura": "Carota",
+   "colture": [
+    "carota"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "in pre-emergenza o post-emergenza (3-4 foglie)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Carota: 2,5 l/ha in pre-emergenza o post-emergenza (3-4 foglie).",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017398-00009",
+   "coltura": "Aglio",
+   "colture": [
+    "aglio"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "in pre-trapianto (fino a un giorno prima), in pre-emergenza o in post-emergenza/post-trapianto (2-4 foglie)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Aglio, Scalogno, Cipolla (seminata e trapiantata), Porro: 2,5 l/ha in pre-trapianto (fino a un giorno prima), in pre-emergenza o in post-emergenza/post-trapianto (2-4 foglie).",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017398-00010",
+   "coltura": "Scalogno",
+   "colture": [
+    "scalogno"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "in pre-trapianto (fino a un giorno prima), in pre-emergenza o in post-emergenza/post-trapianto (2-4 foglie)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Aglio, Scalogno, Cipolla (seminata e trapiantata), Porro: 2,5 l/ha in pre-trapianto (fino a un giorno prima), in pre-emergenza o in post-emergenza/post-trapianto (2-4 foglie).",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017398-00011",
+   "coltura": "Cipolla (seminata e trapiantata)",
+   "colture": [
+    "cipolla"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "in pre-trapianto (fino a un giorno prima), in pre-emergenza o in post-emergenza/post-trapianto (2-4 foglie)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Aglio, Scalogno, Cipolla (seminata e trapiantata), Porro: 2,5 l/ha in pre-trapianto (fino a un giorno prima), in pre-emergenza o in post-emergenza/post-trapianto (2-4 foglie).",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017398-00012",
+   "coltura": "Porro",
+   "colture": [
+    "porro"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "in pre-trapianto (fino a un giorno prima), in pre-emergenza o in post-emergenza/post-trapianto (2-4 foglie)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Aglio, Scalogno, Cipolla (seminata e trapiantata), Porro: 2,5 l/ha in pre-trapianto (fino a un giorno prima), in pre-emergenza o in post-emergenza/post-trapianto (2-4 foglie).",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017398-00013",
+   "coltura": "Pomodoro",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "in pre-trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro, Melanzana, Peperone, Melone: 2,5 l/ha in pre-trapianto.",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017398-00014",
+   "coltura": "Melanzana",
+   "colture": [
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "in pre-trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro, Melanzana, Peperone, Melone: 2,5 l/ha in pre-trapianto.",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017398-00015",
+   "coltura": "Peperone",
+   "colture": [
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "in pre-trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro, Melanzana, Peperone, Melone: 2,5 l/ha in pre-trapianto.",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017398-00016",
+   "coltura": "Melone",
+   "colture": [
+    "melone"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "in pre-trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro, Melanzana, Peperone, Melone: 2,5 l/ha in pre-trapianto.",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017398-00017",
+   "coltura": "Cavoli (Cavoli a testa, Cavoli a infiorescenza, Cavoletti di Bruxelles)",
+   "colture": [
+    "cavoletti di bruxelles",
+    "cavolo cappuccio",
+    "cavolo verza",
+    "cavolfiore",
+    "cavolo broccolo"
+   ],
+   "gruppo": "cavoli",
+   "avversita": "",
+   "epoca": "in pre-trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Cavoli (Cavoli a testa, Cavoli a infiorescenza, Cavoletti di Bruxelles): 2,5 l/ha in pre-trapianto",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017398-00018",
+   "coltura": "Lattughe, Scarole, Cicorie (eccetto Witloof/Belga)",
+   "colture": [
+    "lattuga",
+    "scarola",
+    "cicoria"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "in pre-trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Lattughe, Scarole, Cicorie (eccetto Witloof/Belga): 2,5 l/ha in pre-trapianto",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017398-00019",
+   "coltura": "Carciofo",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "in pre-emergenza o pre-ricaccio o, su coltura in vegetazione, solo nelle interfile e intorno ai ceppi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Carciofo: 3 l/ha in pre-emergenza o pre-ricaccio o, su coltura in vegetazione, solo nelle interfile e intorno ai ceppi.",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017398-00020",
+   "coltura": "Leguminose (Fagioli e Fagiolini, Piselli, Fava, Favino, Cece, Lenticchia, Veccia, Lupino, Leguminose da foraggio)",
+   "colture": [
+    "fagiolo",
+    "fagiolino",
+    "pisello",
+    "fava",
+    "favino",
+    "cece",
+    "lenticchia",
+    "veccia",
+    "lupino",
+    "leguminose da foraggio"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "in pre-emergenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Leguminose (Fagioli e Fagiolini, Piselli, Fava, Favino, Cece, Lenticchia, Veccia, Lupino, Leguminose da foraggio): 2,5 l/ha in pre-emergenza",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017398-00021",
+   "coltura": "Soia",
+   "colture": [
+    "soia"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "in pre-emergenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Soia: 2,5 l/ha in pre-emergenza",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017398-00022",
+   "coltura": "Girasole",
+   "colture": [
+    "girasole"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "in pre-emergenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Girasole: 3 l/ha in pre-emergenza",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017398-00023",
+   "coltura": "Riso seminato in asciutta, compresi gli arginelli",
+   "colture": [
+    "riso seminato in asciutta",
+    "arginelli"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "in pre-emergenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Riso seminato in asciutta, compresi gli arginelli: 2,5 l/ha in pre-emergenza",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017398-00024",
+   "coltura": "Mais e Mais dolce",
+   "colture": [
+    "mais",
+    "mais dolce"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "in pre-emergenza o post-emergenza (2 foglie)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Mais e Mais dolce: 3 l/ha in pre-emergenza o post-emergenza (2 foglie)",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017398-00025",
+   "coltura": "Sorgo",
+   "colture": [
+    "sorgo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "in pre-emergenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Sorgo: 3 l/ha in pre-emergenza",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017398-00026",
+   "coltura": "Cereali",
+   "colture": [
+    "frumento tenero",
+    "frumento duro",
+    "orzo",
+    "avena",
+    "segale",
+    "triticale",
+    "farro"
+   ],
+   "gruppo": "cereali",
+   "avversita": "",
+   "epoca": "in pre-emergenza o post-emergenza prima di inizio accestimento",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Cereali: 2,5 l/ha in pre-emergenza o post-emergenza prima di inizio accestimento.",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017398-00027",
+   "coltura": "Tabacco",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "in pre-trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Tabacco: 3 l/ha in pre-trapianto",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017398-00028",
+   "coltura": "Tappeti erbosi",
+   "colture": [
+    "tappeti erbosi"
+   ],
+   "gruppo": "tappeti erbosi",
+   "avversita": "",
+   "epoca": "post-emergenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Applicare 2,5 l/ha in post-emergenza.",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017398-00029",
+   "coltura": "Piante ornamentali, Pioppo, Vivai",
+   "colture": [
+    "piante ornamentali",
+    "pioppo",
+    "vivai"
+   ],
+   "gruppo": "piante ornamentali",
+   "avversita": "",
+   "epoca": "durante la fase di dormienza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Piante ornamentali, Pioppo, Vivai: 3 l/ha durante la fase di dormienza",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ADAMA AGAN LTD",
+ "data_etichetta": "15/01/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17398",
+ "etichetta_id": "45931",
+ "data_download": "2026-11-24"
+}

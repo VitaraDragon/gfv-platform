@@ -1,0 +1,421 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "013698",
+ "nome_prodotto": "VIVANDO",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "013698-00001",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Uncinula necator)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Vite Oidio (Uncinula necator) 20-25 0,2-0,25",
+     "min": 0.2,
+     "max": 0.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Vite Oidio (Uncinula necator) 20-25 0,2-0,25",
+     "min": 20,
+     "max": 25,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "28 GIORNI PRIMA DELLA RACCOLTA NEL CASO DELLA VITE.",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Vite Oidio (Uncinula necator) 20-25 0,2-0,25 8 - 12 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Vite Oidio (Uncinula necator) 20-25 0,2-0,25 8 - 12 3",
+     "min": 8,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013698-00002",
+   "coltura": "Cetriolo, zucchino in pieno campo e serra",
+   "colture": [
+    "cetriolo",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Sphaerotheca fuliginea, Erysiphe cichoracearum)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Cetriolo, zucchino in pieno campo e serra Oidio 20 0,2",
+     "min": 0.2,
+     "max": 0.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Cetriolo, zucchino in pieno campo e serra Oidio 20 0,2",
+     "min": 20,
+     "max": 20,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 3 GIORNI PRIMA DELLA RACCOLTA NEL CASO DELLE COLTURE ORTICOLE",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Cetriolo, zucchino in pieno campo e serra 20 0,2 7 - 10 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Cetriolo, zucchino in pieno campo e serra 20 0,2 7 - 10 2",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013698-00003",
+   "coltura": "Cocomero, melone in pieno campo e serra",
+   "colture": [
+    "cocomero",
+    "melone"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Sphaerotheca fuliginea, Erysiphe cichoracearum)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Cocomero, melone in pieno campo e serra Oidio 20 0,2",
+     "min": 0.2,
+     "max": 0.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Cocomero, melone in pieno campo e serra Oidio 20 0,2",
+     "min": 20,
+     "max": 20,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 3 GIORNI PRIMA DELLA RACCOLTA NEL CASO DELLE COLTURE ORTICOLE",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Cocomero, melone in pieno campo e serra 20 0,2 7 - 10 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Cocomero, melone in pieno campo e serra 20 0,2 7 - 10 2",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013698-00004",
+   "coltura": "Pomodoro in pieno campo e serra",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Leveillula taurica)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro in pieno campo e serra Oidio 30 0,3",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro in pieno campo e serra Oidio 30 0,3",
+     "min": 30,
+     "max": 30,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 3 GIORNI PRIMA DELLA RACCOLTA NEL CASO DELLE COLTURE ORTICOLE",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro in pieno campo e serra 30 0,3 7 - 10 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro in pieno campo e serra 30 0,3 7 - 10 2",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013698-00005",
+   "coltura": "Melanzana, peperone in serra",
+   "colture": [
+    "melanzana",
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Leveillula taurica)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Melanzana, peperone in serra Oidio 30 0,3",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Melanzana, peperone in serra Oidio 30 0,3",
+     "min": 30,
+     "max": 30,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 3 GIORNI PRIMA DELLA RACCOLTA NEL CASO DELLE COLTURE ORTICOLE",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Melanzana, peperone in serra 30 0,3 7 - 10 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Melanzana, peperone in serra 30 0,3 7 - 10 2",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013698-00006",
+   "coltura": "Colture ornamentali e da fiore (in serra)",
+   "colture": [
+    "colture ornamentali",
+    "colture da fiore"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Podosphaera spp, Oidium spp, Erysiphe spp)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Colture ornamentali e da fiore (in serra) Oidio 25-75 0,25-0,75",
+     "min": 0.25,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Colture ornamentali e da fiore (in serra) Oidio 25-75 0,25-0,75",
+     "min": 25,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Colture ornamentali e da fiore (in serra) 25-75 0,25-0,75 7-12 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Colture ornamentali e da fiore (in serra) 25-75 0,25-0,75 7-12 2",
+     "min": 7,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013698-00007",
+   "coltura": "Funghi coltivati (in serra)",
+   "colture": [
+    "funghi coltivati"
+   ],
+   "gruppo": null,
+   "avversita": "Mal della tela (Dactylium Dendroïdes)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Funghi coltivati (in serra) Mal della tela 10 (1 mL/m2)",
+     "min": 10,
+     "max": 10,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "10 GIORNI PRIMA DELLA RACCOLTA NEL CASO DEI FUNGHI COLTIVATI",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Funghi coltivati (in serra) Mal della tela 10 (1 mL/m2) - 1",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BASF AGRICULTURAL SOLUTIONS ITALY S.R.L.",
+ "data_etichetta": "22/06/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 13698",
+ "etichetta_id": "47069",
+ "data_download": "2026-12-12"
+}

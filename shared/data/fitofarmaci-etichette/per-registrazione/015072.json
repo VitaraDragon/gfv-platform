@@ -1,0 +1,172 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "015072",
+ "nome_prodotto": "ALFIL",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "015072-00001",
+   "coltura": "AGRUMI (ARANCIO, LIMONE, POMPELMO, LIMETTA, MANDARINO, CLEMENTINO, POMELO, BERGAMOTTO, CEDRO, TANGERINO, CHINOTTO, ARANCIO AMARO, MAPO, TANGELO)",
+   "colture": [
+    "arancio",
+    "limone",
+    "pompelmo",
+    "limetta",
+    "mandarino",
+    "clementino",
+    "pomelo",
+    "bergamotto",
+    "cedro",
+    "tangerino",
+    "chinotto",
+    "arancio amaro",
+    "mapo",
+    "tangelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Phytophtora spp",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 250-300 g/hl d’acqua",
+     "min": 250,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 15 GIORNI PRIMA DELLA RACCOLTA PER AGRUMI E POMACEE",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "max 3 trattamenti per anno",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015072-00002",
+   "coltura": "VITE DA VINO",
+   "colture": [
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "Plasmopara viticola",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 250-300 g/hl d’acqua",
+     "min": 250,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "28 GIORNI PER UVE DA VINO",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare max 4 trattamenti per anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 10-14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015072-00003",
+   "coltura": "POMACEE",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Phytophtora spp",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 250-300 g/hl d’acqua",
+     "min": 250,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 15 GIORNI PRIMA DELLA RACCOLTA PER AGRUMI E POMACEE",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare max 3 trattamenti per anno",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  }
+ ],
+ "titolare": "INDUSTRIAS AFRASA S.A",
+ "data_etichetta": "21/09/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 15072",
+ "etichetta_id": "43047",
+ "data_download": "2026-12-22"
+}

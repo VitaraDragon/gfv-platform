@@ -9,7 +9,8 @@
    "id": "018022-00001",
    "coltura": "Frumento (tenero e duro)",
    "colture": [
-    "frumento"
+    "frumento tenero",
+    "frumento duro"
    ],
    "gruppo": null,
    "avversita": "Septoriosi (Septoria tritici, Leptosphaeria nodorum), Oidio (Blumeria graminis f.sp. tritici), Ruggine bruna (Puccinia recondita), Ruggine gialla (Puccinia striiformis f. sp. Tritici), Elmintosporiosi (Pyrenophora tritici repentis), Mal del piede (Monographella nivalis, Oculimacula yallundae, Oculimacula acuiformis), Fusariosi (Fusarium spp.)",
@@ -28,7 +29,16 @@
     }
    ],
    "dose_hl": [],
-   "carenza": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sospendere i trattamenti a fine fioritura (BBCH 69) per frumento, segale, spelta, triticale ed a inizio fioritura (BBCH 61) per orzo e avena.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "fine fioritura (BBCH 69)",
+     "testo": "fine fioritura (BBCH 69)"
+    }
+   ],
    "max_trattamenti": [
     {
      "pagina": 2,
@@ -64,7 +74,16 @@
     }
    ],
    "dose_hl": [],
-   "carenza": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sospendere i trattamenti a fine fioritura (BBCH 69) per frumento, segale, spelta, triticale ed a inizio fioritura (BBCH 61) per orzo e avena.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "inizio fioritura (BBCH 61)",
+     "testo": "inizio fioritura (BBCH 61)"
+    }
+   ],
    "max_trattamenti": [
     {
      "pagina": 2,
@@ -100,7 +119,16 @@
     }
    ],
    "dose_hl": [],
-   "carenza": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sospendere i trattamenti a fine fioritura (BBCH 69) per frumento, segale, spelta, triticale ed a inizio fioritura (BBCH 61) per orzo e avena.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "inizio fioritura (BBCH 61)",
+     "testo": "inizio fioritura (BBCH 61)"
+    }
+   ],
    "max_trattamenti": [
     {
      "pagina": 2,
@@ -136,7 +164,16 @@
     }
    ],
    "dose_hl": [],
-   "carenza": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sospendere i trattamenti a fine fioritura (BBCH 69) per frumento, segale, spelta, triticale ed a inizio fioritura (BBCH 61) per orzo e avena.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "fine fioritura (BBCH 69)",
+     "testo": "fine fioritura (BBCH 69)"
+    }
+   ],
    "max_trattamenti": [
     {
      "pagina": 2,
@@ -172,7 +209,16 @@
     }
    ],
    "dose_hl": [],
-   "carenza": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sospendere i trattamenti a fine fioritura (BBCH 69) per frumento, segale, spelta, triticale ed a inizio fioritura (BBCH 61) per orzo e avena.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "fine fioritura (BBCH 69)",
+     "testo": "fine fioritura (BBCH 69)"
+    }
+   ],
    "max_trattamenti": [
     {
      "pagina": 2,
@@ -208,7 +254,16 @@
     }
    ],
    "dose_hl": [],
-   "carenza": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sospendere i trattamenti a fine fioritura (BBCH 69) per frumento, segale, spelta, triticale ed a inizio fioritura (BBCH 61) per orzo e avena.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "fine fioritura (BBCH 69)",
+     "testo": "fine fioritura (BBCH 69)"
+    }
+   ],
    "max_trattamenti": [
     {
      "pagina": 2,

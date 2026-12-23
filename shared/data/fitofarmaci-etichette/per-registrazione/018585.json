@@ -1,0 +1,883 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018585",
+ "nome_prodotto": "SHENZI 200 SC",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018585-00001",
+   "coltura": "Melo e Pero",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Cydia pomonella, Adoxophyes orana, Argyrotaenia pulchellana, Pandemis spp, Ostrinia nubilialis, Cydia molesta e Popillia japonica",
+   "epoca": "nelle fasi fenologiche comprese fra l’allegagione e la maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "utilizzare 18-20 ml/hl (180-300 ml/ha)",
+     "min": 180,
+     "max": 300,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "utilizzare 18-20 ml/hl (180-300 ml/ha)",
+     "min": 18,
+     "max": 20,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Melo, pero, pesco, nettarine, albicocco, susino, melograno, patata: 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "su tutte le altre colture in etichetta (inclusa vite da tavola) il numero massimo di applicazioni consentite è di 2 per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare le applicazioni ad un intervallo di 12-14 giorni su pomacee e melograno",
+     "min": 12,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018585-00002",
+   "coltura": "Melo e Pero",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Phyllonorychter blancardella, Phyllonorychter corylifoliella, Leucoptera scitella",
+   "epoca": "nelle fasi fenologiche comprese fra l’allegagione e la maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "utilizzare 16-18 ml/hl (160-270 ml/ha)",
+     "min": 160,
+     "max": 270,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "utilizzare 16-18 ml/hl (160-270 ml/ha)",
+     "min": 16,
+     "max": 18,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Melo, pero, pesco, nettarine, albicocco, susino, melograno, patata: 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "su tutte le altre colture in etichetta (inclusa vite da tavola) il numero massimo di applicazioni consentite è di 2 per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare le applicazioni ad un intervallo di 12-14 giorni su pomacee e melograno",
+     "min": 12,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018585-00003",
+   "coltura": "Pesco, Nettarine, Albicocco, Susino",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "susino"
+   ],
+   "gruppo": null,
+   "avversita": "C. molesta, A. pulchellana, Cydia funebrana, Operophtera brumata, Popillia japonica",
+   "epoca": "nelle fasi fenologiche comprese fra l’accrescimento frutti e la maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Utilizzare 18-20 ml/hl (180-300 ml/ha)",
+     "min": 180,
+     "max": 300,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Utilizzare 18-20 ml/hl (180-300 ml/ha)",
+     "min": 18,
+     "max": 20,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Melo, pero, pesco, nettarine, albicocco, susino, melograno, patata: 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "su tutte le altre colture in etichetta (inclusa vite da tavola) il numero massimo di applicazioni consentite è di 2 per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "10-14 giorni su drupacee, noce, mandorlo, castagno e vite da tavola",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018585-00004",
+   "coltura": "Pesco, Nettarine, Albicocco, Susino",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "susino"
+   ],
+   "gruppo": null,
+   "avversita": "A. lineatella",
+   "epoca": "nelle fasi fenologiche comprese fra l’accrescimento frutti e la maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "16-20 ml/hl (160-300 ml/ha) per A. lineatella",
+     "min": 160,
+     "max": 300,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "16-20 ml/hl (160-300 ml/ha) per A. lineatella",
+     "min": 16,
+     "max": 20,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Melo, pero, pesco, nettarine, albicocco, susino, melograno, patata: 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "su tutte le altre colture in etichetta (inclusa vite da tavola) il numero massimo di applicazioni consentite è di 2 per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "10-14 giorni su drupacee, noce, mandorlo, castagno e vite da tavola",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018585-00005",
+   "coltura": "Vite da vino",
+   "colture": [
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "E. ambiguella, L. botrana, A. pulchellana, P. Vitegenella, C. gnidiella e Popillia japonica",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "15-18 ml/hl (150-270 ml/ha su vite da vino",
+     "min": 150,
+     "max": 270,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "utilizzare 15-18 ml/hl",
+     "min": 15,
+     "max": 18,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Vite da vino: 30 giorni",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su vite da vino e pistacchio effettuare 1 applicazione per anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018585-00006",
+   "coltura": "Vite da tavola",
+   "colture": [
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "E. ambiguella, L. botrana, A. pulchellana, P. Vitegenella, C. gnidiella e Popillia japonica",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "150-216 ml/ha su vite da tavola",
+     "min": 150,
+     "max": 216,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "utilizzare 15-18 ml/hl",
+     "min": 15,
+     "max": 18,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Vite da tavola: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "su tutte le altre colture in etichetta (inclusa vite da tavola) il numero massimo di applicazioni consentite è di 2 per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "10-14 giorni su drupacee, noce, mandorlo, castagno e vite da tavola",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018585-00007",
+   "coltura": "Noce",
+   "colture": [
+    "noce"
+   ],
+   "gruppo": null,
+   "avversita": "C. pomonella",
+   "epoca": "nelle fasi fenologiche comprese tra l’allegagione e la maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Utilizzare 18-20 ml/hl (180-300 ml/ha)",
+     "min": 180,
+     "max": 300,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Utilizzare 18-20 ml/hl (180-300 ml/ha)",
+     "min": 18,
+     "max": 20,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Noce, castagno, mandorlo, pistacchio: 21 giorni",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "su tutte le altre colture in etichetta (inclusa vite da tavola) il numero massimo di applicazioni consentite è di 2 per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "10-14 giorni su drupacee, noce, mandorlo, castagno e vite da tavola",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018585-00008",
+   "coltura": "Castagno (in coltura allevata)",
+   "colture": [
+    "castagno"
+   ],
+   "gruppo": null,
+   "avversita": "C. pomonella, C. fagiglandana e C. elephas",
+   "epoca": "nelle fasi fenologiche comprese tra l’allegagione e la maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Utilizzare 18-20 ml/hl (180-300 ml/ha)",
+     "min": 180,
+     "max": 300,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Utilizzare 18-20 ml/hl (180-300 ml/ha)",
+     "min": 18,
+     "max": 20,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Noce, castagno, mandorlo, pistacchio: 21 giorni",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "su tutte le altre colture in etichetta (inclusa vite da tavola) il numero massimo di applicazioni consentite è di 2 per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "10-14 giorni su drupacee, noce, mandorlo, castagno e vite da tavola",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018585-00009",
+   "coltura": "Mandorlo",
+   "colture": [
+    "mandorlo"
+   ],
+   "gruppo": null,
+   "avversita": "A. lineatella",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "utilizzare 18-20 ml/hl (180-300 ml/ha)",
+     "min": 180,
+     "max": 300,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "utilizzare 18-20 ml/hl (180-300 ml/ha)",
+     "min": 18,
+     "max": 20,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Noce, castagno, mandorlo, pistacchio: 21 giorni",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "su tutte le altre colture in etichetta (inclusa vite da tavola) il numero massimo di applicazioni consentite è di 2 per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "10-14 giorni su drupacee, noce, mandorlo, castagno e vite da tavola",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018585-00010",
+   "coltura": "Pistacchio",
+   "colture": [
+    "pistacchio"
+   ],
+   "gruppo": null,
+   "avversita": "C. pomonella, A. lineatella, Cryptobables gnidiella e Carpatolechia decorella",
+   "epoca": "nelle fasi fenologiche comprese tra l’allegagione e la maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Utilizzare 18-20 ml/hl (180-300 ml/ha)",
+     "min": 180,
+     "max": 300,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Utilizzare 18-20 ml/hl (180-300 ml/ha)",
+     "min": 18,
+     "max": 20,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Noce, castagno, mandorlo, pistacchio: 21 giorni",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su vite da vino e pistacchio effettuare 1 applicazione per anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018585-00011",
+   "coltura": "Melograno",
+   "colture": [
+    "melograno"
+   ],
+   "gruppo": null,
+   "avversita": "C. pomonella, Cryptoblabes gnidiella, Argyrotaenia pulchellana, Pandemis spp",
+   "epoca": "nelle fasi fenologiche comprese fra l’allegagione e la maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "utilizzare 18-20 ml/hl (180-300 ml/ha)",
+     "min": 180,
+     "max": 300,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "utilizzare 18-20 ml/hl (180-300 ml/ha)",
+     "min": 18,
+     "max": 20,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Melo, pero, pesco, nettarine, albicocco, susino, melograno, patata: 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "su tutte le altre colture in etichetta (inclusa vite da tavola) il numero massimo di applicazioni consentite è di 2 per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare le applicazioni ad un intervallo di 12-14 giorni su pomacee e melograno",
+     "min": 12,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018585-00012",
+   "coltura": "Arancio, limone, mandarino - Applicare solo su colture non ancora in produzione",
+   "colture": [
+    "arancio",
+    "limone",
+    "mandarino",
+    "applicare solo su colture non ancora in produzione"
+   ],
+   "gruppo": null,
+   "avversita": "P. citrella",
+   "epoca": "a partire dall’allungamento dei germogli",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Utilizzare 10-15 ml/hl (50-75 ml/ha)",
+     "min": 50,
+     "max": 75,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Utilizzare 10-15 ml/hl (50-75 ml/ha)",
+     "min": 10,
+     "max": 15,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "su tutte le altre colture in etichetta (inclusa vite da tavola) il numero massimo di applicazioni consentite è di 2 per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018585-00013",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Leptinotarsa decemlineata",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "utilizzare 50-60 ml/ha per il controllo di Leptinotarsa decemlineata",
+     "min": 50,
+     "max": 60,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Melo, pero, pesco, nettarine, albicocco, susino, melograno, patata: 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "su tutte le altre colture in etichetta (inclusa vite da tavola) il numero massimo di applicazioni consentite è di 2 per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "adottare un intervallo di 14-21 giorni dal primo trattamento",
+     "min": 14,
+     "max": 21,
+     "condizione": "seconda applicazione"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018585-00014",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "P. operculella",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Per il controllo di P. operculella utilizzare 125-175 ml/ha",
+     "min": 125,
+     "max": 175,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Melo, pero, pesco, nettarine, albicocco, susino, melograno, patata: 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "su tutte le altre colture in etichetta (inclusa vite da tavola) il numero massimo di applicazioni consentite è di 2 per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire a distanza di 8-14 giorni dal primo intervento",
+     "min": 8,
+     "max": 14,
+     "condizione": "seconda applicazione"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018585-00015",
+   "coltura": "Mais e Mais Dolce",
+   "colture": [
+    "mais",
+    "mais dolce"
+   ],
+   "gruppo": null,
+   "avversita": "O. nubilalis e lepidotteri nottuidi quali ad esempio H. armigera, S. exigua, S. littoralis, Sesamia spp. e per il controllo di Popillia japonica",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "utilizzare 100-150 ml/ha",
+     "min": 100,
+     "max": 150,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Mais e mais dolce: 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "su tutte le altre colture in etichetta (inclusa vite da tavola) il numero massimo di applicazioni consentite è di 2 per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire a distanza di 10-21 giorni",
+     "min": 10,
+     "max": 21,
+     "condizione": "seconda applicazione"
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "FMC AGRO ITALIA S.R.L.",
+ "data_etichetta": "06/07/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18585",
+ "etichetta_id": "46626",
+ "data_download": "2026-12-15"
+}

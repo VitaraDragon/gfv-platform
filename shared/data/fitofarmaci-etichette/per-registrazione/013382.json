@@ -1,0 +1,757 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "013382",
+ "nome_prodotto": "PERGADO SC®",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "013382-00001",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora Plasmopara viticola",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "50-60 0.5-0.6",
+     "min": 0.5,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "50-60 0.5-0.6",
+     "min": 50,
+     "max": 60,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 21 giorni prima della raccolta per vite e patata",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 4 trattamenti/anno (intervallo tra i trattamenti: 10-12 giorni)",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 4 trattamenti/anno (intervallo tra i trattamenti: 10-12 giorni)",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013382-00002",
+   "coltura": "POMODORO MELANZANA (pieno campo e serra)",
+   "colture": [
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Fitoftora Phytophthora infestans",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "60 0.6",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "60 0.6",
+     "min": 60,
+     "max": 60,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni per pomodoro, melanzana, melone, cocomero, zucca e lo zucchino.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 4 trattamenti/anno (intervallo tra i trattamenti: 7 giorni)",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 4 trattamenti/anno (intervallo tra i trattamenti: 7 giorni)",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013382-00003",
+   "coltura": "MELONE COCOMERO ZUCCA incluse colture portaseme (pieno campo e serra)",
+   "colture": [
+    "melone cocomero zucca incluse colture portaseme"
+   ],
+   "gruppo": null,
+   "avversita": "Pseudoperonospora Pseudoperonospora cubensis",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "60 0.6",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "60 0.6",
+     "min": 60,
+     "max": 60,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni per pomodoro, melanzana, melone, cocomero, zucca e lo zucchino.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 4 trattamenti/anno (intervallo tra i trattamenti: 7 giorni)",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 4 trattamenti/anno (intervallo tra i trattamenti: 7 giorni)",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013382-00004",
+   "coltura": "ZUCCHINO inclusa coltura portaseme (pieno campo e serra)",
+   "colture": [
+    "zucchino inclusa coltura portaseme"
+   ],
+   "gruppo": null,
+   "avversita": "Pseudoperonospora Pseudoperonospora cubensis",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "60 0.6",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "60 0.6",
+     "min": 60,
+     "max": 60,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni per pomodoro, melanzana, melone, cocomero, zucca e lo zucchino.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 4 trattamenti/anno (intervallo tra i trattamenti: 7 giorni)",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 4 trattamenti/anno (intervallo tra i trattamenti: 7 giorni)",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013382-00005",
+   "coltura": "PATATA (pieno campo)",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Fitoftora Phytophthora infestans",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "60 0.6",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "60 0.6",
+     "min": 60,
+     "max": 60,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 21 giorni prima della raccolta per vite e patata",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 6 trattamenti/anno (intervallo tra i trattamenti: 7 giorni)",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 6 trattamenti/anno (intervallo tra i trattamenti: 7 giorni)",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013382-00006",
+   "coltura": "LATTUGHE E INSALATE (incluse colture portaseme), SPINACI E SIMILI (pieno campo e serra)",
+   "colture": [
+    "lattuga",
+    "insalate incluse colture portaseme",
+    "spinacio",
+    "bietola da costa",
+    "bietola da foglia"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "Bremia Bremia lactucae Peronospora Peronospora spp.",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "60 0.6",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "60 0.6",
+     "min": 60,
+     "max": 60,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per lattughe ed insalate, spinaci e simili, erbe fresche, carciofo, e ravanello",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "In campo: massimo 2 trattamenti/anno con intervallo di 7 giorni tra un trattamento e il successivo",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "in campo"
+    },
+    {
+     "pagina": 1,
+     "citazione": "in serra: massimo 1 trattamento/anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": "in serra"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "In campo: massimo 2 trattamenti/anno con intervallo di 7 giorni tra un trattamento e il successivo",
+     "min": 7,
+     "max": 7,
+     "condizione": "in campo"
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "013382-00007",
+   "coltura": "ERBE FRESCHE *per basilico inclusa coltura portaseme (pieno campo e serra)",
+   "colture": [
+    "erbe fresche per basilico inclusa coltura portaseme"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora Peronospora spp. Plasmopara crustosa",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "- 0.6",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per lattughe ed insalate, spinaci e simili, erbe fresche, carciofo, e ravanello",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "In campo: massimo 2 trattamenti/anno con intervallo di 7 giorni tra un trattamento e il successivo",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "in campo"
+    },
+    {
+     "pagina": 1,
+     "citazione": "in serra: massimo 1 trattamento/anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": "in serra"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "In campo: massimo 2 trattamenti/anno con intervallo di 7 giorni tra un trattamento e il successivo",
+     "min": 7,
+     "max": 7,
+     "condizione": "in campo"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013382-00008",
+   "coltura": "CARCIOFO (pieno campo)",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora Bremia lactucae",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "60 0.6",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "60 0.6",
+     "min": 60,
+     "max": 60,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per lattughe ed insalate, spinaci e simili, erbe fresche, carciofo, e ravanello",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 trattamenti/anno (intervallo tra i trattamenti: 7 giorni)",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 trattamenti/anno (intervallo tra i trattamenti: 7 giorni)",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013382-00009",
+   "coltura": "CAVOLFIORE inclusa coltura portaseme (pieno campo)",
+   "colture": [
+    "cavolfiore inclusa coltura portaseme"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora Peronospora brassicae",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "75 0.6",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "75 0.6",
+     "min": 75,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni per cavolfiore e broccoli",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 trattamenti/anno (intervallo tra i trattamenti: 10 giorni)",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 trattamenti/anno (intervallo tra i trattamenti: 10 giorni)",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013382-00010",
+   "coltura": "CAVOLO BROCCOLO inclusa coltura portaseme (pieno campo)",
+   "colture": [
+    "cavolo broccolo inclusa coltura portaseme"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora Peronospora brassicae",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "75 0.6",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "75 0.6",
+     "min": 75,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni per cavolfiore e broccoli",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 trattamenti/anno (intervallo tra i trattamenti: 10 giorni)",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 trattamenti/anno (intervallo tra i trattamenti: 10 giorni)",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013382-00011",
+   "coltura": "RAVANELLO (pieno campo)",
+   "colture": [
+    "ravanello"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora Peronospora brassicae",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "100 0.6",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "100 0.6",
+     "min": 100,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per lattughe ed insalate, spinaci e simili, erbe fresche, carciofo, e ravanello",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 6 trattamenti/anno (pari a 2 trattamenti per ciclo colturale",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "pari a 2 trattamenti per ciclo colturale",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con intervallo di 7 giorni tra un trattamento e il successivo",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013382-00012",
+   "coltura": "TABACCO (pieno campo)",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora Peronospora tabacina",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "75 0.6",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "75 0.6",
+     "min": 75,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 3 trattamenti/anno (intervallo tra i trattamenti: 14 giorni)",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 3 trattamenti/anno (intervallo tra i trattamenti: 14 giorni)",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SYNGENTA ITALIA S.P.A.",
+ "data_etichetta": "29/08/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 13382",
+ "etichetta_id": "46794",
+ "data_download": "2026-11-23"
+}

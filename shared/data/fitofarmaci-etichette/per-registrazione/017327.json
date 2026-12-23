@@ -1,0 +1,341 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017327",
+ "nome_prodotto": "SHERPA 0,8 MG",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017327-00001",
+   "coltura": "Carota",
+   "colture": [
+    "carota"
+   ],
+   "gruppo": null,
+   "avversita": "Elateridi (Agriotes spp), Mosca della carota (Psila rosae)",
+   "epoca": "al momento della semina o del trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Carota Elateridi (Agriotes spp), Mosca della carota (Psila rosae) 12 kg/ha",
+     "min": 12,
+     "max": 12,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017327-00002",
+   "coltura": "Bietola rossa",
+   "colture": [
+    "barbabietola rossa"
+   ],
+   "gruppo": null,
+   "avversita": "Elateridi (Agriotes spp.)",
+   "epoca": "al momento della semina o del trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Bietola rossa Elateridi (Agriotes spp.) 12 kg/ha",
+     "min": 12,
+     "max": 12,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017327-00003",
+   "coltura": "Altri ortaggi a radice e tubero: Rafano, Sedano rapa, Pastinaca, Prezzemolo a grossa radice, Ravanelli, Rutabaga",
+   "colture": [
+    "rafano",
+    "sedano rapa",
+    "pastinaca",
+    "prezzemolo",
+    "ravanello",
+    "rutabaga"
+   ],
+   "gruppo": null,
+   "avversita": "Elateridi (Agriotes spp.), Mosca della carota (Psila rosae)",
+   "epoca": "al momento della semina o del trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Altri ortaggi a radice e tubero: Rafano, Sedano rapa, Pastinaca, Prezzemolo a grossa radice, Ravanelli, Rutabaga Elateridi (Agriotes spp.) Mosca della carota (Psila rosae) 12 kg/ha",
+     "min": 12,
+     "max": 12,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017327-00004",
+   "coltura": "Cavoli broccoli, Cavolfiori, Cavoli cappucci, Cavoletti di Bruxelles",
+   "colture": [
+    "cavolo broccolo",
+    "cavolfiore",
+    "cavolo cappuccio",
+    "cavoletti di bruxelles"
+   ],
+   "gruppo": null,
+   "avversita": "Elateridi (Agriotes spp.), Mosca delle radici (Delia radicum)",
+   "epoca": "al momento della semina o del trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Cavoli broccoli, Cavolfiori, Cavoli cappucci, Cavoletti di Bruxelles Elateridi (Agriotes spp.) Mosca delle radici (Delia radicum) 12 kg/ha",
+     "min": 12,
+     "max": 12,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017327-00005",
+   "coltura": "Pomodoro, Melanzana",
+   "colture": [
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Elateridi (Agriotes spp.), Nottue (Agrotis spp.)",
+   "epoca": "al momento della semina o del trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro, Melanzana Elateridi (Agriotes spp.), Nottue (Agrotis spp.) 12 kg/ha",
+     "min": 12,
+     "max": 12,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017327-00006",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Elateridi (Agriotes spp)",
+   "epoca": "al momento della semina o del trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Patata Elateridi (Agriotes spp) 24 kg/ha",
+     "min": 24,
+     "max": 24,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017327-00007",
+   "coltura": "Aglio, Cipolla, Scalogno",
+   "colture": [
+    "aglio",
+    "cipolla",
+    "scalogno"
+   ],
+   "gruppo": null,
+   "avversita": "Elateridi (Agriotes spp.), Mosca delle cipolle (Delia antiqua)",
+   "epoca": "al momento della semina o del trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Aglio, Cipolla, Scalogno Elateridi (Agriotes spp.) Mosca delle cipolle (Delia antiqua) 12 kg/ha",
+     "min": 12,
+     "max": 12,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017327-00008",
+   "coltura": "Melone, Cocomero, Cetriolo, Zucchino, Zucca",
+   "colture": [
+    "melone",
+    "cocomero",
+    "cetriolo",
+    "zucchino",
+    "zucca"
+   ],
+   "gruppo": null,
+   "avversita": "Elateridi (Agriotes spp.), Nottue (Agrotis spp.)",
+   "epoca": "al momento della semina o del trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Melone, Cocomero, Cetriolo, Zucchino, Zucca Elateridi (Agriotes spp.), Nottue (Agrotis spp.) 12 kg/ha",
+     "min": 12,
+     "max": 12,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017327-00009",
+   "coltura": "Colza",
+   "colture": [
+    "colza"
+   ],
+   "gruppo": null,
+   "avversita": "Elateridi (Agriotes spp.), Mosca delle radici (Delia brassicae), Altica della colza (Psylliodes chrysocephala)",
+   "epoca": "al momento della semina o del trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Colza Elateridi (Agriotes spp.) Mosca delle radici (Delia brassicae) Altica della colza (Psylliodes chrysocephala) 12 kg/ha",
+     "min": 12,
+     "max": 12,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017327-00010",
+   "coltura": "Tabacco, Cotone",
+   "colture": [
+    "tabacco",
+    "cotone"
+   ],
+   "gruppo": null,
+   "avversita": "Elateridi (Agriotes spp.), Nottue (Agrotis spp.)",
+   "epoca": "al momento della semina o del trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Tabacco, Cotone Elateridi (Agriotes spp.), Nottue (Agrotis spp.) 12 kg/ha",
+     "min": 12,
+     "max": 12,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017327-00011",
+   "coltura": "Tappeti erbosi e prati ornamentali",
+   "colture": [
+    "tappeti erbosi",
+    "prati",
+    "ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Elateridi (Agriotes spp.), Nottue (Agrotis spp.), Maggiolino (melolontha melolontha), Tipula (Tipula spp.)",
+   "epoca": "al momento della semina o del trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Tappeti erbosi e prati ornamentali Elateridi (Agriotes spp.), Nottue (Agrotis spp.) Maggiolino (melolontha melolontha), Tipula (Tipula spp.) 12 kg/ha",
+     "min": 12,
+     "max": 12,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SBM DEVELOPPEMENT S.A.S.",
+ "data_etichetta": "18/05/2021",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17327",
+ "etichetta_id": "36711",
+ "data_download": "2026-11-23"
+}

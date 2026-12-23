@@ -1,0 +1,718 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "015052",
+ "nome_prodotto": "KAIMO® SORBIE",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "015052-00001",
+   "coltura": "Arancio, Mandarino, Clementino",
+   "colture": [
+    "arancio",
+    "mandarino",
+    "clementino"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (A. citricola etc.), Mosca della frutta (C. capitata), Cimici, Cicaline e Cocciniglie (A. auranti etc.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "150/300 g/ha",
+     "min": 150,
+     "max": 300,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "15-20 g/hl",
+     "min": 15,
+     "max": 20,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Arancio, Mandarino, Clementino, Pesco, Albicocco, Nettarina 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare per ciclo colturale, al massimo 1 trattamento per Frumento, Orzo, Colza e 2 applicazioni su tutte le altre colture.",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015052-00002",
+   "coltura": "Pesco, Nettarina, Albicocco",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Myzus persicae etc.), Lepidotteri (C. molesta, C. funebrana e A. lineatella), Frankliniella occidentalis, altri Tripidi (T. major, T. meridionalis etc.), Mosca della frutta (C. capitata), Forbicina (Forficula auricularia) e Cicaline",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "150/300 g/ha",
+     "min": 150,
+     "max": 300,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "20-30 g/hl",
+     "min": 20,
+     "max": 30,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Arancio, Mandarino, Clementino, Pesco, Albicocco, Nettarina 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare per ciclo colturale, al massimo 1 trattamento per Frumento, Orzo, Colza e 2 applicazioni su tutte le altre colture.",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015052-00003",
+   "coltura": "Melo, Pero",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi su foglie non accartocciate (D. plantaginea, E. lanigerum, A. pomi), Psille (C. pyri, C. melanomeura, C. costalis), Microlepidotteri prima della comparsa delle mine (C. scitella e Lithocolletis spp.), Carpocapsa (C. pomonella), Cydia molesta, Lepidotteri ricamatori (Pandemis spp., Eulia pulchellana, Archips spp., Adoxophyes spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "100/300 g/ha",
+     "min": 100,
+     "max": 300,
+     "unita": "g/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "Per il controllo dei lepidotteri applicare 250/300 g/ha",
+     "min": 250,
+     "max": 300,
+     "unita": "g/ha",
+     "condizione": "Per il controllo dei lepidotteri"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "15-30 g/hl",
+     "min": 15,
+     "max": 30,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Vite, Melo, Pero 9 giorni",
+     "giorni": 9,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare per ciclo colturale, al massimo 1 trattamento per Frumento, Orzo, Colza e 2 applicazioni su tutte le altre colture.",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015052-00004",
+   "coltura": "Mandorlo, Nocciolo, Noce, Pistacchio",
+   "colture": [
+    "mandorlo",
+    "nocciolo",
+    "noce",
+    "pistacchio"
+   ],
+   "gruppo": null,
+   "avversita": "Adulti e le forme larvali esterne dell'agrilo (Agrilus viridis), maggiolino (Melolontha melolontha), cimici ed afidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "150/300 g/ha",
+     "min": 150,
+     "max": 300,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "20-30 g/hl",
+     "min": 20,
+     "max": 30,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Olivo, Barbabietola da zucchero, Medica, Mandorlo, Nocciolo, Noce, Pistacchio 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare per ciclo colturale, al massimo 1 trattamento per Frumento, Orzo, Colza e 2 applicazioni su tutte le altre colture.",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015052-00005",
+   "coltura": "Uva da tavola e da vino",
+   "colture": [
+    "vite da tavola",
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "Tignole (L. botrana e C. ambiguella), contro sigaraio della vite (B. betulae), cicaline (E. vitis, Z. rhamni, S. titanus), mosca (C. capitata), popillia (Popillia japonica) e Frankliniella occidentalis",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "150/300 g/ha",
+     "min": 150,
+     "max": 300,
+     "unita": "g/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "Per il controllo delle tignole e Frankliniella applicare 300 g/ha",
+     "min": 300,
+     "max": 300,
+     "unita": "g/ha",
+     "condizione": "Per il controllo delle tignole e Frankliniella"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "20-30 g/hl",
+     "min": 20,
+     "max": 30,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Vite, Melo, Pero 9 giorni",
+     "giorni": 9,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare per ciclo colturale, al massimo 1 trattamento per Frumento, Orzo, Colza e 2 applicazioni su tutte le altre colture.",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015052-00006",
+   "coltura": "Olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola (P. oleae), mosca (B. oleae), cocciniglie (S. oleae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "150/300 g/ha",
+     "min": 150,
+     "max": 300,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "15-20 g/hl",
+     "min": 15,
+     "max": 20,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Olivo, Barbabietola da zucchero, Medica, Mandorlo, Nocciolo, Noce, Pistacchio 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare per ciclo colturale, al massimo 1 trattamento per Frumento, Orzo, Colza e 2 applicazioni su tutte le altre colture.",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015052-00007",
+   "coltura": "Pomodoro, Melanzana, Patata, Fagiolino, Fagiolo, Pisello (tutte le colture in pieno campo ed in serra), Melone, Anguria, Zucchino",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "patata",
+    "fagiolino",
+    "fagiolo",
+    "pisello",
+    "melone",
+    "cocomero",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi su foglie non accartocciate (A.gossypii, A. fabae, B. brassicae, B. asparagi, M. persicae, B. cardui, H. lactucae, N. ribisnigri, M. euphorbiae etc.), tripidi (T. tabaci, T. angusticeps, F. occidentalis e F. intonsa), dorifora (L. decemlineata), mosca bianca, (T. vaporariorum), piralidi ( O. nubilalis etc.), nottue defogliatrici (M. brassicae, M. oleracea, G. xanthenes, Pieris spp., Heliothis spp., Spodoptera spp. etc.), tignola della patata (P. operculella)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "150/300 g/ha",
+     "min": 150,
+     "max": 300,
+     "unita": "g/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "Contro piralidi, nottue, spodoptera e lepidotteri applicare 300 g/ha",
+     "min": 300,
+     "max": 300,
+     "unita": "g/ha",
+     "condizione": "Contro piralidi, nottue, spodoptera e lepidotteri"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "20-30 g/hl",
+     "min": 20,
+     "max": 30,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Pomodoro, Melanzana, Fagiolo, Fagiolino, Pisello, Patata, Zucchino, Melone, Anguria 3 giorni",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare per ciclo colturale, al massimo 1 trattamento per Frumento, Orzo, Colza e 2 applicazioni su tutte le altre colture.",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015052-00008",
+   "coltura": "Barbabietola da zucchero",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi su foglie non accartocciate (es. A. fabae, M. persicae, etc.), altica (C. tibialis), cleono (T. mendicus), lisso (Lixus junci) nottue defogliatrici allo scoperto (es. Mamestra brassicae etc.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "100/300 g/ha",
+     "min": 100,
+     "max": 300,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "20-50 g/hl",
+     "min": 20,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Olivo, Barbabietola da zucchero, Medica, Mandorlo, Nocciolo, Noce, Pistacchio 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare per ciclo colturale, al massimo 1 trattamento per Frumento, Orzo, Colza e 2 applicazioni su tutte le altre colture.",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015052-00009",
+   "coltura": "Mais, Sorgo, Frumento, Orzo, Lino",
+   "colture": [
+    "mais",
+    "sorgo",
+    "frumento",
+    "orzo",
+    "lino"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Sitobion spp., Rhopalosiphum spp), cecidomia (H. equestris), piralide (O. nubilalis), cimici, lema, nottue allo scoperto (es. Sesamia spp., Agrotis spp.)., Diabrotica virgifera e zabro gobbo (Z. tenebrioides)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "150/300 g/ha",
+     "min": 150,
+     "max": 300,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "30-50 g/hl",
+     "min": 30,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Mais, Sorgo 60 giorni",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": "Mais, Sorgo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Lino 35 giorni",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": "Lino"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Frumento, Orzo, Colza 28 giorni",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": "Frumento, Orzo"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare per ciclo colturale, al massimo 1 trattamento per Frumento, Orzo, Colza e 2 applicazioni su tutte le altre colture.",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": "Frumento, Orzo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Effettuare per ciclo colturale, al massimo 1 trattamento per Frumento, Orzo, Colza e 2 applicazioni su tutte le altre colture.",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": "Mais, Sorgo, Lino"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015052-00010",
+   "coltura": "Colza, Erba medica",
+   "colture": [
+    "colza",
+    "erba medica"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi su foglie non accartocciate (Aphis fabae), nottue allo scoperto (es. Agrotis spp.), meligete, Apion e Fitonomo",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "100/150 g/ha",
+     "min": 100,
+     "max": 150,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "20-25 g/hl",
+     "min": 20,
+     "max": 25,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Frumento, Orzo, Colza 28 giorni",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": "Colza"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Olivo, Barbabietola da zucchero, Medica, Mandorlo, Nocciolo, Noce, Pistacchio 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": "Erba medica"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare per ciclo colturale, al massimo 1 trattamento per Frumento, Orzo, Colza e 2 applicazioni su tutte le altre colture.",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": "Colza"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Effettuare per ciclo colturale, al massimo 1 trattamento per Frumento, Orzo, Colza e 2 applicazioni su tutte le altre colture.",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": "Erba medica"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015052-00011",
+   "coltura": "Colture floreali e Ornamentali",
+   "colture": [
+    "floreali",
+    "ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (es. M. rosae, A. fabae, A. viburni), tripidi (T. tabaci, T. angusticeps, F. occidentalis, F. intonsa), mosca bianca (T. vaporariorum), bega del garofano su larve esposte (E. acerbella), altri lepidotteri defogliatori (C. pronubana, H. cunea, Tortrix viridana etc.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "200/300 g/ha",
+     "min": 200,
+     "max": 300,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "20-30 g/hl",
+     "min": 20,
+     "max": 30,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare per ciclo colturale, al massimo 1 trattamento per Frumento, Orzo, Colza e 2 applicazioni su tutte le altre colture.",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015052-00012",
+   "coltura": "Pioppo in vivaio e giovani impianti forestali in vivaio",
+   "colture": [
+    "pioppo in vivaio",
+    "giovani impianti forestali in vivaio"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Macrosiphum rosae, Aphis fabae, Aphis viburni, Aphis craccivora, Eucallipterus tiliae), contro processionaria (Thaumetopoea processionea e T. pityocampa), altri lepidotteri defogliatori (Cacoecimorpha pronubana, Hyphantria cunea, Tortrix viridana, Lymantria dispar etc.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "200/300 g/ha",
+     "min": 200,
+     "max": 300,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "20-30 g/hl",
+     "min": 20,
+     "max": 30,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare per ciclo colturale, al massimo 1 trattamento per Frumento, Orzo, Colza e 2 applicazioni su tutte le altre colture.",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "NUFARM ITALIA S.R.L.",
+ "data_etichetta": "22/07/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 15052",
+ "etichetta_id": "43388",
+ "data_download": "2026-12-16"
+}

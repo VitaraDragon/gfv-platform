@@ -1,0 +1,557 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018530",
+ "nome_prodotto": "WEEDMASTER® PRO 540",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018530-00001",
+   "coltura": "Tutte le colture in pieno campo, inclusi: Ortaggi a frutto (Pomodoro, Melanzana, Peperone), Ortaggi a radice e a tubero (Barba di becco, Bietola rossa o da orto, Carota, Cicoria da radice, Navone o rutabaga, Patata, Patata dolce, Rapa, Ravanello, Pastinaca, Scorzonera, Prezzemolo a grossa radice, Sedano rapa, Rafano e Topinambur), Ortaggi a bulbo (Cipolla, cipolline, aglio, scalogno), Ortaggi a stelo (Asparago, Carciofo, Cardo, Finocchio, Porro, Rabarbaro, Sedano), Legumi (Cece, Cicerchia, Fagiolino, Fagiolo, Fava, Lenticchia, Favino, Lupino, Pisello, Taccole o Pisello mangiatutto, Edamame o Fagiolo di soia), Colture oleaginose (Arachide, Canapa, Cartamo, Colza, Cotone, Girasole, Lino, Ravizzone, Ricino, Senape, Sesamo, Soia), Cereali (Mais, Sorgo, Riso, Frumento, Orzo, Avena, Farro, Grano saraceno, Miglio, Panico, Scagliola, Segale, Triticale), Barbabietola da zucchero",
+   "colture": [
+    "tutte le colture",
+    "inclusi",
+    "ortaggi a frutto",
+    "barba di becco",
+    "barbabietola rossa",
+    "bietola da orto",
+    "carota",
+    "cicoria da radice",
+    "rutabaga",
+    "navone",
+    "patata",
+    "patata dolce",
+    "rapa",
+    "ravanello",
+    "pastinaca",
+    "scorzonera",
+    "prezzemolo",
+    "sedano rapa",
+    "rafano",
+    "topinambur",
+    "cipolla",
+    "cipollina",
+    "aglio",
+    "scalogno",
+    "asparago",
+    "carciofo",
+    "cardo",
+    "finocchio",
+    "porro",
+    "rabarbaro",
+    "sedano",
+    "colture oleaginose",
+    "mais",
+    "sorgo",
+    "riso",
+    "frumento",
+    "orzo",
+    "avena",
+    "farro",
+    "grano saraceno",
+    "miglio",
+    "panico",
+    "scagliola",
+    "segale",
+    "triticale",
+    "barbabietola da zucchero",
+    "fagiolo",
+    "fagiolino",
+    "pisello",
+    "fava",
+    "cece",
+    "lenticchia"
+   ],
+   "gruppo": "legumi",
+   "avversita": "",
+   "epoca": "Pre-semina o pre-trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,3 - 4",
+     "min": 1.3,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "Pre-semina o pre-trapianto"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "INTERVALLO DI SICUREZZA: Non previsto, rispettare comunque lo stadio previsto.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "018530-00002",
+   "coltura": "Tutte le colture in pieno campo, inclusi: Ortaggi a frutto (Pomodoro, Melanzana, Peperone), Ortaggi a radice e a tubero (Barba di becco, Bietola rossa o da orto, Carota, Cicoria da radice, Navone o rutabaga, Patata, Patata dolce, Rapa, Ravanello, Pastinaca, Scorzonera, Prezzemolo a grossa radice, Sedano rapa, Rafano e Topinambur), Ortaggi a bulbo (Cipolla, cipolline, aglio, scalogno), Ortaggi a stelo (Asparago, Carciofo, Cardo, Finocchio, Porro, Rabarbaro, Sedano), Legumi (Cece, Cicerchia, Fagiolino, Fagiolo, Fava, Lenticchia, Favino, Lupino, Pisello, Taccole o Pisello mangiatutto, Edamame o Fagiolo di soia), Colture oleaginose (Arachide, Canapa, Cartamo, Colza, Cotone, Girasole, Lino, Ravizzone, Ricino, Senape, Sesamo, Soia), Cereali (Mais, Sorgo, Riso, Frumento, Orzo, Avena, Farro, Grano saraceno, Miglio, Panico, Scagliola, Segale, Triticale), Barbabietola da zucchero",
+   "colture": [
+    "tutte le colture",
+    "inclusi",
+    "ortaggi a frutto",
+    "barba di becco",
+    "barbabietola rossa",
+    "bietola da orto",
+    "carota",
+    "cicoria da radice",
+    "rutabaga",
+    "navone",
+    "patata",
+    "patata dolce",
+    "rapa",
+    "ravanello",
+    "pastinaca",
+    "scorzonera",
+    "prezzemolo",
+    "sedano rapa",
+    "rafano",
+    "topinambur",
+    "cipolla",
+    "cipollina",
+    "aglio",
+    "scalogno",
+    "asparago",
+    "carciofo",
+    "cardo",
+    "finocchio",
+    "porro",
+    "rabarbaro",
+    "sedano",
+    "colture oleaginose",
+    "mais",
+    "sorgo",
+    "riso",
+    "frumento",
+    "orzo",
+    "avena",
+    "farro",
+    "grano saraceno",
+    "miglio",
+    "panico",
+    "scagliola",
+    "segale",
+    "triticale",
+    "barbabietola da zucchero",
+    "fagiolo",
+    "fagiolino",
+    "pisello",
+    "fava",
+    "cece",
+    "lenticchia"
+   ],
+   "gruppo": "legumi",
+   "avversita": "",
+   "epoca": "Pre-emergenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,3 - 2",
+     "min": 1.3,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "Pre-emergenza"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "INTERVALLO DI SICUREZZA: Non previsto, rispettare comunque lo stadio previsto.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "018530-00003",
+   "coltura": "Set-a-side / Terreno a riposo",
+   "colture": [
+    "set",
+    "side",
+    "terreno a riposo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "prima della semina (da primavera ad autunno)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,3 - 3,33",
+     "min": 1.3,
+     "max": 3.33,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "INTERVALLO DI SICUREZZA: Non previsto, rispettare comunque lo stadio previsto.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018530-00004",
+   "coltura": "Stoppie (cereali, colza, mais ecc.)",
+   "colture": [
+    "colza",
+    "mais",
+    "frumento tenero",
+    "frumento duro",
+    "orzo",
+    "avena",
+    "segale",
+    "triticale",
+    "farro"
+   ],
+   "gruppo": "cereali",
+   "avversita": "",
+   "epoca": "dopo la raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,3 - 4",
+     "min": 1.3,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "INTERVALLO DI SICUREZZA: Non previsto, rispettare comunque lo stadio previsto.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "018530-00005",
+   "coltura": "Pomacee (Melo, Pero, Melo cotogno, Melo selvatico, Nespolo, Nespolo del Giappone, Nashi, Sorbo domestico, Azzeruolo), Drupacee (Albicocco, Ciliegio, Nettarino, Pesco, Susino, Amareno, Mirabolano, Mandorlo), Frutta a guscio (noce, nocciolo, castagno, pino da pinoli, pistacchio, noce di pecan), Agrumi (Arancio, Bergamotto, Arancio amaro, Chinotto, Mandarino, Clementino, Kumquat, Tangerino, Limone, Cedro, Lime, Pomelo, Pompelmo, Tangelo), Olivo (solo frutti raccolti dalla pianta), Actinidia, Vite.",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo",
+    "azzeruolo",
+    "melo selvatico",
+    "nespolo nashi",
+    "sorbo domestico"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "",
+   "epoca": "primavera – estate",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,3 - 2,66",
+     "min": 1.3,
+     "max": 2.66,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "INTERVALLO DI SICUREZZA: Non previsto, rispettare comunque lo stadio previsto.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo due trattamenti per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018530-00006",
+   "coltura": "Prati e pascoli: eliminazione e rinnovo.",
+   "colture": [
+    "prati",
+    "pascoli",
+    "eliminazione",
+    "rinnovo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "prima di seminare quella nuova",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "4",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "INTERVALLO DI SICUREZZA: Non previsto, rispettare comunque lo stadio previsto.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018530-00007",
+   "coltura": "Prati e pascoli",
+   "colture": [
+    "prati",
+    "pascoli"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Maggio-Agosto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "2,66 - 4",
+     "min": 2.66,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 3,
+     "citazione": "In applicazioni localizzate applicare al massimo 2,66 l/ha",
+     "min": 2.66,
+     "max": 2.66,
+     "unita": "l/ha",
+     "condizione": "applicazioni localizzate"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "INTERVALLO DI SICUREZZA: Non previsto, rispettare comunque lo stadio previsto.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018530-00008",
+   "coltura": "Vivai di piante arboree (alberi ornamentali e conifere) durante il periodo di crescita attiva (maggio-settembre) o quando la crescita è dormiente (periodo autunnale)",
+   "colture": [
+    "vivai di piante arboree durante il periodo di crescita attiva",
+    "quando la crescita",
+    "dormiente"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "5",
+     "min": 5,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "durante il periodo di crescita attiva (maggio-settembre)"
+    },
+    {
+     "pagina": 3,
+     "citazione": "2",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "quando la vegetazione è quiescente"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "INTERVALLO DI SICUREZZA: Non previsto, rispettare comunque lo stadio previsto.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018530-00009",
+   "coltura": "Vivai di piante arboree (alberi ornamentali e conifere) durante il periodo di crescita attiva (maggio-settembre) per applicazioni di pulizia completa.",
+   "colture": [
+    "vivai di piante arboree durante il periodo di crescita attiva per applicazioni di pulizia completa"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "maggio-settembre",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "5 - 6,66",
+     "min": 5,
+     "max": 6.66,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "INTERVALLO DI SICUREZZA: Non previsto, rispettare comunque lo stadio previsto.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018530-00010",
+   "coltura": "USO NON AGRICOLO: Canali di irrigazione ed argini di canali",
+   "colture": [
+    "uso non agricolo",
+    "canali di irrigazione",
+    "argini di canali"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "INTERVALLO DI SICUREZZA: Non previsto, rispettare comunque lo stadio previsto.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018530-00011",
+   "coltura": "USO NON AGRICOLO: Aree rurali non destinate alle colture agrarie.",
+   "colture": [
+    "uso non agricolo",
+    "aree rurali non destinate alle colture agrarie"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "durante la crescita attiva delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "2 - 5,33",
+     "min": 2,
+     "max": 5.33,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "INTERVALLO DI SICUREZZA: Non previsto, rispettare comunque lo stadio previsto.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "NUFARM ITALIA S.R.L.",
+ "data_etichetta": "17/12/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18530",
+ "etichetta_id": "45458",
+ "data_download": "2026-11-19"
+}

@@ -1,0 +1,1606 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016780",
+ "nome_prodotto": "SERENADE ASO",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016780-00001",
+   "coltura": "Vite (uva da tavola e da vino)",
+   "colture": [
+    "vite da tavola",
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "muffa grigia (Botrytis cinerea), marciume acido",
+   "epoca": "dallo stadio di inizio fioritura fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 4 L/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "per un massimo di 4 trattamenti per anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "L’intervallo minimo tra le applicazioni deve essere di almeno 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016780-00002",
+   "coltura": "Kaki, melograno e fico",
+   "colture": [
+    "kaki",
+    "melograno",
+    "fico"
+   ],
+   "gruppo": null,
+   "avversita": "muffa grigia (Botrytis cinerea)",
+   "epoca": "dallo stadio di inizio fioritura fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 4 L/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "per un massimo di 4 trattamenti per anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "L’intervallo minimo tra le applicazioni deve essere di almeno 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016780-00003",
+   "coltura": "Kaki",
+   "colture": [
+    "kaki"
+   ],
+   "gruppo": null,
+   "avversita": "batteriosi del kaki (Pseudomonas spp.)",
+   "epoca": "dallo stadio di sviluppo delle foglie fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 4-8 L/ha",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "per un massimo di 6 trattamenti per anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "L’intervallo minimo tra le applicazioni deve essere di almeno 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016780-00004",
+   "coltura": "Melo, pero e nespolo",
+   "colture": [
+    "melo",
+    "pero",
+    "nespolo"
+   ],
+   "gruppo": null,
+   "avversita": "colpo di fuoco (Erwinia amylovora), maculatura bruna del pero (Stemphylium vesicarium)",
+   "epoca": "dallo stadio di inizio fioritura fino a completo sviluppo dei frutti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 4-8 L/ha",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "per un massimo di 6 trattamenti per anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "almeno 3 giorni per utilizzi contro colpo di fuoco",
+     "min": 3,
+     "max": null,
+     "condizione": "contro colpo di fuoco"
+    },
+    {
+     "pagina": 1,
+     "citazione": "di almeno 5 giorni contro maculatura bruna del pero",
+     "min": 5,
+     "max": null,
+     "condizione": "contro maculatura bruna del pero"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016780-00005",
+   "coltura": "Pesco, nettarino, albicocco, ciliegio, susino, mandorlo, noce, nocciolo, pistacchio",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino",
+    "mandorlo",
+    "noce",
+    "nocciolo",
+    "pistacchio"
+   ],
+   "gruppo": null,
+   "avversita": "moniliosi (Monilinia sp.), batteriosi (Xanthomonas sp.)",
+   "epoca": "dallo stadio di pre-fioritura fino a pre-raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 4-8 L/ha",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "per un massimo di 6 trattamenti per anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "L’intervallo minimo tra le applicazioni deve essere di almeno 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016780-00006",
+   "coltura": "Agrumi",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "batteriosi (Xanthomonas sp.)",
+   "epoca": "dallo stadio di pre-fioritura fino a pre-raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 4-8 L/ha",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "per un massimo di 6 trattamenti per anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "L’intervallo minimo tra le applicazioni deve essere di almeno 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "016780-00007",
+   "coltura": "Kiwi",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "batteriosi (Pseudomonas syringae actinidiae) e botrite (Botrytis cinerea)",
+   "epoca": "dallo stadio di sviluppo delle foglie fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 4-8 L/ha",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "per un massimo di 6 trattamenti per anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "L’intervallo minimo tra le applicazioni deve essere di almeno 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016780-00008",
+   "coltura": "Olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "occhio di pavone (Cycloconium oleaginum), lebbra (Colletotrichum gloeosporioides) e rogna (Pseudomonas savastanoi)",
+   "epoca": "dallo stadio di sviluppo delle foglie fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 4-8 L/ha",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "per un massimo di 6 trattamenti per anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "L’intervallo minimo tra le applicazioni deve essere di almeno 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016780-00009",
+   "coltura": "Lattughe e insalate, erbe fresche e fiori commestibili e cavoli",
+   "colture": [
+    "lattuga",
+    "erbe fresche",
+    "fiori commestibili",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione",
+    "cavolfiore",
+    "cavolo broccolo",
+    "cavolo cappuccio",
+    "cavolo verza",
+    "cavoletti di bruxelles"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "muffa grigia (Botrytis cinerea) e marciume del colletto (Sclerotinia sp.)",
+   "epoca": "dallo stadio di 3 foglie vere (da emergenza cotiledoni in serra) fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 4-8 L/ha",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": "applicazioni fogliari"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "per un massimo di 6 trattamenti per ciclo colturale",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "L’intervallo minimo tra le applicazioni deve essere di almeno 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "016780-00010",
+   "coltura": "Lattughe e insalate, erbe fresche e fiori commestibili e cavoli",
+   "colture": [
+    "lattuga",
+    "erbe fresche",
+    "fiori commestibili",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione",
+    "cavolfiore",
+    "cavolo broccolo",
+    "cavolo cappuccio",
+    "cavolo verza",
+    "cavoletti di bruxelles"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "marciume del colletto (Sclerotinia sp.), rizottoniosi (Rhizoctonia solani)",
+   "epoca": "fino allo stadio di 3 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 5 L/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "irrorazione al terreno"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1 irrorazione al terreno per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "016780-00011",
+   "coltura": "Ravanello",
+   "colture": [
+    "ravanello"
+   ],
+   "gruppo": null,
+   "avversita": "marciume del colletto (Sclerotinia sp.)",
+   "epoca": "dallo stadio di 3 foglie vere (da emergenza cotiledoni in serra) fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 4-8 L/ha",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": "applicazioni fogliari"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "per un massimo di 6 trattamenti per ciclo colturale",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "L’intervallo minimo tra le applicazioni deve essere di almeno 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016780-00012",
+   "coltura": "Ravanello",
+   "colture": [
+    "ravanello"
+   ],
+   "gruppo": null,
+   "avversita": "marciume del colletto (Sclerotinia sp.), rizottoniosi (Rhizoctonia solani)",
+   "epoca": "fino allo stadio di 3 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 5 L/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "irrorazione al terreno"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1 irrorazione al terreno per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016780-00013",
+   "coltura": "Fragola, frutti di piante arbustive e altra piccola frutta e bacche",
+   "colture": [
+    "fragola",
+    "frutti di piante arbustive",
+    "altra piccola frutta",
+    "altra bacche"
+   ],
+   "gruppo": null,
+   "avversita": "muffa grigia (Botrytis cinerea)",
+   "epoca": "dallo stadio di pre-fioritura fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 4-8 L/ha",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "per un massimo di 6 trattamenti per anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "L’intervallo minimo tra le applicazioni deve essere di almeno 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016780-00014",
+   "coltura": "Pomodoro, peperone, melanzana",
+   "colture": [
+    "pomodoro",
+    "peperone",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "muffa grigia (Botrytis cinerea), batteriosi (Pseudomonas sp., Xanthomonas sp.), alternariosi (Alternaria spp. - in campo)",
+   "epoca": "da 3 foglie vere fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 4-8 L/ha",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "per un massimo di 6 trattamenti per ciclo colturale",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "L’intervallo minimo tra le applicazioni deve essere di almeno 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016780-00015",
+   "coltura": "Pomodoro, peperone, melanzana",
+   "colture": [
+    "pomodoro",
+    "peperone",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "fusariosi (Fusarium oxysporum sp.)",
+   "epoca": "da semina/pre-trapianto a 3 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 10 L/ha",
+     "min": 10,
+     "max": 10,
+     "unita": "l/ha",
+     "condizione": "applicazione al terreno"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1 applicazione al terreno mediante irrorazione o irrigazione a goccia per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016780-00016",
+   "coltura": "Cetriolo",
+   "colture": [
+    "cetriolo"
+   ],
+   "gruppo": null,
+   "avversita": "muffa grigia (Botrytis cinerea)",
+   "epoca": "da 3 foglie vere fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 4-8 L/ha",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "per un massimo di 6 trattamenti per ciclo colturale",
+     "numero": 6,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "L’intervallo minimo tra le applicazioni deve essere di almeno 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016780-00017",
+   "coltura": "Melone, Cocomero, Zucchino",
+   "colture": [
+    "melone",
+    "cocomero",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "muffa grigia (Botrytis cinerea), cancro gommoso (Didymella bryoniae)",
+   "epoca": "da 3 foglie vere fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 4-8 L/ha",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "per un massimo di 6 trattamenti per anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "L’intervallo minimo tra le applicazioni deve essere di almeno 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016780-00018",
+   "coltura": "Melone, Cetriolo, Cocomero, Zucchino",
+   "colture": [
+    "melone",
+    "cetriolo",
+    "cocomero",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "fusariosi (Fusarium oxysporum)",
+   "epoca": "da semina/pre trapianto a 3 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 10 L/ha",
+     "min": 10,
+     "max": 10,
+     "unita": "l/ha",
+     "condizione": "applicazione al terreno"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "per un massimo di 1 trattamento per anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016780-00019",
+   "coltura": "Legumi freschi e da granella, sedano e finocchio, carota",
+   "colture": [
+    "legumi freschi",
+    "legumi da granella",
+    "sedano",
+    "finocchio",
+    "carota"
+   ],
+   "gruppo": null,
+   "avversita": "sclerotinia (Sclerotinia sp.)",
+   "epoca": "da 5 foglie vere fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 4-8 L/ha",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "per un massimo di 6 trattamenti per anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "L’intervallo minimo tra le applicazioni deve essere di almeno 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016780-00020",
+   "coltura": "Colza",
+   "colture": [
+    "colza"
+   ],
+   "gruppo": null,
+   "avversita": "muffa bianca (Sclerotinia sp.)",
+   "epoca": "dallo stadio di inizio fioritura fino a fine fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 2 L/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "per un massimo di 2 trattamenti per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "L’intervallo minimo tra le applicazioni deve essere di almeno 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016780-00021",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "rizottoniosi (Rhizoctonia solani)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 5 L/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "nel solco di semina"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016780-00022",
+   "coltura": "Barbabietola da zucchero",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "cercosporiosi (Cercospora beticola), oidio (Erysiphe betae)",
+   "epoca": "dallo stadio di sviluppo della rosetta fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 4 L/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "per un massimo di 4 trattamenti per anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "L’intervallo minimo tra le applicazioni deve essere di almeno 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016780-00023",
+   "coltura": "Carciofo",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "marciumi dei capolini (Botrytis cinerea)",
+   "epoca": "dallo stadio di formazione dei capolini fino a pre-raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 4-8 L/ha",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "per un massimo di 6 trattamenti per anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "L’intervallo minimo tra le applicazioni deve essere di almeno 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016780-00024",
+   "coltura": "Carciofo",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "marciume del colletto (Sclerotinia sp.)",
+   "epoca": "dallo stadio di 3 foglie vere fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "alla dose di 4-8 L/ha",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": "applicazioni fogliari"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "per un massimo di 6 trattamenti per anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "L’intervallo minimo tra le applicazioni deve essere di almeno 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016780-00025",
+   "coltura": "Carciofo",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "marciume del colletto (Sclerotinia sp., Rhizoctonia solani)",
+   "epoca": "fino allo stadio di 3 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "alla dose di 5 L/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "irrorazione al terreno"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "per un massimo di 1 irrorazione al terreno per anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016780-00026",
+   "coltura": "Carciofo",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "cercosporiosi (Cercospora sp.)",
+   "epoca": "dallo stadio di sviluppo del capolino fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "alla dose di 4 L/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "per un massimo di 4 trattamenti per anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "L’intervallo minimo tra le applicazioni deve essere di almeno 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016780-00027",
+   "coltura": "Riso",
+   "colture": [
+    "riso"
+   ],
+   "gruppo": null,
+   "avversita": "brusone (Pyricularia oryzae) ed elmintosporiosi (Cochliobolus miyabeanus)",
+   "epoca": "dallo stadio di allungamento del culmo principale fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "alla dose di 4-8 L/ha",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "per un massimo di 6 trattamenti per anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "L’intervallo minimo tra le applicazioni deve essere di almeno 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016780-00028",
+   "coltura": "Ornamentali e rose",
+   "colture": [
+    "ornamentali",
+    "rosa"
+   ],
+   "gruppo": null,
+   "avversita": "oidio (Oidium spp., Microsphaera spp., Sphaerotheca pannosa)",
+   "epoca": "da 3 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "alla dose di 5 L/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "per un massimo di 6 trattamenti per anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "L’intervallo minimo tra le applicazioni deve essere di almeno 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016780-00029",
+   "coltura": "Frumento (tenero e duro), Segale, Triticale",
+   "colture": [
+    "frumento tenero",
+    "frumento duro",
+    "segale",
+    "triticale"
+   ],
+   "gruppo": null,
+   "avversita": "septoriosi (Septoria tritici, Leptosphaeria nodorum), oidio (Erysiphe graminis f.sp. tritici)",
+   "epoca": "tra lo stadio di inizio accestimento e fine fioritura (stadi BBCH 20-69)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "alla dose di 2 L/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "per un massimo di 5 trattamenti per anno",
+     "numero": 5,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "L’intervallo minimo tra le applicazioni deve essere di almeno 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016780-00030",
+   "coltura": "Frumento (tenero e duro), Segale, Triticale",
+   "colture": [
+    "frumento tenero",
+    "frumento duro",
+    "segale",
+    "triticale"
+   ],
+   "gruppo": null,
+   "avversita": "fusariosi (Fusarium sp.)",
+   "epoca": "tra lo stadio di inizio spigatura e fine fioritura (stadi BBCH 55-69)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "alla dose di 2 L/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Intervallo pre-raccolta: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "per un massimo di 2 trattamenti per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "L’intervallo minimo tra le applicazioni deve essere di almeno 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BAYER CROPSCIENCE S.R.L.",
+ "data_etichetta": "08/09/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16780",
+ "etichetta_id": "47159",
+ "data_download": "2026-12-12"
+}

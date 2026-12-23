@@ -1,0 +1,1608 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "009342",
+ "nome_prodotto": "COMETIX SC",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "009342-00001",
+   "coltura": "AGRUMI",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Afidi e Mosca degli agrumi, Aleurodidi, Cocciniglie",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "AGRUMI (1 solo trattamento): contro Afidi e Mosca degli agrumi, Aleurodidi, Cocciniglie: 70-87 ml/hl.",
+     "min": 70,
+     "max": 87,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "agrumi, mandorlo, frumento, barbabietola da zucchero: 30 giorni",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "AGRUMI (1 solo trattamento)",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "009342-00002",
+   "coltura": "FRUTTIFERI (Melo, Pero, Albicocco, Pesco, Ciliegio, Susino)",
+   "colture": [
+    "melo",
+    "pero",
+    "albicocco",
+    "pesco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "fruttiferi",
+   "avversita": "neanidi di Cocciniglia S. Josè, Psilla, Cidia e Anarsia",
+   "epoca": "in trattamenti estivi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "contro neanidi di Cocciniglia S. Josè in trattamenti estivi, Psilla, Cidia e Anarsia: 90 ml/hl.",
+     "min": 90,
+     "max": 90,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "aglio, cipolla, porro, foglie di sedano, patata, cavoli di Bruxelles, carota, olivo da olio, ciliegio, susino, pero, lattuga: 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "su Ciliegio, Susino, Pero"
+    },
+    {
+     "pagina": 2,
+     "citazione": "altre colture: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "su Melo, Albicocco, Pesco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "su Ciliegio e Susino 3 trattamenti ogni 14 giorni",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "su Ciliegio e Susino"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "su Ciliegio e Susino 3 trattamenti ogni 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": "su Ciliegio e Susino"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00003",
+   "coltura": "FRUTTIFERI (Melo, Pero, Albicocco, Pesco, Ciliegio, Susino)",
+   "colture": [
+    "melo",
+    "pero",
+    "albicocco",
+    "pesco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "fruttiferi",
+   "avversita": "Carpocapsa",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "contro Carpocapsa: 60 ml/hl.",
+     "min": 60,
+     "max": 60,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "aglio, cipolla, porro, foglie di sedano, patata, cavoli di Bruxelles, carota, olivo da olio, ciliegio, susino, pero, lattuga: 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "su Ciliegio, Susino, Pero"
+    },
+    {
+     "pagina": 2,
+     "citazione": "altre colture: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "su Melo, Albicocco, Pesco"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00004",
+   "coltura": "FRUTTIFERI (Melo, Pero, Albicocco, Pesco, Ciliegio, Susino)",
+   "colture": [
+    "melo",
+    "pero",
+    "albicocco",
+    "pesco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "fruttiferi",
+   "avversita": "Capua, Cacoecia, Microlepidotteri minatori di melo e pero, Antonomo, Maggiolini, Tentredine",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "contro Capua, Cacoecia, Microlepidotteri minatori di melo e pero, Antonomo, Maggiolini, Tentredine: 60-90 ml/hl.",
+     "min": 60,
+     "max": 90,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "aglio, cipolla, porro, foglie di sedano, patata, cavoli di Bruxelles, carota, olivo da olio, ciliegio, susino, pero, lattuga: 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "su Ciliegio, Susino, Pero"
+    },
+    {
+     "pagina": 2,
+     "citazione": "altre colture: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "su Melo, Albicocco, Pesco"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00005",
+   "coltura": "FRUTTIFERI (Melo, Pero, Albicocco, Pesco, Ciliegio, Susino)",
+   "colture": [
+    "melo",
+    "pero",
+    "albicocco",
+    "pesco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "fruttiferi",
+   "avversita": "Afide verde del melo, Afidi del pesco, Tripidi e Mosca della frutta",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "contro Afide verde del melo, Afidi del pesco, Tripidi e Mosca della frutta: 70-90 ml/hl.",
+     "min": 70,
+     "max": 90,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "aglio, cipolla, porro, foglie di sedano, patata, cavoli di Bruxelles, carota, olivo da olio, ciliegio, susino, pero, lattuga: 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "su Ciliegio, Susino, Pero"
+    },
+    {
+     "pagina": 2,
+     "citazione": "altre colture: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "su Melo, Albicocco, Pesco"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00006",
+   "coltura": "FRUTTIFERI (Melo, Pero, Albicocco, Pesco, Ciliegio, Susino)",
+   "colture": [
+    "melo",
+    "pero",
+    "albicocco",
+    "pesco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "fruttiferi",
+   "avversita": "Aromia bungii di Albicocco, Pesco, Ciliegio, Susino",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "contro Aromia bungii di Albicocco, Pesco, Ciliegio, Susino: 60-90 ml/hl.",
+     "min": 60,
+     "max": 90,
+     "unita": "ml/hl",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "In interventi localizzati al tronco: 200 ml/hl.",
+     "min": 200,
+     "max": 200,
+     "unita": "ml/hl",
+     "condizione": "In interventi localizzati al tronco"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "aglio, cipolla, porro, foglie di sedano, patata, cavoli di Bruxelles, carota, olivo da olio, ciliegio, susino, pero, lattuga: 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "su Ciliegio, Susino, Pero"
+    },
+    {
+     "pagina": 2,
+     "citazione": "altre colture: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "su Melo, Albicocco, Pesco"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00007",
+   "coltura": "FRUTTIFERI (Melo, Pero, Albicocco, Pesco, Ciliegio, Susino)",
+   "colture": [
+    "melo",
+    "pero",
+    "albicocco",
+    "pesco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "fruttiferi",
+   "avversita": "Drosophila suzukii di ciliegio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "contro Drosophila suzukii di ciliegio: 80 ml/hl.",
+     "min": 80,
+     "max": 80,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "aglio, cipolla, porro, foglie di sedano, patata, cavoli di Bruxelles, carota, olivo da olio, ciliegio, susino, pero, lattuga: 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "su Ciliegio"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00008",
+   "coltura": "FRUTTIFERI (Melo, Pero, Albicocco, Pesco, Ciliegio, Susino)",
+   "colture": [
+    "melo",
+    "pero",
+    "albicocco",
+    "pesco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "fruttiferi",
+   "avversita": "Bactrocera dorsalis",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "contro Bactrocera dorsalis: 80 ml/hl",
+     "min": 80,
+     "max": 80,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "aglio, cipolla, porro, foglie di sedano, patata, cavoli di Bruxelles, carota, olivo da olio, ciliegio, susino, pero, lattuga: 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "su Ciliegio, Susino, Pero"
+    },
+    {
+     "pagina": 2,
+     "citazione": "altre colture: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "su Melo, Albicocco, Pesco"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00009",
+   "coltura": "FRUTTIFERI (Melo, Pero, Albicocco, Pesco, Ciliegio, Susino)",
+   "colture": [
+    "melo",
+    "pero",
+    "albicocco",
+    "pesco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "fruttiferi",
+   "avversita": "Halyomorpha halys",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "contro Halyomorpha halys: 80 ml/hl",
+     "min": 80,
+     "max": 80,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "aglio, cipolla, porro, foglie di sedano, patata, cavoli di Bruxelles, carota, olivo da olio, ciliegio, susino, pero, lattuga: 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "su Ciliegio, Susino, Pero"
+    },
+    {
+     "pagina": 2,
+     "citazione": "altre colture: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "su Melo, Albicocco, Pesco"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00010",
+   "coltura": "MANDORLO",
+   "colture": [
+    "mandorlo"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Myzus p., Hyalopterus pruni), Cidia e Antonomo (Anthonomus amydgali)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "contro Afidi (Myzus p., Hyalopterus pruni), Cidia e Antonomo (Anthonomus amydgali): 70-87 ml/hl.",
+     "min": 70,
+     "max": 87,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "agrumi, mandorlo, frumento, barbabietola da zucchero: 30 giorni",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "MANDORLO (3 trattamenti ogni 14 giorni)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "MANDORLO (3 trattamenti ogni 14 giorni)",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00011",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Cicaline, Tignole, Afidi, Sigaraio, Nottue, Piralide, Popillia japonica",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "VITE: contro Cicaline, Tignole, Afidi, Sigaraio, Nottue, Piralide, Popillia japonica: 70-90 ml/hl.",
+     "min": 70,
+     "max": 90,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "altre colture: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00012",
+   "coltura": "OLIVO (da olio e da tavola)",
+   "colture": [
+    "olivo",
+    "olivo da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "Mosca dell'olivo, Tignola dell'olivo, Cocciniglia m. g. di pepe, Tripide",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "OLIVO (da olio e da tavola): contro Mosca dell'olivo, Tignola dell'olivo, Cocciniglia m. g. di pepe, Tripide: 80-90 ml/hl",
+     "min": 80,
+     "max": 90,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "aglio, cipolla, porro, foglie di sedano, patata, cavoli di Bruxelles, carota, olivo da olio, ciliegio, susino, pero, lattuga: 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "Olivo da olio"
+    },
+    {
+     "pagina": 2,
+     "citazione": "altre colture: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "Olivo da tavola"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Olivo da Olio 3 trattamenti ogni 14 giorni",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "Olivo da Olio"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Olivo da Olio 3 trattamenti ogni 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": "Olivo da Olio"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00013",
+   "coltura": "CAVOLI A INFIORESCENZA (broccoli e cavolfiori), CETRIOLO (in campo ed in serra), FAGIOLO, FAGIOLINO, FAVA, FRAGOLA (in campo ed in serra), INSALATE (escluso lattuga scarola/indivia a foglie larghe e baby leaf di cicoria, spinacio e bietola da foglia), MELANZANA (in campo ed in serra), PISELLO, PORRO, POMODORO (in serra), RUCOLA, FOGLIE DI SEDANO, ZUCCHINO (in campo ed in serra), ZUCCA (in campo ed in serra)",
+   "colture": [
+    "cavolo broccolo",
+    "cavolfiore"
+   ],
+   "gruppo": null,
+   "avversita": "Altiche, Cavolaia, Dorifora, Nottue, Tentredine, Tripidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "contro Altiche, Cavolaia, Dorifora, Nottue, Tentredine, Tripidi: 60-70 ml/hl;",
+     "min": 60,
+     "max": 70,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "aglio, cipolla, porro, foglie di sedano, patata, cavoli di Bruxelles, carota, olivo da olio, ciliegio, susino, pero, lattuga: 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "su Porro, Foglie di sedano"
+    },
+    {
+     "pagina": 2,
+     "citazione": "altre colture: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "su Cavoli a infiorescenza, Cetriolo, Fagiolo, Fagiolino, Fava, Fragola, Insalate, Melanzana, Pisello, Pomodoro in serra, Rucola, Zucchino, Zucca"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3 trattamenti ogni 7-14 giorni;",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "3 trattamenti ogni 7-14 giorni;",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00014",
+   "coltura": "CAVOLI A INFIORESCENZA (broccoli e cavolfiori), CETRIOLO (in campo ed in serra), FAGIOLO, FAGIOLINO, FAVA, FRAGOLA (in campo ed in serra), INSALATE (escluso lattuga scarola/indivia a foglie larghe e baby leaf di cicoria, spinacio e bietola da foglia), MELANZANA (in campo ed in serra), PISELLO, PORRO, POMODORO (in serra), RUCOLA, FOGLIE DI SEDANO, ZUCCHINO (in campo ed in serra), ZUCCA (in campo ed in serra)",
+   "colture": [
+    "cavolo broccolo",
+    "cavolfiore"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Aleurodidi, Casside, Cimici, Criocera, Depressaria, Mosca, Piralide, Cavallette",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "contro Afidi, Aleurodidi, Casside, Cimici, Criocera, Depressaria, Mosca, Piralide, Cavallette: 80-90 ml/hl.",
+     "min": 80,
+     "max": 90,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "aglio, cipolla, porro, foglie di sedano, patata, cavoli di Bruxelles, carota, olivo da olio, ciliegio, susino, pero, lattuga: 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "su Porro, Foglie di sedano"
+    },
+    {
+     "pagina": 2,
+     "citazione": "altre colture: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "su Cavoli a infiorescenza, Cetriolo, Fagiolo, Fagiolino, Fava, Fragola, Insalate, Melanzana, Pisello, Pomodoro in serra, Rucola, Zucchino, Zucca"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3 trattamenti ogni 7-14 giorni;",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "3 trattamenti ogni 7-14 giorni;",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00015",
+   "coltura": "C. DI BRUXELLES, LATTUGA",
+   "colture": [
+    "lattuga",
+    "c di bruxelles"
+   ],
+   "gruppo": null,
+   "avversita": "Altiche, Cavolaia, Dorifora, Nottue, Tentredine, Tripidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "contro Altiche, Cavolaia, Dorifora, Nottue, Tentredine, Tripidi: 60-70 ml/hl;",
+     "min": 60,
+     "max": 70,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "aglio, cipolla, porro, foglie di sedano, patata, cavoli di Bruxelles, carota, olivo da olio, ciliegio, susino, pero, lattuga: 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "C. DI BRUXELLES, LATTUGA: massimo 2 trattamenti ogni 7 giorni;",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "C. DI BRUXELLES, LATTUGA: massimo 2 trattamenti ogni 7 giorni;",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00016",
+   "coltura": "C. DI BRUXELLES, LATTUGA",
+   "colture": [
+    "lattuga",
+    "c di bruxelles"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Aleurodidi, Casside, Cimici, Criocera, Depressaria, Mosca, Piralide, Cavallette",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "contro Afidi, Aleurodidi, Casside, Cimici, Criocera, Depressaria, Mosca, Piralide, Cavallette: 80-90 ml/hl.",
+     "min": 80,
+     "max": 90,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "aglio, cipolla, porro, foglie di sedano, patata, cavoli di Bruxelles, carota, olivo da olio, ciliegio, susino, pero, lattuga: 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "C. DI BRUXELLES, LATTUGA: massimo 2 trattamenti ogni 7 giorni;",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "C. DI BRUXELLES, LATTUGA: massimo 2 trattamenti ogni 7 giorni;",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00017",
+   "coltura": "CAROTA, POMODORO (in campo), MELONE, CIPOLLA, AGLIO, PATATA, PEPERONE",
+   "colture": [
+    "carota",
+    "pomodoro",
+    "melone",
+    "cipolla",
+    "aglio",
+    "patata",
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Altiche, Cavolaia, Dorifora, Nottue, Tentredine, Tripidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "contro Altiche, Cavolaia, Dorifora, Nottue, Tentredine, Tripidi: 60-70 ml/hl;",
+     "min": 60,
+     "max": 70,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "aglio, cipolla, porro, foglie di sedano, patata, cavoli di Bruxelles, carota, olivo da olio, ciliegio, susino, pero, lattuga: 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "su Aglio, Cipolla, Carota, Patata"
+    },
+    {
+     "pagina": 2,
+     "citazione": "altre colture: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "su Pomodoro in campo, Melone, Peperone"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "CAROTA, POMODORO (in campo), MELONE, CIPOLLA, AGLIO, PATATA, PEPERONE: 3 trattamenti ogni 14 giorni;",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "CAROTA, POMODORO (in campo), MELONE, CIPOLLA, AGLIO, PATATA, PEPERONE: 3 trattamenti ogni 14 giorni;",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00018",
+   "coltura": "CAROTA, POMODORO (in campo), MELONE, CIPOLLA, AGLIO, PATATA, PEPERONE",
+   "colture": [
+    "carota",
+    "pomodoro",
+    "melone",
+    "cipolla",
+    "aglio",
+    "patata",
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Aleurodidi, Casside, Cimici, Criocera, Depressaria, Mosca, Piralide, Cavallette",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "contro Afidi, Aleurodidi, Casside, Cimici, Criocera, Depressaria, Mosca, Piralide, Cavallette: 80-90 ml/hl.",
+     "min": 80,
+     "max": 90,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "aglio, cipolla, porro, foglie di sedano, patata, cavoli di Bruxelles, carota, olivo da olio, ciliegio, susino, pero, lattuga: 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "su Aglio, Cipolla, Carota, Patata"
+    },
+    {
+     "pagina": 2,
+     "citazione": "altre colture: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "su Pomodoro in campo, Melone, Peperone"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "CAROTA, POMODORO (in campo), MELONE, CIPOLLA, AGLIO, PATATA, PEPERONE: 3 trattamenti ogni 14 giorni;",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "CAROTA, POMODORO (in campo), MELONE, CIPOLLA, AGLIO, PATATA, PEPERONE: 3 trattamenti ogni 14 giorni;",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00019",
+   "coltura": "ASPARAGO (solo interventi post raccolta)",
+   "colture": [
+    "asparago"
+   ],
+   "gruppo": null,
+   "avversita": "Altiche, Cavolaia, Dorifora, Nottue, Tentredine, Tripidi",
+   "epoca": "post raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "contro Altiche, Cavolaia, Dorifora, Nottue, Tentredine, Tripidi: 60-70 ml/hl;",
+     "min": 60,
+     "max": 70,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "altre colture: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ASPARAGO (solo interventi post raccolta): massimo 2 trattamenti ogni 7-14 giorni;",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ASPARAGO (solo interventi post raccolta): massimo 2 trattamenti ogni 7-14 giorni;",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00020",
+   "coltura": "ASPARAGO (solo interventi post raccolta)",
+   "colture": [
+    "asparago"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Aleurodidi, Casside, Cimici, Criocera, Depressaria, Mosca, Piralide, Cavallette",
+   "epoca": "post raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "contro Afidi, Aleurodidi, Casside, Cimici, Criocera, Depressaria, Mosca, Piralide, Cavallette: 80-90 ml/hl.",
+     "min": 80,
+     "max": 90,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "altre colture: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ASPARAGO (solo interventi post raccolta): massimo 2 trattamenti ogni 7-14 giorni;",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ASPARAGO (solo interventi post raccolta): massimo 2 trattamenti ogni 7-14 giorni;",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00021",
+   "coltura": "FRUMENTO, ORZO, MAIS",
+   "colture": [
+    "frumento",
+    "orzo",
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "Piralide, Diabrotica del mais, Popillia japonica di mais, Afidi, Cimici, Nottue, Tripidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "contro Piralide, Diabrotica del mais, Popillia japonica di mais, Afidi, Cimici, Nottue, Tripidi: 0,6-0,8 l/ha.",
+     "min": 0.6,
+     "max": 0.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "agrumi, mandorlo, frumento, barbabietola da zucchero: 30 giorni",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": "su Frumento"
+    },
+    {
+     "pagina": 2,
+     "citazione": "altre colture: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "su Orzo e Mais"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "FRUMENTO (3 trattamenti ogni 14 giorni)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "su Frumento"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "FRUMENTO (3 trattamenti ogni 14 giorni)",
+     "min": 14,
+     "max": null,
+     "condizione": "su Frumento"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00022",
+   "coltura": "COTONE (solo uso tessile)",
+   "colture": [
+    "cotone"
+   ],
+   "gruppo": null,
+   "avversita": "Cicalina, Nottue, Piralide, Tripidi, Lygus",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "COTONE (solo uso tessile): contro Cicalina, Nottue, Piralide, Tripidi, Lygus: 0,6 l/ha.",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "cotone, erba medica: 15 giorni",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00023",
+   "coltura": "ERBA MEDICA",
+   "colture": [
+    "erba medica"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue, Misurino",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "contro Nottue, Misurino: 0,6 l/ha;",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "cotone, erba medica: 15 giorni",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00024",
+   "coltura": "ERBA MEDICA",
+   "colture": [
+    "erba medica"
+   ],
+   "gruppo": null,
+   "avversita": "Cavallette",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "contro le Cavallette: 0,8 l/ha",
+     "min": 0.8,
+     "max": 0.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "cotone, erba medica: 15 giorni",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00025",
+   "coltura": "BARBABIETOLA DA ZUCCHERO",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "Altica, Nottue e Mamestra",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "- contro Altica, Nottue e Mamestra: 0,6 l/ha;",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "agrumi, mandorlo, frumento, barbabietola da zucchero: 30 giorni",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "BARBABIETOLA DA ZUCCHERO (1 solo trattamento):",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00026",
+   "coltura": "BARBABIETOLA DA ZUCCHERO",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "Lisso e Cleono",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "- contro Lisso e Cleono: 0,8 l/ha.",
+     "min": 0.8,
+     "max": 0.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "agrumi, mandorlo, frumento, barbabietola da zucchero: 30 giorni",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "BARBABIETOLA DA ZUCCHERO (1 solo trattamento):",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00027",
+   "coltura": "TABACCO",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Tripidi, Nottue, Pulce (Epitrix)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "TABACCO: contro Afidi, Tripidi, Nottue, Pulce (Epitrix): 0,6-0,8 l/ha.",
+     "min": 0.6,
+     "max": 0.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "altre colture: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00028",
+   "coltura": "PIOPPO",
+   "colture": [
+    "pioppo"
+   ],
+   "gruppo": null,
+   "avversita": "Tarlo vespa e Gemmaiola",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "- in vivaio contro Tarlo vespa e Gemmaiola: 90 ml/hl;",
+     "min": 90,
+     "max": 90,
+     "unita": "ml/hl",
+     "condizione": "in vivaio"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "altre colture: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00029",
+   "coltura": "PIOPPO",
+   "colture": [
+    "pioppo"
+   ],
+   "gruppo": null,
+   "avversita": "Criptorrinco",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "in interventi localizzati al tronco contro Criptorrinco: 150 ml/hl;",
+     "min": 150,
+     "max": 150,
+     "unita": "ml/hl",
+     "condizione": "in vivaio, interventi localizzati al tronco"
+    },
+    {
+     "pagina": 2,
+     "citazione": "contro Criptorrinco ed in interventi localizzati al tronco: 150-200 ml/hl;",
+     "min": 150,
+     "max": 200,
+     "unita": "ml/hl",
+     "condizione": "in pieno campo, interventi localizzati al tronco"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "altre colture: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00030",
+   "coltura": "PIOPPO",
+   "colture": [
+    "pioppo"
+   ],
+   "gruppo": null,
+   "avversita": "Megaplatypus mutatus",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "in interventi localizzati al tronco contro Megaplatypus mutatus 150 ml/hl.",
+     "min": 150,
+     "max": 150,
+     "unita": "ml/hl",
+     "condizione": "in vivaio, interventi localizzati al tronco"
+    },
+    {
+     "pagina": 2,
+     "citazione": "in interventi localizzati al tronco contro Megaplatypus mutatus 150-200 ml/hl.",
+     "min": 150,
+     "max": 200,
+     "unita": "ml/hl",
+     "condizione": "in pieno campo, interventi localizzati al tronco"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "altre colture: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00031",
+   "coltura": "PIOPPO",
+   "colture": [
+    "pioppo"
+   ],
+   "gruppo": null,
+   "avversita": "Crisomelidi defogliatori",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "- in pieno campo contro Crisomelidi defogliatori: 60-90 ml/hl;",
+     "min": 60,
+     "max": 90,
+     "unita": "ml/hl",
+     "condizione": "in pieno campo"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "altre colture: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00032",
+   "coltura": "FLOREALI",
+   "colture": [
+    "floreali"
+   ],
+   "gruppo": "floreali",
+   "avversita": "Afidi, Aleurodidi, Tripidi, Cetonie, Maggiolino, Tortricidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "FLOREALI: in campo ed in serra contro Afidi, Aleurodidi, Tripidi, Cetonie, Maggiolino, Tortricidi: 80-90 ml/hl.",
+     "min": 80,
+     "max": 90,
+     "unita": "ml/hl",
+     "condizione": "in campo ed in serra"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "altre colture: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "009342-00033",
+   "coltura": "ORNAMENTALI E VIVAI",
+   "colture": [
+    "ornamentali",
+    "vivai"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Tingide, Cimice del Platano, Maggiolino, Cetonia, larve di lepidotteri",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "ORNAMENTALI E VIVAI: in campo ed in serra contro Afidi, Tingide, Cimice del Platano, Maggiolino, Cetonia, larve di lepidotteri: 80-90 ml/hl.",
+     "min": 80,
+     "max": 90,
+     "unita": "ml/hl",
+     "condizione": "in campo ed in serra"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "altre colture: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "DIACHEM S.P.A.",
+ "data_etichetta": "24/07/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 9342",
+ "etichetta_id": "46848",
+ "data_download": "2026-12-22"
+}

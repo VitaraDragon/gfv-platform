@@ -1,0 +1,352 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "012068",
+ "nome_prodotto": "TEFLUSTAR",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "012068-00001",
+   "coltura": "Barbabietola da zucchero",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes sp.,Atomaria linearis, Chaetocnema tibialis, Scutigerella immaculata,Tipula sp.",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Barbabietola da zucchero Agriotes sp.,Atomaria linearis, Chaetocnema tibialis, Scutigerella immaculata,Tipula sp. 30-40",
+     "min": 30,
+     "max": 40,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012068-00002",
+   "coltura": "Frumento, orzo",
+   "colture": [
+    "frumento",
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Bibio hortulanus, Hylemya sp. Scutigerella immaculata,Tipula sp.",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Frumento, orzo Bibio hortulanus, Hylemya sp. Scutigerella immaculata,Tipula sp. 25-30",
+     "min": 25,
+     "max": 30,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012068-00003",
+   "coltura": "Frumento, orzo",
+   "colture": [
+    "frumento",
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes sp., Melolontha melolontha",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Agriotes sp., Melolontha melolontha 30-40",
+     "min": 30,
+     "max": 40,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012068-00004",
+   "coltura": "Mais, mais dolce, sorgo",
+   "colture": [
+    "mais",
+    "mais dolce",
+    "sorgo"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes sp., Agrotis sp., Diabrotica sp., Hylemya sp.,Scutigerella immaculata, Tipula sp.",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Mais, mais dolce, sorgo Agriotes sp., Agrotis sp., Diabrotica sp., Hylemya sp.,Scutigerella immaculata, Tipula sp. 30-40",
+     "min": 30,
+     "max": 40,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012068-00005",
+   "coltura": "Mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "Diabrotica sp.",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Mais (in caso di elevato potenziale di infestazione) Diabrotica sp. 50",
+     "min": 50,
+     "max": 50,
+     "unita": "kg/ha",
+     "condizione": "in caso di elevato potenziale di infestazione"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012068-00006",
+   "coltura": "Girasole, soia, colza",
+   "colture": [
+    "girasole",
+    "soia",
+    "colza"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes sp., Agrotis sp., Chaetocnema tibialis,Hylemya sp.",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Girasole, soia, colza Agriotes sp., Agrotis sp., Chaetocnema tibialis,Hylemya sp. 30-40",
+     "min": 30,
+     "max": 40,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012068-00007",
+   "coltura": "Pomodoro, melanzana, peperone, cavolo cappuccio, cavolfiore, rapa, carota, melone, cetriolo, cocomero, finocchio, sedano, fagiolo, fagiolino, pisello, rutabaga, asparago",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "peperone",
+    "cavolo cappuccio",
+    "cavolfiore",
+    "rapa",
+    "carota",
+    "melone",
+    "cetriolo",
+    "cocomero",
+    "finocchio",
+    "sedano",
+    "fagiolo",
+    "fagiolino",
+    "pisello",
+    "rutabaga",
+    "asparago"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes sp., Agrotis sp., Ceutorhynchus pleurostigma, Blaniulus guttulatus, Centipeda spec., Chaetocnema tibialis, Chamaepsila rosae, Hylemya sp., Melolontha melolontha, Tipula sp.",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro, melanzana, peperone, cavolo cappuccio, cavolfiore, rapa, carota, melone, cetriolo, cocomero, finocchio, sedano, fagiolo, fagiolino, pisello, rutabaga, asparago ... 40-50",
+     "min": 40,
+     "max": 50,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "In questo ultimo caso devono trascorrere almeno 100 giorni tra l’intervento alla sarchiatura/rincalzatura e la raccolta.",
+     "giorni": 100,
+     "non_necessario": false,
+     "condizione": "nelle coltivazioni di pomodoro e melanzana in caso di secondo intervento alla sarchiatura/rincalzatura"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012068-00008",
+   "coltura": "Insalate (dolcetta/valerianella/gallinella, crescione e altri germogli e gemme, barbarea, rucola, senape juncea, prodotti baby leaf)",
+   "colture": [
+    "lattuga",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "Agriotes sp., Agrotis sp., Ceutorhynchus pleurostigma, Blaniulus guttulatus, Centipeda spec., Chaetocnema tibialis, Chamaepsila rosae, Hylemya sp., Melolontha melolontha, Tipula sp.",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Insalate (dolcetta/valerianella/gallinella, crescione e altri germogli e gemme, barbarea, rucola, senape juncea, prodotti baby leaf) ... 40-50",
+     "min": 40,
+     "max": 50,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "012068-00009",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes spp., Agrotis spp., Diabrotica spp.",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Patata Agriotes spp., Agrotis spp., Diabrotica spp. 30-40",
+     "min": 30,
+     "max": 40,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012068-00010",
+   "coltura": "Tabacco",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes spp., Agrotis spp., Tipula spp.",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Tabacco Agriotes spp., Agrotis spp., Tipula spp. 30-40",
+     "min": 30,
+     "max": 40,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012068-00011",
+   "coltura": "Floreali ed Ornamentali",
+   "colture": [
+    "floreali ed ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes sp., Agrotis sp., Blaniulus guttulatus, Centipeda spec., Chaetocnema tibialis, Melolontha melolontha, Tipula sp.",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "DIACHEM S.P.A.",
+ "data_etichetta": "03/04/2022",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 12068",
+ "etichetta_id": "41862",
+ "data_download": "2026-11-24"
+}
