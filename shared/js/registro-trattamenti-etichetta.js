@@ -281,6 +281,7 @@ export function colturaNonEstratta(scheda, coltura, vocabolario) {
 }
 
 function fmtNum(value) {
+  if (value == null || value === '') return '';
   const n = Number(value);
   if (!Number.isFinite(n)) return '';
   return String(n).replace('.', ',');
@@ -356,9 +357,26 @@ function voceDose(v, riga, campo) {
   };
 }
 
+/** Fase della pianta scritta al posto dei giorni (es. «fine fioritura (BBCH 69)»). */
+export function faseCarenza(v) {
+  if (!v || v.non_necessario === true || fmtNum(v.giorni)) return '';
+  return String(v.testo || v.condizione || '').trim();
+}
+
 function voceCarenza(v, riga) {
   if (!v) return null;
   const non = v.non_necessario === true;
+  const fase = faseCarenza(v);
+  if (fase) {
+    return {
+      ...baseVoce(v, riga, 'carenza'),
+      testo: fase,
+      valore: '',
+      unita: '',
+      scrivibile: false,
+      aFase: true
+    };
+  }
   const valore = non ? 'non necessaria' : fmtNum(v.giorni);
   if (!valore) return null;
   const base = non ? 'non necessaria' : `${valore} giorni`;
@@ -426,6 +444,18 @@ function dedupeVoci(voci) {
     out.push(voce);
   });
   return out;
+}
+
+/**
+ * «In etichetta: …» dalle dosi di una riga d'etichetta. La dose per ettolitro
+ * compare solo se l'etichetta non ha una dose per ettaro. Vuoto se non c'è dose.
+ */
+export function testoDoseInEtichetta(riga) {
+  if (!riga) return '';
+  let voci = dedupeVoci((riga.dose_ha || []).map((v) => voceDose(v, riga, 'doseHa')));
+  if (!voci.length) voci = dedupeVoci((riga.dose_hl || []).map((v) => voceDose(v, riga, 'doseHl')));
+  if (!voci.length) return '';
+  return 'In etichetta: ' + voci.map((v) => v.testo).join('; ');
 }
 
 function campoDaVoci(voci, dettaglioSempre) {

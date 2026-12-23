@@ -11,6 +11,7 @@ import {
   htmlPallinoCampo,
   htmlRiepilogoConformita,
   htmlSemaforoConformita,
+  notaDoseEtichettaDaEsito,
   trovaRegistrazionePerNome,
   valutaConformitaEtichetta,
   valutaConformitaTrattamento
@@ -491,5 +492,112 @@ describe('conformità etichetta FOLPAN', () => {
     expect(htmlRiepilogoConformita(valuta())).toContain('Conforme');
     expect(htmlPallinoCampo(esito, 'doseHa')).toContain('role="img"');
     senzaConsiglio(esito);
+  });
+});
+
+function rigaProva(over = {}) {
+  return {
+    id: 'prova-1',
+    coltura: 'VITE',
+    colture: ['vite da vino'],
+    avversita: 'Oidio',
+    dose_ha: [],
+    dose_hl: [],
+    carenza: [],
+    max_trattamenti: [],
+    intervallo_giorni: [],
+    ...over
+  };
+}
+
+function valutaProva(rigaEtichetta, over = {}) {
+  return valutaConformitaEtichetta({
+    trattamento: trattamento(over.trattamento || {}),
+    riga: riga({ avversita: 'Oidio', dosaggio: null, unitaDosaggio: 'l', ...(over.riga || {}) }),
+    rigaEtichetta,
+    scheda: { numero_registrazione: '999999', righe: [rigaEtichetta] },
+    vocabolario,
+    dataRaccolta: over.dataRaccolta || null,
+    oggi: giorno('2026-11-21'),
+    controlli: { massimo: false, intervallo: false }
+  });
+}
+
+describe('dose vuota: dose d\'etichetta visibile', () => {
+  it('dose unica: «In etichetta: 1,6 l/ha» nel riquadro grigio e nella nota', () => {
+    const esito = valutaProva(rigaProva({ dose_ha: [{ min: 1.6, max: 1.6, unita: 'l/ha' }] }));
+    expect(esito.colore).toBe('grigio');
+    const m = esito.motivi.find((x) => x.codice === 'dose_non_indicata');
+    expect(m.colore).toBe('grigio');
+    expect(m.testo).toBe('Dose per ettaro non indicata, non verificabile. In etichetta: 1,6 l/ha');
+    expect(notaDoseEtichettaDaEsito(esito)).toBe('In etichetta: 1,6 l/ha');
+    expect(htmlBannerConformita(esito)).toContain('In etichetta: 1,6 l/ha');
+  });
+
+  it('intervallo l/ha: «In etichetta: da 20 a 35 l/ha»', () => {
+    const esito = valutaProva(rigaProva({ dose_ha: [{ min: 20, max: 35, unita: 'l/ha' }] }));
+    expect(notaDoseEtichettaDaEsito(esito)).toBe('In etichetta: da 20 a 35 l/ha');
+    expect(esito.motivi.find((x) => x.codice === 'dose_non_indicata').testo).toContain('In etichetta: da 20 a 35 l/ha');
+  });
+
+  it('solo dose per ettolitro: «In etichetta: da 250 a 300 g/hl»', () => {
+    const esito = valutaProva(rigaProva({ dose_hl: [{ min: 250, max: 300, unita: 'g/hl' }] }), { riga: { unitaDosaggio: 'kg' } });
+    const hl = esito.motivi.find((x) => x.codice === 'dose_hl_non_verificabile');
+    expect(hl.colore).toBeNull();
+    expect(hl.testo).toBe('Dose per ettolitro: dose non indicata, non verificabile. In etichetta: da 250 a 300 g/hl');
+    expect(notaDoseEtichettaDaEsito(esito)).toBe('In etichetta: da 250 a 300 g/hl');
+  });
+
+  it('con dose per ettaro, la nota non ripete la dose per ettolitro', () => {
+    const esito = valutaProva(rigaProva({
+      dose_ha: [{ min: 1.6, max: 1.6, unita: 'l/ha' }],
+      dose_hl: [{ min: 160, max: 160, unita: 'ml/hl' }]
+    }));
+    expect(esito.motivi.find((x) => x.codice === 'dose_hl_non_verificabile').testo)
+      .toBe('Dose per ettolitro: dose non indicata, non verificabile');
+    expect(notaDoseEtichettaDaEsito(esito)).toBe('In etichetta: 1,6 l/ha');
+  });
+
+  it('senza dose in etichetta nessuna nota; con la dose scritta nessuna nota', () => {
+    const senza = valutaProva(rigaProva());
+    expect(notaDoseEtichettaDaEsito(senza)).toBe('');
+    expect(senza.motivi.find((x) => x.codice === 'dose_non_indicata').testo)
+      .toBe('Dose per ettaro non presente in etichetta, non verificabile');
+    const scritta = valutaProva(rigaProva({ dose_ha: [{ min: 1.6, max: 1.6, unita: 'l/ha' }] }), { riga: { dosaggio: 1.6 } });
+    expect(scritta.colore).toBe('verde');
+    expect(notaDoseEtichettaDaEsito(scritta)).toBe('');
+  });
+});
+
+describe('carenza a fase della pianta', () => {
+  const fase = {
+    giorni: null,
+    non_necessario: false,
+    testo: 'fine fioritura (BBCH 69)',
+    pagina: 3,
+    citazione: 'Non applicare oltre la fine della fioritura (BBCH 69).'
+  };
+
+  it('non è mai 0 giorni: solo un motivo informativo grigio', () => {
+    const r = rigaProva({ dose_ha: [{ min: 0.8, max: 0.8, unita: 'l/ha' }], carenza: [fase] });
+    const esito = valutaProva(r, { riga: { dosaggio: 0.8 }, dataRaccolta: giorno('2026-08-01') });
+    expect(esito.colore).toBe('verde');
+    const m = esito.motivi.find((x) => x.codice === 'carenza_a_fase');
+    expect(m.colore).toBeNull();
+    expect(m.campo).toBe('carenza');
+    expect(m.testo).toBe('Carenza in etichetta: fine fioritura (BBCH 69) — controlla la fase della coltura');
+    expect(esito.motivi.some((x) => /carenza (non rispettata|rispettata)|0 giorni/i.test(x.testo))).toBe(false);
+    expect(htmlPallinoCampo(esito, 'carenza')).toContain('gfv-semaforo--grey');
+  });
+
+  it('accanto a una carenza in giorni, i giorni restano controllati', () => {
+    const r = rigaProva({
+      dose_ha: [{ min: 0.8, max: 0.8, unita: 'l/ha' }],
+      carenza: [{ ...fase, condizione: 'fine fioritura (BBCH 69)', testo: undefined }, { giorni: 35 }]
+    });
+    const esito = valutaProva(r, { riga: { dosaggio: 0.8 }, dataRaccolta: giorno('2026-08-21') });
+    expect(esito.colore).toBe('rosso');
+    expect(esito.motivi.some((x) => x.codice === 'carenza_a_fase')).toBe(true);
+    expect(esito.motivi.find((x) => x.codice === 'carenza_non_rispettata').testo).toContain('35 giorni');
   });
 });

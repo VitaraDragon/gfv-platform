@@ -8,17 +8,23 @@
 
 import { schedeEtichettaVisibili } from '../../../shared/js/modulo-trattamenti-gate.js';
 import { AVVISO_ETICHETTA_FA_FEDE } from '../../../shared/js/registro-trattamenti-fonte.js';
-import { caricaIndiceEtichette } from '../../../shared/js/registro-trattamenti-etichetta.js';
+import { caricaIndiceEtichette, dataItalianaVisibile } from '../../../shared/js/registro-trattamenti-etichetta.js';
 import {
   ETICHETTE_SORGENTE,
   risolviSchedaEtichetta
 } from '../../../shared/js/scheda-etichetta-sorgenti.js';
 
 export const TITOLO_SCHEDE_ETICHETTA = 'Schede etichetta';
+export const ETICHETTA_CERCA_SCHEDA = 'Cerca prodotto o numero di registrazione';
+export const MSG_NESSUNA_SCHEDA_TROVATA = 'Nessuna scheda trovata';
 
 export const TESTI_SCHEDA_ETICHETTA = Object.freeze([
   TITOLO_SCHEDE_ETICHETTA,
+  ETICHETTA_CERCA_SCHEDA,
+  MSG_NESSUNA_SCHEDA_TROVATA,
   'Sorgente',
+  'Titolare',
+  'Etichetta del',
   'Valori in etichetta',
   'Dose per ettaro in etichetta',
   'Dose per ettolitro in etichetta',
@@ -124,31 +130,80 @@ function htmlDettaglio(scheda) {
   gruppi.forEach((righe, nome) => {
     blocchi.push('<section class="schede-etichetta-coltura"><h3>' + esc(nome) + '</h3>' + righe.map(htmlRigaValori).join('') + '</section>');
   });
+  const titolare = String(scheda.titolare || '').trim();
+  const dataEtichetta = dataItalianaVisibile(scheda.dataEtichetta || scheda.data_etichetta || '');
   return '<div class="schede-etichetta-dettaglio">'
     + '<p><strong>' + esc(scheda.nomeProdotto || '') + '</strong> · reg. ' + esc(scheda.numeroRegistrazione || '') + '</p>'
     + '<p>Sorgente: ' + esc(etichettaSorgente(scheda.sorgente)) + '</p>'
+    + (titolare ? '<p>Titolare: ' + esc(titolare) + '</p>' : '')
+    + (dataEtichetta ? '<p>Etichetta del: ' + esc(dataEtichetta) + '</p>' : '')
     + '<h3>Valori in etichetta</h3>'
     + (blocchi.join('') || '<p>Nessun valore strutturato per coltura.</p>')
     + '</div>';
 }
 
+function testoRicerca(value) {
+  return String(value == null ? '' : value)
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** Nome senza maiuscole né accenti; un numero anche parziale cerca nel numero di registrazione. */
+export function schedaCorrispondeRicerca(voce, query) {
+  const q = testoRicerca(query);
+  if (!q) return true;
+  const nome = testoRicerca(voce && (voce.nomeProdotto || voce.nome_prodotto));
+  if (nome.includes(q)) return true;
+  const cifre = q.replace(/\s/g, '');
+  if (!/^\d+$/.test(cifre)) return false;
+  const numero = String((voce && (voce.numeroRegistrazione || voce.numero_registrazione)) || '').replace(/\D/g, '');
+  return numero.includes(cifre);
+}
+
 /**
- * @param {{ elenco?: object[], dettaglio?: object|null }} dati
+ * @param {{ elenco?: object[], dettaglio?: object|null, ricerca?: string }} dati
  * @returns {string}
  */
 export function htmlSezioneSchede(dati) {
   const elenco = (dati && dati.elenco) || [];
-  const righe = elenco.map((voce) => {
+  const ricerca = (dati && dati.ricerca) || '';
+  let visibili = 0;
+  const righe = elenco.map((voce, i) => {
     const numero = voce.numeroRegistrazione || voce.numero_registrazione || '';
     const nome = voce.nomeProdotto || voce.nome_prodotto || '';
     const sorgente = etichettaSorgente(voce.sorgente || 'opendata_ministero');
-    return '<li><button type="button" class="btn btn-secondary" data-numero-scheda="' + esc(numero) + '">'
+    const vede = schedaCorrispondeRicerca(voce, ricerca);
+    if (vede) visibili += 1;
+    return '<li data-indice-scheda="' + i + '"' + (vede ? '' : ' hidden') + '>'
+      + '<button type="button" class="btn btn-secondary" data-numero-scheda="' + esc(numero) + '">'
       + esc(nome || numero) + '</button> <span class="schede-etichetta-sorgente">' + esc(sorgente) + '</span></li>';
   }).join('');
+  const cerca = righe
+    ? '<label class="schede-etichetta-cerca">' + esc(ETICHETTA_CERCA_SCHEDA)
+      + ' <input type="search" class="schede-etichetta-cerca-input" autocomplete="off" value="' + esc(ricerca) + '"></label>'
+      + '<p class="schede-etichetta-vuoto"' + (visibili ? ' hidden' : '') + '>' + esc(MSG_NESSUNA_SCHEDA_TROVATA) + '</p>'
+    : '';
   return '<h2>' + esc(TITOLO_SCHEDE_ETICHETTA) + '</h2>'
     + '<p class="schede-avviso">' + esc(AVVISO_ETICHETTA_FA_FEDE) + '</p>'
+    + cerca
     + (righe ? '<ul class="schede-etichetta-elenco">' + righe + '</ul>' : '<p>Nessuna scheda da mostrare.</p>')
     + htmlDettaglio(dati && dati.dettaglio);
+}
+
+/** Filtra senza ridisegnare, così la casella non perde il cursore. */
+function applicaRicerca(host, elenco, ricerca) {
+  let visibili = 0;
+  host.querySelectorAll('[data-indice-scheda]').forEach((li) => {
+    const voce = elenco[Number(li.getAttribute('data-indice-scheda'))];
+    const vede = schedaCorrispondeRicerca(voce, ricerca);
+    li.hidden = !vede;
+    if (vede) visibili += 1;
+  });
+  const vuoto = host.querySelector('.schede-etichetta-vuoto');
+  if (vuoto) vuoto.hidden = visibili > 0;
 }
 
 export async function elencoDaIndice(indice) {
@@ -193,12 +248,19 @@ export async function montaSchedeEtichetta(doc, opzioni = {}) {
   const risolvi = typeof opts.risolvi === 'function' ? opts.risolvi : risolviSchedaEtichetta;
   const elenco = await carica();
   let dettaglio = null;
+  let ricerca = '';
   const disegna = () => {
-    host.innerHTML = htmlSezioneSchede({ elenco, dettaglio });
+    host.innerHTML = htmlSezioneSchede({ elenco, dettaglio, ricerca });
   };
   disegna();
   if (host.dataset.schedeCollegate !== '1') {
     host.dataset.schedeCollegate = '1';
+    host.addEventListener('input', (ev) => {
+      const campo = ev.target;
+      if (!campo || !campo.classList || !campo.classList.contains('schede-etichetta-cerca-input')) return;
+      ricerca = campo.value;
+      applicaRicerca(host, elenco, ricerca);
+    });
     host.addEventListener('click', async (ev) => {
       const bottone = ev.target && ev.target.closest ? ev.target.closest('[data-numero-scheda]') : null;
       if (!bottone || !host.contains(bottone)) return;
