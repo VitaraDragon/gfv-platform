@@ -44,7 +44,8 @@ import {
 import {
   TESTI_SCHEDA_ETICHETTA,
   htmlSezioneSchede,
-  montaSchedeEtichetta
+  montaSchedeEtichetta,
+  schedaCorrispondeRicerca
 } from '../modules/trattamenti/js/schede-etichetta-pagina.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -373,6 +374,84 @@ describe('gestione schede e testi', () => {
     });
     expect(risolvi).toHaveBeenCalled();
     expect(host.textContent.toLowerCase()).not.toContain('consigliat');
+  });
+
+  it('intestazione del dettaglio con titolare e data etichetta; senza, nessuna riga', () => {
+    const scheda = normalizzaSchedaEtichetta(schedaSporca(), { sorgente: 'opendata_ministero', lettaIl }).scheda;
+    const html = htmlSezioneSchede({ elenco: [], dettaglio: scheda });
+    expect(html).toContain('<p>Titolare: Ditta</p>');
+    expect(html).toContain('<p>Etichetta del: 01/02/2026</p>');
+    const iso = htmlSezioneSchede({ elenco: [], dettaglio: { ...scheda, dataEtichetta: '2025-03-12' } });
+    expect(iso).toContain('<p>Etichetta del: 12/03/2025</p>');
+    const senza = htmlSezioneSchede({ elenco: [], dettaglio: { ...scheda, titolare: '', dataEtichetta: '' } });
+    expect(senza).not.toContain('Titolare:');
+    expect(senza).not.toContain('Etichetta del:');
+  });
+
+  it('ricerca per nome (senza maiuscole e accenti) e per numero anche parziale', () => {
+    const elenco = [
+      { numeroRegistrazione: '016273', nomeProdotto: 'SIVANTO PRIME' },
+      { numeroRegistrazione: '008601', nomeProdotto: 'FOLPAN 80 WDG' },
+      { numeroRegistrazione: '000013', nomeProdotto: 'THIOPRON' },
+      { numeroRegistrazione: '012345', nomeProdotto: 'PRODOTTO ÀCCENTATO' }
+    ];
+    const nomi = (q) => elenco.filter((v) => schedaCorrispondeRicerca(v, q)).map((v) => v.nomeProdotto);
+    expect(nomi('')).toHaveLength(4);
+    expect(nomi('folpan')).toEqual(['FOLPAN 80 WDG']);
+    expect(nomi('  Sivanto ')).toEqual(['SIVANTO PRIME']);
+    expect(nomi('accentato')).toEqual(['PRODOTTO ÀCCENTATO']);
+    expect(nomi('16273')).toEqual(['SIVANTO PRIME']);
+    expect(nomi('860')).toEqual(['FOLPAN 80 WDG']);
+    expect(nomi('80')).toEqual(['FOLPAN 80 WDG']);
+    expect(nomi('zzz')).toEqual([]);
+  });
+
+  it('la casella filtra al volo, mostra «Nessuna scheda trovata» e resta dopo aver aperto una scheda', async () => {
+    const elenco = [
+      { numeroRegistrazione: '000099', nomeProdotto: 'PROVA', sorgente: 'opendata_ministero' },
+      { numeroRegistrazione: '008601', nomeProdotto: 'FOLPAN 80 WDG', sorgente: 'opendata_ministero' }
+    ];
+    const scheda = normalizzaSchedaEtichetta(schedaSporca(), { sorgente: 'opendata_ministero', lettaIl }).scheda;
+    await montaSchedeEtichetta(document, {
+      ...accesoCon,
+      caricaElenco: async () => elenco,
+      risolvi: async () => ({ scheda, errori: [] })
+    });
+    const host = document.getElementById('schede-etichetta');
+    expect(host.textContent).toContain('Cerca prodotto o numero di registrazione');
+    const visibili = () => Array.from(host.querySelectorAll('[data-indice-scheda]'))
+      .filter((li) => !li.hidden)
+      .map((li) => li.textContent);
+    const vuoto = () => host.querySelector('.schede-etichetta-vuoto');
+    expect(visibili()).toHaveLength(2);
+    expect(vuoto().hidden).toBe(true);
+
+    const input = host.querySelector('.schede-etichetta-cerca-input');
+    input.value = 'folpan';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(visibili()).toHaveLength(1);
+    expect(visibili()[0]).toContain('FOLPAN 80 WDG');
+    expect(host.querySelector('.schede-etichetta-cerca-input')).toBe(input);
+
+    input.value = '99';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(visibili()).toHaveLength(1);
+    expect(visibili()[0]).toContain('PROVA');
+
+    input.value = 'nulla di simile';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(visibili()).toHaveLength(0);
+    expect(vuoto().hidden).toBe(false);
+    expect(vuoto().textContent).toBe('Nessuna scheda trovata');
+
+    input.value = 'prova';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    host.querySelector('[data-numero-scheda="000099"]').click();
+    await vi.waitFor(() => {
+      expect(host.textContent).toContain('Titolare: Ditta');
+    });
+    expect(host.querySelector('.schede-etichetta-cerca-input').value).toBe('prova');
+    expect(visibili()).toHaveLength(1);
   });
 });
 

@@ -620,3 +620,85 @@ describe('conferma', () => {
     expect(percorsoValoriEtichetta('016273', '/')).not.toMatch(/^\/\//);
   });
 });
+
+describe('carenza a fase della pianta', () => {
+  const schedaFase = {
+    numero_registrazione: '999999',
+    nome_prodotto: 'PROVA FASE',
+    righe: [{
+      id: '999999-00001',
+      coltura: 'FRUMENTO',
+      colture: ['frumento'],
+      avversita: 'Septoria',
+      dose_ha: [{ min: 0.8, max: 0.8, unita: 'l/ha', pagina: 2 }],
+      carenza: [{
+        giorni: null,
+        non_necessario: false,
+        testo: 'fine fioritura (BBCH 69)',
+        pagina: 3,
+        citazione: 'Non applicare oltre la fine della fioritura (BBCH 69).'
+      }]
+    }]
+  };
+
+  it('voceCarenza diventa una voce testuale con pagina e frase, mai «0 giorni»', () => {
+    const vista = preparaEtichetta({ scheda: schedaFase, coltura: 'frumento', vocabolario });
+    expect(vista.stato).toBe('pronto');
+    const carenza = vista.campi.carenza;
+    expect(carenza.scrivi).toBe('');
+    expect(carenza.voceScritta).toBeNull();
+    expect(carenza.voci).toHaveLength(1);
+    const voce = carenza.voci[0];
+    expect(voce.testo).toBe('fine fioritura (BBCH 69)');
+    expect(voce.valore).toBe('');
+    expect(voce.unita).toBe('');
+    expect(voce.aFase).toBe(true);
+    expect(voce.scrivibile).toBe(false);
+    expect(voce.pagina).toBe(3);
+    expect(voce.citazione).toBe('Non applicare oltre la fine della fioritura (BBCH 69).');
+    expect(voce.testo).not.toMatch(/\b0\b|giorni/);
+  });
+
+  it('accetta la fase anche come condizione', () => {
+    const scheda = {
+      ...schedaFase,
+      righe: [{ ...schedaFase.righe[0], carenza: [{ giorni: null, non_necessario: false, condizione: 'fine fioritura (BBCH 69)', pagina: 3 }] }]
+    };
+    const vista = preparaEtichetta({ scheda, coltura: 'frumento', vocabolario });
+    expect(vista.campi.carenza.voci.map((v) => v.testo)).toEqual(['fine fioritura (BBCH 69)']);
+    expect(vista.campi.carenza.scrivi).toBe('');
+  });
+
+  it('senza giorni né fase la voce resta scartata', () => {
+    const scheda = {
+      ...schedaFase,
+      righe: [{ ...schedaFase.righe[0], carenza: [{ giorni: null, non_necessario: false }] }]
+    };
+    expect(preparaEtichetta({ scheda, coltura: 'frumento', vocabolario }).campi.carenza.voci).toEqual([]);
+  });
+
+  it('nel pannello «Carenza (giorni)» resta vuoto, la fase si legge con pag. e frase e la conferma non salva 0', () => {
+    const vista = preparaEtichetta({ scheda: schedaFase, coltura: 'frumento', vocabolario });
+    const html = htmlPannelloOpenData({
+      esito: esitoProdotto({ denominazione: 'PROVA FASE', numeroRegistrazione: '999999', stato: 'Autorizzato' }),
+      nome: 'PROVA FASE',
+      specie: 'frumento',
+      etichetta: vista
+    });
+    expect(valoreInput(html, 'registro-carenza')).toBe('');
+    expect(html).toContain('In etichetta: fine fioritura (BBCH 69)');
+    expect(html).not.toMatch(/registro-voce-etichetta"[^>]*data-campo="carenza"/);
+    expect(html).toContain('da etichetta, pag. 3');
+    expect(html).toContain('mostra frase');
+    expect(html).toContain('Non applicare oltre la fine della fioritura (BBCH 69).');
+
+    document.body.innerHTML = '<div id="box">' + html + '</div>';
+    const box = document.getElementById('box');
+    const campi = leggiCampiAzienda(box);
+    expect(campi.carenza).toBe('');
+    expect(campi.origineValori.carenza).toBeUndefined();
+    const registro = registroConfermaManuale({ denominazione: 'PROVA FASE', numeroRegistrazione: '999999' }, campi);
+    expect(registro.giorniCarenzaConfermata).toBeNull();
+    expect(registro.carenzaNonNecessaria).toBeNull();
+  });
+});

@@ -4,12 +4,13 @@
  * In Modifica, miscelaPrevista (prodotto/dose/avversità) deve comparire subito,
  * senza aspettare magazzino o pacchetto etichetta (~16 s nel ritest).
  */
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   assicuratiOpzioneSelect,
   scriviMiscelaNelForm
 } from '../shared/js/registro-trattamenti-lavoro.js';
 import { aggiornaSemaforoPianificazione } from '../shared/js/registro-trattamenti-lavoro-semaforo.js';
+import { svuotaCacheEtichette } from '../shared/js/registro-trattamenti-etichetta.js';
 
 function formMiscela() {
   document.body.innerHTML = `
@@ -92,5 +93,101 @@ describe('miscela/avversità subito in Modifica', () => {
     });
 
     expect(document.getElementById('lavoro-miscela-avversita').value).toBe('Oidio (Sphaerotheca pannosa)');
+  });
+});
+
+describe('dose scelta vuota: dose d\'etichetta sotto il campo', () => {
+  function schedaProva(doseHa, doseHl) {
+    return {
+      numero_registrazione: '999998',
+      nome_prodotto: 'PROVA DOSE',
+      righe: [{
+        id: '999998-00001',
+        coltura: 'FRUMENTO',
+        colture: ['frumento'],
+        avversita: 'Septoria',
+        dose_ha: doseHa,
+        dose_hl: doseHl || [],
+        carenza: [{ giorni: 30 }]
+      }]
+    };
+  }
+
+  function stubFetch(scheda) {
+    vi.stubGlobal('fetch', (url) => {
+      const u = String(url);
+      let json = null;
+      if (u.includes('indice.json')) json = { prodotti: [{ numero_registrazione: '999998', nome_prodotto: 'PROVA DOSE' }] };
+      else if (u.includes('colture-vocabolario')) json = {};
+      else if (u.includes('999998')) json = scheda;
+      if (!json) return Promise.resolve({ ok: false, json: async () => null });
+      return Promise.resolve({ ok: true, json: async () => json });
+    });
+  }
+
+  const ctx = {
+    specie: 'frumento',
+    terrenoId: 't1',
+    data: '2026-06-01',
+    precedenti: [],
+    prodotti: [],
+    terreni: [{ id: 't1', superficie: 1 }]
+  };
+
+  function prodottoScelto() {
+    const nome = document.getElementById('lavoro-miscela-nome');
+    nome.value = 'PROVA DOSE';
+    nome.setAttribute('data-numero-registrazione', '999998');
+    nome.setAttribute('data-nome-scheda', 'PROVA DOSE');
+    nome.setAttribute('data-nome-legato', 'PROVA DOSE');
+  }
+
+  beforeEach(() => {
+    svuotaCacheEtichette();
+    formMiscela();
+    prodottoScelto();
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('con dose vuota mostra «In etichetta: 1,6 l/ha»; scritta la dose resta la nota discreta', async () => {
+    stubFetch(schedaProva([{ min: 1.6, max: 1.6, unita: 'l/ha' }]));
+    const grigio = await aggiornaSemaforoPianificazione(ctx);
+    expect(document.getElementById('lavoro-miscela-avversita').value).toBe('Septoria');
+    expect(grigio.colore).toBe('grigio');
+    expect(document.getElementById('lavoro-dose-etichetta').textContent).toBe('In etichetta: 1,6 l/ha');
+    expect(document.getElementById('lavoro-semaforo-banner').textContent)
+      .toContain('Dose per ettaro non indicata, non verificabile. In etichetta: 1,6 l/ha');
+    expect(document.getElementById('lavoro-miscela-dose-ha').value).toBe('');
+
+    document.getElementById('lavoro-miscela-dose-ha').value = '1.6';
+    const verde = await aggiornaSemaforoPianificazione(ctx);
+    expect(verde.colore).toBe('verde');
+    expect(document.getElementById('lavoro-dose-etichetta').textContent).toBe('Da etichetta: 1,6 l/ha');
+    expect(document.getElementById('lavoro-semaforo-banner').textContent).not.toContain('In etichetta:');
+  });
+
+  it('intervallo l/ha e sola dose per ettolitro', async () => {
+    stubFetch(schedaProva([{ min: 20, max: 35, unita: 'l/ha' }]));
+    await aggiornaSemaforoPianificazione(ctx);
+    expect(document.getElementById('lavoro-dose-etichetta').textContent).toBe('In etichetta: da 20 a 35 l/ha');
+
+    svuotaCacheEtichette();
+    stubFetch(schedaProva([], [{ min: 250, max: 300, unita: 'g/hl' }]));
+    await aggiornaSemaforoPianificazione(ctx);
+    expect(document.getElementById('lavoro-dose-etichetta').textContent).toBe('In etichetta: da 250 a 300 g/hl');
+  });
+
+  it('senza prodotto la nota sparisce', async () => {
+    stubFetch(schedaProva([{ min: 1.6, max: 1.6, unita: 'l/ha' }]));
+    await aggiornaSemaforoPianificazione(ctx);
+    expect(document.getElementById('lavoro-dose-etichetta').textContent).toBe('In etichetta: 1,6 l/ha');
+    const nome = document.getElementById('lavoro-miscela-nome');
+    nome.value = '';
+    ['data-numero-registrazione', 'data-nome-scheda', 'data-nome-legato'].forEach((a) => nome.removeAttribute(a));
+    await aggiornaSemaforoPianificazione(ctx);
+    expect(document.getElementById('lavoro-dose-etichetta').textContent).toBe('');
   });
 });

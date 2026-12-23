@@ -14,6 +14,8 @@ import {
   messaggioColturaGenerica,
   chiaveAvversita,
   dataItalianaVisibile,
+  faseCarenza,
+  testoDoseInEtichetta,
   normalizzaNomeColtura,
   numeroFileEtichetta,
   preparaEtichetta,
@@ -628,7 +630,8 @@ function firmaRiga(riga) {
       non_necessario: v.non_necessario === true,
       numero: v.numero == null ? null : v.numero,
       periodo: v.periodo || '',
-      condizione: v.condizione || ''
+      condizione: v.condizione || '',
+      testo: v.testo || ''
     }));
   });
   return JSON.stringify(out);
@@ -793,6 +796,22 @@ function prefissoAvversita(gruppo) {
   return nomi.length ? nomi.join(', ') + ': ' : '';
 }
 
+/** Motivo di dose vuota con la dose d'etichetta in coda, se l'etichetta ne ha una. */
+function motivoDoseVuota(codice, colore, campo, testo, rigaEtichetta) {
+  const inEtichetta = testoDoseInEtichetta(rigaEtichetta);
+  const m = motivo(codice, colore, campo, inEtichetta ? testo + '. ' + inEtichetta : testo);
+  if (inEtichetta) m.doseEtichetta = inEtichetta;
+  return m;
+}
+
+/** Nota sotto la dose vuota: solo se l'esito indica una sola dose d'etichetta. */
+export function notaDoseEtichettaDaEsito(esito) {
+  const testi = [...new Set(((esito && esito.motivi) || [])
+    .map((m) => m && m.doseEtichetta)
+    .filter(Boolean))];
+  return testi.length === 1 ? testi[0] : '';
+}
+
 function controllaDoseHa(riga, rigaEtichetta, motivi) {
   const voci = (rigaEtichetta.dose_ha || []).map(voceUtile).filter((v) => v && (v.min != null || v.max != null));
   const dose = numeroFinito(riga && riga.dosaggio);
@@ -802,7 +821,7 @@ function controllaDoseHa(riga, rigaEtichetta, motivi) {
     return false;
   }
   if (dose == null) {
-    motivi.push(motivo('dose_non_indicata', 'grigio', 'doseHa', 'Dose per ettaro non indicata, non verificabile'));
+    motivi.push(motivoDoseVuota('dose_non_indicata', 'grigio', 'doseHa', 'Dose per ettaro non indicata, non verificabile', rigaEtichetta));
     return false;
   }
   if (!specDose) {
@@ -907,7 +926,10 @@ function controllaDoseHl(trattamento, riga, rigaEtichetta, motivi, doseHaOk) {
   const dose = numeroFinito(riga && riga.dosaggio);
   const specDose = specUnita(riga && riga.unitaDosaggio);
   if (dose == null) {
-    motivi.push(motivo('dose_hl_non_verificabile', null, 'doseHl', 'Dose per ettolitro: dose non indicata, non verificabile'));
+    const testo = 'Dose per ettolitro: dose non indicata, non verificabile';
+    motivi.push(etichettaHaDosePerEttaro(rigaEtichetta)
+      ? motivo('dose_hl_non_verificabile', null, 'doseHl', testo)
+      : motivoDoseVuota('dose_hl_non_verificabile', null, 'doseHl', testo, rigaEtichetta));
     return;
   }
   if (!specDose) {
@@ -982,6 +1004,10 @@ function controllaDoseHl(trattamento, riga, rigaEtichetta, motivi, doseHaOk) {
 }
 
 function controllaCarenza(trattamento, rigaEtichetta, dataRaccolta, motivi) {
+  // Una carenza a fase della pianta non ha giorni: si segnala, non si conta mai come 0.
+  [...new Set((rigaEtichetta.carenza || []).map(faseCarenza).filter(Boolean))].forEach((fase) => {
+    motivi.push(motivo('carenza_a_fase', null, 'carenza', 'Carenza in etichetta: ' + fase + ' — controlla la fase della coltura'));
+  });
   const voci = (rigaEtichetta.carenza || []).filter((v) => v && (v.non_necessario === true || numeroFinito(v.giorni) != null));
   if (!voci.length) return;
   if (voci.some((v) => v.non_necessario === true && !String(v.condizione || '').trim())) return;

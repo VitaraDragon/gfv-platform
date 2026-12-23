@@ -408,6 +408,7 @@ function testoCarenzaSalvata(conferma) {
 }
 
 const STILE_VALORE_ETICHETTA = 'background:#fff3cd;border:1px solid #b8860b;';
+const TESTO_CARENZA_A_FASE = 'In etichetta: ';
 
 function numeroPerConsulta(etichetta, prodotto) {
   const dalProdotto = prodotto && prodotto.numeroRegistrazione;
@@ -472,10 +473,17 @@ function htmlVociEtichetta(campo) {
     ? '<p class="registro-scegli-voce" style="margin:4px 0;">Scegli la riga che vale per il tuo caso</p>'
     : '';
   return invito + '<ul class="registro-voci-etichetta" style="margin:4px 0 8px;padding-left:18px;">'
-    + campo.voci.map((voce) => '<li><button type="button" class="registro-voce-etichetta" data-campo="'
-      + esc(voce.campo) + '"' + attrsVoce(voce) + '>' + esc(voce.testo) + '</button>'
-      + htmlFonteEtichetta(voce) + '</li>').join('')
+    + campo.voci.map((voce) => '<li>' + htmlTestoVoce(voce) + htmlFonteEtichetta(voce) + '</li>').join('')
     + '</ul>';
+}
+
+/** Una carenza a fase della pianta non è un numero: si legge, non si sceglie. */
+function htmlTestoVoce(voce) {
+  if (voce.aFase) {
+    return '<span class="registro-voce-etichetta-fase">' + esc(TESTO_CARENZA_A_FASE + voce.testo) + '</span>';
+  }
+  return '<button type="button" class="registro-voce-etichetta" data-campo="'
+    + esc(voce.campo) + '"' + attrsVoce(voce) + '>' + esc(voce.testo) + '</button>';
 }
 
 function valoreProposto(campo, salvato) {

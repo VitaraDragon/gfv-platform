@@ -10,7 +10,8 @@ import {
   dataGiorno,
   htmlBannerConformita,
   htmlSemaforoConformita,
-  legamiScheda
+  legamiScheda,
+  notaDoseEtichettaDaEsito
 } from './registro-trattamenti-conformita.js';
 import {
   componiMiscelaDalForm,
@@ -212,9 +213,12 @@ function riempiTendinaAvversita(select, scheda, coltura, vocabolario) {
   scriviSuggerimentoAvversita(select, lista);
 }
 
-function scriviDose(el, scheda, coltura, avversita, dose) {
+/** Con la dose vuota mostra «In etichetta: …» dalla riga trovata dal controllo. */
+function scriviDose(el, scheda, coltura, avversita, dose, esito) {
   if (!el) return;
-  el.textContent = testoDoseDaEtichetta(scheda, coltura, avversita, dose);
+  const vuota = dose == null || String(dose).trim() === '';
+  const nota = vuota ? notaDoseEtichettaDaEsito(esito) : '';
+  el.textContent = nota || testoDoseDaEtichetta(scheda, coltura, avversita, dose);
 }
 
 function doseDaRigaMiscela(riga) {
@@ -312,7 +316,8 @@ export async function aggiornaSemaforoPianificazione(ctx = {}) {
     schedaPrincipale,
     coltura,
     selectPrincipale ? selectPrincipale.value : '',
-    doseDaRigaMiscela(principale)
+    doseDaRigaMiscela(principale),
+    principale && esito.perRiga[0] ? esito.perRiga[0].esito : null
   );
   const pallino = document.getElementById('lavoro-semaforo-riga');
   if (pallino) {
@@ -329,7 +334,8 @@ export async function aggiornaSemaforoPianificazione(ctx = {}) {
       scheda,
       coltura,
       select ? select.value : '',
-      doseDaRigaMiscela(voce && voce.riga)
+      doseDaRigaMiscela(voce && voce.riga),
+      voce ? voce.esito : null
     );
     const punto = tr.querySelector('.lavoro-semaforo-pallino');
     if (punto) punto.innerHTML = voce ? htmlSemaforoConformita(voce.esito, { taglia: 'riga' }) : '';
