@@ -523,15 +523,16 @@ export function installaAvvisoCarenzaAttivita({ contoTerzi } = {}) {
     const data = document.getElementById('attivita-data')?.value || '';
     let terrenoColtura = '';
     let coltura = '';
+    let terreno = null;
     try {
       const { getTerreno } = await import('../../core/services/terreni-service.js');
-      const terreno = terrenoId ? await getTerreno(terrenoId) : null;
+      terreno = terrenoId ? await getTerreno(terrenoId) : null;
       terrenoColtura = terreno && terreno.coltura ? terreno.coltura : '';
     } catch (e) { terrenoColtura = ''; }
     let trattamenti = [];
     try {
       const { contestoRegistroTerreno } = await import('./registro-trattamenti-passaggi.js');
-      const ctx = terrenoId ? await contestoRegistroTerreno(terrenoId) : null;
+      const ctx = terrenoId ? await contestoRegistroTerreno(terrenoId, terreno ? { terreno } : {}) : null;
       coltura = (ctx && ctx.specie) || '';
     } catch (e) { coltura = ''; }
     trattamenti = terrenoId ? await caricaTrattamentiPerCarenza({ terrenoId }) : [];

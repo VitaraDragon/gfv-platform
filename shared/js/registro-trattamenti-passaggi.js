@@ -4,7 +4,7 @@
  * @module shared/js/registro-trattamenti-passaggi
  */
 
-import { colturaSchedaRegistro } from '../../core/config/registro-trattamenti-specie.js';
+import { colturaSchedaDaTerreno, colturaSchedaRegistro } from '../../core/config/registro-trattamenti-specie.js';
 import { dataGiorno } from './registro-trattamenti-conformita.js';
 import { tipoLavoroETrattamento } from './registro-trattamenti-lavoro.js';
 
@@ -183,7 +183,13 @@ function daTrattamenti(lista, terrenoId) {
   return out;
 }
 
-export async function contestoRegistroTerreno(terrenoId) {
+/**
+ * Coltura e passaggi del terreno. La coltura viene dalla scheda del modulo coltura;
+ * se manca, dalla coltura scritta sul terreno.
+ * @param {string} terrenoId
+ * @param {{ terreno?: Object, terreni?: Array<Object> }} [opzioni] terreni già caricati dal chiamante
+ */
+export async function contestoRegistroTerreno(terrenoId, opzioni = {}) {
   const id = String(terrenoId || '');
   if (!id) return { specie: null, passaggi: [] };
   const passaggi = [];
@@ -237,5 +243,21 @@ export async function contestoRegistroTerreno(terrenoId) {
     passaggi.push(...daTrattamenti((tutti || []).filter((t) => String(t.terrenoId || '') === id), id));
   } catch (e) { /* modulo assente */ }
 
+  if (!specie) {
+    try {
+      const terreno = await terrenoDelContesto(id, opzioni);
+      specie = terreno ? colturaSchedaDaTerreno(terreno) : null;
+    } catch (e) { /* terreno non letto: la coltura resta da indicare */ }
+  }
+
   return { specie, passaggi };
+}
+
+async function terrenoDelContesto(id, opzioni) {
+  const dato = opzioni && opzioni.terreno;
+  if (dato && String(dato.id || id) === id) return dato;
+  const inMemoria = ((opzioni && opzioni.terreni) || []).find((t) => t && String(t.id || '') === id);
+  if (inMemoria) return inMemoria;
+  const { getTerreno } = await import('../../core/services/terreni-service.js');
+  return await getTerreno(id);
 }
