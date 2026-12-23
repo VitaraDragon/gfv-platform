@@ -1,0 +1,337 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018000",
+ "nome_prodotto": "DECIS® TRAP DROSOPHILA",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018000-00001",
+   "coltura": "ciliegio",
+   "colture": [
+    "ciliegio"
+   ],
+   "gruppo": null,
+   "avversita": "Drosophila suzukii Matsumura",
+   "epoca": "dall'inizio del periodo a rischio, indicativamente alla comparsa dei primi adulti, prima dell’inizio della maturazione dei frutti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo pre-raccolta: non applicabile.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018000-00002",
+   "coltura": "pesco",
+   "colture": [
+    "pesco"
+   ],
+   "gruppo": null,
+   "avversita": "Drosophila suzukii Matsumura",
+   "epoca": "dall'inizio del periodo a rischio, indicativamente alla comparsa dei primi adulti, prima dell’inizio della maturazione dei frutti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo pre-raccolta: non applicabile.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018000-00003",
+   "coltura": "nettarino",
+   "colture": [
+    "nettarina"
+   ],
+   "gruppo": null,
+   "avversita": "Drosophila suzukii Matsumura",
+   "epoca": "dall'inizio del periodo a rischio, indicativamente alla comparsa dei primi adulti, prima dell’inizio della maturazione dei frutti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo pre-raccolta: non applicabile.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018000-00004",
+   "coltura": "albicocco",
+   "colture": [
+    "albicocco"
+   ],
+   "gruppo": null,
+   "avversita": "Drosophila suzukii Matsumura",
+   "epoca": "dall'inizio del periodo a rischio, indicativamente alla comparsa dei primi adulti, prima dell’inizio della maturazione dei frutti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo pre-raccolta: non applicabile.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018000-00005",
+   "coltura": "susino",
+   "colture": [
+    "susino"
+   ],
+   "gruppo": null,
+   "avversita": "Drosophila suzukii Matsumura",
+   "epoca": "dall'inizio del periodo a rischio, indicativamente alla comparsa dei primi adulti, prima dell’inizio della maturazione dei frutti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo pre-raccolta: non applicabile.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018000-00006",
+   "coltura": "vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Drosophila suzukii Matsumura",
+   "epoca": "dall'inizio del periodo a rischio, indicativamente alla comparsa dei primi adulti, prima dell’inizio della maturazione dei frutti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo pre-raccolta: non applicabile.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018000-00007",
+   "coltura": "fragola (in pieno campo e in serra)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Drosophila suzukii Matsumura",
+   "epoca": "dall'inizio del periodo a rischio, indicativamente alla comparsa dei primi adulti, prima dell’inizio della maturazione dei frutti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo pre-raccolta: non applicabile.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018000-00008",
+   "coltura": "piccoli frutti in pieno campo e in serra (lampone, mora selvatica e di rovo, ribes a grappoli nero/rosso/bianco, mirtillo, mirtillo gigante americano, uva spina, rosa canina, azzeruolo, bacche di sambuco)",
+   "colture": [],
+   "gruppo": null,
+   "avversita": "Drosophila suzukii Matsumura",
+   "epoca": "dall'inizio del periodo a rischio, indicativamente alla comparsa dei primi adulti, prima dell’inizio della maturazione dei frutti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo pre-raccolta: non applicabile.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018000-00009",
+   "coltura": "mora di gelso",
+   "colture": [
+    "mora di gelso"
+   ],
+   "gruppo": null,
+   "avversita": "Drosophila suzukii Matsumura",
+   "epoca": "dall'inizio del periodo a rischio, indicativamente alla comparsa dei primi adulti, prima dell’inizio della maturazione dei frutti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo pre-raccolta: non applicabile.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018000-00010",
+   "coltura": "fico",
+   "colture": [
+    "fico"
+   ],
+   "gruppo": null,
+   "avversita": "Drosophila suzukii Matsumura",
+   "epoca": "dall'inizio del periodo a rischio, indicativamente alla comparsa dei primi adulti, prima dell’inizio della maturazione dei frutti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo pre-raccolta: non applicabile.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018000-00011",
+   "coltura": "kaki",
+   "colture": [
+    "kaki"
+   ],
+   "gruppo": null,
+   "avversita": "Drosophila suzukii Matsumura",
+   "epoca": "dall'inizio del periodo a rischio, indicativamente alla comparsa dei primi adulti, prima dell’inizio della maturazione dei frutti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo pre-raccolta: non applicabile.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018000-00012",
+   "coltura": "kiwi",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "Drosophila suzukii Matsumura",
+   "epoca": "dall'inizio del periodo a rischio, indicativamente alla comparsa dei primi adulti, prima dell’inizio della maturazione dei frutti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo pre-raccolta: non applicabile.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BAYER CROPSCIENCE S.R.L.",
+ "data_etichetta": "08/09/2026",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18000",
+ "etichetta_id": "47180",
+ "data_download": "2026-11-24"
+}
