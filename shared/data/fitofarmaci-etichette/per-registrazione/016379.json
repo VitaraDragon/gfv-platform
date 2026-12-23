@@ -19,6 +19,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 2,
+     "citazione": "1,6 l/ha",
      "min": 1.6,
      "max": 1.6,
      "unita": "l/ha",
@@ -27,6 +29,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 2,
+     "citazione": "800 ml/hl",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -35,6 +39,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -42,6 +48,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -64,6 +72,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 2,
+     "citazione": "2 l/ha",
      "min": 2,
      "max": 2,
      "unita": "l/ha",
@@ -72,6 +82,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 2,
+     "citazione": "1000 ml/hl",
      "min": 1000,
      "max": 1000,
      "unita": "ml/hl",
@@ -80,6 +92,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -87,6 +101,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "2 trattamenti per Ribes e Lampone su Ragnetto rosso e Eriofidi, per Vite su Erinosi, Olivo",
      "numero": 2,
      "periodo": "ciclo",
      "condizione": null
@@ -111,6 +127,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 2,
+     "citazione": "2 l/ha",
      "min": 2,
      "max": 2,
      "unita": "l/ha",
@@ -119,6 +137,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 2,
+     "citazione": "400 ml/hl",
      "min": 400,
      "max": 400,
      "unita": "ml/hl",
@@ -127,6 +147,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -134,6 +156,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -158,6 +182,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 2,
+     "citazione": "4 l/ha",
      "min": 4,
      "max": 4,
      "unita": "l/ha",
@@ -166,6 +192,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 2,
+     "citazione": "800 ml/hl",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -174,6 +202,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -181,6 +211,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -203,6 +235,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 2,
+     "citazione": "3 l/ha",
      "min": 3,
      "max": 3,
      "unita": "l/ha",
@@ -211,6 +245,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 2,
+     "citazione": "400/600 mll/hl",
      "min": 400,
      "max": 600,
      "unita": "ml/hl",
@@ -219,6 +255,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -226,6 +264,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -248,6 +288,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 2,
+     "citazione": "4 l/ha",
      "min": 4,
      "max": 4,
      "unita": "l/ha",
@@ -256,6 +298,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 2,
+     "citazione": "400/600 mll/hl",
      "min": 400,
      "max": 600,
      "unita": "ml/hl",
@@ -264,6 +308,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -271,6 +317,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -293,6 +341,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 2,
+     "citazione": "2,4 l/ha",
      "min": 2.4,
      "max": 2.4,
      "unita": "l/ha",
@@ -301,6 +351,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 2,
+     "citazione": "600 ml/hl",
      "min": 600,
      "max": 600,
      "unita": "ml/hl",
@@ -309,6 +361,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -316,6 +370,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -338,6 +394,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 2,
+     "citazione": "8 l/ha",
      "min": 8,
      "max": 8,
      "unita": "l/ha",
@@ -346,6 +404,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 2,
+     "citazione": "800 ml/hl",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -354,6 +414,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -361,6 +423,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -383,6 +447,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 2,
+     "citazione": "4 l/ha",
      "min": 4,
      "max": 4,
      "unita": "l/ha",
@@ -391,6 +457,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 2,
+     "citazione": "400 ml/hl",
      "min": 400,
      "max": 400,
      "unita": "ml/hl",
@@ -399,6 +467,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -406,6 +476,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "3 trattamenti per Actinidia, Agrumi, Cetriolo, Melone, Zucchino su Aleurodidi",
      "numero": 3,
      "periodo": "ciclo",
      "condizione": null
@@ -429,6 +501,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 2,
+     "citazione": "4 l/ha",
      "min": 4,
      "max": 4,
      "unita": "l/ha",
@@ -437,6 +511,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 2,
+     "citazione": "800 ml/hl",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -445,6 +521,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -452,6 +530,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -475,6 +555,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 2,
+     "citazione": "2 l/ha",
      "min": 2,
      "max": 2,
      "unita": "l/ha",
@@ -483,6 +565,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 2,
+     "citazione": "400 ml/hl",
      "min": 400,
      "max": 400,
      "unita": "ml/hl",
@@ -491,6 +575,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -498,6 +584,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "3 trattamenti per Actinidia, Agrumi, Cetriolo, Melone, Zucchino su Aleurodidi",
      "numero": 3,
      "periodo": "ciclo",
      "condizione": null
@@ -520,6 +608,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 2,
+     "citazione": "8 l/ha",
      "min": 8,
      "max": 8,
      "unita": "l/ha",
@@ -528,6 +618,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 2,
+     "citazione": "800 ml/hl",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -536,6 +628,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -543,6 +637,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -565,6 +661,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 2,
+     "citazione": "2 l/ha",
      "min": 2,
      "max": 2,
      "unita": "l/ha",
@@ -573,6 +671,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 2,
+     "citazione": "400 ml/hl",
      "min": 400,
      "max": 400,
      "unita": "ml/hl",
@@ -581,6 +681,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -588,6 +690,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "3 trattamenti per Actinidia, Agrumi, Cetriolo, Melone, Zucchino su Aleurodidi",
      "numero": 3,
      "periodo": "ciclo",
      "condizione": null
@@ -610,6 +714,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 2,
+     "citazione": "3 l/ha",
      "min": 3,
      "max": 3,
      "unita": "l/ha",
@@ -618,6 +724,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 2,
+     "citazione": "600 ml/hl",
      "min": 600,
      "max": 600,
      "unita": "ml/hl",
@@ -626,6 +734,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -633,6 +743,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -655,6 +767,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 2,
+     "citazione": "2 l/ha",
      "min": 2,
      "max": 2,
      "unita": "l/ha",
@@ -663,6 +777,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 2,
+     "citazione": "400 ml/hl",
      "min": 400,
      "max": 400,
      "unita": "ml/hl",
@@ -671,6 +787,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -678,6 +796,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -700,6 +820,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 2,
+     "citazione": "6,4 l/ha",
      "min": 6.4,
      "max": 6.4,
      "unita": "l/ha",
@@ -708,6 +830,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 2,
+     "citazione": "800 ml/hl",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -716,6 +840,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -723,6 +849,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "4 trattamenti per Frumento, Riso, Pesco, Porro, Rosa ed altre colture floreali ed ornamentali",
      "numero": 4,
      "periodo": "ciclo",
      "condizione": null
@@ -749,6 +877,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 2,
+     "citazione": "2 l/ha",
      "min": 2,
      "max": 2,
      "unita": "l/ha",
@@ -757,6 +887,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 2,
+     "citazione": "400 ml/hl",
      "min": 400,
      "max": 400,
      "unita": "ml/hl",
@@ -765,6 +897,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -772,6 +906,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -799,6 +935,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 2,
+     "citazione": "4 l/ha",
      "min": 4,
      "max": 4,
      "unita": "l/ha",
@@ -807,6 +945,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 2,
+     "citazione": "800 ml/hl",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -815,6 +955,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -822,6 +964,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -845,6 +989,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 2,
+     "citazione": "2 l/ha",
      "min": 2,
      "max": 2,
      "unita": "l/ha",
@@ -853,6 +999,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 2,
+     "citazione": "500 ml/hl",
      "min": 500,
      "max": 500,
      "unita": "ml/hl",
@@ -861,6 +1009,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -868,6 +1018,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -890,6 +1042,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 2,
+     "citazione": "4 l/ha",
      "min": 4,
      "max": 4,
      "unita": "l/ha",
@@ -898,6 +1052,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 2,
+     "citazione": "800 ml/hl",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -906,6 +1062,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -913,6 +1071,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -937,6 +1097,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 2,
+     "citazione": "3,2 l/ha",
      "min": 3.2,
      "max": 3.2,
      "unita": "l/ha",
@@ -945,6 +1107,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 2,
+     "citazione": "800 ml/hl",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -953,6 +1117,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -960,6 +1126,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -983,6 +1151,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 2,
+     "citazione": "1,8 l/ha",
      "min": 1.8,
      "max": 1.8,
      "unita": "l/ha",
@@ -991,6 +1161,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 2,
+     "citazione": "600 ml/hl",
      "min": 600,
      "max": 600,
      "unita": "ml/hl",
@@ -999,6 +1171,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -1006,6 +1180,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -1028,6 +1204,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 2,
+     "citazione": "3 l/ha",
      "min": 3,
      "max": 3,
      "unita": "l/ha",
@@ -1036,6 +1214,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 2,
+     "citazione": "600 ml/hl",
      "min": 600,
      "max": 600,
      "unita": "ml/hl",
@@ -1044,6 +1224,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -1051,6 +1233,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -1074,6 +1258,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 2,
+     "citazione": "3 l/ha",
      "min": 3,
      "max": 3,
      "unita": "l/ha",
@@ -1082,6 +1268,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 2,
+     "citazione": "600 ml/hl",
      "min": 600,
      "max": 600,
      "unita": "ml/hl",
@@ -1090,6 +1278,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -1097,6 +1287,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -1119,6 +1311,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 2,
+     "citazione": "3,2 l/ha",
      "min": 3.2,
      "max": 3.2,
      "unita": "l/ha",
@@ -1127,6 +1321,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 2,
+     "citazione": "400 ml/hl",
      "min": 400,
      "max": 400,
      "unita": "ml/hl",
@@ -1135,6 +1331,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -1142,6 +1340,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -1164,6 +1364,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "3 l/ha",
      "min": 3,
      "max": 3,
      "unita": "l/ha",
@@ -1172,6 +1374,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "600 ml/hl",
      "min": 600,
      "max": 600,
      "unita": "ml/hl",
@@ -1180,6 +1384,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -1187,6 +1393,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -1209,6 +1417,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "2 l/ha",
      "min": 2,
      "max": 2,
      "unita": "l/ha",
@@ -1217,6 +1427,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "400 ml/hl",
      "min": 400,
      "max": 400,
      "unita": "ml/hl",
@@ -1225,6 +1437,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -1232,6 +1446,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -1254,6 +1470,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "3,2 l/ha",
      "min": 3.2,
      "max": 3.2,
      "unita": "l/ha",
@@ -1262,6 +1480,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -1270,6 +1490,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -1277,6 +1499,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -1302,6 +1526,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "2,4 l/ha",
      "min": 2.4,
      "max": 2.4,
      "unita": "l/ha",
@@ -1310,6 +1536,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -1318,6 +1546,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -1325,6 +1555,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -1350,6 +1582,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "2 l/ha",
      "min": 2,
      "max": 2,
      "unita": "l/ha",
@@ -1358,6 +1592,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "1000 ml/hl",
      "min": 1000,
      "max": 1000,
      "unita": "ml/hl",
@@ -1366,6 +1602,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -1373,6 +1611,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "2 trattamenti per Ribes e Lampone su Ragnetto rosso e Eriofidi, per Vite su Erinosi, Olivo",
      "numero": 2,
      "periodo": "ciclo",
      "condizione": "per Ribes e Lampone"
@@ -1395,6 +1635,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "3 l/ha",
      "min": 3,
      "max": 3,
      "unita": "l/ha",
@@ -1403,6 +1645,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "600 ml/hl",
      "min": 600,
      "max": 600,
      "unita": "ml/hl",
@@ -1411,6 +1655,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -1418,6 +1664,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -1440,6 +1688,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "4 l/ha",
      "min": 4,
      "max": 4,
      "unita": "l/ha",
@@ -1448,6 +1698,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -1456,6 +1708,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -1463,6 +1717,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -1487,6 +1743,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "4 l/ha",
      "min": 4,
      "max": 4,
      "unita": "l/ha",
@@ -1495,6 +1753,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -1503,6 +1763,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -1510,6 +1772,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -1534,6 +1798,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "2,8 l/ha",
      "min": 2.8,
      "max": 2.8,
      "unita": "l/ha",
@@ -1542,6 +1808,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "400 ml/hl",
      "min": 400,
      "max": 400,
      "unita": "ml/hl",
@@ -1550,6 +1818,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -1557,6 +1827,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -1581,6 +1853,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "3 l/ha",
      "min": 3,
      "max": 3,
      "unita": "l/ha",
@@ -1589,6 +1863,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "250/300 ml/hl",
      "min": 250,
      "max": 300,
      "unita": "ml/hl",
@@ -1597,6 +1873,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -1604,6 +1882,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -1611,6 +1891,8 @@
    ],
    "intervallo_giorni": [
     {
+     "pagina": 4,
+     "citazione": "In caso di pressione infettiva media/ridotta distanziare i trattamenti di 6/8 giorni",
      "min": 6,
      "max": 8,
      "condizione": "in caso di pressione infettiva media/ridotta"
@@ -1632,6 +1914,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "6 l/ha",
      "min": 6,
      "max": 6,
      "unita": "l/ha",
@@ -1640,6 +1924,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "600 ml/hl",
      "min": 600,
      "max": 600,
      "unita": "ml/hl",
@@ -1648,6 +1934,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -1655,6 +1943,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "4 trattamenti per Frumento, Riso, Pesco, Porro, Rosa ed altre colture floreali ed ornamentali",
      "numero": 4,
      "periodo": "ciclo",
      "condizione": null
@@ -1677,6 +1967,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "8 l/ha",
      "min": 8,
      "max": 8,
      "unita": "l/ha",
@@ -1685,6 +1977,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -1693,6 +1987,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -1700,6 +1996,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -1721,8 +2019,7 @@
     "bergamotto",
     "chinotto",
     "kumquat",
-    "limetta",
-    "lime"
+    "limetta"
    ],
    "gruppo": "agrumi",
    "avversita": "Cicaline (Empoasca spp., ecc.), Cercopidi (Cercopis spp.), Psilla (Psylla citrus), Cocciniglie (Aonidiella auranti ecc.), Aleurodidi (Aleurocantus spinferus), Tripidi (Heliothrips spp.)",
@@ -1732,6 +2029,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "8 l/ha",
      "min": 8,
      "max": 8,
      "unita": "l/ha",
@@ -1740,6 +2039,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -1748,6 +2049,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -1755,11 +2058,15 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "3 trattamenti per Actinidia, Agrumi, Cetriolo, Melone, Zucchino su Aleurodidi",
      "numero": 3,
      "periodo": "ciclo",
      "condizione": "su Aleurodidi"
     },
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -1781,8 +2088,7 @@
     "bergamotto",
     "chinotto",
     "kumquat",
-    "limetta",
-    "lime"
+    "limetta"
    ],
    "gruppo": "agrumi",
    "avversita": "Acari (Panonychus citri, Tetranychus urticae ecc.)",
@@ -1792,6 +2098,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "6 l/ha",
      "min": 6,
      "max": 6,
      "unita": "l/ha",
@@ -1800,6 +2108,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "600 ml/hl",
      "min": 600,
      "max": 600,
      "unita": "ml/hl",
@@ -1808,6 +2118,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -1815,6 +2127,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -1837,6 +2151,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "8 l/ha",
      "min": 8,
      "max": 8,
      "unita": "l/ha",
@@ -1845,6 +2161,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -1853,6 +2171,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -1860,6 +2180,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -1882,6 +2204,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "0,8 l/ha",
      "min": 0.8,
      "max": 0.8,
      "unita": "l/ha",
@@ -1890,6 +2214,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -1898,6 +2224,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -1905,6 +2233,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -1927,6 +2257,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "1 l/ha",
      "min": 1,
      "max": 1,
      "unita": "l/ha",
@@ -1935,6 +2267,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "1000 ml/hl",
      "min": 1000,
      "max": 1000,
      "unita": "ml/hl",
@@ -1943,6 +2277,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -1950,6 +2286,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -1972,6 +2310,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "2 l/ha",
      "min": 2,
      "max": 2,
      "unita": "l/ha",
@@ -1980,6 +2320,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -1988,6 +2330,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -1995,6 +2339,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -2017,6 +2363,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "8 l/ha",
      "min": 8,
      "max": 8,
      "unita": "l/ha",
@@ -2025,6 +2373,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -2033,6 +2383,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -2040,6 +2392,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -2062,6 +2416,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "8 l/ha",
      "min": 8,
      "max": 8,
      "unita": "l/ha",
@@ -2070,6 +2426,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -2078,6 +2436,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -2085,6 +2445,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -2107,6 +2469,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "8 l/ha",
      "min": 8,
      "max": 8,
      "unita": "l/ha",
@@ -2115,6 +2479,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -2123,6 +2489,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -2130,6 +2498,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -2152,6 +2522,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "8 l/ha",
      "min": 8,
      "max": 8,
      "unita": "l/ha",
@@ -2160,6 +2532,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -2168,6 +2542,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -2175,6 +2551,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -2197,6 +2575,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "8 l/ha",
      "min": 8,
      "max": 8,
      "unita": "l/ha",
@@ -2205,6 +2585,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -2213,6 +2595,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -2220,6 +2604,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -2242,6 +2628,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "6 l/ha",
      "min": 6,
      "max": 6,
      "unita": "l/ha",
@@ -2250,6 +2638,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "600 ml/hl",
      "min": 600,
      "max": 600,
      "unita": "ml/hl",
@@ -2258,6 +2648,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -2265,6 +2657,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -2287,6 +2681,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "3 l/ha",
      "min": 3,
      "max": 3,
      "unita": "l/ha",
@@ -2295,6 +2691,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "600 ml/hl",
      "min": 600,
      "max": 600,
      "unita": "ml/hl",
@@ -2303,6 +2701,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -2310,6 +2710,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -2332,6 +2734,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "10 l/ha",
      "min": 10,
      "max": 10,
      "unita": "l/ha",
@@ -2340,6 +2744,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "1000 ml/hl",
      "min": 1000,
      "max": 1000,
      "unita": "ml/hl",
@@ -2348,6 +2754,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -2355,6 +2763,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "3 trattamenti ... per Crisantemo su Ruggine",
      "numero": 3,
      "periodo": "ciclo",
      "condizione": null
@@ -2377,6 +2787,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "6 l/ha",
      "min": 6,
      "max": 6,
      "unita": "l/ha",
@@ -2385,6 +2797,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "600 ml/hl",
      "min": 600,
      "max": 600,
      "unita": "ml/hl",
@@ -2393,6 +2807,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -2400,6 +2816,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "4 trattamenti per Frumento, Riso, Pesco, Porro, Rosa ed altre colture floreali ed ornamentali",
      "numero": 4,
      "periodo": "ciclo",
      "condizione": null
@@ -2422,6 +2840,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "6,4 l/ha",
      "min": 6.4,
      "max": 6.4,
      "unita": "l/ha",
@@ -2430,6 +2850,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "800 ml/hl",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -2438,6 +2860,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -2445,6 +2869,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "4 trattamenti per Frumento, Riso, Pesco, Porro, Rosa ed altre colture floreali ed ornamentali",
      "numero": 4,
      "periodo": "ciclo",
      "condizione": null
@@ -2467,6 +2893,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 3,
+     "citazione": "4 l/ha",
      "min": 4,
      "max": 4,
      "unita": "l/ha",
@@ -2475,6 +2903,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 3,
+     "citazione": "400 ml/hl",
      "min": 400,
      "max": 400,
      "unita": "ml/hl",
@@ -2483,6 +2913,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -2490,6 +2922,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "4 trattamenti per Frumento, Riso, Pesco, Porro, Rosa ed altre colture floreali ed ornamentali",
      "numero": 4,
      "periodo": "ciclo",
      "condizione": null
@@ -2512,6 +2946,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 4,
+     "citazione": "6 l/ha",
      "min": 6,
      "max": 6,
      "unita": "l/ha",
@@ -2520,6 +2956,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 4,
+     "citazione": "600 ml/hl",
      "min": 600,
      "max": 600,
      "unita": "ml/hl",
@@ -2528,6 +2966,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -2535,6 +2975,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "4 trattamenti per Frumento, Riso, Pesco, Porro, Rosa ed altre colture floreali ed ornamentali",
      "numero": 4,
      "periodo": "ciclo",
      "condizione": null
@@ -2557,6 +2999,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 4,
+     "citazione": "4 l/ha",
      "min": 4,
      "max": 4,
      "unita": "l/ha",
@@ -2565,6 +3009,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 4,
+     "citazione": "400 ml/hl",
      "min": 400,
      "max": 400,
      "unita": "ml/hl",
@@ -2573,6 +3019,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -2580,6 +3028,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "4 trattamenti per Frumento, Riso, Pesco, Porro, Rosa ed altre colture floreali ed ornamentali",
      "numero": 4,
      "periodo": "ciclo",
      "condizione": null
@@ -2602,6 +3052,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 4,
+     "citazione": "8 l/ha",
      "min": 8,
      "max": 8,
      "unita": "l/ha",
@@ -2610,6 +3062,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 4,
+     "citazione": "800 ml/hl",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -2618,6 +3072,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -2625,6 +3081,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "4 trattamenti per Frumento, Riso, Pesco, Porro, Rosa ed altre colture floreali ed ornamentali",
      "numero": 4,
      "periodo": "ciclo",
      "condizione": null
@@ -2647,6 +3105,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 4,
+     "citazione": "6 l/ha",
      "min": 6,
      "max": 6,
      "unita": "l/ha",
@@ -2655,6 +3115,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 4,
+     "citazione": "600 ml/hl",
      "min": 600,
      "max": 600,
      "unita": "ml/hl",
@@ -2663,6 +3125,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -2670,6 +3134,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "4 trattamenti per Frumento, Riso, Pesco, Porro, Rosa ed altre colture floreali ed ornamentali",
      "numero": 4,
      "periodo": "ciclo",
      "condizione": null
@@ -2692,6 +3158,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 4,
+     "citazione": "6,4 l/ha",
      "min": 6.4,
      "max": 6.4,
      "unita": "l/ha",
@@ -2700,6 +3168,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 4,
+     "citazione": "800 ml/hl",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -2708,6 +3178,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -2715,6 +3187,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "4 trattamenti per Frumento, Riso, Pesco, Porro, Rosa ed altre colture floreali ed ornamentali",
      "numero": 4,
      "periodo": "ciclo",
      "condizione": null
@@ -2737,6 +3211,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 4,
+     "citazione": "8 l/ha",
      "min": 8,
      "max": 8,
      "unita": "l/ha",
@@ -2745,6 +3221,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 4,
+     "citazione": "800 ml/l",
      "min": 800,
      "max": 800,
      "unita": "ml/hl",
@@ -2753,6 +3231,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -2760,6 +3240,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "4 trattamenti per Frumento, Riso, Pesco, Porro, Rosa ed altre colture floreali ed ornamentali",
      "numero": 4,
      "periodo": "ciclo",
      "condizione": null
@@ -2783,6 +3265,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 4,
+     "citazione": "3 l/ha",
      "min": 3,
      "max": 3,
      "unita": "l/ha",
@@ -2791,6 +3275,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 4,
+     "citazione": "600 ml/hl",
      "min": 600,
      "max": 600,
      "unita": "ml/hl",
@@ -2799,6 +3285,8 @@
    ],
    "carenza": [
     {
+     "pagina": 4,
+     "citazione": "INTERVALLO DI SICUREZZA: sospendere i trattamenti 3 giorni prima della raccolta su tutte le colture.",
      "giorni": 3,
      "non_necessario": false,
      "condizione": null
@@ -2806,6 +3294,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 4,
+     "citazione": "6 applicazioni su tutte le altre colture",
      "numero": 6,
      "periodo": "ciclo",
      "condizione": null
@@ -2815,9 +3305,10 @@
    "volume_acqua": []
   }
  ],
- "titolare": "",
- "data_etichetta": "",
+ "titolare": "ORO AGRI EUROPE S.A.",
+ "data_etichetta": "19/10/2026",
  "data_estrazione": "2026-12-22",
  "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16379",
- "etichetta_id": ""
+ "etichetta_id": "47351",
+ "data_download": "2026-11-23"
 }

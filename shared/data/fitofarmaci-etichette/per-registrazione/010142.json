@@ -30,6 +30,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 1,
+     "citazione": "1 – 3,5 L/hL (20-35 L/ha) per massimo 4 applicazioni",
      "min": 20,
      "max": 35,
      "unita": "l/ha",
@@ -38,6 +40,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 1,
+     "citazione": "1 – 3,5 L/hL (20-35 L/ha) per massimo 4 applicazioni",
      "min": 1,
      "max": 3.5,
      "unita": "l/hl",
@@ -46,6 +50,8 @@
    ],
    "carenza": [
     {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DELLA RACCOLTA",
      "giorni": 20,
      "non_necessario": false,
      "condizione": null
@@ -53,6 +59,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 1,
+     "citazione": "1 – 3,5 L/hL (20-35 L/ha) per massimo 4 applicazioni",
      "numero": 4,
      "periodo": "",
      "condizione": null
@@ -60,6 +68,8 @@
    ],
    "intervallo_giorni": [
     {
+     "pagina": 1,
+     "citazione": "Ripetere i trattamenti a distanza di almeno 7 giorni l’uno dall’altro.",
      "min": 7,
      "max": null,
      "condizione": null
@@ -83,6 +93,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 1,
+     "citazione": "alla dose di 1 – 3,5 L/hL (20-35 L/ha)",
      "min": 20,
      "max": 35,
      "unita": "l/ha",
@@ -91,6 +103,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 1,
+     "citazione": "alla dose di 1 – 3,5 L/hL (20-35 L/ha)",
      "min": 1,
      "max": 3.5,
      "unita": "l/hl",
@@ -99,6 +113,8 @@
    ],
    "carenza": [
     {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DELLA RACCOLTA",
      "giorni": 20,
      "non_necessario": false,
      "condizione": null
@@ -107,6 +123,8 @@
    "max_trattamenti": [],
    "intervallo_giorni": [
     {
+     "pagina": 1,
+     "citazione": "Ripetere i trattamenti a distanza di almeno 7 giorni l’uno dall’altro.",
      "min": 7,
      "max": null,
      "condizione": null
@@ -132,6 +150,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 1,
+     "citazione": "alla dose di 1 – 3,5 L/hL (20-35 L/ha)",
      "min": 20,
      "max": 35,
      "unita": "l/ha",
@@ -140,6 +160,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 1,
+     "citazione": "alla dose di 1 – 3,5 L/hL (20-35 L/ha)",
      "min": 1,
      "max": 3.5,
      "unita": "l/hl",
@@ -148,6 +170,8 @@
    ],
    "carenza": [
     {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DELLA RACCOLTA",
      "giorni": 20,
      "non_necessario": false,
      "condizione": null
@@ -156,6 +180,8 @@
    "max_trattamenti": [],
    "intervallo_giorni": [
     {
+     "pagina": 1,
+     "citazione": "Ripetere i trattamenti a distanza di almeno 7 giorni l’uno dall’altro.",
      "min": 7,
      "max": null,
      "condizione": null
@@ -177,6 +203,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 1,
+     "citazione": "alla dose di 1 – 3,5 L/hL (20-35 L/ha)",
      "min": 20,
      "max": 35,
      "unita": "l/ha",
@@ -185,6 +213,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 1,
+     "citazione": "alla dose di 1 – 3,5 L/hL (20-35 L/ha)",
      "min": 1,
      "max": 3.5,
      "unita": "l/hl",
@@ -193,6 +223,8 @@
    ],
    "carenza": [
     {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DELLA RACCOLTA",
      "giorni": 20,
      "non_necessario": false,
      "condizione": null
@@ -201,6 +233,8 @@
    "max_trattamenti": [],
    "intervallo_giorni": [
     {
+     "pagina": 1,
+     "citazione": "Ripetere i trattamenti a distanza di almeno 7 giorni l’uno dall’altro.",
      "min": 7,
      "max": null,
      "condizione": null
@@ -222,6 +256,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 1,
+     "citazione": "alla dose di 1 – 3,5 L/hL (25-35 L/ha)",
      "min": 25,
      "max": 35,
      "unita": "l/ha",
@@ -230,6 +266,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 1,
+     "citazione": "alla dose di 1 – 3,5 L/hL (25-35 L/ha)",
      "min": 1,
      "max": 3.5,
      "unita": "l/hl",
@@ -238,6 +276,8 @@
    ],
    "carenza": [
     {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DELLA RACCOLTA",
      "giorni": 20,
      "non_necessario": false,
      "condizione": null
@@ -246,6 +286,8 @@
    "max_trattamenti": [],
    "intervallo_giorni": [
     {
+     "pagina": 1,
+     "citazione": "Ripetere i trattamenti a distanza di almeno 7 giorni l’uno dall’altro.",
      "min": 7,
      "max": null,
      "condizione": null
@@ -267,6 +309,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 1,
+     "citazione": "alla dose di 1 – 3,5 L/hL (20-30 L/ha) per massimo 4 applicazioni",
      "min": 20,
      "max": 30,
      "unita": "l/ha",
@@ -275,6 +319,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 1,
+     "citazione": "alla dose di 1 – 3,5 L/hL (20-30 L/ha) per massimo 4 applicazioni",
      "min": 1,
      "max": 3.5,
      "unita": "l/hl",
@@ -283,6 +329,8 @@
    ],
    "carenza": [
     {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DELLA RACCOLTA",
      "giorni": 20,
      "non_necessario": false,
      "condizione": null
@@ -290,6 +338,8 @@
    ],
    "max_trattamenti": [
     {
+     "pagina": 1,
+     "citazione": "alla dose di 1 – 3,5 L/hL (20-30 L/ha) per massimo 4 applicazioni",
      "numero": 4,
      "periodo": "",
      "condizione": null
@@ -297,6 +347,8 @@
    ],
    "intervallo_giorni": [
     {
+     "pagina": 1,
+     "citazione": "Ripetere i trattamenti a distanza di almeno 7 giorni l’uno dall’altro.",
      "min": 7,
      "max": null,
      "condizione": null
@@ -320,6 +372,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 1,
+     "citazione": "alla dose di 1 – 3,5 L/hL (20-35 L/ha)",
      "min": 20,
      "max": 35,
      "unita": "l/ha",
@@ -328,6 +382,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 1,
+     "citazione": "alla dose di 1 – 3,5 L/hL (20-35 L/ha)",
      "min": 1,
      "max": 3.5,
      "unita": "l/hl",
@@ -336,6 +392,8 @@
    ],
    "carenza": [
     {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DELLA RACCOLTA",
      "giorni": 20,
      "non_necessario": false,
      "condizione": null
@@ -344,6 +402,8 @@
    "max_trattamenti": [],
    "intervallo_giorni": [
     {
+     "pagina": 1,
+     "citazione": "Ripetere i trattamenti a distanza di almeno 7 giorni l’uno dall’altro.",
      "min": 7,
      "max": null,
      "condizione": null
@@ -366,6 +426,8 @@
    "esclusioni": [],
    "dose_ha": [
     {
+     "pagina": 1,
+     "citazione": "alla dose di 1 – 3,5 L/hL (20-35 L/ha)",
      "min": 20,
      "max": 35,
      "unita": "l/ha",
@@ -374,6 +436,8 @@
    ],
    "dose_hl": [
     {
+     "pagina": 1,
+     "citazione": "alla dose di 1 – 3,5 L/hL (20-35 L/ha)",
      "min": 1,
      "max": 3.5,
      "unita": "l/hl",
@@ -382,6 +446,8 @@
    ],
    "carenza": [
     {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DELLA RACCOLTA",
      "giorni": 20,
      "non_necessario": false,
      "condizione": null
@@ -390,6 +456,8 @@
    "max_trattamenti": [],
    "intervallo_giorni": [
     {
+     "pagina": 1,
+     "citazione": "Ripetere i trattamenti a distanza di almeno 7 giorni l’uno dall’altro.",
      "min": 7,
      "max": null,
      "condizione": null
@@ -398,9 +466,10 @@
    "volume_acqua": []
   }
  ],
- "titolare": "",
- "data_etichetta": "",
+ "titolare": "UPL HOLDINGS COÃPERATIEF U.A.",
+ "data_etichetta": "25/12/2022",
  "data_estrazione": "2026-12-22",
  "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 10142",
- "etichetta_id": ""
+ "etichetta_id": "39804",
+ "data_download": "2026-11-21"
 }
