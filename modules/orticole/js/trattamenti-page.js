@@ -78,6 +78,7 @@ import {
   ripristinaCardProdottoSalvato
 } from '../../../shared/js/registro-trattamenti-form.js';
 import { leggiSchedaRegistroTrattamento } from '../../../shared/js/registro-trattamenti-scheda-client.js';
+import { htmlOpzioniProdottoRiga, nomeOpzioneProdotto } from '../../../shared/js/prodotto-select-riga.js';
 import { formatQuantita, valoreQuantitaGrezzo } from '../../../shared/js/formato-quantita.js';
 
 const DIARIO_HREF = '../../../core/attivita-standalone.html';
@@ -434,16 +435,12 @@ function renderProdottiTrattamento(rows) {
     const prezzo = anag && anag.prezzoUnitario != null ? Number(anag.prezzoUnitario) : null;
     const costo = qta != null && prezzo > 0 ? qta * prezzo : (Number(row.costo) || 0);
     const unita = row.unitaDosaggio || (anag && anag.unitaMisura) || '—';
-    const opts = listProdottiAnagrafica.map((item) => {
-      const selected = item.id === row.prodottoId ? ' selected' : '';
-      return `<option value="${escapeHtml(item.id)}"${selected}>${escapeHtml(item.nome || item.codice || item.id)}</option>`;
-    }).join('');
     const altro = !row.prodottoId && row.prodotto;
     const grezzo = valoreQuantitaGrezzo(qta);
     return `<tr data-idx="${idx}">
       <td>
         <select class="prodotto-select" data-idx="${idx}">
-          <option value="">— Seleziona o Altro —</option>${opts}
+          ${htmlOpzioniProdottoRiga(row, listProdottiAnagrafica)}
         </select>
         <input type="text" class="prodotto-nome-altro" data-idx="${idx}" placeholder="Nome se Altro" value="${altro ? escapeHtml(row.prodotto) : ''}" style="margin-top:4px;display:${altro ? 'block' : 'none'};width:100%">
         ${registro.categoria === 'trattamenti' ? htmlMetaRegistro(row, { moduloAttivo: moduloTrattamentiAttivo }) : ''}
@@ -532,7 +529,7 @@ function getProdottiRowsFromTable() {
     const prodottoId = sel && sel.value ? sel.value : null;
     const anag = listProdottiAnagrafica.find((item) => item.id === prodottoId);
     const prodotto = prodottoId
-      ? (anag && (anag.nome || anag.codice)) || prodottoId
+      ? (anag && (anag.nome || anag.codice)) || nomeOpzioneProdotto(sel) || prodottoId
       : (nomeAltro && nomeAltro.value.trim()) || '';
     const dosaggio = dosaggioInp && dosaggioInp.value !== '' ? parseFloat(dosaggioInp.value) : null;
     const costo = costoInp && costoInp.value !== '' ? parseFloat(costoInp.value) : 0;

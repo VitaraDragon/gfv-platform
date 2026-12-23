@@ -14,7 +14,9 @@ import {
   notaDoseEtichettaDaEsito,
   trovaRegistrazionePerNome,
   valutaConformitaEtichetta,
-  valutaConformitaTrattamento
+  valutaConformitaRecord,
+  valutaConformitaTrattamento,
+  parolaConformita
 } from '../shared/js/registro-trattamenti-conformita.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -599,5 +601,25 @@ describe('carenza a fase della pianta', () => {
     expect(esito.colore).toBe('rosso');
     expect(esito.motivi.some((x) => x.codice === 'carenza_a_fase')).toBe(true);
     expect(esito.motivi.find((x) => x.codice === 'carenza_non_rispettata').testo).toContain('35 giorni');
+  });
+});
+
+describe('conformità condivisa tabella e popup', () => {
+  it('stesso record, stessa parola', () => {
+    const record = {
+      trattamento: trattamento(),
+      righe: [riga({ avversita: 'Peronospora (Plasmopara viticola)' })],
+      precedenti: [],
+      dataRaccolta: null,
+      legami: {
+        scheda: folpan,
+        vocabolario,
+        riconoscimento: 'scheda'
+      }
+    };
+    const tabella = valutaConformitaRecord(record);
+    const popup = valutaConformitaRecord(record);
+    expect(parolaConformita(tabella)).toBe(parolaConformita(popup));
+    expect(parolaConformita(tabella)).toBeTruthy();
   });
 });

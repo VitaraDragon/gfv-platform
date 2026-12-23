@@ -12,6 +12,7 @@ import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standa
 import { tieniImpiantoNellaTendina } from '../../../shared/js/impianto-tendina.js';
 import { htmlAzioniRegistro, isRegistroSolaLettura } from '../../../shared/js/storico-sola-lettura.js';
 import { formatQuantita, valoreQuantitaGrezzo } from '../../../shared/js/formato-quantita.js';
+import { htmlOpzioniProdottoRiga, nomeOpzioneProdotto } from '../../../shared/js/prodotto-select-riga.js';
 import { leggiOperatoreDalForm, mostraOperatoreNelForm } from '../../../shared/js/registro-operatore.js';
 
 try {
@@ -267,13 +268,12 @@ function renderProdottiTrattamento(rows, prodottiAnagrafica) {
         const prezzoUnit = r.prezzoUnitario != null ? r.prezzoUnitario : (prodottiAnagrafica.find(p => p.id === r.prodottoId)?.prezzoUnitario);
         const costo = (qta != null && prezzoUnit != null && prezzoUnit > 0) ? (qta * prezzoUnit) : (r.costo != null ? r.costo : 0);
         const unita = r.unitaDosaggio || prodottiAnagrafica.find(p => p.id === r.prodottoId)?.unitaMisura || '-';
-        const opts = prodottiAnagrafica.map(p => `<option value="${p.id}" ${r.prodottoId === p.id ? 'selected' : ''}>${(p.nome || p.codice || p.id)}</option>`).join('');
         const isAltro = !r.prodottoId && r.prodotto;
         const grezzo = valoreQuantitaGrezzo(qta);
         return `<tr data-idx="${idx}">
             <td style="padding: 6px 8px;">
                 <select class="prodotto-select" data-idx="${idx}" style="width: 100%; max-width: 180px;">
-                    <option value="">— Seleziona o Altro —</option>${opts}
+                    ${htmlOpzioniProdottoRiga(r, prodottiAnagrafica)}
                 </select>
                 <input type="text" class="prodotto-nome-altro" data-idx="${idx}" placeholder="Nome se Altro" value="${isAltro ? (r.prodotto || '').replace(/"/g, '&quot;') : ''}" style="margin-top: 4px; width: 100%; max-width: 180px; display: ${isAltro ? 'block' : 'none'};">
             </td>
@@ -333,7 +333,7 @@ function getProdottiRowsFromTable() {
         const dosaggioInp = tr.querySelector('.prodotto-dosaggio');
         const costoInp = tr.querySelector('.prodotto-costo');
         const prodottoId = sel?.value || null;
-        const prodotto = prodottoId ? (listProdottiAnagrafica.find(p => p.id === prodottoId)?.nome || prodottoId) : (nomeAltro?.value?.trim() || '');
+        const prodotto = prodottoId ? (listProdottiAnagrafica.find(p => p.id === prodottoId)?.nome || nomeOpzioneProdotto(sel) || prodottoId) : (nomeAltro?.value?.trim() || '');
         const dosaggio = dosaggioInp?.value !== '' ? parseFloat(dosaggioInp.value) : null;
         const costo = costoInp?.value !== '' ? parseFloat(costoInp.value) : 0;
         const quantita = (dosaggio != null && superficie > 0) ? dosaggio * superficie : null;

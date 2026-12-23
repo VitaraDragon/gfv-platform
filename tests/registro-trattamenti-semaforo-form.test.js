@@ -269,7 +269,7 @@ describe('banner semaforo sul form', () => {
     expect(pallino.className).toContain('gfv-semaforo--yellow');
   });
 
-  it('avversità pianificata: giallo, riga non confermata, cancellazione libera', async () => {
+  it('avversità pianificata dalla scheda: non chiede di nuovo la conferma', async () => {
     const json = serializzaRegistroRiga({
       avversitaPianificata: 'Peronospora (Plasmopara viticola)',
       specieUsata: 'vite da vino',
@@ -281,14 +281,23 @@ describe('banner semaforo sul form', () => {
     });
     monta(rigaProdotto({ dose: '1.4', json }));
     await aggiornaBannerConformita(opts);
-    expect(colore()).toBe('giallo');
-    expect(banner().textContent).toContain("Conferma l'avversità");
+    expect(banner().textContent).not.toContain("Conferma l'avversità");
     const riga = leggiRegistroRiga(document.querySelector('tr'));
     expect(rigaHaConferma(riga)).toBe(false);
     expect(valutaCancellazioneRegistro({
       data: '2026-08-01',
       prodotti: [riga]
     }, { ora: new Date('2026-11-22') }).consentita).toBe(true);
+  });
+
+  it('avversità pianificata senza scheda: resta da confermare', async () => {
+    const json = serializzaRegistroRiga({
+      avversitaPianificata: 'Peronospora (Plasmopara viticola)',
+      specieUsata: 'vite da vino'
+    });
+    monta(rigaProdotto({ dose: '1.4', json, nome: 'Prodotto libero' }));
+    await aggiornaBannerConformita(opts);
+    expect(banner().textContent).toContain("Conferma l'avversità");
   });
 
   it('dopo Conferma, correggere la dose aggiorna il JSON e tiene avversità e numero', async () => {

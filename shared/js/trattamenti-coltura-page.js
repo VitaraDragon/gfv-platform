@@ -57,6 +57,8 @@ import {
     messaggiDoseFuoriProdotti,
     primaDataRaccoltaDopo,
     testiSegnalati,
+    inputConformitaRecord,
+    valutaConformitaRecord,
     valutaConformitaTrattamento
 } from './registro-trattamenti-conformita.js';
 import {
@@ -76,6 +78,8 @@ import {
     valoreInputNumerico
 } from './registro-trattamenti-form.js';
 import { leggiSchedaRegistroTrattamento } from './registro-trattamenti-scheda-client.js';
+import { noteTrattamentoConMiscelaLavoro } from './miscela-conferma-operaio.js';
+import { htmlOpzioniProdottoRiga, nomeOpzioneProdotto } from './prodotto-select-riga.js';
 import { quantitaRigaProdotto, formattaQuantita } from './quantita-dose.js';
 import { valoreQuantitaGrezzo } from './formato-quantita.js';
 import {
@@ -328,13 +332,12 @@ function renderProdottiTrattamento(rows, prodottiAnagrafica) {
         const prezzoUnit = r.prezzoUnitario != null ? r.prezzoUnitario : (prodottiAnagrafica.find(p => p.id === r.prodottoId)?.prezzoUnitario);
         const costo = (qta != null && prezzoUnit != null && prezzoUnit > 0) ? (qta * prezzoUnit) : (r.costo != null ? r.costo : 0);
         const unita = r.unitaDosaggio || prodottiAnagrafica.find(p => p.id === r.prodottoId)?.unitaMisura || '-';
-        const opts = prodottiAnagrafica.map(p => `<option value="${p.id}" ${r.prodottoId === p.id ? 'selected' : ''}>${(p.nome || p.codice || p.id)}</option>`).join('');
         const isAltro = !r.prodottoId && r.prodotto;
         const grezzo = valoreQuantitaGrezzo(qta);
         return `<tr data-idx="${idx}">
             <td style="padding: 6px 8px;">
                 <select class="prodotto-select" data-idx="${idx}" style="width: 100%; max-width: 180px;">
-                    <option value="">— Seleziona o Altro —</option>${opts}
+                    ${htmlOpzioniProdottoRiga(r, prodottiAnagrafica)}
                 </select>
                 <input type="text" class="prodotto-nome-altro" data-idx="${idx}" placeholder="Nome se Altro" value="${isAltro ? (r.prodotto || '').replace(/"/g, '&quot;') : ''}" style="margin-top: 4px; width: 100%; max-width: 180px; display: ${isAltro ? 'block' : 'none'};">
                 ${htmlMetaRegistro(r, { moduloAttivo: moduloTrattamentiAttivo })}
@@ -436,7 +439,9 @@ function getProdottiRowsFromTable() {
         const dosaggioInp = tr.querySelector('.prodotto-dosaggio');
         const costoInp = tr.querySelector('.prodotto-costo');
         const prodottoId = sel?.value || null;
-        const prodotto = prodottoId ? (listProdottiAnagrafica.find(p => p.id === prodottoId)?.nome || prodottoId) : (nomeAltro?.value?.trim() || '');
+        const prodotto = prodottoId
+            ? (listProdottiAnagrafica.find(p => p.id === prodottoId)?.nome || nomeOpzioneProdotto(sel) || prodottoId)
+            : (nomeAltro?.value?.trim() || '');
         const dosaggio = dosaggioInp?.value !== '' ? parseFloat(dosaggioInp.value) : null;
         const costo = costoInp?.value !== '' ? parseFloat(costoInp.value) : 0;
         const quantita = (dosaggio != null && superficie > 0) ? dosaggio * superficie : null;
@@ -665,14 +670,13 @@ function anagraficaRiga(riga) {
 
 async function conformitaDelleRighe({ data, terrenoId, specieUsata, acquaEttolitriPerEttaro, id, righe, precedenti, dataRaccolta }) {
     const pacchetto = await caricaPacchettoPerRighe(righe || [], anagraficaRiga);
-    return valutaConformitaTrattamento({
+    return valutaConformitaTrattamento(inputConformitaRecord({
         trattamento: { id, data, terrenoId, specieUsata, acquaEttolitriPerEttaro },
         righe: righe || [],
         precedenti,
         dataRaccolta,
-        oggi: new Date(),
-        ...legamiScheda(pacchetto, anagraficaRiga)
-    });
+        legami: legamiScheda(pacchetto, anagraficaRiga)
+    }));
 }
 
 function avvisoDosaggioTrattamento(row, pacchetto) {
@@ -1341,19 +1345,18 @@ async function loadTrattamenti() {
         const hasTrattamento = !!t;
         let cellaConformita = { html: '-', rowClass: '' };
         if (!ridotto && hasTrattamento) {
-            const esitoConformita = valutaConformitaTrattamento({
+            const esitoConformita = valutaConformitaRecord({
                 trattamento: {
                     id: t.id,
                     data: t.data || row.data,
                     terrenoId: row.terrenoId,
-                    specieUsata: t.specieUsata,
+                    specieUsata: t.specieUsata || specieSchedaDaRecord(colture.find((v) => v.id === row[cfg.idKey])) || '',
                     acquaEttolitriPerEttaro: t.acquaEttolitriPerEttaro
                 },
                 righe: t.prodotti || [],
                 precedenti: passaggiDallaLista(t.id),
                 dataRaccolta: dataRaccoltaDi(row[cfg.idKey], t.data || row.data),
-                oggi: new Date(),
-                ...legamiScheda(pacchettoSchede, anagraficaRiga)
+                legami: legamiScheda(pacchettoSchede, anagraficaRiga)
             });
             cellaConformita = htmlCellaAvvisi(esitoConformita, avviso.tooltip);
         }
@@ -1481,6 +1484,7 @@ async function openModalCompleta(idx) {
             const { getLavoro } = await import(resolvePath('../../../core/services/lavori-service.js'));
             const lav = await getLavoro(row.lavoroId);
             lavoroRipresaDa = lav && lav.ripresaDaLavoroId ? lav.ripresaDaLavoroId : null;
+            scriviNotaMiscelaDalLavoro(t.note, lav);
         }
         const prosegueP = !!(t.prosegueDaTrattamentoId) || !!lavoroRipresaDa;
         document.getElementById('trattamento-prosegue-precedente').checked = prosegueP;
@@ -1551,6 +1555,13 @@ async function applyScaricoMagazzinoUi(t) {
     });
 }
 
+/** La risposta dell'operaio sulla miscela, scritta nel lavoro, compare anche nelle note del trattamento. */
+function scriviNotaMiscelaDalLavoro(noteTrattamento, lavoro) {
+    const campo = document.getElementById('trattamento-note');
+    if (!campo || !lavoro) return;
+    campo.value = noteTrattamentoConMiscelaLavoro(noteTrattamento, lavoro.note);
+}
+
 async function openModalEditRow(idx) {
     await apriConAvviso(() => apriModificaTrattamento(idx), showAlert);
 }
@@ -1587,6 +1598,7 @@ async function apriModificaTrattamento(idx) {
         const { getLavoro } = await import(resolvePath('../../../core/services/lavori-service.js'));
         const lavEd = await getLavoro(row.lavoroId);
         lavoroRipresaDaEd = lavEd && lavEd.ripresaDaLavoroId ? lavEd.ripresaDaLavoroId : null;
+        scriviNotaMiscelaDalLavoro(t.note, lavEd);
     }
     const prosegueEd = !!(t.prosegueDaTrattamentoId) || !!lavoroRipresaDaEd;
     document.getElementById('trattamento-prosegue-precedente').checked = prosegueEd;

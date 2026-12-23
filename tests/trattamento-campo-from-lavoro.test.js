@@ -192,6 +192,40 @@ describe('seminativo createTrattamentoFromLavoro', () => {
     expect(doc.superficieDaAnagrafeTerreno).toBe(true);
   });
 
+  it('usa la superficie lavorata del lavoro e copia l\'avversità della scheda', async () => {
+    mocks.lavoro = lavoroGrano({
+      superficieTotaleLavorata: 3.8413,
+      dataInizio: new Date('2026-12-27T08:00:00Z'),
+      note: 'Miscela: usata quella prevista (Matteo, 23/12/2026)',
+      miscelaPrevista: {
+        prodotti: [{
+          nome: 'FOLPAN® GOLD',
+          dosePerEttaro: 2,
+          unita: 'kg',
+          avversitaPianificata: 'Peronospora della vite (Plasmopara Viticola)',
+          riferimentoRiga: {
+            nomeProdotto: 'FOLPAN® GOLD',
+            numeroRegistrazione: '012878',
+            colturaScheda: 'vite da vino'
+          }
+        }]
+      }
+    });
+    mocks.campagneSeminativo = [{
+      id: 'camp1',
+      terrenoId: 'ter-grano',
+      campagna: '2026/2027',
+      colturaNome: 'Grano'
+    }];
+    const id = await seminativo.createTrattamentoFromLavoro('lav-grano');
+    const doc = store.docs.get('trattamentiSeminativo/' + id);
+    expect(doc.superficieTrattata).toBe(3.84);
+    expect(doc.prodotti[0].quantita).toBe(7.6826);
+    expect(doc.prodotti[0].avversita).toBe('Peronospora della vite (Plasmopara Viticola)');
+    expect(doc.note).toContain('Miscela: usata quella prevista');
+    expect(doc.data).toBe('2026-12-27');
+  });
+
   it('modifica senza doppione: secondo salvataggio sincronizza e non crea un altro doc', async () => {
     const id1 = await seminativo.createTrattamentoFromLavoro('lav-grano');
     mocks.lavoro = lavoroGrano({

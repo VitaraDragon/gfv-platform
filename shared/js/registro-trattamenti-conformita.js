@@ -4,7 +4,7 @@
  * @module shared/js/registro-trattamenti-conformita
  */
 
-import { numeroFinito, dataRegistro, messaggioDoseFuoriRiga } from './registro-trattamenti.js';
+import { numeroFinito, dataRegistro, messaggioDoseFuoriRiga, rigaHaConferma } from './registro-trattamenti.js';
 import { classificaStatoAmministrativo } from './registro-trattamenti-fonte.js';
 import {
   MSG_ETICHETTA_COLTURA_ASSENTE,
@@ -1440,6 +1440,80 @@ export function valutaConformitaTrattamento(input = {}) {
   const motivi = esiti.reduce((acc, esito) => acc.concat(esito.motivi || []), []);
   const doseOk = esiti.every((esito) => esito.colore === 'verde');
   return { colore: coloreDi(motivi, doseOk), motivi };
+}
+
+export const MOTIVO_CONFERMA_AVVERSITA = "Conferma l'avversità";
+
+/** La riga è agganciata a una scheda etichetta (c'è il numero di registrazione). */
+export function rigaLegataAScheda(riga) {
+  const rif = riga && riga.riferimentoRiga;
+  return !!String((riga && riga.numeroRegistrazioneLetto) || (rif && rif.numeroRegistrazione) || '').trim();
+}
+
+/**
+ * Avversità prevista ma ancora da confermare. Se scelta dalla scheda etichetta è già confermata.
+ * Una riga letta dal form può portare la risposta già calcolata in `confermaMancante`.
+ */
+export function rigaConConfermaAperta(riga) {
+  if (!riga) return false;
+  if (typeof riga.confermaMancante === 'boolean') return riga.confermaMancante;
+  if (rigaHaConferma(riga)) return false;
+  if (!String(riga.avversitaPianificata || '').trim()) return false;
+  return !rigaLegataAScheda(riga);
+}
+
+/** Aggiunge «Conferma l'avversità» per le righe che la aspettano. */
+export function conConfermeAperte(esito, righe) {
+  const tutte = righe || [];
+  const aperte = tutte.filter(rigaConConfermaAperta);
+  if (!aperte.length) return esito;
+  const base = esito || { colore: 'verde', motivi: [] };
+  const motivi = (base.motivi || []).slice();
+  aperte.forEach((riga) => {
+    const nome = String(riga.prodotto || riga.nome || '').trim();
+    motivi.push({
+      codice: 'conferma_avversita',
+      colore: 'giallo',
+      campo: 'avversita',
+      testo: (tutte.length > 1 && nome ? nome + ': ' : '') + MOTIVO_CONFERMA_AVVERSITA
+    });
+  });
+  const colore = base.colore === 'verde' || !base.colore ? 'giallo' : base.colore;
+  return { ...base, colore, motivi };
+}
+
+function rigaPerConformita(riga) {
+  if (!riga || String(riga.avversita || '').trim()) return riga;
+  const prevista = String(riga.avversitaPianificata || '').trim();
+  return prevista ? { ...riga, avversita: prevista } : riga;
+}
+
+/**
+ * Input di conformità di un record, uguale per tabella e form: stessa parola sullo stesso trattamento.
+ * L'avversità prevista vale come avversità da controllare finché non ce n'è una confermata.
+ */
+export function inputConformitaRecord({ trattamento, righe, precedenti, dataRaccolta, legami, oggi } = {}) {
+  const t = trattamento || {};
+  return {
+    trattamento: {
+      id: t.id || null,
+      data: t.data || null,
+      terrenoId: t.terrenoId || null,
+      specieUsata: t.specieUsata || '',
+      acquaEttolitriPerEttaro: t.acquaEttolitriPerEttaro != null ? t.acquaEttolitriPerEttaro : null
+    },
+    righe: (Array.isArray(righe) ? righe : []).map(rigaPerConformita),
+    precedenti: Array.isArray(precedenti) ? precedenti : [],
+    dataRaccolta: dataRaccolta || null,
+    oggi: oggi || new Date(),
+    ...(legami || {})
+  };
+}
+
+/** Esito del record intero, con le conferme d'avversità ancora aperte. */
+export function valutaConformitaRecord(opzioni = {}) {
+  const input = inputConformitaRecord(opzioni);
+  return conConfermeAperte(valutaConformitaTrattamento(input), opzioni.righe);
 }
 
 export function primaDataRaccoltaDopo(dataTrattamento, candidati) {
