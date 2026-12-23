@@ -4,7 +4,7 @@
  * @module shared/js/registro-trattamenti-conformita
  */
 
-import { numeroFinito, dataRegistro, messaggioDoseFuoriRiga, rigaHaConferma } from './registro-trattamenti.js';
+import { numeroFinito, dataRegistro, messaggioDoseFuoriRiga, rigaHaConferma, unitaBreveDose } from './registro-trattamenti.js';
 import { classificaStatoAmministrativo } from './registro-trattamenti-fonte.js';
 import {
   MSG_ETICHETTA_COLTURA_ASSENTE,
@@ -545,15 +545,15 @@ export function voceElencoPerNumero(numero, elenco) {
   return prodotti.find((p) => numeroFileEtichetta(p.numero_registrazione) === id) || null;
 }
 
-function specUnita(unita) {
-  const u = String(unita || '').trim().toLowerCase().replace(/\s+/g, '');
-  const m = u.match(/^(kg|g|ml|l|lt|litri)(?:\/(ha|hl))?$/);
-  if (!m) return null;
-  const base = m[1];
-  const per = m[2] || null;
-  if (base === 'kg') return { fam: 'massa', fattore: 1000, per };
-  if (base === 'g') return { fam: 'massa', fattore: 1, per };
-  if (base === 'ml') return { fam: 'volume', fattore: 1, per };
+export function specUnita(unita) {
+  const grezzo = String(unita || '').trim().toLowerCase().replace(/\./g, '').replace(/\s+/g, '');
+  const perMatch = grezzo.match(/\/(ha|hl)$/);
+  const per = perMatch ? perMatch[1] : null;
+  const breve = unitaBreveDose(unita);
+  if (!breve) return null;
+  if (breve === 'kg') return { fam: 'massa', fattore: 1000, per };
+  if (breve === 'g') return { fam: 'massa', fattore: 1, per };
+  if (breve === 'ml') return { fam: 'volume', fattore: 1, per };
   return { fam: 'volume', fattore: 1000, per };
 }
 

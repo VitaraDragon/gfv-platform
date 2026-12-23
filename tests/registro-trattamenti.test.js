@@ -19,8 +19,10 @@ import {
   messaggioDoseFuoriRiga,
   NOTA_PASSAGGIO_NON_REGISTRATO,
   righeTrattamentoDaMiscela,
-  superficieRealeLavoro
+  superficieRealeLavoro,
+  unitaBreveDose
 } from '../shared/js/registro-trattamenti.js';
+import { specUnita } from '../shared/js/registro-trattamenti-conformita.js';
 import {
   OPERATORE_NON_DISPONIBILE,
   etichettaOperatoreExport,
@@ -375,5 +377,22 @@ describe('conservazione ed export', () => {
     }]);
     const csv = registroToCsv([riga]);
     expect(csv).toContain('"Fonte A; Fonte B"');
+  });
+});
+
+describe('unità della dose', () => {
+  const scritture = ['L', 'l', 'Lt.', 'litri', 'litro', 'L/ha', 'Kg', 'g', 'ml'];
+
+  it('riconosce le scritture di magazzino senza unità mancante', () => {
+    scritture.forEach((scrittura) => {
+      const breve = unitaBreveDose(scrittura);
+      expect(breve).toMatch(/^(kg|g|ml|L)$/);
+      expect(specUnita(scrittura)).toBeTruthy();
+    });
+    expect(unitaBreveDose('L')).toBe('L');
+    expect(unitaBreveDose('Lt.')).toBe('L');
+    expect(unitaBreveDose('litro')).toBe('L');
+    expect(unitaBreveDose('L/ha')).toBe('L');
+    expect(unitaBreveDose('Kg')).toBe('kg');
   });
 });

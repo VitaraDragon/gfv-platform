@@ -488,6 +488,92 @@ describe('schede, acqua e dettaglio hub', () => {
     expect(html).toContain('28 giorni');
   });
 
+  it('riga con lavoroNome e carenza dal record', () => {
+    const [riga] = aggregaRegistroUnico({
+      categoriaPerNomeTipo: CATEGORIE,
+      terreni: [{ id: 't1', nome: 'Sant\'Albino' }],
+      lavori: [{ id: 'lv-miscela', nome: 'PROVA MISCELA 2 Trattamento Sant\'Albino', tipoLavoro: 'Trattamento', terrenoId: 't1', dataInizio: '2026-12-23', stato: 'completato' }],
+      recordVigneto: [{
+        impianto: { id: 'v1', varieta: 'Sangiovese', terrenoId: 't1' },
+        trattamento: {
+          id: 'tv-miscela',
+          lavoroId: 'lv-miscela',
+          data: '2026-12-23',
+          specieUsata: 'vite da vino',
+          giorniCarenza: 14,
+          prodotti: [{ prodotto: 'KARATE ZEON 1.5', giorniCarenzaConfermata: 21 }]
+        }
+      }]
+    });
+    expect(riga.lavoroNome).toBe('PROVA MISCELA 2 Trattamento Sant\'Albino');
+    expect(riga.giorniCarenza).toBe(14);
+    expect(riga.fineCarenza).toBe('2027-01-06');
+  });
+
+  it('senza carenza sul record usa la più lunga dei prodotti, anche oltre il weekend', () => {
+    const [riga] = aggregaRegistroUnico({
+      categoriaPerNomeTipo: CATEGORIE,
+      terreni: [{ id: 't1', nome: 'Sant\'Albino' }],
+      lavori: [{ id: 'lv-miscela', nome: 'PROVA MISCELA 2 Trattamento Sant\'Albino', tipoLavoro: 'Trattamento', terrenoId: 't1' }],
+      recordVigneto: [{
+        impianto: { id: 'v1', varieta: 'Sangiovese', terrenoId: 't1' },
+        trattamento: {
+          id: 'tv-miscela',
+          lavoroId: 'lv-miscela',
+          data: '2026-12-25',
+          specieUsata: 'vite da vino',
+          prodotti: [
+            { prodotto: 'KARATE ZEON 1.5', giorniCarenzaConfermata: 21 },
+            { prodotto: 'FOLPAN® GOLD', giorniCarenza: 28 }
+          ]
+        }
+      }]
+    });
+    expect(riga.giorniCarenzaRecord).toBeNull();
+    expect(riga.giorniCarenza).toBe(28);
+    expect(riga.fineCarenza).toBe('2027-01-22');
+
+    const [venerdi] = aggregaRegistroUnico({
+      categoriaPerNomeTipo: CATEGORIE,
+      recordVigneto: [{
+        impianto: { id: 'v1', varieta: 'Sangiovese', terrenoId: 't1' },
+        trattamento: {
+          id: 'tv-ven',
+          data: '2026-12-25',
+          giorniCarenza: 14,
+          prodotti: [{ prodotto: 'Rame' }]
+        }
+      }]
+    });
+    expect(venerdi.fineCarenza).toBe('2027-01-08');
+  });
+
+  it('il dettaglio mostra carenza, nome lavoro e nessun id interno', () => {
+    const riga = aggregaRegistroUnico({
+      categoriaPerNomeTipo: CATEGORIE,
+      terreni: [{ id: 't1', nome: 'Sant\'Albino' }],
+      lavori: [{ id: 'lv-segreto', nome: 'PROVA MISCELA 2 Trattamento Sant\'Albino', tipoLavoro: 'Trattamento', terrenoId: 't1' }],
+      recordVigneto: [{
+        impianto: { id: 'v1', varieta: 'Sangiovese', terrenoId: 't1' },
+        trattamento: {
+          id: 'tv-miscela',
+          lavoroId: 'lv-segreto',
+          data: '2026-12-25',
+          specieUsata: 'Sangiovese',
+          prodotti: [{ prodotto: 'FOLPAN® GOLD', giorniCarenzaConfermata: 28 }]
+        }
+      }]
+    })[0];
+    const html = htmlDettaglioRiga(riga);
+    expect(html).toContain('Carenza');
+    expect(html).toContain('28 giorni');
+    expect(html).toContain('fino al 22/01/2027');
+    expect(html).toContain('Sangiovese · PROVA MISCELA 2 Trattamento Sant\'Albino');
+    expect(html).toContain('Collegato al lavoro: PROVA MISCELA 2 Trattamento Sant\'Albino');
+    expect(html).not.toContain('lv-segreto');
+    expect(html).not.toContain('tv-miscela');
+  });
+
   it('sabato 26 e domenica 27 dicembre restano nel registro', () => {
     const righe = aggregaRegistroUnico({
       categoriaPerNomeTipo: CATEGORIE,

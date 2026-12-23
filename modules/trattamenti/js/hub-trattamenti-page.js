@@ -139,11 +139,13 @@ export function htmlDettaglioRiga(riga) {
     .map(([chiave, etichetta]) => '<dt>' + esc(etichetta) + '</dt><dd>' + esc(fase3[chiave]) + '</dd>')
     .join('');
   const cella = htmlCellaAvvisi(riga.conformita);
+  const nomeLavoro = String(riga.lavoroNome || '').trim();
   const collegamento = riga.lavoroId
-    ? '<p>Collegato al lavoro' + (riga.tipoLavoro ? ': ' + esc(riga.tipoLavoro) : ': un lavoro') + '</p>'
+    ? '<p>Collegato al lavoro: ' + esc(nomeLavoro || riga.tipoLavoro || 'un lavoro') + '</p>'
     : (riga.attivitaId
       ? '<p>Collegato a un\'attività del Diario attività</p>'
       : '<p>Nessun lavoro collegato.</p>');
+  const titolo = [String(riga.coltura || '').trim(), nomeLavoro].filter(Boolean).join(' · ') || testoOTrattino(riga.coltura);
   const prodotti = (riga.prodotti || []).map(htmlProdottoDettaglio).filter(Boolean);
   const fatti = [];
   const acquaHa = numeroItaliano(riga.acquaEttolitriPerEttaro);
@@ -154,9 +156,12 @@ export function htmlDettaglioRiga(riga) {
   if (superficie) fatti.push('<dt>Superficie trattata</dt><dd>' + esc(superficie) + ' ha</dd>');
   if (riga.giorniCarenza != null && riga.giorniCarenza !== '') {
     const giorni = numeroItaliano(riga.giorniCarenza, 0);
-    if (giorni) fatti.push('<dt>Carenza</dt><dd>' + esc(giorni) + ' giorni</dd>');
+    if (giorni) {
+      const fino = riga.fineCarenza ? dataVisibile(riga.fineCarenza) : '';
+      fatti.push('<dt>Carenza</dt><dd>' + esc(giorni) + ' giorni' + (fino ? ' · fino al ' + esc(fino) : '') + '</dd>');
+    }
   }
-  return '<h3>' + esc(testoOTrattino(riga.coltura)) + '</h3>'
+  return '<h3>' + esc(titolo) + '</h3>'
     + '<p>' + (cella && cella.html ? cella.html : '') + '</p>'
     + '<dl class="registro-dettaglio-fatti">'
     + '<dt>Data</dt><dd>' + esc(dataVisibile(riga.data)) + '</dd>'
@@ -199,13 +204,18 @@ async function conformitaConSchede(righe) {
   return ricalcolaConformitaRegistro(righe, legamiScheda(pacchetto, anagraficaDi));
 }
 
+function htmlNomeLavoroSotto(riga) {
+  const nome = String((riga && riga.lavoroNome) || '').trim();
+  return nome ? '<div class="registro-lavoro-nome" style="font-size:12px;color:#666;margin-top:2px;">' + esc(nome) + '</div>' : '';
+}
+
 function htmlRiga(riga) {
   const cella = htmlCellaAvvisi(riga.conformita);
   const classe = cella && cella.rowClass ? ' class="' + esc(cella.rowClass) + '"' : '';
   return '<tr' + classe + '>'
     + '<td>' + esc(dataVisibile(riga.data)) + '</td>'
     + '<td>' + esc(testoOTrattino(riga.coltura)) + '</td>'
-    + '<td>' + esc(testoOTrattino(riga.terrenoNome)) + '</td>'
+    + '<td>' + esc(testoOTrattino(riga.terrenoNome)) + htmlNomeLavoroSotto(riga) + '</td>'
     + '<td>' + esc(testoOTrattino(riga.operatore)) + '</td>'
     + '<td>' + esc(testoOTrattino(riga.macchinaNome)) + '</td>'
     + '<td>' + esc(etichettaFonte(riga.fonte)) + '</td>'
@@ -218,7 +228,7 @@ function htmlScheda(riga) {
   const cella = htmlCellaAvvisi(riga.conformita);
   return '<article class="registro-scheda">'
     + '<header><strong>' + esc(dataVisibile(riga.data)) + '</strong> · ' + esc(testoOTrattino(riga.coltura)) + '</header>'
-    + '<p>' + esc(testoOTrattino(riga.terrenoNome)) + '</p>'
+    + '<p>' + esc(testoOTrattino(riga.terrenoNome)) + htmlNomeLavoroSotto(riga) + '</p>'
     + '<p>' + esc(etichettaFonte(riga.fonte)) + (riga.operatore ? ' · ' + esc(riga.operatore) : '') + '</p>'
     + '<p>' + (cella && cella.html ? cella.html : '') + '</p>'
     + '<button type="button" class="btn btn-secondary" data-riga-id="' + esc(riga.id) + '">Dettaglio</button>'

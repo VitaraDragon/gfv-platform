@@ -103,6 +103,13 @@ import {
     collegaPatentinoOperatore,
     preparaCampiFase3NelForm
 } from './trattamenti-campi-fase3.js';
+import {
+    applicaVisibilitaOperatoreForm,
+    htmlCellaUnitaDose,
+    leggiManodoperaAttiva,
+    operatoreDaSalvareTrattamento,
+    selezionaImpiantoNelForm
+} from './trattamenti-form-supporto.js';
 
 export async function mountTrattamentiColturaPage(cfg) {
     try {
@@ -211,6 +218,7 @@ const VERTEX_SNAP_DISTANCE_METERS_TRATTAMENTO = 8;
 let listProdottiAnagrafica = [];
 let utenteRegistroNome = '';
 let hasMagazzinoModule = false;
+let hasManodoperaModule = false;
 let moduloTrattamentiAttivo = true;
 let campiFase3Visibili = false;
 
@@ -343,7 +351,7 @@ function renderProdottiTrattamento(rows, prodottiAnagrafica) {
                 ${htmlMetaRegistro(r, { moduloAttivo: moduloTrattamentiAttivo })}
             </td>
             <td style="padding: 6px 8px;"><input type="number" class="prodotto-dosaggio" data-idx="${idx}" min="0" step="0.001" value="${(r.dosaggio != null && Number.isFinite(Number(r.dosaggio))) ? r.dosaggio : ''}" style="width: 65px; max-width: 75px; box-sizing: border-box;"><span class="registro-pallino-riga" data-idx="${idx}"></span></td>
-            <td style="padding: 6px 8px;"><span class="prodotto-unita" data-idx="${idx}">${unita}</span><select class="prodotto-unita-scelta" data-idx="${idx}" hidden aria-label="Unità della dose"><option value="">Unità</option><option value="kg">kg</option><option value="l">L</option><option value="g">g</option><option value="ml">ml</option></select></td>
+            <td style="padding: 6px 8px;">${htmlCellaUnitaDose(idx, unita)}</td>
             <td style="padding: 6px 8px;"><span class="prodotto-quantita" data-idx="${idx}"${grezzo !== '' ? ` data-valore="${grezzo}"` : ''}>${formattaQuantita(qta)}</span></td>
             <td style="padding: 6px 8px;"><input type="number" class="prodotto-costo" data-idx="${idx}" min="0" step="0.01" value="${(Number(costo) || 0).toFixed(2)}" style="width: 100px; min-width: 100px; box-sizing: border-box;" ${r.prodottoId && prezzoUnit ? 'readonly' : ''} title="${r.prodottoId ? 'Calcolato da anagrafica' : 'Inserisci manuale'}"></td>
             <td style="padding: 6px 8px;"><button type="button" class="btn btn-sm btn-danger rimuovi-prodotto" data-idx="${idx}">🗑️</button></td>
@@ -1412,6 +1420,37 @@ function riempiSelectImpianti() {
     };
     scrivi(selFilter, impiantiPerFiltro(colture, mostraArchiviatiSelezionato()), cfg.filterAllLabel);
     scrivi(selModal, impiantiPerInserimento(colture), cfg.selectPlaceholder);
+    const hiddenId = document.getElementById(cfg.hiddenId);
+    const campiBase = document.getElementById('form-campi-base');
+    if (hiddenId && hiddenId.value && campiBase && campiBase.style.display === 'none') {
+        selezionaImpiantoCorrente(hiddenId.value);
+    }
+}
+
+function etichettaImpiantoForm(colturaId, row) {
+    const found = colture.find((item) => item.id === colturaId);
+    return (row && row[cfg.nomeKey])
+        || (found ? cfg.optionLabel(found) : '')
+        || (row && (row.vignetoNome || row.fruttetoNome))
+        || '';
+}
+
+function selezionaImpiantoCorrente(colturaId, row) {
+    selezionaImpiantoNelForm(document.getElementById(cfg.selectId), colturaId, etichettaImpiantoForm(colturaId, row));
+}
+
+function operatoreEsistenteDalForm() {
+    const id = document.getElementById('trattamento-id') && document.getElementById('trattamento-id').value;
+    const row = listRows.find((item) => item && item.trattamento && String(item.trattamento.id) === String(id || ''));
+    return row && row.trattamento ? row.trattamento.operatore : '';
+}
+
+function aggiornaVisibilitaOperatore(operatore, lavoroId) {
+    applicaVisibilitaOperatoreForm(document, {
+        manodoperaAttiva: hasManodoperaModule,
+        operatore,
+        lavoroId
+    });
 }
 
 function setDatiBaseReadOnly(data, terrenoLabel, riferimentoLabel) {
@@ -1421,6 +1460,8 @@ function setDatiBaseReadOnly(data, terrenoLabel, riferimentoLabel) {
     document.getElementById('dati-base-riferimento').textContent = riferimentoLabel || '-';
     document.getElementById('form-campi-base').style.display = 'none';
     document.getElementById('form-campi-data-row').style.display = 'none';
+    const selImpianto = document.getElementById(cfg.selectId);
+    if (selImpianto) selImpianto.disabled = true;
 }
 
 function popolaTabellaMacchineTrattamento(macchineData) {
@@ -1462,6 +1503,8 @@ async function openModalCompleta(idx) {
         setDatiBaseReadOnly(row.data, row.terrenoLabel, row.lavoroLabel);
         document.getElementById('trattamento-id').value = found.trattamentoId;
         document.getElementById(cfg.hiddenId).value = row[cfg.idKey];
+        selezionaImpiantoCorrente(row[cfg.idKey], row);
+        aggiornaVisibilitaOperatore(found.trattamento && found.trattamento.operatore, row.lavoroId);
         document.getElementById('trattamento-lavoro-id').value = row.lavoroId || '';
         document.getElementById('trattamento-attivita-id').value = row.attivitaId || '';
         const t = found.trattamento;
@@ -1577,6 +1620,8 @@ async function apriModificaTrattamento(idx) {
     setDatiBaseReadOnly(row.data, row.terrenoLabel, row.lavoroLabel);
     document.getElementById('trattamento-id').value = trattamentoId;
     document.getElementById(cfg.hiddenId).value = colturaId;
+    selezionaImpiantoCorrente(colturaId, row);
+    aggiornaVisibilitaOperatore(t.operatore, row.lavoroId || t.lavoroId);
     document.getElementById('trattamento-lavoro-id').value = row.lavoroId || '';
     document.getElementById('trattamento-attivita-id').value = row.attivitaId || '';
     const dataVal = t.data instanceof Date ? t.data : (t.data?.toDate ? t.data.toDate() : new Date(t.data));
@@ -1708,6 +1753,10 @@ function closeModal() {
         btnT.style.opacity = '';
         btnT.title = 'Traccia o visualizza zona trattata sulla mappa';
     }
+    const selImpianto = document.getElementById(cfg.selectId);
+    if (selImpianto) selImpianto.disabled = false;
+    const campiBase = document.getElementById('form-campi-base');
+    if (campiBase) campiBase.style.display = 'none';
 }
 
 async function saveTrattamento(e) {
@@ -1830,9 +1879,11 @@ async function saveTrattamento(e) {
         })),
         costoProdotto: costoProdottoTotale,
         tipoTrattamento: tipoTrattamentoResolved,
-        operatore: (document.getElementById('trattamento-operatore-group') && document.getElementById('trattamento-operatore-group').style.display !== 'none')
-            ? leggiOperatoreDalForm()
-            : '',
+        operatore: operatoreDaSalvareTrattamento({
+            gruppoVisibile: !!(document.getElementById('trattamento-operatore-group') && document.getElementById('trattamento-operatore-group').style.display !== 'none'),
+            valoreForm: leggiOperatoreDalForm(),
+            operatoreEsistente: operatoreEsistenteDalForm()
+        }),
         superficieTrattata: superficieTrattataNum,
         superficieDaAnagrafeTerreno: usaSuperficieAnagrafe,
         costoManodopera,
@@ -1921,7 +1972,7 @@ async function deleteTrattamentoConfirmRow(idx) {
 
 async function init() {
     const firebaseService = await import(resolvePath('../../../core/services/firebase-service.js'));
-    const { initializeTenantService, getCurrentTenantId, setCurrentTenantId, hasModuleAccess, getAvailableModules } = await import(resolvePath('../../../core/services/tenant-service.js'));
+    const { initializeTenantService, getCurrentTenantId, getCurrentTenant, setCurrentTenantId, hasModuleAccess, getAvailableModules } = await import(resolvePath('../../../core/services/tenant-service.js'));
     const auth = firebaseService.getAuthInstance();
     initializeTenantService();
     const { onAuthStateChanged } = firebaseService;
@@ -1945,9 +1996,12 @@ async function init() {
             showAlert('Nessun tenant selezionato.', 'error');
             return;
         }
-        let hasManodoperaModule = false;
+        hasManodoperaModule = await leggiManodoperaAttiva({
+            hasModuleAccess,
+            getCurrentTenant,
+            getCurrentTenantId
+        });
         try {
-            hasManodoperaModule = await hasModuleAccess('manodopera');
             hasMagazzinoModule = await hasModuleAccess('magazzino');
             const modules = await getAvailableModules();
 
@@ -1970,11 +2024,8 @@ async function init() {
                 };
                 initTonyContext();
             }
-        } catch (err) { console.warn('Verifica modulo manodopera:', err); }
-        const operatoreGroup = document.getElementById('trattamento-operatore-group');
-        const proprietarioMsg = document.getElementById('trattamento-proprietario-message');
-        if (operatoreGroup) operatoreGroup.style.display = hasManodoperaModule ? 'block' : 'none';
-        if (proprietarioMsg) proprietarioMsg.style.display = hasManodoperaModule ? 'none' : 'block';
+        } catch (err) { console.warn('Verifica moduli magazzino/Tony:', err); }
+        aggiornaVisibilitaOperatore('', '');
         await loadAnagrafica();
         await loadProdottiAnagrafica();
         window.__tonyTrattamentoCampoApi = {
