@@ -8,6 +8,7 @@
 import { valutaConformitaRecord } from '../../../shared/js/registro-trattamenti-conformita.js';
 import { etichettaTerrenoStorico } from '../../../shared/js/terreno-archivio.js';
 import { righePerColtura } from '../../../shared/js/registro-trattamenti-etichetta.js';
+import { colturaSchedaDaTerreno, colturaSchedaRegistro } from '../../../core/config/registro-trattamenti-specie.js';
 
 const FONTI_RECORD = Object.freeze(['vigneto', 'frutteto', 'seminativo', 'orticole']);
 
@@ -199,26 +200,56 @@ function giorniDaVociCarenza(voci) {
   return nums.length ? Math.max(...nums) : null;
 }
 
+/**
+ * Coltura d'etichetta: destinazione/specie dell'impianto, poi terreno.
+ * La varietà in tabella (Sangiovese) non entra: non è un nome da scheda.
+ */
+function risolviColturaSchedaRiga(fonte, impianto, record, terreno, campagna) {
+  const daModulo = colturaSchedaRegistro({
+    modulo: fonte,
+    destinazioneUva: impianto && impianto.destinazioneUva,
+    specie: impianto && impianto.specie,
+    colturaNome: testo(record && (record.colturaNome || record.coltura))
+      || testo(campagna && (campagna.colturaNome || campagna.coltura || campagna.nome))
+      || testo(impianto && (impianto.colturaNome || impianto.specie))
+  });
+  if (daModulo) return daModulo;
+  const daTerreno = terreno ? colturaSchedaDaTerreno(terreno) : null;
+  if (daTerreno) return daTerreno;
+  const specie = testo(record && record.specieUsata);
+  if (!specie) return '';
+  return colturaSchedaDaTerreno({
+    coltura: specie,
+    colturaCategoria: terreno && terreno.colturaCategoria
+  }) || '';
+}
+
+function colturaEtichettaPerCarenza(prodotto, riga) {
+  const daRif = testo(prodotto && prodotto.riferimentoRiga && prodotto.riferimentoRiga.colturaScheda);
+  if (daRif) return daRif;
+  const daRiga = testo(riga && riga.colturaScheda);
+  if (daRiga) return daRiga;
+  const specie = testo((prodotto && prodotto.specieUsata) || (riga && riga.specieUsata));
+  if (!specie) return '';
+  return colturaSchedaDaTerreno({ coltura: specie }) || '';
+}
+
 function carenzaDaScheda(prodotto, riga, legami) {
   if (!legami || typeof legami.schedaPerRiga !== 'function') return null;
   const scheda = legami.schedaPerRiga(prodotto);
   if (!scheda) return null;
-  const coltura = testo(
-    (prodotto && prodotto.riferimentoRiga && prodotto.riferimentoRiga.colturaScheda)
-    || (prodotto && prodotto.specieUsata)
-    || (riga && riga.specieUsata)
-    || (riga && riga.coltura)
-  );
+  const coltura = colturaEtichettaPerCarenza(prodotto, riga);
   let righe = righePerColtura(scheda, coltura, legami.vocabolario);
+  if (!righe.length) return null;
   const avversita = testo(prodotto && prodotto.avversita);
-  if (avversita && righe.length) {
+  if (avversita) {
     const filtrate = righe.filter((item) => testo(item && item.avversita).toLowerCase() === avversita.toLowerCase()
       || testo(item && item.avversita).toLowerCase().includes(avversita.toLowerCase())
       || avversita.toLowerCase().includes(testo(item && item.avversita).toLowerCase()));
     if (filtrate.length) righe = filtrate;
   }
   const giorni = [];
-  (righe.length ? righe : (scheda.righe || [])).forEach((item) => {
+  righe.forEach((item) => {
     const n = giorniDaVociCarenza(item && item.carenza);
     if (n != null) giorni.push(n);
   });
@@ -348,6 +379,8 @@ export function aggregaRegistroUnico(input = {}) {
     const terrenoId = testo(
       (impianto && impianto.terrenoId) || record.terrenoId || (lavoro && lavoro.terrenoId) || (att && att.terrenoId)
     );
+    const terreno = terrenoId ? terreniById.get(terrenoId) : null;
+    const campagna = record.campagnaId ? campagneById.get(String(record.campagnaId)) : null;
     const mezzi = campiMezzi(
       testo(record.macchinaId || (lavoro && lavoro.macchinaId) || (att && att.macchinaId)),
       testo(record.attrezzoId || (lavoro && lavoro.attrezzoId) || (att && att.attrezzoId)),
@@ -383,6 +416,7 @@ export function aggregaRegistroUnico(input = {}) {
       tipoLavoro: nome,
       lavoroNome: nomeLavoroDa(lavoro, att, fonte, record),
       prodotti: prodottiDi(record),
+      colturaScheda: risolviColturaSchedaRiga(fonte, impianto, record, terreno, campagna),
       ...campiOperativi(record, lavoro || att),
       fase3: campiFase3(record, {
         dataControlloFunzionale: mezzi.dataControlloFunzionale,
@@ -450,6 +484,13 @@ function rigaSenzaRecord(fonte, entity, ctx) {
     tipoLavoro: nomeTipo(entity),
     lavoroNome: nomeLavoroDa(fonte === 'lavoro' ? entity : null, fonte === 'attivita' ? entity : null, fonte, entity),
     prodotti: [],
+    colturaScheda: risolviColturaSchedaRiga(
+      fonte === 'lavoro' || fonte === 'attivita' ? '' : fonte,
+      null,
+      entity,
+      terrenoId ? ctx.terreniById.get(terrenoId) : null,
+      entity.campagnaId ? ctx.campagneById.get(String(entity.campagnaId)) : null
+    ),
     ...campiOperativi(null, entity),
     fase3: campiFase3(null, {
       dataControlloFunzionale: mezzi.dataControlloFunzionale,
@@ -525,6 +566,7 @@ function rigaNormalizzata(bozza, legami) {
     acquaEttolitriPerEttaro: bozza.acquaEttolitriPerEttaro == null ? null : bozza.acquaEttolitriPerEttaro,
     acquaEttolitriTotali: bozza.acquaEttolitriTotali == null ? null : bozza.acquaEttolitriTotali,
     specieUsata: bozza.specieUsata || '',
+    colturaScheda: bozza.colturaScheda || '',
     fase3: bozza.fase3 || {},
     conformita
   };

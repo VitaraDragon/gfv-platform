@@ -574,6 +574,42 @@ describe('schede, acqua e dettaglio hub', () => {
     expect(html).not.toContain('tv-miscela');
   });
 
+  it('vigneto Sangiovese: carenza Hub 28 giorni da vite da vino, mai 30 del frumento', () => {
+    const karate = JSON.parse(readFileSync(join(root, 'shared/data/fitofarmaci-etichette/per-registrazione/012940.json'), 'utf8'));
+    const [riga] = aggregaRegistroUnico({
+      categoriaPerNomeTipo: CATEGORIE,
+      terreni: [{ id: 't1', nome: 'Sant\'Albino', coltura: 'Vite da Vino' }],
+      lavori: [{ id: 'lv-miscela', nome: 'PROVA MISCELA 2 Trattamento Sant\'Albino', tipoLavoro: 'Trattamento', terrenoId: 't1' }],
+      recordVigneto: [{
+        impianto: { id: 'v1', varieta: 'Sangiovese', terrenoId: 't1', destinazioneUva: 'vino' },
+        trattamento: {
+          id: 'tv-miscela',
+          lavoroId: 'lv-miscela',
+          data: '2026-12-23',
+          prodotti: [
+            { prodotto: 'KARATE ZEON 1.5', riferimentoRiga: { numeroRegistrazione: '012940' } },
+            { prodotto: 'FOLPAN® GOLD', riferimentoRiga: { numeroRegistrazione: '012878' } }
+          ]
+        }
+      }]
+    });
+    expect(riga.coltura).toBe('Sangiovese');
+    expect(riga.giorniCarenzaRecord).toBeNull();
+    const pacchetto = {
+      schede: new Map([['012940', karate], ['012878', folpanGold]]),
+      vocabolario,
+      indice: null
+    };
+    const [ricalcolata] = ricalcolaConformitaRegistro([riga], legamiScheda(pacchetto, (item) => item));
+    expect(ricalcolata.giorniCarenza).toBe(28);
+    expect(ricalcolata.fineCarenza).toBe('2027-01-20');
+    const html = htmlDettaglioRiga(ricalcolata);
+    expect(html).toContain('28 giorni');
+    expect(html).toContain('fino al 20/01/2027');
+    expect(html).not.toContain('30 giorni');
+    expect(html).not.toContain('22/01/2027');
+  });
+
   it('sabato 26 e domenica 27 dicembre restano nel registro', () => {
     const righe = aggregaRegistroUnico({
       categoriaPerNomeTipo: CATEGORIE,
