@@ -1,0 +1,476 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "013771",
+ "nome_prodotto": "NIMROD® 250 EW",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "013771-00001",
+   "coltura": "Melo",
+   "colture": [
+    "melo"
+   ],
+   "gruppo": null,
+   "avversita": "Podosphaera leucotricha",
+   "epoca": "dallo stadio di prefioritura fino a maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Melo 0,9 4",
+     "min": 0.9,
+     "max": 0.9,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Melo: contro Podosphaera leucotricha, intervenire in modo preventivo con 60-mL/hL di prodotto",
+     "min": 60,
+     "max": 60,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "14 giorni per Melo, Vite da tavola e da vino.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Melo 0,9 4",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ogni 10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013771-00002",
+   "coltura": "Pesco, Albicocco e Nettarine",
+   "colture": [
+    "pesco",
+    "albicocco",
+    "nettarina"
+   ],
+   "gruppo": null,
+   "avversita": "Sphaerotheca pannosa",
+   "epoca": "dallo stadio di piena fioritura fino a maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Pesco, Albicocco e Nettarine 0,75–1 4",
+     "min": 0.75,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Pesco, Albicocco e Nettarino: contro Sphaerotheca pannosa, intervenire in modo preventivo con 100 mL/hL di prodotto",
+     "min": 100,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni per Pesco, Albicocco, Nettarine",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Pesco, Albicocco e Nettarine 0,75–1 4",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ogni 10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013771-00003",
+   "coltura": "Vite da vino e da tavola",
+   "colture": [
+    "vite da vino",
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "Uncinula necator",
+   "epoca": "da inizio germogliamento a maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Vite da vino e da tavola 0,8–1,5 4",
+     "min": 0.8,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Vite da vino e da tavola: contro Uncinula necator, intervenire in modo preventivo con 100 mL/hL di prodotto",
+     "min": 100,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "14 giorni per Melo, Vite da tavola e da vino.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Vite da vino e da tavola 0,8–1,5 4",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ogni 10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013771-00004",
+   "coltura": "Fragola (in pieno campo e serra)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Sphaerotheca macularis",
+   "epoca": "dallo stadio di prima foglia vera fino a maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Fragola (in pieno campo e serra) 1 4",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3 giorni per Pomodoro (ad esclusione di Pomodoro ciliegino), Peperone, Melanzana, e Fragola",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Fragola (in pieno campo e serra) 1 4",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ogni 10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013771-00005",
+   "coltura": "Melone, Cocomero, Zucca (in pieno campo e serra)",
+   "colture": [
+    "melone",
+    "cocomero",
+    "zucca"
+   ],
+   "gruppo": null,
+   "avversita": "Podosphaera fusca e Erysiphe cichoracearum",
+   "epoca": "dallo stadio di 2 foglie vere fino a maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Melone, Cocomero, Zucca (in pieno campo e serra) 1",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "1 giorno per Melone, Cocomero, Zucca, Cetriolo, Cetriolino, Zucchino",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Pieno campo: 4",
+     "numero": 4,
+     "periodo": "",
+     "condizione": "pieno campo"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Serra: 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "serra"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ogni 10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013771-00006",
+   "coltura": "Zucchino, Cetriolo, Cetriolino (in pieno campo e serra)",
+   "colture": [
+    "zucchino",
+    "cetriolo",
+    "cetriolino"
+   ],
+   "gruppo": null,
+   "avversita": "Podosphaera fusca e Erysiphe cichoracearum",
+   "epoca": "dallo stadio di 3 foglie vere fino a maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Zucchino, Cetriolo, Cetriolino (in pieno campo e serra) 1 3",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "1 giorno per Melone, Cocomero, Zucca, Cetriolo, Cetriolino, Zucchino",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Zucchino, Cetriolo, Cetriolino (in pieno campo e serra) 1 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ogni 10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013771-00007",
+   "coltura": "Pomodoro (ad esclusione di Pomodoro ciliegino), Melanzana, Peperone (in pieno campo e serra)",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Leveillula taurica",
+   "epoca": "dallo stadio di 2 foglie vere fino a maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro (ad esclusione di Pomodoro ciliegino), Melanzana, Peperone (in pieno campo e serra) 1–2 4",
+     "min": 1,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3 giorni per Pomodoro (ad esclusione di Pomodoro ciliegino), Peperone, Melanzana, e Fragola",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro (ad esclusione di Pomodoro ciliegino), Melanzana, Peperone (in pieno campo e serra) 1–2 4",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ogni 10-12 giorni",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013771-00008",
+   "coltura": "Rosa e Lauroceraso (in pieno campo e serra)",
+   "colture": [
+    "rosa",
+    "lauroceraso"
+   ],
+   "gruppo": null,
+   "avversita": "Sphaerotheca pannosa",
+   "epoca": "dallo stadio di prime foglie separate fino allo stadio di fine caduta foglie",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Rosa e Lauroceraso (in pieno campo e serra) 1–1,5 2",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Rosa e Lauroceraso: contro Sphaerotheca pannosa, impiegare in modo preventivo con 150-300 mL/hL di prodotto",
+     "min": 150,
+     "max": 300,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Rosa e Lauroceraso (in pieno campo e serra) 1–1,5 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ogni 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ADAMA MAKHTESHIM LTD",
+ "data_etichetta": "24/06/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 13771",
+ "etichetta_id": "42688",
+ "data_download": "2026-11-23"
+}

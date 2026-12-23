@@ -1,0 +1,71 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017268",
+ "nome_prodotto": "KUKI 70",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017268-00001",
+   "coltura": "POMACEE",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Ticchiolatura (Venturia spp.), maculatura fuligginosa, patina bianca, botrite (Schizothyrium pomi, Gloeodes pomigena, Botrytis cinerea), ruggine, septoriosi delle pere (Mycosphaerella pyri, Gymnosporangium fuscum)",
+   "epoca": "dall'inizio del germogliamento",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "partire dall'inizio del germogliamento alla dose di 0,5 kg/ha con un intervallo minimo di 5 giorni",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 42 GIORNI PRIMA DELLA RACCOLTA.",
+     "giorni": 42,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "KUKI 70 può essere utilizzato fino ad un massimo di 6 applicazioni per anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "con un intervallo minimo di 5 giorni o quando le piogge infettanti raggiungono i 25 mm.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  }
+ ],
+ "titolare": "GLOBACHEM NV",
+ "data_etichetta": "20/06/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17268",
+ "etichetta_id": "46309",
+ "data_download": "2026-12-15"
+}

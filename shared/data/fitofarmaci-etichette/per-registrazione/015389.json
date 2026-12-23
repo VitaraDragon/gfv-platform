@@ -1,0 +1,305 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "015389",
+ "nome_prodotto": "Flare® GOLD R WG",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "015389-00001",
+   "coltura": "VITE (pieno campo)",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Plasmopara viticola)",
+   "epoca": "a partire da pre-fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "5 kg/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "500 g/hl",
+     "min": 500,
+     "max": 500,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "vite: 20 giorni;",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2-4 trattamenti a cadenza di 10 - 14 giorni, a partire da pre-fioritura",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "cadenza di 10 - 14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015389-00002",
+   "coltura": "POMODORO (pieno campo e serra)",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora infestans)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "5 kg/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "500 g/hl",
+     "min": 500,
+     "max": 500,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "cocomero e melone, pomodoro: 3 giorni;",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3-4 trattamenti a cadenza di 10 - 14 giorni",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "cadenza di 10 - 14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015389-00003",
+   "coltura": "PATATA (pieno campo)",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora infestans)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "5 kg/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "500 g/hl",
+     "min": 500,
+     "max": 500,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "cipolla, patata: 14 giorni;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2-3 trattamenti a cadenza di 10 - 14 giorni",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "cadenza di 10 - 14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015389-00004",
+   "coltura": "ALTRE ORTICOLE cipolla, lattuga*, rucola*, foglie e germogli di Brassica* e altre insalate, erbe fresche* e basilico*, cavolfiore, cavolo broccolo, melone*, cocomero* (pieno campo) (*pieno campo e serra)",
+   "colture": [
+    "lattuga",
+    "rucola",
+    "erbe fresche",
+    "basilico",
+    "cavolfiore",
+    "cavolo broccolo",
+    "melone",
+    "cocomero",
+    "altre orticole cipolla",
+    "altre foglie",
+    "germogli di brassica",
+    "altre insalate"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora Alternaria Bremia",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "5 kg/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "500 g/hl",
+     "min": 500,
+     "max": 500,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "cocomero e melone, pomodoro: 3 giorni;",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "cocomero e melone"
+    },
+    {
+     "pagina": 1,
+     "citazione": "cipolla, patata: 14 giorni;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": "cipolla"
+    },
+    {
+     "pagina": 1,
+     "citazione": "cavolo broccolo e cavolfiore: 20 giorni;",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": "cavolo broccolo e cavolfiore"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Lattuga, Rucola, Foglie e Germogli di Brassica, Scarola, Barbarea e Dolcetta, Erbe Fresche, Basilico (in pieno campo): 10 giorni;",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": "Lattuga, Rucola, Foglie e Germogli di Brassica, Scarola, Barbarea e Dolcetta, Erbe Fresche, Basilico (in pieno campo)"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Crescione e Senape nera (in pieno campo): 14 giorni;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": "Crescione e Senape nera (in pieno campo)"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Lattuga, Rucola, Foglie e Germogli di Brassica, Erbe fresche e Basilico (in serra): 14 giorni.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": "Lattuga, Rucola, Foglie e Germogli di Brassica, Erbe fresche e Basilico (in serra)"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2-3 trattamenti a cadenza di 10 - 14 giorni",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "cadenza di 10 - 14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SYNGENTA ITALIA S.P.A.",
+ "data_etichetta": "02/10/2026",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 15389",
+ "etichetta_id": "47054",
+ "data_download": "2026-11-18"
+}

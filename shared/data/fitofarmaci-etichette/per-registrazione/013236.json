@@ -1,0 +1,1055 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "013236",
+ "nome_prodotto": "BULLET",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "013236-00001",
+   "coltura": "aglio",
+   "colture": [
+    "aglio"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-1,5 l/ha in 300-400 litri d’acqua.",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento frazionato a 1,5 l/ha su infestanti a 20-30 cm di altezza, ripetendo l’intervento sugli eventuali ricacci;",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "trattamento frazionato su Sorghum halepense da rizoma"
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento unico a 2 l/ha su infestante in fase di levata-inizio botticella.",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "trattamento unico su Sorghum halepense da rizoma"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 gg: Aglio, Carciofo, Carota, Fragola, Melone, Pisello, Tabacco, Zucchini",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013236-00002",
+   "coltura": "barbabietola da zucchero",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-1,5 l/ha in 300-400 litri d’acqua.",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento frazionato a 1,5 l/ha su infestanti a 20-30 cm di altezza, ripetendo l’intervento sugli eventuali ricacci;",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "trattamento frazionato su Sorghum halepense da rizoma"
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento unico a 2 l/ha su infestante in fase di levata-inizio botticella.",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "trattamento unico su Sorghum halepense da rizoma"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 gg: Barbabietola da zucchero, Cavolfiore, Cavolo cappuccio, Cipolla, Colza, Girasole, Pomodoro, Radicchio, Soia",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013236-00003",
+   "coltura": "carciofo",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-1,5 l/ha in 300-400 litri d’acqua.",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento frazionato a 1,5 l/ha su infestanti a 20-30 cm di altezza, ripetendo l’intervento sugli eventuali ricacci;",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "trattamento frazionato su Sorghum halepense da rizoma"
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento unico a 2 l/ha su infestante in fase di levata-inizio botticella.",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "trattamento unico su Sorghum halepense da rizoma"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 gg: Aglio, Carciofo, Carota, Fragola, Melone, Pisello, Tabacco, Zucchini",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013236-00004",
+   "coltura": "carota",
+   "colture": [
+    "carota"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-1,5 l/ha in 300-400 litri d’acqua.",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento frazionato a 1,5 l/ha su infestanti a 20-30 cm di altezza, ripetendo l’intervento sugli eventuali ricacci;",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "trattamento frazionato su Sorghum halepense da rizoma"
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento unico a 2 l/ha su infestante in fase di levata-inizio botticella.",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "trattamento unico su Sorghum halepense da rizoma"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 gg: Aglio, Carciofo, Carota, Fragola, Melone, Pisello, Tabacco, Zucchini",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013236-00005",
+   "coltura": "cavolfiore",
+   "colture": [
+    "cavolfiore"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-1,5 l/ha in 300-400 litri d’acqua.",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento frazionato a 1,5 l/ha su infestanti a 20-30 cm di altezza, ripetendo l’intervento sugli eventuali ricacci;",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "trattamento frazionato su Sorghum halepense da rizoma"
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento unico a 2 l/ha su infestante in fase di levata-inizio botticella.",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "trattamento unico su Sorghum halepense da rizoma"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 gg: Barbabietola da zucchero, Cavolfiore, Cavolo cappuccio, Cipolla, Colza, Girasole, Pomodoro, Radicchio, Soia",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013236-00006",
+   "coltura": "cavolo cappuccio",
+   "colture": [
+    "cavolo cappuccio"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-1,5 l/ha in 300-400 litri d’acqua.",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento frazionato a 1,5 l/ha su infestanti a 20-30 cm di altezza, ripetendo l’intervento sugli eventuali ricacci;",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "trattamento frazionato su Sorghum halepense da rizoma"
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento unico a 2 l/ha su infestante in fase di levata-inizio botticella.",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "trattamento unico su Sorghum halepense da rizoma"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 gg: Barbabietola da zucchero, Cavolfiore, Cavolo cappuccio, Cipolla, Colza, Girasole, Pomodoro, Radicchio, Soia",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013236-00007",
+   "coltura": "cipolla",
+   "colture": [
+    "cipolla"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-1,5 l/ha in 300-400 litri d’acqua.",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento frazionato a 1,5 l/ha su infestanti a 20-30 cm di altezza, ripetendo l’intervento sugli eventuali ricacci;",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "trattamento frazionato su Sorghum halepense da rizoma"
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento unico a 2 l/ha su infestante in fase di levata-inizio botticella.",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "trattamento unico su Sorghum halepense da rizoma"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 gg: Barbabietola da zucchero, Cavolfiore, Cavolo cappuccio, Cipolla, Colza, Girasole, Pomodoro, Radicchio, Soia",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013236-00008",
+   "coltura": "colza",
+   "colture": [
+    "colza"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-1,5 l/ha in 300-400 litri d’acqua.",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento frazionato a 1,5 l/ha su infestanti a 20-30 cm di altezza, ripetendo l’intervento sugli eventuali ricacci;",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "trattamento frazionato su Sorghum halepense da rizoma"
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento unico a 2 l/ha su infestante in fase di levata-inizio botticella.",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "trattamento unico su Sorghum halepense da rizoma"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 gg: Barbabietola da zucchero, Cavolfiore, Cavolo cappuccio, Cipolla, Colza, Girasole, Pomodoro, Radicchio, Soia",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013236-00009",
+   "coltura": "erba medica",
+   "colture": [
+    "erba medica"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-1,5 l/ha in 300-400 litri d’acqua.",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento frazionato a 1,5 l/ha su infestanti a 20-30 cm di altezza, ripetendo l’intervento sugli eventuali ricacci;",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "trattamento frazionato su Sorghum halepense da rizoma"
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento unico a 2 l/ha su infestante in fase di levata-inizio botticella.",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "trattamento unico su Sorghum halepense da rizoma"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "20 gg: Erba Medica, Fagiolino, Spinacio",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013236-00010",
+   "coltura": "fagiolino",
+   "colture": [
+    "fagiolino"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-1,5 l/ha in 300-400 litri d’acqua.",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento frazionato a 1,5 l/ha su infestanti a 20-30 cm di altezza, ripetendo l’intervento sugli eventuali ricacci;",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "trattamento frazionato su Sorghum halepense da rizoma"
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento unico a 2 l/ha su infestante in fase di levata-inizio botticella.",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "trattamento unico su Sorghum halepense da rizoma"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "20 gg: Erba Medica, Fagiolino, Spinacio",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013236-00011",
+   "coltura": "fragola",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-1,5 l/ha in 300-400 litri d’acqua.",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento frazionato a 1,5 l/ha su infestanti a 20-30 cm di altezza, ripetendo l’intervento sugli eventuali ricacci;",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "trattamento frazionato su Sorghum halepense da rizoma"
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento unico a 2 l/ha su infestante in fase di levata-inizio botticella.",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "trattamento unico su Sorghum halepense da rizoma"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 gg: Aglio, Carciofo, Carota, Fragola, Melone, Pisello, Tabacco, Zucchini",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013236-00012",
+   "coltura": "girasole",
+   "colture": [
+    "girasole"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-1,5 l/ha in 300-400 litri d’acqua.",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento frazionato a 1,5 l/ha su infestanti a 20-30 cm di altezza, ripetendo l’intervento sugli eventuali ricacci;",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "trattamento frazionato su Sorghum halepense da rizoma"
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento unico a 2 l/ha su infestante in fase di levata-inizio botticella.",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "trattamento unico su Sorghum halepense da rizoma"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 gg: Barbabietola da zucchero, Cavolfiore, Cavolo cappuccio, Cipolla, Colza, Girasole, Pomodoro, Radicchio, Soia",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013236-00013",
+   "coltura": "melone",
+   "colture": [
+    "melone"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-1,5 l/ha in 300-400 litri d’acqua.",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento frazionato a 1,5 l/ha su infestanti a 20-30 cm di altezza, ripetendo l’intervento sugli eventuali ricacci;",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "trattamento frazionato su Sorghum halepense da rizoma"
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento unico a 2 l/ha su infestante in fase di levata-inizio botticella.",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "trattamento unico su Sorghum halepense da rizoma"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 gg: Aglio, Carciofo, Carota, Fragola, Melone, Pisello, Tabacco, Zucchini",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013236-00014",
+   "coltura": "pisello",
+   "colture": [
+    "pisello"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-1,5 l/ha in 300-400 litri d’acqua.",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento frazionato a 1,5 l/ha su infestanti a 20-30 cm di altezza, ripetendo l’intervento sugli eventuali ricacci;",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "trattamento frazionato su Sorghum halepense da rizoma"
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento unico a 2 l/ha su infestante in fase di levata-inizio botticella.",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "trattamento unico su Sorghum halepense da rizoma"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 gg: Aglio, Carciofo, Carota, Fragola, Melone, Pisello, Tabacco, Zucchini",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013236-00015",
+   "coltura": "pomodoro",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-1,5 l/ha in 300-400 litri d’acqua.",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento frazionato a 1,5 l/ha su infestanti a 20-30 cm di altezza, ripetendo l’intervento sugli eventuali ricacci;",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "trattamento frazionato su Sorghum halepense da rizoma"
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento unico a 2 l/ha su infestante in fase di levata-inizio botticella.",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "trattamento unico su Sorghum halepense da rizoma"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 gg: Barbabietola da zucchero, Cavolfiore, Cavolo cappuccio, Cipolla, Colza, Girasole, Pomodoro, Radicchio, Soia",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013236-00016",
+   "coltura": "radicchio",
+   "colture": [
+    "radicchio"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-1,5 l/ha in 300-400 litri d’acqua.",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento frazionato a 1,5 l/ha su infestanti a 20-30 cm di altezza, ripetendo l’intervento sugli eventuali ricacci;",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "trattamento frazionato su Sorghum halepense da rizoma"
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento unico a 2 l/ha su infestante in fase di levata-inizio botticella.",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "trattamento unico su Sorghum halepense da rizoma"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 gg: Barbabietola da zucchero, Cavolfiore, Cavolo cappuccio, Cipolla, Colza, Girasole, Pomodoro, Radicchio, Soia",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013236-00017",
+   "coltura": "soia",
+   "colture": [
+    "soia"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-1,5 l/ha in 300-400 litri d’acqua.",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento frazionato a 1,5 l/ha su infestanti a 20-30 cm di altezza, ripetendo l’intervento sugli eventuali ricacci;",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "trattamento frazionato su Sorghum halepense da rizoma"
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento unico a 2 l/ha su infestante in fase di levata-inizio botticella.",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "trattamento unico su Sorghum halepense da rizoma"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 gg: Barbabietola da zucchero, Cavolfiore, Cavolo cappuccio, Cipolla, Colza, Girasole, Pomodoro, Radicchio, Soia",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013236-00018",
+   "coltura": "spinacio",
+   "colture": [
+    "spinacio"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-1,5 l/ha in 300-400 litri d’acqua.",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento frazionato a 1,5 l/ha su infestanti a 20-30 cm di altezza, ripetendo l’intervento sugli eventuali ricacci;",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "trattamento frazionato su Sorghum halepense da rizoma"
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento unico a 2 l/ha su infestante in fase di levata-inizio botticella.",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "trattamento unico su Sorghum halepense da rizoma"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "20 gg: Erba Medica, Fagiolino, Spinacio",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013236-00019",
+   "coltura": "tabacco",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-1,5 l/ha in 300-400 litri d’acqua.",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento frazionato a 1,5 l/ha su infestanti a 20-30 cm di altezza, ripetendo l’intervento sugli eventuali ricacci;",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "trattamento frazionato su Sorghum halepense da rizoma"
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento unico a 2 l/ha su infestante in fase di levata-inizio botticella.",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "trattamento unico su Sorghum halepense da rizoma"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 gg: Aglio, Carciofo, Carota, Fragola, Melone, Pisello, Tabacco, Zucchini",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013236-00020",
+   "coltura": "zucchino",
+   "colture": [
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-1,5 l/ha in 300-400 litri d’acqua.",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento frazionato a 1,5 l/ha su infestanti a 20-30 cm di altezza, ripetendo l’intervento sugli eventuali ricacci;",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "trattamento frazionato su Sorghum halepense da rizoma"
+    },
+    {
+     "pagina": 2,
+     "citazione": "trattamento unico a 2 l/ha su infestante in fase di levata-inizio botticella.",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "trattamento unico su Sorghum halepense da rizoma"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 gg: Aglio, Carciofo, Carota, Fragola, Melone, Pisello, Tabacco, Zucchini",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SHARDA CROPCHEM ESPANA S.L.",
+ "data_etichetta": "Etichetta 1 del 17/02/2025 Etichetta 2 del 17/02/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 13236",
+ "etichetta_id": "44055",
+ "data_download": "2026-11-27"
+}

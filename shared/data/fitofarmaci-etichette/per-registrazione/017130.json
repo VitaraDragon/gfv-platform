@@ -1,0 +1,835 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017130",
+ "nome_prodotto": "FLOMILL",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017130-00001",
+   "coltura": "Barbabietola",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "BBCH 10-89",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "7,5 l/ha",
+     "min": 7.5,
+     "max": 7.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2 (15)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "2 (15)",
+     "min": 15,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017130-00002",
+   "coltura": "Grano",
+   "colture": [
+    "frumento"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "BBCH 10-89",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "10.0 l/ha",
+     "min": 10,
+     "max": 10,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "35",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2 (14)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "2 (14)",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017130-00003",
+   "coltura": "Melone",
+   "colture": [
+    "melone"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "BBCH 10-89",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "7,5 l/ha",
+     "min": 7.5,
+     "max": 7.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "5 (7)",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "5 (7)",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017130-00004",
+   "coltura": "Orzo",
+   "colture": [
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "BBCH 10-89",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "10.0 l/ha",
+     "min": 10,
+     "max": 10,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "35",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2 (14)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "2 (14)",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017130-00005",
+   "coltura": "Melo",
+   "colture": [
+    "melo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "A partire dallo stadio BBCH 60",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "7,5 l/ha",
+     "min": 7.5,
+     "max": 7.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "9 (7)",
+     "numero": 9,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "9 (7)",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017130-00006",
+   "coltura": "Zucchina",
+   "colture": [
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "BBCH 10-89",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "7,5 l/ha",
+     "min": 7.5,
+     "max": 7.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3 (7)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "3 (7)",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017130-00007",
+   "coltura": "Roseto",
+   "colture": [
+    "roseto"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "A partire dallo stadio BBCH 60",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "3.0 l/ha",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "5 (10)",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "5 (10)",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017130-00008",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "A partire dallo stadio BBCH 15",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "4.0 l/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "5",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "8 (7)",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "8 (7)",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017130-00009",
+   "coltura": "Pomodoro",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "BBCH 10-89",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "2.0 l/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "6 (10)",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "6 (10)",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017130-00010",
+   "coltura": "Pesco",
+   "colture": [
+    "pesco"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "A partire dallo stadio BBCH 69",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "5.0 l/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3 (7)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "3 (7)",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017130-00011",
+   "coltura": "Cetriolo, cetriolino e altre cucurbitacee a buccia commestibile.",
+   "colture": [
+    "cetriolo",
+    "cetriolino",
+    "altre cucurbitacee a buccia commestibile"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "BBCH 10-89",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "7,5 l/ha",
+     "min": 7.5,
+     "max": 7.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "6 (7)",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "6 (7)",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017130-00012",
+   "coltura": "Peperone",
+   "colture": [
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "BBCH 10-89",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "5.0 l/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "6 (10)",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "6 (10)",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017130-00013",
+   "coltura": "Piselli senza baccello freschi",
+   "colture": [
+    "piselli senza baccello freschi"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "A partire dallo stadio BBCH 60",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "7,5 l/ha",
+     "min": 7.5,
+     "max": 7.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017130-00014",
+   "coltura": "Zucca, anguria e altre cucurbitacee a buccia non commestibile.",
+   "colture": [
+    "zucca",
+    "cocomero",
+    "altre cucurbitacee a buccia non commestibile"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "BBCH 10-89",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "5.0 l/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "8 (7)",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "8 (7)",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017130-00015",
+   "coltura": "Lattuga",
+   "colture": [
+    "lattuga"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "BBCH 10-89",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "7,5 l/ha",
+     "min": 7.5,
+     "max": 7.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "4 (15)",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "4 (15)",
+     "min": 15,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017130-00016",
+   "coltura": "Fragola",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "A partire dallo stadio BBCH 60",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "7,5 l/ha",
+     "min": 7.5,
+     "max": 7.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "8 (9)",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "8 (9)",
+     "min": 9,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SULPHUR MILLS LTD",
+ "data_etichetta": "23/12/2018",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17130",
+ "etichetta_id": "32026",
+ "data_download": "2026-11-23"
+}

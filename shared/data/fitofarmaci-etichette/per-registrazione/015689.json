@@ -1,0 +1,522 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "015689",
+ "nome_prodotto": "DIFENZONE",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "015689-00001",
+   "coltura": "Barbabietola da zucchero",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "Cercospora beticola",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,2-0,3 I/ha",
+     "min": 0.2,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 21 giorni prima della raccolta per barbabietola da zucchero, sedano;",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 3 trattamenti a cadenza di 15-20 giorni",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 3 trattamenti a cadenza di 15-20 giorni",
+     "min": 15,
+     "max": 20,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015689-00002",
+   "coltura": "Melo, Pero",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Ticchiolatura (Venturia inaequalis) Oidio (Podosphaera leucotricha)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "15 ml per ettolitro",
+     "min": 15,
+     "max": 15,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima della raccolta per melo, pero, patata e cavolfiore;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 4 trattamenti",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015689-00003",
+   "coltura": "Asparago",
+   "colture": [
+    "asparago"
+   ],
+   "gruppo": null,
+   "avversita": "Puccinia asparagi, Stemphylium vesicarium",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,5 I/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per le altre colture.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3-4 trattamenti a cadenza di 10-14 giorni",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "3-4 trattamenti a cadenza di 10-14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015689-00004",
+   "coltura": "Patata, Sedano, Carota, Cavolfiore",
+   "colture": [
+    "patata",
+    "sedano",
+    "carota",
+    "cavolfiore"
+   ],
+   "gruppo": null,
+   "avversita": "Alternaria spp., Septoria spp., Ruggini, Oidi, Micosferella",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,4-0,5 I/ha",
+     "min": 0.4,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 21 giorni prima della raccolta per barbabietola da zucchero, sedano;",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": "per sedano"
+    },
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima della raccolta per melo, pero, patata e cavolfiore;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": "per patata e cavolfiore"
+    },
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per le altre colture.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "per carota"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3-4 trattamenti preventivi a cadenza di 7-14 giorni a seconda della pressione della malattia",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "3-4 trattamenti preventivi a cadenza di 7-14 giorni a seconda della pressione della malattia",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015689-00005",
+   "coltura": "Pomodoro",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Cladosporiosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,5 I/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per le altre colture.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3-4 trattamenti ad intervallo di ca. 10 giorni",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "3-4 trattamenti ad intervallo di ca. 10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015689-00006",
+   "coltura": "Pomodoro",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Alternaria spp., Septoria spp., Ruggini, Oidi, Micosferella",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,4-0,5 I/ha",
+     "min": 0.4,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per le altre colture.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3-4 trattamenti preventivi a cadenza di 7-14 giorni a seconda della pressione della malattia",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "3-4 trattamenti preventivi a cadenza di 7-14 giorni a seconda della pressione della malattia",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015689-00007",
+   "coltura": "Cetriolo",
+   "colture": [
+    "cetriolo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidi, Alternariosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,5 I/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per le altre colture.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3-4 trattamenti preventivi a cadenza di 10-14 giorni",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "3-4 trattamenti preventivi a cadenza di 10-14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015689-00008",
+   "coltura": "Rosa, Garofano",
+   "colture": [
+    "rosa",
+    "garofano"
+   ],
+   "gruppo": null,
+   "avversita": "Oidi, Ticchiolatura, Ruggini",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "100 ml per ettolitro",
+     "min": 100,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2-3 trattamenti preventivi a cadenza di 7-14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "2-3 trattamenti preventivi a cadenza di 7-14 giorni.",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015689-00009",
+   "coltura": "Pesco",
+   "colture": [
+    "pesco"
+   ],
+   "gruppo": null,
+   "avversita": "Bolla",
+   "epoca": "inizio emissione foglie",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "20-30 ml per ettolitro",
+     "min": 20,
+     "max": 30,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per le altre colture.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2-3 trattamenti da inizio emissione foglie",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015689-00010",
+   "coltura": "Pesco",
+   "colture": [
+    "pesco"
+   ],
+   "gruppo": null,
+   "avversita": "Monilia",
+   "epoca": "pre-raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "20-30 ml per ettolitro",
+     "min": 20,
+     "max": 30,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per le altre colture.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1-2 trattamenti pre-raccolta",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SHARDA CROPCHEM ESPANA S.L.",
+ "data_etichetta": "01/09/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 15689",
+ "etichetta_id": "45150",
+ "data_download": "2026-12-20"
+}

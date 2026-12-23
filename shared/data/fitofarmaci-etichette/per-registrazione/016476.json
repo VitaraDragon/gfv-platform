@@ -1,0 +1,834 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016476",
+ "nome_prodotto": "ALIBI FLORA",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016476-00001",
+   "coltura": "Fiori recisi (ad eccezione delle specie bulbose), piante perenni e annuali in vaso, piante ornamentali in vaso",
+   "colture": [
+    "fiori recisi",
+    "piante perenni",
+    "annuali in vaso",
+    "piante ornamentali in vaso"
+   ],
+   "gruppo": null,
+   "avversita": "oidio",
+   "epoca": "tutto l'anno dallo stadio di pianta accestita",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,2 - 0,9",
+     "min": 0.2,
+     "max": 0.9,
+     "unita": "l/ha",
+     "condizione": "in pieno campo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0,1",
+     "min": 0.1,
+     "max": 0.1,
+     "unita": "l/hl",
+     "condizione": "in pieno campo"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "in pieno campo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo tra le applicazioni: 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016476-00002",
+   "coltura": "Arbusti ornamentali fino a 150 cm di altezza",
+   "colture": [
+    "arbusti ornamentali fino a 150 cm di altezza"
+   ],
+   "gruppo": null,
+   "avversita": "oidio",
+   "epoca": "da aprile a ottobre dallo stadio di inizio accestimento della coltura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,2 - 1,0",
+     "min": 0.2,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "in pieno campo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0,1",
+     "min": 0.1,
+     "max": 0.1,
+     "unita": "l/hl",
+     "condizione": "in pieno campo"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "in pieno campo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo tra le applicazioni: 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016476-00003",
+   "coltura": "Arbusti ornamentali oltre 150 cm di altezza",
+   "colture": [
+    "arbusti ornamentali oltre 150 cm di altezza"
+   ],
+   "gruppo": null,
+   "avversita": "oidio",
+   "epoca": "da aprile a ottobre dallo stadio di inizio accestimento della coltura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,2 - 1,0",
+     "min": 0.2,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "in pieno campo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0,1",
+     "min": 0.1,
+     "max": 0.1,
+     "unita": "l/hl",
+     "condizione": "in pieno campo"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": "in pieno campo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo tra le applicazioni: 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016476-00004",
+   "coltura": "Alberi ornamentali",
+   "colture": [
+    "alberi ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "oidio",
+   "epoca": "da aprile a ottobre dopo la fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,2 - 0,9",
+     "min": 0.2,
+     "max": 0.9,
+     "unita": "l/ha",
+     "condizione": "in pieno campo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0,1",
+     "min": 0.1,
+     "max": 0.1,
+     "unita": "l/hl",
+     "condizione": "in pieno campo"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": "in pieno campo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo tra le applicazioni: 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016476-00005",
+   "coltura": "Fiori recisi (ad eccezione delle specie bulbose)",
+   "colture": [
+    "fiori recisi"
+   ],
+   "gruppo": null,
+   "avversita": "oidio",
+   "epoca": "tutto l'anno dallo stadio di pianta accestita",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,5 - 0,9",
+     "min": 0.5,
+     "max": 0.9,
+     "unita": "l/ha",
+     "condizione": "in coltura protetta in contatto con il suolo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0,1",
+     "min": 0.1,
+     "max": 0.1,
+     "unita": "l/hl",
+     "condizione": "in coltura protetta in contatto con il suolo"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "in coltura protetta in contatto con il suolo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo tra le applicazioni: 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016476-00006",
+   "coltura": "Piante ornamentali in vaso",
+   "colture": [
+    "piante ornamentali in vaso"
+   ],
+   "gruppo": null,
+   "avversita": "oidio",
+   "epoca": "tutto l'anno dallo stadio di pianta accestita",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,2 - 0,9",
+     "min": 0.2,
+     "max": 0.9,
+     "unita": "l/ha",
+     "condizione": "in coltura protetta in contatto con il suolo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0,1",
+     "min": 0.1,
+     "max": 0.1,
+     "unita": "l/hl",
+     "condizione": "in coltura protetta in contatto con il suolo"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "in coltura protetta in contatto con il suolo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo tra le applicazioni: 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016476-00007",
+   "coltura": "Arbusti ornamentali fino a 150 cm di altezza",
+   "colture": [
+    "arbusti ornamentali fino a 150 cm di altezza"
+   ],
+   "gruppo": null,
+   "avversita": "oidio",
+   "epoca": "da aprile a ottobre dallo stadio di inizio accestimento della coltura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,2 - 1,0",
+     "min": 0.2,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "in coltura protetta in contatto con il suolo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0,1",
+     "min": 0.1,
+     "max": 0.1,
+     "unita": "l/hl",
+     "condizione": "in coltura protetta in contatto con il suolo"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "in coltura protetta in contatto con il suolo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo tra le applicazioni: 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016476-00008",
+   "coltura": "Arbusti ornamentali oltre 150 cm di altezza",
+   "colture": [
+    "arbusti ornamentali oltre 150 cm di altezza"
+   ],
+   "gruppo": null,
+   "avversita": "oidio",
+   "epoca": "da aprile a ottobre dallo stadio di inizio accestimento della coltura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,2 - 1,0",
+     "min": 0.2,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "in coltura protetta in contatto con il suolo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0,1",
+     "min": 0.1,
+     "max": 0.1,
+     "unita": "l/hl",
+     "condizione": "in coltura protetta in contatto con il suolo"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": "in coltura protetta in contatto con il suolo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo tra le applicazioni: 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016476-00009",
+   "coltura": "Alberi ornamentali",
+   "colture": [
+    "alberi ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "oidio",
+   "epoca": "da aprile a ottobre dopo la fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,2 - 0,9",
+     "min": 0.2,
+     "max": 0.9,
+     "unita": "l/ha",
+     "condizione": "in coltura protetta in contatto con il suolo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0,1",
+     "min": 0.1,
+     "max": 0.1,
+     "unita": "l/hl",
+     "condizione": "in coltura protetta in contatto con il suolo"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": "in coltura protetta in contatto con il suolo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo tra le applicazioni: 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016476-00010",
+   "coltura": "Fiori recisi (ad eccezione della rosa)",
+   "colture": [
+    "fiori recisi"
+   ],
+   "gruppo": null,
+   "avversita": "oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,5 - 1,5",
+     "min": 0.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "in coltura protetta non in contatto con il suolo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "0,1",
+     "min": 0.1,
+     "max": 0.1,
+     "unita": "l/hl",
+     "condizione": "in coltura protetta non in contatto con il suolo"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "effettuare massimo 6 applicazioni per anno suddivise in 2 blocchi da massimo 3 applicazioni per blocco.",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": "unico ciclo di coltivazione di un medesimo genere botanico"
+    },
+    {
+     "pagina": 3,
+     "citazione": "Numero massimo complessivo di applicazioni per anno: 15",
+     "numero": 15,
+     "periodo": "anno",
+     "condizione": "più cicli di coltivazione durante l'anno"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "Intervallo minimo tra le applicazioni: 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    },
+    {
+     "pagina": 3,
+     "citazione": "Intervallo minimo tra i 2 blocchi di applicazioni: 21 giorni.",
+     "min": 21,
+     "max": null,
+     "condizione": "tra 2 blocchi di applicazioni"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016476-00011",
+   "coltura": "Fiori recisi (rosa)",
+   "colture": [
+    "rosa"
+   ],
+   "gruppo": null,
+   "avversita": "oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,5 - 4,0",
+     "min": 0.5,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "in coltura protetta non in contatto con il suolo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "0,1",
+     "min": 0.1,
+     "max": 0.1,
+     "unita": "l/hl",
+     "condizione": "in coltura protetta non in contatto con il suolo"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "effettuare massimo 6 applicazioni per anno suddivise in 2 blocchi da massimo 3 applicazioni.",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": "ciclo di coltivazione unico durante l'anno"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "Intervallo minimo tra le applicazioni: 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    },
+    {
+     "pagina": 3,
+     "citazione": "Intervallo minimo tra i 2 blocchi di applicazioni: 21 giorni",
+     "min": 21,
+     "max": null,
+     "condizione": "tra 2 blocchi di applicazioni"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016476-00012",
+   "coltura": "Piante ornamentali in vaso",
+   "colture": [
+    "piante ornamentali in vaso"
+   ],
+   "gruppo": null,
+   "avversita": "oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,2 - 1,2",
+     "min": 0.2,
+     "max": 1.2,
+     "unita": "l/ha",
+     "condizione": "in coltura protetta non in contatto con il suolo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "0,1",
+     "min": 0.1,
+     "max": 0.1,
+     "unita": "l/hl",
+     "condizione": "in coltura protetta non in contatto con il suolo"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Numero massimo complessivo di applicazioni per anno: 15",
+     "numero": 15,
+     "periodo": "anno",
+     "condizione": "successione di più cicli colturali durante l'anno"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "Intervallo minimo tra le applicazioni: 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016476-00013",
+   "coltura": "Piante ornamentali perenni in vaso",
+   "colture": [
+    "piante ornamentali perenni in vaso"
+   ],
+   "gruppo": null,
+   "avversita": "oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,2 - 1,0",
+     "min": 0.2,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "in coltura protetta non in contatto con il suolo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "0,1",
+     "min": 0.1,
+     "max": 0.1,
+     "unita": "l/hl",
+     "condizione": "in coltura protetta non in contatto con il suolo"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Numero massimo di applicazioni per anno: 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "in coltura protetta non in contatto con il suolo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "Intervallo minimo tra le applicazioni: 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016476-00014",
+   "coltura": "Arbusti ornamentali in vaso",
+   "colture": [
+    "arbusti ornamentali in vaso"
+   ],
+   "gruppo": null,
+   "avversita": "oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,2 - 1,2",
+     "min": 0.2,
+     "max": 1.2,
+     "unita": "l/ha",
+     "condizione": "in coltura protetta non in contatto con il suolo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "0,1",
+     "min": 0.1,
+     "max": 0.1,
+     "unita": "l/hl",
+     "condizione": "in coltura protetta non in contatto con il suolo"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Numero massimo di applicazioni per anno: 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "in coltura protetta non in contatto con il suolo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "Intervallo minimo tra le applicazioni: 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016476-00015",
+   "coltura": "Alberi ornamentali in vaso",
+   "colture": [
+    "alberi ornamentali in vaso"
+   ],
+   "gruppo": null,
+   "avversita": "oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,2 - 1,2",
+     "min": 0.2,
+     "max": 1.2,
+     "unita": "l/ha",
+     "condizione": "in coltura protetta non in contatto con il suolo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "0,1",
+     "min": 0.1,
+     "max": 0.1,
+     "unita": "l/hl",
+     "condizione": "in coltura protetta non in contatto con il suolo"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Numero massimo di applicazioni per anno: 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "in coltura protetta non in contatto con il suolo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "Intervallo minimo tra le applicazioni: 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SYNGENTA ITALIA S.P.A.",
+ "data_etichetta": "13/02/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16476",
+ "etichetta_id": "45564",
+ "data_download": "2026-12-22"
+}

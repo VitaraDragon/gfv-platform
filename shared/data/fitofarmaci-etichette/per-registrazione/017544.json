@@ -1,0 +1,1296 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017544",
+ "nome_prodotto": "KABUL",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017544-00001",
+   "coltura": "Broccoli",
+   "colture": [
+    "cavolo broccolo"
+   ],
+   "gruppo": null,
+   "avversita": "Alternariosi e muffa grigia",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Broccoli Alternariosi e muffa grigia 100 1 7-10 3",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Broccoli Alternariosi e muffa grigia 100 1 7-10 3",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima della raccolta su lattughe e insalate (eccetto scarola), spinaci, bietole da foglia e da costa, broccoli, cavolfiore, carota, cipolla, aglio, scalogno ed erbe aromatiche;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Broccoli Alternariosi e muffa grigia 100 1 7-10 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Broccoli Alternariosi e muffa grigia 100 1 7-10 3",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017544-00002",
+   "coltura": "Cavolfiore",
+   "colture": [
+    "cavolfiore"
+   ],
+   "gruppo": null,
+   "avversita": "Alternariosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Cavolfiore Alternariosi 100 1 7-10 3",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Cavolfiore Alternariosi 100 1 7-10 3",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima della raccolta su lattughe e insalate (eccetto scarola), spinaci, bietole da foglia e da costa, broccoli, cavolfiore, carota, cipolla, aglio, scalogno ed erbe aromatiche;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Cavolfiore Alternariosi 100 1 7-10 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Cavolfiore Alternariosi 100 1 7-10 3",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017544-00003",
+   "coltura": "Asparago",
+   "colture": [
+    "asparago"
+   ],
+   "gruppo": null,
+   "avversita": "Stemfiliosi e ruggine",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Asparago Stemfiliosi e ruggine 100-150 1-1,5 10-15 3",
+     "min": 1,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Asparago Stemfiliosi e ruggine 100-150 1-1,5 10-15 3",
+     "min": 100,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "120 giorni prima della raccolta per asparago;",
+     "giorni": 120,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Asparago Stemfiliosi e ruggine 100-150 1-1,5 10-15 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Asparago Stemfiliosi e ruggine 100-150 1-1,5 10-15 3",
+     "min": 10,
+     "max": 15,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017544-00004",
+   "coltura": "Carota",
+   "colture": [
+    "carota"
+   ],
+   "gruppo": null,
+   "avversita": "Alternariosi ed oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Carota Alternariosi ed oidio 100 1 7 2",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Carota Alternariosi ed oidio 100 1 7 2",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima della raccolta su lattughe e insalate (eccetto scarola), spinaci, bietole da foglia e da costa, broccoli, cavolfiore, carota, cipolla, aglio, scalogno ed erbe aromatiche;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Carota Alternariosi ed oidio 100 1 7 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Carota Alternariosi ed oidio 100 1 7 2",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017544-00005",
+   "coltura": "Cipolla, aglio, scalogno (foglie)",
+   "colture": [
+    "cipolla",
+    "aglio",
+    "scalogno"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite, ruggine, marciumi bianco e verde",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Cipolla, aglio, scalogno (foglie) Botrite, ruggine, marciumi bianco e verde 150 1,5 7 2",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Cipolla, aglio, scalogno (foglie) Botrite, ruggine, marciumi bianco e verde 150 1,5 7 2",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima della raccolta su lattughe e insalate (eccetto scarola), spinaci, bietole da foglia e da costa, broccoli, cavolfiore, carota, cipolla, aglio, scalogno ed erbe aromatiche;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Cipolla, aglio, scalogno (foglie) Botrite, ruggine, marciumi bianco e verde 150 1,5 7 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Cipolla, aglio, scalogno (foglie) Botrite, ruggine, marciumi bianco e verde 150 1,5 7 2",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017544-00006",
+   "coltura": "Colture ornamentali e floreali (in serra)",
+   "colture": [
+    "floreali",
+    "colture ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite e oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Colture ornamentali e floreali (in serra) Botrite e oidio 100-150 1-1,5 7-10 3",
+     "min": 1,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Colture ornamentali e floreali (in serra) Botrite e oidio 100-150 1-1,5 7-10 3",
+     "min": 100,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Colture ornamentali e floreali (in serra) Botrite e oidio 100-150 1-1,5 7-10 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Colture ornamentali e floreali (in serra) Botrite e oidio 100-150 1-1,5 7-10 3",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017544-00007",
+   "coltura": "Colture ornamentali e floreali (in pieno campo)",
+   "colture": [
+    "floreali",
+    "colture ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite e oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Colture ornamentali e floreali (in pieno campo) Botrite e oidio 100-150 1-1,5 10 2",
+     "min": 1,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Colture ornamentali e floreali (in pieno campo) Botrite e oidio 100-150 1-1,5 10 2",
+     "min": 100,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Colture ornamentali e floreali (in pieno campo) Botrite e oidio 100-150 1-1,5 10 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Colture ornamentali e floreali (in pieno campo) Botrite e oidio 100-150 1-1,5 10 2",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017544-00008",
+   "coltura": "Pesco, nettarina, albicocco, e ciliegio",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio"
+   ],
+   "gruppo": null,
+   "avversita": "Moniliosi e oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Pesco, nettarina, albicocco, e ciliegio Moniliosi e oidio 60-75 0,60 - 0,75 7 - 14 3",
+     "min": 0.6,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Pesco, nettarina, albicocco, e ciliegio Moniliosi e oidio 60-75 0,60 - 0,75 7 - 14 3",
+     "min": 60,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima della raccolta su pesco, nettarina, albicocco, susino, ciliegio, fragola, pomodoro, melanzana, peperone, frutti di piante arbustive ed altra piccola frutta a bacche.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Pesco, nettarina, albicocco, e ciliegio Moniliosi e oidio 60-75 0,60 - 0,75 7 - 14 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Pesco, nettarina, albicocco, e ciliegio Moniliosi e oidio 60-75 0,60 - 0,75 7 - 14 3",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017544-00009",
+   "coltura": "Susino",
+   "colture": [
+    "susino"
+   ],
+   "gruppo": null,
+   "avversita": "Moniliosi, oidio e cladosporiosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Susino Moniliosi, oidio e cladosporiosi 60-75 0,60 - 0,75 7 - 14 3",
+     "min": 0.6,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Susino Moniliosi, oidio e cladosporiosi 60-75 0,60 - 0,75 7 - 14 3",
+     "min": 60,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima della raccolta su pesco, nettarina, albicocco, susino, ciliegio, fragola, pomodoro, melanzana, peperone, frutti di piante arbustive ed altra piccola frutta a bacche.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Susino Moniliosi, oidio e cladosporiosi 60-75 0,60 - 0,75 7 - 14 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Susino Moniliosi, oidio e cladosporiosi 60-75 0,60 - 0,75 7 - 14 3",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017544-00010",
+   "coltura": "Fragola",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite, oidio ed antracnosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Fragola Botrite, oidio ed antracnosi 150-180 1,5-1,8 7-10 2",
+     "min": 1.5,
+     "max": 1.8,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Fragola Botrite, oidio ed antracnosi 150-180 1,5-1,8 7-10 2",
+     "min": 150,
+     "max": 180,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima della raccolta su pesco, nettarina, albicocco, susino, ciliegio, fragola, pomodoro, melanzana, peperone, frutti di piante arbustive ed altra piccola frutta a bacche.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Fragola Botrite, oidio ed antracnosi 150-180 1,5-1,8 7-10 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Fragola Botrite, oidio ed antracnosi 150-180 1,5-1,8 7-10 2",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017544-00011",
+   "coltura": "Frutti di piante arbustive",
+   "colture": [
+    "frutti di piante arbustive"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Frutti di piante arbustive Botrite 150 1,5 7-10 2",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Frutti di piante arbustive Botrite 150 1,5 7-10 2",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima della raccolta su pesco, nettarina, albicocco, susino, ciliegio, fragola, pomodoro, melanzana, peperone, frutti di piante arbustive ed altra piccola frutta a bacche.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Frutti di piante arbustive Botrite 150 1,5 7-10 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Frutti di piante arbustive Botrite 150 1,5 7-10 2",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017544-00012",
+   "coltura": "Altra piccola frutta a bacche",
+   "colture": [
+    "altra piccola frutta a bacche"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Altra piccola frutta a bacche Botrite 150 1,5 7-10 2",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Altra piccola frutta a bacche Botrite 150 1,5 7-10 2",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima della raccolta su pesco, nettarina, albicocco, susino, ciliegio, fragola, pomodoro, melanzana, peperone, frutti di piante arbustive ed altra piccola frutta a bacche.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Altra piccola frutta a bacche Botrite 150 1,5 7-10 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Altra piccola frutta a bacche Botrite 150 1,5 7-10 2",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017544-00013",
+   "coltura": "Pomodoro",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite, oidio e cladosporiosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Pomodoro Botrite, oidio e cladosporiosi 100-150 1-1,5 7-10 3",
+     "min": 1,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Pomodoro Botrite, oidio e cladosporiosi 100-150 1-1,5 7-10 3",
+     "min": 100,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima della raccolta su pesco, nettarina, albicocco, susino, ciliegio, fragola, pomodoro, melanzana, peperone, frutti di piante arbustive ed altra piccola frutta a bacche.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Pomodoro Botrite, oidio e cladosporiosi 100-150 1-1,5 7-10 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Pomodoro Botrite, oidio e cladosporiosi 100-150 1-1,5 7-10 3",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017544-00014",
+   "coltura": "Melanzana",
+   "colture": [
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite ed oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Melanzana Botrite ed oidio 150 1,5 7-10 3",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Melanzana Botrite ed oidio 150 1,5 7-10 3",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima della raccolta su pesco, nettarina, albicocco, susino, ciliegio, fragola, pomodoro, melanzana, peperone, frutti di piante arbustive ed altra piccola frutta a bacche.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Melanzana Botrite ed oidio 150 1,5 7-10 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Melanzana Botrite ed oidio 150 1,5 7-10 3",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017544-00015",
+   "coltura": "Peperone",
+   "colture": [
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite ed oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Peperone Botrite ed oidio 100-150 1-1,5 7-10 3",
+     "min": 1,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Peperone Botrite ed oidio 100-150 1-1,5 7-10 3",
+     "min": 100,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima della raccolta su pesco, nettarina, albicocco, susino, ciliegio, fragola, pomodoro, melanzana, peperone, frutti di piante arbustive ed altra piccola frutta a bacche.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Peperone Botrite ed oidio 100-150 1-1,5 7-10 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Peperone Botrite ed oidio 100-150 1-1,5 7-10 3",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017544-00016",
+   "coltura": "Scarola (in pieno campo)",
+   "colture": [
+    "scarola"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite e sclerotinia",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Scarola (in pieno campo) Botrite e sclerotinia 150 1,5 7-10 1",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Scarola (in pieno campo) Botrite e sclerotinia 150 1,5 7-10 1",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "21 giorni prima della raccolta su scarola;",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Scarola (in pieno campo) Botrite e sclerotinia 150 1,5 7-10 1",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Scarola (in pieno campo) Botrite e sclerotinia 150 1,5 7-10 1",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017544-00017",
+   "coltura": "Lattughe e insalate",
+   "colture": [
+    "lattuga",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "Botrite e sclerotinia",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Lattughe e insalate Botrite e sclerotinia 150 1,5 7-10 2",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Lattughe e insalate Botrite e sclerotinia 150 1,5 7-10 2",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima della raccolta su lattughe e insalate (eccetto scarola), spinaci, bietole da foglia e da costa, broccoli, cavolfiore, carota, cipolla, aglio, scalogno ed erbe aromatiche;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Lattughe e insalate Botrite e sclerotinia 150 1,5 7-10 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Lattughe e insalate Botrite e sclerotinia 150 1,5 7-10 2",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017544-00018",
+   "coltura": "Valerianella (raccolta dopo lo stadio fenologico di ottava foglia)",
+   "colture": [
+    "dolcetta"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite e sclerotinia",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Valerianella (raccolta dopo lo stadio fenologico di ottava foglia) Botrite e sclerotinia 150 1,5 7-10 2",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Valerianella (raccolta dopo lo stadio fenologico di ottava foglia) Botrite e sclerotinia 150 1,5 7-10 2",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima della raccolta su lattughe e insalate (eccetto scarola), spinaci, bietole da foglia e da costa, broccoli, cavolfiore, carota, cipolla, aglio, scalogno ed erbe aromatiche;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Valerianella (raccolta dopo lo stadio fenologico di ottava foglia) Botrite e sclerotinia 150 1,5 7-10 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Valerianella (raccolta dopo lo stadio fenologico di ottava foglia) Botrite e sclerotinia 150 1,5 7-10 2",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017544-00019",
+   "coltura": "Spinacio",
+   "colture": [
+    "spinacio"
+   ],
+   "gruppo": null,
+   "avversita": "Muffa grigia",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Spinacio Muffa grigia 150 1,5 7-10 2",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Spinacio Muffa grigia 150 1,5 7-10 2",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima della raccolta su lattughe e insalate (eccetto scarola), spinaci, bietole da foglia e da costa, broccoli, cavolfiore, carota, cipolla, aglio, scalogno ed erbe aromatiche;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Spinacio Muffa grigia 150 1,5 7-10 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Spinacio Muffa grigia 150 1,5 7-10 2",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017544-00020",
+   "coltura": "Bietole da foglia e da costa",
+   "colture": [
+    "bietola da foglia",
+    "bietola da costa"
+   ],
+   "gruppo": null,
+   "avversita": "Muffa grigia",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Bietole da foglia e da costa Muffa grigia 150 1,5 7-10 2",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Bietole da foglia e da costa Muffa grigia 150 1,5 7-10 2",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima della raccolta su lattughe e insalate (eccetto scarola), spinaci, bietole da foglia e da costa, broccoli, cavolfiore, carota, cipolla, aglio, scalogno ed erbe aromatiche;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Bietole da foglia e da costa Muffa grigia 150 1,5 7-10 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Bietole da foglia e da costa Muffa grigia 150 1,5 7-10 2",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017544-00021",
+   "coltura": "Erbe aromatiche",
+   "colture": [
+    "erbe aromatiche"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite, sclerotinia",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Erbe aromatiche Botrite, sclerotinia 150 1,5 7-10 2",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Erbe aromatiche Botrite, sclerotinia 150 1,5 7-10 2",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima della raccolta su lattughe e insalate (eccetto scarola), spinaci, bietole da foglia e da costa, broccoli, cavolfiore, carota, cipolla, aglio, scalogno ed erbe aromatiche;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Erbe aromatiche Botrite, sclerotinia 150 1,5 7-10 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Erbe aromatiche Botrite, sclerotinia 150 1,5 7-10 2",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SHARDA CROPCHEM ESPANA S.L.",
+ "data_etichetta": "01/05/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17544",
+ "etichetta_id": "46053",
+ "data_download": "2026-12-15"
+}

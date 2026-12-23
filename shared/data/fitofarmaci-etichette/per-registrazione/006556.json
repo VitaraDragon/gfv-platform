@@ -1,0 +1,42 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "006556",
+ "nome_prodotto": "K-OBIOL® DP2",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "006556-00001",
+   "coltura": "cereali in granella immagazzinati",
+   "colture": [
+    "cereali in granella immagazzinati"
+   ],
+   "gruppo": null,
+   "avversita": "Sitophilus spp. (calandra), Oryzaephilus surinamensis (silvano), Tribolium spp. (tribolio), Rhizopertha dominica (cappuccino), Acanthoscelides obtectus, Sitotroga cerealella, Corcyra cephalonica, Ephestia cautella, Ephestia kuehniella, Plodia interpunctella (tignole), Cathartus quadricollis, Carpophilus dimidiatus, Tenebrioides mauritanicus (struggigrano), Tenebrio molitor (tenebrione), Trogoderma spp (trogoderma), Stegobium paniceum (stegobio del pane), Cryptolestes ferrugineus, Zabrotes subfasciatus, Callosobruchus maculatus, Lasioderma serricorne, Alphitobius diaperinus",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo di tempo minimo di immagazzinamento prima dell’impiego del frumento trattato: 90 giorni.",
+     "giorni": 90,
+     "non_necessario": false,
+     "condizione": "frumento trattato"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "2022 ENVIRONMENTAL SCIENCE FR SAS",
+ "data_etichetta": "03/11/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 6556",
+ "etichetta_id": "43776",
+ "data_download": "2026-12-18"
+}

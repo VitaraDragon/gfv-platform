@@ -1,0 +1,464 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017224",
+ "nome_prodotto": "EkoOil S",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017224-00001",
+   "coltura": "MELO",
+   "colture": [
+    "melo"
+   ],
+   "gruppo": null,
+   "avversita": "Acari: Ragnetto rosso (Panonychus ulmi)",
+   "epoca": "dalla fase di “orecchiette di topo” alla caduta petali, sia da inizio sviluppo frutti fino in prossimità della raccolta, sia alla caduta foglie",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "MELO contro Acari: Ragnetto rosso (Panonychus ulmi) 1 litro/hl (4,5-12 L/ha)",
+     "min": 4.5,
+     "max": 12,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "MELO contro Acari: Ragnetto rosso (Panonychus ulmi) 1 litro/hl (4,5-12 L/ha)",
+     "min": 1,
+     "max": 1,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 2 trattamenti/anno a una distanza di 6-15 giorni.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 2 trattamenti/anno a una distanza di 6-15 giorni.",
+     "min": 6,
+     "max": 15,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017224-00002",
+   "coltura": "MELO e PERO",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi: Afide grigio (Disaphis plantaginea), Afide verde (Aphis pomi)",
+   "epoca": "dalla fase di “orecchiette di topo” alla caduta petali, sia da inizio sviluppo frutti fino in prossimità della raccolta, sia alla caduta foglie",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1 litro/hl (4,5-12 L/ha) distribuito con volumi d’acqua di 450-1200 litri/ha.",
+     "min": 4.5,
+     "max": 12,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "MELO e PERO contro Afidi: Afide grigio (Disaphis plantaginea), Afide verde (Aphis pomi): 1 litro/hl",
+     "min": 1,
+     "max": 1,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 2 trattamenti/anno a una distanza di 6-15 giorni.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 2 trattamenti/anno a una distanza di 6-15 giorni.",
+     "min": 6,
+     "max": 15,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017224-00003",
+   "coltura": "MELO e PERO",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Psille: Psilla del pero (Cacopsylla pyri), Psille del melo (Cacopsylla melanoneura, Cacopsylla costalis, Cacopsylla mali, Cacopsylla pruni)",
+   "epoca": "dalla ripresa vegetativa fino a “foglie completamente distese”, sia ad “ingrossamento gemme/bottoni verdi”, sia da inizio sviluppo frutti a frutti di dimensioni pari al 50% delle dimensioni finali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1 litro/hl (4,5-12 L/ha) distribuito con volumi d’acqua di 450-1200 litri/ha.",
+     "min": 4.5,
+     "max": 12,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1 litro/hl (4,5-12 L/ha) distribuito con volumi d’acqua di 450-1200 litri/ha.",
+     "min": 1,
+     "max": 1,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 2 trattamenti/anno a una distanza di 7-15 giorni",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 2 trattamenti/anno a una distanza di 7-15 giorni",
+     "min": 7,
+     "max": 15,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017224-00004",
+   "coltura": "DRUPACEE (pesco, nettarine, susino, albicocco, ciliegio)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "susino",
+    "albicocco",
+    "ciliegio"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Afidi: Afide verde (Myzus persicae), Afide farinoso (Hyalopterus amygdali), Afide del ciliegio (Myzus cerasi)",
+   "epoca": "dalla fase “calici visibili” a “fine caduta petali” o alla caduta foglie",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1 litro/hl (4,5-12 L/ha) distribuito con volumi d’acqua di 450-1200 litri/ha.",
+     "min": 4.5,
+     "max": 12,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1 litro/hl (4,5-12 L/ha) distribuito con volumi d’acqua di 450-1200 litri/ha.",
+     "min": 1,
+     "max": 1,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 2 trattamenti/anno a una distanza di 7-15 giorni.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 2 trattamenti/anno a una distanza di 7-15 giorni.",
+     "min": 7,
+     "max": 15,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017224-00005",
+   "coltura": "AGRUMI",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Cocciniglie: Cocciniglia rossa forte (Aonidiella aurantii)",
+   "epoca": "da fine fioritura a prima dell’invaiatura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1-2 litri/hl (5-30 L/ha) distribuito con volumi d’acqua di 500-1500 litri/ha.",
+     "min": 5,
+     "max": 30,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1-2 litri/hl (5-30 L/ha) distribuito con volumi d’acqua di 500-1500 litri/ha.",
+     "min": 1,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 2 trattamenti/anno a una distanza non inferiore a 60 giorni.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 2 trattamenti/anno a una distanza non inferiore a 60 giorni.",
+     "min": 60,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017224-00006",
+   "coltura": "OLIVO",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglie: Cocciniglia mezzo grano di pepe (Saissetia oleae)",
+   "epoca": "da caduta petali a prima dell’invaiatura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "2 litri/hl (6-15 L/ha) distribuito con volumi d’acqua di 300-750 litri/ha.",
+     "min": 6,
+     "max": 15,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "2 litri/hl (6-15 L/ha) distribuito con volumi d’acqua di 300-750 litri/ha.",
+     "min": 2,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 1 trattamento/anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017224-00007",
+   "coltura": "CAVOLFIORI, CAVOLI BROCCOLI",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo"
+   ],
+   "gruppo": null,
+   "avversita": "Mosca Bianca (Aleyrodes proletella)",
+   "epoca": "al primo apparire dei parassiti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1-2 litri/hl (3-20 L/ha) distribuito con volumi d’acqua di 300-1000 litri/ha.",
+     "min": 3,
+     "max": 20,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1-2 litri/hl (3-20 L/ha) distribuito con volumi d’acqua di 300-1000 litri/ha.",
+     "min": 1,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 2 trattamenti/anno a una distanza di 60 giorni.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 2 trattamenti/anno a una distanza di 60 giorni.",
+     "min": 60,
+     "max": 60,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017224-00008",
+   "coltura": "CETRIOLO, MELONE, ZUCCHINO, PEPERONE, POMODORO, MELANZANA",
+   "colture": [
+    "cetriolo",
+    "melone",
+    "zucchino",
+    "peperone",
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Mosca Bianca (Bemisia tabaci, Trialeurodes vaporariorum) e tripidi (Frankliniella occidentalis, Thrips spp.)",
+   "epoca": "al primo apparire dei parassiti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1 litro/hl (3-12 L/ha) distribuito con volumi d’acqua di 300-1200 litri/ha.",
+     "min": 3,
+     "max": 12,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1 litro/hl (3-12 L/ha) distribuito con volumi d’acqua di 300-1200 litri/ha.",
+     "min": 1,
+     "max": 1,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 2 trattamenti/anno a una distanza di 7-15 giorni.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 2 trattamenti/anno a una distanza di 7-15 giorni.",
+     "min": 7,
+     "max": 15,
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "Con l’introduzione in serra di insetti utili l’intervallo di applicazione non deve essere inferiore a 60 giorni",
+     "min": 60,
+     "max": null,
+     "condizione": "Con l’introduzione in serra di insetti utili"
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "W. NEUDORFF GMBH KG",
+ "data_etichetta": "02/07/2019",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17224",
+ "etichetta_id": "40163",
+ "data_download": "2026-11-27"
+}

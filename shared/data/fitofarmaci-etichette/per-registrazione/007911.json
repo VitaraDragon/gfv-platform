@@ -1,0 +1,197 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "007911",
+ "nome_prodotto": "AIRONE EXTRA",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "007911-00001",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora, Marciume nero, azione collaterale contro Escoriosi",
+   "epoca": "nel periodo compreso tra il germogliamento e l viraggio di colore degli acini",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 100- 150 g (pari a 1 – 1,5 kg \\ha )",
+     "min": 1,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "Su forme di allevamento espanse come pergole, tendoni) non superare la dose di 2 kg/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": "su forme di allevamento espanse (come pergole, tendoni)"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 100- 150 g (pari a 1 – 1,5 kg \\ha )",
+     "min": 100,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "21 GIORNI per VITE",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "(massimo 10 trattamenti/anno)",
+     "numero": 10,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetendo i trattamenti ogni 7-8 giorni",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "007911-00002",
+   "coltura": "OLIVO",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Cicloconio o occhio di pavone e lebbra",
+   "epoca": "in primavera e durante il periodo autunnale",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Massima dose 3 Kg/ha",
+     "min": 3,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": "massima dose"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 150 grammi",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 GIORNI PER OLIVO",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "con 4 trattamenti/anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "007911-00003",
+   "coltura": "Pomodoro e melanzana (campo)",
+   "colture": [
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora e marciumi da batteriosi",
+   "epoca": "alla comparsa delle condizioni favorevoli alle infezioni (piogge, bagnature, elevata umidità)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Applicare AIRONE EXTRA alla dose di 1,5 kg/ha",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 GIORNI PRIMA DELLA RACCOLTA PER POMODORO da consumarsi fresco, MELANZANA",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "pomodoro da consumarsi fresco, melanzana"
+    },
+    {
+     "pagina": 2,
+     "citazione": "10 GIORNI per POMODORO per utilizzo industriale",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": "pomodoro per utilizzo industriale"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "(massimo 6 trattamenti/anno)",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetendoli preferibilmente ogni 7-8 giorni",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "GOWAN ITALIA S.R.L.",
+ "data_etichetta": "06/06/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 7911",
+ "etichetta_id": "44631",
+ "data_download": "2026-11-19"
+}

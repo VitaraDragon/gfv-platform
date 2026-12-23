@@ -197,8 +197,14 @@
   {
    "id": "018000-00008",
    "coltura": "piccoli frutti in pieno campo e in serra (lampone, mora selvatica e di rovo, ribes a grappoli nero/rosso/bianco, mirtillo, mirtillo gigante americano, uva spina, rosa canina, azzeruolo, bacche di sambuco)",
-   "colture": [],
-   "gruppo": null,
+   "colture": [
+    "lampone",
+    "mora di rovo",
+    "ribes",
+    "mirtillo",
+    "uva spina"
+   ],
+   "gruppo": "piccoli frutti",
    "avversita": "Drosophila suzukii Matsumura",
    "epoca": "dall'inizio del periodo a rischio, indicativamente alla comparsa dei primi adulti, prima dell’inizio della maturazione dei frutti",
    "modalita": null,
@@ -217,7 +223,8 @@
    ],
    "max_trattamenti": [],
    "intervallo_giorni": [],
-   "volume_acqua": []
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
   },
   {
    "id": "018000-00009",

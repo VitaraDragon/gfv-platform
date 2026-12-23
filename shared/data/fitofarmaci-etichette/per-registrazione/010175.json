@@ -1,0 +1,172 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "010175",
+ "nome_prodotto": "SPORAMIL R FLOW",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "010175-00001",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Plasmopara viticola)",
+   "epoca": "a partire dall’epoca di pre-fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare 3,2 L/ha",
+     "min": 3.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 28 giorni prima della raccolta della vite",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando fino a un massimo di 2 trattamenti per stagione",
+     "numero": 2,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "distanziandoli non meno di 10 e non più di 14 giorni l’uno dall’altro",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010175-00002",
+   "coltura": "POMODORO, MELANZANA (in campo)",
+   "colture": [
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora infestans), Alternaria (Alternaria solani)",
+   "epoca": "a partire dalle prime fasi di sviluppo e fino alla pre-maturazione dei frutti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare 3,2 L/ha",
+     "min": 3.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "21 giorni prima della raccolta di pomodoro, melanzana e patata",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando fino a un massimo di 4 trattamenti per stagione",
+     "numero": 4,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Non distanziare i trattamenti tra loro meno di 10 o più di 14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010175-00003",
+   "coltura": "PATATA",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora infestans), Alternaria (Alternaria solani)",
+   "epoca": "a partire dalle prime fasi di sviluppo e fino a tre settimane prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare 3,2 L/ha",
+     "min": 3.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "21 giorni prima della raccolta di pomodoro, melanzana e patata",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando fino a un massimo di 3 trattamenti per stagione",
+     "numero": 3,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Non distanziare i trattamenti tra loro meno di 10 o più di 14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "IQV ITALIA S.R.L.",
+ "data_etichetta": "28/06/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 10175",
+ "etichetta_id": "44724",
+ "data_download": "2026-12-12"
+}

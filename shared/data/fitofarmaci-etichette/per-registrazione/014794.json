@@ -1,0 +1,894 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "014794",
+ "nome_prodotto": "AVALON SC",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "014794-00001",
+   "coltura": "VITE da vino",
+   "colture": [
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Uncinula necator)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "2,30",
+     "min": 2.3,
+     "max": 2.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "impiegare 230 ml/hl",
+     "min": 230,
+     "max": 230,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "- 30 giorni su vite;",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Vite da vino 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervenendo ogni 10 – 14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014794-00002",
+   "coltura": "POMACEE (Melo e Pero)",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Ticchiolatura (Venturia inaequalis,Venturia pirina)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "4,37",
+     "min": 4.37,
+     "max": 4.37,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "350 ml/hl in miscela con prodotti di copertura",
+     "min": 350,
+     "max": 350,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "- 60 giorni su pero e melo;",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Melo, Pero, Albicocco, Nettarine, Pesco 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ogni 6 - 8 giorni fino al frutto noce",
+     "min": 6,
+     "max": 8,
+     "condizione": "fino al frutto noce"
+    },
+    {
+     "pagina": 2,
+     "citazione": "successivamente ogni 10 - 15 giorni",
+     "min": 10,
+     "max": 15,
+     "condizione": "dopo il frutto noce"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014794-00003",
+   "coltura": "POMACEE (Melo e Pero)",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Mal bianco del melo (Podosphaera leucotricha)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "5,80",
+     "min": 5.8,
+     "max": 5.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "350 - 450 ml/hl.",
+     "min": 350,
+     "max": 450,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "- 60 giorni su pero e melo;",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Melo, Pero, Albicocco, Nettarine, Pesco 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014794-00004",
+   "coltura": "POMACEE (Melo e Pero)",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Maculatura bruna del pero (Stemphylium vesicarium)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "5,80",
+     "min": 5.8,
+     "max": 5.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "450 ml/hl.",
+     "min": 450,
+     "max": 450,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "- 60 giorni su pero e melo;",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Melo, Pero, Albicocco, Nettarine, Pesco 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014794-00005",
+   "coltura": "DRUPACEE (Albicocco, pesco e nettarino, susino)",
+   "colture": [
+    "albicocco",
+    "pesco",
+    "nettarina",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Monilia spp. e Botrytis cinerea",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "5,80",
+     "min": 5.8,
+     "max": 5.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 350 - 450 ml/hl.",
+     "min": 350,
+     "max": 450,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "- 7 giorni su albicocco, pesco, nettarino, susino, melone, carciofo;",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Melo, Pero, Albicocco, Nettarine, Pesco 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "a distanza di 7 giorni tra loro",
+     "min": 7,
+     "max": 7,
+     "condizione": "in pre-raccolta"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014794-00006",
+   "coltura": "DRUPACEE (Albicocco, pesco e nettarino, susino)",
+   "colture": [
+    "albicocco",
+    "pesco",
+    "nettarina",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Mal bianco (Sphaerotheca pannosa)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "4,37",
+     "min": 4.37,
+     "max": 4.37,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 350 - 450 ml/hl.",
+     "min": 350,
+     "max": 450,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "- 7 giorni su albicocco, pesco, nettarino, susino, melone, carciofo;",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Melo, Pero, Albicocco, Nettarine, Pesco 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014794-00007",
+   "coltura": "DRUPACEE (Albicocco, pesco e nettarino, susino)",
+   "colture": [
+    "albicocco",
+    "pesco",
+    "nettarina",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Ruggine del Susino europeo",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "4,35",
+     "min": 4.35,
+     "max": 4.35,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 290 ml/hl.",
+     "min": 290,
+     "max": 290,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "- 7 giorni su albicocco, pesco, nettarino, susino, melone, carciofo;",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Susino 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014794-00008",
+   "coltura": "DRUPACEE (Albicocco, pesco e nettarino, susino)",
+   "colture": [
+    "albicocco",
+    "pesco",
+    "nettarina",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Monilia spp. e Botrytis cinerea del susino cino-giapponese",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "6,45",
+     "min": 6.45,
+     "max": 6.45,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 290 - 430 ml/hl.",
+     "min": 290,
+     "max": 430,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "- 7 giorni su albicocco, pesco, nettarino, susino, melone, carciofo;",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Susino 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "a distanza di 7 gg. tra loro",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014794-00009",
+   "coltura": "CEREALI (Frumento, Orzo, Segale, Avena)",
+   "colture": [
+    "frumento",
+    "orzo",
+    "segale",
+    "avena"
+   ],
+   "gruppo": "cereali",
+   "avversita": "Malattie fungine dei cereali",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "5,8 l/ha (frumento e segale)",
+     "min": 5.8,
+     "max": 5.8,
+     "unita": "l/ha",
+     "condizione": "frumento e segale"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "1450",
+     "min": 1450,
+     "max": 1450,
+     "unita": "ml/hl",
+     "condizione": "frumento e segale"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "- 35 giorni su frumento e segale;",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": "frumento e segale"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Frumento, Segale 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "frumento e segale"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014794-00010",
+   "coltura": "CEREALI (Frumento, Orzo, Segale, Avena)",
+   "colture": [
+    "frumento",
+    "orzo",
+    "segale",
+    "avena"
+   ],
+   "gruppo": "cereali",
+   "avversita": "Malattie fungine dei cereali",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "5,0 l/ha (orzo e avena)",
+     "min": 5,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "orzo e avena"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "1250",
+     "min": 1250,
+     "max": 1250,
+     "unita": "ml/hl",
+     "condizione": "orzo e avena"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "- interrompere le applicazioni a fine fioritura per orzo e avena.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": "interrompere le applicazioni a fine fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Orzo, Avena 1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": "orzo e avena"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014794-00011",
+   "coltura": "COLTURE ORTICOLE (Melone, zucchino, carciofo, peperone)",
+   "colture": [
+    "melone",
+    "zucchino",
+    "carciofo",
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe cichoracearum, Sphaerotheca fuliginea, Leveillula taurica)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "2,90",
+     "min": 2.9,
+     "max": 2.9,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 290 ml/hl.",
+     "min": 290,
+     "max": 290,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "- 7 giorni su albicocco, pesco, nettarino, susino, melone, carciofo;",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "melone e carciofo"
+    },
+    {
+     "pagina": 3,
+     "citazione": "- 3 giorni su pomodoro, peperone, zucchino;",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "peperone e zucchino"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Carciofo, Melone, Zucchino, Peperone 4",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire ogni 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014794-00012",
+   "coltura": "COLTURE ORTICOLE (Pomodoro)",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe spp., Leveillula taurica)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "5,80",
+     "min": 5.8,
+     "max": 5.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 400 - 580 ml/hl.",
+     "min": 400,
+     "max": 580,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "- 3 giorni su pomodoro, peperone, zucchino;",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Pomodoro 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire ogni 7 – 10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014794-00013",
+   "coltura": "FRUTTA A GUSCIO",
+   "colture": [
+    "noce",
+    "nocciolo",
+    "castagno",
+    "mandorlo",
+    "pistacchio",
+    "pecan"
+   ],
+   "gruppo": "frutta a guscio",
+   "avversita": "Antracnosi (Gnomonia leptostyla) e Necrosi apicale bruna (Fusarium spp., Alternaria spp., Colletotrichum spp., Phomopsis spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "5,25",
+     "min": 5.25,
+     "max": 5.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 350 ml/hl.",
+     "min": 350,
+     "max": 350,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Frutta a guscio 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "a distanza di 14 giorni",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014794-00014",
+   "coltura": "ROSA",
+   "colture": [
+    "rosa"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Sphaerotheca pannosa), Ticchiolatura (Diplocarpon rosae), Ruggine (Phragmidium mucrunatum)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "3,50",
+     "min": 3.5,
+     "max": 3.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 350 ml/hl.",
+     "min": 350,
+     "max": 350,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Rosa 4",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014794-00015",
+   "coltura": "TAPPETI ERBOSI",
+   "colture": [
+    "tappeti erbosi"
+   ],
+   "gruppo": "tappeti erbosi",
+   "avversita": "Microdochium nivale, Sclerotinia homeocarpa e Rhizoctonia solani",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "9,00",
+     "min": 9,
+     "max": 9,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "1500",
+     "min": 1500,
+     "max": 1500,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Tappeti erbosi 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "a distanza di 10 - 20 giorni",
+     "min": 10,
+     "max": 20,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "CHEMIA S.P.A.",
+ "data_etichetta": "29/10/2021",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 14794",
+ "etichetta_id": "37827",
+ "data_download": "2026-12-12"
+}

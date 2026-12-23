@@ -1,0 +1,2836 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "013159",
+ "nome_prodotto": "DESIGN EVO",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "013159-00001",
+   "coltura": "Agrumi",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Tignola (Prays citri), Tortricide (Cacoecia)",
+   "epoca": "a partire dalla fine della fioritura, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Agrumi Tignola (Prays citri), Tortricide (Cacoecia) 75 1 – 2.25",
+     "min": 1,
+     "max": 2.25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Agrumi Tignola (Prays citri), Tortricide (Cacoecia) 75 1 – 2.25",
+     "min": 75,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "013159-00002",
+   "coltura": "Albicocco",
+   "colture": [
+    "albicocco"
+   ],
+   "gruppo": null,
+   "avversita": "Tortricidae (Spilonota ocellana, Hedya nubiferana)",
+   "epoca": "a partire dalla fine della fioritura, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Tortricidae (Spilonota ocellana, Hedya nubiferana) 75 0.75",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Tortricidae (Spilonota ocellana, Hedya nubiferana) 75 0.75",
+     "min": 75,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00003",
+   "coltura": "Albicocco",
+   "colture": [
+    "albicocco"
+   ],
+   "gruppo": null,
+   "avversita": "Falena (Operophtera brumata), Limantridi (Lymantria dispar, Orgya spp., Euproctis chrysorrhoea), Nottue (Orthosia spp.), bombice gallonata (Malacosoma neustria)",
+   "epoca": "a partire dalla fine della fioritura, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Falena (Operophtera brumata), Limantridi... Nottue... bombice gallonata... 75 0.75",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Falena (Operophtera brumata), Limantridi... Nottue... bombice gallonata... 75 0.75",
+     "min": 75,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00004",
+   "coltura": "Albicocco",
+   "colture": [
+    "albicocco"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola orientale (Cydia molesta)",
+   "epoca": "a partire dalla fine della fioritura, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Tignola orientale (Cydia molesta) 100 1",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Tignola orientale (Cydia molesta) 100 1",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00005",
+   "coltura": "Albicocco",
+   "colture": [
+    "albicocco"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola (Anarsia lineatella)",
+   "epoca": "a partire dalla fine della fioritura, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Tignola (Anarsia lineatella) 100 1",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Tignola (Anarsia lineatella) 100 1",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00006",
+   "coltura": "Pesco",
+   "colture": [
+    "pesco"
+   ],
+   "gruppo": null,
+   "avversita": "Tignole (Adoxophyes orana Pandemis heparana, Cacoecia, Archips podana)",
+   "epoca": "a partire dalla fine della fioritura, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Pesco Tignole (Adoxophyes orana Pandemis heparana, Cacoecia, Archips podana) 100 1",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Pesco Tignole (Adoxophyes orana Pandemis heparana, Cacoecia, Archips podana) 100 1",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00007",
+   "coltura": "Susino",
+   "colture": [
+    "susino"
+   ],
+   "gruppo": null,
+   "avversita": "Falene (Operophtera brumata (L.))",
+   "epoca": "a partire dalla fine della fioritura, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Falene (Operophtera brumata (L.) 75 0.75",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Falene (Operophtera brumata (L.) 75 0.75",
+     "min": 75,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00008",
+   "coltura": "Susino",
+   "colture": [
+    "susino"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola orientale (Cydia molesta)",
+   "epoca": "a partire dalla fine della fioritura, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Tignola orientale (Cydia molesta) 100 1",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Tignola orientale (Cydia molesta) 100 1",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00009",
+   "coltura": "Susino",
+   "colture": [
+    "susino"
+   ],
+   "gruppo": null,
+   "avversita": "Tarlo (Zeuzera pyrina (L.))",
+   "epoca": "a partire dalla fine della fioritura, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Tarlo (Zeuzera pyrina (L.)) 100 1",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Tarlo (Zeuzera pyrina (L.)) 100 1",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00010",
+   "coltura": "Susino",
+   "colture": [
+    "susino"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola (Adoxophyes orana)",
+   "epoca": "a partire dalla fine della fioritura, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Tignola (Adoxophyes orana) 75 0.75",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Tignola (Adoxophyes orana) 75 0.75",
+     "min": 75,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00011",
+   "coltura": "Ciliegio",
+   "colture": [
+    "ciliegio"
+   ],
+   "gruppo": null,
+   "avversita": "Falene (Operophtera brumata (L.), Hibernia defoliaria)",
+   "epoca": "a partire dalla fine della fioritura, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Ciliegio Falene (Operophtera brumata (L.), Hibernia defoliaria) 75 0.75",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Ciliegio Falene (Operophtera brumata (L.), Hibernia defoliaria) 75 0.75",
+     "min": 75,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00012",
+   "coltura": "Melo, Pero",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Carpocapsa (Cydia pomonella)",
+   "epoca": "a partire dalla fine della fioritura, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Carpocapsa (Cydia pomonella) 100 1",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Carpocapsa (Cydia pomonella) 100 1",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00013",
+   "coltura": "Melo, Pero",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Falena(Operophtera brumata (L.))",
+   "epoca": "a partire dalla fine della fioritura, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Falena(Operophtera brumata (L.)) 75 0.75",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Falena(Operophtera brumata (L.)) 75 0.75",
+     "min": 75,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00014",
+   "coltura": "Melo, Pero",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Tignole (Archips podana Adoxophyes orana and/ or Pandemis heparana, Spilonota ocellana, Hedya nubiferana)",
+   "epoca": "a partire dalla fine della fioritura, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Tignole (Archips podana Adoxophyes orana and/ or Pandemis heparana, Spilonota ocellana, Hedya nubiferana) 75 0.75",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Tignole (Archips podana Adoxophyes orana and/ or Pandemis heparana, Spilonota ocellana, Hedya nubiferana) 75 0.75",
+     "min": 75,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00015",
+   "coltura": "Melo, Pero",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Tarlo (Zeuzera pyrina (L.))",
+   "epoca": "a partire dalla fine della fioritura, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Tarlo (Zeuzera pyrina (L.)) 100 1",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Tarlo (Zeuzera pyrina (L.)) 100 1",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00016",
+   "coltura": "Melo, Pero",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola orientale (Cydia molesta)",
+   "epoca": "a partire dalla fine della fioritura, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Tignola orientale (Cydia molesta) 100 1",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Tignola orientale (Cydia molesta) 100 1",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00017",
+   "coltura": "Ribes",
+   "colture": [
+    "ribes"
+   ],
+   "gruppo": null,
+   "avversita": "Falene (Incurvaria capitella)",
+   "epoca": "dopo l'emergenza dell'infiorescenza, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Falene (Incurvaria capitella) 75 0.75",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Falene (Incurvaria capitella) 75 0.75",
+     "min": 75,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00018",
+   "coltura": "Ribes",
+   "colture": [
+    "ribes"
+   ],
+   "gruppo": null,
+   "avversita": "Piralide (Zophodia grossulariella)",
+   "epoca": "dopo l'emergenza dell'infiorescenza, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Piralide (Zophodia grossulariella) 75 0.75",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Piralide (Zophodia grossulariella) 75 0.75",
+     "min": 75,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00019",
+   "coltura": "Ribes",
+   "colture": [
+    "ribes"
+   ],
+   "gruppo": null,
+   "avversita": "Geometra del ribes (Abraxas grossulariata)",
+   "epoca": "dopo l'emergenza dell'infiorescenza, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Geometra del ribes (Abraxas grossulariata) 75 0.75",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Geometra del ribes (Abraxas grossulariata) 75 0.75",
+     "min": 75,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00020",
+   "coltura": "Lamponi",
+   "colture": [
+    "lampone"
+   ],
+   "gruppo": null,
+   "avversita": "Tignole (Cnephasia spp., Olethreutes lucunana)",
+   "epoca": "dopo l'emergenza dell'infiorescenza, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Lamponi Tignole (Cnephasia spp., Olethreutes lucunana) 75 0.75",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Lamponi Tignole (Cnephasia spp., Olethreutes lucunana) 75 0.75",
+     "min": 75,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00021",
+   "coltura": "Mandorlo",
+   "colture": [
+    "mandorlo"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola orientale (Cydia molesta)",
+   "epoca": "dopo l'emergenza dell'infiorescenza per frutta a guscio, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Tignola orientale (Cydia molesta) 100 1",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Tignola orientale (Cydia molesta) 100 1",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00022",
+   "coltura": "Mandorlo",
+   "colture": [
+    "mandorlo"
+   ],
+   "gruppo": null,
+   "avversita": "Falene (Operophtera brumata (L.))",
+   "epoca": "dopo l'emergenza dell'infiorescenza per frutta a guscio, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Falene (Operophtera brumata (L.)) 75 0.75",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Falene (Operophtera brumata (L.)) 75 0.75",
+     "min": 75,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00023",
+   "coltura": "Nocciolo",
+   "colture": [
+    "nocciolo"
+   ],
+   "gruppo": null,
+   "avversita": "Tentredine (Croesus septentrionalis)",
+   "epoca": "dopo l'emergenza dell'infiorescenza per frutta a guscio, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Nocciolo Tentredine (Croesus septentrionalis) 75 0.75",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Nocciolo Tentredine (Croesus septentrionalis) 75 0.75",
+     "min": 75,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00024",
+   "coltura": "Nocciolo, Noce, Castagno",
+   "colture": [
+    "nocciolo",
+    "noce",
+    "castagno"
+   ],
+   "gruppo": null,
+   "avversita": "Tarlo (Zeuzera pyrina (L.))",
+   "epoca": "dopo l'emergenza dell'infiorescenza per frutta a guscio, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Nocciolo, Noce, Castagno Tarlo (Zeuzera pyrina (L.)) 100 1",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Nocciolo, Noce, Castagno Tarlo (Zeuzera pyrina (L.)) 100 1",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00025",
+   "coltura": "Noce",
+   "colture": [
+    "noce"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola (Gracillaria roscipennella (=Caloptilia))",
+   "epoca": "dopo l'emergenza dell'infiorescenza per frutta a guscio, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Noce Tignola (Gracillaria roscipennella (=Caloptilia)) 75 0.75",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Noce Tignola (Gracillaria roscipennella (=Caloptilia)) 75 0.75",
+     "min": 75,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00026",
+   "coltura": "Olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola (Prays oleae)",
+   "epoca": "a partire dalla fine della fioritura, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Olivo Tignola (Prays oleae) 75 0.5-0.9",
+     "min": 0.5,
+     "max": 0.9,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Olivo Tignola (Prays oleae) 75 0.5-0.9",
+     "min": 75,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00027",
+   "coltura": "Carciofo, Sedano",
+   "colture": [
+    "carciofo",
+    "sedano"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Gortyna xanthenes, Autographa gamma, Spodoptera spp.), Bella dama (Cynthia cardui)",
+   "epoca": "dallo stadio di 2 foglie vere, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Carciofo, Sedano Nottue... Bella dama... 150 0.5-1.5",
+     "min": 0.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Carciofo, Sedano Nottue... Bella dama... 150 0.5-1.5",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00028",
+   "coltura": "Aglio, Cipolla, Scalogno",
+   "colture": [
+    "aglio",
+    "cipolla",
+    "scalogno"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola della cipolla (Acrolepiopsis assectella)",
+   "epoca": "dallo stadio di 2 foglie vere, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Tignola della cipolla (Acrolepiopsis assectella) 200 1-1.5",
+     "min": 1,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Tignola della cipolla (Acrolepiopsis assectella) 200 1-1.5",
+     "min": 200,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00029",
+   "coltura": "Porro",
+   "colture": [
+    "porro"
+   ],
+   "gruppo": null,
+   "avversita": "Farfalla della cipolla (Acrolepiopsis assectella)",
+   "epoca": "dallo stadio di 2 foglie vere, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Porro Farfalla della cipolla (Acrolepiopsis assectella) 200 1-1.5",
+     "min": 1,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Porro Farfalla della cipolla (Acrolepiopsis assectella) 200 1-1.5",
+     "min": 200,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00030",
+   "coltura": "Pomodoro",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Helicoverpa armigera, Mamestra spp., Autographa gamma), Tignola del pomodoro (Tuta absoluta)",
+   "epoca": "dallo stadio di 2 foglie vere, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Pomodoro Nottue... Tignola del pomodoro... 150 0.5-1.5",
+     "min": 0.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Pomodoro Nottue... Tignola del pomodoro... 150 0.5-1.5",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00031",
+   "coltura": "Peperone, Melanzana",
+   "colture": [
+    "peperone",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Helicoverpa armigera, Mamestra spp., Autographa gamma, Spodoptera spp.), Piralide (Ostrinia spp.), Tignola (Tuta absoluta)",
+   "epoca": "dallo stadio di 2 foglie vere, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Peperone Melanzana Nottue... Piralide... Tignola... 150 0.5-1.5",
+     "min": 0.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Peperone Melanzana Nottue... Piralide... Tignola... 150 0.5-1.5",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00032",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola (Phthorimaea operculella)",
+   "epoca": "dallo stadio di 2 foglie vere, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Patata Tignola (Phthorimaea operculella) 200 1-1.5",
+     "min": 1,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Patata Tignola (Phthorimaea operculella) 200 1-1.5",
+     "min": 200,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00033",
+   "coltura": "Fagiolo, Fagiolino",
+   "colture": [
+    "fagiolo",
+    "fagiolino"
+   ],
+   "gruppo": null,
+   "avversita": "Piralide (Ostrinia spp.), Nottue (Spodoptera spp., Plusia spp.)",
+   "epoca": "dallo stadio di 2 foglie vere, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Fagiolo Fagiolino Piralide... Nottue... 150 0.5-1.5",
+     "min": 0.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Fagiolo Fagiolino Piralide... Nottue... 150 0.5-1.5",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00034",
+   "coltura": "Ortaggi a foglia (Lattughe e insalate, scarola dente di leone, bietola rossa, indivia, spinacio, songino, finocchio)",
+   "colture": [
+    "lattuga",
+    "barbabietola rossa",
+    "indivia",
+    "spinacio",
+    "finocchio",
+    "scarola dente di leone",
+    "bietola songino",
+    "scarola",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione"
+   ],
+   "gruppo": "ortaggi a foglia",
+   "avversita": "Nottue (Mamestra brassicae, Autographa gamma, Spodoptera littoralis, Helicoverpa armigera)",
+   "epoca": "dallo stadio di 2 foglie vere, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Ortaggi a foglia... Nottue... 150 0.5-1.5",
+     "min": 0.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Ortaggi a foglia... Nottue... 150 0.5-1.5",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "013159-00035",
+   "coltura": "Cavoli (cavolfiore, broccoli, cavolo cappuccio, etc)",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo",
+    "cavolo cappuccio"
+   ],
+   "gruppo": "cavoli",
+   "avversita": "Nottue (Mamestra brassicae, Lacanobia oleracea, Autographa gamma, Helicoverpa armigera, Plutella spp.), Piralide (Ostrinia spp.)",
+   "epoca": "dallo stadio di 2 foglie vere, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Cavoli... Nottue... Piralide... 150 0.5-1.5",
+     "min": 0.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Cavoli... Nottue... Piralide... 150 0.5-1.5",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00036",
+   "coltura": "Zucchino, Cetriolo, Cetriolino",
+   "colture": [
+    "zucchino",
+    "cetriolo",
+    "cetriolino"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Helicoverpa armigera, Spodoptera spp., Plusia spp.)",
+   "epoca": "dallo stadio di 2 foglie vere, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Zucchino, Cetriolo, Cetriolino Nottue... 150 0.5-1.5",
+     "min": 0.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Zucchino, Cetriolo, Cetriolino Nottue... 150 0.5-1.5",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00037",
+   "coltura": "Melone, Anguria",
+   "colture": [
+    "melone",
+    "cocomero"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Mamestra spp. Autographa gamma, Helicoverpa armigera, Spodoptera spp.)",
+   "epoca": "dallo stadio di 2 foglie vere, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Melone Anguria Nottue... 150 0.5-1.5",
+     "min": 0.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Melone Anguria Nottue... 150 0.5-1.5",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00038",
+   "coltura": "Fragola",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Piralide (Duponchelia fovealis), Nottue (Spodoptera spp., Helicoverpa armigera)",
+   "epoca": "dallo stadio di 2 foglie vere, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Fragola Piralide (Duponchelia fovealis), Nottue (Spodoptera spp., Helicoverpa armigera) 150 0.5-1.5",
+     "min": 0.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Fragola Piralide (Duponchelia fovealis), Nottue (Spodoptera spp., Helicoverpa armigera) 150 0.5-1.5",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00039",
+   "coltura": "Tabacco",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Autographa gamma)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Tabacco Nottue (Autographa gamma) 200 1-1.5",
+     "min": 1,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Tabacco Nottue (Autographa gamma) 200 1-1.5",
+     "min": 200,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00040",
+   "coltura": "Mais, Mais dolce, Fagiolo",
+   "colture": [
+    "mais",
+    "mais dolce",
+    "fagiolo"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Gortyna spp., Mamestra brassicae, Autographa gamma, Spodopetera littoralis, Helicoverpa armigera), Pieridae (Pieris spp.), Depressaria delle ombrellifere (Depressaria spp.), Piralide (Ostrinia spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Mais, Mais dolce, Fagiolo Nottue... Pieridae... Depressaria... Piralide... 200 1-1.5",
+     "min": 1,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Mais, Mais dolce, Fagiolo Nottue... Pieridae... Depressaria... Piralide... 200 1-1.5",
+     "min": 200,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00041",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Tignole (Eupoecilia ambiguella, Lobesia botrana)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Vite Tignole (Eupoecilia ambiguella, Lobesia botrana) 75 0.5-0.75",
+     "min": 0.5,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Vite Tignole (Eupoecilia ambiguella, Lobesia botrana) 75 0.5-0.75",
+     "min": 75,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00042",
+   "coltura": "Colture da seme",
+   "colture": [
+    "colture da seme"
+   ],
+   "gruppo": null,
+   "avversita": "Noctuidae (Mamestra brassicae, Autographa gamma, Spodoptera spp, Helicoverpa armigera), Pieridae (Pieris spp.), Oecophoridae (Depressaria spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Colture da seme Noctuidae... Pieridae... Oecophoridae... 100 1",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Colture da seme Noctuidae... Pieridae... Oecophoridae... 100 1",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00043",
+   "coltura": "Piante aromatiche",
+   "colture": [
+    "piante aromatiche"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Mamestra brassicae, Autographa gamma, Spodoptera spp, Helicoverpa armigera), Pieride (Pieris spp.), Depressaria delle ombrellifere (Depressaria spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Piante aromatiche Nottue... Pieride... Depressaria... 200 1",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Piante aromatiche Nottue... Pieride... Depressaria... 200 1",
+     "min": 200,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00044",
+   "coltura": "Ornamentali",
+   "colture": [
+    "ornamentali"
+   ],
+   "gruppo": "ornamentali",
+   "avversita": "Nottue (Mamestra brassicae, Autographa gamma, Spodoptera spp., Helicoverpa armigera), Pieride (Pieris spp.), Depressaria delle ombrellifere (Depressaria spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Ornamentali Nottue... Pieride... Depressaria... 75 0.5-0.9",
+     "min": 0.5,
+     "max": 0.9,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Ornamentali Nottue... Pieride... Depressaria... 75 0.5-0.9",
+     "min": 75,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00045",
+   "coltura": "Arbusti ornamentali",
+   "colture": [
+    "arbusti ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Processianaria (Thaumetopoea pityocampa), Nottue (Mamestra brassicae, Autographa gamma, Spodoptera spp., Helicoverpa armigera), Tignola (Cydia pomonella), Limantria (Lymantria dispar), Pidocchio nero dell'olivo (Liothrips oleae), Pieridi (Pieris spp.), Depressaria delle ombrellifere (Depressaria spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Arbusti ornamentali Processianaria... Nottue... Tignola... Limantria... Pidocchio nero... Pieridi... Depressaria... 75 0.5-0.9",
+     "min": 0.5,
+     "max": 0.9,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Arbusti ornamentali Processianaria... Nottue... Tignola... Limantria... Pidocchio nero... Pieridi... Depressaria... 75 0.5-0.9",
+     "min": 75,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00046",
+   "coltura": "Banana",
+   "colture": [
+    "banana"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Chrysodeixis chalcites, Spodoptera litoralis)",
+   "epoca": "a partire dalla fine della fioritura, alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Banana Nottue (Chrysodeixis chalcites, Spodoptera litoralis) 100 0.8-1.5",
+     "min": 0.8,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Banana Nottue (Chrysodeixis chalcites, Spodoptera litoralis) 100 0.8-1.5",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l9applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "per il consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni se necessario fino ad un massimo di 6 applicazioni consecutive.",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00047",
+   "coltura": "Cotone",
+   "colture": [
+    "cotone"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Helicoverpa spp., Spodoptera spp., Plusia spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Cotone Nottue (Helicoverpa spp., Spodoptera spp., Plusia spp.) 75 0.5-0.75",
+     "min": 0.5,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Cotone Nottue (Helicoverpa spp., Spodoptera spp., Plusia spp.) 75 0.5-0.75",
+     "min": 75,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00048",
+   "coltura": "Tappeti erbosi di giardini pubblici o privati, campi sportivi",
+   "colture": [
+    "tappeti erbosi di giardini pubblici",
+    "tappeti privati",
+    "campi sportivi"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Spodoptera spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "Tappeti erbosi di giardini pubblici o privati, campi sportivi Nottue (Spodoptera spp.) 200 1-2",
+     "min": 1,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "Tappeti erbosi di giardini pubblici o privati, campi sportivi Nottue (Spodoptera spp.) 200 1-2",
+     "min": 200,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013159-00049",
+   "coltura": "Verde urbano",
+   "colture": [
+    "verde urbano"
+   ],
+   "gruppo": null,
+   "avversita": "Ifantria (Hyphantria cunea), Limantria (Lymantria dispar)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "Verde urbano Ifantria (Hyphantria cunea), Limantria (Lymantria dispar) 200 1-2",
+     "min": 1,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "Verde urbano Ifantria (Hyphantria cunea), Limantria (Lymantria dispar) 200 1-2",
+     "min": 200,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": "Dose massima"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "MITSUI AGRISCIENCE INTERNATIONAL S.A./N.V.",
+ "data_etichetta": "23/12/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 13159",
+ "etichetta_id": "43892",
+ "data_download": "2026-12-21"
+}

@@ -1,0 +1,83 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "012529",
+ "nome_prodotto": "TUCANA 25 EC",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "012529-00001",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "La dose si riferisce ad un volume d’acqua normale di 1000 l/ha, ed equivale quindi a 400 g di prodotto per ettaro.",
+     "min": 400,
+     "max": 400,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Vite Oidio 30-40 12-14 giorni 3",
+     "min": 30,
+     "max": 40,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 35 GIORNI PRIMA DELLA RACCOLTA PER L’UVA DA VINO",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": "uva da vino"
+    },
+    {
+     "pagina": 1,
+     "citazione": "49 GIORNI PRIMA DELLA RACCOLTA PER L’UVA DA TAVOLA.",
+     "giorni": 49,
+     "non_necessario": false,
+     "condizione": "uva da tavola"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Vite Oidio 30-40 12-14 giorni 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Vite Oidio 30-40 12-14 giorni 3",
+     "min": 12,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BASF AGRICULTURAL SOLUTIONS ITALY S.R.L.",
+ "data_etichetta": "22/06/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 12529",
+ "etichetta_id": "47065",
+ "data_download": "2026-11-27"
+}

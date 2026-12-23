@@ -1,0 +1,487 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018369",
+ "nome_prodotto": "Halvetic",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018369-00001",
+   "coltura": "MAIS, SORGO E MIGLIO",
+   "colture": [
+    "mais",
+    "sorgo",
+    "miglio"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "prima o dopo la semina (pre-emergenza della coltura e post-emergenza delle infestanti)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2,5-3 L/ha:",
+     "min": 2.5,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "infestanti annuali e biennali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "4-8 L/ha:",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": "infestanti annuali e biennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare un solo trattamento prima o dopo la semina",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018369-00002",
+   "coltura": "MELO, PERO, COTOGNO, NESPOLO, NESPOLO DEL GIAPPONE, NASHI",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo",
+    "nespolo nashi"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "da prima della fioritura fino a 42 giorni prima della raccolta e dopo la raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2,5-3 L/ha:",
+     "min": 2.5,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "infestanti annuali e biennali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "4-8 L/ha:",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": "infestanti annuali e biennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "SOSPENDERE I TRATTAMENTI 42 GIORNI PRIMA DELLA RACCOLTA PER MELO, PERO, COTOGNO, NESPOLO, NESPOLO DEL GIAPPONE, NASHI",
+     "giorni": 42,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018369-00003",
+   "coltura": "OLIVO (varietà da olio e da tavola)",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "tra gennaio e dicembre, da prima della fioritura fino a 28 giorni o 7 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2,5-3 L/ha:",
+     "min": 2.5,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "infestanti annuali e biennali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "4-8 L/ha:",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": "infestanti annuali e biennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "PER OLIVO SOSPENDERE I TRATTAMENTI 28 GIORNI PRIMA DELLA RACCOLTA SE EFFETTUATA CON OLIVE A CONTATTO CON IL TERRENO",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": "se effettuata con olive a contatto con il terreno"
+    },
+    {
+     "pagina": 3,
+     "citazione": "OPPURE 7 GIORNI SE RACCOLTE DIRETTAMENTE DALL'ALBERO.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "se raccolte direttamente dall'albero"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018369-00004",
+   "coltura": "VITE (da vino e da tavola)",
+   "colture": [
+    "vite da vino",
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "tra gennaio e dicembre, da prima della fioritura fino alla fine dell’allegagione e dopo la raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2,5-3 L/ha:",
+     "min": 2.5,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "infestanti annuali e biennali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "4-8 L/ha:",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": "infestanti annuali e biennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018369-00005",
+   "coltura": "ARANCIO, ARANCIO AMARO, BERGAMOTTO, LIMONE, CEDRO, POMPELMO, POMELO, MANDARINO",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "bergamotto",
+    "limone",
+    "cedro",
+    "pompelmo",
+    "pomelo",
+    "mandarino"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "tra gennaio e dicembre, da prima della fioritura fino alla fine dell’allegagione e dopo la raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2,5-3 L/ha:",
+     "min": 2.5,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "infestanti annuali e biennali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "4-8 L/ha:",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": "infestanti annuali e biennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018369-00006",
+   "coltura": "NETTARINO, CILIEGIO, VISCIOLO, SUSINO, MIRABOLANO",
+   "colture": [
+    "nettarina",
+    "ciliegio",
+    "susino",
+    "visciolo",
+    "mirabolano"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "tra gennaio e dicembre, da prima della fioritura fino a 42 giorni prima della raccolta e dopo la raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2,5-3 L/ha:",
+     "min": 2.5,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "infestanti annuali e biennali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "4-8 L/ha:",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": "infestanti annuali e biennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "SOSPENDERE I TRATTAMENTI 42 GIORNI PRIMA DELLA RACCOLTA PER... NETTARINO, CILIEGIO, VISCIOLO, SUSINO, MIRABOLANO",
+     "giorni": 42,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018369-00007",
+   "coltura": "MANDORLO, PISTACCHIO, NOCCIOLO, NOCE, CASTAGNO, PINO DA PINOLI",
+   "colture": [
+    "mandorlo",
+    "pistacchio",
+    "nocciolo",
+    "noce",
+    "castagno",
+    "pino da pinoli"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "tra gennaio e dicembre, da prima della fioritura fino a 42 giorni prima della raccolta e dopo la raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2,5-3 L/ha:",
+     "min": 2.5,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "infestanti annuali e biennali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "4-8 L/ha:",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": "infestanti annuali e biennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "SOSPENDERE I TRATTAMENTI 42 GIORNI PRIMA DELLA RACCOLTA PER... MANDORLO, PISTACCHIO, NOCCIOLO, NOCE, CASTAGNO, PINO DA PINOLI",
+     "giorni": 42,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018369-00008",
+   "coltura": "KAKI",
+   "colture": [
+    "kaki"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "tra gennaio e dicembre, da prima della fioritura fino a 42 giorni prima della raccolta e dopo la raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2,5-3 L/ha:",
+     "min": 2.5,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "infestanti annuali e biennali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "4-8 L/ha:",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": "infestanti annuali e biennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "SOSPENDERE I TRATTAMENTI 42 GIORNI PRIMA DELLA RACCOLTA PER... KAKI.",
+     "giorni": 42,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018369-00009",
+   "coltura": "TERRENI IN ASSENZA DELLA COLTURA dopo il raccolto (stoppie di cereali, mais, colza, ecc…)",
+   "colture": [
+    "mais",
+    "colza",
+    "stoppie di cereali"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "dopo il raccolto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2,5-3 L/ha:",
+     "min": 2.5,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "infestanti annuali e biennali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "4-8 L/ha:",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": "infestanti annuali e biennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare un solo trattamento con le infestanti almeno nella fase di crescita BBCH 12",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "rispettare un intervallo minimo di 3 giorni tra l’applicazione del prodotto e la successiva semina o trapianto",
+     "min": 3,
+     "max": null,
+     "condizione": "tra l'applicazione e la successiva semina o trapianto"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018369-00010",
+   "coltura": "USO NON AGRICOLO: AREE NON DESTINATE ALLA COLTIVAZIONE: aree rurali ed industriali, aree ed opere civili, sedi ferroviarie. Argini di canali, fossi e scoline in asciutta",
+   "colture": [
+    "uso non agricolo",
+    "aree non destinate alla coltivazione",
+    "aree rurali",
+    "aree industriali",
+    "aree",
+    "opere civili",
+    "sedi ferroviarie argini di canali",
+    "fossi",
+    "scoline in asciutta"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "quando le infestanti sono in attiva crescita",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2,5-3 L/ha:",
+     "min": 2.5,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "infestanti annuali e biennali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "4-8 L/ha:",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": "infestanti annuali e biennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti sugli argini di canali, fossi e scoline in asciutta attendere almeno 30 giorni prima di immettere l’acqua.",
+     "min": 30,
+     "max": null,
+     "condizione": "trattamenti sugli argini di canali, fossi e scoline in asciutta prima di immettere l'acqua"
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "QEMETICA AGRICULTURAL SOLUTIONS POLAND S.A.",
+ "data_etichetta": "19/07/2026",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18369",
+ "etichetta_id": "46672",
+ "data_download": "2026-11-21"
+}

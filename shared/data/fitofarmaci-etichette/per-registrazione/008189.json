@@ -1,0 +1,361 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "008189",
+ "nome_prodotto": "LEBRON 0.5 G",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "008189-00001",
+   "coltura": "Barbabietola da zucchero",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes sp., Atomaria linearis, Chaetocnema tibialis, Scutigerella immaculata, Tipula sp.",
+   "epoca": "al momento della semina",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Barbabietola da zucchero 12-15",
+     "min": 12,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Ammesso un solo trattamento per ciclo vegetativo.",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "008189-00002",
+   "coltura": "Frumento",
+   "colture": [
+    "frumento"
+   ],
+   "gruppo": null,
+   "avversita": "Bibio hortulanus, Hylemya sp. Scutigerella immaculata, Tipula sp.",
+   "epoca": "al momento della semina",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Frumento Bibio hortulanus, Hylemya sp. Scutigerella immaculata, Tipula sp. 10-12",
+     "min": 10,
+     "max": 12,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Ammesso un solo trattamento per ciclo vegetativo.",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "008189-00003",
+   "coltura": "Frumento",
+   "colture": [
+    "frumento"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes sp., Melolontha melolontha",
+   "epoca": "al momento della semina",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Agriotes sp., Melolontha melolontha 12-15",
+     "min": 12,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Ammesso un solo trattamento per ciclo vegetativo.",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "008189-00004",
+   "coltura": "Mais, Mais Dolce, Sorgo",
+   "colture": [
+    "mais",
+    "mais dolce",
+    "sorgo"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes sp., Agrotis sp., Diabrotica sp. Hylemya sp., Scutigerella immaculata, Tipula sp.",
+   "epoca": "al momento della semina",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Mais, Mais Dolce, Sorgo Agriotes sp., Agrotis sp., Diabrotica sp. Hylemya sp., Scutigerella immaculata, Tipula sp. 12-15",
+     "min": 12,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Ammesso un solo trattamento per ciclo vegetativo.",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "008189-00005",
+   "coltura": "Girasole, Soia",
+   "colture": [
+    "girasole",
+    "soia"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes sp., Agrotis sp. Chaetocnema tibialis, Hylemya sp",
+   "epoca": "al momento della semina",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Girasole, Soia Agriotes sp., Agrotis sp. Chaetocnema tibialis, Hylemya sp 12-15",
+     "min": 12,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Ammesso un solo trattamento per ciclo vegetativo.",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "008189-00006",
+   "coltura": "Pomodoro, Melanzana, Rapa, Navone, Melone, Cetriolo, Cocomero, Finocchio, Sedano, Dolcetta/valerianella/ gallinella, Crescione, Rucola, Barbarea, Senape juncea, Fagiolo, Fagiolino, Pisello, Carota",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "rapa",
+    "melone",
+    "cetriolo",
+    "cocomero",
+    "finocchio",
+    "sedano",
+    "dolcetta",
+    "crescione",
+    "rucola",
+    "fagiolo",
+    "fagiolino",
+    "pisello",
+    "carota",
+    "navone",
+    "barbarea",
+    "senape juncea"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes sp., Agrotis sp., Ceutorhynchus pleurostigma, Blaniulus guttulatus, Centipede spec., Chaetocnema tibialis, Chamaepsila rosae, Hylemya sp., Melolontha melolontha, Tipula sp",
+   "epoca": "al momento della semina",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro, Melanzana, Rapa, Navone, Melone, Cetriolo, Cocomero, Finocchio, Sedano, Dolcetta/valerianella/ gallinella, Crescione, Rucola, Barbarea, Senape juncea, Fagiolo, Fagiolino, Pisello, Carota 15-20",
+     "min": 15,
+     "max": 20,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Ammesso un solo trattamento per ciclo vegetativo.",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "008189-00007",
+   "coltura": "Cavolo cappuccio, Cavolfiore, Cavolo broccolo",
+   "colture": [
+    "cavolo cappuccio",
+    "cavolfiore",
+    "cavolo broccolo"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes sp., Agrotis sp., Ceutorhynchus pleurostigma, Blaniulus guttulatus, Centipede spec., Chaetocnema tibialis, Chamaepsila rosae, Hylemya sp., Melolontha melolontha, Tipula sp, Delia radicum",
+   "epoca": "al momento della semina",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Cavolo cappuccio, Cavolfiore, Cavolo broccolo ... 15-20",
+     "min": 15,
+     "max": 20,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Ammesso un solo trattamento per ciclo vegetativo.",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "008189-00008",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes spp.",
+   "epoca": "al momento della semina",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Patata Agriotes spp. 12-15",
+     "min": 12,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Ammesso un solo trattamento per ciclo vegetativo.",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "008189-00009",
+   "coltura": "Tabacco",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes spp., Agrotis spp., Tipula spp.",
+   "epoca": "al momento della semina",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Tabacco Agriotes spp., Agrotis spp., Tipula spp. 12-15",
+     "min": 12,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Ammesso un solo trattamento per ciclo vegetativo.",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ADAMA ITALIA S.R.L.",
+ "data_etichetta": "16/07/2024",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 8189",
+ "etichetta_id": "42876",
+ "data_download": "2026-11-21"
+}

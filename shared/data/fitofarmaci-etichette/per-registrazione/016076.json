@@ -1,0 +1,207 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016076",
+ "nome_prodotto": "SOLIS ®",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016076-00001",
+   "coltura": "MAIS",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza della coltura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Applicazione singola in pre-emergenza della coltura: 1 - 1,5 L/ha.",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "applicazione singola"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Applicazione frazionata: due applicazioni da 0,75 L/ha cadauna, dalla pre-emergenza a non oltre le 9 foglie della coltura",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": "applicazione frazionata"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Applicazione frazionata: due applicazioni da 0,75 L/ha cadauna, dalla pre-emergenza a non oltre le 9 foglie della coltura",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "applicazione frazionata"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016076-00002",
+   "coltura": "MAIS",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "post-emergenza della coltura, da 2 a non oltre le 9 foglie",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Applicazione singola in post-emergenza della coltura, da 2 a non oltre le 9 foglie: 0,75 - 1,5 L/ha.",
+     "min": 0.75,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "applicazione singola"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Le infestanti sensibili, allo stadio di 2-4 foglie, sono efficacemente controllate ai dosaggi di 0,75 - 1L/ha.",
+     "min": 0.75,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "infestanti sensibili allo stadio di 2-4 foglie"
+    },
+    {
+     "pagina": 2,
+     "citazione": "In presenza di alcune infestanti graminacee, impiegare il prodotto nelle prime fasi di sviluppo delle piante infestanti alla dose di 1,5 L/ha.",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "in presenza di alcune infestanti graminacee"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Applicazione frazionata: due applicazioni da 0,75 L/ha cadauna, dalla pre-emergenza a non oltre le 9 foglie della coltura",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": "applicazione frazionata"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Applicazione frazionata: due applicazioni da 0,75 L/ha cadauna, dalla pre-emergenza a non oltre le 9 foglie della coltura",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "applicazione frazionata"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016076-00003",
+   "coltura": "MAIS DOLCE",
+   "colture": [
+    "mais dolce"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza o post-emergenza della coltura, da 2 a non oltre le 9 foglie",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Applicazione singola: 0,75 L/ha in pre-emergenza o post-emergenza della coltura, da 2 a non oltre le 9 foglie.",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": "applicazione singola"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Applicazione frazionata: due applicazioni da 0,375 L/ha cadauna, dalla pre-emergenza a non oltre le 9 foglie della coltura",
+     "min": 0.375,
+     "max": 0.375,
+     "unita": "l/ha",
+     "condizione": "applicazione frazionata"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Applicazione frazionata: due applicazioni da 0,375 L/ha cadauna, dalla pre-emergenza a non oltre le 9 foglie della coltura",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "applicazione frazionata"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016076-00004",
+   "coltura": "SORGO",
+   "colture": [
+    "sorgo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "post-emergenza, da 2 a non oltre le 9 foglie della coltura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Applicazione singola: 0,5 L/ha, da 2 a 9 foglie della coltura.",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": "applicazione singola"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Applicazione frazionata: due applicazioni da 0,5 L/ha cadauna, da 2 a non oltre le 9 foglie della coltura",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": "applicazione frazionata"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Applicazione frazionata: due applicazioni da 0,5 L/ha cadauna, da 2 a non oltre le 9 foglie della coltura",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "applicazione frazionata"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "NUFARM ITALIA S.R.L.",
+ "data_etichetta": "22/07/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16076",
+ "etichetta_id": "43416",
+ "data_download": "2026-11-24"
+}

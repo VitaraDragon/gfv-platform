@@ -1,0 +1,723 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "014836",
+ "nome_prodotto": "BARBARIAN BIOGRADE 360",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "014836-00001",
+   "coltura": "AGRUMI",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp... 5 – 6,33 L/ha: Alisma spp...",
+     "min": 1.5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non superare il numero massimo di 3 trattamenti alla dose di 4 L/ha",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "alla dose di 4 L/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure di 2 trattamenti alla dose di 6 L/ha in frutteti, vigneti e in aree non destinate alle colture agrarie",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "alla dose di 6 L/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014836-00002",
+   "coltura": "POMACEE (MELO, PERO)",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp... 5 – 6,33 L/ha: Alisma spp...",
+     "min": 1.5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non superare il numero massimo di 3 trattamenti alla dose di 4 L/ha",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "alla dose di 4 L/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure di 2 trattamenti alla dose di 6 L/ha in frutteti, vigneti e in aree non destinate alle colture agrarie",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "alla dose di 6 L/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014836-00003",
+   "coltura": "NOCE",
+   "colture": [
+    "noce"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp... 5 – 6,33 L/ha: Alisma spp...",
+     "min": 1.5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non superare il numero massimo di 3 trattamenti alla dose di 4 L/ha",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "alla dose di 4 L/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure di 2 trattamenti alla dose di 6 L/ha in frutteti, vigneti e in aree non destinate alle colture agrarie",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "alla dose di 6 L/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014836-00004",
+   "coltura": "NOCCIOLO",
+   "colture": [
+    "nocciolo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp... 5 – 6,33 L/ha: Alisma spp...",
+     "min": 1.5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non superare il numero massimo di 3 trattamenti alla dose di 4 L/ha",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "alla dose di 4 L/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure di 2 trattamenti alla dose di 6 L/ha in frutteti, vigneti e in aree non destinate alle colture agrarie",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "alla dose di 6 L/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014836-00005",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp... 5 – 6,33 L/ha: Alisma spp...",
+     "min": 1.5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non superare il numero massimo di 3 trattamenti alla dose di 4 L/ha",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "alla dose di 4 L/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure di 2 trattamenti alla dose di 6 L/ha in frutteti, vigneti e in aree non destinate alle colture agrarie",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "alla dose di 6 L/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014836-00006",
+   "coltura": "OLIVO",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp... 5 – 6,33 L/ha: Alisma spp...",
+     "min": 1.5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti per il diserbo dell’olivo da olio sospendere le applicazioni 7 giorni prima della raccolta.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "olivo da olio"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non superare il numero massimo di 3 trattamenti alla dose di 4 L/ha",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "alla dose di 4 L/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure di 2 trattamenti alla dose di 6 L/ha in frutteti, vigneti e in aree non destinate alle colture agrarie",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "alla dose di 6 L/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014836-00007",
+   "coltura": "DRUPACEE (ALBICOCCO, CILIEGIO, NETTARINE, PESCO e SUSINE)",
+   "colture": [
+    "albicocco",
+    "ciliegio",
+    "nettarina",
+    "pesco",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp... 5 – 6,33 L/ha: Alisma spp...",
+     "min": 1.5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non superare il numero massimo di 3 trattamenti alla dose di 4 L/ha",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "alla dose di 4 L/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure di 2 trattamenti alla dose di 6 L/ha in frutteti, vigneti e in aree non destinate alle colture agrarie",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "alla dose di 6 L/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014836-00008",
+   "coltura": "MANDORLO",
+   "colture": [
+    "mandorlo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp... 5 – 6,33 L/ha: Alisma spp...",
+     "min": 1.5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non superare il numero massimo di 3 trattamenti alla dose di 4 L/ha",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "alla dose di 4 L/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure di 2 trattamenti alla dose di 6 L/ha in frutteti, vigneti e in aree non destinate alle colture agrarie",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "alla dose di 6 L/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014836-00009",
+   "coltura": "ACTINIDIA",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp... 5 – 6,33 L/ha: Alisma spp...",
+     "min": 1.5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non superare il numero massimo di 3 trattamenti alla dose di 4 L/ha",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "alla dose di 4 L/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure di 2 trattamenti alla dose di 6 L/ha in frutteti, vigneti e in aree non destinate alle colture agrarie",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "alla dose di 6 L/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014836-00010",
+   "coltura": "PIANTE FLORICOLE E ORNAMENTALI, FORESTALI, VIVAI DI PIOPPO",
+   "colture": [
+    "ornamentali",
+    "forestali",
+    "piante floricole",
+    "vivai di pioppo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp... 5 – 6,33 L/ha: Alisma spp...",
+     "min": 1.5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014836-00011",
+   "coltura": "ORTICOLE (CARCIOFO, POMODORO, MELANZANA)",
+   "colture": [
+    "carciofo",
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": "orticole",
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp... 5 – 6,33 L/ha: Alisma spp...",
+     "min": 1.5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 giorni prima della raccolta di carciofi, pomodori e melanzane.",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014836-00012",
+   "coltura": "ORTICOLE (FAGIOLINO, FAVA, PISELLO)",
+   "colture": [
+    "fagiolino",
+    "fava",
+    "pisello"
+   ],
+   "gruppo": "orticole",
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp... 5 – 6,33 L/ha: Alisma spp...",
+     "min": 1.5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "sospendere le appli-cazione 30 giorni prima della raccolta di piselli, fagiolini e fave",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014836-00013",
+   "coltura": "ROSA",
+   "colture": [
+    "rosa"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp... 5 – 6,33 L/ha: Alisma spp...",
+     "min": 1.5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014836-00014",
+   "coltura": "Terreni senza coltura, prima o dopo la coltivazione di FRAGOLA, ORTAGGI, BARBABIETOLA DA ZUCCHERO, FRUMENTO, ORZO, SEGALE, AVENA, MAIS, RISO, SOIA, LINO, SENAPE, COLZA, GIRASOLE, COTONE, PRATI, VIVAI",
+   "colture": [
+    "terreni senza coltura",
+    "prima",
+    "dopo la coltivazione di fragola",
+    "ortaggi",
+    "barbabietola da zucchero",
+    "frumento",
+    "orzo",
+    "segale",
+    "avena",
+    "mais",
+    "riso",
+    "soia",
+    "lino",
+    "senape",
+    "colza",
+    "girasole",
+    "cotone",
+    "prati",
+    "vivai"
+   ],
+   "gruppo": "terreni senza coltura",
+   "avversita": "",
+   "epoca": "prima della semina, del trapianto, dopo il raccolto o a fine ciclo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp... 5 – 6,33 L/ha: Alisma spp...",
+     "min": 1.5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014836-00015",
+   "coltura": "USO NON AGRICOLO: Aree non destinate alle colture agrarie: aree rurali ed industriali, aree ed opere civili, sedi ferroviarie",
+   "colture": [
+    "uso non agricolo",
+    "aree non destinate alle colture agrarie",
+    "aree rurali",
+    "aree industriali",
+    "aree",
+    "opere civili",
+    "sedi ferroviarie"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp... 5 – 6,33 L/ha: Alisma spp...",
+     "min": 1.5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non superare il numero massimo di 3 trattamenti alla dose di 4 L/ha",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "alla dose di 4 L/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure di 2 trattamenti alla dose di 6 L/ha in frutteti, vigneti e in aree non destinate alle colture agrarie",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "alla dose di 6 L/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BARCLAY CHEMICALS (R&D) LTD.",
+ "data_etichetta": "10/05/2024",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 14836",
+ "etichetta_id": "42526",
+ "data_download": "2026-11-23"
+}

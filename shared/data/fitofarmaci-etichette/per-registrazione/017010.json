@@ -1,0 +1,500 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017010",
+ "nome_prodotto": "TIXAL TRI",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017010-00001",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora (Plasmopora viticola)",
+   "epoca": "a partire dalla pre-fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "VITE: contro peronospora (Plasmopora viticola) alla dose di 400 ml/hl (4 l/ha)",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "VITE: contro peronospora (Plasmopora viticola) alla dose di 400 ml/hl (4 l/ha)",
+     "min": 400,
+     "max": 400,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "28 giorni: vite",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "un massimo di 4 trattamenti all’anno per vite",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "proseguendo ad intervalli di 10-14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017010-00002",
+   "coltura": "POMODORO (pieno campo e serra)",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora infestans), Alternaria (Alternaria porri sp. solani) e Batteriosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "POMODORO (pieno campo e serra): contro Peronospora (Phytophthora infestans), Alternaria (Alternaria porri sp. solani) e Batteriosi alla dose di 4 l/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "10 giorni: Pomodoro",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "un massimo di 4 trattamenti all’anno per vite, pomodoro, cocomero, melone e cetriolo",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando 3-4 trattamenti a distanza di 10-14 giorni.",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017010-00003",
+   "coltura": "PATATA",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora (Phytophthora infestans) e Alternaria (Alternaria porri sp. solani)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "PATATA: contro peronospora (Phytophthora infestans) e Alternaria (Alternaria porri sp. solani) alla dose di 4 l/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "20 giorni: Carciofo, Patata, Melone",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3 trattamenti all’anno per patata, carciofo e lattuga",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "eseguendo 2-3 interventi a distanza di 10-14 giorni.",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017010-00004",
+   "coltura": "FRAGOLA (pieno campo e serra)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "marciume bruno (Phytophthora cactorum)",
+   "epoca": "15-20 gg dopo l'impianto e 30 gg dopo il 1° intervento",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "FRAGOLA (pieno campo e serra): contro marciume bruno (Phytophthora cactorum) alla dose di 4 l/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "40 giorni: Fragola.",
+     "giorni": 40,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2 trattamenti all’anno per la fragola",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "30 gg dopo il 1° intervento",
+     "min": 30,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017010-00005",
+   "coltura": "CARCIOFO (pieno campo)",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora (Bremia lactucae), alternariosi (Alternaria spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "CARCIOFO (pieno campo): contro peronospora (Bremia lactucae), alternariosi (Alternaria spp.) alla dose di 4 l/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "20 giorni: Carciofo, Patata, Melone",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3 trattamenti all’anno per patata, carciofo e lattuga",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "eseguendo 2-3 interventi a distanza di 10-14 giorni.",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017010-00006",
+   "coltura": "COCOMERO (pieno campo)",
+   "colture": [
+    "cocomero"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora (Pseudoperonospora cubensis), alternariosi (Alternaria spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "COCOMERO (pieno campo), MELONE (pieno campo e serra), CETRIOLO (pieno campo e serra): contro peronospora (Pseudoperonospora cubensis), alternariosi (Alternaria spp.) alla dose di 4 l/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni: Cocomero",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "un massimo di 4 trattamenti all’anno per vite, pomodoro, cocomero, melone e cetriolo",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "eseguendo 2-3 interventi a distanza di 10-14 giorni.",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017010-00007",
+   "coltura": "MELONE (pieno campo e serra)",
+   "colture": [
+    "melone"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora (Pseudoperonospora cubensis), alternariosi (Alternaria spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "COCOMERO (pieno campo), MELONE (pieno campo e serra), CETRIOLO (pieno campo e serra): contro peronospora (Pseudoperonospora cubensis), alternariosi (Alternaria spp.) alla dose di 4 l/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "20 giorni: Carciofo, Patata, Melone",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "un massimo di 4 trattamenti all’anno per vite, pomodoro, cocomero, melone e cetriolo",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "eseguendo 2-3 interventi a distanza di 10-14 giorni.",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017010-00008",
+   "coltura": "CETRIOLO (pieno campo e serra)",
+   "colture": [
+    "cetriolo"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora (Pseudoperonospora cubensis), alternariosi (Alternaria spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "COCOMERO (pieno campo), MELONE (pieno campo e serra), CETRIOLO (pieno campo e serra): contro peronospora (Pseudoperonospora cubensis), alternariosi (Alternaria spp.) alla dose di 4 l/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "15 giorni: Cetriolo, Lattughe e insalate",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "un massimo di 4 trattamenti all’anno per vite, pomodoro, cocomero, melone e cetriolo",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "eseguendo 2-3 interventi a distanza di 10-14 giorni.",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017010-00009",
+   "coltura": "LATTUGHE e insalate (pieno campo e serra)",
+   "colture": [
+    "lattuga",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "Peronospora (Bremia lactucae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "LATTUGHE e insalate (pieno campo e serra): contro Peronospora (Bremia lactucae) alla dose di 4 l/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "15 giorni: Cetriolo, Lattughe e insalate",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3 trattamenti all’anno per patata, carciofo e lattuga",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "eseguendo 2-3 interventi a distanza di 10-14 giorni.",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  }
+ ],
+ "titolare": "DIACHEM S.P.A.",
+ "data_etichetta": "28/09/2021",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17010",
+ "etichetta_id": "37504",
+ "data_download": "2026-12-13"
+}

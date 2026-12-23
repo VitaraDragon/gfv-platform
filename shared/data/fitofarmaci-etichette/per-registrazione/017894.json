@@ -1,0 +1,833 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017894",
+ "nome_prodotto": "TRIKA ENERGY",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017894-00001",
+   "coltura": "Mais, miglio e sorgo",
+   "colture": [
+    "mais",
+    "miglio",
+    "sorgo"
+   ],
+   "gruppo": null,
+   "avversita": "insetti terricoli",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "TRIKA ENERGY si impiega in campo, localizzato nel solco di semina o di trapianto, alla dose di 17-25 kg/ha",
+     "min": 17,
+     "max": 25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare un solo trattamento, esclusivamente durante semina o trapianto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017894-00002",
+   "coltura": "Oleaginose (semi di: cotone, girasole, papavero, colza, soia, lino, sesamo, senape, zucca, cartamo, borragine, camelina, canapa, ricino)",
+   "colture": [
+    "soia",
+    "girasole",
+    "colza",
+    "ravizzone",
+    "arachide",
+    "cotone",
+    "lino"
+   ],
+   "gruppo": "oleaginose",
+   "avversita": "insetti terricoli",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "TRIKA ENERGY si impiega in campo, localizzato nel solco di semina o di trapianto, alla dose di 17-25 kg/ha",
+     "min": 17,
+     "max": 25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare un solo trattamento, esclusivamente durante semina o trapianto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017894-00003",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "insetti terricoli",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "TRIKA ENERGY si impiega in campo, localizzato nel solco di semina o di trapianto, alla dose di 17-25 kg/ha",
+     "min": 17,
+     "max": 25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare un solo trattamento, esclusivamente durante semina o trapianto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017894-00004",
+   "coltura": "Ortaggi a radice e tubero tropicali (radice di cassava/manioca, patate dolci, ignami, maranta)",
+   "colture": [
+    "tubero tropicali",
+    "carota",
+    "ravanello",
+    "rapa",
+    "barbabietola rossa",
+    "sedano rapa",
+    "pastinaca",
+    "rafano",
+    "salsefrica"
+   ],
+   "gruppo": "ortaggi a radice",
+   "avversita": "insetti terricoli",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "TRIKA ENERGY si impiega in campo, localizzato nel solco di semina o di trapianto, alla dose di 17-25 kg/ha",
+     "min": 17,
+     "max": 25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare un solo trattamento, esclusivamente durante semina o trapianto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017894-00005",
+   "coltura": "Altri ortaggi a radice e tubero, escluse le barbabietole da zucchero (bietola, carota, sedano rapa, barbaforte, topinambur, pastinaca, prezzemolo a grossa radice, ravanelli, salsefrica, rutabaga, rape)",
+   "colture": [
+    "bietola",
+    "carota",
+    "sedano rapa",
+    "pastinaca",
+    "prezzemolo",
+    "ravanello",
+    "salsefrica",
+    "rutabaga",
+    "rapa",
+    "sedano barbaforte",
+    "sedano topinambur"
+   ],
+   "gruppo": null,
+   "avversita": "insetti terricoli",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "TRIKA ENERGY si impiega in campo, localizzato nel solco di semina o di trapianto, alla dose di 17-25 kg/ha",
+     "min": 17,
+     "max": 25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare un solo trattamento, esclusivamente durante semina o trapianto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017894-00006",
+   "coltura": "Barbabietole da zucchero",
+   "colture": [
+    "barbabietole da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "insetti terricoli",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "TRIKA ENERGY si impiega in campo, localizzato nel solco di semina o di trapianto, alla dose di 17-25 kg/ha",
+     "min": 17,
+     "max": 25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare un solo trattamento, esclusivamente durante semina o trapianto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017894-00007",
+   "coltura": "Solanacee (pomodoro, peperone, melanzana)",
+   "colture": [
+    "pomodoro",
+    "peperone",
+    "melanzana"
+   ],
+   "gruppo": "solanacee",
+   "avversita": "insetti terricoli",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "TRIKA ENERGY si impiega in campo, localizzato nel solco di semina o di trapianto, alla dose di 17-25 kg/ha",
+     "min": 17,
+     "max": 25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare un solo trattamento, esclusivamente durante semina o trapianto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017894-00008",
+   "coltura": "Cucurbitacee a buccia edule (cetrioli, cetriolini, zucchine)",
+   "colture": [
+    "cetriolo",
+    "cetriolino",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "insetti terricoli",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "TRIKA ENERGY si impiega in campo, localizzato nel solco di semina o di trapianto, alla dose di 17-25 kg/ha",
+     "min": 17,
+     "max": 25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare un solo trattamento, esclusivamente durante semina o trapianto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017894-00009",
+   "coltura": "Cucurbitacee a buccia non edule (melone, cocomero e zucca)",
+   "colture": [
+    "melone",
+    "cocomero",
+    "zucca"
+   ],
+   "gruppo": null,
+   "avversita": "insetti terricoli",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "TRIKA ENERGY si impiega in campo, localizzato nel solco di semina o di trapianto, alla dose di 17-25 kg/ha",
+     "min": 17,
+     "max": 25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare un solo trattamento, esclusivamente durante semina o trapianto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017894-00010",
+   "coltura": "Lattughe e insalate",
+   "colture": [
+    "lattuga",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "insetti terricoli",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "TRIKA ENERGY si impiega in campo, localizzato nel solco di semina o di trapianto, alla dose di 17-25 kg/ha",
+     "min": 17,
+     "max": 25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare un solo trattamento, esclusivamente durante semina o trapianto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017894-00011",
+   "coltura": "Foglie di spinaci e simili",
+   "colture": [
+    "foglie di spinaci"
+   ],
+   "gruppo": null,
+   "avversita": "insetti terricoli",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "TRIKA ENERGY si impiega in campo, localizzato nel solco di semina o di trapianto, alla dose di 17-25 kg/ha",
+     "min": 17,
+     "max": 25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare un solo trattamento, esclusivamente durante semina o trapianto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017894-00012",
+   "coltura": "Erbe fresche e fiori commestibili",
+   "colture": [
+    "erbe fresche",
+    "fiori commestibili"
+   ],
+   "gruppo": null,
+   "avversita": "insetti terricoli",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "TRIKA ENERGY si impiega in campo, localizzato nel solco di semina o di trapianto, alla dose di 17-25 kg/ha",
+     "min": 17,
+     "max": 25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare un solo trattamento, esclusivamente durante semina o trapianto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017894-00013",
+   "coltura": "Cavoli ad infiorescenza (broccoli, cavolfiori, cime di rapa)",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo"
+   ],
+   "gruppo": "cavoli ad infiorescenza",
+   "avversita": "insetti terricoli",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "TRIKA ENERGY si impiega in campo, localizzato nel solco di semina o di trapianto, alla dose di 17-25 kg/ha",
+     "min": 17,
+     "max": 25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare un solo trattamento, esclusivamente durante semina o trapianto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017894-00014",
+   "coltura": "Cavoli a testa (cavoletti di Bruxelles, cavoli cappuccio, cavoli verza)",
+   "colture": [
+    "cavoletti di bruxelles",
+    "cavolo cappuccio",
+    "cavolo verza",
+    "cavolfiore",
+    "cavolo broccolo"
+   ],
+   "gruppo": "cavoli a testa",
+   "avversita": "insetti terricoli",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "TRIKA ENERGY si impiega in campo, localizzato nel solco di semina o di trapianto, alla dose di 17-25 kg/ha",
+     "min": 17,
+     "max": 25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare un solo trattamento, esclusivamente durante semina o trapianto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017894-00015",
+   "coltura": "Cavoli a foglia e cavoli rapa",
+   "colture": [
+    "cavoli a foglia",
+    "rapa",
+    "cavolfiore",
+    "cavolo broccolo",
+    "cavolo cappuccio",
+    "cavolo verza",
+    "cavoletti di bruxelles"
+   ],
+   "gruppo": "cavoli",
+   "avversita": "insetti terricoli",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "TRIKA ENERGY si impiega in campo, localizzato nel solco di semina o di trapianto, alla dose di 17-25 kg/ha",
+     "min": 17,
+     "max": 25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare un solo trattamento, esclusivamente durante semina o trapianto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017894-00016",
+   "coltura": "Tabacco",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "insetti terricoli",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "TRIKA ENERGY si impiega in campo, localizzato nel solco di semina o di trapianto, alla dose di 17-25 kg/ha",
+     "min": 17,
+     "max": 25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare un solo trattamento, esclusivamente durante semina o trapianto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017894-00017",
+   "coltura": "Floreali ed ornamentali",
+   "colture": [
+    "floreali ed ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "insetti terricoli",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "TRIKA ENERGY si impiega in campo, localizzato nel solco di semina o di trapianto, alla dose di 17-25 kg/ha",
+     "min": 17,
+     "max": 25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare un solo trattamento, esclusivamente durante semina o trapianto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017894-00018",
+   "coltura": "Vivai di piante arboree",
+   "colture": [
+    "vivai di piante arboree"
+   ],
+   "gruppo": null,
+   "avversita": "insetti terricoli",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "TRIKA ENERGY si impiega in campo, localizzato nel solco di semina o di trapianto, alla dose di 17-25 kg/ha",
+     "min": 17,
+     "max": 25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare un solo trattamento, esclusivamente durante semina o trapianto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017894-00019",
+   "coltura": "Ortaggi a bulbo (aglio, cipolle, scalogni, cipolline/cipolle verdi e cipollette)",
+   "colture": [
+    "aglio",
+    "cipolla",
+    "scalogno",
+    "cipollina",
+    "cipolle verdi"
+   ],
+   "gruppo": "ortaggi a bulbo",
+   "avversita": "insetti terricoli",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "TRIKA ENERGY si impiega in campo, localizzato nel solco di semina o di trapianto, alla dose di 17-25 kg/ha",
+     "min": 17,
+     "max": 25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare un solo trattamento, esclusivamente durante semina o trapianto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017894-00020",
+   "coltura": "Porri",
+   "colture": [
+    "porro"
+   ],
+   "gruppo": null,
+   "avversita": "insetti terricoli",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "TRIKA ENERGY si impiega in campo, localizzato nel solco di semina o di trapianto, alla dose di 17-25 kg/ha",
+     "min": 17,
+     "max": 25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare un solo trattamento, esclusivamente durante semina o trapianto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017894-00021",
+   "coltura": "Colture porta-seme destinate alla produzione di materiale riproduttivo (da seme)",
+   "colture": [
+    "colture porta",
+    "seme destinate alla produzione di materiale riproduttivo"
+   ],
+   "gruppo": null,
+   "avversita": "insetti terricoli",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "TRIKA ENERGY si impiega in campo, localizzato nel solco di semina o di trapianto, alla dose di 17-25 kg/ha",
+     "min": 17,
+     "max": 25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare un solo trattamento, esclusivamente durante semina o trapianto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SIPCAM ITALIA S.P.A.",
+ "data_etichetta": "25/05/2026",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17894",
+ "etichetta_id": "46245",
+ "data_download": "2026-11-21"
+}

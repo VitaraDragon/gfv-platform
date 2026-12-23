@@ -1,0 +1,773 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "011196",
+ "nome_prodotto": "Sulfar",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "011196-00001",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio, Eriofidi",
+   "epoca": "primaverili-estivi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "primaverili-estivi: 250-350 g/hl",
+     "min": 250,
+     "max": 350,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 5 giorni prima del raccolto",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011196-00002",
+   "coltura": "Pomacee",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Oidio, Ticchiolatura, Eriofide del Pero",
+   "epoca": "in Prefioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "in Prefioritura: 350-500 g/hl",
+     "min": 350,
+     "max": 500,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 5 giorni prima del raccolto",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "011196-00003",
+   "coltura": "Pomacee",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Oidio, Ticchiolatura, Eriofide del Pero",
+   "epoca": "in Post-fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "in Post-fioritura: 250-300 g/hl",
+     "min": 250,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 5 giorni prima del raccolto",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "011196-00004",
+   "coltura": "Drupacee",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Oidio",
+   "epoca": "Primaverili estivi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Primaverili estivi: 250-400 g/hl",
+     "min": 250,
+     "max": 400,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 5 giorni prima del raccolto",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "011196-00005",
+   "coltura": "Pesco",
+   "colture": [
+    "pesco"
+   ],
+   "gruppo": null,
+   "avversita": "Acariosi",
+   "epoca": "Pre-apertura gemme",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Pre-apertura gemme: 250-400 g/hl",
+     "min": 250,
+     "max": 400,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 5 giorni prima del raccolto",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011196-00006",
+   "coltura": "Susino",
+   "colture": [
+    "susino"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggine",
+   "epoca": "In estate",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "In estate: 200 g/hl nelle ore più fresche",
+     "min": 200,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 5 giorni prima del raccolto",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011196-00007",
+   "coltura": "Agrumi",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Oidio",
+   "epoca": "Alla comparsa dei primi sintomi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Alla comparsa dei primi sintomi: 250-400 g/hl",
+     "min": 250,
+     "max": 400,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 5 giorni prima del raccolto",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "011196-00008",
+   "coltura": "Nocciolo, Mandorlo",
+   "colture": [
+    "nocciolo",
+    "mandorlo"
+   ],
+   "gruppo": null,
+   "avversita": "Mal Bianco",
+   "epoca": "Da fine estate e in autunno",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Da fine estate e in autunno: 250-400 g/hl",
+     "min": 250,
+     "max": 400,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 5 giorni prima del raccolto",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011196-00009",
+   "coltura": "Nocciolo",
+   "colture": [
+    "nocciolo"
+   ],
+   "gruppo": null,
+   "avversita": "Eriofide",
+   "epoca": "Inizio primavera",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Inizio primavera: 250-400 g/hl",
+     "min": 250,
+     "max": 400,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 5 giorni prima del raccolto",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011196-00010",
+   "coltura": "Olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "Alla comparsa dei primi sintomi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Alla comparsa dei primi sintomi: 300-400 g/hl",
+     "min": 300,
+     "max": 400,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 5 giorni prima del raccolto",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011196-00011",
+   "coltura": "Ortaggi: (escluso funghi)",
+   "colture": [
+    "ortaggi"
+   ],
+   "gruppo": "ortaggi",
+   "avversita": "Mal Bianco",
+   "epoca": "Primaverili-estivi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Primaverili-estivi: 250-400 g/hl",
+     "min": 250,
+     "max": 400,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 5 giorni prima del raccolto",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011196-00012",
+   "coltura": "Pomodoro",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Acaro Rugginoso",
+   "epoca": "alla comparsa dei primi acari",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla comparsa dei primi acari: 250-400 g/hl",
+     "min": 250,
+     "max": 400,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 5 giorni prima del raccolto",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011196-00013",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "Ai primi sintomi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Ai primi sintomi: 250-400 g/hl",
+     "min": 250,
+     "max": 400,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 5 giorni prima del raccolto",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011196-00014",
+   "coltura": "Fragola",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "Preventivamente o ai primi sintomi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Preventivamente o ai primi sintomi 250-350 g/hl",
+     "min": 250,
+     "max": 350,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 5 giorni prima del raccolto",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011196-00015",
+   "coltura": "Barbabietola da Zucchero, Cereali, Soia, Girasole",
+   "colture": [
+    "barbabietola da zucchero",
+    "soia",
+    "girasole",
+    "frumento tenero",
+    "frumento duro",
+    "orzo",
+    "avena",
+    "segale",
+    "triticale",
+    "farro"
+   ],
+   "gruppo": "cereali",
+   "avversita": "Oidio",
+   "epoca": "Alla comparsa dei primi sintomi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Alla comparsa dei primi sintomi: 3-5 kg/ha",
+     "min": 3,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 5 giorni prima del raccolto",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "011196-00016",
+   "coltura": "Tabacco",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "Preventivamente o ai primi sintomi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Preventivamente o ai primi sintomi 250-350 g/hl",
+     "min": 250,
+     "max": 350,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 5 giorni prima del raccolto",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011196-00017",
+   "coltura": "Floreali e ornamentali",
+   "colture": [
+    "floreali e ornamentali"
+   ],
+   "gruppo": "floreali e ornamentali",
+   "avversita": "Oidio",
+   "epoca": "Preventivamente o ai primi sintomi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Preventivamente o ai primi sintomi 200-300 g/hl",
+     "min": 200,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 5 giorni prima del raccolto",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011196-00018",
+   "coltura": "Floreali e ornamentali",
+   "colture": [
+    "floreali e ornamentali"
+   ],
+   "gruppo": "floreali e ornamentali",
+   "avversita": "Oidio",
+   "epoca": "Su rosa fino allo stadio di bottone verde",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Su rosa fino allo stadio di bottone verde: 200-300 g/hl",
+     "min": 200,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 5 giorni prima del raccolto",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011196-00019",
+   "coltura": "Forestali",
+   "colture": [
+    "forestali"
+   ],
+   "gruppo": "forestali",
+   "avversita": "Oidio",
+   "epoca": "Alla comparsa dei primi sintomi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Alla comparsa dei primi sintomi: 200-350 g/hl",
+     "min": 200,
+     "max": 350,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 5 giorni prima del raccolto",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011196-00020",
+   "coltura": "Vivai di Pioppo",
+   "colture": [
+    "vivai di pioppo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "Alla comparsa dei primi sintomi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Alla comparsa dei primi sintomi: 200-350 g/hl",
+     "min": 200,
+     "max": 350,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 5 giorni prima del raccolto",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SERBIOS S.R.L.",
+ "data_etichetta": "01/06/2015",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 11196",
+ "etichetta_id": "21973",
+ "data_download": "2026-11-19"
+}

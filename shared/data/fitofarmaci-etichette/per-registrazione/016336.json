@@ -1,0 +1,473 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016336",
+ "nome_prodotto": "DELAN® SC",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016336-00001",
+   "coltura": "Melo",
+   "colture": [
+    "melo"
+   ],
+   "gruppo": null,
+   "avversita": "ticchiolatura (Venturia inaequalis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Melo - Contro la ticchiolatura (Venturia inaequalis) usare 0,7-1,05 l/ha",
+     "min": 0.7,
+     "max": 1.05,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "Utilizzare la dose di 0.7 l/ha a partire dallo stadio di schiusura gemme",
+     "min": 0.7,
+     "max": 0.7,
+     "unita": "l/ha",
+     "condizione": "a partire dallo stadio di schiusura gemme"
+    },
+    {
+     "pagina": 1,
+     "citazione": "e la dose di 1,05 l/ha a partire dallo stadio di bottoni rossi.",
+     "min": 1.05,
+     "max": 1.05,
+     "unita": "l/ha",
+     "condizione": "a partire dallo stadio di bottoni rossi"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "(47-70 ml/hl) di prodotto.",
+     "min": 47,
+     "max": 70,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 56 GIORNI prima della raccolta di mele e pere",
+     "giorni": 56,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su melo e pero eseguire fino ad un massimo di 6 trattamenti preventivi all’anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": "trattamenti preventivi"
+    },
+    {
+     "pagina": 1,
+     "citazione": "di cui solo 3 alla dose massima di 1.05 l/ha.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "alla dose massima di 1.05 l/ha"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 5 giorni per la dose di 0.7 l/ha",
+     "min": 5,
+     "max": 5,
+     "condizione": "per la dose di 0.7 l/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 7 giorni per la dose di 1,05 l/ha",
+     "min": 7,
+     "max": 7,
+     "condizione": "per la dose di 1,05 l/ha"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016336-00002",
+   "coltura": "Pero",
+   "colture": [
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "ticchiolatura (Venturia pirina)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Pero – Contro la ticchiolatura (Venturia pirina) usare 0,7-1,05 l/ha",
+     "min": 0.7,
+     "max": 1.05,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "Utilizzare la dose di 0.7 l/ha a partire dallo stadio di schiusura gemme",
+     "min": 0.7,
+     "max": 0.7,
+     "unita": "l/ha",
+     "condizione": "a partire dallo stadio di schiusura gemme"
+    },
+    {
+     "pagina": 1,
+     "citazione": "e la dose di 1,05 l/ha a partire dallo stadio di bottoni rossi.",
+     "min": 1.05,
+     "max": 1.05,
+     "unita": "l/ha",
+     "condizione": "a partire dallo stadio di bottoni rossi"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "(47-70 ml/hl) di prodotto.",
+     "min": 47,
+     "max": 70,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 56 GIORNI prima della raccolta di mele e pere",
+     "giorni": 56,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su melo e pero eseguire fino ad un massimo di 6 trattamenti preventivi all’anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": "trattamenti preventivi"
+    },
+    {
+     "pagina": 1,
+     "citazione": "di cui solo 3 alla dose massima di 1.05 l/ha.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "alla dose massima di 1.05 l/ha"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 5 giorni per la dose di 0.7 l/ha",
+     "min": 5,
+     "max": 5,
+     "condizione": "per la dose di 0.7 l/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 7 giorni per la dose di 1,05 l/ha",
+     "min": 7,
+     "max": 7,
+     "condizione": "per la dose di 1,05 l/ha"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016336-00003",
+   "coltura": "Vite (Uva da vino)",
+   "colture": [
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora (Plasmopara viticola)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "utilizzare una dose massima di 1 L/ha, indipendentemente dalla fase fenologica.",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    },
+    {
+     "pagina": 2,
+     "citazione": "A spalliera (es: Guyot, cordone speronato, ecc.) Prima della fioritura 0,5-0,7",
+     "min": 0.5,
+     "max": 0.7,
+     "unita": "l/ha",
+     "condizione": "A spalliera - Prima della fioritura"
+    },
+    {
+     "pagina": 2,
+     "citazione": "A spalliera (es: Guyot, cordone speronato, ecc.) Da inizio fioritura in poi 0,7-1",
+     "min": 0.7,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "A spalliera - Da inizio fioritura in poi"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Espanse (es: Tendone, Pergola, GDC, ecc.) Prima della fioritura 0,7-1",
+     "min": 0.7,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "Espanse - Prima della fioritura"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Espanse (es: Tendone, Pergola, GDC, ecc.) Da inizio fioritura in poi 1",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "Espanse - Da inizio fioritura in poi"
+    },
+    {
+     "pagina": 2,
+     "citazione": "non scendere mai al di sotto del dosaggio minimo di 0,3 L/ha.",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": "dosaggio minimo"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "49 GIORNI prima della raccolta dell’uva da vino.",
+     "giorni": 49,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Rispettare un massimo di 4 trattamenti a stagione",
+     "numero": 4,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo tra le applicazioni di 7-10 giorni.",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016336-00004",
+   "coltura": "Vite (Uva da vino)",
+   "colture": [
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "marciume nero o black-rot (Guignardia bidwellii)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "utilizzare una dose massima di 1 L/ha, indipendentemente dalla fase fenologica.",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    },
+    {
+     "pagina": 2,
+     "citazione": "A spalliera (es: Guyot, cordone speronato, ecc.) Prima della fioritura 0,5-0,7",
+     "min": 0.5,
+     "max": 0.7,
+     "unita": "l/ha",
+     "condizione": "A spalliera - Prima della fioritura"
+    },
+    {
+     "pagina": 2,
+     "citazione": "A spalliera (es: Guyot, cordone speronato, ecc.) Da inizio fioritura in poi 0,7-1",
+     "min": 0.7,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "A spalliera - Da inizio fioritura in poi"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Espanse (es: Tendone, Pergola, GDC, ecc.) Prima della fioritura 0,7-1",
+     "min": 0.7,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "Espanse - Prima della fioritura"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Espanse (es: Tendone, Pergola, GDC, ecc.) Da inizio fioritura in poi 1",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "Espanse - Da inizio fioritura in poi"
+    },
+    {
+     "pagina": 2,
+     "citazione": "non scendere mai al di sotto del dosaggio minimo di 0,3 L/ha.",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": "dosaggio minimo"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "49 GIORNI prima della raccolta dell’uva da vino.",
+     "giorni": 49,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Rispettare un massimo di 4 trattamenti a stagione",
+     "numero": 4,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo tra le applicazioni di 7-10 giorni.",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016336-00005",
+   "coltura": "Vite (Uva da vino)",
+   "colture": [
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "escoriosi (Phomopsis viticola)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "utilizzare una dose massima di 1 L/ha, indipendentemente dalla fase fenologica.",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    },
+    {
+     "pagina": 2,
+     "citazione": "A spalliera (es: Guyot, cordone speronato, ecc.) Prima della fioritura 0,5-0,7",
+     "min": 0.5,
+     "max": 0.7,
+     "unita": "l/ha",
+     "condizione": "A spalliera - Prima della fioritura"
+    },
+    {
+     "pagina": 2,
+     "citazione": "A spalliera (es: Guyot, cordone speronato, ecc.) Da inizio fioritura in poi 0,7-1",
+     "min": 0.7,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "A spalliera - Da inizio fioritura in poi"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Espanse (es: Tendone, Pergola, GDC, ecc.) Prima della fioritura 0,7-1",
+     "min": 0.7,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "Espanse - Prima della fioritura"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Espanse (es: Tendone, Pergola, GDC, ecc.) Da inizio fioritura in poi 1",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "Espanse - Da inizio fioritura in poi"
+    },
+    {
+     "pagina": 2,
+     "citazione": "non scendere mai al di sotto del dosaggio minimo di 0,3 L/ha.",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": "dosaggio minimo"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "49 GIORNI prima della raccolta dell’uva da vino.",
+     "giorni": 49,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Rispettare un massimo di 4 trattamenti a stagione",
+     "numero": 4,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo tra le applicazioni di 7-10 giorni.",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BASF AGRICULTURAL SOLUTIONS ITALY S.R.L.",
+ "data_etichetta": "22/06/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16336",
+ "etichetta_id": "46569",
+ "data_download": "2026-12-12"
+}

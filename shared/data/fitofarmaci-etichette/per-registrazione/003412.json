@@ -1,0 +1,440 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "003412",
+ "nome_prodotto": "SYLLIT® 65",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "003412-00001",
+   "coltura": "Pomacee (melo, pero, cotogno e nespolo)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "ticchiolatura e maculatura bruna",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Non distribuire più di 1,38 kg di prodotto per ettaro, corrispondenti a 900 g di Dodina, per ogni trattamento.",
+     "min": 1.38,
+     "max": 1.38,
+     "unita": "kg/ha",
+     "condizione": "dose massima per trattamento"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "- trattamenti preventivi 70-80",
+     "min": 70,
+     "max": 80,
+     "unita": "g/hl",
+     "condizione": "trattamenti preventivi"
+    },
+    {
+     "pagina": 1,
+     "citazione": "- trattamenti curativi 120",
+     "min": 120,
+     "max": 120,
+     "unita": "g/hl",
+     "condizione": "trattamenti curativi"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "40 GIORNI PER MELO, PERO E NESPOLO",
+     "giorni": 40,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti annui",
+     "numero": 2,
+     "periodo": "annui",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "distanziati di almeno 7-14 giorni.",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "003412-00002",
+   "coltura": "Ciliegio",
+   "colture": [
+    "ciliegio"
+   ],
+   "gruppo": null,
+   "avversita": "Antracnosi e Cilindrosporiosi (azione collaterale contro Botrytis e Monilia)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Non distribuire più di 1,04 kg di prodotto per ettaro, corrispondenti a 680 g di Dodina, per ogni trattamento.",
+     "min": 1.04,
+     "max": 1.04,
+     "unita": "kg/ha",
+     "condizione": "dose massima per trattamento"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "trattamenti preventivi 80-100",
+     "min": 80,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": "trattamenti preventivi"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "14 GIORNI PER CILIEGIO",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Ogni anno effettuare al massimo 1-2 trattamenti",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di almeno 7-10 giorni.",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "003412-00003",
+   "coltura": "Pesco e nettarine",
+   "colture": [
+    "pesco",
+    "nettarina"
+   ],
+   "gruppo": null,
+   "avversita": "bolla, corineo, fusicoccum, cytospora",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Non distribuire più di 1,38 kg di prodotto per ettaro per trattamento",
+     "min": 1.38,
+     "max": 1.38,
+     "unita": "kg/ha",
+     "condizione": "dose massima per trattamento"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "- trattamenti al bruno (caduta foglie e inizio rigonfiamento gemme) 80-120",
+     "min": 80,
+     "max": 120,
+     "unita": "g/hl",
+     "condizione": "trattamenti al bruno (caduta foglie e inizio rigonfiamento gemme)"
+    },
+    {
+     "pagina": 1,
+     "citazione": "- trattamenti in vegetazione 80",
+     "min": 80,
+     "max": 80,
+     "unita": "g/hl",
+     "condizione": "trattamenti in vegetazione"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "75 GIORNI PER PESCO",
+     "giorni": 75,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su pesco ogni anno effettuare al massimo 1-2 trattamenti",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo minimo 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "003412-00004",
+   "coltura": "Pesco e nettarine",
+   "colture": [
+    "pesco",
+    "nettarina"
+   ],
+   "gruppo": null,
+   "avversita": "Monilia",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Non distribuire più di 1,38 kg di prodotto per ettaro per trattamento",
+     "min": 1.38,
+     "max": 1.38,
+     "unita": "kg/ha",
+     "condizione": "dose massima per trattamento"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "- trattamenti durante le fasi di fioritura-caduta petali 80-100",
+     "min": 80,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": "trattamenti durante le fasi di fioritura-caduta petali"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "75 GIORNI PER PESCO",
+     "giorni": 75,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su pesco ogni anno effettuare al massimo 1-2 trattamenti",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo minimo 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "003412-00005",
+   "coltura": "Pesco e nettarine",
+   "colture": [
+    "pesco",
+    "nettarina"
+   ],
+   "gruppo": null,
+   "avversita": "maculatura batterica (Xanthomonas campestris pv. pruni)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Non distribuire più di 1,38 kg di prodotto per ettaro per trattamento",
+     "min": 1.38,
+     "max": 1.38,
+     "unita": "kg/ha",
+     "condizione": "dose massima per trattamento"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Con andamento stagionale piovoso, trattamenti preventivi dopo la raccolta fino a inizio caduta foglie. 120",
+     "min": 120,
+     "max": 120,
+     "unita": "g/hl",
+     "condizione": "trattamenti preventivi dopo la raccolta fino a inizio caduta foglie"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "75 GIORNI PER PESCO",
+     "giorni": 75,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su pesco ogni anno effettuare al massimo 1-2 trattamenti",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo minimo 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "003412-00006",
+   "coltura": "Olivicoltura",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "occhio di pavone e antracnosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Non distribuire più di 1,38 kg di prodotto per ettaro per trattamento",
+     "min": 1.38,
+     "max": 1.38,
+     "unita": "kg/ha",
+     "condizione": "dose massima per trattamento"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "90-120",
+     "min": 90,
+     "max": 120,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "7 GIORNI PER OLIVO",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare 1-2 interventi",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "003412-00007",
+   "coltura": "Pioppicoltura",
+   "colture": [
+    "pioppicoltura"
+   ],
+   "gruppo": null,
+   "avversita": "Marssonina brunea",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Non distribuire più di 1,38 kg di prodotto per ettaro per trattamento",
+     "min": 1.38,
+     "max": 1.38,
+     "unita": "kg/ha",
+     "condizione": "dose massima per trattamento"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "- trattamenti preventivi 70-80",
+     "min": 70,
+     "max": 80,
+     "unita": "g/hl",
+     "condizione": "trattamenti preventivi"
+    },
+    {
+     "pagina": 1,
+     "citazione": "- trattamenti curativi 120",
+     "min": 120,
+     "max": 120,
+     "unita": "g/hl",
+     "condizione": "trattamenti curativi"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ARYSTA LIFESCIENCE BENELUX SPRL",
+ "data_etichetta": "22/08/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 3412",
+ "etichetta_id": "46751",
+ "data_download": "2026-11-26"
+}

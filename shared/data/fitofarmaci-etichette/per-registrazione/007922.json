@@ -1,0 +1,707 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "007922",
+ "nome_prodotto": "OPALENE FLUID",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "007922-00001",
+   "coltura": "Arancio, mandarino, limone e pompelmo",
+   "colture": [
+    "arancio",
+    "mandarino",
+    "limone",
+    "pompelmo"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglia rossa forte (Aonidiella aurantii), Cotonello (Planococcus citri), Mezzo grano di pepe (Saissetia oleae), Ceroplaste del fico (Ceroplastes rusci), Cocciniglia elmetto (Ceroplastes sinensis), Cocciniglia piatta (Coccus hesperidum), Cocciniglia marezzata degli agrumi (Coccus pseudomagnoliarum), Aleirode fioccoso (Aleurothrixus floccosus), Mosca bianca degli agrumi (Dialeurodes citri), Ragnetti rossi (Tetranychus urticae, Panonychus citri), Acaro delle meraviglie (Eriophyes sheldoni), Eriofide rugginoso (Aculops pelekassi), Acaro dell’argentatura (Polyphagotarsonemus latus), Minatrice serpentina (Phyllocnistis citrella), Tripidi, Afidi (Aphis citricola, A. gossypii, Toxoptera aurantii), Mosca (Ceratitis capitata)",
+   "epoca": "primavera-estate",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose massima di 20 L/ha",
+     "min": 20,
+     "max": 20,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare al massimo 2 trattamenti",
+     "numero": 2,
+     "periodo": "in primavera-estate",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo minimo di 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "007922-00002",
+   "coltura": "Melo, pero",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglia di S. Josè (Comstockaspis perniciosa), Psilla (Cacopsylla pyri), Ragnetto rosso (Panonychus ulmi), Pandemis e Archips (Pandemis cerasana, Archips podanus), Afide Lanigero (Eriosoma lanigerum), Afide grigio (Dysaphis plantaginea), Afide verde (Aphis pomi)",
+   "epoca": "tra riposo vegetativo e pre-fioritura, ripetendo se necessario sulle generazioni estive ad accrescimento frutti sino a maturazione avanzata",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose massima di 20 L/ha",
+     "min": 20,
+     "max": 20,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 2 applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo di tempo di almeno 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "007922-00003",
+   "coltura": "Pesco, nettarine, susino, albicocco e ciliegio",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "susino",
+    "albicocco",
+    "ciliegio"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglia di S. Josè (Comstockaspis perniciosa), Cocciniglia bianca (Diaspis pentagona), Afidi, Tripidi (Taeniothrips meridionalis, Thrips major), Mosca (Ceratitis capitata, Rhagoletis cerasi), Ragnetto rosso (Panonychus ulmi)",
+   "epoca": "tra riposo vegetativo e pre-fioritura o in alternativa sulle generazioni estive ad accrescimento frutti (sino a maturità)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose massima di 20 L/ha",
+     "min": 20,
+     "max": 20,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare un solo trattamento",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "007922-00004",
+   "coltura": "Olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglia mezzo grano di pepe (Saissetia oleae), Mosca dell'olivo (Bactrocera oleae), Acari, Tripidi, Afidi, Tignole, Uova di lepidotteri",
+   "epoca": "in autunno-inverno o in primavera-estate",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose massima di 20 L/ha",
+     "min": 20,
+     "max": 20,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare al massimo 2 trattamenti",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo minimo di 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "007922-00005",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Macrosiphum euphorbiae), Uova di dorifora (Leptinotarsa decemlineata), Ditteri e Acari",
+   "epoca": "Sviluppo prime foglie (BBCH 10) sino a maturazione tuberi (BBCH 49)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose massima di 15 litri/ha",
+     "min": 15,
+     "max": 15,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 2 applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo di tempo di almeno 15 giorni",
+     "min": 15,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "007922-00006",
+   "coltura": "Fagiolo",
+   "colture": [
+    "fagiolo"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis fabae), Tripidi (Frankliniella intonsa), Ragnetto rosso (Tetranychus urticae)",
+   "epoca": "2 foglie vere (BBCH 12) sino comparsa dell’infiorescenza (BBCH 50)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose massima di 15 L/ha",
+     "min": 15,
+     "max": 15,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 2 applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo di tempo di almeno 15 giorni",
+     "min": 15,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "007922-00007",
+   "coltura": "Barbabietola da zucchero",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis fabae), Ditteri, Altica, Casside (Cassida vittata, Cassida nobilis)",
+   "epoca": "2 foglie vere (BBCH 12) sino a quando la coltura copre completamente il terreno (BBCH 39)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose massima di 12,5 L/ha",
+     "min": 12.5,
+     "max": 12.5,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 2 applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo di tempo di almeno 15 giorni",
+     "min": 15,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "007922-00008",
+   "coltura": "Carciofo",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphys fabae, Brachycaudus cardui, Dysaphis cynarae, Myzus persicae), Mosche bianche, uova di lepidotteri, Minatori, Acari",
+   "epoca": "2 foglie vere (BBCH 12) sino a quando lo stelo principale raggiunge il 30% dello sviluppo massimo (BBCH 53)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose massima di 15 L/ha",
+     "min": 15,
+     "max": 15,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 2 applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo di tempo di almeno 15 giorni",
+     "min": 15,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "007922-00009",
+   "coltura": "Sedano e Finocchio",
+   "colture": [
+    "sedano",
+    "finocchio"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Dysaphis foeniculus, Hyadaphis foenuculi, Cavariella aegopodi, Dysaphis apiifolia, Dysaphis crataegi), mosca bianca, tripidi, uova di minatori delle foglie, acari",
+   "epoca": "2 foglie vere (BBCH 12) sino a quando lo stelo principale raggiunge il 30% dello sviluppo massimo (BBCH 53)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose massima di 15 L/ha",
+     "min": 15,
+     "max": 15,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 2 applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo di tempo di almeno 15 giorni",
+     "min": 15,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "007922-00010",
+   "coltura": "Cucurbitacee",
+   "colture": [
+    "cetriolo",
+    "cetriolino",
+    "zucchino",
+    "melone",
+    "cocomero",
+    "zucca"
+   ],
+   "gruppo": "cucurbitacee",
+   "avversita": "Afide delle cucurbitacee (Aphis gossypii), Aleurodidi (Trialeurodes vaporariorum, Bemisia tabaci), Tripidi (Frankliniella occidentalis), Ragnetto rosso (Tetranychus urticae), uova di lepidotteri e coleotteri, minatori delle foglie",
+   "epoca": "2 foglie vere (BBCH 12) sino alla comparsa dell’infiorescenza (BBCH 50)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose massima di 15 L/ha",
+     "min": 15,
+     "max": 15,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 2 applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "un intervallo di tempo di almeno 15 giorni",
+     "min": 15,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "007922-00011",
+   "coltura": "Pomodoro e Peperone",
+   "colture": [
+    "pomodoro",
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Macrosiphum euphorbiae), (Myzus persicae), Uova di dorifora (Leptinotarsa decemlineata), Ragnetto rosso (Tetranychus urticae), ditteri, aleurodidi",
+   "epoca": "2 foglie vere (BBCH 12) sino alla comparsa dell’infiorescenza (BBCH 50)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose massima di 15 L/ha",
+     "min": 15,
+     "max": 15,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo 2 applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "un intervallo di tempo di almeno 15 giorni",
+     "min": 15,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "007922-00012",
+   "coltura": "Vite (da vino e da tavola), Kiwi cachi, noce, nocciolo, mandorlo, Fico",
+   "colture": [
+    "vite da vino",
+    "vite da tavola",
+    "actinidia",
+    "kaki",
+    "noce",
+    "nocciolo",
+    "mandorlo",
+    "fico"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglie (Targionia vitis, Planococcus spp., Pseudococcus spp., Ceroplastes spp., Mytilococcus conchiformis, Chrysomphalus dictyospermi, Planococcus citri, P. ficus, Pseudaulacaspis pentagona), Afidi, Tripidi (Drepanothrips reuteri), Ragnetto rosso (Tetranychus urticae, Panonychus ulmi), uova di lepidotteri, tignole",
+   "epoca": "sulle forme svernanti a fine inverno, ripetendo se necessario sulle generazioni estive ad accrescimento frutti (sino a maturità)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose massima di 20 L/ha",
+     "min": 20,
+     "max": 20,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo 2 applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "un intervallo di tempo di almeno 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "007922-00013",
+   "coltura": "Piante floreali ed ornamentali (arbustive ed arboree), forestali",
+   "colture": [
+    "arboree",
+    "arbustive"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglie, Afidi (Aphis gossypii, Macrosiphoniella chrysanthemi, Macrosiphum spp., Myzus spp., Rhopalosiphum padi), Ragnetti rossi (Panonychus ulmi, Tetranychus urticae, Eotetranychus carpini), Tripidi (Thrips spp., Heliothrips spp., Frankliniella occidentalis), Aleurodidi (Trialeurodes vaporariorum, Bemisia tabaci)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose massima di 20 L/ha",
+     "min": 20,
+     "max": 20,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo 2 applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "un intervallo di tempo di almeno 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "COMPTOIR COMMERCIAL DES LUBRIFIANTS  S.A.S.",
+ "data_etichetta": "19/10/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 7922",
+ "etichetta_id": "47350",
+ "data_download": "2026-11-26"
+}

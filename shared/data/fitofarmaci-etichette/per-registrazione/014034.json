@@ -1,0 +1,1145 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "014034",
+ "nome_prodotto": "CURENOX TOP MICRO",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "014034-00001",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Plasmopara viticola), Antracnosi (Elsinoe spp., Colletorichum spp), Batteriosi (Xanthomonas spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 190-625 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 1.9,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 190-625 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 190,
+     "max": 625,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "21 giorni su vite.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare da 4 a 6 applicazioni per stagione",
+     "numero": 6,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo minimo tra i trattamenti di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014034-00002",
+   "coltura": "POMACEE (Melo, Pero, Cotogno, Nespolo)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Ticchiolatura, Cancri rameali, Marciume (Nectria spp., Venturia spp., Monilia spp.), Batteriosi (Erwinia spp., Pseudomonas spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 190-500 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 1.9,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 190-500 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 190,
+     "max": 500,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Su pomacee, drupacee, mandorlo e fruttiferi a guscio sospendere i trattamenti prima dell’inizio della fioritura.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": "prima dell'inizio della fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare da 2 a 4 applicazioni per stagione",
+     "numero": 4,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo tra i trattamenti minimo di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014034-00003",
+   "coltura": "DRUPACEE (Pesco, albicocco, susino, ciliegio, nettarine)",
+   "colture": [
+    "pesco",
+    "albicocco",
+    "susino",
+    "ciliegio",
+    "nettarina"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Bolla (Taphrina spp.), Corineo (Coryneum spp.), Marciume (Monilia spp.), Cilindrosporiosi del ciliegio, (Blumeriella japii), Seccume rameale (Cytospora leucostoma), Batteriosi (Pseudomonas spp.), Vaiolatura (Stigmina carpophila)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 190-625 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 1.9,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 190-625 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 190,
+     "max": 625,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Su pomacee, drupacee, mandorlo e fruttiferi a guscio sospendere i trattamenti prima dell’inizio della fioritura.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": "prima dell'inizio della fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare da 2 a 4 applicazioni per stagione",
+     "numero": 4,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo tra i trattamenti minimo di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014034-00004",
+   "coltura": "FRAGOLA in campo e in serra",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophtora spp., Plasmopara spp.), Vaiolatura (Mycosphaerella spp.), Antracnosi (Colletotrichum spp.), Batteriosi (Xanthomonas spp., Pseudomonas spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 190-625 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 1.9,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 190-625 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 190,
+     "max": 625,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima della raccolta di carciofo, melone, lattughe e insalate, fragola.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare da 3 a 4 applicazioni",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo tra i trattamenti minimo di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014034-00005",
+   "coltura": "MANDORLO",
+   "colture": [
+    "mandorlo"
+   ],
+   "gruppo": null,
+   "avversita": "Bolla (Taphrina spp.), Corineo (Coryneum spp.), Marciume (Monilia spp.), Batteriosi (Pseudomonas spp.), Vaiolatura (Stigmina carpophila)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 190-500 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 1.9,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 190-500 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 190,
+     "max": 500,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Su pomacee, drupacee, mandorlo e fruttiferi a guscio sospendere i trattamenti prima dell’inizio della fioritura.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": "prima dell'inizio della fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare da 2 a 4 applicazioni per stagione",
+     "numero": 4,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo tra i trattamenti minimo di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014034-00006",
+   "coltura": "FRUTTIFERI CON FRUTTA A GUSCIO (Noce, Nocciolo, Castagno, Pistacchio)",
+   "colture": [
+    "noce",
+    "nocciolo",
+    "castagno",
+    "pistacchio"
+   ],
+   "gruppo": null,
+   "avversita": "Batteriosi (Pseudomonas spp., Xanthomonas spp.), Mal dello stacco del nocciolo (Cytospora spp.), Fersa del castagno (Mycosphaerella spp.), Alternariosi (Alternaria spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 190-500 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 1.9,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 190-500 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 190,
+     "max": 500,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Su pomacee, drupacee, mandorlo e fruttiferi a guscio sospendere i trattamenti prima dell’inizio della fioritura.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": "prima dell'inizio della fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare da 2 a 4 applicazioni per stagione",
+     "numero": 4,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo tra i trattamenti minimo di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014034-00007",
+   "coltura": "OLIVO",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Occhio di Pavone (Spilocaea oleaginea), Lebbra (Gloeosporium olivarum, Colletotrichum gloeosporioides), Batteriosi (Pseudomonas spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 190-415 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 1.9,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 190-415 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 190,
+     "max": 415,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni su agrumi, olivo, cavoli a infiorescenza, patata.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare da 2 a 4 applicazioni per stagione",
+     "numero": 4,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo tra i trattamenti minimo di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014034-00008",
+   "coltura": "AGRUMI (Arancio, Limone, Mandarino, Pompelmo)",
+   "colture": [
+    "arancio",
+    "limone",
+    "mandarino",
+    "pompelmo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Gommosi (Phytophthora spp.), Maculatura bruna (Alternaria spp.), Piticchia batterica (Pseudomonas syringae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 95-250 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 1.9,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 95-250 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 95,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni su agrumi, olivo, cavoli a infiorescenza, patata.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare da 3 a 4 applicazioni per stagione",
+     "numero": 4,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo tra i trattamenti minimo di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014034-00009",
+   "coltura": "SOLANACEE (Pomodoro, Melanzana) in campo e in serra",
+   "colture": [
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": "solanacee",
+   "avversita": "Peronospora (Phytophthora spp., Bremia spp., Pseudoperonospora spp.), Alternariosi (Alternaria spp.), Antracnosi (Colletotrichum spp.), Marciume (Ascochyta spp.), Batteriosi (Pseudomonas spp., Xanthomonas spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 190-625 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 1.9,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 190-625 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 190,
+     "max": 625,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta su cetriolo, cetriolino, zucchino, pomodoro e melanzana in serra",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "in serra"
+    },
+    {
+     "pagina": 2,
+     "citazione": "10 giorni su pomodoro e melanzana in campo.",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": "in campo"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "effettuare da 3 a 6 applicazioni per pomodoro e melanzana",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo tra i trattamenti minimo di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014034-00010",
+   "coltura": "Carciofo in campo",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora spp., Bremia spp., Pseudoperonospora spp.), Alternariosi (Alternaria spp.), Antracnosi (Colletotrichum spp.), Marciume (Ascochyta spp.), Batteriosi (Pseudomonas spp., Xanthomonas spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 190-625 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 1.9,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 190-625 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 190,
+     "max": 625,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima della raccolta di carciofo, melone, lattughe e insalate, fragola.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "da 3 a 5 applicazioni per carciofo",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo tra i trattamenti minimo di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014034-00011",
+   "coltura": "CAVOLI A INFIORESCENZA (Cavolfiore, Cavoli broccoli) in campo",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora spp., Bremia spp., Pseudoperonospora spp.), Alternariosi (Alternaria spp.), Antracnosi (Colletotrichum spp.), Marciume (Ascochyta spp.), Batteriosi (Pseudomonas spp., Xanthomonas spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 190-625 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 1.9,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 190-625 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 190,
+     "max": 625,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni su agrumi, olivo, cavoli a infiorescenza, patata.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "da 3 a 4 applicazioni per le altre colture",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo tra i trattamenti minimo di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014034-00012",
+   "coltura": "CUCURBITACEE A BUCCIA EDULE (Cetriolo, Certriolino, Zucchino) in campo e in serra",
+   "colture": [
+    "cetriolo",
+    "zucchino",
+    "certriolino"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora spp., Bremia spp., Pseudoperonospora spp.), Alternariosi (Alternaria spp.), Antracnosi (Colletotrichum spp.), Marciume (Ascochyta spp.), Batteriosi (Pseudomonas spp., Xanthomonas spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 190-625 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 1.9,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 190-625 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 190,
+     "max": 625,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta su cetriolo, cetriolino, zucchino",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "da 3 a 4 applicazioni per le altre colture",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo tra i trattamenti minimo di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014034-00013",
+   "coltura": "Melone in campo",
+   "colture": [
+    "melone"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora spp., Bremia spp., Pseudoperonospora spp.), Alternariosi (Alternaria spp.), Antracnosi (Colletotrichum spp.), Marciume (Ascochyta spp.), Batteriosi (Pseudomonas spp., Xanthomonas spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 190-625 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 1.9,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 190-625 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 190,
+     "max": 625,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima della raccolta di carciofo, melone, lattughe e insalate, fragola.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "da 3 a 4 applicazioni per le altre colture",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo tra i trattamenti minimo di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014034-00014",
+   "coltura": "ORTAGGI A BULBO (Cipolla, Aglio, Scalogno) in campo",
+   "colture": [
+    "cipolla",
+    "aglio",
+    "scalogno"
+   ],
+   "gruppo": "ortaggi a bulbo",
+   "avversita": "Peronospora (Peronospora spp., Phythophtora spp., Bremia spp.), Ruggine (Stemphylium spp.), Antracnosi (Marssonina spp., Colletotrichum spp.), Alternariosi (Alternaria spp.), Batteriosi (Pseudomonas spp., Xanthomonas spp.), Sclerotinia (Sclerotinia spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 190-625 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 1.9,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 190-625 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 190,
+     "max": 625,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta su ... cipolla, aglio, scalogno",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "effettuare da 3 a 4 applicazioni",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo tra i trattamenti minimo di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014034-00015",
+   "coltura": "LATTUGHE E INSALATE in campo e in serra",
+   "colture": [
+    "lattuga",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "Peronospora (Peronospora spp., Phythophtora spp., Bremia spp.), Ruggine (Stemphylium spp.), Antracnosi (Marssonina spp., Colletotrichum spp.), Alternariosi (Alternaria spp.), Batteriosi (Pseudomonas spp., Xanthomonas spp.), Sclerotinia (Sclerotinia spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 190-625 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 1.9,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 190-625 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 190,
+     "max": 625,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima della raccolta di carciofo, melone, lattughe e insalate, fragola.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "effettuare da 3 a 4 applicazioni",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo tra i trattamenti minimo di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014034-00016",
+   "coltura": "LEGUMI FRESCHI (Fagiolo, Fagiolino, Pisello, Pisello mangiatutto, Lenticchia) in campo",
+   "colture": [
+    "fagiolo",
+    "fagiolino",
+    "pisello",
+    "pisello mangiatutto",
+    "lenticchia"
+   ],
+   "gruppo": null,
+   "avversita": "Antracnosi (Colletotrichum spp., Marssonina spp.), Peronospora (Peronospora spp.), Septoriosi (Septoria spp.), Batteriosi (Pseudomonas spp., Xanthomonas spp.), Ruggine (Uromyces spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 190-625 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 1.9,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 190-625 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 190,
+     "max": 625,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta su ... fagiolo, fagiolino, pisello, pisello mangiatutto, lenticchia.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "effettuare da 3 a 4 applicazioni",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo tra i trattamenti minimo di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014034-00017",
+   "coltura": "PATATA in campo",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophtora spp.), Alternariosi (Alternaria spp.), Antracnosi (Colletotrichum spp.), Batteriosi (Pseudomonas spp., Xanthomonas spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 190-625 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 1.9,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 190-625 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 190,
+     "max": 625,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni su agrumi, olivo, cavoli a infiorescenza, patata.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "effettuare da 3 a 6 applicazioni",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo tra i trattamenti minimo di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014034-00018",
+   "coltura": "FLOREALI, ORNAMENTALI E FORESTALI in campo e in serra",
+   "colture": [
+    "floreali",
+    "ornamentali",
+    "forestali"
+   ],
+   "gruppo": "floreali",
+   "avversita": "Peronospora (Peronospora spp.), Marciumi (Monilia spp.), Septoriosi (Septoria spp.), Antracnosi (Colletotrichum spp.), Ruggine (Puccinia spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 190-625 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 1.9,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 190-625 g/hl d’acqua (1,9-2,5 kg/ha)",
+     "min": 190,
+     "max": 625,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "effettuare da 2 a 3 applicazioni",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo tra i trattamenti minimo di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "IQV ITALIA S.R.L.",
+ "data_etichetta": "02/12/2022",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 14034",
+ "etichetta_id": "39700",
+ "data_download": "2026-11-26"
+}

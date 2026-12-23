@@ -1,0 +1,629 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "011119",
+ "nome_prodotto": "FLINT",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "011119-00001",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "Trattamenti preventivi ad intervalli di 10-14 giorni",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "125 -150",
+     "min": 125,
+     "max": 150,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "12,5 - 15",
+     "min": 12.5,
+     "max": 15,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 35 giorni prima della raccolta per la vite",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Non effettuare più di 3 applicazioni per anno su vite, cucurbitacee, pomacee e rosa.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Trattamenti preventivi ad intervalli di 10-14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011119-00002",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Black-rot",
+   "epoca": "Trattamenti preventivi ad intervalli di 10-14 giorni",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "150-250",
+     "min": 150,
+     "max": 250,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "15-25",
+     "min": 15,
+     "max": 25,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 35 giorni prima della raccolta per la vite",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Non effettuare più di 3 applicazioni per anno su vite, cucurbitacee, pomacee e rosa.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Trattamenti preventivi ad intervalli di 10-14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011119-00003",
+   "coltura": "Melo",
+   "colture": [
+    "melo"
+   ],
+   "gruppo": null,
+   "avversita": "Ticchiolatura",
+   "epoca": "Trattamenti preventivi ad intervalli di 8-10 giorni fino a frutto noce e 10 -14 giorni dopo frutto noce",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "150 -225",
+     "min": 150,
+     "max": 225,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "10 -15",
+     "min": 10,
+     "max": 15,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima della raccolta per melo e pero",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Non effettuare più di 3 applicazioni per anno su vite, cucurbitacee, pomacee e rosa.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 8-10 giorni fino a frutto noce",
+     "min": 8,
+     "max": 10,
+     "condizione": "fino a frutto noce"
+    },
+    {
+     "pagina": 1,
+     "citazione": "10 -14 giorni dopo frutto noce",
+     "min": 10,
+     "max": 14,
+     "condizione": "dopo frutto noce"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011119-00004",
+   "coltura": "Melo",
+   "colture": [
+    "melo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "Trattamenti preventivi ad intervalli di 10 giorni",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "150 - 225",
+     "min": 150,
+     "max": 225,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "10 - 15",
+     "min": 10,
+     "max": 15,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima della raccolta per melo e pero",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Non effettuare più di 3 applicazioni per anno su vite, cucurbitacee, pomacee e rosa.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Trattamenti preventivi ad intervalli di 10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011119-00005",
+   "coltura": "Pero",
+   "colture": [
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Ticchiolatura",
+   "epoca": "Trattamenti preventivi ad intervalli di 10 giorni fino a frutto noce e 10-14 giorni dopo frutto noce",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "150-225",
+     "min": 150,
+     "max": 225,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "10-15",
+     "min": 10,
+     "max": 15,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima della raccolta per melo e pero",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Non effettuare più di 3 applicazioni per anno su vite, cucurbitacee, pomacee e rosa.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 10 giorni fino a frutto noce",
+     "min": 10,
+     "max": 10,
+     "condizione": "fino a frutto noce"
+    },
+    {
+     "pagina": 1,
+     "citazione": "10-14 giorni dopo frutto noce",
+     "min": 10,
+     "max": 14,
+     "condizione": "dopo frutto noce"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011119-00006",
+   "coltura": "Pero",
+   "colture": [
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Maculatura bruna",
+   "epoca": "Trattamenti preventivi ad intervalli di 8-10 giorni",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "225",
+     "min": 225,
+     "max": 225,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "15",
+     "min": 15,
+     "max": 15,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima della raccolta per melo e pero",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Non effettuare più di 3 applicazioni per anno su vite, cucurbitacee, pomacee e rosa.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Trattamenti preventivi ad intervalli di 8-10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011119-00007",
+   "coltura": "Cucurbitacee (cetriolo,melone, zucchino, anguria)",
+   "colture": [
+    "cetriolo",
+    "melone",
+    "zucchino",
+    "cocomero"
+   ],
+   "gruppo": "cucurbitacee",
+   "avversita": "Oidii",
+   "epoca": "Trattamenti preventivi a cadenza di 10 giorni",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "150",
+     "min": 150,
+     "max": 150,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "15",
+     "min": 15,
+     "max": 15,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima della raccolta per cetriolo, zucchino, melone e anguria",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Non effettuare più di 3 applicazioni per anno su vite, cucurbitacee, pomacee e rosa.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Trattamenti preventivi a cadenza di 10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011119-00008",
+   "coltura": "Cucurbitacee (cetriolo,melone, zucchino, anguria)",
+   "colture": [
+    "cetriolo",
+    "melone",
+    "zucchino",
+    "cocomero"
+   ],
+   "gruppo": "cucurbitacee",
+   "avversita": "Oidii",
+   "epoca": "Trattamenti preventivi a cadenza di 12-14 giorni",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "250",
+     "min": 250,
+     "max": 250,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "25",
+     "min": 25,
+     "max": 25,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima della raccolta per cetriolo, zucchino, melone e anguria",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Non effettuare più di 3 applicazioni per anno su vite, cucurbitacee, pomacee e rosa.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Trattamenti preventivi a cadenza di 12-14 giorni",
+     "min": 12,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011119-00009",
+   "coltura": "Riso",
+   "colture": [
+    "riso"
+   ],
+   "gruppo": null,
+   "avversita": "Brusone (Pyricularia grisea), Elmintosporiosi (Bipolaris oryzae)",
+   "epoca": "Trattamenti preventivi tra l’inizio della formazione della pannocchia e la pre-fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "250",
+     "min": 250,
+     "max": 250,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "42-83",
+     "min": 42,
+     "max": 83,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "28 giorni prima della raccolta per il riso",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare 1 sola applicazione per anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011119-00010",
+   "coltura": "Rosa",
+   "colture": [
+    "rosa"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "Trattamenti preventivi a cadenza di 7 - 10 giorni",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "300- 350",
+     "min": 300,
+     "max": 350,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "30 - 35",
+     "min": 30,
+     "max": 35,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Non effettuare più di 3 applicazioni per anno su vite, cucurbitacee, pomacee e rosa.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Trattamenti preventivi a cadenza di 7 - 10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BAYER CROPSCIENCE S.R.L.",
+ "data_etichetta": "08/09/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 11119",
+ "etichetta_id": "46952",
+ "data_download": "2026-12-12"
+}

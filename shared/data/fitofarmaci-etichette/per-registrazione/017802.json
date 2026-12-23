@@ -1,0 +1,692 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017802",
+ "nome_prodotto": "CAMERA®",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017802-00001",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Vite 30-35 300-330 4 7",
+     "min": 300,
+     "max": 330,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Vite 30-35 300-330 4 7",
+     "min": 30,
+     "max": 35,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "28 giorni prima della raccolta per vite;",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Vite 30-35 300-330 4 7",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Vite 30-35 300-330 4 7",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017802-00002",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Patata 30-35 300-330 5 7",
+     "min": 300,
+     "max": 330,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Patata 30-35 300-330 5 7",
+     "min": 30,
+     "max": 35,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima della raccolta per patata;",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Patata 30-35 300-330 5 7",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Patata 30-35 300-330 5 7",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017802-00003",
+   "coltura": "Pomodoro, Melanzana",
+   "colture": [
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro, Melanzana Pieno campo 30-35 300-330 5 7",
+     "min": 300,
+     "max": 330,
+     "unita": "g/ha",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro, Melanzana Pieno campo 30-35 300-330 5 7",
+     "min": 30,
+     "max": 35,
+     "unita": "g/hl",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima della raccolta per pomodoro, melanzana, zucchino, cetriolo.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro, Melanzana Pieno campo 30-35 300-330 5 7",
+     "numero": 5,
+     "periodo": "",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro, Melanzana Pieno campo 30-35 300-330 5 7",
+     "min": 7,
+     "max": null,
+     "condizione": "Pieno campo"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017802-00004",
+   "coltura": "Pomodoro, Melanzana",
+   "colture": [
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Serra 30-35 300-330 5 7",
+     "min": 300,
+     "max": 330,
+     "unita": "g/ha",
+     "condizione": "Serra"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Serra 30-35 300-330 5 7",
+     "min": 30,
+     "max": 35,
+     "unita": "g/hl",
+     "condizione": "Serra"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima della raccolta per pomodoro, melanzana, zucchino, cetriolo.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Serra 30-35 300-330 5 7",
+     "numero": 5,
+     "periodo": "",
+     "condizione": "Serra"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Serra 30-35 300-330 5 7",
+     "min": 7,
+     "max": null,
+     "condizione": "Serra"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017802-00005",
+   "coltura": "Melone, Anguria, Zucca",
+   "colture": [
+    "melone",
+    "cocomero",
+    "zucca"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Melone, Anguria, Zucca Pieno campo 30-40 300-400 4 8",
+     "min": 300,
+     "max": 400,
+     "unita": "g/ha",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Melone, Anguria, Zucca Pieno campo 30-40 300-400 4 8",
+     "min": 30,
+     "max": 40,
+     "unita": "g/hl",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "11 giorni prima della raccolta per melone, anguria, zucca,",
+     "giorni": 11,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Melone, Anguria, Zucca Pieno campo 30-40 300-400 4 8",
+     "numero": 4,
+     "periodo": "",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Melone, Anguria, Zucca Pieno campo 30-40 300-400 4 8",
+     "min": 8,
+     "max": null,
+     "condizione": "Pieno campo"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017802-00006",
+   "coltura": "Zucchino, Cetriolo",
+   "colture": [
+    "zucchino",
+    "cetriolo"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Zucchino, Cetriolo Pieno campo 30-40 300-400 4 8",
+     "min": 300,
+     "max": 400,
+     "unita": "g/ha",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Zucchino, Cetriolo Pieno campo 30-40 300-400 4 8",
+     "min": 30,
+     "max": 40,
+     "unita": "g/hl",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima della raccolta per pomodoro, melanzana, zucchino, cetriolo.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Zucchino, Cetriolo Pieno campo 30-40 300-400 4 8",
+     "numero": 4,
+     "periodo": "",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Zucchino, Cetriolo Pieno campo 30-40 300-400 4 8",
+     "min": 8,
+     "max": null,
+     "condizione": "Pieno campo"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017802-00007",
+   "coltura": "Zucchino, Cetriolo",
+   "colture": [
+    "zucchino",
+    "cetriolo"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Serra 25-30 270 4 8",
+     "min": 270,
+     "max": 270,
+     "unita": "g/ha",
+     "condizione": "Serra"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Serra 25-30 270 4 8",
+     "min": 25,
+     "max": 30,
+     "unita": "g/hl",
+     "condizione": "Serra"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima della raccolta per pomodoro, melanzana, zucchino, cetriolo.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Serra 25-30 270 4 8",
+     "numero": 4,
+     "periodo": "",
+     "condizione": "Serra"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Serra 25-30 270 4 8",
+     "min": 8,
+     "max": null,
+     "condizione": "Serra"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017802-00008",
+   "coltura": "Lattughe",
+   "colture": [
+    "lattuga"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Lattughe Pieno campo 30-40 300-400 4 8",
+     "min": 300,
+     "max": 400,
+     "unita": "g/ha",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Lattughe Pieno campo 30-40 300-400 4 8",
+     "min": 30,
+     "max": 40,
+     "unita": "g/hl",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "10 giorni prima della raccolta per lattughe, spinaci e cipolla;",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Lattughe Pieno campo 30-40 300-400 4 8",
+     "numero": 4,
+     "periodo": "",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Lattughe Pieno campo 30-40 300-400 4 8",
+     "min": 8,
+     "max": null,
+     "condizione": "Pieno campo"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017802-00009",
+   "coltura": "Spinaci",
+   "colture": [
+    "spinacio"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Spinaci Pieno campo 30-40 300-400 4 8",
+     "min": 300,
+     "max": 400,
+     "unita": "g/ha",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Spinaci Pieno campo 30-40 300-400 4 8",
+     "min": 30,
+     "max": 40,
+     "unita": "g/hl",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "10 giorni prima della raccolta per lattughe, spinaci e cipolla;",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Spinaci Pieno campo 30-40 300-400 4 8",
+     "numero": 4,
+     "periodo": "",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Spinaci Pieno campo 30-40 300-400 4 8",
+     "min": 8,
+     "max": null,
+     "condizione": "Pieno campo"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017802-00010",
+   "coltura": "Cipolla",
+   "colture": [
+    "cipolla"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora",
+   "epoca": "fino alla fase di metà delle piante con foglie coricate",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Cipolla Pieno campo 40-50 400-500 4 8",
+     "min": 400,
+     "max": 500,
+     "unita": "g/ha",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Cipolla Pieno campo 40-50 400-500 4 8",
+     "min": 40,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "10 giorni prima della raccolta per lattughe, spinaci e cipolla;",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Cipolla Pieno campo 40-50 400-500 4 8",
+     "numero": 4,
+     "periodo": "",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Cipolla Pieno campo 40-50 400-500 4 8",
+     "min": 8,
+     "max": null,
+     "condizione": "Pieno campo"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017802-00011",
+   "coltura": "Carciofo",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora",
+   "epoca": "fino alla fase di raggiungimento del 50% della massa fogliare",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Carciofo Pieno campo 30-40 300-400 3 8",
+     "min": 300,
+     "max": 400,
+     "unita": "g/ha",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Carciofo Pieno campo 30-40 300-400 3 8",
+     "min": 30,
+     "max": 40,
+     "unita": "g/hl",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima della raccolta per carciofo;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Carciofo Pieno campo 30-40 300-400 3 8",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Carciofo Pieno campo 30-40 300-400 3 8",
+     "min": 8,
+     "max": null,
+     "condizione": "Pieno campo"
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SIPCAM OXON S.P.A.",
+ "data_etichetta": "08/09/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17802",
+ "etichetta_id": "46869",
+ "data_download": "2026-12-15"
+}

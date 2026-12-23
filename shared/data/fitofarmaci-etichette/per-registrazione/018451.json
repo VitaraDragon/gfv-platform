@@ -1,0 +1,1107 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018451",
+ "nome_prodotto": "LEPINOX® WG",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018451-00001",
+   "coltura": "Pomacee (melo, pero, cotogno)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Tortricidi (Argyrotaenia spp., Pandemis spp., Archips podana, Adoxophyes orana), Orgia (Orgyia antiqua), Euzofera (Euzophera bigella)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.75-1 kg/ha",
+     "min": 0.75,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Per il consumo fresco deve essere rispettato un periodo minimo di 2 giorni tra l'applicazione del prodotto e la raccolta delle colture commestibili destinate al consumo fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "consumo fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1-10",
+     "numero": 10,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "5-10 giorni",
+     "min": 5,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018451-00002",
+   "coltura": "Drupacee (pesco comprese nettarine e percoche, albicocco, susino, ciliegio)",
+   "colture": [
+    "pesco",
+    "albicocco",
+    "susino",
+    "ciliegio",
+    "pesco comprese nettarine"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Tignola orientale del pesco (Grapholita molesta), Anarsia (Anarsia lineatella)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.75-1 kg/ha",
+     "min": 0.75,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Per il consumo fresco deve essere rispettato un periodo minimo di 2 giorni tra l'applicazione del prodotto e la raccolta delle colture commestibili destinate al consumo fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "consumo fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1-10",
+     "numero": 10,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "5-10 giorni",
+     "min": 5,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018451-00003",
+   "coltura": "Kiwi (giallo, rosso e verde)",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "Eulia (Argyrotaenia ljungiana), Nottua ramata (Amphipyra pyramidea)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.75-1 kg/ha",
+     "min": 0.75,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Per il consumo fresco deve essere rispettato un periodo minimo di 2 giorni tra l'applicazione del prodotto e la raccolta delle colture commestibili destinate al consumo fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "consumo fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1-10",
+     "numero": 10,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "5-10 giorni",
+     "min": 5,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018451-00004",
+   "coltura": "Vite da vino e uva da tavola",
+   "colture": [
+    "vite da vino",
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "Tignole della vite (Eupoecilia ambiguella, Lobesia botrana, Cryptoblabes gnidiella)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.75-1 kg/ha",
+     "min": 0.75,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Per il consumo fresco deve essere rispettato un periodo minimo di 2 giorni tra l'applicazione del prodotto e la raccolta delle colture commestibili destinate al consumo fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "consumo fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1-10",
+     "numero": 10,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "5-10 giorni",
+     "min": 5,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018451-00005",
+   "coltura": "Luppolo",
+   "colture": [
+    "luppolo"
+   ],
+   "gruppo": null,
+   "avversita": "Piralide del mais (Ostrinia nubilalis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.75-1 kg/ha",
+     "min": 0.75,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Per il consumo fresco deve essere rispettato un periodo minimo di 2 giorni tra l'applicazione del prodotto e la raccolta delle colture commestibili destinate al consumo fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "consumo fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1-10",
+     "numero": 10,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "5-10 giorni",
+     "min": 5,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018451-00006",
+   "coltura": "Tabacco",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Nottua gialla (Helicoverpa armigera)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.75-1 kg/ha",
+     "min": 0.75,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1-10",
+     "numero": 10,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "5-10 giorni",
+     "min": 5,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018451-00007",
+   "coltura": "Cavoli (Brassica spp.) (rapa, cavolfiore, cavolo broccolo, cavolo verza, cavolo cappuccio, cavolo cinese, cavolo di Bruxelles, cavolo rapa, cavolo riccio) Campo e serra/sotto tunnel",
+   "colture": [
+    "rapa",
+    "cavolfiore",
+    "cavolo broccolo",
+    "cavolo verza",
+    "cavolo cappuccio",
+    "cavolo",
+    "cavolo cinese",
+    "cavolo di bruxelles",
+    "cavolo riccio"
+   ],
+   "gruppo": "cavoli",
+   "avversita": "Cavolaia (Pieris brassicae), Nottua (Spodoptera littoralis), Tignola dei cavoli (Plutella xylostella), Nottua del cavolo (Mamestra brassicae), Nottua della barbabietola (Spodoptera exigua)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.75-1 kg/ha",
+     "min": 0.75,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Per il consumo fresco deve essere rispettato un periodo minimo di 2 giorni tra l'applicazione del prodotto e la raccolta delle colture commestibili destinate al consumo fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "consumo fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1-10",
+     "numero": 10,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "5-10 giorni",
+     "min": 5,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018451-00008",
+   "coltura": "Ortaggi a foglia, erbe fresche e fiori commestibili, inclusi prodotti baby leaf (lattuga, cicoria, cicoria Witloof, indivia, radicchio, scarola, rucola, valerianella, spinacio, bietole da foglia e da costa, prezzemolo, erba cipollina, basilico, crescione e altri germogli e gemme, crescione di terra, senape rossa/cinese) Campo e serra/sotto tunnel",
+   "colture": [
+    "erbe fresche",
+    "fiori commestibili",
+    "lattuga",
+    "cicoria",
+    "indivia",
+    "radicchio",
+    "scarola",
+    "rucola",
+    "dolcetta",
+    "spinacio",
+    "bietola da foglia",
+    "prezzemolo",
+    "basilico",
+    "crescione",
+    "bietola da costa",
+    "cicoria witloof",
+    "erba cipollina",
+    "altri germogli",
+    "altri gemme",
+    "crescione di terra",
+    "senape rossa",
+    "senape cinese"
+   ],
+   "gruppo": "ortaggi a foglia",
+   "avversita": "Nottue (Spodoptera littoralis, Helicoverpa armigera, Chrysodeixis chalcites, Spodoptera exigua)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.75-1 kg/ha",
+     "min": 0.75,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Per il consumo fresco deve essere rispettato un periodo minimo di 2 giorni tra l'applicazione del prodotto e la raccolta delle colture commestibili destinate al consumo fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "consumo fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1-10",
+     "numero": 10,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "5-10 giorni",
+     "min": 5,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "018451-00009",
+   "coltura": "Cardo, sedano, finocchio Campo e serra/sotto tunnel",
+   "colture": [
+    "cardo",
+    "sedano",
+    "finocchio"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Spodoptera littoralis, Helicoverpa armigera, Chrysodeixis chalcites, Spodoptera exigua)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0.75-1 kg/ha",
+     "min": 0.75,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Per il consumo fresco deve essere rispettato un periodo minimo di 2 giorni tra l'applicazione del prodotto e la raccolta delle colture commestibili destinate al consumo fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "consumo fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "1-10",
+     "numero": 10,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "5-10 giorni",
+     "min": 5,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018451-00010",
+   "coltura": "Carciofo",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "Nottua del carciofo (Gortyna xanthenes)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0.75-1 kg/ha",
+     "min": 0.75,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Per il consumo fresco deve essere rispettato un periodo minimo di 2 giorni tra l'applicazione del prodotto e la raccolta delle colture commestibili destinate al consumo fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "consumo fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "1-10",
+     "numero": 10,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "5-10 giorni",
+     "min": 5,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018451-00011",
+   "coltura": "Legumi con e senza baccello (fagiolo, fagiolino, ceci, pisello dall'occhio nero, lenticchia) Campo e serra/sotto tunnel",
+   "colture": [
+    "fagiolo",
+    "fagiolino",
+    "cece",
+    "lenticchia",
+    "pisello dall occhio nero"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Helicoverpa armigera, Spodoptera sp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0.75-1 kg/ha",
+     "min": 0.75,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Per il consumo fresco deve essere rispettato un periodo minimo di 2 giorni tra l'applicazione del prodotto e la raccolta delle colture commestibili destinate al consumo fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "consumo fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "1-10",
+     "numero": 10,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "5-10 giorni",
+     "min": 5,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018451-00012",
+   "coltura": "Cucurbitacee con buccia commestibile e non commestibile (cocomero, melone, zucca, zucca gigante, zucchino, cetriolo) Campo e serra/sotto tunnel",
+   "colture": [
+    "cocomero",
+    "melone",
+    "zucca",
+    "zucchino",
+    "cetriolo",
+    "zucca gigante"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Spodoptera littoralis, Spodoptera exigua, Helicoverpa armigera)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0.75-1 kg/ha",
+     "min": 0.75,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Per il consumo fresco deve essere rispettato un periodo minimo di 2 giorni tra l'applicazione del prodotto e la raccolta delle colture commestibili destinate al consumo fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "consumo fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "1-10",
+     "numero": 10,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "5-10 giorni",
+     "min": 5,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018451-00013",
+   "coltura": "Solanacee (pomodoro, peperone, melanzana) Campo e serra/sotto tunnel",
+   "colture": [
+    "pomodoro",
+    "peperone",
+    "melanzana"
+   ],
+   "gruppo": "solanacee",
+   "avversita": "Nottue (Spodoptera littoralis, Spodoptera exigua), Tignola del pomodoro (Tuta absoluta), Nottua gialla (Helicoverpa armigera), Mamestra (Mamestra brassicae, Mamestra olearacea)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0.75-1 kg/ha",
+     "min": 0.75,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Per il consumo fresco deve essere rispettato un periodo minimo di 2 giorni tra l'applicazione del prodotto e la raccolta delle colture commestibili destinate al consumo fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "consumo fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "1-10",
+     "numero": 10,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "5-10 giorni",
+     "min": 5,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018451-00014",
+   "coltura": "Fragola Campo e serra/sotto tunnel",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Spodoptera littoralis, Spodoptera exigua)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0.75-1 kg/ha",
+     "min": 0.75,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Per il consumo fresco deve essere rispettato un periodo minimo di 2 giorni tra l'applicazione del prodotto e la raccolta delle colture commestibili destinate al consumo fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "consumo fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "1-10",
+     "numero": 10,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "5-10 giorni",
+     "min": 5,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018451-00015",
+   "coltura": "Floreali ed ornamentali Campo e serra/sotto tunnel",
+   "colture": [
+    "floreali",
+    "ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0.75-1 kg/ha",
+     "min": 0.75,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "1-10",
+     "numero": 10,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "5-10 giorni",
+     "min": 5,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018451-00016",
+   "coltura": "Mandorlo",
+   "colture": [
+    "mandorlo"
+   ],
+   "gruppo": null,
+   "avversita": "Anarsia (Anarsia lineatella)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0.75-1 kg/ha",
+     "min": 0.75,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Per il consumo fresco deve essere rispettato un periodo minimo di 2 giorni tra l'applicazione del prodotto e la raccolta delle colture commestibili destinate al consumo fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "consumo fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "1-10",
+     "numero": 10,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "5-10 giorni",
+     "min": 5,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018451-00017",
+   "coltura": "Olivo (da olio e da tavola)",
+   "colture": [
+    "olivo",
+    "olivo da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola dell'olivo (Prays oleae), Margaronia dell'olivo (Palpita vitrealis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0.75-1 kg/ha",
+     "min": 0.75,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Per il consumo fresco deve essere rispettato un periodo minimo di 2 giorni tra l'applicazione del prodotto e la raccolta delle colture commestibili destinate al consumo fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "consumo fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "1-10",
+     "numero": 10,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "5-10 giorni",
+     "min": 5,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018451-00018",
+   "coltura": "Agrumi",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Tignola degli agrumi (Prays citri)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0.75-1 kg/ha",
+     "min": 0.75,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Per il consumo fresco deve essere rispettato un periodo minimo di 2 giorni tra l'applicazione del prodotto e la raccolta delle colture commestibili destinate al consumo fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "consumo fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "1-10",
+     "numero": 10,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "5-10 giorni",
+     "min": 5,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "018451-00019",
+   "coltura": "Granturco, mais dolce",
+   "colture": [
+    "mais dolce",
+    "granturco"
+   ],
+   "gruppo": null,
+   "avversita": "Sesamia dei cereali (Sesamia nonagrioides), Piralide del mais (Ostrinia nubilalis), Nottua gialla (Helicoverpa armigera)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0.75-1 kg/ha",
+     "min": 0.75,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Per il consumo fresco deve essere rispettato un periodo minimo di 2 giorni tra l'applicazione del prodotto e la raccolta delle colture commestibili destinate al consumo fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "consumo fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "1-10",
+     "numero": 10,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "5-10 giorni",
+     "min": 5,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018451-00020",
+   "coltura": "Kaki, melograno",
+   "colture": [
+    "kaki",
+    "melograno"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola rigata (Cryptoblabes gnidiella)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0.75-1 kg/ha",
+     "min": 0.75,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Per il consumo fresco deve essere rispettato un periodo minimo di 2 giorni tra l'applicazione del prodotto e la raccolta delle colture commestibili destinate al consumo fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "consumo fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "1-10",
+     "numero": 10,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "5-10 giorni",
+     "min": 5,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "CBC (EUROPE) S.R.L.",
+ "data_etichetta": "30/07/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18451",
+ "etichetta_id": "42976",
+ "data_download": "2026-12-18"
+}

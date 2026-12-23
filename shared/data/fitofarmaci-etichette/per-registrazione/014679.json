@@ -1,0 +1,810 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "014679",
+ "nome_prodotto": "CHEMOL PLUS",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "014679-00001",
+   "coltura": "Pomacee",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Psille",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Psille: 1.5-2 l/hl",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "rispettando un intervallo minimo di 10-12 giorni sulle colture arboree",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014679-00002",
+   "coltura": "Pomacee",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Acari, Afidi, Cocciniglie, Cicaline, Eriofidi, Metcalfa",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Acari, Afidi, Cocciniglie, Cicaline, Eriofidi, Metcalfa: 0.5-1.2 l/h",
+     "min": 0.5,
+     "max": 1.2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "rispettando un intervallo minimo di 10-12 giorni sulle colture arboree",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014679-00003",
+   "coltura": "Drupacee",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Cocciniglie, Ragnetto rosso dei fruttiferi, Afidi, Cicaline, Eriofidi, Metcalfa",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Cocciniglie, Ragnetto rosso dei fruttiferi, Afidi, Cicaline, Eriofidi, Metcalfa: 0.5-1.2 l/hl",
+     "min": 0.5,
+     "max": 1.2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "rispettando un intervallo minimo di 10-12 giorni sulle colture arboree",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014679-00004",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglie, Acari, Cicaline, Metcalfa",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Cocciniglie, Acari, Cicaline, Metcalfa: 0.5-1.2 l/hl",
+     "min": 0.5,
+     "max": 1.2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "rispettando un intervallo minimo di 10-12 giorni sulle colture arboree",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014679-00005",
+   "coltura": "Olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglie",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Cocciniglie: 1-1.5 l/hl",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "rispettando un intervallo minimo di 10-12 giorni sulle colture arboree",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014679-00006",
+   "coltura": "Nocciolo",
+   "colture": [
+    "nocciolo"
+   ],
+   "gruppo": null,
+   "avversita": "Cimice, Eriofidi, Afidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Cimice, Eriofidi, Afidi: 0.5-1.2 l/hl",
+     "min": 0.5,
+     "max": 1.2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "rispettando un intervallo minimo di 10-12 giorni sulle colture arboree",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014679-00007",
+   "coltura": "Noce, Mandorlo",
+   "colture": [
+    "noce",
+    "mandorlo"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Cocciniglie",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Afidi, Cocciniglie: 0.5-1.2 l/hl",
+     "min": 0.5,
+     "max": 1.2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "rispettando un intervallo minimo di 10-12 giorni sulle colture arboree",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014679-00008",
+   "coltura": "Agrumi",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Cocciniglie, Minatori fogliari",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Cocciniglie, Minatori fogliari: 1.5-2 l/hl",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "rispettando un intervallo minimo di 10-12 giorni sulle colture arboree",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014679-00009",
+   "coltura": "Agrumi",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Afidi, Cimice verde, Acari, Aleurodidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Afidi, Cimice verde, Acari, Aleurodidi: 0.5-1.2 l/hl",
+     "min": 0.5,
+     "max": 1.2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "rispettando un intervallo minimo di 10-12 giorni sulle colture arboree",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014679-00010",
+   "coltura": "Fico, Caco",
+   "colture": [
+    "fico",
+    "kaki"
+   ],
+   "gruppo": null,
+   "avversita": "Psilla, Cicaline, Metcalfa, Cocciniglie",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Psilla, Cicaline, Metcalfa, Cocciniglie: 0.5-1.2 l/hl",
+     "min": 0.5,
+     "max": 1.2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "rispettando un intervallo minimo di 10-12 giorni sulle colture arboree",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014679-00011",
+   "coltura": "Ribes",
+   "colture": [
+    "ribes"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Cocciniglie",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Afidi, Cocciniglie: 0.5-1.2 l/hl",
+     "min": 0.5,
+     "max": 1.2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "rispettando un intervallo minimo di 10-12 giorni sulle colture arboree",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014679-00012",
+   "coltura": "Fagiolo",
+   "colture": [
+    "fagiolo"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Acari, Tripidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Afidi, Acari, Tripidi: 0.5-1.2 l/hl",
+     "min": 0.5,
+     "max": 1.2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "e di 7-8 giorni sulle colture erbacee.",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014679-00013",
+   "coltura": "Fagiolo",
+   "colture": [
+    "fagiolo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "come coadiuvante erbicidi: 0.5-1.0 l/hl",
+     "min": 0.5,
+     "max": 1,
+     "unita": "l/hl",
+     "condizione": "come coadiuvante erbicidi"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "e di 7-8 giorni sulle colture erbacee.",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014679-00014",
+   "coltura": "Peperone, Pomodoro, Patata",
+   "colture": [
+    "peperone",
+    "pomodoro",
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Acari, Ditteri agromizidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Afidi, Acari, Ditteri agromizidi: 0.5-1.2 l/hl",
+     "min": 0.5,
+     "max": 1.2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "e di 7-8 giorni sulle colture erbacee.",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014679-00015",
+   "coltura": "Cucurbitacee",
+   "colture": [
+    "cetriolo",
+    "cetriolino",
+    "zucchino",
+    "melone",
+    "cocomero",
+    "zucca"
+   ],
+   "gruppo": "cucurbitacee",
+   "avversita": "Afide del cotone, Aleurodidi, Tripidi, Acari, Ditteri agromizidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Afide del cotone, Aleurodidi, Tripidi, Acari, Ditteri agromizidi: 0.5-1.2 l/hl",
+     "min": 0.5,
+     "max": 1.2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "e di 7-8 giorni sulle colture erbacee.",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014679-00016",
+   "coltura": "Carciofo, Sedano, Finocchio",
+   "colture": [
+    "carciofo",
+    "sedano",
+    "finocchio"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Aleurodidi, Lepidotteri, Ditteri agromizidi, Acari",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Afidi, Aleurodidi, Lepidotteri, Ditteri agromizidi, Acari: 0.5-1.2 l/hl",
+     "min": 0.5,
+     "max": 1.2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "e di 7-8 giorni sulle colture erbacee.",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014679-00017",
+   "coltura": "Ornamentali, Forestali, Floreali",
+   "colture": [
+    "ornamentali",
+    "forestali",
+    "floreali"
+   ],
+   "gruppo": "ornamentali",
+   "avversita": "Afidi, Aleurodidi, Lepidotteri, Ditteri, Psille, Cocciniglie, Cicaline, Acari, Tingidi, Metcalfa",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Afidi, Aleurodidi, Lepidotteri, Ditteri, Psille, Cocciniglie, Cicaline, Acari, Tingidi, Metcalfa: 0.5-1.2 l/hl",
+     "min": 0.5,
+     "max": 1.2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "CHEMIA S.P.A.",
+ "data_etichetta": "06/07/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 14679",
+ "etichetta_id": "46646",
+ "data_download": "2026-12-18"
+}

@@ -1,0 +1,84 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016923",
+ "nome_prodotto": "CAELUM",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016923-00001",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Plasmopara viticola)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Vite: contro la Peronospora (Plasmopara viticola) alla dose di 0,9-3,0 Kg/ha",
+     "min": 0.9,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "corrispondenti a 300 g/hl",
+     "min": 300,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 28 giorni prima della raccolta su uve da vino.",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": "su uve da vino"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Su uve da tavola trattamenti consentiti fino a pre fioritura.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "su uve da tavola",
+     "testo": "su uve da tavola"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 3 trattamenti per anno.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "I successivi trattamenti devono essere effettuati a cadenza di 10-14 giorni.",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ASCENZA ITALIA S.R.L.",
+ "data_etichetta": "24/11/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16923",
+ "etichetta_id": "45393",
+ "data_download": "2026-12-16"
+}

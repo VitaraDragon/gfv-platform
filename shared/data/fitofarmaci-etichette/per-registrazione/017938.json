@@ -1,0 +1,481 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017938",
+ "nome_prodotto": "CLINIC® TF",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017938-00001",
+   "coltura": "Tutte le colture inclusi ortaggi a frutto (Pomodoro, Melanzana, Peperone) ortaggi a radice e a tubero (Barba di becco, Bietola rossa o da orto, Carota, Cicoria da radice, Navone o rutabaga, Patata, Patata dolce, Rapa, Ravanello, Pastinaca, Scorzonera, Prezzemolo a grossa radice, Sedano rapa, Rafano e Topinambur), a bulbo (Cipolla, aglio, scalogno), a stelo (Asparago, Carciofo, Cardo, Finocchio, Porro, Rabarbaro, Sedano), a pieno campo, legumi (Cece, Cicerchia, Fagiolino, Fagiolo, Fava, Lenticchia, Favino, Lupino, Pisello, Taccole, Edamame), oleaginose (Arachide, Canapa, Cartamo, Colza, Cotone, Girasole, Lino, Ravizzone, Ricino, Senape, Sesamo, Soia), cereali (Mais, Sorgo, Riso, Frumento, Orzo, Avena, Farro, Grano saraceno, Miglio, Panico, Scagliola, Segale, Triticale) e bietola",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Pre-semina o pre-trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2 - 6",
+     "min": 2,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "INTERVALLO DI SICUREZZA: Non previsto, rispettare comunque lo stadio indicato.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017938-00002",
+   "coltura": "Tutte le colture inclusi ortaggi a frutto (Pomodoro, Melanzana, Peperone) ortaggi a radice e a tubero (Barba di becco, Bietola rossa o da orto, Carota, Cicoria da radice, Navone o rutabaga, Patata, Patata dolce, Rapa, Ravanello, Pastinaca, Scorzonera, Prezzemolo a grossa radice, Sedano rapa, Rafano e Topinambur), a bulbo (Cipolla, aglio, scalogno), a stelo (Asparago, Carciofo, Cardo, Finocchio, Porro, Rabarbaro, Sedano), a pieno campo, legumi (Cece, Cicerchia, Fagiolino, Fagiolo, Fava, Lenticchia, Favino, Lupino, Pisello, Taccole, Edamame), oleaginose (Arachide, Canapa, Cartamo, Colza, Cotone, Girasole, Lino, Ravizzone, Ricino, Senape, Sesamo, Soia), cereali (Mais, Sorgo, Riso, Frumento, Orzo, Avena, Farro, Grano saraceno, Miglio, Panico, Scagliola, Segale, Triticale) e bietola",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Pre-emergenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,8 - 3",
+     "min": 1.8,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "INTERVALLO DI SICUREZZA: Non previsto, rispettare comunque lo stadio indicato.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017938-00003",
+   "coltura": "Set-a-side / Terreno a riposo",
+   "colture": [
+    "set",
+    "side",
+    "terreno a riposo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "da primavera ad autunno",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "5",
+     "min": 5,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "INTERVALLO DI SICUREZZA: Non previsto, rispettare comunque lo stadio indicato.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017938-00004",
+   "coltura": "Stoppie (cereali, colza, mais ecc.)",
+   "colture": [
+    "colza",
+    "mais",
+    "frumento tenero",
+    "frumento duro",
+    "orzo",
+    "avena",
+    "segale",
+    "triticale",
+    "farro"
+   ],
+   "gruppo": "cereali",
+   "avversita": "",
+   "epoca": "Applicare dopo la raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2 - 6",
+     "min": 2,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "INTERVALLO DI SICUREZZA: Non previsto, rispettare comunque lo stadio indicato.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017938-00005",
+   "coltura": "Pomacee (Melo, Pero, Melo cotogno, Melo selvatico, Nespolo, Nespolo del Giappone, Nashi, Sorbo domestico, Azzeruolo), drupacee (Albicocco, Ciliegio, Nettarino, Pesco, Susino, Amareno, Mirabolano, Mandorlo), frutta a guscio (Noce, Nocciolo, Castagno, Pino da pinoli, Pistacchio, Noce di pecan), agrumi (Arancio, Bergamotto, Arancio amaro, Chinotto, Mandarino, Clementino, Kumquat, Tangerino, Limone, Cedro, Lime, Pomelo, Pompelmo, Tangelo), Olivo da tavola, Actinidia, Vite.",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo",
+    "azzeruolo",
+    "melo selvatico",
+    "nespolo nashi",
+    "sorbo domestico"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "",
+   "epoca": "nel periodo compreso tra la primavera e l’autunno",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2 - 8",
+     "min": 2,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": "dose d'impiego"
+    },
+    {
+     "pagina": 2,
+     "citazione": "senza superare la dose complessiva di 8 l/ha per anno sullo stesso appezzamento.",
+     "min": 8,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": "dose massima annuale per appezzamento"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "INTERVALLO DI SICUREZZA: Non previsto, rispettare comunque lo stadio indicato.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "E’ possibile eseguire due applicazioni a 4 l/ha con un intervallo di almeno 28 giorni.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo di almeno 28 giorni",
+     "min": 28,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017938-00006",
+   "coltura": "Prati e pascoli: eliminazione e rinnovo.",
+   "colture": [
+    "prati",
+    "pascoli",
+    "eliminazione",
+    "rinnovo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "prima di seminare quella nuova",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "3 - 8",
+     "min": 3,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "INTERVALLO DI SICUREZZA: Non previsto, rispettare comunque lo stadio indicato.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017938-00007",
+   "coltura": "Prati e pascoli",
+   "colture": [
+    "prati",
+    "pascoli"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Maggio-Agosto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2 - 8",
+     "min": 2,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "INTERVALLO DI SICUREZZA: Non previsto, rispettare comunque lo stadio indicato.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017938-00008",
+   "coltura": "Vivai di piante arboree (alberi ornamentali e conifere) durante il periodo di crescita attiva (maggio-settembre) o quando la crescita è dormiente (periodo autunnale)",
+   "colture": [
+    "vivai di piante arboree durante il periodo di crescita attiva",
+    "quando la crescita",
+    "dormiente"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "4,5 – 7,5",
+     "min": 4.5,
+     "max": 7.5,
+     "unita": "l/ha",
+     "condizione": "Applicare tra le file"
+    },
+    {
+     "pagina": 2,
+     "citazione": "1,8 - 3",
+     "min": 1.8,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "Trattare l’intera superficie quando la vegetazione è quiescente"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "INTERVALLO DI SICUREZZA: Non previsto, rispettare comunque lo stadio indicato.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017938-00009",
+   "coltura": "Vivai di piante arboree (alberi ornamentali e conifere) durante il periodo di crescita attiva (maggio-settembre) per applicazioni di pulizia completa.",
+   "colture": [
+    "vivai di piante arboree durante il periodo di crescita attiva per applicazioni di pulizia completa"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "maggio-settembre",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "10",
+     "min": 10,
+     "max": 10,
+     "unita": "l/ha",
+     "condizione": "Per applicazioni eradicanti senza eccedere la dose di 10 l/ha"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "INTERVALLO DI SICUREZZA: Non previsto, rispettare comunque lo stadio indicato.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017938-00010",
+   "coltura": "USO NON AGRICOLO: Canali di irrigazione ed argini di canali",
+   "colture": [
+    "uso non agricolo",
+    "canali di irrigazione",
+    "argini di canali"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Attendere inoltre 30 giorni prima di ri-allagare i fossi ed i canali trattati.",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": "prima di ri-allagare i fossi ed i canali trattati"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017938-00011",
+   "coltura": "USO NON AGRICOLO: Sedi ferroviarie",
+   "colture": [
+    "uso non agricolo",
+    "sedi ferroviarie"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "durante la crescita attiva delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "3-10",
+     "min": 3,
+     "max": 10,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "INTERVALLO DI SICUREZZA: Non previsto, rispettare comunque lo stadio indicato.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "applicare il prodotto in due applicazioni di 5 l/ha ognuna, con un intervallo di 28 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "intervallo di 28 giorni.",
+     "min": 28,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "NUFARM ITALIA S.R.L.",
+ "data_etichetta": "17/12/2025",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17938",
+ "etichetta_id": "45453",
+ "data_download": "2026-11-23"
+}

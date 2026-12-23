@@ -1,0 +1,1980 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017632",
+ "nome_prodotto": "KOMPASS ULTRA",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017632-00001",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora, Black Rot, Escoriosi, Rossore parassitario",
+   "epoca": "13-61 (fino a inizio fioritura)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire preventivamente alla dose di 2.0-3.0 L/ha",
+     "min": 2,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "può essere utile innalzare la dose a 4.0 L/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "elevata pressione infettiva o condizioni atmosferiche particolarmente piovose"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0.20-0.40",
+     "min": 0.2,
+     "max": 0.4,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "20 giorni prima della raccolta per le altre colture eduli",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1-3 (fino a inizio fioritura)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "fino a inizio fioritura"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ripetendo i trattamenti preferibilmente ogni 7-8 giorni",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00002",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora, Black Rot, Escoriosi, Rossore parassitario",
+   "epoca": "69-PHI (dopo la fioritura)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire preventivamente alla dose di 2.0-3.0 L/ha",
+     "min": 2,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "può essere utile innalzare la dose a 4.0 L/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "elevata pressione infettiva o condizioni atmosferiche particolarmente piovose"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0.20-0.40",
+     "min": 0.2,
+     "max": 0.4,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "20 giorni prima della raccolta per le altre colture eduli",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3-6 (dopo la fioritura)",
+     "numero": 6,
+     "periodo": "",
+     "condizione": "dopo la fioritura"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ripetendo i trattamenti preferibilmente ogni 7-8 giorni",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00003",
+   "coltura": "Agrumi (Arancio, Mandarino, Pompelmo, Pomelo, Limone, Clementina, Bergamotto, Chinotto)",
+   "colture": [
+    "arancio",
+    "mandarino",
+    "pompelmo",
+    "pomelo",
+    "limone",
+    "clementino",
+    "bergamotto",
+    "chinotto"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Allupatura, Antracnosi, Batteriosi",
+   "epoca": "Invernali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "effettuare i trattamenti nel periodo invernale alla dose di 2.7-3.7 L/ha",
+     "min": 2.7,
+     "max": 3.7,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0.40-0.45",
+     "min": 0.4,
+     "max": 0.45,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "20 giorni prima della raccolta per le altre colture eduli",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2-5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 7-20 giorni",
+     "min": 7,
+     "max": 20,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00004",
+   "coltura": "Pomacee (Melo, Cotogno)",
+   "colture": [
+    "melo",
+    "cotogno"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Moniliosi, Ticchiolatura, Batteriosi",
+   "epoca": "Autunno-Invernali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0.60",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sospendere i trattamenti ad inizio fioritura per le Pomacee",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "Sospendere i trattamenti ad inizio fioritura",
+     "testo": "Sospendere i trattamenti ad inizio fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3-5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "applicazioni a 7-14 giorni di intervallo",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00005",
+   "coltura": "Pero",
+   "colture": [
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Ticchiolatura, Moniliosi, Batteriosi",
+   "epoca": "Autunno-Invernali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0.60",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sospendere i trattamenti ad inizio fioritura per le Pomacee",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "Sospendere i trattamenti ad inizio fioritura",
+     "testo": "Sospendere i trattamenti ad inizio fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2-5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "applicazioni a 7-14 giorni di intervallo",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00006",
+   "coltura": "Pero",
+   "colture": [
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Ticchiolatura, Moniliosi, Batteriosi, Septoria",
+   "epoca": "Primaverili",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0.25-0.40",
+     "min": 0.25,
+     "max": 0.4,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sospendere i trattamenti ad inizio fioritura per le Pomacee",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "Sospendere i trattamenti ad inizio fioritura",
+     "testo": "Sospendere i trattamenti ad inizio fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2-5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "applicazioni a 7-14 giorni di intervallo",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00007",
+   "coltura": "Pero",
+   "colture": [
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Erwinia amylovora",
+   "epoca": "Autunnali-Primaverili",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0.25-0.40",
+     "min": 0.25,
+     "max": 0.4,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sospendere i trattamenti ad inizio fioritura per le Pomacee",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "Sospendere i trattamenti ad inizio fioritura",
+     "testo": "Sospendere i trattamenti ad inizio fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2-5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "applicazioni a 7-14 giorni di intervallo",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00008",
+   "coltura": "Pero",
+   "colture": [
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Nectria galligena",
+   "epoca": "Autunno invernali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0.22-0.25",
+     "min": 0.22,
+     "max": 0.25,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sospendere i trattamenti ad inizio fioritura per le Pomacee",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "Sospendere i trattamenti ad inizio fioritura",
+     "testo": "Sospendere i trattamenti ad inizio fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2-5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "applicazioni a 7-14 giorni di intervallo",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00009",
+   "coltura": "Drupacee (Albicocco, Mandorlo)",
+   "colture": [
+    "albicocco",
+    "mandorlo"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Corineo, Moniliosi",
+   "epoca": "Invernali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0.70-0.90",
+     "min": 0.7,
+     "max": 0.9,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "20 giorni prima della raccolta per le altre colture eduli",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "4",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00010",
+   "coltura": "Drupacee (Albicocco, Mandorlo)",
+   "colture": [
+    "albicocco",
+    "mandorlo"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Batteriosi",
+   "epoca": "93-97 (da inizio a fine caduta foglie)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0.60-0.70",
+     "min": 0.6,
+     "max": 0.7,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "20 giorni prima della raccolta per le altre colture eduli",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "4",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00011",
+   "coltura": "Ciliegio",
+   "colture": [
+    "ciliegio"
+   ],
+   "gruppo": null,
+   "avversita": "Bolla, Moniliosi, Marciume coll.",
+   "epoca": "Invernali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0.70-0.90",
+     "min": 0.7,
+     "max": 0.9,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "20 giorni prima della raccolta per le altre colture eduli",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "4",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00012",
+   "coltura": "Ciliegio",
+   "colture": [
+    "ciliegio"
+   ],
+   "gruppo": null,
+   "avversita": "Batteriosi",
+   "epoca": "93-97 (da inizio a fine caduta foglie)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0.60-0.70",
+     "min": 0.6,
+     "max": 0.7,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "20 giorni prima della raccolta per le altre colture eduli",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "4",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00013",
+   "coltura": "Pesco, Nettarine, Percoche",
+   "colture": [
+    "pesco",
+    "nettarina"
+   ],
+   "gruppo": null,
+   "avversita": "Corineo, Bolla, Moniliosi",
+   "epoca": "Invernali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0.70-0.90",
+     "min": 0.7,
+     "max": 0.9,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "20 giorni prima della raccolta per le altre colture eduli",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2-4",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "ad intervalli di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00014",
+   "coltura": "Pesco, Nettarine, Percoche",
+   "colture": [
+    "pesco",
+    "nettarina"
+   ],
+   "gruppo": null,
+   "avversita": "Batteriosi",
+   "epoca": "93-97 (da inizio a fine caduta foglie)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0.60-0.70",
+     "min": 0.6,
+     "max": 0.7,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "20 giorni prima della raccolta per le altre colture eduli",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2-4",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "ad intervalli di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00015",
+   "coltura": "Susino",
+   "colture": [
+    "susino"
+   ],
+   "gruppo": null,
+   "avversita": "Corineo, Moniliosi",
+   "epoca": "Invernali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0.70-0.90",
+     "min": 0.7,
+     "max": 0.9,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "20 giorni prima della raccolta per le altre colture eduli",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "4",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00016",
+   "coltura": "Olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Occhio di Pavone, Rogna",
+   "epoca": "Sempre",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0.45",
+     "min": 0.45,
+     "max": 0.45,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "20 giorni prima della raccolta per le altre colture eduli",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2-6",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "ad intervalli di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00017",
+   "coltura": "Frutti a guscio (Noce, Castagno, Nocciolo)",
+   "colture": [
+    "noce",
+    "castagno",
+    "nocciolo"
+   ],
+   "gruppo": null,
+   "avversita": "Antracnosi, Fersa, Cancri Rameali, Batteriosi",
+   "epoca": "Autunno-Invernali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0.60",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "20 giorni prima della raccolta per le altre colture eduli",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1-3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "ad intervalli di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00018",
+   "coltura": "Frutti a guscio (Noce, Castagno, Nocciolo)",
+   "colture": [
+    "noce",
+    "castagno",
+    "nocciolo"
+   ],
+   "gruppo": null,
+   "avversita": "Antracnosi, Fersa, Cancri Rameali, Batteriosi",
+   "epoca": "Primaverili estivi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0.45-0.55",
+     "min": 0.45,
+     "max": 0.55,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "20 giorni prima della raccolta per le altre colture eduli",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1-3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "ad intervalli di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00019",
+   "coltura": "Solanacee - Patata (in campo)",
+   "colture": [
+    "patata",
+    "pomodoro",
+    "melanzana",
+    "peperone"
+   ],
+   "gruppo": "solanacee",
+   "avversita": "Peronospora, Alternaria",
+   "epoca": "15-85 (dalla 5° foglia al 50% di frutti invaiati)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "a dosi di 1.8-2.8 L/ha",
+     "min": 1.8,
+     "max": 2.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0.35-0.60",
+     "min": 0.35,
+     "max": 0.6,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "7 giorni prima della raccolta per Ortaggi a foglia, Patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3-6",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "ad intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017632-00020",
+   "coltura": "Pomodoro (in serra e campo)",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora, Batteriosi",
+   "epoca": "15-89 (dalla 5° foglia al 100% di frutti invaiati)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "a dosaggi di 1.3-2.4 L/ha",
+     "min": 1.3,
+     "max": 2.4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0.15-0.40",
+     "min": 0.15,
+     "max": 0.4,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "3 giorni prima della raccolta per Fragola, Aglio, Cipolla, Cipolline, Scalogno, Cucurbitacee a buccia edibile, Melanzana, Pomodoro",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3-6",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "ad intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00021",
+   "coltura": "Melanzana (in serra e campo)",
+   "colture": [
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora, Batteriosi",
+   "epoca": "15-89 (dalla 5° foglia al 100% di frutti invaiati)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "a dosaggi di 1.3-2.4 L/ha",
+     "min": 1.3,
+     "max": 2.4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0.15-0.40",
+     "min": 0.15,
+     "max": 0.4,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "3 giorni prima della raccolta per Fragola, Aglio, Cipolla, Cipolline, Scalogno, Cucurbitacee a buccia edibile, Melanzana, Pomodoro",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3-6",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "ad intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00022",
+   "coltura": "Tabacco",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora, Antracnosi, Batteriosi",
+   "epoca": "15-89 (dalla 5° foglia al completo sviluppo fogliare)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "alla dose di 1.7-2.7 L/ha",
+     "min": 1.7,
+     "max": 2.7,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0.35-0.60",
+     "min": 0.35,
+     "max": 0.6,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2-3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "ad intervalli di 8-10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00023",
+   "coltura": "Bulbacee (in campo) Aglio, Cipolla, Cipolline, Scalogno",
+   "colture": [
+    "cipolla",
+    "cipollina",
+    "scalogno",
+    "bulbacee aglio"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora",
+   "epoca": "14-47 (dalla 4° foglia al 70%dimensioni finali testa)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "dosaggi di 1.7-2.7 L/ha",
+     "min": 1.7,
+     "max": 2.7,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0.35-0.40",
+     "min": 0.35,
+     "max": 0.4,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "3 giorni prima della raccolta per Fragola, Aglio, Cipolla, Cipolline, Scalogno",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3-6",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "applicazioni a 7 giorni di intervallo",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00024",
+   "coltura": "Cucurbitacee (in serra e campo) Melone, Cocomero, Zucca, Zucchino, Cetriolo, Cetriolino",
+   "colture": [
+    "melone",
+    "cocomero",
+    "zucca",
+    "zucchino",
+    "cetriolo",
+    "cetriolino"
+   ],
+   "gruppo": "cucurbitacee",
+   "avversita": "Peronospora, Batteriosi",
+   "epoca": "13-TC [dalla 3° foglia al tempo di carenza)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "dosaggi di 1.7-2.7 L/ha",
+     "min": 1.7,
+     "max": 2.7,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0.35-0.40",
+     "min": 0.35,
+     "max": 0.4,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "7 giorni prima della raccolta per Ortaggi a foglia, Patata, Cucurbitacee a buccia non edibile",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "Cucurbitacee a buccia non edibile"
+    },
+    {
+     "pagina": 3,
+     "citazione": "3 giorni prima della raccolta per Fragola, Aglio, Cipolla, Cipolline, Scalogno, Cucurbitacee a buccia edibile",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "Cucurbitacee a buccia edibile"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3-6",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "applicazioni a 7 giorni di intervallo",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017632-00025",
+   "coltura": "Cavoli (in campo) Cavolfiore, Broccoli",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo",
+    "cavolo cappuccio",
+    "cavolo verza",
+    "cavoletti di bruxelles"
+   ],
+   "gruppo": "cavoli",
+   "avversita": "Peronospora, Ruggine Binaca, Alternaria, Batteriosi",
+   "epoca": "13-TC [dalla 3° foglia al tempo di carenza)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "dosaggio di 1.7-2.7 L/ha",
+     "min": 1.7,
+     "max": 2.7,
+     "unita": "l/ha",
+     "condizione": "trattamenti invernali"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0.35-0.40",
+     "min": 0.35,
+     "max": 0.4,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "20 giorni prima della raccolta per le altre colture eduli",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3-6",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "Applicazioni a 7 giorni di intervallo",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017632-00026",
+   "coltura": "Ortaggi a stelo (in campo) Carciofo, Cardo",
+   "colture": [
+    "carciofo",
+    "cardo",
+    "sedano",
+    "finocchio",
+    "asparago",
+    "porro"
+   ],
+   "gruppo": "ortaggi a stelo",
+   "avversita": "Peronospora, Antracnosi",
+   "epoca": "13-TC [dalla 3° foglia al tempo di carenza)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "dosaggi di 1.7-2.7 L/ha",
+     "min": 1.7,
+     "max": 2.7,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0.35-0.40",
+     "min": 0.35,
+     "max": 0.4,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "20 giorni prima della raccolta per le altre colture eduli",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3-6",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "applicazioni a 7 giorni di intervallo",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017632-00027",
+   "coltura": "Asparago (in campo)",
+   "colture": [
+    "asparago"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggine",
+   "epoca": "13-TC [dalla 3° foglia al tempo di carenza)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "alla dose di 1.7-2.7 L/ha",
+     "min": 1.7,
+     "max": 2.7,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0.35-0.40",
+     "min": 0.35,
+     "max": 0.4,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "20 giorni prima della raccolta per le altre colture eduli",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2-4",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "ad intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00028",
+   "coltura": "Lattughe ed insalate (in campo)",
+   "colture": [
+    "lattuga",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "Peronospora",
+   "epoca": "13-TC [dalla 3° foglia al tempo di carenza)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0.35-0.40",
+     "min": 0.35,
+     "max": 0.4,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "7 giorni prima della raccolta per Ortaggi a foglia",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3-6",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "ad intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017632-00029",
+   "coltura": "Erbe Fresche (in campo) Alloro, Basilico, Salvia, Erba Cipollina, Maggiorana, Melissa, Menta, Origano, Prezzemolo, Rosmarino",
+   "colture": [
+    "erbe fresche",
+    "basilico",
+    "salvia",
+    "prezzemolo",
+    "alloro",
+    "erba cipollina",
+    "erba maggiorana",
+    "erba melissa",
+    "erba menta",
+    "erba origano",
+    "erba rosmarino"
+   ],
+   "gruppo": "erbe fresche",
+   "avversita": "Peronospora, Cercospora, Antracnosi, Batteriosi",
+   "epoca": "Vari",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "alla dose di 1.7-2.7 L/ha",
+     "min": 1.7,
+     "max": 2.7,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0.35-0.40",
+     "min": 0.35,
+     "max": 0.4,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "7 giorni prima della raccolta per Ortaggi a foglia",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3-6",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "ad intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00030",
+   "coltura": "Fragola (in campo)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Vaiolatura, Maculatura, Batteriosi",
+   "epoca": "Autunnali-invernali e Ripresa vegetativa",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0.35-0.40",
+     "min": 0.35,
+     "max": 0.4,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "3 giorni prima della raccolta per Fragola",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "ad intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00031",
+   "coltura": "Oleaginose",
+   "colture": [
+    "soia",
+    "girasole",
+    "colza",
+    "ravizzone",
+    "arachide",
+    "cotone",
+    "lino"
+   ],
+   "gruppo": "oleaginose",
+   "avversita": "Peronospora, Antracnosi",
+   "epoca": "13-TC [dalla 3° foglia al tempo di carenza)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0.35-0.60",
+     "min": 0.35,
+     "max": 0.6,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "20 giorni prima della raccolta per le altre colture eduli",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3-6",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "ad intervalli di 7-15 giorni",
+     "min": 7,
+     "max": 15,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017632-00032",
+   "coltura": "Barbabietola",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "Cercosporiosi, Peronospora, Ruggine",
+   "epoca": "19-49 (dalla 9° foglia allo sviluppo completo della radice)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "al dosaggio di 3.5-4.0 L/ha",
+     "min": 3.5,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0.35-0.60",
+     "min": 0.35,
+     "max": 0.6,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "20 giorni prima della raccolta per le altre colture eduli",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3-6",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "ad intervalli di 14-20 giorni",
+     "min": 14,
+     "max": 20,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00033",
+   "coltura": "Cipresso",
+   "colture": [
+    "cipresso"
+   ],
+   "gruppo": null,
+   "avversita": "Cancro",
+   "epoca": "Tutto il ciclo di sviluppo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "alla dose di 2.4-4 L/ha",
+     "min": 2.4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0.40",
+     "min": 0.4,
+     "max": 0.4,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "20 giorni prima della raccolta per le altre colture eduli",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": "coltura non edibile"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2-3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017632-00034",
+   "coltura": "Fiori",
+   "colture": [
+    "fiori"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora, Cercospora, Antracnosi, Ruggini, Batteriosi",
+   "epoca": "Vari",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "alla dose di 1.5-2.0 L/ha",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0.25",
+     "min": 0.25,
+     "max": 0.25,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "20 giorni prima della raccolta per le altre colture eduli",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": "coltura non edibile"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "7",
+     "numero": 7,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "GOWAN ITALIA S.R.L.",
+ "data_etichetta": "06/06/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17632",
+ "etichetta_id": "44813",
+ "data_download": "2026-11-22"
+}

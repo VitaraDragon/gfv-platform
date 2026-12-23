@@ -1,0 +1,201 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "015448",
+ "nome_prodotto": "REBEL TOP",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "015448-00001",
+   "coltura": "Vite da vino e da tavola",
+   "colture": [
+    "vite da vino",
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "oidio (Uncinula necator)",
+   "epoca": "dall’inizio della fioritura fino ad ingrossamento acini",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Impiegare 8-10 hl/ha rispettando la dose di 500 ml/ha.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Vite da vino e da tavola: 40-50 ml/hl per il controllo di oidio (Uncinula necator).",
+     "min": 40,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "21 giorni per la vite;",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 interventi all’anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 10-14 giorni.",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015448-00002",
+   "coltura": "Melo",
+   "colture": [
+    "melo"
+   ],
+   "gruppo": null,
+   "avversita": "oidio (Podosphaera leucotricha)",
+   "epoca": "dalle prime foglie espanse alla pre-raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Impiegare 9-15 hl/ha rispettando la dose di 500 ml/ha.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Melo: 30-50 ml/hl per il controllo di oidio (Podosphaera leucotricha).",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "14 giorni per il melo e le drupacee.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 interventi all’anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015448-00003",
+   "coltura": "Drupacee (Pesco, Nettarine e Albicocco)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "oidio (Sphaerotheca pannosa)",
+   "epoca": "a partire da dopo la fioritura fino alla pre-raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Intervenire in modalità preventiva a partire da dopo la fioritura fino alla pre-raccolta alla dose di 500 ml/ha.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Drupacee (Pesco, Nettarine e Albicocco): 50-100 ml/hl per il controllo di oidio (Sphaerotheca pannosa).",
+     "min": 50,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "14 giorni per il melo e le drupacee.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 interventi all’anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervenendo non prima di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SIPCAM ITALIA S.P.A.",
+ "data_etichetta": "25/05/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 15448",
+ "etichetta_id": "46239",
+ "data_download": "2026-12-12"
+}

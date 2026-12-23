@@ -1,0 +1,172 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016249",
+ "nome_prodotto": "CARDINAL 50 WG",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016249-00001",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Muffa grigia (Botritys cinerea)",
+   "epoca": "nel periodo compreso fra fioritura e invaiatura (BBCH 60-83)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,75 Kg/ha con un volume di acqua compreso fra 500 e 1000 l/ha",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su Vite e Drupacee.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "È possibile effettuare 1 intervento per ciclo colturale.",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016249-00002",
+   "coltura": "Pomacee",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Ticchiolatura del melo e del pero (Venturia spp)",
+   "epoca": "nel periodo compreso fra la fase di orecchiette di topo e pre-fioritura (BBCH 10-59)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,5 Kg/ha con un volume di acqua compreso fra 500 e 1000 litri/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "sospendere i trattamenti 60 giorni prima della raccolta su Pomacee",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "per un massimo di 3 applicazioni per ciclo colturale.",
+     "numero": 3,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Intervenire con trattamenti preventivi ogni 10-14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "016249-00003",
+   "coltura": "Drupacee",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Monilia (Monilia fructigena)",
+   "epoca": "nel periodo compreso fra lo sviluppo dei germogli e pre-raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,5 Kg/ha con un volume di acqua compreso fra 500 e 1000 l/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su Vite e Drupacee.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Sono comunque ammesse al massimo 2 applicazioni per ciclo colturale.",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "In caso di applicazioni ripetute si consiglia una distanza di 10-14 giorni.",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  }
+ ],
+ "titolare": "ASCENZA ITALIA S.R.L.",
+ "data_etichetta": "25/12/2021",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16249",
+ "etichetta_id": "38193",
+ "data_download": "2026-12-20"
+}

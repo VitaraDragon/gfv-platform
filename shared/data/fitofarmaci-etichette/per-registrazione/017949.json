@@ -1,0 +1,312 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017949",
+ "nome_prodotto": "PATRIOT ULTRA",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017949-00001",
+   "coltura": "Colture floricole e ornamentali: (crisantemo, ciclamino, poinsettia, primula etc)",
+   "colture": [
+    "colture floricole",
+    "ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "In serra o in pieno campo distribuire 2,5 kg\\ha in modo uniforme sulla superficie",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": "in serra o in pieno campo"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017949-00002",
+   "coltura": "Colture orticole: pomodoro, peperone, lattughe e altre insalate, comprese le brassicacee, melone, finocchio, carciofo, basilico, sedano, fagiolo, fagiolino, zucchino, melanzana, cetriolo, ravanello, carota, spinacio, erbe aromatiche e fragole",
+   "colture": [
+    "pomodoro",
+    "peperone",
+    "lattuga",
+    "melone",
+    "finocchio",
+    "carciofo",
+    "basilico",
+    "sedano",
+    "fagiolo",
+    "fagiolino",
+    "zucchino",
+    "melanzana",
+    "cetriolo",
+    "ravanello",
+    "carota",
+    "spinacio",
+    "fragola",
+    "altre insalate",
+    "brassicacee",
+    "erbe aromatiche"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "in serra o in pieno campo distribuire 2,5 kg/ha di prodotto uniformemente sulla superficie alla preparazione del terreno",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": "in serra o in pieno campo"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017949-00003",
+   "coltura": "Colture arboree da frutto (pomacee, drupacee, kiwi, piccoli frutti, vite, olivo, agrumi), piante ornamentali e forestali (ginestra, rosa, acero, etc…)",
+   "colture": [
+    "actinidia",
+    "vite",
+    "olivo",
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo",
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino",
+    "lampone",
+    "mora di rovo",
+    "ribes",
+    "mirtillo",
+    "uva spina",
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "marciumi da Armillaria",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "distribuire 2,5 kg/ha di prodotto in pre-trapianto localizzandolo preferibilmente nella buca di impianto",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017949-00004",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "mal dell’esca",
+   "epoca": "dopo la potatura, invernale o primaverile",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Impiegare un volume di trattamento non inferiore a 400 l/ha per distribuire almeno 1 kg di prodotto a ettaro",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire irrorando sul tralcio con ferite esposte una sospensione di 250 g/hl",
+     "min": 250,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "l’intervento dopo la potatura invernale può essere seguito da un secondo trattamento entro la fase del germogliamento",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "nei vigneti a forte rischio di malattia"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017949-00005",
+   "coltura": "Pero",
+   "colture": [
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "maculatura bruna (Stemphylium vesicarium)",
+   "epoca": "Nel periodo compreso fra l’inizio della fioritura e la caduta dei petali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "trattare il cotico erboso distribuendo 2.5 kg/ha di prodotto",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017949-00006",
+   "coltura": "Drupacee",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Cancri rameali e Deperimento delle Drupacee (Phomopsis amygdali sin. Fusicoccum amygdali; Valsa cincta sin. Leucostoma cincta)",
+   "epoca": "A partire dall’inizio fioritura fino a caduta foglie",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "distribuire irrorando il prodotto ad 1 kg/ha sulla parte aerea della coltura",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Ripetere il trattamento fino a 4 volte",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  }
+ ],
+ "titolare": "GOWAN ITALIA S.R.L.",
+ "data_etichetta": "06/06/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17949",
+ "etichetta_id": "44839",
+ "data_download": "2026-12-22"
+}

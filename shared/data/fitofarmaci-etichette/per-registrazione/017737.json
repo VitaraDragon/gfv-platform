@@ -1,0 +1,2432 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017737",
+ "nome_prodotto": "KIPE 50 SL",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017737-00001",
+   "coltura": "Agrumi (arancio, mandarino compreso clementine ed altri ibridi, limone, bergamotto, cedro, pompelmo, tangerino, limetta, chinotto, arancio amaro, mapo, tangelo)",
+   "colture": [
+    "arancio",
+    "mandarino compreso clementine",
+    "altri ibridi",
+    "limone",
+    "bergamotto",
+    "cedro",
+    "pompelmo",
+    "tangerino",
+    "limetta",
+    "chinotto",
+    "arancio amaro",
+    "mapo",
+    "tangelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Afidi, Aleurodidi (Aleurotrixus sp., Aleurocantus sp.), Cimici (C. trivialis, etc), Mosca (C. capitata), Minatrice serpentina, Cocciniglie (Planococcus sp., Aonidiella sp.) Bactrocera dorsalis",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(2 L/ha)",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "133-200 mL/hL",
+     "min": 133,
+     "max": 200,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00002",
+   "coltura": "Agrumi (arancio, mandarino compreso clementine ed altri ibridi, limone, bergamotto, cedro, pompelmo, tangerino, limetta, chinotto, arancio amaro, mapo, tangelo)",
+   "colture": [
+    "arancio",
+    "mandarino compreso clementine",
+    "altri ibridi",
+    "limone",
+    "bergamotto",
+    "cedro",
+    "pompelmo",
+    "tangerino",
+    "limetta",
+    "chinotto",
+    "arancio amaro",
+    "mapo",
+    "tangelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Cicaline (E. decedens, etc)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(1,5 L/ha)",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "100-150 mL/hL",
+     "min": 100,
+     "max": 150,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00003",
+   "coltura": "Pomacee (melo, pero)",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Afidi (compreso Afide lanigero, E. lanigerum), Maggiolino (M. melolontha), Mosca (C. capitata) Popillia japonica Psille (adulti), Tentredini, Minatori fogliari (Leucoptera sp., Lithocolletis sp., Phyllonorycter sp.), Cicaline, Metcalfa, Antonomo, Miridi, Cimici (compresa Halyomorpha halys)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(1,5 L/ha)",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "100-150 mL/hL",
+     "min": 100,
+     "max": 150,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "30",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00004",
+   "coltura": "Pomacee (cotogno, nespolo)",
+   "colture": [
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Afidi (compreso Afide lanigero, E. lanigerum), Maggiolino (M. melolontha), Mosca (C. capitata) Popillia japonica Psille (adulti), Tentredini, Minatori fogliari (Leucoptera sp., Lithocolletis sp., Phyllonorycter sp.), Cicaline, Metcalfa, Antonomo, Miridi, Cimici (compresa Halyomorpha halys)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(1,5 L/ha)",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "100-150 mL/hL",
+     "min": 100,
+     "max": 150,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00005",
+   "coltura": "Drupacee (Susino, Prugnolo)",
+   "colture": [
+    "susino",
+    "prugnolo"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Afidi, Mosche (C. capitata, R. cerasi), Drosophila suzukii, Tortrice (Cacoecia rosana) Popillia japonica, Bactrocera dorsalis",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(2 L/ha)",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "133-200 mL/hL",
+     "min": 133,
+     "max": 200,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00006",
+   "coltura": "Drupacee (Susino, Prugnolo)",
+   "colture": [
+    "susino",
+    "prugnolo"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Minatori fogliari, Cicaline (Empoasca sp., Z. flammigera, C. viridis), Metcalfa, Miridi, Cimici (compresa Halyomorpha halys)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(1,5 L/ha)",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100-150 mL/hL",
+     "min": 100,
+     "max": 150,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00007",
+   "coltura": "Drupacee (Ciliegio, Amarena)",
+   "colture": [
+    "ciliegio",
+    "amarena"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Afidi, Mosche (C. capitata, R. cerasi), Drosophila suzukii, Tortrice (Cacoecia rosana) Popillia japonica, Bactrocera dorsalis, Minatori fogliari, Cicaline (Empoasca sp., Z. flammigera, C. viridis), Metcalfa, Miridi, Cimici (compresa Halyomorpha halys)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(1,5 L/ha)",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100-150 mL/hL",
+     "min": 100,
+     "max": 150,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00008",
+   "coltura": "Drupacee (Pesco, Nettarine, Albicocco)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Afidi, Mosche (C. capitata, R. cerasi), Drosophila suzukii, Tortrice (Cacoecia rosana) Popillia japonica, Bactrocera dorsalis, Minatori fogliari, Cicaline (Empoasca sp., Z. flammigera, C. viridis), Metcalfa, Miridi, Cimici (compresa Halyomorpha halys)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(1,5 L/ha)",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100-150 mL/hL",
+     "min": 100,
+     "max": 150,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00009",
+   "coltura": "Pistacchio",
+   "colture": [
+    "pistacchio"
+   ],
+   "gruppo": null,
+   "avversita": "Cimici (Solenosthedium bilunatum, Spilostethus pandurus, Nezara viridula)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(1,5 L/ha)",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100-150 mL/hL",
+     "min": 100,
+     "max": 150,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00010",
+   "coltura": "Noce",
+   "colture": [
+    "noce"
+   ],
+   "gruppo": null,
+   "avversita": "Halyomorpha halys",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(1,5 L/ha)",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100-150 mL/hL",
+     "min": 100,
+     "max": 150,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00011",
+   "coltura": "Latifoglie arboree (escluso pioppo)",
+   "colture": [
+    "latifoglie arboree"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Popillia japonica",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(1,5 L/ha)",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100-150 mL/hL",
+     "min": 100,
+     "max": 150,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "-",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00012",
+   "coltura": "Vite (da vino e da tavola)",
+   "colture": [
+    "vite da vino",
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglie (Planococcus sp., Heliococcus sp. Partenolecanium sp.), Mosca (C. capitata), Drosophila suzukii, Fillossera, Afidi, Tripidi estivi (escluso F. occidentalis su uva da tavola), Aleurodidi (Aleurocantus sp.), Tignola e Tignoletta Popillia japonica, Cicadellidi (Empoasca sp., Z. rhamni, S. titanus, H. obsoletus), Minatori fogliari (Antispila sp.; Phyllocnistis sp.; Holocacysta sp.), Cimici, Anomala vitis, Melolontha sp., Metcalfa",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(1,5 L/ha)",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100-150 mL/hL",
+     "min": 100,
+     "max": 150,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "45",
+     "giorni": 45,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00013",
+   "coltura": "Olivo (per produzione di olio)",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Mosca (Bactrocera oleae), Tignola (Prays oleae), Sputacchina (Philaenus spumarius) Cecidomia fogliare dell’olivo (Dasineura oleae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(1,5 L/ha)",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100-150 mL/hL",
+     "min": 100,
+     "max": 150,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "21",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00014",
+   "coltura": "Olivo (per olive da tavola)",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(1,2 L/ha)",
+     "min": 1.2,
+     "max": 1.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "120-150 mL/hL",
+     "min": 120,
+     "max": 150,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "28",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00015",
+   "coltura": "Fragola Pieno campo e serra",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Aleurodidi, Cicaline, Drosophila suzukii, Antonomo",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(1,25 L/ha)",
+     "min": 1.25,
+     "max": 1.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "125 mL/hL",
+     "min": 125,
+     "max": 125,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00016",
+   "coltura": "Solanacee (pomodoro, peperone) Pieno campo",
+   "colture": [
+    "pomodoro",
+    "peperone"
+   ],
+   "gruppo": "solanacee",
+   "avversita": "Afidi, Aleurodidi, Tripidi, Dorifora, Miridi, Minatori fogliari (Liriomyza sp.), Cimici (N. viridula, P. prasina, etc.), Cicadellidi (Empoasca sp., H. obsoletus) Popillia japonica, Bactrocera dorsalis",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(2 L/ha)",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "200-333 mL/hL",
+     "min": 200,
+     "max": 333,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00017",
+   "coltura": "Solanacee (pomodoro, peperone) Pieno campo",
+   "colture": [
+    "pomodoro",
+    "peperone"
+   ],
+   "gruppo": "solanacee",
+   "avversita": "Piralide",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(1,5 L/ha)",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150-250 mL/hL",
+     "min": 150,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00018",
+   "coltura": "Solanacee (pomodoro) serra",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": "solanacee",
+   "avversita": "Afidi, Aleurodidi, Tripidi, Dorifora, Miridi, Minatori fogliari (Liriomyza sp.), Cimici (N. viridula, P. prasina, etc.), Cicadellidi (Empoasca sp., H. obsoletus) Popillia japonica, Bactrocera dorsalis",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(2 L/ha)",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "200-333 mL/hL",
+     "min": 200,
+     "max": 333,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "10",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00019",
+   "coltura": "Solanacee (pomodoro) serra",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": "solanacee",
+   "avversita": "Piralide",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(1,5 L/ha)",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150-250 mL/hL",
+     "min": 150,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "10",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00020",
+   "coltura": "Solanacee (melanzana) Pieno campo e serra",
+   "colture": [
+    "melanzana"
+   ],
+   "gruppo": "solanacee",
+   "avversita": "Afidi, Aleurodidi, Tripidi, Dorifora, Miridi, Minatori fogliari (Liriomyza sp.), Cimici (N. viridula, P. prasina, etc.), Cicadellidi (Empoasca sp., H. obsoletus) Popillia japonica, Bactrocera dorsalis",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(2 L/ha)",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "200-333 mL/hL",
+     "min": 200,
+     "max": 333,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 (pieno campo)",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "pieno campo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3 (serra)",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "serra"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00021",
+   "coltura": "Solanacee (melanzana) Pieno campo e serra",
+   "colture": [
+    "melanzana"
+   ],
+   "gruppo": "solanacee",
+   "avversita": "Piralide",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(1,6 L/ha)",
+     "min": 1.6,
+     "max": 1.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "160-267 mL/hL",
+     "min": 160,
+     "max": 267,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 (pieno campo)",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "pieno campo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3 (serra)",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "serra"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00022",
+   "coltura": "Cucurbitacee con buccia non commestibile (Melone, Cocomero, Zucca, etc.) Pieno campo e serra",
+   "colture": [
+    "melone",
+    "cocomero",
+    "zucca"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Aleurodidi Popillia japonica, Bactrocera dorsalis",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(1,5-2 L/ha)",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150-333 mL/hL",
+     "min": 150,
+     "max": 333,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00023",
+   "coltura": "Cucurbitacee con buccia commestibile (Cetriolo, Zucchino, etc.) Pieno campo",
+   "colture": [
+    "cetriolo",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Aleurodidi Popillia japonica",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(1,5-2 L/ha)",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150-333 mL/hL",
+     "min": 150,
+     "max": 333,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00024",
+   "coltura": "Cucurbitacee con buccia commestibile (Cetriolo, Zucchino, etc.) serra",
+   "colture": [
+    "cetriolo",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Aleurodidi Popillia japonica",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(1,5 L/ha)",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150-250 mL/hL",
+     "min": 150,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "10",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00025",
+   "coltura": "Cavolo a testa",
+   "colture": [
+    "cavolo a testa"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(1,3 L/ha)",
+     "min": 1.3,
+     "max": 1.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "130-217 mL/hL",
+     "min": 130,
+     "max": 217,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00026",
+   "coltura": "Dolcetta/valerianella/gallinella, rucola pieno campo e serra",
+   "colture": [
+    "dolcetta",
+    "rucola"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Altica, Cicaline, Minatori fogliari, Tripidi, Miridi Popillia japonica",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(1 L/ha)",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "125-167 mL/hL",
+     "min": 125,
+     "max": 167,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "5",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00027",
+   "coltura": "Prodotti baby leaf (comprese le brassicacee) pieno campo e serra",
+   "colture": [
+    "prodotti baby leaf"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Altica, Cicaline, Minatori fogliari, Tripidi, Miridi Popillia japonica",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "(2 L/ha)",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "250 mL/hL",
+     "min": 250,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "10 (pieno campo)",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": "pieno campo"
+    },
+    {
+     "pagina": 3,
+     "citazione": "5 (serra)",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": "serra"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00028",
+   "coltura": "Portulache (agretti, barba del frate, salicornia, finocchi marini, astri marini, limonio/statice, claitonia/lattuga dei minatori/portulaca invernale, fico degli ottentotti/unghie di strega) Pieno campo",
+   "colture": [
+    "portulache"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Altica, Cicaline, Minatori fogliari, Tripidi, Miridi Popillia japonica",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "(2 L/ha)",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "250 mL/hL",
+     "min": 250,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "10",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00029",
+   "coltura": "Erbe fresche (cerfoglio, erba cipollina, foglie di sedano, prezzemolo, salvia, rosmarino, timo, basilico, foglie di alloro, etc.) Pieno campo e serra",
+   "colture": [
+    "sedano",
+    "prezzemolo",
+    "salvia",
+    "basilico",
+    "cerfoglio",
+    "erba cipollina",
+    "foglie rosmarino",
+    "foglie timo",
+    "foglie di alloro"
+   ],
+   "gruppo": "erbe fresche",
+   "avversita": "Afidi, Cicaline, Minatori fogliari, Miridi Popillia japonica",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "(2 L/ha)",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "250 mL/hL",
+     "min": 250,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "10 (pieno campo)",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": "pieno campo"
+    },
+    {
+     "pagina": 3,
+     "citazione": "5 (serra)",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": "serra"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00030",
+   "coltura": "Carciofo",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "(1,5 L/ha)",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "150-250 mL/hL",
+     "min": 150,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00031",
+   "coltura": "Legumi Freschi (Fagioli, Fagiolini, Piselli)",
+   "colture": [
+    "fagiolo",
+    "fagiolino",
+    "pisello"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Tripidi, Minatori fogliari",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "(1,6 L/ha)",
+     "min": 1.6,
+     "max": 1.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "160-267 mL/hL",
+     "min": 160,
+     "max": 267,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00032",
+   "coltura": "Legumi da Granella (Fagioli, Piselli, Fave, Cece e Cicerchia)",
+   "colture": [
+    "fagiolo",
+    "pisello",
+    "fava",
+    "cece",
+    "cicerchia"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Tripidi, Minatori fogliari",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "(1,6 L/ha)",
+     "min": 1.6,
+     "max": 1.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "160-267 mL/hL",
+     "min": 160,
+     "max": 267,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00033",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Dorifora, Miridi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "(1,3 L/ha)",
+     "min": 1.3,
+     "max": 1.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "130-217 mL/hL",
+     "min": 130,
+     "max": 217,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00034",
+   "coltura": "Barbabietola da seme",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "(1,6 L/ha)",
+     "min": 1.6,
+     "max": 1.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "160-400 mL/hL",
+     "min": 160,
+     "max": 400,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "45",
+     "giorni": 45,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00035",
+   "coltura": "Frumento",
+   "colture": [
+    "frumento"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Cimici, Oulema sp.",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "(1 L/ha)",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "125-200 mL/hL",
+     "min": 125,
+     "max": 200,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "28",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00036",
+   "coltura": "Erba medica",
+   "colture": [
+    "erba medica"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Fitodecta, Apion sp.",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "(0,5 L/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "63-83 mL/hL",
+     "min": 63,
+     "max": 83,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00037",
+   "coltura": "Tabacco",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Pulce (Epitrix sp.) Popillia japonica",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "(2 L/ha)",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "200-333 mL/hL",
+     "min": 200,
+     "max": 333,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00038",
+   "coltura": "Cotone",
+   "colture": [
+    "cotone"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "(1,3 L/ha)",
+     "min": 1.3,
+     "max": 1.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "125-200 mL/hL",
+     "min": 125,
+     "max": 200,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00039",
+   "coltura": "Floreali ed ornamentali. Pieno campo e serra",
+   "colture": [
+    "floreali",
+    "ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Aleurodidi, Tripidi, Cimici, Cicaline, Minatori fogliari, Maggiolino, Cicadellidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "(1,5-2 L/ha)",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "150-333 mL/hL",
+     "min": 150,
+     "max": 333,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "-",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00040",
+   "coltura": "Floreali ed ornamentali. Pieno campo e serra",
+   "colture": [
+    "floreali",
+    "ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Popillia japonica",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "(2 L/ha)",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "200-333 mL/hL",
+     "min": 200,
+     "max": 333,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "-",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00041",
+   "coltura": "Vivai di piante madri di Vite",
+   "colture": [
+    "vivai di piante madri di vite"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Fillossera, Cicadellidi, Cocciniglie (Planococcus sp., Heliococcus sp.), Minatori fogliari (Antispila sp.; Phyllocnistis sp.; Holocacysta sp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "(1,5-2 L/ha)",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "150-333 mL/hL",
+     "min": 150,
+     "max": 333,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "-",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00042",
+   "coltura": "Vivai di piante madri di Vite",
+   "colture": [
+    "vivai di piante madri di vite"
+   ],
+   "gruppo": null,
+   "avversita": "Popillia japonica",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "(2 L/ha)",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "200-333 mL/hL",
+     "min": 200,
+     "max": 333,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "-",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00043",
+   "coltura": "Colture Portaseme destinate esclusivamente alla produzione di materiale riproduttivo (da seme): vedasi nota sottostante (*) Pieno campo e serra",
+   "colture": [
+    "colture portaseme destinate esclusivamente alla produzione di materiale riproduttivo",
+    "vedasi nota sottostante"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Aleurodidi, Cimici, Tripidi, Altiche, Cicadellidi, Minatori fogliari, Apion, Fitodecta, Cavallette",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "(1,5-2 L/ha)",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "150-333 mL/hL",
+     "min": 150,
+     "max": 333,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "-",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017737-00044",
+   "coltura": "Colture Portaseme destinate esclusivamente alla produzione di materiale riproduttivo (da seme): vedasi nota sottostante (*) Pieno campo e serra",
+   "colture": [
+    "colture portaseme destinate esclusivamente alla produzione di materiale riproduttivo",
+    "vedasi nota sottostante"
+   ],
+   "gruppo": null,
+   "avversita": "Popillia japonica",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "(2 L/ha)",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "200-333 mL/hL",
+     "min": 200,
+     "max": 333,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "-",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SIPCAM ITALIA S.P.A.",
+ "data_etichetta": "05/09/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17737",
+ "etichetta_id": "46822",
+ "data_download": "2026-11-27"
+}

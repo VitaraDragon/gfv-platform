@@ -1,0 +1,947 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "013093",
+ "nome_prodotto": "STOMP® AQUA",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "013093-00001",
+   "coltura": "AGLIO",
+   "colture": [
+    "aglio"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza o post-emergenza (da 2 foglie)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "AGLIO: 2–2,5 L/ha, pre-emergenza o post-emergenza (da 2 foglie)",
+     "min": 2,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "75 GIORNI per aglio, cipolla, finocchio, melanzana peperone e pomodoro",
+     "giorni": 75,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013093-00002",
+   "coltura": "ARACHIDE",
+   "colture": [
+    "arachide"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "ARACHIDE: 2-2,5 L/ha, pre-emergenza",
+     "min": 2,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013093-00003",
+   "coltura": "ASPARAGO",
+   "colture": [
+    "asparago"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-ricaccio",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "ASPARAGO: (solo su asparagiaia impiantata): 2-2,5 litri/ha, pre-ricaccio",
+     "min": 2,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "solo su asparagiaia impiantata"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 GIORNI per asparago, carciofo, carota, fagiolo e fagiolino.",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013093-00004",
+   "coltura": "CARCIOFO",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza o pre-ricaccio o su coltura in vegetazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "CARCIOFO: 2-2,5 L/ha, pre-emergenza o pre-ricaccio o, su coltura in vegetazione, solo nelle interfile e intorno ai ceppi",
+     "min": 2,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 GIORNI per asparago, carciofo, carota, fagiolo e fagiolino.",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013093-00005",
+   "coltura": "CAROTA",
+   "colture": [
+    "carota"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza o post-emergenza (3-4 foglie)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "CAROTA: 2-2,5 L/ha, pre-emergenza o post-emergenza (3-4 foglie)",
+     "min": 2,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 GIORNI per asparago, carciofo, carota, fagiolo e fagiolino.",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013093-00006",
+   "coltura": "CAVOLI",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo",
+    "cavolo cappuccio",
+    "cavolo verza",
+    "cavoletti di bruxelles"
+   ],
+   "gruppo": "cavoli",
+   "avversita": "",
+   "epoca": "pre-trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "CAVOLI: 2-2,5 L/ha, pre-trapianto",
+     "min": 2,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "100 GIORNI per cavoli",
+     "giorni": 100,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "013093-00007",
+   "coltura": "CECE",
+   "colture": [
+    "cece"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1 L/ha in terreni sciolti",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "terreni sciolti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "1,75 L/ha in terreni argillosi",
+     "min": 1.75,
+     "max": 1.75,
+     "unita": "l/ha",
+     "condizione": "terreni argillosi"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013093-00008",
+   "coltura": "CIPOLLA",
+   "colture": [
+    "cipolla"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza o pre-trapianto o post-emergenza (a partire da 2-3 foglie)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "CIPOLLA: 1,5-2 L/ha, pre-emergenza o pre-trapianto (fino a 1 giorno prima) o post-emergenza (a partire da 2-3 foglie)",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "75 GIORNI per aglio, cipolla, finocchio, melanzana peperone e pomodoro",
+     "giorni": 75,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013093-00009",
+   "coltura": "FAGIOLO e FAGIOLINO",
+   "colture": [
+    "fagiolo",
+    "fagiolino"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1 L/ha in terreni sciolti",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "terreni sciolti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "1,75 L/ha in terreni argillosi",
+     "min": 1.75,
+     "max": 1.75,
+     "unita": "l/ha",
+     "condizione": "terreni argillosi"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 GIORNI per asparago, carciofo, carota, fagiolo e fagiolino.",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013093-00010",
+   "coltura": "FAVA e FAVINO",
+   "colture": [
+    "fava",
+    "favino"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 L/ha in terreni sciolti",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "terreni sciolti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "2 litri/ha in terreni argillosi",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "terreni argillosi"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013093-00011",
+   "coltura": "FINOCCHIO",
+   "colture": [
+    "finocchio"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza o pre-trapianto o post-emergenza o post-trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "FINOCCHIO: 2-2,5 L/ha, pre-emergenza (non usare su terreni sabbiosi) o pre- trapianto o post-emergenza o post-trapianto",
+     "min": 2,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "75 GIORNI per aglio, cipolla, finocchio, melanzana peperone e pomodoro",
+     "giorni": 75,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013093-00012",
+   "coltura": "GIRASOLE",
+   "colture": [
+    "girasole"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "preemergenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "GIRASOLE: 2-2,5 litri/ha, preemergenza",
+     "min": 2,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013093-00013",
+   "coltura": "FRUMENTO, ORZO, SEGALE",
+   "colture": [
+    "frumento",
+    "orzo",
+    "segale"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza o post-emergenza (2-3 foglie)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "FRUMENTO, ORZO, SEGALE: 2-2,5 L/ha, pre-emergenza o post-emergenza (2-3 foglie)",
+     "min": 2,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 90 GIORNI prima della raccolta per frumento, orzo, segale, riso e mais",
+     "giorni": 90,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013093-00014",
+   "coltura": "LATTUGHE e SIMILI (ad eccezione della RUCOLA), WITLOOF",
+   "colture": [
+    "lattuga",
+    "simili ad eccezione della rucola",
+    "witloof"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1 – 1,5 L/ha, pre-trapianto, per le lattughe",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "per le lattughe"
+    },
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 2 L/ha, pre-trapianto, per le altre insalate",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "per le altre insalate"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013093-00015",
+   "coltura": "MAIS",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "2-2,5 L/ha in pre-emergenza",
+     "min": 2,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "in pre-emergenza"
+    },
+    {
+     "pagina": 1,
+     "citazione": "2 L/ha in post-emergenza (2 foglie)",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "in post-emergenza (2 foglie)"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 90 GIORNI prima della raccolta per frumento, orzo, segale, riso e mais",
+     "giorni": 90,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013093-00016",
+   "coltura": "MELANZANA",
+   "colture": [
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "MELANZANA: 2 L/ha, pre-trapianto",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "75 GIORNI per aglio, cipolla, finocchio, melanzana peperone e pomodoro",
+     "giorni": 75,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013093-00017",
+   "coltura": "PATATA",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "PATATA: 2-2,5 litri/ha, pre-emergenza",
+     "min": 2,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013093-00018",
+   "coltura": "PEPERONE",
+   "colture": [
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pretrapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "PEPERONE: 1,5-2 L/ha, pretrapianto",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "75 GIORNI per aglio, cipolla, finocchio, melanzana peperone e pomodoro",
+     "giorni": 75,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013093-00019",
+   "coltura": "PIANTE ORNAMENTALI anche in VIVAIO",
+   "colture": [
+    "piante ornamentali anche in vivaio"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "post-trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "PIANTE ORNAMENTALI anche in VIVAIO: 2 L/ha, post-trapianto, nelle interfile o tra pianta e pianta",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "nelle interfile o tra pianta e pianta"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013093-00020",
+   "coltura": "PIOPPO",
+   "colture": [
+    "pioppo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "post-trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "PIOPPO: 2-2,5 L/ha, post-trapianto",
+     "min": 2,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013093-00021",
+   "coltura": "PISELLO",
+   "colture": [
+    "pisello"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "PISELLO: 2-2,5 L/ha pre-emergenza (la dose più alta per colture a semina autunnale)",
+     "min": 2,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "la dose più alta per colture a semina autunnale"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013093-00022",
+   "coltura": "POMODORO",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "POMODORO: 1-1,75 L/ha, pre-trapianto",
+     "min": 1,
+     "max": 1.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "75 GIORNI per aglio, cipolla, finocchio, melanzana peperone e pomodoro",
+     "giorni": 75,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013093-00023",
+   "coltura": "RISO seminato in asciutta",
+   "colture": [
+    "riso seminato in asciutta"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza o post-emergenza (2-3 foglie prima della sommersione)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "RISO seminato in asciutta: 2-2,5 L/ha, pre-emergenza o post-emergenza (2-3 foglie prima della sommersione)",
+     "min": 2,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 90 GIORNI prima della raccolta per frumento, orzo, segale, riso e mais",
+     "giorni": 90,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013093-00024",
+   "coltura": "SOIA",
+   "colture": [
+    "soia"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-semina con incorporazione o preemergenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "SOIA: 1,5-2 L/ha, pre-semina con incorporazione o preemergenza",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013093-00025",
+   "coltura": "TABACCO",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1-1,75 L/ha nei terreni sciolti",
+     "min": 1,
+     "max": 1.75,
+     "unita": "l/ha",
+     "condizione": "terreni sciolti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "2-2,5 L/ha nei terreni argillosi",
+     "min": 2,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "terreni argillosi"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013093-00026",
+   "coltura": "TAPPETI ERBOSI",
+   "colture": [
+    "tappeti erbosi"
+   ],
+   "gruppo": "tappeti erbosi",
+   "avversita": "",
+   "epoca": "post-emergenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "TAPPETI ERBOSI: 1,5-2 litri/ha, post-emergenza",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013093-00027",
+   "coltura": "VITE, MELO, PERO, PESCO, NETTARINA e ALBICOCCO",
+   "colture": [
+    "vite",
+    "melo",
+    "pero",
+    "pesco",
+    "nettarina",
+    "albicocco"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "in inverno e in pre-emergenza delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "VITE, MELO, PERO, PESCO, NETTARINA e ALBICOCCO (non impiegare su terreni sabbiosi): 2-2,5 L/ha",
+     "min": 2,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "non impiegare su terreni sabbiosi"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BASF AGRICULTURAL SOLUTIONS ITALY S.R.L.",
+ "data_etichetta": "22/06/2026",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 13093",
+ "etichetta_id": "47068",
+ "data_download": "2026-11-23"
+}

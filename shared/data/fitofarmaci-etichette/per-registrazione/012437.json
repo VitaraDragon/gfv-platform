@@ -1,0 +1,606 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "012437",
+ "nome_prodotto": "DELAN® 70 WG",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "012437-00001",
+   "coltura": "Melo",
+   "colture": [
+    "melo"
+   ],
+   "gruppo": null,
+   "avversita": "ticchiolatura (Venturia inaequalis), marciume lenticellare (Gloeosporium spp.), cancri rameali (Nectria galligena) e Glomerella (Colletotrichum spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,5-0,75 kg/ha",
+     "min": 0.5,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "Utilizzare la dose di 0.5 kg/ha a partire dallo stadio di schiusura gemme fino al raggiungimento della dimensione finale tipica dei frutti",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": "a partire dallo stadio di schiusura gemme fino al raggiungimento della dimensione finale tipica dei frutti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "la dose di 0.75 kg/ha a partire dallo stadio di bottoni rossi fino al raggiungimento del 30% della dimensione finale dei frutti",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": "a partire dallo stadio di bottoni rossi fino al raggiungimento del 30% della dimensione finale dei frutti"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "(33-50 g/hl)",
+     "min": 33,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 42 GIORNI prima della raccolta di mele e pere",
+     "giorni": 42,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Non superare i 6 trattamenti totali per anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "solo 3 alla dose massima di 0.75 kg/ha",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "alla dose massima di 0.75 kg/ha"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 5 giorni per la dose di 0.5 kg/ha",
+     "min": 5,
+     "max": 5,
+     "condizione": "per la dose di 0.5 kg/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 7 giorni per la dose di 0.75 kg/ha",
+     "min": 7,
+     "max": 7,
+     "condizione": "per la dose di 0.75 kg/ha"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012437-00002",
+   "coltura": "Pero",
+   "colture": [
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "ticchiolatura (Venturia pyrina) e cancri del legno (Nectria galligena)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,5-0,75 kg/ha",
+     "min": 0.5,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "Utilizzare la dose di 0.5 kg/ha a partire dallo stadio di schiusura gemme fino al raggiungimento della dimensione finale tipica dei frutti",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": "a partire dallo stadio di schiusura gemme fino al raggiungimento della dimensione finale tipica dei frutti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "la dose di 0.75 kg/ha a partire dallo stadio di bottoni rossi fino al raggiungimento del 30% della dimensione finale dei frutti",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": "a partire dallo stadio di bottoni rossi fino al raggiungimento del 30% della dimensione finale dei frutti"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "(33-50 g/hl)",
+     "min": 33,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 42 GIORNI prima della raccolta di mele e pere",
+     "giorni": 42,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Non superare i 6 trattamenti totali per anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "solo 3 alla dose massima di 0.75 kg/ha",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "alla dose massima di 0.75 kg/ha"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 5 giorni per la dose di 0.5 kg/ha",
+     "min": 5,
+     "max": 5,
+     "condizione": "per la dose di 0.5 kg/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 7 giorni per la dose di 0.75 kg/ha",
+     "min": 7,
+     "max": 7,
+     "condizione": "per la dose di 0.75 kg/ha"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012437-00003",
+   "coltura": "Pesco, nettarina",
+   "colture": [
+    "pesco",
+    "nettarina"
+   ],
+   "gruppo": null,
+   "avversita": "cancri rameali (Fusicoccum amygdali)",
+   "epoca": "in post-raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,7 kg/ha",
+     "min": 0.7,
+     "max": 0.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "(50 g/hl)",
+     "min": 50,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Su tutte le drupacee, eseguire fino ad un massimo di 2 trattamenti preventivi all’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012437-00004",
+   "coltura": "Ciliegio",
+   "colture": [
+    "ciliegio"
+   ],
+   "gruppo": null,
+   "avversita": "cilindrosporiosi (Cylindrosporium hiemalis), corineo (Coryneum beijerinckii) e maculatura rossa (Gnomonia erythrostoma)",
+   "epoca": "da schiusura gemme fino a colorazione avanzata del frutto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,7 kg/ha",
+     "min": 0.7,
+     "max": 0.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "(50 g/hl)",
+     "min": 50,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "21 GIORNI prima della raccolta di ciliegie",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Su tutte le drupacee, eseguire fino ad un massimo di 2 trattamenti preventivi all’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012437-00005",
+   "coltura": "Susino",
+   "colture": [
+    "susino"
+   ],
+   "gruppo": null,
+   "avversita": "ruggine (Tranzschelia pruni-spinosae) e cladosporiosi (Cladosporium carpophilum)",
+   "epoca": "da schiusura gemme fino a colorazione avanzata del frutto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,5 kg/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "(33 g/hl)",
+     "min": 33,
+     "max": 33,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "28 GIORNI prima della raccolta di susine",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Su tutte le drupacee, eseguire fino ad un massimo di 2 trattamenti preventivi all’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012437-00006",
+   "coltura": "Noce",
+   "colture": [
+    "noce"
+   ],
+   "gruppo": null,
+   "avversita": "antracnosi (Gnomonia leptostyla)",
+   "epoca": "da schiusura gemme fino al raggiungimento del 50% della dimensione finale dei frutti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,5 kg/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "(50 g/hl)",
+     "min": 50,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "58 GIORNI prima della raccolta di mandorle e noci",
+     "giorni": 58,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire fino ad un massimo di 2 trattamenti preventivi all’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 7 giorni per il noce",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012437-00007",
+   "coltura": "Mandorlo",
+   "colture": [
+    "mandorlo"
+   ],
+   "gruppo": null,
+   "avversita": "cancri e seccumi rameali (Fusicoccum amygdali e Cytospora spp.)",
+   "epoca": "in post-raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,7 kg/ha",
+     "min": 0.7,
+     "max": 0.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "(50 g/hl)",
+     "min": 50,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "58 GIORNI prima della raccolta di mandorle e noci",
+     "giorni": 58,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire fino ad un massimo di 2 trattamenti preventivi all’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012437-00008",
+   "coltura": "Mandorlo",
+   "colture": [
+    "mandorlo"
+   ],
+   "gruppo": null,
+   "avversita": "corineo (Coryneum beijerinckii), macchie fogliari rosse (Polystigma ochraceum) e cladosporiosi (Cladosporium carpophilum)",
+   "epoca": "da schiusura gemme fino al raggiungimento del 50% della dimensione finale dei frutti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,5 kg/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "(33 g/hl)",
+     "min": 33,
+     "max": 33,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "58 GIORNI prima della raccolta di mandorle e noci",
+     "giorni": 58,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire fino ad un massimo di 2 trattamenti preventivi all’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012437-00009",
+   "coltura": "Piccoli frutti (ribes rosso e ribes nero)",
+   "colture": [
+    "lampone",
+    "mora di rovo",
+    "ribes",
+    "mirtillo",
+    "uva spina"
+   ],
+   "gruppo": "piccoli frutti",
+   "avversita": "antracnosi (Gloeosporidiella ribis) e ruggine vescicolosa (Cronartium ribicola)",
+   "epoca": "dallo stadio di foglie distese fino alla formazione del 50% dei frutti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,7 kg/ha",
+     "min": 0.7,
+     "max": 0.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "(50 g/hl)",
+     "min": 50,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 GIORNI prima della raccolta di ribes",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire fino ad un massimo di 2 trattamenti preventivi all’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "di 10 giorni per i piccoli frutti",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  }
+ ],
+ "titolare": "BASF AGRICULTURAL SOLUTIONS ITALY S.R.L.",
+ "data_etichetta": "22/06/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 12437",
+ "etichetta_id": "46545",
+ "data_download": "2026-11-23"
+}

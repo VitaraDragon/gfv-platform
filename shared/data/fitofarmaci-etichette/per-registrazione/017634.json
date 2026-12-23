@@ -1,0 +1,87 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017634",
+ "nome_prodotto": "FRAXION®",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017634-00001",
+   "coltura": "Mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "dicotiledoni ed alcune specie di graminacee annuali",
+   "epoca": "post emergenza delle infestanti allo stadio da 2 a non oltre le 8 foglie della coltura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Mais: distribuire 1,5 litri di prodotto/ha in 200 –300 litri d’acqua.",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "E’ possibile effettuare un solo trattamento per ciclo colturale.",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017634-00002",
+   "coltura": "Mais dolce",
+   "colture": [
+    "mais dolce"
+   ],
+   "gruppo": null,
+   "avversita": "dicotiledoni ed alcune specie di graminacee annuali",
+   "epoca": "post emergenza delle infestanti allo stadio da 2 a non oltre le 8 foglie della coltura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Mais dolce:distribuire 0,75 litri di prodotto/ha in 200–300 litri d’acqua.",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "E’ possibile effettuare un solo trattamento per ciclo colturale.",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ALBAUGH TKI D.O.O",
+ "data_etichetta": "27/12/2023",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17634",
+ "etichetta_id": "41999",
+ "data_download": "2026-11-26"
+}

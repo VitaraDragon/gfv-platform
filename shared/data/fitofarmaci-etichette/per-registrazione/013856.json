@@ -1,0 +1,1209 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "013856",
+ "nome_prodotto": "COPRANTOL TRIO",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "013856-00001",
+   "coltura": "POMACEE (melo e pero e cotogno)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Cancri rameali (Nectria galligena, Sphaeropsis malorum, Phomopsis mali), Ticchiolatura (Venturia inaequalis, Venturia pirina) Muffa a circoli (Monilia fructigena), Colpo di fuoco batterico del pero (Erwinia amylovora)",
+   "epoca": "Trattamenti al bruno",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "6.6 – 8.25",
+     "min": 6.6,
+     "max": 8.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "(0.55)",
+     "min": 0.55,
+     "max": 0.55,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3 - 4",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "7 - 8",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013856-00002",
+   "coltura": "POMACEE (melo e pero e cotogno)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Cancri rameali (Nectria galligena, Sphaeropsis malorum, Phomopsis mali), Ticchiolatura (Venturia inaequalis, Venturia pirina) Muffa a circoli (Monilia fructigena), Colpo di fuoco batterico del pero (Erwinia amylovora)",
+   "epoca": "Dall’ingrossamento delle gemme alla comparsa dei mazzetti fiorali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "3.63 – 6.76",
+     "min": 3.63,
+     "max": 6.76,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "(0.30-0,45)",
+     "min": 0.3,
+     "max": 0.45,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 - 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "7 - 8",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013856-00003",
+   "coltura": "DRUPACEE (pesco, albicocco, ciliegio, susino)",
+   "colture": [
+    "pesco",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Bolla (Taphrina deformans), Cancro rameale (Fusicoccum amygdali), Corineo (Stigmina carpophila=Coryneum beijerinkii), Moniliosi (Monilia laxa, M. fructigena), Nerume o Cladosporiosi (Cladosporium carpophilum), Cilindrosporiosi del ciliegio (Cylindrosporium padi), Scopazzi del ciliegio (Taphrina cerasi), Bozzacchioni del susino (Taphrina pruni). Xanthomonas spp, Pseudomonas spp (azione collaterale)",
+   "epoca": "Trattamenti al bruno",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "5,5 – 8.36",
+     "min": 5.5,
+     "max": 8.36,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "(0.55-0.70)",
+     "min": 0.55,
+     "max": 0.7,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3 - 4",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "14 - 21",
+     "min": 14,
+     "max": 21,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013856-00004",
+   "coltura": "NESPOLO",
+   "colture": [
+    "nespolo"
+   ],
+   "gruppo": null,
+   "avversita": "Ticchiolatura (Fusicladium eriobotryae)",
+   "epoca": "Trattamenti al bruno",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "3.52 – 4.22",
+     "min": 3.52,
+     "max": 4.22,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "(0.35 )",
+     "min": 0.35,
+     "max": 0.35,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 - 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "7 - 8",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013856-00005",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Plasmopara viticola) ed escoriosi (Phomopsis viticola) Black-rot (Guignardia biwelli)",
+   "epoca": "Terza foglia distesa fino a pre-fioritura Chiusura del grappolo fino a inizio invaiatura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "3.3- 4.5",
+     "min": 3.3,
+     "max": 4.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "(0.33 – 0.45)",
+     "min": 0.33,
+     "max": 0.45,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "21 giorni prima della raccolta per vite.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3 - 5",
+     "numero": 5,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "7 - 8",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013856-00006",
+   "coltura": "OLIVO",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Occhio di pavone (Spilocaea oleaginea), Fumaggine (Capnodium spp.), Rogna (Pseudomonas syringae subsp. savastanoi),",
+   "epoca": "Da stasi a ripresa vegetativa Da inizio maturazione drupe a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "5 – 6",
+     "min": 5,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "(0.50 - 0.60)",
+     "min": 0.5,
+     "max": 0.6,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "14 giorni per cavoli, olivo;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3 - 4",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "7 - 8",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013856-00007",
+   "coltura": "AGRUMI",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Phytophthora spp. e fumaggine (Capnodium spp.)",
+   "epoca": "Pre-fioritura (dalla schiusura delle gemme fiorali)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "4.85 – 6.5",
+     "min": 4.85,
+     "max": 6.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "(0.48 - 0.65)",
+     "min": 0.48,
+     "max": 0.65,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3 - 4",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "7 - 8",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "013856-00008",
+   "coltura": "ACTINIDIA",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "Marciume del colletto (Phytophthora spp.), Alternaria (Alternaria alternata), Maculatura batterica (Pseudomonas viridiflava), Cancro batterico (Pseudomonas syringae pv, actinidiae)",
+   "epoca": "Da dormienza fino a ripresa vegetativa",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "8 – 8.5",
+     "min": 8,
+     "max": 8.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "(0.80 - 0.85)",
+     "min": 0.8,
+     "max": 0.85,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "1 - 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 - 14",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013856-00009",
+   "coltura": "FRUTTIFERI A GUSCIO (Noce, Nocciolo, Castagno, Mandorlo)",
+   "colture": [
+    "noce",
+    "nocciolo",
+    "castagno",
+    "mandorlo"
+   ],
+   "gruppo": null,
+   "avversita": "Mal dello stacco (Cytospora Corylicola), antracnosi del noce, Fersa del castagno (Mycosphaerella maculiformis). Attività collaterale contro: Macchie nere del noce (Xanthomonas campestris pv. juglandis), Necrosi batterica del nocciolo (Xanthomonas campestris pv. corylina), Cancro batterico del nocciolo (Pseudomonas syringae pv. avellanae)",
+   "epoca": "Trattamenti al bruno",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "4.5 – 4.75",
+     "min": 4.5,
+     "max": 4.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "(0.45 - 0.47)",
+     "min": 0.45,
+     "max": 0.47,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "2 - 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 - 8",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013856-00010",
+   "coltura": "FRUTTIFERI MINORI (piccoli frutti) (in campo)",
+   "colture": [
+    "lampone",
+    "mora di rovo",
+    "ribes",
+    "mirtillo",
+    "uva spina"
+   ],
+   "gruppo": "piccoli frutti",
+   "avversita": "Micosferella (Mycosphaerella rubi) e cancri corticali (Phomopsis cinerescens)",
+   "epoca": "Da dormienza fino a ripresa vegetativa",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "3.4 – 4.75",
+     "min": 3.4,
+     "max": 4.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "(0.42 - 0.47)",
+     "min": 0.42,
+     "max": 0.47,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "2 - 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 - 14",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "013856-00011",
+   "coltura": "FRAGOLA (in campo)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Vaiolatura (Mycosphaerella fragariae), Phytophthora spp. e Xanthomonas spp. (azione collaterale)",
+   "epoca": "Al trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "2.5 – 3.25",
+     "min": 2.5,
+     "max": 3.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "(0.25 – 0.32)",
+     "min": 0.25,
+     "max": 0.32,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "7 giorni per fragola, patata, cucurbitacee a buccia non commestibile;",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "3 - 4",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 - 8",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013856-00012",
+   "coltura": "POMODORO (in pieno campo ed in serra)",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora infestans), Marciume zonato (Phytophthora nicotianae var. parasitica) e Alternaria spp. Attività collaterale su batteriosi",
+   "epoca": "In vegetazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "3.5 - 4",
+     "min": 3.5,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "(0.35 - 0.40)",
+     "min": 0.35,
+     "max": 0.4,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "3 giorni per pomodoro da mensa;",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "pomodoro da mensa"
+    },
+    {
+     "pagina": 4,
+     "citazione": "10 giorni per pomodoro da industria;",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": "pomodoro da industria"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "3 - 4",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 - 8",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013856-00013",
+   "coltura": "MELANZANA (in pieno campo ed in serra)",
+   "colture": [
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Cancrena pedale (Phytophthora spp.), antracnosi (Colletotrichum coccodes). Attività collaterale su batteriosi.",
+   "epoca": "In vegetazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "3.25 – 4",
+     "min": 3.25,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "(0.32 - 0.4)",
+     "min": 0.32,
+     "max": 0.4,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per carciofo, melanzana, legumi, ortaggi a bulbo, cucurbitacee a buccia commestibile;",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "2 - 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 - 8",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013856-00014",
+   "coltura": "CUCURBITACEE A BUCCIA EDIBILE (in pieno campo ed in serra)",
+   "colture": [
+    "cucurbitacee a buccia edibile"
+   ],
+   "gruppo": null,
+   "avversita": "Pseudoperonospora cubensis, Colletotrichum lagenarium, Maculatura angolare (Pseudomonas syringae pv. lachrymans). .",
+   "epoca": "In vegetazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "2.8 – 4",
+     "min": 2.8,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "(0.35 - 0.40)",
+     "min": 0.35,
+     "max": 0.4,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per carciofo, melanzana, legumi, ortaggi a bulbo, cucurbitacee a buccia commestibile;",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "2 - 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 - 8",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013856-00015",
+   "coltura": "CUCURBITACEE A BUCCIA NON EDIBILE (in campo)",
+   "colture": [
+    "cucurbitacee a buccia non edibile"
+   ],
+   "gruppo": null,
+   "avversita": "Pseudoperonospora cubensis, Colletotrichum lagenarium. Maculatura angolare (Pseudomonas syringae pv. lachrymans).",
+   "epoca": "In vegetazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "2.8 – 4",
+     "min": 2.8,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "(0.35 - 0.4)",
+     "min": 0.35,
+     "max": 0.4,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "7 giorni per fragola, patata, cucurbitacee a buccia non commestibile;",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "2 – 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 - 8",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013856-00016",
+   "coltura": "ORTAGGI A STELO (in campo) carciofo, Asparago (intervenire dopo la raccolta dei turioni)",
+   "colture": [
+    "carciofo",
+    "asparago intervenire dopo la raccolta dei turioni",
+    "cardo",
+    "sedano",
+    "finocchio",
+    "asparago",
+    "porro"
+   ],
+   "gruppo": "ortaggi a stelo",
+   "avversita": "Peronospora (Bremia lactucae), Antracnosi (Ascochyta spp.) batteriosi (attività collaterale), Septoria apiicola,",
+   "epoca": "In vegetazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "2.10 – 4",
+     "min": 2.1,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "(0.35 - 0.4)",
+     "min": 0.35,
+     "max": 0.4,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per carciofo, melanzana, legumi, ortaggi a bulbo, cucurbitacee a buccia commestibile;",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "carciofo"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "3 - 4",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 - 8",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "013856-00017",
+   "coltura": "LEGUMI (Pisello, Pisello mangiatutto, Fagiolo, Fagiolino, Lenticchia) (in campo e serra), Ortaggi a bulbo e cavoli a infiorescenza (in campo)",
+   "colture": [
+    "pisello",
+    "pisello mangiatutto",
+    "fagiolo",
+    "fagiolino",
+    "lenticchia"
+   ],
+   "gruppo": "legumi",
+   "avversita": "Peronospora (Bremia lactucae, Peronospora schleideni, Peronospora pisi, Peronospora brassicae, Peronospora spp.,), Alternaria spp., antracnosi (Ascochyta spp. Colletotrichum spp.) batteriosi (attività collaterale),",
+   "epoca": "In vegetazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "2.10 – 4",
+     "min": 2.1,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "(0.35 - 0.4)",
+     "min": 0.35,
+     "max": 0.4,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per carciofo, melanzana, legumi, ortaggi a bulbo, cucurbitacee a buccia commestibile;",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "legumi, ortaggi a bulbo"
+    },
+    {
+     "pagina": 4,
+     "citazione": "14 giorni per cavoli, olivo;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": "cavoli a infiorescenza"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "2 - 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 - 8",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013856-00018",
+   "coltura": "Patata (in campo)",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora infestans) e Alternaria spp. Attività collaterale su Batteriosi.",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 4,
+     "citazione": "4 – 5.25",
+     "min": 4,
+     "max": 5.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 4,
+     "citazione": "(0.40-0.52)",
+     "min": 0.4,
+     "max": 0.52,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "7 giorni per fragola, patata, cucurbitacee a buccia non commestibile;",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "3 - 4",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 4,
+     "citazione": "7 - 8",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013856-00019",
+   "coltura": "Cipresso",
+   "colture": [
+    "cipresso"
+   ],
+   "gruppo": null,
+   "avversita": "Cancro del cipresso (Coryneum=Seiridium cardinale)",
+   "epoca": "Alla comparsa delle condizioni predisponenti allo sviluppo del patogeno",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 4,
+     "citazione": "3.8 – 4.8",
+     "min": 3.8,
+     "max": 4.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 4,
+     "citazione": "(0,48)",
+     "min": 0.48,
+     "max": 0.48,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "2 – 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 4,
+     "citazione": "7 - 8",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013856-00020",
+   "coltura": "Colture floreali (in campo e serra)",
+   "colture": [
+    "floreali"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora, Alternariosi. Attività collaterale su Batteriosi. Diplocarpon rosae",
+   "epoca": "Alla comparsa delle condizioni predisponenti allo sviluppo del patogeno",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 4,
+     "citazione": "1.35 - 2.25",
+     "min": 1.35,
+     "max": 2.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 4,
+     "citazione": "(0.23)",
+     "min": 0.23,
+     "max": 0.23,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 4,
+     "citazione": "2 - 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 4,
+     "citazione": "7 - 8",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "GOWAN ITALIA S.R.L.",
+ "data_etichetta": "06/06/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 13856",
+ "etichetta_id": "44683",
+ "data_download": "2026-11-26"
+}

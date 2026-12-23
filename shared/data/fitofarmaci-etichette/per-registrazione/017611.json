@@ -1,0 +1,73 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017611",
+ "nome_prodotto": "POTCLEAN ULTRA 1G",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017611-00001",
+   "coltura": "Colture ornamentali di alberi e arbusti: Colture in contenitore posto in serra o pieno campo",
+   "colture": [
+    "colture ornamentali di alberi",
+    "arbusti",
+    "colture in contenitore posto"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza delle infestanti in post-trapianto o post-emergenza della coltura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "massimo una volta per stagione nelle colture e alle dosi riportate di seguito.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017611-00002",
+   "coltura": "Colture forestali di alberi e arbusti: Colture in contenitore posto in serra o pieno campo",
+   "colture": [
+    "colture forestali di alberi",
+    "arbusti",
+    "colture in contenitore posto"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza delle infestanti in post-trapianto o post-emergenza della coltura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "massimo una volta per stagione nelle colture e alle dosi riportate di seguito.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ICL ITALIA TREVISO S.R.L.",
+ "data_etichetta": "24/03/2023",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17611",
+ "etichetta_id": "40891",
+ "data_download": "2026-12-15"
+}

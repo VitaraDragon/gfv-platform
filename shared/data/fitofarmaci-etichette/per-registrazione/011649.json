@@ -1,0 +1,543 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "011649",
+ "nome_prodotto": "Command® 36 CS",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "011649-00001",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Intervenire dopo la rincalzatura, su coltura completamente ricoperta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 0,25-0,3 l/ha.",
+     "min": 0.25,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "Ridurre la dose a 0,2 l/ha in caso di suoli leggeri e privi di sostanza organica e sulle varietà precoci Agata e Seglinde.",
+     "min": 0.2,
+     "max": 0.2,
+     "unita": "l/ha",
+     "condizione": "suoli leggeri e privi di sostanza organica e varietà precoci"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 60 giorni prima della raccolta per patata e carota",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per tutte le colture escluso lo zucchino e il peperone (trapiantato) è possibile una sola applicazione nell’arco dell’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011649-00002",
+   "coltura": "Carota",
+   "colture": [
+    "carota"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza della coltura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 0,2-0,3 l/ha.",
+     "min": 0.2,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 60 giorni prima della raccolta per patata e carota",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per tutte le colture escluso lo zucchino e il peperone (trapiantato) è possibile una sola applicazione nell’arco dell’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011649-00003",
+   "coltura": "Peperone",
+   "colture": [
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare Command® 36 CS subito dopo il trapianto alla dose di 0,4-0,6 l/ha.",
+     "min": 0.4,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": "coltura trapiantata"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Trattamento frazionato: intervenire subito dopo il trapianto alla dose di 0,3-0,4 l/ha.",
+     "min": 0.3,
+     "max": 0.4,
+     "unita": "l/ha",
+     "condizione": "trattamento frazionato - primo intervento"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Ripetere il trattamento alla ricomparsa delle plantule delle infestanti (foglie cotiledonari) alla dose di 0,3–0,4 l/ha.",
+     "min": 0.3,
+     "max": 0.4,
+     "unita": "l/ha",
+     "condizione": "trattamento frazionato - secondo intervento"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011649-00004",
+   "coltura": "Fagiolino",
+   "colture": [
+    "fagiolino"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza della coltura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 0,2-0,3 l/ha.",
+     "min": 0.2,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per tutte le colture escluso lo zucchino e il peperone (trapiantato) è possibile una sola applicazione nell’arco dell’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011649-00005",
+   "coltura": "Fagiolo, Pisello, Pisello proteico, Favino",
+   "colture": [
+    "fagiolo",
+    "pisello",
+    "pisello proteico",
+    "favino"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Intervenire in pre-emergenza alla dose di 0,3 l/ha.",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "Ridurre la dose a 0,2 l/ha in presenza di terreni leggeri o poveri di sostanza organica",
+     "min": 0.2,
+     "max": 0.2,
+     "unita": "l/ha",
+     "condizione": "terreni leggeri o poveri di sostanza organica"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per tutte le colture escluso lo zucchino e il peperone (trapiantato) è possibile una sola applicazione nell’arco dell’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011649-00006",
+   "coltura": "Ceci, Cicerchie, Lenticchie, Lupini, Lupinella, Veccia",
+   "colture": [
+    "cece",
+    "cicerchia",
+    "lenticchia",
+    "lupino",
+    "veccia",
+    "lupinella"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 0,2 l/ha.",
+     "min": 0.2,
+     "max": 0.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per tutte le colture escluso lo zucchino e il peperone (trapiantato) è possibile una sola applicazione nell’arco dell’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011649-00007",
+   "coltura": "Zucchino",
+   "colture": [
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 0,3-0,5 l/ha.",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": "coltura a semina diretta"
+    },
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 0,4-0,5 l/ha.",
+     "min": 0.4,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": "coltura trapiantata, pre-trapianto"
+    },
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 0,3–0,4 l/ha.",
+     "min": 0.3,
+     "max": 0.4,
+     "unita": "l/ha",
+     "condizione": "su colture seminate o trapiantate, in atto"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "e 40 giorni prima della raccolta per lo zucchino.",
+     "giorni": 40,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Complessivamente nel programma di intervento si può impiegare 2 volte nell’arco dell’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011649-00008",
+   "coltura": "Finocchio",
+   "colture": [
+    "finocchio"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 0,3 l/ha.",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": "coltura a semina diretta"
+    },
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 0,3–0,35 l/ha.",
+     "min": 0.3,
+     "max": 0.35,
+     "unita": "l/ha",
+     "condizione": "coltura trapiantata, pre-trapianto"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per tutte le colture escluso lo zucchino e il peperone (trapiantato) è possibile una sola applicazione nell’arco dell’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011649-00009",
+   "coltura": "Soia",
+   "colture": [
+    "soia"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza della coltura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 0,3-0,4 l/ha.",
+     "min": 0.3,
+     "max": 0.4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per tutte le colture escluso lo zucchino e il peperone (trapiantato) è possibile una sola applicazione nell’arco dell’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011649-00010",
+   "coltura": "Mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza della coltura e delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 0,25-0,3 l/ha.",
+     "min": 0.25,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per tutte le colture escluso lo zucchino e il peperone (trapiantato) è possibile una sola applicazione nell’arco dell’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011649-00011",
+   "coltura": "Riso",
+   "colture": [
+    "riso"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Semina in asciutta: 0,7 l/ha in pre-emergenza della coltura e delle infestanti",
+     "min": 0.7,
+     "max": 0.7,
+     "unita": "l/ha",
+     "condizione": "semina in asciutta"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Pre-semina: intervenire con Command® 36 CS alla dose di 0,7-1 l/ha.",
+     "min": 0.7,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "pre-semina"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Post-emergenza precoce della coltura: (entro 1-2 foglie vere del riso) alla dose di 0,5-0,7 l/ha.",
+     "min": 0.5,
+     "max": 0.7,
+     "unita": "l/ha",
+     "condizione": "post-emergenza precoce"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per tutte le colture escluso lo zucchino e il peperone (trapiantato) è possibile una sola applicazione nell’arco dell’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011649-00012",
+   "coltura": "Tabacco",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "post-trapianto della coltura (entro due/tre giorni) prima della nascita delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 0,5 litri/ha sulla fila (circa 50 cm)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": "sulla fila (circa 50 cm)"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per tutte le colture escluso lo zucchino e il peperone (trapiantato) è possibile una sola applicazione nell’arco dell’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "FMC AGRO ITALIA S.R.L.",
+ "data_etichetta": "27/06/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 11649",
+ "etichetta_id": "44875",
+ "data_download": "2026-11-25"
+}

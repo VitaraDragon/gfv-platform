@@ -1,0 +1,185 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016950",
+ "nome_prodotto": "MANAMID® 100 SC",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016950-00001",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Plasmopara viticola)",
+   "epoca": "BBCH 11-89 (da prefioritura a maturazione)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,9-1,1 L/ha",
+     "min": 0.9,
+     "max": 1.1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 7 giorni prima del raccolto per patata, 3 giorni su pomodoro in serra ed in pieno campo, 21 su vite.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "N° max trattamenti anno 4",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "8-10 a dose minima",
+     "min": 8,
+     "max": 10,
+     "condizione": "a dose minima"
+    },
+    {
+     "pagina": 1,
+     "citazione": "12-14 a dose max",
+     "min": 12,
+     "max": 14,
+     "condizione": "a dose max"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016950-00002",
+   "coltura": "POMODORO (da industria e mensa) in pieno campo e serra",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophtora infestans)",
+   "epoca": "BBCH 12-89 (da prefioritura a maturazione)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,8 L/ha",
+     "min": 0.8,
+     "max": 0.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni su pomodoro in serra ed in pieno campo",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "N° max trattamenti anno 6",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7-10",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016950-00003",
+   "coltura": "PATATA",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophtora infestans)",
+   "epoca": "BBCH 12-89 (da sviluppo fogliare a pre-raccolta)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,8 L/ha",
+     "min": 0.8,
+     "max": 0.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 7 giorni prima del raccolto per patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "N° max trattamenti anno 6",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "5-7 (fino a 10 in caso di basso rischio)",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "5-7 (fino a 10 in caso di basso rischio)",
+     "min": 5,
+     "max": 10,
+     "condizione": "in caso di basso rischio"
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "MANICA S.P.A.",
+ "data_etichetta": "16/01/2020",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16950",
+ "etichetta_id": "34771",
+ "data_download": "2026-12-08"
+}

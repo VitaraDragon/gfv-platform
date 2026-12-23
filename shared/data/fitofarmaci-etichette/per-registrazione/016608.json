@@ -1,0 +1,908 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016608",
+ "nome_prodotto": "FOSIKA",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016608-00001",
+   "coltura": "Vite da tavola e da vino",
+   "colture": [
+    "vite da tavola",
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Plasmopara viticola)",
+   "epoca": "a partire dal termine dello sviluppo delle foglie (BBCH > 20) e proseguirli ad intervalli di 10 giorni fino in prossimità della raccolta.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 0,75-2,5 L/ha",
+     "min": 0.75,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "corrispondenti a 250 ml/hL di prodotto",
+     "min": 250,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "15 GIORNI PRIMA DELLA RACCOLTA PER VITE",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo di trattamenti consentiti per anno: 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "proseguirli ad intervalli di 10 giorni fino in prossimità della raccolta.",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016608-00002",
+   "coltura": "POMACEE (melo, pero, cotogno, nespolo, nespolo del Giappone)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Ticchiolatura (Venturia inaequalis, Venturia pyrina)",
+   "epoca": "a partire dalla fine della fioritura fino alla maturazione dei frutti (BBCH 69-81)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 0,75-2,5 L/ha",
+     "min": 0.75,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "corrispondenti a 250 ml/hL di prodotto",
+     "min": 250,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "35 GIORNI PRIMA DELLA RACCOLTA PER POMACEE",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo di trattamenti consentiti per anno: 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 5 giorni.",
+     "min": 5,
+     "max": 5,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016608-00003",
+   "coltura": "PERO",
+   "colture": [
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Maculatura bruna del Pero (Stemphylium vesicarium)",
+   "epoca": "a partire dalla fine della fioritura e proseguirli ad intervalli di 5-7 giorni fino alla maturazione dei frutti (BBCH 69-81).",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 0,75-2,5 L/ha",
+     "min": 0.75,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "corrispondenti a 250 ml/hL di prodotto",
+     "min": 250,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "35 GIORNI PRIMA DELLA RACCOLTA PER POMACEE",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo di trattamenti consentiti per anno: 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "proseguirli ad intervalli di 5-7 giorni",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016608-00004",
+   "coltura": "AGRUMI (arancio, pompelmo, limone, mandarino, pomelo, limetta, cedro, arancio amaro, bergamotto)",
+   "colture": [
+    "arancio",
+    "pompelmo",
+    "limone",
+    "mandarino",
+    "pomelo",
+    "limetta",
+    "cedro",
+    "arancio amaro",
+    "bergamotto"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Peronospora (Phytophthora spp.)",
+   "epoca": "a partire dal termine di accrescimento dei germogli (BBCH > 40), e proseguirli ad intervalli di 20 giorni fino in prossimità della raccolta.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 1,5-7,5 L/ha",
+     "min": 1.5,
+     "max": 7.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "corrispondenti a 150-250 ml/hL di prodotto",
+     "min": 150,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "15 GIORNI PRIMA DELLA RACCOLTA PER VITE, AGRUMI, OLIVO",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo di trattamenti consentiti per anno: 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "proseguirli ad intervalli di 20 giorni fino in prossimità della raccolta.",
+     "min": 20,
+     "max": 20,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016608-00005",
+   "coltura": "Olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Occhio di pavone (Cycloconium oleaginum)",
+   "epoca": "effettuare un trattamento in inverno e due trattamenti in primavera distanziati di 10 giorni. Iniziare i trattamenti a partire dal termine dello sviluppo delle prime foglie (BBCH > 20).",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 1,2-2,5 L/ha",
+     "min": 1.2,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "corrispondenti a 150-250 ml/hL di prodotto",
+     "min": 150,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "15 GIORNI PRIMA DELLA RACCOLTA PER VITE, AGRUMI, OLIVO",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo di trattamenti consentiti per anno: 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "due trattamenti in primavera distanziati di 10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016608-00006",
+   "coltura": "LATTUGHE E INSALATE (lattughe, dolcetta/valerianella/gallinella, scarola/indivia a foglie larghe, crescione e altri germogli e gemme, barbarea, rucola, senape juncea, prodotti baby leaf comprese le brassicacee), ERBE FRESCHE E FIORI COMMESTIBILI (cerfoglio, erba cipollina, foglie di sedano, prezzemolo, salvia, rosmarino, timo, basilico e fiori commestibili, foglie di alloro/lauro, dragoncello)",
+   "colture": [
+    "lattuga",
+    "erbe fresche",
+    "fiori commestibili",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "Peronospora (Bremia lactucae)",
+   "epoca": "a partire dalla comparsa della 2° foglia e proseguirli ad intervalli di 10 giorni fino in prossimità della raccolta (BBCH 12-49).",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 0,45-2,5 L/ha",
+     "min": 0.45,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "corrispondenti a 150-250 ml/hL di prodotto",
+     "min": 150,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "15 GIORNI PRIMA DELLA RACCOLTA PER VITE, AGRUMI, OLIVO, LATTUGHE E INSALATE, ERBE FRESCHE E FIORI COMMESTIBILI",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo di trattamenti consentiti per anno: 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "proseguirli ad intervalli di 10 giorni fino in prossimità della raccolta",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "016608-00007",
+   "coltura": "CACHI",
+   "colture": [
+    "kaki"
+   ],
+   "gruppo": null,
+   "avversita": "Alternaria (Alternaria alternata)",
+   "epoca": "a partire da quando i frutti raggiungono il 60% della dimensione finale e proseguirli ad intervalli di 15 giorni fino in prossimità della raccolta (BBCH 76-89).",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 2,5 L/ha",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "corrispondenti a 150-250 ml/hL di prodotto",
+     "min": 150,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "20 GIORNI PRIMA DELLA RACCOLTA PER CACHI",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo di trattamenti consentiti per anno: 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "proseguirli ad intervalli di 15 giorni fino in prossimità della raccolta",
+     "min": 15,
+     "max": 15,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016608-00008",
+   "coltura": "AVOCADO",
+   "colture": [
+    "avocado"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora cinnamomi)",
+   "epoca": "in tarda primavera/estate. Effettuare il 1° trattamento dall'inizio della fioritura alla caduta dei petali (BBCH 59-67); il 2° trattamento da quando il frutto ha una pezzatura di 10 mm fino ad acquisire il 50% della sua dimensione finale (BBC 71-75); il 3° trattamento da quando il frutto acquisisce il 50% della sua dimensione finale fino alla maturazione (BBC 75-85).",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 3,75 L/ha",
+     "min": 3.75,
+     "max": 3.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "corrispondenti a 150-250 ml/hL di prodotto",
+     "min": 150,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "15 GIORNI PRIMA DELLA RACCOLTA PER ... AVOCADO",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di trattamenti consentiti per anno: 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016608-00009",
+   "coltura": "FRUTTI DI PIANTE ARBUSTIVE, PICCOLA FRUTTA E BACCHE: more di rovo, lamponi (rossi e gialli), ribes a grappoli (nero, rosso e bianco), uva spina (verde, rossa e gialla), mirtilli, azzeruolo, sambuco",
+   "colture": [
+    "frutti di piante arbustive",
+    "piccola frutta",
+    "mora di rovo",
+    "lampone",
+    "ribes",
+    "uva spina",
+    "mirtillo",
+    "azzeruolo",
+    "sambuco"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora spp.)",
+   "epoca": "a partire da quando i tralci raggiungono il 30% della dimensione finale e proseguirli ad intervalli di 10 giorni fino in prossimità della raccolta (BBCH 33-69).",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 0,45-2,5 L/ha",
+     "min": 0.45,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "corrispondenti a 150-250 ml/hL di prodotto",
+     "min": 150,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 GIORNI PRIMA DELLA RACCOLTA PER FRAGOLA E FRUTTI DI PIANTE ARBUSTIVE, PICCOLA FRUTTA E BACCHE",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di trattamenti consentiti per anno: 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "proseguirli ad intervalli di 10 giorni fino in prossimità della raccolta",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016608-00010",
+   "coltura": "ANANAS",
+   "colture": [
+    "ananas"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora nicotianae, Phytophthora cinnamomi)",
+   "epoca": "dalla comparsa della 10° foglia e proseguirli ad intervalli di 20 giorni fino alla completa formazione del frutto (BBCH 10-79).",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 6,0 L/ha, distribuiti con volumi d’acqua di 3000-4000 L/ha.",
+     "min": 6,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "ed un secondo tramite applicazioni fogliari 1 mese dopo il trapianto (BBCH 05-10) alla dose di 6,0 L/ha",
+     "min": 6,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": "secondo trattamento tramite applicazioni fogliari 1 mese dopo il trapianto"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "primo trattamento per immersione durante il trapianto alla dose di 150 ml/hl",
+     "min": 150,
+     "max": 150,
+     "unita": "ml/hl",
+     "condizione": "primo trattamento per immersione durante il trapianto"
+    },
+    {
+     "pagina": 2,
+     "citazione": "corrispondenti a 150 ml/hL",
+     "min": 150,
+     "max": 150,
+     "unita": "ml/hl",
+     "condizione": "secondo trattamento tramite applicazioni fogliari 1 mese dopo il trapianto"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 GIORNI PRIMA DELLA RACCOLTA PER ANANAS",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di trattamenti consentiti per anno: 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "proseguirli ad intervalli di 20 giorni fino alla completa formazione del frutto",
+     "min": 20,
+     "max": 20,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016608-00011",
+   "coltura": "PATATA",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora infestans)",
+   "epoca": "a partire dalla comparsa della 2° foglia e proseguirli ad intervalli di 10 giorni fino alla maturazione dei tuberi (BBCH 12-49).",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 2,5 L/ha",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "corrispondenti a 150-250 ml/hL di prodotto",
+     "min": 150,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "15 GIORNI PRIMA DELLA RACCOLTA PER ... PATATA",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di trattamenti consentiti per anno: 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "proseguirli ad intervalli di 10 giorni fino alla maturazione dei tuberi",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016608-00012",
+   "coltura": "POMODORO e MELANZANA (in serra)",
+   "colture": [
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora infestans)",
+   "epoca": "a partire dalla comparsa della 2° foglia e proseguirli ad intervalli di 10 giorni fino alla maturazione dei frutti (BBCH 12-89).",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 0,45-2,5 L/ha",
+     "min": 0.45,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "corrispondenti a 150-250 ml/hL di prodotto",
+     "min": 150,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "15 GIORNI PRIMA DELLA RACCOLTA PER ... POMODORO, MELANZANA",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di trattamenti consentiti per anno: 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "proseguirli ad intervalli di 10 giorni fino alla maturazione dei frutti",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016608-00013",
+   "coltura": "PEPERONE (in serra)",
+   "colture": [
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora capsici)",
+   "epoca": "a partire dalla comparsa della 2° foglia e proseguirli ad intervalli di 10 giorni fino alla maturazione dei frutti (BBCH 12-89).",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 0,45-2,5 L/ha",
+     "min": 0.45,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "corrispondenti a 150-250 ml/hL di prodotto",
+     "min": 150,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "15 GIORNI PRIMA DELLA RACCOLTA PER ... PEPERONE",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di trattamenti consentiti per anno: 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "proseguirli ad intervalli di 10 giorni fino alla maturazione dei frutti",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016608-00014",
+   "coltura": "FRAGOLA (in serra)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora sp.)",
+   "epoca": "a partire dalla comparsa della 2° foglia e proseguirli ad intervalli di 10 giorni fino a quando i primi frutti acquisiscono il colore caratteristico della varietà (BBCH 12-89).",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 0,45-2,5 L/ha",
+     "min": 0.45,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "corrispondenti a 150-250 ml/hL di prodotto",
+     "min": 150,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 GIORNI PRIMA DELLA RACCOLTA PER FRAGOLA",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di trattamenti consentiti per anno: 3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "proseguirli ad intervalli di 10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SUSTAINABLE AGRO SOLUTIONS S.A.U",
+ "data_etichetta": "28/08/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16608",
+ "etichetta_id": "46770",
+ "data_download": "2026-11-27"
+}

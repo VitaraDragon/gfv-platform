@@ -1,0 +1,647 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "014846",
+ "nome_prodotto": "AVALON 250 EW",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "014846-00001",
+   "coltura": "Frumento, Segale",
+   "colture": [
+    "frumento",
+    "segale"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio, Ruggini, Fusarium, Septoria, malattie del piede",
+   "epoca": "fase di accestimento/levata, inizio levata-spigatura, piena fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Intervenire alla dose di 1 l/ha (frumento e segale)",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "1000",
+     "min": 1000,
+     "max": 1000,
+     "unita": "ml/ha",
+     "condizione": "Dose max"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "250",
+     "min": 250,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": "Dose max"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "- 35 giorni per frumento e segale;",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Frumento, Segale 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014846-00002",
+   "coltura": "Orzo, Avena",
+   "colture": [
+    "orzo",
+    "avena"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio, Ruggini, Fusarium, Septoria, malattie del piede",
+   "epoca": "fase di accestimento/levata, inizio levata-spigatura, piena fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "o di 865 ml/ha (orzo e avena)",
+     "min": 865,
+     "max": 865,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "215",
+     "min": 215,
+     "max": 215,
+     "unita": "ml/hl",
+     "condizione": "Dose max"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "- sospendere i trattamenti a fine fioritura per orzo e avena.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": "fine fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Orzo, Avena 1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014846-00003",
+   "coltura": "Melo",
+   "colture": [
+    "melo"
+   ],
+   "gruppo": null,
+   "avversita": "Ticchiolatura, Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "800",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/ha",
+     "condizione": "Dose max ticchiolatura"
+    },
+    {
+     "pagina": 2,
+     "citazione": "1000",
+     "min": 1000,
+     "max": 1000,
+     "unita": "ml/ha",
+     "condizione": "Dose max oidio"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Contro ticchiolatura (Ventura inaequalis, Venturia pirina) alla dose 50 ml/hl",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": "ticchiolatura"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Contro mal bianco del melo (Podosphaera leucotricha) alla dose di 50-80 ml/hl.",
+     "min": 50,
+     "max": 80,
+     "unita": "ml/hl",
+     "condizione": "mal bianco"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "- 60 giorni per pero e melo;",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Melo, Pero, Albicocco, Pesco e Nettarino 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "trattamenti preventivi ogni 6-8 giorni fino alle fasi di frutto noce",
+     "min": 6,
+     "max": 8,
+     "condizione": "fino alle fasi di frutto noce"
+    },
+    {
+     "pagina": 2,
+     "citazione": "successivamente ogni 10 -15 giorni",
+     "min": 10,
+     "max": 15,
+     "condizione": "successivamente"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014846-00004",
+   "coltura": "Pero",
+   "colture": [
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Ticchiolatura, Maculatura bruna",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "800",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/ha",
+     "condizione": "Dose max ticchiolatura"
+    },
+    {
+     "pagina": 2,
+     "citazione": "1000",
+     "min": 1000,
+     "max": 1000,
+     "unita": "ml/ha",
+     "condizione": "Dose max maculatura bruna"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Contro ticchiolatura (Ventura inaequalis, Venturia pirina) alla dose 50 ml/hl",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": "ticchiolatura"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Contro maculatura bruna del pero (Stemphylium vesicarium) alla dose di 80 ml/hl.",
+     "min": 80,
+     "max": 80,
+     "unita": "ml/hl",
+     "condizione": "maculatura bruna"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "- 60 giorni per pero e melo;",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Melo, Pero, Albicocco, Pesco e Nettarino 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014846-00005",
+   "coltura": "Albicocco, Nettarino, Pesco",
+   "colture": [
+    "albicocco",
+    "nettarina",
+    "pesco"
+   ],
+   "gruppo": null,
+   "avversita": "Monilia spp., Botrytis cinerea, mal bianco, ruggine",
+   "epoca": "a cavallo della fioritura, pre-raccolta, post-scamiciatura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1000",
+     "min": 1000,
+     "max": 1000,
+     "unita": "ml/ha",
+     "condizione": "Dose max"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "1-2 trattamenti a cavallo della fioritura 50-80 ml/hl.",
+     "min": 50,
+     "max": 80,
+     "unita": "ml/hl",
+     "condizione": "a cavallo della fioritura"
+    },
+    {
+     "pagina": 2,
+     "citazione": "1-2 trattamenti in pre-raccolta a distanza di 7 giorni tra loro alla dose di 50-80 ml/hl.",
+     "min": 50,
+     "max": 80,
+     "unita": "ml/hl",
+     "condizione": "in pre-raccolta"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Contro mal bianco (Sphaerotheca pannosa) alla dose di 50-80 ml/hl.",
+     "min": 50,
+     "max": 80,
+     "unita": "ml/hl",
+     "condizione": "mal bianco"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Contro ruggine (Tranzschelia pruni spinosa) 1 o 2 trattamenti preventivi a distanza di 7 giorni tra loro alla dose di 50 ml/hl.",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": "ruggine"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "- 7 giorni per carciofo, melone, pesco e nettarino, albicocco;",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Intervenire al massimo due volte dopo la scamiciatura.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "dopo la scamiciatura"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Melo, Pero, Albicocco, Pesco e Nettarino 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "1-2 trattamenti in pre-raccolta a distanza di 7 giorni tra loro",
+     "min": 7,
+     "max": 7,
+     "condizione": "pre-raccolta"
+    },
+    {
+     "pagina": 2,
+     "citazione": "1 o 2 trattamenti preventivi a distanza di 7 giorni tra loro",
+     "min": 7,
+     "max": 7,
+     "condizione": "ruggine"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014846-00006",
+   "coltura": "Vite da vino",
+   "colture": [
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Uncinula necator)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "400",
+     "min": 400,
+     "max": 400,
+     "unita": "ml/ha",
+     "condizione": "Dose max"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 40 ml/hl ogni 10-14 giorni",
+     "min": 40,
+     "max": 40,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "- 30 giorni per vite da vino;",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Vite da vino 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 40 ml/hl ogni 10-14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014846-00007",
+   "coltura": "Carciofo, Melone, Zucchino, Aglio, Peperone",
+   "colture": [
+    "carciofo",
+    "melone",
+    "zucchino",
+    "aglio",
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio, ruggini",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Contro ruggine dell’aglio (Puccinia allii) intervenire alla dose di 500 ml/ha.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": "ruggine dell'aglio"
+    },
+    {
+     "pagina": 2,
+     "citazione": "500",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": "Dose max"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire con intervallo di 7-10 giorni alla dose di 50 ml/hl.",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": "oidio"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "- 3 giorni prima del raccolto per pomodoro, peperone e zucchino;",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "peperone e zucchino"
+    },
+    {
+     "pagina": 3,
+     "citazione": "- 7 giorni per carciofo, melone, pesco e nettarino, albicocco;",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "carciofo, melone"
+    },
+    {
+     "pagina": 3,
+     "citazione": "- 21 giorni per aglio;",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": "aglio"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Carciofo, Melone, Zucchino, Aglio, Peperone 4",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire con intervallo di 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014846-00008",
+   "coltura": "Pomodoro",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe spp., Leveillula taurica)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1000",
+     "min": 1000,
+     "max": 1000,
+     "unita": "ml/ha",
+     "condizione": "Dose max"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire con intervallo di 7-10 giorni alla dose di 60-100 ml/hl.",
+     "min": 60,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "- 3 giorni prima del raccolto per pomodoro, peperone e zucchino;",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Pomodoro 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire con intervallo di 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014846-00009",
+   "coltura": "Tappeti erbosi",
+   "colture": [
+    "tappeti erbosi"
+   ],
+   "gruppo": "tappeti erbosi",
+   "avversita": "Microdochium nivale, Sclerotinia homeocarpa, Rhizoctonia solani",
+   "epoca": "alla comparsa dei primi sintomi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alle dosi di 1500-2000 ml/ha",
+     "min": 1500,
+     "max": 2000,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "250",
+     "min": 250,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": "Dose max"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Tappeti erbosi 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "successivamente 10-20 giorni in funzione dell’andamento epidemico.",
+     "min": 10,
+     "max": 20,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "CHEMIA S.P.A.",
+ "data_etichetta": "29/10/2021",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 14846",
+ "etichetta_id": "37828",
+ "data_download": "2026-12-15"
+}

@@ -1,0 +1,843 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "014699",
+ "nome_prodotto": "GEOXE",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "014699-00001",
+   "coltura": "VITE (pieno campo)",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Muffa grigia (Botrytis cinerea)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0,100",
+     "min": 0.1,
+     "max": 0.1,
+     "unita": "kg/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "vite (da vino): 21 giorni;",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": "vite (da vino)"
+    },
+    {
+     "pagina": 2,
+     "citazione": "vite (da tavola), lattughe e insalate, spinacio, erbe fresche, pesco, albicocco, susino, ciliegio: 7 giorni;",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "vite (da tavola)"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 1 trattamento quando sono previsti due trattamenti.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": "quando sono previsti due trattamenti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 trattamenti quando sono previsti più di tre trattamenti",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "quando sono previsti più di tre trattamenti"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "21 giorni",
+     "min": 21,
+     "max": 21,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014699-00002",
+   "coltura": "MELO e PERO (pieno campo)",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Malattie da conservazione (Gloeosporium spp., Penicillium spp., Alternaria spp., Botrytis cinerea) Stemfiliosi ed Alternariosi (Stemphylium spp. e Alternaria spp.)",
+   "epoca": "da frutto-noce a pre-raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,45",
+     "min": 0.45,
+     "max": 0.45,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0,03",
+     "min": 0.03,
+     "max": 0.03,
+     "unita": "kg/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "melo e pero, fragola, pomodoro, peperone, cucurbitacee e mirtillo: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 trattamenti da frutto-noce a pre-raccolta",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014699-00003",
+   "coltura": "MELO (pieno campo)",
+   "colture": [
+    "melo"
+   ],
+   "gruppo": null,
+   "avversita": "Glomerella (Colletotrichum sp.)",
+   "epoca": "da frutto-noce a pre-raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,45",
+     "min": 0.45,
+     "max": 0.45,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0,03",
+     "min": 0.03,
+     "max": 0.03,
+     "unita": "kg/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "melo e pero, fragola, pomodoro, peperone, cucurbitacee e mirtillo: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 trattamenti da frutto-noce a pre-raccolta",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014699-00004",
+   "coltura": "FRAGOLA (pieno campo e serra)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite Botrytis cinerea",
+   "epoca": "da inizio fioritura alla raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,5",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0,05",
+     "min": 0.05,
+     "max": 0.05,
+     "unita": "kg/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "melo e pero, fragola, pomodoro, peperone, cucurbitacee e mirtillo: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 trattamenti da inizio fioritura alla raccolta",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014699-00005",
+   "coltura": "POMODORO (serra)",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite Botrytis cinerea",
+   "epoca": "da fioritura alla raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,5",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0,05",
+     "min": 0.05,
+     "max": 0.05,
+     "unita": "kg/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "melo e pero, fragola, pomodoro, peperone, cucurbitacee e mirtillo: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 trattamenti da fioritura alla raccolta",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014699-00006",
+   "coltura": "PEPERONE (serra)",
+   "colture": [
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite Botrytis cinerea",
+   "epoca": "da pre-fioritura alla raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,5",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0,05",
+     "min": 0.05,
+     "max": 0.05,
+     "unita": "kg/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "melo e pero, fragola, pomodoro, peperone, cucurbitacee e mirtillo: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 trattamenti da pre-fioritura alla raccolta",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014699-00007",
+   "coltura": "CUCURBITACEE (CETRIOLO, CETRIOLINO e ZUCCHINO) (serra)",
+   "colture": [
+    "cetriolo",
+    "cetriolino",
+    "zucchino"
+   ],
+   "gruppo": "cucurbitacee",
+   "avversita": "Botrite Botrytis cinerea",
+   "epoca": "da inizio fioritura a sviluppo completo dei frutti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,5",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0,05",
+     "min": 0.05,
+     "max": 0.05,
+     "unita": "kg/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "melo e pero, fragola, pomodoro, peperone, cucurbitacee e mirtillo: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 trattamenti da inizio fioritura a sviluppo completo dei frutti",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014699-00008",
+   "coltura": "TACCOLA PISELLO FRESCO SENZA BACCELLO CECE (pieno campo)",
+   "colture": [
+    "taccola pisello fresco senza baccello cece"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite (Botrytis cinerea) Sclerotinia (Sclerotinia spp)",
+   "epoca": "da pre fioritura a sviluppo completo del baccello",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,75",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0,09",
+     "min": 0.09,
+     "max": 0.09,
+     "unita": "kg/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "taccola, pisello fresco senza baccello, cece, fagiolino: 14 giorni;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 2 trattamenti da pre fioritura a sviluppo completo del baccello",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014699-00009",
+   "coltura": "FAGIOLINO (pieno campo)",
+   "colture": [
+    "fagiolino"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite (Botrytis cinerea) Sclerotinia (Sclerotinia spp)",
+   "epoca": "da pre fioritura a sviluppo completo del baccello",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,75",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0,09",
+     "min": 0.09,
+     "max": 0.09,
+     "unita": "kg/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "taccola, pisello fresco senza baccello, cece, fagiolino: 14 giorni;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 2 trattamenti da pre fioritura a sviluppo completo del baccello",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014699-00010",
+   "coltura": "LATTUGHE E INSALATE, SPINACIO, ERBE FRESCHE (pieno campo e serra)",
+   "colture": [
+    "lattuga",
+    "spinacio",
+    "erbe fresche",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "Botrite (Botrytis cinerea) Sclerotinia (Sclerotinia spp)",
+   "epoca": "da prima foglia vera alla raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,5",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0,05",
+     "min": 0.05,
+     "max": 0.05,
+     "unita": "kg/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "vite (da tavola), lattughe e insalate, spinacio, erbe fresche, pesco, albicocco, susino, ciliegio: 7 giorni;",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 2 trattamenti da prima foglia vera alla raccolta",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014699-00011",
+   "coltura": "PESCO ALBICOCCO SUSINO CILIEGIO",
+   "colture": [
+    "pesco",
+    "albicocco",
+    "susino",
+    "ciliegio"
+   ],
+   "gruppo": null,
+   "avversita": "Monilinia sp. (M. fructigena, M. fructicola, M. laxa)",
+   "epoca": "da invaiatura a pre-raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,6",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0,04",
+     "min": 0.04,
+     "max": 0.04,
+     "unita": "kg/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "vite (da tavola), lattughe e insalate, spinacio, erbe fresche, pesco, albicocco, susino, ciliegio: 7 giorni;",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 2 trattamenti da invaiatura a pre-raccolta",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014699-00012",
+   "coltura": "AGRUMI (mandarino, clementino, arancio, limone, pompelmo, lime)",
+   "colture": [
+    "mandarino",
+    "clementino",
+    "arancio",
+    "limone",
+    "pompelmo",
+    "limetta"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Alternariosi (Alternaria spp.) Antracnosi (Colletotrichum spp.) Marciume verde e azzurro (Penicillium spp.)",
+   "epoca": "da accrescimento germogli",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,375 – 0,5",
+     "min": 0.375,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0,0187 -0,025",
+     "min": 0.0187,
+     "max": 0.025,
+     "unita": "kg/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "agrumi: 10 giorni;",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 2 trattamenti da accrescimento germogli",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014699-00013",
+   "coltura": "MIRTILLO (pieno campo)",
+   "colture": [
+    "mirtillo"
+   ],
+   "gruppo": null,
+   "avversita": "Muffa grigia (Botrytis cinerea)",
+   "epoca": "a partire da fine fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,5",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0,05",
+     "min": 0.05,
+     "max": 0.05,
+     "unita": "kg/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "melo e pero, fragola, pomodoro, peperone, cucurbitacee e mirtillo: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 2 trattamenti a partire da fine fioritura",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "21 giorni",
+     "min": 21,
+     "max": 21,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SYNGENTA ITALIA S.P.A.",
+ "data_etichetta": "19/05/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 14699",
+ "etichetta_id": "46187",
+ "data_download": "2026-12-14"
+}

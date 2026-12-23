@@ -1,0 +1,591 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "014101",
+ "nome_prodotto": "CARAMBA®",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "014101-00001",
+   "coltura": "Frumento (tenero e duro)",
+   "colture": [
+    "frumento tenero",
+    "frumento duro"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Blumeria graminis)",
+   "epoca": "Intervenire nel periodo compreso tra l’accestimento e la fine della fioritura, in funzione della coltura e delle malattie da controllare.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Frumento (tenero e duro) e orzo ..................... 1 litro per ettaro",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 35 giorni prima della raccolta di frumento e orzo",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Non effettuare più di 2 trattamenti per anno con CARAMBA",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "distanziati di 14 giorni l’uno dall’altro.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014101-00002",
+   "coltura": "Frumento (tenero e duro)",
+   "colture": [
+    "frumento tenero",
+    "frumento duro"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggini (Puccinia striiformis, P. recondita)",
+   "epoca": "Intervenire nel periodo compreso tra l’accestimento e la fine della fioritura, in funzione della coltura e delle malattie da controllare.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Frumento (tenero e duro) e orzo ..................... 1 litro per ettaro",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 35 giorni prima della raccolta di frumento e orzo",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Non effettuare più di 2 trattamenti per anno con CARAMBA",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "distanziati di 14 giorni l’uno dall’altro.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014101-00003",
+   "coltura": "Frumento (tenero e duro)",
+   "colture": [
+    "frumento tenero",
+    "frumento duro"
+   ],
+   "gruppo": null,
+   "avversita": "Septoriosi (Septoria tritici, Phaeosphaeria nodorum)",
+   "epoca": "Intervenire nel periodo compreso tra l’accestimento e la fine della fioritura, in funzione della coltura e delle malattie da controllare.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Frumento (tenero e duro) e orzo ..................... 1 litro per ettaro",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 35 giorni prima della raccolta di frumento e orzo",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Non effettuare più di 2 trattamenti per anno con CARAMBA",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "distanziati di 14 giorni l’uno dall’altro.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014101-00004",
+   "coltura": "Frumento (tenero e duro)",
+   "colture": [
+    "frumento tenero",
+    "frumento duro"
+   ],
+   "gruppo": null,
+   "avversita": "Fusariosi (Fusarium culmorum, F. graminearum, F. avenaceum, Microdochium nivale)",
+   "epoca": "Intervenire nel periodo compreso tra l’accestimento e la fine della fioritura, in funzione della coltura e delle malattie da controllare.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Frumento (tenero e duro) e orzo ..................... 1 litro per ettaro",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 35 giorni prima della raccolta di frumento e orzo",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Non effettuare più di 2 trattamenti per anno con CARAMBA",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "distanziati di 14 giorni l’uno dall’altro.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014101-00005",
+   "coltura": "Orzo",
+   "colture": [
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Blumeria graminis)",
+   "epoca": "Intervenire nel periodo compreso tra l’accestimento e la fine della fioritura, in funzione della coltura e delle malattie da controllare.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Frumento (tenero e duro) e orzo ..................... 1 litro per ettaro",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 35 giorni prima della raccolta di frumento e orzo",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Non effettuare più di 2 trattamenti per anno con CARAMBA",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "distanziati di 14 giorni l’uno dall’altro.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014101-00006",
+   "coltura": "Orzo",
+   "colture": [
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggine bruna (Puccinia hordei)",
+   "epoca": "Intervenire nel periodo compreso tra l’accestimento e la fine della fioritura, in funzione della coltura e delle malattie da controllare.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Frumento (tenero e duro) e orzo ..................... 1 litro per ettaro",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 35 giorni prima della raccolta di frumento e orzo",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Non effettuare più di 2 trattamenti per anno con CARAMBA",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "distanziati di 14 giorni l’uno dall’altro.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014101-00007",
+   "coltura": "Orzo",
+   "colture": [
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Rincosporiosi (Rynchosporium secalis)",
+   "epoca": "Intervenire nel periodo compreso tra l’accestimento e la fine della fioritura, in funzione della coltura e delle malattie da controllare.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Frumento (tenero e duro) e orzo ..................... 1 litro per ettaro",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 35 giorni prima della raccolta di frumento e orzo",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Non effettuare più di 2 trattamenti per anno con CARAMBA",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "distanziati di 14 giorni l’uno dall’altro.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014101-00008",
+   "coltura": "Colza",
+   "colture": [
+    "colza"
+   ],
+   "gruppo": null,
+   "avversita": "Alternariosi (Alternaria brassicae)",
+   "epoca": "iniziare i trattamenti alla comparsa dei primi sintomi visibili sulle foglie o sulle silique.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Colza .................................................................0,8 litri per ettaro",
+     "min": 0.8,
+     "max": 0.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "56 giorni prima della raccolta di colza.",
+     "giorni": 56,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Non effettuare più di 2 trattamenti per anno con CARAMBA.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Se necessario, ripetere l’applicazione dopo 14 giorni.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014101-00009",
+   "coltura": "Colza",
+   "colture": [
+    "colza"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe cruciferarum)",
+   "epoca": "iniziare i trattamenti alla comparsa dei primi sintomi visibili sulle foglie o sulle silique.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Colza .................................................................0,8 litri per ettaro",
+     "min": 0.8,
+     "max": 0.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "56 giorni prima della raccolta di colza.",
+     "giorni": 56,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Non effettuare più di 2 trattamenti per anno con CARAMBA.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Se necessario, ripetere l’applicazione dopo 14 giorni.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014101-00010",
+   "coltura": "Colza",
+   "colture": [
+    "colza"
+   ],
+   "gruppo": null,
+   "avversita": "Cilindrosporiosi (Cylindrosporium concentricum)",
+   "epoca": "iniziare i trattamenti alla comparsa dei primi sintomi visibili sulle foglie o sulle silique.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Colza .................................................................0,8 litri per ettaro",
+     "min": 0.8,
+     "max": 0.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "56 giorni prima della raccolta di colza.",
+     "giorni": 56,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Non effettuare più di 2 trattamenti per anno con CARAMBA.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Se necessario, ripetere l’applicazione dopo 14 giorni.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014101-00011",
+   "coltura": "Colza",
+   "colture": [
+    "colza"
+   ],
+   "gruppo": null,
+   "avversita": "Sclerotinia (Sclerotinia sclerotiorum)",
+   "epoca": "distribuire il prodotto fungicida alla caduta dei primi petali, evitando di miscelarlo con insetticidi dannosi per i pronubi.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Colza .................................................................0,8 litri per ettaro",
+     "min": 0.8,
+     "max": 0.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "56 giorni prima della raccolta di colza.",
+     "giorni": 56,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Non effettuare più di 2 trattamenti per anno con CARAMBA.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Se necessario, ripetere l’applicazione dopo 14 giorni.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BASF AGRICULTURAL SOLUTIONS ITALY S.R.L.",
+ "data_etichetta": "22/06/2026",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 14101",
+ "etichetta_id": "46551",
+ "data_download": "2026-11-26"
+}

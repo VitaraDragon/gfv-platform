@@ -1,0 +1,546 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "014801",
+ "nome_prodotto": "ADMIRAL GOLD",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "014801-00001",
+   "coltura": "OLIVO",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "cocciniglie (Saissetia oleae)",
+   "epoca": "pre-fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 25-30 ml/hl (pari a 200-450 ml/ha).",
+     "min": 200,
+     "max": 450,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 25-30 ml/hl (pari a 200-450 ml/ha).",
+     "min": 25,
+     "max": 30,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare 1 applicazione in pre-fioritura",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014801-00002",
+   "coltura": "AGRUMI",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Cocciniglia a virgola (Lepidosaphes sp.), Cocciniglia mezzo grano di pepe (Saissetia oleae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Cocciniglia a virgola (Lepidosaphes sp.), Cocciniglia mezzo grano di pepe (Saissetia oleae) 40-50 ml/hl (pari a 0,8-1,5 l/ha)",
+     "min": 0.8,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Cocciniglia a virgola (Lepidosaphes sp.), Cocciniglia mezzo grano di pepe (Saissetia oleae) 40-50 ml/hl",
+     "min": 40,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "28 GIORNI PER AGRUMI.",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare 1 applicazione per stagione",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014801-00003",
+   "coltura": "AGRUMI",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Cocciniglia bianca/rossa forte degli agrumi (Aonidiella aurantii), Parlatoria (Parlatoria sp), Cocciniglia bianca degli agrumi (Aspidiotus neri)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Cocciniglia bianca/rossa forte degli agrumi (Aonidiella aurantii), Parlatoria (Parlatoria sp), Cocciniglia bianca degli agrumi (Aspidiotus neri) 50-75 ml/hl (pari a 1-2,25 l/ha)",
+     "min": 1,
+     "max": 2.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Cocciniglia bianca/rossa forte degli agrumi (Aonidiella aurantii), Parlatoria (Parlatoria sp), Cocciniglia bianca degli agrumi (Aspidiotus neri) 50-75 ml/hl",
+     "min": 50,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "28 GIORNI PER AGRUMI.",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare 1 applicazione per stagione",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014801-00004",
+   "coltura": "AGRUMI",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Cocciniglia di San Josè (Quadraspidiotus perniciosus)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Cocciniglia di San Josè (Quadraspidiotus perniciosus) 40-50 ml/hl (pari a 0,8-1,5 l/ha).",
+     "min": 0.8,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Cocciniglia di San Josè (Quadraspidiotus perniciosus) 40-50 ml/hl",
+     "min": 40,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "28 GIORNI PER AGRUMI.",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare 1 applicazione per stagione",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014801-00005",
+   "coltura": "POMACEE E DRUPACEE (pesco, nettarina, albicocco, susino, ciliegio)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "susino",
+    "ciliegio"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglia di San Josè (Comstockaspis perniciosa = Quadraspidiotus perniciosus), Cocciniglia bianca del pesco (Pseudaulacaspis pentagona)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose di impiego: 35-40 ml/hl (pari a 210-600 ml/ha).",
+     "min": 210,
+     "max": 600,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dose di impiego: 35-40 ml/hl (pari a 210-600 ml/ha).",
+     "min": 35,
+     "max": 40,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 GIORNI PER PESCO, NETTARINA E SUSINO",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": "pesco, nettarina e susino"
+    },
+    {
+     "pagina": 2,
+     "citazione": "SU POMACEE, ALBICOCCO, CILIEGIO E KAKI TRATTARE PRIMA DELLA FIORITURA.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "pomacee, albicocco e ciliegio (trattare prima della fioritura)",
+     "testo": "pomacee, albicocco e ciliegio (trattare prima della fioritura)"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Trattare una sola volta prima della fioritura",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014801-00006",
+   "coltura": "PEPERONE, CETRIOLO, CETRIOLINI, ZUCCHINO (in serra); POMODORO e MELANZANA (in campo e serra)",
+   "colture": [
+    "peperone",
+    "cetriolo",
+    "cetriolino",
+    "zucchino",
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "mosche bianche (Bemisia tabaci, Trialeurodes vaporariorum)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose di impiego: 50-75 ml/hl (pari a 0,5-1,125 l/ha).",
+     "min": 0.5,
+     "max": 1.125,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dose di impiego: 50-75 ml/hl (pari a 0,5-1,125 l/ha).",
+     "min": 50,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 3 GIORNI PRIMA DELLA RACCOLTA PER POMODORO, MELANZANA, PEPERONE, CETRIOLI, CETRIOLINI, ZUCCHINE",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "applicare il prodotto 1 o 2 volte per stagione.",
+     "numero": 2,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "la seconda circa 2 settimane più tardi.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014801-00007",
+   "coltura": "KAKI",
+   "colture": [
+    "kaki"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglie",
+   "epoca": "prima della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose di impiego: 35-40 ml/hl (pari a 210-600 ml/ha).",
+     "min": 210,
+     "max": 600,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dose di impiego: 35-40 ml/hl (pari a 210-600 ml/ha).",
+     "min": 35,
+     "max": 40,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SU POMACEE, ALBICOCCO, CILIEGIO E KAKI TRATTARE PRIMA DELLA FIORITURA.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "trattare prima della fioritura",
+     "testo": "trattare prima della fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Trattare una sola volta prima della fioritura",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014801-00008",
+   "coltura": "COLTURE FLOREALI ED ORNAMENTALI",
+   "colture": [
+    "floreali",
+    "ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "cocciniglie",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 25-75 ml/hl (pari a 200-900 ml/ha)",
+     "min": 200,
+     "max": 900,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 25-75 ml/hl (pari a 200-900 ml/ha)",
+     "min": 25,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare 1 applicazione per stagione",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014801-00009",
+   "coltura": "COLTURE FLOREALI ED ORNAMENTALI",
+   "colture": [
+    "floreali",
+    "ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "mosche bianche (Bemisia tabaci, Trialeurodes vaporariorum)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 50-75 ml/hl (pari a 0,5-1,125 l/ha)",
+     "min": 0.5,
+     "max": 1.125,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 50-75 ml/hl (pari a 0,5-1,125 l/ha)",
+     "min": 50,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "applicare il prodotto 1 o 2 volte per stagione.",
+     "numero": 2,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "la seconda circa 2 settimane più tardi.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SUMITOMO CHEMICAL ITALIA S.R.L.",
+ "data_etichetta": "24/08/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 14801",
+ "etichetta_id": "46754",
+ "data_download": "2026-12-18"
+}

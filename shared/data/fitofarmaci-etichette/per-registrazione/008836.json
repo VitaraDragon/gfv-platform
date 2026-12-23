@@ -1,0 +1,628 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "008836",
+ "nome_prodotto": "MIMIC®",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "008836-00001",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "tignole (Lobesia botrana, Eupoecilia ambiguella, Sparganothis pilleriana)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "rispettando la dose di 600-720 ml/ha",
+     "min": 600,
+     "max": 720,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare il prodotto a 60-70 ml/hl",
+     "min": 60,
+     "max": 70,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "- Vite: 30 giorni.",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 2 applicazioni per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento a distanza di 14 giorni fino ad un massimo di 2 applicazioni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "008836-00002",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "tignola rigata (Cryptoblabes gnidiella)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare il prodotto alla dose massima di 720 ml/ha",
+     "min": 720,
+     "max": 720,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare il prodotto a 60-70 ml/hl",
+     "min": 60,
+     "max": 70,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "- Vite: 30 giorni.",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 2 applicazioni per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento a distanza di 14 giorni fino ad un massimo di 2 applicazioni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "008836-00003",
+   "coltura": "POMACEE (Melo, Pero)",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Carpocapsa (Cydia pomonella), Eulia (Argyrotaenia pulchellana) e le generazioni carpofaghe (estive) dei tortricidi ricamatori (Pandemis spp., Archips spp., Adoxophyes orana, Argytrotenia pulchellana)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "rispettando la dose di 900 ml/ha",
+     "min": 900,
+     "max": 900,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare il prodotto a 80 ml/hl",
+     "min": 80,
+     "max": 80,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Pomacee (melo, pero), Drupacee (pesco, albicocco), agrumi, lattughe ed altre insalate: 14 giorni.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 2 applicazioni per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento a distanza di 10-12 giorni fino ad un massimo di 2 applicazioni.",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "008836-00004",
+   "coltura": "POMACEE (Melo, Pero)",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "larve svernanti dei tortricidi ricamatori (Pandemis spp., Archips spp., Adoxophyes orana)",
+   "epoca": "pre o post-fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "rispettando la dose di 900 ml/ha",
+     "min": 900,
+     "max": 900,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare il prodotto a 80 ml/hl",
+     "min": 80,
+     "max": 80,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Pomacee (melo, pero), Drupacee (pesco, albicocco), agrumi, lattughe ed altre insalate: 14 giorni.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 2 applicazioni per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento a distanza di 10-12 giorni fino ad un massimo di 2 applicazioni.",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "008836-00005",
+   "coltura": "POMACEE (Melo, Pero)",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Cimice asiatica (Halyomorpha halys)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "rispettando la dose di 900 ml/ha",
+     "min": 900,
+     "max": 900,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare il prodotto a 80 ml/hl",
+     "min": 80,
+     "max": 80,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Pomacee (melo, pero), Drupacee (pesco, albicocco), agrumi, lattughe ed altre insalate: 14 giorni.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 2 applicazioni per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento a distanza di 10-12 giorni fino ad un massimo di 2 applicazioni.",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "008836-00006",
+   "coltura": "DRUPACEE (Pesco, Nettarino, Albicocco)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Tignole (Cydia molesta, Anarsia lineatella) e Cimice asiatica (Halyomorpha halys)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "rispettando la dose di 900 ml/ha",
+     "min": 900,
+     "max": 900,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare il prodotto a 60 ml/hl",
+     "min": 60,
+     "max": 60,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Pomacee (melo, pero), Drupacee (pesco, albicocco), agrumi, lattughe ed altre insalate: 14 giorni.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 2 applicazioni a distanza di 10-14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 2 applicazioni a distanza di 10-14 giorni.",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "008836-00007",
+   "coltura": "AGRUMI",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "minatrice serpentina degli agrumi (Phyllocnistis citrella) e minatrici fogliari",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "rispettando la dose di 800 ml/ha",
+     "min": 800,
+     "max": 800,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare il prodotto a 60 ml/hl",
+     "min": 60,
+     "max": 60,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Pomacee (melo, pero), Drupacee (pesco, albicocco), agrumi, lattughe ed altre insalate: 14 giorni.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 2 applicazioni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "secondo trattamento a distanza di 14 giorni dal primo",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "008836-00008",
+   "coltura": "POMODORO e PEPERONE (in coltura protetta/serra)",
+   "colture": [
+    "pomodoro",
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Spodoptera spp., Helicoverpa spp., Heliothis spp., Ostrinia spp.) e Tuta absoluta",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "rispettando la dose di 750 ml/ha",
+     "min": 750,
+     "max": 750,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare il prodotto a 60-90 ml/hl",
+     "min": 60,
+     "max": 90,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "- Peperone: 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "Peperone"
+    },
+    {
+     "pagina": 2,
+     "citazione": "- Pomodoro: 3 giorni",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "Pomodoro"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 3 applicazioni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere il trattamento ad intervalli minimi di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "008836-00009",
+   "coltura": "LATTUGHE ED ALTRE INSALATE (in pieno campo)",
+   "colture": [
+    "lattuga",
+    "altre insalate"
+   ],
+   "gruppo": null,
+   "avversita": "Spodoptera exigua",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "rispettando la dose di 750 ml/ha",
+     "min": 750,
+     "max": 750,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare il prodotto a 90 ml/hl",
+     "min": 90,
+     "max": 90,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Pomacee (melo, pero), Drupacee (pesco, albicocco), agrumi, lattughe ed altre insalate: 14 giorni.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare 1 solo trattamento all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "008836-00010",
+   "coltura": "MAIS",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "piralide del mais (Ostrinia nubilalis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare il prodotto a 750 ml/ha",
+     "min": 750,
+     "max": 750,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "- Mais: 42 giorni",
+     "giorni": 42,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 1 trattamento all’ anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "NISSO CHEMICAL EUROPE GMBH",
+ "data_etichetta": "06/07/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 8836",
+ "etichetta_id": "44896",
+ "data_download": "2026-11-26"
+}

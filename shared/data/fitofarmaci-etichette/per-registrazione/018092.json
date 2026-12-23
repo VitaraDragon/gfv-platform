@@ -1,0 +1,695 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018092",
+ "nome_prodotto": "REVYSTAR XL",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018092-00001",
+   "coltura": "Frumento (tenero e duro)",
+   "colture": [
+    "frumento tenero",
+    "frumento duro"
+   ],
+   "gruppo": null,
+   "avversita": "Septoriosi (Zymoseptoria tritici)",
+   "epoca": "Intervenire tra la fase di inizio levata e quella di fine fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Frumento, orzo, segale e triticale...................................... 0,75 - 1,5 litri per ettaro",
+     "min": 0.75,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti: 35 giorni prima della raccolta di frumento, triticale, segale ed orzo",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "N. max trattamenti all’ anno 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Nel caso si effettuino 2 applicazioni a stagione di REVYSTAR XL, lasciare trascorrere almeno 21 giorni",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018092-00002",
+   "coltura": "Frumento (tenero e duro)",
+   "colture": [
+    "frumento tenero",
+    "frumento duro"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggine bruna (Puccinia recondita f.sp. tritici)",
+   "epoca": "Intervenire tra la fase di inizio levata e quella di fine fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Frumento, orzo, segale e triticale...................................... 0,75 - 1,5 litri per ettaro",
+     "min": 0.75,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti: 35 giorni prima della raccolta di frumento, triticale, segale ed orzo",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "N. max trattamenti all’ anno 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Nel caso si effettuino 2 applicazioni a stagione di REVYSTAR XL, lasciare trascorrere almeno 21 giorni",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018092-00003",
+   "coltura": "Frumento (tenero e duro)",
+   "colture": [
+    "frumento tenero",
+    "frumento duro"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggine gialla (Puccinia striiformis)",
+   "epoca": "Intervenire tra la fase di inizio levata e quella di fine fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Frumento, orzo, segale e triticale...................................... 0,75 - 1,5 litri per ettaro",
+     "min": 0.75,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti: 35 giorni prima della raccolta di frumento, triticale, segale ed orzo",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "N. max trattamenti all’ anno 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Nel caso si effettuino 2 applicazioni a stagione di REVYSTAR XL, lasciare trascorrere almeno 21 giorni",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018092-00004",
+   "coltura": "Orzo",
+   "colture": [
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Rincosporiosi (Rhynchosporium secalis)",
+   "epoca": "Intervenire tra la fase di inizio levata e quella di fine fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Frumento, orzo, segale e triticale...................................... 0,75 - 1,5 litri per ettaro",
+     "min": 0.75,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti: 35 giorni prima della raccolta di frumento, triticale, segale ed orzo",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "N. max trattamenti all’ anno 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Nel caso si effettuino 2 applicazioni a stagione di REVYSTAR XL, lasciare trascorrere almeno 21 giorni",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018092-00005",
+   "coltura": "Orzo",
+   "colture": [
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Maculatura reticolare (Pyrenophora teres)",
+   "epoca": "Intervenire tra la fase di inizio levata e quella di fine fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Frumento, orzo, segale e triticale...................................... 0,75 - 1,5 litri per ettaro",
+     "min": 0.75,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti: 35 giorni prima della raccolta di frumento, triticale, segale ed orzo",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "N. max trattamenti all’ anno 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Nel caso si effettuino 2 applicazioni a stagione di REVYSTAR XL, lasciare trascorrere almeno 21 giorni",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018092-00006",
+   "coltura": "Orzo",
+   "colture": [
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Ramularia (Ramularia collo-cygni)",
+   "epoca": "Intervenire tra la fase di inizio levata e quella di fine fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Frumento, orzo, segale e triticale...................................... 0,75 - 1,5 litri per ettaro",
+     "min": 0.75,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti: 35 giorni prima della raccolta di frumento, triticale, segale ed orzo",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "N. max trattamenti all’ anno 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Nel caso si effettuino 2 applicazioni a stagione di REVYSTAR XL, lasciare trascorrere almeno 21 giorni",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018092-00007",
+   "coltura": "Segale",
+   "colture": [
+    "segale"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggine bruna (Puccinia recondita)",
+   "epoca": "Intervenire tra la fase di inizio levata e quella di fine fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Frumento, orzo, segale e triticale...................................... 0,75 - 1,5 litri per ettaro",
+     "min": 0.75,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti: 35 giorni prima della raccolta di frumento, triticale, segale ed orzo",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "N. max trattamenti all’ anno 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Nel caso si effettuino 2 applicazioni a stagione di REVYSTAR XL, lasciare trascorrere almeno 21 giorni",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018092-00008",
+   "coltura": "Segale",
+   "colture": [
+    "segale"
+   ],
+   "gruppo": null,
+   "avversita": "Rincosporiosi (Rhynchosporium secalis)",
+   "epoca": "Intervenire tra la fase di inizio levata e quella di fine fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Frumento, orzo, segale e triticale...................................... 0,75 - 1,5 litri per ettaro",
+     "min": 0.75,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti: 35 giorni prima della raccolta di frumento, triticale, segale ed orzo",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "N. max trattamenti all’ anno 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Nel caso si effettuino 2 applicazioni a stagione di REVYSTAR XL, lasciare trascorrere almeno 21 giorni",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018092-00009",
+   "coltura": "Segale",
+   "colture": [
+    "segale"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggine gialla (Puccinia striiformis)",
+   "epoca": "Intervenire tra la fase di inizio levata e quella di fine fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Frumento, orzo, segale e triticale...................................... 0,75 - 1,5 litri per ettaro",
+     "min": 0.75,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti: 35 giorni prima della raccolta di frumento, triticale, segale ed orzo",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "N. max trattamenti all’ anno 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Nel caso si effettuino 2 applicazioni a stagione di REVYSTAR XL, lasciare trascorrere almeno 21 giorni",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018092-00010",
+   "coltura": "Triticale",
+   "colture": [
+    "triticale"
+   ],
+   "gruppo": null,
+   "avversita": "Septoriosi (Zymoseptoria tritici)",
+   "epoca": "Intervenire tra la fase di inizio levata e quella di fine fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Frumento, orzo, segale e triticale...................................... 0,75 - 1,5 litri per ettaro",
+     "min": 0.75,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti: 35 giorni prima della raccolta di frumento, triticale, segale ed orzo",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "N. max trattamenti all’ anno 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Nel caso si effettuino 2 applicazioni a stagione di REVYSTAR XL, lasciare trascorrere almeno 21 giorni",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018092-00011",
+   "coltura": "Triticale",
+   "colture": [
+    "triticale"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggine bruna (Puccinia recondita f.sp. tritici)",
+   "epoca": "Intervenire tra la fase di inizio levata e quella di fine fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Frumento, orzo, segale e triticale...................................... 0,75 - 1,5 litri per ettaro",
+     "min": 0.75,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti: 35 giorni prima della raccolta di frumento, triticale, segale ed orzo",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "N. max trattamenti all’ anno 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Nel caso si effettuino 2 applicazioni a stagione di REVYSTAR XL, lasciare trascorrere almeno 21 giorni",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018092-00012",
+   "coltura": "Triticale",
+   "colture": [
+    "triticale"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggine gialla (Puccinia striiformis)",
+   "epoca": "Intervenire tra la fase di inizio levata e quella di fine fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Frumento, orzo, segale e triticale...................................... 0,75 - 1,5 litri per ettaro",
+     "min": 0.75,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti: 35 giorni prima della raccolta di frumento, triticale, segale ed orzo",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "N. max trattamenti all’ anno 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Nel caso si effettuino 2 applicazioni a stagione di REVYSTAR XL, lasciare trascorrere almeno 21 giorni",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018092-00013",
+   "coltura": "Barbabietola da zucchero e per produzioni di seme",
+   "colture": [
+    "barbabietola da zucchero",
+    "per produzioni di seme"
+   ],
+   "gruppo": null,
+   "avversita": "Cercospora (Cercospora beticola)",
+   "epoca": "Applicare a partire dallo stadio di completa copertura fogliare del terreno.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Barbabietola da zucchero e per produzioni di seme…………1 litro per ettaro",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "28 giorni prima della raccolta per barbabietola da zucchero.",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "N. max trattamenti all’ anno 2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "o, nel caso di barbabietola, 14 giorni tra un trattamento e l’altro.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BASF AGRICULTURAL SOLUTIONS ITALY S.R.L.",
+ "data_etichetta": "22/06/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18092",
+ "etichetta_id": "47096",
+ "data_download": "2026-11-23"
+}

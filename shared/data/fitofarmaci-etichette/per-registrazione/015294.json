@@ -1,0 +1,331 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "015294",
+ "nome_prodotto": "KENDO BI-ACTIVE",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "015294-00001",
+   "coltura": "POMODORO",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Helicoverpa armigera, Spodoptera spp., Tuta absoluta; Afidi (Aphis fabae, Aphis gossypii, Macrosiphum euphorbiae, Myzus persicae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "POMODORO Helicoverpa armigera, Spodoptera spp., Tuta absoluta; Afidi ... 0.2",
+     "min": 0.2,
+     "max": 0.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per pomodoro, cavolo broccolo e carciofo",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015294-00002",
+   "coltura": "CAVOLO BROCCOLO",
+   "colture": [
+    "cavolo broccolo"
+   ],
+   "gruppo": null,
+   "avversita": "Plutella xylostella, Pieris brassicae, Spodoptera spp., Afidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "CAVOLO BROCCOLO Plutella xylostella, Pieris brassicae, Spodoptera spp. Afidi 0.2",
+     "min": 0.2,
+     "max": 0.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per pomodoro, cavolo broccolo e carciofo",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015294-00003",
+   "coltura": "MAIS DOLCE",
+   "colture": [
+    "mais dolce"
+   ],
+   "gruppo": null,
+   "avversita": "Ostrinia nubilalis, Sesamia nonagrioides, Helicoverpa spp.",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "MAIS DOLCE Ostrinia nubilalis, Sesamia nonagrioides, Helicoverpa spp. 0,3",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni per patata, mais e mais dolce.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015294-00004",
+   "coltura": "MAIS",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "Ostrinia nubilalis, Sesamia nonagrioides, Helicoverpa spp., Diabrotica virgifera, Popillia japonica",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "MAIS Ostrinia nubilalis, Sesamia nonagrioides, Helicoverpa spp., Diabrotica virgifera, Popillia japonica 0,3",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni per patata, mais e mais dolce.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015294-00005",
+   "coltura": "PATATA",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Phthorimae operculella, Leptinotarsa decemlineata",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "PATATA Phthorimae operculella, Leptinotarsa decemlineata 0.25",
+     "min": 0.25,
+     "max": 0.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni per patata, mais e mais dolce.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015294-00006",
+   "coltura": "PATATA",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Leptinotarsa decemlineata",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Leptinotarsa decemlineata 0.2",
+     "min": 0.2,
+     "max": 0.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni per patata, mais e mais dolce.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015294-00007",
+   "coltura": "CARCIOFO",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "Spodoptera exigua, Spodoptera littoralis, Chrysodeixis chalcites; Afidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "CARCIOFO Spodoptera exigua, Spodoptera littoralis, Chrysodeixis chalcites; Afidi 0.2",
+     "min": 0.2,
+     "max": 0.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per pomodoro, cavolo broccolo e carciofo",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015294-00008",
+   "coltura": "CARDO (coltura da biomassa e da olio per uso industriale)",
+   "colture": [
+    "cardo"
+   ],
+   "gruppo": null,
+   "avversita": "Punteruolo del carciofo (Larinus spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "CARDO (coltura da biomassa e da olio per uso industriale) Punteruolo del carciofo (Larinus spp.) 0,2",
+     "min": 0.2,
+     "max": 0.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015294-00009",
+   "coltura": "RISO",
+   "colture": [
+    "riso"
+   ],
+   "gruppo": null,
+   "avversita": "Lissorhoptrus oryzophilus ; Afidi",
+   "epoca": "applicazione fogliare entro la fase di inizio accestimento",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "RISO Lissorhoptrus oryzophilus ; Afidi 0.25",
+     "min": 0.25,
+     "max": 0.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 1 trattamento per anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SYNGENTA ITALIA S.P.A.",
+ "data_etichetta": "11/02/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 15294",
+ "etichetta_id": "44103",
+ "data_download": "2026-11-24"
+}

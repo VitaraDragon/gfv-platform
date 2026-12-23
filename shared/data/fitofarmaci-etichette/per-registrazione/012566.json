@@ -1,0 +1,957 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "012566",
+ "nome_prodotto": "PYGANIC 1.4",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "012566-00001",
+   "coltura": "Susino, albicocco, pesco e nettarina",
+   "colture": [
+    "susino",
+    "albicocco",
+    "pesco",
+    "nettarina"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Myzus persicae, Hyalopterus amygdale, Hyalopterus pruni)",
+   "epoca": "dalla fase di “bottoni rosa” fino a 7 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(dose massima per ettaro 2,5 litri)",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima per ettaro"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 150-250 ml/hl",
+     "min": 150,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per le altre colture eduli",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare massimo 2 trattamenti l’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 3-20 giorni",
+     "min": 3,
+     "max": 20,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012566-00002",
+   "coltura": "Ciliegio",
+   "colture": [
+    "ciliegio"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Myzus cerasi)",
+   "epoca": "dalla fase di fine caduta petali fino a 7 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(dose massima per ettaro 2,5 litri)",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima per ettaro"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 150-250 ml/hl",
+     "min": 150,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per le altre colture eduli",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare massimo 3 trattamenti l’anno",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 3-4 giorni",
+     "min": 3,
+     "max": 4,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012566-00003",
+   "coltura": "Pomacee (melo, pero, cotogno, nespolo)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Afidi (Aphis pomi, Dysaphis plantaginea)",
+   "epoca": "dalla fase di “bottoni rosa” fino a 7 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(dose massima per ettaro 2,5 litri)",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima per ettaro"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 150-250 ml/hl",
+     "min": 150,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per le altre colture eduli",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 2 trattamenti l’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 3-20 giorni",
+     "min": 3,
+     "max": 20,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012566-00004",
+   "coltura": "Pomacee (melo, pero, cotogno, nespolo)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Psille",
+   "epoca": "dalla fase di “bottoni rosa” fino a 7 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(dose massima per ettaro 2,5 litri)",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima per ettaro"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 250 ml/hl",
+     "min": 250,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per le altre colture eduli",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 2 trattamenti l’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 3-20 giorni",
+     "min": 3,
+     "max": 20,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012566-00005",
+   "coltura": "Pomacee (melo, pero, cotogno, nespolo)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Cimice asiatica (Halyomorpha halys)",
+   "epoca": "dalla fase di “bottoni rosa” fino a 7 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(dose massima per ettaro 2,5 litri)",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima per ettaro"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 250 ml/hl",
+     "min": 250,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per le altre colture eduli",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 2 trattamenti l’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 3-20 giorni",
+     "min": 3,
+     "max": 20,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012566-00006",
+   "coltura": "Agrumi (pompelmo, limone, arancio, limetta, mandarino, clementino, tangerino, mineola e altri ibridi)",
+   "colture": [
+    "pompelmo",
+    "limone",
+    "arancio",
+    "limetta",
+    "mandarino",
+    "clementino",
+    "tangerino",
+    "mineola",
+    "altri ibridi"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Afidi (Aphis citricola)",
+   "epoca": "tra la fase di “bottoni verdi” e la fase di frutti di dimensione di circa il 50% della dimensione finale",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(dose massima per ettaro 2,25 litri)",
+     "min": 2.25,
+     "max": 2.25,
+     "unita": "l/ha",
+     "condizione": "dose massima per ettaro"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 150 ml/hl",
+     "min": 150,
+     "max": 150,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per le altre colture eduli",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare massimo 2 trattamenti l’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 4-6 giorni",
+     "min": 4,
+     "max": 6,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012566-00007",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Cicaline (Scaphoideus titanus, Empoasca vitis), Cimice asiatica (Halyomorpha halys) e Moscerino dei piccoli frutti (Drosophila suzukii)",
+   "epoca": "tra la chiusura grappolo e fine invaiatura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(dose massima per ettaro 3 litri)",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "dose massima per ettaro"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 300 ml/hl",
+     "min": 300,
+     "max": 300,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per le altre colture eduli",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare massimo 2 trattamenti l’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 6 giorni",
+     "min": 6,
+     "max": 6,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012566-00008",
+   "coltura": "Pomodoro, melanzana, zucca, zucchino, melone, cocomero, cetriolo (in campo e in serra)",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "zucca",
+    "zucchino",
+    "melone",
+    "cocomero",
+    "cetriolo"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Myzus persicae, Aphis gossypii)",
+   "epoca": "dalla pre-fioritura fino a 3 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(dose massima per ettaro 2,5 litri)",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima per ettaro"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 250 ml/hl",
+     "min": 250,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta di pomodoro, melanzana, peperone, zucca, zucchino, melone cocomero, cetriolo",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare massimo 2 trattamenti l’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 3-7 giorni",
+     "min": 3,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012566-00009",
+   "coltura": "Pomodoro, melanzana zucca, zucchino, melone, cocomero, cetriolo (in serra)",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "zucca",
+    "zucchino",
+    "melone",
+    "cocomero",
+    "cetriolo"
+   ],
+   "gruppo": null,
+   "avversita": "Mosca Bianca (Trialeurodes vaporariorum, Bemisia tabaci)",
+   "epoca": "dalla pre-fioritura fino a 3 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(dose massima per ettaro 2,5 litri)",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima per ettaro"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 250 ml/hl",
+     "min": 250,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta di pomodoro, melanzana, peperone, zucca, zucchino, melone cocomero, cetriolo",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare massimo 2 trattamenti l’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 3-7 giorni",
+     "min": 3,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012566-00010",
+   "coltura": "Peperone (in campo e in serra)",
+   "colture": [
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Myzus persicae, Aphis gossypii)",
+   "epoca": "dalla pre-fioritura fino a 3 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(dose massima per ettaro 2,5 litri)",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima per ettaro"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 150-250 ml/hl",
+     "min": 150,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta di pomodoro, melanzana, peperone, zucca, zucchino, melone cocomero, cetriolo",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare massimo 3 trattamenti l’anno",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 3-7 giorni",
+     "min": 3,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012566-00011",
+   "coltura": "Peperone (in serra)",
+   "colture": [
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Mosca Bianca (Trialeurodes vaporariorum, Bemisia tabaci)",
+   "epoca": "dalla pre-fioritura fino a 3 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(dose massima per ettaro 2,5 litri)",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima per ettaro"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 150-250 ml/hl",
+     "min": 150,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta di pomodoro, melanzana, peperone, zucca, zucchino, melone cocomero, cetriolo",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare massimo 3 trattamenti l’anno",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 3-7 giorni",
+     "min": 3,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012566-00012",
+   "coltura": "Fagiolo, Fagiolino, Pisello (in campo e in serra)",
+   "colture": [
+    "fagiolo",
+    "fagiolino",
+    "pisello"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis fabae, Acyrthosiphon pisum)",
+   "epoca": "dalla pre-fioritura fino a 4 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(dose massima per ettaro 2,5 litri)",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima per ettaro"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 150-250 ml/hl",
+     "min": 150,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "4 giorni prima della raccolta di fagiolo, fagiolino, pisello e fragola",
+     "giorni": 4,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "effettuare massimo 2 trattamenti l’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 3-7 giorni",
+     "min": 3,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012566-00013",
+   "coltura": "Cavoli a infiorescenza (Cavoli broccoli, Cavolfiore in campo)",
+   "colture": [
+    "cavolo broccolo",
+    "cavolfiore"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Brevicoryne brassicae) e Mosca Bianca (Aleyrodes proletella)",
+   "epoca": "tra la fase di 5° foglia vera dischiusa e la fase di frutti di dimensione di circa il 50% della dimensione finale",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(dose massima per ettaro 2,5 litri)",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima per ettaro"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 150-250 ml/hl",
+     "min": 150,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta di ... e cavoli a infiorescenza",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "effettuare massimo 3 trattamenti l’anno",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 3-7 giorni",
+     "min": 3,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012566-00014",
+   "coltura": "Fragola (in campo e in serra)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Chaetosiphon fragaefolii, Aphis gossypii)",
+   "epoca": "dalla fase di primi fiori aperti fino a 4 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(dose massima per ettaro 2,5 litri)",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima per ettaro"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 150-250 ml/hl",
+     "min": 150,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "4 giorni prima della raccolta di fagiolo, fagiolino, pisello e fragola",
+     "giorni": 4,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "effettuare massimo 2 trattamenti l’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 3-4 giorni",
+     "min": 3,
+     "max": 4,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012566-00015",
+   "coltura": "Floreali e ornamentali (Crisantemo in campo)",
+   "colture": [
+    "crisantemo"
+   ],
+   "gruppo": "floreali e ornamentali",
+   "avversita": "Afidi (Aphis fabae)",
+   "epoca": "dalla pre-fioritura alla raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(dose massima per ettaro 2,5 litri)",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima per ettaro"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 250 ml/hl",
+     "min": 250,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "effettuare massimo 2 trattamenti l’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 3-7 giorni",
+     "min": 3,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "MGK MCLAUGHLIN GORMLEY KING EUROPE LTD",
+ "data_etichetta": "06/04/2020",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 12566",
+ "etichetta_id": "40280",
+ "data_download": "2026-12-18"
+}

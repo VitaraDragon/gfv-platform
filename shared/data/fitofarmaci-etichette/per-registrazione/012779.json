@@ -1,0 +1,312 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "012779",
+ "nome_prodotto": "RAMEDIT® COMBI WG",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "012779-00001",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora, Escoriosi, Muffa Grigia",
+   "epoca": "69-PHI",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dose di impiego: 2.0-3.0 kg/ha",
+     "min": 2,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "200-300 g/hL",
+     "min": 200,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Vite, Pomodoro, Lattuga ed insalate, Zucchini, Cetriolo, Cipolla, Aglio 10",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "per un totale di 5 applicazioni per anno al dosaggio maggiore",
+     "numero": 5,
+     "periodo": "anno",
+     "condizione": "al dosaggio maggiore"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "i trattamenti possono essere effettuati ogni 8-10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012779-00002",
+   "coltura": "Solanacee Pomodoro (in pieno campo e serra)",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "peperone"
+   ],
+   "gruppo": "solanacee",
+   "avversita": "Peronospora, Alternariosi, Septoriosi, Batteriosi",
+   "epoca": "Sviluppo fogliare",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "dose di impiego da 1.8-2.0 kg/ha",
+     "min": 1.8,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "200-300 g/hL",
+     "min": 200,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Vite, Pomodoro, Lattuga ed insalate, Zucchini, Cetriolo, Cipolla, Aglio 10",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "per un totale di 7 applicazioni per anno alla dose maggiore",
+     "numero": 7,
+     "periodo": "anno",
+     "condizione": "alla dose maggiore"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ripeterli eventualmente ogni 6-10 giorni",
+     "min": 6,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "012779-00003",
+   "coltura": "Ortaggi a foglia Lattuga ed insalate (in campo e serra)",
+   "colture": [
+    "ortaggi a foglia lattuga",
+    "lattuga",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "Peronospora, Alternariosi, Batteriosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "dose di impiego da 1.8-2.0 kg/ha",
+     "min": 1.8,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Vite, Pomodoro, Lattuga ed insalate, Zucchini, Cetriolo, Cipolla, Aglio 10",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "per un totale di 7 applicazioni per anno alla dose maggiore",
+     "numero": 7,
+     "periodo": "anno",
+     "condizione": "alla dose maggiore"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ripeterli eventualmente ogni 6-10 giorni",
+     "min": 6,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "012779-00004",
+   "coltura": "Cucurbitacee Cetriolo, Zucchino, (in campo e serra)",
+   "colture": [
+    "cetriolo",
+    "zucchino",
+    "cetriolino",
+    "melone",
+    "cocomero",
+    "zucca"
+   ],
+   "gruppo": "cucurbitacee",
+   "avversita": "Peronospora, Batteriosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "dose di impiego da 1.8-2.0 kg/ha",
+     "min": 1.8,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Vite, Pomodoro, Lattuga ed insalate, Zucchini, Cetriolo, Cipolla, Aglio 10",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "per un totale di 7 applicazioni per anno alla dose maggiore",
+     "numero": 7,
+     "periodo": "anno",
+     "condizione": "alla dose maggiore"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ripeterli eventualmente ogni 6-10 giorni",
+     "min": 6,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "012779-00005",
+   "coltura": "Bulbacee Aglio, Cipolla (incampo)",
+   "colture": [
+    "cipolla",
+    "bulbacee aglio"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora, Batteriosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "dose di impiego da 1.8-2.0 kg/ha",
+     "min": 1.8,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Vite, Pomodoro, Lattuga ed insalate, Zucchini, Cetriolo, Cipolla, Aglio 10",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "per un totale di 7 applicazioni per anno alla dose maggiore",
+     "numero": 7,
+     "periodo": "anno",
+     "condizione": "alla dose maggiore"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ripeterli eventualmente ogni 6-10 giorni",
+     "min": 6,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "GOWAN ITALIA S.R.L.",
+ "data_etichetta": "06/06/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 12779",
+ "etichetta_id": "44661",
+ "data_download": "2026-12-15"
+}

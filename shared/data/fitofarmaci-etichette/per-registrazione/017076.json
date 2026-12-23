@@ -1,0 +1,1965 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017076",
+ "nome_prodotto": "GAZELLE",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017076-00001",
+   "coltura": "Agrumi (Arancio, Limone, Pompelmo, Mandarino, Clementino, etc.)",
+   "colture": [
+    "arancio",
+    "limone",
+    "pompelmo",
+    "mandarino",
+    "clementino"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Afidi, Aleurodidi, Cimicetta verde (Calocoris trivialis), Mosca (Ceratitis capitata), Minatrice serpentina (Phyllocnistis citrella)",
+   "epoca": "nel periodo pre-fiorale oppure in post-fioritura per afidi; alla prima comparsa dei fitofagi per aleurodidi, cimicetta e mosca; al picco di sfarfallamento per minatrice",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "133-200 g/hl (2 kg/ha)",
+     "min": 2,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "133-200 g/hl (2 kg/ha)",
+     "min": 133,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00002",
+   "coltura": "Agrumi (Arancio, Limone, Pompelmo, Mandarino, Clementino, etc.)",
+   "colture": [
+    "arancio",
+    "limone",
+    "pompelmo",
+    "mandarino",
+    "clementino"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Cicaline",
+   "epoca": "alla prima comparsa dei fitofagi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "100-150 g/hl (1,5 kg/ha)",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "100-150 g/hl (1,5 kg/ha)",
+     "min": 100,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00003",
+   "coltura": "Pomacee (Cotogno, nespolo)",
+   "colture": [
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Afidi (compreso Afide lanigero – Eriosoma lanigerum), Psille (adulti), Tentredini del pero, Minatori fogliari (Leucoptera scitella/malifoliella, Lithocolletis /Phyllonorycter blancardella)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "100-150 g/hl (1,5 kg/ha)",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "100-150 g/hl (1,5 kg/ha)",
+     "min": 100,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00004",
+   "coltura": "Pomacee (Melo, Pero)",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Cicaline, Antonomo, Maggiolino (Melolontha melolontha), Cimici",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "100-150 g/hl (1,5 kg/ha)",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "100-150 g/hl (1,5 kg/ha)",
+     "min": 100,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "30",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00005",
+   "coltura": "Drupacee (Pesco, Nettarine, Albicocco)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Afidi, Mosche (Ceratitis capitata, Rhagoletis cerasi)",
+   "epoca": "intervenire in pre-fioritura (fase di bottoni rosa) oppure in vegetazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "100-150 g/hl (1,5 kg/ha)",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "100-150 g/hl (1,5 kg/ha)",
+     "min": 100,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "30",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00006",
+   "coltura": "Drupacee (Ciliegio, Amarena)",
+   "colture": [
+    "ciliegio",
+    "amarena"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Minatrice (Phyllonorycter pomonella), Cicaline",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "100-150 g/hl (1,5 kg/ha)",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100-150 g/hl (1,5 kg/ha)",
+     "min": 100,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00007",
+   "coltura": "Drupacee (Susino, Mirabolano)",
+   "colture": [
+    "susino",
+    "mirabolano"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Afidi, Mosche (Ceratitis capitata, Rhagoletis cerasi)",
+   "epoca": "intervenire in pre-fioritura (fase di bottoni rosa) oppure in vegetazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "120-180 g/hl (1,8 kg/ha)",
+     "min": 1.8,
+     "max": 1.8,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "120-180 g/hl (1,8 kg/ha)",
+     "min": 120,
+     "max": 180,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00008",
+   "coltura": "Drupacee (Susino, Mirabolano)",
+   "colture": [
+    "susino",
+    "mirabolano"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Minatrice (Phyllonorycter pomonella)",
+   "epoca": "intervenire al picco di sfarfallamento degli adulti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "83-125 g/hl (1,25-1,5 kg/ha)",
+     "min": 1.25,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "83-125 g/hl (1,25-1,5 kg/ha)",
+     "min": 83,
+     "max": 125,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00009",
+   "coltura": "Drupacee (Susino, Mirabolano)",
+   "colture": [
+    "susino",
+    "mirabolano"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Cicaline",
+   "epoca": "intervenire alla comparsa o a soglia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "67-150 g/hl (1-1,5kg/ha)",
+     "min": 1,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "67-150 g/hl (1-1,5kg/ha)",
+     "min": 67,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00010",
+   "coltura": "Solanacee (Pomodoro, Peperone) Pieno campo",
+   "colture": [
+    "pomodoro",
+    "peperone"
+   ],
+   "gruppo": "solanacee",
+   "avversita": "Afidi, aleurodidi (Bemisia tabaci, Trialeurodes vaporariorum), tripidi, Dorifora (Leptinotarsa d-lineata), Piralide del peperone (Pyrausta nubilalis), Cimici, Liriomiza, Miridi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "150-333 g/hl (1,5-2 kg/ha)",
+     "min": 1.5,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150-333 g/hl (1,5-2 kg/ha)",
+     "min": 150,
+     "max": 333,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00011",
+   "coltura": "Solanacee (Pomodoro) Serra",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": "solanacee",
+   "avversita": "Cimici, Liriomiza, Miridi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "200-333 g/hl (2 kg/ha)",
+     "min": 2,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "200-333 g/hl (2 kg/ha)",
+     "min": 200,
+     "max": 333,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "10",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00012",
+   "coltura": "Solanacee (Melanzana) Pieno campo e serra",
+   "colture": [
+    "melanzana"
+   ],
+   "gruppo": "solanacee",
+   "avversita": "Afidi, aleurodidi (Bemisia tabaci, Trialeurodes vaporariorum), tripidi, Cimici, Liriomiza",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "200-333 g/hl (2 kg/ha)",
+     "min": 2,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "200-333 g/hl (2 kg/ha)",
+     "min": 200,
+     "max": 333,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 (pieno campo)",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "pieno campo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3 (serra)",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "serra"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00013",
+   "coltura": "Solanacee (Melanzana) Pieno campo e serra",
+   "colture": [
+    "melanzana"
+   ],
+   "gruppo": "solanacee",
+   "avversita": "Dorifora (Leptinotarsa d-lineata), Piralide del peperone (Pyrausta nubilalis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "100-267 g/hl (1-1,6 kg/Ha)",
+     "min": 1,
+     "max": 1.6,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100-267 g/hl (1-1,6 kg/Ha)",
+     "min": 100,
+     "max": 267,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 (pieno campo)",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "pieno campo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3 (serra)",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "serra"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00014",
+   "coltura": "Solanacee (Melanzana) Pieno campo e serra",
+   "colture": [
+    "melanzana"
+   ],
+   "gruppo": "solanacee",
+   "avversita": "Miridi",
+   "epoca": "intervenire alla prima comparsa",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "130-267 g/hl (1,3-1,6 kg/ha)",
+     "min": 1.3,
+     "max": 1.6,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "130-267 g/hl (1,3-1,6 kg/ha)",
+     "min": 130,
+     "max": 267,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 (pieno campo)",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "pieno campo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3 (serra)",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "serra"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00015",
+   "coltura": "Cucurbitacee con buccia non commestibile (Melone, Cocomero, Zucca, etc.) Pieno campo e serra",
+   "colture": [
+    "melone",
+    "cocomero",
+    "zucca"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Aleurodidi",
+   "epoca": "alla comparsa dei fitofagi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "150-333 g/hl (1,5-2 kg/ha)",
+     "min": 1.5,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150-333 g/hl (1,5-2 kg/ha)",
+     "min": 150,
+     "max": 333,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00016",
+   "coltura": "Cucurbitacee con buccia commestibile (Cetriolo, Zucchino, etc.) Pieno campo",
+   "colture": [
+    "cetriolo",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Aleurodidi",
+   "epoca": "alla comparsa dei fitofagi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "150-333 g/hl (1,5-2 kg/ha)",
+     "min": 1.5,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150-333 g/hl (1,5-2 kg/ha)",
+     "min": 150,
+     "max": 333,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00017",
+   "coltura": "Cucurbitacee con buccia commestibile (Cetriolo, Zucchino, etc.) Serra",
+   "colture": [
+    "cetriolo",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Aleurodidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "150-250 g/hl (1,5 kg/ha)",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150-250 g/hl (1,5 kg/ha)",
+     "min": 150,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "10",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00018",
+   "coltura": "Dolcetta, Rucola Pieno campo e serra",
+   "colture": [
+    "dolcetta",
+    "rucola"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Altica, Cicaline, Liriomiza, Tripidi",
+   "epoca": "alla comparsa dei fitofagi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "125-167 g/hl (1 kg/ha)",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "125-167 g/hl (1 kg/ha)",
+     "min": 125,
+     "max": 167,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "5",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00019",
+   "coltura": "Foglie e germogli di Brassica spp., Prezzemolo Pieno campo e serra",
+   "colture": [
+    "prezzemolo",
+    "foglie",
+    "germogli di brassica spp"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Altica, Cicaline, Liriomiza, Tripidi",
+   "epoca": "alla comparsa dei fitofagi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "125 g/hl (1 kg/ha)",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "125 g/hl (1 kg/ha)",
+     "min": 125,
+     "max": 125,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 (serra)",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "serra"
+    },
+    {
+     "pagina": 2,
+     "citazione": "7 (pieno campo)",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "pieno campo"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00020",
+   "coltura": "Cavoletti di Bruxelles",
+   "colture": [
+    "cavoletti di bruxelles"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Altica, Cimici",
+   "epoca": "alla comparsa dei fitofagi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "100-130 g/hl (1-1,3 kg/ha)",
+     "min": 1,
+     "max": 1.3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100-130 g/hl (1-1,3 kg/ha)",
+     "min": 100,
+     "max": 130,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "21",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00021",
+   "coltura": "Legumi Freschi (Fagioli, Fagiolini, Fave) Pieno campo",
+   "colture": [
+    "fagiolo",
+    "fagiolino",
+    "fava"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Tripidi",
+   "epoca": "alla comparsa dei fitofagi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "130-267 g/hl (1,3-1,6 kg/ha)",
+     "min": 1.3,
+     "max": 1.6,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "130-267 g/hl (1,3-1,6 kg/ha)",
+     "min": 130,
+     "max": 267,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00022",
+   "coltura": "Legumi da Granella (Fagioli, Fagiolini, Fave) Pieno campo",
+   "colture": [
+    "fagiolo",
+    "fagiolino",
+    "fava"
+   ],
+   "gruppo": null,
+   "avversita": "Liriomiza",
+   "epoca": "intervenire sulle prime mine",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "160-267 g/hl (1,6 kg/ha)",
+     "min": 1.6,
+     "max": 1.6,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "160-267 g/hl (1,6 kg/ha)",
+     "min": 160,
+     "max": 267,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00023",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Dorifora, Miridi",
+   "epoca": "alla prima comparsa dei fitofagi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "100-217 g/hl (1-1,3 kg/ha)",
+     "min": 1,
+     "max": 1.3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100-217 g/hl (1-1,3 kg/ha)",
+     "min": 100,
+     "max": 217,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00024",
+   "coltura": "Cotone",
+   "colture": [
+    "cotone"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi",
+   "epoca": "intervenendo alla prima comparsa dei fitofagi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "100 g/hl (1 kg/ha)",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100 g/hl (1 kg/ha)",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00025",
+   "coltura": "Colza",
+   "colture": [
+    "colza"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Altica, Cimici, Meligete",
+   "epoca": "alla comparsa dei fitofagi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "100-200 g/hl (1-1,2 kg/ha)",
+     "min": 1,
+     "max": 1.2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100-200 g/hl (1-1,2 kg/ha)",
+     "min": 100,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "40",
+     "giorni": 40,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00026",
+   "coltura": "Erba medica",
+   "colture": [
+    "erba medica"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Fitodecta, Apion, Cavallette",
+   "epoca": "alla prima comparsa dei fitofagi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50-83 g/hl (0,4 - 0,5 kg/ha)",
+     "min": 0.4,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50-83 g/hl (0,4 - 0,5 kg/ha)",
+     "min": 50,
+     "max": 83,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00027",
+   "coltura": "Tabacco",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi",
+   "epoca": "intervenendo alla prima comparsa dei fitofagi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "100-167 g/hl (1 kg/ha)",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100-167 g/hl (1 kg/ha)",
+     "min": 100,
+     "max": 167,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00028",
+   "coltura": "Floreali ed ornamentali",
+   "colture": [
+    "floreali ed ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Aleurodidi (Bemisia tabaci, Trialeurodes vaporariorum), tripidi, Liriomiza, Maggiolino (Melolontha melolontha)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "150-333 g/hl (1,5-2 kg/ha)",
+     "min": 1.5,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150-333 g/hl (1,5-2 kg/ha)",
+     "min": 150,
+     "max": 333,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "TEMPO DI CARENZA -",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00029",
+   "coltura": "Floreali ed ornamentali",
+   "colture": [
+    "floreali ed ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Cicaline",
+   "epoca": "alla prima comparsa dei fitofagi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "150-250 g/hl (1,5 kg/ha)",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150-250 g/hl (1,5 kg/ha)",
+     "min": 150,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "TEMPO DI CARENZA -",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00030",
+   "coltura": "Vivai di piante madri di Vite",
+   "colture": [
+    "vivai di piante madri di vite"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, Fillossera, Cicaline",
+   "epoca": "alla prima comparsa dei fitofagi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "150-250 g/hl (1,5 kg/ha)",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "150-250 g/hl (1,5 kg/ha)",
+     "min": 150,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "TEMPO DI CARENZA -",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017076-00031",
+   "coltura": "Colture Portaseme destinate esclusivamente alla produzione di materiale riproduttivo (da seme): Solanacee (Pomodoro, Melanzana, Peperone, etc.), Cucurbitacee con buccia non commestibile (Melone, Cocomero, Zucca, etc.), Cucurbitacee con buccia commestibile (Cetriolo, Zucchino, etc.), Lattughe e altre insalate, Erbe fresche, Cavoli ad infiorescenza, Fagioli, Fagiolini, Fave, Piselli, Ceci, Lenticchie, Lupini, Cicerchie, Erba medica, Colza",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "peperone",
+    "melone",
+    "cocomero",
+    "zucca",
+    "cetriolo",
+    "zucchino",
+    "lattuga",
+    "erbe fresche",
+    "fagiolo",
+    "fagiolino",
+    "fava",
+    "pisello",
+    "cece",
+    "lenticchia",
+    "lupino",
+    "cicerchia",
+    "erba medica",
+    "colza",
+    "altre insalate",
+    "cavolfiore",
+    "cavolo broccolo"
+   ],
+   "gruppo": "cavoli ad infiorescenza",
+   "avversita": "Afidi, Aleurodidi, Cimici, Liriomiza, Tripidi",
+   "epoca": "alla prima comparsa dei fitofagi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "200 g/hl (2 kg/ha)",
+     "min": 2,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "200 g/hl (2 kg/ha)",
+     "min": 200,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "TEMPO DI CARENZA -",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017076-00032",
+   "coltura": "Colture Portaseme destinate esclusivamente alla produzione di materiale riproduttivo (da seme): Solanacee (Pomodoro, Melanzana, Peperone, etc.), Cucurbitacee con buccia non commestibile (Melone, Cocomero, Zucca, etc.), Cucurbitacee con buccia commestibile (Cetriolo, Zucchino, etc.), Lattughe e altre insalate, Erbe fresche, Cavoli ad infiorescenza, Fagioli, Fagiolini, Fave, Piselli, Ceci, Lenticchie, Lupini, Cicerchie, Erba medica, Colza",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "peperone",
+    "melone",
+    "cocomero",
+    "zucca",
+    "cetriolo",
+    "zucchino",
+    "lattuga",
+    "erbe fresche",
+    "fagiolo",
+    "fagiolino",
+    "fava",
+    "pisello",
+    "cece",
+    "lenticchia",
+    "lupino",
+    "cicerchia",
+    "erba medica",
+    "colza",
+    "altre insalate",
+    "cavolfiore",
+    "cavolo broccolo"
+   ],
+   "gruppo": "cavoli ad infiorescenza",
+   "avversita": "Altica, Miridi",
+   "epoca": "alla comparsa dei fitofagi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "160 g/hl (1,6 kg/ha)",
+     "min": 1.6,
+     "max": 1.6,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "160 g/hl (1,6 kg/ha)",
+     "min": 160,
+     "max": 160,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "TEMPO DI CARENZA -",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017076-00033",
+   "coltura": "Colture Portaseme destinate esclusivamente alla produzione di materiale riproduttivo (da seme): Solanacee (Pomodoro, Melanzana, Peperone, etc.), Cucurbitacee con buccia non commestibile (Melone, Cocomero, Zucca, etc.), Cucurbitacee con buccia commestibile (Cetriolo, Zucchino, etc.), Lattughe e altre insalate, Erbe fresche, Cavoli ad infiorescenza, Fagioli, Fagiolini, Fave, Piselli, Ceci, Lenticchie, Lupini, Cicerchie, Erba medica, Colza",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "peperone",
+    "melone",
+    "cocomero",
+    "zucca",
+    "cetriolo",
+    "zucchino",
+    "lattuga",
+    "erbe fresche",
+    "fagiolo",
+    "fagiolino",
+    "fava",
+    "pisello",
+    "cece",
+    "lenticchia",
+    "lupino",
+    "cicerchia",
+    "erba medica",
+    "colza",
+    "altre insalate",
+    "cavolfiore",
+    "cavolo broccolo"
+   ],
+   "gruppo": "cavoli ad infiorescenza",
+   "avversita": "Cicaline",
+   "epoca": "alla comparsa dei fitofagi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "150 g/hl (1,5 kg/Ha)",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "150 g/hl (1,5 kg/Ha)",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "TEMPO DI CARENZA -",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017076-00034",
+   "coltura": "Colture Portaseme destinate esclusivamente alla produzione di materiale riproduttivo (da seme): Solanacee (Pomodoro, Melanzana, Peperone, etc.), Cucurbitacee con buccia non commestibile (Melone, Cocomero, Zucca, etc.), Cucurbitacee con buccia commestibile (Cetriolo, Zucchino, etc.), Lattughe e altre insalate, Erbe fresche, Cavoli ad infiorescenza, Fagioli, Fagiolini, Fave, Piselli, Ceci, Lenticchie, Lupini, Cicerchie, Erba medica, Colza",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "peperone",
+    "melone",
+    "cocomero",
+    "zucca",
+    "cetriolo",
+    "zucchino",
+    "lattuga",
+    "erbe fresche",
+    "fagiolo",
+    "fagiolino",
+    "fava",
+    "pisello",
+    "cece",
+    "lenticchia",
+    "lupino",
+    "cicerchia",
+    "erba medica",
+    "colza",
+    "altre insalate",
+    "cavolfiore",
+    "cavolo broccolo"
+   ],
+   "gruppo": "cavoli ad infiorescenza",
+   "avversita": "Apion, Cavallette, Fitodecta",
+   "epoca": "alla prima comparsa dei fitofagi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "100 g/hl (0,5 kg/Ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "100 g/hl (0,5 kg/Ha)",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "TEMPO DI CARENZA -",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  }
+ ],
+ "titolare": "SIPCAM OXON S.P.A.",
+ "data_etichetta": "08/09/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17076",
+ "etichetta_id": "46871",
+ "data_download": "2026-11-26"
+}

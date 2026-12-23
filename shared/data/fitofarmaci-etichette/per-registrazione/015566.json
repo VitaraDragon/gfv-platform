@@ -1,0 +1,154 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "015566",
+ "nome_prodotto": "VISION® PLUS",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "015566-00001",
+   "coltura": "Melo, pero",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Ticchiolatura (Venturia inaequalis, Venturia pyrina)",
+   "epoca": "a partire dalla schiusura delle gemme fino a quando i frutti hanno raggiunto il 70% circa della dimensione finale",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,2 (fino a 1500 l/ha)",
+     "min": 1.2,
+     "max": 1.2,
+     "unita": "l/ha",
+     "condizione": "fino a 1500 l/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "1,6 (1500-2000 l/ha)",
+     "min": 1.6,
+     "max": 1.6,
+     "unita": "l/ha",
+     "condizione": "1500-2000 l/ha"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "80",
+     "min": 80,
+     "max": 80,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 56 GIORNI PRIMA DEL RACCOLTO SU MELE E PERE.",
+     "giorni": 56,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "4",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "6-8",
+     "min": 6,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015566-00002",
+   "coltura": "Pero",
+   "colture": [
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Maculatura bruna (Stemphylium vesicarium)",
+   "epoca": "a partire dalla schiusura delle gemme fino a quando i frutti hanno raggiunto il 70% circa della dimensione finale",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,2 (fino a 1500 l/ha)",
+     "min": 1.2,
+     "max": 1.2,
+     "unita": "l/ha",
+     "condizione": "fino a 1500 l/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "1,6 (1500-2000 l/ha)",
+     "min": 1.6,
+     "max": 1.6,
+     "unita": "l/ha",
+     "condizione": "1500-2000 l/ha"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "80",
+     "min": 80,
+     "max": 80,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 56 GIORNI PRIMA DEL RACCOLTO SU MELE E PERE.",
+     "giorni": 56,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "4",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "6-8",
+     "min": 6,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BASF AGRICULTURAL SOLUTIONS ITALY S.R.L.",
+ "data_etichetta": "22/06/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 15566",
+ "etichetta_id": "47074",
+ "data_download": "2026-12-12"
+}

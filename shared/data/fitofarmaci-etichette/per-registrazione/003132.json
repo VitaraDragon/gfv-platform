@@ -1,0 +1,301 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "003132",
+ "nome_prodotto": "SEPR-OIL",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "003132-00001",
+   "coltura": "FRUTTICOLTURA (MELO, PERO, PESCO)",
+   "colture": [
+    "melo",
+    "pero",
+    "pesco"
+   ],
+   "gruppo": "frutticoltura",
+   "avversita": "cocciniglie",
+   "epoca": "prima della ripresa vegetativa",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "4 l/hl nei trattamenti prima della ripresa vegetativa",
+     "min": 4,
+     "max": 4,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DELLA RACCOLTA.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "003132-00002",
+   "coltura": "FRUTTICOLTURA (MELO, PERO, PESCO)",
+   "colture": [
+    "melo",
+    "pero",
+    "pesco"
+   ],
+   "gruppo": "frutticoltura",
+   "avversita": "cocciniglie",
+   "epoca": "alla ripresa vegetativa",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "2 l/hl alla ripresa vegetativa addizionati ad un estere fosforico.",
+     "min": 2,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": "addizionati ad un estere fosforico"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DELLA RACCOLTA.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "003132-00003",
+   "coltura": "AGRUMICOLTURA",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "cocciniglie",
+   "epoca": "durante il periodo invernale (dalla raccolta alla fioritura)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "2-3 l/hl durante il periodo invernale (dalla raccolta alla fioritura).",
+     "min": 2,
+     "max": 3,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DELLA RACCOLTA.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "003132-00004",
+   "coltura": "AGRUMICOLTURA",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "cocciniglie",
+   "epoca": "In estate e comunque con alte temperature",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "In estate e comunque con alte temperature, tali dosi andranno ridotte a 1-1,5 l/hl.",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DELLA RACCOLTA.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "003132-00005",
+   "coltura": "OLIVO",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "cocciniglie",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1,3-1,5 l/hl addizionati in un estere fosforico.",
+     "min": 1.3,
+     "max": 1.5,
+     "unita": "l/hl",
+     "condizione": "addizionati in un estere fosforico"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DELLA RACCOLTA.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "003132-00006",
+   "coltura": "PIANTE ORNAMENTALI IN PIENO CAMPO (OLEANDRO, ROSA)",
+   "colture": [
+    "oleandro",
+    "rosa"
+   ],
+   "gruppo": null,
+   "avversita": "cocciniglie",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1-1,2 l/hl addizionati in un estere fosforico.",
+     "min": 1,
+     "max": 1.2,
+     "unita": "l/hl",
+     "condizione": "addizionati in un estere fosforico"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DELLA RACCOLTA.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "003132-00007",
+   "coltura": "PIANTE ORNAMENTALI IN PIENO CAMPO (OLEANDRO, ROSA)",
+   "colture": [
+    "oleandro",
+    "rosa"
+   ],
+   "gruppo": null,
+   "avversita": "cocciniglie",
+   "epoca": "Durante l’estate e con le alte temperature",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Durante l’estate e con le alte temperature dovranno essere ridotte a 0,5-0,6 l/hl.",
+     "min": 0.5,
+     "max": 0.6,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DELLA RACCOLTA.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SEPRAN S.R.L",
+ "data_etichetta": "16/01/2023",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 3132",
+ "etichetta_id": "40054",
+ "data_download": "2026-12-22"
+}

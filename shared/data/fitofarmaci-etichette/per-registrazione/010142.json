@@ -246,7 +246,8 @@
    "id": "010142-00005",
    "coltura": "Vite (da tavola e da vino)",
    "colture": [
-    "vite"
+    "vite da tavola",
+    "vite da vino"
    ],
    "gruppo": null,
    "avversita": "Cocciniglie (Parthelonecanium corni, Planooccus spp., Pulvinaria vitis, etc); eriofidi (Calepitrimerus vitis, Colomerus vitis), afidi e acari (P.ulmi, etc.)",
@@ -299,7 +300,8 @@
    "id": "010142-00006",
    "coltura": "Olivo (olive da olio e da tavola)",
    "colture": [
-    "olivo"
+    "olivo da olio",
+    "olivo da tavola"
    ],
    "gruppo": null,
    "avversita": "Cocciniglie (Saissetia oleae, Aspidiotus nerii, Polinia pollini, etc.)",

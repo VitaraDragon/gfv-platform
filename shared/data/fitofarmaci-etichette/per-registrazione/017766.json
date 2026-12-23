@@ -1,0 +1,478 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017766",
+ "nome_prodotto": "ENERVIN SYSTEM",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017766-00001",
+   "coltura": "Vite (uva da vino e da tavola)",
+   "colture": [
+    "vite da vino",
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora (Plasmopara viticola)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "dose massima di 4,2 litri per ettaro",
+     "min": 4.2,
+     "max": 4.2,
+     "unita": "l/ha",
+     "condizione": "Dose massima"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Prima della fioritura 2,5 - 3,5",
+     "min": 2.5,
+     "max": 3.5,
+     "unita": "l/ha",
+     "condizione": "A spalliera (es: Guyot, cordone speronato, ecc.) - Prima della fioritura"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Da inizio fioritura in poi 3,5 - 4,2",
+     "min": 3.5,
+     "max": 4.2,
+     "unita": "l/ha",
+     "condizione": "A spalliera (es: Guyot, cordone speronato, ecc.) - Da inizio fioritura in poi"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Prima della fioritura 3,0 - 3,5",
+     "min": 3,
+     "max": 3.5,
+     "unita": "l/ha",
+     "condizione": "Espanse (es: Tendone, Pergola, GDC, ecc.) - Prima della fioritura"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Da inizio fioritura in poi 3,5 - 4,2",
+     "min": 3.5,
+     "max": 4.2,
+     "unita": "l/ha",
+     "condizione": "Espanse (es: Tendone, Pergola, GDC, ecc.) - Da inizio fioritura in poi"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "35 giorni prima della raccolta della vite (uva da vino e da tavola)",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Rispettare un massimo di 2 trattamenti a stagione",
+     "numero": 2,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo tra le applicazioni di 10-12 giorni",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017766-00002",
+   "coltura": "Patata, in pieno campo",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora (Phytophthora infestans)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "dose di 3,2 litri per ettaro",
+     "min": 3.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima della raccolta di patate",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Rispettare un massimo di 2 trattamenti a stagione",
+     "numero": 2,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo minimo tra le applicazioni di 5 giorni",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017766-00003",
+   "coltura": "Pomodoro e melanzana, in pieno campo e serra",
+   "colture": [
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora (Phytophthora infestans)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "dose di 3,2 litri per ettaro",
+     "min": 3.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "1 giorno prima della raccolta di pomodori, melanzane",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Rispettare un massimo di 2 trattamenti a stagione",
+     "numero": 2,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo minimo tra le applicazioni di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017766-00004",
+   "coltura": "Cucurbitacee con buccia commestibile (cetrioli e zucchine), in serra",
+   "colture": [
+    "cetriolo",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora (Pseudoperonospora cubensis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "dose di 3,2 litri per ettaro",
+     "min": 3.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "1 giorno prima della raccolta di pomodori, melanzane, cetrioli, zucchine",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Rispettare un massimo di 2 trattamenti a stagione",
+     "numero": 2,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo minimo tra le applicazioni di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017766-00005",
+   "coltura": "Cucurbitacee con buccia non commestibile (meloni, cocomeri e zucche), in pieno campo",
+   "colture": [
+    "melone",
+    "cocomero",
+    "zucca"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora (Pseudoperonospora cubensis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "dose di 3,2 litri per ettaro",
+     "min": 3.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "1 giorno prima della raccolta di pomodori, melanzane, cetrioli, zucchine, meloni, cocomeri e zucche",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Rispettare un massimo di 2 trattamenti a stagione",
+     "numero": 2,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo minimo tra le applicazioni di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017766-00006",
+   "coltura": "Lattughe e insalate (escluso prodotti baby leaf), in pieno campo",
+   "colture": [
+    "lattuga",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "peronospora (Peronospora spp., Bremia lactucae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "dose di 3,2 litri per ettaro",
+     "min": 3.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima della raccolta di patate, lattughe e insalate",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Rispettare un massimo di 2 trattamenti a stagione",
+     "numero": 2,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo minimo tra le applicazioni di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017766-00007",
+   "coltura": "Spinacio, bietola da foglia e da costa, in pieno campo",
+   "colture": [
+    "spinacio",
+    "bietola da foglia",
+    "bietola da costa"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora (Peronospora spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "dose di 3,2 litri per ettaro",
+     "min": 3.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima della raccolta di patate, lattughe e insalate, spinaci, bietole da foglia e da costa",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Rispettare un massimo di 2 trattamenti a stagione",
+     "numero": 2,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo minimo tra le applicazioni di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017766-00008",
+   "coltura": "Erbe fresche, in pieno campo",
+   "colture": [
+    "erbe fresche"
+   ],
+   "gruppo": "erbe fresche",
+   "avversita": "peronospora (Peronospora spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "dose di 3,2 litri per ettaro",
+     "min": 3.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima della raccolta di [...] erbe fresche",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Rispettare un massimo di 2 trattamenti a stagione",
+     "numero": 2,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo minimo tra le applicazioni di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BASF AGRICULTURAL SOLUTIONS ITALY S.R.L.",
+ "data_etichetta": "22/06/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17766",
+ "etichetta_id": "46592",
+ "data_download": "2026-12-08"
+}

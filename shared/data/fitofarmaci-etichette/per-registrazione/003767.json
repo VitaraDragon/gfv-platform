@@ -1,0 +1,272 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "003767",
+ "nome_prodotto": "FENOXILENE® 200",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "003767-00001",
+   "coltura": "Cereali (Frumento, orzo, segale, triticale, avena)",
+   "colture": [
+    "frumento",
+    "orzo",
+    "segale",
+    "triticale",
+    "avena"
+   ],
+   "gruppo": "cereali",
+   "avversita": "erbe infestanti dicotiledoni",
+   "epoca": "tra l'accestimento e l'inizio della levata",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "4 - 5 litri per ettaro",
+     "min": 4,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "70 giorni prima della raccolta per mais e cereali;",
+     "giorni": 70,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo di trattamenti: 1 per ogni anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "003767-00002",
+   "coltura": "Riso",
+   "colture": [
+    "riso"
+   ],
+   "gruppo": null,
+   "avversita": "erbe infestanti dicotiledoni",
+   "epoca": "non prima dell'emissione della quinta foglia fino allo stadio di botticella",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 litri per ettaro",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "100 giorni prima della raccolta per il riso.",
+     "giorni": 100,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo di trattamenti: 1 per ogni anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "003767-00003",
+   "coltura": "Mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "erbe infestanti dicotiledoni",
+   "epoca": "quando la coltura è allo stadio di 4 foglie",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "4 litri per ettaro",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "70 giorni prima della raccolta per mais e cereali;",
+     "giorni": 70,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo di trattamenti: 1 per ogni anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "003767-00004",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "erbe infestanti dicotiledoni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "3,75 - 5 litri per ettaro",
+     "min": 3.75,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "applicazione solo localizzata in banda lungo i filari"
+    },
+    {
+     "pagina": 1,
+     "citazione": "non superare quindi un totale di 2 litri di prodotto per ettaro di vigneto",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "massimo totale per ettaro di vigneto"
+    },
+    {
+     "pagina": 1,
+     "citazione": "In caso di applicazioni localizzate alle sole aree infestate (a macchia), applicare sempre la dose di 5 litri per ettaro",
+     "min": 5,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "applicazioni localizzate alle sole aree infestate (a macchia)"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 giorni prima della raccolta per vite;",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo di trattamenti: 1 per ogni anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "003767-00005",
+   "coltura": "Agrumi, Olivo, Melo e Pero",
+   "colture": [
+    "olivo",
+    "melo",
+    "pero",
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "erbe infestanti dicotiledoni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "6 litri per ettaro",
+     "min": 6,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "80 giorni prima della raccolta per melo, pero, agrumi e olivo;",
+     "giorni": 80,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo di trattamenti: 1 per ogni anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  }
+ ],
+ "titolare": "NUFARM ITALIA S.R.L.",
+ "data_etichetta": "22/07/2024",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 3767",
+ "etichetta_id": "43154",
+ "data_download": "2026-11-23"
+}

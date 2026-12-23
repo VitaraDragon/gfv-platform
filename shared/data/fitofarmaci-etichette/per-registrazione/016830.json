@@ -1,0 +1,561 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016830",
+ "nome_prodotto": "FANDANGO® 360 TF",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016830-00001",
+   "coltura": "ARBOREE (AGRUMI, DRUPACEE, OLIVO DA OLIO E DA TAVOLA, MELO, PERO, VITE DA VINO E DA TAVOLA, NOCE, NOCCIOLO, MANDORLO)",
+   "colture": [
+    "olivo",
+    "melo",
+    "pero",
+    "vite da vino",
+    "noce",
+    "nocciolo",
+    "mandorlo",
+    "vite da tavola",
+    "olivo da tavola",
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo",
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "arboree",
+   "avversita": "Infestanti annuali, biennali, perenni, arboree ed arbustive",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 3 L/ha: Alopecurus sp. (Coda di volpe), Avena sp. (Avena)",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "Infestanti annuali e biennali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3,5 - 4,5 L/ha: Agropyron repens (Gramaccia), Carex sp. (Carice)",
+     "min": 3.5,
+     "max": 4.5,
+     "unita": "l/ha",
+     "condizione": "Infestanti vivaci e perenni"
+    },
+    {
+     "pagina": 2,
+     "citazione": "5 - 6 L/ha: Alisma sp. (Piantaggine d’acqua), Asphodelus sp. (Asfodelo)",
+     "min": 5,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": "Infestanti vivaci e perenni"
+    },
+    {
+     "pagina": 2,
+     "citazione": "7 - 9 L/ha: Agrostis sp. (Capellini dei campi), Alium sp. (Aglio selvatico)",
+     "min": 7,
+     "max": 9,
+     "unita": "l/ha",
+     "condizione": "Infestanti vivaci e perenni"
+    },
+    {
+     "pagina": 2,
+     "citazione": "10 L/ha: Aristolochia sp. (Aristolachia), Clematis sp. (Clematide)",
+     "min": 10,
+     "max": 10,
+     "unita": "l/ha",
+     "condizione": "Infestanti vivaci e perenni"
+    },
+    {
+     "pagina": 2,
+     "citazione": "4 – 6 L/ha: Acer sp. (Aceri), Fraxinus sp. (Frassino)",
+     "min": 4,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": "Infestanti arboree ed arbustive"
+    },
+    {
+     "pagina": 2,
+     "citazione": "10 L/ha: Calluna sp. (Brugo), Cistus sp. (Cisto)",
+     "min": 10,
+     "max": 10,
+     "unita": "l/ha",
+     "condizione": "Infestanti arboree ed arbustive"
+    },
+    {
+     "pagina": 1,
+     "citazione": "senza eccedere la dose massima di 10 L/ha.",
+     "min": 10,
+     "max": 10,
+     "unita": "l/ha",
+     "condizione": "Dose massima per anno"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Per il diserbo dell’olivo da olio non superare la dose massima di 6 L/ha.",
+     "min": 6,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": "Dose massima per olivo da olio"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti per il diserbo dell’olivo (olive da olio) sospendere i trattamenti 7 giorni prima della raccolta.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "Olivo da olio"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 3 applicazioni l’anno in bande lungo la fila",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "016830-00002",
+   "coltura": "ORTICOLE (CARCIOFO, CAROTA, FAGIOLINO, FAVA, PISELLO, MELANZANA, POMODORO, PATATA)",
+   "colture": [
+    "carciofo",
+    "carota",
+    "fagiolino",
+    "fava",
+    "pisello",
+    "melanzana",
+    "pomodoro",
+    "patata"
+   ],
+   "gruppo": "orticole",
+   "avversita": "Infestanti annuali, biennali, perenni, arboree ed arbustive",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 3 L/ha: Alopecurus sp. (Coda di volpe), Avena sp. (Avena)",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "Infestanti annuali e biennali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3,5 - 4,5 L/ha: Agropyron repens (Gramaccia), Carex sp. (Carice)",
+     "min": 3.5,
+     "max": 4.5,
+     "unita": "l/ha",
+     "condizione": "Infestanti vivaci e perenni"
+    },
+    {
+     "pagina": 2,
+     "citazione": "5 - 6 L/ha: Alisma sp. (Piantaggine d’acqua), Asphodelus sp. (Asfodelo)",
+     "min": 5,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": "Infestanti vivaci e perenni"
+    },
+    {
+     "pagina": 2,
+     "citazione": "7 - 9 L/ha: Agrostis sp. (Capellini dei campi), Alium sp. (Aglio selvatico)",
+     "min": 7,
+     "max": 9,
+     "unita": "l/ha",
+     "condizione": "Infestanti vivaci e perenni"
+    },
+    {
+     "pagina": 2,
+     "citazione": "10 L/ha: Aristolochia sp. (Aristolachia), Clematis sp. (Clematide)",
+     "min": 10,
+     "max": 10,
+     "unita": "l/ha",
+     "condizione": "Infestanti vivaci e perenni"
+    },
+    {
+     "pagina": 2,
+     "citazione": "4 – 6 L/ha: Acer sp. (Aceri), Fraxinus sp. (Frassino)",
+     "min": 4,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": "Infestanti arboree ed arbustive"
+    },
+    {
+     "pagina": 1,
+     "citazione": "senza eccedere la dose massima di 10 L/ha per applicazioni in banda tra le file",
+     "min": 10,
+     "max": 10,
+     "unita": "l/ha",
+     "condizione": "Dose massima per anno"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 2 applicazioni l’anno senza eccedere la dose massima di 10 L/ha",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016830-00003",
+   "coltura": "BARBABIETOLA DA ZUCCHERO, MAIS, SOIA",
+   "colture": [
+    "barbabietola da zucchero",
+    "mais",
+    "soia"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti annuali, biennali, perenni, arboree ed arbustive",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 3 L/ha: Alopecurus sp. (Coda di volpe), Avena sp. (Avena)",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "Infestanti annuali e biennali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3,5 - 4,5 L/ha: Agropyron repens (Gramaccia), Carex sp. (Carice)",
+     "min": 3.5,
+     "max": 4.5,
+     "unita": "l/ha",
+     "condizione": "Infestanti vivaci e perenni"
+    },
+    {
+     "pagina": 2,
+     "citazione": "5 - 6 L/ha: Alisma sp. (Piantaggine d’acqua), Asphodelus sp. (Asfodelo)",
+     "min": 5,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": "Infestanti vivaci e perenni"
+    },
+    {
+     "pagina": 2,
+     "citazione": "7 - 9 L/ha: Agrostis sp. (Capellini dei campi), Alium sp. (Aglio selvatico)",
+     "min": 7,
+     "max": 9,
+     "unita": "l/ha",
+     "condizione": "Infestanti vivaci e perenni"
+    },
+    {
+     "pagina": 2,
+     "citazione": "10 L/ha: Aristolochia sp. (Aristolachia), Clematis sp. (Clematide)",
+     "min": 10,
+     "max": 10,
+     "unita": "l/ha",
+     "condizione": "Infestanti vivaci e perenni"
+    },
+    {
+     "pagina": 2,
+     "citazione": "4 – 6 L/ha: Acer sp. (Aceri), Fraxinus sp. (Frassino)",
+     "min": 4,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": "Infestanti arboree ed arbustive"
+    },
+    {
+     "pagina": 1,
+     "citazione": "senza eccedere la dose massima di 10 L/ha per applicazioni in banda tra le file",
+     "min": 10,
+     "max": 10,
+     "unita": "l/ha",
+     "condizione": "Dose massima per anno"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 2 applicazioni l’anno senza eccedere la dose massima di 10 L/ha",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016830-00004",
+   "coltura": "TERRENI AGRARI IN ASSENZA DI COLTURA (BARBABIETOLA DA ZUCCHERO, FRUMENTO, ORZO, SEGALE, AVENA, FRAGOLA, MAIS, ORTICOLE, SOIA)",
+   "colture": [
+    "barbabietola da zucchero",
+    "frumento",
+    "orzo",
+    "segale",
+    "avena",
+    "fragola",
+    "mais",
+    "orticole",
+    "soia"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti annuali, biennali, vivaci e perenni",
+   "epoca": "Prima della lavorazione del terreno o della messa a dimora (presemina, pre-trapianto), ovvero in seguito alla raccolta della coltura in precessione colturale",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 3 L/ha: Alopecurus sp. (Coda di volpe), Avena sp. (Avena)",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "Infestanti annuali e biennali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3,5 - 4,5 L/ha: Agropyron repens (Gramaccia), Carex sp. (Carice)",
+     "min": 3.5,
+     "max": 4.5,
+     "unita": "l/ha",
+     "condizione": "Infestanti vivaci e perenni"
+    },
+    {
+     "pagina": 2,
+     "citazione": "5 - 6 L/ha: Alisma sp. (Piantaggine d’acqua), Asphodelus sp. (Asfodelo)",
+     "min": 5,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": "Infestanti vivaci e perenni"
+    },
+    {
+     "pagina": 2,
+     "citazione": "senza eccedere la dose massima di 6 L/ha.",
+     "min": 6,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": "Dose massima per trattamento in assenza di coltura"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016830-00005",
+   "coltura": "ROSE, VIVAI DI FLOREALI, ORNAMENTALI, FORESTALI, PIOPPI",
+   "colture": [
+    "rosa",
+    "vivai",
+    "ornamentali",
+    "forestali",
+    "pioppo"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti annuali, biennali, perenni, arboree ed arbustive",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 3 L/ha: Alopecurus sp. (Coda di volpe), Avena sp. (Avena)",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "Infestanti annuali e biennali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3,5 - 4,5 L/ha: Agropyron repens (Gramaccia), Carex sp. (Carice)",
+     "min": 3.5,
+     "max": 4.5,
+     "unita": "l/ha",
+     "condizione": "Infestanti vivaci e perenni"
+    },
+    {
+     "pagina": 2,
+     "citazione": "5 - 6 L/ha: Alisma sp. (Piantaggine d’acqua), Asphodelus sp. (Asfodelo)",
+     "min": 5,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": "Infestanti vivaci e perenni"
+    },
+    {
+     "pagina": 2,
+     "citazione": "7 - 9 L/ha: Agrostis sp. (Capellini dei campi), Alium sp. (Aglio selvatico)",
+     "min": 7,
+     "max": 9,
+     "unita": "l/ha",
+     "condizione": "Infestanti vivaci e perenni"
+    },
+    {
+     "pagina": 2,
+     "citazione": "10 L/ha: Aristolochia sp. (Aristolachia), Clematis sp. (Clematide)",
+     "min": 10,
+     "max": 10,
+     "unita": "l/ha",
+     "condizione": "Infestanti vivaci e perenni"
+    },
+    {
+     "pagina": 2,
+     "citazione": "4 – 6 L/ha: Acer sp. (Aceri), Fraxinus sp. (Frassino)",
+     "min": 4,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": "Infestanti arboree ed arbustive"
+    },
+    {
+     "pagina": 2,
+     "citazione": "senza eccedere la dose massima di 10 L/ha.",
+     "min": 10,
+     "max": 10,
+     "unita": "l/ha",
+     "condizione": "Dose massima per anno"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare un massimo di 2 applicazioni l’anno senza eccedere la dose massima di 10 L/ha.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016830-00006",
+   "coltura": "USO NON AGRICOLO: AREE NON DESTINATE ALLE COLTURE AGRARIE",
+   "colture": [
+    "uso non agricolo",
+    "aree non destinate alle colture agrarie"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti annuali, biennali, perenni, arboree ed arbustive",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 3 L/ha: Alopecurus sp. (Coda di volpe), Avena sp. (Avena)",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "Infestanti annuali e biennali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3,5 - 4,5 L/ha: Agropyron repens (Gramaccia), Carex sp. (Carice)",
+     "min": 3.5,
+     "max": 4.5,
+     "unita": "l/ha",
+     "condizione": "Infestanti vivaci e perenni"
+    },
+    {
+     "pagina": 2,
+     "citazione": "5 - 6 L/ha: Alisma sp. (Piantaggine d’acqua), Asphodelus sp. (Asfodelo)",
+     "min": 5,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": "Infestanti vivaci e perenni"
+    },
+    {
+     "pagina": 2,
+     "citazione": "7 - 9 L/ha: Agrostis sp. (Capellini dei campi), Alium sp. (Aglio selvatico)",
+     "min": 7,
+     "max": 9,
+     "unita": "l/ha",
+     "condizione": "Infestanti vivaci e perenni"
+    },
+    {
+     "pagina": 2,
+     "citazione": "10 L/ha: Aristolochia sp. (Aristolachia), Clematis sp. (Clematide)",
+     "min": 10,
+     "max": 10,
+     "unita": "l/ha",
+     "condizione": "Infestanti vivaci e perenni"
+    },
+    {
+     "pagina": 2,
+     "citazione": "4 – 6 L/ha: Acer sp. (Aceri), Fraxinus sp. (Frassino)",
+     "min": 4,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": "Infestanti arboree ed arbustive"
+    },
+    {
+     "pagina": 2,
+     "citazione": "senza eccedere la dose massima di 10 L/ha.",
+     "min": 10,
+     "max": 10,
+     "unita": "l/ha",
+     "condizione": "Dose massima per anno"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 2 applicazioni l’anno senza eccedere la dose massima di 10 L/ha.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BAYER CROPSCIENCE S.R.L.",
+ "data_etichetta": "08/09/2026",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16830",
+ "etichetta_id": "47161",
+ "data_download": "2026-11-27"
+}

@@ -1,0 +1,661 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018190",
+ "nome_prodotto": "MODIF",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018190-00001",
+   "coltura": "Vite (pieno campo)",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Muffa grigia (Botrytis cinerea)",
+   "epoca": "1 trattamento in pre-chiusura grappolo e 1 trattamento all'invaiatura o in pre-raccolta.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,6-0,8",
+     "min": 0.6,
+     "max": 0.8,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "80",
+     "min": 80,
+     "max": 80,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "uva da vino: 21 giorni",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": "uva da vino"
+    },
+    {
+     "pagina": 2,
+     "citazione": "uva da tavola:7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "uva da tavola"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018190-00002",
+   "coltura": "Vite (pieno campo)",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Marciumi secondari del grappolo (Aspergillus spp. Penicillium spp.)",
+   "epoca": "1 trattamento in pre-chiusura grappolo e 1 trattamento all'invaiatura o in pre-raccolta.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,8",
+     "min": 0.8,
+     "max": 0.8,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "80",
+     "min": 80,
+     "max": 80,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "uva da vino: 21 giorni",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": "uva da vino"
+    },
+    {
+     "pagina": 2,
+     "citazione": "uva da tavola:7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "uva da tavola"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018190-00003",
+   "coltura": "Fragola (serra e pieno campo)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Muffa grigia (Botrytis cinerea)",
+   "epoca": "nelle fasi: inizio fioritura, fine fioritura ed ingrossamento dei primi frutti.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,8",
+     "min": 0.8,
+     "max": 0.8,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "80",
+     "min": 80,
+     "max": 80,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "fragola, pomodoro, peperone, melanzana:7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare 2 - 3 trattamenti nelle fasi: inizio fioritura, fine fioritura ed ingrossamento dei primi frutti.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018190-00004",
+   "coltura": "Pomodoro, melanzana, peperone, cetriolo, zucchino (serra e pieno campo)",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "peperone",
+    "cetriolo",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Muffa grigia (Botrytis cinerea)",
+   "epoca": "Iniziare i trattamenti all'instaurarsi delle condizioni favorevoli alla malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,6-0,8",
+     "min": 0.6,
+     "max": 0.8,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "60 - 80",
+     "min": 60,
+     "max": 80,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "cipolla, finocchio, cetriolo, zucchino, fragola, pomodoro, peperone, melanzana:7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 3 trattamenti.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervenendo ad intervalli di 10 - 14 giorni.",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018190-00005",
+   "coltura": "Albicocco, pesco, susino, ciliegio",
+   "colture": [
+    "albicocco",
+    "pesco",
+    "susino",
+    "ciliegio"
+   ],
+   "gruppo": null,
+   "avversita": "Moniliosi rami e fiori (Monilia laxa)",
+   "epoca": "1 trattamento ad inizio fioritura ed 1 trattamento alla caduta dei petali.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,3",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "30",
+     "min": 30,
+     "max": 30,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "albicocco, susino, lattughe e simili, rucola: 14 giorni;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": "albicocco, susino"
+    },
+    {
+     "pagina": 2,
+     "citazione": "pero, pesco, ciliegio, uva da tavola, cipolla, finocchio, cetriolo, zucchino, fragola, pomodoro, peperone, melanzana:7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "pesco, ciliegio"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018190-00006",
+   "coltura": "Albicocco, pesco, susino, ciliegio",
+   "colture": [
+    "albicocco",
+    "pesco",
+    "susino",
+    "ciliegio"
+   ],
+   "gruppo": null,
+   "avversita": "Moniliosi dei frutti (Monilia spp.)",
+   "epoca": "1 - 2 trattamenti in pre - raccolta.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "60",
+     "min": 60,
+     "max": 60,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "albicocco, susino, lattughe e simili, rucola: 14 giorni;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": "albicocco, susino"
+    },
+    {
+     "pagina": 2,
+     "citazione": "pero, pesco, ciliegio, uva da tavola, cipolla, finocchio, cetriolo, zucchino, fragola, pomodoro, peperone, melanzana:7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "pesco, ciliegio"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018190-00007",
+   "coltura": "Floricole (serra e pieno campo)",
+   "colture": [
+    "floreali"
+   ],
+   "gruppo": null,
+   "avversita": "Botyris spp",
+   "epoca": "Iniziare i trattamenti all'instaurarsi delle condizioni favorevoli alla malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "80",
+     "min": 80,
+     "max": 80,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 3 trattamenti.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervenendo ad intervalli di 10 - 14 giorni.",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018190-00008",
+   "coltura": "Lattughe e simili, rucola (serra e pieno campo)",
+   "colture": [
+    "lattuga",
+    "rucola"
+   ],
+   "gruppo": null,
+   "avversita": "Marciume del colletto e muffa grigia (Sclerotinia spp., Botrytis cinerea)",
+   "epoca": "Iniziare i trattamenti all'instaurarsi delle condizioni predisponenti le malattie.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,5-0,7",
+     "min": 0.5,
+     "max": 0.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 - 70",
+     "min": 50,
+     "max": 70,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "albicocco, susino, lattughe e simili, rucola: 14 giorni;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare un massimo di 3 trattamenti per stagione",
+     "numero": 3,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "a cadenza di 10 -12 giorni.",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018190-00009",
+   "coltura": "Finocchio (pieno campo)",
+   "colture": [
+    "finocchio"
+   ],
+   "gruppo": null,
+   "avversita": "Marciume del colletto (Sclerotinia spp.)",
+   "epoca": "Iniziare i trattamenti alla comparsa delle condizioni predisponenti la malattia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,8",
+     "min": 0.8,
+     "max": 0.8,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "60 - 80",
+     "min": 60,
+     "max": 80,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "cipolla, finocchio, cetriolo, zucchino, fragola, pomodoro, peperone, melanzana:7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare un massimo di 2 trattamenti per stagione",
+     "numero": 2,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "a cadenza di 10 - 14 giorni.",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018190-00010",
+   "coltura": "Pero",
+   "colture": [
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Maculatura bruna (Stemphylium vesicarium)",
+   "epoca": "in prossimità della raccolta o nelle fasi più critiche per la malattia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "60 - 80",
+     "min": 60,
+     "max": 80,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "pero, pesco, ciliegio, uva da tavola, cipolla, finocchio, cetriolo, zucchino, fragola, pomodoro, peperone, melanzana:7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare un massimo di 3 trattamenti.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Trattamenti ad intervalli di 10 - 12 giorni",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018190-00011",
+   "coltura": "Cipolla (pieno campo)",
+   "colture": [
+    "cipolla"
+   ],
+   "gruppo": null,
+   "avversita": "Muffa grigia (Botrytis squamosa, Botrytis cinerea)",
+   "epoca": "Iniziare i trattamenti alla comparsa delle condizioni predisponenti le malattie.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "80 - 100",
+     "min": 80,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "cipolla, finocchio, cetriolo, zucchino, fragola, pomodoro, peperone, melanzana:7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare un massimo di 3 trattamenti per stagione",
+     "numero": 3,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "a cadenza di 10 - 12 giorni",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "LIFE SCIENTIFIC LTD",
+ "data_etichetta": "19/02/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18190",
+ "etichetta_id": "42254",
+ "data_download": "2026-12-16"
+}

@@ -1,0 +1,654 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018484",
+ "nome_prodotto": "CAYUNIS",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018484-00001",
+   "coltura": "Frumento (tenero e duro)",
+   "colture": [
+    "frumento tenero",
+    "frumento duro"
+   ],
+   "gruppo": null,
+   "avversita": "Septoriosi (Septoria tritici, Leptosphaeria nodorum)",
+   "epoca": "tra inizio levata e fine fioritura (stadi BBCH 30-69)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,8 – 1 L/ha",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti a fine fioritura per frumento, segale, triticale e a inizio fioritura per orzo.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "Sospendere i trattamenti a fine fioritura",
+     "testo": "Sospendere i trattamenti a fine fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "rispettando un intervallo minimo di 21 giorni tra i trattamenti",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018484-00002",
+   "coltura": "Frumento (tenero e duro)",
+   "colture": [
+    "frumento tenero",
+    "frumento duro"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe graminis f.sp. tritici)",
+   "epoca": "tra inizio levata e fine fioritura (stadi BBCH 30-69)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,8 – 1 L/ha",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti a fine fioritura per frumento, segale, triticale e a inizio fioritura per orzo.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "Sospendere i trattamenti a fine fioritura",
+     "testo": "Sospendere i trattamenti a fine fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "rispettando un intervallo minimo di 21 giorni tra i trattamenti",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018484-00003",
+   "coltura": "Frumento (tenero e duro)",
+   "colture": [
+    "frumento tenero",
+    "frumento duro"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggini (Puccinia recondita, Puccinia striiformis)",
+   "epoca": "tra inizio levata e fine fioritura (stadi BBCH 30-69)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,8 – 1 L/ha",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti a fine fioritura per frumento, segale, triticale e a inizio fioritura per orzo.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "Sospendere i trattamenti a fine fioritura",
+     "testo": "Sospendere i trattamenti a fine fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "rispettando un intervallo minimo di 21 giorni tra i trattamenti",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018484-00004",
+   "coltura": "Orzo",
+   "colture": [
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Elmintosporiosi (Pyrenophora teres)",
+   "epoca": "tra inizio levata e inizio fioritura (stadi BBCH 30-61)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,8 – 1 L/ha",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti a fine fioritura per frumento, segale, triticale e a inizio fioritura per orzo.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "Sospendere i trattamenti a inizio fioritura",
+     "testo": "Sospendere i trattamenti a inizio fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "rispettando un intervallo minimo di 21 giorni tra i trattamenti",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018484-00005",
+   "coltura": "Orzo",
+   "colture": [
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe graminis f.sp. hordei)",
+   "epoca": "tra inizio levata e inizio fioritura (stadi BBCH 30-61)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,8 – 1 L/ha",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti a fine fioritura per frumento, segale, triticale e a inizio fioritura per orzo.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "Sospendere i trattamenti a inizio fioritura",
+     "testo": "Sospendere i trattamenti a inizio fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "rispettando un intervallo minimo di 21 giorni tra i trattamenti",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018484-00006",
+   "coltura": "Orzo",
+   "colture": [
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Rincosporiosi (Rhynchosporium secalis)",
+   "epoca": "tra inizio levata e inizio fioritura (stadi BBCH 30-61)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,8 – 1 L/ha",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti a fine fioritura per frumento, segale, triticale e a inizio fioritura per orzo.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "Sospendere i trattamenti a inizio fioritura",
+     "testo": "Sospendere i trattamenti a inizio fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "rispettando un intervallo minimo di 21 giorni tra i trattamenti",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018484-00007",
+   "coltura": "Segale",
+   "colture": [
+    "segale"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe graminis)",
+   "epoca": "tra inizio levata e fine fioritura (stadi BBCH 30-69)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,8 – 1 L/ha",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti a fine fioritura per frumento, segale, triticale e a inizio fioritura per orzo.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "Sospendere i trattamenti a fine fioritura",
+     "testo": "Sospendere i trattamenti a fine fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "rispettando un intervallo minimo di 21 giorni tra i trattamenti",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018484-00008",
+   "coltura": "Segale",
+   "colture": [
+    "segale"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggine (Puccinia recondita)",
+   "epoca": "tra inizio levata e fine fioritura (stadi BBCH 30-69)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,8 – 1 L/ha",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti a fine fioritura per frumento, segale, triticale e a inizio fioritura per orzo.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "Sospendere i trattamenti a fine fioritura",
+     "testo": "Sospendere i trattamenti a fine fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "rispettando un intervallo minimo di 21 giorni tra i trattamenti",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018484-00009",
+   "coltura": "Segale",
+   "colture": [
+    "segale"
+   ],
+   "gruppo": null,
+   "avversita": "Rincosporiosi (Rhynchosporium secalis)",
+   "epoca": "tra inizio levata e fine fioritura (stadi BBCH 30-69)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,8 – 1 L/ha",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti a fine fioritura per frumento, segale, triticale e a inizio fioritura per orzo.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "Sospendere i trattamenti a fine fioritura",
+     "testo": "Sospendere i trattamenti a fine fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "rispettando un intervallo minimo di 21 giorni tra i trattamenti",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018484-00010",
+   "coltura": "Triticale",
+   "colture": [
+    "triticale"
+   ],
+   "gruppo": null,
+   "avversita": "Septoriosi (Septoria tritici, Leptosphaeria nodorum)",
+   "epoca": "tra inizio levata e fine fioritura (stadi BBCH 30-69)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,8 – 1 L/ha",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti a fine fioritura per frumento, segale, triticale e a inizio fioritura per orzo.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "Sospendere i trattamenti a fine fioritura",
+     "testo": "Sospendere i trattamenti a fine fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "rispettando un intervallo minimo di 21 giorni tra i trattamenti",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018484-00011",
+   "coltura": "Triticale",
+   "colture": [
+    "triticale"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe graminis f.sp. tritici)",
+   "epoca": "tra inizio levata e fine fioritura (stadi BBCH 30-69)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,8 – 1 L/ha",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti a fine fioritura per frumento, segale, triticale e a inizio fioritura per orzo.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "Sospendere i trattamenti a fine fioritura",
+     "testo": "Sospendere i trattamenti a fine fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "rispettando un intervallo minimo di 21 giorni tra i trattamenti",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018484-00012",
+   "coltura": "Triticale",
+   "colture": [
+    "triticale"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggini (Puccinia recondita)",
+   "epoca": "tra inizio levata e fine fioritura (stadi BBCH 30-69)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,8 – 1 L/ha",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti a fine fioritura per frumento, segale, triticale e a inizio fioritura per orzo.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "Sospendere i trattamenti a fine fioritura",
+     "testo": "Sospendere i trattamenti a fine fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "rispettando un intervallo minimo di 21 giorni tra i trattamenti",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BAYER CROPSCIENCE S.R.L.",
+ "data_etichetta": "08/09/2026",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18484",
+ "etichetta_id": "47190",
+ "data_download": "2026-11-27"
+}

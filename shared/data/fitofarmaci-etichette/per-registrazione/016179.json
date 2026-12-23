@@ -1,0 +1,171 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016179",
+ "nome_prodotto": "FOLLOW 80 WG",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016179-00001",
+   "coltura": "VITE (UVE DA VINO)",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Plasmopara viticola, Botrytis cinerea, Uncinula necator, Phomopsis viticola, Guignardia bidwelli, Coniella diplodiella",
+   "epoca": "a partire dallo stadio di 5 foglie distese (BBCH 15) in maniera preventiva o quando si verificano le condizioni favorevoli allo sviluppo della malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Trattare con 1.875 kg/ha di prodotto a partire dallo stadio di 5 foglie distese (BBCH 15)",
+     "min": 1.875,
+     "max": 1.875,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 28 GIORNI PRIMA DELLA RACCOLTA SU VITE",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "fino ad un massimo di 8 applicazioni.",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Proseguire i trattamenti ad intervalli di 10-14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016179-00002",
+   "coltura": "POMODORO (IN CAMPO)",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Phytophthora infestans",
+   "epoca": "a partire dallo stadio di inizio invaiatura (BBCH 71) in maniera preventiva o quando si verificano le condizioni favorevoli allo sviluppo della malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Trattare con 1.56 kg/ha di prodotto a partire dallo stadio di inizio invaiatura (BBCH 71)",
+     "min": 1.56,
+     "max": 1.56,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "E 7 GIORNI PRIMA DELLA DELLA RACCOLTA SU POMODORO.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "fino ad un massimo di 4 applicazioni.",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Proseguire i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016179-00003",
+   "coltura": "POMODORO (IN SERRA)",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Phytophthora infestans",
+   "epoca": "a partire dallo stadio di inizio invaiatura (BBCH 71) in maniera preventiva o quando si verificano le condizioni favorevoli allo sviluppo della malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Trattare con 2 kg/ha di prodotto a partire dallo stadio di inizio invaiatura (BBCH 71)",
+     "min": 2,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "E 7 GIORNI PRIMA DELLA DELLA RACCOLTA SU POMODORO.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "fino ad un massimo di 3 applicazioni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Proseguire i trattamenti ad intervalli di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SHARDA CROPCHEM ESPANA S.L.",
+ "data_etichetta": "23/10/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16179",
+ "etichetta_id": "47290",
+ "data_download": "2026-11-21"
+}

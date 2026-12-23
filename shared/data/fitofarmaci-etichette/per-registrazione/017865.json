@@ -1,0 +1,2212 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017865",
+ "nome_prodotto": "RIAMBA®",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017865-00001",
+   "coltura": "Melo, pero",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "afide grigio (Dysaphis plantaginea, Dysaphis devecta, Dysaphis pyri)",
+   "epoca": "in pre-fioritura (bottone fiorale) oppure in post-fioritura (caduta petali)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,6-0,9 l/ha",
+     "min": 0.6,
+     "max": 0.9,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "60-75 ml/hl",
+     "min": 60,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "14 giorni per melo, pero, susino, olivo e vite",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare 1 trattamento ad anni alterni.",
+     "numero": 1,
+     "periodo": "2 anni",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00002",
+   "coltura": "Melo, pero",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "eriosoma (Eriosoma lanigerum)",
+   "epoca": "in pre-fioritura (bottone fiorale) oppure in post-fioritura (caduta petali)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,9 l/ha",
+     "min": 0.9,
+     "max": 0.9,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "75 ml/hl",
+     "min": 75,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "14 giorni per melo, pero, susino, olivo e vite",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare 1 trattamento ad anni alterni.",
+     "numero": 1,
+     "periodo": "2 anni",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00003",
+   "coltura": "Melo, pero",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "afide verde (Aphis pomi, Aphis gossypii), cimice asiatica (Halyomorpha halys), Bactrocera dorsalis",
+   "epoca": "dopo la fioritura ad inizio infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,6-0,9 l/ha",
+     "min": 0.6,
+     "max": 0.9,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "60-75 ml/hl",
+     "min": 60,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "14 giorni per melo, pero, susino, olivo e vite",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare 1 trattamento ad anni alterni.",
+     "numero": 1,
+     "periodo": "2 anni",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00004",
+   "coltura": "Melo, pero",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "tentredine del pero (Hoplocampa brevis), psilla del pero (Cacopsylla pyri)",
+   "epoca": "dopo la fioritura ad inizio infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,9 l/ha",
+     "min": 0.9,
+     "max": 0.9,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "75 ml/hl",
+     "min": 75,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "14 giorni per melo, pero, susino, olivo e vite",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare 1 trattamento ad anni alterni.",
+     "numero": 1,
+     "periodo": "2 anni",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00005",
+   "coltura": "Vite da tavola e da vino",
+   "colture": [
+    "vite da tavola",
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "cicaline (Scaphoideus titanus, Erasmoneura vulnerata), Metcalfa pruinosa, afidi (Aphis gossypii), fillossera (Viteus vitifolii), cocciniglie (Planococcus ficus), tripidi (Frankliniella occidentalis)",
+   "epoca": "a partire dalla fase di prefioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,5 l/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "60 ml/hl",
+     "min": 60,
+     "max": 60,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "14 giorni per melo, pero, susino, olivo e vite",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Effettuare 1 trattamento all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00006",
+   "coltura": "Vite da tavola e da vino",
+   "colture": [
+    "vite da tavola",
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "Empoasca vitis (=flavescens)",
+   "epoca": "a partire dalla fase di prefioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,3 l/ha",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "40 ml/hl",
+     "min": 40,
+     "max": 40,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "14 giorni per melo, pero, susino, olivo e vite",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Effettuare 1 trattamento all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00007",
+   "coltura": "Olivo (olive da olio e da mensa)",
+   "colture": [
+    "olivo da olio",
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "mosca dell’olivo (Bactrocera oleae), sputacchina (Philaenus spumarius), cocciniglia dell’olivo (Saissetia oleae), cecidomia delle foglie dell’olivo (Dasineura oleae) e cotonello dell’olivo (Euphyllura olivina)",
+   "epoca": "a partire dalla fase di prefioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,75 l/ha",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "75 ml/hl",
+     "min": 75,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "14 giorni per melo, pero, susino, olivo e vite",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Effettuare 1 trattamento all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00008",
+   "coltura": "Agrumi",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "afidi (Aphis spp.), cocciniglie (Planococcus citri, Delotococcus aberiae), psilla degli agrumi (Trioza erythreae), aleurodidi (Aleurothrixus floccosus, Aleurocanthus spiniferus)",
+   "epoca": "a partire dalla fase di prefioritura solo su piante adulte",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,75 l/ha",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "62,5 ml/hl",
+     "min": 62.5,
+     "max": 62.5,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "30 giorni prima del raccolto per agrumi",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Effettuare 1 trattamento all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017865-00009",
+   "coltura": "Ciliegio",
+   "colture": [
+    "ciliegio"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Myzus cerasi)",
+   "epoca": "a partire dalla fase di caduta petali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,375 l/ha",
+     "min": 0.375,
+     "max": 0.375,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "37,5 ml/hl",
+     "min": 37.5,
+     "max": 37.5,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "7 giorni per ciliegio",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Effettuare 1 trattamento all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00010",
+   "coltura": "Ciliegio",
+   "colture": [
+    "ciliegio"
+   ],
+   "gruppo": null,
+   "avversita": "mosca del ciliegio (Rhagoletis cerasi)",
+   "epoca": "a partire dalla fase di caduta petali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,9 l/ha",
+     "min": 0.9,
+     "max": 0.9,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "90 ml/hl",
+     "min": 90,
+     "max": 90,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "7 giorni per ciliegio",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "effettuando 1 trattamento ad anni alterni",
+     "numero": 1,
+     "periodo": "2 anni",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00011",
+   "coltura": "Susino",
+   "colture": [
+    "susino"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Hyalopterus pruni, Myzus persicae, Brachychaudus helichrysi)",
+   "epoca": "a partire dalla fase di caduta petali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,375 l/ha",
+     "min": 0.375,
+     "max": 0.375,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "37,5 ml/hl",
+     "min": 37.5,
+     "max": 37.5,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "14 giorni per melo, pero, susino, olivo e vite",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Effettuare 1 trattamento all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00012",
+   "coltura": "Susino",
+   "colture": [
+    "susino"
+   ],
+   "gruppo": null,
+   "avversita": "tentredini del susino (Hoplocampa sp.)",
+   "epoca": "a partire dalla fase di caduta petali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,9 l/ha",
+     "min": 0.9,
+     "max": 0.9,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "90 ml/hl",
+     "min": 90,
+     "max": 90,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "14 giorni per melo, pero, susino, olivo e vite",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "effettuando 1 trattamento ad anni alterni",
+     "numero": 1,
+     "periodo": "2 anni",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00013",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "afidi e dorifora (Leptinotarsa decemlineata)",
+   "epoca": "a partire dalla fase di allungamento dello stelo principale",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,5 l/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "80 ml/hl",
+     "min": 80,
+     "max": 80,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "7 giorni per ciliegio, patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "effettuando 1 trattamento all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00014",
+   "coltura": "Piselli con e senza baccello (consumo fresco), piselli da granella",
+   "colture": [
+    "piselli con",
+    "senza baccello",
+    "piselli da granella"
+   ],
+   "gruppo": null,
+   "avversita": "afide del pisello (Acyrtosiphon pisum)",
+   "epoca": "applicazioni tardive (a partire dall’allungamento dello stelo fino a pre-raccolta)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,375 l/ha",
+     "min": 0.375,
+     "max": 0.375,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "95 ml/hl",
+     "min": 95,
+     "max": 95,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "7 giorni per... piselli per consumo fresco con baccello (trattamento tardivo), piselli da granella (trattamento tardivo)",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Effettuare 1 trattamento all’anno nel caso di applicazioni tardive",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00015",
+   "coltura": "Piselli con e senza baccello (consumo fresco), piselli da granella",
+   "colture": [
+    "piselli con",
+    "senza baccello",
+    "piselli da granella"
+   ],
+   "gruppo": null,
+   "avversita": "afide del pisello (Acyrtosiphon pisum)",
+   "epoca": "applicazioni precoci (dall’emissione delle prime foglie)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,375 l/ha",
+     "min": 0.375,
+     "max": 0.375,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "95 ml/hl",
+     "min": 95,
+     "max": 95,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "Piselli per consumo fresco con e senza baccello (trattamento precoce), piselli da granella (trattamento precoce)...: intervallo pre-raccolta non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Effettuare 1 applicazione ogni 2 anni nel caso di applicazioni precoci",
+     "numero": 1,
+     "periodo": "2 anni",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00016",
+   "coltura": "Fagiolo, fagiolino, fava",
+   "colture": [
+    "fagiolo",
+    "fagiolino",
+    "fava"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Aphis gossypii, Aphis fabae)",
+   "epoca": "applicazioni tardive (da primi bottoni fiorali fino a pre-raccolta)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,375 l/ha",
+     "min": 0.375,
+     "max": 0.375,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "80 ml/hl",
+     "min": 80,
+     "max": 80,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "7 giorni per... fave e fagiolini (trattamento tardivo)",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "fave e fagiolini (trattamento tardivo)"
+    },
+    {
+     "pagina": 5,
+     "citazione": "3 giorni prima del raccolto per le altre colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "fagioli (trattamento tardivo)"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Effettuare 1 trattamento all’anno nel caso di applicazioni tardive",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00017",
+   "coltura": "Fagiolo, fagiolino, fava",
+   "colture": [
+    "fagiolo",
+    "fagiolino",
+    "fava"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Aphis gossypii, Aphis fabae)",
+   "epoca": "applicazioni precoci (a partire dall’emissione dei primi germogli)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,375 l/ha",
+     "min": 0.375,
+     "max": 0.375,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "80 ml/hl",
+     "min": 80,
+     "max": 80,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "fagioli, fagiolini e fave (trattamento precoce)...: intervallo pre-raccolta non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Effettuare 1 applicazione ogni 2 anni nel caso di applicazioni precoci",
+     "numero": 1,
+     "periodo": "2 anni",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00018",
+   "coltura": "Carota",
+   "colture": [
+    "carota"
+   ],
+   "gruppo": null,
+   "avversita": "psilla della carota (Bactericera trigonica)",
+   "epoca": "dall’emissione delle ultime foglie fino a dimensioni del fittone idonee a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,375 l/ha",
+     "min": 0.375,
+     "max": 0.375,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "70 ml/hl",
+     "min": 70,
+     "max": 70,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "21 giorni per carote",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Effettuare un’applicazione",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00019",
+   "coltura": "Cavoli ad infiorescenza",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo"
+   ],
+   "gruppo": "cavoli ad infiorescenza",
+   "avversita": "afide del cavolo (Brevicoryne brassicae) e aleurodidi (Aleyrodes proletella)",
+   "epoca": "applicazioni precoci (a partire dalle fasi successive al trapianto fino all’inizio della formazione della testa)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,625 l/ha",
+     "min": 0.625,
+     "max": 0.625,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "100 ml/hl",
+     "min": 100,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "cavoli ad infiorescenza (trattamento precoce): intervallo pre-raccolta non necessario.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "effettuando 1 trattamento ogni 2 anni nel caso di applicazioni precoci",
+     "numero": 1,
+     "periodo": "2 anni",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017865-00020",
+   "coltura": "Cavoli ad infiorescenza",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo"
+   ],
+   "gruppo": "cavoli ad infiorescenza",
+   "avversita": "afide del cavolo (Brevicoryne brassicae) e aleurodidi (Aleyrodes proletella)",
+   "epoca": "applicazioni tardive (dimensione finale della testa)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,625 l/ha",
+     "min": 0.625,
+     "max": 0.625,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "60 ml/hl",
+     "min": 60,
+     "max": 60,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "10 giorni per cavoli ad infiorescenza (trattamento tardivo)",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "effettuando 1 trattamento all’anno nel caso di applicazioni tardive",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017865-00021",
+   "coltura": "Pomodoro, peperone, melanzana (colture a pieno campo)",
+   "colture": [
+    "pomodoro",
+    "peperone",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Myzus persicae, Aphis gossypii, Macrosiphum euphorbiae)",
+   "epoca": "ad inizio infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,45-0,56 l/ha",
+     "min": 0.45,
+     "max": 0.56,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "60-75 ml/hl",
+     "min": 60,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "3 giorni prima del raccolto per le altre colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Effettuare 1 trattamento all’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00022",
+   "coltura": "Pomodoro, peperone, melanzana (colture in serra)",
+   "colture": [
+    "pomodoro",
+    "peperone",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Aphis gossypii, Myzus persicae, Macrosiphum euphorbiae)",
+   "epoca": "ad inizio infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,45-1,125 l/ha",
+     "min": 0.45,
+     "max": 1.125,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "60-75 ml/hl",
+     "min": 60,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "3 giorni prima del raccolto per le altre colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "effettuando al massimo 2 trattamenti all’anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "Ripetere l’applicazione dopo 10 giorni",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00023",
+   "coltura": "Pomodoro, peperone, melanzana (colture in serra)",
+   "colture": [
+    "pomodoro",
+    "peperone",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "mosca bianca (Bemisia tabaci, Trialeurodes vaporariorum), Bactrocera dorsalis",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,56-1,125 l/ha",
+     "min": 0.56,
+     "max": 1.125,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "75 ml/hl",
+     "min": 75,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "3 giorni prima del raccolto per le altre colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "effettuando al massimo 2 trattamenti all’anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "Ripetere l’applicazione dopo 10 giorni",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00024",
+   "coltura": "Cetriolo, cetriolino (colture a pieno campo)",
+   "colture": [
+    "cetriolo",
+    "cetriolino"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Aphis gossypii, Myzus persicae)",
+   "epoca": "ad inizio infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,45-0,56 l/ha",
+     "min": 0.45,
+     "max": 0.56,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "60-75 ml/hl",
+     "min": 60,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "3 giorni prima del raccolto per le altre colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Effettuare 1 trattamento all’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00025",
+   "coltura": "Cetriolo, cetriolino (colture in serra)",
+   "colture": [
+    "cetriolo",
+    "cetriolino"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Aphis gossypii, Myzus persicae, Macrosiphum euphorbiae)",
+   "epoca": "ad inizio infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,45-1,125 l/ha",
+     "min": 0.45,
+     "max": 1.125,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "60-75 ml/hl",
+     "min": 60,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "3 giorni prima del raccolto per le altre colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "effettuando al massimo 2 trattamenti all’anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "Ripetere l’applicazione dopo 10 giorni",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00026",
+   "coltura": "Cetriolo, cetriolino (colture in serra)",
+   "colture": [
+    "cetriolo",
+    "cetriolino"
+   ],
+   "gruppo": null,
+   "avversita": "mosca bianca (Bemisia tabaci, Trialeurodes vaporariorum), Bactrocera dorsalis",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,56-1,125 l/ha",
+     "min": 0.56,
+     "max": 1.125,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "75 ml/hl",
+     "min": 75,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "3 giorni prima del raccolto per le altre colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "effettuando al massimo 2 trattamenti all’anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "Ripetere l’applicazione dopo 10 giorni",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00027",
+   "coltura": "Zucchino, cocomero (colture a pieno campo)",
+   "colture": [
+    "zucchino",
+    "cocomero"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Aphis gossypii, Myzus persicae)",
+   "epoca": "all’inizio dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,45-0,56 l/ha",
+     "min": 0.45,
+     "max": 0.56,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "60-75 ml/hl",
+     "min": 60,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "3 giorni prima del raccolto per le altre colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Effettuare 1 trattamento all’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00028",
+   "coltura": "Zucchino, cocomero (colture in serra)",
+   "colture": [
+    "zucchino",
+    "cocomero"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Aphis gossypii, Myzus persicae)",
+   "epoca": "all’inizio dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,45-0,56 l/ha",
+     "min": 0.45,
+     "max": 0.56,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "60-75 ml/hl",
+     "min": 60,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "3 giorni prima del raccolto per le altre colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "effettuando al massimo 2 trattamenti all’anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "Ripetere l’applicazione dopo 10 giorni",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00029",
+   "coltura": "Zucchino, cocomero (colture in serra)",
+   "colture": [
+    "zucchino",
+    "cocomero"
+   ],
+   "gruppo": null,
+   "avversita": "mosca bianca (Bemisia tabaci, Trialeurodes vaporariorum)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,56 l/ha",
+     "min": 0.56,
+     "max": 0.56,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "75 ml/hl",
+     "min": 75,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "3 giorni prima del raccolto per le altre colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "effettuando al massimo 2 trattamenti all’anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "Ripetere l’applicazione dopo 10 giorni",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00030",
+   "coltura": "Lattuga, escluse baby leaf (coltura in pieno campo)",
+   "colture": [
+    "lattuga",
+    "baby leaf coltura"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Nasonovia ribisnigri, Myzus persicae)",
+   "epoca": "all’inizio dell’infestazione, dall’inizio della formazione del cespo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,625 l/ha",
+     "min": 0.625,
+     "max": 0.625,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "75 ml/hl",
+     "min": 75,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "3 giorni prima del raccolto per le altre colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Effettuare 1 trattamento ad anni alterni.",
+     "numero": 1,
+     "periodo": "2 anni",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00031",
+   "coltura": "Fragola (coltura in serra)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Macrosiphum euphorbiae, Chaetosiphon fragaefolii, Sitobion fragariae, Macrosiphum rosae)",
+   "epoca": "all’inizio dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,5 l/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "60 ml/hl",
+     "min": 60,
+     "max": 60,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "3 giorni prima del raccolto per le altre colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "effettuando al massimo 2 trattamenti all’anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "Ripetere l’applicazione dopo 10 giorni",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00032",
+   "coltura": "Fragola (coltura in serra)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "mosca bianca (Trialeurodes vaporariorum, Bemisia tabaci)",
+   "epoca": "all’inizio dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,625 l/ha",
+     "min": 0.625,
+     "max": 0.625,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "75 ml/hl",
+     "min": 75,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "3 giorni prima del raccolto per le altre colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "effettuando al massimo 2 trattamenti all’anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "Ripetere l’applicazione dopo 10 giorni",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00033",
+   "coltura": "Lampone, more di rovo (colture in serra)",
+   "colture": [
+    "lampone",
+    "mora di rovo"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Amphorophora idaei, Aphis idaei, Myzus persicae, Aphis gossypii, Macrosiphum rosae)",
+   "epoca": "all’inizio dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "1 l/ha",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "100 ml/hl",
+     "min": 100,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "3 giorni prima del raccolto per le altre colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "effettuando al massimo 2 trattamenti all’anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "ripetere l’applicazione dopo 10 giorni",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00034",
+   "coltura": "Ribes, mirtillo, uva spina, azzeruolo, rosa canina, sambuco (colture in serra di tipo “tunnel accessibile-walk in tunnel”)",
+   "colture": [
+    "ribes",
+    "mirtillo",
+    "uva spina",
+    "azzeruolo",
+    "rosa canina",
+    "sambuco"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Amphorophora idaei, Aphis spp.)",
+   "epoca": "a partire dallo sviluppo delle foglie",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,3 l/ha",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "30 ml/hl",
+     "min": 30,
+     "max": 30,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "3 giorni prima del raccolto per le altre colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Effettuare 1 trattamento all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00035",
+   "coltura": "Tabacco",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Myzus persicae, Myzus nicotianae)",
+   "epoca": "all’inizio dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,5 l/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "60 ml/hl",
+     "min": 60,
+     "max": 60,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 5,
+     "citazione": "3 giorni prima del raccolto per le altre colture.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Effettuare 1 trattamento all’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00036",
+   "coltura": "Bulbose da fiore (colture in serra)",
+   "colture": [
+    "bulbose da fiore"
+   ],
+   "gruppo": "bulbose da fiore",
+   "avversita": "afidi (Myzus persicae, Macrosiphum rosae, Macrosiphoniella chrysanthemi)",
+   "epoca": "all’inizio dell’infestazione, a partire dalla fase di inizio fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,5 l/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "50-60 ml/hl",
+     "min": 50,
+     "max": 60,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "Effettuare 1 trattamento all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00037",
+   "coltura": "Piante ornamentali e da fiore (colture in serra)",
+   "colture": [
+    "piante ornamentali",
+    "piante da fiore colture in serra"
+   ],
+   "gruppo": null,
+   "avversita": "mosca bianca (Trialeurodes vaporariorum)",
+   "epoca": "all’inizio dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,75 l/ha",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "75 ml/hl",
+     "min": 75,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "effettuando al massimo 4 trattamenti all’anno.",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "Ripetere l’applicazione dopo 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00038",
+   "coltura": "Vivaio di essenze arboree ornamentali, forestali e di fruttiferi già autorizzati ma non in produzione e in assenza di frutti edibili (colture in serra)",
+   "colture": [
+    "vivaio di essenze arboree ornamentali",
+    "forestali",
+    "di fruttiferi gia autorizzati ma non in produzione",
+    "in assenza di frutti edibili"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Aphis pomi, Dysaphis spp., Myzus persicae, Hyalopterus spp., Macrosiphum rosae, Macrosiphoniella chrysanthemi)",
+   "epoca": "all’inizio dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,6-0,75 l/ha",
+     "min": 0.6,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "60-75 ml/hl",
+     "min": 60,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "effettuando al massimo 4 trattamenti all’anno.",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "Ripetere l’applicazione dopo 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017865-00039",
+   "coltura": "Vivaio di essenze arboree ornamentali, forestali e di fruttiferi già autorizzati ma non in produzione e in assenza di frutti edibili (colture in serra)",
+   "colture": [
+    "vivaio di essenze arboree ornamentali",
+    "forestali",
+    "di fruttiferi gia autorizzati ma non in produzione",
+    "in assenza di frutti edibili"
+   ],
+   "gruppo": null,
+   "avversita": "mosca bianca (Trialeurodes vaporariorum)",
+   "epoca": "all’inizio dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,75 l/ha",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "75 ml/hl",
+     "min": 75,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "effettuando al massimo 4 trattamenti all’anno.",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "Ripetere l’applicazione dopo 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BAYER CROPSCIENCE S.R.L.",
+ "data_etichetta": "08/09/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17865",
+ "etichetta_id": "46932",
+ "data_download": "2026-11-25"
+}

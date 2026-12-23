@@ -1,0 +1,1417 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "013285",
+ "nome_prodotto": "SEVERAL",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "013285-00001",
+   "coltura": "Agrumi (arancio, pompelmo, limone, mandarino, clementino)",
+   "colture": [
+    "arancio",
+    "pompelmo",
+    "limone",
+    "mandarino",
+    "clementino"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Afidi, Mosca Bianca (Aleurodidi)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "2,4",
+     "min": 2.4,
+     "max": 2.4,
+     "unita": "l/ha",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "160 mL/hL",
+     "min": 160,
+     "max": 160,
+     "unita": "ml/hl",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "1",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 gg",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013285-00002",
+   "coltura": "Pomacee (melo, pero, cotogno, nespolo)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Afidi (Aphis pomi), Psilla (Cacopsilla spp.), Cimice asiatica (Halyomorpha halys)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "2,4",
+     "min": 2.4,
+     "max": 2.4,
+     "unita": "l/ha",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "160 mL/hL",
+     "min": 160,
+     "max": 160,
+     "unita": "ml/hl",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "1",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 gg",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013285-00003",
+   "coltura": "Drupacee (pesche, prugne, ciliegie, albicocche)",
+   "colture": [
+    "pesco",
+    "susino",
+    "ciliegio",
+    "albicocco"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Afidi (Myzus persicae), Drosophila suzukii, Cimice asiatica (Halyomorpha halys)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "2,4",
+     "min": 2.4,
+     "max": 2.4,
+     "unita": "l/ha",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "160 mL/hL",
+     "min": 160,
+     "max": 160,
+     "unita": "ml/hl",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "1",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 gg",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013285-00004",
+   "coltura": "Frutta a guscio",
+   "colture": [
+    "noce",
+    "nocciolo",
+    "castagno",
+    "mandorlo",
+    "pistacchio",
+    "pecan"
+   ],
+   "gruppo": "frutta a guscio",
+   "avversita": "Afidi, Cimice asiatica (Halyomorpha halys)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "2,4",
+     "min": 2.4,
+     "max": 2.4,
+     "unita": "l/ha",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "160 mL/hL",
+     "min": 160,
+     "max": 160,
+     "unita": "ml/hl",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "1",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 gg",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "013285-00005",
+   "coltura": "Nocciolo",
+   "colture": [
+    "nocciolo"
+   ],
+   "gruppo": null,
+   "avversita": "Gonocero del nocciolo (Gonocerus acuteangulatus), Cimice asiatica (Halyomorpha halys)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "2,4",
+     "min": 2.4,
+     "max": 2.4,
+     "unita": "l/ha",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "160 mL/hL",
+     "min": 160,
+     "max": 160,
+     "unita": "ml/hl",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "1",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 gg",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013285-00006",
+   "coltura": "Kiwi",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "Cimice asiatica (Halyomorpha halys)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "2,4",
+     "min": 2.4,
+     "max": 2.4,
+     "unita": "l/ha",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "160 mL/hL",
+     "min": 160,
+     "max": 160,
+     "unita": "ml/hl",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "2",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 gg",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013285-00007",
+   "coltura": "Olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Mosca dell’olivo (Dacus oleae), Sputacchina (Philaenus spumarius)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "2,4",
+     "min": 2.4,
+     "max": 2.4,
+     "unita": "l/ha",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "160 mL/hL",
+     "min": 160,
+     "max": 160,
+     "unita": "ml/hl",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "1",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 gg",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013285-00008",
+   "coltura": "Vite* (Uva da vino e uva da tavola)",
+   "colture": [
+    "vite da vino",
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola (Clysia ambiguella) Tignoletta (Lobesia botrana) Cicaline (Scaphoideus titanus, Empoasca vitis) Moscerino della frutta (Drosophila suzukii), Cimice asiatica (Halyomorpha halys)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "2,4",
+     "min": 2.4,
+     "max": 2.4,
+     "unita": "l/ha",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "160 mL/hL",
+     "min": 160,
+     "max": 160,
+     "unita": "ml/hl",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "1",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 gg",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013285-00009",
+   "coltura": "Fragola (pieno campo e serra)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Tripidi Drosophila suzukii",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "1,6",
+     "min": 1.6,
+     "max": 1.6,
+     "unita": "l/ha",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "160 mL/hL",
+     "min": 160,
+     "max": 160,
+     "unita": "ml/hl",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "2",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 gg",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013285-00010",
+   "coltura": "Piccoli frutti (lampone, mirtillo, mora, ribes in pieno campo e serra)",
+   "colture": [
+    "lampone",
+    "mirtillo",
+    "mora di rovo",
+    "ribes"
+   ],
+   "gruppo": "piccoli frutti",
+   "avversita": "Tripidi Drosophila suzukii",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "1,28",
+     "min": 1.28,
+     "max": 1.28,
+     "unita": "l/ha",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "160 mL/hL",
+     "min": 160,
+     "max": 160,
+     "unita": "ml/hl",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "2",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 gg",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013285-00011",
+   "coltura": "Ortaggi a foglia, erbe fresche e fiori commestibili** (pieno campo e serra)",
+   "colture": [
+    "erbe fresche",
+    "fiori commestibili",
+    "lattuga",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione",
+    "spinacio",
+    "bietola da foglia"
+   ],
+   "gruppo": "ortaggi a foglia",
+   "avversita": "Afidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "1,28",
+     "min": 1.28,
+     "max": 1.28,
+     "unita": "l/ha",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "160 mL/hL",
+     "min": 160,
+     "max": 160,
+     "unita": "ml/hl",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "1",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 gg",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "013285-00012",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Dorifora (Leptinotarsa decemlineata)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,96",
+     "min": 0.96,
+     "max": 0.96,
+     "unita": "l/ha",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "160 mL/hL",
+     "min": 160,
+     "max": 160,
+     "unita": "ml/hl",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "0",
+     "giorni": 0,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 gg",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013285-00013",
+   "coltura": "Pomodoro, peperone, melanzana (pieno campo e serra)",
+   "colture": [
+    "pomodoro",
+    "peperone",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Mosca Bianca (Aleurodidi), Tripidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "1,92",
+     "min": 1.92,
+     "max": 1.92,
+     "unita": "l/ha",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "160 mL/hL",
+     "min": 160,
+     "max": 160,
+     "unita": "ml/hl",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "1",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 gg",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013285-00014",
+   "coltura": "Cucurbitacee (melone, anguria, zucca, cetriolo, cetriolino, zucchino in pieno campo e serra)",
+   "colture": [
+    "melone",
+    "cocomero",
+    "zucca",
+    "cetriolo",
+    "cetriolino",
+    "zucchino"
+   ],
+   "gruppo": "cucurbitacee",
+   "avversita": "Afidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "1,28",
+     "min": 1.28,
+     "max": 1.28,
+     "unita": "l/ha",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "160 mL/hL",
+     "min": 160,
+     "max": 160,
+     "unita": "ml/hl",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "1",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 gg",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013285-00015",
+   "coltura": "Cereali (grano tenero e duro, orzo, miglio, avena, segale, triticale, farro)",
+   "colture": [
+    "frumento tenero",
+    "frumento duro",
+    "orzo",
+    "miglio",
+    "avena",
+    "segale",
+    "triticale",
+    "farro"
+   ],
+   "gruppo": "cereali",
+   "avversita": "Afidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,96",
+     "min": 0.96,
+     "max": 0.96,
+     "unita": "l/ha",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "160 mL/hL",
+     "min": 160,
+     "max": 160,
+     "unita": "ml/hl",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "1",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 gg",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013285-00016",
+   "coltura": "Erba medica",
+   "colture": [
+    "erba medica"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,96",
+     "min": 0.96,
+     "max": 0.96,
+     "unita": "l/ha",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "160 mL/hL",
+     "min": 160,
+     "max": 160,
+     "unita": "ml/hl",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "1",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 gg",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013285-00017",
+   "coltura": "Floreali e ornamentali (pieno campo e serra)",
+   "colture": [
+    "floreali e ornamentali"
+   ],
+   "gruppo": "floreali e ornamentali",
+   "avversita": "Afidi, Tripidi, Mosca bianca (Aleurodidi)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "1,6",
+     "min": 1.6,
+     "max": 1.6,
+     "unita": "l/ha",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "160 mL/hL",
+     "min": 160,
+     "max": 160,
+     "unita": "ml/hl",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "n.r.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 gg",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013285-00018",
+   "coltura": "Forestali",
+   "colture": [
+    "forestali"
+   ],
+   "gruppo": "forestali",
+   "avversita": "Tingidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "2,4",
+     "min": 2.4,
+     "max": 2.4,
+     "unita": "l/ha",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "160 mL/hL",
+     "min": 160,
+     "max": 160,
+     "unita": "ml/hl",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "n.r.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 gg",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013285-00019",
+   "coltura": "Verde urbano: alberature",
+   "colture": [
+    "verde urbano",
+    "alberature"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, tripidi, mosca bianca, tingidi, cimici",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "2,4",
+     "min": 2.4,
+     "max": 2.4,
+     "unita": "l/ha",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "160 mL/hL",
+     "min": 160,
+     "max": 160,
+     "unita": "ml/hl",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "n.r.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 gg",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013285-00020",
+   "coltura": "Verde urbano: floreali ed ornamentali",
+   "colture": [
+    "floreali",
+    "ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, tripidi, mosca bianca, tingidi, cimici",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "1,6",
+     "min": 1.6,
+     "max": 1.6,
+     "unita": "l/ha",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "160 mL/hL",
+     "min": 160,
+     "max": 160,
+     "unita": "ml/hl",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "n.r.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 gg",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013285-00021",
+   "coltura": "Verde urbano: prati e parchi",
+   "colture": [
+    "prati",
+    "parchi"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, tripidi, mosca bianca, tingidi, cimici",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "0,96",
+     "min": 0.96,
+     "max": 0.96,
+     "unita": "l/ha",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "160 mL/hL",
+     "min": 160,
+     "max": 160,
+     "unita": "ml/hl",
+     "condizione": "Dose massima di impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "n.r.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "7 gg",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013285-00022",
+   "coltura": "Cereali immagazzinati (frumento, riso, mais, orzo, avena, sorgo, segale, miglio, grano saraceno, ecc.)",
+   "colture": [
+    "frumento",
+    "riso",
+    "mais",
+    "orzo",
+    "avena",
+    "sorgo",
+    "segale",
+    "miglio",
+    "grano saraceno"
+   ],
+   "gruppo": null,
+   "avversita": "Coleotteri (Tribolium spp., Tenebroides spp., Trogoderma spp., Sitophilus spp., Oryzaephilus spp., Rhizopertha dominica, Cryptolestes ferrugineus, etc.) Lepidotteri ((Plodia interpunctella, Ephestia kuehniella, Ephestia elutella, Sitotroga cerealella, Tinea granella, etc.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "0***",
+     "giorni": 0,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "1 (per ogni lotto di cereali)",
+     "numero": 1,
+     "periodo": "",
+     "condizione": "per ogni lotto di cereali"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013285-00023",
+   "coltura": "USO NON AGRICOLO: Magazzini vuoti e silos per cereali",
+   "colture": [
+    "uso non agricolo",
+    "magazzini vuoti",
+    "silos per cereali"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "1 (prima di riempire il magazzino o il silo)",
+     "numero": 1,
+     "periodo": "",
+     "condizione": "prima di riempire il magazzino o il silo"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "PYRAGRO S.R.L.",
+ "data_etichetta": "20/03/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 13285",
+ "etichetta_id": "45833",
+ "data_download": "2026-12-13"
+}
