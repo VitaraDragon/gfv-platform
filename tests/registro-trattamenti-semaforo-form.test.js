@@ -92,7 +92,7 @@ function rigaProdotto({ idx = 0, nome = 'folpan 80 wdg', dose = '2', unita = '-'
       <select class="prodotto-unita-scelta" hidden aria-label="Unità della dose">
         <option value="">Unità</option>
         <option value="kg">kg</option>
-        <option value="l">L</option>
+        <option value="L">L</option>
         <option value="g">g</option>
         <option value="ml">ml</option>
       </select>

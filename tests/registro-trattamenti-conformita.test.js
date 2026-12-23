@@ -16,8 +16,10 @@ import {
   valutaConformitaEtichetta,
   valutaConformitaRecord,
   valutaConformitaTrattamento,
-  parolaConformita
+  parolaConformita,
+  specUnita
 } from '../shared/js/registro-trattamenti-conformita.js';
+import { unitaBreveDose } from '../shared/js/registro-trattamenti.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const folpan = JSON.parse(readFileSync(path.join(root, 'shared/data/fitofarmaci-etichette/per-registrazione/008601.json'), 'utf8'));
@@ -621,5 +623,18 @@ describe('conformità condivisa tabella e popup', () => {
     const popup = valutaConformitaRecord(record);
     expect(parolaConformita(tabella)).toBe(parolaConformita(popup));
     expect(parolaConformita(tabella)).toBeTruthy();
+  });
+});
+
+describe('unità dose riconosciute', () => {
+  it('L, l, Lt., litri, litro, L/ha, Kg, g, ml non danno unità mancante', () => {
+    ['L', 'l', 'Lt.', 'litri', 'litro', 'L/ha', 'Kg', 'g', 'ml'].forEach((unita) => {
+      expect(unitaBreveDose(unita)).toMatch(/^(kg|g|ml|L)$/);
+      expect(specUnita(unita)).not.toBeNull();
+      const esito = valuta({ riga: riga({ unitaDosaggio: unita === 'Kg' || unita === 'g' ? unita : 'kg', dosaggio: unita === 'g' ? 1400 : 1.4 }) });
+      expect((esito.motivi || []).some((m) => m.codice === 'unita_mancante')).toBe(false);
+    });
+    const conLitro = valuta({ riga: riga({ unitaDosaggio: 'litro', dosaggio: 1.4 }) });
+    expect((conLitro.motivi || []).some((m) => m.codice === 'unita_mancante')).toBe(false);
   });
 });

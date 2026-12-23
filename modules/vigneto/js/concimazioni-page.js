@@ -14,6 +14,11 @@ import { htmlAzioniRegistro, isRegistroSolaLettura } from '../../../shared/js/st
 import { formatQuantita, valoreQuantitaGrezzo } from '../../../shared/js/formato-quantita.js';
 import { htmlOpzioniProdottoRiga, nomeOpzioneProdotto } from '../../../shared/js/prodotto-select-riga.js';
 import { leggiOperatoreDalForm, mostraOperatoreNelForm } from '../../../shared/js/registro-operatore.js';
+import {
+    applicaVisibilitaOperatoreForm,
+    leggiManodoperaAttiva,
+    operatoreDaSalvareTrattamento
+} from '../../../shared/js/trattamenti-form-supporto.js';
 
 try {
     await window.GFVStandaloneReady;
@@ -159,6 +164,7 @@ const SNAP_DISTANCE_METERS_TRATTAMENTO = 5;
 const VERTEX_SNAP_DISTANCE_METERS_TRATTAMENTO = 8;
 let listProdottiAnagrafica = [];
 let hasMagazzinoModule = false;
+let hasManodoperaModule = false;
 /** Superficie terreno (ha) da anagrafe, per checkbox "tutto il terreno" */
 let cachedTerrenoSuperficieHa = null;
 
@@ -1169,6 +1175,11 @@ async function openModalCompleta(idx) {
             }
         }
         document.getElementById('trattamento-precedente-id').value = parentTrattamentoIdRipresa || '';
+        applicaVisibilitaOperatoreForm(document, {
+            manodoperaAttiva: hasManodoperaModule,
+            operatore: t.operatore,
+            lavoroId: row.lavoroId
+        });
         await mostraOperatoreNelForm(t.operatore || '', { risolviNome: getDisplayNameForUserId });
         document.getElementById('trattamento-operatore').removeAttribute('required');
         document.getElementById('trattamento-superficie').removeAttribute('required');
@@ -1265,6 +1276,11 @@ async function openModalEditRow(idx) {
         if (parentFound && parentFound.vignetoId === vignetoId) parentIdEdit = parentFound.trattamentoId;
     }
     document.getElementById('trattamento-precedente-id').value = parentIdEdit || '';
+    applicaVisibilitaOperatoreForm(document, {
+        manodoperaAttiva: hasManodoperaModule,
+        operatore: t.operatore,
+        lavoroId: row.lavoroId || t.lavoroId
+    });
     await mostraOperatoreNelForm(t.operatore || '', { risolviNome: getDisplayNameForUserId });
     if (row.lavoroId || row.attivitaId) {
         document.getElementById('trattamento-operatore').removeAttribute('required');
@@ -1446,9 +1462,13 @@ async function saveTrattamento(e) {
         })),
         costoProdotto: costoProdottoTotale,
         tipoTrattamento: tipoTrattamentoResolved,
-        operatore: (document.getElementById('trattamento-operatore-group') && document.getElementById('trattamento-operatore-group').style.display !== 'none')
-            ? leggiOperatoreDalForm()
-            : '',
+        operatore: operatoreDaSalvareTrattamento({
+            gruppoVisibile: !!(document.getElementById('trattamento-operatore-group') && document.getElementById('trattamento-operatore-group').style.display !== 'none'),
+            valoreForm: leggiOperatoreDalForm(),
+            operatoreEsistente: (listRows.find((item) => item && item.trattamento && String(item.trattamento.id) === String(document.getElementById('trattamento-id').value || '')) || {}).trattamento
+                ? listRows.find((item) => item && item.trattamento && String(item.trattamento.id) === String(document.getElementById('trattamento-id').value || '')).trattamento.operatore
+                : ''
+        }),
         superficieTrattata: superficieTrattataNum,
         superficieDaAnagrafeTerreno: usaSuperficieAnagrafe,
         costoManodopera,
@@ -1528,7 +1548,7 @@ async function deleteTrattamentoConfirmRow(idx) {
 
 async function init() {
     const { getAuthInstance, onAuthStateChanged } = await import(resolvePath('../../../core/services/firebase-service.js'));
-    const { initializeTenantService, getCurrentTenantId, setCurrentTenantId, hasModuleAccess, getAvailableModules } = await import(resolvePath('../../../core/services/tenant-service.js'));
+    const { initializeTenantService, getCurrentTenantId, getCurrentTenant, setCurrentTenantId, hasModuleAccess, getAvailableModules } = await import(resolvePath('../../../core/services/tenant-service.js'));
     initializeTenantService();
     const auth = getAuthInstance();
     onAuthStateChanged(auth, async (user) => {
@@ -1541,11 +1561,16 @@ async function init() {
             showAlert('Nessun tenant selezionato.', 'error');
             return;
         }
-        let hasManodoperaModule = false;
         try {
             const tenantId = getCurrentTenantId();
             if (tenantId) setCurrentTenantId(tenantId);
-            hasManodoperaModule = await hasModuleAccess('manodopera');
+        } catch (err) { console.warn('Verifica azienda:', err); }
+        hasManodoperaModule = await leggiManodoperaAttiva({
+            hasModuleAccess,
+            getCurrentTenant,
+            getCurrentTenantId
+        });
+        try {
             hasMagazzinoModule = await hasModuleAccess('magazzino');
             const modules = await getAvailableModules();
 
@@ -1568,11 +1593,8 @@ async function init() {
                 };
                 initTonyContext();
             }
-        } catch (err) { console.warn('Verifica modulo manodopera:', err); }
-        const operatoreGroup = document.getElementById('trattamento-operatore-group');
-        const proprietarioMsg = document.getElementById('trattamento-proprietario-message');
-        if (operatoreGroup) operatoreGroup.style.display = hasManodoperaModule ? 'block' : 'none';
-        if (proprietarioMsg) proprietarioMsg.style.display = hasManodoperaModule ? 'none' : 'block';
+        } catch (err) { console.warn('Verifica moduli magazzino/Tony:', err); }
+        applicaVisibilitaOperatoreForm(document, { manodoperaAttiva: hasManodoperaModule });
         await loadVigneti();
         await loadProdottiAnagrafica();
         window.__tonyTrattamentoCampoApi = {

@@ -78,6 +78,12 @@ import {
 import { leggiSchedaRegistroTrattamento } from '../../../shared/js/registro-trattamenti-scheda-client.js';
 import { htmlOpzioniProdottoRiga, nomeOpzioneProdotto } from '../../../shared/js/prodotto-select-riga.js';
 import { formatQuantita, valoreQuantitaGrezzo } from '../../../shared/js/formato-quantita.js';
+import {
+  applicaVisibilitaOperatoreForm,
+  htmlCellaUnitaDose,
+  leggiManodoperaAttiva,
+  operatoreDaSalvareTrattamento
+} from '../../../shared/js/trattamenti-form-supporto.js';
 
 const DIARIO_HREF = '../../../core/attivita-standalone.html';
 const LAVORI_HREF = '../../../core/admin/gestione-lavori-standalone.html';
@@ -448,7 +454,7 @@ function renderProdottiTrattamento(rows) {
         ${registro.categoria === 'trattamenti' ? htmlMetaRegistro(row, { moduloAttivo: moduloTrattamentiAttivo }) : ''}
       </td>
       <td><input type="number" class="prodotto-dosaggio" data-idx="${idx}" min="0" step="0.001" value="${dose != null ? dose : ''}" style="width:75px"><span class="registro-pallino-riga" data-idx="${idx}"></span></td>
-      <td><span class="prodotto-unita">${escapeHtml(unita)}</span><select class="prodotto-unita-scelta" data-idx="${idx}" hidden aria-label="Unità della dose"><option value="">Unità</option><option value="kg">kg</option><option value="l">L</option><option value="g">g</option><option value="ml">ml</option></select></td>
+      <td>${htmlCellaUnitaDose(idx, unita)}</td>
       <td><span class="prodotto-quantita"${grezzo !== '' ? ` data-valore="${grezzo}"` : ''}>${formatQuantita(qta, '', '—')}</span></td>
       <td><input type="number" class="prodotto-costo" data-idx="${idx}" min="0" step="0.01" value="${(Number(costo) || 0).toFixed(2)}" ${row.prodottoId && prezzo > 0 ? 'readonly' : ''} style="width:100px"></td>
       <td><button type="button" class="btn btn-sm btn-danger rimuovi-prodotto" data-idx="${idx}">🗑️</button></td>
@@ -711,10 +717,11 @@ async function compilaModuloTrattamento(row) {
   const carenza = document.getElementById('trattamento-giorni-carenza');
   if (carenza) carenza.value = trattamento && trattamento.giorniCarenza != null ? trattamento.giorniCarenza : '';
   scriviEsitoScheda('');
-  const operatoreGroup = document.getElementById('trattamento-operatore-group');
-  const proprietario = document.getElementById('trattamento-proprietario-message');
-  if (operatoreGroup) operatoreGroup.style.display = hasManodopera ? '' : 'none';
-  if (proprietario) proprietario.style.display = hasManodopera ? 'none' : '';
+  applicaVisibilitaOperatoreForm(document, {
+    manodoperaAttiva: hasManodopera,
+    operatore: trattamento && trattamento.operatore,
+    lavoroId: row.lavoroId
+  });
   const scaricoGroup = document.getElementById('trattamento-scarico-magazzino-group');
   const scaricoVisibile = hasMagazzino && !registroFitosanitarioRidotto(registro.categoria, moduloTrattamentiAttivo);
   if (scaricoGroup) scaricoGroup.style.display = scaricoVisibile ? '' : 'none';
@@ -742,7 +749,7 @@ async function compilaModuloTrattamento(row) {
   renderProdottiTrattamento(scheda.prodotti);
   await ripristinaCardProdottoSalvato(scheda.prodotti, { coltura: specieSchedaCorrente() || '' });
   const operatoreGia = trattamento && String(trattamento.operatore || '').trim();
-  const operatoreValore = operatoreGia || (hasManodopera ? (operatoreDaLavoro(lavoroScheda) || '') : '');
+  const operatoreValore = operatoreGia || (operatoreDaLavoro(lavoroScheda) || '');
   try {
     await mostraOperatoreNelForm(operatoreValore);
   } catch (err) {
@@ -872,7 +879,11 @@ async function onSubmit(event) {
       note: document.getElementById('trattamento-note').value,
       condizioniMeteo: document.getElementById('trattamento-condizioni-meteo').value || null,
       coperturaTerreno: document.getElementById('trattamento-copertura-terreno').value,
-      operatore: leggiOperatoreDalForm(),
+      operatore: operatoreDaSalvareTrattamento({
+        gruppoVisibile: !!(document.getElementById('trattamento-operatore-group') && document.getElementById('trattamento-operatore-group').style.display !== 'none'),
+        valoreForm: leggiOperatoreDalForm(),
+        operatoreEsistente: editingRow && editingRow.trattamento ? editingRow.trattamento.operatore : ''
+      }),
       magazzinoMovimentoIds: editingRow.trattamento ? editingRow.trattamento.magazzinoMovimentoIds : [],
       ...campiFase3DaInviare(document, registro.categoria, campiFase3Visibili)
     }, Object.assign(
@@ -1060,6 +1071,13 @@ async function bootRegistro() {
     const tenant = await getCurrentTenant().catch(() => null);
     const modules = resolveEffectiveModules(tenant);
     hasManodopera = modules.some((item) => String(item || '').toLowerCase() === 'manodopera');
+    if (!hasManodopera) {
+      hasManodopera = await leggiManodoperaAttiva({
+        hasModuleAccess,
+        getCurrentTenant,
+        getCurrentTenantId
+      });
+    }
     hasMagazzino = await hasModuleAccess('magazzino');
     if (registro.categoria === 'trattamenti') {
       moduloTrattamentiAttivo = await isModuloTrattamentiAttivoAsync();

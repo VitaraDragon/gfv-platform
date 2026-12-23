@@ -92,14 +92,20 @@ export function superficieRealeLavoro(lavoro, terreno) {
   return anagrafe != null && anagrafe > 0 ? anagrafe : null;
 }
 
-/** Unità della dose in forma breve: kg, g, ml, L. Vuoto se non riconosciuta. */
+/**
+ * Unità della dose in forma breve: kg, g, ml, L. Vuoto se non riconosciuta.
+ * Accetta maiuscole, punti, spazi, lt, litro/litri, grammi, chili, millilitri e i suffissi /ha /hl.
+ */
 export function unitaBreveDose(unita) {
-  const u = String(unita || '').trim().toLowerCase().replace(/\s+/g, '');
+  let u = String(unita || '').trim().toLowerCase();
   if (!u) return '';
-  if (u.startsWith('kg') || u.startsWith('chil')) return 'kg';
-  if (u.startsWith('ml') || u.startsWith('millil')) return 'ml';
-  if (u.startsWith('g')) return 'g';
-  if (u.startsWith('l')) return 'L';
+  u = u.replace(/\./g, '').replace(/\s+/g, '');
+  u = u.replace(/\/(ha|hl)$/i, '');
+  if (!u) return '';
+  if (u === 'kg' || u.startsWith('kg') || u.startsWith('chil') || u === 'chili' || u === 'chilo') return 'kg';
+  if (u === 'ml' || u.startsWith('ml') || u.startsWith('millil')) return 'ml';
+  if (u === 'g' || u === 'gr' || u.startsWith('gramm')) return 'g';
+  if (u === 'l' || u === 'lt' || u === 'litro' || u === 'litri' || u.startsWith('lit')) return 'L';
   return '';
 }
 

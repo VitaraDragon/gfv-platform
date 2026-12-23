@@ -31,6 +31,7 @@ import {
 } from '../../../shared/js/registro-trattamenti.js';
 import { noteTrattamentoConMiscelaLavoro } from '../../../shared/js/miscela-conferma-operaio.js';
 import { creaRecordFitosanitarioDaLavoroConsentito } from '../../../shared/js/modulo-trattamenti-gate.js';
+import { macchinePrefillDaLavoro } from '../../../shared/js/trattamenti-form-supporto.js';
 
 const SUB_COLLECTION_NAME = 'trattamenti';
 
@@ -675,15 +676,19 @@ export async function getDatiPrecompilazioneTrattamento(vignetoId, trattamento) 
       }
       const tenantId = getCurrentTenantId();
       const db = getDb();
+      const macchineMap = {};
+      let oreMacchinaTot = 0;
+      let oreLavorateTot = 0;
       if (tenantId && db) {
         const { collection, getDocs, query, where } = await import('../../../core/services/firebase-service.js');
         const oreRef = collection(db, `tenants/${tenantId}/lavori/${lavoroId}/oreOperai`);
         const q = query(oreRef, where('stato', 'in', ['validate', 'da_validare']));
         const snap = await getDocs(q);
-        const macchineMap = {};
         snap.forEach(oraDoc => {
           const ora = oraDoc.data();
           const oreMac = ora.oreMacchina || 0;
+          oreMacchinaTot += Number(oreMac) || 0;
+          oreLavorateTot += Number(ora.oreNette != null ? ora.oreNette : ora.oreLavorate) || 0;
           if (ora.macchinaId && oreMac > 0) {
             if (!macchineMap[ora.macchinaId]) macchineMap[ora.macchinaId] = { tipo: 'Trattore', nome: ora.macchinaId, oreTotali: 0 };
             macchineMap[ora.macchinaId].oreTotali += oreMac;
@@ -693,20 +698,43 @@ export async function getDatiPrecompilazioneTrattamento(vignetoId, trattamento) 
             macchineMap[ora.attrezzoId].oreTotali += oreMac;
           }
         });
-        try {
-          const { hasModuleAccess } = await import('../../../core/services/tenant-service.js');
-          const hasParco = await hasModuleAccess('parcoMacchine');
-          if (hasParco) {
-            const { getMacchina } = await import('../../../modules/parco-macchine/services/macchine-service.js');
-            for (const [macId, dati] of Object.entries(macchineMap)) {
-              try {
-                const mac = await getMacchina(macId);
-                if (mac) dati.nome = mac.nome || mac.marca || macId;
-              } catch (_) { /* keep id as name */ }
-            }
+      }
+      let getMacchinaFn = null;
+      try {
+        const { hasModuleAccess } = await import('../../../core/services/tenant-service.js');
+        if (await hasModuleAccess('parcoMacchine')) {
+          const mod = await import('../../../modules/parco-macchine/services/macchine-service.js');
+          getMacchinaFn = mod.getMacchina;
+        }
+      } catch (_) { /* no parco macchine */ }
+      if (getMacchinaFn) {
+        for (const [macId, dati] of Object.entries(macchineMap)) {
+          try {
+            const mac = await getMacchinaFn(macId);
+            if (mac) dati.nome = mac.nome || mac.marca || macId;
+          } catch (_) { /* keep id as name */ }
+        }
+      }
+      out.macchine = Object.values(macchineMap).map(m => ({ tipo: m.tipo, nome: m.nome, ore: m.oreTotali || 0 }));
+      if (!out.macchine.length && lavoro) {
+        let nomeMacchina = '';
+        let nomeAttrezzo = '';
+        if (getMacchinaFn) {
+          if (lavoro.macchinaId) {
+            const mac = await getMacchinaFn(lavoro.macchinaId).catch(() => null);
+            if (mac) nomeMacchina = mac.nome || mac.marca || '';
           }
-        } catch (_) { /* no parco macchine */ }
-        out.macchine = Object.values(macchineMap).map(m => ({ tipo: m.tipo, nome: m.nome, ore: m.oreTotali || 0 }));
+          if (lavoro.attrezzoId) {
+            const att = await getMacchinaFn(lavoro.attrezzoId).catch(() => null);
+            if (att) nomeAttrezzo = att.nome || att.marca || '';
+          }
+        }
+        out.macchine = macchinePrefillDaLavoro([], lavoro, {
+          oreMacchina: oreMacchinaTot,
+          oreLavorate: oreLavorateTot,
+          nomeMacchina,
+          nomeAttrezzo
+        });
       }
     } catch (e) {
       console.warn('[TRATTAMENTI-VIGNETO] getDatiPrecompilazioneTrattamento da lavoro:', e);
