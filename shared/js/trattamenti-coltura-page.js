@@ -1560,7 +1560,12 @@ async function openModalCompleta(idx) {
         await ripristinaCardProdottoSalvato(getProdottiRowsFromTable(), { coltura: specieSchedaCorrente() || '' });
         try {
             const { getDatiPrecompilazioneTrattamento } = await import(resolvePath(cfg.servicePath));
-            const prefill = await getDatiPrecompilazioneTrattamento(row[cfg.idKey], found.trattamento);
+            const trPrefill = found.trattamento || {};
+            const prefill = await getDatiPrecompilazioneTrattamento(row[cfg.idKey], {
+                ...trPrefill,
+                lavoroId: trPrefill.lavoroId || row.lavoroId || null,
+                attivitaId: trPrefill.attivitaId || row.attivitaId || null
+            });
             document.getElementById('trattamento-costo-mano').value = valoreInputNumerico(prefill.costoManodopera);
             document.getElementById('trattamento-costo-macchina').value = valoreInputNumerico(prefill.costoMacchina);
             popolaTabellaMacchineTrattamento(prefill.macchine || []);
@@ -1681,7 +1686,11 @@ async function apriModificaTrattamento(idx) {
     await ripristinaCardProdottoSalvato(getProdottiRowsFromTable(), { coltura: specieSchedaCorrente() || '' });
     try {
         const { getDatiPrecompilazioneTrattamento } = await import(resolvePath(cfg.servicePath));
-        const prefill = await getDatiPrecompilazioneTrattamento(colturaId, t);
+        const prefill = await getDatiPrecompilazioneTrattamento(colturaId, {
+            ...t,
+            lavoroId: t.lavoroId || row.lavoroId || null,
+            attivitaId: t.attivitaId || row.attivitaId || null
+        });
         document.getElementById('trattamento-costo-mano').value = valoreInputNumerico(prefill.costoManodopera ?? t.costoManodopera);
         document.getElementById('trattamento-costo-macchina').value = valoreInputNumerico(prefill.costoMacchina ?? t.costoMacchina);
         popolaTabellaMacchineTrattamento(prefill.macchine || []);
