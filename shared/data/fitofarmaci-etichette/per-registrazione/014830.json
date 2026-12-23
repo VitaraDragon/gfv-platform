@@ -1,0 +1,1489 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "014830",
+ "nome_prodotto": "CUPROFIX® ULTRA DISPERSS®",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "014830-00001",
+   "coltura": "VITE DA VINO E DA TAVOLA",
+   "colture": [
+    "vite da vino",
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Plasmopara viticola)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,0-3,0",
+     "min": 1,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "100-300",
+     "min": 100,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo minimo: 5 giorni",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014830-00002",
+   "coltura": "POMACEE*",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Ticchiolatura (Venturia spp.), Batteriosi (Pseudomonas spp.; Xanthomonas spp.; Erwinia amylovora), Cancri rameali (Nectria spp.), Maculatura bruna (Stemphylium vesicarium)",
+   "epoca": "Da mazzetti divaricati a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,5-2,5",
+     "min": 0.5,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "35-165",
+     "min": 35,
+     "max": 165,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo minimo: 5 giorni",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014830-00003",
+   "coltura": "POMACEE*",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Ticchiolatura (Venturia spp.), Batteriosi (Pseudomonas spp.; Xanthomonas spp.; Erwinia amylovora), Cancri rameali (Nectria spp.), Maculatura bruna (Stemphylium vesicarium)",
+   "epoca": "Dall’inizio della caduta delle foglie alla comparsa dei mazzetti fiorali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,25-3,75",
+     "min": 1.25,
+     "max": 3.75,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "85-250",
+     "min": 85,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo minimo: 5 giorni",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014830-00004",
+   "coltura": "DRUPACEE",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Bolla del pesco (Taphrina deformans), Monilia** (Monilina spp.), Corineo (Coryneum beiyerinckii), Batteriosi (Pseudomonas spp.; Xanthomonas spp.)",
+   "epoca": "Trattamenti da inizio a fine caduta foglie",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,25-2,5",
+     "min": 1.25,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "85-165",
+     "min": 85,
+     "max": 165,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo minimo: 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014830-00005",
+   "coltura": "DRUPACEE",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Bolla del pesco (Taphrina deformans), Monilia** (Monilina spp.), Corineo (Coryneum beiyerinckii), Batteriosi (Pseudomonas spp.; Xanthomonas spp.)",
+   "epoca": "Trattamenti autunno - vernini",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "2,0-3,5",
+     "min": 2,
+     "max": 3.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "135-235",
+     "min": 135,
+     "max": 235,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo minimo: 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014830-00006",
+   "coltura": "AGRUMI",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Allupatura (Phytophthora spp.), Alternaria (Alternaria spp.), Batteriosi (Pseudomonas spp., Xanthomonas spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "2,0-2,5",
+     "min": 2,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "100-125",
+     "min": 100,
+     "max": 125,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo minimo: 5 giorni",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014830-00007",
+   "coltura": "ACTINIDIA",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "Batteriosi (Pseudomonas spp.)",
+   "epoca": "Da caduta foglie alla ripresa vegetativa",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "2,5-3,7",
+     "min": 2.5,
+     "max": 3.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "250-370",
+     "min": 250,
+     "max": 370,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo minimo: 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014830-00008",
+   "coltura": "ACTINIDIA",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "Batteriosi (Pseudomonas spp.)",
+   "epoca": "Da ripresa vegetativa alla raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,5–1,25",
+     "min": 0.5,
+     "max": 1.25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "50-125",
+     "min": 50,
+     "max": 125,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "15",
+     "giorni": 15,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo minimo: 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014830-00009",
+   "coltura": "OLIVO",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Occhio di pavone (Spilocaea oleaginea), Lebbra (Gloeosporium olivarum = Colletotrichum acutatum), Batteriosi (Pseudomonas savastanoi)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,25-3,0",
+     "min": 1.25,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "85-200",
+     "min": 85,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo minimo: 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014830-00010",
+   "coltura": "NOCCIOLO",
+   "colture": [
+    "nocciolo"
+   ],
+   "gruppo": null,
+   "avversita": "Alternaria (Alternaria spp.), Antracnosi (Colletotrichum spp.), Citospora (Cytospora corylicola), Batteriosi (Pseudomonas spp.; Xanthomonas spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5-3,0",
+     "min": 1.5,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "100-200",
+     "min": 100,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo minimo: 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014830-00011",
+   "coltura": "NOCE",
+   "colture": [
+    "noce"
+   ],
+   "gruppo": null,
+   "avversita": "Batteriosi (Xanthomonas spp.)",
+   "epoca": "Da ripresa vegetativa a inizio fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,25-5,0",
+     "min": 1.25,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "125-500",
+     "min": 125,
+     "max": 500,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo: 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014830-00012",
+   "coltura": "POMODORO DA MENSA (serra e pieno campo)",
+   "colture": [
+    "pomodoro da mensa"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora infestans), Alternaria (Alternaria solani), Antracnosi (Colletotrichum spp.), Batteriosi (Pseudomonas spp.; Xanthomonas spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,25-2,5",
+     "min": 1.25,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "125-250",
+     "min": 125,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo: 5 giorni",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014830-00013",
+   "coltura": "POMODORO DA INDUSTRIA (serra e pieno campo)",
+   "colture": [
+    "pomodoro da industria"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora infestans), Alternaria (Alternaria solani), Antracnosi (Colletotrichum spp.), Batteriosi (Pseudomonas spp.; Xanthomonas spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,25-2,5",
+     "min": 1.25,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "125-250",
+     "min": 125,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "10",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo: 5 giorni",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014830-00014",
+   "coltura": "MELANZANA (serra e pieno campo)",
+   "colture": [
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora infestans), Alternaria (Alternaria solani), Antracnosi (Colletotrichum spp.), Batteriosi (Pseudomonas spp.; Xanthomonas spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,25-2,5",
+     "min": 1.25,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "125-250",
+     "min": 125,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo: 5 giorni",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014830-00015",
+   "coltura": "PATATA ED ORTAGGI A TUBERO (pieno campo)",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora infestans), Alternaria (Alternaria solani), Antracnosi (Colletotrichum spp.), Batteriosi (Pseudomonas spp.; Xanthomonas spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,7-3,0",
+     "min": 1.7,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "170-300",
+     "min": 170,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo: 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014830-00016",
+   "coltura": "CUCURBITACEE (serra e pieno campo) - Zucchino, Cetriolo, Cetriolino",
+   "colture": [
+    "zucchino",
+    "cetriolo",
+    "cetriolino",
+    "melone",
+    "cocomero",
+    "zucca"
+   ],
+   "gruppo": "cucurbitacee",
+   "avversita": "Psudoperonospora cubensis, Batteriosi (Pseudomonas spp., Xanthomonas spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,25-2,5",
+     "min": 1.25,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "125-250",
+     "min": 125,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo: 5 giorni",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014830-00017",
+   "coltura": "CUCURBITACEE (serra e pieno campo) - Melone, Cocomero, Zucca",
+   "colture": [
+    "melone",
+    "cocomero",
+    "zucca",
+    "cetriolo",
+    "cetriolino",
+    "zucchino"
+   ],
+   "gruppo": "cucurbitacee",
+   "avversita": "Psudoperonospora cubensis, Batteriosi (Pseudomonas spp., Xanthomonas spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,25-2,5",
+     "min": 1.25,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "125-250",
+     "min": 125,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo: 5 giorni",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014830-00018",
+   "coltura": "ORTAGGI A STELO (pieno campo) - Carciofo",
+   "colture": [
+    "carciofo",
+    "cardo",
+    "sedano",
+    "finocchio",
+    "asparago",
+    "porro"
+   ],
+   "gruppo": "ortaggi a stelo",
+   "avversita": "Peronospora (Bremia spp.); Batteriosi (Pseudomonas spp., Xanthomonas spp.), Alternaria (Alternaria spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,25-2,0",
+     "min": 1.25,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "125-200",
+     "min": 125,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo: 5 giorni",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014830-00019",
+   "coltura": "ORTAGGI A STELO (pieno campo) - Asparago",
+   "colture": [
+    "asparago",
+    "carciofo",
+    "cardo",
+    "sedano",
+    "finocchio",
+    "porro"
+   ],
+   "gruppo": "ortaggi a stelo",
+   "avversita": "Peronospora (Bremia spp.); Batteriosi (Pseudomonas spp., Xanthomonas spp.), Alternaria (Alternaria spp.)",
+   "epoca": "Trattare dopo la raccolta dei turioni",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,25-2,0",
+     "min": 1.25,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "125-200",
+     "min": 125,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo: 5 giorni",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014830-00020",
+   "coltura": "CAVOLI (pieno campo) - Cavolfiore, Cavolo broccolo",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo",
+    "cavolo cappuccio",
+    "cavolo verza",
+    "cavoletti di bruxelles"
+   ],
+   "gruppo": "cavoli",
+   "avversita": "Peronospora (Peronospora brassicae), Batteriosi (Xanthomonas spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,25-2,5",
+     "min": 1.25,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "125-250",
+     "min": 125,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo: 5 giorni",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014830-00021",
+   "coltura": "LATTUGHE E INSALATE (serra e pieno campo) - Lattughe, Scarole / Indivie a foglie larghe, Crescione, Rucola, Dolcetta / Valerianella, colture “baby leaf” (comprese le brassicacee)",
+   "colture": [
+    "lattuga",
+    "scarola",
+    "indivia",
+    "crescione",
+    "rucola",
+    "dolcetta",
+    "colture baby leaf comprese le brassicacee",
+    "cicoria",
+    "radicchio"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "Peronospora (Bremia lactucae), Alternaria (Alternaria spp.), Batteriosi (Pseudomonas spp., Xanthomonas spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,7-2,5",
+     "min": 1.7,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "170-250",
+     "min": 170,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo: 5 giorni",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014830-00022",
+   "coltura": "ORTAGGI A RADICE*** (pieno campo) - Carota, Ravanello, Sedano rapa, Bietole, Rape",
+   "colture": [
+    "carota",
+    "ravanello",
+    "sedano rapa",
+    "bietola",
+    "rapa",
+    "barbabietola rossa",
+    "pastinaca",
+    "rafano",
+    "salsefrica"
+   ],
+   "gruppo": "ortaggi a radice",
+   "avversita": "Alternaria (Alternaria spp.), Cercospora (Cercospora beticola), Peronospora (Peronospora crustosa), Batteriosi (Pseudomonas spp., Xanthomonas spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,25-2,5",
+     "min": 1.25,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "125-250",
+     "min": 125,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo: 5 giorni",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014830-00023",
+   "coltura": "LEGUMI (pieno campo) - Pisello, Pisello mangiatutto, Fagiolo, Fagiolino, Lenticchia",
+   "colture": [
+    "pisello",
+    "pisello mangiatutto",
+    "fagiolo",
+    "fagiolino",
+    "lenticchia",
+    "fava",
+    "cece"
+   ],
+   "gruppo": "legumi",
+   "avversita": "Antracnosi (Colletotrichum spp.), Peronospora (Peronospora spp.), Batteriosi (Pseudomonas spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,25-2,5",
+     "min": 1.25,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "125-250",
+     "min": 125,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo: 5 giorni",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014830-00024",
+   "coltura": "ORTAGGI A BULBO (pieno campo) - Cipolla, Aglio, Scalogno, Cipollina",
+   "colture": [
+    "cipolla",
+    "aglio",
+    "scalogno",
+    "cipollina"
+   ],
+   "gruppo": "ortaggi a bulbo",
+   "avversita": "Peronospora (Peronospora destructor), Batteriosi (Pseudomonas spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,7-2,5",
+     "min": 1.7,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "170-250",
+     "min": 170,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo: 5 giorni",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014830-00025",
+   "coltura": "FRAGOLA (pieno campo)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Vaiolatura rossa (Mycosphaerella spp.), Antracnosi (Colletotrichum spp.), Batteriosi (Xanthomonas spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,9-2,5",
+     "min": 1.9,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "190-250",
+     "min": 190,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo: 5 giorni",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014830-00026",
+   "coltura": "BARBABIETOLA DA ZUCCHERO***",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "Cercospora (Cercospora beticola)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2,5-3,0",
+     "min": 2.5,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "250-300",
+     "min": 250,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo: 5 giorni",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014830-00027",
+   "coltura": "FLOREALI ED ORNAMENTALI (serra e pieno campo)",
+   "colture": [
+    "floreali ed ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Antracnosi (Colletotrichum spp.), Batteriosi (Pseudomonas spp.; Xanthomonas spp.), Cancri rameali",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,7-2,5",
+     "min": 1.7,
+     "max": 2.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "170-250",
+     "min": 170,
+     "max": 250,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Intervallo minimo: 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "UPL HOLDINGS COÃPERATIEF U.A.",
+ "data_etichetta": "29/11/2021",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 14830",
+ "etichetta_id": "37999",
+ "data_download": "2026-11-23"
+}

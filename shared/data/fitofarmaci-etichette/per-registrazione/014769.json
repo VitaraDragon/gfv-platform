@@ -1,0 +1,564 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "014769",
+ "nome_prodotto": "COMET ® 250 EC",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "014769-00001",
+   "coltura": "Frumento",
+   "colture": [
+    "frumento"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Blumeria graminis f. sp. tritici)",
+   "epoca": "fra l’accestimento e la fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "equivalgono quindi a 700-1000 ml di COMET 250 EC per ettaro.",
+     "min": 700,
+     "max": 1000,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "175-250",
+     "min": 175,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 35 GIORNI PRIMA DELLA RACCOLTA.",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare al massimo 2 trattamenti per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Almeno 21 giorni",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014769-00002",
+   "coltura": "Frumento",
+   "colture": [
+    "frumento"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggine gialla (Puccinia striiformis)",
+   "epoca": "fra l’accestimento e la fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "equivalgono quindi a 700-1000 ml di COMET 250 EC per ettaro.",
+     "min": 700,
+     "max": 1000,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "175-250",
+     "min": 175,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 35 GIORNI PRIMA DELLA RACCOLTA.",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare al massimo 2 trattamenti per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Almeno 21 giorni",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014769-00003",
+   "coltura": "Frumento",
+   "colture": [
+    "frumento"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggine bruna (Puccinia recondita f. sp. tritici)",
+   "epoca": "fra l’accestimento e la fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "equivalgono quindi a 700-1000 ml di COMET 250 EC per ettaro.",
+     "min": 700,
+     "max": 1000,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "175-250",
+     "min": 175,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 35 GIORNI PRIMA DELLA RACCOLTA.",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare al massimo 2 trattamenti per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Almeno 21 giorni",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014769-00004",
+   "coltura": "Frumento",
+   "colture": [
+    "frumento"
+   ],
+   "gruppo": null,
+   "avversita": "Septoriosi (Septoria tritici e S. nodorum)",
+   "epoca": "fra l’accestimento e la fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "equivalgono quindi a 700-1000 ml di COMET 250 EC per ettaro.",
+     "min": 700,
+     "max": 1000,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "175-250",
+     "min": 175,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 35 GIORNI PRIMA DELLA RACCOLTA.",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare al massimo 2 trattamenti per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Almeno 21 giorni",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014769-00005",
+   "coltura": "Frumento",
+   "colture": [
+    "frumento"
+   ],
+   "gruppo": null,
+   "avversita": "Fusariosi (Fusarium spp.)",
+   "epoca": "fra l’accestimento e la fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "equivalgono quindi a 700-1000 ml di COMET 250 EC per ettaro.",
+     "min": 700,
+     "max": 1000,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "175-250",
+     "min": 175,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 35 GIORNI PRIMA DELLA RACCOLTA.",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare al massimo 2 trattamenti per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Almeno 21 giorni",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014769-00006",
+   "coltura": "Orzo",
+   "colture": [
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Blumeria graminis f. sp. hordei)",
+   "epoca": "fra l’accestimento e la fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "equivalgono quindi a 700-1000 ml di COMET 250 EC per ettaro.",
+     "min": 700,
+     "max": 1000,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "175-250",
+     "min": 175,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 35 GIORNI PRIMA DELLA RACCOLTA.",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare al massimo 2 trattamenti per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Almeno 21 giorni",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014769-00007",
+   "coltura": "Orzo",
+   "colture": [
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggine bruna (Puccinia hordei)",
+   "epoca": "fra l’accestimento e la fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "equivalgono quindi a 700-1000 ml di COMET 250 EC per ettaro.",
+     "min": 700,
+     "max": 1000,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "175-250",
+     "min": 175,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 35 GIORNI PRIMA DELLA RACCOLTA.",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare al massimo 2 trattamenti per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Almeno 21 giorni",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014769-00008",
+   "coltura": "Orzo",
+   "colture": [
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Rincosporiosi (Rhynchosporium secalis)",
+   "epoca": "fra l’accestimento e la fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "equivalgono quindi a 700-1000 ml di COMET 250 EC per ettaro.",
+     "min": 700,
+     "max": 1000,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "175-250",
+     "min": 175,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 35 GIORNI PRIMA DELLA RACCOLTA.",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare al massimo 2 trattamenti per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Almeno 21 giorni",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014769-00009",
+   "coltura": "Orzo",
+   "colture": [
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Maculatura (Pyrenophora teres)",
+   "epoca": "fra l’accestimento e la fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "equivalgono quindi a 700-1000 ml di COMET 250 EC per ettaro.",
+     "min": 700,
+     "max": 1000,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "175-250",
+     "min": 175,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 35 GIORNI PRIMA DELLA RACCOLTA.",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare al massimo 2 trattamenti per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Almeno 21 giorni",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BASF AGRICULTURAL SOLUTIONS ITALY S.R.L.",
+ "data_etichetta": "22/06/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 14769",
+ "etichetta_id": "46552",
+ "data_download": "2026-11-27"
+}

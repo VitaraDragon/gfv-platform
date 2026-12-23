@@ -1,0 +1,236 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "015713",
+ "nome_prodotto": "ACAROIL SC",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "015713-00001",
+   "coltura": "Agrumi (Pompelmo, Tangelo Pomelo, Ugli, Arancio, Bergamotto, Arancio Amaro, Chinotto, Limone, Limetta, Mandarino, Clementina, Tangerino, Mineola)",
+   "colture": [
+    "pompelmo",
+    "tangelo",
+    "pomelo",
+    "arancio",
+    "bergamotto",
+    "arancio amaro",
+    "chinotto",
+    "limone",
+    "limetta",
+    "mandarino",
+    "clementino",
+    "tangerino",
+    "tangelo ugli",
+    "arancio mineola"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "ragnetti rossi (Tetranychus urticae, Panonychus citri e Eutetranychus orientalis) e gialli (Eotetranychus carpini)",
+   "epoca": "all’inizio dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(dose massima d’impiego per ettaro 40-150 mL)",
+     "min": 40,
+     "max": 150,
+     "unita": "ml/ha",
+     "condizione": "dose massima d’impiego per ettaro"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire all’inizio dell’infestazione alla dose di 4-6 ml/hl distribuiti con 1000-2500 litri di acqua/ha",
+     "min": 4,
+     "max": 6,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 14 giorni prima della raccolta degli Agrumi;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando una sola applicazione per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015713-00002",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "ragnetti rossi (Tetranychus urticae)",
+   "epoca": "all’inizio dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(dose massima d’impiego per ettaro 100-300 mL)",
+     "min": 100,
+     "max": 300,
+     "unita": "ml/ha",
+     "condizione": "dose massima d’impiego per ettaro"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire all’inizio dell’infestazione alla dose di 20-30 mL/hL, distribuiti con 500-1000 litri di acqua/ha",
+     "min": 20,
+     "max": 30,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "21 giorni prima della raccolta della Vite;",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando una sola applicazione per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015713-00003",
+   "coltura": "Pomacee (Melo, Pero, Nashi, Cotogno, Nespolo)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo",
+    "nashi"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "ragnetti rossi (Tetranychus urticae)",
+   "epoca": "all’inizio dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(dose massima d’impiego per ettaro 160-300 mL)",
+     "min": 160,
+     "max": 300,
+     "unita": "ml/ha",
+     "condizione": "dose massima d’impiego per ettaro"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire all’inizio dell’infestazione alla dose di 20-30 mL/hL, distribuiti con 800-1000 litri di acqua/ha",
+     "min": 20,
+     "max": 30,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "28 giorni prima della raccolta delle Pomacee.",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando una sola applicazione per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015713-00004",
+   "coltura": "Floreali e ornamentali (campo e serra)",
+   "colture": [
+    "floreali e ornamentali"
+   ],
+   "gruppo": "floreali e ornamentali",
+   "avversita": "ragnetti rossi (Tetranychus urticae)",
+   "epoca": "all’inizio dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(dose massima d’impiego per ettaro 100-200 mL)",
+     "min": 100,
+     "max": 200,
+     "unita": "ml/ha",
+     "condizione": "dose massima d’impiego per ettaro"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire all’inizio dell’infestazione alla dose di 20 mL/hL, distribuiti con 500-1000 litri di acqua/ha",
+     "min": 20,
+     "max": 20,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando una sola applicazione per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "INDUSTRIAS AFRASA S.A",
+ "data_etichetta": "18/11/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 15713",
+ "etichetta_id": "45382",
+ "data_download": "2026-12-22"
+}

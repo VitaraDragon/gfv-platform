@@ -1,0 +1,294 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017736",
+ "nome_prodotto": "Centium® Sync Tec®",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017736-00001",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "dopo la rincalzatura, su coltura completamente ricoperta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 2,5 l/ha",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "Ridurre la dose a 2 l/ha in caso di suoli leggeri e privi di sostanza organica e sulle varietà precoci Agata e Seglinde.",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "suoli leggeri e privi di sostanza organica e varietà precoci Agata e Seglinde"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Non effettuare un secondo trattamento con il prodotto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017736-00002",
+   "coltura": "Carota",
+   "colture": [
+    "carota"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza della coltura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Intervenire in pre-emergenza della coltura alla dose di 2,5 l/ha.",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Non effettuare un secondo trattamento con il prodotto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017736-00003",
+   "coltura": "Fagiolino",
+   "colture": [
+    "fagiolino"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza della coltura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Impiegare il prodotto in pre-emergenza della coltura alla dose di 1,8 – 2,4 l/ha.",
+     "min": 1.8,
+     "max": 2.4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Non effettuare un secondo trattamento con il prodotto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017736-00004",
+   "coltura": "Fagiolo, Pisello, Pisello proteico, Favino",
+   "colture": [
+    "fagiolo",
+    "pisello",
+    "pisello proteico",
+    "favino"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Intervenire in pre-emergenza alla dose di 2,5 l/ha.",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "Ridurre la dose a 1,6 l/ha in presenza di terreni leggeri o poveri di sostanza organica",
+     "min": 1.6,
+     "max": 1.6,
+     "unita": "l/ha",
+     "condizione": "in presenza di terreni leggeri o poveri di sostanza organica"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Non effettuare un secondo trattamento con il prodotto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017736-00005",
+   "coltura": "Soia",
+   "colture": [
+    "soia"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza della coltura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "utilizzare il prodotto, in pre-emergenza della coltura alla dose di 2,5 l/ha",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "aumentare la dose 3 l/ha nei terreni pesanti",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "nei terreni pesanti"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Non effettuare un secondo trattamento con il prodotto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017736-00006",
+   "coltura": "Mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza della coltura e delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire in pre-emergenza della coltura e delle infestanti alla dose di 2 - 2,5 l/ha",
+     "min": 2,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Non effettuare un secondo trattamento con il prodotto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017736-00007",
+   "coltura": "Riso",
+   "colture": [
+    "riso"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Semina in asciutta, in pre-emergenza della coltura e delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Semina in asciutta: 2,8 - 3,5 l/ha in pre-emergenza della coltura e delle infestanti",
+     "min": 2.8,
+     "max": 3.5,
+     "unita": "l/ha",
+     "condizione": "semina in asciutta"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Non effettuare un secondo trattamento con il prodotto.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "FMC AGRO ITALIA S.R.L.",
+ "data_etichetta": "23/08/2023",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17736",
+ "etichetta_id": "41367",
+ "data_download": "2026-11-26"
+}

@@ -1,0 +1,496 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018703",
+ "nome_prodotto": "TECORLA",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018703-00001",
+   "coltura": "Melo, Pero, Cotogno, Nespolo",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": null,
+   "avversita": "Cydia pomonella, Adoxophyes orana, Argyrotaenia ljungiana, Pandemis heparana, Pandemis ribeana, Cydia molesta, Ostrinia nubilialis, Phyllonorychter blancardella, Phyllonorychter corylifoliella, Leucoptera scitella",
+   "epoca": "nelle fasi fenologiche comprese fra l’allegagione e la maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Rispettare la dose minima di 700 ml/ha e la dose massima di 1200 ml/ha.",
+     "min": 700,
+     "max": 1200,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 70-80 ml/hl in 10-15 hl acqua/ha",
+     "min": 70,
+     "max": 80,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Melo, pero, cotogno, nespolo, pesco, nettarine, albicocco, susino, patata, patata dolce: 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1 applicazione ogni 2 anni utilizzando una dose massima di 800 ml/ha",
+     "numero": 1,
+     "periodo": "ogni 2 anni",
+     "condizione": "utilizzando una dose massima di 800 ml/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "1 applicazione ogni 3 anni utilizzando una dose superiore a 800 ml/ha e fino a 1200 ml/ha",
+     "numero": 1,
+     "periodo": "ogni 3 anni",
+     "condizione": "utilizzando una dose superiore a 800 ml/ha e fino a 1200 ml/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018703-00002",
+   "coltura": "Pesco, Nettarine, Albicocco, Susino",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "susino"
+   ],
+   "gruppo": null,
+   "avversita": "Cydia molesta, Anarsia lineatella, Argyrotaenia ljungiana, Cydia funebrana, Operophtera brumata",
+   "epoca": "nelle fasi fenologiche comprese fra l’accrescimento frutti e la maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Rispettare la dose minima di 700 ml/ha e la dose massima di 1200 ml/ha.",
+     "min": 700,
+     "max": 1200,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 70-80 ml/hl in 10-15 hl acqua/ha",
+     "min": 70,
+     "max": 80,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Melo, pero, cotogno, nespolo, pesco, nettarine, albicocco, susino, patata, patata dolce: 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1 applicazione ogni due anni utilizzando una dose massima di 800 ml/ha",
+     "numero": 1,
+     "periodo": "ogni due anni",
+     "condizione": "utilizzando una dose massima di 800 ml/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "1 applicazione ogni tre anni utilizzando una dose superiore a 800 ml/ha e fino a 1200 ml/ha",
+     "numero": 1,
+     "periodo": "ogni tre anni",
+     "condizione": "utilizzando una dose superiore a 800 ml/ha e fino a 1200 ml/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018703-00003",
+   "coltura": "Noce",
+   "colture": [
+    "noce"
+   ],
+   "gruppo": null,
+   "avversita": "Cydia pomonella",
+   "epoca": "nelle fasi fenologiche comprese fra l’allegagione e la maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare la dose minima di 700 ml/ha e la dose massima di 1200 ml/ha.",
+     "min": 700,
+     "max": 1200,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dose: 70-80 ml/hl in 10-15 hl acqua/ha",
+     "min": 70,
+     "max": 80,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Noce: 21 giorni",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1 applicazione ogni due anni utilizzando una dose massima di 800 ml/ha",
+     "numero": 1,
+     "periodo": "ogni due anni",
+     "condizione": "utilizzando una dose massima di 800 ml/ha"
+    },
+    {
+     "pagina": 2,
+     "citazione": "1 applicazione ogni tre anni utilizzando una dose superiore a 800 ml/ha e fino a 1200 ml/ha",
+     "numero": 1,
+     "periodo": "ogni tre anni",
+     "condizione": "utilizzando una dose superiore a 800 ml/ha e fino a 1200 ml/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018703-00004",
+   "coltura": "Vite da vino",
+   "colture": [
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "Lobesia botrana, Eupoecilia ambiguella, Argyrotaenia ljungiana",
+   "epoca": "nelle fasi fenologiche comprese tra la fine della fioritura e la maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare la dose minima di 600 ml/ha e la dose massima di 1080 ml/ha.",
+     "min": 600,
+     "max": 1080,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dose: 60-72 ml/hl in 8-15 hl acqua/ha",
+     "min": 60,
+     "max": 72,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Vite da vino: 30 giorni",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1 applicazione ogni due anni quando il prodotto viene applicato nella fase di sviluppo dell’infiorescenza",
+     "numero": 1,
+     "periodo": "ogni due anni",
+     "condizione": "quando applicato nella fase di sviluppo dell'infiorescenza"
+    },
+    {
+     "pagina": 2,
+     "citazione": "1 applicazione all’anno quando il prodotto viene applicato a partire dall’allegagione.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": "quando applicato a partire dall'allegagione"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018703-00005",
+   "coltura": "Vite da tavola",
+   "colture": [
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "Lobesia botrana, Eupoecilia ambiguella, Argyrotaenia ljungiana",
+   "epoca": "nelle fasi fenologiche comprese tra la fine della fioritura e la maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare la dose minima di 600 ml/ha e la dose massima di 864 ml/ha.",
+     "min": 600,
+     "max": 864,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dose: 60-72 ml/hl in 8-12 hl acqua/ha",
+     "min": 60,
+     "max": 72,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Vite da tavola: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1 applicazione all’anno quando il prodotto viene applicato nella fase di sviluppo dell’infiorescenza",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": "nella fase di sviluppo dell'infiorescenza"
+    },
+    {
+     "pagina": 2,
+     "citazione": "2 applicazioni ogni due anni, ad un intervallo di 10-12 giorni, quando il prodotto è applicato dall’allegagione.",
+     "numero": 2,
+     "periodo": "ogni due anni",
+     "condizione": "dall'allegagione"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad un intervallo di 10-12 giorni, quando il prodotto è applicato dall’allegagione.",
+     "min": 10,
+     "max": 12,
+     "condizione": "quando applicato dall'allegagione"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018703-00006",
+   "coltura": "Patata, Patata dolce",
+   "colture": [
+    "patata",
+    "patata dolce"
+   ],
+   "gruppo": null,
+   "avversita": "Leptinotarsa decemlineata",
+   "epoca": "nelle fasi fenologiche comprese fra l’inizio dell’accrescimento e la raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "applicare una dose di 200-240 ml/ha in 3-8 hl acqua/ha.",
+     "min": 200,
+     "max": 240,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Melo, pero, cotogno, nespolo, pesco, nettarine, albicocco, susino, patata, patata dolce: 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di applicazioni: 2 per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "adottare un intervallo di 14-21 giorni dal primo trattamento.",
+     "min": 14,
+     "max": 21,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018703-00007",
+   "coltura": "Patata, Patata dolce",
+   "colture": [
+    "patata",
+    "patata dolce"
+   ],
+   "gruppo": null,
+   "avversita": "Phthorimaea operculella",
+   "epoca": "nelle fasi fenologiche comprese fra l’inizio dell’accrescimento e la raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "applicare una dose di 500-700 ml/ha in 3-8 hl acqua/ha.",
+     "min": 500,
+     "max": 700,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Melo, pero, cotogno, nespolo, pesco, nettarine, albicocco, susino, patata, patata dolce: 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di applicazioni: 2 per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire a distanza di 8-14 giorni dal primo intervento.",
+     "min": 8,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018703-00008",
+   "coltura": "Mais, Mais dolce e Sorgo",
+   "colture": [
+    "mais",
+    "mais dolce",
+    "sorgo"
+   ],
+   "gruppo": null,
+   "avversita": "Ostrinia nubilalis, Sesamia nonagrioides, Helicoverpa armigera, Spodoptera exigua, Spodoptera littoralis",
+   "epoca": "nelle fasi fenologiche comprese tra la decima foglia e la maturità fisiologica",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dose: 400-600 ml/ha in 3-8 hl acqua/ha",
+     "min": 400,
+     "max": 600,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Mais, mais dolce, sorgo: 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1 applicazione all’anno se il prodotto è applicato tra la decima foglia e la comparsa del pennacchio",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": "se applicato tra decima foglia e comparsa pennacchio"
+    },
+    {
+     "pagina": 2,
+     "citazione": "2 applicazioni all’anno, ad un intervallo minimo di 10 giorni, se il prodotto viene applicato dopo la fioritura fino alla maturità fisiologica.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "se applicato dopo fioritura fino alla maturità fisiologica"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad un intervallo minimo di 10 giorni, se il prodotto viene applicato dopo la fioritura fino alla maturità fisiologica.",
+     "min": 10,
+     "max": null,
+     "condizione": "se applicato dopo fioritura"
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "FMC AGRO ITALIA S.R.L.",
+ "data_etichetta": "07/08/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18703",
+ "etichetta_id": "42985",
+ "data_download": "2026-12-18"
+}

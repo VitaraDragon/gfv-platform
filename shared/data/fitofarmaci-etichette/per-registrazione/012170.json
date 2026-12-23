@@ -1,0 +1,802 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "012170",
+ "nome_prodotto": "HELIOCUIVRE",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "012170-00001",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150/200 ml/hl",
+     "min": 150,
+     "max": 200,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DEL RACCOLTO",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "cadenza di 8÷10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012170-00002",
+   "coltura": "MELO-PERO",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Ticchiolatura",
+   "epoca": "Prima della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "200 ml/hl di acqua",
+     "min": 200,
+     "max": 200,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DEL RACCOLTO",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "cadenza di 8÷10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012170-00003",
+   "coltura": "MELO-PERO",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Cancri del legno (Nectria galligena, Phomopsis mali, Sphaeropsis malorum, Pseudomonas syringae)",
+   "epoca": "Trattare alla caduta delle foglie ed al rigonfiamento delle gemme",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "250-350 ml/hl",
+     "min": 250,
+     "max": 350,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DEL RACCOLTO",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "cadenza di 8÷10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012170-00004",
+   "coltura": "MELO-PERO",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Colpo di fuoco",
+   "epoca": "nella fase di rigonfiamento delle gemme e punti verdi. Sospendere i trattamenti ad inizio fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "250 ml/hl",
+     "min": 250,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DEL RACCOLTO",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare due trattamenti nella fase di rigonfiamento delle gemme e punti verdi",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "cadenza di 8÷10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012170-00005",
+   "coltura": "AGRUMI",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Mal secco, Allupatura, Fumaggine, Lebbra, Antracnosi e Scabbia del limone e dell’arancio",
+   "epoca": "intevenire prima o dopo la fioritura a seconda della pressione della malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150 ml/hl",
+     "min": 150,
+     "max": 150,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DEL RACCOLTO",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "cadenza di 8÷10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "012170-00006",
+   "coltura": "OLIVO",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Occhio di Pavone, Fumaggine e Lebbra",
+   "epoca": "intervenire dopo la raccolta od eventualmente dopo la potatura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "200 ml/hl",
+     "min": 200,
+     "max": 200,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DEL RACCOLTO",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "cadenza di 8÷10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012170-00007",
+   "coltura": "MANDORLO",
+   "colture": [
+    "mandorlo"
+   ],
+   "gruppo": null,
+   "avversita": "Corineo, Bolla, Monilia",
+   "epoca": "intervenire dopo la caduta delle foglie e all’ingrossamento delle gemme",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "200 ml/hl",
+     "min": 200,
+     "max": 200,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DEL RACCOLTO",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "cadenza di 8÷10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012170-00008",
+   "coltura": "MANDORLO",
+   "colture": [
+    "mandorlo"
+   ],
+   "gruppo": null,
+   "avversita": "Batteriosi",
+   "epoca": "intervenire prima della fase dei bottoni rosa",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "200 ml/hl",
+     "min": 200,
+     "max": 200,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DEL RACCOLTO",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "cadenza di 8÷10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012170-00009",
+   "coltura": "NOCCIOLO",
+   "colture": [
+    "nocciolo"
+   ],
+   "gruppo": null,
+   "avversita": "Batteriosi (Xanthomonas corylina)",
+   "epoca": "in ottobre",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "200 ml/hl",
+     "min": 200,
+     "max": 200,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DEL RACCOLTO",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "con due trattamenti in ottobre, distanziati di 20-25 giorni",
+     "numero": 2,
+     "periodo": "ottobre",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "distanziati di 20-25 giorni",
+     "min": 20,
+     "max": 25,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012170-00010",
+   "coltura": "NOCE",
+   "colture": [
+    "noce"
+   ],
+   "gruppo": null,
+   "avversita": "Antracnosi",
+   "epoca": "in pre-fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "200 ml/hl",
+     "min": 200,
+     "max": 200,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DEL RACCOLTO",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "cadenza di 8÷10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012170-00011",
+   "coltura": "NESPOLO",
+   "colture": [
+    "nespolo"
+   ],
+   "gruppo": null,
+   "avversita": "Ticchiolatura",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150 ml/hl",
+     "min": 150,
+     "max": 150,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DEL RACCOLTO",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "cadenza di 8÷10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012170-00012",
+   "coltura": "POMODORO",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora, Alternaria, Septoria, Batteriosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "200 ml/hl",
+     "min": 200,
+     "max": 200,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DEL RACCOLTO",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "cadenza di 8÷10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012170-00013",
+   "coltura": "ORTICOLE (fagiolo, pisello, cavolfiore, cavoli di Bruxelles, broccoli, insalate, cardo, carciofo, rapa, spinacio, sedano, finocchio, melanzane, cetriolo)",
+   "colture": [
+    "fagiolo",
+    "pisello",
+    "cavolfiore",
+    "cavoletti di bruxelles",
+    "cavolo broccolo",
+    "cardo",
+    "carciofo",
+    "rapa",
+    "spinacio",
+    "sedano",
+    "finocchio",
+    "melanzana",
+    "cetriolo",
+    "lattuga",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione"
+   ],
+   "gruppo": "orticole",
+   "avversita": "Peronospora, Alternaria, Batteriosi (Xanthomonas spp., Pseudomonas spp.), Antracnosi, Septoria, Cercospora",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150 ml/hl",
+     "min": 150,
+     "max": 150,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DEL RACCOLTO",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "cadenza di 8÷10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "012170-00014",
+   "coltura": "FRAGOLA",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Vaiolatura",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "lt 1,250/ha",
+     "min": 1.25,
+     "max": 1.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DEL RACCOLTO",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "cadenza di 8÷10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012170-00015",
+   "coltura": "SOIA-GIRASOLE",
+   "colture": [
+    "soia",
+    "girasole"
+   ],
+   "gruppo": null,
+   "avversita": "Alternaria, Sclerotinia",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "200-250 ml/hl",
+     "min": 200,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 20 GIORNI PRIMA DEL RACCOLTO",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "cadenza di 8÷10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012170-00016",
+   "coltura": "FLOREALI IN PIENO CAMPO",
+   "colture": [
+    "floreali"
+   ],
+   "gruppo": null,
+   "avversita": "Ticchiolatura, Peronospora, Ruggine, Antracnosi, Batteriosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150 ml/hl",
+     "min": 150,
+     "max": 150,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "cadenza di 8÷10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012170-00017",
+   "coltura": "ORNAMENTALI",
+   "colture": [
+    "ornamentali"
+   ],
+   "gruppo": "ornamentali",
+   "avversita": "Antracnosi , Batteriosi, Ticchiolatura, Peronospora",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150 ml/hl",
+     "min": 150,
+     "max": 150,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "cadenza di 8÷10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ACTION PIN S.A.",
+ "data_etichetta": "15/08/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 12170",
+ "etichetta_id": "45097",
+ "data_download": "2026-11-23"
+}

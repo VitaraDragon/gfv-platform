@@ -1,0 +1,421 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "010929",
+ "nome_prodotto": "CHIKARA 25 WG",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "010929-00001",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti",
+   "epoca": "Intervenire a fine inverno-inizio primavera nei primi stadi di sviluppo delle infestanti (massimo 10 cm di altezza)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Applicare alla dose di 160 g di prodotto per ettaro su un massimo del 33% dell'area trattata",
+     "min": 160,
+     "max": 160,
+     "unita": "g/ha",
+     "condizione": "su un massimo del 33% dell'area trattata"
+    },
+    {
+     "pagina": 1,
+     "citazione": "corrispondente a 52,8 g di prodotto/ha di superficie effettivamente trattata",
+     "min": 52.8,
+     "max": 52.8,
+     "unita": "g/ha",
+     "condizione": "superficie effettivamente trattata"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "75 giorni prima della raccolta su VITE",
+     "giorni": 75,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "È consentito un solo trattamento l’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "010929-00002",
+   "coltura": "Agrumi",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "infestanti",
+   "epoca": "Intervenire da aprile a giugno su infestanti in attiva crescita nel primo stadio dello sviluppo (massimo 10 cm di altezza)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Applicare alla dose di 160 g di prodotto per ettaro su un massimo del 33% dell'area trattata",
+     "min": 160,
+     "max": 160,
+     "unita": "g/ha",
+     "condizione": "su un massimo del 33% dell'area trattata"
+    },
+    {
+     "pagina": 1,
+     "citazione": "corrispondente a 52,8 g di prodotto/ha di superficie effettivamente trattata",
+     "min": 52.8,
+     "max": 52.8,
+     "unita": "g/ha",
+     "condizione": "superficie effettivamente trattata"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 45 giorni prima della raccolta su OLIVO e AGRUMI",
+     "giorni": 45,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "È consentito un solo trattamento l’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "010929-00003",
+   "coltura": "Olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti",
+   "epoca": "Intervenire nel periodo gennaio-marzo quando le infestanti si trovano nel primo stadio dello sviluppo (massimo 10 cm di altezza)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Applicare alla dose di 160 g di prodotto per ettaro su un massimo del 33% dell'area trattata",
+     "min": 160,
+     "max": 160,
+     "unita": "g/ha",
+     "condizione": "su un massimo del 33% dell'area trattata"
+    },
+    {
+     "pagina": 1,
+     "citazione": "corrispondente a 52,8 g di prodotto/ha di superficie effettivamente trattata",
+     "min": 52.8,
+     "max": 52.8,
+     "unita": "g/ha",
+     "condizione": "superficie effettivamente trattata"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 45 giorni prima della raccolta su OLIVO e AGRUMI",
+     "giorni": 45,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "È consentito un solo trattamento l’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "010929-00004",
+   "coltura": "Pomacee",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "infestanti",
+   "epoca": "Intervenire tra febbraio e giugno nei primi stadi di sviluppo delle infestanti (massimo 10 cm di altezza)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 60-80 g di prodotto per ettaro",
+     "min": 60,
+     "max": 80,
+     "unita": "g/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "corrispondente a 19,8-26,4 g di prodotto/ha di superficie",
+     "min": 19.8,
+     "max": 26.4,
+     "unita": "g/ha",
+     "condizione": "trattando sotto le fila con un massimo del 33% dell'area trattata"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 giorni prima della raccolta su POMACEE, DRUPACEE",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "trattata (corrispondente a 19,8-26,4 g di prodotto/ha di superficie), è consentita una applicazione per anno;",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": "trattando sotto le fila"
+    },
+    {
+     "pagina": 1,
+     "citazione": "In alternativa è possibile effettuare il trattamento su tutta la superficie, in questo caso è consentita una applicazione ogni 2 anni.",
+     "numero": 1,
+     "periodo": "2 anni",
+     "condizione": "trattamento su tutta la superficie"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "010929-00005",
+   "coltura": "Drupacee",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "infestanti",
+   "epoca": "Intervenire tra febbraio e giugno nei primi stadi di sviluppo delle infestanti (massimo 10 cm di altezza)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 60-80 g di prodotto per ettaro",
+     "min": 60,
+     "max": 80,
+     "unita": "g/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "corrispondente a 19,8-26,4 g di prodotto/ha di superficie",
+     "min": 19.8,
+     "max": 26.4,
+     "unita": "g/ha",
+     "condizione": "trattando sotto le fila con un massimo del 33% dell'area trattata"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 giorni prima della raccolta su POMACEE, DRUPACEE",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "trattata (corrispondente a 19,8-26,4 g di prodotto/ha di superficie), è consentita una applicazione per anno;",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": "trattando sotto le fila"
+    },
+    {
+     "pagina": 1,
+     "citazione": "In alternativa è possibile effettuare il trattamento su tutta la superficie, in questo caso è consentita una applicazione ogni 2 anni.",
+     "numero": 1,
+     "periodo": "2 anni",
+     "condizione": "trattamento su tutta la superficie"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "010929-00006",
+   "coltura": "Nocciolo",
+   "colture": [
+    "nocciolo"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti",
+   "epoca": "Intervenire tra febbraio e giugno nei primi stadi di sviluppo delle infestanti (massimo 10 cm di altezza)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 60-80 g di prodotto per ettaro",
+     "min": 60,
+     "max": 80,
+     "unita": "g/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "corrispondente a 19,8-26,4 g di prodotto/ha di superficie",
+     "min": 19.8,
+     "max": 26.4,
+     "unita": "g/ha",
+     "condizione": "trattando sotto le fila con un massimo del 33% dell'area trattata"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "120 giorni prima della raccolta su NOCCIOLO.",
+     "giorni": 120,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "trattata (corrispondente a 19,8-26,4 g di prodotto/ha di superficie), è consentita una applicazione per anno;",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": "trattando sotto le fila"
+    },
+    {
+     "pagina": 1,
+     "citazione": "In alternativa è possibile effettuare il trattamento su tutta la superficie, in questo caso è consentita una applicazione ogni 2 anni.",
+     "numero": 1,
+     "periodo": "2 anni",
+     "condizione": "trattamento su tutta la superficie"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "010929-00007",
+   "coltura": "USO NON AGRICOLO: aree non destinate alle colture agrarie: strade ferrate, aree industriali, aree ed opere civili (ruderi storici, cimiteri, piazzali, banchine stradali), aree urbane e agricole non coltivate.",
+   "colture": [
+    "uso non agricolo",
+    "aree non destinate alle colture agrarie strade ferrate",
+    "aree industriali",
+    "aree",
+    "opere civili",
+    "aree urbane",
+    "agricole non coltivate"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti",
+   "epoca": "Intervenire con irroratore a spalla nel periodo marzo-aprile, quando le infestanti si trovano nel primo stadio dello sviluppo (massimo 10 cm di altezza)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Applicare alla dose di 200 g di prodotto per ettaro su un massimo del 33% dell'area trattata",
+     "min": 200,
+     "max": 200,
+     "unita": "g/ha",
+     "condizione": "su un massimo del 33% dell'area trattata"
+    },
+    {
+     "pagina": 1,
+     "citazione": "corrispondente a 66,6 g di prodotto/ha di superficie effettivamente trattata",
+     "min": 66.6,
+     "max": 66.6,
+     "unita": "g/ha",
+     "condizione": "superficie effettivamente trattata"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "È consentito un solo trattamento l’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ISK BIOSCIENCES EUROPE N.V.",
+ "data_etichetta": "08/11/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 10929",
+ "etichetta_id": "47415",
+ "data_download": "2026-12-22"
+}

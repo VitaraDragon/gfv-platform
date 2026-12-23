@@ -1,0 +1,144 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "009422",
+ "nome_prodotto": "EVADE",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "009422-00001",
+   "coltura": "USO NON AGRICOLO: AREE INCOLTE (aree industriali, sedi stradali e ferroviarie, aeroporti, aree archeologiche, aree urbane, argini di canali, terreni preparati per il trapianto di forestali)",
+   "colture": [
+    "uso non agricolo",
+    "aree incolte"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti erbacee in fase di attiva crescita ed appartenenti ad alcuni generi quali: Amaranto (Amaranthus), Cardo (Cirsium), Farinello (Chenopodium), Grespino (Sonchus), Malva (Malva), Morella (Solanum) e Ortica (Urtica)",
+   "epoca": "dalla primavera fino all’autunno inoltrato",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare EVADE in pieno campo alla dose di 4-8 l/ha con volumi d’acqua di 200-600 l/ha.",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": "in pieno campo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "In caso di applicazioni localizzate o su limitate porzioni di campo per infestazioni a macchia, impiegare 1-1.5 l/hl, non superando la dose di 8 l/ha di EVADE.",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/hl",
+     "condizione": "applicazioni localizzate o su limitate porzioni di campo per infestazioni a macchia"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per stagione, sia nelle aree incolte che nei tappeti erbosi.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "009422-00002",
+   "coltura": "USO NON AGRICOLO: AREE INCOLTE (aree industriali, sedi stradali e ferroviarie, aeroporti, aree archeologiche, aree urbane, argini di canali, terreni preparati per il trapianto di forestali)",
+   "colture": [
+    "uso non agricolo",
+    "aree incolte"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti arbustive e legnose in fase di attiva crescita ed appartenenti a generi quali: Ailanto (Ailanthus), Albero di Giuda (Cercis), Betulla (Betula), Biancospino (Crateagus), Clematide (Clematis), Corniolo (Cornus), Caprifoglio o Madreselva (Lonicera), Frassino (Fraxinus), Gelso (Morus), Olmo (Ulmus), Ontano (Alnus), Pruno (Prunus), Quercia (Quercus), Ranno (Rhamnus), Robinia (Robinia), Rovo (Rubus), Salice (Salix), Sambuco (Sambucus) e Sorbo (Sorbus)",
+   "epoca": "dalla primavera fino all’autunno inoltrato",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare EVADE in pieno campo alla dose di 6-8 l/ha con volumi di acqua di 200-600 l/ha.",
+     "min": 6,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": "in pieno campo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "In caso di applicazioni localizzate su cespugli con altezza non superiore a 1 metro, impiegare EVADE alla dose di 1,5-2 litri/hl",
+     "min": 1.5,
+     "max": 2,
+     "unita": "l/hl",
+     "condizione": "applicazioni localizzate su cespugli con altezza non superiore a 1 metro"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per stagione, sia nelle aree incolte che nei tappeti erbosi.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "009422-00003",
+   "coltura": "TAPPETI ERBOSI AD USO ORNAMENTALE E SPORTIVO",
+   "colture": [
+    "tappeti erbosi ad uso ornamentale",
+    "sportivo"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti erbacee in fase di attiva crescita (periodo primaverile e autunnale) ed appartenenti ad alcuni generi quali: Amaranto (Amaranthus), Cardo (Cirsium), Farinello (Chenopodium), Grespino (Sonchus), Malva (Malva), Morella (Solanum) e Ortica (Urtica)",
+   "epoca": "dalla primavera fino all’autunno inoltrato",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare EVADE applicando da 4 a 8 l/ha (in funzione del grado di infestazione) in 200-600 l/ha di acqua",
+     "min": 4,
+     "max": 8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo trattamento per stagione, sia nelle aree incolte che nei tappeti erbosi.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "CORTEVA AGRISCIENCE ITALIA S.R.L.",
+ "data_etichetta": "01/10/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 9422",
+ "etichetta_id": "43215",
+ "data_download": "2026-11-23"
+}

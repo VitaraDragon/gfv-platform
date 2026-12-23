@@ -1,0 +1,356 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "012319",
+ "nome_prodotto": "KRONOS",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "012319-00001",
+   "coltura": "Pomacee, Drupacee, Arancio, Limone, Pompelmo",
+   "colture": [
+    "arancio",
+    "limone",
+    "pompelmo",
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo",
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "infestanti",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose di 0,9 l/Ha di superficie effettivamente trattata",
+     "min": 0.9,
+     "max": 0.9,
+     "unita": "l/ha",
+     "condizione": "pre-emergenza delle infestanti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Dose 0,9 l/ha di superficie effettivamente trattata",
+     "min": 0.9,
+     "max": 0.9,
+     "unita": "l/ha",
+     "condizione": "post-emergenza, infestanti annuali alte fino a 10-15 cm"
+    },
+    {
+     "pagina": 1,
+     "citazione": "alla dose 0,5 - 0,9 l/ha di superficie effettivamente trattata",
+     "min": 0.5,
+     "max": 0.9,
+     "unita": "l/ha",
+     "condizione": "post-emergenza, malerbe 20-30 cm, in miscela con erbicidi a base di Glufosinate"
+    },
+    {
+     "pagina": 1,
+     "citazione": "KRONOS si utilizza alla dose di 0,15-0,35 l/ha di superficie effettivamente trattata",
+     "min": 0.15,
+     "max": 0.35,
+     "unita": "l/ha",
+     "condizione": "post-emergenza, infestanti fino a 30 cm, in miscela con Glifosate o Glifosate trimesio"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "012319-00002",
+   "coltura": "Vite, Nocciolo, Mandorlo",
+   "colture": [
+    "vite",
+    "nocciolo",
+    "mandorlo"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose di 0,9 l/Ha di superficie effettivamente trattata",
+     "min": 0.9,
+     "max": 0.9,
+     "unita": "l/ha",
+     "condizione": "pre-emergenza delle infestanti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Dose 0,9 l/ha di superficie effettivamente trattata",
+     "min": 0.9,
+     "max": 0.9,
+     "unita": "l/ha",
+     "condizione": "post-emergenza, infestanti annuali alte fino a 10-15 cm"
+    },
+    {
+     "pagina": 1,
+     "citazione": "alla dose 0,5 - 0,9 l/ha di superficie effettivamente trattata",
+     "min": 0.5,
+     "max": 0.9,
+     "unita": "l/ha",
+     "condizione": "post-emergenza, malerbe 20-30 cm, in miscela con erbicidi a base di Glufosinate"
+    },
+    {
+     "pagina": 1,
+     "citazione": "KRONOS si utilizza alla dose di 0,15-0,35 l/ha di superficie effettivamente trattata",
+     "min": 0.15,
+     "max": 0.35,
+     "unita": "l/ha",
+     "condizione": "post-emergenza, infestanti fino a 30 cm, in miscela con Glifosate o Glifosate trimesio"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012319-00003",
+   "coltura": "Olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 0,9 l/ha di superficie effettivamente trattata",
+     "min": 0.9,
+     "max": 0.9,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 7 GIORNI PRIMA DELLA RACCOLTA DELLE OLIVE",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012319-00004",
+   "coltura": "Girasole",
+   "colture": [
+    "girasole"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza della coltura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Impiegare KRONOS in pre-emergenza della coltura alla dose di 0,5 l/Ha di superficie effettivamente trattata.",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012319-00005",
+   "coltura": "Carciofo",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza della coltura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "in pre-emergenza della coltura (subito dopo l’impianto o la riattivazione della coltura) a 0,5-0,75 l/ha",
+     "min": 0.5,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012319-00006",
+   "coltura": "Carciofo",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "post-emergenza della coltura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "in post-emergenza della coltura, impiegando il prodotto a 0,75-0,9 l/ha di superficie effettivamente trattata",
+     "min": 0.75,
+     "max": 0.9,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012319-00007",
+   "coltura": "Vivai di Forestali e Ornamentali",
+   "colture": [
+    "ornamentali",
+    "vivai di forestali"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti annuali",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Il prodotto va impiegato alla dose di 0,9 l/ha di superficie effettivamente trattata",
+     "min": 0.9,
+     "max": 0.9,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012319-00008",
+   "coltura": "USO NON AGRICOLO: Diserbo totale di incolti (Aree industriali e civili, bordi stradali, argini)",
+   "colture": [
+    "uso non agricolo",
+    "diserbo totale di incolti"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Utilizzare 0,9 l/ha di superficie effettivamente trattata su terreno umido in pre-emergenza delle infestanti",
+     "min": 0.9,
+     "max": 0.9,
+     "unita": "l/ha",
+     "condizione": "pre-emergenza delle infestanti"
+    },
+    {
+     "pagina": 2,
+     "citazione": "In caso di presenza di malerbe il prodotto si impiega alla dose di 0,5-0,9 l/ha di superficie effettivamente trattata in miscela con idonei prodotti di post-emergenza.",
+     "min": 0.5,
+     "max": 0.9,
+     "unita": "l/ha",
+     "condizione": "in presenza di malerbe (post-emergenza)"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012319-00009",
+   "coltura": "USO NON AGRICOLO: Sedi ferroviarie",
+   "colture": [
+    "uso non agricolo",
+    "sedi ferroviarie"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Utilizzare 0,9 l/ha di superficie effettivamente trattata in pre-emergenza delle infestanti",
+     "min": 0.9,
+     "max": 0.9,
+     "unita": "l/ha",
+     "condizione": "pre-emergenza delle infestanti"
+    },
+    {
+     "pagina": 2,
+     "citazione": "In caso di presenza di malerbe il prodotto si impiega alla dose di 0,5-0,9 l/ha di superficie effettivamente trattata in miscela con idonei prodotti di post-emergenza.",
+     "min": 0.5,
+     "max": 0.9,
+     "unita": "l/ha",
+     "condizione": "in presenza di malerbe (post-emergenza)"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ASCENZA ITALIA S.R.L.",
+ "data_etichetta": "20/03/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 12319",
+ "etichetta_id": "45809",
+ "data_download": "2026-12-18"
+}

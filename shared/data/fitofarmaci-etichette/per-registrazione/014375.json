@@ -1,0 +1,756 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "014375",
+ "nome_prodotto": "LION 5 EC",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "014375-00001",
+   "coltura": "Cavoli a testa, cavolfiore, broccolo",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo",
+    "cavolo cappuccio",
+    "cavolo verza",
+    "cavoletti di bruxelles"
+   ],
+   "gruppo": "cavoli a testa",
+   "avversita": "",
+   "epoca": "da superamento della crisi di trapianto fino a tempo di carenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "LION 5 EC può essere impiegato nel diserbo delle seguenti colture alla dose di 1-3 l/ha in 200-400 litri di acqua:",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 giorni per patata, lenticchia, aglio, cipolla, scalogno, carota, rapa, ravanello, cavoli a testa, cavolfiore, broccoli",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014375-00002",
+   "coltura": "Pomodoro, melanzana",
+   "colture": [
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "da superamento della crisi di trapianto fino ad allegagione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "LION 5 EC può essere impiegato nel diserbo delle seguenti colture alla dose di 1-3 l/ha in 200-400 litri di acqua:",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 giorni per ... pomodoro, melanzana",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014375-00003",
+   "coltura": "Colza",
+   "colture": [
+    "colza"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "entro la chiusura della fila",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "LION 5 EC può essere impiegato nel diserbo delle seguenti colture alla dose di 1-3 l/ha in 200-400 litri di acqua:",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "100 giorni prima della raccolta per colza;",
+     "giorni": 100,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014375-00004",
+   "coltura": "Tabacco",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "fino al termine dell’allungamento degli internodi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "LION 5 EC può essere impiegato nel diserbo delle seguenti colture alla dose di 1-3 l/ha in 200-400 litri di acqua:",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "40 giorni prima della raccolta per tabacco;",
+     "giorni": 40,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014375-00005",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "entro la chiusura della fila",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "LION 5 EC può essere impiegato nel diserbo delle seguenti colture alla dose di 1-3 l/ha in 200-400 litri di acqua:",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 giorni per patata",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014375-00006",
+   "coltura": "Erba medica, trifoglio, veccia",
+   "colture": [
+    "erba medica",
+    "trifoglio",
+    "veccia"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "entro la chiusura della fila",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "LION 5 EC può essere impiegato nel diserbo delle seguenti colture alla dose di 1-3 l/ha in 200-400 litri di acqua:",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014375-00007",
+   "coltura": "Vite da vino e vite da tavola, melo, pero, cotogne, nespole, nespole del Giappone, pesco, nettarino",
+   "colture": [
+    "vite da vino",
+    "vite da tavola",
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo",
+    "pesco",
+    "nettarina",
+    "nespole del giappone"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "prima che i frutti inizino ad assumere la colorazione specifica.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "LION 5 EC può essere impiegato nel diserbo delle seguenti colture alla dose di 1-3 l/ha in 200-400 litri di acqua:",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "45 giorni prima della raccolta per vite;",
+     "giorni": 45,
+     "non_necessario": false,
+     "condizione": "vite"
+    },
+    {
+     "pagina": 2,
+     "citazione": "30 giorni per ... melo, pero, cotogne, nespole, nespole del Giappone, pesco, nettarino",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": "melo, pero, cotogne, nespole, nespole del Giappone, pesco, nettarino"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014375-00008",
+   "coltura": "Agrumi, albicocco, susino, ciliegio, frutta a guscio",
+   "colture": [
+    "albicocco",
+    "susino",
+    "ciliegio",
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo",
+    "noce",
+    "nocciolo",
+    "castagno",
+    "mandorlo",
+    "pistacchio",
+    "pecan"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "",
+   "epoca": "trattare in assenza di frutti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "LION 5 EC può essere impiegato nel diserbo delle seguenti colture alla dose di 1-3 l/ha in 200-400 litri di acqua:",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014375-00009",
+   "coltura": "Ornamentali, vivai, forestali",
+   "colture": [
+    "ornamentali",
+    "vivai",
+    "forestali"
+   ],
+   "gruppo": "ornamentali",
+   "avversita": "",
+   "epoca": "trattamenti di post-emergenza delle malerbe ammessi solo mediante l’impiego di attrezzature schermate",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "LION 5 EC può essere impiegato nel diserbo delle seguenti colture alla dose di 1-3 l/ha in 200-400 litri di acqua:",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014375-00010",
+   "coltura": "Lino, cotone",
+   "colture": [
+    "lino",
+    "cotone"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "trattamenti di post-emergenza e prima che le parti eduli della coltura si siano formate",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "LION 5 EC può essere impiegato nel diserbo delle seguenti colture alla dose di 1-3 l/ha in 200-400 litri di acqua:",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 giorni prima della raccolta per barbabietola da zucchero, barbabietola rossa e da foraggio, soia, girasole, cotone;",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": "cotone"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014375-00011",
+   "coltura": "Soia, girasole",
+   "colture": [
+    "soia",
+    "girasole"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "trattare entro la chiusura della fila",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Per le seguenti colture, impiegare alla dose di 1-2,5 l/ha in 200-400 litri di acqua:",
+     "min": 1,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 giorni prima della raccolta per barbabietola da zucchero, barbabietola rossa e da foraggio, soia, girasole, cotone;",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014375-00012",
+   "coltura": "Barbabietola da zucchero, barbabietola rossa e da foraggio",
+   "colture": [
+    "barbabietola da zucchero",
+    "barbabietola rossa",
+    "barbabietola da foraggio"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "entro la chiusura della fila",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Per le seguenti colture, impiegare alla dose di 1-2,5 l/ha in 200-400 litri di acqua:",
+     "min": 1,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 giorni prima della raccolta per barbabietola da zucchero, barbabietola rossa e da foraggio, soia, girasole, cotone;",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014375-00013",
+   "coltura": "Cipolla, aglio, scalogno",
+   "colture": [
+    "cipolla",
+    "aglio",
+    "scalogno"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "fino al raggiungimento del 30% del diametro finale del bulbo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Per le seguenti colture, impiegare alla dose di 1-2,5 l/ha in 200-400 litri di acqua:",
+     "min": 1,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 giorni per patata, lenticchia, aglio, cipolla, scalogno, carota, rapa, ravanello",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014375-00014",
+   "coltura": "Carota, rapa, ravanello",
+   "colture": [
+    "carota",
+    "rapa",
+    "ravanello"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "fino al raggiungimento del 30% del diametro finale del fittone",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Per le seguenti colture, impiegare alla dose di 1-2,5 l/ha in 200-400 litri di acqua:",
+     "min": 1,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 giorni per patata, lenticchia, aglio, cipolla, scalogno, carota, rapa, ravanello",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014375-00015",
+   "coltura": "Cece, lenticchia, fagiolo, fagiolino, fava, favino e pisello",
+   "colture": [
+    "cece",
+    "lenticchia",
+    "fagiolo",
+    "fagiolino",
+    "fava",
+    "favino",
+    "pisello"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "fino al termine dell’allungamento degli internodi o entro la chiusura della fila",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Per le seguenti colture, impiegare alla dose di 1-2,5 l/ha in 200-400 litri di acqua:",
+     "min": 1,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "42 giorni prima della raccolta per fagiolino, fava e per consumo fresco di fagiolo, pisello, favino e cece;",
+     "giorni": 42,
+     "non_necessario": false,
+     "condizione": "fagiolino, fava e per consumo fresco di fagiolo, pisello, favino e cece"
+    },
+    {
+     "pagina": 2,
+     "citazione": "30 giorni per patata, lenticchia... e per consumo secco di fagiolo, pisello, favino e cece",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": "lenticchia e per consumo secco di fagiolo, pisello, favino e cece"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014375-00016",
+   "coltura": "Cardo (uso non alimentare)",
+   "colture": [
+    "cardo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "entro la chiusura della fila",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Per le seguenti colture, impiegare alla dose di 1-2 l/ha in 200-400 litri di acqua:",
+     "min": 1,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ADAMA AGAN LTD",
+ "data_etichetta": "15/08/2023",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 14375",
+ "etichetta_id": "41380",
+ "data_download": "2026-11-26"
+}

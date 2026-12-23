@@ -1,0 +1,1977 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "010161",
+ "nome_prodotto": "ORTIVA®",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "010161-00001",
+   "coltura": "Patata (applicare nei solchi di semina)",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Rizoctonia (Rhizoctonia solani), Antracnosi (Colletotrichum coccodes)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "3 l/ha",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Patata (applicazione nei solchi di semina), Asparago Non necessario",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1 applicazione ogni due anni",
+     "numero": 1,
+     "periodo": "ogni due anni",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00002",
+   "coltura": "Patata (applicazioni fogliari)",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Alternaria (Alternaria sp.)",
+   "epoca": "tra lo stadio di primo fiore visibile e la pre raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,5 l/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Patata (impiego fogliare) 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3 (7 giorni di intervallo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "3 (7 giorni di intervallo)",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00003",
+   "coltura": "Aglio (solo pieno campo)",
+   "colture": [
+    "aglio"
+   ],
+   "gruppo": null,
+   "avversita": "Alternaria (Alternaria porri), Cladosporiosi (Cladosporium allii-cepae), Peronospora (Peronospora destructor), Ruggine (Puccinia allii), Marciume bianco (Sclerotium cepivorum)",
+   "epoca": "da prime foglie visibili a pre fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Aglio, Cipolla, Scalogno 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00004",
+   "coltura": "Cipolla (solo pieno campo)",
+   "colture": [
+    "cipolla"
+   ],
+   "gruppo": null,
+   "avversita": "Alternaria (Alternaria porri), Cladosporiosi (Cladosporium allii-cepae), Peronospora (Peronospora destructor), Ruggine (Puccinia allii), Marciume bianco (Sclerotium cepivorum)",
+   "epoca": "da prime foglie visibili a pre fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Aglio, Cipolla, Scalogno 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00005",
+   "coltura": "Cipolline (solo pieno campo)",
+   "colture": [
+    "cipollina"
+   ],
+   "gruppo": null,
+   "avversita": "Alternaria (Alternaria porri), Cladosporiosi (Cladosporium allii-cepae), Peronospora (Peronospora destructor), Ruggine (Puccinia allii), Marciume bianco (Sclerotium cepivorum)",
+   "epoca": "da prime foglie visibili a pre fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Cipolline 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00006",
+   "coltura": "Scalogno (solo pieno campo)",
+   "colture": [
+    "scalogno"
+   ],
+   "gruppo": null,
+   "avversita": "Alternaria (Alternaria porri), Cladosporiosi (Cladosporium allii-cepae), Peronospora (Peronospora destructor), Ruggine (Puccinia allii), Marciume bianco (Sclerotium cepivorum)",
+   "epoca": "da prime foglie visibili a pre fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Aglio, Cipolla, Scalogno 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00007",
+   "coltura": "Porro (solo pieno campo)",
+   "colture": [
+    "porro"
+   ],
+   "gruppo": null,
+   "avversita": "Alternaria (Alternaria porri), Peronospora (Phytophthora porri), Ruggine (Puccinia allii), Cladosporiosi (Cladosporium allii-porri)",
+   "epoca": "da prime foglie visibili a pre fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Porro 21 giorni",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3 (12-14 giorni di intervallo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "3 (12-14 giorni di intervallo)",
+     "min": 12,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00008",
+   "coltura": "Carciofo (solo pieno campo)",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Bremia lactucae), Oidio (Leveillula taurica)",
+   "epoca": "dalle prime foglie visibili a pre emergenza del capolino",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Carciofo 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3 (10-12 giorni di intervallo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "3 (10-12 giorni di intervallo)",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00009",
+   "coltura": "Cardo (solo pieno campo)",
+   "colture": [
+    "cardo"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Bremia lactucae), Oidio (Leveillula taurica)",
+   "epoca": "dalle prime foglie visibili a pre emergenza del capolino",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Cardo 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3 (10-12 giorni di intervallo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "3 (10-12 giorni di intervallo)",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00010",
+   "coltura": "Asparago (solo pieno campo)",
+   "colture": [
+    "asparago"
+   ],
+   "gruppo": null,
+   "avversita": "Stemfiliosi (Stemphylium botryosum), Ruggine (Puccinia asparagi)",
+   "epoca": "da 10% di sviluppo della superficie fogliare",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Patata (applicazione nei solchi di semina), Asparago Non necessario",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2 (10-14 giorni di intervallo)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "2 (10-14 giorni di intervallo)",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00011",
+   "coltura": "Carota (solo pieno campo)",
+   "colture": [
+    "carota"
+   ],
+   "gruppo": null,
+   "avversita": "Septoria (Septoria apiicola), Cercospora (Cercospora apii, Cercosporium punctum), Alternaria (Alternaria dauci), Oidio (Erysiphe heraclei), Ruggine (Puccinia apii)",
+   "epoca": "da prime foglie visibili fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Carota 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00012",
+   "coltura": "Prezzemolo a grossa radice (solo pieno campo)",
+   "colture": [
+    "prezzemolo"
+   ],
+   "gruppo": null,
+   "avversita": "Septoria (Septoria apiicola), Cercospora (Cercospora apii, Cercosporium punctum), Alternaria (Alternaria dauci), Oidio (Erysiphe heraclei), Ruggine (Puccinia apii)",
+   "epoca": "da prime foglie visibili fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Prezzemolo a grossa radice 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00013",
+   "coltura": "Pastinaca (solo pieno campo)",
+   "colture": [
+    "pastinaca"
+   ],
+   "gruppo": null,
+   "avversita": "Septoria (Septoria apiicola), Cercospora (Cercospora apii, Cercosporium punctum), Alternaria (Alternaria dauci), Oidio (Erysiphe heraclei), Ruggine (Puccinia apii)",
+   "epoca": "da prime foglie visibili fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Pastinaca 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00014",
+   "coltura": "Salsefrica (solo pieno campo)",
+   "colture": [
+    "salsefrica"
+   ],
+   "gruppo": null,
+   "avversita": "Septoria (Septoria apiicola), Cercospora (Cercospora apii, Cercosporium punctum), Alternaria (Alternaria dauci), Oidio (Erysiphe heraclei), Ruggine (Puccinia apii)",
+   "epoca": "da prime foglie visibili fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Salsefrica 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00015",
+   "coltura": "Sedano rapa (solo pieno campo)",
+   "colture": [
+    "sedano rapa"
+   ],
+   "gruppo": null,
+   "avversita": "Septoria (Septoria apiicola), Cercospora (Cercospora apii, Cercosporium punctum), Alternaria (Alternaria dauci), Oidio (Erysiphe heraclei), Ruggine (Puccinia apii)",
+   "epoca": "da prime foglie visibili fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sedano rapa 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 (14 giorni di intervallo)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "2 (14 giorni di intervallo)",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00016",
+   "coltura": "Ravanello (solo pieno campo)",
+   "colture": [
+    "ravanello"
+   ],
+   "gruppo": null,
+   "avversita": "Septoria (Septoria apiicola), Cercospora (Cercospora apii, Cercosporium punctum), Alternaria (Alternaria dauci), Oidio (Erysiphe heraclei), Ruggine (Puccinia apii)",
+   "epoca": "da prime foglie visibili fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Ravanello 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 (6-10 giorni di intervallo)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "2 (6-10 giorni di intervallo)",
+     "min": 6,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00017",
+   "coltura": "Sedano (solo pieno campo)",
+   "colture": [
+    "sedano"
+   ],
+   "gruppo": null,
+   "avversita": "Septoria (Septoria apiicola), Cercospora (Cercospora apii, Cercosporium punctum), Alternaria (Alternaria dauci), Oidio (Erysiphe heraclei), Ruggine (Puccinia apii)",
+   "epoca": "da prime foglie visibili fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sedano 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3 (10-12 giorni di intervallo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "3 (10-12 giorni di intervallo)",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00018",
+   "coltura": "Finocchio (solo pieno campo)",
+   "colture": [
+    "finocchio"
+   ],
+   "gruppo": null,
+   "avversita": "Septoria (Septoria apiicola), Cercospora (Cercospora apii, Cercosporium punctum), Alternaria (Alternaria dauci), Oidio (Erysiphe heraclei), Ruggine (Puccinia apii)",
+   "epoca": "da prime foglie visibili fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Finocchio 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3 (10-12 giorni di intervallo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "3 (10-12 giorni di intervallo)",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00019",
+   "coltura": "Cavoli a infiorescenza (solo pieno campo)",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo"
+   ],
+   "gruppo": "cavoli ad infiorescenza",
+   "avversita": "Alternaria (Alternaria brassicae, Alternaria brassicicola), Ruggine (Albugo candida), Micosferella (Mycosphaerella brassicicola), Peronospora (Peronospora parasitica), Oidio (Erysiphe cruciferarum)",
+   "epoca": "da prime foglie visibili fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Cavoli a infiorescenza 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 (12-14 giorni di intervallo)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "2 (12-14 giorni di intervallo)",
+     "min": 12,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "010161-00020",
+   "coltura": "Cavoli a testa (solo pieno campo)",
+   "colture": [
+    "cavolo cappuccio",
+    "cavolo verza",
+    "cavoletti di bruxelles"
+   ],
+   "gruppo": "cavoli a testa",
+   "avversita": "Alternaria (Alternaria brassicae, Alternaria brassicicola), Ruggine (Albugo candida), Micosferella (Mycosphaerella brassicicola), Peronospora (Peronospora parasitica), Oidio (Erysiphe cruciferarum)",
+   "epoca": "da prime foglie visibili fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Cavoli a testa 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 (12-14 giorni di intervallo)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "2 (12-14 giorni di intervallo)",
+     "min": 12,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "010161-00021",
+   "coltura": "Cavoli a foglia (solo pieno campo)",
+   "colture": [
+    "cavoli a foglia"
+   ],
+   "gruppo": null,
+   "avversita": "Alternaria (Alternaria brassicae, Alternaria brassicicola), Ruggine (Albugo candida), Micosferella (Mycosphaerella brassicicola), Peronospora (Peronospora parasitica), Oidio (Erysiphe cruciferarum)",
+   "epoca": "da prime foglie visibili fino a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Cavoli a foglia 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 (12-14 giorni di intervallo)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "2 (12-14 giorni di intervallo)",
+     "min": 12,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00022",
+   "coltura": "Cetriolo (pieno campo e serra)",
+   "colture": [
+    "cetriolo"
+   ],
+   "gruppo": null,
+   "avversita": "Cladosporiosi (Cladosporium sp.), Antracnosi (Colletotrichum orbiculare), Cancro gommoso (Didymella bryoniae), Oidio (Erysiphe cichoracearum, Sphaerotheca fuliginea, Leveillula cucurbitacearum), Pseudoperonospora (Pseudoperonospora cubensis)",
+   "epoca": "da prime foglie visibili fino alla raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,8 -1 pieno campo",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "pieno campo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "0.7-0.8 serra",
+     "min": 0.7,
+     "max": 0.8,
+     "unita": "l/ha",
+     "condizione": "serra"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Cetriolo 3 giorni",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00023",
+   "coltura": "Cocomero (pieno campo e serra)",
+   "colture": [
+    "cocomero"
+   ],
+   "gruppo": null,
+   "avversita": "Cladosporiosi (Cladosporium sp.), Antracnosi (Colletotrichum orbiculare), Cancro gommoso (Didymella bryoniae), Oidio (Erysiphe cichoracearum, Sphaerotheca fuliginea, Leveillula cucurbitacearum), Pseudoperonospora (Pseudoperonospora cubensis)",
+   "epoca": "da prime foglie visibili fino alla raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,8 -1 pieno campo",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "pieno campo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "0.7-0.8 serra",
+     "min": 0.7,
+     "max": 0.8,
+     "unita": "l/ha",
+     "condizione": "serra"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Cocomero 3 giorni",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00024",
+   "coltura": "Zucchino (pieno campo e serra)",
+   "colture": [
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Cladosporiosi (Cladosporium sp.), Antracnosi (Colletotrichum orbiculare), Cancro gommoso (Didymella bryoniae), Oidio (Erysiphe cichoracearum, Sphaerotheca fuliginea, Leveillula cucurbitacearum), Pseudoperonospora (Pseudoperonospora cubensis)",
+   "epoca": "da prime foglie visibili fino alla raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Zucchino 3 giorni",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00025",
+   "coltura": "Cetriolino (pieno campo e serra)",
+   "colture": [
+    "cetriolino"
+   ],
+   "gruppo": null,
+   "avversita": "Cladosporiosi (Cladosporium sp.), Antracnosi (Colletotrichum orbiculare), Cancro gommoso (Didymella bryoniae), Oidio (Erysiphe cichoracearum, Sphaerotheca fuliginea, Leveillula cucurbitacearum), Pseudoperonospora (Pseudoperonospora cubensis)",
+   "epoca": "da prime foglie visibili fino alla raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Cetriolino 3 giorni",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00026",
+   "coltura": "Melone (pieno campo e serra)",
+   "colture": [
+    "melone"
+   ],
+   "gruppo": null,
+   "avversita": "Cladosporiosi (Cladosporium sp.), Antracnosi (Colletotrichum orbiculare), Cancro gommoso (Didymella bryoniae), Oidio (Erysiphe cichoracearum, Sphaerotheca fuliginea, Leveillula cucurbitacearum), Pseudoperonospora (Pseudoperonospora cubensis)",
+   "epoca": "da prime foglie visibili fino alla raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Melone 3 giorni",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00027",
+   "coltura": "Zucca (pieno campo e serra)",
+   "colture": [
+    "zucca"
+   ],
+   "gruppo": null,
+   "avversita": "Cladosporiosi (Cladosporium sp.), Antracnosi (Colletotrichum orbiculare), Cancro gommoso (Didymella bryoniae), Oidio (Erysiphe cichoracearum, Sphaerotheca fuliginea, Leveillula cucurbitacearum), Pseudoperonospora (Pseudoperonospora cubensis)",
+   "epoca": "da prime foglie visibili fino alla raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Zucca 3 giorni",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00028",
+   "coltura": "Fagiolo e fagiolino (solo pieno campo)",
+   "colture": [
+    "fagiolo",
+    "fagiolino"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggine (Uromyces pisi), Antracnosi (Ascochyta pisi, Ascochyta rabiei, Mycosphaerella pinodes), Oidio (Erysiphe pisi), Peronospora (Peronospora viciae sp. pisi)",
+   "epoca": "da prime foglie distese ad inizio sviluppo baccelli per fagiolino, fagiolo e legumi secchi; da pre fioritura e fine fioritura per pisello, taccola e cece",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Fagiolo e Fagiolino 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 (14 giorni di intervallo)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "2 (14 giorni di intervallo)",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00029",
+   "coltura": "Piselli freschi con e senza baccello e cece",
+   "colture": [
+    "cece",
+    "piselli freschi con",
+    "senza baccello"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggine (Uromyces pisi), Antracnosi (Ascochyta pisi, Ascochyta rabiei, Mycosphaerella pinodes), Oidio (Erysiphe pisi), Peronospora (Peronospora viciae sp. pisi)",
+   "epoca": "da prime foglie distese ad inizio sviluppo baccelli per fagiolino, fagiolo e legumi secchi; da pre fioritura e fine fioritura per pisello, taccola e cece",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Piselli freschi con e senza baccello, Cece 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 (14 giorni di intervallo)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "2 (14 giorni di intervallo)",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00030",
+   "coltura": "Legumi da granella (solo pieno campo)",
+   "colture": [
+    "legumi da granella"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggine (Uromyces pisi), Antracnosi (Ascochyta pisi, Ascochyta rabiei, Mycosphaerella pinodes), Oidio (Erysiphe pisi), Peronospora (Peronospora viciae sp. pisi)",
+   "epoca": "da prime foglie distese ad inizio sviluppo baccelli per fagiolino, fagiolo e legumi secchi; da pre fioritura e fine fioritura per pisello, taccola e cece",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Legumi da granella 35 giorni",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 (14 giorni di intervallo)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "2 (14 giorni di intervallo)",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00031",
+   "coltura": "Lattughe e insalate tranne spinacio baby leaf e bietola da foglia baby leaf (pieno campo e serra)",
+   "colture": [
+    "lattuga",
+    "insalate tranne spinacio baby leaf",
+    "bietola da foglia baby leaf"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Bremia lactucae), Rizoctonia (Rhizoctonia solani), Oidio (Erysiphe cichoracearum), Cercospora (Cercospora sp.)",
+   "epoca": "da prime foglie distese a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Lattughe e insalate (in serra) 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": "in serra"
+    },
+    {
+     "pagina": 3,
+     "citazione": "Lattughe e insalate (in campo) 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "in campo"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 (7-10 giorni di intervallo)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "2 (7-10 giorni di intervallo)",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00032",
+   "coltura": "Erbe fresche (pieno campo e serra)",
+   "colture": [
+    "erbe fresche"
+   ],
+   "gruppo": "erbe fresche",
+   "avversita": "Peronospora, Septoria (per prezzemolo)",
+   "epoca": "da prime foglie distese a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Erbe fresche (in serra) 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": "in serra"
+    },
+    {
+     "pagina": 3,
+     "citazione": "Erbe fresche (in campo) 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "in campo"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 (7-10 giorni di intervallo)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "2 (7-10 giorni di intervallo)",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00033",
+   "coltura": "Pomodoro (pieno campo e serra)",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Alternaria (Alternaria solani), Cladosporiosi (Cladosporium spp., Fulvia fulva), Peronospora (Phytophthora infestans), Oidio (Erysiphe sp., Leveillula taurica)",
+   "epoca": "da prime foglie distese a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Pomodoro, Melanzana, Peperone 3 giorni",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00034",
+   "coltura": "Melanzana (pieno campo e serra)",
+   "colture": [
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Alternaria (Alternaria solani), Cladosporiosi (Cladosporium spp., Fulvia fulva), Peronospora (Phytophthora infestans), Oidio (Erysiphe sp., Leveillula taurica)",
+   "epoca": "da prime foglie distese a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Pomodoro, Melanzana, Peperone 3 giorni",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00035",
+   "coltura": "Peperone (pieno campo e serra)",
+   "colture": [
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Alternaria (Alternaria solani), Cladosporiosi (Cladosporium spp., Fulvia fulva), Peronospora (Phytophthora infestans), Oidio (Erysiphe sp., Leveillula taurica)",
+   "epoca": "da prime foglie distese a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Pomodoro, Melanzana, Peperone 3 giorni",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 (7-10 giorni di intervallo)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "2 (7-10 giorni di intervallo)",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00036",
+   "coltura": "Fragola (pieno campo e serra)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Sphaerotheca macularis), Antracnosi (Colletotrichum spp.)",
+   "epoca": "da infiorescenze visibili alla raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Fragola 3 giorni",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "3 (7-10 giorni di intervallo)",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "010161-00037",
+   "coltura": "Floreali e ornamentali (pieno campo e serra)",
+   "colture": [
+    "floreali e ornamentali"
+   ],
+   "gruppo": "floreali e ornamentali",
+   "avversita": "Ruggine (Uromyces spp.), Antracnosi (Ascochyta sp., Colletotrichum), Peronospora (Plasmopara sp.), Oidio (Erysiphe sp.), Alternaria (Alternaria sp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0.8-1",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Pieno campo 3 (7-14 giorni di intervallo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "pieno campo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Serra 3 (7-10 giorni di intervallo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "serra"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Pieno campo 3 (7-14 giorni di intervallo)",
+     "min": 7,
+     "max": 14,
+     "condizione": "pieno campo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Serra 3 (7-10 giorni di intervallo)",
+     "min": 7,
+     "max": 10,
+     "condizione": "serra"
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SYNGENTA ITALIA S.P.A.",
+ "data_etichetta": "13/05/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 10161",
+ "etichetta_id": "44476",
+ "data_download": "2026-12-12"
+}

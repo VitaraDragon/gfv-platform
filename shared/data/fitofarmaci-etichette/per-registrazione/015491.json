@@ -1,0 +1,1170 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "015491",
+ "nome_prodotto": "SWORD UP",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "015491-00001",
+   "coltura": "Agrumi (arancio, mandarino compreso clementine ed altri ibridi, limone, bergamotto, cedro, pompelmo, tangerino, limetta, chinotto, arancio amaro, mapo, tangelo)",
+   "colture": [
+    "arancio",
+    "mandarino compreso clementine",
+    "altri ibridi",
+    "limone",
+    "bergamotto",
+    "cedro",
+    "pompelmo",
+    "tangerino",
+    "limetta",
+    "chinotto",
+    "arancio amaro",
+    "mapo",
+    "tangelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Cicalina verde (E. decedens), Cimicetta (C. trivialis), Mosca (C. capitata)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "50 ml/hL (600-750 ml/ha)",
+     "min": 600,
+     "max": 750,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "50 ml/hL (600-750 ml/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015491-00002",
+   "coltura": "Melo e Pero",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Tignole (C. pomonella, C. molesta), Mosca (C. capitata), Cicaline (Empoasca spp.), Psille (adulti di P. pyri, P. mali, C. melanoneura, C. costalis) Halyomorpha halys",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "50 ml/hL (500-750 ml/ha)",
+     "min": 500,
+     "max": 750,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "50 ml/hL (500-750 ml/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3 di cui almeno uno in pre-fioritura",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "almeno uno in pre-fioritura"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015491-00003",
+   "coltura": "Drupacee (Pesco, Albicocco, Ciliegio)",
+   "colture": [
+    "pesco",
+    "albicocco",
+    "ciliegio"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Tignole (C. molesta, A. lineatella, C. funebrana, A.orana ecc), Cicaline (Empoasca spp., Z. flammigera, C. viridis), Miridi (Calocoris spp., Lygus spp., A.Lineolatus), Mosche (C. capitata, R. cerasi), Tripidi (T. major, T. meridionalis, T. tabaci), Tortrici (A. pulchellana, Archips spp.) Halyomorpha halys",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "50 ml/hL (500-750 ml/ha)",
+     "min": 500,
+     "max": 750,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "50 ml/hL (500-750 ml/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "Pesco"
+    },
+    {
+     "pagina": 1,
+     "citazione": "10",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": "Albicocco"
+    },
+    {
+     "pagina": 1,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "Ciliegio"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Pesco 2 interventi",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "Pesco"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Albicocco 2 interventi",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "Albicocco"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Ciliegio, 1 intervento",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": "Ciliegio"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015491-00004",
+   "coltura": "Amarena",
+   "colture": [
+    "amarena"
+   ],
+   "gruppo": null,
+   "avversita": "Tignole (C. molesta, A. lineatella, C. funebrana, A.orana ecc), Cicaline (Empoasca spp., Z. flammigera, C. viridis), Miridi (Calocoris spp., Lygus spp., A.Lineolatus), Mosche (C. capitata, R. cerasi), Tripidi (T. major, T. meridionalis, T. tabaci), Tortrici (A. pulchellana, Archips spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "50 ml/hL (500-750 ml/ha)",
+     "min": 500,
+     "max": 750,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "50 ml/hL (500-750 ml/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015491-00005",
+   "coltura": "Nocciolo",
+   "colture": [
+    "nocciolo"
+   ],
+   "gruppo": null,
+   "avversita": "Cimici (G. acuteangulatus, N. viridula, P. prasina, Halyomorpha halys), Balanino (C. nucum), Popillia japonica Newmann",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "50 ml/hL (500-750 ml/ha)",
+     "min": 500,
+     "max": 750,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "50 ml/hL (500-750 ml/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015491-00006",
+   "coltura": "Castagno",
+   "colture": [
+    "castagno"
+   ],
+   "gruppo": null,
+   "avversita": "Balanino (C. elephas), Tignole (C. pomonella, ecc), Cinipide (D. kuriphilus)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500-750 ml/ha)",
+     "min": 500,
+     "max": 750,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500-750 ml/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "21",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015491-00007",
+   "coltura": "Kaki",
+   "colture": [
+    "kaki"
+   ],
+   "gruppo": null,
+   "avversita": "Mosca (C. capitata), Eulia (A. pulchellana), Metcalfa (M. pruinosa), Miridi (Calocoris spp., Lygus spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500-750 ml/ha)",
+     "min": 500,
+     "max": 750,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500-750 ml/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015491-00008",
+   "coltura": "Actinidia",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "Mosca (C. capitata), Eulia (A. pulchellana), Metcalfa (M. pruinosa), Miridi (Calocoris spp., Lygus spp.) Halyomorpha halys",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500-750 ml/ha)",
+     "min": 500,
+     "max": 750,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500-750 ml/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015491-00009",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Cicadellidi (E. vitis, Z. rhamni, S. titanus), Tignole (L. botrana, E. ambiguella), Metcalfa (M. pruinosa), Tripidi, Popillia japonica Newmann",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500 ml/ha)",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500 ml/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "21",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015491-00010",
+   "coltura": "Pomodoro (solo pieno campo)",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Tignole (T. absoluta, ecc), Nottue (Spodoptera spp., H. armigera), Miridi (Calocoris spp., Lygus spp.), Cimici (N. viridula, P. prasina), Tripidi ed Aleurodidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500 ml/ha)",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500 ml/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015491-00011",
+   "coltura": "Lattughe e simili (lattuga, crescione, scarola, indivia, cicoria, radicchio, rucola, dolcetta)",
+   "colture": [
+    "lattuga",
+    "crescione",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue, Miridi, Tripidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500 ml/ha)",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500 ml/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015491-00012",
+   "coltura": "Spinaci e simili (spinaci, bietola da costa, bietola da foglia)",
+   "colture": [
+    "spinacio",
+    "bietola da costa",
+    "bietola da foglia"
+   ],
+   "gruppo": "spinaci e simili",
+   "avversita": "Nottue, Altiche (Phyllotreta spp.), Cleono, Miridi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500 ml/ha)",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500 ml/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015491-00013",
+   "coltura": "Barbabietola da zucchero",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue, Altiche (C. tibialis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500 ml/ha)",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500 ml/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "21",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015491-00014",
+   "coltura": "Cipolla e Aglio",
+   "colture": [
+    "cipolla",
+    "aglio"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue, Mosche (D. platura, S. univittata), Tripidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500 ml/ha)",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500 ml/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015491-00015",
+   "coltura": "Fagiolino",
+   "colture": [
+    "fagiolino"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue, Miridi (Calocoris spp., Lygus spp.), Tripidi, Piralide (O. nubilalis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500 ml/ha)",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500 ml/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1 pre-fioritura",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": "pre-fioritura"
+    },
+    {
+     "pagina": 2,
+     "citazione": "1 post-fioritura",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": "post-fioritura"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015491-00016",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola (P. operculella), Nottue, Miridi (Calocoris spp., Lygus spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500 ml/ha)",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500 ml/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015491-00017",
+   "coltura": "Mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue, Piralide (O. nubilalis), Popillia japonica Newmann",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500 ml/ha)",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500 ml/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "48",
+     "giorni": 48,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015491-00018",
+   "coltura": "Cavoli a testa (eccetto cavoletti di bruxelles)",
+   "colture": [
+    "cavolo cappuccio",
+    "cavolo verza",
+    "cavoletti di bruxelles"
+   ],
+   "gruppo": "cavoli a testa",
+   "avversita": "Nottue ed altri lepidotteri (P. brassicae, M. brassicae, ecc), Cimici (Eurydema spp. N. viridula), Altiche (Phyllotreta spp.), Cicaline",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500 ml/ha)",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500 ml/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "015491-00019",
+   "coltura": "Pistacchio",
+   "colture": [
+    "pistacchio"
+   ],
+   "gruppo": null,
+   "avversita": "Cimici, Miridi, Tignola (T. decorella)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500-750 ml/ha)",
+     "min": 500,
+     "max": 750,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500-750 ml/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015491-00020",
+   "coltura": "Colture portaseme",
+   "colture": [
+    "colture portaseme"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue ed altri lepidotteri, Miridi, Tripidi, Cimici, Psillidi, Metcalfa, Cicaline",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500-750 ml/ha)",
+     "min": 500,
+     "max": 750,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500-750 ml/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015491-00021",
+   "coltura": "Colture floreali, ornamentali, vivai e forestali",
+   "colture": [
+    "floreali",
+    "ornamentali",
+    "vivai",
+    "forestali"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue ed altri lepidotteri, Miridi, Tripidi, Cimici, Psillidi, Metcalfca, Cicaline",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500-750 ml/ha)",
+     "min": 500,
+     "max": 750,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hL (500-750 ml/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "3",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SIPCAM ITALIA S.P.A.",
+ "data_etichetta": "19/10/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 15491",
+ "etichetta_id": "47340",
+ "data_download": "2026-11-26"
+}

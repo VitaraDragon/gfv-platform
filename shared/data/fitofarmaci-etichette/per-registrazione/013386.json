@@ -1,0 +1,534 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "013386",
+ "nome_prodotto": "PROSARO®",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "013386-00001",
+   "coltura": "Frumento (duro/tenero)",
+   "colture": [
+    "frumento duro",
+    "frumento tenero"
+   ],
+   "gruppo": null,
+   "avversita": "Fusariosi (Fusarium spp.)",
+   "epoca": "da inizio levata alla fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 1L per ettaro contro Fusariosi (Fusarium spp.)",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti a fine fioritura per frumento e mais",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "a fine fioritura",
+     "testo": "a fine fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Non effettuare più di 2 trattamenti l’anno su frumento e orzo",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo minimo di 14 giorni tra un trattamento e il successivo.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013386-00002",
+   "coltura": "Frumento (duro/tenero)",
+   "colture": [
+    "frumento duro",
+    "frumento tenero"
+   ],
+   "gruppo": null,
+   "avversita": "Fusariosi della spiga (Fusarium spp.)",
+   "epoca": "da fine spigatura a fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 1L per ettaro",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti a fine fioritura per frumento e mais",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "a fine fioritura",
+     "testo": "a fine fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Non effettuare più di 2 trattamenti l’anno su frumento e orzo",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo minimo di 14 giorni tra un trattamento e il successivo.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013386-00003",
+   "coltura": "Frumento (duro/tenero)",
+   "colture": [
+    "frumento duro",
+    "frumento tenero"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggini (Puccinia spp.)",
+   "epoca": "da inizio levata alla fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 1L per ettaro contro Fusariosi (Fusarium spp.), Ruggini (Puccinia spp.)",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti a fine fioritura per frumento e mais",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "a fine fioritura",
+     "testo": "a fine fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Non effettuare più di 2 trattamenti l’anno su frumento e orzo",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo minimo di 14 giorni tra un trattamento e il successivo.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013386-00004",
+   "coltura": "Frumento (duro/tenero)",
+   "colture": [
+    "frumento duro",
+    "frumento tenero"
+   ],
+   "gruppo": null,
+   "avversita": "Septoria (Septoria spp.)",
+   "epoca": "da inizio levata alla fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 1L per ettaro contro Fusariosi (Fusarium spp.), Ruggini (Puccinia spp.), Septoria (Septoria spp.)",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti a fine fioritura per frumento e mais",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "a fine fioritura",
+     "testo": "a fine fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Non effettuare più di 2 trattamenti l’anno su frumento e orzo",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo minimo di 14 giorni tra un trattamento e il successivo.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013386-00005",
+   "coltura": "Frumento (duro/tenero)",
+   "colture": [
+    "frumento duro",
+    "frumento tenero"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe graminis)",
+   "epoca": "da inizio levata alla fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 1L per ettaro contro Fusariosi (Fusarium spp.), Ruggini (Puccinia spp.), Septoria (Septoria spp.) e Oidio (Erysiphe graminis)",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti a fine fioritura per frumento e mais",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "a fine fioritura",
+     "testo": "a fine fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Non effettuare più di 2 trattamenti l’anno su frumento e orzo",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo minimo di 14 giorni tra un trattamento e il successivo.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013386-00006",
+   "coltura": "Orzo",
+   "colture": [
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Elmintosporiosi (Helminthosporium spp.)",
+   "epoca": "da inizio levata a inizio fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 1L per ettaro contro Elmintosporiosi (Helminthosporium spp.)",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti a fine fioritura per frumento e mais e a inizio fioritura per orzo.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "a inizio fioritura",
+     "testo": "a inizio fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Non effettuare più di 2 trattamenti l’anno su frumento e orzo",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo minimo di 14 giorni tra un trattamento e il successivo.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013386-00007",
+   "coltura": "Orzo",
+   "colture": [
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "oidio (Erysiphe graminis f. sp. hordei)",
+   "epoca": "da inizio levata a inizio fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 1L per ettaro contro Elmintosporiosi (Helminthosporium spp.), oidio (Erysiphe graminis f. sp. hordei)",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti a fine fioritura per frumento e mais e a inizio fioritura per orzo.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "a inizio fioritura",
+     "testo": "a inizio fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Non effettuare più di 2 trattamenti l’anno su frumento e orzo",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo minimo di 14 giorni tra un trattamento e il successivo.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013386-00008",
+   "coltura": "Orzo",
+   "colture": [
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "ruggine (Puccinia hordei)",
+   "epoca": "da inizio levata a inizio fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 1L per ettaro contro Elmintosporiosi (Helminthosporium spp.), oidio (Erysiphe graminis f. sp. hordei) e ruggine (Puccinia hordei)",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti a fine fioritura per frumento e mais e a inizio fioritura per orzo.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "a inizio fioritura",
+     "testo": "a inizio fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Non effettuare più di 2 trattamenti l’anno su frumento e orzo",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo minimo di 14 giorni tra un trattamento e il successivo.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013386-00009",
+   "coltura": "Mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "elmintosporiosi (Helminthosporium turcicum)",
+   "epoca": "da levata a fine fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire preventivamente alla dose di 1L per ettaro contro elmintosporiosi (Helminthosporium turcicum)",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti a fine fioritura per frumento e mais",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "a fine fioritura",
+     "testo": "a fine fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando un trattamento da levata a fine fioritura.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013386-00010",
+   "coltura": "Mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "fusariosi (Fusarium spp.)",
+   "epoca": "da levata a fine fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire preventivamente alla dose di 1L per ettaro contro elmintosporiosi (Helminthosporium turcicum) e fusariosi (Fusarium spp.)",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti a fine fioritura per frumento e mais",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "a fine fioritura",
+     "testo": "a fine fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando un trattamento da levata a fine fioritura.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BAYER CROPSCIENCE S.R.L.",
+ "data_etichetta": "08/09/2026",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 13386",
+ "etichetta_id": "46985",
+ "data_download": "2026-11-24"
+}

@@ -1,0 +1,619 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "003553",
+ "nome_prodotto": "CURZATE",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "003553-00001",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Plasmopara viticola)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "dosaggio massimo pari a 840 g/ha",
+     "min": 840,
+     "max": 840,
+     "unita": "g/ha",
+     "condizione": "dosaggio massimo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "applicare 70 g/hl di CURZATE",
+     "min": 70,
+     "max": 70,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Vite: 21 giorni",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 4 applicazioni per anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad un intervallo di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "003553-00002",
+   "coltura": "PATATA",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora infestans)",
+   "epoca": "pieno campo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare 600 g/ha di CURZATE",
+     "min": 600,
+     "max": 600,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Patata: 20 giorni",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 5 applicazioni per anno",
+     "numero": 5,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad un intervallo di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "003553-00003",
+   "coltura": "POMODORO",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora infestans)",
+   "epoca": "pieno campo e in serra",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "780 g/ha (60 g/hl) di CURZATE",
+     "min": 780,
+     "max": 780,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "780 g/ha (60 g/hl) di CURZATE",
+     "min": 60,
+     "max": 60,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro, Cetriolo, cetriolino, zucchino, melone, anguria e zucca: 3 giorni",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 4 applicazioni per anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad un intervallo di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "003553-00004",
+   "coltura": "CETRIOLO, CETRIOLINO e ZUCCHINO",
+   "colture": [
+    "cetriolo",
+    "cetriolino",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora delle cucurbitacee (Pseudoperonospora cubensis)",
+   "epoca": "pieno campo e in serra",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1200 g/ha (90 g/hl) di CURZATE",
+     "min": 1200,
+     "max": 1200,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1200 g/ha (90 g/hl) di CURZATE",
+     "min": 90,
+     "max": 90,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro, Cetriolo, cetriolino, zucchino, melone, anguria e zucca: 3 giorni",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 4 applicazioni per anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad un intervallo di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "003553-00005",
+   "coltura": "MELONE, ANGURIA e ZUCCA",
+   "colture": [
+    "melone",
+    "cocomero",
+    "zucca"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora delle cucurbitacee (Pseudoperonospora cubensis)",
+   "epoca": "pieno campo e in serra",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare 900 g/ha di CURZATE",
+     "min": 900,
+     "max": 900,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro, Cetriolo, cetriolino, zucchino, melone, anguria e zucca: 3 giorni",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 4 applicazioni per anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad un intervallo di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "003553-00006",
+   "coltura": "LATTUGHE",
+   "colture": [
+    "lattuga"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Bremia lactucae)",
+   "epoca": "pieno campo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare 900 g/ha di CURZATE",
+     "min": 900,
+     "max": 900,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Lattughe, spinacio, cipolla, aglio, porro: 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 4 applicazioni per anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad un intervallo di 5 giorni",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "003553-00007",
+   "coltura": "AGLIO e CIPOLLA",
+   "colture": [
+    "aglio",
+    "cipolla"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Peronospora porri)",
+   "epoca": "pieno campo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare 1200 g/ha di CURZATE",
+     "min": 1200,
+     "max": 1200,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Lattughe, spinacio, cipolla, aglio, porro: 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 4 applicazioni per anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad un intervallo di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "003553-00008",
+   "coltura": "SPINACIO",
+   "colture": [
+    "spinacio"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora",
+   "epoca": "pieno campo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare 900 g/ha di CURZATE",
+     "min": 900,
+     "max": 900,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Lattughe, spinacio, cipolla, aglio, porro: 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 4 applicazioni per anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad un intervallo di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "003553-00009",
+   "coltura": "PISELLO",
+   "colture": [
+    "pisello"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora",
+   "epoca": "pieno campo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare 900 g/ha di CURZATE",
+     "min": 900,
+     "max": 900,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Carciofo e pisello: 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 4 applicazioni per anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad un intervallo di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "003553-00010",
+   "coltura": "PORRO",
+   "colture": [
+    "porro"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora",
+   "epoca": "pieno campo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare 600 g/ha di CURZATE",
+     "min": 600,
+     "max": 600,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Lattughe, spinacio, cipolla, aglio, porro: 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 4 applicazioni per anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad un intervallo di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "003553-00011",
+   "coltura": "CARCIOFO",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora",
+   "epoca": "pieno campo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare 800 g/ha di CURZATE",
+     "min": 800,
+     "max": 800,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Carciofo e pisello: 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 4 applicazioni per anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad un intervallo di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "CORTEVA AGRISCIENCE ITALIA S.R.L.",
+ "data_etichetta": "10/09/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 3553",
+ "etichetta_id": "45189",
+ "data_download": "2026-12-12"
+}

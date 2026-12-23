@@ -1,0 +1,704 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "015752",
+ "nome_prodotto": "Cidely Top",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "015752-00001",
+   "coltura": "Pomodoro, Peperone, Melanzana (campo e serra)",
+   "colture": [
+    "pomodoro",
+    "peperone",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Leveillula taurica, Erysiphe lycopersici)",
+   "epoca": "tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi l/ha 1",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi ml/hl* 100",
+     "min": 100,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 applicazioni ad intervallo di 10 giorni tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 applicazioni ad intervallo di 10 giorni tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015752-00002",
+   "coltura": "Pomodoro, Peperone, Melanzana (campo e serra)",
+   "colture": [
+    "pomodoro",
+    "peperone",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Alternaria (Alternaria solani)",
+   "epoca": "tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi l/ha 1",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi ml/hl* 100",
+     "min": 100,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 applicazioni ad intervallo di 10 giorni tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 applicazioni ad intervallo di 10 giorni tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015752-00003",
+   "coltura": "Pomodoro, Peperone, Melanzana (campo e serra)",
+   "colture": [
+    "pomodoro",
+    "peperone",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Cladosporiosi (Fulvia fulva)",
+   "epoca": "tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi l/ha 1",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi ml/hl* 100",
+     "min": 100,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 applicazioni ad intervallo di 10 giorni tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 applicazioni ad intervallo di 10 giorni tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015752-00004",
+   "coltura": "Melone, Cocomero, Cetriolo, Zucchino, (campo e serra)",
+   "colture": [
+    "melone",
+    "cocomero",
+    "cetriolo",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Podosphaera xanthii, Erysiphe cychoracearum)",
+   "epoca": "tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi l/ha 1",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi ml/hl* 100",
+     "min": 100,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 applicazioni ad intervallo di 10 giorni tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 applicazioni ad intervallo di 10 giorni tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015752-00005",
+   "coltura": "Melone, Cocomero, Cetriolo, Zucchino, (campo e serra)",
+   "colture": [
+    "melone",
+    "cocomero",
+    "cetriolo",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Alternaria (Alternaria cucumerina)",
+   "epoca": "tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi l/ha 1",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi ml/hl* 100",
+     "min": 100,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 applicazioni ad intervallo di 10 giorni tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 applicazioni ad intervallo di 10 giorni tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015752-00006",
+   "coltura": "Melone, Cocomero, Cetriolo, Zucchino, (campo e serra)",
+   "colture": [
+    "melone",
+    "cocomero",
+    "cetriolo",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Didimella (Didymella bryoniae)",
+   "epoca": "tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi l/ha 1",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi ml/hl* 100",
+     "min": 100,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 applicazioni ad intervallo di 10 giorni tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 applicazioni ad intervallo di 10 giorni tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015752-00007",
+   "coltura": "Melone, Cocomero, Cetriolo, Zucchino, (campo e serra)",
+   "colture": [
+    "melone",
+    "cocomero",
+    "cetriolo",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Cladosporiosi (Cladiosporium cucumerinum)",
+   "epoca": "tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi l/ha 1",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi ml/hl* 100",
+     "min": 100,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 applicazioni ad intervallo di 10 giorni tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 applicazioni ad intervallo di 10 giorni tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015752-00008",
+   "coltura": "Fragola (campo e serra)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Podosphaera macularis)",
+   "epoca": "tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi l/ha 1",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi ml/hl* 100",
+     "min": 100,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 applicazioni ad intervallo di 10 giorni tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 applicazioni ad intervallo di 10 giorni tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015752-00009",
+   "coltura": "Fragola (campo e serra)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Micosferella (Mycosphaerella fragariae)",
+   "epoca": "tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi l/ha 1",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi ml/hl* 100",
+     "min": 100,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 applicazioni ad intervallo di 10 giorni tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 applicazioni ad intervallo di 10 giorni tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015752-00010",
+   "coltura": "Fragola (campo e serra)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Antracnosi (Colletotrichum acuatum)",
+   "epoca": "tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi l/ha 1",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi ml/hl* 100",
+     "min": 100,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 applicazioni ad intervallo di 10 giorni tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 applicazioni ad intervallo di 10 giorni tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015752-00011",
+   "coltura": "Fragola (campo e serra)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Alternaria (Alternaria sp.)",
+   "epoca": "tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi l/ha 1",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi ml/hl* 100",
+     "min": 100,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 applicazioni ad intervallo di 10 giorni tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 applicazioni ad intervallo di 10 giorni tra lo stadio di sesta foglia distesa e lo stadio di piena maturazione",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SYNGENTA ITALIA S.P.A.",
+ "data_etichetta": "14/12/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 15752",
+ "etichetta_id": "43696",
+ "data_download": "2026-12-14"
+}

@@ -1,0 +1,467 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "014137",
+ "nome_prodotto": "ALTACOR",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "014137-00001",
+   "coltura": "Pomodoro, peperone e melanzana",
+   "colture": [
+    "pomodoro",
+    "peperone",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "A. gamma, C. chalcites, H. armigera, L. decemlineata, O. nubilalis, Spodoptera spp., T. absoluta",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "in pieno campo 80-120 g/ha con volumi d’acqua compresi fra 3 e 8 hl/ha",
+     "min": 80,
+     "max": 120,
+     "unita": "g/ha",
+     "condizione": "in pieno campo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "in coltura protetta 10-12 g/hl con volumi d’acqua compresi fra 3 e 12 hl/ha per peperone e 3-15 hl/ha per pomodoro e melanzana",
+     "min": 10,
+     "max": 12,
+     "unita": "g/hl",
+     "condizione": "in coltura protetta"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Pomodoro, peperone, melanzana, cetriolo, cetriolino, zucchino, melone, cocomero, zucca, lattughe ed altre insalate (comprese le brassicacee), spinaci e simili, erbe fresche, cavolo cappuccio, cavolfiore, cavolo verza, broccoli, fagiolino: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su ciascuna coltura autorizzata non superare le due applicazioni per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Le applicazioni devono essere effettuate a distanza di 7-10 giorni una dall’altra",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014137-00002",
+   "coltura": "Cetriolo, cetriolino, zucchino, melone, cocomero e zucca",
+   "colture": [
+    "cetriolo",
+    "cetriolino",
+    "zucchino",
+    "melone",
+    "cocomero",
+    "zucca"
+   ],
+   "gruppo": null,
+   "avversita": "A. gamma, H. armigera e Spodoptera spp",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "in pieno campo ed in coltura protetta 80-120 g/ha con volumi d’acqua compresi fra 3 e 12 hl/ha",
+     "min": 80,
+     "max": 120,
+     "unita": "g/ha",
+     "condizione": "in pieno campo ed in coltura protetta"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "In coltura protetta su piante allevate in verticale utilizzare 8-12 g/hl con volumi d’ acqua di 3-15 hl/ha pari ad un dosaggio massimo di 180 g/ha.",
+     "min": 8,
+     "max": 12,
+     "unita": "g/hl",
+     "condizione": "in coltura protetta su piante allevate in verticale"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Pomodoro, peperone, melanzana, cetriolo, cetriolino, zucchino, melone, cocomero, zucca, lattughe ed altre insalate (comprese le brassicacee), spinaci e simili, erbe fresche, cavolo cappuccio, cavolfiore, cavolo verza, broccoli, fagiolino: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su ciascuna coltura autorizzata non superare le due applicazioni per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Le applicazioni devono essere effettuate a distanza di 7-10 giorni una dall’altra",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014137-00003",
+   "coltura": "Lattughe ed altre insalate (comprese le brassicacee), Spinaci e simili, Erbe fresche",
+   "colture": [
+    "lattuga",
+    "spinacio",
+    "erbe fresche",
+    "altre insalate comprese le brassicacee"
+   ],
+   "gruppo": null,
+   "avversita": "H. armigera, Spodoptera spp. ed Autographa gamma",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "in pieno campo ed in coltura protetta utilizzare 80-120 g/ha con volumi d’acqua compresi fra 3 e 8 hl/ha",
+     "min": 80,
+     "max": 120,
+     "unita": "g/ha",
+     "condizione": "in pieno campo ed in coltura protetta"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Pomodoro, peperone, melanzana, cetriolo, cetriolino, zucchino, melone, cocomero, zucca, lattughe ed altre insalate (comprese le brassicacee), spinaci e simili, erbe fresche, cavolo cappuccio, cavolfiore, cavolo verza, broccoli, fagiolino: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su ciascuna coltura autorizzata non superare le due applicazioni per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Le applicazioni devono essere effettuate a distanza di 7-10 giorni una dall’altra",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014137-00004",
+   "coltura": "Cavolo cappuccio, cavolfiore, cavolo verza, broccoli",
+   "colture": [
+    "cavolo cappuccio",
+    "cavolfiore",
+    "cavolo verza",
+    "cavolo broccolo"
+   ],
+   "gruppo": null,
+   "avversita": "M. brassicae, P. brassicae, P. rapae e P. xylostella",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "in pieno campo utilizzare 80-100 g/ha con volumi d’acqua compresi fra 3 e 10 hl/ha",
+     "min": 80,
+     "max": 100,
+     "unita": "g/ha",
+     "condizione": "in pieno campo"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Pomodoro, peperone, melanzana, cetriolo, cetriolino, zucchino, melone, cocomero, zucca, lattughe ed altre insalate (comprese le brassicacee), spinaci e simili, erbe fresche, cavolo cappuccio, cavolfiore, cavolo verza, broccoli, fagiolino: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su ciascuna coltura autorizzata non superare le due applicazioni per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Le applicazioni devono essere effettuate a distanza di 7-10 giorni una dall’altra",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014137-00005",
+   "coltura": "Fagiolino",
+   "colture": [
+    "fagiolino"
+   ],
+   "gruppo": null,
+   "avversita": "H. armigera, O. Nubilalis e Spodoptera spp.",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "in pieno campo utilizzare 80-120 g/ha con volumi d’acqua di 3-12 hl/ha",
+     "min": 80,
+     "max": 120,
+     "unita": "g/ha",
+     "condizione": "in pieno campo"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "In coltura protetta utilizzare 8-12 g/hl con volumi d’ acqua di 3-15 hl/ha pari ad un dosaggio massimo di 180 g/ha.",
+     "min": 8,
+     "max": 12,
+     "unita": "g/hl",
+     "condizione": "in coltura protetta"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Pomodoro, peperone, melanzana, cetriolo, cetriolino, zucchino, melone, cocomero, zucca, lattughe ed altre insalate (comprese le brassicacee), spinaci e simili, erbe fresche, cavolo cappuccio, cavolfiore, cavolo verza, broccoli, fagiolino: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su ciascuna coltura autorizzata non superare le due applicazioni per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Le applicazioni devono essere effettuate a distanza di 7-10 giorni una dall’altra",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014137-00006",
+   "coltura": "Legumi secchi (cece, lenticchia, fagiolo, pisello)",
+   "colture": [
+    "cece",
+    "lenticchia",
+    "fagiolo",
+    "pisello"
+   ],
+   "gruppo": null,
+   "avversita": "H. armigera, S. exigua, S. littoralis, A. gamma e O. nubilalis",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "utilizzare 80-120 g/ha con volumi di acqua compresi tra 3 e 12 hl/ha",
+     "min": 80,
+     "max": 120,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Legumi secchi: 1 giorno.",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Non effettuare più di due applicazioni ogni due anni sullo stesso appezzamento.",
+     "numero": 2,
+     "periodo": "due anni",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Le applicazioni devono essere effettuate a distanza di 7-10 giorni una dall’altra",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014137-00007",
+   "coltura": "Carota e ravanello",
+   "colture": [
+    "carota",
+    "ravanello"
+   ],
+   "gruppo": null,
+   "avversita": "P. rosae, H. armigera, Spodoptera spp. ed A. gamma",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "in pieno campo utilizzare 100-120 g/ha con volumi d’acqua compresi tra 3 e 8 hl/ha",
+     "min": 100,
+     "max": 120,
+     "unita": "g/ha",
+     "condizione": "in pieno campo"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Carota e ravanello: 21 giorni.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su ciascuna coltura autorizzata non superare le due applicazioni per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Le applicazioni devono essere effettuate a distanza di 7-10 giorni una dall’altra",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014137-00008",
+   "coltura": "Tabacco",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "H. armigera e Spodoptera spp.",
+   "epoca": "in fase di ovideposizione o quando sono visibili le primissime rosure",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "utilizzare 80-100 g/ha con volumi d’acqua compresi fra 3 e 8 hl/ha",
+     "min": 80,
+     "max": 100,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su ciascuna coltura autorizzata non superare le due applicazioni per anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "nel caso si rendesse necessaria una seconda applicazione, intervenire a distanza di 10-12 giorni.",
+     "min": 10,
+     "max": 12,
+     "condizione": "seconda applicazione"
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "FMC AGRO ITALIA S.R.L.",
+ "data_etichetta": "08/07/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 14137",
+ "etichetta_id": "46365",
+ "data_download": "2026-12-14"
+}

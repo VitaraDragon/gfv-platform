@@ -1,0 +1,757 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "015574",
+ "nome_prodotto": "KARMA 85",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "015574-00001",
+   "coltura": "Fragola",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "3 kg/ha",
+     "min": 3,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sospendere i trattamenti 1 giorno prima della raccolta",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "8 applicazioni per le altre colture.",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ripetere le applicazioni ogni 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015574-00002",
+   "coltura": "Zucchino, Cetriolo, Cetriolino",
+   "colture": [
+    "zucchino",
+    "cetriolo",
+    "cetriolino"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "3 kg/ha",
+     "min": 3,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sospendere i trattamenti 1 giorno prima della raccolta",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "8 applicazioni per le altre colture.",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ripetere le applicazioni ogni 7-10 giorni.",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015574-00003",
+   "coltura": "Carota",
+   "colture": [
+    "carota"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "3 Kg/ha",
+     "min": 3,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sospendere i trattamenti 1 giorno prima della raccolta",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "8 applicazioni per le altre colture.",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ripetere le applicazioni ogni 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015574-00004",
+   "coltura": "Finocchio,pastinaca, sedano, prezzemolo, erbe fresche (coriandolo,aneto,cumino,angelica)",
+   "colture": [
+    "finocchio",
+    "pastinaca",
+    "sedano",
+    "prezzemolo",
+    "erbe fresche"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio e Alternaria",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "3 Kg/ha",
+     "min": 3,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sospendere i trattamenti 1 giorno prima della raccolta",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "8 applicazioni per le altre colture.",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ripetere le applicazioni ogni 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015574-00005",
+   "coltura": "Anguria, Melone, Zucca (in campo e serra)",
+   "colture": [
+    "cocomero",
+    "melone",
+    "zucca"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "3 kg/ha",
+     "min": 3,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sospendere i trattamenti 1 giorno prima della raccolta",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "8 applicazioni per le altre colture.",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ripetere le applicazioni ogni 7-10 giorni.",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015574-00006",
+   "coltura": "Coltura protetta: Pomodoro, Melanzana, Peperone",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "dallo stadio di prima foglia (BBCH10) fino a completa maturazione dei frutti (BBCH89)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "3 kg/ha",
+     "min": 3,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sospendere i trattamenti 1 giorno prima della raccolta",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "8 applicazioni per le altre colture.",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Ripetere le applicazioni ogni 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015574-00007",
+   "coltura": "Carciofo, Cardo (in campo)",
+   "colture": [
+    "carciofo",
+    "cardo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "3 kg/ha",
+     "min": 3,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sospendere i trattamenti 1 giorno prima della raccolta",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "8 applicazioni per le altre colture.",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ripetere le applicazioni ogni 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015574-00008",
+   "coltura": "Ribes, Uva spina, Lampone",
+   "colture": [
+    "ribes",
+    "uva spina",
+    "lampone"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "5 kg/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sospendere i trattamenti 1 giorno prima della raccolta",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "8 applicazioni per le altre colture.",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ripetere le applicazioni ogni 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015574-00009",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "5 kg/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sospendere i trattamenti 1 giorno prima della raccolta",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "8 applicazioni per le altre colture.",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ripetere le applicazioni ogni 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015574-00010",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite",
+   "epoca": "allo stadio di fioritura, prima della chiusura grappolo, inizio invaiatura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "5 kg/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sospendere i trattamenti 1 giorno prima della raccolta",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "8 applicazioni per le altre colture.",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015574-00011",
+   "coltura": "Pomacee (melo, cotogno, nespolo, nespolo del giappone, pero)",
+   "colture": [
+    "melo",
+    "cotogno",
+    "nespolo",
+    "pero"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Ticchiolatura e Maculatura bruna del pero",
+   "epoca": "dallo stadio di schiusura gemme (BBCH07) fino a completa maturazione (BBCH89)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "5 kg/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sospendere i trattamenti 1 giorno prima della raccolta",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "massimo 5 applicazioni su pomacee (melo, cotogno, nespolo, nespolo del giappone, pero)",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Ripetere le applicazioni ogni 8 giorni.",
+     "min": 8,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015574-00012",
+   "coltura": "Drupacee (pesco, nettarino, albicocco, ciliegio, susino)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Monilia",
+   "epoca": "dallo stadio di schiusura gemme (BBCH07) fino a completa maturazione (BBCH89)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "5 kg/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sospendere i trattamenti 1 giorno prima della raccolta",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "e drupacee (pesco, nettarina, albicocco, ciliegio, susino)",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Ripetere le applicazioni ogni 8 giorni.",
+     "min": 8,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015574-00013",
+   "coltura": "Colture porta seme di: Ortaggi, Erbe fresche, Ornamentali",
+   "colture": [
+    "ortaggi",
+    "erbe fresche",
+    "ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "3 kg/ha",
+     "min": 3,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sospendere i trattamenti 1 giorno prima della raccolta",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "8 applicazioni per le altre colture.",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ripetere le applicazioni ogni 7-10 giorni.",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015574-00014",
+   "coltura": "Rosa",
+   "colture": [
+    "rosa"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "nell'intervallo compreso tra BBCH 41-49 per applicazioni fogliari e nell'intervallo compreso tra BBCH 51-59 per applicazioni sul bocciolo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "5 kg/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "Sospendere i trattamenti 1 giorno prima della raccolta",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "8 applicazioni per le altre colture.",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ripetere le applicazioni ogni 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "CERTIS BELCHIM B.V.",
+ "data_etichetta": "27/01/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 15574",
+ "etichetta_id": "45554",
+ "data_download": "2026-12-15"
+}

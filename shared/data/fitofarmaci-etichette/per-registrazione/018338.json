@@ -1,0 +1,470 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018338",
+ "nome_prodotto": "DITOFLO 700 WG",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018338-00001",
+   "coltura": "Melo",
+   "colture": [
+    "melo"
+   ],
+   "gruppo": null,
+   "avversita": "ticchiolatura (Venturia inaequalis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,5-0,75 kg/ha (33-50 g/hl).",
+     "min": 0.5,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "Utilizzare la dose di 0.5 kg/ha a partire dallo stadio di schiusura gemme fino al raggiungimento della dimensione finale tipica dei frutti",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": "a partire dallo stadio di schiusura gemme fino al raggiungimento della dimensione finale tipica dei frutti"
+    },
+    {
+     "pagina": 2,
+     "citazione": "la dose di 0.75 kg//ha a partire dallo stadio di bottoni rossi fino al raggiungimento del 30% della dimensione finale dei frutti.",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": "a partire dallo stadio di bottoni rossi fino al raggiungimento del 30% della dimensione finale dei frutti"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0,5-0,75 kg/ha (33-50 g/hl).",
+     "min": 33,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 42 GIORNI PRIMA DELLA RACCOLTA DI MELE E PERE.",
+     "giorni": 42,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire fino ad un massimo di 6 trattamenti preventivi all’anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "Non superare i 6 trattamenti totali per anno di cui solo 3 alla dose massima di 0.75 kg/ha.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "alla dose massima di 0.75 kg/ha"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 5 giorni per la dose di 0.5 kg/ha",
+     "min": 5,
+     "max": null,
+     "condizione": "per la dose di 0.5 kg/ha"
+    },
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 7 giorni per la dose di 0.75 kg/ha",
+     "min": 7,
+     "max": null,
+     "condizione": "per la dose di 0.75 kg/ha"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018338-00002",
+   "coltura": "Melo",
+   "colture": [
+    "melo"
+   ],
+   "gruppo": null,
+   "avversita": "marciume lenticellare (Gleoosporium spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,5-0,75 kg/ha (33-50 g/hl).",
+     "min": 0.5,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "Utilizzare la dose di 0.5 kg/ha a partire dallo stadio di schiusura gemme fino al raggiungimento della dimensione finale tipica dei frutti",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": "a partire dallo stadio di schiusura gemme fino al raggiungimento della dimensione finale tipica dei frutti"
+    },
+    {
+     "pagina": 2,
+     "citazione": "la dose di 0.75 kg//ha a partire dallo stadio di bottoni rossi fino al raggiungimento del 30% della dimensione finale dei frutti.",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": "a partire dallo stadio di bottoni rossi fino al raggiungimento del 30% della dimensione finale dei frutti"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0,5-0,75 kg/ha (33-50 g/hl).",
+     "min": 33,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 42 GIORNI PRIMA DELLA RACCOLTA DI MELE E PERE.",
+     "giorni": 42,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire fino ad un massimo di 6 trattamenti preventivi all’anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "Non superare i 6 trattamenti totali per anno di cui solo 3 alla dose massima di 0.75 kg/ha.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "alla dose massima di 0.75 kg/ha"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 5 giorni per la dose di 0.5 kg/ha",
+     "min": 5,
+     "max": null,
+     "condizione": "per la dose di 0.5 kg/ha"
+    },
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 7 giorni per la dose di 0.75 kg/ha",
+     "min": 7,
+     "max": null,
+     "condizione": "per la dose di 0.75 kg/ha"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018338-00003",
+   "coltura": "Melo",
+   "colture": [
+    "melo"
+   ],
+   "gruppo": null,
+   "avversita": "cancri rameali (Nectria galligena)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,5-0,75 kg/ha (33-50 g/hl).",
+     "min": 0.5,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "Utilizzare la dose di 0.5 kg/ha a partire dallo stadio di schiusura gemme fino al raggiungimento della dimensione finale tipica dei frutti",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": "a partire dallo stadio di schiusura gemme fino al raggiungimento della dimensione finale tipica dei frutti"
+    },
+    {
+     "pagina": 2,
+     "citazione": "la dose di 0.75 kg//ha a partire dallo stadio di bottoni rossi fino al raggiungimento del 30% della dimensione finale dei frutti.",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": "a partire dallo stadio di bottoni rossi fino al raggiungimento del 30% della dimensione finale dei frutti"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0,5-0,75 kg/ha (33-50 g/hl).",
+     "min": 33,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 42 GIORNI PRIMA DELLA RACCOLTA DI MELE E PERE.",
+     "giorni": 42,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire fino ad un massimo di 6 trattamenti preventivi all’anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "Non superare i 6 trattamenti totali per anno di cui solo 3 alla dose massima di 0.75 kg/ha.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "alla dose massima di 0.75 kg/ha"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 5 giorni per la dose di 0.5 kg/ha",
+     "min": 5,
+     "max": null,
+     "condizione": "per la dose di 0.5 kg/ha"
+    },
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 7 giorni per la dose di 0.75 kg/ha",
+     "min": 7,
+     "max": null,
+     "condizione": "per la dose di 0.75 kg/ha"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018338-00004",
+   "coltura": "Pero",
+   "colture": [
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "ticchiolatura (Venturia pyrina)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,5-0,75 kg/ha (33-50 g/hl).",
+     "min": 0.5,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "Utilizzare la dose di 0.5 kg/ha a partire dallo stadio di schiusura gemme fino al raggiungimento della dimensione finale tipica dei frutti",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": "a partire dallo stadio di schiusura gemme fino al raggiungimento della dimensione finale tipica dei frutti"
+    },
+    {
+     "pagina": 2,
+     "citazione": "la dose di 0.75 kg//ha a partire dallo stadio di bottoni rossi fino al raggiungimento del 30% della dimensione finale dei frutti.",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": "a partire dallo stadio di bottoni rossi fino al raggiungimento del 30% della dimensione finale dei frutti"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0,5-0,75 kg/ha (33-50 g/hl).",
+     "min": 33,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 42 GIORNI PRIMA DELLA RACCOLTA DI MELE E PERE.",
+     "giorni": 42,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire fino ad un massimo di 6 trattamenti preventivi all’anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "Non superare i 6 trattamenti totali per anno di cui solo 3 alla dose massima di 0.75 kg/ha.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "alla dose massima di 0.75 kg/ha"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 5 giorni per la dose di 0.5 kg/ha",
+     "min": 5,
+     "max": null,
+     "condizione": "per la dose di 0.5 kg/ha"
+    },
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 7 giorni per la dose di 0.75 kg/ha",
+     "min": 7,
+     "max": null,
+     "condizione": "per la dose di 0.75 kg/ha"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018338-00005",
+   "coltura": "Pero",
+   "colture": [
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "cancri del legno (Nectria galligena)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,5-0,75 kg/ha (33-50 g/hl).",
+     "min": 0.5,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "Utilizzare la dose di 0.5 kg/ha a partire dallo stadio di schiusura gemme fino al raggiungimento della dimensione finale tipica dei frutti",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": "a partire dallo stadio di schiusura gemme fino al raggiungimento della dimensione finale tipica dei frutti"
+    },
+    {
+     "pagina": 2,
+     "citazione": "la dose di 0.75 kg//ha a partire dallo stadio di bottoni rossi fino al raggiungimento del 30% della dimensione finale dei frutti.",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": "a partire dallo stadio di bottoni rossi fino al raggiungimento del 30% della dimensione finale dei frutti"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "0,5-0,75 kg/ha (33-50 g/hl).",
+     "min": 33,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI 42 GIORNI PRIMA DELLA RACCOLTA DI MELE E PERE.",
+     "giorni": 42,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire fino ad un massimo di 6 trattamenti preventivi all’anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "Non superare i 6 trattamenti totali per anno di cui solo 3 alla dose massima di 0.75 kg/ha.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "alla dose massima di 0.75 kg/ha"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 5 giorni per la dose di 0.5 kg/ha",
+     "min": 5,
+     "max": null,
+     "condizione": "per la dose di 0.5 kg/ha"
+    },
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 7 giorni per la dose di 0.75 kg/ha",
+     "min": 7,
+     "max": null,
+     "condizione": "per la dose di 0.75 kg/ha"
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "JT AGRO EUROPE SP. Z O.O.",
+ "data_etichetta": "27/01/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18338",
+ "etichetta_id": "45635",
+ "data_download": "2026-12-22"
+}

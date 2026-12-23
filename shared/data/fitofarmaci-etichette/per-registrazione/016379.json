@@ -1032,7 +1032,11 @@
    "id": "016379-00020",
    "coltura": "LEGUMINOSE da GRANELLA (Fagiolo, Pisello, Cece, Lenticchia, Fava)",
    "colture": [
-    "leguminose da granella"
+    "fagiolo",
+    "pisello",
+    "cece",
+    "lenticchia",
+    "fava"
    ],
    "gruppo": null,
    "avversita": "Tripidi (Thrips spp. ecc.)",
@@ -1140,7 +1144,7 @@
    "id": "016379-00022",
    "coltura": "VALERIANELLA, PREZZEMOLO (in pieno campo ed in serra)",
    "colture": [
-    "valerianella",
+    "dolcetta",
     "prezzemolo"
    ],
    "gruppo": null,
@@ -1515,7 +1519,7 @@
    "colture": [
     "ribes",
     "lampone",
-    "mora",
+    "mora di rovo",
     "uva spina"
    ],
    "gruppo": null,
@@ -1571,7 +1575,7 @@
    "colture": [
     "ribes",
     "lampone",
-    "mora",
+    "mora di rovo",
     "uva spina"
    ],
    "gruppo": null,

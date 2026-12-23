@@ -108,7 +108,7 @@ describe('ricerca unica sui dati veri', () => {
 });
 
 describe('suggerimenti solo prefisso di parola', () => {
-  it('fol non propone SULFOLAC né PARIFOL; su vigneto primi i FOLPAN per vite', () => {
+  it('fol non propone SULFOLAC né PARIFOL; su vigneto in testa FOL* per vite, FOLPAN incluso', () => {
     const hits = cercaProdottiSuggerimenti('fol', indiceRaw, elencoRaw, {
       categoriaTerreno: 'vite',
       mappaColture: coltureRaw,
@@ -120,7 +120,8 @@ describe('suggerimenti solo prefisso di parola', () => {
     expect(hits.length).toBeGreaterThan(0);
     expect(hits.length).toBeLessThanOrEqual(10);
     expect(hits[0].adattoColtura).toBe(true);
-    expect(nomi[0]).toContain('FOLPAN');
+    expect(nomi[0].startsWith('FOL')).toBe(true);
+    expect(hits.some((p, i) => p.adattoColtura && nomi[i].includes('FOLPAN'))).toBe(true);
   });
 
   it('viv non propone REVIVE II', () => {

@@ -1,0 +1,594 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018770",
+ "nome_prodotto": "MICRONOL NP",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018770-00001",
+   "coltura": "Barbabietola da zucchero",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes spp., Atomaria linearis, Chaetocnema tibialis, Scutigerella immaculata, Tipula spp.",
+   "epoca": "alla semina",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla semina 12 - 16",
+     "min": 12,
+     "max": 16,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018770-00002",
+   "coltura": "Frumento orzo",
+   "colture": [
+    "frumento",
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Bibio hortulanus, Hylemya sp., Scutigerella immaculata, Tipula spp.",
+   "epoca": "alla semina",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla semina 10 - 12",
+     "min": 10,
+     "max": 12,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018770-00003",
+   "coltura": "Frumento orzo",
+   "colture": [
+    "frumento",
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes spp., Melolontha melolontha",
+   "epoca": "alla semina",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla semina 12 - 16",
+     "min": 12,
+     "max": 16,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018770-00004",
+   "coltura": "Mais, mais dolce, sorgo",
+   "colture": [
+    "mais",
+    "mais dolce",
+    "sorgo"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes spp., Agrotis spp., Diabrotica sp., Hylemya sp., Scutigerella immaculata, Tipula spp.",
+   "epoca": "alla semina",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla semina 12 - 16",
+     "min": 12,
+     "max": 16,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018770-00005",
+   "coltura": "Mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "Diabrotica sp.",
+   "epoca": "alla semina",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla semina 20",
+     "min": 20,
+     "max": 20,
+     "unita": "kg/ha",
+     "condizione": "in caso di elevato potenziale di infestazione, semina, anticipata, monocoltura"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018770-00006",
+   "coltura": "Oleaginose: girasole, colza, soia, ravizzone, cartamo, borragine, ricino, cotone, lino, camellina, canapa, senape, papavero, zucca, sesamo",
+   "colture": [
+    "girasole",
+    "colza",
+    "soia",
+    "ravizzone",
+    "borragine",
+    "cotone",
+    "lino",
+    "zucca",
+    "cartamo",
+    "ricino",
+    "camellina",
+    "canapa",
+    "senape",
+    "papavero",
+    "sesamo"
+   ],
+   "gruppo": "oleaginose",
+   "avversita": "Agriotes spp., Agrotis spp., Chaetocnema tibialis, Hylemya sp.",
+   "epoca": "alla semina",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla semina 12-16",
+     "min": 12,
+     "max": 16,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018770-00007",
+   "coltura": "Carciofo",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes spp., Agrotis spp.",
+   "epoca": "alla semina / impianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla semina / impianto 12 - 16",
+     "min": 12,
+     "max": 16,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018770-00008",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes spp., Agrotis spp.",
+   "epoca": "alla semina o al trapianto e/o rincalzatura (BBCH 105-125)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla semina o al trapianto e/o rincalzatura (BBCH 105-125) 12 -16",
+     "min": 12,
+     "max": 16,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018770-00009",
+   "coltura": "Asparago",
+   "colture": [
+    "asparago"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes spp., Agrotis spp., Ceuthorhynchus pleurostigma, Blaniulus guttulatus, Centipeda spec., Chaetocnema tibialis Chamaepsila rosae, Hylemya sp., Melolontha melolontha, Tipula spp.",
+   "epoca": "alla semina o al trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla semina o al trapianto 16 - 20",
+     "min": 16,
+     "max": 20,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018770-00010",
+   "coltura": "Ortaggi a frutto: pomodoro, melanzana, peperone, melone, cetriolo, cocomero, okra/gombo, zucchina, zucca",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "peperone",
+    "melone",
+    "cetriolo",
+    "cocomero",
+    "zucchino",
+    "zucca",
+    "okra",
+    "gombo"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes spp., Agrotis spp., Ceuthorhynchus pleurostigma, Blaniulus guttulatus, Centipeda spec., Chaetocnema tibialis Chamaepsila rosae, Hylemya sp., Melolontha melolontha, Tipula spp.",
+   "epoca": "alla semina o al trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alla semina o al trapianto 16 - 20",
+     "min": 16,
+     "max": 20,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "70 giorni per pomodoro e melanzana quando il trattamento è effettuato alla rincalzatura",
+     "giorni": 70,
+     "non_necessario": false,
+     "condizione": "per pomodoro e melanzana quando il trattamento è effettuato alla rincalzatura"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018770-00011",
+   "coltura": "Cavolo cappuccio, cavolfiore, finocchio, sedano, cardo, rabarbaro",
+   "colture": [
+    "cavolo cappuccio",
+    "cavolfiore",
+    "finocchio",
+    "sedano",
+    "cardo",
+    "cavolo rabarbaro"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes spp., Agrotis spp., Ceuthorhynchus pleurostigma, Blaniulus guttulatus, Centipeda spec., Chaetocnema tibialis Chamaepsila rosae, Hylemya sp., Melolontha melolontha, Tipula spp.",
+   "epoca": "alla semina o al trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "alla semina o al trapianto 16 - 20",
+     "min": 16,
+     "max": 20,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018770-00012",
+   "coltura": "Ortaggi a radice e tubero: carota, rutabaga, rapa, bietola, sedano rapa, ravanello, patata dolce, cren/barbaforte/ramolaccio topinambur, pastinaca, barba di becco/ salsefrica, prezzemolo da radice, maranta/arrow root, dioscorea, manioca",
+   "colture": [
+    "carota",
+    "rutabaga",
+    "rapa",
+    "bietola",
+    "sedano rapa",
+    "ravanello",
+    "patata dolce",
+    "cren",
+    "barbaforte",
+    "ramolaccio topinambur",
+    "pastinaca",
+    "barba di becco",
+    "salsefrica",
+    "prezzemolo da radice",
+    "maranta",
+    "arrow root",
+    "dioscorea",
+    "manioca",
+    "barbabietola rossa",
+    "rafano"
+   ],
+   "gruppo": "ortaggi a radice",
+   "avversita": "Agriotes spp., Agrotis spp., Ceuthorhynchus pleurostigma, Blaniulus guttulatus, Centipeda spec., Chaetocnema tibialis Chamaepsila rosae, Hylemya sp., Melolontha melolontha, Tipula spp.",
+   "epoca": "alla semina o al trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "alla semina o al trapianto 16 - 20",
+     "min": 16,
+     "max": 20,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "018770-00013",
+   "coltura": "Ortaggi a bulbo (cipolla, aglio, scalogno)",
+   "colture": [
+    "cipolla",
+    "aglio",
+    "scalogno"
+   ],
+   "gruppo": "ortaggi a bulbo",
+   "avversita": "Agriotes spp.",
+   "epoca": "alla semina o al trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "alla semina o al trapianto 12-16",
+     "min": 12,
+     "max": 16,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018770-00014",
+   "coltura": "Legumi da granella: Fagiolo da granella, Pisello da granella, Cece (altri legumi da granella)",
+   "colture": [
+    "pisello da granella",
+    "cece",
+    "fagiolo da granella"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes spp., Agrotis spp., Ceuthorhynchus pleurostigma, Blaniulus guttulatus, Centipeda spec., Chaetocnema tibialis Chamaepsila rosae, Hylemya sp., Melolontha melolontha, Tipula spp.",
+   "epoca": "alla semina o al trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "alla semina o al trapianto 16 - 20",
+     "min": 16,
+     "max": 20,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018770-00015",
+   "coltura": "Legumi freschi: Fagiolo Fagiolino, Pisello, altri legumi freschi",
+   "colture": [
+    "fagiolo",
+    "fagiolino",
+    "pisello",
+    "altri legumi freschi"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes spp., Agrotis spp., Ceuthorhynchus pleurostigma, Blaniulus guttulatus, Centipeda spec., Chaetocnema tibialis Chamaepsila rosae, Hylemya sp., Melolontha melolontha, Tipula spp.",
+   "epoca": "alla semina o al trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "alla semina o al trapianto 16 - 20",
+     "min": 16,
+     "max": 20,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018770-00016",
+   "coltura": "Insalate (dolcetta/valerianella/gallinella, crescione e altri germogli e gemme, barbarea, rucola, senape juncea, prodotti baby leaf)",
+   "colture": [
+    "lattuga",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "Agriotes spp., Agrotis spp., Ceuthorhynchus pleurostigma, Blaniulus guttulatus, Centipeda spec., Chaetocnema tibialis, Chamaepsila rosae, Hylemya sp., Melolontha melolontha, Tipula spp.",
+   "epoca": "alla semina o al trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "alla semina o al trapianto 16 - 20",
+     "min": 16,
+     "max": 20,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "018770-00017",
+   "coltura": "Tabacco",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes spp., Agrotis spp., Tipula spp.",
+   "epoca": "alla semina o al trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "alla semina o al trapianto 12 - 16",
+     "min": 12,
+     "max": 16,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018770-00018",
+   "coltura": "Floreali ed Ornamentali",
+   "colture": [
+    "floreali ed ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes spp., Agrotis spp., Blaniulus guttulatus, Centipeda spec., Chaetocnema tibialis, Melolontha melolontha, Tipula spp.",
+   "epoca": "alla semina o al trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "alla semina o al trapianto 20 – 40",
+     "min": 20,
+     "max": 40,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "DIACHEM S.P.A.",
+ "data_etichetta": "31/10/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18770",
+ "etichetta_id": "45309",
+ "data_download": "2026-11-26"
+}

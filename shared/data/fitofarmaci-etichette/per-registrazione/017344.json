@@ -1,0 +1,201 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017344",
+ "nome_prodotto": "DIPIRIL",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017344-00001",
+   "coltura": "Vite, Pomacee, Drupacee, Nocciolo, Arancio, Limone, Pompelmo",
+   "colture": [
+    "vite",
+    "nocciolo",
+    "arancio",
+    "limone",
+    "pompelmo",
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo",
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "",
+   "epoca": "Pre-emergenza delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 2 L/ha* di superficie effettivamente trattata.",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "superficie effettivamente trattata"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture effettuare massimo un trattamento per anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017344-00002",
+   "coltura": "Vite, Pomacee, Drupacee, Nocciolo, Arancio, Limone, Pompelmo",
+   "colture": [
+    "vite",
+    "nocciolo",
+    "arancio",
+    "limone",
+    "pompelmo",
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo",
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "",
+   "epoca": "Post-emergenza delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "DIPIRIL deve essere impiegato alla dose di 2 L/ha* di superficie effettivamente trattata in miscela con erbicidi ad attività fogliare",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "superficie effettivamente trattata, in miscela con erbicidi ad attività fogliare"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture effettuare massimo un trattamento per anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017344-00003",
+   "coltura": "Vite, Pomacee, Drupacee, Nocciolo, Arancio, Limone, Pompelmo",
+   "colture": [
+    "vite",
+    "nocciolo",
+    "arancio",
+    "limone",
+    "pompelmo",
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo",
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Cynodon spp., Agropyron spp., Agrostis spp., Bromus spp.",
+   "epoca": "Post-emergenza su graminacee perenni",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "utilizzare DIPIRIL alla dose di 2 L/ha* di superficie effettivamente trattata in miscela con graminicidi specifici.",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "superficie effettivamente trattata, in miscela con graminicidi specifici"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture effettuare massimo un trattamento per anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017344-00004",
+   "coltura": "Girasole",
+   "colture": [
+    "girasole"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Pre-emergenza della coltura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Intervenire in pre-emergenza della coltura alla dose di 1L/ha di superficie effettivamente trattata.",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "superficie effettivamente trattata"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture effettuare massimo un trattamento per anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "INDUSTRIAS AFRASA S.A",
+ "data_etichetta": "21/09/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17344",
+ "etichetta_id": "43033",
+ "data_download": "2026-12-22"
+}

@@ -1,0 +1,793 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017810",
+ "nome_prodotto": "ACTILEAF",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017810-00001",
+   "coltura": "Cetriolo zucchine cetriolini e altre cucurbitacee con buccia commestibile",
+   "colture": [
+    "cetriolo",
+    "zucchino",
+    "cetriolino",
+    "altre cucurbitacee con buccia commestibile"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Cetriolo zucchine cetriolini e altre cucurbitacee con buccia commestibile Serra Oidio 0.50",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": "Serra"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Cetriolo zucchine cetriolini e altre cucurbitacee con buccia commestibile Serra Oidio 0.50 8",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Cetriolo zucchine cetriolini e altre cucurbitacee con buccia commestibile Serra Oidio 0.50 8 7",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017810-00002",
+   "coltura": "Cucurbitacee",
+   "colture": [
+    "cetriolo",
+    "cetriolino",
+    "zucchino",
+    "melone",
+    "cocomero",
+    "zucca"
+   ],
+   "gruppo": "cucurbitacee",
+   "avversita": "Induttore di resistenza (comprovato per cetrioli e zucchine: oidio)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Cucurbitacee Serra Induttore di resistenza (comprovato per cetrioli e zucchine: oidio) 0.50",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": "Serra"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Cucurbitacee Serra Induttore di resistenza (comprovato per cetrioli e zucchine: oidio) 0.50 8",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Cucurbitacee Serra Induttore di resistenza (comprovato per cetrioli e zucchine: oidio) 0.50 8 7",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017810-00003",
+   "coltura": "Melone anguria, zucca e altre cucurbitacee con buccia non commestibile",
+   "colture": [
+    "melone",
+    "cocomero",
+    "zucca",
+    "altre cucurbitacee con buccia non commestibile"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Melone anguria, zucca e altre cucurbitacee con buccia non commestibile Pieno campo Oidio 0.50",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Melone anguria, zucca e altre cucurbitacee con buccia non commestibile Pieno campo Oidio 0.50 8",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Melone anguria, zucca e altre cucurbitacee con buccia non commestibile Pieno campo Oidio 0.50 8 7",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017810-00004",
+   "coltura": "Cucurbitacee",
+   "colture": [
+    "cetriolo",
+    "cetriolino",
+    "zucchino",
+    "melone",
+    "cocomero",
+    "zucca"
+   ],
+   "gruppo": "cucurbitacee",
+   "avversita": "Induttore di resistenza (comprovato per meloni: oidio)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Cucurbitacee Pieno campo Induttore di resistenza (comprovato per meloni: oidio) 0.50",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Cucurbitacee Pieno campo Induttore di resistenza (comprovato per meloni: oidio) 0.50 8",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Cucurbitacee Pieno campo Induttore di resistenza (comprovato per meloni: oidio) 0.50 8 7",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017810-00005",
+   "coltura": "Lattuga e altri tipi di insalata",
+   "colture": [
+    "lattuga",
+    "altri tipi di insalata"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Lattuga e altri tipi di insalata Serra Peronospora 0.75",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": "Serra"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Lattuga e altri tipi di insalata Serra Peronospora 0.75 8",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Lattuga e altri tipi di insalata Serra Peronospora 0.75 8 7",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017810-00006",
+   "coltura": "Lattuga e altri tipi di insalata",
+   "colture": [
+    "lattuga",
+    "altri tipi di insalata"
+   ],
+   "gruppo": null,
+   "avversita": "Induttore di resistenza (comprovato per lattuga: peronospora, botrite, moria)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Lattuga e altri tipi di insalata Serra Induttore di resistenza (comprovato per lattuga: peronospora, botrite, moria) 0.75",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": "Serra"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Lattuga e altri tipi di insalata Serra Induttore di resistenza (comprovato per lattuga: peronospora, botrite, moria) 0.75 8",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Lattuga e altri tipi di insalata Serra Induttore di resistenza (comprovato per lattuga: peronospora, botrite, moria) 0.75 8 7",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017810-00007",
+   "coltura": "Lattuga e altri tipi di insalata",
+   "colture": [
+    "lattuga",
+    "altri tipi di insalata"
+   ],
+   "gruppo": null,
+   "avversita": "Bremia lactucae",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Lattuga e altri tipi di insalata Pieno campo Bremia lactucae 0.75",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Lattuga e altri tipi di insalata Pieno campo Bremia lactucae 0.75 8",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Lattuga e altri tipi di insalata Pieno campo Bremia lactucae 0.75 8 7",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017810-00008",
+   "coltura": "Fragola",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Botrytis cinerea",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Fragola Serra Botrytis cinerea 0.75",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": "Serra"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Fragola Serra Botrytis cinerea 0.75 8",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Fragola Serra Botrytis cinerea 0.75 8 7",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017810-00009",
+   "coltura": "Fragola",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Induttore di resistenza (comprovato per fragole: Botrytis cinerea)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Fragola Serra Induttore di resistenza (comprovato per fragole: Botrytis cinerea) 0.75",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": "Serra"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Fragola Serra Induttore di resistenza (comprovato per fragole: Botrytis cinerea) 0.75 8",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Fragola Serra Induttore di resistenza (comprovato per fragole: Botrytis cinerea) 0.75 8 7",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017810-00010",
+   "coltura": "Pomodoro e melanzana",
+   "colture": [
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Botrytis cinerea",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Pomodoro e melanzana Serra Botrytis cinerea 0.50",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": "Serra"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Pomodoro e melanzana Serra Botrytis cinerea 0.50 10",
+     "numero": 10,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Pomodoro e melanzana Serra Botrytis cinerea 0.50 10 7",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017810-00011",
+   "coltura": "Pomodoro e melanzana",
+   "colture": [
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Induttore di resistenza (comprovato per pomodori: Botrytis cinerea)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Pomodoro e melanzana Serra Induttore di resistenza (comprovato per pomodori: Botrytis cinerea) 0.50",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": "Serra"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Pomodoro e melanzana Serra Induttore di resistenza (comprovato per pomodori: Botrytis cinerea) 0.50 10",
+     "numero": 10,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Pomodoro e melanzana Serra Induttore di resistenza (comprovato per pomodori: Botrytis cinerea) 0.50 10 7",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017810-00012",
+   "coltura": "Pomodoro, Melanzane, Peperone dolce e Peperoncino",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "peperone",
+    "peperone peperoncino"
+   ],
+   "gruppo": null,
+   "avversita": "Phytophthora infestans",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Pomodoro, Melanzane, Peperone dolce e Peperoncino Pieno campo Phytophthora infestans 0.25",
+     "min": 0.25,
+     "max": 0.25,
+     "unita": "kg/ha",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Pomodoro, Melanzane, Peperone dolce e Peperoncino Pieno campo Phytophthora infestans 0.25 10",
+     "numero": 10,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Pomodoro, Melanzane, Peperone dolce e Peperoncino Pieno campo Phytophthora infestans 0.25 10 7",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017810-00013",
+   "coltura": "Colture di ortaggi",
+   "colture": [
+    "colture di ortaggi"
+   ],
+   "gruppo": null,
+   "avversita": "Induttore di resistenza (comprovato per - cetriolo: peronospora - zucchina: oidio - meloni: oidio - lattuga: peronospora, botrite e moria - fragole: botrite - pomodori: botrite)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Colture di ortaggi Serra Induttore di resistenza 0.50-0.75",
+     "min": 0.5,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": "Serra"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Colture di ortaggi Serra 0.50-0.75 8",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Colture di ortaggi Serra 0.50-0.75 8 7",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017810-00014",
+   "coltura": "Vite e uva da tavola",
+   "colture": [
+    "vite",
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Vite e uva da tavola Pieno campo Oidio 0.25",
+     "min": 0.25,
+     "max": 0.25,
+     "unita": "kg/ha",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Vite e uva da tavola Pieno campo Oidio 0.25 10",
+     "numero": 10,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Vite e uva da tavola Pieno campo Oidio 0.25 10 7 - 10",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017810-00015",
+   "coltura": "Vite e uva da tavola",
+   "colture": [
+    "vite",
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Vite e uva da tavola Pieno campo Peronospora 0.25",
+     "min": 0.25,
+     "max": 0.25,
+     "unita": "kg/ha",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Vite e uva da tavola Pieno campo Peronospora 0.25 10",
+     "numero": 10,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Vite e uva da tavola Pieno campo Peronospora 0.25 10 7 - 10",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017810-00016",
+   "coltura": "Vite e uva da tavola",
+   "colture": [
+    "vite",
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "Botrytis cinerea , marciume acido",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Vite e uva da tavola Pieno Campo Botrytis cinerea , marciume acido 0.25",
+     "min": 0.25,
+     "max": 0.25,
+     "unita": "kg/ha",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Vite e uva da tavola Pieno Campo Botrytis cinerea , marciume acido 0.25 5",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Vite e uva da tavola Pieno Campo Botrytis cinerea , marciume acido 0.25 5 7 - 10",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017810-00017",
+   "coltura": "Vite e uva da tavola",
+   "colture": [
+    "vite",
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "Induttore di resistenza (comprovato per vite: Oidio, peronospora, botrite e marciume acido)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Vite e uva da tavola Pieno campo Induttore di resistenza (comprovato per vite: Oidio, peronospora, botrite e marciume acido) 0.25",
+     "min": 0.25,
+     "max": 0.25,
+     "unita": "kg/ha",
+     "condizione": "Pieno campo"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Vite e uva da tavola Pieno campo Induttore di resistenza (comprovato per vite: Oidio, peronospora, botrite e marciume acido) 0.25 10",
+     "numero": 10,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Vite e uva da tavola Pieno campo Induttore di resistenza (comprovato per vite: Oidio, peronospora, botrite e marciume acido) 0.25 10 7 - 10",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "AGRAUXINE",
+ "data_etichetta": "21/10/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17810",
+ "etichetta_id": "47344",
+ "data_download": "2026-12-23"
+}

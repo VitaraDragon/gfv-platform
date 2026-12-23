@@ -1,0 +1,1869 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "012754",
+ "nome_prodotto": "VERDRAM™ HI BIO®",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "012754-00001",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora",
+   "epoca": "Trattamenti cadenzati a 7-8 giorni in funzione preventiva.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 200-240 g/hl (2-2,4 kg/ha).",
+     "min": 2,
+     "max": 2.4,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 200-240 g/hl (2-2,4 kg/ha).",
+     "min": 200,
+     "max": 240,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "vite: 21",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Trattamenti cadenzati a 7-8 giorni in funzione preventiva.",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00002",
+   "coltura": "Olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Occhio di pavone o Cicloconio, Piombatura o Cercosporiosi, Lebbra, Rogna, Fumaggine",
+   "epoca": "Trattamenti preventivi nei periodi più favorevoli alla malattia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 190-260 g/hl (1,9-2,6 kg/ha).",
+     "min": 1.9,
+     "max": 2.6,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 190-260 g/hl (1,9-2,6 kg/ha).",
+     "min": 190,
+     "max": 260,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "broccoli, cavolfiori e olivo: 14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00003",
+   "coltura": "Fragola (in campo e in serra)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Marciume bruno del colletto, Vaiolatura, Maculatura zonata, Maculatura rosso-bruna, Maculatura angolare",
+   "epoca": "Trattamenti autunno-invernali e alla ripresa vegetativa.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 130-160 g/hl (1,3-1,6 kg/ha).",
+     "min": 1.3,
+     "max": 1.6,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 130-160 g/hl (1,3-1,6 kg/ha).",
+     "min": 130,
+     "max": 160,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "fragola e altri ortaggi: 3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00004",
+   "coltura": "Mora",
+   "colture": [
+    "mora di rovo"
+   ],
+   "gruppo": null,
+   "avversita": "Septoriosi",
+   "epoca": "Trattamenti primaverili e autunnali.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 190-210 g/hl (1,5-2,1 kg/ha).",
+     "min": 1.5,
+     "max": 2.1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 190-210 g/hl (1,5-2,1 kg/ha).",
+     "min": 190,
+     "max": 210,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00005",
+   "coltura": "Lampone",
+   "colture": [
+    "lampone"
+   ],
+   "gruppo": null,
+   "avversita": "Septoriosi",
+   "epoca": "Trattamenti primaverili e autunnali.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 190-210 g/hl (1,5-2,1 kg/ha).",
+     "min": 1.5,
+     "max": 2.1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 190-210 g/hl (1,5-2,1 kg/ha).",
+     "min": 190,
+     "max": 210,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00006",
+   "coltura": "Uva spina",
+   "colture": [
+    "uva spina"
+   ],
+   "gruppo": null,
+   "avversita": "Septoriosi",
+   "epoca": "Trattamenti primaverili e autunnali.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 190-210 g/hl (1,5-2,1 kg/ha).",
+     "min": 1.5,
+     "max": 2.1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 190-210 g/hl (1,5-2,1 kg/ha).",
+     "min": 190,
+     "max": 210,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00007",
+   "coltura": "Mirtillo",
+   "colture": [
+    "mirtillo"
+   ],
+   "gruppo": null,
+   "avversita": "Septoriosi",
+   "epoca": "Trattamenti primaverili e autunnali.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 190-210 g/hl (1,5-2,1 kg/ha).",
+     "min": 1.5,
+     "max": 2.1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 190-210 g/hl (1,5-2,1 kg/ha).",
+     "min": 190,
+     "max": 210,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00008",
+   "coltura": "PATATA (in campo)",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora, batteriosi",
+   "epoca": "Trattamenti al verificarsi delle condizioni favorevoli alla malattia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "2-2,4 kg/ha.",
+     "min": 2,
+     "max": 2.4,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi d’impiego: 200-240 g/hl.",
+     "min": 200,
+     "max": 240,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "patata, cucurbitacee con buccia non commestibile e lattuga ed altre insalate: 7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00009",
+   "coltura": "Pomodoro",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora del pomodoro, Marciume zonato, Septoria, Cladosporiosi, Alternariosi, Nerume del pomodoro, Necrosi del midollo o Midollo nero, Picchiettatura batterica, Maculatura batterica",
+   "epoca": "Iniziare gli interventi prima della comparsa della malattia e ripeterli secondo la necessità.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 200-240 g/hl (2-2,4 kg/ha).",
+     "min": 2,
+     "max": 2.4,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 200-240 g/hl (2-2,4 kg/ha).",
+     "min": 200,
+     "max": 240,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "pomodoro per trasformazione industriale: 10",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": "pomodoro per trasformazione industriale"
+    },
+    {
+     "pagina": 2,
+     "citazione": "fragola e altri ortaggi: 3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "altri usi / fresco"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00010",
+   "coltura": "Melanzana",
+   "colture": [
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Marciume pedale del fusto, Vaiolatura dei frutti o Antracnosi",
+   "epoca": "Iniziare gli interventi prima della comparsa della malattia e ripeterli secondo la necessità.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1,3-1,7 kg/ha).",
+     "min": 1.3,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1,3-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "fragola e altri ortaggi: 3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00011",
+   "coltura": "Peperone",
+   "colture": [
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora",
+   "epoca": "Iniziare gli interventi prima della comparsa della malattia e ripeterli secondo la necessità.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1,3-1,7 kg/ha).",
+     "min": 1.3,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1,3-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "fragola e altri ortaggi: 3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00012",
+   "coltura": "Cetriolo",
+   "colture": [
+    "cetriolo"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora delle cucurbitacee, Antracnosi, Maculatura angolare",
+   "epoca": "Iniziare gli interventi prima della comparsa della malattia e ripeterli secondo la necessità.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 1,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "fragola e altri ortaggi: 3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00013",
+   "coltura": "Cetriolino",
+   "colture": [
+    "cetriolino"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora delle cucurbitacee, Antracnosi, Maculatura angolare",
+   "epoca": "Iniziare gli interventi prima della comparsa della malattia e ripeterli secondo la necessità.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 1,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "fragola e altri ortaggi: 3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00014",
+   "coltura": "Zucchino",
+   "colture": [
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora delle cucurbitacee, Antracnosi, Maculatura angolare",
+   "epoca": "Iniziare gli interventi prima della comparsa della malattia e ripeterli secondo la necessità.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 1,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "fragola e altri ortaggi: 3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00015",
+   "coltura": "Anguria",
+   "colture": [
+    "cocomero"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora delle cucurbitacee, Antracnosi, Maculatura angolare",
+   "epoca": "Iniziare gli interventi prima della comparsa della malattia e ripeterli secondo la necessità.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 1,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "patata, cucurbitacee con buccia non commestibile e lattuga ed altre insalate: 7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00016",
+   "coltura": "Melone",
+   "colture": [
+    "melone"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora delle cucurbitacee, Antracnosi, Maculatura angolare",
+   "epoca": "Iniziare gli interventi prima della comparsa della malattia e ripeterli secondo la necessità.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 1,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "patata, cucurbitacee con buccia non commestibile e lattuga ed altre insalate: 7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00017",
+   "coltura": "Zucche",
+   "colture": [
+    "zucca"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora delle cucurbitacee, Antracnosi, Maculatura angolare",
+   "epoca": "Iniziare gli interventi prima della comparsa della malattia e ripeterli secondo la necessità.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 1,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "patata, cucurbitacee con buccia non commestibile e lattuga ed altre insalate: 7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00018",
+   "coltura": "Carciofo",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora del carciofo",
+   "epoca": "effettuare i trattamenti esclusivamente dopo la raccolta del turione; trattamenti al verificarsi delle condizioni favorevoli alla malattia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 130-170 g/hl (0,8-1,7 kg/ha).",
+     "min": 0.8,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi di impiego: 130-170 g/hl (0,8-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "fragola e altri ortaggi: 3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00019",
+   "coltura": "Cipolla",
+   "colture": [
+    "cipolla"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora",
+   "epoca": "Trattamenti al verificarsi delle condizioni favorevoli alla malattia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (0,8-1,7 kg/ha).",
+     "min": 0.8,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (0,8-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "fragola e altri ortaggi: 3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00020",
+   "coltura": "Cipollotto",
+   "colture": [
+    "cipollotto"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora",
+   "epoca": "Trattamenti al verificarsi delle condizioni favorevoli alla malattia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (0,8-1,7 kg/ha).",
+     "min": 0.8,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (0,8-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "fragola e altri ortaggi: 3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00021",
+   "coltura": "Scalogno",
+   "colture": [
+    "scalogno"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora",
+   "epoca": "Trattamenti al verificarsi delle condizioni favorevoli alla malattia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (0,8-1,7 kg/ha).",
+     "min": 0.8,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (0,8-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "fragola e altri ortaggi: 3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00022",
+   "coltura": "Aglio",
+   "colture": [
+    "aglio"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora",
+   "epoca": "Trattamenti al verificarsi delle condizioni favorevoli alla malattia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (0,8-1,7 kg/ha).",
+     "min": 0.8,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (0,8-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "fragola e altri ortaggi: 3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00023",
+   "coltura": "Lattuga",
+   "colture": [
+    "lattuga"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora della lattuga, Cercosporiosi delle insalate, Alternariosi delle crucifere, Antracnosi delle insalate, Marciume batterico della lattuga, Maculatura batterica della lattuga",
+   "epoca": "Trattamenti al verificarsi delle condizioni favorevoli alla malattia. Impiegare esclusivamente oltre lo stadio di otto foglie. Non impiegare su baby leaf.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (0,8-1,7 kg/ha).",
+     "min": 0.8,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (0,8-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "patata, cucurbitacee con buccia non commestibile e lattuga ed altre insalate: 7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00024",
+   "coltura": "Scarola",
+   "colture": [
+    "scarola"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora della lattuga, Cercosporiosi delle insalate, Alternariosi delle crucifere, Antracnosi delle insalate, Marciume batterico della lattuga, Maculatura batterica della lattuga",
+   "epoca": "Trattamenti al verificarsi delle condizioni favorevoli alla malattia. Impiegare esclusivamente oltre lo stadio di otto foglie. Non impiegare su baby leaf.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (0,8-1,7 kg/ha).",
+     "min": 0.8,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (0,8-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "patata, cucurbitacee con buccia non commestibile e lattuga ed altre insalate: 7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00025",
+   "coltura": "Indivia",
+   "colture": [
+    "indivia"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora della lattuga, Cercosporiosi delle insalate, Alternariosi delle crucifere, Antracnosi delle insalate, Marciume batterico della lattuga, Maculatura batterica della lattuga",
+   "epoca": "Trattamenti al verificarsi delle condizioni favorevoli alla malattia. Impiegare esclusivamente oltre lo stadio di otto foglie. Non impiegare su baby leaf.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (0,8-1,7 kg/ha).",
+     "min": 0.8,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (0,8-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "patata, cucurbitacee con buccia non commestibile e lattuga ed altre insalate: 7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00026",
+   "coltura": "Cicoria",
+   "colture": [
+    "cicoria"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora della lattuga, Cercosporiosi delle insalate, Alternariosi delle crucifere, Antracnosi delle insalate, Marciume batterico della lattuga, Maculatura batterica della lattuga",
+   "epoca": "Trattamenti al verificarsi delle condizioni favorevoli alla malattia. Impiegare esclusivamente oltre lo stadio di otto foglie. Non impiegare su baby leaf.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (0,8-1,7 kg/ha).",
+     "min": 0.8,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (0,8-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "patata, cucurbitacee con buccia non commestibile e lattuga ed altre insalate: 7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00027",
+   "coltura": "Radicchio",
+   "colture": [
+    "radicchio"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora della lattuga, Cercosporiosi delle insalate, Alternariosi delle crucifere, Antracnosi delle insalate, Marciume batterico della lattuga, Maculatura batterica della lattuga",
+   "epoca": "Trattamenti al verificarsi delle condizioni favorevoli alla malattia. Impiegare esclusivamente oltre lo stadio di otto foglie. Non impiegare su baby leaf.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (0,8-1,7 kg/ha).",
+     "min": 0.8,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (0,8-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "patata, cucurbitacee con buccia non commestibile e lattuga ed altre insalate: 7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00028",
+   "coltura": "Rucola",
+   "colture": [
+    "rucola"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora della lattuga, Cercosporiosi delle insalate, Alternariosi delle crucifere, Antracnosi delle insalate, Marciume batterico della lattuga, Maculatura batterica della lattuga",
+   "epoca": "Trattamenti al verificarsi delle condizioni favorevoli alla malattia. Impiegare esclusivamente oltre lo stadio di otto foglie. Non impiegare su baby leaf.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (0,8-1,7 kg/ha).",
+     "min": 0.8,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (0,8-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "patata, cucurbitacee con buccia non commestibile e lattuga ed altre insalate: 7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00029",
+   "coltura": "Cavolfiore",
+   "colture": [
+    "cavolfiore"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora delle crocifere, Micosferella del cavolo, Ruggine bianca delle crocifere",
+   "epoca": "Trattamenti al verificarsi delle condizioni favorevoli alla malattia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (0,8-1,7 kg/ha).",
+     "min": 0.8,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (0,8-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "broccoli, cavolfiori e olivo: 14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00030",
+   "coltura": "Cavolo broccolo",
+   "colture": [
+    "cavolo broccolo"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora delle crocifere, Micosferella del cavolo, Ruggine bianca delle crocifere",
+   "epoca": "Trattamenti al verificarsi delle condizioni favorevoli alla malattia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (0,8-1,7 kg/ha).",
+     "min": 0.8,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (0,8-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "broccoli, cavolfiori e olivo: 14",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00031",
+   "coltura": "Fagiolino",
+   "colture": [
+    "fagiolino"
+   ],
+   "gruppo": null,
+   "avversita": "Antracnosi del fagiolo, Ruggine del fagiolo, Peronospora del fagiolo, Peronospora del pisello, Antracnosi del pisello, Antracnosi della fava, Ruggine della fava",
+   "epoca": "Trattamenti al verificarsi delle condizioni favorevoli alla malattia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 1,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "fragola e altri ortaggi: 3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00032",
+   "coltura": "Fagiolo",
+   "colture": [
+    "fagiolo"
+   ],
+   "gruppo": null,
+   "avversita": "Antracnosi del fagiolo, Ruggine del fagiolo, Peronospora del fagiolo, Peronospora del pisello, Antracnosi del pisello, Antracnosi della fava, Ruggine della fava",
+   "epoca": "Trattamenti al verificarsi delle condizioni favorevoli alla malattia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 1,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "fragola e altri ortaggi: 3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00033",
+   "coltura": "Pisello",
+   "colture": [
+    "pisello"
+   ],
+   "gruppo": null,
+   "avversita": "Antracnosi del fagiolo, Ruggine del fagiolo, Peronospora del fagiolo, Peronospora del pisello, Antracnosi del pisello, Antracnosi della fava, Ruggine della fava",
+   "epoca": "Trattamenti al verificarsi delle condizioni favorevoli alla malattia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 1,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "fragola e altri ortaggi: 3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00034",
+   "coltura": "Fava",
+   "colture": [
+    "fava"
+   ],
+   "gruppo": null,
+   "avversita": "Antracnosi del fagiolo, Ruggine del fagiolo, Peronospora del fagiolo, Peronospora del pisello, Antracnosi del pisello, Antracnosi della fava, Ruggine della fava",
+   "epoca": "Trattamenti al verificarsi delle condizioni favorevoli alla malattia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 1,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "fragola e altri ortaggi: 3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00035",
+   "coltura": "Rosa",
+   "colture": [
+    "rosa"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora della rosa, Ruggine della rosa, Ticchiolatura della rosa, Ruggine del garofano, Ruggine bianca del crisantemo",
+   "epoca": "Trattamenti al verificarsi delle condizioni favorevoli alla malattia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 1,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00036",
+   "coltura": "Garofano",
+   "colture": [
+    "garofano"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora della rosa, Ruggine della rosa, Ticchiolatura della rosa, Ruggine del garofano, Ruggine bianca del crisantemo",
+   "epoca": "Trattamenti al verificarsi delle condizioni favorevoli alla malattia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 1,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00037",
+   "coltura": "Geranio",
+   "colture": [
+    "geranio"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora della rosa, Ruggine della rosa, Ticchiolatura della rosa, Ruggine del garofano, Ruggine bianca del crisantemo",
+   "epoca": "Trattamenti al verificarsi delle condizioni favorevoli alla malattia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 1,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00038",
+   "coltura": "Ciclamino",
+   "colture": [
+    "ciclamino"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora della rosa, Ruggine della rosa, Ticchiolatura della rosa, Ruggine del garofano, Ruggine bianca del crisantemo",
+   "epoca": "Trattamenti al verificarsi delle condizioni favorevoli alla malattia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 1,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00039",
+   "coltura": "Crisantemo",
+   "colture": [
+    "crisantemo"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora della rosa, Ruggine della rosa, Ticchiolatura della rosa, Ruggine del garofano, Ruggine bianca del crisantemo",
+   "epoca": "Trattamenti al verificarsi delle condizioni favorevoli alla malattia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 1,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00040",
+   "coltura": "Oleandro",
+   "colture": [
+    "oleandro"
+   ],
+   "gruppo": null,
+   "avversita": "Disseccamento del lauroceraso, Maculatura fogliare della palma",
+   "epoca": "Trattamenti al verificarsi delle condizioni favorevoli alla malattia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 1,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00041",
+   "coltura": "Lauroceraso",
+   "colture": [
+    "lauroceraso"
+   ],
+   "gruppo": null,
+   "avversita": "Disseccamento del lauroceraso, Maculatura fogliare della palma",
+   "epoca": "Trattamenti al verificarsi delle condizioni favorevoli alla malattia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 1,
+     "max": 1.7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 130-170 g/hl (1-1,7 kg/ha).",
+     "min": 130,
+     "max": 170,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00042",
+   "coltura": "Cipresso",
+   "colture": [
+    "cipresso"
+   ],
+   "gruppo": null,
+   "avversita": "Cancro del cipresso",
+   "epoca": "Trattamenti preventivi al fusto e chioma da effettuarsi in primavera e autunno.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 340-400 g/hl (2,7-4 kg/ha).",
+     "min": 2.7,
+     "max": 4,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 340-400 g/hl (2,7-4 kg/ha).",
+     "min": 340,
+     "max": 400,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012754-00043",
+   "coltura": "Tabacco",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora del tabacco",
+   "epoca": "Trattamenti al verificarsi delle condizioni favorevoli alla malattia.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 160-210 g/hl (1,3-2,1 kg/ha).",
+     "min": 1.3,
+     "max": 2.1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Dosi di impiego: 160-210 g/hl (1,3-2,1 kg/ha).",
+     "min": 160,
+     "max": 210,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "tabacco: 20",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ALBAUGH TKI D.O.O",
+ "data_etichetta": "16/08/2022",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 12754",
+ "etichetta_id": "39100",
+ "data_download": "2026-11-21"
+}

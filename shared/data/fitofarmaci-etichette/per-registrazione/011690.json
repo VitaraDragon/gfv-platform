@@ -1,0 +1,150 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "011690",
+ "nome_prodotto": "GOAL 480 SC",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "011690-00001",
+   "coltura": "AGRUMI (pompelmo, arancio, limone, limette, mandarino, shaddoc, pomelo, sweeties, tangelo, ugli e altri ibridi, bergamotto, arance amare, chinotto e altri ibridi, cedro, mano di Budda, clementine, tangerini, mineola e altri ibridi, tangor)",
+   "colture": [
+    "pompelmo",
+    "arancio",
+    "limone",
+    "limetta",
+    "mandarino",
+    "pomelo",
+    "tangelo",
+    "bergamotto",
+    "chinotto",
+    "cedro",
+    "clementino",
+    "tangerino",
+    "shaddoc",
+    "sweeties",
+    "ugli",
+    "altri ibridi",
+    "arance amare",
+    "mano di budda",
+    "mano mineola",
+    "altri tangor"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "infestanti dicotiledoni annuali e perenni",
+   "epoca": "Pre-emergenza, post-emergenza precoce delle infestanti (da novembre a giugno)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi: 0,3 L/ha di superficie effettivamente trattata in 200-500 litri di acqua a ettaro.",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture indicate, il prodotto può essere impiegato una sola volta per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011690-00002",
+   "coltura": "OLIVO da tavola",
+   "colture": [
+    "olivo da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti dicotiledoni annuali e perenni",
+   "epoca": "Pre-emergenza e post-emergenza precoce delle infestanti (da novembre a febbraio)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dosi: 0.3 L/ha di superficie effettivamente trattata in 200-500 litri di acqua a ettaro.",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallo di sicurezza: sospendere i trattamenti 14 giorni prima della raccolta per olivo da tavola.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture indicate, il prodotto può essere impiegato una sola volta per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011690-00003",
+   "coltura": "GIRASOLE",
+   "colture": [
+    "girasole"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti dicotiledoni annuali e perenni",
+   "epoca": "pre-emergenza della coltura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "GOAL 480 SC può essere impiegato in pre-emergenza della coltura alla dose di 0,3 L/ha in 200-250 litri di acqua ad ettaro.",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture indicate, il prodotto può essere impiegato una sola volta per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "GOAL UP LIFESCIENCES GMBH",
+ "data_etichetta": "01/12/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 11690",
+ "etichetta_id": "45415",
+ "data_download": "2026-12-22"
+}

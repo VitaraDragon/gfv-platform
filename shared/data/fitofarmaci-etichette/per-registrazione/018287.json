@@ -1,0 +1,148 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018287",
+ "nome_prodotto": "V-DIM 240 EC",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018287-00001",
+   "coltura": "Pomodoro",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "dalla fase di 2 foglie fino a 9 o più foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Pomodoro: applicare V-DIM 240 EC alla dose di 0,75-1,5 l/ha",
+     "min": 0.75,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro 1,5 1 30",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "In tutte le colture può essere effettuato un solo trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018287-00002",
+   "coltura": "Barbabietola da zucchero e da foraggio",
+   "colture": [
+    "barbabietola da zucchero",
+    "barbabietola da foraggio"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "dalla fase di 2 foglie vere della coltura e idealmente prima che l’accrescimento della coltura impedisca una adeguata penetrazione della miscela.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Barbabietola da zucchero e da foraggio: V-DIM 240 EC può essere applicato alla dose di 1,0 - 1,5 l/ha",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Barbabietola da zucchero e da foraggio 1,5 1 60",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "In tutte le colture può essere effettuato un solo trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018287-00003",
+   "coltura": "Soia",
+   "colture": [
+    "soia"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "dalla fase di 2 foglie fino a 9 o più foglie vere e prima che l’accrescimento della coltura impedisca una adeguata penetrazione della miscela.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Soia: applicare V-DIM 240 EC alla dose di 0,75-1,25 l/ha",
+     "min": 0.75,
+     "max": 1.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Soia 1,25 1 60",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "In tutte le colture può essere effettuato un solo trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "VEXTACHEM S.R.L.",
+ "data_etichetta": "30/11/2023",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18287",
+ "etichetta_id": "41823",
+ "data_download": "2026-11-27"
+}

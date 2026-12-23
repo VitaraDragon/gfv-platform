@@ -1,0 +1,1149 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "015398",
+ "nome_prodotto": "KAMIKAZE",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "015398-00001",
+   "coltura": "MANDORLO NOCE NOCCIOLO",
+   "colture": [
+    "mandorlo",
+    "noce",
+    "nocciolo"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis spp., Corylobium avellanae, Myzocallis coryli), Cidia (Cydia fugiglandana, Cydia splendana), Rodilegno (Zeuzera pyrina)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(0,3-0,5 l/ha)",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "30-50 ml/hl",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "30",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Max. 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015398-00002",
+   "coltura": "MELO PERO",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Antonomo (Anthonomus pomorum), Afidi (Aphis pomi, Melanaphis pyraria, ecc.), Ricamatori (Pandemis heparana, ecc.), Cidia (Cydia pomonella), Tentredine (Hoplocampa brevis), Psylla (Cacopsylla pyri, ecc.), Rodilegno (Zeuzera pyrina)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(0,3-0,5 l/ha)",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "30-50 ml/hl",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Max. 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015398-00003",
+   "coltura": "OLIVO",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Mosca (Bactrocera oleae), Margaronia (Palpita unionalis), Tignola (Prays oleae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(0,30-0,50 l/ha)",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "30-50 ml/hl",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Max 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015398-00004",
+   "coltura": "FRAGOLA",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis spp), Nottue (Spodoptera spp., Plusia spp)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(0,15-0,50 l/ha)",
+     "min": 0.15,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "30-50 ml/hl",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Max. 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervalli di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015398-00005",
+   "coltura": "CAROTA RAVANELLO",
+   "colture": [
+    "carota",
+    "ravanello"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis gossypi, Myzus persicae); Nottue (Spodoptera spp., Plusia spp.); Altica (Psylliodes chrysocephala)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(0,50 l/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "100 ml/hl",
+     "min": 100,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Max. 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015398-00006",
+   "coltura": "AGLIO CIPOLLA SCALOGNO",
+   "colture": [
+    "aglio",
+    "cipolla",
+    "scalogno"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Myzus persicae, etc.), Tripidi (Frankliniella occidentalis, Thrips tabaci)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(0,50 l/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "100 ml/hl",
+     "min": 100,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Max. 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015398-00007",
+   "coltura": "POMODORO (in campo e in serra)",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis gossypii, Myzus persicae, ecc.), Nottue (Chrysodeisis chalcites, Plusia spp., Spodoptera spp., Heliothis spp.), Cimice (Nezara viridula), Tripide (Frankliniella occidentalis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(0,15-0,50 l/ha)",
+     "min": 0.15,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "30-50 ml/hl",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Max. 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015398-00008",
+   "coltura": "MELANZANA (in campo e in serra)",
+   "colture": [
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis gossypii, Myzus persicae, ecc.), Nottue (Chrysodeisis chalcites, Plusia spp., Spodoptera spp., Heliothis spp.), Cimice (Nezara viridula), Tripide (Frankliniella occidentalis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,15-0,50 l/ha colture in pieno campo",
+     "min": 0.15,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": "pieno campo"
+    },
+    {
+     "pagina": 1,
+     "citazione": "0,15-0,70 l/ha colture in serra",
+     "min": 0.15,
+     "max": 0.7,
+     "unita": "l/ha",
+     "condizione": "serra"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "30-50 ml/hl",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Max. 3 (in pieno campo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "in pieno campo"
+    },
+    {
+     "pagina": 1,
+     "citazione": "4 (in serra)",
+     "numero": 4,
+     "periodo": "",
+     "condizione": "in serra"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015398-00009",
+   "coltura": "CETRIOLO CETRIOLINO ZUCCHINO (in campo e in serra)",
+   "colture": [
+    "cetriolo",
+    "cetriolino",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis spp.), Nottue (Heliothis spp, Plusia spp., Spodoptera spp., ecc)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,15-0,50 l/ha in pieno campo",
+     "min": 0.15,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": "pieno campo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "0,15-0,70 l/ha in serra",
+     "min": 0.15,
+     "max": 0.7,
+     "unita": "l/ha",
+     "condizione": "serra"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "30-50 ml/hl",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 3 (in pieno campo)",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "in pieno campo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "4 (in serra)",
+     "numero": 4,
+     "periodo": "",
+     "condizione": "in serra"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015398-00010",
+   "coltura": "MELONE COCOMERO ZUCCA",
+   "colture": [
+    "melone",
+    "cocomero",
+    "zucca"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis frangulae, Aphis gossypii, Myzus persicae, ecc.), Nottue (Heliothis spp, Plusia spp. e Spodoptera spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(0,15-0,50 l/ha)",
+     "min": 0.15,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "30-50 ml/hl",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015398-00011",
+   "coltura": "MAIS DOLCE",
+   "colture": [
+    "mais dolce"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue (Agrotis spp, Heliothis spp .), Afidi (Aphis spp., Rhopalosiphon pisum, ecc.), Piralide (Ostrinia nubilalis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(0,18-0,50 l/ha)",
+     "min": 0.18,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "30-50 ml/hl",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015398-00012",
+   "coltura": "CAVOLI A INFIORESCENZA (Cavolfiore, Cavoli broccoli)",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis spp., Macrosiphum euphorbiae, etc.); Nottue (Heliothis spp, Hellula undalis, Mamestra brassicae, Plusia spp., Plutella xylostella, Spodoptera spp., ecc.), Cimici (Eurydema spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(0,12-0,5 l/ha)",
+     "min": 0.12,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "30-50 ml/hl",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervalli di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015398-00013",
+   "coltura": "PORRO",
+   "colture": [
+    "porro"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Myzus persicae, ecc.), Nottue (Acrolepiosis assectella, Spodoptera spp. ecc.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(0,15-0,5 l/ha)",
+     "min": 0.15,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "30-50 ml/hl",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervalli di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015398-00014",
+   "coltura": "TABACCO",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Mizus nicotinae); Nottue (Agrotis spp., Heliothis spp, Spodoptera spp., ecc.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(0,15-0,5 l/ha)",
+     "min": 0.15,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "30-50 ml/hl",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervalli di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015398-00015",
+   "coltura": "PATATA",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis spp. Aulacorthum solani, Rhopalosiphonimus latysiphon, ecc.), Nottue (Heliothis spp, Plusia spp., Spodoptera spp.), Dorifora (Leptinotarsa decemlineata), Tignola (Phitorimaea operculella)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(0,18-0,5 l/ha)",
+     "min": 0.18,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "30-50 ml/hl",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervalli di 14 giorni",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015398-00016",
+   "coltura": "ORZO SEGALE AVENA",
+   "colture": [
+    "orzo",
+    "segale",
+    "avena"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Diuraphis noxia, Metopophium dirhodum, Rhopalosiphum padi, Schizaphis graminum, Sitobium avenae, ecc.); Cimici (Eurygaster spp., Aelia spp)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(0,075-0,250 l/ha)",
+     "min": 0.075,
+     "max": 0.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "30-50 ml/hl",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervalli di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015398-00017",
+   "coltura": "FRUMENTO",
+   "colture": [
+    "frumento"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Diuraphis noxia, Metopophium dirhodum, Rhopalosiphum padi, Schizaphis graminum, Sitobium avenae, ecc.); Cimici (Eurygaster spp., Aelia spp)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(0,075-0,250 l/ha)",
+     "min": 0.075,
+     "max": 0.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "30-50 ml/hl",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015398-00018",
+   "coltura": "MAIS SORGO",
+   "colture": [
+    "mais",
+    "sorgo"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis spp., Rhopalosiphon pisum, ecc.); Nottue (Agrotis spp., Heliothis spp, Sesamia nonagrioides), Piralide (Ostrinia nubilalis), Diabrotica",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(0,49 l/ha)",
+     "min": 0.49,
+     "max": 0.49,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "83 ml/hl",
+     "min": 83,
+     "max": 83,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Max. 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervalli di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "PROBELTE S.A.U.",
+ "data_etichetta": "06/12/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 15398",
+ "etichetta_id": "43730",
+ "data_download": "2026-12-21"
+}

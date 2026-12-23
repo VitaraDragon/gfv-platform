@@ -1,0 +1,181 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018339",
+ "nome_prodotto": "KELSOS",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018339-00001",
+   "coltura": "Melo",
+   "colture": [
+    "melo"
+   ],
+   "gruppo": null,
+   "avversita": "Ticchiolatura (Venturia inaequalis) e Alternaria (Alternaria mali)",
+   "epoca": "iniziando gli interventi dopo la fase di bottoni rosa",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Impiegare alla dose massima di 1 L/ha",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire, alla dose di 70-100 ml/hl, nelle condizioni di maggiore pericolosità della malattia",
+     "min": 70,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI SU VITE (uva da vino) 21 GIORNI PRIMA DELLA RACCOLTA, 60 GIORNI PER MELO, 7 GIORNI PER LA PATATA.",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare al massimo 3 interventi all’anno",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallati da 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018339-00002",
+   "coltura": "Vite (uva da vino)",
+   "colture": [
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "Muffa grigia (Botrytis cinerea)",
+   "epoca": "in corrispondenza di una delle fasi di maggiore suscettibilità della malattia: A – fine fioritura B – pre-chiusura del grappolo C – Invaiatura D – 21 giorni prima della raccolta.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "senza superare la dose massima di 1,5 L/ha",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 100-150 ml/hl",
+     "min": 100,
+     "max": 150,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI SU VITE (uva da vino) 21 GIORNI PRIMA DELLA RACCOLTA, 60 GIORNI PER MELO, 7 GIORNI PER LA PATATA.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare al massimo un intervento annuo",
+     "numero": 1,
+     "periodo": "annuo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018339-00003",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora infestans)",
+   "epoca": "Iniziando i trattamenti quando si verificano le condizioni per l’infezione, normalmente quando le piante hanno raggiunto l’altezza di 10-15 cm",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire preventivamente, alla dose di 0,3-0,4 L/ha",
+     "min": 0.3,
+     "max": 0.4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "SOSPENDERE I TRATTAMENTI SU VITE (uva da vino) 21 GIORNI PRIMA DELLA RACCOLTA, 60 GIORNI PER MELO, 7 GIORNI PER LA PATATA.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 10 trattamenti all’anno",
+     "numero": 10,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetendoli ogni 7-10 giorni, in funzione della piovosità.",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "JT AGRO EUROPE SP. Z O.O.",
+ "data_etichetta": "27/01/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18339",
+ "etichetta_id": "45636",
+ "data_download": "2026-12-15"
+}

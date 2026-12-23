@@ -1,0 +1,491 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "008229",
+ "nome_prodotto": "LONDIS®",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "008229-00001",
+   "coltura": "Pomacee (melo, pero, cotogno)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Tortricidi (Pandemis cerasana, Archips podana)",
+   "epoca": "fase di schiusura uova e su larve giovani (1°-2° età)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 2 L/ha, utilizzando volumi d’acqua di 600-1500 L/ha.",
+     "min": 1,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di trattamenti: 3.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Ripetere il trattamento dopo 7 - 10 giorni in caso di infestazione prolungata.",
+     "min": 7,
+     "max": 10,
+     "condizione": "in caso di infestazione prolungata"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "008229-00002",
+   "coltura": "Drupacee (pesco, nettarine, percoche, albicocco, susino, ciliegio)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "susino",
+    "ciliegio"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Tignola orientale del pesco (Grapholita molesta), Anarsia (Anarsia lineatella)",
+   "epoca": "fase di schiusura uova e su larve giovani (1°-2° età)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 2 L/ha, utilizzando volumi d’acqua di 600-1500 L/ha.",
+     "min": 1,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di trattamenti: 3.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Ripetere il trattamento dopo 7 - 10 giorni in caso di infestazione prolungata.",
+     "min": 7,
+     "max": 10,
+     "condizione": "in caso di infestazione prolungata"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "008229-00003",
+   "coltura": "Kiwi",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "Eulia (Argyrotaenia ljungiana)",
+   "epoca": "fase di schiusura uova e su larve giovani (1°-2° età)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 2 L/ha, utilizzando volumi d’acqua di 600-1500 L/ha.",
+     "min": 1,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di trattamenti: 3.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Ripetere il trattamento dopo 7 - 10 giorni in caso di infestazione prolungata.",
+     "min": 7,
+     "max": 10,
+     "condizione": "in caso di infestazione prolungata"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "008229-00004",
+   "coltura": "Agrumi",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Tignola degli agrumi (Prays citri)",
+   "epoca": "fase di schiusura uova e su larve giovani (1°-2° età)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 2 L/ha, utilizzando volumi d’acqua di 600-1500 L/ha.",
+     "min": 1,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di trattamenti: 3.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Ripetere il trattamento dopo 7 - 10 giorni in caso di infestazione prolungata.",
+     "min": 7,
+     "max": 10,
+     "condizione": "in caso di infestazione prolungata"
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "008229-00005",
+   "coltura": "Olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola dell'olivo (Prays oleae)",
+   "epoca": "fase di schiusura uova e su larve giovani (1°-2° età)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 2 L/ha, utilizzando volumi d’acqua di 600-1500 L/ha.",
+     "min": 1,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di trattamenti: 3.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Ripetere il trattamento dopo 7 - 10 giorni in caso di infestazione prolungata.",
+     "min": 7,
+     "max": 10,
+     "condizione": "in caso di infestazione prolungata"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "008229-00006",
+   "coltura": "VITE DA VINO E UVA DA TAVOLA",
+   "colture": [
+    "vite da vino",
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "Tignole della vite (Lobesia botrana)",
+   "epoca": "fase di schiusura uova e su larve giovani (1°-2° età)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,75-1 L/ha, utilizzando volumi d’acqua di 100-1500 L/ha.",
+     "min": 0.75,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di trattamenti: 3.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Ripetere il trattamento dopo 7 - 10 giorni in caso di infestazione prolungata.",
+     "min": 7,
+     "max": 10,
+     "condizione": "in caso di infestazione prolungata"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "008229-00007",
+   "coltura": "Solanacee (pomodoro, peperone, melanzana)",
+   "colture": [
+    "pomodoro",
+    "peperone",
+    "melanzana"
+   ],
+   "gruppo": "solanacee",
+   "avversita": "Tignola del pomodoro (Tuta absoluta), Nottua gialla (Helicoverpa armigera)",
+   "epoca": "fase di schiusura uova e su larve giovani (1°-2° età)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 2 L/ha, utilizzando volumi d’acqua di 500-1500 L/ha.",
+     "min": 1,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare un periodo di tempo minimo di due giorni tra l’applicazione del prodotto fitosanitario e la raccolta delle colture commestibili per il consumo allo stato fresco.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": "consumo allo stato fresco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di trattamenti: 3.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Ripetere il trattamento dopo 7 - 10 giorni in caso di infestazione prolungata.",
+     "min": 7,
+     "max": 10,
+     "condizione": "in caso di infestazione prolungata"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "008229-00008",
+   "coltura": "FORESTALI",
+   "colture": [
+    "forestali"
+   ],
+   "gruppo": "forestali",
+   "avversita": "Processionarie (Thaumetopoea pityocampa, Thaumetopoea processionea)",
+   "epoca": "fase di schiusura uova e su larve giovani (1°-2° età)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 2 L/ha, utilizzando volumi d’acqua di 600-2000 L/ha.",
+     "min": 1,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di trattamenti: 3.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Ripetere il trattamento dopo 7 - 10 giorni in caso di infestazione prolungata.",
+     "min": 7,
+     "max": 10,
+     "condizione": "in caso di infestazione prolungata"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "008229-00009",
+   "coltura": "COTONE, TABACCO",
+   "colture": [
+    "cotone",
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Nottua gialla (Helicoverpa armigera)",
+   "epoca": "fase di schiusura uova e su larve giovani (1°-2° età)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 2 L/ha, utilizzando volumi d’acqua di 500-1500 L/ha.",
+     "min": 1,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di trattamenti: 3.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Ripetere il trattamento dopo 7 - 10 giorni in caso di infestazione prolungata.",
+     "min": 7,
+     "max": 10,
+     "condizione": "in caso di infestazione prolungata"
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "CBC (EUROPE) S.R.L.",
+ "data_etichetta": "03/10/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 8229",
+ "etichetta_id": "45272",
+ "data_download": "2026-12-20"
+}

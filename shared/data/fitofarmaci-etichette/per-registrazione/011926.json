@@ -1,0 +1,363 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "011926",
+ "nome_prodotto": "NOIDIO GOLD 10 EC",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "011926-00001",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Uncinula necator)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "25-30 ml/hl in pre e post-fioritura intervenendo ogni 14-16 giorni",
+     "min": 25,
+     "max": 30,
+     "unita": "ml/hl",
+     "condizione": "Trattamenti preventivi con cadenza 14-16 giorni"
+    },
+    {
+     "pagina": 1,
+     "citazione": "15-20 ml/hl in pre e post-fioritura effettuando i trattamenti alla cadenza di 7-10 giorni",
+     "min": 15,
+     "max": 20,
+     "unita": "ml/hl",
+     "condizione": "Trattamenti preventivi con cadenza 7-10 giorni"
+    },
+    {
+     "pagina": 1,
+     "citazione": "effettuare 2 trattamenti ad intervallo di 5-7 giorni con Noidio Gold 10 EC alla dose di 50 ml/hl",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": "Con attacchi di Oidio in atto (primi sintomi)"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 14 giorni prima della raccolta.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare 2 trattamenti ad intervallo di 5-7 giorni con Noidio Gold 10 EC alla dose di 50 ml/hl",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "Con attacchi di Oidio in atto"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "25-30 ml/hl in pre e post-fioritura intervenendo ogni 14-16 giorni",
+     "min": 14,
+     "max": 16,
+     "condizione": "Trattamenti preventivi"
+    },
+    {
+     "pagina": 1,
+     "citazione": "15-20 ml/hl in pre e post-fioritura effettuando i trattamenti alla cadenza di 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": "Trattamenti preventivi"
+    },
+    {
+     "pagina": 1,
+     "citazione": "effettuare 2 trattamenti ad intervallo di 5-7 giorni con Noidio Gold 10 EC alla dose di 50 ml/hl",
+     "min": 5,
+     "max": 7,
+     "condizione": "Con attacchi di Oidio in atto"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011926-00002",
+   "coltura": "PESCO",
+   "colture": [
+    "pesco"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare i trattamenti alla dose di 40-50 ml/hl dalla caduta petali ad intervalli di 10-14 giorni",
+     "min": 40,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": "In zone ad alta pressione di infezione e in presenza di varietà particolarmente sensibili"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 14 giorni prima della raccolta.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare i trattamenti alla dose di 40-50 ml/hl dalla caduta petali ad intervalli di 10-14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": "In zone ad alta pressione di infezione e varietà sensibili"
+    },
+    {
+     "pagina": 1,
+     "citazione": "In zone a bassa pressione di infezione trattare ogni 14-21 giorni.",
+     "min": 14,
+     "max": 21,
+     "condizione": "In zone a bassa pressione di infezione"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011926-00003",
+   "coltura": "PESCO",
+   "colture": [
+    "pesco"
+   ],
+   "gruppo": null,
+   "avversita": "malattie da conservazione (Monilia fructigena, Penicillium spp.)",
+   "epoca": "preraccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "- Effettuare 2-3 trattamenti a cadenza settimanale in preraccolta alla dose di 50 ml/hl.",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 14 giorni prima della raccolta.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "- Effettuare 2-3 trattamenti a cadenza settimanale in preraccolta alla dose di 50 ml/hl.",
+     "numero": 3,
+     "periodo": "preraccolta",
+     "condizione": "2-3 trattamenti"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "- Effettuare 2-3 trattamenti a cadenza settimanale in preraccolta alla dose di 50 ml/hl.",
+     "min": 7,
+     "max": 7,
+     "condizione": "cadenza settimanale"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011926-00004",
+   "coltura": "TABACCO",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "TABACCO: contro Oidio: 35-50 ml/hl effettuando 2-4 trattamenti preventivi a partire dalla comparsa dei primissimi sintomi ad intervalli di 10-14 giorni.",
+     "min": 35,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 14 giorni prima della raccolta.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "TABACCO: contro Oidio: 35-50 ml/hl effettuando 2-4 trattamenti preventivi a partire dalla comparsa dei primissimi sintomi ad intervalli di 10-14 giorni.",
+     "numero": 4,
+     "periodo": "",
+     "condizione": "2-4 trattamenti preventivi"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "TABACCO: contro Oidio: 35-50 ml/hl effettuando 2-4 trattamenti preventivi a partire dalla comparsa dei primissimi sintomi ad intervalli di 10-14 giorni.",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011926-00005",
+   "coltura": "COLTURE ORTICOLE (MELONE, ZUCCHINO, ZUCCA, CETRIOLO, CARCIOFO, PEPERONE IN PIENO CAMPO, POMODORO IN PIENO CAMPO, PISELLO)",
+   "colture": [
+    "melone",
+    "zucchino",
+    "zucca",
+    "cetriolo",
+    "carciofo",
+    "peperone",
+    "pomodoro",
+    "pisello"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare 2 (Zucchino e Cetriolo) - 4 trattamenti ad intervalli di 14-16 giorni alla dose di 25-50 ml/hl a seconda della coltura e della pressione di infezione.",
+     "min": 25,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 14 giorni prima della raccolta.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare 2 (Zucchino e Cetriolo) - 4 trattamenti ad intervalli di 14-16 giorni alla dose di 25-50 ml/hl",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "Zucchino e Cetriolo"
+    },
+    {
+     "pagina": 1,
+     "citazione": "effettuare 2 (Zucchino e Cetriolo) - 4 trattamenti ad intervalli di 14-16 giorni alla dose di 25-50 ml/hl",
+     "numero": 4,
+     "periodo": "",
+     "condizione": "altre colture orticole della lista"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare 2 (Zucchino e Cetriolo) - 4 trattamenti ad intervalli di 14-16 giorni alla dose di 25-50 ml/hl",
+     "min": 14,
+     "max": 16,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011926-00006",
+   "coltura": "COLTURE ORNAMENTALI E DA FIORE",
+   "colture": [
+    "colture ornamentali",
+    "colture da fiore"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio e Ruggini",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Utilizzare 25-50 ml/hl ad intervalli di 10-14 giorni a seconda della coltura e dell’incidenza della malattia.",
+     "min": 25,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 14 giorni prima della raccolta.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Utilizzare 25-50 ml/hl ad intervalli di 10-14 giorni a seconda della coltura e dell’incidenza della malattia.",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "AGRIMIX S.R.L.",
+ "data_etichetta": "06/04/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 11926",
+ "etichetta_id": "42220",
+ "data_download": "2026-12-22"
+}

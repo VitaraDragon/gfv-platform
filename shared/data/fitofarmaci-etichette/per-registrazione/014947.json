@@ -1,0 +1,547 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "014947",
+ "nome_prodotto": "TRUSTEE 450™",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "014947-00001",
+   "coltura": "AGRUMI, POMACEE (MELO, PERO), NOCE, NOCCIOLO",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Infestanti graminacee e dicotiledoni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,2 – 3,2 L/ha: Alopecurus spp. (coda di topo), Avena spp. (avena selvatica)...",
+     "min": 1.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": "Infestanti annuali ed alcune perenni sensibili"
+    },
+    {
+     "pagina": 1,
+     "citazione": "3,2 - 4 L/ha: Agropyron repens (agropiro), Carex spp. (carice)...",
+     "min": 3.2,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "Infestanti perenni"
+    },
+    {
+     "pagina": 1,
+     "citazione": "4 – 5 L/ha: Alisma spp. (mestolaccio), Asfodelus spp. (asfodelo)...",
+     "min": 4,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "Infestanti vivaci/resistenti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "3,2 – 4,8 L/ha: Acer spp. (acero), Fraxinus spp. (frassino)...",
+     "min": 3.2,
+     "max": 4.8,
+     "unita": "l/ha",
+     "condizione": "Arbusti"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non superare il numero massimo di 3 trattamenti alla dose di 3,2 L/ha",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "alla dose di 3,2 L/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure di 2 trattamenti alla dose di 4,8 L/ha in frutteti, vigneti, aree non destinate alle colture agrarie",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "alla dose di 4,8 L/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014947-00002",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti graminacee e dicotiledoni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,2 – 3,2 L/ha: Alopecurus spp. (coda di topo), Avena spp. (avena selvatica)...",
+     "min": 1.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": "Infestanti annuali ed alcune perenni sensibili"
+    },
+    {
+     "pagina": 1,
+     "citazione": "3,2 - 4 L/ha: Agropyron repens (agropiro), Carex spp. (carice)...",
+     "min": 3.2,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "Infestanti perenni"
+    },
+    {
+     "pagina": 1,
+     "citazione": "4 – 5 L/ha: Alisma spp. (mestolaccio), Asfodelus spp. (asfodelo)...",
+     "min": 4,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "Infestanti vivaci/resistenti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "3,2 – 4,8 L/ha: Acer spp. (acero), Fraxinus spp. (frassino)...",
+     "min": 3.2,
+     "max": 4.8,
+     "unita": "l/ha",
+     "condizione": "Arbusti"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non superare il numero massimo di 3 trattamenti alla dose di 3,2 L/ha",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "alla dose di 3,2 L/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure di 2 trattamenti alla dose di 4,8 L/ha in frutteti, vigneti, aree non destinate alle colture agrarie",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "alla dose di 4,8 L/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014947-00003",
+   "coltura": "OLIVO",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti graminacee e dicotiledoni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,2 – 3,2 L/ha: Alopecurus spp. (coda di topo), Avena spp. (avena selvatica)...",
+     "min": 1.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": "Infestanti annuali ed alcune perenni sensibili"
+    },
+    {
+     "pagina": 1,
+     "citazione": "3,2 - 4 L/ha: Agropyron repens (agropiro), Carex spp. (carice)...",
+     "min": 3.2,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "Infestanti perenni"
+    },
+    {
+     "pagina": 1,
+     "citazione": "applicare il prodotto fino a 4.8 L/ha almeno 7 giorni prima dell’inizio della raccolta",
+     "min": 4.8,
+     "max": 4.8,
+     "unita": "l/ha",
+     "condizione": "olivo da olio: nella preparazione delle piazzole"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "sospendere le applicazioni 7 giorni prima della raccolta dell’olivo da olio",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "olivo da olio"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non superare il numero massimo di 3 trattamenti alla dose di 3,2 L/ha",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "alla dose di 3,2 L/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure di 2 trattamenti alla dose di 4,8 L/ha in frutteti, vigneti, aree non destinate alle colture agrarie",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "alla dose di 4,8 L/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014947-00004",
+   "coltura": "DRUPACEE (ALBICOCCO, CILIEGIO, NETTARINE, PESCO e SUSINE), MANDORLO, ACTINIDIA",
+   "colture": [
+    "albicocco",
+    "ciliegio",
+    "nettarina",
+    "pesco",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Infestanti graminacee e dicotiledoni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,2 – 3,2 L/ha: Alopecurus spp. (coda di topo), Avena spp. (avena selvatica)...",
+     "min": 1.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": "Infestanti annuali ed alcune perenni sensibili"
+    },
+    {
+     "pagina": 1,
+     "citazione": "3,2 - 4 L/ha: Agropyron repens (agropiro), Carex spp. (carice)...",
+     "min": 3.2,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "Infestanti perenni"
+    },
+    {
+     "pagina": 1,
+     "citazione": "3,2 – 4,8 L/ha: Acer spp. (acero), Fraxinus spp. (frassino)...",
+     "min": 3.2,
+     "max": 4.8,
+     "unita": "l/ha",
+     "condizione": "Arbusti"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non superare il numero massimo di 3 trattamenti alla dose di 3,2 L/ha",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "alla dose di 3,2 L/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure di 2 trattamenti alla dose di 4,8 L/ha in frutteti, vigneti, aree non destinate alle colture agrarie",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "alla dose di 4,8 L/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014947-00005",
+   "coltura": "ORTICOLE (CARCIOFO, POMODORO, MELANZANA)",
+   "colture": [
+    "carciofo",
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": "orticole",
+   "avversita": "Infestanti graminacee e dicotiledoni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,2 – 3,2 L/ha: Alopecurus spp. (coda di topo), Avena spp. (avena selvatica)...",
+     "min": 1.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": "Infestanti annuali ed alcune perenni sensibili"
+    },
+    {
+     "pagina": 1,
+     "citazione": "3,2 - 4 L/ha: Agropyron repens (agropiro), Carex spp. (carice)...",
+     "min": 3.2,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "Infestanti perenni"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "60 giorni prima della raccolta di carciofo, pomodoro e melanzana",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014947-00006",
+   "coltura": "ORTICOLE (FAGIOLINO, FAVA, PISELLO)",
+   "colture": [
+    "fagiolino",
+    "fava",
+    "pisello"
+   ],
+   "gruppo": "orticole",
+   "avversita": "Infestanti graminacee e dicotiledoni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,2 – 3,2 L/ha: Alopecurus spp. (coda di topo), Avena spp. (avena selvatica)...",
+     "min": 1.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": "Infestanti annuali ed alcune perenni sensibili"
+    },
+    {
+     "pagina": 1,
+     "citazione": "3,2 - 4 L/ha: Agropyron repens (agropiro), Carex spp. (carice)...",
+     "min": 3.2,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "Infestanti perenni"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "30 giorni prima della raccolta di fagiolino, fava e pisello",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014947-00007",
+   "coltura": "PIANTE FLORICOLE E ORNAMENTALI, FORESTALI, VIVAI DI PIOPPO, ROSA",
+   "colture": [
+    "ornamentali",
+    "forestali",
+    "rosa",
+    "piante floricole",
+    "vivai di pioppo"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti graminacee e dicotiledoni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,2 – 3,2 L/ha: Alopecurus spp. (coda di topo), Avena spp. (avena selvatica)...",
+     "min": 1.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": "Infestanti annuali ed alcune perenni sensibili"
+    },
+    {
+     "pagina": 1,
+     "citazione": "3,2 - 4 L/ha: Agropyron repens (agropiro), Carex spp. (carice)...",
+     "min": 3.2,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "Infestanti perenni"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014947-00008",
+   "coltura": "Terreni senza coltura, prima o dopo la coltivazione di FRAGOLA, ORTAGGI, BARBABIETOLA DA ZUCCHERO, FRUMENTO, ORZO, SEGALE, AVENA, MAIS, RISO, SOIA, LINO, SENAPE, COLZA, GIRASOLE, COTONE, PRATI, VIVAI",
+   "colture": [
+    "terreni senza coltura",
+    "prima",
+    "dopo la coltivazione di fragola",
+    "ortaggi",
+    "barbabietola da zucchero",
+    "frumento",
+    "orzo",
+    "segale",
+    "avena",
+    "mais",
+    "riso",
+    "soia",
+    "lino",
+    "senape",
+    "colza",
+    "girasole",
+    "cotone",
+    "prati",
+    "vivai"
+   ],
+   "gruppo": "terreni senza coltura",
+   "avversita": "Infestanti graminacee e dicotiledoni",
+   "epoca": "Prima della semina, del trapianto, dopo il raccolto o a fine ciclo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,2 – 3,2 L/ha: Alopecurus spp. (coda di topo), Avena spp. (avena selvatica)...",
+     "min": 1.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": "Infestanti annuali ed alcune perenni sensibili"
+    },
+    {
+     "pagina": 1,
+     "citazione": "3,2 - 4 L/ha: Agropyron repens (agropiro), Carex spp. (carice)...",
+     "min": 3.2,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "Infestanti perenni"
+    },
+    {
+     "pagina": 1,
+     "citazione": "4 – 5 L/ha: Alisma spp. (mestolaccio), Asfodelus spp. (asfodelo)...",
+     "min": 4,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "Infestanti vivaci/resistenti"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014947-00009",
+   "coltura": "USO NON AGRICOLO: Aree non destinate alle colture agrarie: aree rurali ed industriali, aree ed opere civili, sedi ferroviarie",
+   "colture": [
+    "uso non agricolo",
+    "aree non destinate alle colture agrarie",
+    "aree rurali",
+    "aree industriali",
+    "aree",
+    "opere civili",
+    "sedi ferroviarie"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti graminacee e dicotiledoni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,2 – 3,2 L/ha: Alopecurus spp. (coda di topo), Avena spp. (avena selvatica)...",
+     "min": 1.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": "Infestanti annuali ed alcune perenni sensibili"
+    },
+    {
+     "pagina": 1,
+     "citazione": "3,2 - 4 L/ha: Agropyron repens (agropiro), Carex spp. (carice)...",
+     "min": 3.2,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "Infestanti perenni"
+    },
+    {
+     "pagina": 1,
+     "citazione": "4 – 5 L/ha: Alisma spp. (mestolaccio), Asfodelus spp. (asfodelo)...",
+     "min": 4,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "Infestanti vivaci/resistenti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "3,2 – 4,8 L/ha: Acer spp. (acero), Fraxinus spp. (frassino)...",
+     "min": 3.2,
+     "max": 4.8,
+     "unita": "l/ha",
+     "condizione": "Arbusti"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non superare il numero massimo di 3 trattamenti alla dose di 3,2 L/ha",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "alla dose di 3,2 L/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure di 2 trattamenti alla dose di 4,8 L/ha in frutteti, vigneti, aree non destinate alle colture agrarie",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "alla dose di 4,8 L/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BARCLAY CHEMICALS (R&D) LTD.",
+ "data_etichetta": "26/01/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 14947",
+ "etichetta_id": "42121",
+ "data_download": "2026-11-24"
+}

@@ -1,0 +1,105 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "015915",
+ "nome_prodotto": "STARANE™ HD",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "015915-00001",
+   "coltura": "Frumento tenero e duro, orzo, avena, segale, triticale e farro",
+   "colture": [
+    "frumento tenero",
+    "frumento duro",
+    "orzo",
+    "avena",
+    "segale",
+    "triticale",
+    "farro"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti dicotiledoni annuali e perennanti",
+   "epoca": "post-emergenza, dalla seconda foglia fino alla botticella",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Frumento tenero e duro, orzo, avena, segale, triticale e farro: STARANE HD si applica in post-emergenza alla dose di 0,60 l/ha, dalla seconda foglia fino alla botticella.",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015915-00002",
+   "coltura": "Mais (da granella e insilato)",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti dicotiledoni annuali e perennanti",
+   "epoca": "post emergenza dalla prima foglia fino a 6 foglie del mais",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Mais (da granella e insilato): STARANE HD si applica in post emergenza alla dose di 0,60 l/ha dalla prima foglia fino a 6 foglie del mais.",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015915-00003",
+   "coltura": "Sorgo",
+   "colture": [
+    "sorgo"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti dicotiledoni annuali e perennanti",
+   "epoca": "post emergenza dalla prima foglia fino a 6 foglie del sorgo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Sorgo: STARANE HD si applica in post emergenza alla dose di 0,60 l/ha dalla prima foglia fino a 6 foglie del sorgo.",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "CORTEVA AGRISCIENCE ITALIA S.R.L.",
+ "data_etichetta": "01/10/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 15915",
+ "etichetta_id": "43287",
+ "data_download": "2026-11-27"
+}

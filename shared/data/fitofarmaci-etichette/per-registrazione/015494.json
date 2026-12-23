@@ -1,0 +1,1257 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "015494",
+ "nome_prodotto": "DELSTAR",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "015494-00001",
+   "coltura": "Frutticoltura (melo, pesco, albicocco, susino, ciliegio)",
+   "colture": [
+    "melo",
+    "pesco",
+    "albicocco",
+    "susino",
+    "ciliegio"
+   ],
+   "gruppo": "frutticoltura",
+   "avversita": "psilla",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "psilla 75 ml/hl (1 l/ha)",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "psilla 75 ml/hl (1 l/ha)",
+     "min": 75,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 GIORNI PRIMA DEL RACCOLTO su OLIVE, PATATA, MELO, PERO, CAVOLFIORI, BROCCOLI E CAVOLETTI DI BRUXELLES, SUSINO, CILIEGIO",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "su melo, susino, ciliegio"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3 GIORNI PRIMA DEL RACCOLTO su INSALATE [...] e su TUTTE LE ALTRE COLTURE.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "su pesco, albicocco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 3 trattamenti ad intervallo di 14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 3 trattamenti ad intervallo di 14 giorni.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015494-00002",
+   "coltura": "Frutticoltura (melo, pesco, albicocco, susino, ciliegio)",
+   "colture": [
+    "melo",
+    "pesco",
+    "albicocco",
+    "susino",
+    "ciliegio"
+   ],
+   "gruppo": "frutticoltura",
+   "avversita": "afide verde del melo, afide del pesco, Cydia pomonella, afidi della frutta, lepidotteri e coleotteri",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "afide verde del melo, afide del pesco, Cydia pomonella, afidi della frutta, lepidotteri e coleotteri 30-50 ml/hl (0,3-0,7 l/ha)",
+     "min": 0.3,
+     "max": 0.7,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "afide verde del melo, afide del pesco, Cydia pomonella, afidi della frutta, lepidotteri e coleotteri 30-50 ml/hl (0,3-0,7 l/ha)",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 GIORNI PRIMA DEL RACCOLTO su OLIVE, PATATA, MELO, PERO, CAVOLFIORI, BROCCOLI E CAVOLETTI DI BRUXELLES, SUSINO, CILIEGIO",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "su melo, susino, ciliegio"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3 GIORNI PRIMA DEL RACCOLTO su INSALATE [...] e su TUTTE LE ALTRE COLTURE.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "su pesco, albicocco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 3 trattamenti ad intervallo di 14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 3 trattamenti ad intervallo di 14 giorni.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015494-00003",
+   "coltura": "Frutticoltura (pero)",
+   "colture": [
+    "pero"
+   ],
+   "gruppo": "frutticoltura",
+   "avversita": "psilla",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "psilla 75 ml/hl (max 0,7 l/ha)",
+     "min": 0.7,
+     "max": 0.7,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "psilla 75 ml/hl (max 0,7 l/ha)",
+     "min": 75,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 GIORNI PRIMA DEL RACCOLTO su OLIVE, PATATA, MELO, PERO, CAVOLFIORI, BROCCOLI E CAVOLETTI DI BRUXELLES, SUSINO, CILIEGIO",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 3 trattamenti ad intervallo di 14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 3 trattamenti ad intervallo di 14 giorni.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015494-00004",
+   "coltura": "Frutticoltura (pero)",
+   "colture": [
+    "pero"
+   ],
+   "gruppo": "frutticoltura",
+   "avversita": "afide verde del melo, afide del pesco, Cydia pomonella, afidi della frutta, lepidotteri e coleotteri",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "afide verde del melo, afide del pesco, Cydia pomonella, afidi della frutta, lepidotteri e coleotteri 30-50 ml/hl (0,3-0,7 l/ha)",
+     "min": 0.3,
+     "max": 0.7,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "afide verde del melo, afide del pesco, Cydia pomonella, afidi della frutta, lepidotteri e coleotteri 30-50 ml/hl (0,3-0,7 l/ha)",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 GIORNI PRIMA DEL RACCOLTO su OLIVE, PATATA, MELO, PERO, CAVOLFIORI, BROCCOLI E CAVOLETTI DI BRUXELLES, SUSINO, CILIEGIO",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 3 trattamenti ad intervallo di 14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 3 trattamenti ad intervallo di 14 giorni.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015494-00005",
+   "coltura": "Viticoltura",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "tignole",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "tignole 40-60 ml/hl (0,4-0,7 l/ha)",
+     "min": 0.4,
+     "max": 0.7,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "tignole 40-60 ml/hl (0,4-0,7 l/ha)",
+     "min": 40,
+     "max": 60,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 GIORNI PRIMA DEL RACCOLTO su INSALATE [...] E su TUTTE LE ALTRE COLTURE.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 3 trattamenti ad intervallo di 14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 3 trattamenti ad intervallo di 14 giorni.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015494-00006",
+   "coltura": "Viticoltura",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "cicaline",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "cicaline 30-50 ml/hl (0,3-0,6 l/ha)",
+     "min": 0.3,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "cicaline 30-50 ml/hl (0,3-0,6 l/ha)",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 GIORNI PRIMA DEL RACCOLTO su INSALATE [...] E su TUTTE LE ALTRE COLTURE.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 3 trattamenti ad intervallo di 14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 3 trattamenti ad intervallo di 14 giorni.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015494-00007",
+   "coltura": "Olivicoltura",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "tignola (Prays oleae) e mosca delle olive",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "tignola (Prays oleae) e mosca delle olive 40-60 ml/hl (0,4-0,9 l/ha)",
+     "min": 0.4,
+     "max": 0.9,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "tignola (Prays oleae) e mosca delle olive 40-60 ml/hl (0,4-0,9 l/ha)",
+     "min": 40,
+     "max": 60,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 GIORNI PRIMA DEL RACCOLTO su OLIVE, PATATA, MELO, PERO, CAVOLFIORI, BROCCOLI E CAVOLETTI DI BRUXELLES, SUSINO, CILIEGIO",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 3 trattamenti ad intervallo di 14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 3 trattamenti ad intervallo di 14 giorni.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015494-00008",
+   "coltura": "Orticoltura (pieno campo) - cavolfiori, broccoli, cavoletti di Bruxelles",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo",
+    "cavoletti di bruxelles",
+    "orticoltura"
+   ],
+   "gruppo": null,
+   "avversita": "lepidotteri, cavolaia e nottue",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "lepidotteri, cavolaia e nottue 30-50 ml/hl (0,3-0,5 l/ha)",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "lepidotteri, cavolaia e nottue 30-50 ml/hl (0,3-0,5 l/ha)",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 GIORNI PRIMA DEL RACCOLTO su OLIVE, PATATA, MELO, PERO, CAVOLFIORI, BROCCOLI E CAVOLETTI DI BRUXELLES, SUSINO, CILIEGIO",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti ad intervallo di 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti ad intervallo di 14 giorni.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015494-00009",
+   "coltura": "Orticoltura (pieno campo) - cavolfiori, broccoli, cavoletti di Bruxelles",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo",
+    "cavoletti di bruxelles",
+    "orticoltura"
+   ],
+   "gruppo": null,
+   "avversita": "afidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "afidi 50 ml/hl (0,5 l/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "afidi 50 ml/hl (0,5 l/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 GIORNI PRIMA DEL RACCOLTO su OLIVE, PATATA, MELO, PERO, CAVOLFIORI, BROCCOLI E CAVOLETTI DI BRUXELLES, SUSINO, CILIEGIO",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti ad intervallo di 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 2 trattamenti ad intervallo di 14 giorni.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015494-00010",
+   "coltura": "Orticoltura (pieno campo) - zucchini, patata",
+   "colture": [
+    "zucchino",
+    "patata",
+    "orticoltura"
+   ],
+   "gruppo": null,
+   "avversita": "dorifora della patata, lepidotteri, cavolaia e nottue",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "dorifora della patata, lepidotteri, cavolaia e nottue 30-50 ml/hl (0,3-0,5 l/ha)",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "dorifora della patata, lepidotteri, cavolaia e nottue 30-50 ml/hl (0,3-0,5 l/ha)",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 GIORNI PRIMA DEL RACCOLTO su OLIVE, PATATA, MELO, PERO, CAVOLFIORI, BROCCOLI E CAVOLETTI DI BRUXELLES, SUSINO, CILIEGIO",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "su patata"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3 GIORNI PRIMA DEL RACCOLTO su INSALATE [...] E su TUTTE LE ALTRE COLTURE.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "su zucchini"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 3 trattamenti ad intervallo di 14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 3 trattamenti ad intervallo di 14 giorni.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015494-00011",
+   "coltura": "Orticoltura (pieno campo) - zucchini, patata",
+   "colture": [
+    "zucchino",
+    "patata",
+    "orticoltura"
+   ],
+   "gruppo": null,
+   "avversita": "afidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "afidi 50 ml/hl (0,5 l/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "afidi 50 ml/hl (0,5 l/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 GIORNI PRIMA DEL RACCOLTO su OLIVE, PATATA, MELO, PERO, CAVOLFIORI, BROCCOLI E CAVOLETTI DI BRUXELLES, SUSINO, CILIEGIO",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "su patata"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3 GIORNI PRIMA DEL RACCOLTO su INSALATE [...] E su TUTTE LE ALTRE COLTURE.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "su zucchini"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 3 trattamenti ad intervallo di 14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 3 trattamenti ad intervallo di 14 giorni.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015494-00012",
+   "coltura": "Orticoltura (pieno campo e serra) - lattughe e insalate (esclusa la scarola e le baby leaf di cicoria, di spinacio e di bietola da foglia), pomodoro",
+   "colture": [
+    "lattuga",
+    "orticoltura",
+    "pomodoro",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "lepidotteri, cavolaia e nottue",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "lepidotteri, cavolaia e nottue 30-50 ml/hl (0,3-0,5 l/ha)",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "lepidotteri, cavolaia e nottue 30-50 ml/hl (0,3-0,5 l/ha)",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 GIORNI PRIMA DEL RACCOLTO su LATTUGHE IN SERRA",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": "su lattughe in serra"
+    },
+    {
+     "pagina": 2,
+     "citazione": "7 GIORNI PRIMA DEL RACCOLTO su LATTUGHE IN PIENO CAMPO",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "su lattughe in pieno campo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "7 GIORNI PRIMA DEL RACCOLTO su INSALATE (escluse le lattughe...) IN SERRA.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "su insalate in serra"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3 GIORNI PRIMA DEL RACCOLTO su INSALATE (escluse le lattughe...) IN PIENO CAMPO",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "su insalate in pieno campo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3 GIORNI PRIMA DEL RACCOLTO [...] su TUTTE LE ALTRE COLTURE.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "su pomodoro"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "al massimo 3 trattamenti ad intervallo di 14 giorni in pieno campo",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "in pieno campo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "al massimo 2 trattamenti a distanza di 7 giorni in serra",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "in serra"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "al massimo 3 trattamenti ad intervallo di 14 giorni in pieno campo",
+     "min": 14,
+     "max": null,
+     "condizione": "in pieno campo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "al massimo 2 trattamenti a distanza di 7 giorni in serra",
+     "min": 7,
+     "max": null,
+     "condizione": "in serra"
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "015494-00013",
+   "coltura": "Orticoltura (pieno campo e serra) - lattughe e insalate (esclusa la scarola e le baby leaf di cicoria, di spinacio e di bietola da foglia), pomodoro",
+   "colture": [
+    "lattuga",
+    "orticoltura",
+    "pomodoro",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "afidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "afidi ml 50/hl (0,5 l/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "afidi ml 50/hl (0,5 l/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 GIORNI PRIMA DEL RACCOLTO su LATTUGHE IN SERRA",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": "su lattughe in serra"
+    },
+    {
+     "pagina": 2,
+     "citazione": "7 GIORNI PRIMA DEL RACCOLTO su LATTUGHE IN PIENO CAMPO",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "su lattughe in pieno campo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "7 GIORNI PRIMA DEL RACCOLTO su INSALATE (escluse le lattughe...) IN SERRA.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "su insalate in serra"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3 GIORNI PRIMA DEL RACCOLTO su INSALATE (escluse le lattughe...) IN PIENO CAMPO",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "su insalate in pieno campo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3 GIORNI PRIMA DEL RACCOLTO [...] su TUTTE LE ALTRE COLTURE.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "su pomodoro"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "al massimo 3 trattamenti ad intervallo di 14 giorni in pieno campo",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "in pieno campo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "al massimo 2 trattamenti a distanza di 7 giorni in serra",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "in serra"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "al massimo 3 trattamenti ad intervallo di 14 giorni in pieno campo",
+     "min": 14,
+     "max": null,
+     "condizione": "in pieno campo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "al massimo 2 trattamenti a distanza di 7 giorni in serra",
+     "min": 7,
+     "max": null,
+     "condizione": "in serra"
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "015494-00014",
+   "coltura": "Cereali",
+   "colture": [
+    "frumento tenero",
+    "frumento duro",
+    "orzo",
+    "avena",
+    "segale",
+    "triticale",
+    "farro"
+   ],
+   "gruppo": "cereali",
+   "avversita": "nottue",
+   "epoca": "trattamenti primaverili-estivi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "su mais (trattamenti primaverili-estivi) contro nottue 0,3 l/ha",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": "su mais"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 GIORNI PRIMA DEL RACCOLTO su INSALATE [...] E su TUTTE LE ALTRE COLTURE.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "su mais"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 3 trattamenti ad intervallo di 14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 3 trattamenti ad intervallo di 14 giorni.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "015494-00015",
+   "coltura": "Cereali",
+   "colture": [
+    "frumento tenero",
+    "frumento duro",
+    "orzo",
+    "avena",
+    "segale",
+    "triticale",
+    "farro"
+   ],
+   "gruppo": "cereali",
+   "avversita": "piralide e diabrotica",
+   "epoca": "trattamenti primaverili-estivi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "piralide e diabrotica 0,5 l/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": "su mais"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 GIORNI PRIMA DEL RACCOLTO su INSALATE [...] E su TUTTE LE ALTRE COLTURE.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "su mais"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 3 trattamenti ad intervallo di 14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 3 trattamenti ad intervallo di 14 giorni.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "015494-00016",
+   "coltura": "Cereali",
+   "colture": [
+    "frumento tenero",
+    "frumento duro",
+    "orzo",
+    "avena",
+    "segale",
+    "triticale",
+    "farro"
+   ],
+   "gruppo": "cereali",
+   "avversita": "lepidotteri e afidi",
+   "epoca": "trattamenti primaverili-estivi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "su altri cereali tranne il riso (trattamenti primaverili-estivi) contro lepidotteri e afidi 0,3 l/ha",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": "su altri cereali tranne il riso"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 GIORNI PRIMA DEL RACCOLTO su CEREALI (escluso mais)",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": "su altri cereali tranne il riso"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 3 trattamenti ad intervallo di 14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 3 trattamenti ad intervallo di 14 giorni.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "015494-00017",
+   "coltura": "Nocciolo",
+   "colture": [
+    "nocciolo"
+   ],
+   "gruppo": null,
+   "avversita": "afidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "afidi 50 ml/hl (0,5 l/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "afidi 50 ml/hl (0,5 l/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 GIORNI PRIMA DEL RACCOLTO su INSALATE [...] E su TUTTE LE ALTRE COLTURE.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 3 trattamenti a distanza ad intervallo di 14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 3 trattamenti a distanza ad intervallo di 14 giorni.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015494-00018",
+   "coltura": "Colture ornamentali in campo",
+   "colture": [
+    "colture ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "afidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "afidi 50 ml/hl (0,5 l/ha)",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "afidi 50 ml/hl (0,5 l/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Colture ornamentali in campo",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 3 trattamenti a distanza ad intervallo di 14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 3 trattamenti a distanza ad intervallo di 14 giorni.",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ASCENZA AGRO S.A.",
+ "data_etichetta": "05/06/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 15494",
+ "etichetta_id": "42605",
+ "data_download": "2026-11-27"
+}

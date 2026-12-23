@@ -1,0 +1,59 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016904",
+ "nome_prodotto": "KIDEKA 100 SC",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016904-00001",
+   "coltura": "MAIS (da granella, foraggio e mais dolce)",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "da dopo la semina fino allo stadio di 6-8 foglie",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Applicare alla dose di 1,5 l/ha, utilizzando 200 3 400 l/ha di acqua.",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Non previsto, essendo l'impiego più tardivo entro le 8 foglie.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Non applicare il prodotto più di una volta l'anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "NUFARM ITALIA S.R.L.",
+ "data_etichetta": "22/07/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16904",
+ "etichetta_id": "43432",
+ "data_download": "2026-11-27"
+}

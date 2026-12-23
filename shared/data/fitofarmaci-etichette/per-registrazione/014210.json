@@ -1,0 +1,1189 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "014210",
+ "nome_prodotto": "EVURE® PRO",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "014210-00001",
+   "coltura": "Agrumi (arancio, mandarino, clementino, limone, limetta, pompelmo)",
+   "colture": [
+    "arancio",
+    "mandarino",
+    "clementino",
+    "limone",
+    "limetta",
+    "pompelmo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "afidi (Aphis spp., Toxoptera aurantii) e tignola degli agrumi (Prays citri)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "senza superare 0,4 l/ha",
+     "min": 0.4,
+     "max": 0.4,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare a 20-40 ml/hl",
+     "min": 20,
+     "max": 40,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 giorni prima della raccolta di cereali, colza, pomacee, pesco e nettarino, albicocco, agrumi",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture, eccetto i cavoli, non effettuare più di 2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo di 14 giorni tra le applicazioni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014210-00002",
+   "coltura": "Pomacee (melo, pero, melo cotogno e nespolo)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "afidi (Dysaphis plantaginea, Aphis pomi), ditteri cecidomidi (Contarinia pyrivora, Dasineura pyri), lepidotteri (Adoxophyes orana, Phyllonorycter blancardella, Cydia pomonella, Yponomeuta malinellus, Hyphantria cunea), cimici (Halyomorpha halys), forme mobili giovanili di cocciniglia e psille (Cacopsylla spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "senza superare 0,6 l/ha",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare a 40-120 ml/hl",
+     "min": 40,
+     "max": 120,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 giorni prima della raccolta di cereali, colza, pomacee, pesco e nettarino, albicocco, agrumi",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture, eccetto i cavoli, non effettuare più di 2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo di 14 giorni tra le applicazioni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014210-00003",
+   "coltura": "Drupacee (pesco, albicocco, nettarino)",
+   "colture": [
+    "pesco",
+    "albicocco",
+    "nettarina"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "afidi (Hyalopterus amygdali, Myzus persicae, Brachycaudus persicae), lepidotteri (Anarsia lineatella, Cydia molesta), tripidi (Frankliniella occidentalis, Thrips spp.), cimice asiatica (Halyomorpha halys) e mosche della frutta (Ceratitis capitata, Bactrocera dorsalis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "senza superare 0,6 l/ha",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare a 40-120 ml/hl",
+     "min": 40,
+     "max": 120,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 giorni prima della raccolta di cereali, colza, pomacee, pesco e nettarino, albicocco, agrumi",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture, eccetto i cavoli, non effettuare più di 2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo di 14 giorni tra le applicazioni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014210-00004",
+   "coltura": "Drupacee (ciliegio)",
+   "colture": [
+    "ciliegio"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "afidi (Myzus spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "senza superare 0,3 l/ha",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare a 20-60 ml/hl",
+     "min": 20,
+     "max": 60,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "10 giorni prima della raccolta di ciliegio",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture, eccetto i cavoli, non effettuare più di 2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo di 14 giorni tra le applicazioni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014210-00005",
+   "coltura": "Vite (da vino e da tavola)",
+   "colture": [
+    "vite da vino",
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "cicaline (Empoasca vitis, Scaphoideus titanus) e tripidi (Frankliniella occidentalis, Drepanothrips reuteri) Moscerino dei piccoli frutti (Drosophila suzukii)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "senza superare 0,3 l/ha",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare a 30-300 ml/hl",
+     "min": 30,
+     "max": 300,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "21 giorni prima della raccolta di vite",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture, eccetto i cavoli, non effettuare più di 2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo di 14 giorni tra le applicazioni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014210-00006",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "dorifora (Leptinotarsa decemlineata) e afidi (Myzus persicae, Macrosiphum euphorbia)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare a 0,3 l/ha",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima della raccolta di barbabietola da zucchero, legumi essiccati, carota, bietola rossa, lattughe e simili, patate",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture, eccetto i cavoli, non effettuare più di 2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo di 14 giorni tra le applicazioni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014210-00007",
+   "coltura": "Carota e bietola rossa",
+   "colture": [
+    "carota",
+    "barbabietola rossa"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Cavariella aegopodii, Myzus persicae, Semiaphis dauci)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare a 0,3 l/ha",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima della raccolta di barbabietola da zucchero, legumi essiccati, carota, bietola rossa, lattughe e simili, patate",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture, eccetto i cavoli, non effettuare più di 2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo di 14 giorni tra le applicazioni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014210-00008",
+   "coltura": "Cetriolo, cetriolino, zucchino",
+   "colture": [
+    "cetriolo",
+    "cetriolino",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Aphis gossypii, Myzus persicae, Macrosiphum spp.), tripidi (Frankliniella occidentalis, Thrips tabaci)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare a 0,2 l/ha",
+     "min": 0.2,
+     "max": 0.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima della raccolta di legumi da consumo fresco senza baccello, carciofo, cardo, cavolfiore, cavolo cappuccio, cavoletto di Bruxelles, cetriolo, cetriolino, zucchino, melone, fragola, erba medica",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture, eccetto i cavoli, non effettuare più di 2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo di 14 giorni tra le applicazioni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014210-00009",
+   "coltura": "Melone",
+   "colture": [
+    "melone"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Aphis gossypii, Myzus persicae, Macrosiphum spp.), tripidi (Frankliniella occidentalis, Thrips tabaci)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "impiegare a 0,3 l/ha",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima della raccolta di legumi da consumo fresco senza baccello, carciofo, cardo, cavolfiore, cavolo cappuccio, cavoletto di Bruxelles, cetriolo, cetriolino, zucchino, melone, fragola, erba medica",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture, eccetto i cavoli, non effettuare più di 2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo di 14 giorni tra le applicazioni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014210-00010",
+   "coltura": "Melanzana",
+   "colture": [
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Aphis gossypii, Myzus persicae, Macrosiphum spp.), tripidi (Frankliniella occidentalis, Thrips tabaci), lepidotteri (Helicoverpa armigera, Spodoptera spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "impiegare a 0,2 l/ha",
+     "min": 0.2,
+     "max": 0.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima della raccolta di melanzana",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture, eccetto i cavoli, non effettuare più di 2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo di 14 giorni tra le applicazioni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014210-00011",
+   "coltura": "Cavoli (cavolfiore, cavolo cappuccio, cavoletto di Bruxelles)",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo",
+    "cavolo cappuccio",
+    "cavolo verza",
+    "cavoletti di bruxelles"
+   ],
+   "gruppo": "cavoli",
+   "avversita": "afidi (Brevicoryne brassicae, Myzus persicae), tripidi (Thrips spp.) e lepidotteri (Pieris spp., Mamestra brassicae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "impiegare a 0,3 l/ha",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima della raccolta di legumi da consumo fresco senza baccello, carciofo, cardo, cavolfiore, cavolo cappuccio, cavoletto di Bruxelles, cetriolo, cetriolino, zucchino, melone, fragola, erba medica",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Per i cavoli è consentito 1 solo trattamento/anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014210-00012",
+   "coltura": "Lattughe e simili (lattuga, indivia, scarola)",
+   "colture": [
+    "lattuga",
+    "indivia",
+    "scarola"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Myzus persicae, Nasonovia ribisnigri, Uroleucon cichorii), tripidi (Thrips spp.), miridi (Lygus spp.), lepidotteri (Pieris spp., Mamestra brassicae) e minatori fogliari (Liriomyza spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "impiegare a 0,4 l/ha",
+     "min": 0.4,
+     "max": 0.4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima della raccolta di barbabietola da zucchero, legumi essiccati, carota, bietola rossa, lattughe e simili, patate",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture, eccetto i cavoli, non effettuare più di 2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo di 14 giorni tra le applicazioni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014210-00013",
+   "coltura": "Legumi da consumo fresco con e senza baccello ed essiccati (pisello, fagiolo, fagiolino, fava, favino, lenticchia, cece, cicerchia)",
+   "colture": [
+    "pisello",
+    "fagiolo",
+    "fagiolino",
+    "fava",
+    "favino",
+    "lenticchia",
+    "cece",
+    "cicerchia"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Acyrthosiphon pisum, Aphis fabae), tripidi (Thrips angusticeps, Thrips tabaci), lepidotteri (Cydia nigricana, Ostrinia nubilalis) e ditteri cecidomidi (Contarinia pisi)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "impiegare a 0,3 l/ha",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima della raccolta di legumi da consumo fresco senza baccello",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "legumi da consumo fresco senza baccello"
+    },
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima della raccolta di barbabietola da zucchero, legumi essiccati",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": "legumi essiccati"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture, eccetto i cavoli, non effettuare più di 2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo di 14 giorni tra le applicazioni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014210-00014",
+   "coltura": "Fagiolo, fagiolino sgranato",
+   "colture": [
+    "fagiolo",
+    "fagiolino sgranato"
+   ],
+   "gruppo": null,
+   "avversita": "ragnetto rosso (Tetranicus urticae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "impiegare a 0,3 l/ha",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima della raccolta di legumi da consumo fresco senza baccello",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture, eccetto i cavoli, non effettuare più di 2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo di 14 giorni tra le applicazioni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014210-00015",
+   "coltura": "Carciofo e cardo",
+   "colture": [
+    "carciofo",
+    "cardo"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Aphis fabae solanella, Capitophorus horni, Brachycaudus cardui), tripidi (Thrips spp.) e lepidotteri (Spodoptera spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "impiegare a 0,3 l/ha",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima della raccolta di legumi da consumo fresco senza baccello, carciofo, cardo, cavolfiore, cavolo cappuccio, cavoletto di Bruxelles, cetriolo, cetriolino, zucchino, melone, fragola, erba medica",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture, eccetto i cavoli, non effettuare più di 2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo di 14 giorni tra le applicazioni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014210-00016",
+   "coltura": "Colza",
+   "colture": [
+    "colza"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Brevicoryne brassicae, Myzus persicae) e coleotteri (Ceutorhynchus napi, Meligethes aeneus, Psylliodes chrysocephala)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "impiegare a 0,2 l/ha",
+     "min": 0.2,
+     "max": 0.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 giorni prima della raccolta di cereali, colza, pomacee, pesco e nettarino, albicocco, agrumi",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture, eccetto i cavoli, non effettuare più di 2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo di 14 giorni tra le applicazioni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014210-00017",
+   "coltura": "Cereali (orzo, avena, frumento, segale, triticale)",
+   "colture": [
+    "orzo",
+    "avena",
+    "frumento",
+    "segale",
+    "triticale"
+   ],
+   "gruppo": "cereali",
+   "avversita": "afidi (Sitobion avenae, Rhopalosiphum padi), ditteri cecidomidi (Contarinia tritici, Sitodiplosis mosellana), cimici (Aelia rostrata, Eurygaster maura) e cicaline (Psammotettix alienus)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "impiegare a 0,2 l/ha",
+     "min": 0.2,
+     "max": 0.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 giorni prima della raccolta di cereali, colza, pomacee, pesco e nettarino, albicocco, agrumi",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture, eccetto i cavoli, non effettuare più di 2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo di 14 giorni tra le applicazioni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014210-00018",
+   "coltura": "Barbabietola da zucchero",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Aphis fabae, Macrosiphum spp.), lepidotteri (Mamestra spp.), altica (Chaetocnema tibialis), cleono (Conorhynchus mendicus) e cassida (Cassida vittata)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "impiegare a 0,2 l/ha",
+     "min": 0.2,
+     "max": 0.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima della raccolta di barbabietola da zucchero, legumi essiccati, carota, bietola rossa, lattughe e simili, patate",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture, eccetto i cavoli, non effettuare più di 2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo di 14 giorni tra le applicazioni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014210-00019",
+   "coltura": "Erba medica",
+   "colture": [
+    "erba medica"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Acyrthosiphon pisum, Aphis fabae), coleotteri (Hypera postica, Sitona lineatus, Apion pisi, Phytodecta fornicata, Tichius flavus), tripidi (Thrips tabaci) e lepidotteri (Cydia nigricana, Ostrinia nubilalis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "impiegare a 0,3 l/ha",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima della raccolta di legumi da consumo fresco senza baccello, carciofo, cardo, cavolfiore, cavolo cappuccio, cavoletto di Bruxelles, cetriolo, cetriolino, zucchino, melone, fragola, erba medica",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture, eccetto i cavoli, non effettuare più di 2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo di 14 giorni tra le applicazioni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014210-00020",
+   "coltura": "Fragola",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "afidi (Aphis gossypii), tripidi (Frankliniella occidentalis) e lepidotteri (Spodoptera spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "impiegare a 0,3 l/ha",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima della raccolta di legumi da consumo fresco senza baccello, carciofo, cardo, cavolfiore, cavolo cappuccio, cavoletto di Bruxelles, cetriolo, cetriolino, zucchino, melone, fragola, erba medica",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture, eccetto i cavoli, non effettuare più di 2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo di 14 giorni tra le applicazioni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014210-00021",
+   "coltura": "Colture floreali e ornamentali, forestali e vivai",
+   "colture": [
+    "floreali",
+    "ornamentali",
+    "forestali",
+    "vivai"
+   ],
+   "gruppo": null,
+   "avversita": "afidi, larve di cocciniglia, tripidi, lepidotteri, cicaline, coleotteri e acari",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "senza superare 0,4 l/ha",
+     "min": 0.4,
+     "max": 0.4,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "impiegare a 40-80 ml/hl",
+     "min": 40,
+     "max": 80,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Su tutte le colture, eccetto i cavoli, non effettuare più di 2 trattamenti/anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con un intervallo di 14 giorni tra le applicazioni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ADAMA ITALIA S.R.L.",
+ "data_etichetta": "30/07/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 14210",
+ "etichetta_id": "45056",
+ "data_download": "2026-11-24"
+}

@@ -1,0 +1,884 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "014547",
+ "nome_prodotto": "BAC MK",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "014547-00001",
+   "coltura": "AGRUMI",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "tignola degli agrumi (Prays citri) e tortricidi ricamatori (Cacoecia rosana)",
+   "epoca": "intervenire alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 35-125 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 0.5,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 35-125 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 35,
+     "max": 125,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "RISPETTARE UN PERIODO DI TEMPO MINIMO DI DUE GIORNI TRA L’APPLICAZIONE DEL PRODOTTO FITOSANITARIO E LA RACCOLTA DELLE COLTURE COMMESTIBILI PER IL CONSUMO ALLO STATO FRESCO.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare max. 2 applicazioni per stagione",
+     "numero": 2,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo tra i trattamenti di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014547-00002",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "tignole (Lobesia botrana, Eupoecilia ambiguella)",
+   "epoca": "intervenire alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-200 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 0.5,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-200 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 50,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "RISPETTARE UN PERIODO DI TEMPO MINIMO DI DUE GIORNI TRA L’APPLICAZIONE DEL PRODOTTO FITOSANITARIO E LA RACCOLTA DELLE COLTURE COMMESTIBILI PER IL CONSUMO ALLO STATO FRESCO.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare max. 3 applicazioni per stagione",
+     "numero": 3,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo tra i trattamenti di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014547-00003",
+   "coltura": "POMODORO (in campo e in serra)",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "nottuidi (Helicoverpa spp., Plusia spp., Spodoptera spp.) e tignola del pomodoro (Tuta absoluta)",
+   "epoca": "intervenire alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-200 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 0.5,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-200 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 50,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "RISPETTARE UN PERIODO DI TEMPO MINIMO DI DUE GIORNI TRA L’APPLICAZIONE DEL PRODOTTO FITOSANITARIO E LA RACCOLTA DELLE COLTURE COMMESTIBILI PER IL CONSUMO ALLO STATO FRESCO.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare max. 3 applicazioni per stagione",
+     "numero": 3,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo tra i trattamenti di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014547-00004",
+   "coltura": "PEPERONE, CETRIOLO, CETRIOLINO, ZUCCHINO (in campo e serra) LATTUGHE ED ALTRE INSALATE (INCLUSE LE BRASSICACEE), CARCIOFO, SPINACI E SIMILI (in campo)",
+   "colture": [
+    "peperone",
+    "cetriolo",
+    "cetriolino",
+    "zucchino",
+    "carciofo",
+    "spinacio"
+   ],
+   "gruppo": null,
+   "avversita": "nottuidi (Helicoverpa spp., Plusia spp., Spodoptera spp.)",
+   "epoca": "intervenire alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-200 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 0.5,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-200 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 50,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "RISPETTARE UN PERIODO DI TEMPO MINIMO DI DUE GIORNI TRA L’APPLICAZIONE DEL PRODOTTO FITOSANITARIO E LA RACCOLTA DELLE COLTURE COMMESTIBILI PER IL CONSUMO ALLO STATO FRESCO.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare max. 3 applicazioni per stagione",
+     "numero": 3,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo tra i trattamenti di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014547-00005",
+   "coltura": "CAVOLI",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo",
+    "cavolo cappuccio",
+    "cavolo verza",
+    "cavoletti di bruxelles"
+   ],
+   "gruppo": "cavoli",
+   "avversita": "cavolaia (Pieris brassicae), tignola (Plutella xylostella), nottuidi (Helicoverpa spp., Plusia spp., Spodoptera spp.)",
+   "epoca": "intervenire alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-200 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 0.5,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-200 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 50,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "RISPETTARE UN PERIODO DI TEMPO MINIMO DI DUE GIORNI TRA L’APPLICAZIONE DEL PRODOTTO FITOSANITARIO E LA RACCOLTA DELLE COLTURE COMMESTIBILI PER IL CONSUMO ALLO STATO FRESCO.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare max. 3 applicazioni per stagione",
+     "numero": 3,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo tra i trattamenti di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014547-00006",
+   "coltura": "ACTINIDIA",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "Eulia (Argyrotaenia pulchellana)",
+   "epoca": "intervenire alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-200 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 0.5,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-200 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 50,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "RISPETTARE UN PERIODO DI TEMPO MINIMO DI DUE GIORNI TRA L’APPLICAZIONE DEL PRODOTTO FITOSANITARIO E LA RACCOLTA DELLE COLTURE COMMESTIBILI PER IL CONSUMO ALLO STATO FRESCO.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare max. 2 applicazioni per stagione",
+     "numero": 2,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo tra i trattamenti di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014547-00007",
+   "coltura": "OLIVO",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "tignola dell’olivo (Prays oleae)",
+   "epoca": "intervenire alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 35-125 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 0.5,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 35-125 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 35,
+     "max": 125,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "RISPETTARE UN PERIODO DI TEMPO MINIMO DI DUE GIORNI TRA L’APPLICAZIONE DEL PRODOTTO FITOSANITARIO E LA RACCOLTA DELLE COLTURE COMMESTIBILI PER IL CONSUMO ALLO STATO FRESCO.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare max. 2 applicazioni per stagione",
+     "numero": 2,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo tra i trattamenti di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014547-00008",
+   "coltura": "DRUPACEE",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "cidia (Cydia molesta), tignola (Hyponomeuta malinellus), lepidotteri defogliatori (Malacosoma neustria, Anarsia lineatella, Orgya spp., etc.), tortricidi (Archips rosanus)",
+   "epoca": "intervenire alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 35-125 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 0.5,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 35-125 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 35,
+     "max": 125,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "RISPETTARE UN PERIODO DI TEMPO MINIMO DI DUE GIORNI TRA L’APPLICAZIONE DEL PRODOTTO FITOSANITARIO E LA RACCOLTA DELLE COLTURE COMMESTIBILI PER IL CONSUMO ALLO STATO FRESCO.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare max. 2 applicazioni per stagione",
+     "numero": 2,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo tra i trattamenti di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014547-00009",
+   "coltura": "POMACEE",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "carpocapsa (Carpocapsa pomonella), tignola (Hyponomeuta malinellus), lepidotteri defogliatori (Malacosoma neustria, Orgya spp., etc.), tortricidi (Archips rosanus, Archips podanus)",
+   "epoca": "intervenire alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 35-125 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 0.5,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 35-125 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 35,
+     "max": 125,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "RISPETTARE UN PERIODO DI TEMPO MINIMO DI DUE GIORNI TRA L’APPLICAZIONE DEL PRODOTTO FITOSANITARIO E LA RACCOLTA DELLE COLTURE COMMESTIBILI PER IL CONSUMO ALLO STATO FRESCO.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare max. 2 applicazioni per stagione",
+     "numero": 2,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo tra i trattamenti di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014547-00010",
+   "coltura": "FRAGOLA (in campo e serra)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "nottuidi (Helicoverpa spp., Plusia spp., Spodoptera spp.)",
+   "epoca": "intervenire alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-200 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 0.5,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-200 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 50,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "RISPETTARE UN PERIODO DI TEMPO MINIMO DI DUE GIORNI TRA L’APPLICAZIONE DEL PRODOTTO FITOSANITARIO E LA RACCOLTA DELLE COLTURE COMMESTIBILI PER IL CONSUMO ALLO STATO FRESCO.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare max. 2 applicazioni per stagione",
+     "numero": 2,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo tra i trattamenti di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014547-00011",
+   "coltura": "FRUTTIFERI A GUSCIO",
+   "colture": [
+    "noce",
+    "nocciolo",
+    "castagno",
+    "mandorlo",
+    "pistacchio",
+    "pecan"
+   ],
+   "gruppo": "frutta a guscio",
+   "avversita": "tignola (Anarsia lineatella), tortricidi (Archips rosanus, Archips podanus), Aglaope infausta",
+   "epoca": "intervenire alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 35-125 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 0.5,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 35-125 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 35,
+     "max": 125,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "RISPETTARE UN PERIODO DI TEMPO MINIMO DI DUE GIORNI TRA L’APPLICAZIONE DEL PRODOTTO FITOSANITARIO E LA RACCOLTA DELLE COLTURE COMMESTIBILI PER IL CONSUMO ALLO STATO FRESCO.",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare max. 2 applicazioni per stagione",
+     "numero": 2,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo tra i trattamenti di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "014547-00012",
+   "coltura": "COTONE",
+   "colture": [
+    "cotone"
+   ],
+   "gruppo": null,
+   "avversita": "nottuidi (Helicoverpa armigera, Plusia spp.) e verme rosso del cotone (Pectinophora gossypiella)",
+   "epoca": "intervenire alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-200 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 0.5,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-200 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 50,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare max. 2 applicazioni per stagione",
+     "numero": 2,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo tra i trattamenti di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014547-00013",
+   "coltura": "FORESTALI",
+   "colture": [
+    "forestali"
+   ],
+   "gruppo": "forestali",
+   "avversita": "lepidotteri defogliatori",
+   "epoca": "intervenire alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 35-125 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 0.5,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 35-125 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 35,
+     "max": 125,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare max. 3 applicazioni per stagione",
+     "numero": 3,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo tra i trattamenti di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014547-00014",
+   "coltura": "FLOREALI E ORNAMENTALI",
+   "colture": [
+    "floreali e ornamentali"
+   ],
+   "gruppo": "floreali e ornamentali",
+   "avversita": "lepidotteri defogliatori",
+   "epoca": "intervenire alla comparsa delle prime larve",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-200 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 0.5,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-200 g/hl d’acqua (0,5-1 kg/ha)",
+     "min": 50,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare max. 3 applicazioni per stagione",
+     "numero": 3,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo tra i trattamenti di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "PROBELTE S.A.U.",
+ "data_etichetta": "18/09/2023",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 14547",
+ "etichetta_id": "42368",
+ "data_download": "2026-12-21"
+}

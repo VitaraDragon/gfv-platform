@@ -1,0 +1,85 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016957",
+ "nome_prodotto": "ZORVEC VINABRIA",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016957-00001",
+   "coltura": "VITE (da vino e da tavola)",
+   "colture": [
+    "vite da vino",
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Plasmopara viticola)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare 2 l/ha di ZORVEC VINABRIA avendo cura di bagnare bene la vegetazione.",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "Per volumi d’acqua superiori a 1000 l/ha utilizzare la dose di 0.2 l/hl fino ad un massimo di 2.4 l/ha.",
+     "min": 2.4,
+     "max": 2.4,
+     "unita": "l/ha",
+     "condizione": "dose massima per volumi d'acqua superiori a 1000 l/ha"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Per volumi d’acqua superiori a 1000 l/ha utilizzare la dose di 0.2 l/hl fino ad un massimo di 2.4 l/ha.",
+     "min": 0.2,
+     "max": 0.2,
+     "unita": "l/hl",
+     "condizione": "per volumi d'acqua superiori a 1000 l/ha"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 56 giorni prima della raccolta.",
+     "giorni": 56,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 2 applicazioni per anno ad un intervallo di 10-14 giorni.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 2 applicazioni per anno ad un intervallo di 10-14 giorni.",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "CORTEVA AGRISCIENCE ITALIA S.R.L.",
+ "data_etichetta": "02/08/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16957",
+ "etichetta_id": "46707",
+ "data_download": "2026-11-21"
+}

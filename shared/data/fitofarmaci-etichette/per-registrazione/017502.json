@@ -1,0 +1,463 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017502",
+ "nome_prodotto": "LINCE",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017502-00001",
+   "coltura": "Drupacee (pesche, nettarine, percoche, albicocche, susine, ciliegie)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "susino",
+    "ciliegio"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Afidi (Myzus persicae)",
+   "epoca": "inizio infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "trattare a inizio infestazione alla dose di 0,75 l/ha",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "pari a 75 ml/hl-90 ml/hl",
+     "min": 75,
+     "max": 90,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta di vite, pesco, nettarino e percoche",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "per pesco, nettarino e percoche"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 interventi all'anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "I trattamenti devono essere eseguiti con un intervallo minimo di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017502-00002",
+   "coltura": "Vite (da tavola e da vino)",
+   "colture": [
+    "vite da tavola",
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "Cicaline, Scafoideo",
+   "epoca": "post-fioritura stadio BBCH 75 (acino dimensioni pisello)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 0,75 l/ha",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "pari a 75 ml/hl-90 ml/hl",
+     "min": 75,
+     "max": 90,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "sospendere i trattamenti 3 giorni prima della raccolta di vite, pesco, nettarino e percoche",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 interventi all'anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "I trattamenti devono essere eseguiti con un intervallo minimo di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017502-00003",
+   "coltura": "Pomodoro, Melanzana, Peperone, (in campo e in serra)",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Aleurodidi (Bemisia tabaci, Trialeurodes vaporariorum)",
+   "epoca": "inizio infestazione, prima del rilascio degli artropodi utili",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 0,75 l/ha",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "pari a 75-90 ml/hl",
+     "min": 75,
+     "max": 90,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "1 giorno per pomodoro, melanzana, peperone e cucurbitacee.",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 interventi per ciclo di coltivazione.",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "I trattamenti devono essere eseguiti con un intervallo minimo di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017502-00004",
+   "coltura": "Cetriolo, Zucchino (in campo e in serra)",
+   "colture": [
+    "cetriolo",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Aleurodidi (Bemisia tabaci, Trialeurodes vaporariorum)",
+   "epoca": "inizio infestazione, prima del rilascio degli artropodi utili",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 0,75 l/ha",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "pari a 75-90 ml/hl",
+     "min": 75,
+     "max": 90,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "1 giorno per pomodoro, melanzana, peperone e cucurbitacee.",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 interventi per ciclo di coltivazione.",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "I trattamenti devono essere eseguiti con un intervallo minimo di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017502-00005",
+   "coltura": "Melone, Zucca, Cocomero (in campo e in serra)",
+   "colture": [
+    "melone",
+    "zucca",
+    "cocomero"
+   ],
+   "gruppo": null,
+   "avversita": "Aleurodidi (Bemisia tabaci, Trialeurodes vaporariorum)",
+   "epoca": "inizio infestazione, prima del rilascio degli artropodi utili",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 0,75 l/ha",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "pari a 75-90 ml/hl",
+     "min": 75,
+     "max": 90,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "1 giorno per pomodoro, melanzana, peperone e cucurbitacee.",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 interventi per ciclo di coltivazione.",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "I trattamenti devono essere eseguiti con un intervallo minimo di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017502-00006",
+   "coltura": "Lattughe e insalate (compresi prodotti baby leaf) (in campo e in serra)",
+   "colture": [
+    "lattuga",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "Afidi (Nasonovia ribisnigri, Aphis gossypii, Aphis fabae)",
+   "epoca": "inizio infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 0,6 l/ha",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "pari a 75-90 ml/hl",
+     "min": 75,
+     "max": 90,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "2 giorni prima della raccolta di lattughe e altre insalate (compresi prodotti baby leaf)",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 interventi per ciclo di coltivazione.",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "I trattamenti devono essere eseguiti con un intervallo minimo di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017502-00007",
+   "coltura": "Spinaci e simili (in campo e in serra)",
+   "colture": [
+    "spinacio",
+    "bietola da costa",
+    "bietola da foglia"
+   ],
+   "gruppo": "spinaci e simili",
+   "avversita": "Afidi (Nasonovia ribisnigri, Aphis gossypii, Aphis fabae)",
+   "epoca": "inizio infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 0,6 l/ha",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "pari a 75-90 ml/hl",
+     "min": 75,
+     "max": 90,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "2 giorni prima della raccolta di lattughe e altre insalate (compresi prodotti baby leaf), spinaci e simili",
+     "giorni": 2,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 2 interventi per ciclo di coltivazione.",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "I trattamenti devono essere eseguiti con un intervallo minimo di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  }
+ ],
+ "titolare": "ALBAUGH TKI D.O.O",
+ "data_etichetta": "19/02/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17502",
+ "etichetta_id": "44180",
+ "data_download": "2026-12-18"
+}

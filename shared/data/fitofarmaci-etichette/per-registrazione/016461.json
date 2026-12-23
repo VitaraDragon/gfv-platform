@@ -1,0 +1,538 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016461",
+ "nome_prodotto": "CENTURION 240 NEO",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016461-00001",
+   "coltura": "Erba medica",
+   "colture": [
+    "erba medica"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "dalla fase di 2 foglie fino a 9 o più foglie vere e prima che l'accrescimento della coltura impedisca una adeguata penetrazione della miscela.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Erba medica: applicare CENTURION® 240 NEO alla dose di 0,5-1,0 l/ha",
+     "min": 0.5,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "40 giorni su erba medica, carota, carciofo",
+     "giorni": 40,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "In tutte le colture può essere effettuato un solo trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016461-00002",
+   "coltura": "Carciofo",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "dopo il trapianto, dalla fase di 2 foglie vere della coltura fino a inizio della levata.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Carciofo: applicare CENTURION\" 240 NEO alla dose di 0,5-1,5 l/ha",
+     "min": 0.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "40 giorni su erba medica, carota, carciofo",
+     "giorni": 40,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "In tutte le colture può essere effettuato un solo trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016461-00003",
+   "coltura": "Carota",
+   "colture": [
+    "carota"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "dalla fase di 2 foglie vere della coltura fino al raggiungimento del 50% del diametro di accrescimento della radice.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Carota: applicare CENTURION\" 240 NEO alla dose di 0,5-1,0 l/ha",
+     "min": 0.5,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "40 giorni su erba medica, carota, carciofo",
+     "giorni": 40,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "In tutte le colture può essere effettuato un solo trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016461-00004",
+   "coltura": "Cipolla",
+   "colture": [
+    "cipolla"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "dalla 2a foglia chiaramente visibile della coltura fino al 50% dell'accrescimento del bulbo.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Cipolla: applicare CENTURION\" 240 NEO alla dose di 0,75-1,0 l/ha",
+     "min": 0.75,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "56 giorni su patata e su cipolla",
+     "giorni": 56,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "In tutte le colture può essere effettuato un solo trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016461-00005",
+   "coltura": "Riso",
+   "colture": [
+    "riso"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "in pre-semina. L'applicazione deve essere effettuata almeno 3 giorni prima della semina del riso.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Riso: applicare CENTURION\" 240 NEO alla dose di 0,75 l/ha.",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "CENTURION* 240 NEO è destinato ad essere utilizzato una sola volta a stagione in pre-semina.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016461-00006",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "dalla fase di dormienza fino a pre-raccolta.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Vite: applicare CENTURION\" 240 NEO alla dose di l,O- 1,5 l/ha",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "21 giorni su vite, spinacio, bietole da foglia e da costa.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "In tutte le colture può essere effettuato un solo trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016461-00007",
+   "coltura": "Soia",
+   "colture": [
+    "soia"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "dalla fase di 2 foglie fino a 9 o più foglie vere e prima che l'accrescimento della coltura impedisca una adeguata penetrazione della miscela.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Soia: applicare CENTURION®240 NEO alla dose di 0,75-1,25 l/ha",
+     "min": 0.75,
+     "max": 1.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 giorni su soia e barbabietola da zucchero e da foraggio",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "In tutte le colture può essere effettuato un solo trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016461-00008",
+   "coltura": "Barbabietola da zucchero e da foraggio",
+   "colture": [
+    "barbabietola da zucchero",
+    "barbabietola da foraggio"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "dalla fase di 2 foglie vere della coltura e idealmente prima che l'accrescimento della coltura impedisca una adeguata penetrazione della miscela.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Barbabietola da zucchero e da foraggio: CENTURION\" 240 NEO può essere applicato alla dose di 1,0 - 1,5 l/ha",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 giorni su soia e barbabietola da zucchero e da foraggio",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "In tutte le colture può essere effettuato un solo trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016461-00009",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "dalla fase di 2 foglie vere della coltura fino quando la vegetazione copre il 30% del terreno e prima che l'accrescimento della coltura impedisca una adeguata penetrazione della miscela.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Patata: applicare CENTURION®240 NEO alla dose di 0,75-1,5 l/ha",
+     "min": 0.75,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "56 giorni su patata e su cipolla",
+     "giorni": 56,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "In tutte le colture può essere effettuato un solo trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016461-00010",
+   "coltura": "Girasole",
+   "colture": [
+    "girasole"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "dalla fase di 2 foglie fino a 9 o più foglie vere.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Girasole: applicare CENTURION\" 240 NEO alla dose di 0,75-1,5 l/ha",
+     "min": 0.75,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: 100 giorni su girasole",
+     "giorni": 100,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "In tutte le colture può essere effettuato un solo trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016461-00011",
+   "coltura": "Pomodoro",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "dalla fase di 2 foglie fino a 9 o più foglie vere.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Pomodoro: applicare CENTURION\" 240 NEO alla dose di 0,75-1,5 l/ha",
+     "min": 0.75,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 giorni su pomodoro",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "In tutte le colture può essere effettuato un solo trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016461-00012",
+   "coltura": "Spinacio, Bietole da foglia e da costa",
+   "colture": [
+    "spinacio",
+    "bietola da foglia",
+    "bietola da costa"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "distribuire dalla fase di 2 foglie vere in funzione dello stadio di sviluppo delle infestanti.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Spinacio, Bietole da foglia e da costa | 0,75",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "21 giorni su vite, spinacio, bietole da foglia e da costa.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "In tutte le colture può essere effettuato un solo trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ARYSTA LIFESCIENCE S.A.S.",
+ "data_etichetta": "17/09/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16461",
+ "etichetta_id": "47217",
+ "data_download": "2026-11-26"
+}

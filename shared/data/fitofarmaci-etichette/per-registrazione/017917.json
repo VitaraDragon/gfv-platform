@@ -1,0 +1,862 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017917",
+ "nome_prodotto": "ZORIONA",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017917-00001",
+   "coltura": "Frumento",
+   "colture": [
+    "frumento"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe graminis), Ruggini (Puccinia striiformis, Puccinia recondita) Septoria (Septoria spp.)",
+   "epoca": "il primo entro la fase di fine levata ed il secondo prima della fine della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 1 L/ha distribuito con un volume di acqua di 200-400 litri per ettaro.",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "35 per frumento, orzo, fava, piselli da granella.",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 2 trattamenti all’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad un intervallo di almeno 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017917-00002",
+   "coltura": "Orzo",
+   "colture": [
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe graminis), Ruggini (Puccinia spp.), Striatura bruna dell’orzo (Helminthosporium graminea)",
+   "epoca": "il primo entro la fase di fine levata ed il secondo prima della fine della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 1 L/ha, impiegando un volume di acqua di 200-400 litri per ettaro.",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "35 per frumento, orzo, fava, piselli da granella.",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 2 trattamenti all’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad un intervallo di almeno 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017917-00003",
+   "coltura": "Riso",
+   "colture": [
+    "riso"
+   ],
+   "gruppo": null,
+   "avversita": "Piriculariosi o Brusone del riso (Pyricularia orizae) e Elmintosporiosi (Helminthosporium spp.)",
+   "epoca": "intervenire tra la fase di botticella e la fase di fine spigatura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 1 L/ha distribuiti con un volume di acqua di 200-400 litri per ettaro.",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "28 giorni prima della raccolta per riso",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando un solo trattamento/anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017917-00004",
+   "coltura": "Cucurbitacee a buccia non commestibile: Melone, Zucca e Cocomero (in serra)",
+   "colture": [
+    "melone",
+    "zucca",
+    "cocomero"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Sphaerotheca fuliginea)",
+   "epoca": "a partire dalla fioritura al manifestarsi delle condizioni favorevoli allo sviluppo della malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 0,8 L di prodotto/ha distribuiti con 500-1000 L/ha.",
+     "min": 0.8,
+     "max": 0.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per zucchino, cetriolo, cetriolino, melone, cocomero, zucca, pomodoro, peperone e melanzana",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 3 applicazioni per anno",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di circa 10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017917-00005",
+   "coltura": "Cucurbitacee a buccia non commestibile: Melone, Zucca e Cocomero (in campo)",
+   "colture": [
+    "melone",
+    "zucca",
+    "cocomero"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Sphaerotheca fuliginea)",
+   "epoca": "a partire dalla fioritura al manifestarsi delle condizioni favorevoli allo sviluppo della malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 0,8-1 L di prodotto/ha distribuiti con 300-600 L/ha.",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per zucchino, cetriolo, cetriolino, melone, cocomero, zucca, pomodoro, peperone e melanzana",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 2 applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di circa 10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017917-00006",
+   "coltura": "Cucurbitacee a buccia commestibile: Zucchino, Cetriolo, Cetriolino (in serra)",
+   "colture": [
+    "zucchino",
+    "cetriolo",
+    "cetriolino"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Sphaerotheca fuliginea)",
+   "epoca": "a partire dalla fioritura al manifestarsi delle condizioni favorevoli allo sviluppo della malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 0,8 L di prodotto/ha distribuiti con 500-1000 L/ha.",
+     "min": 0.8,
+     "max": 0.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per zucchino, cetriolo, cetriolino, melone, cocomero, zucca, pomodoro, peperone e melanzana",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 3 applicazioni per anno",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di circa 10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017917-00007",
+   "coltura": "Pomodoro, Melanzana (in serra)",
+   "colture": [
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Leveillula taurica)",
+   "epoca": "a partire dalla fioritura al manifestarsi delle condizioni favorevoli allo sviluppo della malattia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose 0,8 L di prodotto/ha distribuiti con 500-1000 L/ha.",
+     "min": 0.8,
+     "max": 0.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per zucchino, cetriolo, cetriolino, melone, cocomero, zucca, pomodoro, peperone e melanzana",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 2 applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di circa 10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017917-00008",
+   "coltura": "Peperone (in serra)",
+   "colture": [
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Leveillula taurica)",
+   "epoca": "a partire dall’inizio della fioritura fino in prossimità della raccolta (BBCH 51-89)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose 0,8-1 L di prodotto/ha distribuiti con 300-600 L/ha",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per zucchino, cetriolo, cetriolino, melone, cocomero, zucca, pomodoro, peperone e melanzana",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 2 applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 10 giorni.",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017917-00009",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "alternaria (Alternaria solani)",
+   "epoca": "a partire dalla fase di bottoni fiorali (BBCH 51-85)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose 0,5 L di prodotto/ha distribuiti con 200-1000 L/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima della raccolta per patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 2 applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017917-00010",
+   "coltura": "Cavoli a infiorescenza (cavoli broccoli, cavolfiori)",
+   "colture": [
+    "cavolo broccolo",
+    "cavolfiore"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora (Peronospora parasitica)",
+   "epoca": "durante lo sviluppo vegetativo della parte commestibile (BBCH 41-48)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose 0,8-1 L di prodotto/ha distribuiti con 300-600 L/ha",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima della raccolta per cavoli a infiorescenza",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 2 applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 10 giorni.",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017917-00011",
+   "coltura": "Lattughe e insalate (dolcetta, lattughe, scarola/indivia a foglie larghe, crescione e altri germogli e gemme, barbarea, rucola, senape juncea, prodotti baby leaf comprese le brassicacee)",
+   "colture": [
+    "lattuga",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "peronospora (Bremia lactucae)",
+   "epoca": "durante lo sviluppo vegetativo della parte commestibile (BBCH 41-48)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose 0,8-1 L di prodotto/ha distribuiti con 300-600 L/ha",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima della raccolta per patata, lattughe e insalate",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 2 applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 10 giorni.",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "017917-00012",
+   "coltura": "Piselli (piselli da granella, piselli freschi)",
+   "colture": [
+    "pisello"
+   ],
+   "gruppo": null,
+   "avversita": "antracnosi (Ascochyta pisi) e ruggine (Uromyces pisi)",
+   "epoca": "dalla fase di 7° foglia distesa fino a che il baccello ha raggiunto il 20% della dimensione finale (BBCH 17-72)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose 0,8-1 L di prodotto/ha distribuiti con 150-800 L/ha",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima della raccolta per cavoli a infiorescenza, fagiolino, piselli freschi",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": "piselli freschi"
+    },
+    {
+     "pagina": 2,
+     "citazione": "35 per frumento, orzo, fava, piselli da granella.",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": "piselli da granella"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 2 applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 10 giorni.",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017917-00013",
+   "coltura": "Fava, fagiolino",
+   "colture": [
+    "fava",
+    "fagiolino"
+   ],
+   "gruppo": null,
+   "avversita": "antracnosi (Ascochyta fabae) e ruggine (Uromyces appendiculatus)",
+   "epoca": "dalla fase di formazione getti laterali fino a che i baccelli hanno raggiunto le dimensioni finali (BBCH 20-79)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose 0,8-1 L di prodotto/ha distribuiti con 150-800 L/ha",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni prima della raccolta per cavoli a infiorescenza, fagiolino, piselli freschi",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": "fagiolino"
+    },
+    {
+     "pagina": 2,
+     "citazione": "35 per frumento, orzo, fava, piselli da granella.",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": "fava"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo 2 applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 10 giorni.",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017917-00014",
+   "coltura": "Colza",
+   "colture": [
+    "colza"
+   ],
+   "gruppo": null,
+   "avversita": "alternaria (Alternaria brassicae)",
+   "epoca": "da inizio a poco prima della fine fioritura (BBCH 60-67)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose 1 L di prodotto/ha distribuito con 200-400 L/ha",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "21 giorni prima della raccolta per colza",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo 2 applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 10 giorni.",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017917-00015",
+   "coltura": "Cachi",
+   "colture": [
+    "kaki"
+   ],
+   "gruppo": null,
+   "avversita": "maculatura fogliare del cachi (Mycosphaerella nawae)",
+   "epoca": "durante la fioritura (BBCH 60-69)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose 0,8-1 L di prodotto/ha distribuiti con 500-1000 L/ha",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo 2 applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 10 giorni.",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017917-00016",
+   "coltura": "Carciofo",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Leveillula taurica)",
+   "epoca": "da inizio sviluppo foglie (10% della massa totale) a inizio allungamento dello stelo (BBCH 41-55)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose 0,8-1 L di prodotto/ha distribuiti con 300-600 L/ha",
+     "min": 0.8,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima della raccolta per patata, lattughe e insalate, carciofo",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo 2 applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 10 giorni.",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "LAINCO S.A.",
+ "data_etichetta": "01/08/2023",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17917",
+ "etichetta_id": "41391",
+ "data_download": "2026-12-15"
+}

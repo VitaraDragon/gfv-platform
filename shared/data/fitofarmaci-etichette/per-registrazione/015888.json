@@ -1,0 +1,323 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "015888",
+ "nome_prodotto": "AZOX 25 SC",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "015888-00001",
+   "coltura": "Frumento",
+   "colture": [
+    "frumento"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe graminis), Ruggini (Puccinia striiformis, Puccinia recondita), Septoria (Septoria spp.)",
+   "epoca": "il primo entro la fase di fine levata e il secondo prima della fine della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 1 l/ha distribuito con un volume di acqua di 200-400 litri per ettaro.",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "35 per frumento e orzo.",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 2 trattamenti all’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "a un intervallo di almeno 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015888-00002",
+   "coltura": "Orzo",
+   "colture": [
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe graminis), Ruggini (Puccinia spp.), Striatura bruna dell’orzo (Helminthosporium graminea)",
+   "epoca": "il primo entro la fase di fine levata e il secondo prima della fine della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 1 l/ha, impiegando un volume di acqua di 200-400 litri per ettaro.",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "35 per frumento e orzo.",
+     "giorni": 35,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 2 trattamenti all’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "a un intervallo di almeno 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015888-00003",
+   "coltura": "Riso",
+   "colture": [
+    "riso"
+   ],
+   "gruppo": null,
+   "avversita": "Piriculariosi o Brusone del riso (Pyricularia orizae), Elmintosporiosi (Helminthosporium spp.)",
+   "epoca": "intervenire tra la fase di botticella e la fase di fine spigatura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 1 l/ha distribuiti con un volume di acqua di 200-400 litri per ettaro.",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "28 giorni prima della raccolta per riso",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando un solo trattamento/anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015888-00004",
+   "coltura": "Cucurbitacee a buccia non commestibile: Melone, Zucca e Cocomero",
+   "colture": [
+    "melone",
+    "zucca",
+    "cocomero"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Sphaerotheca fuliginea)",
+   "epoca": "iniziando gli interventi a partire dalla fioritura al manifestarsi delle condizioni favorevoli allo sviluppo della malattia e proseguendoli ad intervalli di circa 10 giorni fino in prossimità della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 0,8 l di prodotto/ha distribuiti con 500-1000 l/ha.",
+     "min": 0.8,
+     "max": 0.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per zucchino, cetriolo, cetriolino, melone, cocomero, zucca e pomodoro in serra",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 3 applicazioni per anno",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "proseguendoli ad intervalli di circa 10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015888-00005",
+   "coltura": "Cucurbitacee a buccia commestibile: Zucchino, Cetriolo, Cetriolino (in serra)",
+   "colture": [
+    "zucchino",
+    "cetriolo",
+    "cetriolino"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Sphaerotheca fuliginea)",
+   "epoca": "iniziando gli interventi a partire dalla fioritura al manifestarsi delle condizioni favorevoli allo sviluppo della malattia e proseguendoli a intervalli di circa 10 giorni fino in prossimità della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 0,8 l di prodotto/ha distribuiti con 500-1000 l/ha.",
+     "min": 0.8,
+     "max": 0.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per zucchino, cetriolo, cetriolino, melone, cocomero, zucca e pomodoro in serra",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 3 applicazioni per anno",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "proseguendoli a intervalli di circa 10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015888-00006",
+   "coltura": "Pomodoro (in serra)",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Leveillula taurica)",
+   "epoca": "iniziando gli interventi a partire dalla fioritura al manifestarsi delle condizioni favorevoli allo sviluppo della malattia e proseguendoli a intervalli di circa 10 giorni fino in prossimità della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose 0,8 l di prodotto/ha distribuiti con 500-1000 l/ha.",
+     "min": 0.8,
+     "max": 0.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta per zucchino, cetriolo, cetriolino, melone, cocomero, zucca e pomodoro in serra",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 2 applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "proseguendoli a intervalli di circa 10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ASCENZA AGRO S.A.",
+ "data_etichetta": "25/12/2021",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 15888",
+ "etichetta_id": "38175",
+ "data_download": "2026-12-18"
+}

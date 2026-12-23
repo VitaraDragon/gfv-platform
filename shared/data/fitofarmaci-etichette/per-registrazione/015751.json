@@ -1,0 +1,327 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "015751",
+ "nome_prodotto": "VITENE TRIPLO R",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "015751-00001",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Plasmopara viticola",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "400-450 g/hl (4-4,5 kg/ha)*",
+     "min": 4,
+     "max": 4.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "400-450 g/hl (4-4,5 kg/ha)*",
+     "min": 400,
+     "max": 450,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "40 giorni prima della raccolta per Vite;",
+     "giorni": 40,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 4 trattamenti per anno.",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "Su cultivar che possono mostrare sensibilità su foglia (es. Moscato) effettuare un numero massimo di tre interventi all’anno.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "su cultivar che possono mostrare sensibilità su foglia (es. Moscato)"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Il prodotto può essere impiegato con modalità preventive a intervalli di 10-12 giorni.",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015751-00002",
+   "coltura": "POMODORO",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Phytophthora infestans",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "400-450 g/hl (4-4,5 kg/ha)*",
+     "min": 4,
+     "max": 4.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "400-450 g/hl (4-4,5 kg/ha)*",
+     "min": 400,
+     "max": 450,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "20 giorni prima della raccolta per Pomodoro, Patata.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 4 trattamenti per anno.",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Il prodotto può essere impiegato con modalità preventive a intervalli di 10-12 giorni.",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015751-00003",
+   "coltura": "POMODORO",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Alternaria solani",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "400-450 g/hl (4-4,5 kg/ha)*",
+     "min": 4,
+     "max": 4.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "400-450 g/hl (4-4,5 kg/ha)*",
+     "min": 400,
+     "max": 450,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "20 giorni prima della raccolta per Pomodoro, Patata.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 4 trattamenti per anno.",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Il prodotto può essere impiegato con modalità preventive a intervalli di 10-12 giorni.",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015751-00004",
+   "coltura": "PATATA",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Phytophthora infestans",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "400-450 g/hl (4-4,5 kg/ha)*",
+     "min": 4,
+     "max": 4.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "400-450 g/hl (4-4,5 kg/ha)*",
+     "min": 400,
+     "max": 450,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "20 giorni prima della raccolta per Pomodoro, Patata.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 4 trattamenti per anno.",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Il prodotto può essere impiegato con modalità preventive a intervalli di 10-12 giorni.",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015751-00005",
+   "coltura": "PATATA",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Alternaria solani",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "400-450 g/hl (4-4,5 kg/ha)*",
+     "min": 4,
+     "max": 4.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "400-450 g/hl (4-4,5 kg/ha)*",
+     "min": 400,
+     "max": 450,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "20 giorni prima della raccolta per Pomodoro, Patata.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 4 trattamenti per anno.",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Il prodotto può essere impiegato con modalità preventive a intervalli di 10-12 giorni.",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SIPCAM OXON S.P.A.",
+ "data_etichetta": "Etichetta 2 del 12/06/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 15751",
+ "etichetta_id": "46501",
+ "data_download": "2026-12-15"
+}

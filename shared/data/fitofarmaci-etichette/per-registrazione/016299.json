@@ -1,0 +1,267 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016299",
+ "nome_prodotto": "PASSAT® SL",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016299-00001",
+   "coltura": "Fagiolo, fagiolino, fava e favino",
+   "colture": [
+    "fagiolo",
+    "fagiolino",
+    "fava",
+    "favino"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti dicotiledoni",
+   "epoca": "post-emergenza precoce, quando la coltura ha raggiunto lo stadio di 2a foglia trifogliata",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "una sola applicazione alla dose di 1,25 L/ha",
+     "min": 1.25,
+     "max": 1.25,
+     "unita": "l/ha",
+     "condizione": "applicazione singola"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure due applicazioni a 0.62 L/ha",
+     "min": 0.62,
+     "max": 0.62,
+     "unita": "l/ha",
+     "condizione": "due applicazioni"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "una sola applicazione alla dose di 1,25 L/ha",
+     "numero": 1,
+     "periodo": "",
+     "condizione": "applicazione singola"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure due applicazioni a 0.62 L/ha",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "due applicazioni"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo minimo fra le applicazioni: 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016299-00002",
+   "coltura": "Pisello",
+   "colture": [
+    "pisello"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti dicotiledoni",
+   "epoca": "post-emergenza precoce, quando la coltura ha raggiunto lo stadio di 2-3 foglie vere",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "una sola applicazione alla dose di 1,25 L/ha",
+     "min": 1.25,
+     "max": 1.25,
+     "unita": "l/ha",
+     "condizione": "applicazione singola"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure due applicazioni a 0.62 L/ha",
+     "min": 0.62,
+     "max": 0.62,
+     "unita": "l/ha",
+     "condizione": "due applicazioni"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "una sola applicazione alla dose di 1,25 L/ha",
+     "numero": 1,
+     "periodo": "",
+     "condizione": "applicazione singola"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure due applicazioni a 0.62 L/ha",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "due applicazioni"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo minimo fra le applicazioni: 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016299-00003",
+   "coltura": "Erba medica",
+   "colture": [
+    "erba medica"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti dicotiledoni",
+   "epoca": "in primavera dopo che la coltura è ben insediata, ossia dal secondo anno d’impianto in poi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "una sola applicazione alla dose di 1,25 L/ha",
+     "min": 1.25,
+     "max": 1.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "una sola applicazione alla dose di 1,25 L/ha",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016299-00004",
+   "coltura": "Soia",
+   "colture": [
+    "soia"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti dicotiledoni",
+   "epoca": "post-emergenza precoce, quando la coltura ha raggiunto lo stadio di 1° foglia trifogliata",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "una sola applicazione alla dose di 1,875 L/ha",
+     "min": 1.875,
+     "max": 1.875,
+     "unita": "l/ha",
+     "condizione": "applicazione singola"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure due applicazioni a 0.95 L/ha",
+     "min": 0.95,
+     "max": 0.95,
+     "unita": "l/ha",
+     "condizione": "due applicazioni"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "una sola applicazione alla dose di 1,875 L/ha",
+     "numero": 1,
+     "periodo": "",
+     "condizione": "applicazione singola"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure due applicazioni a 0.95 L/ha",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "due applicazioni"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo minimo fra le applicazioni: 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016299-00005",
+   "coltura": "Trifoglio da seme",
+   "colture": [
+    "trifoglio"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti",
+   "epoca": "dall’inizio della fase fenologica di formazione dei germogli laterali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "una sola applicazione alla dose di 1,25 L/ha",
+     "min": 1.25,
+     "max": 1.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "una sola applicazione alla dose di 1,25 L/ha",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BASF AGRICULTURAL SOLUTIONS ITALY S.R.L.",
+ "data_etichetta": "22/06/2026",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16299",
+ "etichetta_id": "46568",
+ "data_download": "2026-11-23"
+}

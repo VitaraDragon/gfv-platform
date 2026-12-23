@@ -1,0 +1,263 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "012090",
+ "nome_prodotto": "MICROSED GEO",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "012090-00001",
+   "coltura": "BARBABIETOLA DA ZUCCHERO",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes spp., Chaetocnema tibialis, Atomaria linearis, Scutigerella immaculata, Tipula spp.",
+   "epoca": "alla semina",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "BARBABIETOLA DA ZUCCHERO: contro Agriotes spp., Chaetocnema tibialis, Atomaria linearis, Scutigerella immaculata, Tipula spp.: 12-15 kg/ha alla semina.",
+     "min": 12,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012090-00002",
+   "coltura": "FRUMENTO",
+   "colture": [
+    "frumento"
+   ],
+   "gruppo": null,
+   "avversita": "Bibio hortulanus, Hylemya spp., Scutigerella immaculata, Tipula spp.",
+   "epoca": "alla semina",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "FRUMENTO: contro Bibio hortulanus, Hylemya spp., Scutigerella immaculata, Tipula spp.: 10-12 kg/ha alla semina;",
+     "min": 10,
+     "max": 12,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012090-00003",
+   "coltura": "FRUMENTO",
+   "colture": [
+    "frumento"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes spp., Melolontha melolontha",
+   "epoca": "alla semina",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "contro Agriotes spp., Melolontha melolontha: 12-15 Kg/ha alla semina.",
+     "min": 12,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012090-00004",
+   "coltura": "MAIS, MAIS DOLCE, SORGO",
+   "colture": [
+    "mais",
+    "mais dolce",
+    "sorgo"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes spp., Agrotis spp., Diabrotica spp., Scutigerella immaculata, Tipula spp., Hylemya spp.",
+   "epoca": "alla semina",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "MAIS, MAIS DOLCE, SORGO: contro Agriotes spp., Agrotis spp., Diabrotica spp., Scutigerella immaculata, Tipula spp., Hylemya spp.: 12-15 Kg/ha alla semina.",
+     "min": 12,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012090-00005",
+   "coltura": "GIRASOLE, SOIA",
+   "colture": [
+    "girasole",
+    "soia"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes spp., Agrotis spp., Chaetocnema tibialis, Hylemya spp.",
+   "epoca": "alla semina",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "GIRASOLE, SOIA: contro Agriotes spp., Agrotis spp., Chaetocnema tibialis, Hylemya spp.: 12-15 kg/ha alla-semina.",
+     "min": 12,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012090-00006",
+   "coltura": "ORTAGGI (Pomodoro, Melanzana, Carota, Rapa, Navone, Melone, Cocomero, Cetriolo, Cavolfiore, Cavolo cappuccio, Dolcetta, Crescione e altri germogli e gemme, Barbarea, Rucola, Senape juncea, Fagiolo, Pisello, Fagiolino, Sedano, Finocchio)",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "carota",
+    "rapa",
+    "melone",
+    "cocomero",
+    "cetriolo",
+    "cavolfiore",
+    "cavolo cappuccio",
+    "dolcetta",
+    "crescione",
+    "rucola",
+    "fagiolo",
+    "pisello",
+    "fagiolino",
+    "sedano",
+    "finocchio",
+    "navone",
+    "altri germogli",
+    "altri gemme",
+    "altri barbarea",
+    "senape juncea"
+   ],
+   "gruppo": "ortaggi",
+   "avversita": "Agriotes spp., Agrotis spp., Chaetocnema tibialis, Ceutorhynchus pleurostigma, Blaniulusguttulatus, Hylemya spp., Chamaepsila rosae, Tipula spp., Melolontha melolontha, Centipeda spp",
+   "epoca": "alla semina o al trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "16-20 kg/ha alla semina o al trapianto (solo alla semina per Carota, Fagiolo, Pisello, Fagiolino, Sedano, Finocchio).",
+     "min": 16,
+     "max": 20,
+     "unita": "kg/ha",
+     "condizione": "solo alla semina per Carota, Fagiolo, Pisello, Fagiolino, Sedano, Finocchio"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012090-00007",
+   "coltura": "PATATA",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes spp.",
+   "epoca": "alla semina",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "PATATA: contro Agriotes spp.: 12-15 kg/ha alla semina.",
+     "min": 12,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "012090-00008",
+   "coltura": "TABACCO",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Agriotes spp., Agrotis spp., Tipula spp.",
+   "epoca": "alla semina o al trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "TABACCO: contro Agriotes spp., Agrotis spp., Tipula spp.: 12-15 kg/ha alla semina o al trapianto.",
+     "min": 12,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "EURO TSA S.R.L.",
+ "data_etichetta": "13/01/2023",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 12090",
+ "etichetta_id": "40046",
+ "data_download": "2026-11-23"
+}

@@ -1,0 +1,126 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "015199",
+ "nome_prodotto": "SAKURA®",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "015199-00001",
+   "coltura": "FRUMENTO (Duro e Tenero)",
+   "colture": [
+    "frumento duro",
+    "frumento tenero"
+   ],
+   "gruppo": null,
+   "avversita": "Fusariosi (Fusarium spp)",
+   "epoca": "da inizio levata alla fioritura (dalla fine della spigatura alla fioritura per fusariosi della spiga)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "FRUMENTO (Duro e Tenero): intervenire alla dose di 1,2 litri per ettaro contro Fusariosi (Fusarium spp)",
+     "min": 1.2,
+     "max": 1.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Usare il prodotto una sola volta per anno sospendendo il trattamento all’inizio della fioritura.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015199-00002",
+   "coltura": "FRUMENTO (Duro e Tenero)",
+   "colture": [
+    "frumento duro",
+    "frumento tenero"
+   ],
+   "gruppo": null,
+   "avversita": "Ruggini (Puccinia spp.)",
+   "epoca": "da inizio levata alla fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "FRUMENTO (Duro e Tenero): intervenire alla dose di 1,2 litri per ettaro contro Fusariosi (Fusarium spp), Ruggini (Puccinia spp.)",
+     "min": 1.2,
+     "max": 1.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Usare il prodotto una sola volta per anno sospendendo il trattamento all’inizio della fioritura.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015199-00003",
+   "coltura": "FRUMENTO (Duro e Tenero)",
+   "colture": [
+    "frumento duro",
+    "frumento tenero"
+   ],
+   "gruppo": null,
+   "avversita": "Septoria (Septoria spp.)",
+   "epoca": "da inizio levata alla fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "FRUMENTO (Duro e Tenero): intervenire alla dose di 1,2 litri per ettaro contro Fusariosi (Fusarium spp), Ruggini (Puccinia spp.), Septoria (Septoria spp.)",
+     "min": 1.2,
+     "max": 1.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Usare il prodotto una sola volta per anno sospendendo il trattamento all’inizio della fioritura.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "NUFARM ITALIA S.R.L.",
+ "data_etichetta": "13/06/2026",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 15199",
+ "etichetta_id": "46289",
+ "data_download": "2026-11-24"
+}

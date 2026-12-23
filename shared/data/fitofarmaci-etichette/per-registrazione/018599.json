@@ -1,0 +1,68 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018599",
+ "nome_prodotto": "IBISCO® VIT",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018599-00001",
+   "coltura": "VITE (DA VINO E DA TAVOLA)",
+   "colture": [
+    "vite da vino",
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Uncinula necator)",
+   "epoca": "dal germogliamento (BBCH 05) fino a invaiatura-preraccolta (BBCH 89)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "impiegando il prodotto alla dose di 2 -3 litri/ha ad intervalli di 7-8 giorni",
+     "min": 2,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Periodo di sicurezza: 0 giorni per tutte le colture in etichetta",
+     "giorni": 0,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Sono ammessi al massimo 8 trattamenti/anno nel periodo compreso dal germogliamento (BBCH 05) fino a invaiatura-preraccolta (BBCH 89).",
+     "numero": 8,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "impiegando il prodotto alla dose di 2 -3 litri/ha ad intervalli di 7-8 giorni",
+     "min": 7,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "GOWAN ITALIA S.R.L.",
+ "data_etichetta": "06/06/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18599",
+ "etichetta_id": "44844",
+ "data_download": "2026-12-22"
+}

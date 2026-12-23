@@ -1,0 +1,103 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016285",
+ "nome_prodotto": "KALIMBA",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016285-00001",
+   "coltura": "Mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti dicotiledoni",
+   "epoca": "in post-emergenza della coltura, quando non ha ancora superato l'altezza di 40 cm, solitamente tra la 2° e la 8° foglia vera, corrispondente alla fase BBCH 12-18",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Mais: 0,6-0,75 L/ha, in post-emergenza della coltura, quando non ha ancora superato l'altezza di 40 cm",
+     "min": 0.6,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "È possibile effettuare un solo trattamento per ciclo colturale.",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016285-00002",
+   "coltura": "Sorgo",
+   "colture": [
+    "sorgo"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti dicotiledoni",
+   "epoca": "in post-emergenza della coltura, solitamente tra la 2° e la 5° foglia vera, corrispondente alla fase BBCH 12-15",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Sorgo: 0,35-0.4 l/Ha in post-emergenza della coltura, solitamente tra la 2° e la 5° foglia vera",
+     "min": 0.35,
+     "max": 0.4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "È possibile effettuare un solo trattamento per ciclo colturale.",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "GHARDA CHEMICALS EUROPE LTD",
+ "data_etichetta": "01/05/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16285",
+ "etichetta_id": "46150",
+ "data_download": "2026-11-27"
+}

@@ -1,0 +1,997 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016833",
+ "nome_prodotto": "PANTOX 360 SUPER™",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016833-00001",
+   "coltura": "AGRUMI",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "infestanti graminacee e dicotiledoni annuali e perenni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp. (coda di topo), Avena spp. (avena selvatica), Hordeum murinum (orzo selvatico), Lolium spp. (loietto)",
+     "min": 1.5,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "infestanti sensibili"
+    },
+    {
+     "pagina": 1,
+     "citazione": "4 - 5 L/ha: Agropyron repens (agropiro), Carex spp. (carice), Cirsium spp. (stoppione)",
+     "min": 4,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "infestanti mediamente resistenti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "5 – 6,33 L/ha: Alisma spp. (mestolaccio), Asfodelus spp. (asfodelo), Butomus spp. (fiorone)",
+     "min": 5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": "infestanti resistenti"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non superare il numero massimo di 3 trattamenti alla dose di 4 L/ha",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "alla dose di 4 L/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure di 2 trattamenti alla dose di 6 L/ha in frutteti, vigneti e in aree non destinate alle colture agrarie.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "alla dose di 6 L/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "016833-00002",
+   "coltura": "POMACEE (MELO, PERO)",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "infestanti graminacee e dicotiledoni annuali e perenni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp. (coda di topo), Avena spp. (avena selvatica)",
+     "min": 1.5,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "infestanti sensibili"
+    },
+    {
+     "pagina": 1,
+     "citazione": "4 - 5 L/ha: Agropyron repens (agropiro), Carex spp. (carice)",
+     "min": 4,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "infestanti mediamente resistenti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "5 – 6,33 L/ha: Alisma spp. (mestolaccio), Asfodelus spp. (asfodelo)",
+     "min": 5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": "infestanti resistenti"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non superare il numero massimo di 3 trattamenti alla dose di 4 L/ha",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "alla dose di 4 L/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure di 2 trattamenti alla dose di 6 L/ha in frutteti, vigneti e in aree non destinate alle colture agrarie.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "alla dose di 6 L/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016833-00003",
+   "coltura": "NOCE",
+   "colture": [
+    "noce"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti graminacee e dicotiledoni annuali e perenni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp.",
+     "min": 1.5,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "infestanti sensibili"
+    },
+    {
+     "pagina": 1,
+     "citazione": "4 - 5 L/ha: Agropyron repens",
+     "min": 4,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "infestanti mediamente resistenti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "5 – 6,33 L/ha: Alisma spp.",
+     "min": 5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": "infestanti resistenti"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non superare il numero massimo di 3 trattamenti alla dose di 4 L/ha",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "alla dose di 4 L/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure di 2 trattamenti alla dose di 6 L/ha in frutteti, vigneti e in aree non destinate alle colture agrarie.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "alla dose di 6 L/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016833-00004",
+   "coltura": "NOCCIOLO",
+   "colture": [
+    "nocciolo"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti graminacee e dicotiledoni annuali e perenni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp.",
+     "min": 1.5,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "infestanti sensibili"
+    },
+    {
+     "pagina": 1,
+     "citazione": "4 - 5 L/ha: Agropyron repens",
+     "min": 4,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "infestanti mediamente resistenti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "5 – 6,33 L/ha: Alisma spp.",
+     "min": 5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": "infestanti resistenti"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non superare il numero massimo di 3 trattamenti alla dose di 4 L/ha",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "alla dose di 4 L/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure di 2 trattamenti alla dose di 6 L/ha in frutteti, vigneti e in aree non destinate alle colture agrarie.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "alla dose di 6 L/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016833-00005",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti graminacee e dicotiledoni annuali e perenni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp.",
+     "min": 1.5,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "infestanti sensibili"
+    },
+    {
+     "pagina": 1,
+     "citazione": "4 - 5 L/ha: Agropyron repens",
+     "min": 4,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "infestanti mediamente resistenti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "5 – 6,33 L/ha: Alisma spp.",
+     "min": 5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": "infestanti resistenti"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non superare il numero massimo di 3 trattamenti alla dose di 4 L/ha",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "alla dose di 4 L/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure di 2 trattamenti alla dose di 6 L/ha in frutteti, vigneti e in aree non destinate alle colture agrarie.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "alla dose di 6 L/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016833-00006",
+   "coltura": "OLIVO",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti graminacee e dicotiledoni annuali e perenni",
+   "epoca": "nella preparazione delle piazzole",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare il prodotto fino a 6 L/ha almeno 7 giorni prima dell’inizio della raccolta",
+     "min": 6,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": "olivo da olio nella preparazione delle piazzole"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti per il diserbo dell’olivo da olio sospendere le applicazioni 7 giorni prima della raccolta.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "olivo da olio"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non superare il numero massimo di 3 trattamenti alla dose di 4 L/ha",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "alla dose di 4 L/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure di 2 trattamenti alla dose di 6 L/ha in frutteti, vigneti e in aree non destinate alle colture agrarie.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "alla dose di 6 L/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016833-00007",
+   "coltura": "DRUPACEE (ALBICOCCO, CILIEGIO, NETTARINE, PESCO e SUSINE)",
+   "colture": [
+    "albicocco",
+    "ciliegio",
+    "nettarina",
+    "pesco",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "infestanti graminacee e dicotiledoni annuali e perenni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp.",
+     "min": 1.5,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "infestanti sensibili"
+    },
+    {
+     "pagina": 1,
+     "citazione": "4 - 5 L/ha: Agropyron repens",
+     "min": 4,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "infestanti mediamente resistenti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "5 – 6,33 L/ha: Alisma spp.",
+     "min": 5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": "infestanti resistenti"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non superare il numero massimo di 3 trattamenti alla dose di 4 L/ha",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "alla dose di 4 L/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure di 2 trattamenti alla dose di 6 L/ha in frutteti, vigneti e in aree non destinate alle colture agrarie.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "alla dose di 6 L/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016833-00008",
+   "coltura": "MANDORLO",
+   "colture": [
+    "mandorlo"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti graminacee e dicotiledoni annuali e perenni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp.",
+     "min": 1.5,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "infestanti sensibili"
+    },
+    {
+     "pagina": 1,
+     "citazione": "4 - 5 L/ha: Agropyron repens",
+     "min": 4,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "infestanti mediamente resistenti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "5 – 6,33 L/ha: Alisma spp.",
+     "min": 5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": "infestanti resistenti"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non superare il numero massimo di 3 trattamenti alla dose di 4 L/ha",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "alla dose di 4 L/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure di 2 trattamenti alla dose di 6 L/ha in frutteti, vigneti e in aree non destinate alle colture agrarie.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "alla dose di 6 L/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016833-00009",
+   "coltura": "ACTINIDIA",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti graminacee e dicotiledoni annuali e perenni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp.",
+     "min": 1.5,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "infestanti sensibili"
+    },
+    {
+     "pagina": 1,
+     "citazione": "4 - 5 L/ha: Agropyron repens",
+     "min": 4,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "infestanti mediamente resistenti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "5 – 6,33 L/ha: Alisma spp.",
+     "min": 5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": "infestanti resistenti"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non superare il numero massimo di 3 trattamenti alla dose di 4 L/ha",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "alla dose di 4 L/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure di 2 trattamenti alla dose di 6 L/ha in frutteti, vigneti e in aree non destinate alle colture agrarie.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "alla dose di 6 L/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016833-00010",
+   "coltura": "PIANTE FLORICOLE E ORNAMENTALI",
+   "colture": [
+    "ornamentali",
+    "piante floricole"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti graminacee e dicotiledoni annuali e perenni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp.",
+     "min": 1.5,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "infestanti sensibili"
+    },
+    {
+     "pagina": 1,
+     "citazione": "4 - 5 L/ha: Agropyron repens",
+     "min": 4,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "infestanti mediamente resistenti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "5 – 6,33 L/ha: Alisma spp.",
+     "min": 5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": "infestanti resistenti"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016833-00011",
+   "coltura": "FORESTALI",
+   "colture": [
+    "forestali"
+   ],
+   "gruppo": "forestali",
+   "avversita": "infestanti graminacee e dicotiledoni annuali e perenni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp.",
+     "min": 1.5,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "infestanti sensibili"
+    },
+    {
+     "pagina": 1,
+     "citazione": "4 - 5 L/ha: Agropyron repens",
+     "min": 4,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "infestanti mediamente resistenti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "5 – 6,33 L/ha: Alisma spp.",
+     "min": 5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": "infestanti resistenti"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016833-00012",
+   "coltura": "VIVAI DI PIOPPO",
+   "colture": [
+    "vivai di pioppo"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti graminacee e dicotiledoni annuali e perenni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp.",
+     "min": 1.5,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "infestanti sensibili"
+    },
+    {
+     "pagina": 1,
+     "citazione": "4 - 5 L/ha: Agropyron repens",
+     "min": 4,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "infestanti mediamente resistenti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "5 – 6,33 L/ha: Alisma spp.",
+     "min": 5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": "infestanti resistenti"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016833-00013",
+   "coltura": "ORTICOLE (CARCIOFO, POMODORO, MELANZANA, FAGIOLINO, FAVA, PISELLO)",
+   "colture": [
+    "carciofo",
+    "pomodoro",
+    "melanzana",
+    "fagiolino",
+    "fava",
+    "pisello"
+   ],
+   "gruppo": "orticole",
+   "avversita": "infestanti graminacee e dicotiledoni annuali e perenni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp.",
+     "min": 1.5,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "infestanti sensibili"
+    },
+    {
+     "pagina": 1,
+     "citazione": "4 - 5 L/ha: Agropyron repens",
+     "min": 4,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "infestanti mediamente resistenti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "5 – 6,33 L/ha: Alisma spp.",
+     "min": 5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": "infestanti resistenti"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "sospendere le appli-cazione 30 giorni prima della raccolta di piselli, fagiolini e fave",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": "piselli, fagiolini e fave"
+    },
+    {
+     "pagina": 2,
+     "citazione": "60 giorni prima della raccolta di carciofi, pomodori e melanzane.",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": "carciofi, pomodori e melanzane"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016833-00014",
+   "coltura": "ROSA",
+   "colture": [
+    "rosa"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti graminacee e dicotiledoni annuali e perenni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp.",
+     "min": 1.5,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "infestanti sensibili"
+    },
+    {
+     "pagina": 1,
+     "citazione": "4 - 5 L/ha: Agropyron repens",
+     "min": 4,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "infestanti mediamente resistenti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "5 – 6,33 L/ha: Alisma spp.",
+     "min": 5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": "infestanti resistenti"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016833-00015",
+   "coltura": "Terreni senza coltura, prima o dopo la coltivazione di FRAGOLA, ORTAGGI, BARBABIETOLA DA ZUCCHERO, FRUMENTO, ORZO, SEGALE, AVENA, MAIS, RISO, SOIA, LINO, SENAPE, COLZA, GIRASOLE, COTONE, PRATI, VIVAI",
+   "colture": [
+    "terreni senza coltura",
+    "prima",
+    "dopo la coltivazione di fragola",
+    "ortaggi",
+    "barbabietola da zucchero",
+    "frumento",
+    "orzo",
+    "segale",
+    "avena",
+    "mais",
+    "riso",
+    "soia",
+    "lino",
+    "senape",
+    "colza",
+    "girasole",
+    "cotone",
+    "prati",
+    "vivai"
+   ],
+   "gruppo": "terreni senza coltura",
+   "avversita": "infestanti emerse",
+   "epoca": "prima della semina, del trapianto, dopo il raccolto o a fine ciclo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp.",
+     "min": 1.5,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "infestanti sensibili"
+    },
+    {
+     "pagina": 1,
+     "citazione": "4 - 5 L/ha: Agropyron repens",
+     "min": 4,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "infestanti mediamente resistenti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "5 – 6,33 L/ha: Alisma spp.",
+     "min": 5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": "infestanti resistenti"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016833-00016",
+   "coltura": "USO NON AGRICOLO: aree rurali ed industriali, aree ed opere civili, sedi ferroviarie. Su argini di canali e fossi",
+   "colture": [
+    "uso non agricolo",
+    "aree rurali",
+    "aree industriali",
+    "aree",
+    "opere civili",
+    "sedi ferroviarie su argini di canali",
+    "fossi"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti graminacee e dicotiledoni annuali e perenni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1,5 - 4 L/ha: Alopecurus spp.",
+     "min": 1.5,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "infestanti sensibili"
+    },
+    {
+     "pagina": 1,
+     "citazione": "4 - 5 L/ha: Agropyron repens",
+     "min": 4,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": "infestanti mediamente resistenti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "5 – 6,33 L/ha: Alisma spp.",
+     "min": 5,
+     "max": 6.33,
+     "unita": "l/ha",
+     "condizione": "infestanti resistenti"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Arbusti 4 – 6 L/ha: Acer spp. (acero), Fraxinus spp. (frassino), Genista spp. (ginestra), Salix spp. (salice), Sambucus spp. (sambuco), Vaccinum spp. (mirtillo)",
+     "min": 4,
+     "max": 6,
+     "unita": "l/ha",
+     "condizione": "arbusti"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "non superare il numero massimo di 3 trattamenti alla dose di 4 L/ha",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": "alla dose di 4 L/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "oppure di 2 trattamenti alla dose di 6 L/ha in frutteti, vigneti e in aree non destinate alle colture agrarie.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": "alla dose di 6 L/ha"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BARCLAY CHEMICALS (R&D) LTD.",
+ "data_etichetta": "10/05/2024",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16833",
+ "etichetta_id": "42529",
+ "data_download": "2026-11-19"
+}

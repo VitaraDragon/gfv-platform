@@ -1,0 +1,785 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "008498",
+ "nome_prodotto": "FOLICUR WG",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "008498-00001",
+   "coltura": "Pomacee (melo e pero)",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "ticchiolatura (Venturia inaequalis, Venturia pirina), mal bianco del melo (Podosphaera leucotricha) e contro maculatura bruna del pero (Stemphylium vesicarium)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "dosi di 40-60 g/hl (0,4-0,6 kg/ha)",
+     "min": 0.4,
+     "max": 0.6,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "dosi di 40-60 g/hl (0,4-0,6 kg/ha)",
+     "min": 40,
+     "max": 60,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni per vite da vino, melo e pero.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Melo 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "Melo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Pero 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "Pero"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con intervallo di 7-14 giorni",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "008498-00002",
+   "coltura": "Albicocco, ciliegio, pesco e nettarino",
+   "colture": [
+    "albicocco",
+    "ciliegio",
+    "pesco",
+    "nettarina"
+   ],
+   "gruppo": null,
+   "avversita": "Monilia spp. e Botrytis cinerea",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "impiegando al massimo 1,125 kg/ha",
+     "min": 1.125,
+     "max": 1.125,
+     "unita": "kg/ha",
+     "condizione": "dose massima per trattamento"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-75 g/hl",
+     "min": 50,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per carciofo, cocomero, melone, pesco e nettarino, ciliegio, albicocco e susino",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Albicocco 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "Albicocco"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Ciliegio 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "Ciliegio"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Pesco e nettarino 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "Pesco e nettarino"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo di 7 gg",
+     "min": 7,
+     "max": 7,
+     "condizione": "trattamenti in pre-raccolta"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "008498-00003",
+   "coltura": "Albicocco, ciliegio, pesco e nettarino",
+   "colture": [
+    "albicocco",
+    "ciliegio",
+    "pesco",
+    "nettarina"
+   ],
+   "gruppo": null,
+   "avversita": "mal bianco (Sphaerotheca pannosa)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "impiegando al massimo 1,125 kg/ha",
+     "min": 1.125,
+     "max": 1.125,
+     "unita": "kg/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "50-75 g/hl",
+     "min": 50,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per carciofo, cocomero, melone, pesco e nettarino, ciliegio, albicocco e susino",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Albicocco 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "Albicocco"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Ciliegio 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "Ciliegio"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Pesco e nettarino 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "Pesco e nettarino"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "008498-00004",
+   "coltura": "Susino",
+   "colture": [
+    "susino"
+   ],
+   "gruppo": null,
+   "avversita": "Monilia spp. e Botrytis cinerea",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "impiegando al massimo 0,9 kg/ha",
+     "min": 0.9,
+     "max": 0.9,
+     "unita": "kg/ha",
+     "condizione": "dose massima per trattamento"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-75 g/hl",
+     "min": 50,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per carciofo, cocomero, melone, pesco e nettarino, ciliegio, albicocco e susino",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Susino 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo di 7 gg",
+     "min": 7,
+     "max": 7,
+     "condizione": "trattamenti in pre-raccolta"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "008498-00005",
+   "coltura": "Susino",
+   "colture": [
+    "susino"
+   ],
+   "gruppo": null,
+   "avversita": "ruggine del susino",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "impiegando al massimo 0,6 kg/ha",
+     "min": 0.6,
+     "max": 0.6,
+     "unita": "kg/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50 g/hl",
+     "min": 50,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per carciofo, cocomero, melone, pesco e nettarino, ciliegio, albicocco e susino",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Susino 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "008498-00006",
+   "coltura": "Vite da vino",
+   "colture": [
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "oidio (Uncinula necator)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(0,4 kg/ha)",
+     "min": 0.4,
+     "max": 0.4,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 40 g/hl",
+     "min": 40,
+     "max": 40,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni per vite da vino, melo e pero.",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Vite da vino 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ogni 10-14 gg",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "008498-00007",
+   "coltura": "Cereali (frumento ed orzo)",
+   "colture": [
+    "frumento",
+    "orzo"
+   ],
+   "gruppo": "cereali",
+   "avversita": "malattie del piede (Pseudocercosporella herpotrichoides, Ophiobolus graminis)",
+   "epoca": "fase di accestimento-levata",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 1 kg/ha",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Per frumento e orzo sospendere i trattamenti a fine fioritura.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "a fine fioritura",
+     "testo": "a fine fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Frumento, orzo 1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "008498-00008",
+   "coltura": "Cereali (frumento ed orzo)",
+   "colture": [
+    "frumento",
+    "orzo"
+   ],
+   "gruppo": "cereali",
+   "avversita": "oidio (Erysiphe graminis), ruggini (Puccinia spp.), (Pyrenophora teres), (Rhynchosporium secalis)",
+   "epoca": "fase di inizio levata-spigatura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 1 kg/ha",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Per frumento e orzo sospendere i trattamenti a fine fioritura.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "a fine fioritura",
+     "testo": "a fine fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Frumento, orzo 1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "008498-00009",
+   "coltura": "Cereali (frumento ed orzo)",
+   "colture": [
+    "frumento",
+    "orzo"
+   ],
+   "gruppo": "cereali",
+   "avversita": "fusariosi della spiga (Fusarium spp.)",
+   "epoca": "fase di piena fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "- contro fusariosi della spiga (Fusarium spp.) in fase di piena fioritura",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Per frumento e orzo sospendere i trattamenti a fine fioritura.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "a fine fioritura",
+     "testo": "a fine fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Frumento, orzo 1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "008498-00010",
+   "coltura": "Cereali (frumento ed orzo)",
+   "colture": [
+    "frumento",
+    "orzo"
+   ],
+   "gruppo": "cereali",
+   "avversita": "septoria (Septoria spp.)",
+   "epoca": "fase di inizio levata-spigatura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "- contro septoria (Septoria spp.) in fase di inizio levata-spigatura.",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Per frumento e orzo sospendere i trattamenti a fine fioritura.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "a fine fioritura",
+     "testo": "a fine fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Frumento, orzo 1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "008498-00011",
+   "coltura": "Tappeti erbosi",
+   "colture": [
+    "tappeti erbosi"
+   ],
+   "gruppo": "tappeti erbosi",
+   "avversita": "Microdochium nivale, Sclerotinia homeocarpa e Rhizoctonia solani",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "alle dosi di 1,5-2 kg/ha",
+     "min": 1.5,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Tappeti erbosi 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "successivamente 10-20 giorni dopo",
+     "min": 10,
+     "max": 20,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "008498-00012",
+   "coltura": "Colture orticole in pieno campo e in serra (melone, cocomero, cetriolo, zucchino, pomodoro, peperone, asparago, carciofo)",
+   "colture": [
+    "melone",
+    "cocomero",
+    "cetriolo",
+    "zucchino",
+    "pomodoro",
+    "peperone",
+    "asparago",
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "oidio (Erysiphe cichoracearum, Sphaerotheca fuliginea, Leveillula taurica)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "impiegando al massimo 0,5 kg/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 50 g/hl",
+     "min": 50,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima del raccolto per pomodoro, peperone, cetriolo e zucchino",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "pomodoro, peperone, cetriolo e zucchino"
+    },
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per carciofo, cocomero, melone",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "carciofo, cocomero, melone"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Cetriolo, zucchino, melone, cocomero asparago, carciofo 4",
+     "numero": 4,
+     "periodo": "",
+     "condizione": "cetriolo, zucchino, melone, cocomero, asparago, carciofo"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Pomodoro, peperone 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "pomodoro, peperone"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo di 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "008498-00013",
+   "coltura": "Colture orticole in pieno campo e in serra (melone, cocomero, cetriolo, zucchino, pomodoro, peperone, asparago, carciofo)",
+   "colture": [
+    "melone",
+    "cocomero",
+    "cetriolo",
+    "zucchino",
+    "pomodoro",
+    "peperone",
+    "asparago",
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "ruggini e stemfiliosi dell’asparago (Puccinia asparagi, Stemphylium vesicarium)",
+   "epoca": "dopo la raccolta dei turioni durante la stagione vegetativa",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "impiegando al massimo 0,5 kg/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 50 g/hl",
+     "min": 50,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Trattare esclusivamente dopo la raccolta dei turioni durante la stagione vegetativa.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": "dopo la raccolta dei turioni"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Cetriolo, zucchino, melone, cocomero asparago, carciofo 4",
+     "numero": 4,
+     "periodo": "",
+     "condizione": "asparago"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "intervallo di 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BAYER CROPSCIENCE S.R.L.",
+ "data_etichetta": "08/09/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 8498",
+ "etichetta_id": "46942",
+ "data_download": "2026-12-13"
+}

@@ -1,0 +1,725 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018097",
+ "nome_prodotto": "MECTINA",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018097-00001",
+   "coltura": "VITE DA VINO E DA TAVOLA",
+   "colture": [
+    "vite da vino",
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "Lobesia botrana, Eupoecilia ambiguella, Cryptoblabes gnidiella",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,5",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "7 giorni per la vite, melo, pero, pesco e nettarine, agrumi, susino;",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare massimo 3 trattamenti per anno.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un secondo intervento dopo 10 giorni.",
+     "min": 10,
+     "max": 10,
+     "condizione": "in caso di forte pressione del parassita o di voli prolungati"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018097-00002",
+   "coltura": "MELO, PERO",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Cydia pomonella, Cydia molesta, Ricamatori, Fillominatori",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "3-4",
+     "min": 3,
+     "max": 4,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "300",
+     "min": 300,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "7 giorni per la vite, melo, pero, pesco e nettarine, agrumi, susino;",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Melo e pero, agrumi: effettuare massimo 2 trattamenti per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare il trattamento successivo ad un intervallo di 7-10 giorni.",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018097-00003",
+   "coltura": "PESCO e NETTARINE, ALBICOCCO",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco"
+   ],
+   "gruppo": null,
+   "avversita": "Cydia molesta, Anarsia lineatella, Phyllonoricter spp.",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "3-4",
+     "min": 3,
+     "max": 4,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "300",
+     "min": 300,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "14 giorni prima della raccolta per l’albicocco;",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": "albicocco"
+    },
+    {
+     "pagina": 3,
+     "citazione": "7 giorni per la vite, melo, pero, pesco e nettarine, agrumi, susino;",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "pesco e nettarine"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Pesco e nettarine, albicocco, susino e noce: effettuare massimo 3 trattamenti per anno",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare il trattamento successivo ad un intervallo di 7-10 giorni.",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018097-00004",
+   "coltura": "SUSINO",
+   "colture": [
+    "susino"
+   ],
+   "gruppo": null,
+   "avversita": "Cydia funebrana",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "3-4",
+     "min": 3,
+     "max": 4,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "300",
+     "min": 300,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "7 giorni per la vite, melo, pero, pesco e nettarine, agrumi, susino;",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Pesco e nettarine, albicocco, susino e noce: effettuare massimo 3 trattamenti per anno",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare il trattamento successivo ad un intervallo di 7-10 giorni.",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018097-00005",
+   "coltura": "AGRUMI (arancio, mandarino, clementino, limone)",
+   "colture": [
+    "arancio",
+    "mandarino",
+    "clementino",
+    "limone"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Phyllocnistis citrella",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "min": 2,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "100-200",
+     "min": 100,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "7 giorni per la vite, melo, pero, pesco e nettarine, agrumi, susino;",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Melo e pero, agrumi: effettuare massimo 2 trattamenti per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "se necessario ripetere il trattamento dopo 10-14 giorni.",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018097-00006",
+   "coltura": "NOCE",
+   "colture": [
+    "noce"
+   ],
+   "gruppo": null,
+   "avversita": "Cydia pomonella, Cydia sp",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "3-4",
+     "min": 3,
+     "max": 4,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "300",
+     "min": 300,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "3 giorni per le colture orticole e noce",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Pesco e nettarine, albicocco, susino e noce: effettuare massimo 3 trattamenti per anno",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare il trattamento successivo ad un intervallo di 7-10 giorni.",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018097-00007",
+   "coltura": "POMODORO, PEPERONE, MELANZANA, FRAGOLA, CUCURBITACEE: in pieno campo e serra",
+   "colture": [
+    "pomodoro",
+    "peperone",
+    "melanzana",
+    "fragola",
+    "cetriolo",
+    "cetriolino",
+    "zucchino",
+    "melone",
+    "cocomero",
+    "zucca"
+   ],
+   "gruppo": "cucurbitacee",
+   "avversita": "Heliothis armigera, Spodoptera spp., Ostrinia nubilalis, Plusia gamma, Pieris brassicae, Plutella xylostella, Depressaria erinaceella, Tuta absoluta",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,5",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "3 giorni per le colture orticole e noce",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo 3 trattamenti per anno.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare i trattamenti successivi ad intervalli di 7-14 giorni.",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "Distanziare le applicazioni successive di 7-10 giorni.",
+     "min": 7,
+     "max": 10,
+     "condizione": "Tuta absoluta"
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "018097-00008",
+   "coltura": "CARCIOFO, FAGIOLI e FAGIOLINI, PISELLO, CECE, CICERCHIA, FAVA, BROCCOLI, CAVOLFIORE, CAVOLI A TESTA: solo in pieno campo",
+   "colture": [
+    "carciofo",
+    "fagiolo",
+    "fagiolino",
+    "pisello",
+    "cece",
+    "cicerchia",
+    "fava",
+    "cavolo broccolo",
+    "cavolfiore",
+    "solo",
+    "cavolo cappuccio",
+    "cavolo verza",
+    "cavoletti di bruxelles"
+   ],
+   "gruppo": "cavoli a testa",
+   "avversita": "Heliothis armigera, Spodoptera spp., Ostrinia nubilalis, Plusia gamma, Pieris brassicae, Plutella xylostella, Depressaria erinaceella, Tuta absoluta",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "15",
+     "min": 15,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "3 giorni per le colture orticole e noce",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo 3 trattamenti per anno.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare i trattamenti successivi ad intervalli di 7-14 giorni.",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "018097-00009",
+   "coltura": "VALERIANELLA, CRESCIONE, BARBAREA, RUCOLA, SENAPE JUNCEA, PRODOTTI BABY LEAF: IN PIENO CAMPO E SERRA LATTUGA: SOLO IN PIENO CAMPO",
+   "colture": [
+    "lattuga",
+    "solo"
+   ],
+   "gruppo": null,
+   "avversita": "Spodoptera spp., Ostrinia nubilalis",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,5",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "3 giorni per le colture orticole e noce",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo 3 trattamenti per anno.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare i trattamenti successivi ad intervalli di 7-14 giorni.",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018097-00010",
+   "coltura": "PATATA: solo in pieno campo",
+   "colture": [
+    "patata",
+    "solo"
+   ],
+   "gruppo": null,
+   "avversita": "Phtorimea operculella",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,5",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "3 giorni per le colture orticole e noce",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo 3 trattamenti per anno.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare i trattamenti successivi ad intervalli di 7-14 giorni.",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018097-00011",
+   "coltura": "FLOREALI / ORNAMENTALI in pieno campo e serra",
+   "colture": [
+    "floreali",
+    "ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Epichoristoides acerbella, Chrysodeixis chalcites, Heliothis armigera, Spodoptera spp., Ostrinia nubilalis, Plusia gamma, Pieris brassicae, Plutella xylostella, Depressaria erinaceella, Tuta absoluta",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1,5",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "150",
+     "min": 150,
+     "max": 150,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare massimo 3 trattamenti per anno.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare i trattamenti successivi ad intervalli di 7-14 giorni.",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "GLO-QUIMICOS LDA",
+ "data_etichetta": "20/02/2023",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18097",
+ "etichetta_id": "40524",
+ "data_download": "2026-12-15"
+}

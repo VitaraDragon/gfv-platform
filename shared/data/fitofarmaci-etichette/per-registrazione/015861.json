@@ -1,0 +1,665 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "015861",
+ "nome_prodotto": "POWSYS",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "015861-00001",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "oidio (Oidium sp.)",
+   "epoca": "iniziare i trattamenti quando i tralci misurano da 5 a 10 cm",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 4 litri /ha in 500-1000 litri di acqua/Ha.",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare fino ad un massimo di 8 trattamenti",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallando gli interventi con una frequenza di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015861-00002",
+   "coltura": "Pomodoro, Melanzana",
+   "colture": [
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Mal Bianco (Leveillula spp.)",
+   "epoca": "alla comparsa dei primi sintomi dell’infezione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 2 l/ha in 400-1500 litri di acqua",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetendo i trattamenti fino ad un massimo di 6",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "a distanza di 10 giorni",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015861-00003",
+   "coltura": "Cereali (frumento, orzo, avena)",
+   "colture": [
+    "frumento",
+    "orzo",
+    "avena"
+   ],
+   "gruppo": "cereali",
+   "avversita": "Mal bianco (Blumeria graminis)",
+   "epoca": "alla comparsa dei primi sintomi dell’infezione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 10 l/Ha in 150-300 litri di acqua",
+     "min": 10,
+     "max": 10,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 2 interventi",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "distanziati di 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015861-00004",
+   "coltura": "Floreali e Ornamentali",
+   "colture": [
+    "floreali e ornamentali"
+   ],
+   "gruppo": "floreali e ornamentali",
+   "avversita": "Oidio (Sphaerotheca pannosa)",
+   "epoca": "preventivamente o alla comparsa dei primi sintomi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 3 l/ha in 400-1500 litri di acqua",
+     "min": 3,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando un massimo di 5 trattamenti",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "a cadenza di 10 giorni",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015861-00005",
+   "coltura": "Pesco, Albicocco, Susino",
+   "colture": [
+    "pesco",
+    "albicocco",
+    "susino"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Sphaerotheca pannosa)",
+   "epoca": "alla fine della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 5 l/ha in 1000 litri di acqua",
+     "min": 5,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 3 trattamenti",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "a distanza di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015861-00006",
+   "coltura": "Ciliegio",
+   "colture": [
+    "ciliegio"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Podosphaera clandestina)",
+   "epoca": "in prefioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 2,4 l/ha in 1000 litri di acqua",
+     "min": 2.4,
+     "max": 2.4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetendoli per un massimo di 4 volte",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "a distanza di 15 giorni",
+     "min": 15,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015861-00007",
+   "coltura": "Melo",
+   "colture": [
+    "melo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Podosphaera leucotricha)",
+   "epoca": "in prefioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Trattare alla dose di 7,5 l/ha in 1000 litri di acqua",
+     "min": 7.5,
+     "max": 7.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetendoli per un massimo di 9 volte",
+     "numero": 9,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "a cadenza di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015861-00008",
+   "coltura": "Barbabietola da zucchero, Bietola rossa",
+   "colture": [
+    "barbabietola da zucchero",
+    "barbabietola rossa"
+   ],
+   "gruppo": null,
+   "avversita": "Mal Bianco (Erysiphe betae)",
+   "epoca": "alla comparsa dei primi sintomi dell’infezione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Intervenire alla dose di 7,5 l/ha in 200- 600 litri di acqua",
+     "min": 7.5,
+     "max": 7.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetendo il trattamento a distanza di 15 giorni",
+     "min": 15,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015861-00009",
+   "coltura": "Zucchine, Cetriolo e Cetriolino",
+   "colture": [
+    "zucchino",
+    "cetriolo",
+    "cetriolino"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe cychoracearum, Sphaerotheca fuliginea)",
+   "epoca": "alla comparsa dei primi sintomi di infezione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 3-5 l/ha in 100 litri di acqua",
+     "min": 3,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetendo l’intervento per un massimo di 6 volte",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "a distanza di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015861-00010",
+   "coltura": "Zucca",
+   "colture": [
+    "zucca"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe cychoracearum e Podosphaera xanthii)",
+   "epoca": "alla comparsa dei primi sintomi di infezione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 3-5 l/ha in 100 litri di acqua",
+     "min": 3,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando un massimo di 8 trattamenti",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "a distanza di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015861-00011",
+   "coltura": "Melone e Cocomero",
+   "colture": [
+    "melone",
+    "cocomero"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Podosphaera xanthii e Sphaerotheca fuliginea)",
+   "epoca": "alla comparsa dei primi sintomi di infezione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Trattare alla dose di 3-5 l/ha in 200-600 litri di acqua",
+     "min": 3,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Ripetere il trattamento per un massimo di 5 volte",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "a distanza di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015861-00012",
+   "coltura": "Peperone (dolce e piccante)",
+   "colture": [
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Mal Bianco (Leveillula taurica)",
+   "epoca": "alla comparsa dei primi sintomi di infezione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Intervenire con 5 l/ha in 1000 litri di acqua.",
+     "min": 5,
+     "max": 5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetendoli per un massimo di 6 volte",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad intervalli di 10 giorni",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015861-00013",
+   "coltura": "Pisello, Cece, Cicerchia",
+   "colture": [
+    "pisello",
+    "cece",
+    "cicerchia"
+   ],
+   "gruppo": null,
+   "avversita": "Mal Bianco (Erysiphe pisi)",
+   "epoca": "alla comparsa dei primi sintomi dell’infezione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 7,5 l/ha in 1000 litri di acqua.",
+     "min": 7.5,
+     "max": 7.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015861-00014",
+   "coltura": "Lattuga e simili, Erbe fresche, Bietola da costa e da foglia",
+   "colture": [
+    "lattuga",
+    "erbe fresche",
+    "bietola da costa",
+    "bietola da foglia"
+   ],
+   "gruppo": null,
+   "avversita": "oidio (Erisyphe cichoracearum, Golovinomices cichoracearum)",
+   "epoca": "alla comparsa dei primi sintomi di infezione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 7,5 l/ha in 1000 litri di acqua.",
+     "min": 7.5,
+     "max": 7.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando un massimo di quattro interventi",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "a distanza di 15 giorni",
+     "min": 15,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015861-00015",
+   "coltura": "Fragola (Campo)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Mal Bianco (Podosphaera apuani e Sphaerotheca humuli)",
+   "epoca": "ad inizio fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 7,5 l/ha in 200-600 litri di acqua.",
+     "min": 7.5,
+     "max": 7.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetere i trattamenti per un massimo di 8 volte",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "a distanza di 9 giorni",
+     "min": 9,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SULPHUR MILLS LTD",
+ "data_etichetta": "20/03/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 15861",
+ "etichetta_id": "46388",
+ "data_download": "2026-11-23"
+}

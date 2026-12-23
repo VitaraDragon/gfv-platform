@@ -1,0 +1,179 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "002934",
+ "nome_prodotto": "Microsol 80",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "002934-00001",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Oidium sp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "eseguire un primo trattamento, quando i tralci misurano da 5 a 10 cm, alla dose di 200 - 400 g/hl in 500-1000 litri di acqua/Ha;",
+     "min": 200,
+     "max": 400,
+     "unita": "g/hl",
+     "condizione": "primo trattamento (tralci da 5 a 10 cm)"
+    },
+    {
+     "pagina": 1,
+     "citazione": "con dosi gradualmente decrescenti fino a 200 g/hl in 500-1000 litri di acqua.",
+     "min": 200,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": "trattamenti da luglio in poi ad acini ben formati"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "5 giorni prima del raccolto per la vite;",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di sei ad acini ben formati da luglio in poi",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Intervallare gli interventi con una frequenza di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "002934-00002",
+   "coltura": "Pomodoro",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Mal Bianco (Leveillula spp.)",
+   "epoca": "alla comparsa dei primi sintomi dell’infezione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Intervenire alla comparsa dei primi sintomi dell’infezione alla dose di 150-200 g/hl in 400-1000 litri di acqua/Ha",
+     "min": 150,
+     "max": 200,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3 giorni prima della raccolta del pomodoro;",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "ripetendo i trattamenti fino ad un massimo di 6",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "a distanza di 10 giorni.",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "002934-00003",
+   "coltura": "Barbabietola da zucchero",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe betae)",
+   "epoca": "alla comparsa dei primi sintomi dell’infezione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "trattare alla comparsa dei primi sintomi dell’infezione alla dose di 1,5-2,5 kg/hl in 300 litri di acqua/Ha",
+     "min": 1.5,
+     "max": 2.5,
+     "unita": "kg/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "14 giorni prima della raccolta della barbabietola da zucchero",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando un massimo di 3 trattamenti",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "a 10 giorni di distanza.",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SEPRAN S.R.L",
+ "data_etichetta": "14/11/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 2934",
+ "etichetta_id": "45387",
+ "data_download": "2026-12-22"
+}

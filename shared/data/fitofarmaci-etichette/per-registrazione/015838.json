@@ -1,0 +1,812 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "015838",
+ "nome_prodotto": "ROUNDUP® ULTRAMAX",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "015838-00001",
+   "coltura": "AGRUMI (Arancio, Bergamotto, Arancio amaro, Chinotto, Mandarino, Clementino, Kumquat, Tangerino, Limone, Cedro, Lime, Pompelmo, Tangelo)",
+   "colture": [
+    "arancio",
+    "bergamotto",
+    "arancio amaro",
+    "chinotto",
+    "mandarino",
+    "clementino",
+    "kumquat",
+    "tangerino",
+    "limone",
+    "cedro",
+    "limetta",
+    "pompelmo",
+    "tangelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Infestanti monocotiledoni e dicotiledoni",
+   "epoca": "Post-emergenza delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo...: 0,5 - 2 kg/ha.",
+     "min": 0.5,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": "infestanti annuali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali...: 2 – 3,16 kg/ha.",
+     "min": 2,
+     "max": 3.16,
+     "unita": "kg/ha",
+     "condizione": "infestanti biennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 7 giorni prima della raccolta di actinidia, agrumi, frutta a guscio, pomacee, drupacee, olivo da olio",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "AGRUMI (... - effettuare al massimo 5 trattamenti/anno)",
+     "numero": 5,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015838-00002",
+   "coltura": "POMACEE (Melo, Pero, Melo cotogno, Melo selvatico, Nespolo, Nespolo del Giappone, Nashi)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo",
+    "melo selvatico",
+    "nespolo nashi"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Infestanti monocotiledoni e dicotiledoni",
+   "epoca": "Post-emergenza delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo...: 0,5 - 2 kg/ha.",
+     "min": 0.5,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": "infestanti annuali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali...: 2 – 3,16 kg/ha.",
+     "min": 2,
+     "max": 3.16,
+     "unita": "kg/ha",
+     "condizione": "infestanti biennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 7 giorni prima della raccolta di actinidia, agrumi, frutta a guscio, pomacee, drupacee, olivo da olio",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per pomacee e olivo effettuare al massimo 3 trattamenti/anno.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015838-00003",
+   "coltura": "OLIVO (ECCETTO LE OLIVE RACCOLTE DA TERRA)",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti monocotiledoni e dicotiledoni",
+   "epoca": "Post-emergenza delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo...: 0,5 - 2 kg/ha.",
+     "min": 0.5,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": "infestanti annuali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali...: 2 – 3,16 kg/ha.",
+     "min": 2,
+     "max": 3.16,
+     "unita": "kg/ha",
+     "condizione": "infestanti biennali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Per il diserbo delle piazzole dell'olivo in pre-raccolta... la dose massima di impiego è di 3 kg/ha",
+     "min": 3,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": "diserbo delle piazzole dell'olivo in pre-raccolta"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 7 giorni prima della raccolta di actinidia, agrumi, frutta a guscio, pomacee, drupacee, olivo da olio (nelle piazzole di raccolta)",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "olivo da olio nelle piazzole di raccolta"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per pomacee e olivo effettuare al massimo 3 trattamenti/anno.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015838-00004",
+   "coltura": "FRUTTA A GUSCIO: Noce, Nocciolo, Castagno, Pino da pinoli, Pistacchio, Noce di Pecan",
+   "colture": [
+    "noce",
+    "nocciolo",
+    "castagno",
+    "pistacchio",
+    "pecan",
+    "pino da pinoli"
+   ],
+   "gruppo": "frutta a guscio",
+   "avversita": "Infestanti monocotiledoni e dicotiledoni",
+   "epoca": "Post-emergenza delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo...: 0,5 - 2 kg/ha.",
+     "min": 0.5,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": "infestanti annuali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali...: 2 – 3,16 kg/ha.",
+     "min": 2,
+     "max": 3.16,
+     "unita": "kg/ha",
+     "condizione": "infestanti biennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 7 giorni prima della raccolta di actinidia, agrumi, frutta a guscio, pomacee, drupacee",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "FRUTTA A GUSCIO: Noce, Nocciolo, Castagno, Pino da pinoli, Pistacchio, Noce di Pecan (effettuare al massimo 3 trattamenti/anno).",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015838-00005",
+   "coltura": "Ortaggi a radice o tubero (da non applicare in interfila): Patata, Patata dolce, Carota, Bietola rossa, Sedano-rapa, Rafano, Topinambur, Pastinaca, Prezzemolo a grossa radice, Ravanello, Rapa), Barbabietola da zucchero, Mais (solo interfila; da non impiegarsi in pre-raccolta), Oleaginose (da non applicare in interfila Soia, Lino, Senape, Colza, Girasole, Cotone)",
+   "colture": [
+    "patata",
+    "carota",
+    "barbabietola rossa",
+    "sedano",
+    "rapa",
+    "rafano",
+    "pastinaca",
+    "prezzemolo",
+    "ravanello",
+    "barbabietola da zucchero",
+    "mais",
+    "lino",
+    "colza",
+    "girasole",
+    "cotone",
+    "patata dolce",
+    "bietola topinambur",
+    "mais da non impiegarsi in pre",
+    "mais raccolta",
+    "oleaginose senape",
+    "soia",
+    "ravizzone",
+    "arachide"
+   ],
+   "gruppo": "oleaginose",
+   "avversita": "Infestanti monocotiledoni e dicotiledoni",
+   "epoca": "Post-emergenza delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo...: 0,5 - 2 kg/ha.",
+     "min": 0.5,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": "infestanti annuali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali...: 2 – 3,16 kg/ha.",
+     "min": 2,
+     "max": 3.16,
+     "unita": "kg/ha",
+     "condizione": "infestanti biennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 3 trattamenti/anno.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "015838-00006",
+   "coltura": "Ortaggi a frutto (Pomodoro, Melanzana)",
+   "colture": [
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti monocotiledoni e dicotiledoni",
+   "epoca": "Post-emergenza delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo...: 0,5 - 2 kg/ha.",
+     "min": 0.5,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": "infestanti annuali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali...: 2 – 3,16 kg/ha.",
+     "min": 2,
+     "max": 3.16,
+     "unita": "kg/ha",
+     "condizione": "infestanti biennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Ortaggi a frutto (Pomodoro, Melanzana) - Effettuare al massimo 2 trattamenti/anno.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015838-00007",
+   "coltura": "Legumi freschi o da granella (Pisello, Fagiolo, Fagiolino, Fava, Favino, Cece, Cicerchia, Lenticchia, Taccola o Pisello mangiatutto, Lupino), Carciofo",
+   "colture": [
+    "pisello",
+    "fagiolo",
+    "fagiolino",
+    "fava",
+    "favino",
+    "cece",
+    "cicerchia",
+    "lenticchia",
+    "pisello mangiatutto",
+    "lupino",
+    "taccola"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti monocotiledoni e dicotiledoni",
+   "epoca": "Post-emergenza delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo...: 0,5 - 2 kg/ha.",
+     "min": 0.5,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": "infestanti annuali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali...: 2 – 3,16 kg/ha.",
+     "min": 2,
+     "max": 3.16,
+     "unita": "kg/ha",
+     "condizione": "infestanti biennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Legumi freschi o da granella (...), Carciofo - Effettuare al massimo 1 trattamento/anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015838-00008",
+   "coltura": "Erba medica in dormienza (solo per la produzione di semi)",
+   "colture": [
+    "erba medica in dormienza"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti monocotiledoni e dicotiledoni",
+   "epoca": "In dormienza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Trattamento erba medica in dormienza: 0,5 kg/ha.",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015838-00009",
+   "coltura": "DRUPACEE (Albicocco, Ciliegio, Mandorlo, Nettarino, Pesco, Susino, Amareno, Mirabolano)",
+   "colture": [
+    "albicocco",
+    "ciliegio",
+    "mandorlo",
+    "nettarina",
+    "pesco",
+    "susino",
+    "amareno",
+    "mirabolano"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Infestanti monocotiledoni e dicotiledoni",
+   "epoca": "Post-emergenza delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo...: 0,5 - 2 kg/ha.",
+     "min": 0.5,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": "infestanti annuali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali...: 2 – 3,16 kg/ha.",
+     "min": 2,
+     "max": 3.16,
+     "unita": "kg/ha",
+     "condizione": "infestanti biennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 7 giorni prima della raccolta di actinidia, agrumi, frutta a guscio, pomacee, drupacee",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "DRUPACEE (...) - Effettuare al massimo 3 trattamenti/anno.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015838-00010",
+   "coltura": "Actinidia",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti monocotiledoni e dicotiledoni",
+   "epoca": "Post-emergenza delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo...: 0,5 - 2 kg/ha.",
+     "min": 0.5,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": "infestanti annuali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali...: 2 – 3,16 kg/ha.",
+     "min": 2,
+     "max": 3.16,
+     "unita": "kg/ha",
+     "condizione": "infestanti biennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 7 giorni prima della raccolta di actinidia",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Actinidia (...) - Effettuare al massimo 3 trattamenti/anno.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015838-00011",
+   "coltura": "Frutti tropicali e subtropicali (Banana)",
+   "colture": [
+    "frutti tropicali",
+    "subtropicali"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti monocotiledoni e dicotiledoni",
+   "epoca": "Post-emergenza delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo...: 0,5 - 2 kg/ha.",
+     "min": 0.5,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": "infestanti annuali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali...: 2 – 3,16 kg/ha.",
+     "min": 2,
+     "max": 3.16,
+     "unita": "kg/ha",
+     "condizione": "infestanti biennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "1 giorno prima della raccolta per le banane.",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Frutti tropicali e subtropicali (Banana) (...) - Effettuare al massimo 3 trattamenti/anno.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015838-00012",
+   "coltura": "Asparago",
+   "colture": [
+    "asparago"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti monocotiledoni e dicotiledoni",
+   "epoca": "Prima dell'emergenza dei turioni",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo...: 0,5 - 2 kg/ha.",
+     "min": 0.5,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": "infestanti annuali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali...: 2 – 3,16 kg/ha.",
+     "min": 2,
+     "max": 3.16,
+     "unita": "kg/ha",
+     "condizione": "infestanti biennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Asparago (trattare prima dell’emergenza dei turioni, effettuare al massimo 3 trattamenti/anno).",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015838-00013",
+   "coltura": "Cereali (Mais, Orzo, Frumento, Grano saraceno, Miglio, Avena, Riso, Segale, Sorgo), Barbabietola da zucchero, Ortaggi a bulbo (Cipolla, Aglio, Scalogno), Oleaginose (Soia, Lino, Senape, Colza, Girasole, Cotone), Legumi da granella (Pisello, Fagiolo, Fagiolino, Fava, Favino, Cece, Cicerchia, Lenticchia, Taccola o Pisello mangiatutto, Lupino), Bulbose da fiore",
+   "colture": [
+    "mais",
+    "orzo",
+    "frumento",
+    "grano saraceno",
+    "miglio",
+    "avena",
+    "riso",
+    "segale",
+    "sorgo"
+   ],
+   "gruppo": "cereali",
+   "avversita": "Infestanti monocotiledoni e dicotiledoni",
+   "epoca": "Prima della loro emergenza / fino a 3 giorni dopo la semina",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo...: 0,5 - 2 kg/ha.",
+     "min": 0.5,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": "infestanti annuali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali...: 2 – 3,16 kg/ha.",
+     "min": 2,
+     "max": 3.16,
+     "unita": "kg/ha",
+     "condizione": "infestanti biennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Bulbose da fiore - Trattare fino a 3 giorni dopo la semina, effettuare al massimo 1 trattamento/anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015838-00014",
+   "coltura": "Terreni agrari in assenza della coltura. Prima o dopo la coltivazione di Fragola, Ortaggi, Asparago, Barbabietola da zucchero, Cereali (Mais, Orzo, Frumento, Grano saraceno, Miglio, Avena, Riso, Segale, Sorgo), Oleaginose (Soia, Lino, Senape, Colza, Girasole, Cotone), Prati, Pascoli e Vivai.",
+   "colture": [
+    "mais",
+    "orzo",
+    "frumento",
+    "grano saraceno",
+    "miglio",
+    "avena",
+    "riso",
+    "segale",
+    "sorgo"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti monocotiledoni e dicotiledoni",
+   "epoca": "Prima o dopo la coltivazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo...: 0,5 - 2 kg/ha.",
+     "min": 0.5,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": "infestanti annuali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali...: 2 – 3,16 kg/ha.",
+     "min": 2,
+     "max": 3.16,
+     "unita": "kg/ha",
+     "condizione": "infestanti biennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 3 trattamenti/anno.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015838-00015",
+   "coltura": "USO NON AGRICOLO: Aree non destinate alle colture agrarie: Aree rurali, urbane ed industriali, Aree ed opere civili (...), Sedi ferroviarie, Argini di canali, fossi e scoline in asciutta.",
+   "colture": [
+    "uso non agricolo",
+    "aree non destinate alle colture agrarie aree rurali",
+    "urbane",
+    "industriali",
+    "aree",
+    "opere civili",
+    "sedi ferroviarie",
+    "argini di canali",
+    "fossi",
+    "scoline in asciutta"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti monocotiledoni e dicotiledoni",
+   "epoca": "Post-emergenza delle infestanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo...: 0,5 - 2 kg/ha.",
+     "min": 0.5,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": "infestanti annuali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali...: 2 – 3,16 kg/ha.",
+     "min": 2,
+     "max": 3.16,
+     "unita": "kg/ha",
+     "condizione": "infestanti biennali"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 3 trattamenti/anno.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BAYER CROPSCIENCE S.R.L.",
+ "data_etichetta": "08/09/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 15838",
+ "etichetta_id": "47108",
+ "data_download": "2026-11-19"
+}

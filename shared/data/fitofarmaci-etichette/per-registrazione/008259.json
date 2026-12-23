@@ -1,0 +1,564 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "008259",
+ "nome_prodotto": "LAMDEX EXTRA",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "008259-00001",
+   "coltura": "Agrumi (arancio, limone, mandarino, clementino)",
+   "colture": [
+    "arancio",
+    "limone",
+    "mandarino",
+    "clementino"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Afidi (foglie non accartocciate)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi (foglie non accartocciate) 40 - 60 1200 2 (7 giorni)",
+     "min": 1200,
+     "max": 1200,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi (foglie non accartocciate) 40 - 60 1200 2 (7 giorni)",
+     "min": 40,
+     "max": 60,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Arancio, limone, mandarino, clementino... 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 (7 giorni)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "2 (7 giorni)",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "008259-00002",
+   "coltura": "Agrumi (arancio, limone, mandarino, clementino)",
+   "colture": [
+    "arancio",
+    "limone",
+    "mandarino",
+    "clementino"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Cocciniglie (neanidi)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Cocciniglie (neanidi) 100 - 160",
+     "min": 100,
+     "max": 160,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Arancio, limone, mandarino, clementino... 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Cocciniglie (neanidi) 100 - 160 1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "008259-00003",
+   "coltura": "Agrumi (arancio, limone, mandarino, clementino)",
+   "colture": [
+    "arancio",
+    "limone",
+    "mandarino",
+    "clementino"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Mosca, cimice verde",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Mosca, cimice verde 60 - 100 600-1600",
+     "min": 600,
+     "max": 1600,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Mosca, cimice verde 60 - 100 600-1600",
+     "min": 60,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Arancio, limone, mandarino, clementino... 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Mosca, cimice verde 60 - 100 600-1600 1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "008259-00004",
+   "coltura": "Pesco e nettarine",
+   "colture": [
+    "pesco",
+    "nettarina"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (foglie non accartocciate)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi (foglie non accartocciate) 40 - 60 400-600",
+     "min": 400,
+     "max": 600,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi (foglie non accartocciate) 40 - 60 400-600",
+     "min": 40,
+     "max": 60,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "pesco nettarine... 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Pesco e nettarine ... 1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "008259-00005",
+   "coltura": "Pesco e nettarine",
+   "colture": [
+    "pesco",
+    "nettarina"
+   ],
+   "gruppo": null,
+   "avversita": "Mosca della frutta",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Mosca della frutta 60 - 100 600-1000",
+     "min": 600,
+     "max": 1000,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Mosca della frutta 60 - 100 600-1000",
+     "min": 60,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "pesco nettarine... 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Pesco e nettarine ... 1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "008259-00006",
+   "coltura": "Melo, pero",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Psilla del pero",
+   "epoca": "1° intervento (adulti svernanti)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1° intervento (adulti svernanti) 80 - 100 800-1000",
+     "min": 800,
+     "max": 1000,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "1° intervento (adulti svernanti) 80 - 100 800-1000",
+     "min": 80,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "melo e pero... 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 (12 giorni)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "2 (12 giorni)",
+     "min": 12,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "008259-00007",
+   "coltura": "Vite (da vino e da tavola)",
+   "colture": [
+    "vite da vino",
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola e tignoletta",
+   "epoca": "1a e 2a generazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Tignola e tignoletta: 1a generazione / 2a generazione 100 1000",
+     "min": 1000,
+     "max": 1000,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Tignola e tignoletta: 1a generazione / 2a generazione 100 1000",
+     "min": 100,
+     "max": 100,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Vite... 21 giorni",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Vite (da vino e da tavola) ... 1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "008259-00008",
+   "coltura": "Barbabietola da zucchero",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "Altica",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Altica 420-800",
+     "min": 420,
+     "max": 800,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Barbabietola da zucchero... 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Altica 420-800 1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "008259-00009",
+   "coltura": "Frumento, orzo, avena, sorgo",
+   "colture": [
+    "frumento",
+    "orzo",
+    "avena",
+    "sorgo"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi, lema, tripidi, cecidomia, idrellia",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Afidi, lema, tripidi, cecidomia, idrellia 420-800 2 (7 giorni)",
+     "min": 420,
+     "max": 800,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Colza, frumento, loglio, ravizzone, segale, sorgo 30 giorni",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": "Frumento, sorgo"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Orzo, avena 40 giorni",
+     "giorni": 40,
+     "non_necessario": false,
+     "condizione": "Orzo, avena"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2 (7 giorni)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "2 (7 giorni)",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "008259-00010",
+   "coltura": "Tabacco",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi e mosca bianca",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "Afidi e mosca bianca 280-600 2 (7 giorni)",
+     "min": 280,
+     "max": 600,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Tabacco 60 giorni",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "2 (7 giorni)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "2 (7 giorni)",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ADAMA ITALIA S.R.L.",
+ "data_etichetta": "Etichetta 2 del 01/10/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 8259",
+ "etichetta_id": "43586",
+ "data_download": "2026-11-26"
+}

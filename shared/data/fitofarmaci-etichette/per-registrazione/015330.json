@@ -1,0 +1,686 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "015330",
+ "nome_prodotto": "PINDARUS 25 WDG",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "015330-00001",
+   "coltura": "Pomacee (Melo e Pero)",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Ticchiolatura (Venturia spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "senza superare la dose di 0,75 kg/ha",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare alla dose di 40-50 g/hl",
+     "min": 40,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 per la Vite, Melo e Pero",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Sono consentite 3 applicazioni l9anno indipendentemente dalla patologia trattata.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Intervenire preventivamente ad intervalli di 6-8 giorni fino alla fase di frutto noce",
+     "min": 6,
+     "max": 8,
+     "condizione": "fino alla fase di frutto noce"
+    },
+    {
+     "pagina": 1,
+     "citazione": "successivamente allungare l9intervallo fra i trattamenti a 10-15 giorni",
+     "min": 10,
+     "max": 15,
+     "condizione": "successivamente alla fase di frutto noce"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015330-00002",
+   "coltura": "Pomacee (Melo e Pero)",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Oidio o Mal bianco (Podosphaera leucotricha)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "senza superare la dose di 0,75 kg/ha",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 40-50 g/hl",
+     "min": 40,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 per la Vite, Melo e Pero",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Sono consentite 3 applicazioni l9anno indipendentemente dalla patologia trattata.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015330-00003",
+   "coltura": "Pomacee (Melo e Pero)",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Maculatura bruna del Pero (Stemphylium vesicarium)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "senza superare la dose di 0,75 kg/ha",
+     "min": 0.75,
+     "max": 0.75,
+     "unita": "kg/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50 g/hl",
+     "min": 50,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 per la Vite, Melo e Pero",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Sono consentite 3 applicazioni l9anno indipendentemente dalla patologia trattata.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015330-00004",
+   "coltura": "Drupacee (Pesco e Nettarine, Albicocco, Ciliegio, Susino)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Monilia (Monilia spp.) e Botrite",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "senza superare la dose di 1,125 kg/ha",
+     "min": 1.125,
+     "max": 1.125,
+     "unita": "kg/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-75 g/hl",
+     "min": 50,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 per Carciofo, Cocomero, Melone, Pesco e Nettarine, Ciliegio, Albicocco, Susino",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Sono consentite 2 applicazioni l9anno indipendentemente dalla patologia trattata.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "in pre-raccolta effettuando 1-2 applicazioni a distanza di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": "in pre-raccolta"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015330-00005",
+   "coltura": "Drupacee (Pesco e Nettarine, Albicocco, Ciliegio, Susino)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Mal bianco (Sphaerotheca spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "senza superare la dose di 1,125 kg/ha",
+     "min": 1.125,
+     "max": 1.125,
+     "unita": "kg/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-75 g/hl",
+     "min": 50,
+     "max": 75,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 per Carciofo, Cocomero, Melone, Pesco e Nettarine, Ciliegio, Albicocco, Susino",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Sono consentite 2 applicazioni l9anno indipendentemente dalla patologia trattata.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015330-00006",
+   "coltura": "Drupacee (Pesco e Nettarine, Albicocco, Ciliegio, Susino)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Ruggine del Susino (Tranzschelia spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "senza superare la dose di 1,125 kg/ha",
+     "min": 1.125,
+     "max": 1.125,
+     "unita": "kg/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50 g/hl",
+     "min": 50,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 per Carciofo, Cocomero, Melone, Pesco e Nettarine, Ciliegio, Albicocco, Susino",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Sono consentite 2 applicazioni l9anno indipendentemente dalla patologia trattata.",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015330-00007",
+   "coltura": "Vite (da vino e da tavola)",
+   "colture": [
+    "vite da vino",
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Uncinula necator)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "senza superare la dose di 0,4 kg/ha",
+     "min": 0.4,
+     "max": 0.4,
+     "unita": "kg/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 40 g/hl",
+     "min": 40,
+     "max": 40,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 per la Vite, Melo e Pero",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Sono consentite 3 applicazioni l9anno.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ogni 10-14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015330-00008",
+   "coltura": "Melone, Cocomero, Cetriolo, Zucchino, Pomodoro, Peperone, Carciofo",
+   "colture": [
+    "melone",
+    "cocomero",
+    "cetriolo",
+    "zucchino",
+    "pomodoro",
+    "peperone",
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "senza superare la dose di 0,5 kg/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "alla dose di 50 g/hl",
+     "min": 50,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima del raccolto di Pomodoro, Peperone, Cetriolo, Zucchino",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "Pomodoro, Peperone, Cetriolo, Zucchino"
+    },
+    {
+     "pagina": 2,
+     "citazione": "7 per Carciofo, Cocomero, Melone",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "Carciofo, Cocomero, Melone"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Sono consentite 4 applicazioni l9anno.",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "trattando ogni 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015330-00009",
+   "coltura": "Frumento, Orzo",
+   "colture": [
+    "frumento",
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Mal del piede",
+   "epoca": "accestimento-levata",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "PINDARUS 25 WDG si impiega alla dose di 1,0 kg/ha",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 per Frumento e Orzo.",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "E9 consentita 1 sola applicazione l9anno indipendentemente dalla patologia trattata.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015330-00010",
+   "coltura": "Frumento, Orzo",
+   "colture": [
+    "frumento",
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio, Ruggini (Puccinia spp.), Rincosporiosi (Rhynchosporium spp.), Elmintosporiosi, Septoria (Septoria spp.)",
+   "epoca": "dalla fase di inizio levata alla spigatura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "PINDARUS 25 WDG si impiega alla dose di 1,0 kg/ha",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 per Frumento e Orzo.",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "E9 consentita 1 sola applicazione l9anno indipendentemente dalla patologia trattata.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015330-00011",
+   "coltura": "Frumento, Orzo",
+   "colture": [
+    "frumento",
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Fusariosi della spiga (Fusarium spp.)",
+   "epoca": "fase di piena fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "PINDARUS 25 WDG si impiega alla dose di 1,0 kg/ha",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "30 per Frumento e Orzo.",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "E9 consentita 1 sola applicazione l9anno indipendentemente dalla patologia trattata.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015330-00012",
+   "coltura": "Tappeti erbosi",
+   "colture": [
+    "tappeti erbosi"
+   ],
+   "gruppo": "tappeti erbosi",
+   "avversita": "Microdochium nivale, Sclerotinia homeocarpa, Rizoctonia solani",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "(1,5-2,0 kg/ha)",
+     "min": 1.5,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "successivamente, dopo 10-20 giorni",
+     "min": 10,
+     "max": 20,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "NUFARM ITALIA S.R.L.",
+ "data_etichetta": "22/07/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 15330",
+ "etichetta_id": "43397",
+ "data_download": "2026-12-15"
+}

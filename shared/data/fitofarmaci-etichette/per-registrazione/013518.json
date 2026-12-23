@@ -1,0 +1,1484 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "013518",
+ "nome_prodotto": "NISUS 3B",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "013518-00001",
+   "coltura": "POMACEE (melo, pero, cotogno)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Cancri e disseccamenti rameali (Neonectria galligena, Phomopsis sp., Sphaeropsis sp.)",
+   "epoca": "in 2-3 trattamenti autunnali e/o di fine inverno",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "650 ml/hl (6,5 l/ha) in 2-3 trattamenti autunnali e/o di fine inverno",
+     "min": 6.5,
+     "max": 6.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "650 ml/hl (6,5 l/ha) in 2-3 trattamenti autunnali e/o di fine inverno",
+     "min": 650,
+     "max": 650,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "40 giorni per Pomacee e Drupacee",
+     "giorni": 40,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "650 ml/hl (6,5 l/ha) in 2-3 trattamenti autunnali e/o di fine inverno",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "a 8-10 giorni di intervallo",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013518-00002",
+   "coltura": "POMACEE (melo, pero, cotogno)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Ticchiolatura (Venturia spp.) e Batteriosi",
+   "epoca": "a gemma rigonfia",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "325 ml/hl (3,25 l/ha) a gemma rigonfia",
+     "min": 3.25,
+     "max": 3.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "325 ml/hl (3,25 l/ha) a gemma rigonfia",
+     "min": 325,
+     "max": 325,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "40 giorni per Pomacee e Drupacee",
+     "giorni": 40,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013518-00003",
+   "coltura": "POMACEE (melo, pero, cotogno)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Ticchiolatura (Venturia spp.) e Batteriosi",
+   "epoca": "trattamenti pre fiorali e da fine fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "280 ml/hl (2,8 l/ha) in trattamenti pre fiorali e da fine fioritura",
+     "min": 2.8,
+     "max": 2.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "280 ml/hl (2,8 l/ha) in trattamenti pre fiorali e da fine fioritura",
+     "min": 280,
+     "max": 280,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "40 giorni per Pomacee e Drupacee",
+     "giorni": 40,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "massimo 5 trattamenti ogni 8-10 giorni",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "massimo 5 trattamenti ogni 8-10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013518-00004",
+   "coltura": "POMACEE (melo, pero, cotogno)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Maculatura bruna del pero (Stemphylium vesicarium)",
+   "epoca": "a partire da fine fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "200 ml/hl (2 l/ha) a partire da fine fioritura",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "200 ml/hl (2 l/ha) a partire da fine fioritura",
+     "min": 200,
+     "max": 200,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "40 giorni per Pomacee e Drupacee",
+     "giorni": 40,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "massimo 6 trattamenti ogni 7-10 giorni",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "massimo 6 trattamenti ogni 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013518-00005",
+   "coltura": "POMACEE (melo, pero, cotogno)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "colpo di fuoco batterico (Erwinia amylovora)",
+   "epoca": "a partire da 30 giorni dopo caduta petali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "185 ml/hl (1,85 l/ha), a partire da 30 giorni dopo caduta petali",
+     "min": 1.85,
+     "max": 1.85,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "185 ml/hl (1,85 l/ha), a partire da 30 giorni dopo caduta petali",
+     "min": 185,
+     "max": 185,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "40 giorni per Pomacee e Drupacee",
+     "giorni": 40,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "massimo di 8 trattamenti",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervenendo a distanza di 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013518-00006",
+   "coltura": "DRUPACEE (albicocco, ciliegio, susino, pesco)",
+   "colture": [
+    "albicocco",
+    "ciliegio",
+    "susino",
+    "pesco"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Cancro batterico (Xanthomonas spp.)",
+   "epoca": "alla caduta delle foglie",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "650 ml/hl (6,5 l/ha), 2-3 trattamenti alla caduta delle foglie",
+     "min": 6.5,
+     "max": 6.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "650 ml/hl (6,5 l/ha), 2-3 trattamenti alla caduta delle foglie",
+     "min": 650,
+     "max": 650,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "40 giorni per Pomacee e Drupacee",
+     "giorni": 40,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2-3 trattamenti alla caduta delle foglie",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "a distanza di 8-10 giorni",
+     "min": 8,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013518-00007",
+   "coltura": "DRUPACEE (albicocco, ciliegio, susino, pesco)",
+   "colture": [
+    "albicocco",
+    "ciliegio",
+    "susino",
+    "pesco"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Bolla (T. deformans), Monilia (Monilia spp.), Fusicocco (Fusicoccum amygdali), Leucostoma spp. e Corineo (Coryneum beijerinckii)",
+   "epoca": "durante il riposo vegetativo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "650 ml/hl (6,5 l/ha) durante il riposo vegetativo",
+     "min": 6.5,
+     "max": 6.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "650 ml/hl (6,5 l/ha) durante il riposo vegetativo",
+     "min": 650,
+     "max": 650,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "40 giorni per Pomacee e Drupacee",
+     "giorni": 40,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "massimo 3 trattamenti ogni 12-14 giorni",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "massimo 3 trattamenti ogni 12-14 giorni",
+     "min": 12,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013518-00008",
+   "coltura": "DRUPACEE (albicocco, ciliegio, susino, pesco)",
+   "colture": [
+    "albicocco",
+    "ciliegio",
+    "susino",
+    "pesco"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "batteriosi (Xanthomonas spp., Pseudomonas spp.)",
+   "epoca": "fase vegetativa",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "100 ml/hl (1 l/ha)",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "solo su albicocco, susino, pesco"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "100 ml/hl (1 l/ha)",
+     "min": 100,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": "solo su albicocco, susino, pesco"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "40 giorni per Pomacee e Drupacee",
+     "giorni": 40,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "4-5 interventi durante la fase vegetativa",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ogni 10 giorni",
+     "min": 10,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013518-00009",
+   "coltura": "OLIVO",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Rogna (Pseudomonas savastanoi), Occhio di pavone (Spilocaea oleagina), batteri (Agrobacterium sp.), Lebbra/antracnosi (Colletotrichum gloesporioides=Gloeosporium olivarum)",
+   "epoca": "da inizio sviluppo vegetativo a maturazione frutti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "470-560 ml/hl (4,7-5,6 l/ha)",
+     "min": 4.7,
+     "max": 5.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "470-560 ml/hl (4,7-5,6 l/ha)",
+     "min": 470,
+     "max": 560,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "20 giorni per le altre colture",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "massimo 3 trattamenti ogni 7-10 gg",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "massimo 3 trattamenti ogni 7-10 gg",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013518-00010",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Plasmopara viticola), Marciume nero (Guignarda bidwelli)",
+   "epoca": "in pre-fioritura e da fine-fioritura a pre-raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "370-470 ml/hl (3,7-4,7 l/ha)",
+     "min": 3.7,
+     "max": 4.7,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "370-470 ml/hl (3,7-4,7 l/ha)",
+     "min": 370,
+     "max": 470,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "21 giorni per Vite",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 5 trattamenti ogni 7 giorni",
+     "numero": 5,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 5 trattamenti ogni 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013518-00011",
+   "coltura": "AGRUMI",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Mal secco (Deuterophoma tracheifila), Antracnosi (Ascochyta spp.), Fumaggine (Capnodium spp., Cladosporium spp., et al.), Marciume bruno (Phytophthora spp.) Batteriosi (Pseudomonas syringae)",
+   "epoca": "a fine inverno-inizio primavera ed in autunno (invaiatura frutti)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "470-560 ml/hl (4,7-5,6 l/ha)",
+     "min": 4.7,
+     "max": 5.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "470-560 ml/hl (4,7-5,6 l/ha)",
+     "min": 470,
+     "max": 560,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "20 giorni per le altre colture",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "massimo 3 trattamenti ogni 7-10 gg",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "massimo 3 trattamenti ogni 7-10 gg",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "013518-00012",
+   "coltura": "ACTINIDIA",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "Batteriosi (Pseudomonas syringae)",
+   "epoca": "alla caduta delle foglie",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "560-650 ml/hl (5,6-6,5 l/ha): 1-2 trattamenti alla caduta delle foglie",
+     "min": 5.6,
+     "max": 6.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "560-650 ml/hl (5,6-6,5 l/ha): 1-2 trattamenti alla caduta delle foglie",
+     "min": 560,
+     "max": 650,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "20 giorni per le altre colture",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1-2 trattamenti alla caduta delle foglie",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "(ogni 7-10 gg)",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013518-00013",
+   "coltura": "ACTINIDIA",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "Batteriosi (Pseudomonas syringae)",
+   "epoca": "In vegetazione, fioritura esclusa",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "200 ml/hl (2 l/ha): massimo 3-4 trattamenti ogni 7 giorni",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "200 ml/hl (2 l/ha): massimo 3-4 trattamenti ogni 7 giorni",
+     "min": 200,
+     "max": 200,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "20 giorni per le altre colture",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "massimo 3-4 trattamenti ogni 7 giorni",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "massimo 3-4 trattamenti ogni 7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013518-00014",
+   "coltura": "NOCCIOLO",
+   "colture": [
+    "nocciolo"
+   ],
+   "gruppo": null,
+   "avversita": "Necrosi batterica (Xanthomonas corylina), Mal dello stacco (Cytospora corylicola) e Moria (Pseudomonas avellanae, azione collaterale di contenimento)",
+   "epoca": "interventi autunnali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "650 ml/hl (6,5 l/ha) negli interventi autunnali",
+     "min": 6.5,
+     "max": 6.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "650 ml/hl (6,5 l/ha) negli interventi autunnali",
+     "min": 650,
+     "max": 650,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "20 giorni per le altre colture",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "massimo 2 ogni 12-14 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "massimo 2 ogni 12-14 giorni",
+     "min": 12,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013518-00015",
+   "coltura": "NOCCIOLO",
+   "colture": [
+    "nocciolo"
+   ],
+   "gruppo": null,
+   "avversita": "Necrosi batterica (Xanthomonas corylina), Mal dello stacco (Cytospora corylicola) e Moria (Pseudomonas avellanae, azione collaterale di contenimento)",
+   "epoca": "interventi primaverili",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "185-280 ml/hl (1,85-2,8 l/ha) in quelli primaverili",
+     "min": 1.85,
+     "max": 2.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "185-280 ml/hl (1,85-2,8 l/ha) in quelli primaverili",
+     "min": 185,
+     "max": 280,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "20 giorni per le altre colture",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "massimo 3 ogni 7-10 giorni",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "massimo 3 ogni 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013518-00016",
+   "coltura": "NOCE",
+   "colture": [
+    "noce"
+   ],
+   "gruppo": null,
+   "avversita": "Antracnosi (Gnomonia leptostyla)",
+   "epoca": "interventi invernali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "650 ml/hl (6,5 l/ha) negli interventi invernali",
+     "min": 6.5,
+     "max": 6.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "650 ml/hl (6,5 l/ha) negli interventi invernali",
+     "min": 650,
+     "max": 650,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "20 giorni per le altre colture",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "massimo 2 ogni 12-14 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "massimo 2 ogni 12-14 giorni",
+     "min": 12,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013518-00017",
+   "coltura": "NOCE",
+   "colture": [
+    "noce"
+   ],
+   "gruppo": null,
+   "avversita": "Antracnosi (Gnomonia leptostyla)",
+   "epoca": "trattamenti primaverili-estivi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "185-280 ml/hl (1,85-2,8 l/ha) nei trattamenti primaverili-estivi",
+     "min": 1.85,
+     "max": 2.8,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "185-280 ml/hl (1,85-2,8 l/ha) nei trattamenti primaverili-estivi",
+     "min": 185,
+     "max": 280,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "20 giorni per le altre colture",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "massimo 3 ogni 7-10 giorni",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "massimo 3 ogni 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013518-00018",
+   "coltura": "ORTAGGI: carota, ortaggi a bulbo (campo); ortaggi a frutto in campo e serra (pomodoro, melanzana, cucurbitacee a buccia commestibile, melone, zucca, anguria), broccoli e cavolfiori (campo), carciofo, legumi freschi con baccello (campo); lattughe e insalate serra e pieno campo [Lattughe, Scarole/Indivie a foglie larghe, Crescione, Rucola, Dolcetta/Valerianella, colture “baby leaf” (comprese le brassicacee)]",
+   "colture": [
+    "carota",
+    "pomodoro",
+    "melanzana",
+    "melone",
+    "zucca",
+    "cocomero",
+    "cavolo broccolo",
+    "cavolfiore",
+    "carciofo",
+    "lattuga",
+    "scarola",
+    "indivia",
+    "crescione",
+    "rucola",
+    "dolcetta",
+    "colture baby leaf",
+    "ortaggi a frutto",
+    "cucurbitacee a buccia commestibile",
+    "legumi freschi con baccello",
+    "aglio",
+    "cipolla",
+    "scalogno",
+    "cipollina",
+    "cicoria",
+    "radicchio"
+   ],
+   "gruppo": "ortaggi",
+   "avversita": "Alternaria (Alternaria spp), Antracnosi (Colletotrichum spp., Ascochyta spp., Marsonnina spp.), Peronospora (Peronospora spp., Pseudoperonospora spp., Phytophthora spp., Bremia spp., Plasmopara spp.), Ruggine (Puccinia spp., Uromyces spp., Albugo candida), Septoria (Septoria spp.), Cladosporiosi (Cladosporium spp.), Cercosporiosi (Cercospora spp.) e Batteriosi (azione collaterale)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "325-370 ml/hl (1,85-2,6 l/ha)",
+     "min": 1.85,
+     "max": 2.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "325-370 ml/hl (1,85-2,6 l/ha)",
+     "min": 325,
+     "max": 370,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni per Carota, Ortaggi a bulbo, Pomodoro, Melanzana, Cucurbitacee a buccia commestibile, Legumi freschi (con baccello)",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "Carota, Ortaggi a bulbo, Pomodoro, Melanzana, Cucurbitacee a buccia commestibile, Legumi freschi (con baccello)"
+    },
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per Lattughe e Insalate, Carciofo, Patata, Cucurbitacee a buccia non commestibile, Fragola",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "Lattughe e Insalate, Carciofo, Cucurbitacee a buccia non commestibile"
+    },
+    {
+     "pagina": 2,
+     "citazione": "14 giorni per Broccoli e cavolfiori",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": "Broccoli e cavolfiori"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo 6 trattamenti a cadenza settimanale",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "a cadenza settimanale",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "013518-00019",
+   "coltura": "FRAGOLA (campo)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Vaiolatura (Mycosphaerella fragariae), Peronospora, Marciume del colletto (Phytophthora cactorum), Antracnosi (Colletotrichum spp.), batteriosi (Xanthomonas fragariae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "370-470 ml/hl (2,35-3 l/ha)",
+     "min": 2.35,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "370-470 ml/hl (2,35-3 l/ha)",
+     "min": 370,
+     "max": 470,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per Lattughe e Insalate, Carciofo, Patata, Cucurbitacee a buccia non commestibile, Fragola",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 4 trattamenti a cadenza settimanale",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "a cadenza settimanale",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013518-00020",
+   "coltura": "PATATA (campo)",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Phytophthora infestans), Alternaria (Alternaria spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "370-470 ml/hl. (2,35-3 l/ha)",
+     "min": 2.35,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "370-470 ml/hl. (2,35-3 l/ha)",
+     "min": 370,
+     "max": 470,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per Lattughe e Insalate, Carciofo, Patata, Cucurbitacee a buccia non commestibile, Fragola",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare al massimo 6 trattamenti a cadenza settimanale",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "a cadenza settimanale",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013518-00021",
+   "coltura": "ASPARAGO (campo)",
+   "colture": [
+    "asparago"
+   ],
+   "gruppo": null,
+   "avversita": "Alternaria (Alternaria spp.), Ruggine (Puccinia asparagi), Cercosporiosi (Cercospora asparagi) e Batteriosi",
+   "epoca": "post raccolta dei turioni",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "325-370 ml/hl (1,85-2,6 l/ha)",
+     "min": 1.85,
+     "max": 2.6,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "325-370 ml/hl (1,85-2,6 l/ha)",
+     "min": 325,
+     "max": 370,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Asparago: trattare dopo la raccolta dei turioni.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "massimo 2 trattamenti ogni 7-10 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "massimo 2 trattamenti ogni 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013518-00022",
+   "coltura": "TABACCO",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Peronospora tabacina), Batteriosi (azione collaterale)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "470 ml/hl (2,35-3,75 l/ha)",
+     "min": 2.35,
+     "max": 3.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "470 ml/hl (2,35-3,75 l/ha)",
+     "min": 470,
+     "max": 470,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "20 giorni per le altre colture",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 4 trattamenti ogni 7-10 gg",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 4 trattamenti ogni 7-10 gg",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013518-00023",
+   "coltura": "FLOREALI (campo e serra), ORNAMENTALI (campo e serra), FORESTALI",
+   "colture": [
+    "floreali",
+    "ornamentali",
+    "forestali"
+   ],
+   "gruppo": "floreali",
+   "avversita": "Ruggini (Uromyces, Phragmidium spp., Melampsora spp.), Marsonnina brunnea, Ticchiolatura (Diplocarpon rosae, Venturia spp. Fusicladium spp., Marsonnina spp.), Peronospora (Phytophthora, Peronospora spp., Bremia spp.), Cercospora spp., Batteriosi (azione collaterale), Septoria (Septoria spp.), Alternaria (Alternaria spp.), Cancri rameali (Nectria spp.), Antracnosi (Colletotrichum spp., Guingnarda spp., Apiognomonia spp.), Bolla (Taphrina spp.), Cancro del cipresso (Seiridium cardinale)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "In Floricoltura: 280-370 ml/hl (1,85-2,25 l/ha)",
+     "min": 1.85,
+     "max": 2.25,
+     "unita": "l/ha",
+     "condizione": "In Floricoltura"
+    },
+    {
+     "pagina": 2,
+     "citazione": "su Piante forestali: 370-470 ml/hl (3,75 l/ha)",
+     "min": 3.75,
+     "max": 3.75,
+     "unita": "l/ha",
+     "condizione": "su Piante forestali"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "In Floricoltura: 280-370 ml/hl (1,85-2,25 l/ha)",
+     "min": 280,
+     "max": 370,
+     "unita": "ml/hl",
+     "condizione": "In Floricoltura"
+    },
+    {
+     "pagina": 2,
+     "citazione": "su Piante forestali: 370-470 ml/hl (3,75 l/ha)",
+     "min": 370,
+     "max": 470,
+     "unita": "ml/hl",
+     "condizione": "su Piante forestali"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 4 trattamenti ogni 7-10 giorni",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 4 trattamenti ogni 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "MANICA S.P.A.",
+ "data_etichetta": "16/05/2019",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 13518",
+ "etichetta_id": "33359",
+ "data_download": "2026-11-21"
+}

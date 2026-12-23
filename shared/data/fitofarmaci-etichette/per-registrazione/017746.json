@@ -1,0 +1,612 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017746",
+ "nome_prodotto": "CLEMATIS®",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017746-00001",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Pre-emergenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Patata 0,3 L/ha - Pre-emergenza",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per tutti gli usi autorizzati è possibile effettuare un solo trattamento nell’arco dell’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017746-00002",
+   "coltura": "Riso seminato in asciutta",
+   "colture": [
+    "riso seminato in asciutta"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Pre-emergenza, Post-emergenza precoce",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Riso seminato in asciutta 0,3-0,5 L/ha - Pre-emergenza - Post-emergenza precoce",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per tutti gli usi autorizzati è possibile effettuare un solo trattamento nell’arco dell’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017746-00003",
+   "coltura": "Riso seminato in acqua",
+   "colture": [
+    "riso seminato in acqua"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Pre-semina, Post-emergenza precoce",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Riso seminato in acqua 0,3-0,5 L/ha - Pre-semina - Post-emergenza precoce",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per tutti gli usi autorizzati è possibile effettuare un solo trattamento nell’arco dell’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017746-00004",
+   "coltura": "Soia",
+   "colture": [
+    "soia"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Pre-emergenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Soia 0,3-0,4 L/ha - Pre-emergenza",
+     "min": 0.3,
+     "max": 0.4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per tutti gli usi autorizzati è possibile effettuare un solo trattamento nell’arco dell’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017746-00005",
+   "coltura": "Tabacco",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Pre-trapianto, Post-trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Tabacco 0,4-0,5 L/ha - Pre-trapianto - Post-trapianto",
+     "min": 0.4,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per tutti gli usi autorizzati è possibile effettuare un solo trattamento nell’arco dell’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017746-00006",
+   "coltura": "Papavero, Lino (produzione tessile e olearia), Senape, Ravizzone",
+   "colture": [
+    "lino",
+    "ravizzone",
+    "papavero",
+    "senape"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Pre-emergenza (BBCH 00-05)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Papavero, Lino (produzione tessile e olearia), Senape, Ravizzone 0,15-0,25 L/ha Pre-emergenza (BBCH 00-05).",
+     "min": 0.15,
+     "max": 0.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per tutti gli usi autorizzati è possibile effettuare un solo trattamento nell’arco dell’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017746-00007",
+   "coltura": "Cotone",
+   "colture": [
+    "cotone"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Pre-emergenza (BBCH 00-05)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Cotone 0,15-0,25 L/ha Pre-emergenza (BBCH 00-05).",
+     "min": 0.15,
+     "max": 0.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per tutti gli usi autorizzati è possibile effettuare un solo trattamento nell’arco dell’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017746-00008",
+   "coltura": "Patata dolce",
+   "colture": [
+    "patata dolce"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Pre-emergenza entro i 7 giorni dalla semina",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Patata dolce 0,15-0,25 L/ha Pre-emergenza entro i 7 giorni dalla semina.",
+     "min": 0.15,
+     "max": 0.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per tutti gli usi autorizzati è possibile effettuare un solo trattamento nell’arco dell’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017746-00009",
+   "coltura": "Zucca muschiata, Zucca Gigante, Zucca (consumo fresco e produzione di olio), Anguria",
+   "colture": [
+    "zucca",
+    "cocomero",
+    "zucca muschiata",
+    "zucca gigante"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Pre-emergenza, Pre-trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Zucca muschiata, Zucca Gigante, Zucca (consumo fresco e produzione di olio), Anguria 0,15-0,25 L/ha - Pre-emergenza - Pre-trapianto",
+     "min": 0.15,
+     "max": 0.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per tutti gli usi autorizzati è possibile effettuare un solo trattamento nell’arco dell’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017746-00010",
+   "coltura": "Barbabietola rossa, Rapa, Ravanello, Ravanello da giardino, Rafano, Pastinaca, Scorzonera, Sedano rapa, Sisaro, Barba da re, Barbabietola da foraggio",
+   "colture": [
+    "barbabietola rossa",
+    "rapa",
+    "ravanello",
+    "rafano",
+    "pastinaca",
+    "scorzonera",
+    "sedano rapa",
+    "barbabietola da foraggio",
+    "ravanello da giardino",
+    "sedano sisaro",
+    "barba da re"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Pre-emergenza (BBCH 00-05), entro i 7 giorni dalla semina, Pre-trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Barbabietola rossa, Rapa, Ravanello... 0,15-0,25 L/ha Pre-emergenza (BBCH 00-05), entro i 7 giorni dalla semina - Pre-trapianto",
+     "min": 0.15,
+     "max": 0.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per tutti gli usi autorizzati è possibile effettuare un solo trattamento nell’arco dell’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017746-00011",
+   "coltura": "Legumi freschi (Fave) e da granella (Fave, Ceci, Cicerchie, Lupini e Lenticchie)",
+   "colture": [
+    "fava"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Pre-emergenza (BBCH 00-05), entro i 7 giorni dalla semina",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Legumi freschi (Fave) e da granella... 0,15-0,25 L/ha Pre-emergenza (BBCH 00-05), entro i 7 giorni dalla semina",
+     "min": 0.15,
+     "max": 0.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per tutti gli usi autorizzati è possibile effettuare un solo trattamento nell’arco dell’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017746-00012",
+   "coltura": "Okra o gombo, Pepino",
+   "colture": [
+    "okra",
+    "gombo",
+    "pepino"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Pre-emergenza (3-8 giorni dopo la semina), Pre-trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Okra o gombo, Pepino 0,15-0,25 L/ha - Pre-emergenza (3-8 giorni dopo la semina) - Pre-trapianto",
+     "min": 0.15,
+     "max": 0.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per tutti gli usi autorizzati è possibile effettuare un solo trattamento nell’arco dell’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017746-00013",
+   "coltura": "Mais dolce",
+   "colture": [
+    "mais dolce"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Pre-emergenza (BBCH 00-05)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Mais dolce 0,15-0,3 L/ha Pre-emergenza (BBCH 00-05).",
+     "min": 0.15,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per tutti gli usi autorizzati è possibile effettuare un solo trattamento nell’arco dell’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017746-00014",
+   "coltura": "Cetriolo, Cetriolino",
+   "colture": [
+    "cetriolo",
+    "cetriolino"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Pre-emergenza, Pre-trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Cetriolo, Cetriolino 0,15-0,33 L/ha - Pre-emergenza - Pre-trapianto",
+     "min": 0.15,
+     "max": 0.33,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per tutti gli usi autorizzati è possibile effettuare un solo trattamento nell’arco dell’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017746-00015",
+   "coltura": "Finocchio, Sedano",
+   "colture": [
+    "finocchio",
+    "sedano"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Pre-emergenza (BBCH 00-03)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Finocchio, Sedano 0,15-0,25 L/ha Pre-emergenza (BBCH 00-03)",
+     "min": 0.15,
+     "max": 0.25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per tutti gli usi autorizzati è possibile effettuare un solo trattamento nell’arco dell’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017746-00016",
+   "coltura": "Finocchio, Sedano",
+   "colture": [
+    "finocchio",
+    "sedano"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Pre-trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Finocchio, Sedano 0,25-0,33 L/ha Pre-trapianto",
+     "min": 0.25,
+     "max": 0.33,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Per tutti gli usi autorizzati è possibile effettuare un solo trattamento nell’arco dell’anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ALBAUGH TKI D.O.O",
+ "data_etichetta": "30/12/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17746",
+ "etichetta_id": "43882",
+ "data_download": "2026-11-26"
+}

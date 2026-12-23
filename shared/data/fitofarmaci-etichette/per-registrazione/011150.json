@@ -1,0 +1,1075 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "011150",
+ "nome_prodotto": "ALL SEASONS®",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "011150-00001",
+   "coltura": "Pomacee (melo, pero)",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Cocciniglie, uova di Acari, Mosca orientale della frutta (Bactrocera dorsalis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(25-40 L/ha)",
+     "min": 25,
+     "max": 40,
+     "unita": "l/ha",
+     "condizione": "1 applicazione"
+    },
+    {
+     "pagina": 1,
+     "citazione": "(25 L/ha)",
+     "min": 25,
+     "max": 25,
+     "unita": "l/ha",
+     "condizione": "2 applicazioni"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "2.5-4.0 L/hL",
+     "min": 2.5,
+     "max": 4,
+     "unita": "l/hl",
+     "condizione": "1 applicazione"
+    },
+    {
+     "pagina": 1,
+     "citazione": "2.5 L/hL",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/hl",
+     "condizione": "2 applicazioni"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "2 (intervallo 120 gg)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "(intervallo 120 gg)",
+     "min": 120,
+     "max": null,
+     "condizione": "2 applicazioni"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011150-00002",
+   "coltura": "Drupacee (pesco, susino, ciliegio, albicocco)",
+   "colture": [
+    "pesco",
+    "susino",
+    "ciliegio",
+    "albicocco"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Cocciniglie, uova di Acari, Mosca orientale della frutta (Bactrocera dorsalis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(25-40 L/ha)",
+     "min": 25,
+     "max": 40,
+     "unita": "l/ha",
+     "condizione": "1 applicazione"
+    },
+    {
+     "pagina": 1,
+     "citazione": "(25 L/ha)",
+     "min": 25,
+     "max": 25,
+     "unita": "l/ha",
+     "condizione": "2 applicazioni"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "2.5-4.0 L/hL",
+     "min": 2.5,
+     "max": 4,
+     "unita": "l/hl",
+     "condizione": "1 applicazione"
+    },
+    {
+     "pagina": 1,
+     "citazione": "2.5 L/hL",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/hl",
+     "condizione": "2 applicazioni"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "2 (intervallo 120 gg)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "(intervallo 120 gg)",
+     "min": 120,
+     "max": null,
+     "condizione": "2 applicazioni"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011150-00003",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglie, Mosca orientale della frutta (Bactrocera dorsalis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(25-30 L/ha)",
+     "min": 25,
+     "max": 30,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "2.5-3.0 L/hL",
+     "min": 2.5,
+     "max": 3,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011150-00004",
+   "coltura": "Olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglie",
+   "epoca": "Interventi autunno-vernini",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(12-30 l/ha)",
+     "min": 12,
+     "max": 30,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0.6-1.5 L/hL",
+     "min": 0.6,
+     "max": 1.5,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011150-00005",
+   "coltura": "Olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglie",
+   "epoca": "Interventi primaverili-estivi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(10-22.5 L/ha)",
+     "min": 10,
+     "max": 22.5,
+     "unita": "l/ha",
+     "condizione": "1 applicazione"
+    },
+    {
+     "pagina": 1,
+     "citazione": "(7.4-15 L/ha)",
+     "min": 7.4,
+     "max": 15,
+     "unita": "l/ha",
+     "condizione": "2 applicazioni"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0.6-1.5 L/hL",
+     "min": 0.6,
+     "max": 1.5,
+     "unita": "l/hl",
+     "condizione": "1 applicazione"
+    },
+    {
+     "pagina": 1,
+     "citazione": "0.4-0.75 L/hL",
+     "min": 0.4,
+     "max": 0.75,
+     "unita": "l/hl",
+     "condizione": "2 applicazioni"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "2 (intervallo 15 gg)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "(intervallo 15 gg)",
+     "min": 15,
+     "max": null,
+     "condizione": "2 applicazioni"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011150-00006",
+   "coltura": "Frutta a guscio (nocciolo, noce, mandorlo)",
+   "colture": [
+    "nocciolo",
+    "noce",
+    "mandorlo"
+   ],
+   "gruppo": "frutta a guscio",
+   "avversita": "Cocciniglie, uova di Acari, Eriofidi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(25-40 L/ha)",
+     "min": 25,
+     "max": 40,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "2.5-4.0 L/hL",
+     "min": 2.5,
+     "max": 4,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011150-00007",
+   "coltura": "Frutta a guscio (nocciolo, noce, mandorlo)",
+   "colture": [
+    "nocciolo",
+    "noce",
+    "mandorlo"
+   ],
+   "gruppo": "frutta a guscio",
+   "avversita": "Mosca orientale della frutta (Bactrocera dorsalis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(25 L/ha)",
+     "min": 25,
+     "max": 25,
+     "unita": "l/ha",
+     "condizione": "Solo per noce"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "2.5 L/hL",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/hl",
+     "condizione": "Solo per noce"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2 (intervallo 120 gg)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": "Solo per noce"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "(intervallo 120 gg)",
+     "min": 120,
+     "max": null,
+     "condizione": "Solo per noce"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "011150-00008",
+   "coltura": "Agrumi",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Cocciniglie, Acari, uova di Acari",
+   "epoca": "Interventi autunno-vernini",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(25-40 L/ha)",
+     "min": 25,
+     "max": 40,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1.6-2.6 L/hL",
+     "min": 1.6,
+     "max": 2.6,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "011150-00009",
+   "coltura": "Agrumi",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Cocciniglie, Acari, Mosca orientale della frutta (Bactrocera dorsalis)",
+   "epoca": "Interventi primaverili-estivi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(15-25 L/ha)",
+     "min": 15,
+     "max": 25,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1.0-1.6 L/hL",
+     "min": 1,
+     "max": 1.6,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "011150-00010",
+   "coltura": "Kiwi",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglie",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(25-30 L/ha)",
+     "min": 25,
+     "max": 30,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "2.5-3.0 L/hL",
+     "min": 2.5,
+     "max": 3,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011150-00011",
+   "coltura": "Fico, Caco",
+   "colture": [
+    "fico",
+    "kaki"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglie, Mosca orientale della frutta (Bactrocera dorsalis)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(25-30 L/ha)",
+     "min": 25,
+     "max": 30,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "2.5-3.0 L/hL",
+     "min": 2.5,
+     "max": 3,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 20 giorni prima della raccolta per tutte le colture eccettuate le floreali e le ornamentali.",
+     "giorni": 20,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011150-00012",
+   "coltura": "Ornamentali",
+   "colture": [
+    "ornamentali"
+   ],
+   "gruppo": "ornamentali",
+   "avversita": "Cocciniglie, uova di Acari",
+   "epoca": "Interventi autunno-vernini",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(12-18 L/ha)",
+     "min": 12,
+     "max": 18,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "1.2-1.8 L/hL",
+     "min": 1.2,
+     "max": 1.8,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "eccettuate le floreali e le ornamentali",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "1-2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011150-00013",
+   "coltura": "Barbabietola da zucchero",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "post-emergenza precoce",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.5-2.0 L/ha",
+     "min": 0.5,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "come coadiuvante degli erbicidi femedifam, etofumesate, triflusulfuron metile e dei graminicidi fop e dim"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Per l’uso come coadiuvante seguire gli intervalli di carenza dell’erbicida utilizzato.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "uso come coadiuvante erbicidi",
+     "testo": "uso come coadiuvante erbicidi"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011150-00014",
+   "coltura": "Mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "post-emergenza precoce",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1.0-3.0 L/ha",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "come coadiuvante degli erbicidi rimsulfuron, sulcotrione, mesotrione, MCPA"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Per l’uso come coadiuvante seguire gli intervalli di carenza dell’erbicida utilizzato.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "uso come coadiuvante erbicidi",
+     "testo": "uso come coadiuvante erbicidi"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011150-00015",
+   "coltura": "Sorgo",
+   "colture": [
+    "sorgo"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "post-emergenza precoce",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(1.0-3.0 L/ha)",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "come coadiuvante degli erbicidi prosulfuron e dicamba"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0.25-0.75 L/hL",
+     "min": 0.25,
+     "max": 0.75,
+     "unita": "l/hl",
+     "condizione": "come coadiuvante degli erbicidi prosulfuron e dicamba"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Per l’uso come coadiuvante seguire gli intervalli di carenza dell’erbicida utilizzato.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "uso come coadiuvante erbicidi",
+     "testo": "uso come coadiuvante erbicidi"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011150-00016",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(1.0-3.0 L/ha)",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "come coadiuvante dei graminicidi specifici fop e dim e degli erbicidi PPO (es. pyraflufen-etile)"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0.25-0.75 L/hL",
+     "min": 0.25,
+     "max": 0.75,
+     "unita": "l/hl",
+     "condizione": "come coadiuvante dei graminicidi specifici fop e dim e degli erbicidi PPO (es. pyraflufen-etile)"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Per l’uso come coadiuvante seguire gli intervalli di carenza dell’erbicida utilizzato.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "uso come coadiuvante erbicidi",
+     "testo": "uso come coadiuvante erbicidi"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011150-00017",
+   "coltura": "Soia, Cereali autunno-vernini, Patata, Pomodoro, Fagiolo, Pisello, Carciofo, Sedano, Finocchio, Carota, Cipolla, Aglio, Spinaci e simili, Colza, Riso",
+   "colture": [
+    "soia",
+    "patata",
+    "pomodoro",
+    "fagiolo",
+    "pisello",
+    "carciofo",
+    "sedano",
+    "finocchio",
+    "carota",
+    "cipolla",
+    "aglio",
+    "spinacio",
+    "colza",
+    "riso",
+    "cereali autunno",
+    "cereali vernini"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "post-emergenza precoce",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(1.0-3.0 L/ha)",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "come coadiuvante degli erbicidi graminicidi fop e dim"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0.25-0.75 L/hL",
+     "min": 0.25,
+     "max": 0.75,
+     "unita": "l/hl",
+     "condizione": "come coadiuvante degli erbicidi graminicidi fop e dim"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Per l’uso come coadiuvante seguire gli intervalli di carenza dell’erbicida utilizzato.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "uso come coadiuvante erbicidi",
+     "testo": "uso come coadiuvante erbicidi"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011150-00018",
+   "coltura": "Succhioni-polloni di: Vite, Pomacee, Drupacee, Kiwi, Nocciolo, Olivo",
+   "colture": [
+    "vite",
+    "actinidia",
+    "nocciolo",
+    "olivo",
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo",
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "(1.0-3.0 L/ha)",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "come coadiuvante dei graminicidi specifici fop e dim e degli erbicidi PPO (es. pyraflufen-etile)"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "0.25-0.75 L/hL",
+     "min": 0.25,
+     "max": 0.75,
+     "unita": "l/hl",
+     "condizione": "come coadiuvante dei graminicidi specifici fop e dim e degli erbicidi PPO (es. pyraflufen-etile)"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Per l’uso come coadiuvante seguire gli intervalli di carenza dell’erbicida utilizzato.",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "uso come coadiuvante erbicidi",
+     "testo": "uso come coadiuvante erbicidi"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  }
+ ],
+ "titolare": "PETRONAS LUBRICANTS ITALY S.P.A. - DIVISIONE RONDINE",
+ "data_etichetta": "04/07/2025",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 11150",
+ "etichetta_id": "44893",
+ "data_download": "2026-11-21"
+}

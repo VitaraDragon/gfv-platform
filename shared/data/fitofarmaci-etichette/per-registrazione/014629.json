@@ -1,0 +1,544 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "014629",
+ "nome_prodotto": "GAT TESSLA 25 WG",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "014629-00001",
+   "coltura": "Susino",
+   "colture": [
+    "susino"
+   ],
+   "gruppo": null,
+   "avversita": "Monilia spp. e Botrytis cinerea",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 0.5-1.25 kg/ha",
+     "min": 0.5,
+     "max": 1.25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Dose max (g/hL) 112.5",
+     "min": 112.5,
+     "max": 112.5,
+     "unita": "g/hl",
+     "condizione": "Dose max"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni per susino",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero max di trattamenti: 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "a distanza di 7 gg tra di loro",
+     "min": 7,
+     "max": null,
+     "condizione": "in pre-raccolta"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014629-00002",
+   "coltura": "Susino",
+   "colture": [
+    "susino"
+   ],
+   "gruppo": null,
+   "avversita": "mal bianco (Sphaerotheca pannosa)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0.5-1.25 kg/ha",
+     "min": 0.5,
+     "max": 1.25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni per susino",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero max di trattamenti: 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014629-00003",
+   "coltura": "Susino",
+   "colture": [
+    "susino"
+   ],
+   "gruppo": null,
+   "avversita": "ruggine del susino",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 0.5-0.9 kg/ha",
+     "min": 0.5,
+     "max": 0.9,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni per susino",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero max di trattamenti: 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014629-00004",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "oidio (Uncinula necator)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose max (kg/ha) 0.4",
+     "min": 0.4,
+     "max": 0.4,
+     "unita": "kg/ha",
+     "condizione": "Dose max"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 40 g/hL",
+     "min": 40,
+     "max": 40,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "14 giorni per vite",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "numero max di trattamenti: 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ogni 10-14 gg",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014629-00005",
+   "coltura": "Cereali (frumento, orzo)",
+   "colture": [
+    "frumento",
+    "orzo"
+   ],
+   "gruppo": "cereali",
+   "avversita": "mal del piede (Pseudocercosporella herpotrichoides, Ophiobolus graminis)",
+   "epoca": "in fase di accestimento-levata",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 1 kg/ha",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "28 giorni per frumento",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": "frumento"
+    },
+    {
+     "pagina": 1,
+     "citazione": "orzo sospendere alla fine della fioritura",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "orzo",
+     "testo": "orzo"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "N. trattamenti 1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014629-00006",
+   "coltura": "Cereali (frumento, orzo)",
+   "colture": [
+    "frumento",
+    "orzo"
+   ],
+   "gruppo": "cereali",
+   "avversita": "oidio (Erysiphe graminis), Ruggini (Puccinia spp.), Rincosporiosi (Rhynchosporium spp.), Elmintosporiosi, Septoria, (Septoria spp.)",
+   "epoca": "dalla fase di inizio levata alla spigatura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 1 kg/ha",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "28 giorni per frumento",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": "frumento"
+    },
+    {
+     "pagina": 1,
+     "citazione": "orzo sospendere alla fine della fioritura",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "orzo",
+     "testo": "orzo"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "N. trattamenti 1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014629-00007",
+   "coltura": "Cereali (frumento, orzo)",
+   "colture": [
+    "frumento",
+    "orzo"
+   ],
+   "gruppo": "cereali",
+   "avversita": "fusariosi della spiga (Fusarium spp.)",
+   "epoca": "in fase di piena fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 1 kg/ha",
+     "min": 1,
+     "max": 1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "28 giorni per frumento",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": "frumento"
+    },
+    {
+     "pagina": 1,
+     "citazione": "orzo sospendere alla fine della fioritura",
+     "giorni": null,
+     "non_necessario": false,
+     "condizione": "orzo",
+     "testo": "orzo"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "N. trattamenti 1",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014629-00008",
+   "coltura": "Ortaggi (melone, zucchino)",
+   "colture": [
+    "melone",
+    "zucchino"
+   ],
+   "gruppo": "ortaggi",
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose max (kg/ha) 0.5",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": "Dose max"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Oidio alla dose di 50 g/hL",
+     "min": 50,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3 giorni prima del raccolto per melone, carciofo, zucchino, peperone",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Melone, zucchino - numero max di trattamenti: 4",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "trattando ogni 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014629-00009",
+   "coltura": "Ortaggi (peperone, carciofo)",
+   "colture": [
+    "peperone",
+    "carciofo"
+   ],
+   "gruppo": "ortaggi",
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose max (kg/ha) 0.5",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "kg/ha",
+     "condizione": "Dose max"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Oidio alla dose di 50 g/hL",
+     "min": 50,
+     "max": 50,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3 giorni prima del raccolto per melone, carciofo, zucchino, peperone",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Peperone, carciofo - numero max di trattamenti: 3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "trattando ogni 7-10 giorni",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014629-00010",
+   "coltura": "TAPPETI ERBOSI",
+   "colture": [
+    "tappeti erbosi"
+   ],
+   "gruppo": "tappeti erbosi",
+   "avversita": "Microdochium nivale, Sclerotinia homeocarpa e Rhizoctonia solani",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alle dosi di 1,5-2 kg/ha",
+     "min": 1.5,
+     "max": 2,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "successivamente 10-20 giorni dopo",
+     "min": 10,
+     "max": 20,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SHARDA CROPCHEM ESPANA S.L.",
+ "data_etichetta": "19/11/2020",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 14629",
+ "etichetta_id": "35945",
+ "data_download": "2026-12-15"
+}

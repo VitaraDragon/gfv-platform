@@ -1,0 +1,312 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016895",
+ "nome_prodotto": "ZORVEC ENICADE",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016895-00001",
+   "coltura": "PATATA",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora (Phytophthora infestans)",
+   "epoca": "pieno campo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "PATATA: per il controllo di peronospora (Phytophthora infestans) in pieno campo applicare 0.15 l/ha di ZORVEC ENICADE",
+     "min": 0.15,
+     "max": 0.15,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta di patata, pomodoro e melanzana",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 4 applicazioni per anno, di cui non più di 3 consecutive",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad un intervallo di 7-10 giorni.",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016895-00002",
+   "coltura": "POMODORO",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora (Phytophthora infestans)",
+   "epoca": "pieno campo e in serra",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare 0.2 l/ha di ZORVEC ENICADE",
+     "min": 0.2,
+     "max": 0.2,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 0.3 l/ha.",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": "per volumi d'acqua superiori a 1000 l/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "puo’ essere usato al dosaggio di 0.12 l/ha.",
+     "min": 0.12,
+     "max": 0.12,
+     "unita": "l/ha",
+     "condizione": "in miscela con altri antiperonosporici"
+    },
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 0.18 l/ha.",
+     "min": 0.18,
+     "max": 0.18,
+     "unita": "l/ha",
+     "condizione": "in miscela con altri antiperonosporici per volumi d'acqua superiori a 1000 l/ha"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "utilizzare la dose di 20 ml/hl",
+     "min": 20,
+     "max": 20,
+     "unita": "ml/hl",
+     "condizione": "per volumi d'acqua superiori a 1000 l/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "utilizzare 12 ml/hl",
+     "min": 12,
+     "max": 12,
+     "unita": "ml/hl",
+     "condizione": "in miscela con altri antiperonosporici per volumi d'acqua superiori a 1000 l/ha"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta di patata, pomodoro e melanzana",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 3 applicazioni per anno",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "rispettando un intervallo di 7-10 giorni.",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016895-00003",
+   "coltura": "MELANZANA",
+   "colture": [
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora (Phytophthora infestans)",
+   "epoca": "pieno campo e in serra",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare 0.2 l/ha di ZORVEC ENICADE",
+     "min": 0.2,
+     "max": 0.2,
+     "unita": "l/ha",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 0.3 l/ha.",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": "per volumi d'acqua superiori a 1000 l/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "puo’ essere usato al dosaggio di 0.12 l/ha.",
+     "min": 0.12,
+     "max": 0.12,
+     "unita": "l/ha",
+     "condizione": "in miscela con altri antiperonosporici"
+    },
+    {
+     "pagina": 1,
+     "citazione": "fino ad un massimo di 0.18 l/ha.",
+     "min": 0.18,
+     "max": 0.18,
+     "unita": "l/ha",
+     "condizione": "in miscela con altri antiperonosporici per volumi d'acqua superiori a 1000 l/ha"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "utilizzare la dose di 20 ml/hl",
+     "min": 20,
+     "max": 20,
+     "unita": "ml/hl",
+     "condizione": "per volumi d'acqua superiori a 1000 l/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "utilizzare 12 ml/hl",
+     "min": 12,
+     "max": 12,
+     "unita": "ml/hl",
+     "condizione": "in miscela con altri antiperonosporici per volumi d'acqua superiori a 1000 l/ha"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 3 giorni prima della raccolta di patata, pomodoro e melanzana",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 3 applicazioni per anno",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "rispettando un intervallo di 7-10 giorni.",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016895-00004",
+   "coltura": "LATTUGHE",
+   "colture": [
+    "lattuga"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora (Bremia lactucae)",
+   "epoca": "pieno campo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "in pieno campo applicare 0.15 l/ha di ZORVEC ENICADE",
+     "min": 0.15,
+     "max": 0.15,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni prima della raccolta delle lattughe.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 2 applicazioni per ciclo colturale",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "per un totale massimo di 4 applicazioni per anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ad un intervallo di 7-10 giorni.",
+     "min": 7,
+     "max": 10,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "CORTEVA AGRISCIENCE ITALIA S.R.L.",
+ "data_etichetta": "01/10/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16895",
+ "etichetta_id": "43308",
+ "data_download": "2026-12-20"
+}

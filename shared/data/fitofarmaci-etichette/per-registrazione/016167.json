@@ -1,0 +1,469 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016167",
+ "nome_prodotto": "MARACANA",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016167-00001",
+   "coltura": "Agrumi",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Cocciniglie (Lepidosasphes spp., Saissetia oleae, Aonidiella aurantii, Parlatoria spp., Aspidiotus neri, Quadraspidiotus perniciosus, ecc.)",
+   "epoca": "intervenendo alla comparsa delle prime forme larvali, preferibilmente della prima generazione del fitofago",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-75 ml/hl (1,0-1,5 l/ha)",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-75 ml/hl (1,0-1,5 l/ha)",
+     "min": 50,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "30 giorni per gli AGRUMI",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un trattamento all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "016167-00002",
+   "coltura": "Pomacee (Melo, Pero)",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Cocciniglia di San José (Quadraspidiotus perniciosus)",
+   "epoca": "intervenire a fine inverno sulle neanidi svernanti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 37,5-50 ml/hl (0,3-0,5 l/ha)",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 37,5-50 ml/hl (0,3-0,5 l/ha)",
+     "min": 37.5,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Su Pomacee, Ciliegio, Albicocco, Olivo e Vite trattare prima della fioritura.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": "trattare prima della fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo un trattamento all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016167-00003",
+   "coltura": "Drupacee (Pesco e Nettarine, Albicocco, Ciliegio, Susino)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Cocciniglia di San José (Quadraspidiotus perniciosus), Cocciniglia bianca del pesco (Pseudalacaspis pentagona)",
+   "epoca": "intervenendo a fine inverno sulle neanidi svernanti e trattando allo stadio di femmina fecondata",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 37,5-50 ml/hl (0,3-0,5 l/ha)",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 37,5-50 ml/hl (0,3-0,5 l/ha)",
+     "min": 37.5,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "21 giorni per PESCO, NETTARINE, SUSINO",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": "Pesco, Nettarine, Susino"
+    },
+    {
+     "pagina": 1,
+     "citazione": "Su Pomacee, Ciliegio, Albicocco, Olivo e Vite trattare prima della fioritura.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": "Ciliegio, Albicocco"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare al massimo un trattamento all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016167-00004",
+   "coltura": "Olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglie (Saissetia oleae, Lichtensia viburni, ecc.)",
+   "epoca": "1 mese prima della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 25-30 ml/hl (0,175-0,375 l/ha)",
+     "min": 0.175,
+     "max": 0.375,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 25-30 ml/hl (0,175-0,375 l/ha)",
+     "min": 25,
+     "max": 30,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Su Pomacee, Ciliegio, Albicocco, Olivo e Vite trattare prima della fioritura.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": "trattare prima della fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare un trattamento all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016167-00005",
+   "coltura": "Vite (da vino e da tavola)",
+   "colture": [
+    "vite da vino",
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglie (Planococcus ficus, Parthenolecanium corni, Neopulvinaria innumerabilis, Pulvinaria vitis)",
+   "epoca": "prima della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-75 ml/hl (0,25-0,75 l/ha)",
+     "min": 0.25,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-75 ml/hl (0,25-0,75 l/ha)",
+     "min": 50,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Su Pomacee, Ciliegio, Albicocco, Olivo e Vite trattare prima della fioritura.",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": "trattare prima della fioritura"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare un trattamento all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016167-00006",
+   "coltura": "Pomodoro, Melanzana (in serra)",
+   "colture": [
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "mosche bianche (Bemisia tabaci, Trialeurodes vaporariorum)",
+   "epoca": "intervenire alla prima comparsa degli adulti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-75 ml/hl (0,25-0,95 l/ha)",
+     "min": 0.25,
+     "max": 0.95,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-75 ml/hl (0,25-0,95 l/ha)",
+     "min": 50,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3 giorni prima della raccolta per POMODORO e MELANZANA",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare eventualmente un secondo trattamento",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "a distanza di circa 10 giorni",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016167-00007",
+   "coltura": "Ornamentali e Floreali (in serra)",
+   "colture": [
+    "ornamentali",
+    "floreali"
+   ],
+   "gruppo": null,
+   "avversita": "mosche bianche (Bemisia tabaci, Trialeurodes vaporariorum), Cocciniglie (Eucalymnatus tassellatus, Lepidosaphes spp.,Planococcus spp., Pseudococcus spp.)",
+   "epoca": "intervenendo alla prima comparsa degli adulti (mosche bianche), trattando alla comparsa delle prime forme larvali (Cocciniglie)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-75 ml/hl (0,25-0,75 l/ha)",
+     "min": 0.25,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-75 ml/hl (0,25-0,75 l/ha)",
+     "min": 50,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare eventualmente un secondo intervento",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "a distanza di 10 giorni",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016167-00008",
+   "coltura": "Ornamentali e Floreali (in pieno campo)",
+   "colture": [
+    "ornamentali",
+    "floreali"
+   ],
+   "gruppo": null,
+   "avversita": "mosche bianche (Bemisia tabaci, Trialeurodes vaporariorum), Cocciniglie (Pseudalacaspis pentagona, Saissetia spp., Aonidiella aurantii, Planococcus spp., Pseudococcus spp,Diaspis spp, Parthenolecanium spp., Ceroplastes spp.)",
+   "epoca": "intervenendo alla prima comparsa degli adulti (mosche bianche), trattando alla comparsa delle prime forme larvali (Cocciniglie)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-75 ml/hl (0,25-0,75 l/ha)",
+     "min": 0.25,
+     "max": 0.75,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 50-75 ml/hl (0,25-0,75 l/ha)",
+     "min": 50,
+     "max": 75,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuare un solo intervento all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "QEMETICA AGRICULTURAL SOLUTIONS SPAIN S.L.U.",
+ "data_etichetta": "13/01/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16167",
+ "etichetta_id": "43993",
+ "data_download": "2026-12-18"
+}

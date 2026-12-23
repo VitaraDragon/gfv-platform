@@ -1,0 +1,1350 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "015831",
+ "nome_prodotto": "VACCIPLANT®",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "015831-00001",
+   "coltura": "Fragola in pieno campo e serra",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Mal bianco (Podosphaera aphanis)",
+   "epoca": "da dopo il trapianto sino alla raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1 L/ha per volumi d’acqua inferiori a 500 L/ha.",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "per volumi d’acqua inferiori a 500 L/ha"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Per volumi di acqua superiori a 500 L/ha, utilizzare una concentrazione massima del prodotto di 0,2 L/hL",
+     "min": 0.2,
+     "max": 0.2,
+     "unita": "l/hl",
+     "condizione": "per volumi di acqua superiori a 500 L/ha"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Eseguire massimo 10 trattamenti all’anno",
+     "numero": 10,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015831-00002",
+   "coltura": "Fragola in pieno campo e serra",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite (Botrytis cinerea)",
+   "epoca": "da dopo il trapianto sino alla raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "1 L/ha per volumi d’acqua inferiori a 500 L/ha.",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "per volumi d’acqua inferiori a 500 L/ha"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "Per volumi di acqua superiori a 500 L/ha, utilizzare una concentrazione massima del prodotto di 0,2 L/hL",
+     "min": 0.2,
+     "max": 0.2,
+     "unita": "l/hl",
+     "condizione": "per volumi di acqua superiori a 500 L/ha"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Eseguire massimo 10 trattamenti all’anno",
+     "numero": 10,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015831-00003",
+   "coltura": "Melo e pero",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Necrosi batterica (Erwinia amylovora)",
+   "epoca": "da rottura gemme a fine caduta petali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,75 - 1 L/ha",
+     "min": 0.75,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Eseguire al massimo 7 trattamenti all’anno",
+     "numero": 7,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015831-00004",
+   "coltura": "Melo e pero",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Ticchiolatura (Venturia spp.)",
+   "epoca": "dalla ripresa vegetativa fino alla raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,75 - 1 L/ha",
+     "min": 0.75,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Eseguire al massimo 20 trattamenti all’anno",
+     "numero": 20,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015831-00005",
+   "coltura": "Melo e pero",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Marciume lenticellare (Gloeosporium)",
+   "epoca": "dalla ripresa vegetativa fino alla raccolta (eseguire i trattamenti nelle 3 settimane prima della raccolta)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,75 - 1 L/ha",
+     "min": 0.75,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Eseguire al massimo 20 trattamenti all’anno",
+     "numero": 20,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015831-00006",
+   "coltura": "Melo",
+   "colture": [
+    "melo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Podosphaera leucotricha)",
+   "epoca": "dalla ripresa vegetativa fino alla raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,75 - 1 L/ha",
+     "min": 0.75,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire al massimo 20 trattamenti all’anno",
+     "numero": 20,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015831-00007",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio (Erysiphe necator)",
+   "epoca": "dalla prima foglia distesa fino alla raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 2 L/ha",
+     "min": 1,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire al massimo 20 trattamenti all’anno",
+     "numero": 20,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015831-00008",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Plasmopara viticola)",
+   "epoca": "dalla prima foglia distesa fino alla raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 2 L/ha",
+     "min": 1,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire al massimo 20 trattamenti all’anno",
+     "numero": 20,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015831-00009",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite (Botrytis cinerea)",
+   "epoca": "dalla prima foglia distesa fino alla raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 2 L/ha",
+     "min": 1,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire al massimo 20 trattamenti all’anno",
+     "numero": 20,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015831-00010",
+   "coltura": "Lattughe e simili incluse le baby leaf, spinaci e simili incluse le baby leaf in pieno campo e serra",
+   "colture": [
+    "lattuga",
+    "spinacio",
+    "simili incluse le baby leaf"
+   ],
+   "gruppo": null,
+   "avversita": "Bremia spp.",
+   "epoca": "dalla terza foglia vera aperta fino alla raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 L/ha per volumi d’acqua inferiori a 500 L/ha.",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "per volumi d’acqua inferiori a 500 L/ha"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Per volumi di acqua superiori a 500 L/ha, utilizzare una concentrazione massima del prodotto di 0,2 L/hL",
+     "min": 0.2,
+     "max": 0.2,
+     "unita": "l/hl",
+     "condizione": "per volumi di acqua superiori a 500 L/ha"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire un massimo di 6 trattamenti all’anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015831-00011",
+   "coltura": "Lattughe e simili incluse le baby leaf, spinaci e simili incluse le baby leaf in pieno campo e serra",
+   "colture": [
+    "lattuga",
+    "spinacio",
+    "simili incluse le baby leaf"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora spp.",
+   "epoca": "dalla terza foglia vera aperta fino alla raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 L/ha per volumi d’acqua inferiori a 500 L/ha.",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "per volumi d’acqua inferiori a 500 L/ha"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Per volumi di acqua superiori a 500 L/ha, utilizzare una concentrazione massima del prodotto di 0,2 L/hL",
+     "min": 0.2,
+     "max": 0.2,
+     "unita": "l/hl",
+     "condizione": "per volumi di acqua superiori a 500 L/ha"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire un massimo di 6 trattamenti all’anno",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015831-00012",
+   "coltura": "Kiwi (Actinidia)",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "Batteriosi (Pseudomonas syringae pv. actinidiae)",
+   "epoca": "dalla prima foglia distesa a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 2 L/ha",
+     "min": 1,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire massimo 7 trattamenti",
+     "numero": 7,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "con cadenza minima di 10 giorni.",
+     "min": 10,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015831-00013",
+   "coltura": "Pomodoro in serra",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite",
+   "epoca": "dalla prima foglia sviluppata a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 3 L/ha.",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire massimo 7 trattamenti",
+     "numero": 7,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "con cadenza minima di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015831-00014",
+   "coltura": "Pomodoro in serra",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "dalla prima foglia sviluppata a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 3 L/ha.",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire massimo 7 trattamenti",
+     "numero": 7,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "con cadenza minima di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015831-00015",
+   "coltura": "Pomodoro in serra",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Batteriosi",
+   "epoca": "dalla prima foglia sviluppata a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 3 L/ha.",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire massimo 7 trattamenti",
+     "numero": 7,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "con cadenza minima di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015831-00016",
+   "coltura": "Peperone in serra",
+   "colture": [
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite",
+   "epoca": "dalla prima foglia sviluppata a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 3 L/ha.",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire massimo 7 trattamenti",
+     "numero": 7,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "con cadenza minima di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015831-00017",
+   "coltura": "Peperone in serra",
+   "colture": [
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "dalla prima foglia sviluppata a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 3 L/ha.",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire massimo 7 trattamenti",
+     "numero": 7,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "con cadenza minima di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015831-00018",
+   "coltura": "Peperone in serra",
+   "colture": [
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Batteriosi",
+   "epoca": "dalla prima foglia sviluppata a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 3 L/ha.",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire massimo 7 trattamenti",
+     "numero": 7,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "con cadenza minima di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015831-00019",
+   "coltura": "Melanzana in serra",
+   "colture": [
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite",
+   "epoca": "dalla prima foglia sviluppata a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 3 L/ha.",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire massimo 7 trattamenti",
+     "numero": 7,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "con cadenza minima di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015831-00020",
+   "coltura": "Melanzana in serra",
+   "colture": [
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "dalla prima foglia sviluppata a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 3 L/ha.",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire massimo 7 trattamenti",
+     "numero": 7,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "con cadenza minima di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015831-00021",
+   "coltura": "Melanzana in serra",
+   "colture": [
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Batteriosi",
+   "epoca": "dalla prima foglia sviluppata a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 3 L/ha.",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire massimo 7 trattamenti",
+     "numero": 7,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "con cadenza minima di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015831-00022",
+   "coltura": "Fagiolino in serra",
+   "colture": [
+    "fagiolino"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite",
+   "epoca": "dalla prima foglia sviluppata a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 3 L/ha.",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire massimo 7 trattamenti",
+     "numero": 7,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "con cadenza minima di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015831-00023",
+   "coltura": "Cucurbitacee in serra",
+   "colture": [
+    "cetriolo",
+    "cetriolino",
+    "zucchino",
+    "melone",
+    "cocomero",
+    "zucca"
+   ],
+   "gruppo": "cucurbitacee",
+   "avversita": "Botrite",
+   "epoca": "dalla prima foglia sviluppata a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 3 L/ha.",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire massimo 7 trattamenti",
+     "numero": 7,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "con cadenza minima di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "015831-00024",
+   "coltura": "Cucurbitacee in serra",
+   "colture": [
+    "cetriolo",
+    "cetriolino",
+    "zucchino",
+    "melone",
+    "cocomero",
+    "zucca"
+   ],
+   "gruppo": "cucurbitacee",
+   "avversita": "Peronospora",
+   "epoca": "dalla prima foglia sviluppata a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 3 L/ha.",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire massimo 7 trattamenti",
+     "numero": 7,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "con cadenza minima di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "015831-00025",
+   "coltura": "Cucurbitacee in serra",
+   "colture": [
+    "cetriolo",
+    "cetriolino",
+    "zucchino",
+    "melone",
+    "cocomero",
+    "zucca"
+   ],
+   "gruppo": "cucurbitacee",
+   "avversita": "Oidio",
+   "epoca": "dalla prima foglia sviluppata a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 - 3 L/ha.",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire massimo 7 trattamenti",
+     "numero": 7,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "con cadenza minima di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "015831-00026",
+   "coltura": "Brassicacee e Bietole da foglia in serra",
+   "colture": [
+    "bietola da foglia",
+    "brassicacee"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora (Peronospora spp.)",
+   "epoca": "dalla prima foglia sviluppata a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1 L/ha per volumi d’acqua inferiori a 500 L/ha.",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "per volumi d’acqua inferiori a 500 L/ha"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Per volumi di acqua superiori a 500 L/ha, utilizzare una concentrazione massima del prodotto di 0,2 L/hL",
+     "min": 0.2,
+     "max": 0.2,
+     "unita": "l/hl",
+     "condizione": "per volumi di acqua superiori a 500 L/ha"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "INTERVALLO DI SICUREZZA: NON NECESSARIO",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Eseguire massimo 6 trattamenti",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "con cadenza minima di 7 giorni.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "LABORATOIRES GOEMAR S.A.",
+ "data_etichetta": "31/03/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 15831",
+ "etichetta_id": "44350",
+ "data_download": "2026-12-18"
+}

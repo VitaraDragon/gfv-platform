@@ -1,0 +1,411 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "014474",
+ "nome_prodotto": "TEBUSIP COMBI",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "014474-00001",
+   "coltura": "VITE DA VINO",
+   "colture": [
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "2,2 kg/ha",
+     "min": 2.2,
+     "max": 2.2,
+     "unita": "kg/ha",
+     "condizione": "Dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "220 g/hl",
+     "min": 220,
+     "max": 220,
+     "unita": "g/hl",
+     "condizione": "Dose d'impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni per vite da vino",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014474-00002",
+   "coltura": "MELO",
+   "colture": [
+    "melo"
+   ],
+   "gruppo": null,
+   "avversita": "Ticchiolatura",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "5,0 kg/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": "Dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "220 – 280 g/hl",
+     "min": 220,
+     "max": 280,
+     "unita": "g/hl",
+     "condizione": "Dose d'impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 giorni per melo e pero",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3*",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "rispettare un intervallo minimo tra i trattamenti di 6 giorni",
+     "min": 6,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014474-00003",
+   "coltura": "PERO",
+   "colture": [
+    "pero"
+   ],
+   "gruppo": null,
+   "avversita": "Ticchiolatura",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "5,0 kg/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": "Dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "220 – 280 g/hl",
+     "min": 220,
+     "max": 280,
+     "unita": "g/hl",
+     "condizione": "Dose d'impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 giorni per melo e pero",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3*",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "rispettare un intervallo minimo tra i trattamenti di 6 giorni",
+     "min": 6,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "014474-00004",
+   "coltura": "PESCO",
+   "colture": [
+    "pesco"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio, Monilia",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "6,6 kg/ha",
+     "min": 6.6,
+     "max": 6.6,
+     "unita": "kg/ha",
+     "condizione": "Dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "280 – 410 g/hl",
+     "min": 280,
+     "max": 410,
+     "unita": "g/hl",
+     "condizione": "Dose d'impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per pesco e melone",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014474-00005",
+   "coltura": "PESCO",
+   "colture": [
+    "pesco"
+   ],
+   "gruppo": null,
+   "avversita": "Bolla",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "6,6 kg/ha",
+     "min": 6.6,
+     "max": 6.6,
+     "unita": "kg/ha",
+     "condizione": "Dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "440 g/hl",
+     "min": 440,
+     "max": 440,
+     "unita": "g/hl",
+     "condizione": "Dose d'impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per pesco e melone",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014474-00006",
+   "coltura": "FRUMENTO ed ORZO",
+   "colture": [
+    "frumento",
+    "orzo"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio, Septoriosi, Ruggini, Fusarium, Mal del piede",
+   "epoca": "fino a fine fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "5-5,5 kg/ha",
+     "min": 5,
+     "max": 5.5,
+     "unita": "kg/ha",
+     "condizione": "Dose d'impiego"
+    },
+    {
+     "pagina": 1,
+     "citazione": "5,5 kg/ha",
+     "min": 5.5,
+     "max": 5.5,
+     "unita": "kg/ha",
+     "condizione": "Dose massima"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "014474-00007",
+   "coltura": "ORTICOLE (Melone, Cocomero, Zucca, Zucchino)",
+   "colture": [
+    "melone",
+    "cocomero",
+    "zucca",
+    "zucchino"
+   ],
+   "gruppo": "orticole",
+   "avversita": "Oidio, Ruggini, Stemphylium",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "2,8 kg/ha",
+     "min": 2.8,
+     "max": 2.8,
+     "unita": "kg/ha",
+     "condizione": "Dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "280 g/hl",
+     "min": 280,
+     "max": 280,
+     "unita": "g/hl",
+     "condizione": "Dose d'impiego"
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni per pesco e melone",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "melone"
+    },
+    {
+     "pagina": 2,
+     "citazione": "14 giorni per vite da vino, cocomero e zucca",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": "cocomero e zucca"
+    },
+    {
+     "pagina": 2,
+     "citazione": "3 giorni per zucchino",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "zucchino"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SIPCAM OXON S.P.A.",
+ "data_etichetta": "12/06/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 14474",
+ "etichetta_id": "46496",
+ "data_download": "2026-12-15"
+}

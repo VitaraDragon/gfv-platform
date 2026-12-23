@@ -1,0 +1,153 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016820",
+ "nome_prodotto": "VALIANT® FLASH",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016820-00001",
+   "coltura": "Vite – uva da vino",
+   "colture": [
+    "vite",
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "Plasmopara viticola",
+   "epoca": "da inizio sviluppo fogliare a fine chiusura del grappolo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire preventivamente alla dose di 3 kg/ha (300 g/hl)",
+     "min": 3,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire preventivamente alla dose di 3 kg/ha (300 g/hl)",
+     "min": 300,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 28 giorni prima del raccolto su uva da vino",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": "su uva da vino"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Non effettuare più di 3 trattamenti all’anno.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 12-14 giorni da inizio sviluppo fogliare a fine chiusura del grappolo",
+     "min": 12,
+     "max": 14,
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "In caso di forte pressione infettiva, ridurre a 10 giorni l’intervallo tra i trattamenti.",
+     "min": 10,
+     "max": 10,
+     "condizione": "in caso di forte pressione infettiva"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016820-00002",
+   "coltura": "Vite – uva da tavola",
+   "colture": [
+    "vite",
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "Plasmopara viticola",
+   "epoca": "da inizio sviluppo fogliare a fine fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire preventivamente alla dose di 3 kg/ha (300 g/hl)",
+     "min": 3,
+     "max": 3,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire preventivamente alla dose di 3 kg/ha (300 g/hl)",
+     "min": 300,
+     "max": 300,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "70 giorni prima del raccolto su uva da tavola.",
+     "giorni": 70,
+     "non_necessario": false,
+     "condizione": "su uva da tavola"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Non effettuare più di 3 trattamenti all’anno.",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "ad intervalli di 12-14 giorni da inizio sviluppo fogliare a fine fioritura",
+     "min": 12,
+     "max": 14,
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "In caso di forte pressione infettiva, ridurre a 10 giorni l’intervallo tra i trattamenti.",
+     "min": 10,
+     "max": 10,
+     "condizione": "in caso di forte pressione infettiva"
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BAYER CROPSCIENCE S.R.L.",
+ "data_etichetta": "31/10/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16820",
+ "etichetta_id": "47319",
+ "data_download": "2026-12-12"
+}

@@ -1,0 +1,949 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018445",
+ "nome_prodotto": "PANTERA TOP",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018445-00001",
+   "coltura": "CAVOLI A INFIORESCENZA (cavoli broccoli, cavolfiore) e CAVOLI A TESTA (cavolo cappuccio, cavoletti di Bruxelles, cavolo verza), altri cavoli",
+   "colture": [
+    "cavolo broccolo",
+    "cavolfiore"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti graminacee annuali e perenni",
+   "epoca": "A partire dalla 2° foglia distesa",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-3",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "30 giorni per fagiolo e pisello (consumo secco), patata, lenticchia, cece, aglio cipolla, scalogno, carota, rapa, ravanello, cavoli a testa, cavoli a infiorescenza, pomodoro, melanzana, pomacee, pesco, nettarino, nespolo, nespolo del Giappone",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018445-00002",
+   "coltura": "POMODORO",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti graminacee annuali e perenni",
+   "epoca": "A partire dalla 2° foglia distesa",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-3",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "30 giorni per fagiolo e pisello (consumo secco), patata, lenticchia, cece, aglio cipolla, scalogno, carota, rapa, ravanello, cavoli a testa, cavoli a infiorescenza, pomodoro, melanzana, pomacee, pesco, nettarino, nespolo, nespolo del Giappone",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018445-00003",
+   "coltura": "MELANZANA",
+   "colture": [
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti graminacee annuali e perenni",
+   "epoca": "A partire dalla 2° foglia distesa",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-3",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "30 giorni per fagiolo e pisello (consumo secco), patata, lenticchia, cece, aglio cipolla, scalogno, carota, rapa, ravanello, cavoli a testa, cavoli a infiorescenza, pomodoro, melanzana, pomacee, pesco, nettarino, nespolo, nespolo del Giappone",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018445-00004",
+   "coltura": "COLZA (invernale e primaverile)",
+   "colture": [
+    "colza"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti graminacee annuali e perenni",
+   "epoca": "Prima della chiusura della fila",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-3",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "100 giorni prima della raccolta per colza",
+     "giorni": 100,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018445-00005",
+   "coltura": "TABACCO",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti graminacee annuali e perenni",
+   "epoca": "Fino al termine dell’allungamento degli internodi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-3",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "40 giorni prima della raccolta per tabacco",
+     "giorni": 40,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018445-00006",
+   "coltura": "PATATA",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti graminacee annuali e perenni",
+   "epoca": "Prima della chiusura della fila",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-3",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "30 giorni per fagiolo e pisello (consumo secco), patata, lenticchia, cece, aglio cipolla, scalogno, carota, rapa, ravanello, cavoli a testa, cavoli a infiorescenza, pomodoro, melanzana, pomacee, pesco, nettarino, nespolo, nespolo del Giappone",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018445-00007",
+   "coltura": "ERBA MEDICA, TRIFOGLIO, VECCIA",
+   "colture": [
+    "erba medica",
+    "trifoglio",
+    "veccia"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti graminacee annuali e perenni",
+   "epoca": "Prima della chiusura della fila",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-3",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018445-00008",
+   "coltura": "POMACEE (melo, pero, cotogno)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "infestanti graminacee annuali e perenni",
+   "epoca": "Prima che i frutti inizino ad assumere la colorazione specifica",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-3",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "30 giorni per fagiolo e pisello (consumo secco), patata, lenticchia, cece, aglio cipolla, scalogno, carota, rapa, ravanello, cavoli a testa, cavoli a infiorescenza, pomodoro, melanzana, pomacee, pesco, nettarino, nespolo, nespolo del Giappone",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018445-00009",
+   "coltura": "DRUPACEE (pesco, nettarino)",
+   "colture": [
+    "pesco",
+    "nettarina"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "infestanti graminacee annuali e perenni",
+   "epoca": "Prima che i frutti inizino ad assumere la colorazione specifica",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-3",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "30 giorni per fagiolo e pisello (consumo secco), patata, lenticchia, cece, aglio cipolla, scalogno, carota, rapa, ravanello, cavoli a testa, cavoli a infiorescenza, pomodoro, melanzana, pomacee, pesco, nettarino, nespolo, nespolo del Giappone",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018445-00010",
+   "coltura": "NESPOLO, NESPOLO DEL GIAPPONE",
+   "colture": [
+    "nespolo"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti graminacee annuali e perenni",
+   "epoca": "Prima che i frutti inizino ad assumere la colorazione specifica",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-3",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "30 giorni per fagiolo e pisello (consumo secco), patata, lenticchia, cece, aglio cipolla, scalogno, carota, rapa, ravanello, cavoli a testa, cavoli a infiorescenza, pomodoro, melanzana, pomacee, pesco, nettarino, nespolo, nespolo del Giappone",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018445-00011",
+   "coltura": "AGRUMI",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "infestanti graminacee annuali e perenni",
+   "epoca": "Trattare in assenza di frutti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-3",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "018445-00012",
+   "coltura": "FRUTTA A GUSCIO",
+   "colture": [
+    "noce",
+    "nocciolo",
+    "castagno",
+    "mandorlo",
+    "pistacchio",
+    "pecan"
+   ],
+   "gruppo": "frutta a guscio",
+   "avversita": "infestanti graminacee annuali e perenni",
+   "epoca": "Trattare in assenza di frutti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-3",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "018445-00013",
+   "coltura": "ORNAMENTALI, VIVAI, FORESTALI",
+   "colture": [
+    "ornamentali",
+    "vivai",
+    "forestali"
+   ],
+   "gruppo": "ornamentali",
+   "avversita": "infestanti graminacee annuali e perenni",
+   "epoca": "Utilizzare solo con attrezzature schermate",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-3",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018445-00014",
+   "coltura": "LINO, COTONE",
+   "colture": [
+    "lino",
+    "cotone"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti graminacee annuali e perenni",
+   "epoca": "Fino al raggiungimento della dimensione finale delle capsule",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-3",
+     "min": 1,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "45 giorni prima della raccolta per lino e cotone",
+     "giorni": 45,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018445-00015",
+   "coltura": "SOIA, GIRASOLE",
+   "colture": [
+    "soia",
+    "girasole"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti graminacee annuali e perenni",
+   "epoca": "Fino a fine fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-2.5",
+     "min": 1,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "60 giorni prima della raccolta per barbabietola da zucchero, barbabietola rossa e da foraggio, soia, girasole",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018445-00016",
+   "coltura": "BARBABIETOLA DA ZUCCHERO, BIETOLA ROSSA, BARBABIETOLA DA FORAGGIO",
+   "colture": [
+    "barbabietola da zucchero",
+    "barbabietola rossa",
+    "barbabietola da foraggio"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti graminacee annuali e perenni",
+   "epoca": "A partire dalla 2° foglia vera",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-2.5",
+     "min": 1,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "60 giorni prima della raccolta per barbabietola da zucchero, barbabietola rossa e da foraggio, soia, girasole",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018445-00017",
+   "coltura": "AGLIO, CIPOLLA, SCALOGNO",
+   "colture": [
+    "aglio",
+    "cipolla",
+    "scalogno"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti graminacee annuali e perenni",
+   "epoca": "Fino al 30% della dimensione finale del bulbo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-2.5",
+     "min": 1,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "30 giorni per fagiolo e pisello (consumo secco), patata, lenticchia, cece, aglio cipolla, scalogno, carota, rapa, ravanello, cavoli a testa, cavoli a infiorescenza, pomodoro, melanzana, pomacee, pesco, nettarino, nespolo, nespolo del Giappone",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018445-00018",
+   "coltura": "CAROTA, RAVANELLO, RAPA",
+   "colture": [
+    "carota",
+    "ravanello",
+    "rapa"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti graminacee annuali e perenni",
+   "epoca": "Dalla 1° foglia vera a prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-2.5",
+     "min": 1,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "30 giorni per fagiolo e pisello (consumo secco), patata, lenticchia, cece, aglio cipolla, scalogno, carota, rapa, ravanello, cavoli a testa, cavoli a infiorescenza, pomodoro, melanzana, pomacee, pesco, nettarino, nespolo, nespolo del Giappone",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018445-00019",
+   "coltura": "FAGIOLINI, FAGIOLI, PISELLI",
+   "colture": [
+    "fagiolino",
+    "fagiolo",
+    "pisello"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti graminacee annuali e perenni",
+   "epoca": "Dalle 2 foglie vere fino al termine dell’allungamento degli internodi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "1-2.5",
+     "min": 1,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "42 giorni prima della raccolta per fagiolo e pisello (consumo fresco), fagiolino, fava e favino",
+     "giorni": 42,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018445-00020",
+   "coltura": "FAVA, FAVINO",
+   "colture": [
+    "fava",
+    "favino"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti graminacee annuali e perenni",
+   "epoca": "Dalle 2 foglie vere fino al termine dell’allungamento degli internodi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "1-2.5",
+     "min": 1,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "42 giorni prima della raccolta per fagiolo e pisello (consumo fresco), fagiolino, fava e favino",
+     "giorni": 42,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018445-00021",
+   "coltura": "CECI, LENTICCHIA (secchi e semi secchi), FAGIOLO (secchi e semi secchi), PISELLI (secchi e semi secchi)",
+   "colture": [
+    "cece",
+    "lenticchia",
+    "fagiolo",
+    "pisello"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti graminacee annuali e perenni",
+   "epoca": "Dalle 2 foglie vere fino al termine dell’allungamento degli internodi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "1-2.5",
+     "min": 1,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 3,
+     "citazione": "30 giorni per fagiolo e pisello (consumo secco), patata, lenticchia, cece, aglio cipolla, scalogno, carota, rapa, ravanello, cavoli a testa, cavoli a infiorescenza, pomodoro, melanzana, pomacee, pesco, nettarino, nespolo, nespolo del Giappone",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare una sola applicazione all’anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ARYSTA LIFESCIENCE S.A.S.",
+ "data_etichetta": "01/09/2023",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18445",
+ "etichetta_id": "41541",
+ "data_download": "2026-11-26"
+}

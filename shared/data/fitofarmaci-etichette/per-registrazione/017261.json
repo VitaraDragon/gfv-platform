@@ -1,0 +1,805 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017261",
+ "nome_prodotto": "POKER GEO",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017261-00001",
+   "coltura": "Mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "semina",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "localizzato alla semina alla dose di 10–15 kg/ha",
+     "min": 10,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2 trattamenti/anno per mais, patata, mais dolce, sorgo e miglio",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017261-00002",
+   "coltura": "Mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "larve di Diabrotica",
+   "epoca": "entro la fase di rincalzatura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "entro la fase di rincalzatura del mais, alla dose di 12–15 kg/ha per un ottimale controllo delle larve di Diabrotica",
+     "min": 12,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2 trattamenti/anno per mais, patata, mais dolce, sorgo e miglio",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017261-00003",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "larve di Elateridi",
+   "epoca": "semina o rincalzatura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "localizzato alla semina e/o distribuito interrato durante la fase di rincalzatura, alla dose di 10–15 kg/ha per un ottimale controllo delle larve di Elateridi",
+     "min": 10,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2 trattamenti/anno per mais, patata, mais dolce, sorgo e miglio",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017261-00004",
+   "coltura": "Mais dolce",
+   "colture": [
+    "mais dolce"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "localizzato nel solco di semina o di trapianto, alla dose di 10–15 kg/ha",
+     "min": 10,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2 trattamenti/anno per mais, patata, mais dolce, sorgo e miglio",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017261-00005",
+   "coltura": "Sorgo e Miglio",
+   "colture": [
+    "sorgo",
+    "miglio"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "localizzato nel solco di semina o di trapianto, alla dose di 10–15 kg/ha",
+     "min": 10,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2 trattamenti/anno per mais, patata, mais dolce, sorgo e miglio",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017261-00006",
+   "coltura": "Solanacee (Pomodoro, Melanzana, Peperone)",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "peperone"
+   ],
+   "gruppo": "solanacee",
+   "avversita": "",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "localizzato nel solco di semina o di trapianto, alla dose di 10–15 kg/ha",
+     "min": 10,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Consentito un solo trattamento per anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017261-00007",
+   "coltura": "Barbabietola da zucchero",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "localizzato nel solco di semina o di trapianto, alla dose di 10–15 kg/ha",
+     "min": 10,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Consentito un solo trattamento per anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017261-00008",
+   "coltura": "Soia",
+   "colture": [
+    "soia"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "localizzato nel solco di semina o di trapianto, alla dose di 10–15 kg/ha",
+     "min": 10,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Consentito un solo trattamento per anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017261-00009",
+   "coltura": "Cotone",
+   "colture": [
+    "cotone"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "localizzato nel solco di semina o di trapianto, alla dose di 10–15 kg/ha",
+     "min": 10,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Consentito un solo trattamento per anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017261-00010",
+   "coltura": "Girasole",
+   "colture": [
+    "girasole"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "localizzato nel solco di semina o di trapianto, alla dose di 10–15 kg/ha",
+     "min": 10,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Consentito un solo trattamento per anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017261-00011",
+   "coltura": "Cucurbitacee a buccia edule (Cetriolo e Zucchino)",
+   "colture": [
+    "cetriolo",
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "localizzato nel solco di semina o di trapianto, alla dose di 10–15 kg/ha",
+     "min": 10,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Consentito un solo trattamento per anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017261-00012",
+   "coltura": "Cucurbitacee a buccia non edule (Melone, Anguria e Zucca)",
+   "colture": [
+    "melone",
+    "cocomero",
+    "zucca"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "localizzato nel solco di semina o di trapianto, alla dose di 10–15 kg/ha",
+     "min": 10,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Consentito un solo trattamento per anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017261-00013",
+   "coltura": "Lattughe e simili (Lattuga a cappuccio, Lattughe da taglio, tipo “Iceberg”, Romana, Scarole, Cicorie, Radicchi, Indivie, Crescione, Rucola, Dolcetta, Barbarea, prodotti Baby Leaf), Spinaci e simili",
+   "colture": [
+    "lattuga",
+    "spinacio"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "localizzato nel solco di semina o di trapianto, alla dose di 10–15 kg/ha",
+     "min": 10,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Consentito un solo trattamento per anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017261-00014",
+   "coltura": "Cavoli ad infiorescenza (Cavolfiori, Broccoli, Cime di rapa), Cavoli a testa (Cavoli verza, Cavoli cappuccio) ed altri",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo",
+    "cime di rapa"
+   ],
+   "gruppo": "cavoli ad infiorescenza",
+   "avversita": "",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "localizzato nel solco di semina o di trapianto, alla dose di 10–15 kg/ha",
+     "min": 10,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Consentito un solo trattamento per anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017261-00015",
+   "coltura": "Colza",
+   "colture": [
+    "colza"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "localizzato nel solco di semina o di trapianto, alla dose di 10–15 kg/ha",
+     "min": 10,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Consentito un solo trattamento per anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017261-00016",
+   "coltura": "Carota",
+   "colture": [
+    "carota"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "localizzato nel solco di semina o di trapianto, alla dose di 10–15 kg/ha",
+     "min": 10,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Consentito un solo trattamento per anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017261-00017",
+   "coltura": "Tabacco",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "localizzato nel solco di semina o di trapianto, alla dose di 10–15 kg/ha",
+     "min": 10,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Consentito un solo trattamento per anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017261-00018",
+   "coltura": "Semi di papavero",
+   "colture": [
+    "semi di papavero"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "localizzato nel solco di semina o di trapianto, alla dose di 10–15 kg/ha",
+     "min": 10,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Consentito un solo trattamento per anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017261-00019",
+   "coltura": "Floreali ed ornamentali",
+   "colture": [
+    "floreali ed ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "localizzato nel solco di semina o di trapianto, alla dose di 10–15 kg/ha",
+     "min": 10,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Consentito un solo trattamento per anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017261-00020",
+   "coltura": "Vivai di piante arboree",
+   "colture": [
+    "vivai di piante arboree"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "localizzato nel solco di semina o di trapianto, alla dose di 10–15 kg/ha",
+     "min": 10,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Consentito un solo trattamento per anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "017261-00021",
+   "coltura": "Colture porta-seme destinate esclusivamente alla produzione di materiale riproduttivo (da seme): Cavoli ad infiorescenza, Cavoli a testa, Cucurbitacee, Lattughe e simili, Spinaci e simili, Mais, Colza, Sorgo e Miglio, Barbabietola da zucchero, Carota, Patata, Solanacee, Soia, Girasole.",
+   "colture": [
+    "lattuga",
+    "spinacio",
+    "mais",
+    "colza",
+    "sorgo",
+    "miglio",
+    "barbabietola da zucchero",
+    "carota",
+    "patata",
+    "soia",
+    "girasole",
+    "cavolfiore",
+    "cavolo broccolo",
+    "cavolo cappuccio",
+    "cavolo verza",
+    "cavoletti di bruxelles",
+    "cetriolo",
+    "cetriolino",
+    "zucchino",
+    "melone",
+    "cocomero",
+    "zucca",
+    "pomodoro",
+    "melanzana",
+    "peperone"
+   ],
+   "gruppo": "cavoli ad infiorescenza",
+   "avversita": "",
+   "epoca": "semina o trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "localizzato nel solco di semina o di trapianto, alla dose di 10–15 kg/ha",
+     "min": 10,
+     "max": 15,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Consentito un solo trattamento per anno",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  }
+ ],
+ "titolare": "SIPCAM OXON S.P.A.",
+ "data_etichetta": "08/09/2026",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17261",
+ "etichetta_id": "46856",
+ "data_download": "2026-11-23"
+}

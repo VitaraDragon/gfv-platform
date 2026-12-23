@@ -1,0 +1,686 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "009448",
+ "nome_prodotto": "RIFLE 3-18 R BLU",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "009448-00001",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora, Alternaria, Septoria, Antracnosi, batteriosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "VITE: 345-410 g/hl = 3,45-4,1 Kg/ha con un volume di trattamento normale di 1000 l/ha di acqua",
+     "min": 3.45,
+     "max": 4.1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "VITE: 345-410 g/hl = 3,45-4,1 Kg/ha con un volume di trattamento normale di 1000 l/ha di acqua",
+     "min": 345,
+     "max": 410,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Vite: 28 giorni",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo di trattamenti 4 con intervallo minimo di 7 giorni",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Numero massimo di trattamenti 4 con intervallo minimo di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "009448-00002",
+   "coltura": "POMODORO",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora, Alternaria, Septoria, Antracnosi, batteriosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "345-410 g/hl = 2-3,1 Kg/ha con un volume di trattamenti normale di 500-900 l/ha di acqua",
+     "min": 2,
+     "max": 3.1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "345-410 g/hl = 2-3,1 Kg/ha con un volume di trattamenti normale di 500-900 l/ha di acqua",
+     "min": 345,
+     "max": 410,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro, Melone (in campo), Cetriolo, Zucchino: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "n° 4 ogni 7 giorni su Pomodoro e Patata",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "n° 4 ogni 7 giorni su Pomodoro e Patata",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "009448-00003",
+   "coltura": "CETRIOLO",
+   "colture": [
+    "cetriolo"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora, Alternaria, Septoria, Antracnosi, batteriosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "345-410 g/hl = 2-3,1 Kg/ha con un volume di trattamenti normale di 500-900 l/ha di acqua",
+     "min": 2,
+     "max": 3.1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "345-410 g/hl = 2-3,1 Kg/ha con un volume di trattamenti normale di 500-900 l/ha di acqua",
+     "min": 345,
+     "max": 410,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro, Melone (in campo), Cetriolo, Zucchino: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "n° 4 ogni 8 giorni su Lattughe e insalate (in campo), Melone, Cetriolo, Zucchino, Cipolla e Aglio",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "n° 4 ogni 8 giorni su Lattughe e insalate (in campo), Melone, Cetriolo, Zucchino, Cipolla e Aglio",
+     "min": 8,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "009448-00004",
+   "coltura": "ZUCCHINO",
+   "colture": [
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora, Alternaria, Septoria, Antracnosi, batteriosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "345-410 g/hl = 2-3,1 Kg/ha con un volume di trattamenti normale di 500-900 l/ha di acqua",
+     "min": 2,
+     "max": 3.1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "345-410 g/hl = 2-3,1 Kg/ha con un volume di trattamenti normale di 500-900 l/ha di acqua",
+     "min": 345,
+     "max": 410,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro, Melone (in campo), Cetriolo, Zucchino: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "n° 4 ogni 8 giorni su Lattughe e insalate (in campo), Melone, Cetriolo, Zucchino, Cipolla e Aglio",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "n° 4 ogni 8 giorni su Lattughe e insalate (in campo), Melone, Cetriolo, Zucchino, Cipolla e Aglio",
+     "min": 8,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "009448-00005",
+   "coltura": "ROSA",
+   "colture": [
+    "rosa"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora, Alternaria, Septoria, Antracnosi, batteriosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "345-410 g/hl = 2-3,1 Kg/ha con un volume di trattamenti normale di 500-900 l/ha di acqua",
+     "min": 2,
+     "max": 3.1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "345-410 g/hl = 2-3,1 Kg/ha con un volume di trattamenti normale di 500-900 l/ha di acqua",
+     "min": 345,
+     "max": 410,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "n° 3 ogni 7 giorni su Rosa.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "n° 3 ogni 7 giorni su Rosa.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "009448-00006",
+   "coltura": "PATATA",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora, Alternaria, Septoria, Antracnosi, batteriosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "345-410 g/hl = 2-3,1 Kg/ha con un volume di trattamenti normale di 500-900 l/ha di acqua",
+     "min": 2,
+     "max": 3.1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "345-410 g/hl = 2-3,1 Kg/ha con un volume di trattamenti normale di 500-900 l/ha di acqua",
+     "min": 345,
+     "max": 410,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Patata 7 giorni",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "n° 4 ogni 7 giorni su Pomodoro e Patata",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "n° 4 ogni 7 giorni su Pomodoro e Patata",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "009448-00007",
+   "coltura": "MELONE",
+   "colture": [
+    "melone"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora, Alternaria, Septoria, Antracnosi, batteriosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "345-410 g/hl = 2-3,1 Kg/ha con un volume di trattamenti normale di 500-900 l/ha di acqua",
+     "min": 2,
+     "max": 3.1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "345-410 g/hl = 2-3,1 Kg/ha con un volume di trattamenti normale di 500-900 l/ha di acqua",
+     "min": 345,
+     "max": 410,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro, Melone (in campo), Cetriolo, Zucchino: 3 giorni.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": "in campo"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "n° 4 ogni 8 giorni su Lattughe e insalate (in campo), Melone, Cetriolo, Zucchino, Cipolla e Aglio",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "n° 4 ogni 8 giorni su Lattughe e insalate (in campo), Melone, Cetriolo, Zucchino, Cipolla e Aglio",
+     "min": 8,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "009448-00008",
+   "coltura": "CARCIOFO",
+   "colture": [
+    "carciofo"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora, Alternaria, Septoria, Antracnosi, batteriosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "345-410 g/hl = 2-3,1 Kg/ha con un volume di trattamenti normale di 500-900 l/ha di acqua",
+     "min": 2,
+     "max": 3.1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "345-410 g/hl = 2-3,1 Kg/ha con un volume di trattamenti normale di 500-900 l/ha di acqua",
+     "min": 345,
+     "max": 410,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Carciofo: 14 giorni",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "n° 3 ogni 8 giorni su Carciofo",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "n° 3 ogni 8 giorni su Carciofo",
+     "min": 8,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "009448-00009",
+   "coltura": "CIPOLLA",
+   "colture": [
+    "cipolla"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora, Alternaria, Septoria, Antracnosi, batteriosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "345-410 g/hl = 2-3,1 Kg/ha con un volume di trattamenti normale di 500-900 l/ha di acqua",
+     "min": 2,
+     "max": 3.1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "345-410 g/hl = 2-3,1 Kg/ha con un volume di trattamenti normale di 500-900 l/ha di acqua",
+     "min": 345,
+     "max": 410,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Lattughe e insalate (in campo), Cipolla e Aglio: 10 giorni",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "n° 4 ogni 8 giorni su Lattughe e insalate (in campo), Melone, Cetriolo, Zucchino, Cipolla e Aglio",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "n° 4 ogni 8 giorni su Lattughe e insalate (in campo), Melone, Cetriolo, Zucchino, Cipolla e Aglio",
+     "min": 8,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "009448-00010",
+   "coltura": "AGLIO",
+   "colture": [
+    "aglio"
+   ],
+   "gruppo": null,
+   "avversita": "Peronospora, Alternaria, Septoria, Antracnosi, batteriosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "345-410 g/hl = 2-3,1 Kg/ha con un volume di trattamenti normale di 500-900 l/ha di acqua",
+     "min": 2,
+     "max": 3.1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "345-410 g/hl = 2-3,1 Kg/ha con un volume di trattamenti normale di 500-900 l/ha di acqua",
+     "min": 345,
+     "max": 410,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Lattughe e insalate (in campo), Cipolla e Aglio: 10 giorni",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "n° 4 ogni 8 giorni su Lattughe e insalate (in campo), Melone, Cetriolo, Zucchino, Cipolla e Aglio",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "n° 4 ogni 8 giorni su Lattughe e insalate (in campo), Melone, Cetriolo, Zucchino, Cipolla e Aglio",
+     "min": 8,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "009448-00011",
+   "coltura": "LATTUGHE E INSALATE",
+   "colture": [
+    "lattuga",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "Peronospora, Alternaria, Septoria, Antracnosi, batteriosi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "345-410 g/hl = 2-3,1 Kg/ha con un volume di trattamenti normale di 500-900 l/ha di acqua",
+     "min": 2,
+     "max": 3.1,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "345-410 g/hl = 2-3,1 Kg/ha con un volume di trattamenti normale di 500-900 l/ha di acqua",
+     "min": 345,
+     "max": 410,
+     "unita": "g/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Lattughe e insalate (in campo), Cipolla e Aglio: 10 giorni",
+     "giorni": 10,
+     "non_necessario": false,
+     "condizione": "in campo"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "n° 4 ogni 8 giorni su Lattughe e insalate (in campo), Melone, Cetriolo, Zucchino, Cipolla e Aglio",
+     "numero": 4,
+     "periodo": "",
+     "condizione": "in campo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "n° 4 ogni 8 giorni su Lattughe e insalate (in campo), Melone, Cetriolo, Zucchino, Cipolla e Aglio",
+     "min": 8,
+     "max": null,
+     "condizione": "in campo"
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  }
+ ],
+ "titolare": "DIACHEM S.P.A.",
+ "data_etichetta": "Etichetta 2 del 01/04/2019",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 9448",
+ "etichetta_id": "33296",
+ "data_download": "2026-12-12"
+}

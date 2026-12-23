@@ -1,0 +1,582 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "013084",
+ "nome_prodotto": "TELDOR® PLUS",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "013084-00001",
+   "coltura": "Vite (uva da tavola e da vino)",
+   "colture": [
+    "vite da tavola",
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "botrite (Botrytis cinerea)",
+   "epoca": "da fioritura a maturazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 1-1,5 L/ha di prodotto (0,1-0,15%)",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni prima del raccolto per vite (uva da tavola e da vino)",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Possono essere effettuati fino a 2 trattamenti all’anno su vite (uva da tavola e da vino)",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "rispettando un intervallo minimo di 20 giorni",
+     "min": 20,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013084-00002",
+   "coltura": "Pesco, albicocco, susino, ciliegio",
+   "colture": [
+    "pesco",
+    "albicocco",
+    "susino",
+    "ciliegio"
+   ],
+   "gruppo": null,
+   "avversita": "botrite (Botrytis cinerea) e monilia (Monilia spp.)",
+   "epoca": "in fioritura ed nelle due settimane precedenti la raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire alla dose di 1-1,5 L/ha di prodotto (0,1-0,15%)",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima del raccolto per ... pesco, albicocco, susino, ciliegio",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "4 trattamenti fogliari o, in alternativa, un trattamento in post-raccolta all’anno su pesco, albicocco, susino e ciliegio.",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": "trattamenti fogliari"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "con trattamenti a cadenza minima di 7 giorni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013084-00003",
+   "coltura": "Fragola (in pieno campo ed in serra)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "botrite (Botrytis cinerea)",
+   "epoca": "da inizio fioritura a pre-raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 1-1,5 L/ha di prodotto (0,1-0,15%)",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima del raccolto per fragola",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "fino a 3 trattamenti all’anno su fragola",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "a cadenza di 10-14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013084-00004",
+   "coltura": "Pomodoro, melanzana, cetriolo, zucchino (in pieno campo e in serra) e peperone (in serra)",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "cetriolo",
+    "zucchino",
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "botrite (Botrytis cinerea)",
+   "epoca": "da inizio fioritura a pre-raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 1-1,5 L/ha di prodotto (0,1-0,15%)",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima del raccolto per ... peperone, cetriolo, zucchino, pomodoro, melanzana",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "fino a 3 trattamenti all’anno su ... pomodoro, melanzana, peperone, cetriolo, zucchino",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "con trattamenti a cadenza di 10-14 giorni",
+     "min": 10,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013084-00005",
+   "coltura": "Lattughe e insalate (in pieno campo e in serra)",
+   "colture": [
+    "lattuga",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "botrite (Botrytis cinerea) e sclerotinia (Sclerotinia spp.)",
+   "epoca": "da sviluppo delle foglie a pre-raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 1-1,5 L/ha di prodotto (0,1-0,15%)",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima del raccolto per ... lattughe e insalate",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "fino a 2 trattamenti all’anno su ... lattughe e insalate",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "con trattamenti a cadenza di 10-12 giorni",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "013084-00006",
+   "coltura": "Erbe fresche e fiori commestibili (in pieno campo e in serra)",
+   "colture": [
+    "erbe fresche",
+    "fiori commestibili"
+   ],
+   "gruppo": null,
+   "avversita": "botrite (Botrytis cinerea) e sclerotinia (Sclerotinia spp.)",
+   "epoca": "da sviluppo delle foglie a pre-raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 1 - 1,5 L/ha di prodotto (0,1-0,15%)",
+     "min": 1,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima del raccolto per ... erbe fresche e fiori commestibili",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "fino a 2 trattamenti all’anno su ... erbe fresche e fiori commestibili",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "con trattamenti a cadenza di 10-12 giorni",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013084-00007",
+   "coltura": "Fagiolino (in serra e in pieno campo)",
+   "colture": [
+    "fagiolino"
+   ],
+   "gruppo": null,
+   "avversita": "botrite (Botrytis cinerea) e sclerotinia (Sclerotinia sclerotiorum)",
+   "epoca": "da bottoni fiorali visibili a fine sviluppo baccelli",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 1,5 L/ha di prodotto (0,15%)",
+     "min": 1.5,
+     "max": 1.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima del raccolto per ... fagiolino",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "fino a 3 trattamenti all’anno su ... fagiolino",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "con trattamenti a cadenza di 10-12 giorni",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013084-00008",
+   "coltura": "Cipolla (in pieno campo)",
+   "colture": [
+    "cipolla"
+   ],
+   "gruppo": null,
+   "avversita": "botrite (Botrytis cinerea) e sclerotinia (Sclerotinia cepivorum)",
+   "epoca": "da fine sviluppo delle foglie a raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 1,2 L/ha di prodotto (0,12%)",
+     "min": 1.2,
+     "max": 1.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 3 giorni prima del raccolto per ... cipolla",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "fino a 3 trattamenti all’anno su ... cipolla",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "con trattamenti a cadenza di 10-12 giorni",
+     "min": 10,
+     "max": 12,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013084-00009",
+   "coltura": "Actinidia",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "botrite (Botrytis cinerea)",
+   "epoca": "post-raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 120 ml/hl di prodotto",
+     "min": 120,
+     "max": 120,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "60 giorni prima dell’immissione al consumo per actinidia",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "eseguendo un trattamento in post-raccolta",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013084-00010",
+   "coltura": "Pesco, albicocco, susino",
+   "colture": [
+    "pesco",
+    "albicocco",
+    "susino"
+   ],
+   "gruppo": null,
+   "avversita": "botrite (Botrytis cinerea) e monilia (Monilia spp.)",
+   "epoca": "post-raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 100 ml/hl di prodotto (40 ml di prodotto per tonnellata di frutta)",
+     "min": 100,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Il trattamento in post-raccolta su pesco, albicocco, susino e ciliegio può essere effettuato il giorno prima dell’immissione al consumo.",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "in alternativa, un trattamento in post-raccolta all’anno su pesco, albicocco, susino e ciliegio.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": "in post-raccolta"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013084-00011",
+   "coltura": "Ciliegio",
+   "colture": [
+    "ciliegio"
+   ],
+   "gruppo": null,
+   "avversita": "botrite (Botrytis cinerea) e monilia (Monilia spp.)",
+   "epoca": "post-raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "intervenire alla dose di 100 ml/hl di prodotto (40-100 ml di prodotto per tonnellata di frutta)",
+     "min": 100,
+     "max": 100,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Il trattamento in post-raccolta su pesco, albicocco, susino e ciliegio può essere effettuato il giorno prima dell’immissione al consumo.",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "in alternativa, un trattamento in post-raccolta all’anno su pesco, albicocco, susino e ciliegio.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": "in post-raccolta"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BAYER CROPSCIENCE S.R.L.",
+ "data_etichetta": "08/09/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 13084",
+ "etichetta_id": "46964",
+ "data_download": "2026-12-15"
+}

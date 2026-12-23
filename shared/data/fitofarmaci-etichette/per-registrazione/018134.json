@@ -1,0 +1,123 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018134",
+ "nome_prodotto": "DOMARK CEREALI",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018134-00001",
+   "coltura": "CEREALI (frumento)",
+   "colture": [
+    "frumento"
+   ],
+   "gruppo": "cereali",
+   "avversita": "Oidio (Erysiphe graminis)",
+   "epoca": "a partire dallo stadio 1-2 nodi, e comunque entro la fine della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 0,9-1 litri/ettaro in 200 - 600 litri di acqua.",
+     "min": 0.9,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Il prodotto è autorizzato per un trattamento/anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018134-00002",
+   "coltura": "CEREALI (frumento)",
+   "colture": [
+    "frumento"
+   ],
+   "gruppo": "cereali",
+   "avversita": "Ruggini (bruna, gialla, nera - Puccinia spp.)",
+   "epoca": "a partire dallo stadio 1-2 nodi, e comunque entro la fine della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 0,9-1 litri/ettaro in 200 - 600 litri di acqua.",
+     "min": 0.9,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Il prodotto è autorizzato per un trattamento/anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018134-00003",
+   "coltura": "CEREALI (frumento)",
+   "colture": [
+    "frumento"
+   ],
+   "gruppo": "cereali",
+   "avversita": "Septoriosi (Septoria spp.)",
+   "epoca": "a partire dallo stadio 1-2 nodi, e comunque entro la fine della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose: 0,9-1 litri/ettaro in 200 - 600 litri di acqua.",
+     "min": 0.9,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Il prodotto è autorizzato per un trattamento/anno.",
+     "numero": 1,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "GOWAN ITALIA S.R.L.",
+ "data_etichetta": "06/06/2025",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18134",
+ "etichetta_id": "44842",
+ "data_download": "2026-12-16"
+}

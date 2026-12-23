@@ -1,0 +1,3391 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "015537",
+ "nome_prodotto": "DELTAGRI",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "015537-00001",
+   "coltura": "Agrumi (arancio, limone, mandarino, pompelmo, arancio amaro)",
+   "colture": [
+    "arancio",
+    "limone",
+    "mandarino",
+    "pompelmo",
+    "arancio amaro"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Afidi (Myzus persicae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "30-50 ml/hl (0,3-0,5 l/ha) in 1000 l/Ha di acqua.",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "30-50 ml/hl (0,3-0,5 l/ha) in 1000 l/Ha di acqua.",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 30 giorni prima del raccolto su agrumi",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 1 trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00002",
+   "coltura": "Agrumi (arancio, limone, mandarino, pompelmo, arancio amaro)",
+   "colture": [
+    "arancio",
+    "limone",
+    "mandarino",
+    "pompelmo",
+    "arancio amaro"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Cocciniglia mezzo grano di pepe (Saissetia oleae), Mosca della frutta (Ceratitis capitata)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "50 ml/hl (0,5 l/ha) in 1000 l/Ha di acqua.",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "50 ml/hl (0,5 l/ha) in 1000 l/Ha di acqua.",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 30 giorni prima del raccolto su agrumi",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo 1 trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00003",
+   "coltura": "Frutta a guscio (mandorlo, noce, castagno, pistacchio, nocciolo)",
+   "colture": [
+    "mandorlo",
+    "noce",
+    "castagno",
+    "pistacchio",
+    "nocciolo"
+   ],
+   "gruppo": "frutta a guscio",
+   "avversita": "Afidi (Hyalopterus sp.), Coleottero giapponese (Popillia japonica Newmann), Cimice asiatica (Halyomorpha halys)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "30 ml/hl (420-500 ml/ha) in 1400 l/Ha di acqua.",
+     "min": 420,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "30 ml/hl (420-500 ml/ha) in 1400 l/Ha di acqua.",
+     "min": 30,
+     "max": 30,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 30 giorni prima del raccolto su agrumi, frutta a guscio",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00004",
+   "coltura": "Frutta a guscio (mandorlo, noce, castagno, pistacchio, nocciolo)",
+   "colture": [
+    "mandorlo",
+    "noce",
+    "castagno",
+    "pistacchio",
+    "nocciolo"
+   ],
+   "gruppo": "frutta a guscio",
+   "avversita": "Cydia (Laspeyresia) pomonella, Cydia (Laspeyresia) splendana, Cydia molesta",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "50 ml/hl (420-500 ml/ha) in 1000 l/Ha di acqua.",
+     "min": 420,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "50 ml/hl (420-500 ml/ha) in 1000 l/Ha di acqua.",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 30 giorni prima del raccolto su agrumi, frutta a guscio",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Ripetere ogni 14 giorni se necessario.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00005",
+   "coltura": "Frutta a guscio (mandorlo, noce, castagno, pistacchio, nocciolo)",
+   "colture": [
+    "mandorlo",
+    "noce",
+    "castagno",
+    "pistacchio",
+    "nocciolo"
+   ],
+   "gruppo": "frutta a guscio",
+   "avversita": "Vespa dei semi del pistacchio (Eurytoma plotnicovi)",
+   "epoca": "all’inizio del volo degli adulti",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "50 ml/hl (500 ml/ha) in 1000 l/Ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "50 ml/hl (500 ml/ha) in 1000 l/Ha di acqua.",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 30 giorni prima del raccolto su agrumi, frutta a guscio",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00006",
+   "coltura": "Pomacee (melo, pero, cotogno, nespolo)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Cydia (Laspeyresia) pomonella, Cydia molesta, Psilla del melo (Psylla mali), Afidi (Aphis pomi, Dysaphis plantaginea), Coleottero giapponese (Popillia japonica Newmann), Cimice asiatica (Halyomorpha halys)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "30-50 ml/hl (300-500 ml/ha) in 1000-1400 l/Ha di acqua",
+     "min": 300,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "30-50 ml/hl (300-500 ml/ha) in 1000-1400 l/Ha di acqua",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su pomacee, drupacee, vite, olivo, patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00007",
+   "coltura": "Pomacee (melo, pero, cotogno, nespolo)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Ricamatori (Adoxophyes orana, Archips rosanus)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "35 ml/hl (350-500 ml/ha) in 1000-1400 l/Ha di acqua.",
+     "min": 350,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "35 ml/hl (350-500 ml/ha) in 1000-1400 l/Ha di acqua.",
+     "min": 35,
+     "max": 35,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su pomacee, drupacee, vite, olivo, patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00008",
+   "coltura": "Pomacee (melo, pero, cotogno, nespolo)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Psilla del pero (Psylla pyri)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "50 ml/hl (500 ml/ha) in 1000 l/Ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "50 ml/hl (500 ml/ha) in 1000 l/Ha di acqua.",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su pomacee, drupacee, vite, olivo, patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00009",
+   "coltura": "Drupacee (pesco, nettarine, albicocco, susino, ciliegio)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "susino",
+    "ciliegio"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Ricamatori (Adoxophyes orana, Archips rosanus), Anarsia lineatella",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "35 ml/hl (350-490 ml/Ha) in 1000-1400 l/Ha di acqua.",
+     "min": 350,
+     "max": 490,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "35 ml/hl (350-490 ml/Ha) in 1000-1400 l/Ha di acqua.",
+     "min": 35,
+     "max": 35,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su pomacee, drupacee, vite, olivo, patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 1 trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00010",
+   "coltura": "Drupacee (pesco, nettarine, albicocco, susino, ciliegio)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "susino",
+    "ciliegio"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Mosca delle ciliegie (Rhagoletis cerasi), Cimice asiatica (Halyomorpha halys), Moscerino dei piccoli frutti (Drosophila suzukii)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "40-50 ml/hl (400-700 ml/Ha) in 1000-1400 l/Ha di acqua.",
+     "min": 400,
+     "max": 700,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "40-50 ml/hl (400-700 ml/Ha) in 1000-1400 l/Ha di acqua.",
+     "min": 40,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su pomacee, drupacee, vite, olivo, patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 1 trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00011",
+   "coltura": "Drupacee (pesco, nettarine, albicocco, susino, ciliegio)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "susino",
+    "ciliegio"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Mosca della frutta (Ceratitis capitata)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "50 ml/hl (500-700 ml/Ha) in 1000-1400 l/Ha di acqua.",
+     "min": 500,
+     "max": 700,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "50 ml/hl (500-700 ml/Ha) in 1000-1400 l/Ha di acqua.",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su pomacee, drupacee, vite, olivo, patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 1 trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00012",
+   "coltura": "Drupacee (pesco, nettarine, albicocco, susino, ciliegio)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "susino",
+    "ciliegio"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Afidi (Myzus persicae, Myzus cerasi, Hyalopterus pruni), Cydia molesta, Cydia (Laspeyresia) funebrana, Coleottero giapponese (Popillia japonica Newmann)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "30-50 ml/hl (300-700 ml/Ha) in 1000-1400 l/Ha di acqua.",
+     "min": 300,
+     "max": 700,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "30-50 ml/hl (300-700 ml/Ha) in 1000-1400 l/Ha di acqua.",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su pomacee, drupacee, vite, olivo, patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 1 trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00013",
+   "coltura": "Vite (da tavola e da vino)",
+   "colture": [
+    "vite da tavola",
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "Tignoletta (Lobesia botrana)",
+   "epoca": "prima generazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "prima generazione 50 ml/hl (500 ml/Ha)",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "prima generazione 50 ml/hl (500 ml/Ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su pomacee, drupacee, vite, olivo, patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00014",
+   "coltura": "Vite (da tavola e da vino)",
+   "colture": [
+    "vite da tavola",
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "Tignoletta (Lobesia botrana)",
+   "epoca": "seconda e terza generazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "seconda e terza generazione 50-70 ml/hl (500-700 ml/Ha).",
+     "min": 500,
+     "max": 700,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "seconda e terza generazione 50-70 ml/hl (500-700 ml/Ha).",
+     "min": 50,
+     "max": 70,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su pomacee, drupacee, vite, olivo, patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00015",
+   "coltura": "Vite (da tavola e da vino)",
+   "colture": [
+    "vite da tavola",
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "Coleottero giapponese (Popillia japonica Newmann), Moscerino dei piccoli frutti (Drosophila suzukii)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "30-50 ml/hl (300-500 ml/Ha) in 1000 l/Ha di acqua.",
+     "min": 300,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "30-50 ml/hl (300-500 ml/Ha) in 1000 l/Ha di acqua.",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su pomacee, drupacee, vite, olivo, patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00016",
+   "coltura": "Vite (da tavola e da vino)",
+   "colture": [
+    "vite da tavola",
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola (Clysia ambiguella), Cimice asiatica (Halyomorpha halys), Scophoideus titanus",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50-70 ml/hl (500-700 ml/Ha) in 1000 l/Ha di acqua.",
+     "min": 500,
+     "max": 700,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50-70 ml/hl (500-700 ml/Ha) in 1000 l/Ha di acqua.",
+     "min": 50,
+     "max": 70,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su pomacee, drupacee, vite, olivo, patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00017",
+   "coltura": "Vite (da tavola e da vino)",
+   "colture": [
+    "vite da tavola",
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "Empoasca sp.",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hl (0,5 l/ha) in 1000 l/Ha di acqua.",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hl (0,5 l/ha) in 1000 l/Ha di acqua.",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su pomacee, drupacee, vite, olivo, patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00018",
+   "coltura": "Fragola (in campo e in serra)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis sp.), Coleottero giapponese (Popillia japonica Newmann), Cimice asiatica (Halyomorpha halys), Moscerino dei piccoli frutti (Drosophila suzukii)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hl (250-500 ml/ha) in 500-1000 l/Ha di acqua.",
+     "min": 250,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hl (250-500 ml/ha) in 500-1000 l/Ha di acqua.",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima del raccolto su fragola, pomodoro, peperone",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00019",
+   "coltura": "Olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Mosca (Bactrocera oleae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hl (500-700 ml/ha) in 1000-1400 l/Ha di acqua.",
+     "min": 500,
+     "max": 700,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hl (500-700 ml/ha) in 1000-1400 l/Ha di acqua.",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su pomacee, drupacee, vite, olivo, patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 1 trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00020",
+   "coltura": "Olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Cocciniglia mezzo grano di pepe (Saissetia oleae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hl (500-700 ml/ha) in 1000-1400 l/Ha di acqua.",
+     "min": 500,
+     "max": 700,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hl (500-700 ml/ha) in 1000-1400 l/Ha di acqua.",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su pomacee, drupacee, vite, olivo, patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 1 trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00021",
+   "coltura": "Olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Euphyllura sp, Coleottero giapponese (Popillia japonica Newmann), Cimice asiatica (Halyomorpha halys), Sputacchina (Philaenus spumarius)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "30-50 ml/hL (300-700 ml/Ha) in 1000-1400 l/Ha di acqua.",
+     "min": 300,
+     "max": 700,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "30-50 ml/hL (300-700 ml/Ha) in 1000-1400 l/Ha di acqua.",
+     "min": 30,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su pomacee, drupacee, vite, olivo, patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 1 trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00022",
+   "coltura": "Olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola (Prays oleae)",
+   "epoca": "generazione antofaga",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "generazione antofaga 30 ml/hl (500-700 ml/ha)",
+     "min": 500,
+     "max": 700,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "generazione antofaga 30 ml/hl (500-700 ml/ha)",
+     "min": 30,
+     "max": 30,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su pomacee, drupacee, vite, olivo, patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 1 trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00023",
+   "coltura": "Olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola (Prays oleae)",
+   "epoca": "generazione carpofaga",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "generazione carpofaga 50 ml/hl (500-700 ml/ha)",
+     "min": 500,
+     "max": 700,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "generazione carpofaga 50 ml/hl (500-700 ml/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su pomacee, drupacee, vite, olivo, patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 1 trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00024",
+   "coltura": "Cipolla, Porro, Aglio",
+   "colture": [
+    "cipolla",
+    "porro",
+    "aglio"
+   ],
+   "gruppo": null,
+   "avversita": "Tripidi (Thrips tabaci), Nottue (Agrotis sp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "300-500 ml/ha in 400-500 l/Ha di acqua.",
+     "min": 300,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su pomacee, drupacee, vite, olivo, patata, cavolfiore, broccoli, pisello, fagiolo, lenticchia, cece, fava, aglio, cipolla, porro, tabacco",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00025",
+   "coltura": "Pomodoro, Peperone, Melanzana (in campo)",
+   "colture": [
+    "pomodoro",
+    "peperone",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue fogliari (Helicoverpa armigera, Spodoptera sp.), Dorifora (Leptinotarsa decemlineata), Afidi (Myzus pericae, Aphis gossypii, Anuraphis cardui, Hyperomyzus lactucae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hl (300-500 ml/ha) in 600-1000 l/Ha di acqua.",
+     "min": 300,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hl (300-500 ml/ha) in 600-1000 l/Ha di acqua.",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima del raccolto su fragola, pomodoro, peperone, melanzana",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Su melanzana e peperone effettuare al massimo tre trattamenti ogni 7 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "melanzana e peperone"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Su pomodoro effettuare al massimo tre trattamenti ogni 14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "pomodoro"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Su melanzana e peperone effettuare al massimo tre trattamenti ogni 7 giorni.",
+     "min": 7,
+     "max": 7,
+     "condizione": "melanzana e peperone"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Su pomodoro effettuare al massimo tre trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": "pomodoro"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00026",
+   "coltura": "Pomodoro, Peperone, Melanzana (in campo)",
+   "colture": [
+    "pomodoro",
+    "peperone",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Cimice (Nezara viridula)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "30 ml/hl (180-300 ml/ha) in 600-1000 l/Ha di acqua.",
+     "min": 180,
+     "max": 300,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "30 ml/hl (180-300 ml/ha) in 600-1000 l/Ha di acqua.",
+     "min": 30,
+     "max": 30,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima del raccolto su fragola, pomodoro, peperone, melanzana",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Su melanzana e peperone effettuare al massimo tre trattamenti ogni 7 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "melanzana e peperone"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Su pomodoro effettuare al massimo tre trattamenti ogni 14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "pomodoro"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Su melanzana e peperone effettuare al massimo tre trattamenti ogni 7 giorni.",
+     "min": 7,
+     "max": 7,
+     "condizione": "melanzana e peperone"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Su pomodoro effettuare al massimo tre trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": "pomodoro"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00027",
+   "coltura": "Pomodoro, Peperone, Melanzana (in campo)",
+   "colture": [
+    "pomodoro",
+    "peperone",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue terricole (Agrotis sp.), Coleottero giapponese (Popillia japonica Newmann), Cimice asiatica (Halyomorpha halys)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "300-500 ml/ha in 600-1000 l/Ha di acqua.",
+     "min": 300,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima del raccolto su fragola, pomodoro, peperone, melanzana",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Su melanzana e peperone effettuare al massimo tre trattamenti ogni 7 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "melanzana e peperone"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Su pomodoro effettuare al massimo tre trattamenti ogni 14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "pomodoro"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Su melanzana e peperone effettuare al massimo tre trattamenti ogni 7 giorni.",
+     "min": 7,
+     "max": 7,
+     "condizione": "melanzana e peperone"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Su pomodoro effettuare al massimo tre trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": "pomodoro"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00028",
+   "coltura": "Peperone (in serra)",
+   "colture": [
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue fogliari (Helicoverpa armigera, Spodoptera sp.), Dorifora (Leptinotarsa decemlineata), Afidi (Myzus persicae, Aphis gossypii, Anuraphis cardui, Hyperomyzus lactucae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hl (300-500 ml/ha) in 600-1400 l/Ha di acqua.",
+     "min": 300,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hl (300-500 ml/ha) in 600-1400 l/Ha di acqua.",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima del raccolto su fragola, pomodoro, peperone",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo quattro trattamenti ogni 7 giorni.",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo quattro trattamenti ogni 7 giorni.",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00029",
+   "coltura": "Peperone (in serra)",
+   "colture": [
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Cimice (Nezara viridula)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "30 ml/hl (180-420 ml/ha) in 600-1400 l/Ha di acqua.",
+     "min": 180,
+     "max": 420,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "30 ml/hl (180-420 ml/ha) in 600-1400 l/Ha di acqua.",
+     "min": 30,
+     "max": 30,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima del raccolto su fragola, pomodoro, peperone",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo quattro trattamenti ogni 7 giorni.",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo quattro trattamenti ogni 7 giorni.",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00030",
+   "coltura": "Peperone (in serra)",
+   "colture": [
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Mosca bianca (Trialeurodes vaporariorum)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "70 ml/hl (420-500 ml/ha) in 600-1000 l/Ha di acqua.",
+     "min": 420,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "70 ml/hl (420-500 ml/ha) in 600-1000 l/Ha di acqua.",
+     "min": 70,
+     "max": 70,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima del raccolto su fragola, pomodoro, peperone",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo quattro trattamenti ogni 7 giorni.",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo quattro trattamenti ogni 7 giorni.",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00031",
+   "coltura": "Pomodoro, Melanzana (in serra)",
+   "colture": [
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue fogliari (Helicoverpa armigera, Spodoptera sp.), Dorifora (Leptinotarsa decemlineata), Afidi (Myzus persicae, Aphis gossypii, Anuraphis cardui, Hyperomyzus lactucae)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hl (300-500 ml/ha) in 600-1000 l/Ha di acqua.",
+     "min": 300,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hl (300-500 ml/ha) in 600-1000 l/Ha di acqua.",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima del raccolto su fragola, pomodoro, peperone, melanzana",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Su melanzana effettuare al massimo quattro trattamenti ogni 7 giorni.",
+     "numero": 4,
+     "periodo": "",
+     "condizione": "melanzana"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Su pomodoro effettuare al massimo tre trattamenti ogni 7 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "pomodoro"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Su melanzana effettuare al massimo quattro trattamenti ogni 7 giorni.",
+     "min": 7,
+     "max": 7,
+     "condizione": "melanzana"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Su pomodoro effettuare al massimo tre trattamenti ogni 7 giorni.",
+     "min": 7,
+     "max": 7,
+     "condizione": "pomodoro"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00032",
+   "coltura": "Pomodoro, Melanzana (in serra)",
+   "colture": [
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "Cimice (Nezara viridula)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "30 ml/hl (180-420 ml/ha) in 600-1400 l/Ha di acqua.",
+     "min": 180,
+     "max": 420,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "30 ml/hl (180-420 ml/ha) in 600-1400 l/Ha di acqua.",
+     "min": 30,
+     "max": 30,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima del raccolto su fragola, pomodoro, peperone, melanzana",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Su melanzana effettuare al massimo quattro trattamenti ogni 7 giorni.",
+     "numero": 4,
+     "periodo": "",
+     "condizione": "melanzana"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Su pomodoro effettuare al massimo tre trattamenti ogni 7 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "pomodoro"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Su melanzana effettuare al massimo quattro trattamenti ogni 7 giorni.",
+     "min": 7,
+     "max": 7,
+     "condizione": "melanzana"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Su pomodoro effettuare al massimo tre trattamenti ogni 7 giorni.",
+     "min": 7,
+     "max": 7,
+     "condizione": "pomodoro"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00033",
+   "coltura": "Cetriolo, cetriolino, zucchino, melone, cocomero (in campo e serra)",
+   "colture": [
+    "cetriolo",
+    "cetriolino",
+    "zucchino",
+    "melone",
+    "cocomero"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue fogliari (Helicoverpa armigera, Spodoptera sp.), Afidi (Aphis sp., Hyperomyzus lactucae), Coleottero giapponese (Popillia japonica Newmann), Cimice asiatica (Halyomorpha halys)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hl (300-500 ml/ha) in 600-1000 l/Ha di acqua in campo e 600-1400 in serra.",
+     "min": 300,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hl (300-500 ml/ha) in 600-1000 l/Ha di acqua in campo e 600-1400 in serra.",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima del raccolto su fragola, pomodoro, peperone, melanzana, cetriolo, cetriolino, zucchino, melone, cocomero",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 7 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 7 giorni.",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00034",
+   "coltura": "Cetriolo, cetriolino, zucchino, melone, cocomero (in campo)",
+   "colture": [
+    "cetriolo",
+    "cetriolino",
+    "zucchino",
+    "melone",
+    "cocomero"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue terricole (Agrotis sp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "300-500 ml/ha in 600-1000 l/Ha di acqua.",
+     "min": 300,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima del raccolto su fragola, pomodoro, peperone, melanzana, cetriolo, cetriolino, zucchino, melone, cocomero",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 7 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 7 giorni.",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00035",
+   "coltura": "Cavolfiore, Broccoli",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo"
+   ],
+   "gruppo": null,
+   "avversita": "Cavolaia (Pieris sp), Nottue fogliari (Mamestra brassicae, Plusia gamma, Helicoverpa armigera, Spodoptera littoralis), Afidi (Myzus persicae, Brevicoryne brassicae), Nottue terricole (Agrotis sp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "300-500 ml/ha in 500 l/Ha di acqua.",
+     "min": 300,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su pomacee, drupacee, vite, olivo, patata, cavolfiore, broccoli",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00036",
+   "coltura": "Cavolfiore, Broccoli",
+   "colture": [
+    "cavolfiore",
+    "cavolo broccolo"
+   ],
+   "gruppo": null,
+   "avversita": "Plutella xylostella",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Plutella xylostella: 500 ml/ha in 500 l/Ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su pomacee, drupacee, vite, olivo, patata, cavolfiore, broccoli",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00037",
+   "coltura": "Lattuga (in campo)",
+   "colture": [
+    "lattuga"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue fogliari (Helicoverpa armigera, Spodoptera exigua, Chrysodeixis chalcites), Afidi (Nasonovia ribis-nigri, Hyperomyzus lactucae, Aphis sp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hl (250-500 ml/ha) in 500-1000 l/Ha di acqua.",
+     "min": 250,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hl (250-500 ml/ha) in 500-1000 l/Ha di acqua.",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su ... lattuga",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 7 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 7 giorni.",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00038",
+   "coltura": "Lattuga (in campo)",
+   "colture": [
+    "lattuga"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue terricole (Agrotis sp.), Coleottero giapponese (Popillia japonica Newmann), Cimice asiatica (Halyomorpha halys)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "300-500 ml/ha in 500-1000 l/Ha di acqua.",
+     "min": 300,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su ... lattuga",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 7 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 7 giorni.",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00039",
+   "coltura": "Prezzemolo, Foglie di sedano, Rucola",
+   "colture": [
+    "prezzemolo",
+    "sedano",
+    "rucola"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis sp.), Nottue fogliari (Spodoptera exigua, Mamestra sp., Chrysodeixis chalcites)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hl (350 ml/ha) in 700 l/Ha di acqua.",
+     "min": 350,
+     "max": 350,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hl (350 ml/ha) in 700 l/Ha di acqua.",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima del raccolto su ... prezzemolo, foglie di sedano, rucola.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00040",
+   "coltura": "Prezzemolo, Foglie di sedano, Rucola",
+   "colture": [
+    "prezzemolo",
+    "sedano",
+    "rucola"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue terricole (Agrotis sp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "300-500 ml/ha in 700 l/Ha di acqua.",
+     "min": 300,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "3 giorni prima del raccolto su ... prezzemolo, foglie di sedano, rucola.",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00041",
+   "coltura": "Fagiolo, Fava, Cece, Lenticchia",
+   "colture": [
+    "fagiolo",
+    "fava",
+    "cece",
+    "lenticchia"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue fogliari (Helicoverpa armigera), Afidi (Myzus persicae, Aphis sp.), Nottue terricole (Agrotis spp.), Coleottero giapponese (Popillia japonica Newmann), Cimice asiatica (Halyomorpha halys)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "300-500 ml/ha in 500-1000 l/Ha di acqua.",
+     "min": 300,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su ... pisello, fagiolo, lenticchia, cece, fava",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00042",
+   "coltura": "Pisello",
+   "colture": [
+    "pisello"
+   ],
+   "gruppo": null,
+   "avversita": "Afide (Acyrthosiphon pisum), Sitona sp.",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "250 ml/ha in 1000 l/Ha di acqua.",
+     "min": 250,
+     "max": 250,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su ... pisello",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00043",
+   "coltura": "Pisello",
+   "colture": [
+    "pisello"
+   ],
+   "gruppo": null,
+   "avversita": "Afide nero (Aphis fabae), Tignola (Laspeyresia nigricana), Tripide (Thrips angusticeps), Nottue terricole (Agrotis sp.), Coleottero giapponese (Popillia japonica Newmann), Cimice asiatica (Halyomorpha halys)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "300-500 ml/ha in 1000 l/Ha di acqua.",
+     "min": 300,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su ... pisello",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00044",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Dorifora (Leptinotarsa decemlineata)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "500 ml/ha in 600 l/Ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su ... patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00045",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "Nottue fogliari (Spodoptera littoralis), Tignola della patata (Phthorimaea operculella)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "300-500 ml/ha in 600 l/Ha di acqua.",
+     "min": 300,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su ... patata",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 14 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00046",
+   "coltura": "Cotone (per uso tessile)",
+   "colture": [
+    "cotone"
+   ],
+   "gruppo": null,
+   "avversita": "Tignola (Pectinophora gossypiella), Nottua (Helicoverpa armigera)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "500-700 ml/ha in 300-500 l/Ha di acqua.",
+     "min": 500,
+     "max": 700,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00047",
+   "coltura": "Cotone (per uso tessile)",
+   "colture": [
+    "cotone"
+   ],
+   "gruppo": null,
+   "avversita": "Bemisia tabaci, Empoasca sp.",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "500 ml/ha in 300-500 l/Ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00048",
+   "coltura": "Cotone (per uso tessile)",
+   "colture": [
+    "cotone"
+   ],
+   "gruppo": null,
+   "avversita": "Spodoptera sp., afidi (Aphis gossypii), Nottue terricole (Agrotis sp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "300-500 ml/ha in 300-500 l/Ha di acqua.",
+     "min": 300,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00049",
+   "coltura": "Tabacco",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "Tripidi (Thrips tabaci), nottue terricole (Agrotis sp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "300-500 ml/ha in 500-1000 l/Ha di acqua.",
+     "min": 300,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su ... tabacco",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 7 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 7 giorni.",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00050",
+   "coltura": "Barbabietola da zucchero, Bietola rossa",
+   "colture": [
+    "barbabietola da zucchero",
+    "barbabietola rossa"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Aphis fabae, Myzus persicae), Mosca (Pegomya sp.), Altica (Chaetocnema tibialis), Nottue (Agrotis sp., Spodoptera sp.), Coleottero giapponese (Popillia japonica Newmann), Cimice asiatica (Halyomorpha halys)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "300-500 ml/ha in 500 l/Ha di acqua.",
+     "min": 300,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 30 giorni prima del raccolto su ... barbabietola da zucchero",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": "barbabietola da zucchero"
+    },
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su ... bietola rossa",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "bietola rossa"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 14 giorni su bietola rossa e uno su barbabietola da zucchero.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "bietola rossa"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 14 giorni su bietola rossa e uno su barbabietola da zucchero.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": "barbabietola da zucchero"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 14 giorni su bietola rossa e uno su barbabietola da zucchero.",
+     "min": 14,
+     "max": 14,
+     "condizione": "bietola rossa"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00051",
+   "coltura": "Barbabietola da zucchero, Bietola rossa",
+   "colture": [
+    "barbabietola da zucchero",
+    "barbabietola rossa"
+   ],
+   "gruppo": null,
+   "avversita": "Cassida (Cassida nebulosa)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "500 ml/ha in 500 l/Ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 30 giorni prima del raccolto su ... barbabietola da zucchero",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": "barbabietola da zucchero"
+    },
+    {
+     "pagina": 2,
+     "citazione": "7 giorni su ... bietola rossa",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "bietola rossa"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 14 giorni su bietola rossa e uno su barbabietola da zucchero.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": "bietola rossa"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 14 giorni su bietola rossa e uno su barbabietola da zucchero.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": "barbabietola da zucchero"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 14 giorni su bietola rossa e uno su barbabietola da zucchero.",
+     "min": 14,
+     "max": 14,
+     "condizione": "bietola rossa"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00052",
+   "coltura": "Mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "Piralide (Ostrinia nubilalis), Sesamia (Sesamia nonagroides), Nottue (Agrotis sp., Spodoptera sp., Helicoverpa armigera), Afidi (Rhopalosiphum padi, Sitobion avenae), Coleottero giapponese (Popillia japonica Newmann), Cimice asiatica (Halyomorpha halys)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "300-500 ml/ha in 600 l/Ha di acqua.",
+     "min": 300,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 30 giorni prima del raccolto su ... mais",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti per stagione.",
+     "numero": 3,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Ripetere ogni 14-21 giorni se necessario.",
+     "min": 14,
+     "max": 21,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00053",
+   "coltura": "Mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "Diabrotica virgifera",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Diabrotica virgifera: 500 ml/ha in 500 l/Ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 30 giorni prima del raccolto su ... mais",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti per stagione.",
+     "numero": 3,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Ripetere ogni 7-14 giorni se necessario.",
+     "min": 7,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00054",
+   "coltura": "Frumento, Orzo, Avena, Segale",
+   "colture": [
+    "frumento",
+    "orzo",
+    "avena",
+    "segale"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Rhopalosiphum padi, Sitobion avenae), Agrotis sp.",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "300-500 ml/ha in 400-600 l/Ha di acqua.",
+     "min": 300,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Sospendere i trattamenti 30 giorni prima del raccolto su ... frumento, orzo, segale, avena",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 1 trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00055",
+   "coltura": "Erba medica",
+   "colture": [
+    "erba medica"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Acyrthosiphon pisum, Apion pisi), Hypera postica",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "250 ml/ha in 400 l/Ha di acqua.",
+     "min": 250,
+     "max": 250,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "14 giorni su erba medica",
+     "giorni": 14,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo due trattamenti ogni 14 giorni.",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00056",
+   "coltura": "Ornamentali in campo e serra",
+   "colture": [
+    "ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Afidi (Myzus sp.), Tripidi (Thrips tabaci)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hl (250-500 ml/Ha) in 500-1000 l/Ha di acqua.",
+     "min": 250,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "50 ml/hl (250-500 ml/Ha) in 500-1000 l/Ha di acqua.",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 7 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 7 giorni.",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00057",
+   "coltura": "Ornamentali in campo e serra",
+   "colture": [
+    "ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Mosca bianca (Trialeurodes vaporariorum)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "70 ml/hL (500 ml/Ha) in 700 l/Ha di acqua.",
+     "min": 500,
+     "max": 500,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "70 ml/hL (500 ml/Ha) in 700 l/Ha di acqua.",
+     "min": 70,
+     "max": 70,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 7 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 7 giorni.",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "015537-00058",
+   "coltura": "Ornamentali in campo e serra",
+   "colture": [
+    "ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "Archips spp, Adoxophyes sp., Pandemis sp.",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "35 ml/hl (175-350 ml/Ha) in 500-1000 l/Ha di acqua.",
+     "min": 175,
+     "max": 350,
+     "unita": "ml/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "35 ml/hl (175-350 ml/Ha) in 500-1000 l/Ha di acqua.",
+     "min": 35,
+     "max": 35,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 7 giorni.",
+     "numero": 3,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo tre trattamenti ogni 7 giorni.",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "ARYSTA LIFESCIENCE BENELUX SPRL",
+ "data_etichetta": "06/12/2024",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 15537",
+ "etichetta_id": "43746",
+ "data_download": "2026-11-27"
+}

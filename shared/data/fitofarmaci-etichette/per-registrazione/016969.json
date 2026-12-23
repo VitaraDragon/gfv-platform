@@ -1,0 +1,682 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016969",
+ "nome_prodotto": "KRYPT 540",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016969-00001",
+   "coltura": "Tutte le colture in pieno campo, inclusi: Ortaggi a frutto (Pomodoro, Melanzana, Peperone), Ortaggi a radice e a tubero (Barba di becco, Bietola rossa o da orto, Carota, Cicoria da radice, Navone o rutabaga, Patata, Patata dolce, Rapa, Ravanello, Pastinaca, Scorzonera, Prezzemolo a grossa radice, Sedano rapa, Rafano e Topinambur), Ortaggi a bulbo (Cipolla, cipolline, aglio, scalogno), Ortaggi a stelo (Asparago, Carciofo, Cardo, Finocchio, Porro, Rabarbaro, Sedano), Legumi (Cece, Cicerchia, Fagiolino, Fagiolo, Fava, Lenticchia, Favino, Lupino, Pisello, Taccole o Pisello mangiatutto, Edamame o Fagiolo di soia), Colture oleaginose (Arachide, Canapa, Cartamo, Colza, Cotone, Girasole, Lino, Ravizzone, Ricino, Senape, Sesamo, Soia), Cereali (Mais, Sorgo, Riso, Frumento, Orzo, Avena, Farro, Grano saraceno, Miglio, Panico, Scagliola, Segale, Triticale), Barbabietola da zucchero Floreali e ornamentali",
+   "colture": [
+    "tutte le colture",
+    "inclusi",
+    "ortaggi a frutto",
+    "barba di becco",
+    "barbabietola rossa",
+    "bietola da orto",
+    "carota",
+    "cicoria da radice",
+    "rutabaga",
+    "navone",
+    "patata",
+    "patata dolce",
+    "rapa",
+    "ravanello",
+    "pastinaca",
+    "scorzonera",
+    "prezzemolo",
+    "sedano rapa",
+    "rafano",
+    "topinambur",
+    "cipolla",
+    "cipollina",
+    "aglio",
+    "scalogno",
+    "asparago",
+    "carciofo",
+    "cardo",
+    "finocchio",
+    "porro",
+    "rabarbaro",
+    "sedano",
+    "colture oleaginose",
+    "mais",
+    "sorgo",
+    "riso",
+    "frumento",
+    "orzo",
+    "avena",
+    "farro",
+    "grano saraceno",
+    "miglio",
+    "panico",
+    "scagliola",
+    "segale",
+    "triticale",
+    "barbabietola da zucchero floreali",
+    "ornamentali",
+    "fagiolo",
+    "fagiolino",
+    "pisello",
+    "fava",
+    "cece",
+    "lenticchia"
+   ],
+   "gruppo": "legumi",
+   "avversita": "Infestanti annuali, perenni e biennali, già emerse",
+   "epoca": "Pre-semina, pre-trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 4 l/ha per ciclo colturale",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "Massimo per ciclo colturale"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1-2 per ciclo colturale a intervalli di 21 gg",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "1-2 per ciclo colturale a intervalli di 21 gg",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "016969-00002",
+   "coltura": "Tutte le colture in pieno campo, inclusi: Ortaggi a frutto (Pomodoro, Melanzana, Peperone), Ortaggi a radice e a tubero (Barba di becco, Bietola rossa o da orto, Carota, Cicoria da radice, Navone o rutabaga, Patata, Patata dolce, Rapa, Ravanello, Pastinaca, Scorzonera, Prezzemolo a grossa radice, Sedano rapa, Rafano e Topinambur), Ortaggi a bulbo (Cipolla, cipolline, aglio, scalogno), Ortaggi a stelo (Asparago, Carciofo, Cardo, Finocchio, Porro, Rabarbaro, Sedano), Legumi (Cece, Cicerchia, Fagiolino, Fagiolo, Fava, Lenticchia, Favino, Lupino, Pisello, Taccole o Pisello mangiatutto, Edamame o Fagiolo di soia), Colture oleaginose (Arachide, Canapa, Cartamo, Colza, Cotone, Girasole, Lino, Ravizzone, Ricino, Senape, Sesamo, Soia), Cereali (Mais, Sorgo, Riso, Frumento, Orzo, Avena, Farro, Grano saraceno, Miglio, Panico, Scagliola, Segale, Triticale), Barbabietola da zucchero Floreali e ornamentali",
+   "colture": [
+    "tutte le colture",
+    "inclusi",
+    "ortaggi a frutto",
+    "barba di becco",
+    "barbabietola rossa",
+    "bietola da orto",
+    "carota",
+    "cicoria da radice",
+    "rutabaga",
+    "navone",
+    "patata",
+    "patata dolce",
+    "rapa",
+    "ravanello",
+    "pastinaca",
+    "scorzonera",
+    "prezzemolo",
+    "sedano rapa",
+    "rafano",
+    "topinambur",
+    "cipolla",
+    "cipollina",
+    "aglio",
+    "scalogno",
+    "asparago",
+    "carciofo",
+    "cardo",
+    "finocchio",
+    "porro",
+    "rabarbaro",
+    "sedano",
+    "colture oleaginose",
+    "mais",
+    "sorgo",
+    "riso",
+    "frumento",
+    "orzo",
+    "avena",
+    "farro",
+    "grano saraceno",
+    "miglio",
+    "panico",
+    "scagliola",
+    "segale",
+    "triticale",
+    "barbabietola da zucchero floreali",
+    "ornamentali",
+    "fagiolo",
+    "fagiolino",
+    "pisello",
+    "fava",
+    "cece",
+    "lenticchia"
+   ],
+   "gruppo": "legumi",
+   "avversita": "Infestanti annuali, perenni e biennali, già emerse",
+   "epoca": "Post-semina / pre-emergenza della coltura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 2 l/ha per ciclo colturale",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "Massimo per ciclo colturale"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali 0,7 l/ha",
+     "min": 0.7,
+     "max": 0.7,
+     "unita": "l/ha",
+     "condizione": "Infestanti annuali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Perenni: 2 l/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "Perenni"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1 per ciclo colturale",
+     "numero": 1,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "016969-00003",
+   "coltura": "Frutteti (pomacee, drupacee, fico, actinidia) di almeno 3 anni",
+   "colture": [
+    "fico",
+    "actinidia",
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo",
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Infestanti annuali, perenni e biennali, già emerse",
+   "epoca": "Dopo la lignificazione e prima della rottura gemme",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 5,3 l/ha per trattamento",
+     "min": 5.3,
+     "max": 5.3,
+     "unita": "l/ha",
+     "condizione": "Massimo per trattamento"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Graminacee annuali 1,4 l/ha",
+     "min": 1.4,
+     "max": 1.4,
+     "unita": "l/ha",
+     "condizione": "Graminacee annuali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Dicotiledoni annuali 4 l/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "Dicotiledoni annuali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Perenni: 5,3 l/ha",
+     "min": 5.3,
+     "max": 5.3,
+     "unita": "l/ha",
+     "condizione": "Perenni"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Trattamenti localizzati fino a 5,3 l/ha",
+     "min": 5.3,
+     "max": 5.3,
+     "unita": "l/ha",
+     "condizione": "Trattamenti localizzati"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1-3 trattamenti per anno a intervalli di 28 gg",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "1-3 trattamenti per anno a intervalli di 28 gg",
+     "min": 28,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "016969-00004",
+   "coltura": "Agrumi, olivo e frutti a guscio di almeno 2 anni",
+   "colture": [
+    "olivo",
+    "frutti a guscio di almeno 2 anni",
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Infestanti annuali, perenni e biennali, già emerse",
+   "epoca": "Dopo la lignificazione e prima della rottura gemme",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 5,3 l/ha per trattamento",
+     "min": 5.3,
+     "max": 5.3,
+     "unita": "l/ha",
+     "condizione": "Massimo per trattamento"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Graminacee annuali 1 l/ha",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "Graminacee annuali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Dicotiledoni annuali 4 l/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "Dicotiledoni annuali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Perenni: 5,3 l/ha",
+     "min": 5.3,
+     "max": 5.3,
+     "unita": "l/ha",
+     "condizione": "Perenni"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Trattamenti localizzati fino a 5,3 l/ha",
+     "min": 5.3,
+     "max": 5.3,
+     "unita": "l/ha",
+     "condizione": "Trattamenti localizzati"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Su olivo da olio, nella preparazione delle piazzole, applicare il prodotto fino a 4 l/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "Olivo da olio nella preparazione delle piazzole"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 4,
+     "citazione": "21 giorni prima della raccolta di agrumi, frutta a guscio e olivo (da tavola).",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": "agrumi, frutta a guscio e olivo (da tavola)"
+    },
+    {
+     "pagina": 4,
+     "citazione": "Sospendere i trattamenti 7 giorni prima della raccolta di olivo (da olio).",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "olivo (da olio)"
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1-3 trattamenti per anno a intervalli di 28 gg",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "1-3 trattamenti per anno a intervalli di 28 gg",
+     "min": 28,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "016969-00005",
+   "coltura": "USO NON AGRICOLO: Aree non destinate alle colture agrarie: aree rurali ed industriali, aree ed opere civili (ad esclusione delle aree di cui all’art. 15, comma 2, lettera a) del D.Lgs.n. 150/2012 quali parchi, giardini, campi sportivi e aree ricreative, cortili e aree verdi all’interno di plessi scolastici, aree gioco per bambini e aree adiacenti alle strutture sanitarie). Argini di canali, fossi e scoline in asciutta.",
+   "colture": [
+    "uso non agricolo",
+    "aree non destinate alle colture agrarie",
+    "aree rurali",
+    "aree industriali",
+    "aree",
+    "opere civili del d lgs n 150",
+    "2012 quali parchi",
+    "giardini",
+    "campi sportivi",
+    "aree ricreative",
+    "cortili",
+    "aree verdi all interno di plessi scolastici",
+    "aree gioco per bambini",
+    "aree adiacenti alle strutture sanitarie argini di canali",
+    "aree fossi",
+    "scoline in asciutta"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti annuali, perenni e biennali, già emerse",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Massimo 4 l/ha per trattamento",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "Massimo per trattamento"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Aree permeabili: Graminacee annuali 0,4 l/ha",
+     "min": 0.4,
+     "max": 0.4,
+     "unita": "l/ha",
+     "condizione": "Aree permeabili: Graminacee annuali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Dicotiledoni annuali 2 l/ha",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": "Aree permeabili: Dicotiledoni annuali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Perenni: 3,3 l/ha",
+     "min": 3.3,
+     "max": 3.3,
+     "unita": "l/ha",
+     "condizione": "Aree permeabili: Perenni"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Aree impermeabili: Graminacee annuali 0,5 l/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": "Aree impermeabili: Graminacee annuali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Dicotiledoni annuali 2-3 l/ha",
+     "min": 2,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "Aree impermeabili: Dicotiledoni annuali"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Perenni: 4 l/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "Aree impermeabili: Perenni"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Trattamenti localizzati fino a 5,3 l/ha",
+     "min": 5.3,
+     "max": 5.3,
+     "unita": "l/ha",
+     "condizione": "Trattamenti localizzati"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "1-2 trattamenti per anno a intervalli di 21 gg",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "1-2 trattamenti per anno a intervalli di 21 gg",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016969-00006",
+   "coltura": "Stoppie, maggese, set-aside per la distruzione di infestanti e residui di coltura indesiderati",
+   "colture": [
+    "stoppie",
+    "maggese",
+    "set",
+    "aside per la distruzione di infestanti",
+    "residui di coltura indesiderati"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti annuali, perenni e biennali, già emerse",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "Massimo 4 l/ha per trattamento",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "Massimo per trattamento"
+    },
+    {
+     "pagina": 3,
+     "citazione": "Graminacee annuali: 1 l/ha",
+     "min": 1,
+     "max": 1,
+     "unita": "l/ha",
+     "condizione": "Graminacee annuali"
+    },
+    {
+     "pagina": 3,
+     "citazione": "Dicotiledoni annuali: 2-3 l/ha",
+     "min": 2,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "Dicotiledoni annuali"
+    },
+    {
+     "pagina": 3,
+     "citazione": "Perenni: 4 l/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "Perenni"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "1-2 trattamenti per anno a intervalli di 21 gg",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "1-2 trattamenti per anno a intervalli di 21 gg",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016969-00007",
+   "coltura": "Forestali",
+   "colture": [
+    "forestali"
+   ],
+   "gruppo": "forestali",
+   "avversita": "Infestanti annuali, perenni e biennali, già emerse",
+   "epoca": "Durante tutto l’anno",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "Massimo 4 l/ha per trattamento",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "Massimo per trattamento"
+    },
+    {
+     "pagina": 3,
+     "citazione": "Infestanti annuali 0,3 l/ha",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": "Infestanti annuali"
+    },
+    {
+     "pagina": 3,
+     "citazione": "Perenni: 2-3 l/ha",
+     "min": 2,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": "Perenni"
+    },
+    {
+     "pagina": 3,
+     "citazione": "Infestanti legnose: felci, faggio, arbusti, rovi, sicomoro, quercia, nocciolo, salice, frassino: 4 l/ha",
+     "min": 4,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": "Infestanti legnose"
+    },
+    {
+     "pagina": 3,
+     "citazione": "Trattamenti localizzati fino a 5,3 l/ha",
+     "min": 5.3,
+     "max": 5.3,
+     "unita": "l/ha",
+     "condizione": "Trattamenti localizzati"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 3,
+     "citazione": "1-2 trattamenti per anno a intervalli di 21 gg",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 3,
+     "citazione": "1-2 trattamenti per anno a intervalli di 21 gg",
+     "min": 21,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BARCLAY CHEMICALS (R&D) LTD.",
+ "data_etichetta": "23/06/2026",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16969",
+ "etichetta_id": "46319",
+ "data_download": "2026-11-28"
+}

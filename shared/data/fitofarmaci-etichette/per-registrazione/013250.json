@@ -1,0 +1,284 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "013250",
+ "nome_prodotto": "ZOLFO VENTILATO STELLA RAMATO B",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "013250-00001",
+   "coltura": "Vite da tavola e da vino",
+   "colture": [
+    "vite da tavola",
+    "vite da vino"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio e Peronospora della vite",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 8 applicazioni alla dose di 25 kg/ha ad intervalli minimi di 5 giorni.",
+     "min": 25,
+     "max": 25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "21 giorni su vite, pomacee e drupacee.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 8 applicazioni alla dose di 25 kg/ha ad intervalli minimi di 5 giorni.",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 8 applicazioni alla dose di 25 kg/ha ad intervalli minimi di 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013250-00002",
+   "coltura": "Drupacee (pesco, albicocco, ciliegio e susino)",
+   "colture": [
+    "pesco",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Ruggine delle drupacee",
+   "epoca": "solo applicazioni in pre-fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 8 applicazioni alla dose di 25 kg/ha ad intervalli minimi di 5 giorni.",
+     "min": 25,
+     "max": 25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "21 giorni su vite, pomacee e drupacee.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 8 applicazioni alla dose di 25 kg/ha ad intervalli minimi di 5 giorni.",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 8 applicazioni alla dose di 25 kg/ha ad intervalli minimi di 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013250-00003",
+   "coltura": "Pomacee (melo, pero, cotogno, nespolo)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Ticchiolatura delle pomacee",
+   "epoca": "in pieno campo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 8 applicazioni alla dose di 25 kg/ha ad intervalli minimi di 5 giorni.",
+     "min": 25,
+     "max": 25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "21 giorni su vite, pomacee e drupacee.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 8 applicazioni alla dose di 25 kg/ha ad intervalli minimi di 5 giorni.",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 8 applicazioni alla dose di 25 kg/ha ad intervalli minimi di 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013250-00004",
+   "coltura": "Solanacee (Pomodoro, Melanzana)",
+   "colture": [
+    "pomodoro",
+    "melanzana"
+   ],
+   "gruppo": "solanacee",
+   "avversita": "Eriofide rugginoso del pomodoro",
+   "epoca": "in pieno campo e coltura protetta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 8 applicazioni alla dose di 25 kg/ha ad intervalli minimi di 5 giorni.",
+     "min": 25,
+     "max": 25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 5 giorni prima del raccolto su pomodoro, melanzana, , melone, cocomero, zucchino, cetriolo, cetriolino, zucca",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 8 applicazioni alla dose di 25 kg/ha ad intervalli minimi di 5 giorni.",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 8 applicazioni alla dose di 25 kg/ha ad intervalli minimi di 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "013250-00005",
+   "coltura": "Cucurbitacee a buccia edule e non edule",
+   "colture": [
+    "cucurbitacee a buccia edule",
+    "non edule"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "in pieno campo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 8 applicazioni alla dose di 25 kg/ha ad intervalli minimi di 5 giorni.",
+     "min": 25,
+     "max": 25,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 5 giorni prima del raccolto su pomodoro, melanzana, , melone, cocomero, zucchino, cetriolo, cetriolino, zucca",
+     "giorni": 5,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 8 applicazioni alla dose di 25 kg/ha ad intervalli minimi di 5 giorni.",
+     "numero": 8,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un massimo di 8 applicazioni alla dose di 25 kg/ha ad intervalli minimi di 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "PASQUALE MORMINO & FIGLIO S.R.L.",
+ "data_etichetta": "12/05/2023",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 13250",
+ "etichetta_id": "40968",
+ "data_download": "2026-11-19"
+}

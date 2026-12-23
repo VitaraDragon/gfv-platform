@@ -1,0 +1,379 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016363",
+ "nome_prodotto": "SIRTAKI",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016363-00001",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Pre-emergenza (anche dopo la rincalzatura)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Patata 0,25-0,30 Pre-emergenza (anche dopo la rincalzatura)",
+     "min": 0.25,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "In tutte le altre colture deve essere effettuato un solo trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016363-00002",
+   "coltura": "Riso seminato in asciutta",
+   "colture": [
+    "riso seminato in asciutta"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Pre-emergenza, Post-emergenza precoce",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Riso seminato in asciutta 0,30-0,50 Pre-emergenza Post-emergenza precoce",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "In tutte le altre colture deve essere effettuato un solo trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016363-00003",
+   "coltura": "Riso seminato in acqua",
+   "colture": [
+    "riso seminato in acqua"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Pre-semina, Post-emergenza precoce",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Riso seminato in acqua 0,30-0,50 Pre-semina Post-emergenza precoce",
+     "min": 0.3,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "In tutte le altre colture deve essere effettuato un solo trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016363-00004",
+   "coltura": "Soia",
+   "colture": [
+    "soia"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Pre-emergenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,30-0,40 Pre-emergenza",
+     "min": 0.3,
+     "max": 0.4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "In tutte le altre colture deve essere effettuato un solo trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016363-00005",
+   "coltura": "Soia",
+   "colture": [
+    "soia"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Post-emergenza precoce",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,30 Post-emergenza precoce",
+     "min": 0.3,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "In tutte le altre colture deve essere effettuato un solo trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016363-00006",
+   "coltura": "Tabacco",
+   "colture": [
+    "tabacco"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Post-trapianto (entro 2-4 gg dal trapianto)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,40-0,50 localizzato sulla fila",
+     "min": 0.4,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": "localizzato sulla fila"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "In tutte le altre colture deve essere effettuato un solo trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016363-00007",
+   "coltura": "Barbabietola da Zucchero",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Pre-emergenza",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Barbabietola da Zucchero 0,15-0,20 Esclusivamente in pre-emergenza su terreni di medio impasto ben strutturati.",
+     "min": 0.15,
+     "max": 0.2,
+     "unita": "l/ha",
+     "condizione": "su terreni di medio impasto ben strutturati"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "In tutte le altre colture deve essere effettuato un solo trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016363-00008",
+   "coltura": "Zucchina",
+   "colture": [
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Pre emergenza o pre trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "0,20-0,30 Pre emergenza o pre trapianto in suoli limosi",
+     "min": 0.2,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": "in suoli limosi"
+    },
+    {
+     "pagina": 1,
+     "citazione": "0,15 Pre emergenza o pre trapianto suoli sabbiosi",
+     "min": 0.15,
+     "max": 0.15,
+     "unita": "l/ha",
+     "condizione": "suoli sabbiosi"
+    },
+    {
+     "pagina": 1,
+     "citazione": "0,25-0,35 Pre emergenza o pre trapianto suoli argillosi",
+     "min": 0.25,
+     "max": 0.35,
+     "unita": "l/ha",
+     "condizione": "suoli argillosi"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Su zucchino il prodotto è applicabile due volte nella stagione",
+     "numero": 2,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "con un intervallo di 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016363-00009",
+   "coltura": "Zucchina",
+   "colture": [
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "Post emergenza o post trapianto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "0,15-0,20 Post emergenza o post trapianto suoli limosi a tutto campo o nell’interfila",
+     "min": 0.15,
+     "max": 0.2,
+     "unita": "l/ha",
+     "condizione": "suoli limosi a tutto campo o nell'interfila"
+    },
+    {
+     "pagina": 2,
+     "citazione": "0,25-0,30 Post emergenza o post trapianto suoli argillosi a tutto campo o nell’interfila",
+     "min": 0.25,
+     "max": 0.3,
+     "unita": "l/ha",
+     "condizione": "suoli argillosi a tutto campo o nell'interfila"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Su zucchino il prodotto è applicabile due volte nella stagione",
+     "numero": 2,
+     "periodo": "stagione",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "con un intervallo di 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "SIPCAM OXON S.P.A.",
+ "data_etichetta": "30/09/2026",
+ "data_estrazione": "2026-12-23",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16363",
+ "etichetta_id": "47277",
+ "data_download": "2026-11-24"
+}

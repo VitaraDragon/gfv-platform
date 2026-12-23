@@ -1,0 +1,119 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016790",
+ "nome_prodotto": "NORDOX ENERGY",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016790-00001",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "peronospora (Plasmopara viticola)",
+   "epoca": "dalla fase di 5° foglia distesa, ripetendoli ad intervalli di 7 giorni fino in prossimità della raccolta. In caso di necessità effettuare trattamenti dopo la raccolta, a caduta foglie.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire con trattamenti fogliari alla dose di 1-1,6 Kg/ha",
+     "min": 1,
+     "max": 1.6,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 21 GIORNI PRIMA DELLA RACCOLTA",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare max 8 trattamenti per anno",
+     "numero": 8,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetendoli ad intervalli di 7 giorni fino in prossimità della raccolta",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016790-00002",
+   "coltura": "VITE",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "batteriosi (Xanthomonas ampelina)",
+   "epoca": "dalla fase di 5° foglia distesa, ripetendoli ad intervalli di 7 giorni fino in prossimità della raccolta. In caso di necessità effettuare trattamenti dopo la raccolta, a caduta foglie.",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "intervenire con trattamenti fogliari alla dose di 1-1,6 Kg/ha",
+     "min": 1,
+     "max": 1.6,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "SOSPENDERE I TRATTAMENTI 21 GIORNI PRIMA DELLA RACCOLTA",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare max 8 trattamenti per anno",
+     "numero": 8,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "ripetendoli ad intervalli di 7 giorni fino in prossimità della raccolta",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "NORDOX AS",
+ "data_etichetta": "22/11/2020",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16790",
+ "etichetta_id": "40156",
+ "data_download": "2026-11-21"
+}

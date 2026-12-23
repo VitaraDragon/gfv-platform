@@ -1,0 +1,43 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017454",
+ "nome_prodotto": "ENCARIT",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017454-00001",
+   "coltura": "mais",
+   "colture": [
+    "mais"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "pre-emergenza o post-emergenza precoce",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "ENCARIT alla dose di 1 - 1,3 l/ha, diluito in un volume d’acqua di 200-400 l/ha.",
+     "min": 1,
+     "max": 1.3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BASF AGRICULTURAL SOLUTIONS ITALY S.R.L.",
+ "data_etichetta": "21/09/2026",
+ "data_estrazione": "2026-12-22",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17454",
+ "etichetta_id": "46981",
+ "data_download": "2026-11-21"
+}
