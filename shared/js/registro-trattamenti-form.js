@@ -46,9 +46,13 @@ import {
   legamiScheda,
   nomeProdottoPerRicercaScheda,
   caricaPacchettoPerRighe,
+  inputConformitaRecord,
+  MOTIVO_CONFERMA_AVVERSITA,
+  rigaLegataAScheda,
   valutaConformitaEtichetta,
-  valutaConformitaTrattamento
+  valutaConformitaRecord
 } from './registro-trattamenti-conformita.js';
+import { nomeOpzioneProdotto } from './prodotto-select-riga.js';
 
 export { nomeProdottoPerRicercaScheda };
 
@@ -463,6 +467,46 @@ function htmlFonteEtichetta(voce) {
   }
   html += '</span>';
   return html;
+}
+
+/**
+ * Riferimenti compatti di una riga della miscela: carenza per coltura e avversità scelte,
+ * titolare, pagina e «mostra frase». Solo dalla scheda già caricata, nessuna lettura in più.
+ * @param {{ scheda: object|null, coltura?: string, avversita?: string, vocabolario?: object|null }} input
+ * @returns {string}
+ */
+export function htmlRiferimentiEtichettaRiga({ scheda, coltura, avversita, vocabolario } = {}) {
+  if (!scheda || !Array.isArray(scheda.righe)) return '';
+  const libera = preparaEtichetta({ scheda, coltura, vocabolario });
+  const richiesta = String(avversita || '').trim();
+  const voceAvv = richiesta
+    ? (libera.avversita || []).find((a) => a.testo === richiesta || a.chiave === richiesta)
+    : null;
+  const vista = voceAvv
+    ? preparaEtichetta({ scheda, coltura, vocabolario, avversitaScelta: voceAvv.chiave })
+    : libera;
+  const pezzi = [];
+  const carenza = vista.campi && vista.campi.carenza;
+  const voci = carenza && Array.isArray(carenza.voci) ? carenza.voci : [];
+  if (voci.length === 1) {
+    pezzi.push('<span>' + esc('Carenza: ' + voci[0].testo) + '</span>' + htmlFonteEtichetta(voci[0]));
+  } else if (voci.length > 1) {
+    pezzi.push('<span>' + esc('Carenza: ' + voci.map((v) => v.testo).join('; ')) + '</span>');
+  }
+  const titolare = vista.meta && vista.meta.titolare;
+  if (titolare) pezzi.push('<span>' + esc('titolare ' + titolare) + '</span>');
+  if (!pezzi.length) return '';
+  return '<small class="lavoro-etichetta-meta" style="display:block;color:#555;font-size:12px;margin-top:2px;">'
+    + pezzi.join(' · ')
+    + '</small>';
+}
+
+/** «mostra frase» dentro contenuti ridisegnati: un solo ascolto delegato. Vera se gestito. */
+export function gestisciClicMostraFrase(evento) {
+  const nodo = evento && evento.target && evento.target.closest ? evento.target.closest('[data-mostra-frase]') : null;
+  if (!nodo) return false;
+  toggleFraseEtichetta(nodo);
+  return true;
 }
 
 function htmlVociEtichetta(campo) {
@@ -1118,7 +1162,7 @@ function leggiRigheBanner(opts) {
     const nomeAltro = tr.querySelector('.prodotto-nome-altro');
     const registro = leggiRegistroRiga(tr);
     const prodotto = prodottoId
-      ? ((anag && (anag.nome || anag.codice)) || (registro.riferimentoRiga && registro.riferimentoRiga.nomeProdotto) || '')
+      ? ((anag && (anag.nome || anag.codice)) || nomeOpzioneProdotto(sel) || (registro.riferimentoRiga && registro.riferimentoRiga.nomeProdotto) || '')
       : ((nomeAltro && nomeAltro.value.trim()) || (registro.riferimentoRiga && registro.riferimentoRiga.nomeProdotto) || '');
     const doseInp = tr.querySelector('.prodotto-dosaggio');
     let dosaggio = doseInp && doseInp.value !== '' ? numeroFinito(doseInp.value) : null;
@@ -1140,7 +1184,7 @@ function leggiRigheBanner(opts) {
       avversita: registro.avversita || (campi && campi.avversita) || registro.avversitaPianificata || '',
       confermaMancante: !rigaHaConferma(registro) && !!(
         (usaPannello && campi && String(campi.avversita || '').trim())
-        || String(registro.avversitaPianificata || '').trim()
+        || (String(registro.avversitaPianificata || '').trim() && !rigaLegataAScheda(registro))
       ),
       specieUsata: (campi && campi.coltura) || registro.specieUsata || '',
       riferimentoRiga: registro.riferimentoRiga,
@@ -1179,8 +1223,6 @@ function applicaUnitaSulDom(tr, esito) {
   scelta.hidden = true;
 }
 
-const MOTIVO_CONFERMA_AVVERSITA = "Conferma l'avversità";
-
 function esitoConConfermaAperta(riga, esito) {
   if (!riga || !riga.confermaMancante) return esito;
   const base = esito || { colore: 'verde', motivi: [] };
@@ -1192,25 +1234,6 @@ function esitoConConfermaAperta(riga, esito) {
   }]);
   const colore = base.colore === 'verde' || !base.colore ? 'giallo' : base.colore;
   return { colore, motivi };
-}
-
-function fusoConConfermaAperta(fuso, righe) {
-  const aperti = (righe || []).filter((riga) => riga && riga.confermaMancante);
-  if (!aperti.length) return fuso;
-  const base = fuso || { colore: 'verde', motivi: [] };
-  const motivi = (base.motivi || []).slice();
-  aperti.forEach((riga) => {
-    const nome = String(riga.prodotto || '').trim();
-    const testo = (righe.length > 1 && nome ? nome + ': ' : '') + MOTIVO_CONFERMA_AVVERSITA;
-    motivi.push({
-      codice: 'conferma_avversita',
-      colore: 'giallo',
-      campo: 'avversita',
-      testo
-    });
-  });
-  const colore = base.colore === 'verde' || !base.colore ? 'giallo' : base.colore;
-  return { ...base, colore, motivi };
 }
 
 /**
@@ -1247,35 +1270,33 @@ export async function aggiornaBannerConformita(extra) {
     const dataVal = document.getElementById('trattamento-data') && document.getElementById('trattamento-data').value;
     const idTrattamento = document.getElementById('trattamento-id') && document.getElementById('trattamento-id').value;
     const specie = opts.specie ? opts.specie() : '';
-    const trattamento = {
-      id: idTrattamento || null,
-      data: dataVal || null,
-      terrenoId: opts.terrenoId ? opts.terrenoId() : null,
-      specieUsata: specie || '',
-      acquaEttolitriPerEttaro: acqua.ettolitriPerEttaro
-    };
-    const legami = legamiScheda(pacchetto, anagraficaDi);
-    const perRiga = utili.map((riga) => valutaConformitaEtichetta({
-      trattamento,
-      riga,
-      scheda: legami.schedaPerRiga(riga),
-      vocabolario: legami.vocabolario,
-      statoProdotto: legami.statoPerRiga(riga),
-      riconoscimento: legami.riconoscimentoPerRiga(riga),
-      precedenti: opts.precedenti ? opts.precedenti() : [],
-      dataRaccolta: opts.dataRaccolta ? opts.dataRaccolta(dataVal) : null,
-      oggi: new Date()
-    })).map((esito, i) => esitoConConfermaAperta(utili[i], esito));
-    const fusoBase = valutaConformitaTrattamento({
-      trattamento,
+    const record = {
+      trattamento: {
+        id: idTrattamento || null,
+        data: dataVal || null,
+        terrenoId: opts.terrenoId ? opts.terrenoId() : null,
+        specieUsata: specie || '',
+        acquaEttolitriPerEttaro: acqua.ettolitriPerEttaro
+      },
       righe: utili,
-      vocabolario: legami.vocabolario,
       precedenti: opts.precedenti ? opts.precedenti() : [],
       dataRaccolta: opts.dataRaccolta ? opts.dataRaccolta(dataVal) : null,
-      oggi: new Date(),
-      ...legami
-    });
-    const fuso = fusoConConfermaAperta(fusoBase, utili);
+      legami: legamiScheda(pacchetto, anagraficaDi),
+      oggi: new Date()
+    };
+    const input = inputConformitaRecord(record);
+    const perRiga = input.righe.map((riga) => valutaConformitaEtichetta({
+      trattamento: input.trattamento,
+      riga,
+      scheda: input.schedaPerRiga(riga),
+      vocabolario: input.vocabolario,
+      statoProdotto: input.statoPerRiga(riga),
+      riconoscimento: input.riconoscimentoPerRiga(riga),
+      precedenti: input.precedenti,
+      dataRaccolta: input.dataRaccolta,
+      oggi: input.oggi
+    })).map((esito, i) => esitoConConfermaAperta(utili[i], esito));
+    const fuso = valutaConformitaRecord(record);
     if (seq !== bannerSeq) return null;
     banner.hidden = false;
     banner.innerHTML = htmlBannerConformita(fuso);

@@ -7,7 +7,8 @@
 import { mostraModuloDisattivo } from '../../../core/js/module-page-guard.js';
 import { bindReportPeriodo } from '../../report/js/report-periodo-binder.js';
 import { periodoBounds } from '../../report/js/report-periodo.js';
-import { htmlCellaAvvisi } from '../../../shared/js/registro-trattamenti-conformita.js';
+import { caricaPacchettoPerRighe, htmlCellaAvvisi, legamiScheda } from '../../../shared/js/registro-trattamenti-conformita.js';
+import { dosePerEttaroConUnita, numeroItaliano, quantitaConUnita } from '../../../shared/js/registro-trattamenti.js';
 import { hasModuleAccessFromTenant } from '../../../core/utils/module-access-resolver.js';
 import {
   campiFase3TrattamentiVisibili,
@@ -25,7 +26,8 @@ import {
 import {
   filtraRegistroUnico,
   kpiRegistroUnico,
-  opzioniFiltroRegistro
+  opzioniFiltroRegistro,
+  ricalcolaConformitaRegistro
 } from '../services/registro-unico.js';
 import { leggiRegistroUnico } from '../services/registro-unico-lettura.js';
 import { formatIsoDateToItalianShort } from '../../../core/js/date-format-it.js';
@@ -142,9 +144,18 @@ export function htmlDettaglioRiga(riga) {
     : (riga.attivitaId
       ? '<p>Collegato a un\'attività del Diario attività</p>'
       : '<p>Nessun lavoro collegato.</p>');
-  const prodotti = (riga.prodotti || [])
-    .map((prodotto) => esc(prodotto && (prodotto.prodotto || prodotto.nome)))
-    .filter(Boolean);
+  const prodotti = (riga.prodotti || []).map(htmlProdottoDettaglio).filter(Boolean);
+  const fatti = [];
+  const acquaHa = numeroItaliano(riga.acquaEttolitriPerEttaro);
+  const acquaTot = numeroItaliano(riga.acquaEttolitriTotali);
+  const superficie = numeroItaliano(riga.superficieTrattata);
+  if (acquaHa) fatti.push('<dt>Acqua per ettaro</dt><dd>' + esc(acquaHa) + ' hl/ha</dd>');
+  if (acquaTot) fatti.push('<dt>Acqua totale</dt><dd>' + esc(acquaTot) + ' hl</dd>');
+  if (superficie) fatti.push('<dt>Superficie trattata</dt><dd>' + esc(superficie) + ' ha</dd>');
+  if (riga.giorniCarenza != null && riga.giorniCarenza !== '') {
+    const giorni = numeroItaliano(riga.giorniCarenza, 0);
+    if (giorni) fatti.push('<dt>Carenza</dt><dd>' + esc(giorni) + ' giorni</dd>');
+  }
   return '<h3>' + esc(testoOTrattino(riga.coltura)) + '</h3>'
     + '<p>' + (cella && cella.html ? cella.html : '') + '</p>'
     + '<dl class="registro-dettaglio-fatti">'
@@ -153,10 +164,39 @@ export function htmlDettaglioRiga(riga) {
     + '<dt>Terreno</dt><dd>' + esc(testoOTrattino(riga.terrenoNome)) + '</dd>'
     + '<dt>Operatore</dt><dd>' + esc(testoOTrattino(riga.operatore)) + '</dd>'
     + '<dt>Macchina</dt><dd>' + esc(testoOTrattino(riga.macchinaNome)) + '</dd>'
+    + fatti.join('')
     + '</dl>'
     + collegamento
-    + (prodotti.length ? '<p>Prodotti: ' + prodotti.join(', ') + '</p>' : '')
+    + (prodotti.length ? '<p>Prodotti:</p><ul>' + prodotti.join('') + '</ul>' : '')
     + (campi ? '<h4>Dati di registro</h4><dl class="registro-dettaglio-fase3">' + campi + '</dl>' : '');
+}
+
+function htmlProdottoDettaglio(prodotto) {
+  if (!prodotto) return '';
+  const nome = String(prodotto.prodotto || prodotto.nome || '').trim();
+  if (!nome) return '';
+  const unita = prodotto.unitaDosaggio || prodotto.unita || '';
+  const doseVal = prodotto.dosaggio != null ? prodotto.dosaggio : prodotto.dosePerEttaro;
+  const pezzi = [esc(nome)];
+  const dose = dosePerEttaroConUnita(doseVal, unita);
+  if (dose) pezzi.push('dose ' + esc(dose));
+  const qta = quantitaConUnita(prodotto.quantita, unita);
+  if (qta) pezzi.push('quantità ' + esc(qta));
+  return '<li>' + pezzi.join(' · ') + '</li>';
+}
+
+/** Una sola lettura delle schede per tutti i numeri del registro, poi conformità con gli stessi legami del Registro. */
+async function conformitaConSchede(righe) {
+  const prodotti = [];
+  (righe || []).forEach((riga) => {
+    (riga && Array.isArray(riga.prodotti) ? riga.prodotti : []).forEach((prodotto) => {
+      if (prodotto) prodotti.push(prodotto);
+    });
+  });
+  if (!prodotti.length) return righe;
+  const anagraficaDi = (prodotto) => prodotto;
+  const pacchetto = await caricaPacchettoPerRighe(prodotti, anagraficaDi);
+  return ricalcolaConformitaRegistro(righe, legamiScheda(pacchetto, anagraficaDi));
 }
 
 function htmlRiga(riga) {
@@ -465,8 +505,12 @@ export async function avviaHubTrattamenti() {
     pubblicaTabella([], 'Caricamento dati in corso...');
     registroPronto = creaAttesaRegistro();
     collegaDettaglio();
-    await collegaExportSeVisibile(tenant);
-    await collegaSchedeSeVisibili(tenant);
+    const lettura = leggiRegistroUnico();
+    lettura.catch(() => {});
+    const montaggi = Promise.all([
+      collegaExportSeVisibile(tenant),
+      collegaSchedeSeVisibili(tenant)
+    ]).catch((err) => console.error('[trattamenti-hub] export e schede', err));
 
     if (!binder) {
       binder = bindReportPeriodo({
@@ -495,7 +539,16 @@ export async function avviaHubTrattamenti() {
 
     let letto = false;
     try {
-      tutteLeRighe = await risolviOperatoriHub(await leggiRegistroUnico());
+      const [righeLette] = await Promise.all([
+        lettura.then((righe) => risolviOperatoriHub(righe)),
+        montaggi
+      ]);
+      tutteLeRighe = righeLette;
+      try {
+        tutteLeRighe = await conformitaConSchede(tutteLeRighe);
+      } catch (errSchede) {
+        console.error('[trattamenti-hub] schede etichetta del registro', errSchede);
+      }
       letto = true;
     } catch (err) {
       console.error('[trattamenti-hub] lettura registro', err);

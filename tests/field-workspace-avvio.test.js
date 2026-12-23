@@ -70,6 +70,7 @@ vi.mock('../core/services/auth-service.js', () => ({
 
 vi.mock('../core/mobile/js/pieno-campo-ui.js', () => ({
     syncPienoCampoSection: async () => {},
+    syncMezziLavoroCampo: async () => {},
     testoSegnapostoPieno: () => ''
 }));
 

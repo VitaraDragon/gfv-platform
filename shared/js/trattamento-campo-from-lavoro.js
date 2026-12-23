@@ -13,8 +13,10 @@ import {
   arrotonda,
   righeSenzaCampiVuoti,
   righeTrattamentoDaMiscela,
+  superficieRealeLavoro,
   trattamentoHaSoloRigaVuota
 } from './registro-trattamenti.js';
+import { noteTrattamentoConMiscelaLavoro } from './miscela-conferma-operaio.js';
 import { operatoreDaLavoro } from './registro-operatore.js';
 import { creaRecordFitosanitarioDaLavoroConsentito } from './modulo-trattamenti-gate.js';
 
@@ -222,7 +224,8 @@ export async function createTrattamentoCampoFromLavoro(opts) {
 
   const { getTerreno } = await import('../../core/services/terreni-service.js');
   const terreno = await getTerreno(lavoro.terrenoId);
-  const superficieTrattata = superficieTrattataDaTerreno(terreno);
+  const superficiePiena = superficieRealeLavoro(lavoro, terreno);
+  const superficieTrattata = arrotonda(superficiePiena, 2);
   const operatore = operatoreDaLavoro(lavoro) || '';
 
   const trattamentoData = {
@@ -237,11 +240,11 @@ export async function createTrattamentoCampoFromLavoro(opts) {
     superficieTrattata: superficieTrattata != null ? superficieTrattata : null,
     superficieDaAnagrafeTerreno: superficieTrattata != null,
     costoProdotto: 0,
-    note: `Trattamento creato da lavoro: ${lavoro.nome || lavoroId}`
+    note: noteTrattamentoConMiscelaLavoro(`Trattamento creato da lavoro: ${lavoro.nome || lavoroId}`, lavoro.note)
   };
   if (trattamentoData.superficieTrattata == null) delete trattamentoData.superficieTrattata;
 
-  const daMiscela = righeTrattamentoDaMiscela(lavoro.miscelaPrevista, trattamentoData.superficieTrattata);
+  const daMiscela = righeTrattamentoDaMiscela(lavoro.miscelaPrevista, superficiePiena);
   if (daMiscela.prodotti.length) {
     const conCosti = applicaCostiDaAnagrafica(daMiscela.prodotti, await caricaAnagraficaProdotti(logPrefix));
     trattamentoData.prodotti = righeSenzaCampiVuoti(conCosti.prodotti);
@@ -295,7 +298,10 @@ export async function syncTrattamentoCampoFromLavoro(opts) {
 
   const { getTerreno } = await import('../../core/services/terreni-service.js');
   const terreno = lavoro.terrenoId ? await getTerreno(lavoro.terrenoId) : null;
-  const superficieTrattata = superficieTrattataDaTerreno(terreno);
+  const superficiePiena = superficieRealeLavoro(lavoro, terreno);
+  const superficieTrattata = arrotonda(superficiePiena, 2);
+  const noteAggiornate = noteTrattamentoConMiscelaLavoro(found.trattamento.note, lavoro.note);
+  if (noteAggiornate !== String(found.trattamento.note || '')) updates.note = noteAggiornate;
   if (found.trattamento.superficieDaAnagrafeTerreno && superficieTrattata != null) {
     updates.superficieTrattata = superficieTrattata;
   } else if (found.trattamento.superficieTrattata != null) {
@@ -310,9 +316,10 @@ export async function syncTrattamentoCampoFromLavoro(opts) {
     const supRighe = updates.superficieTrattata != null
       ? updates.superficieTrattata
       : found.trattamento.superficieTrattata;
+    const supPiena = found.trattamento.superficieDaAnagrafeTerreno && superficiePiena != null ? superficiePiena : supRighe;
     const daMiscela = righeTrattamentoDaMiscela(
       lavoro.miscelaPrevista,
-      Number.isFinite(Number(supRighe)) ? Number(supRighe) : superficieTrattata
+      Number.isFinite(Number(supPiena)) ? Number(supPiena) : superficiePiena
     );
     if (daMiscela.prodotti.length) {
       const conCosti = applicaCostiDaAnagrafica(daMiscela.prodotti, await caricaAnagraficaProdotti(logPrefix));

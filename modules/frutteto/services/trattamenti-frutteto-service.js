@@ -24,8 +24,11 @@ import {
   righeTrattamentoDaMiscela,
   applicaCostiDaAnagrafica,
   righeSenzaCampiVuoti,
-  trattamentoHaSoloRigaVuota
+  trattamentoHaSoloRigaVuota,
+  superficieRealeLavoro,
+  arrotonda
 } from '../../../shared/js/registro-trattamenti.js';
+import { noteTrattamentoConMiscelaLavoro } from '../../../shared/js/miscela-conferma-operaio.js';
 import { creaRecordFitosanitarioDaLavoroConsentito } from '../../../shared/js/modulo-trattamenti-gate.js';
 
 /** Anagrafica prodotti per il prezzo. Se il magazzino non risponde, il costo resta vuoto. */
@@ -757,6 +760,7 @@ export async function createTrattamentoFromLavoro(lavoroId, options = {}) {
     }
     const dataTrattamento = lavoro.dataInizio instanceof Date ? lavoro.dataInizio : (lavoro.dataInizio?.toDate ? lavoro.dataInizio.toDate() : new Date());
     const operatore = lavoro.caposquadraId || lavoro.operaioId || null;
+    const superficiePiena = superficieRealeLavoro(lavoro, terreno);
     const trattamentoData = {
       fruttetoId: frutteto.id,
       lavoroId,
@@ -765,15 +769,15 @@ export async function createTrattamentoFromLavoro(lavoroId, options = {}) {
       dosaggio: '',
       tipoTrattamento: inferTipoTrattamentoColturaFromTipoLavoroNome(lavoro.tipoLavoro || ''),
       operatore,
-      superficieTrattata: terreno.superficie ? parseFloat(terreno.superficie) : null,
-      superficieDaAnagrafeTerreno: Number.isFinite(parseFloat(terreno.superficie)),
+      superficieTrattata: arrotonda(superficiePiena, 2),
+      superficieDaAnagrafeTerreno: superficiePiena != null,
       costoProdotto: 0,
-      note: `Trattamento creato da lavoro: ${lavoro.nome || lavoroId}`
+      note: noteTrattamentoConMiscelaLavoro(`Trattamento creato da lavoro: ${lavoro.nome || lavoroId}`, lavoro.note)
     };
     if (trattamentoData.superficieTrattata == null || !Number.isFinite(trattamentoData.superficieTrattata)) {
       delete trattamentoData.superficieTrattata;
     }
-    const daMiscela = righeTrattamentoDaMiscela(lavoro.miscelaPrevista, trattamentoData.superficieTrattata);
+    const daMiscela = righeTrattamentoDaMiscela(lavoro.miscelaPrevista, superficiePiena);
     if (daMiscela.prodotti.length) {
       const conCosti = applicaCostiDaAnagrafica(daMiscela.prodotti, await caricaAnagraficaProdotti());
       trattamentoData.prodotti = righeSenzaCampiVuoti(conCosti.prodotti);
@@ -853,16 +857,19 @@ export async function syncTrattamentoFromLavoro(lavoroId) {
     const operatore = lavoro.caposquadraId || lavoro.operaioId || null;
     const { getTerreno } = await import('../../../core/services/terreni-service.js');
     const terreno = await getTerreno(lavoro.terrenoId);
-    const superficieTrattata = terreno && terreno.superficie ? parseFloat(terreno.superficie) : null;
+    const superficiePiena = superficieRealeLavoro(lavoro, terreno);
+    const superficieTrattata = arrotonda(superficiePiena, 2);
     const dataTrattamento = lavoro.dataInizio instanceof Date ? lavoro.dataInizio : (lavoro.dataInizio?.toDate ? lavoro.dataInizio.toDate() : new Date());
     const updates = { data: dataTrattamento, operatore };
     if (found.trattamento.superficieDaAnagrafeTerreno) {
       updates.superficieTrattata = superficieTrattata;
     }
+    const noteAggiornate = noteTrattamentoConMiscelaLavoro(found.trattamento.note, lavoro.note);
+    if (noteAggiornate !== String(found.trattamento.note || '')) updates.note = noteAggiornate;
     // Miscela del lavoro → righe solo se il trattamento ha ancora la sola riga vuota: i dati reali non si toccano.
     if (trattamentoHaSoloRigaVuota(found.trattamento) && lavoro.miscelaPrevista) {
-      const supRighe = updates.superficieTrattata != null ? updates.superficieTrattata : found.trattamento.superficieTrattata;
-      const daMiscela = righeTrattamentoDaMiscela(lavoro.miscelaPrevista, Number.isFinite(supRighe) ? supRighe : superficieTrattata);
+      const supRighe = found.trattamento.superficieDaAnagrafeTerreno ? superficiePiena : found.trattamento.superficieTrattata;
+      const daMiscela = righeTrattamentoDaMiscela(lavoro.miscelaPrevista, Number.isFinite(supRighe) ? supRighe : superficiePiena);
       if (daMiscela.prodotti.length) {
         const conCosti = applicaCostiDaAnagrafica(daMiscela.prodotti, await caricaAnagraficaProdotti());
         updates.prodotti = conCosti.prodotti;

@@ -594,7 +594,7 @@ describe('avvisoCarenzaRaccolta', () => {
 });
 
 describe('righeTrattamentoDaMiscela', () => {
-  it('tiene l\'avversità pianificata come suggerimento, senza confermarla', () => {
+  it('senza scheda tiene l\'avversità pianificata; con scheda la conferma', () => {
     const righe = righeTrattamentoDaMiscela({
       prodotti: [{ nome: 'FOLPAN 80 WDG', dosePerEttaro: 1.4, avversitaPianificata: 'Peronospora (Plasmopara viticola)' }]
     }, 1);
@@ -617,9 +617,9 @@ describe('righeTrattamentoDaMiscela', () => {
     }, 1).prodotti[0];
     expect(agganciata.numeroRegistrazioneLetto).toBe('008601');
     expect(agganciata.riferimentoRiga.nomeProdotto).toBe('FOLPAN 80 WDG');
-    expect(agganciata.avversita).toBeUndefined();
+    expect(agganciata.avversita).toBe('Peronospora (Plasmopara viticola)');
     expect(agganciata.confermatoIl).toBeUndefined();
-    expect(rigaHaConferma(agganciata)).toBe(false);
+    expect(rigaHaConferma(agganciata)).toBe(true);
     const trattamento = { data: '2026-08-01', prodotti: [riga] };
     expect(valutaCancellazioneRegistro(trattamento, { ora: new Date('2026-11-22') }).consentita).toBe(true);
     const confermata = registroConfermaManuale(

@@ -27,8 +27,14 @@ import {
   aggregaRegistroUnico,
   filtraRegistroUnico,
   kpiRegistroUnico,
-  mappaPatentiniDaProfili
+  mappaPatentiniDaProfili,
+  ricalcolaConformitaRegistro
 } from '../modules/trattamenti/services/registro-unico.js';
+import {
+  legamiScheda,
+  parolaConformita,
+  PAROLA_SENZA_SCHEDA
+} from '../shared/js/registro-trattamenti-conformita.js';
 import { leggiRegistroUnico } from '../modules/trattamenti/services/registro-unico-lettura.js';
 import { htmlDettaglioRiga, risolviOperatoriHub } from '../modules/trattamenti/js/hub-trattamenti-page.js';
 import { applicaVoceDashboardTrattamenti } from '../modules/trattamenti/js/voce-dashboard-trattamenti.js';
@@ -309,7 +315,7 @@ describe('campi Fase 3 e sola lettura', () => {
     expect(dettaglioCon).toContain('AB12');
     expect(dettaglioCon).toContain('Patentino operatore');
     expect(dettaglioCon).not.toContain('Parcella');
-    expect(dettaglioCon).toContain('lv');
+    expect(dettaglioCon).toContain('Collegato al lavoro');
   });
 
   it('hub: uid senza nome diventa «—», mai l’uid grezzo', async () => {
@@ -420,5 +426,77 @@ describe('campi Fase 3 e sola lettura', () => {
     expect(leggi('modules/trattamenti/services/registro-unico-lettura.js')).toContain('getTrattamenti');
     expect(leggi('modules/trattamenti/services/registro-unico-lettura.js')).toContain('getAllLavori');
     expect(leggi('core/js/dashboard-controller.js')).toContain('applicaVoceDashboardTrattamenti');
+  });
+});
+
+describe('schede, acqua e dettaglio hub', () => {
+  const folpanGold = JSON.parse(readFileSync(join(root, 'shared/data/fitofarmaci-etichette/per-registrazione/012878.json'), 'utf8'));
+  const vocabolario = JSON.parse(readFileSync(join(root, 'shared/data/fitofarmaci-etichette/colture-vocabolario.json'), 'utf8'));
+
+  function rigaFolpan(conNumero) {
+    return aggregaRegistroUnico({
+      categoriaPerNomeTipo: CATEGORIE,
+      recordVigneto: [{
+        impianto: { id: 'v1', varieta: 'Sangiovese', terrenoId: 't1' },
+        trattamento: {
+          id: 'tv-folpan',
+          data: '2026-12-26',
+          specieUsata: 'vite da vino',
+          superficieTrattata: 3.84,
+          giorniCarenza: 28,
+          acquaEttolitriPerEttaro: 8,
+          acquaEttolitriTotali: 30.72,
+          prodotti: [{
+            prodotto: 'FOLPAN® GOLD',
+            dosaggio: 2,
+            unitaDosaggio: 'kg',
+            quantita: 7.6826,
+            avversita: conNumero ? 'Peronospora della vite (Plasmopara Viticola)' : '',
+            riferimentoRiga: conNumero
+              ? { nomeProdotto: 'FOLPAN® GOLD', numeroRegistrazione: '012878', colturaScheda: 'vite da vino' }
+              : { nomeProdotto: 'FOLPAN® GOLD', numeroRegistrazione: '', colturaScheda: '' }
+          }]
+        }
+      }]
+    })[0];
+  }
+
+  it('con le schede FOLPAN 012878 non resta senza etichetta; senza numero sì', () => {
+    const senza = rigaFolpan(false);
+    expect(parolaConformita(senza.conformita)).toBe(PAROLA_SENZA_SCHEDA);
+    expect(senza.acquaEttolitriPerEttaro).toBe(8);
+    expect(senza.acquaEttolitriTotali).toBe(30.72);
+
+    const conNumero = rigaFolpan(true);
+    const pacchetto = {
+      schede: new Map([['012878', folpanGold]]),
+      vocabolario,
+      indice: null
+    };
+    const [ricalcolata] = ricalcolaConformitaRegistro([conNumero], legamiScheda(pacchetto, (riga) => riga));
+    expect(parolaConformita(ricalcolata.conformita)).not.toBe(PAROLA_SENZA_SCHEDA);
+    expect(ricalcolata.data).toBe('2026-12-26');
+  });
+
+  it('il dettaglio mostra dose, quantità, acqua, superficie e carenza', () => {
+    const html = htmlDettaglioRiga(rigaFolpan(true));
+    expect(html).toContain('2 kg/ha');
+    expect(html).toContain('7,68 kg');
+    expect(html).toContain('8 hl/ha');
+    expect(html).toContain('30,72 hl');
+    expect(html).toContain('3,84 ha');
+    expect(html).toContain('28 giorni');
+  });
+
+  it('sabato 26 e domenica 27 dicembre restano nel registro', () => {
+    const righe = aggregaRegistroUnico({
+      categoriaPerNomeTipo: CATEGORIE,
+      lavori: [
+        { id: 'sab', tipoLavoro: 'Trattamento', terrenoId: 't1', dataInizio: '2026-12-26', stato: 'completato' },
+        { id: 'dom', tipoLavoro: 'Trattamento', terrenoId: 't1', dataInizio: '2026-12-27', stato: 'completato' }
+      ],
+      terreni: [{ id: 't1', nome: 'Nord' }]
+    });
+    expect(righe.map((riga) => riga.data).sort()).toEqual(['2026-12-26', '2026-12-27']);
   });
 });
