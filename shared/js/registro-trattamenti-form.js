@@ -20,7 +20,8 @@ import {
   classificaStatoAmministrativo,
   dataLetturaItaliana,
   numeroFinito,
-  numeroSingoloTesto
+  numeroSingoloTesto,
+  unitaBreveDose
 } from './registro-trattamenti.js';
 import {
   FRASE_CONFERMA_CONTROLLATA,
@@ -1106,21 +1107,28 @@ function dipingiCampiConformita(box, esito) {
   });
 }
 
+function unitaBreveLetta(valore) {
+  const grezzo = String(valore == null ? '' : valore).trim();
+  if (!grezzo || grezzo === '-' || grezzo === '—' || grezzo === '–') return '';
+  return unitaBreveDose(grezzo) || grezzo;
+}
+
 export function leggiUnitaRigaDom(tr, unitaAnagrafica) {
   const scelta = tr && tr.querySelector ? tr.querySelector('.prodotto-unita-scelta') : null;
-  if (scelta && !scelta.hidden && scelta.value) return String(scelta.value).trim();
-  const daAnag = String(unitaAnagrafica || '').trim();
-  if (daAnag && daAnag !== '-' && daAnag !== '—' && daAnag !== '–') return daAnag;
+  if (scelta && !scelta.hidden && scelta.value) return unitaBreveLetta(scelta.value) || null;
+  const daAnag = unitaBreveLetta(unitaAnagrafica);
+  if (daAnag) return daAnag;
   const span = tr && tr.querySelector ? tr.querySelector('.prodotto-unita') : null;
-  const testo = span ? String(span.textContent || '').trim() : '';
-  if (testo && testo !== '-' && testo !== '—' && testo !== '–') return testo;
+  const testo = span ? unitaBreveLetta(span.textContent) : '';
+  if (testo) return testo;
   const segnata = span && span.getAttribute('data-unita-etichetta');
-  return segnata ? String(segnata).trim() : null;
+  const daSegnata = unitaBreveLetta(segnata);
+  return daSegnata || null;
 }
 
 function unitaBreveDaNota(testo) {
-  const m = String(testo || '').match(/:\s*(kg|g|ml|l)\b/i);
-  return m ? m[1].toLowerCase() : '';
+  const m = String(testo || '').match(/:\s*([^\s,;]+)/i);
+  return m ? (unitaBreveDose(m[1]) || '') : '';
 }
 
 function segnaNumeroLetto(tr, prodotto) {
@@ -1213,12 +1221,22 @@ function applicaUnitaSulDom(tr, esito) {
   const manca = (esito.motivi || []).some((m) => m && m.codice === 'unita_mancante');
   if (!scelta) return;
   if (manca) {
+    const daSpan = unitaBreveDose(span && span.textContent);
+    const daSelect = unitaBreveDose(scelta.value);
+    const breve = daSelect || daSpan;
+    if (breve) {
+      Array.from(scelta.options || []).forEach((opt) => {
+        opt.selected = unitaBreveDose(opt.value) === breve;
+      });
+      scelta.value = breve;
+    }
     scelta.hidden = false;
     return;
   }
   if (scelta.value && span && (!span.textContent || span.textContent.trim() === '-' || span.textContent.trim() === '—')) {
-    span.textContent = scelta.value;
-    span.setAttribute('data-unita-etichetta', scelta.value);
+    const breve = unitaBreveDose(scelta.value) || scelta.value;
+    span.textContent = breve;
+    span.setAttribute('data-unita-etichetta', breve);
   }
   scelta.hidden = true;
 }

@@ -7,6 +7,7 @@
 
 import { valutaConformitaRecord } from '../../../shared/js/registro-trattamenti-conformita.js';
 import { etichettaTerrenoStorico } from '../../../shared/js/terreno-archivio.js';
+import { righePerColtura } from '../../../shared/js/registro-trattamenti-etichetta.js';
 
 const FONTI_RECORD = Object.freeze(['vigneto', 'frutteto', 'seminativo', 'orticole']);
 
@@ -184,10 +185,85 @@ function campiOperativi(record, entity) {
     note: testo(record && record.note) || testo(entity && entity.note),
     prodottiUsatiTesto: testo(entity && entity.prodottiUsatiTesto) || testo(record && record.prodottiUsatiTesto),
     giorniCarenza: giorni,
+    giorniCarenzaRecord: giorni,
     acquaEttolitriPerEttaro: acqua('acquaEttolitriPerEttaro'),
     acquaEttolitriTotali: acqua('acquaEttolitriTotali'),
     specieUsata: testo(record && record.specieUsata)
   };
+}
+
+function giorniDaVociCarenza(voci) {
+  const nums = (voci || [])
+    .map((voce) => (voce && voce.non_necessario === true ? null : numeroOpzionale(voce && voce.giorni)))
+    .filter((n) => n != null && n >= 0);
+  return nums.length ? Math.max(...nums) : null;
+}
+
+function carenzaDaScheda(prodotto, riga, legami) {
+  if (!legami || typeof legami.schedaPerRiga !== 'function') return null;
+  const scheda = legami.schedaPerRiga(prodotto);
+  if (!scheda) return null;
+  const coltura = testo(
+    (prodotto && prodotto.riferimentoRiga && prodotto.riferimentoRiga.colturaScheda)
+    || (prodotto && prodotto.specieUsata)
+    || (riga && riga.specieUsata)
+    || (riga && riga.coltura)
+  );
+  let righe = righePerColtura(scheda, coltura, legami.vocabolario);
+  const avversita = testo(prodotto && prodotto.avversita);
+  if (avversita && righe.length) {
+    const filtrate = righe.filter((item) => testo(item && item.avversita).toLowerCase() === avversita.toLowerCase()
+      || testo(item && item.avversita).toLowerCase().includes(avversita.toLowerCase())
+      || avversita.toLowerCase().includes(testo(item && item.avversita).toLowerCase()));
+    if (filtrate.length) righe = filtrate;
+  }
+  const giorni = [];
+  (righe.length ? righe : (scheda.righe || [])).forEach((item) => {
+    const n = giorniDaVociCarenza(item && item.carenza);
+    if (n != null) giorni.push(n);
+  });
+  return giorni.length ? Math.max(...giorni) : null;
+}
+
+function carenzaProdotto(prodotto, riga, legami) {
+  if (!prodotto) return null;
+  const daRiga = numeroOpzionale(
+    prodotto.giorniCarenzaConfermata != null && prodotto.giorniCarenzaConfermata !== ''
+      ? prodotto.giorniCarenzaConfermata
+      : prodotto.giorniCarenza
+  );
+  if (daRiga != null && daRiga >= 0) return daRiga;
+  const daScheda = carenzaDaScheda(prodotto, riga, legami);
+  if (daScheda != null) return daScheda;
+  const daAnag = numeroOpzionale(
+    prodotto.giorniCarenzaAnagrafica != null
+      ? prodotto.giorniCarenzaAnagrafica
+      : (prodotto.anagrafica && prodotto.anagrafica.giorniCarenza)
+  );
+  return daAnag != null && daAnag >= 0 ? daAnag : null;
+}
+
+function carenzaPiuLungaProdotti(prodotti, riga, legami) {
+  const giorni = (prodotti || []).map((prodotto) => carenzaProdotto(prodotto, riga, legami)).filter((n) => n != null);
+  return giorni.length ? Math.max(...giorni) : null;
+}
+
+function fineCarenzaDa(dataIso, giorni) {
+  if (!dataIso || giorni == null || giorni === '') return '';
+  const n = numeroOpzionale(giorni);
+  if (n == null || n < 0) return '';
+  const match = String(dataIso).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!match) return '';
+  const data = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  data.setDate(data.getDate() + n);
+  return isoDaData(data);
+}
+
+function nomeLavoroDa(lavoro, attivita, fonte, entity) {
+  if (lavoro && testo(lavoro.nome)) return testo(lavoro.nome);
+  if (fonte === 'lavoro' && entity && testo(entity.nome)) return testo(entity.nome);
+  if (attivita && testo(attivita.nome)) return testo(attivita.nome);
+  return '';
 }
 
 function campiFase3(record, extra) {
@@ -305,6 +381,7 @@ export function aggregaRegistroUnico(input = {}) {
       lavoroId: record.lavoroId ? String(record.lavoroId) : null,
       attivitaId: record.attivitaId ? String(record.attivitaId) : null,
       tipoLavoro: nome,
+      lavoroNome: nomeLavoroDa(lavoro, att, fonte, record),
       prodotti: prodottiDi(record),
       ...campiOperativi(record, lavoro || att),
       fase3: campiFase3(record, {
@@ -371,6 +448,7 @@ function rigaSenzaRecord(fonte, entity, ctx) {
     lavoroId: fonte === 'lavoro' && entity.id ? String(entity.id) : (entity.lavoroId ? String(entity.lavoroId) : null),
     attivitaId: fonte === 'attivita' && entity.id ? String(entity.id) : null,
     tipoLavoro: nomeTipo(entity),
+    lavoroNome: nomeLavoroDa(fonte === 'lavoro' ? entity : null, fonte === 'attivita' ? entity : null, fonte, entity),
     prodotti: [],
     ...campiOperativi(null, entity),
     fase3: campiFase3(null, {
@@ -401,11 +479,24 @@ function conformitaRiga(riga, legami) {
  * @returns {object[]}
  */
 export function ricalcolaConformitaRegistro(righe, legami) {
-  return (righe || []).map((riga) => (riga ? { ...riga, conformita: conformitaRiga(riga, legami) } : riga));
+  return (righe || []).map((riga) => {
+    if (!riga) return riga;
+    const giorni = riga.giorniCarenzaRecord != null
+      ? riga.giorniCarenzaRecord
+      : carenzaPiuLungaProdotti(riga.prodotti, riga, legami);
+    return {
+      ...riga,
+      giorniCarenza: giorni,
+      fineCarenza: fineCarenzaDa(riga.data, giorni),
+      conformita: conformitaRiga(riga, legami)
+    };
+  });
 }
 
 function rigaNormalizzata(bozza, legami) {
   const prodotti = bozza.prodotti || [];
+  const giorniRecord = bozza.giorniCarenzaRecord == null ? null : bozza.giorniCarenzaRecord;
+  const giorni = giorniRecord != null ? giorniRecord : carenzaPiuLungaProdotti(prodotti, bozza, legami);
   const conformita = conformitaRiga({ ...bozza, prodotti }, legami);
   return {
     id: bozza.id,
@@ -423,11 +514,14 @@ function rigaNormalizzata(bozza, legami) {
     lavoroId: bozza.lavoroId || null,
     attivitaId: bozza.attivitaId || null,
     tipoLavoro: bozza.tipoLavoro || '',
+    lavoroNome: bozza.lavoroNome || '',
     prodotti,
     superficieTrattata: bozza.superficieTrattata == null ? null : bozza.superficieTrattata,
     note: bozza.note || '',
     prodottiUsatiTesto: bozza.prodottiUsatiTesto || '',
-    giorniCarenza: bozza.giorniCarenza == null ? null : bozza.giorniCarenza,
+    giorniCarenzaRecord: giorniRecord,
+    giorniCarenza: giorni,
+    fineCarenza: fineCarenzaDa(bozza.data, giorni),
     acquaEttolitriPerEttaro: bozza.acquaEttolitriPerEttaro == null ? null : bozza.acquaEttolitriPerEttaro,
     acquaEttolitriTotali: bozza.acquaEttolitriTotali == null ? null : bozza.acquaEttolitriTotali,
     specieUsata: bozza.specieUsata || '',
