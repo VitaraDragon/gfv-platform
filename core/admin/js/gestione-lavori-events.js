@@ -68,12 +68,17 @@ const CAMPO_VOLUME_IRRIGAZIONE_LAVORO = {
     idsCambio: ['lavoro-categoria-principale', 'lavoro-sottocategoria']
 };
 
+function terreniInMemoria(state) {
+    const sorgente = state || (typeof window !== 'undefined' ? window.lavoriState : null) || {};
+    return (sorgente && sorgente.terreniList) || [];
+}
+
 async function caricaProdottiMiscela() {
     const terrenoId = document.getElementById('lavoro-terreno')?.value || '';
     let specie = null;
     try {
         const { contestoRegistroTerreno } = await import('../../../shared/js/registro-trattamenti-passaggi.js');
-        const ctx = await contestoRegistroTerreno(terrenoId);
+        const ctx = await contestoRegistroTerreno(terrenoId, { terreni: terreniInMemoria() });
         specie = ctx && ctx.specie;
     } catch (err) {
         console.warn('[GESTIONE-LAVORI] specie registro', err);
@@ -177,7 +182,7 @@ async function contestoSemaforoLavoro(state) {
     let specie = null;
     try {
         const { contestoRegistroTerreno, unisciPassaggiLavoriPianificati } = await import('../../../shared/js/registro-trattamenti-passaggi.js');
-        const ctx = await contestoRegistroTerreno(terrenoId);
+        const ctx = await contestoRegistroTerreno(terrenoId, { terreni: terreniInMemoria(sorgente) });
         specie = ctx && ctx.specie;
         precedenti = unisciPassaggiLavoriPianificati(ctx && ctx.passaggi, (sorgente && sorgente.lavoriList) || [], {
             terrenoId,
@@ -233,7 +238,7 @@ export async function aggiornaAvvisoCarenzaLavoro(state, sessione) {
     const { contestoRegistroTerreno } = await import('../../../shared/js/registro-trattamenti-passaggi.js');
     let specie = '';
     try {
-        const ctx = await contestoRegistroTerreno(terrenoId);
+        const ctx = await contestoRegistroTerreno(terrenoId, { terreni: terreniInMemoria(sorgente) });
         specie = ctx && ctx.specie || '';
     } catch (err) {
         specie = '';
@@ -278,7 +283,7 @@ export async function miscelaPrevistaPerSalvataggio(state, terrenoId, dataInizio
     let specie = null;
     try {
         const { contestoRegistroTerreno, unisciPassaggiLavoriPianificati } = await import('../../../shared/js/registro-trattamenti-passaggi.js');
-        const ctx = await contestoRegistroTerreno(terrenoId);
+        const ctx = await contestoRegistroTerreno(terrenoId, { terreni: state.terreniList || [] });
         precedenti = unisciPassaggiLavoriPianificati(ctx && ctx.passaggi, extra.lavori || state.lavoriList || [], {
             terrenoId,
             lavoroIdEscluso: lavoroId,

@@ -158,6 +158,67 @@ export function colturaSchedaRegistro(input = {}) {
   return null;
 }
 
+/**
+ * Nome coltura del terreno → coltura della scheda, per le colture che nelle schede
+ * dei moduli hanno un altro nome o nessuna scheda (olivo).
+ */
+export const MAPPA_COLTURA_TERRENO = {
+  vite: 'vite da vino',
+  'vite da vino': 'vite da vino',
+  'vite da tavola': 'vite da tavola',
+  albicocche: 'albicocco',
+  prugne: 'susino',
+  olivo: 'olivo'
+};
+
+/** Nomi di categoria: dicono il tipo di campo, non la coltura. */
+const COLTURE_TERRENO_GENERICHE = new Set([
+  'frutteto', 'frutta', 'seminativo', 'seminativi', 'orticole', 'ortive', 'orto', 'ortaggi',
+  'vigneto', 'oliveto', 'agrumeto', 'agrumi', 'prato', 'bosco', 'altro'
+]);
+
+function chiaveCategoriaTerreno(colturaCategoria) {
+  const c = String(colturaCategoria || '').trim().toLowerCase();
+  if (!c) return '';
+  if (c.includes('frutt') || c.includes('agrum')) return 'frutteto';
+  if (c.includes('semin')) return 'seminativo';
+  if (c.includes('ort')) return 'orticole';
+  return '';
+}
+
+function daAliasScheda(nome) {
+  const canonica = Object.keys(ALIAS_COLTURA_SCHEDA).find((k) => ALIAS_COLTURA_SCHEDA[k].includes(nome));
+  return canonica || null;
+}
+
+/**
+ * Coltura della scheda letta dal terreno, quando manca la scheda del modulo coltura.
+ * Conta solo la coltura precisa (`coltura`); la categoria sceglie soltanto in quale
+ * elenco cercare per primo. Una coltura generica ("Frutteto") o vuota dà null.
+ * @param {{ coltura?: string, colturaCategoria?: string }} [terreno]
+ * @returns {string|null}
+ */
+export function colturaSchedaDaTerreno(terreno = {}) {
+  const raw = String((terreno && terreno.coltura) || '').trim().replace(/\s+/g, ' ');
+  if (!raw) return null;
+  const nome = raw.toLowerCase();
+  if (COLTURE_TERRENO_GENERICHE.has(nome)) return null;
+  const diretta = daMappa(MAPPA_COLTURA_TERRENO, nome);
+  if (diretta) return diretta;
+  const mappe = {
+    frutteto: MAPPA_SPECIE_FRUTTETO,
+    seminativo: MAPPA_COLTURA_SEMINATIVO,
+    orticole: MAPPA_COLTURA_ORTICOLE
+  };
+  const prima = chiaveCategoriaTerreno(terreno && terreno.colturaCategoria);
+  const ordine = [prima, 'frutteto', 'seminativo', 'orticole'].filter((k, i, a) => mappe[k] && a.indexOf(k) === i);
+  for (const chiave of ordine) {
+    const trovata = daMappa(mappe[chiave], raw);
+    if (trovata) return trovata;
+  }
+  return daAliasScheda(nome);
+}
+
 export function aliasColturaScheda(coltura) {
   const nome = String(coltura || '').trim().toLowerCase();
   if (!nome) return [];
