@@ -122,11 +122,12 @@ export function creaLettriciPredefinite() {
     async categoriaPerNomeTipo(nomi) {
       const { getCodiceCategoriaModuloTrattamentiColtura } = await import('../../vigneto/services/trattamenti-vigneto-service.js');
       const cache = new Map();
+      const elenco = nomi || [];
+      const codici = await Promise.all(elenco.map((nome) => getCodiceCategoriaModuloTrattamentiColtura(nome, cache)));
       const mappa = {};
-      for (const nome of nomi || []) {
-        const codice = await getCodiceCategoriaModuloTrattamentiColtura(nome, cache);
-        mappa[String(nome).trim().toLowerCase()] = codice;
-      }
+      elenco.forEach((nome, i) => {
+        mappa[String(nome).trim().toLowerCase()] = codici[i];
+      });
       return mappa;
     }
   };
@@ -175,17 +176,14 @@ export async function leggiRegistroUnico(opzioni = {}) {
     campagneOrticole
   };
   const nomi = nomiTipoPresenti(fonti);
-  const categoriaPerNomeTipo = await prova(
-    'categorie',
-    () => lettrici.categoriaPerNomeTipo(nomi),
-    {}
-  );
-  const profili = typeof lettrici.profili === 'function'
-    ? await prova('profili', () => lettrici.profili(), [])
-    : [];
+  const [categoriaPerNomeTipo, profili] = await Promise.all([
+    prova('categorie', () => lettrici.categoriaPerNomeTipo(nomi), {}),
+    typeof lettrici.profili === 'function' ? prova('profili', () => lettrici.profili(), []) : []
+  ]);
   return aggregaRegistroUnico({
     ...fonti,
     categoriaPerNomeTipo,
-    patentiniPerUtente: mappaPatentiniDaProfili(profili)
+    patentiniPerUtente: mappaPatentiniDaProfili(profili),
+    legami: (opzioni && opzioni.legami) || null
   });
 }

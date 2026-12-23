@@ -62,19 +62,61 @@ async function loadCarburanti(db, tenantId) {
     productsTenantId = tenantId;
 }
 
+const nomiMezzi = new Map();
+
+/** Nome di trattore o attrezzo (stessa raccolta «macchine»). Se non si legge resta l'id. */
+export async function nomeMezzoDaId(db, tenantId, id) {
+    const chiave = String(id || '').trim();
+    if (!chiave || !db || !tenantId) return '';
+    const cacheKey = tenantId + '/' + chiave;
+    if (nomiMezzi.has(cacheKey)) return nomiMezzi.get(cacheKey);
+    let nome = chiave;
+    try {
+        const snap = await getDoc(doc(db, 'tenants', tenantId, 'macchine', chiave));
+        if (snap.exists()) {
+            const data = snap.data() || {};
+            nome = data.nome || data.targa || chiave;
+        }
+    } catch (e) { /* il nome resta l'id */ }
+    nomiMezzi.set(cacheKey, nome);
+    return nome;
+}
+
 async function mezzoLabel(db, tenantId, lavoro) {
     const nome = lavoro.macchinaNome || lavoro.trattoreNome;
     if (nome) return t('pieno.vehicle', linguaPieno(), { name: nome });
     const id = String(lavoro.macchinaId || '').trim();
     if (!id) return t('pieno.vehicleFallback', linguaPieno());
-    try {
-        const snap = await getDoc(doc(db, 'tenants', tenantId, 'macchine', id));
-        if (snap.exists()) {
-            const data = snap.data() || {};
-            return t('pieno.vehicle', linguaPieno(), { name: data.nome || data.targa || id });
-        }
-    } catch (e) { /* il nome resta l'id */ }
-    return t('pieno.vehicle', linguaPieno(), { name: id });
+    return t('pieno.vehicle', linguaPieno(), { name: await nomeMezzoDaId(db, tenantId, id) });
+}
+
+/**
+ * Righe «Trattore: …» e «Attrezzo: …» del lavoro scelto. Senza mezzi assegnati resta nascosto.
+ * @param {{ db: object, tenantId: string, selectedWork: object|null, getSelectedWork?: Function }} ctx
+ */
+export async function syncMezziLavoroCampo(ctx) {
+    const box = document.getElementById('mezzi-lavoro-campo');
+    if (!box) return;
+    const work = ctx.selectedWork;
+    const lavoro = work && work.raw;
+    const macchinaId = lavoro ? String(lavoro.macchinaId || '').trim() : '';
+    const attrezzoId = lavoro ? String(lavoro.attrezzoId || '').trim() : '';
+    if (!macchinaId && !attrezzoId) {
+        box.hidden = true;
+        box.innerHTML = '';
+        return;
+    }
+    const [trattore, attrezzo] = await Promise.all([
+        lavoro.macchinaNome || lavoro.trattoreNome || nomeMezzoDaId(ctx.db, ctx.tenantId, macchinaId),
+        lavoro.attrezzoNome || nomeMezzoDaId(ctx.db, ctx.tenantId, attrezzoId)
+    ]);
+    const attuale = ctx.getSelectedWork ? ctx.getSelectedWork() : work;
+    if (attuale !== work) return;
+    const righe = [];
+    if (trattore) righe.push(t('lavoro.tractorLine', linguaPieno(), { name: trattore }));
+    if (attrezzo) righe.push(t('lavoro.toolLine', linguaPieno(), { name: attrezzo }));
+    box.innerHTML = righe.map((r) => '<span style="display:block;">' + escapeText(r) + '</span>').join('');
+    box.hidden = !righe.length;
 }
 
 async function callRegistraPienoCampo(payload) {

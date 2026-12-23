@@ -5,7 +5,7 @@
  * @module modules/trattamenti/services/registro-unico
  */
 
-import { valutaConformitaTrattamento } from '../../../shared/js/registro-trattamenti-conformita.js';
+import { valutaConformitaRecord } from '../../../shared/js/registro-trattamenti-conformita.js';
 import { etichettaTerrenoStorico } from '../../../shared/js/terreno-archivio.js';
 
 const FONTI_RECORD = Object.freeze(['vigneto', 'frutteto', 'seminativo', 'orticole']);
@@ -175,11 +175,18 @@ function campiOperativi(record, entity) {
     const n = numeroOpzionale(record.giorniCarenza);
     if (n != null && n >= 0) giorni = n;
   }
+  const acqua = (chiave) => {
+    const n = numeroOpzionale(record && record[chiave]);
+    return n != null ? n : numeroOpzionale(entity && entity[chiave]);
+  };
   return {
     superficieTrattata: dalRecord != null ? dalRecord : superficieEntita(entity),
     note: testo(record && record.note) || testo(entity && entity.note),
     prodottiUsatiTesto: testo(entity && entity.prodottiUsatiTesto) || testo(record && record.prodottiUsatiTesto),
-    giorniCarenza: giorni
+    giorniCarenza: giorni,
+    acquaEttolitriPerEttaro: acqua('acquaEttolitriPerEttaro'),
+    acquaEttolitriTotali: acqua('acquaEttolitriTotali'),
+    specieUsata: testo(record && record.specieUsata)
   };
 }
 
@@ -236,6 +243,7 @@ export function aggregaRegistroUnico(input = {}) {
   const personeById = indexById(dati.persone);
   const campagneById = indexById([].concat(dati.campagneSeminativo || [], dati.campagneOrticole || []));
   const patentini = dati.patentiniPerUtente || {};
+  const legami = dati.legami || null;
   const cat = (nome) => categoriaDaMappa(dati.categoriaPerNomeTipo, nome);
 
   const righe = [];
@@ -303,7 +311,7 @@ export function aggregaRegistroUnico(input = {}) {
         dataControlloFunzionale: mezzi.dataControlloFunzionale,
         numeroPatentino
       })
-    }));
+    }, legami));
   }
 
   (dati.recordVigneto || []).forEach((item) => {
@@ -326,7 +334,7 @@ export function aggregaRegistroUnico(input = {}) {
     if (cat(nomeTipo(lavoro)) !== 'trattamenti') return;
     const chiave = `lavoro:${lavoro.id}`;
     if (!rivendica(chiave)) return;
-    righe.push(rigaSenzaRecord('lavoro', lavoro, { terreniById, macchineById, personeById, patentini, campagneById }));
+    righe.push(rigaSenzaRecord('lavoro', lavoro, { terreniById, macchineById, personeById, patentini, campagneById, legami }));
   });
 
   attivita.forEach((att) => {
@@ -334,7 +342,7 @@ export function aggregaRegistroUnico(input = {}) {
     if (cat(nomeTipo(att)) !== 'trattamenti') return;
     const chiave = `attivita:${att.id}`;
     if (!rivendica(chiave)) return;
-    righe.push(rigaSenzaRecord('attivita', att, { terreniById, macchineById, personeById, patentini, campagneById }));
+    righe.push(rigaSenzaRecord('attivita', att, { terreniById, macchineById, personeById, patentini, campagneById, legami }));
   });
 
   righe.sort((a, b) => String(b.data).localeCompare(String(a.data)) || String(a.coltura).localeCompare(String(b.coltura), 'it'));
@@ -369,15 +377,36 @@ function rigaSenzaRecord(fonte, entity, ctx) {
       dataControlloFunzionale: mezzi.dataControlloFunzionale,
       numeroPatentino: personaId ? testo(ctx.patentini[personaId]) : ''
     })
+  }, ctx.legami);
+}
+
+function conformitaRiga(riga, legami) {
+  return valutaConformitaRecord({
+    trattamento: {
+      data: riga.data,
+      terrenoId: riga.terrenoId,
+      specieUsata: riga.specieUsata,
+      acquaEttolitriPerEttaro: riga.acquaEttolitriPerEttaro
+    },
+    righe: riga.prodotti || [],
+    legami: legami || null
   });
 }
 
-function rigaNormalizzata(bozza) {
+/**
+ * Ricalcola la conformità con le schede etichetta già caricate (legami di legamiScheda).
+ * Non modifica le righe ricevute.
+ * @param {object[]} righe
+ * @param {object|null} legami
+ * @returns {object[]}
+ */
+export function ricalcolaConformitaRegistro(righe, legami) {
+  return (righe || []).map((riga) => (riga ? { ...riga, conformita: conformitaRiga(riga, legami) } : riga));
+}
+
+function rigaNormalizzata(bozza, legami) {
   const prodotti = bozza.prodotti || [];
-  const conformita = valutaConformitaTrattamento({
-    trattamento: { data: bozza.data },
-    righe: prodotti
-  });
+  const conformita = conformitaRiga({ ...bozza, prodotti }, legami);
   return {
     id: bozza.id,
     fonte: bozza.fonte,
@@ -399,6 +428,9 @@ function rigaNormalizzata(bozza) {
     note: bozza.note || '',
     prodottiUsatiTesto: bozza.prodottiUsatiTesto || '',
     giorniCarenza: bozza.giorniCarenza == null ? null : bozza.giorniCarenza,
+    acquaEttolitriPerEttaro: bozza.acquaEttolitriPerEttaro == null ? null : bozza.acquaEttolitriPerEttaro,
+    acquaEttolitriTotali: bozza.acquaEttolitriTotali == null ? null : bozza.acquaEttolitriTotali,
+    specieUsata: bozza.specieUsata || '',
     fase3: bozza.fase3 || {},
     conformita
   };

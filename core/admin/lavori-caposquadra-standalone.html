@@ -809,6 +809,8 @@
         import { puoSegnareZona, MSG_ZONA_NON_PERMESSA } from '../services/zone-lavorate-permessi.js?v=2026-10-20a';
         import { computeWorkedAreaHaAsync } from '../services/zone-lavorate-area.js?v=2026-10-20a';
         import { hrefElencoLavoriCampo } from '../mobile/js/field-lavori-embed.js';
+        import { chiediConfermaMiscela, lavoroHaMiscelaPrevista, noteConMiscela, testoNotaMiscela } from '../../shared/js/miscela-conferma-operaio.js';
+        import { t as tCampo, leggiLinguaCampo } from '../services/field-ui-i18n.js';
         import {
             isLavoroVendemmiaMeccanica,
             countZoneLavorateSameDay,
@@ -1930,7 +1932,7 @@
             // Carica terreno per mostrare confini sulla mappa
             currentTerreno = terreniMap.get(lavoro.terrenoId);
             
-            document.getElementById('modal-title').textContent = `Segna zona lavorata - ${escapeHtml(lavoro.nome)}`;
+            document.getElementById('modal-title').textContent = `Segna zona lavorata - ${lavoro.nome || ''}`;
             document.getElementById('zona-lavoro-id').value = lavoroId;
             document.getElementById('zona-form').reset();
             
@@ -3096,7 +3098,7 @@
                 );
                 
                 // Aggiorna progressi lavoro
-                await aggiornaProgressiLavoro(currentLavoroId);
+                await aggiornaProgressiLavoro(currentLavoroId, { chiediMiscela: true });
                 
                 await loadLavori();
 
@@ -3177,8 +3179,27 @@
             return stato === 'completato_da_approvare' || stato === 'completato';
         }
 
+        function linguaCampoPagina() {
+            try {
+                return leggiLinguaCampo(localStorage);
+            } catch (e) {
+                return 'it';
+            }
+        }
+
+        /** Note del lavoro con la risposta sulla miscela, oppure null se non c'è miscela o non risponde. */
+        async function noteDopoConfermaMiscela(lavoro) {
+            if (!lavoroHaMiscelaPrevista(lavoro)) return null;
+            const lingua = linguaCampoPagina();
+            const risposta = await chiediConfermaMiscela({ traduci: (k) => tCampo(k, lingua) });
+            if (!risposta) return null;
+            const nome = [currentUserData && currentUserData.nome, currentUserData && currentUserData.cognome]
+                .filter(Boolean).join(' ') || (currentUserData && currentUserData.email) || '';
+            return noteConMiscela(lavoro.note, testoNotaMiscela({ ...risposta, nome, data: new Date() }));
+        }
+
         // Aggiorna progressi lavoro (calcolo automatico)
-        async function aggiornaProgressiLavoro(lavoroId) {
+        async function aggiornaProgressiLavoro(lavoroId, opzioni = {}) {
             try {
                 // Carica tutte le zone lavorate
                 const zoneRef = collection(db, 'tenants', currentTenantId, 'lavori', lavoroId, 'zoneLavorate');
@@ -3262,6 +3283,21 @@
                     );
                 }
                 await updateDoc(doc(db, 'tenants', currentTenantId, 'lavori', lavoroId), aggiornamentoProgressi);
+
+                if (passaInAttesa && opzioni.chiediMiscela) {
+                    try {
+                        const noteMiscela = await noteDopoConfermaMiscela(lavoro);
+                        if (noteMiscela != null) {
+                            await updateDoc(doc(db, 'tenants', currentTenantId, 'lavori', lavoroId), {
+                                note: noteMiscela,
+                                aggiornatoIl: serverTimestamp()
+                            });
+                        }
+                    } catch (errMiscela) {
+                        console.warn('Conferma miscela:', errMiscela);
+                        showAlert(tCampo('miscela.confirmError', linguaCampoPagina()), 'error');
+                    }
+                }
                 
                 // Libera macchine se lavoro completato (verifica modulo Parco Macchine)
                 if (lavoroCompletato && lavoro.macchinaId) {
@@ -3718,6 +3754,8 @@
 
                 // Aggiorna stato a "completato_da_approvare"
                 const patch = campiChiusuraDaApprovare(percentuale, currentUserData.id, parziale);
+                const noteMiscela = await noteDopoConfermaMiscela(lavoro);
+                if (noteMiscela != null) patch.note = noteMiscela;
                 await updateDoc(lavoroRef, patch);
 
                 showAlert('Lavoro segnato come completato! In attesa di approvazione del Manager.', 'success');

@@ -82,6 +82,56 @@ export function arrotonda(value, decimals = 2) {
 }
 
 /**
+ * Ettari del trattamento: quelli lavorati davvero sul lavoro, se ci sono, altrimenti l'anagrafe del terreno.
+ * Non arrotonda: le quantità si calcolano sul valore pieno, i 2 decimali sono solo da mostrare o salvare.
+ */
+export function superficieRealeLavoro(lavoro, terreno) {
+  const lavorata = numeroFinito(lavoro && lavoro.superficieTotaleLavorata);
+  if (lavorata != null && lavorata > 0) return lavorata;
+  const anagrafe = numeroFinito(terreno && terreno.superficie);
+  return anagrafe != null && anagrafe > 0 ? anagrafe : null;
+}
+
+/** Unità della dose in forma breve: kg, g, ml, L. Vuoto se non riconosciuta. */
+export function unitaBreveDose(unita) {
+  const u = String(unita || '').trim().toLowerCase().replace(/\s+/g, '');
+  if (!u) return '';
+  if (u.startsWith('kg') || u.startsWith('chil')) return 'kg';
+  if (u.startsWith('ml') || u.startsWith('millil')) return 'ml';
+  if (u.startsWith('g')) return 'g';
+  if (u.startsWith('l')) return 'L';
+  return '';
+}
+
+/** Unità da mostrare: breve se riconosciuta, altrimenti quella scritta. */
+export function unitaVisibile(unita) {
+  return unitaBreveDose(unita) || String(unita == null ? '' : unita).trim();
+}
+
+/** Numero all'italiana (virgola), al massimo `decimali` decimali, senza zeri finali. Vuoto se manca. */
+export function numeroItaliano(value, decimali = 2) {
+  const r = arrotonda(value, decimali);
+  if (r == null) return '';
+  return String(r).replace('.', ',');
+}
+
+/** «7,68 kg». Senza unità resta solo il numero; senza numero è vuoto. */
+export function quantitaConUnita(value, unita) {
+  const n = numeroItaliano(value);
+  if (!n) return '';
+  const u = unitaVisibile(unita);
+  return u ? n + ' ' + u : n;
+}
+
+/** «2 kg/ha». Senza unità resta solo il numero. */
+export function dosePerEttaroConUnita(value, unita) {
+  const n = numeroItaliano(value, 3);
+  if (!n) return '';
+  const u = unitaVisibile(unita);
+  return u ? n + ' ' + u + '/ha' : n;
+}
+
+/**
  * Numero per export registro: max 3 decimali, senza zeri finali, punto come separatore.
  * Vuoto, null, undefined o non finito → stringa vuota (mai NaN / Infinity).
  * Non modifica i dati salvati: solo la cella esportata.
@@ -413,6 +463,8 @@ export function calcolaMiscela(input = {}) {
       dosePerEttolitro,
       doseBottePiena: haBotte ? doseBottePiena(dosePerEttolitro, quintali) : null
     };
+    const unitaHl = String(row.unitaDosePerEttolitro || '').trim();
+    if (unitaHl) prodotto.unitaDosePerEttolitro = unitaHl;
     const pianificata = String(row.avversitaPianificata || '').trim();
     if (pianificata) prodotto.avversitaPianificata = pianificata;
     applicaLegameProposto(prodotto, row);
@@ -516,6 +568,12 @@ export function righeTrattamentoDaMiscela(miscela, superficieHa) {
     const pianificata = String(p.avversitaPianificata || p.avversita || '').trim();
     if (pianificata) riga.avversitaPianificata = pianificata;
     applicaLegameProposto(riga, p);
+    // Scelta dalla scheda etichetta (c'è il numero): è già confermata, non va richiesta di nuovo.
+    if (pianificata && riga.numeroRegistrazioneLetto) {
+      riga.avversita = pianificata;
+      const coltura = riga.riferimentoRiga && riga.riferimentoRiga.colturaScheda;
+      if (coltura) riga.specieUsata = coltura;
+    }
     if (prodotti.some((r) => stessoProdotto(r, riga))) return;
     prodotti.push(riga);
   });

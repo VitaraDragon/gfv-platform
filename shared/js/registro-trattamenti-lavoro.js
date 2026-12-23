@@ -13,9 +13,15 @@ import {
   NOTA_REGISTRO_PRIVATO,
   confermaSpecieSalvata,
   stessoProdotto,
-  messaggiUnici
+  messaggiUnici,
+  unitaBreveDose
 } from './registro-trattamenti.js';
-import { htmlCardProdottoAgganciato, htmlPannelloOpenData, valoreInputNumerico } from './registro-trattamenti-form.js';
+import {
+  gestisciClicMostraFrase,
+  htmlCardProdottoAgganciato,
+  htmlPannelloOpenData,
+  valoreInputNumerico
+} from './registro-trattamenti-form.js';
 import { cercaProdottiSuggerimenti, cercaProdottiUnificata } from './registro-trattamenti-conformita.js';
 import { classificaStatoAmministrativo } from './registro-trattamenti-fonte.js';
 import {
@@ -349,6 +355,22 @@ function scriviLegameSulNodo(nodo, prodotto) {
   } else {
     nodo.removeAttribute('data-nome-legato');
   }
+  scriviUnitaSchedaSulNodo(nodo, prodotto && prodotto.unita);
+}
+
+/**
+ * Unità della dose sul campo nome (prodotto libero). Sulla riga in tabella
+ * l'unità di magazzino, se c'è, resta: la scheda la completa solo quando manca.
+ */
+function scriviUnitaSchedaSulNodo(nodo, unita) {
+  if (!nodo || !nodo.setAttribute) return;
+  const u = String(unita || '').trim();
+  if (nodo.tagName === 'INPUT') {
+    if (u) nodo.setAttribute('data-unita', u);
+    else nodo.removeAttribute('data-unita');
+    return;
+  }
+  if (u && !testoAttributo(nodo, 'data-unita')) nodo.setAttribute('data-unita', u);
 }
 
 /** Spazi e maiuscole non distinguono il nome con cui è stato fatto il legame. */
@@ -396,6 +418,34 @@ export function copiaLegameTraNodi(da, a) {
   });
 }
 
+/**
+ * Unità della dose per ettaro letta dalla scheda (kg, g, L, ml).
+ * Prima le righe della coltura, poi tutta la scheda. Unità diverse tra loro → vuoto.
+ */
+export function unitaDoseDaScheda(scheda, coltura, vocabolario) {
+  if (!scheda || !Array.isArray(scheda.righe)) return '';
+  const raccogli = (righe) => {
+    const unita = new Set();
+    (righe || []).forEach((riga) => {
+      (riga && riga.dose_ha || []).forEach((voce) => {
+        const u = unitaBreveDose(voce && voce.unita);
+        if (u) unita.add(u);
+      });
+    });
+    return unita.size === 1 ? Array.from(unita)[0] : '';
+  };
+  const perColtura = coltura ? righePerColtura(scheda, coltura, vocabolario || null) : [];
+  return (perColtura.length ? raccogli(perColtura) : '') || raccogli(scheda.righe);
+}
+
+/** Unità sulla riga: prima il magazzino, poi quella letta dalla scheda sul nodo del nome. */
+function unitaDellaRiga(opzioneMagazzino, nodo) {
+  const daMagazzino = opzioneMagazzino && opzioneMagazzino.getAttribute
+    ? String(opzioneMagazzino.getAttribute('data-unita') || '').trim()
+    : '';
+  return daMagazzino || testoAttributo(nodo, 'data-unita') || null;
+}
+
 function leggiProdottiMiscelaDalForm() {
   const rows = [];
   const aggiungi = (riga) => {
@@ -412,13 +462,16 @@ function leggiProdottiMiscelaDalForm() {
   const selectAvversita = document.getElementById('lavoro-miscela-avversita');
   const avversitaPrincipale = avversitaDalCampo(selectAvversita);
   if (nome && nome !== '— Nessun prodotto —') {
+    const opzione = id ? nomeSel?.selectedOptions?.[0] : null;
     const riga = {
       prodottoId: id || null,
       nome,
       dosePerEttaro: dose,
-      unita: nomeSel?.selectedOptions?.[0]?.getAttribute('data-unita') || null,
-      dosePerEttolitro: nomeSel?.selectedOptions?.[0]?.getAttribute('data-dose-hl') || null
+      unita: unitaDellaRiga(opzione, nomeInput),
+      dosePerEttolitro: opzione?.getAttribute('data-dose-hl') || null
     };
+    const unitaHl = opzione ? String(opzione.getAttribute('data-dose-hl-unita') || '').trim() : '';
+    if (unitaHl) riga.unitaDosePerEttolitro = unitaHl;
     if (avversitaPrincipale) riga.avversitaPianificata = avversitaPrincipale;
     const legame = legameDalNodo(nomeInput, id);
     if (legame) Object.assign(riga, legame);
@@ -438,6 +491,8 @@ function leggiProdottiMiscelaDalForm() {
       unita: tr.getAttribute('data-unita') || null,
       dosePerEttolitro: tr.getAttribute('data-dose-hl') || null
     };
+    const extraUnitaHl = testoAttributo(tr, 'data-dose-hl-unita');
+    if (extraUnitaHl) riga.unitaDosePerEttolitro = extraUnitaHl;
     if (extraAvversita) riga.avversitaPianificata = extraAvversita;
     const legameExtra = legameDalNodo(tr, extraId);
     if (legameExtra) Object.assign(riga, legameExtra);
@@ -667,7 +722,7 @@ function celleExtraMiscela(p) {
   const optAvversita = avversita
     ? '<option value="' + esc(avversita) + '" selected>' + esc(avversita) + '</option>'
     : '';
-  return '<td>' + esc(nome) + ' <span class="lavoro-semaforo-pallino"></span></td>'
+  return '<td>' + esc(nome) + ' <span class="lavoro-semaforo-pallino"></span><span class="lavoro-etichetta-meta-extra"></span></td>'
     + '<td><select class="miscela-avversita-extra" data-avversita="' + esc(avversita) + '"><option value="">— da scegliere —</option>' + optAvversita + '</select></td>'
     + '<td><input type="number" class="miscela-dose-extra" min="0" step="0.001" value="' + esc(p.dosePerEttaro != null ? p.dosePerEttaro : '') + '"></td>'
     + '<td><span class="lavoro-dose-etichetta-extra"></span></td>'
@@ -678,7 +733,8 @@ function celleExtraMiscela(p) {
 function rigaExtraMiscela(p) {
   const avversita = testoAvversitaProdotto(p);
   const nome = nomeVisibileProdotto(p);
-  return '<tr data-extra="1" data-prodotto-id="' + esc(p.prodottoId || '') + '" data-nome="' + esc(nome) + '" data-unita="' + esc(p.unita || '') + '" data-dose-hl="' + esc(p.dosePerEttolitro != null ? p.dosePerEttolitro : '') + '" data-avversita="' + esc(avversita) + '"' + attributiLegameHtml(p) + '>'
+  const unitaHl = p.unitaDosePerEttolitro ? ' data-dose-hl-unita="' + esc(p.unitaDosePerEttolitro) + '"' : '';
+  return '<tr data-extra="1" data-prodotto-id="' + esc(p.prodottoId || '') + '" data-nome="' + esc(nome) + '" data-unita="' + esc(p.unita || '') + '" data-dose-hl="' + esc(p.dosePerEttolitro != null ? p.dosePerEttolitro : '') + '"' + unitaHl + ' data-avversita="' + esc(avversita) + '"' + attributiLegameHtml(p) + '>'
     + celleExtraMiscela(p) + '</tr>';
 }
 
@@ -742,6 +798,7 @@ function puliscaCampiMiscela() {
   nascondiSuggerimentiNome();
   ticketCercaScheda += 1;
   ticketApplicaScheda += 1;
+  schedaInArrivo = null;
 }
 
 let prodottiLeggiScheda = [];
@@ -751,6 +808,8 @@ let ticketCercaScheda = 0;
 let ticketApplicaScheda = 0;
 /** Evita doppia scelta su pointerdown+click dello stesso suggerimento. */
 let suggerimentoAppenaScelto = false;
+/** Scheda scelta dai suggerimenti ancora in caricamento: { nodo, unita: Promise<string> }. */
+let schedaInArrivo = null;
 
 function scriviEsitoLavoro(html) {
   const el = document.getElementById('lavoro-scheda-esito');
@@ -938,8 +997,10 @@ function scriviNomeScelto(nodo, nomeScheda) {
     const cella = nodo.querySelector('td');
     if (!cella) return;
     const pallino = cella.querySelector('.lavoro-semaforo-pallino');
+    const meta = cella.querySelector('.lavoro-etichetta-meta-extra');
     cella.textContent = nome + ' ';
     if (pallino) cella.appendChild(pallino);
+    if (meta) cella.appendChild(meta);
   }
 }
 
@@ -1079,22 +1140,27 @@ async function applicaProdottoScelto(prodotto) {
       colturaScheda: ''
     }
   });
-  let scheda = null;
-  let vocabolario = null;
-  try {
-    scheda = numero ? await caricaSchedaEtichetta(numero) : null;
-    if (ticket !== ticketApplicaScheda) return;
-    if (scheda) {
-      vocabolario = await caricaVocabolarioColture();
-      if (ticket !== ticketApplicaScheda) return;
-      const coltura = colturaTerrenoLavoroDalForm();
+  const coltura = colturaTerrenoLavoroDalForm();
+  const lettura = (async () => {
+    if (!numero) return { scheda: null, vocabolario: null };
+    const s = await caricaSchedaEtichetta(numero);
+    const v = s ? await caricaVocabolarioColture() : null;
+    return { scheda: s, vocabolario: v };
+  })().catch(() => ({ scheda: null, vocabolario: null }));
+  // «Aggiungi» premuto prima che arrivi la scheda: la riga prende l'unità quando arriva.
+  schedaInArrivo = {
+    nodo,
+    unita: lettura.then((esito) => unitaDoseDaScheda(esito.scheda, coltura, esito.vocabolario))
+  };
+  const { scheda, vocabolario } = await lettura;
+  if (ticket !== ticketApplicaScheda) return;
+  if (scheda) {
+    try {
       preparaEtichetta({ scheda, coltura, vocabolario, avversitaScelta: '' });
       proponiAcquaDaEtichettaSeVuoto(scheda, coltura, vocabolario);
-    }
-  } catch (e) {
-    scheda = null;
+    } catch (e) { /* la card resta comunque */ }
+    scriviUnitaSchedaSulNodo(nodo, unitaDoseDaScheda(scheda, coltura, vocabolario));
   }
-  if (ticket !== ticketApplicaScheda) return;
   scriviEsitoLavoro(htmlCardProdottoAgganciato({
     numeroRegistrazioneLetto: numero || null,
     riferimentoRiga: {
@@ -1133,6 +1199,7 @@ export function attaccaLeggiSchedaLavoro() {
       togliElencoSceltaScheda();
       ticketCercaScheda += 1;
       staccaLegameSeNomeDiverso(nomeCampo);
+      if (!nodoHaLegameScheda(nomeCampo)) nomeCampo.removeAttribute('data-unita');
       if (timerSuggerimentiNome) clearTimeout(timerSuggerimentiNome);
       const testo = nomeCampo.value || '';
       timerSuggerimentiNome = setTimeout(() => {
@@ -1240,6 +1307,11 @@ export function installaMiscelaLavoro(opts = {}) {
   });
   const btn = document.getElementById('btn-miscela-aggiungi');
   if (btn) {
+    // Senza questo il campo nome/dose perde il fuoco alla pressione, parte il «change»,
+    // il banner sopra il bottone cambia altezza e il rilascio cade fuori: il primo clic si perde.
+    btn.addEventListener('mousedown', (evento) => {
+      if (evento.button == null || evento.button === 0) evento.preventDefault();
+    });
     btn.addEventListener('click', () => {
       const sel = document.getElementById('lavoro-miscela-prodotto');
       const nomeLibero = document.getElementById('lavoro-miscela-nome')?.value?.trim() || '';
@@ -1261,21 +1333,32 @@ export function installaMiscelaLavoro(opts = {}) {
         puliscaCampiMiscela();
         return;
       }
+      const opzione = id ? sel?.selectedOptions?.[0] : null;
+      const nomeNodo = document.getElementById('lavoro-miscela-nome');
       const tr = document.createElement('tr');
       tr.setAttribute('data-extra', '1');
       tr.setAttribute('data-prodotto-id', id);
       tr.setAttribute('data-nome', nome);
-      tr.setAttribute('data-unita', (sel?.selectedOptions?.[0]?.getAttribute('data-unita')) || '');
-      tr.setAttribute('data-dose-hl', (sel?.selectedOptions?.[0]?.getAttribute('data-dose-hl')) || '');
+      tr.setAttribute('data-unita', unitaDellaRiga(opzione, nomeNodo) || '');
+      tr.setAttribute('data-dose-hl', (opzione && opzione.getAttribute('data-dose-hl')) || '');
+      const unitaHl = opzione ? String(opzione.getAttribute('data-dose-hl-unita') || '').trim() : '';
+      if (unitaHl) tr.setAttribute('data-dose-hl-unita', unitaHl);
       tr.setAttribute('data-avversita', avversitaScelta);
-      const nomeNodo = document.getElementById('lavoro-miscela-nome');
       copiaLegameTraNodi(nomeNodo, tr);
       tr.innerHTML = celleExtraMiscela({ nome, dosePerEttaro: dose, avversita: avversitaScelta });
       tbody.appendChild(tr);
+      const inArrivo = schedaInArrivo && schedaInArrivo.nodo === nomeNodo ? schedaInArrivo.unita : null;
+      if (inArrivo && !tr.getAttribute('data-unita')) {
+        inArrivo.then((unita) => {
+          scriviUnitaSchedaSulNodo(tr, unita);
+          if (unita) tbody.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+      }
       puliscaCampiMiscela();
     });
   }
   form.addEventListener('click', (e) => {
+    if (gestisciClicMostraFrase(e)) return;
     const btnTogli = e.target && e.target.closest ? e.target.closest('.miscela-togli') : null;
     if (!btnTogli) return;
     const tr = btnTogli.closest('tr');
@@ -1292,7 +1375,9 @@ export async function riempiSelectProdottiMiscela(prodotti, specie) {
   sel.innerHTML = '<option value="">— Nessun prodotto —</option>' + righe.map((p) => {
     const conferma = confermaSpecieSalvata(p, specie);
     const doseHl = conferma && conferma.dosePerEttolitroScheda != null ? conferma.dosePerEttolitroScheda : '';
-    return '<option value="' + esc(p.id) + '" data-unita="' + esc(p.unitaMisura || '') + '" data-dose-hl="' + esc(doseHl) + '">'
+    const origineHl = conferma && conferma.origineValori && conferma.origineValori.doseHl;
+    const unitaHl = doseHl !== '' && origineHl && origineHl.unita ? origineHl.unita : '';
+    return '<option value="' + esc(p.id) + '" data-unita="' + esc(p.unitaMisura || '') + '" data-dose-hl="' + esc(doseHl) + '" data-dose-hl-unita="' + esc(unitaHl) + '">'
       + esc(p.nome || p.codice || p.id) + '</option>';
   }).join('');
   if (corrente) sel.value = corrente;

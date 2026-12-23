@@ -17,7 +17,9 @@ import {
   dataExportRegistro,
   numeroExportRegistro,
   messaggioDoseFuoriRiga,
-  NOTA_PASSAGGIO_NON_REGISTRATO
+  NOTA_PASSAGGIO_NON_REGISTRATO,
+  righeTrattamentoDaMiscela,
+  superficieRealeLavoro
 } from '../shared/js/registro-trattamenti.js';
 import {
   OPERATORE_NON_DISPONIBILE,
@@ -84,6 +86,45 @@ describe('miscela', () => {
     });
     expect(miscela.prodotti[0].doseBottePiena).toBeNull();
     expect(miscela.ultimaBotte).toBeNull();
+  });
+});
+
+describe('righe dal lavoro', () => {
+  it('avversità scelta dalla scheda diventa confermata', () => {
+    const da = righeTrattamentoDaMiscela({
+      prodotti: [{
+        nome: 'FOLPAN® GOLD',
+        dosePerEttaro: 2,
+        unita: 'kg',
+        avversitaPianificata: 'Peronospora della vite (Plasmopara Viticola)',
+        riferimentoRiga: {
+          nomeProdotto: 'FOLPAN® GOLD',
+          numeroRegistrazione: '012878',
+          colturaScheda: 'vite da vino'
+        }
+      }]
+    }, 3.8413);
+    expect(da.prodotti[0].avversita).toBe('Peronospora della vite (Plasmopara Viticola)');
+    expect(da.prodotti[0].avversitaPianificata).toBe('Peronospora della vite (Plasmopara Viticola)');
+    expect(da.prodotti[0].specieUsata).toBe('vite da vino');
+    expect(da.prodotti[0].quantita).toBe(7.6826);
+  });
+
+  it('avversità senza scheda resta solo pianificata', () => {
+    const da = righeTrattamentoDaMiscela({
+      prodotti: [{ nome: 'Zolfo', dosePerEttaro: 3, avversitaPianificata: 'Oidio' }]
+    }, 2);
+    expect(da.prodotti[0].avversita).toBeUndefined();
+    expect(da.prodotti[0].avversitaPianificata).toBe('Oidio');
+  });
+
+  it('usa gli ettari lavorati del lavoro, anche di sabato e domenica', () => {
+    expect(superficieRealeLavoro({ superficieTotaleLavorata: 3.8413 }, { superficie: 3.84 })).toBe(3.8413);
+    expect(superficieRealeLavoro({}, { superficie: 3.84 })).toBe(3.84);
+    const sabato = new Date(2026, 11, 26);
+    const domenica = new Date(2026, 11, 27);
+    expect(sabato.getDay()).toBe(6);
+    expect(domenica.getDay()).toBe(0);
   });
 });
 

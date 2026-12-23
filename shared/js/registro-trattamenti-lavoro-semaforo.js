@@ -19,6 +19,7 @@ import {
 } from './registro-trattamenti-lavoro.js';
 import { testoDoseDaEtichetta, valutaTrattamentoPianificato } from './semaforo-etichetta-pianificazione.js';
 import { NOTA_PASSAGGIO_NON_REGISTRATO } from './registro-trattamenti.js';
+import { htmlRiferimentiEtichettaRiga } from './registro-trattamenti-form.js';
 import { moduloTrattamentiAttivoNota } from './modulo-trattamenti-gate.js';
 
 let bannerSeq = 0;
@@ -146,7 +147,7 @@ function nascondiBanner() {
   if (principale) principale.innerHTML = '';
   const dose = document.getElementById('lavoro-dose-etichetta');
   if (dose) dose.textContent = '';
-  document.querySelectorAll('#tbody-miscela-lavoro .lavoro-semaforo-pallino, #tbody-miscela-lavoro .lavoro-dose-etichetta-extra').forEach((el) => {
+  document.querySelectorAll('#tbody-miscela-lavoro .lavoro-semaforo-pallino, #tbody-miscela-lavoro .lavoro-dose-etichetta-extra, #tbody-miscela-lavoro .lavoro-etichetta-meta-extra').forEach((el) => {
     el.innerHTML = '';
     el.textContent = '';
   });
@@ -339,6 +340,15 @@ export async function aggiornaSemaforoPianificazione(ctx = {}) {
     );
     const punto = tr.querySelector('.lavoro-semaforo-pallino');
     if (punto) punto.innerHTML = voce ? htmlSemaforoConformita(voce.esito, { taglia: 'riga' }) : '';
+    const meta = tr.querySelector('.lavoro-etichetta-meta-extra');
+    if (meta) {
+      meta.innerHTML = htmlRiferimentiEtichettaRiga({
+        scheda,
+        coltura,
+        avversita: select ? select.value : '',
+        vocabolario: legami.vocabolario
+      });
+    }
   });
   return esito;
 }

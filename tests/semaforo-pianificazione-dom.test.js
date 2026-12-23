@@ -455,8 +455,8 @@ describe('diario carenza', () => {
     expect(nata.numeroRegistrazioneLetto).toBe('008601');
     expect(nata.riferimentoRiga.nomeProdotto).toBe('FOLPAN 80 WDG');
     expect(nata.avversitaPianificata).toContain('Peronospora');
-    expect(nata.avversita).toBeUndefined();
-    expect(rigaHaConferma(nata)).toBe(false);
+    expect(nata.avversita).toContain('Peronospora');
+    expect(rigaHaConferma(nata)).toBe(true);
 
     formLavoro();
     document.getElementById('lavoro-miscela-nome').value = '';

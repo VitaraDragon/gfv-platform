@@ -107,7 +107,7 @@ import {
     comunicazioneRiferisceLavoroInesistente
 } from '../../services/lavoro-delete-cascade.js';
 import { isOraDelCaposquadraSuLavoroSquadra } from '../../services/manodopera-ore-validazione-scope.js';
-import { syncPienoCampoSection, testoSegnapostoPieno } from './pieno-campo-ui.js';
+import { syncMezziLavoroCampo, syncPienoCampoSection, testoSegnapostoPieno } from './pieno-campo-ui.js';
 import { mostraMiscelaCampo } from '../../../shared/js/registro-trattamenti-campo.js';
 import { isLavoroSolaLettura, MESSAGGIO_ORE_SOLA_LETTURA } from '../../../shared/js/storico-sola-lettura.js';
 import { applicaLingua } from './field-ui-i18n-dom.js';
@@ -1138,6 +1138,12 @@ function syncMiscelaCampo() {
 
 function syncLavoroOperativoEmbeds() {
     syncMiscelaCampo();
+    syncMezziLavoroCampo({
+        db: getDb(),
+        tenantId: currentTenantId,
+        selectedWork,
+        getSelectedWork: () => selectedWork
+    }).catch((err) => console.warn('[FIELD-WORKSPACE] mezzi lavoro', err));
     syncPienoCampoSection({
         db: getDb(),
         tenantId: currentTenantId,
