@@ -548,19 +548,25 @@ function mergeCostiTrattamentoPrefillDaSnapshotLavoro(out, lavoro) {
  * @returns {Promise<{costoManodopera: number, costoMacchina: number, macchine: Array<{tipo: string, nome: string, ore: number}>}>}
  */
 export async function getDatiPrecompilazioneTrattamento(fruttetoId, trattamento) {
+  const dati = trattamento || {};
   const out = {
-    costoManodopera: trattamento.costoManodopera ?? 0,
-    costoMacchina: trattamento.costoMacchina ?? 0,
+    costoManodopera: dati.costoManodopera ?? 0,
+    costoMacchina: dati.costoMacchina ?? 0,
     macchine: []
   };
-  const lavoroId = trattamento.lavoroId || null;
-  const attivitaId = trattamento.attivitaId || null;
+  const lavoroId = dati.lavoroId || null;
+  const attivitaId = dati.attivitaId || null;
 
   if (lavoroId) {
+    let lavoro = null;
     try {
       const { getLavoro } = await import('../../../core/services/lavori-service.js');
-      const lavoro = await getLavoro(lavoroId);
-      if (lavoro) {
+      lavoro = await getLavoro(lavoroId);
+    } catch (e) {
+      console.warn('[TRATTAMENTI-FRUTTETO] getDatiPrecompilazioneTrattamento lavoro:', e);
+    }
+    if (lavoro) {
+      try {
         const { calcolaCostiLavoro } = await import('./lavori-frutteto-service.js');
         let costi = await calcolaCostiLavoro(lavoroId, lavoro);
         if (costi && costi.costoManodopera === 0 && costi.costoMacchine === 0) {
@@ -571,12 +577,16 @@ export async function getDatiPrecompilazioneTrattamento(fruttetoId, trattamento)
           out.costoMacchina = costi.costoMacchine ?? 0;
         }
         mergeCostiTrattamentoPrefillDaSnapshotLavoro(out, lavoro);
+      } catch (e) {
+        console.warn('[TRATTAMENTI-FRUTTETO] getDatiPrecompilazioneTrattamento costi:', e);
       }
+    }
+    const macchineMap = {};
+    let oreMacchinaTot = 0;
+    let oreLavorateTot = 0;
+    try {
       const tenantId = getCurrentTenantId();
       const db = getDb();
-      const macchineMap = {};
-      let oreMacchinaTot = 0;
-      let oreLavorateTot = 0;
       if (tenantId && db) {
         const { collection, getDocs, query, where } = await import('../../../core/services/firebase-service.js');
         const oreRef = collection(db, `tenants/${tenantId}/lavori/${lavoroId}/oreOperai`);
@@ -597,6 +607,10 @@ export async function getDatiPrecompilazioneTrattamento(fruttetoId, trattamento)
           }
         });
       }
+    } catch (e) {
+      console.warn('[TRATTAMENTI-FRUTTETO] getDatiPrecompilazioneTrattamento oreOperai:', e);
+    }
+    try {
       let getMacchinaFn = null;
       try {
         const { hasModuleAccess } = await import('../../../core/services/tenant-service.js');
@@ -635,7 +649,13 @@ export async function getDatiPrecompilazioneTrattamento(fruttetoId, trattamento)
         });
       }
     } catch (e) {
-      console.warn('[TRATTAMENTI-FRUTTETO] getDatiPrecompilazioneTrattamento da lavoro:', e);
+      console.warn('[TRATTAMENTI-FRUTTETO] getDatiPrecompilazioneTrattamento macchine:', e);
+      if (!out.macchine.length && lavoro) {
+        out.macchine = macchinePrefillDaLavoro([], lavoro, {
+          oreMacchina: oreMacchinaTot,
+          oreLavorate: oreLavorateTot
+        });
+      }
     }
     return out;
   }
