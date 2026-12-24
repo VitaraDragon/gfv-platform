@@ -4,6 +4,8 @@
  * @module core/config/registro-trattamenti-specie
  */
 
+import { COLTURE_PREDEFINITE } from './app-catalog-seed-data.js';
+
 /**
  * Destinazione uva del vigneto → nome coltura.
  * VITE, VITE DA VINO e VITE DA TAVOLA restano tre nomi distinti.
@@ -177,6 +179,17 @@ const COLTURE_TERRENO_GENERICHE = new Set([
   'vigneto', 'oliveto', 'agrumeto', 'agrumi', 'prato', 'bosco', 'altro'
 ]);
 
+/**
+ * Vitigni del catalogo (Trebbiano, Sangiovese, Pinot…): in etichetta valgono
+ * come vite da vino. Vite / Vite da Vino / Vite da Tavola restano sulle mappe.
+ */
+const VITIGNI_UVA_DA_VINO = new Set(
+  (COLTURE_PREDEFINITE || [])
+    .filter((voce) => voce && voce.categoriaCodice === 'vite' && /uva da vino/i.test(String(voce.descrizione || '')))
+    .map((voce) => String(voce.nome || '').trim().toLowerCase())
+    .filter(Boolean)
+);
+
 function chiaveCategoriaTerreno(colturaCategoria) {
   const c = String(colturaCategoria || '').trim().toLowerCase();
   if (!c) return '';
@@ -191,17 +204,10 @@ function daAliasScheda(nome) {
   return canonica || null;
 }
 
-/**
- * Coltura della scheda letta dal terreno, quando manca la scheda del modulo coltura.
- * Conta solo la coltura precisa (`coltura`); la categoria sceglie soltanto in quale
- * elenco cercare per primo. Una coltura generica ("Frutteto") o vuota dà null.
- * @param {{ coltura?: string, colturaCategoria?: string }} [terreno]
- * @returns {string|null}
- */
-export function colturaSchedaDaTerreno(terreno = {}) {
-  const raw = String((terreno && terreno.coltura) || '').trim().replace(/\s+/g, ' ');
-  if (!raw) return null;
-  const nome = raw.toLowerCase();
+function colturaSchedaDaNomeTerreno(raw, colturaCategoria) {
+  const testo = String(raw || '').trim().replace(/\s+/g, ' ');
+  if (!testo) return null;
+  const nome = testo.toLowerCase();
   if (COLTURE_TERRENO_GENERICHE.has(nome)) return null;
   const diretta = daMappa(MAPPA_COLTURA_TERRENO, nome);
   if (diretta) return diretta;
@@ -210,13 +216,34 @@ export function colturaSchedaDaTerreno(terreno = {}) {
     seminativo: MAPPA_COLTURA_SEMINATIVO,
     orticole: MAPPA_COLTURA_ORTICOLE
   };
-  const prima = chiaveCategoriaTerreno(terreno && terreno.colturaCategoria);
+  const prima = chiaveCategoriaTerreno(colturaCategoria);
   const ordine = [prima, 'frutteto', 'seminativo', 'orticole'].filter((k, i, a) => mappe[k] && a.indexOf(k) === i);
   for (const chiave of ordine) {
-    const trovata = daMappa(mappe[chiave], raw);
+    const trovata = daMappa(mappe[chiave], testo);
     if (trovata) return trovata;
   }
+  if (VITIGNI_UVA_DA_VINO.has(nome)) return 'vite da vino';
   return daAliasScheda(nome);
+}
+
+/**
+ * Coltura della scheda letta dal terreno, quando manca la scheda del modulo coltura.
+ * Conta la coltura precisa (`coltura`); la categoria sceglie soltanto in quale
+ * elenco cercare per primo. Una coltura generica ("Frutteto") o vuota dà null.
+ * Un vitigno (Trebbiano, Sangiovese) vale come vite da vino. Se la coltura manca,
+ * si legge la varietà scritta sul terreno.
+ * @param {{ coltura?: string, colturaCategoria?: string, varieta?: string, vitigno?: string }} [terreno]
+ * @returns {string|null}
+ */
+export function colturaSchedaDaTerreno(terreno = {}) {
+  const daColtura = colturaSchedaDaNomeTerreno(terreno && terreno.coltura, terreno && terreno.colturaCategoria);
+  if (daColtura) return daColtura;
+  const coltura = String((terreno && terreno.coltura) || '').trim().toLowerCase();
+  if (coltura && !COLTURE_TERRENO_GENERICHE.has(coltura)) return null;
+  return colturaSchedaDaNomeTerreno(
+    (terreno && (terreno.varieta || terreno.vitigno)) || '',
+    terreno && terreno.colturaCategoria
+  );
 }
 
 export function aliasColturaScheda(coltura) {

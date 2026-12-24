@@ -23,6 +23,7 @@ import {
   valoreInputNumerico
 } from './registro-trattamenti-form.js';
 import { cercaProdottiSuggerimenti, cercaProdottiUnificata } from './registro-trattamenti-conformita.js';
+import { colturaSchedaDaTerreno } from '../../core/config/registro-trattamenti-specie.js';
 import { classificaStatoAmministrativo } from './registro-trattamenti-fonte.js';
 import {
   caricaIndiceEtichette,
@@ -171,6 +172,9 @@ export async function colturaMiscelaDalForm(state) {
     const valore = await risolvi(state);
     return valore ? String(valore).trim() : '';
   }
+  const terreno = terrenoLavoroDalForm(state);
+  const daScheda = terreno ? colturaSchedaDaTerreno(terreno) : null;
+  if (daScheda) return daScheda;
   return colturaTerrenoLavoroDalForm(state);
 }
 
@@ -995,7 +999,8 @@ async function caricaContestoRicercaProdotti() {
     caricaColtureProdotti()
   ]);
   const categoriaTerreno = categoriaColturaPerRicercaProdotti(terrenoLavoroDalForm());
-  return { indice, elenco, mappaColture, categoriaTerreno };
+  const dataTrattamento = elMiscela('data')?.value || '';
+  return { indice, elenco, mappaColture, categoriaTerreno, dataTrattamento };
 }
 
 async function cercaEDisegna(nome) {
@@ -1019,7 +1024,9 @@ async function cercaEDisegna(nome) {
   if (ticket !== ticketCercaScheda) return;
   const trovati = cercaProdottiUnificata(richiesto, contesto.indice, contesto.elenco, {
     categoriaTerreno: contesto.categoriaTerreno,
-    mappaColture: contesto.mappaColture
+    mappaColture: contesto.mappaColture,
+    soloSelezionabili: true,
+    dataTrattamento: contesto.dataTrattamento
   });
   if (ticket !== ticketCercaScheda) return;
   prodottiLeggiScheda = vociIndice(trovati);
@@ -1106,7 +1113,9 @@ async function aggiornaSuggerimentiNome(testo) {
   const trovati = cercaProdottiSuggerimenti(grezzo, contesto.indice, contesto.elenco, {
     categoriaTerreno: contesto.categoriaTerreno,
     mappaColture: contesto.mappaColture,
-    limite: 10
+    limite: 10,
+    soloSelezionabili: true,
+    dataTrattamento: contesto.dataTrattamento
   });
   if (ticket !== richiestaSuggerimenti) return;
   disegnaSuggerimentiNome(trovati);

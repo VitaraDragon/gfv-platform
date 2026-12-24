@@ -43,6 +43,9 @@ const PAROLE = {
 
 export const PAROLA_SENZA_SCHEDA = 'Scheda etichetta non disponibile';
 
+/** Riga del Diario o del lavoro senza miscela: manca ancora da compilare. */
+export const PAROLA_DA_COMPILARE = 'Da compilare';
+
 /** Aiuto unico per scheda mancante (title/aria, non ripetuto nel testo visibile breve). */
 export const AIUTO_SCHEDA_ETICHETTA_MANCANTE =
   "GFV non ha la scheda etichetta di questo prodotto: non può controllare dose e carenza. Controlla l'etichetta autorizzata.";
@@ -387,6 +390,35 @@ export function ordinaRisultatiPerColturaTerreno(unificati, categoriaTerreno, ma
 }
 
 /**
+ * Prodotto ancora scegliibile nella miscela: autorizzato alla data del trattamento
+ * (o a oggi). Revocato, scaduto o sospeso restano fuori dalla scelta.
+ * @param {object} prodotto
+ * @param {string|Date} [dataRiferimento]
+ * @returns {boolean}
+ */
+export function prodottoSelezionabileMiscela(prodotto, dataRiferimento) {
+  if (!prodotto) return false;
+  const cls = classificaStatoAmministrativo(prodotto.stato);
+  const giorno = dataGiorno(dataRiferimento) || dataGiorno(new Date());
+  const revoca = dataGiorno(prodotto.dataDecorrenzaRevoca || prodotto.decorrenza_revoca);
+  const scadenza = dataGiorno(prodotto.dataScadenzaAutorizzazione || prodotto.scadenza);
+  if (cls === 'sospeso') return false;
+  if (cls === 'revocato') {
+    return !!(revoca && giorno && revoca.getTime() > giorno.getTime());
+  }
+  if (cls === 'scaduto') {
+    return !!(scadenza && giorno && scadenza.getTime() >= giorno.getTime());
+  }
+  if (revoca && giorno && revoca.getTime() <= giorno.getTime()) return false;
+  if (scadenza && giorno && scadenza.getTime() < giorno.getTime()) return false;
+  return true;
+}
+
+export function filtraProdottiSelezionabiliMiscela(lista, dataRiferimento) {
+  return (lista || []).filter((p) => prodottoSelezionabileMiscela(p, dataRiferimento));
+}
+
+/**
  * Ricerca unica: schede con dosi + elenco Ministero, senza doppioni.
  * @returns {Array<object>}
  */
@@ -404,6 +436,9 @@ export function cercaProdottiUnificata(query, indice, elenco, opzioni = {}) {
       opzioni.categoriaTerreno,
       opzioni.mappaColture || null
     );
+  }
+  if (opzioni.soloSelezionabili === true) {
+    unificati = filtraProdottiSelezionabiliMiscela(unificati, opzioni.dataTrattamento);
   }
   const limite = opzioni.limite > 0 ? opzioni.limite : 0;
   return limite ? unificati.slice(0, limite) : unificati;
@@ -481,6 +516,9 @@ export function cercaProdottiSuggerimenti(query, indice, elenco, opzioni = {}) {
     if (a._gradoPrefisso !== b._gradoPrefisso) return a._gradoPrefisso - b._gradoPrefisso;
     return rankStatoSuggerimento(a) - rankStatoSuggerimento(b);
   });
+  if (opzioni.soloSelezionabili === true) {
+    unificati = filtraProdottiSelezionabiliMiscela(unificati, opzioni.dataTrattamento);
+  }
   const limite = opzioni.limite > 0 ? opzioni.limite : 10;
   return unificati.slice(0, limite).map((p) => {
     const copia = Object.assign({}, p);
@@ -1687,6 +1725,7 @@ export function parolaConformita(esito) {
   const colore = esito && PAROLE[esito.colore] ? esito.colore : 'grigio';
   if (colore !== 'grigio') return PAROLE[colore];
   const motivi = (esito && esito.motivi) || [];
+  if (motivi.some((m) => m && m.codice === 'da_compilare')) return PAROLA_DA_COMPILARE;
   const senza = motivi.some((m) => m && (m.codice === 'scheda_mancante' || m.codice === 'prodotto_non_riconosciuto'));
   return senza ? PAROLA_SENZA_SCHEDA : PAROLE.grigio;
 }

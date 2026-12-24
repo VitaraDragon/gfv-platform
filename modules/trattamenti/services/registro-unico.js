@@ -5,7 +5,7 @@
  * @module modules/trattamenti/services/registro-unico
  */
 
-import { valutaConformitaRecord } from '../../../shared/js/registro-trattamenti-conformita.js';
+import { PAROLA_DA_COMPILARE, valutaConformitaRecord } from '../../../shared/js/registro-trattamenti-conformita.js';
 import { etichettaTerrenoStorico } from '../../../shared/js/terreno-archivio.js';
 import { righePerColtura } from '../../../shared/js/registro-trattamenti-etichetta.js';
 import { colturaSchedaDaTerreno, colturaSchedaRegistro } from '../../../core/config/registro-trattamenti-specie.js';
@@ -203,7 +203,7 @@ function giorniDaVociCarenza(voci) {
 
 /**
  * Coltura d'etichetta: destinazione/specie dell'impianto, poi terreno.
- * La varietà in tabella (Sangiovese) non entra: non è un nome da scheda.
+ * Un vitigno sul terreno (Trebbiano, Sangiovese) vale come vite da vino.
  */
 function risolviColturaSchedaRiga(fonte, impianto, record, terreno, campagna) {
   const daModulo = colturaSchedaRegistro({
@@ -496,12 +496,22 @@ function rigaSenzaRecord(fonte, entity, ctx) {
   const data = dataIsoRegistro(entity.dataInizio || entity.data);
   const operativi = campiOperativi(null, entity);
   const daMiscela = prodottiEAcquaDaMiscela(entity, superficiePerMiscela(entity, terreno));
+  if (operativi.superficieTrattata == null) {
+    operativi.superficieTrattata = superficiePerMiscela(entity, terreno);
+  }
   if (operativi.acquaEttolitriPerEttaro == null && daMiscela.acquaEttolitriPerEttaro != null) {
     operativi.acquaEttolitriPerEttaro = daMiscela.acquaEttolitriPerEttaro;
   }
   if (operativi.acquaEttolitriTotali == null && daMiscela.acquaEttolitriTotali != null) {
     operativi.acquaEttolitriTotali = daMiscela.acquaEttolitriTotali;
   }
+  const colturaScheda = risolviColturaSchedaRiga(
+    fonte === 'lavoro' || fonte === 'attivita' ? '' : fonte,
+    null,
+    entity,
+    terreno,
+    entity.campagnaId ? ctx.campagneById.get(String(entity.campagnaId)) : null
+  );
   return rigaNormalizzata({
     id: `${fonte}:${entity.id}`,
     fonte,
@@ -520,13 +530,8 @@ function rigaSenzaRecord(fonte, entity, ctx) {
     tipoLavoro: nomeTipo(entity),
     lavoroNome: nomeLavoroDa(fonte === 'lavoro' ? entity : null, fonte === 'attivita' ? entity : null, fonte, entity),
     prodotti: daMiscela.prodotti,
-    colturaScheda: risolviColturaSchedaRiga(
-      fonte === 'lavoro' || fonte === 'attivita' ? '' : fonte,
-      null,
-      entity,
-      terreno,
-      entity.campagnaId ? ctx.campagneById.get(String(entity.campagnaId)) : null
-    ),
+    colturaScheda,
+    specieUsata: testo(entity.specieUsata) || colturaScheda,
     ...operativi,
     fase3: campiFase3(null, {
       dataControlloFunzionale: mezzi.dataControlloFunzionale,
@@ -535,12 +540,26 @@ function rigaSenzaRecord(fonte, entity, ctx) {
   }, ctx.legami);
 }
 
+function rigaDiarioOLavoroDaCompilare(riga) {
+  if (!riga) return false;
+  if (riga.fonte !== 'attivita' && riga.fonte !== 'lavoro') return false;
+  if (riga.haRecord === true) return false;
+  const prodotti = Array.isArray(riga.prodotti) ? riga.prodotti.filter(Boolean) : [];
+  return prodotti.length === 0;
+}
+
 function conformitaRiga(riga, legami) {
+  if (rigaDiarioOLavoroDaCompilare(riga)) {
+    return {
+      colore: 'grigio',
+      motivi: [{ codice: 'da_compilare', colore: 'grigio', campo: null, testo: PAROLA_DA_COMPILARE }]
+    };
+  }
   return valutaConformitaRecord({
     trattamento: {
       data: riga.data,
       terrenoId: riga.terrenoId,
-      specieUsata: riga.specieUsata,
+      specieUsata: riga.specieUsata || riga.colturaScheda,
       acquaEttolitriPerEttaro: riga.acquaEttolitriPerEttaro
     },
     righe: riga.prodotti || [],
