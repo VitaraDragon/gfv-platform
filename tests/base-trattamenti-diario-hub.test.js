@@ -409,6 +409,14 @@ describe('indirizzi di modifica', () => {
     const diario = leggi('core/attivita-standalone.html');
     expect(diario).toContain("urlParams.get('modificaAttivita')");
     expect(diario).toContain('openAttivitaModal(modificaAttivitaId)');
+    expect(diario).toContain('styles/manodopera-semaforo.css');
+    expect(diario).toContain('id="attivita-semaforo-banner"');
+    expect(diario).toContain('id="attivita-miscela-section"');
+    const cssSemaforo = leggi('core/styles/manodopera-semaforo.css');
+    expect(cssSemaforo).toContain('#attivita-semaforo-banner');
+    expect(cssSemaforo).toContain('#lavoro-semaforo-banner');
+    expect(cssSemaforo).toContain('#attivita-miscela-section');
+    expect(cssSemaforo).toContain('#lavoro-miscela-section');
     const lavori = leggi('core/admin/gestione-lavori-standalone.html');
     expect(lavori).toContain("urlParams.get('modificaLavoro')");
     expect(lavori).toContain('openModificaModalWrapper(modificaLavoroFromUrl)');
