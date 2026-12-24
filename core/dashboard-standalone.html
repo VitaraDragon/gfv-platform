@@ -71,6 +71,35 @@
 </head>
 <body>
     <div id="gfv-apertura-lavoro">Apro il tuo lavoro…</div>
+    <script>
+    (function () {
+      var CHIAVE = 'gfv_apertura_lavoro_reload';
+      function ancoraInAttesa() {
+        return document.documentElement.getAttribute('data-ingresso') === 'attesa';
+      }
+      function mostraRicarica() {
+        var box = document.getElementById('gfv-apertura-lavoro');
+        if (!box) return;
+        box.innerHTML = 'Ci sto mettendo troppo ad aprire il lavoro.<br><button type="button" id="gfv-apertura-ricarica" style="margin-top:12px;padding:8px 14px;border:0;border-radius:8px;background:#2E8B57;color:#fff;font-weight:600;cursor:pointer;">Ricarica pagina</button>';
+        var btn = document.getElementById('gfv-apertura-ricarica');
+        if (btn) btn.addEventListener('click', function () { window.location.reload(); });
+      }
+      setTimeout(function () {
+        if (!ancoraInAttesa()) {
+          try { sessionStorage.removeItem(CHIAVE); } catch (e0) {}
+          return;
+        }
+        var gia = '';
+        try { gia = sessionStorage.getItem(CHIAVE) || ''; } catch (e1) {}
+        if (gia !== '1') {
+          try { sessionStorage.setItem(CHIAVE, '1'); } catch (e2) {}
+          window.location.reload();
+          return;
+        }
+        mostraRicarica();
+      }, 8000);
+    })();
+    </script>
     <div class="dashboard-container">
         <div class="dashboard-header">
             <div>
@@ -384,6 +413,7 @@
             if (typeof window.gfvRuoloRestaInDashboard === 'function' && window.gfvRuoloRestaInDashboard(ruoli)) {
                 scriviIndizioIngresso('dashboard');
                 document.documentElement.removeAttribute('data-ingresso');
+                try { sessionStorage.removeItem('gfv_apertura_lavoro_reload'); } catch (eAttesa) {}
             }
         }
 
@@ -893,6 +923,15 @@
                     lavoriInCorso: snapReady && snapReady.operativitaOggi
                         ? snapReady.operativitaOggi.inCorso || 0
                         : 0,
+                    lavoriOggiAperti: snapReady && snapReady.operativitaOggi
+                        ? snapReady.operativitaOggi.lavoriOggiAperti || 0
+                        : 0,
+                    lavoriOggiSospesi: snapReady && snapReady.operativitaOggi
+                        ? snapReady.operativitaOggi.lavoriOggiSospesi || 0
+                        : 0,
+                    lavoriOggiCompletati: snapReady && snapReady.operativitaOggi
+                        ? snapReady.operativitaOggi.lavoriOggiCompletati || 0
+                        : 0,
                     lavoriDaPianificare: snapReady ? snapReady.daPianificare || 0 : 0,
                     affittiUrgenti: snapReady ? snapReady.affittiUrgenti || 0 : 0,
                     scadenzeUrgenti: scadenzeUrgenti,
@@ -1024,6 +1063,31 @@
             await dashboardPerfAsync('widgets.renderDashboardModule', () =>
                 renderDashboardModule(userData, availableModules, callbacks, dependencies)
             );
+            try {
+                const ruoliDash = (userData && userData.ruoli) || [];
+                const isManagerDash = ruoliDash.includes('manager') || ruoliDash.includes('amministratore');
+                if (isManagerDash && hasManodopera) {
+                    const { caricaAssenzeDaGestire } = await import('./services/assenze-banner-service.js');
+                    const oggiAssenze = new Date();
+                    const giornoAssenze = `${oggiAssenze.getFullYear()}-${String(oggiAssenze.getMonth() + 1).padStart(2, '0')}-${String(oggiAssenze.getDate()).padStart(2, '0')}`;
+                    const esitoAssenze = await caricaAssenzeDaGestire(giornoAssenze);
+                    const nAssenze = (esitoAssenze && esitoAssenze.rows && esitoAssenze.rows.length) || 0;
+                    const hostDash = document.getElementById('dashboard-content');
+                    if (hostDash && nAssenze > 0 && !document.getElementById('dashboard-avviso-assenze')) {
+                        const avviso = document.createElement('div');
+                        avviso.id = 'dashboard-avviso-assenze';
+                        avviso.setAttribute('role', 'status');
+                        avviso.style.cssText = 'margin:12px 0;padding:12px 14px;border:1px solid #f6d58b;background:#fff8e8;border-radius:10px;color:#7a4b00;';
+                        const testo = nAssenze === 1
+                            ? 'C\'è 1 segnalazione di assenza da gestire.'
+                            : `Ci sono ${nAssenze} segnalazioni di assenza da gestire.`;
+                        avviso.innerHTML = `${testo} <a href="admin/gestione-lavori-standalone.html" style="color:#7a4b00;font-weight:600;">Apri Gestione Lavori</a>`;
+                        hostDash.insertBefore(avviso, hostDash.firstChild);
+                    }
+                }
+            } catch (assenzeErr) {
+                console.warn('[dashboard] avviso assenze:', assenzeErr);
+            }
             try {
                 const { startNotificationFcmBackground } = await import('./js/notification-fcm-client.js');
                 startNotificationFcmBackground({ userData, firebaseConfig });

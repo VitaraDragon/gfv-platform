@@ -98,7 +98,8 @@ export async function buildPropostaRiga(app, terreni, colture) {
     comune: app.comuneCatastale,
     foglio: app.foglio,
     particella: app.particella,
-    idAppezzamento: app.idAppezzamento
+    idAppezzamento: app.idAppezzamento,
+    nomeDaFile: app.nomeDaFile
   });
 
   const base = {

@@ -119,6 +119,24 @@ export function creaLettriciPredefinite() {
       if (!tenantId) return [];
       return getCollectionData('profiliManodopera', { tenantId });
     },
+    async persone() {
+      const { caricaOperatoriAzienda } = await import('../../../shared/js/registro-operatore.js');
+      const operatori = await caricaOperatoriAzienda();
+      const { getDb, collection, query, getDocs, where } = await import('../../../core/services/firebase-service.js');
+      const { getCurrentTenantId } = await import('../../../core/services/tenant-service.js');
+      const db = getDb();
+      const tenantId = getCurrentTenantId();
+      if (!db || !tenantId) return operatori || [];
+      try {
+        const q = query(collection(db, 'users'), where('tenantId', '==', tenantId));
+        const snap = await getDocs(q);
+        const out = [];
+        snap.forEach((item) => out.push({ id: item.id, ...item.data() }));
+        return out.length ? out : (operatori || []);
+      } catch (err) {
+        return operatori || [];
+      }
+    },
     async categoriaPerNomeTipo(nomi) {
       const { getCodiceCategoriaModuloTrattamentiColtura } = await import('../../vigneto/services/trattamenti-vigneto-service.js');
       const cache = new Map();
@@ -176,13 +194,15 @@ export async function leggiRegistroUnico(opzioni = {}) {
     campagneOrticole
   };
   const nomi = nomiTipoPresenti(fonti);
-  const [categoriaPerNomeTipo, profili] = await Promise.all([
+  const [categoriaPerNomeTipo, profili, persone] = await Promise.all([
     prova('categorie', () => lettrici.categoriaPerNomeTipo(nomi), {}),
-    typeof lettrici.profili === 'function' ? prova('profili', () => lettrici.profili(), []) : []
+    typeof lettrici.profili === 'function' ? prova('profili', () => lettrici.profili(), []) : [],
+    typeof lettrici.persone === 'function' ? prova('persone', () => lettrici.persone(), []) : []
   ]);
   return aggregaRegistroUnico({
     ...fonti,
     categoriaPerNomeTipo,
+    persone,
     patentiniPerUtente: mappaPatentiniDaProfili(profili),
     legami: (opzioni && opzioni.legami) || null
   });

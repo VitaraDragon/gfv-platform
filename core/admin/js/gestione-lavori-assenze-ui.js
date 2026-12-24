@@ -114,6 +114,7 @@ export async function refreshAssenzeSegnalateBanner() {
         const nome = escapeHtml(nomeOperaioFromList(a.operaioId));
         const tipo = escapeHtml(a.tipoLabel || a.tipo || '');
         const giorno = escapeHtml(a.dataInizioGiorno || '');
+        const nota = a.nota ? ` · ${escapeHtml(a.nota)}` : '';
         const inStandby = a.lavoriInStandby || [];
         let azione = '';
         if (a.stato === 'segnalata') {
@@ -128,7 +129,7 @@ export async function refreshAssenzeSegnalateBanner() {
         } else {
           azione = '<span style="display:block;margin-top:6px;font-size:12px;">Apri il lavoro e usa «Sospendi per assenza» o «Scegli sostituto».</span>';
         }
-        return `<li style="margin-top:10px;"><strong>${nome}</strong> — ${tipo} (${giorno})${azione}</li>`;
+        return `<li style="margin-top:10px;"><strong>${nome}</strong> — ${tipo} (${giorno})${nota}${azione}</li>`;
       })
       .join('');
     el.innerHTML = `

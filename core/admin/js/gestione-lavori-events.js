@@ -29,7 +29,7 @@ import {
     trovaTerrenoPerId,
     confermaMezziInUsoAlSalvataggioLavoro,
     refreshAvvisoMezzoInUsoLavoro
-} from './gestione-lavori-controller.js?v=2026-10-21c';
+} from './gestione-lavori-controller.js?v=2026-12-24a';
 import {
     isLavoroSolaLettura,
     MESSAGGIO_SOLA_LETTURA,
@@ -1770,6 +1770,13 @@ export async function approvaLavoro(
             };
         await updateDoc(lavoroRef, lavoroCompletatoData);
 
+        try {
+            const { scaricaMagazzinoSeTrattamentoChiuso } = await import('../../services/lavoro-trattamento-scarico-chiusura.js');
+            await scaricaMagazzinoSeTrattamentoChiuso({ ...lavoro, ...lavoroCompletatoData, id: lavoroId });
+        } catch (scaricoErr) {
+            console.warn('[GESTIONE-LAVORI] Scarico magazzino trattamento:', scaricoErr);
+        }
+
         if (lavoro.ripresaDaLavoroId && !isParziale) {
             try {
                 const { completaLavoroSospesoOrigineDaRipresa } = await import('../../services/lavori-service.js');
@@ -2988,6 +2995,12 @@ export async function salvaLavoroCorpo(
             void (async () => {
             if (lavoroData.stato === 'completato' && !lavoroEraCompletato) {
                 try {
+                    const { scaricaMagazzinoSeTrattamentoChiuso } = await import('../../services/lavoro-trattamento-scarico-chiusura.js');
+                    await scaricaMagazzinoSeTrattamentoChiuso({ ...lavoroOriginale, ...lavoroData, id: lavoroIdSalvataggio });
+                } catch (scaricoErr) {
+                    console.warn('[GESTIONE-LAVORI] Scarico magazzino trattamento:', scaricoErr);
+                }
+                try {
                     const { hasModuleAccess } = await import('../../../core/services/tenant-service.js');
                     const hasVmModule = await hasModuleAccess('vendemmiaMeccanica');
                     if (hasVmModule) {
@@ -3202,5 +3215,52 @@ export async function salvaLavoroCorpo(
     } finally {
         rilasciaSalvataggioLavoro();
         if (lavoroSalvato) chiudiModaleLavoroSeSessione(sessioneSalvataggio, closeLavoroModalCallback);
+    }
+}
+
+/**
+ * Completa un lavoro aperto dalla riga, senza passare da Modifica → Stato.
+ */
+export async function completaLavoroRapido(
+    lavoroId,
+    lavoriList,
+    currentTenantId,
+    db,
+    currentUserData,
+    loadLavoriCallback
+) {
+    const lavoro = (lavoriList || []).find((l) => l.id === lavoroId);
+    if (!lavoro) {
+        showAlert('Lavoro non trovato', 'error');
+        return;
+    }
+    if (lavoro.stato === 'completato' || lavoro.stato === 'annullato') {
+        showAlert('Questo lavoro è già chiuso.', 'error');
+        return;
+    }
+    const conferma = confirm(`Segnare come completato il lavoro «${lavoro.nome || ''}»?`);
+    if (!conferma) return;
+    try {
+        const { doc, updateDoc, serverTimestamp } = await import('../../services/firebase-service.js');
+        const lavoroRef = doc(db, 'tenants', currentTenantId, 'lavori', lavoroId);
+        const patch = {
+            stato: 'completato',
+            percentualeCompletamento: 100,
+            completatoIl: serverTimestamp(),
+            aggiornatoIl: serverTimestamp(),
+            completatoDa: currentUserData && (currentUserData.id || currentUserData.uid) || null
+        };
+        await updateDoc(lavoroRef, patch);
+        try {
+            const { scaricaMagazzinoSeTrattamentoChiuso } = await import('../../services/lavoro-trattamento-scarico-chiusura.js');
+            await scaricaMagazzinoSeTrattamentoChiuso({ ...lavoro, ...patch, id: lavoroId });
+        } catch (scaricoErr) {
+            console.warn('[GESTIONE-LAVORI] Scarico magazzino trattamento:', scaricoErr);
+        }
+        showAlert('Lavoro completato.', 'success');
+        if (loadLavoriCallback) await loadLavoriCallback();
+    } catch (error) {
+        console.error('Errore completamento lavoro:', error);
+        showAlert(`Errore: ${error.message}`, 'error');
     }
 }

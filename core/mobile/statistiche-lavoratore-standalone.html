@@ -89,6 +89,17 @@
         .empty, .err { text-align: center; padding: 24px 12px; color: #6b7280; font-size: 13px; }
         .err { color: #b91c1c; }
         .loading { text-align: center; padding: 28px; color: #6b7280; }
+        .btn-retry {
+            display: inline-block;
+            margin-top: 12px;
+            background: #2E8B57;
+            color: #fff;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
@@ -274,6 +285,25 @@
             return null;
         }
 
+        function mostraErroreStatistiche(uid, messaggio) {
+            const body = document.getElementById('main-body');
+            if (!body) return;
+            body.innerHTML = `<div class="err">${messaggio}<br><button type="button" class="btn-retry" id="btn-riprova-stats">Riprova</button></div>`;
+            const btn = document.getElementById('btn-riprova-stats');
+            if (btn) btn.addEventListener('click', () => window.location.reload());
+            avvisaStatsFallite();
+        }
+
+        function conTimeoutStats(promessa, ms) {
+            let timer = null;
+            const scadenza = new Promise((_, reject) => {
+                timer = setTimeout(() => reject(new Error('Tempo scaduto')), ms);
+            });
+            return Promise.race([Promise.resolve(promessa), scadenza]).finally(() => {
+                if (timer) clearTimeout(timer);
+            });
+        }
+
         async function loadAndDraw(uid) {
             const da = document.getElementById('f-da')?.value;
             const a = document.getElementById('f-a')?.value;
@@ -288,14 +318,26 @@
 
             const db = getDb();
             const tenantId = getCurrentTenantId();
-            if (!tenantId) return;
+            if (!tenantId) {
+                mostraErroreStatistiche(uid, 'Non trovo l\'azienda collegata al tuo account. Riprova tra poco.');
+                return;
+            }
+
+            const avanzamentoEl = document.getElementById('stat-avanzamento');
+            if (avanzamentoEl) {
+                avanzamentoEl.style.display = 'block';
+                avanzamentoEl.textContent = 'Carico le tue ore…';
+            }
 
             let rows = [];
             try {
-                rows = await getOreOperaio(uid, {});
+                rows = await conTimeoutStats(getOreOperaio(uid, {}), 15000);
             } catch (e) {
                 console.error(e);
-                document.getElementById('main-body').innerHTML = `<div class="err">Errore caricamento ore: ${e.message || e}</div>`;
+                const msg = (e && e.message === 'Tempo scaduto')
+                    ? 'Le ore ci mettono troppo. Controlla la connessione e riprova.'
+                    : `Non riesco a caricare le ore. ${e.message || ''}`.trim();
+                mostraErroreStatistiche(uid, msg);
                 return;
             }
 
@@ -306,7 +348,18 @@
                 return dt >= t0 && dt <= t1;
             });
 
-            const { tipoMap, lavMap } = await loadLavoriDetailMap(db, tenantId, filtered.map((o) => o.lavoroId));
+            let tipoMap;
+            let lavMap;
+            try {
+                ({ tipoMap, lavMap } = await conTimeoutStats(
+                    loadLavoriDetailMap(db, tenantId, filtered.map((o) => o.lavoroId)),
+                    15000
+                ));
+            } catch (e) {
+                console.error(e);
+                mostraErroreStatistiche(uid, 'I lavori collegati alle ore ci mettono troppo. Riprova.');
+                return;
+            }
 
             const totOre = filtered.reduce((s, o) => s + (parseFloat(o.oreNette) || 0), 0);
             const avanzamento = document.getElementById('stat-avanzamento');

@@ -1765,7 +1765,7 @@
             applyAssegnazioneToLavoroForm as applyAssegnazioneToLavoroFormModule,
             loadDettaglioOverview as loadDettaglioOverviewModule,
             loadDettaglioOre as loadDettaglioOreModule
-        } from './js/gestione-lavori-controller.js?v=2026-10-21c';
+        } from './js/gestione-lavori-controller.js?v=2026-12-24a';
 
         import { resolveLavoroCascadeParents } from '../js/lavoro-cascade-filters.js';
 
@@ -1813,8 +1813,9 @@
             openTipoLavoroModal as openTipoLavoroModalModule,
             closeTipoLavoroModal as closeTipoLavoroModalModule,
             handleSalvaTipoLavoro as handleSalvaTipoLavoroModule,
-            syncLavoroSospensioneFields as syncLavoroSospensioneFieldsModule
-        } from './js/gestione-lavori-events.js?v=2026-12-22a';
+            syncLavoroSospensioneFields as syncLavoroSospensioneFieldsModule,
+            completaLavoroRapido as completaLavoroRapidoModule
+        } from './js/gestione-lavori-events.js?v=2026-12-24a';
 
         import {
             initGestioneLavoriAssenzeUi,
@@ -3398,6 +3399,17 @@
             }
         }
 
+        async function completaLavoroWrapper(lavoroId) {
+            await completaLavoroRapidoModule(
+                lavoroId,
+                lavoriState.lavoriList,
+                currentTenantId || lavoriState.currentTenantId,
+                db,
+                currentUserData,
+                loadLavoriWrapper
+            );
+        }
+
         async function approvaLavoroWrapper(lavoroId) {
             await approvaLavoroModule(
                 lavoroId,
@@ -3641,6 +3653,7 @@
         window.closeDettaglioModal = closeDettaglioModalWrapper;
         window.switchTab = switchTabWrapper;
         window.approvaLavoro = approvaLavoroWrapper;
+        window.completaLavoro = completaLavoroWrapper;
         window.creaLavoroRipresa = creaLavoroRipresaWrapper;
         window.closeRipresaLavoroModal = closeRipresaLavoroModal;
         window.confermaRipresaLavoro = confermaRipresaLavoro;

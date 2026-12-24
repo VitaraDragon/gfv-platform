@@ -83,6 +83,32 @@ export {
 
 /** @type {{ key: string, data: object }|null} */
 let periodBundleCache = null;
+let caricamentiReportAperti = [];
+
+export function elencoCaricamentiReportEconomiciAperti() {
+  return caricamentiReportAperti.slice();
+}
+
+function segnaCaricamentoReport(nome, promessa) {
+  caricamentiReportAperti.push(nome);
+  return Promise.resolve(promessa).finally(() => {
+    caricamentiReportAperti = caricamentiReportAperti.filter((voce) => voce !== nome);
+  });
+}
+
+export function conTimeoutReportEconomici(promessa, ms) {
+  let timer = null;
+  const scadenza = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      const aperti = elencoCaricamentiReportEconomiciAperti();
+      console.warn('[report-economici] caricamento rimasto aperto:', aperti.length ? aperti.join(', ') : 'sconosciuto');
+      reject(new Error('Tempo scaduto'));
+    }, ms);
+  });
+  return Promise.race([Promise.resolve(promessa), scadenza]).finally(() => {
+    if (timer) clearTimeout(timer);
+  });
+}
 
 function modsSet(activeModules) {
   return new Set((activeModules || []).map((m) => String(m || '').toLowerCase()));
@@ -320,7 +346,7 @@ export async function loadEconomiciPeriodBundle(start, end, opts = {}) {
 
   // Avvio parallelo di tutte le letture indipendenti (obiettivo console < 5 s)
   const tCoreStart = now();
-  const pCore = Promise.all([
+  const pCore = segnaCaricamentoReport('terreni_lavori_attivita_tariffe_macchine', Promise.all([
     getCollectionData('terreni', { tenantId }).catch(() => []),
     loadLavoriInRange(tenantId, start, end, {
       logPrefix: '[report-economici]',
@@ -332,10 +358,10 @@ export async function loadEconomiciPeriodBundle(start, end, opts = {}) {
   ]).then((r) => {
     timePhase(timings, 'terreni_lavori_attivita_tariffe_macchine', now() - tCoreStart);
     return r;
-  });
+  }));
 
   const tCampStart = now();
-  const pCampagne = (async () => {
+  const pCampagne = segnaCaricamentoReport('campagne_anagrafiche', (async () => {
     /** @type {Array<object>} */
     let campagneSeminativo = [];
     /** @type {Array<object>} */
@@ -370,10 +396,10 @@ export async function loadEconomiciPeriodBundle(start, end, opts = {}) {
     ]);
     timePhase(timings, 'campagne_anagrafiche', now() - tCampStart);
     return { campagneSeminativo, campagneOrticole, vignetiList, fruttetiList };
-  })();
+  })());
 
   const tMagStart = now();
-  const pMagazzino = mods.has('magazzino')
+  const pMagazzino = segnaCaricamentoReport('magazzino', mods.has('magazzino')
     ? (async () => {
       try {
         const { getAllProdotti } = await import('../../magazzino/services/prodotti-service.js');
@@ -392,10 +418,10 @@ export async function loadEconomiciPeriodBundle(start, end, opts = {}) {
     : Promise.resolve({ movimenti: [], prodotti: [] }).then((r) => {
       timePhase(timings, 'magazzino', 0);
       return r;
-    });
+    }));
 
   const tFlatStart = now();
-  const pFlatTratt = (async () => {
+  const pFlatTratt = segnaCaricamentoReport('trattamenti_flat', (async () => {
     const out = { seminativo: [], orticole: [] };
     await Promise.all([
       mods.has('seminativo')
@@ -411,7 +437,7 @@ export async function loadEconomiciPeriodBundle(start, end, opts = {}) {
     ]);
     timePhase(timings, 'trattamenti_flat', now() - tFlatStart);
     return out;
-  })();
+  })());
 
   const [terreniRaw, lavoriRaw, attivitaDocs, tariffe, macchinePack] = await pCore;
 
@@ -538,7 +564,7 @@ export async function loadEconomiciPeriodBundle(start, end, opts = {}) {
   } = await pCampagne;
 
   const tSubcolStart = now();
-  const pSubcol = (async () => {
+  const pSubcol = segnaCaricamentoReport('trattamenti_subcol', (async () => {
     /** @type {Array<object>} */
     const rows = [];
     await Promise.all([
@@ -581,7 +607,7 @@ export async function loadEconomiciPeriodBundle(start, end, opts = {}) {
     ]);
     timePhase(timings, 'trattamenti_subcol', now() - tSubcolStart);
     return rows;
-  })();
+  })());
 
   const colturaContext = {
     campagneSeminativo,

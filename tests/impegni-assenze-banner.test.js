@@ -50,9 +50,25 @@ describe('htmlBannerAssenzeImpegni', () => {
         expect(html).toContain('assenzaId=S1&data=2026-10-21">Scegli sostituto</a>');
     });
 
+    it('mostra la nota dell\'assenza quando c\'è', () => {
+        const html = htmlBannerAssenzeImpegni({
+            standbyVerificato: true,
+            rows: [{
+                id: 'A-nota',
+                operaioId: 'ion',
+                stato: 'segnalata',
+                tipoLabel: 'Malattia',
+                dataInizioGiorno: OGGI,
+                nota: 'Febbre da ieri sera',
+                lavoriInStandby: []
+            }]
+        }, opts);
+        expect(html).toContain('Febbre da ieri sera');
+    });
+
     it('lettura dei lavori fallita: avviso visibile anche senza righe', () => {
         const html = htmlBannerAssenzeImpegni({ rows: [], standbyVerificato: false }, opts);
-        expect(html).toContain('Non riesco a controllare i lavori in standby, riprova.');
+        expect(html).toContain('Non riesco a controllare i lavori sospesi per assenza, riprova.');
         expect(html).toContain('Assenze da gestire (0)');
     });
 });
