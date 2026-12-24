@@ -92,6 +92,7 @@ function base() {
       id: 'ts1',
       lavoroId: 'ls',
       terrenoId: 't1',
+      campagnaId: 'c-sem',
       tipoLavoro: 'Trattamento',
       data: '2026-06-06',
       specieUsata: 'Grano',
@@ -100,6 +101,7 @@ function base() {
     recordOrticole: [{
       id: 'to1',
       terrenoId: 't2',
+      campagnaId: 'c-ort',
       tipoLavoro: 'Trattamento',
       data: '2026-07-01',
       specieUsata: 'Pomodoro'
@@ -132,6 +134,33 @@ describe('aggregazione registro unico', () => {
     expect(righe.find((riga) => riga.attivitaId === 'a1').fonte).toBe('attivita');
     expect(righe.some((riga) => riga.attivitaId === 'a-lav')).toBe(false);
     expect(righe.some((riga) => riga.data === '2026-06-06')).toBe(true);
+  });
+
+  it('espone recordId e impianto o campagna sulle righe delle colture, senza togliere i campi già usati', () => {
+    const righe = aggregaRegistroUnico(base());
+    const vigneto = righe.find((riga) => riga.fonte === 'vigneto');
+    const frutteto = righe.find((riga) => riga.fonte === 'frutteto');
+    const seminativo = righe.find((riga) => riga.fonte === 'seminativo');
+    const orticole = righe.find((riga) => riga.fonte === 'orticole');
+    const lavoro = righe.find((riga) => riga.id === 'lavoro:l-solo');
+    const diario = righe.find((riga) => riga.attivitaId === 'a1');
+    expect(vigneto.recordId).toBe('tv1');
+    expect(vigneto.impiantoId).toBe('v1');
+    expect(vigneto.id).toBe('lavoro:lv');
+    expect(vigneto.lavoroId).toBe('lv');
+    expect(vigneto.haRecord).toBe(true);
+    expect(frutteto.recordId).toBe('tf1');
+    expect(frutteto.impiantoId).toBe('f1');
+    expect(frutteto.id).toBe('frutteto:tf1');
+    expect(seminativo.recordId).toBe('ts1');
+    expect(seminativo.campagnaId).toBe('c-sem');
+    expect(seminativo.lavoroId).toBe('ls');
+    expect(orticole.recordId).toBe('to1');
+    expect(orticole.campagnaId).toBe('c-ort');
+    expect(lavoro.recordId).toBe(null);
+    expect(lavoro.lavoroId).toBe('l-solo');
+    expect(diario.recordId).toBe(null);
+    expect(diario.attivitaId).toBe('a1');
   });
 
   it('esclude le concimazioni, anche se stanno nella stessa collezione', () => {
@@ -572,8 +601,10 @@ describe('schede, acqua e dettaglio hub', () => {
     expect(html).toContain('fino al 22/01/2027');
     expect(html).toContain('Sangiovese · PROVA MISCELA 2 Trattamento Sant\'Albino');
     expect(html).toContain('Collegato al lavoro: PROVA MISCELA 2 Trattamento Sant\'Albino');
+    expect(html).toContain('>Modifica<');
+    expect(html).toContain('modificaTrattamento=tv-miscela');
     expect(html).not.toContain('lv-segreto');
-    expect(html).not.toContain('tv-miscela');
+    expect(html.replace(/href="[^"]*"/g, '')).not.toContain('tv-miscela');
   });
 
   it('vigneto Sangiovese: carenza Hub 28 giorni da vite da vino, mai 30 del frumento', () => {

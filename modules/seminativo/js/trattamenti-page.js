@@ -16,6 +16,12 @@ import { avvisoDosaggioProdotti } from '../models/SeminativoTrattamento.js';
 import { applyDiarioVsLavoroCta } from '../../../core/config/manodopera-diario-gate.js';
 import { etichettaTerrenoStorico } from '../../../shared/js/terreno-archivio.js';
 import { apriConAvviso, bindAzioniLista, mostraArchiviatiSelezionato, terreniPerFiltro } from '../../../shared/js/filtri-storico.js';
+import {
+  eseguiAperturaModificaDaUrl,
+  leggiIdModificaTrattamento,
+  pulisciParametriModificaTrattamento,
+  rigaPerTrattamentoId
+} from '../../../shared/js/trattamenti-modifica-url.js';
 import { htmlAzioniRegistro, isRegistroSolaLettura } from '../../../shared/js/storico-sola-lettura.js';
 import {
   applicaColonneStoricoBase,
@@ -1103,6 +1109,23 @@ async function bootRegistro() {
     if (!modules.some((item) => String(item || '').toLowerCase() === 'tony')) modules.push('tony');
     syncTonyModules(modules);
     await loadRighe();
+    await apriModificaTrattamentoDaUrl();
+  });
+}
+
+async function apriModificaTrattamentoDaUrl() {
+  if (registro.categoria !== 'trattamenti') return;
+  const recordId = leggiIdModificaTrattamento(window.location.search);
+  if (!recordId) return;
+  await eseguiAperturaModificaDaUrl({
+    search: window.location.search,
+    trovaIndice: (id) => (rigaPerTrattamentoId(righe, id) ? 0 : -1),
+    apri: () => {
+      const row = rigaPerTrattamentoId(righe, recordId);
+      return row ? openModal(row) : undefined;
+    },
+    avvisa: (messaggio) => alert(messaggio),
+    pulisci: () => pulisciParametriModificaTrattamento(window)
   });
 }
 
