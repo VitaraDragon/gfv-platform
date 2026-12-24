@@ -1000,6 +1000,57 @@
                         <input type="number" id="attivita-volume-irrigazione" min="0" step="any" inputmode="decimal" placeholder="Facoltativo, metri cubi">
                     </div>
 
+                <div class="form-group" id="attivita-miscela-section" style="display: none;">
+                    <label>Miscela prevista</label>
+                    <p id="attivita-miscela-nota" style="color:#555;font-size:13px;"></p>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="attivita-acqua-hl-ha">Acqua per ettaro (hl/ha)</label>
+                            <input type="number" id="attivita-acqua-hl-ha" min="0" step="0.01" placeholder="Ettolitri per ettaro">
+                            <small style="color: #666; font-size: 12px; margin-top: 5px; display: block;">hl = ettolitri, cioè 100 litri</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="attivita-acqua-hl-tot">Acqua totale (hl)</label>
+                            <input type="number" id="attivita-acqua-hl-tot" min="0" step="0.01" placeholder="Ettolitri sul campo">
+                        </div>
+                    </div>
+                    <div id="attivita-semaforo-banner" hidden></div>
+                    <p id="attivita-nota-passaggio" hidden></p>
+                    <div class="form-row">
+                        <div class="form-group" id="attivita-miscela-prodotto-group">
+                            <label for="attivita-miscela-prodotto">Prodotto</label>
+                            <select id="attivita-miscela-prodotto">
+                                <option value="">— Nessun prodotto —</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="attivita-miscela-nome" id="attivita-miscela-nome-label">Nome se non è in magazzino</label>
+                            <input type="text" id="attivita-miscela-nome" placeholder="Nome prodotto" autocomplete="off">
+                            <div id="attivita-miscela-nome-suggerimenti" role="listbox" style="display:none;margin-top:6px;border:1px solid #ccc;border-radius:6px;background:#fff;max-height:220px;overflow:auto;"></div>
+                            <button type="button" class="btn btn-sm btn-secondary btn-leggi-scheda" id="btn-attivita-leggi-scheda-miscela">Leggi scheda</button>
+                        </div>
+                        <div class="form-group">
+                            <label for="attivita-miscela-avversita">Avversità</label>
+                            <select id="attivita-miscela-avversita">
+                                <option value="">— da scegliere —</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="attivita-miscela-dose-ha">Dose scelta (per ettaro)</label>
+                            <input type="number" id="attivita-miscela-dose-ha" min="0" step="0.01" placeholder="kg o L per ha">
+                            <span id="attivita-semaforo-riga"></span>
+                            <p id="attivita-dose-etichetta" style="color:#555;font-size:13px;margin:4px 0 0;"></p>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-secondary" id="btn-attivita-miscela-aggiungi">Aggiungi prodotto</button>
+                    <div id="attivita-scheda-esito"></div>
+                    <table style="width:100%;margin-top:8px;">
+                        <tbody id="tbody-miscela-attivita"></tbody>
+                    </table>
+                    <p id="attivita-miscela-anteprima" style="white-space:pre-wrap;font-size:13px;"></p>
+                    <p id="attivita-registro-avviso" style="color:#8a5a00;font-size:13px;"></p>
+                </div>
+
                     <div class="form-group">
                         <label for="attivita-note">Note</label>
                         <textarea id="attivita-note" placeholder="Note aggiuntive sull'attività..."></textarea>
@@ -1277,6 +1328,15 @@
             initCalcoloOreNetteRapido as initCalcoloOreNetteRapidoUtil
         } from './js/attivita-utils.js';
         import { shouldAutoSwitchGeneraleToTraLeFile } from './js/attivita-tipo-lavoro-pick.js';
+        import {
+            avviaMiscelaDiario,
+            aggiornaMiscelaDiario,
+            portaSguardoSullaMiscela
+        } from './js/attivita-miscela.js';
+        import {
+            isAttivitaSolaLettura,
+            MESSAGGIO_SOLA_LETTURA
+        } from '../shared/js/storico-sola-lettura.js';
 
         import {
             applyFilters as applyFiltersModule,
@@ -1895,6 +1955,26 @@
             
             // Inizializza handler per struttura gerarchica (sempre attiva)
             setupCategoriaLavoroHandler();
+            avviaMiscelaDiario(availableModules);
+
+            const modificaAttivitaId = urlParams.get('modificaAttivita');
+            if (modificaAttivitaId) {
+                const attivitaDaAprire = (attivita || []).find((voce) => voce && voce.id === modificaAttivitaId);
+                if (!attivitaDaAprire) {
+                    showAlertUtil('Non trovo questa attività.', 'error');
+                } else {
+                    const terrenoAttivita = (terreni || []).find((t) => t && t.id === attivitaDaAprire.terrenoId) || null;
+                    const lavoroCollegato = attivitaDaAprire.lavoroId
+                        ? (lavoriList || []).find((l) => l && l.id === attivitaDaAprire.lavoroId) || null
+                        : null;
+                    if (isAttivitaSolaLettura(attivitaDaAprire, terrenoAttivita, lavoroCollegato)) {
+                        showAlertUtil(MESSAGGIO_SOLA_LETTURA, 'error');
+                    } else {
+                        await openAttivitaModal(modificaAttivitaId);
+                        portaSguardoSullaMiscela();
+                    }
+                }
+            }
         });
 
         // Logout
@@ -2809,6 +2889,8 @@
                     }
                 }
             }
+
+            aggiornaMiscelaDiario();
             
             if (terrenoId) {
                 const terreno = terreni.find(t => t.id === terrenoId);

@@ -173,7 +173,8 @@ export function htmlDettaglioRiga(riga) {
     + '</dl>'
     + collegamento
     + (prodotti.length ? '<p>Prodotti:</p><ul>' + prodotti.join('') + '</ul>' : '')
-    + (campi ? '<h4>Dati di registro</h4><dl class="registro-dettaglio-fase3">' + campi + '</dl>' : '');
+    + (campi ? '<h4>Dati di registro</h4><dl class="registro-dettaglio-fase3">' + campi + '</dl>' : '')
+    + htmlAzioneCompila(riga);
 }
 
 function htmlProdottoDettaglio(prodotto) {
@@ -209,7 +210,31 @@ function htmlNomeLavoroSotto(riga) {
   return nome ? '<div class="registro-lavoro-nome" style="font-size:12px;color:#666;margin-top:2px;">' + esc(nome) + '</div>' : '';
 }
 
-function htmlRiga(riga) {
+export function hrefCompilaRiga(riga) {
+  if (!riga) return '';
+  if (riga.fonte === 'attivita' && riga.attivitaId) {
+    return '../../../core/attivita-standalone.html?modificaAttivita=' + encodeURIComponent(riga.attivitaId);
+  }
+  if (riga.fonte === 'lavoro' && riga.lavoroId) {
+    return '../../../core/admin/gestione-lavori-standalone.html?modificaLavoro=' + encodeURIComponent(riga.lavoroId);
+  }
+  return '';
+}
+
+export function htmlAzioneCompila(riga) {
+  const href = hrefCompilaRiga(riga);
+  if (!href) return '';
+  if (riga.fonte !== 'attivita' && riga.fonte !== 'lavoro') return '';
+  const testo = riga.haRecord ? 'Modifica' : 'Compila';
+  return '<a class="btn btn-secondary" href="' + esc(href) + '">' + testo + '</a>';
+}
+
+function htmlAzioniRiga(riga) {
+  return '<button type="button" class="btn btn-secondary" data-riga-id="' + esc(riga.id) + '">Dettaglio</button>'
+    + htmlAzioneCompila(riga);
+}
+
+export function htmlRiga(riga) {
   const cella = htmlCellaAvvisi(riga.conformita);
   const classe = cella && cella.rowClass ? ' class="' + esc(cella.rowClass) + '"' : '';
   return '<tr' + classe + '>'
@@ -220,18 +245,18 @@ function htmlRiga(riga) {
     + '<td>' + esc(testoOTrattino(riga.macchinaNome)) + '</td>'
     + '<td>' + esc(etichettaFonte(riga.fonte)) + '</td>'
     + '<td>' + (cella && cella.html ? cella.html : '') + '</td>'
-    + '<td><button type="button" class="btn btn-secondary" data-riga-id="' + esc(riga.id) + '">Dettaglio</button></td>'
+    + '<td>' + htmlAzioniRiga(riga) + '</td>'
     + '</tr>';
 }
 
-function htmlScheda(riga) {
+export function htmlScheda(riga) {
   const cella = htmlCellaAvvisi(riga.conformita);
   return '<article class="registro-scheda">'
     + '<header><strong>' + esc(dataVisibile(riga.data)) + '</strong> · ' + esc(testoOTrattino(riga.coltura)) + '</header>'
     + '<p>' + esc(testoOTrattino(riga.terrenoNome)) + htmlNomeLavoroSotto(riga) + '</p>'
     + '<p>' + esc(etichettaFonte(riga.fonte)) + (riga.operatore ? ' · ' + esc(riga.operatore) : '') + '</p>'
     + '<p>' + (cella && cella.html ? cella.html : '') + '</p>'
-    + '<button type="button" class="btn btn-secondary" data-riga-id="' + esc(riga.id) + '">Dettaglio</button>'
+    + htmlAzioniRiga(riga)
     + '</article>';
 }
 

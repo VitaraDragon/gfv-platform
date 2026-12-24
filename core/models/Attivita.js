@@ -50,6 +50,17 @@ export class Attivita extends Base {
     this.macchinaId = data.macchinaId || null;  // ID trattore utilizzato
     this.attrezzoId = data.attrezzoId || null;  // ID attrezzo utilizzato
     this.oreMacchina = data.oreMacchina !== null && data.oreMacchina !== undefined ? parseFloat(data.oreMacchina) : null;  // Ore macchina (può differire da oreNette)
+
+    /** Miscela del trattamento, stesso formato del lavoro. */
+    this.miscelaPrevista = data.miscelaPrevista && typeof data.miscelaPrevista === 'object' ? data.miscelaPrevista : null;
+    this.registroAvvisi = Array.isArray(data.registroAvvisi) ? data.registroAvvisi.map((v) => String(v)) : [];
+    const conformita = data.conformitaPianificazione;
+    this.conformitaPianificazione = conformita && typeof conformita === 'object'
+      ? {
+        colore: conformita.colore ? String(conformita.colore) : null,
+        confermatoIl: conformita.confermatoIl || null
+      }
+      : null;
     
     // Alias per compatibilità
     this.creatoIl = this.createdAt;

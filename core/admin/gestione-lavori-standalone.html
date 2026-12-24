@@ -1828,6 +1828,10 @@
         } from './js/gestione-lavori-assenze-ui.js';
 
         import { elencoAttivitaSolaLettura } from '../services/manodopera-migrazione-service.js';
+        import {
+            isLavoroSolaLettura,
+            MESSAGGIO_SOLA_LETTURA
+        } from '../../shared/js/storico-sola-lettura.js';
         import { riempiSelectTipoPalo } from '../../modules/vigneto/config/tipi-palo.js';
 
         import {
@@ -3818,6 +3822,7 @@
                     const statoFromUrl = urlParams.get('stato');
                     const contoTerziFromUrl = urlParams.get('contoTerzi');
                     const lavoroIdFromUrl = urlParams.get('lavoroId');
+                    const modificaLavoroFromUrl = urlParams.get('modificaLavoro');
                     const openModalCrea = urlParams.get('openModal') === 'crea';
                     const lavoriLoadPromise = loadLavoriListOnly();
                     const rosterPromise = hasManodoperaModule
@@ -3863,6 +3868,26 @@
                         setTimeout(async () => {
                             await openDettaglioModalWrapper(lavoroIdFromUrl);
                         }, 500);
+                    }
+
+                    if (modificaLavoroFromUrl) {
+                        await lavoriLoadPromise;
+                        const lavoroDaModificare = (lavoriState.lavoriList || []).find((voce) => voce && voce.id === modificaLavoroFromUrl);
+                        if (!lavoroDaModificare) {
+                            showAlertUtil('Non trovo questo lavoro.', 'error');
+                        } else {
+                            const terrenoLavoro = (lavoriState.terreniList || []).find((t) => t && t.id === lavoroDaModificare.terrenoId) || null;
+                            if (isLavoroSolaLettura(lavoroDaModificare, terrenoLavoro)) {
+                                showAlertUtil(MESSAGGIO_SOLA_LETTURA, 'error');
+                            }
+                            setTimeout(async () => {
+                                await openModificaModalWrapper(modificaLavoroFromUrl);
+                                const section = document.getElementById('lavoro-miscela-section');
+                                if (section && section.style.display !== 'none' && typeof section.scrollIntoView === 'function') {
+                                    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                }
+                            }, 500);
+                        }
                     }
                     
                     // Se stato=da_pianificare e modulo conto terzi attivo, imposta filtro anche senza Manodopera

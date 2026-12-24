@@ -9,6 +9,7 @@ import { valutaConformitaRecord } from '../../../shared/js/registro-trattamenti-
 import { etichettaTerrenoStorico } from '../../../shared/js/terreno-archivio.js';
 import { righePerColtura } from '../../../shared/js/registro-trattamenti-etichetta.js';
 import { colturaSchedaDaTerreno, colturaSchedaRegistro } from '../../../core/config/registro-trattamenti-specie.js';
+import { righeTrattamentoDaMiscela } from '../../../shared/js/registro-trattamenti.js';
 
 const FONTI_RECORD = Object.freeze(['vigneto', 'frutteto', 'seminativo', 'orticole']);
 
@@ -460,16 +461,51 @@ export function aggregaRegistroUnico(input = {}) {
   return righe;
 }
 
+function superficiePerMiscela(entity, terreno) {
+  const daEntity = superficieEntita(entity);
+  if (daEntity != null) return daEntity;
+  const ha = terreno && terreno.superficie != null ? numeroOpzionale(terreno.superficie) : null;
+  return ha != null && ha > 0 ? ha : null;
+}
+
+/**
+ * Diario e lavori senza record coltura: stessa lettura della miscela salvata.
+ * Con almeno un prodotto la riga risulta compilata.
+ */
+function prodottiEAcquaDaMiscela(entity, superficie) {
+  const miscela = entity && entity.miscelaPrevista;
+  const prodottiMiscela = miscela && Array.isArray(miscela.prodotti) ? miscela.prodotti.filter(Boolean) : [];
+  if (!prodottiMiscela.length) {
+    return { prodotti: [], haRecord: false, acquaEttolitriPerEttaro: null, acquaEttolitriTotali: null };
+  }
+  const daMiscela = righeTrattamentoDaMiscela(miscela, superficie);
+  return {
+    prodotti: daMiscela.prodotti || [],
+    haRecord: (daMiscela.prodotti || []).length > 0,
+    acquaEttolitriPerEttaro: daMiscela.acquaEttolitriPerEttaro,
+    acquaEttolitriTotali: daMiscela.acquaEttolitriTotali
+  };
+}
+
 function rigaSenzaRecord(fonte, entity, ctx) {
   const mezzi = campiMezzi(testo(entity.macchinaId), testo(entity.attrezzoId), ctx.macchineById);
   const terrenoId = testo(entity.terrenoId);
+  const terreno = terrenoId ? ctx.terreniById.get(terrenoId) : null;
   const personaId = testo(entity.operaioId || entity.operatoreMacchinaId || entity.caposquadraId || entity.userId);
   const persona = personaId ? ctx.personeById.get(personaId) : null;
   const data = dataIsoRegistro(entity.dataInizio || entity.data);
+  const operativi = campiOperativi(null, entity);
+  const daMiscela = prodottiEAcquaDaMiscela(entity, superficiePerMiscela(entity, terreno));
+  if (operativi.acquaEttolitriPerEttaro == null && daMiscela.acquaEttolitriPerEttaro != null) {
+    operativi.acquaEttolitriPerEttaro = daMiscela.acquaEttolitriPerEttaro;
+  }
+  if (operativi.acquaEttolitriTotali == null && daMiscela.acquaEttolitriTotali != null) {
+    operativi.acquaEttolitriTotali = daMiscela.acquaEttolitriTotali;
+  }
   return rigaNormalizzata({
     id: `${fonte}:${entity.id}`,
     fonte,
-    haRecord: false,
+    haRecord: daMiscela.haRecord,
     coltura: testo(entity.coltura) || colturaCampo({ campagnaId: entity.campagnaId, terrenoId, data }, ctx.campagneById),
     terrenoId,
     terrenoNome: nomeTerreno(terrenoId, ctx.terreniById, entity.terrenoNome),
@@ -483,15 +519,15 @@ function rigaSenzaRecord(fonte, entity, ctx) {
     attivitaId: fonte === 'attivita' && entity.id ? String(entity.id) : null,
     tipoLavoro: nomeTipo(entity),
     lavoroNome: nomeLavoroDa(fonte === 'lavoro' ? entity : null, fonte === 'attivita' ? entity : null, fonte, entity),
-    prodotti: [],
+    prodotti: daMiscela.prodotti,
     colturaScheda: risolviColturaSchedaRiga(
       fonte === 'lavoro' || fonte === 'attivita' ? '' : fonte,
       null,
       entity,
-      terrenoId ? ctx.terreniById.get(terrenoId) : null,
+      terreno,
       entity.campagnaId ? ctx.campagneById.get(String(entity.campagnaId)) : null
     ),
-    ...campiOperativi(null, entity),
+    ...operativi,
     fase3: campiFase3(null, {
       dataControlloFunzionale: mezzi.dataControlloFunzionale,
       numeroPatentino: personaId ? testo(ctx.patentini[personaId]) : ''
