@@ -380,6 +380,11 @@ export function aggregaRegistroUnico(input = {}) {
     const terrenoId = testo(
       (impianto && impianto.terrenoId) || record.terrenoId || (lavoro && lavoro.terrenoId) || (att && att.terrenoId)
     );
+    const recordId = testo(record.id);
+    const impiantoId = testo(
+      (impianto && impianto.id) || record.vignetoId || record.fruttetoId || record.impiantoId
+    );
+    const campagnaId = testo(record.campagnaId);
     const terreno = terrenoId ? terreniById.get(terrenoId) : null;
     const campagna = record.campagnaId ? campagneById.get(String(record.campagnaId)) : null;
     const mezzi = campiMezzi(
@@ -403,6 +408,9 @@ export function aggregaRegistroUnico(input = {}) {
       id: chiave,
       fonte,
       haRecord: true,
+      recordId: recordId || null,
+      impiantoId,
+      campagnaId,
       coltura,
       terrenoId,
       terrenoNome: nomeTerreno(terrenoId, terreniById, record.terrenoNome || (att && att.terrenoNome) || (impianto && impianto.terrenoNome)),
@@ -516,6 +524,9 @@ function rigaSenzaRecord(fonte, entity, ctx) {
     id: `${fonte}:${entity.id}`,
     fonte,
     haRecord: daMiscela.haRecord,
+    recordId: null,
+    impiantoId: '',
+    campagnaId: testo(entity.campagnaId),
     coltura: testo(entity.coltura) || colturaCampo({ campagnaId: entity.campagnaId, terrenoId, data }, ctx.campagneById),
     terrenoId,
     terrenoNome: nomeTerreno(terrenoId, ctx.terreniById, entity.terrenoNome),
@@ -598,6 +609,9 @@ function rigaNormalizzata(bozza, legami) {
     id: bozza.id,
     fonte: bozza.fonte,
     haRecord: bozza.haRecord === true,
+    recordId: bozza.recordId || null,
+    impiantoId: bozza.impiantoId || '',
+    campagnaId: bozza.campagnaId || '',
     coltura: bozza.coltura || '',
     terrenoId: bozza.terrenoId || '',
     terrenoNome: bozza.terrenoNome || '',

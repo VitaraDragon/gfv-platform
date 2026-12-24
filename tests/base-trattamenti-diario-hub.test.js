@@ -382,6 +382,8 @@ describe('Hub: Compila e Modifica', () => {
     id: 'vigneto:tv1',
     fonte: 'vigneto',
     lavoroId: 'lv',
+    recordId: 'tv1',
+    impiantoId: 'v1',
     haRecord: true,
     data: '2026-05-02'
   };
@@ -396,11 +398,15 @@ describe('Hub: Compila e Modifica', () => {
     expect(htmlAzioneCompila({ ...daCompilareLavoro, haRecord: true })).toContain('Modifica');
   });
 
-  it('sulle righe delle colture non c’è Compila', () => {
-    expect(hrefCompilaRiga(vigneto)).toBe('');
+  it('sulle righe delle colture già compilate c’è Modifica, senza Compila', () => {
+    expect(hrefCompilaRiga(vigneto)).toContain('modificaTrattamento=tv1');
+    expect(hrefCompilaRiga(vigneto)).toContain('vignetoId=v1');
+    expect(htmlRiga(vigneto)).toContain('>Modifica<');
     expect(htmlRiga(vigneto)).not.toContain('Compila');
-    expect(htmlRiga(vigneto)).not.toContain('>Modifica<');
-    expect(htmlScheda(vigneto)).not.toContain('Compila');
+    expect(htmlScheda(vigneto)).toContain('>Modifica<');
+    expect(htmlDettaglioRiga(vigneto)).toContain('modificaTrattamento=tv1');
+    expect(hrefCompilaRiga({ ...vigneto, recordId: '' })).toBe('');
+    expect(htmlRiga({ ...vigneto, recordId: '', impiantoId: '' })).not.toContain('>Modifica<');
   });
 });
 
