@@ -1,0 +1,66 @@
+{
+  "templateId": "lab-multimese-completo",
+  "descrizione": "Novanta giorni di calendario (sabato e domenica compresi): vigneto, frutteto, seminativo, orticole, trattamenti, vendemmia meccanica, parco, magazzino, manodopera con 10 operai, conto terzi, meteo, report e Tony.",
+  "extends": "lab-trimestre-full",
+  "scenarioTrimestre": true,
+  "scenarioMultimeseCompleto": true,
+  "moduli": [
+    "vigneto",
+    "frutteto",
+    "seminativo",
+    "orticole",
+    "trattamenti",
+    "vendemmiaMeccanica",
+    "parcoMacchine",
+    "magazzino",
+    "manodopera",
+    "contoTerzi",
+    "meteo",
+    "report",
+    "tony"
+  ],
+  "quantities": {
+    "terreni": 6,
+    "terreniVigneto": 3,
+    "terreniFrutteto": 3,
+    "terreniOrticole": 2,
+    "vigneti": 3,
+    "frutteti": 3,
+    "trattori": 3,
+    "attrezzi": 6,
+    "flotta": 4,
+    "prodotti": 10,
+    "attivitaGiorniLavorativi": 90,
+    "caposquadra": 2,
+    "operai": 10,
+    "squadre": 2,
+    "lavoriSquadra": 6,
+    "lavoriAutonomi": 10,
+    "giorniOreSimulate": 90,
+    "clienti": 4,
+    "poderiClienti": 4,
+    "terreniClienti": 8,
+    "tariffe": 12,
+    "preventivi": 8,
+    "guasti": 12
+  },
+  "attivita": {
+    "scenarioMese": true,
+    "scenarioTrimestre": true,
+    "tipiLavoro": ["Potatura", "Trattamento", "Erpicatura", "Concimazione", "Controllo fitosanitario"]
+  },
+  "manodopera": {
+    "regimeMax": true,
+    "scenarioMese": true,
+    "comunicazioniSquadra": true,
+    "confermeOperai": true,
+    "assenzaMalattia": true,
+    "standbyAssenzaMalattia": true,
+    "oreDaValidarePending": 4,
+    "assenzeTrimestre": true
+  },
+  "magazzino": {
+    "lasciaStubTrattamentiIncompleti": 2,
+    "seedCarichiMese": 24
+  }
+}

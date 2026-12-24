@@ -16,8 +16,11 @@ import { runPopulateManodopera } from './phases/07-populate-manodopera.js';
 import { runSimulateManodoperaOre } from './phases/08-simulate-manodopera-ore.js';
 import { runPopulateContoTerzi } from './phases/09-populate-conto-terzi.js';
 import { runSimulateTrimestre } from './phases/10-simulate-trimestre.js';
+import { runSimulateOrticole } from './phases/11-simulate-orticole.js';
+import { runSimulateTrattamenti } from './phases/12-simulate-trattamenti.js';
+import { runSimulateMultimeseExtra } from './phases/13-simulate-multimese-extra.js';
 import { formatErrorReport, formatSuccessReport, printReport } from './lib/report.js';
-import { isContoTerziTemplate, isManodoperaTemplate, hasFruttetoModule, hasVignetoModule, parseQuantityOverrides } from './lib/load-template.js';
+import { isContoTerziTemplate, isManodoperaTemplate, hasFruttetoModule, hasVignetoModule, hasOrticoleModule, hasTrattamentiModule, isScenarioMultimeseCompleto, isScenarioMultimeseDiario, parseQuantityOverrides } from './lib/load-template.js';
 import { resetSimContext } from './lib/sim-context.js';
 
 const args = process.argv.slice(2);
@@ -52,6 +55,9 @@ async function main() {
     const withContoTerzi = isContoTerziTemplate(setup.template);
     const withVigneto = hasVignetoModule(setup.template);
     const withFrutteto = hasFruttetoModule(setup.template);
+    const withOrticole = hasOrticoleModule(setup.template);
+    const withTrattamenti = hasTrattamentiModule(setup.template)
+      && (isScenarioMultimeseCompleto(setup.template) || isScenarioMultimeseDiario(setup.template));
     if (verbose) console.log(`[sim] Tenant creato: ${setup.tenantId}`);
 
     if (setupOnly) {
@@ -143,6 +149,26 @@ async function main() {
       );
     }
 
+    let orticoleSim = null;
+    if (withOrticole) {
+      phase = '11-simulate-orticole';
+      orticoleSim = await runSimulateOrticole(assets);
+      if (verbose) console.log('[sim] Orticole:', orticoleSim.counts);
+    }
+
+    let trattamentiHub = null;
+    if (withTrattamenti) {
+      phase = '12-simulate-trattamenti';
+      trattamentiHub = await runSimulateTrattamenti(assets);
+      if (verbose) console.log('[sim] Hub trattamenti:', trattamentiHub.counts);
+    }
+
+    phase = '13-simulate-multimese-extra';
+    const multimeseExtra = await runSimulateMultimeseExtra();
+    if (verbose && (multimeseExtra.counts.terreniVmZoneEscluse || multimeseExtra.counts.fattureSeed)) {
+      console.log('[sim] Extra multi-mese:', multimeseExtra.counts);
+    }
+
     const counts = {
       ...assets.counts,
       guasti: guastiSeed.counts.guasti,
@@ -195,6 +221,17 @@ async function main() {
       counts.preventiviInviati = contoTerzi.counts.preventiviInviati;
       counts.preventiviAccettati = contoTerzi.counts.preventiviAccettati;
       counts.terreni = (counts.terreni || 0) + contoTerzi.counts.terreniClienti;
+    }
+    if (orticoleSim?.counts) {
+      Object.assign(counts, orticoleSim.counts);
+      counts.terreni = (counts.terreni || 0) + (orticoleSim.counts.terreniOrticole || 0);
+      counts.attivita = (counts.attivita || 0) + (orticoleSim.counts.lavorazioniOrticole || 0) + (orticoleSim.counts.trattamentiOrticole || 0);
+    }
+    if (trattamentiHub?.counts) {
+      Object.assign(counts, trattamentiHub.counts);
+    }
+    if (multimeseExtra?.counts) {
+      Object.assign(counts, multimeseExtra.counts);
     }
 
     printReport(formatSuccessReport({

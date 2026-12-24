@@ -1,0 +1,29 @@
+{
+  "templateId": "lab-multimese-diario-trattamenti",
+  "descrizione": "Novanta giorni di calendario senza Manodopera: Diario attività e trattamenti con miscela e semaforo, moduli base più Trattamenti.",
+  "extends": "solo-titolare-viticola",
+  "scenarioMese": true,
+  "scenarioMultimeseDiario": true,
+  "moduli": ["vigneto", "parcoMacchine", "magazzino", "trattamenti", "meteo", "report"],
+  "quantities": {
+    "terreni": 4,
+    "trattori": 2,
+    "attrezzi": 4,
+    "flotta": 4,
+    "vigneti": 4,
+    "prodotti": 8,
+    "attivitaGiorniLavorativi": 90,
+    "giorniOreSimulate": 90,
+    "potatureVigneto": 8,
+    "trattamentiVigneto": 18,
+    "guasti": 4
+  },
+  "attivita": {
+    "scenarioMese": true,
+    "tipiLavoro": ["Potatura", "Trattamento", "Erpicatura", "Concimazione", "Controllo fitosanitario"]
+  },
+  "magazzino": {
+    "lasciaStubTrattamentiIncompleti": 2,
+    "seedCarichiMese": 12
+  }
+}

@@ -3,9 +3,11 @@
  * @module simulator/lib/seed-guasti
  */
 
-import { FieldValue } from 'firebase-admin/firestore';
+import { FieldValue, Timestamp } from 'firebase-admin/firestore';
 import { addTenantDocument } from './firestore-write.js';
 import { requireSimTenantId, requireSimUserId, getSimProfile } from './sim-context.js';
+import { generaGiorniLavorativi } from '../generators/date-calendario.js';
+import { isScenarioMultimeseCompleto, isScenarioMultimeseDiario } from './load-template.js';
 
 /**
  * @param {import('firebase-admin/firestore').Firestore} db
@@ -72,6 +74,10 @@ export async function seedGuastiDemo(db, options = {}) {
 
   const guasti = [];
   let guastiAperti = 0;
+  const multimese = isScenarioMultimeseCompleto(profile?.template) || isScenarioMultimeseDiario(profile?.template);
+  const dates = multimese
+    ? generaGiorniLavorativi(profile?.template?.quantities?.attivitaGiorniLavorativi || 90)
+    : [];
 
   // Oltre i 3 profili base: cicla con trattore/attrezzo diversi (lab stress guasti).
   for (let i = 0; i < count; i++) {
@@ -105,6 +111,20 @@ export async function seedGuastiDemo(db, options = {}) {
       risolto: p.risolto,
       simSeed: true
     };
+    if (multimese && dates.length) {
+      const giorno = dates[Math.min(Math.floor((i * dates.length) / Math.max(count, 1)), dates.length - 1)];
+      const lat = 45.51 + (i % 5) * 0.004;
+      const lng = 11.71 + (i % 4) * 0.004;
+      payload.segnalatoIl = Timestamp.fromDate(new Date(`${giorno}T09:15:00`));
+      payload.dataSegnalazione = giorno;
+      payload.posizioneRilevamento = {
+        lat,
+        lng,
+        accuracyMeters: 8 + (i % 5),
+        source: 'gps'
+      };
+      payload.coordinateProblema = { lat, lng };
+    }
     if (p.risolto) {
       payload.risoltoDa = userId;
       payload.risoltoIl = FieldValue.serverTimestamp();

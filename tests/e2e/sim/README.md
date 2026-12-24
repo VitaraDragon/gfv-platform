@@ -1,4 +1,4 @@
-# Sim E2E app (71 spec Playwright)
+# Sim E2E app (71 spec Playwright + scenari multi-mese in explore)
 
 ## Due modalità: gate vs explore
 
@@ -14,6 +14,23 @@ npm run sim:run -- --template=viticola-conto-terzi-manodopera
 npm run sim:run -- --template=frutteto-solo-titolare
 npm run sim:run -- --template=mista-viticola-frutteto-conto-terzi-manodopera
 ```
+
+## Scenari multi-mese (solo explore, fuori dal gate CI)
+
+Template:
+
+```bash
+npm run sim:run:multimese
+npm run sim:run -- --template=lab-multimese-diario-trattamenti --verbose
+```
+
+`--giorni=120` allunga il calendario senza cambiare gli altri override.
+
+```bash
+npm run sim:e2e:explore -- --only=orticole-hub-read,hub-trattamenti-read,diario-senza-manodopera,diario-manodopera-passaggio,scadenze-macchine-gps-read,report-storico-ricerca-read,abbonamento-scadenza-meta-sim,import-terreni-sintetico,resilienza-rete-sessione,concorrenza-10-operai-mobile --strict
+```
+
+Questi 10 spec restano `mode: explore`: il gate CI non li esegue.
 
 ## Workflow decisionale
 

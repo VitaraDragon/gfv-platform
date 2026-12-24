@@ -82,6 +82,97 @@ const OVERRIDES = {
       avoidAsserts: ['toISOString come giorno del campo'],
     },
   },
+  'orticole-hub-read': {
+    mode: 'explore',
+    requiresSeedProfile: 'lab-multimese-completo',
+    contract: {
+      invariant: 'Hub Orticole e liste cicli/lavorazioni/raccolte/trattamenti dal seed 90 giorni',
+      primaryAsserts: ['h1 Orticole', 'pagine impianti e raccolte'],
+      avoidAsserts: ['conteggi fissi'],
+    },
+  },
+  'hub-trattamenti-read': {
+    mode: 'explore',
+    requiresSeedProfile: 'lab-multimese-completo',
+    contract: {
+      invariant: 'Hub unico Trattamenti mostra righe compilate e da compilare',
+      primaryAsserts: ['KPI registro', 'azioni Compila o Modifica'],
+      avoidAsserts: ['id trattamento hardcoded'],
+    },
+  },
+  'diario-senza-manodopera': {
+    mode: 'explore',
+    requiresSeedProfile: 'lab-multimese-diario-trattamenti',
+    contract: {
+      invariant: 'Senza Manodopera il Diario crea attività e mostra miscela/semaforo',
+      primaryAsserts: ['pulsante Aggiungi Attività', 'modale diario'],
+      avoidAsserts: ['id attività hardcoded'],
+    },
+  },
+  'diario-manodopera-passaggio': {
+    mode: 'explore',
+    requiresSeedProfile: 'lab-multimese-diario-trattamenti',
+    contract: {
+      invariant: 'Attivare Manodopera disattiva il Diario e apre Gestione lavori',
+      primaryAsserts: ['diario storico o senza nuova attività', 'gestione lavori raggiungibile'],
+      avoidAsserts: ['scritture fuori emulator'],
+    },
+  },
+  'scadenze-macchine-gps-read': {
+    mode: 'explore',
+    requiresSeedProfile: 'lab-multimese-completo',
+    contract: {
+      invariant: 'Scadenze miste, elenco guasti e promemoria dashboard',
+      primaryAsserts: ['semafori scadenze', 'pagina guasti'],
+      avoidAsserts: ['id macchina hardcoded'],
+    },
+  },
+  'report-storico-ricerca-read': {
+    mode: 'explore',
+    requiresSeedProfile: 'lab-multimese-completo',
+    contract: {
+      invariant: 'Report, piano vendemmia e filtri storico per coltura e date',
+      primaryAsserts: ['report raggiungibile', 'filtri diario'],
+      avoidAsserts: ['totali economici fissi'],
+    },
+  },
+  'abbonamento-scadenza-meta-sim': {
+    mode: 'explore',
+    requiresSeedProfile: 'lab-multimese-completo',
+    contract: {
+      invariant: 'Pagina abbonamento e rinnovo a metà simulazione solo su emulatori',
+      primaryAsserts: ['riepilogo abbonamento', 'nessuna chiamata Stripe'],
+      avoidAsserts: ['checkout Stripe'],
+    },
+  },
+  'import-terreni-sintetico': {
+    mode: 'explore',
+    requiresSeedProfile: 'lab-multimese-completo',
+    contract: {
+      invariant: 'Import PCG da GeoJSON e CSV sintetici fino ai terreni salvati',
+      primaryAsserts: ['anteprima righe', 'conferma import'],
+      avoidAsserts: ['file CAA reali'],
+    },
+  },
+  'resilienza-rete-sessione': {
+    mode: 'explore',
+    requiresSeedProfile: 'lab-multimese-completo',
+    contract: {
+      invariant: 'Offline, logout e riapertura senza crash non gestiti',
+      primaryAsserts: ['nessun pageerror in offline', 'login o dashboard dopo riapertura'],
+      avoidAsserts: ['timeout aumentato senza causa'],
+    },
+  },
+  'concorrenza-10-operai-mobile': {
+    mode: 'explore',
+    category: 'integration',
+    requiresSeedProfile: 'lab-multimese-completo',
+    contract: {
+      invariant: '10 operai mobile in concorrenza, capo e manager chiudono il giro',
+      primaryAsserts: ['10 login operai', 'nessun permission-denied'],
+      avoidAsserts: ['id operaio hardcoded'],
+    },
+  },
   'manodopera-migrazione': {
     mode: 'gate',
     category: 'integration',

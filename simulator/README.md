@@ -66,6 +66,13 @@ npm run sim:run:mese-aziende
 # Fase: simulator/phases/10-simulate-trimestre.js
 npm run sim:run:trimestre
 
+# Lab multi-mese — 90 giorni di calendario (weekend compresi), orticole, trattamenti, 10 operai
+# Template: simulator/templates/lab-multimese-completo.json
+# Diario senza Manodopera: lab-multimese-diario-trattamenti.json
+# Override durata: --giorni=120
+npm run sim:run:multimese
+npm run sim:run -- --template=lab-multimese-diario-trattamenti --verbose
+
 # Canary E2E flusso completo sostituzione (Playwright, 14 check) — richiede emulator + npm start
 # + seed: npm run sim:run -- --template=viticola-conto-terzi-manodopera
 npm run manodopera:sostituzione-canary
