@@ -135,19 +135,40 @@ export function mapAccettaInvitoError(error) {
  * @param {string} token
  * @returns {Promise<Object>}
  */
+function erroreInvitoRiprovabile(error) {
+    const code = invitoCallableErrorCode(error);
+    const msg = String((error && error.message) || '').toLowerCase();
+    if (code === 'internal' || code === 'unavailable' || code === 'deadline-exceeded') return true;
+    if (/network|timeout|failed to fetch|internal/i.test(msg)) return true;
+    return false;
+}
+
+function attendiMs(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 export async function fetchInvitoByToken(token) {
     const { getHttpsCallable } = await import('./firebase-service.js');
     const callable = getHttpsCallable('getInvitoPubblico');
-    try {
-        const result = await callable({ token: String(token || '') });
-        const invito = result && result.data && result.data.invito;
-        if (!invito || !invito.id) {
-            throw new Error('Token invalido o già utilizzato');
+    let ultimoErrore = null;
+    for (let tentativo = 1; tentativo <= 3; tentativo += 1) {
+        try {
+            const result = await callable({ token: String(token || '') });
+            const invito = result && result.data && result.data.invito;
+            if (!invito || !invito.id) {
+                throw new Error('Token invalido o già utilizzato');
+            }
+            return invito;
+        } catch (error) {
+            ultimoErrore = error;
+            if (tentativo < 3 && erroreInvitoRiprovabile(error)) {
+                await attendiMs(400 * tentativo);
+                continue;
+            }
+            throw mapInvitoPubblicoError(error);
         }
-        return invito;
-    } catch (error) {
-        throw mapInvitoPubblicoError(error);
     }
+    throw mapInvitoPubblicoError(ultimoErrore);
 }
 
 /**
@@ -192,8 +213,12 @@ export async function acceptInvito(auth, db, createUserWithEmailAndPassword, sig
 
         let isNewAuthUser = false;
         const isExistingUserFlag = invito.isExistingUser === true || invito.isExistingUser === 'true' || invito.isExistingUser === 1;
+        const giaCollegato = auth && auth.currentUser
+            && String(auth.currentUser.email || '').toLowerCase() === String(invito.email || '').toLowerCase();
 
-        if (isExistingUserFlag) {
+        if (giaCollegato) {
+            isNewAuthUser = !isExistingUserFlag;
+        } else if (isExistingUserFlag) {
             try {
                 await signInWithEmailAndPassword(auth, invito.email, password);
             } catch (loginError) {
@@ -210,6 +235,7 @@ export async function acceptInvito(auth, db, createUserWithEmailAndPassword, sig
                 if (createError.code === 'auth/email-already-in-use') {
                     try {
                         await signInWithEmailAndPassword(auth, invito.email, password);
+                        isNewAuthUser = true;
                     } catch (loginError) {
                         if (loginError.code === 'auth/user-not-found' || loginError.code === 'auth/wrong-password' || loginError.code === 'auth/invalid-credential') {
                             throw new Error('Password errata. Inserisci la password del tuo account esistente.');
@@ -225,10 +251,26 @@ export async function acceptInvito(auth, db, createUserWithEmailAndPassword, sig
         const { getHttpsCallable } = await import('./firebase-service.js');
         const callable = getHttpsCallable('accettaInvito');
         let result;
-        try {
-            result = await callable({ token: String(token || '') });
-        } catch (callableError) {
-            throw mapAccettaInvitoError(callableError);
+        let ultimoErroreCallable = null;
+        for (let tentativo = 1; tentativo <= 3; tentativo += 1) {
+            try {
+                result = await callable({ token: String(token || '') });
+                ultimoErroreCallable = null;
+                break;
+            } catch (callableError) {
+                ultimoErroreCallable = callableError;
+                const mapped = mapAccettaInvitoError(callableError);
+                const riprovabile = erroreInvitoRiprovabile(callableError)
+                    || mapped.code === 'unauthenticated';
+                if (tentativo < 3 && riprovabile) {
+                    await attendiMs(500 * tentativo);
+                    continue;
+                }
+                throw mapped;
+            }
+        }
+        if (!result && ultimoErroreCallable) {
+            throw mapAccettaInvitoError(ultimoErroreCallable);
         }
 
         const data = (result && result.data) || {};

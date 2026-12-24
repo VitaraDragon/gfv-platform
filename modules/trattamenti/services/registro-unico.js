@@ -499,7 +499,10 @@ function rigaSenzaRecord(fonte, entity, ctx) {
   const mezzi = campiMezzi(testo(entity.macchinaId), testo(entity.attrezzoId), ctx.macchineById);
   const terrenoId = testo(entity.terrenoId);
   const terreno = terrenoId ? ctx.terreniById.get(terrenoId) : null;
-  const personaId = testo(entity.operaioId || entity.operatoreMacchinaId || entity.caposquadraId || entity.userId);
+  const primoOperaioLista = Array.isArray(entity.operaiIds) ? entity.operaiIds.find(Boolean) : '';
+  const personaId = testo(
+    entity.operaioId || entity.operatoreMacchinaId || entity.caposquadraId || entity.userId || primoOperaioLista
+  );
   const persona = personaId ? ctx.personeById.get(personaId) : null;
   const data = dataIsoRegistro(entity.dataInizio || entity.data);
   const operativi = campiOperativi(null, entity);
@@ -527,7 +530,10 @@ function rigaSenzaRecord(fonte, entity, ctx) {
     recordId: null,
     impiantoId: '',
     campagnaId: testo(entity.campagnaId),
-    coltura: testo(entity.coltura) || colturaCampo({ campagnaId: entity.campagnaId, terrenoId, data }, ctx.campagneById),
+    coltura: testo(entity.coltura)
+      || colturaCampo({ campagnaId: entity.campagnaId, terrenoId, data }, ctx.campagneById)
+      || testo(terreno && terreno.coltura)
+      || (terreno ? (colturaSchedaDaTerreno(terreno) || '') : ''),
     terrenoId,
     terrenoNome: nomeTerreno(terrenoId, ctx.terreniById, entity.terrenoNome),
     data,

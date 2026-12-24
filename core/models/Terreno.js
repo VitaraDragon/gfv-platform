@@ -95,6 +95,7 @@ export class Terreno extends Base {
     this.subalterno = data.subalterno != null && data.subalterno !== '' ? data.subalterno : null;
     this.idPcg = data.idPcg || null;
     this.idAppezzamentoPcg = data.idAppezzamentoPcg || null;
+    this.codiceColturaPcg = data.codiceColturaPcg || null;
     
     // Alias per compatibilità
     this.creatoIl = this.createdAt;

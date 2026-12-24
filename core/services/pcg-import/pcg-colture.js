@@ -4,6 +4,38 @@
  */
 
 import { CODICI_COLTURA_DA_IGNORARE, MAPPA_COLTURA_CAA } from './pcg-constants.js';
+import { COLTURE_PREDEFINITE } from '../../config/app-catalog-seed-data.js';
+
+const ALIAS_COLTURA_CAA = Object.freeze({
+  'FRUMENTO TENERO': 'Grano',
+  FRUMENTO: 'Grano',
+  'GRANO TENERO': 'Grano',
+  'FRUMENTO DURO': 'Grano',
+  GRANO: 'Grano',
+  MAIS: 'Mais',
+  ORZO: 'Orzo',
+  GIRASOLE: 'Girasole',
+  SOIA: 'Soia',
+  COLZA: 'Colza',
+  AVENA: 'Avena',
+  SEGALE: 'Segale',
+  SORGO: 'Sorgo'
+});
+
+function pulisciTestoColtura(testo) {
+  return String(testo || '')
+    .replace(/^[\s]*[-–—]+\s*/, '')
+    .trim();
+}
+
+function normalizzaChiaveColtura(valore) {
+  return String(valore || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
 
 /**
  * @param {string|number|null|undefined} raw
@@ -13,15 +45,15 @@ export function parseColturaCaa(raw) {
   const etichetta = raw == null ? '' : String(raw).trim();
   if (!etichetta) return { codice: null, testo: '', etichetta: '' };
 
-  const match = etichetta.match(/^(\d{3,5})\s*(.*)$/);
+  const match = etichetta.match(/^(\d{3,5})\s*[-–—]?\s*(.*)$/);
   if (match) {
     return {
       codice: match[1],
-      testo: (match[2] || '').trim(),
+      testo: pulisciTestoColtura(match[2] || ''),
       etichetta
     };
   }
-  return { codice: null, testo: etichetta, etichetta };
+  return { codice: null, testo: pulisciTestoColtura(etichetta), etichetta };
 }
 
 /**
@@ -31,6 +63,33 @@ export function parseColturaCaa(raw) {
 export function isColturaDaIgnorare(codice) {
   if (!codice) return false;
   return CODICI_COLTURA_DA_IGNORARE.includes(String(codice));
+}
+
+function nomiCatalogo(coltureGfv) {
+  const daArg = (coltureGfv || [])
+    .map((c) => (typeof c === 'string' ? c : c && c.nome))
+    .filter(Boolean);
+  if (daArg.length) return daArg;
+  return (COLTURE_PREDEFINITE || []).map((c) => c && c.nome).filter(Boolean);
+}
+
+function trovaNelCatalogo(chiave, nomiGfv) {
+  const k = normalizzaChiaveColtura(chiave);
+  if (!k || !nomiGfv.length) return null;
+  const esatto = nomiGfv.find((n) => normalizzaChiaveColtura(n) === k);
+  if (esatto) return esatto;
+  const alias = ALIAS_COLTURA_CAA[String(chiave || '').toUpperCase().trim()]
+    || ALIAS_COLTURA_CAA[k.toUpperCase()];
+  if (alias) {
+    const hitAlias = nomiGfv.find((n) => normalizzaChiaveColtura(n) === normalizzaChiaveColtura(alias));
+    if (hitAlias) return hitAlias;
+    return alias;
+  }
+  const contenuto = nomiGfv.find((n) => {
+    const nn = normalizzaChiaveColtura(n);
+    return nn.length >= 4 && (k.includes(nn) || nn.includes(k));
+  });
+  return contenuto || null;
 }
 
 /**
@@ -49,9 +108,7 @@ export function mapColturaCaaToGfv(rawColtura, coltureGfv = []) {
     candidati.push(MAPPA_COLTURA_CAA[etichetta.toUpperCase()]);
   }
 
-  const nomiGfv = (coltureGfv || [])
-    .map((c) => (typeof c === 'string' ? c : c && c.nome))
-    .filter(Boolean);
+  const nomiGfv = nomiCatalogo(coltureGfv);
 
   for (const nome of candidati) {
     const hit = nomiGfv.find((n) => n.toLowerCase() === nome.toLowerCase());
@@ -59,7 +116,9 @@ export function mapColturaCaaToGfv(rawColtura, coltureGfv = []) {
     if (candidati.length && !nomiGfv.length) return nome;
   }
 
-  // Fallback: cerca per parola chiave nel catalogo GFV
+  const daDescrizione = trovaNelCatalogo(testo || etichetta, nomiGfv);
+  if (daDescrizione) return daDescrizione;
+
   const chiave = (testo || etichetta).toLowerCase();
   if (chiave && nomiGfv.length) {
     if (/vite|vigna|uva/.test(chiave)) {
@@ -85,6 +144,7 @@ export function mapColturaCaaToGfv(rawColtura, coltureGfv = []) {
  * @param {string|number|Array|null} opts.foglio
  * @param {string|number|Array|null} opts.particella
  * @param {string|number|null} opts.idAppezzamento
+ * @param {string|null} [opts.nomeDaFile]
  */
 export function proponiNomeTerreno({
   colturaGfv,
@@ -92,8 +152,12 @@ export function proponiNomeTerreno({
   comune,
   foglio,
   particella,
-  idAppezzamento
+  idAppezzamento,
+  nomeDaFile
 } = {}) {
+  const nomeFile = nomeDaFile == null ? '' : String(nomeDaFile).trim();
+  if (nomeFile) return nomeFile;
+
   const { testo } = parseColturaCaa(colturaRaw);
   let colturaLabel = colturaGfv || testo || '';
   colturaLabel = colturaLabel.replace(/\s+da\s+Vino$/i, '').trim();

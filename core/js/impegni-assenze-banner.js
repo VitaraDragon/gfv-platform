@@ -29,9 +29,10 @@ export function htmlBannerAssenzeImpegni(result, opts) {
     const nome = esc(opts.nomeOperaio(a.operaioId));
     const tipo = esc(a.tipoLabel || a.tipo || '');
     const giorno = a.dataInizioGiorno && a.dataInizioGiorno !== opts.giornoKey ? ` (${esc(a.dataInizioGiorno)})` : '';
+    const nota = a.nota ? ` · ${esc(a.nota)}` : '';
     const lavori = a.lavoriInStandby || [];
     const azioni = lavori.length ? lavori.map((l) => link(a, l)).join(' · ') : link(a, null);
-    return `<li style="margin-top:8px;"><strong>${nome}</strong> — ${tipo}${giorno} · ${azioni}</li>`;
+    return `<li style="margin-top:8px;"><strong>${nome}</strong> — ${tipo}${giorno}${nota} · ${azioni}</li>`;
   }).join('');
   const avvisoHtml = avviso
     ? `<p style="margin:6px 0 0;color:#c62828;font-weight:600;">${esc(MSG_STANDBY_NON_VERIFICATO)}</p>`

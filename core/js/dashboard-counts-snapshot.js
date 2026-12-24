@@ -61,7 +61,14 @@ let _loadTenantId = null;
  * @property {string} [summaryScadenze]
  */
 
-const EMPTY_OPERATIVITA = { programmatiOggi: 0, inCorso: 0, oreDaValidare: 0 };
+const EMPTY_OPERATIVITA = {
+    programmatiOggi: 0,
+    inCorso: 0,
+    oreDaValidare: 0,
+    lavoriOggiAperti: 0,
+    lavoriOggiSospesi: 0,
+    lavoriOggiCompletati: 0
+};
 const ORE_READY_EVENT = 'dashboard-counts-ore-ready';
 const PREFETCH_STORAGE_KEY = 'gfv_dashboard_counts_prefetch_v1';
 /** TTL prefetch login → dashboard (ms) */
@@ -155,27 +162,43 @@ function hydratePrefetchSnapshot(tenantId) {
 /**
  * @param {import('firebase/firestore').QueryDocumentSnapshot[]} docs
  */
-function computeLavoriCountsFromDocs(docs) {
+export function computeLavoriCountsFromDocs(docs) {
     const oggi = new Date();
     oggi.setHours(0, 0, 0, 0);
 
     let daPianificare = 0;
     let programmatiOggi = 0;
     let inCorso = 0;
+    let lavoriOggiAperti = 0;
+    let lavoriOggiSospesi = 0;
+    let lavoriOggiCompletati = 0;
 
     docs.forEach((docSnap) => {
         const lav = docSnap.data() || {};
         const stato = String(lav.stato || '').toLowerCase();
 
         if (stato === 'da_pianificare') daPianificare += 1;
+
+        const startRaw = parseLavoroDataInizio(lav.dataInizio);
+        const start = startRaw && !Number.isNaN(startRaw.getTime()) ? new Date(startRaw.getTime()) : null;
+        if (start) start.setHours(0, 0, 0, 0);
+        const stessoGiorno = !!(start && start.getTime() === oggi.getTime());
+        const fineRaw = parseLavoroDataInizio(lav.dataFine || lav.completatoIl || lav.approvatoIl);
+        const fine = fineRaw && !Number.isNaN(fineRaw.getTime()) ? new Date(fineRaw.getTime()) : null;
+        if (fine) fine.setHours(0, 0, 0, 0);
+        const chiusoOggi = !!(fine && fine.getTime() === oggi.getTime());
+
+        if (stessoGiorno || chiusoOggi) {
+            if (stato === 'completato' || stato === 'completato_da_approvare') lavoriOggiCompletati += 1;
+            else if (stato === 'sospeso' || stato === 'in_standby' || stato === 'rinviato') lavoriOggiSospesi += 1;
+            else if (stato !== 'annullato') lavoriOggiAperti += 1;
+        }
+
         if (stato === 'completato' || stato === 'annullato' || stato === 'sospeso') return;
 
         if (stato === 'in_corso') inCorso += 1;
 
-        const start = parseLavoroDataInizio(lav.dataInizio);
-        if (!start || Number.isNaN(start.getTime())) return;
-        start.setHours(0, 0, 0, 0);
-        if (start.getTime() !== oggi.getTime()) return;
+        if (!stessoGiorno) return;
 
         if (
             stato === 'assegnato' ||
@@ -188,7 +211,7 @@ function computeLavoriCountsFromDocs(docs) {
         }
     });
 
-    return { daPianificare, programmatiOggi, inCorso };
+    return { daPianificare, programmatiOggi, inCorso, lavoriOggiAperti, lavoriOggiSospesi, lavoriOggiCompletati };
 }
 
 /**
@@ -450,6 +473,9 @@ async function buildSnapshot(tenantId, ctx, dependencies) {
                 if (hasContoTerzi) result.daPianificare = derived.daPianificare;
                 result.operativitaOggi.programmatiOggi = derived.programmatiOggi;
                 result.operativitaOggi.inCorso = derived.inCorso;
+                result.operativitaOggi.lavoriOggiAperti = derived.lavoriOggiAperti;
+                result.operativitaOggi.lavoriOggiSospesi = derived.lavoriOggiSospesi;
+                result.operativitaOggi.lavoriOggiCompletati = derived.lavoriOggiCompletati;
                 result.lavoriDaApprovare = countLavoriDaApprovareFromDocs(docs);
                 result.lavoriSospesiDaRiprendere = countLavoriSospesiDaRiprendereFromDocs(docs);
             })

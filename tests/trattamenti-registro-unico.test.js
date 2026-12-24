@@ -442,6 +442,35 @@ describe('campi Fase 3 e sola lettura', () => {
     expect(scritture).toEqual([]);
   });
 
+  it('lavoro da Gestione Lavori: coltura dal terreno e operatore da persone', async () => {
+    const righe = await leggiRegistroUnico({
+      lettrici: {
+        vigneto: async () => [],
+        frutteto: async () => [],
+        seminativo: async () => [],
+        orticole: async () => [],
+        lavori: async () => [{
+          id: 'l-tratt',
+          tipoLavoro: 'Trattamento',
+          terrenoId: 't-grano',
+          dataInizio: '2026-06-10',
+          stato: 'completato',
+          operaioId: 'op-faenza'
+        }],
+        attivita: async () => [],
+        terreni: async () => [{ id: 't-grano', nome: 'Campo Faenza', coltura: 'Grano' }],
+        macchine: async () => [],
+        campagneSeminativo: async () => [],
+        campagneOrticole: async () => [],
+        categoriaPerNomeTipo: async () => ({ trattamento: 'trattamenti' }),
+        persone: async () => [{ id: 'op-faenza', nome: 'Luca', cognome: 'Bianchi' }]
+      }
+    });
+    expect(righe).toHaveLength(1);
+    expect(righe[0].coltura).toBe('Grano');
+    expect(righe[0].operatore).toBe('Luca');
+  });
+
   it('i file del registro non contengono scritture né export nuovi', () => {
     const file = [
       'modules/trattamenti/services/registro-unico.js',

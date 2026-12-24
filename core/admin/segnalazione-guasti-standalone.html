@@ -1876,7 +1876,11 @@
                         guastiRef,
                         (snapshot) => {
                             // Filtra per operaio corrente e ordina per data segnalazione
-                            guastiTenant = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+                            guastiTenant = snapshot.docs.map((d) => ({
+                                id: d.id,
+                                ...d.data(),
+                                _pendingWrite: !!(d.metadata && d.metadata.hasPendingWrites)
+                            }));
                             const filtered = snapshot.docs
                                 .filter(doc => {
                                     const data = doc.data();
@@ -1891,7 +1895,11 @@
                                         : new Date(b.data().segnalatoIl || 0);
                                     return dateB - dateA; // Più recente prima
                                 });
-                            guastiMiei = filtered.map((d) => ({ id: d.id, ...d.data() }));
+                            guastiMiei = filtered.map((d) => ({
+                                id: d.id,
+                                ...d.data(),
+                                _pendingWrite: !!(d.metadata && d.metadata.hasPendingWrites)
+                            }));
                             applicaMenuMezziDaGuasti();
                             
                             renderGuasti({ docs: filtered });
@@ -2041,7 +2049,14 @@
 
                     const statoBadge = htmlBadgeStatoGuasto(guasto.stato);
 
-                    const dataSegnalazione = formatDateTimeItalianReadable(guasto.segnalatoIl);
+                    const dataSegnalazione = (() => {
+                        const daCampo = formatDateTimeItalianReadable(guasto.segnalatoIl);
+                        if (daCampo && daCampo !== '—') return daCampo;
+                        const fallback = formatDateTimeItalianReadable(guasto.createdAt || guasto.dataSegnalazione);
+                        if (fallback && fallback !== '—') return fallback;
+                        if (guasto._pendingWrite) return 'In invio…';
+                        return formatDateTimeItalianReadable(new Date());
+                    })();
                     // Mostra posizione solo se esplicitamente inclusa dall'utente (checkbox)
                     const pos = guasto.posizioneRilevamento || null;
                     const daMappa = !!(pos && pos.source === 'map');

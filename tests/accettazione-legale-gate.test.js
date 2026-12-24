@@ -199,7 +199,7 @@ describe('pagine di ingresso: flag acceso non è fail-open', () => {
     const html = leggi('core/mobile/field-workspace-standalone.html');
     expect(html).not.toMatch(/<script type="module" src="\.\/js\/field-workspace-controller\.js/);
     const gate = html.indexOf('await gate.avviaDaFirebase(');
-    const controller = html.indexOf("await import('./js/field-workspace-controller.js?v=2026-10-21b')");
+    const controller = html.indexOf("await import('./js/field-workspace-controller.js?v=2026-12-24a')");
     expect(gate).toBeGreaterThan(-1);
     expect(controller).toBeGreaterThan(gate);
     expect(html).toMatch(/if \(!bloccato\) \{\s*await import\('\.\/js\/field-workspace-controller/);

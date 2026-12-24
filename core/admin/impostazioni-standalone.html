@@ -27,6 +27,17 @@
             padding: 20px;
         }
 
+        #sede-map-search {
+            position: relative;
+            z-index: 3;
+            pointer-events: auto;
+            background: #fff;
+        }
+        #sede-map-container {
+            position: relative;
+            z-index: 1;
+        }
+
         .header {
             background: linear-gradient(135deg, #2E8B57 0%, #228B22 100%);
             color: white;
@@ -598,7 +609,7 @@
                             Puoi anche cliccare sulla mappa o trascinare il marker per affinare la posizione.
                         </p>
                         <div style="display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
-                            <input type="text" id="sede-map-search" placeholder="Cerca indirizzo, località o azienda…" style="flex: 1; min-width: 220px;" autocomplete="off">
+                            <input type="text" id="sede-map-search" placeholder="Cerca indirizzo, località o azienda…" style="flex: 1; min-width: 220px;" autocomplete="off" inputmode="search">
                             <button type="button" class="btn btn-primary" onclick="searchSedeAddress()" style="white-space: nowrap;">🔍 Cerca</button>
                             <button type="button" class="btn btn-secondary" onclick="searchSedeAddressFromForm()" style="white-space: nowrap;" title="Usa i campi indirizzo, CAP, città e provincia sopra">Da anagrafica</button>
                             <button type="button" class="btn btn-secondary" onclick="clearSedeMarker()" style="white-space: nowrap;">Rimuovi pin</button>
@@ -1253,7 +1264,13 @@
                     }
                     
                     // Controlla ruoli e mostra/nascondi sezioni
-                    const ruoli = currentUserData.ruoli || [];
+                    const membershipTenant = currentTenantId
+                        && currentUserData.tenantMemberships
+                        && currentUserData.tenantMemberships[currentTenantId];
+                    const ruoliMembership = membershipTenant && Array.isArray(membershipTenant.ruoli)
+                        ? membershipTenant.ruoli
+                        : [];
+                    const ruoli = ruoliMembership.length ? ruoliMembership : (currentUserData.ruoli || []);
                     const isManager = ruoli.includes('manager') || ruoli.includes('amministratore');
                     
                     // Mostra/nascondi sezioni in base al ruolo
@@ -1408,6 +1425,12 @@
                     const notificheSection = document.getElementById('notifiche-section');
                     if (notificheSection) notificheSection.style.display = 'block';
                     document.getElementById('password-section').style.display = 'block';
+                    if (location.hash === '#poderi-section') {
+                        const sezionePoderi = document.getElementById('poderi-section');
+                        if (sezionePoderi && sezionePoderi.style.display !== 'none') {
+                            sezionePoderi.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    }
                 }
             } catch (error) {
                 console.error('Errore caricamento dati:', error);

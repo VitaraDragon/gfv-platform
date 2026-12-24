@@ -356,7 +356,7 @@ function impostaLinguaCampo(lang) {
     if (currentUserData) {
         const displayName = `${currentUserData.nome || ''} ${currentUserData.cognome || ''}`.trim()
             || (currentUser && currentUser.email) || '';
-        updateFieldHeaderUser(displayName, currentUserData.ruoli);
+        updateFieldHeaderUser(displayName, currentUserData.ruoli, nomeAziendaWorkspace);
     }
     ridisegnaTestiInMemoria();
     avvisaIframeGuasto(lingua);
@@ -419,12 +419,14 @@ function formatRoleLabelsItalian(roles) {
     }).filter(Boolean).join(' · ');
 }
 
-function updateFieldHeaderUser(displayName, roles) {
+function updateFieldHeaderUser(displayName, roles, nomeAzienda) {
     if (!fieldToolbarUserEl || !fieldToolbarUserNameEl || !fieldToolbarUserRolesEl) return;
     const name = (displayName || '').trim() || t('ruolo.account', linguaCorrente());
     fieldToolbarUserNameEl.textContent = name;
     const rolesText = formatRoleLabelsItalian(roles);
-    fieldToolbarUserRolesEl.textContent = rolesText || t('ruolo.fieldUser', linguaCorrente());
+    const azienda = String(nomeAzienda || '').trim();
+    const ruolo = rolesText || t('ruolo.fieldUser', linguaCorrente());
+    fieldToolbarUserRolesEl.textContent = azienda ? `${azienda} · ${ruolo}` : ruolo;
     fieldToolbarUserEl.hidden = false;
 }
 
@@ -574,17 +576,65 @@ function bozzaGuastoAperta(frame) {
     }
 }
 
+function mostraFallbackGuasto() {
+    const box = document.getElementById('guasto-embed-fallback');
+    if (box) box.hidden = false;
+}
+
+function nascondiFallbackGuasto() {
+    const box = document.getElementById('guasto-embed-fallback');
+    if (box) box.hidden = true;
+}
+
 function ensureGuastoEmbedLoaded() {
     if (!guastoEmbedFrameEl) return;
     const lavoroId = String(idLavoroSelezionatoOSalvato() || '').trim();
     const giaCaricato = guastoEmbedFrameEl.dataset.loaded === '1';
-    if (giaCaricato && bozzaGuastoAperta(guastoEmbedFrameEl)) return;
+    const srcAttuale = String(guastoEmbedFrameEl.getAttribute('src') || guastoEmbedFrameEl.src || '');
+    if (giaCaricato && srcAttuale && srcAttuale !== 'about:blank' && bozzaGuastoAperta(guastoEmbedFrameEl)) return;
     const giaQuesto = giaCaricato
+        && srcAttuale
+        && srcAttuale !== 'about:blank'
         && (guastoEmbedFrameEl.dataset.lavoroId || '') === lavoroId;
     if (giaQuesto) return;
+    nascondiFallbackGuasto();
     guastoEmbedFrameEl.dataset.loaded = '1';
     guastoEmbedFrameEl.dataset.lavoroId = lavoroId;
     guastoEmbedFrameEl.src = urlSchedaGuastoCampo(lavoroId);
+    if (guastoEmbedTimer) clearTimeout(guastoEmbedTimer);
+    guastoEmbedTimer = setTimeout(() => {
+        guastoEmbedTimer = null;
+        try {
+            const href = guastoEmbedFrameEl && guastoEmbedFrameEl.contentWindow
+                ? String(guastoEmbedFrameEl.contentWindow.location.href || '')
+                : '';
+            if (!href || href === 'about:blank') mostraFallbackGuasto();
+        } catch (error) {
+            /* cross-origin: la scheda è partita */
+        }
+    }, 8000);
+}
+
+function ricaricaGuastoEmbed() {
+    if (!guastoEmbedFrameEl) return;
+    delete guastoEmbedFrameEl.dataset.loaded;
+    guastoEmbedFrameEl.src = '';
+    ensureGuastoEmbedLoaded();
+}
+
+function osservaSlideGuasto() {
+    const slide = document.querySelector('.field-slide[data-slide-title="Guasto"]');
+    if (!slide || typeof IntersectionObserver !== 'function') {
+        const attiva = document.querySelector('.field-slide[data-slide-title="Guasto"]');
+        if (attiva) ensureGuastoEmbedLoaded();
+        return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) ensureGuastoEmbedLoaded();
+        });
+    }, { threshold: 0.35 });
+    observer.observe(slide);
 }
 
 function lavoroPredefinitoCampo(works) {
@@ -2336,6 +2386,8 @@ async function eliminaOraGiorno(oraId, lavoroId) {
 
 let salvataggioOreInCorso = false;
 let moduliEffettiviWorkspace = [];
+let guastoEmbedTimer = null;
+let nomeAziendaWorkspace = '';
 
 function emettiEsitoOra(nome, detail) {
     const ev = new CustomEvent(nome, { detail });
@@ -2367,9 +2419,63 @@ function lavoroRawSelezionatoPerOre() {
     return (selectedWork && selectedWork.raw) || null;
 }
 
+const CHIAVE_BOZZA_ORE = 'gfv_bozza_ore_workspace';
+
+function leggiBozzaOreWorkspace() {
+    try {
+        const raw = sessionStorage.getItem(CHIAVE_BOZZA_ORE);
+        return raw ? JSON.parse(raw) : null;
+    } catch (error) {
+        return null;
+    }
+}
+
+function salvaBozzaOreWorkspace() {
+    if (!quickHoursFormEl) return;
+    try {
+        sessionStorage.setItem(CHIAVE_BOZZA_ORE, JSON.stringify({
+            data: oraDataEl ? oraDataEl.value : '',
+            inizio: oraStartEl ? oraStartEl.value : '',
+            fine: oraEndEl ? oraEndEl.value : '',
+            pausa: oraBreakEl ? oraBreakEl.value : '0',
+            note: oraNoteEl ? oraNoteEl.value : '',
+            lavoroId: (selectedWork && selectedWork.id) || ''
+        }));
+    } catch (error) { /* ignore */ }
+}
+
+function cancellaBozzaOreWorkspace() {
+    try { sessionStorage.removeItem(CHIAVE_BOZZA_ORE); } catch (error) { /* ignore */ }
+}
+
+function ripristinaBozzaOreWorkspace() {
+    const bozza = leggiBozzaOreWorkspace();
+    if (!bozza) return;
+    if (oraDataEl && bozza.data) oraDataEl.value = bozza.data;
+    if (oraStartEl && bozza.inizio) oraStartEl.value = bozza.inizio;
+    if (oraEndEl && bozza.fine) oraEndEl.value = bozza.fine;
+    if (oraBreakEl && bozza.pausa != null && bozza.pausa !== '') oraBreakEl.value = String(bozza.pausa);
+    if (oraNoteEl && bozza.note) oraNoteEl.value = bozza.note;
+    calculateNetHours();
+}
+
+function collegaBozzaOreWorkspace() {
+    if (!quickHoursFormEl || quickHoursFormEl.dataset.bozzaBound === '1') return;
+    quickHoursFormEl.dataset.bozzaBound = '1';
+    ['input', 'change'].forEach((tipo) => {
+        quickHoursFormEl.addEventListener(tipo, () => salvaBozzaOreWorkspace());
+    });
+}
+
 async function saveQuickHours(event) {
     event.preventDefault();
-    if (salvataggioOreInCorso || window.__gfvOreSalvataggioInCorso) return;
+    if (salvataggioOreInCorso || window.__gfvOreSalvataggioInCorso) {
+        if (hoursStatusEl) {
+            hoursStatusEl.textContent = 'Sto già salvando le ore. Aspetta un attimo.';
+            hoursStatusEl.style.color = '#b45309';
+        }
+        return;
+    }
     if (!hoursStatusEl) return;
     nascondiSovrapposizioneOre();
     if (!selectedWork || !currentTenantId || !currentUser) {
@@ -2416,6 +2522,8 @@ async function saveQuickHours(event) {
     const testoBtnSalvaOre = btnSalvaOre ? btnSalvaOre.textContent : t('ore.submit', linguaCorrente());
     salvataggioOreInCorso = true;
     window.__gfvOreSalvataggioInCorso = true;
+    hoursStatusEl.textContent = t('ore.saving', linguaCorrente());
+    hoursStatusEl.style.color = '#b45309';
     if (btnSalvaOre) {
         btnSalvaOre.disabled = true;
         btnSalvaOre.textContent = t('ore.saving', linguaCorrente());
@@ -2503,6 +2611,7 @@ async function saveQuickHours(event) {
         dipingiOreGiorno(dopoSalva, 'loading', dateIso);
         resetModificaOra();
         resetQuickHoursFormFieldsForNextEntry({ mantieniData: true });
+        cancellaBozzaOreWorkspace();
         await riallineaRiquadroOreGiorno(precedenteOre, dateIso);
         window.__gfvFormSporco = false;
     } catch (error) {
@@ -2905,7 +3014,14 @@ function bindToolbar() {
     }
     if (quickHoursFormEl) {
         quickHoursFormEl.addEventListener('submit', saveQuickHours);
+        collegaBozzaOreWorkspace();
+        ripristinaBozzaOreWorkspace();
     }
+    const btnRetryGuasto = document.getElementById('btn-retry-guasto');
+    if (btnRetryGuasto) {
+        btnRetryGuasto.addEventListener('click', () => ricaricaGuastoEmbed());
+    }
+    osservaSlideGuasto();
     if (segnalaAssenzaFormEl) {
         segnalaAssenzaFormEl.addEventListener('submit', submitSegnalaAssenza);
     }
@@ -3035,6 +3151,7 @@ async function initFieldWorkspace() {
                     }
                 }
                 moduliEffettiviWorkspace = availableModules;
+                nomeAziendaWorkspace = (tenantData && tenantData.nome) ? String(tenantData.nome).trim() : '';
 
                 let roles = [];
                 if (tenantId) {
@@ -3146,7 +3263,7 @@ async function initFieldWorkspace() {
 
                 const displayName = `${currentUserData.nome || ''} ${currentUserData.cognome || ''}`.trim()
                     || (user && user.email) || '';
-                updateFieldHeaderUser(displayName, normalizedRoles);
+                updateFieldHeaderUser(displayName, normalizedRoles, nomeAziendaWorkspace);
                 updateFieldDocumentationGuideLink();
 
                 try {
@@ -3189,6 +3306,8 @@ async function initFieldWorkspace() {
                 const dateInput = document.getElementById('quick-comm-date');
                 if (dateInput) dateInput.value = getTodayIsoDate();
                 if (oraDataEl) oraDataEl.value = getTodayIsoDate();
+                collegaBozzaOreWorkspace();
+                ripristinaBozzaOreWorkspace();
                 aggiornaRiquadroOreGiorno().catch(() => {});
 
                 fieldWorkspaceInitializedForUid = user.uid;

@@ -129,7 +129,8 @@ export function buildNuovoTerrenoPayload(riga) {
     particella: riga.particella ?? null,
     subalterno: riga.subalterno ?? null,
     idPcg: riga.idPcg || null,
-    idAppezzamentoPcg: riga.idAppezzamento || null
+    idAppezzamentoPcg: riga.idAppezzamento || null,
+    codiceColturaPcg: riga.colturaCodice || null
   };
 }
 
@@ -161,6 +162,7 @@ export function buildUpdatePayloadFromEsistente(riga, esistente) {
     if (riga.subalterno != null && riga.subalterno !== '') updates.subalterno = riga.subalterno;
     if (riga.idPcg) updates.idPcg = riga.idPcg;
     if (riga.idAppezzamento) updates.idAppezzamentoPcg = riga.idAppezzamento;
+    if (riga.colturaCodice) updates.codiceColturaPcg = riga.colturaCodice;
   }
 
   const hasPolygon =

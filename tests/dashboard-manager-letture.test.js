@@ -461,7 +461,14 @@ describe('conteggi e scadenze: stesse cifre, meno letture', () => {
     expect(valore.snap.oreDaValidare).toBe(6);
     expect(valore.snap.affittiUrgenti).toBe(1);
     expect(valore.snap.affittiTotal).toBe(3);
-    expect(valore.snap.operativitaOggi).toEqual({ programmatiOggi: 1, inCorso: 2, oreDaValidare: 6 });
+    expect(valore.snap.operativitaOggi).toEqual({
+      programmatiOggi: 1,
+      inCorso: 2,
+      oreDaValidare: 6,
+      lavoriOggiAperti: 2,
+      lavoriOggiSospesi: 0,
+      lavoriOggiCompletati: 0
+    });
     expect(valore.inArrivoDopoOre).toEqual(valore.inArrivo);
   });
 
