@@ -225,9 +225,13 @@ test.describe('Migrazione dati Manodopera', () => {
       await nelTenant(page, 'seedOff');
 
       await page.goto(ABBONAMENTO_PATH);
-      await expect(page.locator('#abbonamento-confirm-title')).toHaveText('Lavori ancora aperti', { timeout: 60_000 });
+      await expect(page.locator('#abbonamento-confirm-title')).toHaveText('Manodopera non è più attiva', { timeout: 60_000 });
+      await expect(page.locator('#abbonamento-confirm-cancel')).toHaveText('Continua senza rinnovare');
+      await page.locator('#abbonamento-confirm-cancel').click();
+      await expect(page.locator('#abbonamento-confirm-title')).toHaveText('Spostare i lavori nello storico?');
       await expect(page.locator('#abbonamento-confirm-body')).toContainText('lavori ancora aperti');
       await page.locator('#abbonamento-confirm-cancel').click();
+      await expect(page.locator('#abbonamento-confirm-overlay')).not.toHaveClass(/is-open/);
 
       const dopoAnnulla = await nelTenant(page, 'conteggi', {
         attivitaIds: prima.attivitaIds,
@@ -235,9 +239,13 @@ test.describe('Migrazione dati Manodopera', () => {
       });
       expect(dopoAnnulla.collegati).toBe(0);
       expect(dopoAnnulla.apertiPresenti).toBe(true);
+      await expect(page.locator('#abbonamento-confirm-overlay')).not.toHaveClass(/is-open/);
 
       await page.reload();
-      await expect(page.locator('#abbonamento-confirm-title')).toHaveText('Lavori ancora aperti', { timeout: 60_000 });
+      await expect(page.locator('#abbonamento-confirm-title')).toHaveText('Manodopera non è più attiva', { timeout: 60_000 });
+      await page.locator('#abbonamento-confirm-cancel').click();
+      await expect(page.locator('#abbonamento-confirm-title')).toHaveText('Spostare i lavori nello storico?');
+      await expect(page.locator('#abbonamento-confirm-ok')).toHaveText('Sposta nello storico');
       await page.locator('#abbonamento-confirm-ok').click();
       await expect(page.locator('#gfv-standalone-toast-layer')).toContainText(/creati/, { timeout: 90_000 });
 
