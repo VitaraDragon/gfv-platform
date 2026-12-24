@@ -110,6 +110,14 @@ import {
     operatoreDaSalvareTrattamento,
     selezionaImpiantoNelForm
 } from './trattamenti-form-supporto.js';
+import {
+    eseguiAperturaModificaDaUrl,
+    leggiAnnoDaUrl,
+    leggiIdModificaTrattamento,
+    leggiImpiantoIdDaUrl,
+    indiceRigaPerTrattamentoId,
+    pulisciParametriModificaTrattamento
+} from './trattamenti-modifica-url.js';
 
 export async function mountTrattamentiColturaPage(cfg) {
     try {
@@ -2128,6 +2136,68 @@ async function init() {
             else await mod.collegaExportRegistroSuPulsantiBase(document, exportApi);
         }
         await loadTrattamenti();
+        await apriModificaTrattamentoDaUrl();
+    });
+}
+
+async function preparaFiltriPerModificaDaUrl() {
+    const search = window.location.search;
+    const impiantoId = leggiImpiantoIdDaUrl(search, [cfg.idKey, 'impiantoId']);
+    const anno = leggiAnnoDaUrl(search);
+    let ricarica = false;
+    if (impiantoId) {
+        const sel = document.getElementById(cfg.filterId);
+        const presente = sel && [...sel.options].some((opt) => opt.value === impiantoId);
+        if (!presente) {
+            const box = document.getElementById('filter-mostra-archiviati');
+            if (box && !box.checked) {
+                box.checked = true;
+                riempiSelectImpianti();
+            }
+        }
+        if (sel && [...sel.options].some((opt) => opt.value === impiantoId) && sel.value !== impiantoId) {
+            sel.value = impiantoId;
+            ricarica = true;
+        }
+    }
+    if (anno) {
+        const annoSel = document.getElementById('filter-anno');
+        if (annoSel && [...annoSel.options].some((opt) => opt.value === anno) && annoSel.value !== anno) {
+            annoSel.value = anno;
+            ricarica = true;
+        }
+    }
+    if (ricarica) await loadTrattamenti();
+}
+
+async function trovaIndiceTrattamentoDaUrl(recordId) {
+    let idx = indiceRigaPerTrattamentoId(listRows, recordId);
+    if (idx >= 0) return idx;
+    const annoSel = document.getElementById('filter-anno');
+    if (!annoSel) return -1;
+    const anni = [...annoSel.options].map((opt) => opt.value).filter(Boolean);
+    const annoCorrente = annoSel.value;
+    for (let i = 0; i < anni.length; i += 1) {
+        if (anni[i] === annoCorrente) continue;
+        annoSel.value = anni[i];
+        await loadTrattamenti();
+        idx = indiceRigaPerTrattamentoId(listRows, recordId);
+        if (idx >= 0) return idx;
+    }
+    if (annoCorrente) annoSel.value = annoCorrente;
+    await loadTrattamenti();
+    return -1;
+}
+
+async function apriModificaTrattamentoDaUrl() {
+    if (!leggiIdModificaTrattamento(window.location.search)) return;
+    await preparaFiltriPerModificaDaUrl();
+    await eseguiAperturaModificaDaUrl({
+        search: window.location.search,
+        trovaIndice: (recordId) => trovaIndiceTrattamentoDaUrl(recordId),
+        apri: (idx) => openModalEditRow(idx),
+        avvisa: (messaggio) => showAlert(messaggio, 'error'),
+        pulisci: () => pulisciParametriModificaTrattamento(window)
     });
 }
 init();

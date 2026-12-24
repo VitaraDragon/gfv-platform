@@ -212,6 +212,29 @@ function htmlNomeLavoroSotto(riga) {
   return nome ? '<div class="registro-lavoro-nome" style="font-size:12px;color:#666;margin-top:2px;">' + esc(nome) + '</div>' : '';
 }
 
+const PAGINE_MODIFICA_COLTURA = {
+  vigneto: { href: '../../vigneto/views/trattamenti-standalone.html', impiantoParam: 'vignetoId' },
+  frutteto: { href: '../../frutteto/views/trattamenti-standalone.html', impiantoParam: 'fruttetoId' },
+  seminativo: { href: '../../seminativo/views/trattamenti-standalone.html' },
+  orticole: { href: '../../orticole/views/trattamenti-standalone.html' }
+};
+
+function hrefModificaColtura(riga) {
+  const pagina = riga && PAGINE_MODIFICA_COLTURA[riga.fonte];
+  const recordId = String((riga && riga.recordId) || '').trim();
+  if (!pagina || !recordId) return '';
+  const params = new URLSearchParams();
+  params.set('modificaTrattamento', recordId);
+  if (pagina.impiantoParam) {
+    const impiantoId = String((riga && riga.impiantoId) || '').trim();
+    if (!impiantoId) return '';
+    params.set(pagina.impiantoParam, impiantoId);
+    const anno = String((riga && riga.data) || '').slice(0, 4);
+    if (/^\d{4}$/.test(anno)) params.set('anno', anno);
+  }
+  return pagina.href + '?' + params.toString();
+}
+
 export function hrefCompilaRiga(riga) {
   if (!riga) return '';
   if (riga.fonte === 'attivita' && riga.attivitaId) {
@@ -220,13 +243,12 @@ export function hrefCompilaRiga(riga) {
   if (riga.fonte === 'lavoro' && riga.lavoroId) {
     return '../../../core/admin/gestione-lavori-standalone.html?modificaLavoro=' + encodeURIComponent(riga.lavoroId);
   }
-  return '';
+  return hrefModificaColtura(riga);
 }
 
 export function htmlAzioneCompila(riga) {
   const href = hrefCompilaRiga(riga);
   if (!href) return '';
-  if (riga.fonte !== 'attivita' && riga.fonte !== 'lavoro') return '';
   const testo = riga.haRecord ? 'Modifica' : 'Compila';
   return '<a class="btn btn-secondary" href="' + esc(href) + '">' + testo + '</a>';
 }
