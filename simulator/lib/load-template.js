@@ -86,6 +86,16 @@ export function parseQuantityOverrides(args) {
     }
     quantities[key] = n;
   }
+  const giorniArg = args.find((a) => a.startsWith('--giorni='));
+  if (giorniArg) {
+    const raw = giorniArg.split('=')[1];
+    const n = parseInt(raw, 10);
+    if (!Number.isFinite(n) || n < 1) {
+      throw new Error(`Override non valido: --giorni=${raw}`);
+    }
+    quantities.attivitaGiorniLavorativi = n;
+    quantities.giorniOreSimulate = n;
+  }
   return Object.keys(quantities).length ? { quantities } : {};
 }
 
@@ -117,4 +127,22 @@ export function isFruttetoTemplate(template) {
 /** Vigneto e frutteto entrambi attivi sullo stesso tenant. */
 export function isMistoColtureTemplate(template) {
   return hasVignetoModule(template) && hasFruttetoModule(template);
+}
+
+export function hasOrticoleModule(template) {
+  const moduli = template?.moduli || template?.modules || [];
+  return moduli.includes('orticole');
+}
+
+export function hasTrattamentiModule(template) {
+  const moduli = template?.moduli || template?.modules || [];
+  return moduli.includes('trattamenti');
+}
+
+export function isScenarioMultimeseCompleto(template) {
+  return !!(template?.scenarioMultimeseCompleto);
+}
+
+export function isScenarioMultimeseDiario(template) {
+  return !!(template?.scenarioMultimeseDiario);
 }

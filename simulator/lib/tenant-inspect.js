@@ -254,7 +254,10 @@ export async function inspectTenantSeed(db, tenantId) {
   for (const t of terreni) {
     if (t.clienteId) continue;
     if (expectMisto) {
-      if (!isColturaFrutteto(t.coltura) && t.coltura !== EXPECTED_COLTURA) {
+      const cat = String(t.colturaCategoria || '').toLowerCase();
+      const seminativoOOrticole = cat.includes('semin') || cat.includes('ortiv')
+        || /^(Grano|Mais|Girasole|Soia|Colza|Orzo|Favino|Pomodoro|Zucchine)$/i.test(String(t.coltura || ''));
+      if (!isColturaFrutteto(t.coltura) && t.coltura !== EXPECTED_COLTURA && !seminativoOOrticole) {
         errors.push(`terreno "${t.nome}": coltura "${t.coltura}" non valida per tenant misto`);
       }
     } else if (expectFruttetoOnly) {

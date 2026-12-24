@@ -413,6 +413,7 @@ async function featureToAppezzamento(feature, crs, proj4) {
   const idAppezzamento = pickProp(props, FIELD_ID_APPEZZ);
   const idPcg = pickProp(props, FIELD_ID_PCG);
   const varieta = pickProp(props, FIELD_VARIETA);
+  const nomeDaFileRaw = props && props.name != null ? String(props.name).trim() : '';
 
   return {
     idAppezzamento: idAppezzamento != null ? String(idAppezzamento) : null,
@@ -421,6 +422,7 @@ async function featureToAppezzamento(feature, crs, proj4) {
     colturaCodice: parsed.codice,
     colturaTesto: parsed.testo,
     varieta: varieta != null ? String(varieta) : null,
+    nomeDaFile: nomeDaFileRaw || null,
     superficieGrafica,
     polygonCoords,
     coordinate: centroid(polygonCoords)

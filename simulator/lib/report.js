@@ -80,6 +80,28 @@ export function formatSuccessReport(result) {
   if (result.counts.assenzeTrimestre) {
     lines.push(`  assenze trimestre (oltre la malattia): ${result.counts.assenzeTrimestre}`);
   }
+  if (result.counts.campagneOrticole) {
+    lines.push(
+      `  orticole: ${result.counts.terreniOrticole} terreni, ${result.counts.campagneOrticole} cicli, ${result.counts.impiantiOrticole} impianti, ${result.counts.irrigazioniOrticole} irrigazioni, ${result.counts.raccolteOrticole} raccolte, ${result.counts.trattamentiOrticole} trattamenti`
+    );
+  }
+  if (result.counts.trattamentiHubCompilati != null && (result.counts.trattamentiHubCompilati || result.counts.trattamentiHubDaCompilare)) {
+    lines.push(
+      `  hub trattamenti: ${result.counts.trattamentiHubCompilati} compilati, ${result.counts.trattamentiHubDaCompilare ?? 0} da compilare`
+    );
+  }
+  if (result.counts.terreniVmZoneEscluse) {
+    lines.push(`  vendemmia meccanica: ${result.counts.terreniVmZoneEscluse} terreni con zone escluse`);
+  }
+  if (result.counts.lavoriRinviati) {
+    lines.push(`  lavori rinviati per pioggia: ${result.counts.lavoriRinviati}`);
+  }
+  if (result.counts.fattureSeed) {
+    lines.push(`  fatture simulate: ${result.counts.fattureSeed} (rinnovo a metà: ${result.counts.rinnovoScadeAMeta || '—'})`);
+  }
+  if (result.counts.notificheSeed) {
+    lines.push(`  notifiche seed: ${result.counts.notificheSeed}`);
+  }
   if (result.counts.clienti != null) {
     lines.push(
       `  conto terzi: ${result.counts.clienti} clienti, ${result.counts.poderiClienti} poderi, ${result.counts.terreniClienti} terreni clienti`

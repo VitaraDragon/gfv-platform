@@ -8,7 +8,8 @@ import { assertSimulatorSafeToRun } from './lib/guard-production.js';
 import { initEmulatorAdmin } from './lib/emulator-context.js';
 import { inspectTenantSeed } from './lib/tenant-inspect.js';
 import { inspectContoTerziSeed } from './lib/conto-terzi-inspect.js';
-import { loadTemplate, isContoTerziTemplate } from './lib/load-template.js';
+import { loadTemplate, isContoTerziTemplate, isScenarioMultimeseCompleto, isScenarioMultimeseDiario, hasOrticoleModule, hasTrattamentiModule } from './lib/load-template.js';
+import { inspectMultimeseSeed } from './lib/multimese-inspect.js';
 
 const tenantId = process.argv[2] || readManifest().at(-1)?.tenantId;
 
@@ -70,6 +71,30 @@ if (contoTerziReport?.errors?.length) {
   contoTerziReport.errors.forEach((e) => console.log(`  ! conto terzi: ${e}`));
 }
 
-const seedOk = report.ok && (!contoTerziReport || contoTerziReport.ok);
+let multimeseReport = null;
+if (manifestEntry?.templateId) {
+  try {
+    const template = loadTemplate(manifestEntry.templateId);
+    if (isScenarioMultimeseCompleto(template) || isScenarioMultimeseDiario(template)) {
+      multimeseReport = await inspectMultimeseSeed(db, tenantId, {
+        requireGps: isScenarioMultimeseCompleto(template) || isScenarioMultimeseDiario(template),
+        requireZone: isScenarioMultimeseCompleto(template),
+        requireOrticole: hasOrticoleModule(template),
+        requireHub: hasTrattamentiModule(template)
+      });
+      console.log(
+        `Multi-mese: attività weekend ${multimeseReport.counts.attivitaWeekend}, ` +
+          `guasti GPS ${multimeseReport.counts.guastiGps}/${multimeseReport.counts.guasti}, ` +
+          `zone escluse ${multimeseReport.counts.terreniVmZoneEscluse}, ` +
+          `hub compilati ${multimeseReport.counts.hubCompilati}, da compilare ${multimeseReport.counts.hubDaCompilare}`
+      );
+      if (multimeseReport.errors.length) {
+        multimeseReport.errors.forEach((e) => console.log(`  ! multi-mese: ${e}`));
+      }
+    }
+  } catch (_) { /* template non risolvibile */ }
+}
+
+const seedOk = report.ok && (!contoTerziReport || contoTerziReport.ok) && (!multimeseReport || multimeseReport.ok);
 console.log(seedOk ? '\n✔ Seed terreni OK' : '\n✘ Seed terreni INCOMPLETO');
 process.exit(seedOk ? 0 : 1);

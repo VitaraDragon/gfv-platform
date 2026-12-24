@@ -48,6 +48,7 @@ import {
   buildUpdatePayloadFromEsistente,
   contaAzioniSelezionate,
   mapColturaCaaToGfv,
+  parseColturaCaa,
   proponiNomeTerreno,
   AZIONE_NUOVO,
   AZIONE_ABBINA,
@@ -488,6 +489,57 @@ describe('PCG colture e nomi', () => {
   test('1521 VITE → Vite da Vino; 2161 → Prato', () => {
     expect(mapColturaCaaToGfv('1521 VITE', ['Vite da Vino', 'Prato'])).toBe('Vite da Vino');
     expect(mapColturaCaaToGfv('2161 PRATO POLIFITA', ['Vite da Vino', 'Prato'])).toBe('Prato');
+  });
+
+  test('001 - FRUMENTO TENERO: niente trattino, codice 001, coltura Grano', () => {
+    expect(parseColturaCaa('001 - FRUMENTO TENERO')).toEqual({
+      codice: '001',
+      testo: 'FRUMENTO TENERO',
+      etichetta: '001 - FRUMENTO TENERO'
+    });
+    expect(mapColturaCaaToGfv('001 - FRUMENTO TENERO')).toBe('Grano');
+    const payload = buildNuovoTerrenoPayload({
+      nome: 'Campo prova',
+      colturaGfv: 'Grano',
+      colturaCodice: '001',
+      idPcg: 'PCG-1',
+      superficieGrafica: 1.2
+    });
+    expect(payload.codiceColturaPcg).toBe('001');
+    expect(payload.idPcg).toBe('PCG-1');
+    expect(payload.coltura).toBe('Grano');
+  });
+
+  test('properties.name del GeoJSON diventa il nome proposto', async () => {
+    const geo = {
+      type: 'FeatureCollection',
+      features: [{
+        type: 'Feature',
+        properties: {
+          name: 'Campo del Pozzo',
+          ID_APPEZZ: '9',
+          COD_COLTUR: '001 - FRUMENTO TENERO',
+          SUP_APPE: 1.1
+        },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[
+            [11.78, 44.27],
+            [11.79, 44.27],
+            [11.79, 44.28],
+            [11.78, 44.28],
+            [11.78, 44.27]
+          ]]
+        }
+      }]
+    };
+    const result = await parsePianoColturaleFile(Buffer.from(JSON.stringify(geo)), { fileName: 'piano.geojson' });
+    expect(result.appezzamenti[0].nomeDaFile).toBe('Campo del Pozzo');
+    expect(proponiNomeTerreno({
+      colturaGfv: 'Grano',
+      colturaRaw: '001 - FRUMENTO TENERO',
+      nomeDaFile: result.appezzamenti[0].nomeDaFile
+    })).toBe('Campo del Pozzo');
   });
 });
 

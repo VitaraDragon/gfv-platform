@@ -336,6 +336,7 @@
       getEconomiciFilterOptions,
       assembleEconomiciFromBundle,
       loadEconomiciPeriodBundle,
+      conTimeoutReportEconomici,
       prepareEconomiciExportData,
       vociForRow,
       sumVociImporti,
@@ -1044,12 +1045,15 @@
       const t0 = performance.now();
       try {
         // Nessun onLabourReady: evita render con soli manodopera/macchine (~6 s di totali sbagliati).
-        await buildReportEconomici(p.start, p.end, {
+        await conTimeoutReportEconomici(buildReportEconomici(p.start, p.end, {
           ...currentFilters(),
           forceReload: needReload
-        });
+        }), 20000);
         if (seq !== refreshSeq) return;
-        periodBundle = await loadEconomiciPeriodBundle(p.start, p.end, { forceReload: false });
+        periodBundle = await conTimeoutReportEconomici(
+          loadEconomiciPeriodBundle(p.start, p.end, { forceReload: false }),
+          20000
+        );
         periodBundleKey = key;
         const ms = Math.round(performance.now() - t0);
         if (periodBundle && periodBundle.timings) {
@@ -1069,7 +1073,12 @@
         kpiHost.innerHTML = '';
         prodottiPending.classList.add('hidden');
         setReportExportEnabled(btnExport, false);
-        alertBox.innerHTML = `<div class="alert alert-error">Errore report: ${escapeHtml(e.message || e)}</div>`;
+        const testoErrore = (e && e.message === 'Tempo scaduto')
+          ? 'Il report ci mette troppo a caricare i costi. Riprova tra poco.'
+          : `Non riesco a caricare il report. ${e.message || e}`;
+        alertBox.innerHTML = `<div class="alert alert-error">${escapeHtml(testoErrore)} <button type="button" class="btn" id="btn-riprova-report">Riprova</button></div>`;
+        const btnRiprova = document.getElementById('btn-riprova-report');
+        if (btnRiprova) btnRiprova.addEventListener('click', () => refreshReport({ forceReload: true }));
       }
     }
 

@@ -249,6 +249,10 @@
                     </div>
                 </div>
                 <div class="slide-body slide-body-brand slide-body-iframe-tall">
+                    <div id="guasto-embed-fallback" class="stats-embed-fallback" hidden>
+                        <p>Non riesco a caricare la segnalazione. Riprova.</p>
+                        <button type="button" id="btn-retry-guasto" class="field-mobile-btn">Riprova</button>
+                    </div>
                     <iframe id="guasto-embed-frame" class="slide-frame frame-summary" title="⚠️ Segnala un problema" data-i18n-title="slide.guasto.title"></iframe>
                 </div>
             </article>
@@ -335,7 +339,7 @@
             }
         }
         if (!bloccato) {
-            await import('./js/field-workspace-controller.js?v=2026-10-21b');
+            await import('./js/field-workspace-controller.js?v=2026-12-24a');
         }
     </script>
 </body>

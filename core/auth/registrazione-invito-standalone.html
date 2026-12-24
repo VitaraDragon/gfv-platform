@@ -283,7 +283,9 @@
         <div id="invite-info" class="invite-info" style="display: none;">
             <strong>Invito ricevuto per:</strong><br>
             <span id="invite-email"></span><br>
-            <span id="invite-name"></span>
+            <span id="invite-name"></span><br>
+            <span id="invite-azienda"></span><br>
+            <span id="invite-ruolo"></span>
         </div>
 
         <form id="register-form" method="post" onsubmit="return false" novalidate style="display: none;">
@@ -630,6 +632,13 @@
                 // Mostra info invito
                 document.getElementById('invite-email').textContent = inviteData.email;
                 document.getElementById('invite-name').textContent = `${inviteData.nome} ${inviteData.cognome}`;
+                const aziendaEl = document.getElementById('invite-azienda');
+                const ruoloEl = document.getElementById('invite-ruolo');
+                const nomeAziendaInvito = String(inviteData.aziendaNome || '').trim();
+                if (aziendaEl) aziendaEl.textContent = nomeAziendaInvito ? `Azienda: ${nomeAziendaInvito}` : '';
+                const etichetteRuolo = { operaio: 'Operaio', caposquadra: 'Caposquadra', manager: 'Manager', amministratore: 'Amministratore' };
+                const ruoliVisibili = (inviteData.ruoli || []).map((r) => etichetteRuolo[String(r).toLowerCase()] || r).filter(Boolean);
+                if (ruoloEl) ruoloEl.textContent = ruoliVisibili.length ? `Ruolo: ${ruoliVisibili.join(', ')}` : '';
                 inviteInfo.style.display = 'block';
                 
                 // Se utente esiste già, mostra messaggio informativo e modifica form
@@ -710,6 +719,10 @@
             }
 
             accettazioneInCorso = true;
+            if (registerButton) {
+                registerButton.disabled = true;
+                registerButton.textContent = 'Attendi…';
+            }
             let invitoCallableErrorCode = (err) => String((err && err.code) || '').replace(/^functions\//, '');
             try {
                 const password = passwordInput.value;
@@ -782,13 +795,26 @@
                     try { sessionStorage.removeItem('gfv_workspace_rimbalzi'); } catch (e2) { /* ignore */ }
                 }
 
-                setTimeout(() => {
+                const vaiAllaDashboard = async () => {
+                    try {
+                        if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+                            await Promise.race([
+                                navigator.serviceWorker.ready,
+                                new Promise((resolve) => setTimeout(resolve, 2000))
+                            ]);
+                        }
+                    } catch (swErr) { /* redirect comunque */ }
                     window.location.href = '../dashboard-standalone.html';
-                }, 2000);
+                };
+                setTimeout(() => { vaiAllaDashboard(); }, 2000);
 
             } catch (error) {
                 accettazioneInCorso = false;
                 hideLoading();
+                if (registerButton) {
+                    registerButton.disabled = false;
+                    registerButton.textContent = registerButton.getAttribute('data-ready-label') || 'Completa Registrazione';
+                }
 
                 const code = invitoCallableErrorCode(error);
                 let errorMessage = 'Errore durante la registrazione';
@@ -802,7 +828,11 @@
                 } else if (error.message && error.message.includes('Password richiesta')) {
                     errorMessage = 'Password obbligatoria. Inserisci la password del tuo account esistente.';
                 } else if (error.code === 'auth/email-already-in-use') {
-                    errorMessage = 'Questa email è già registrata. Se hai già un account, usa la password del tuo account esistente.';
+                    errorMessage = auth.currentUser
+                        ? 'Account già creato. Premi di nuovo Completa Registrazione per entrare in azienda.'
+                        : 'Questa email è già registrata. Se hai già un account, usa la password del tuo account esistente.';
+                } else if (auth.currentUser && inviteData && inviteData.isExistingUser !== true) {
+                    errorMessage = 'Account creato, ma l\'ingresso in azienda non è riuscito. Premi di nuovo Completa Registrazione.';
                 } else if (['auth/invalid-credential', 'auth/wrong-password', 'auth/invalid-login-credentials'].indexOf(error.code) !== -1) {
                     errorMessage = inviteData && inviteData.isExistingUser === true
                         ? 'Password errata. Inserisci la password del tuo account esistente per aggiungere questa azienda.'

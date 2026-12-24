@@ -141,7 +141,7 @@ describe('card statistiche gestione lavori', () => {
     });
 
     it('all\'avvio ore, superficie e scostamento sono «-», occupati, con una pulsazione leggera', () => {
-        expect(htmlPagina).toContain('gestione-lavori-controller.js?v=2026-10-21c');
+        expect(htmlPagina).toContain('gestione-lavori-controller.js?v=2026-12-24a');
         expect(htmlPagina).toContain('id="stat-totale-lavori">-</div>');
         expect(htmlPagina).toContain('id="stat-lavori-corso">-</div>');
         for (const id of [

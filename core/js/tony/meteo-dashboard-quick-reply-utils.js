@@ -317,6 +317,17 @@ export function buildDashboardAreaText(briefing, area) {
     var sosp = Number(data.lavoriSospesiDaRiprendere || 0);
     var pian = Number(data.lavoriDaPianificare || 0);
     var corso = Number(data.lavoriInCorso || 0);
+    var oggiAperti = Number(data.lavoriOggiAperti || 0);
+    var oggiSospesi = Number(data.lavoriOggiSospesi || 0);
+    var oggiCompletati = Number(data.lavoriOggiCompletati || 0);
+    var oggiTot = oggiAperti + oggiSospesi + oggiCompletati;
+    if (oggiTot > 0) {
+      var apertiSospesi = oggiAperti + oggiSospesi;
+      lavParts.push(
+        oggiTot + (oggiTot === 1 ? ' lavoro oggi' : ' lavori oggi') + ': ' +
+        apertiSospesi + ' aperti/sospesi e ' + oggiCompletati + (oggiCompletati === 1 ? ' completato' : ' completati')
+      );
+    }
     if (appr > 0) lavParts.push(appr === 1 ? '1 lavoro da approvare' : appr + ' lavori da approvare');
     if (sosp > 0) lavParts.push(sosp === 1 ? '1 lavoro sospeso da riprendere' : sosp + ' lavori sospesi da riprendere');
     if (pian > 0) lavParts.push(pian === 1 ? '1 lavoro da pianificare' : pian + ' lavori da pianificare');
@@ -457,6 +468,18 @@ export function formatDashboardOpsBriefingText(data) {
       ore === 1
         ? 'C\'è 1 lavoro con ore da validare'
         : 'Ci sono ' + ore + ' lavori con ore da validare'
+    );
+  }
+
+  var oggiApertiOps = Number(data.lavoriOggiAperti || 0);
+  var oggiSospesiOps = Number(data.lavoriOggiSospesi || 0);
+  var oggiCompletatiOps = Number(data.lavoriOggiCompletati || 0);
+  var oggiTotOps = oggiApertiOps + oggiSospesiOps + oggiCompletatiOps;
+  if (hasManodopera && oggiTotOps > 0) {
+    parts.push(
+      oggiTotOps + (oggiTotOps === 1 ? ' lavoro oggi' : ' lavori oggi') + ': ' +
+      (oggiApertiOps + oggiSospesiOps) + ' aperti/sospesi e ' +
+      oggiCompletatiOps + (oggiCompletatiOps === 1 ? ' completato' : ' completati')
     );
   }
 

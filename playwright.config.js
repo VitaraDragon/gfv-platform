@@ -8,6 +8,19 @@ import { defineConfig, devices } from '@playwright/test';
 const baseURL = process.env.GFV_E2E_BASE_URL || 'http://127.0.0.1:8000';
 const isExplore =
   process.env.GFV_E2E_MODE === 'explore' || process.env.GFV_E2E_FAST === '1';
+/** Spec multi-mese: solo explore. Il progetto seriale (app-update) riesegue sim-chromium e altrimenti li farebbe entrare nel gate. */
+const EXPLORE_ONLY_SPECS = [
+  /orticole-hub-read\.spec\.js/,
+  /hub-trattamenti-read\.spec\.js/,
+  /diario-senza-manodopera\.spec\.js/,
+  /diario-manodopera-passaggio\.spec\.js/,
+  /scadenze-macchine-gps-read\.spec\.js/,
+  /report-storico-ricerca-read\.spec\.js/,
+  /abbonamento-scadenza-meta-sim\.spec\.js/,
+  /import-terreni-sintetico\.spec\.js/,
+  /resilienza-rete-sessione\.spec\.js/,
+  /concorrenza-10-operai-mobile\.spec\.js/,
+];
 /** Locale: Chrome di sistema (no download). CI: `sim:e2e:install` + Chromium bundled. */
 const browserChannel =
   process.env.GFV_E2E_BROWSER_CHANNEL || (process.env.CI ? undefined : 'chrome');
@@ -39,6 +52,7 @@ export default defineConfig({
       testIgnore: [
         /app-update\.spec\.js/,
         /manodopera-migrazione\.spec\.js/,
+        ...(isExplore ? [] : EXPLORE_ONLY_SPECS),
       ],
     },
     {
