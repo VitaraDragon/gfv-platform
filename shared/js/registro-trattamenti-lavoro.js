@@ -45,6 +45,135 @@ function esc(value) {
     .replace(/"/g, '&quot;');
 }
 
+/** Id predefiniti del form lavoro. Restano il default, così Gestione lavori non cambia. */
+export const ID_FORM_MISCELA_LAVORO = Object.freeze({
+  form: 'lavoro-form',
+  section: 'lavoro-miscela-section',
+  prodottiUsatiSection: 'lavoro-prodotti-usati-section',
+  prodottiUsati: 'lavoro-prodotti-usati',
+  prodottiUsatiHint: 'lavoro-prodotti-usati-hint',
+  tipoLavoro: 'lavoro-tipo-lavoro',
+  categoriaPrincipale: 'lavoro-categoria-principale',
+  sottocategoria: 'lavoro-sottocategoria',
+  terreno: 'lavoro-terreno',
+  data: 'lavoro-data-inizio',
+  stato: 'lavoro-stato',
+  idEntita: 'lavoro-id',
+  nomeEntita: 'lavoro-nome',
+  note: 'lavoro-note',
+  prodotto: 'lavoro-miscela-prodotto',
+  prodottoGroup: 'lavoro-miscela-prodotto-group',
+  nome: 'lavoro-miscela-nome',
+  nomeLabel: 'lavoro-miscela-nome-label',
+  nomeSuggerimenti: 'lavoro-miscela-nome-suggerimenti',
+  avversita: 'lavoro-miscela-avversita',
+  doseHa: 'lavoro-miscela-dose-ha',
+  acquaHa: 'lavoro-acqua-hl-ha',
+  acquaTot: 'lavoro-acqua-hl-tot',
+  tbody: 'tbody-miscela-lavoro',
+  btnAggiungi: 'btn-miscela-aggiungi',
+  btnLeggiScheda: 'btn-leggi-scheda-miscela',
+  semaforoBanner: 'lavoro-semaforo-banner',
+  semaforoRiga: 'lavoro-semaforo-riga',
+  doseEtichetta: 'lavoro-dose-etichetta',
+  schedaEsito: 'lavoro-scheda-esito',
+  anteprima: 'lavoro-miscela-anteprima',
+  registroAvviso: 'lavoro-registro-avviso',
+  nota: 'lavoro-miscela-nota',
+  prodottiErrore: 'lavoro-miscela-prodotti-errore',
+  acquaNota: 'lavoro-acqua-nota-etichetta',
+  notaPassaggio: 'lavoro-nota-passaggio',
+  stateKey: 'lavoriState'
+});
+
+/** Stessa miscela nel Diario attività, con prefisso attivita-. */
+export const ID_FORM_MISCELA_ATTIVITA = Object.freeze({
+  form: 'attivita-form',
+  section: 'attivita-miscela-section',
+  prodottiUsatiSection: '',
+  prodottiUsati: '',
+  prodottiUsatiHint: '',
+  tipoLavoro: 'attivita-tipo-lavoro-gerarchico',
+  categoriaPrincipale: 'attivita-categoria-principale',
+  sottocategoria: 'attivita-sottocategoria',
+  terreno: 'attivita-terreno',
+  data: 'attivita-data',
+  stato: '',
+  idEntita: '',
+  nomeEntita: '',
+  note: 'attivita-note',
+  prodotto: 'attivita-miscela-prodotto',
+  prodottoGroup: 'attivita-miscela-prodotto-group',
+  nome: 'attivita-miscela-nome',
+  nomeLabel: 'attivita-miscela-nome-label',
+  nomeSuggerimenti: 'attivita-miscela-nome-suggerimenti',
+  avversita: 'attivita-miscela-avversita',
+  doseHa: 'attivita-miscela-dose-ha',
+  acquaHa: 'attivita-acqua-hl-ha',
+  acquaTot: 'attivita-acqua-hl-tot',
+  tbody: 'tbody-miscela-attivita',
+  btnAggiungi: 'btn-attivita-miscela-aggiungi',
+  btnLeggiScheda: 'btn-attivita-leggi-scheda-miscela',
+  semaforoBanner: 'attivita-semaforo-banner',
+  semaforoRiga: 'attivita-semaforo-riga',
+  doseEtichetta: 'attivita-dose-etichetta',
+  schedaEsito: 'attivita-scheda-esito',
+  anteprima: 'attivita-miscela-anteprima',
+  registroAvviso: 'attivita-registro-avviso',
+  nota: 'attivita-miscela-nota',
+  prodottiErrore: 'attivita-miscela-prodotti-errore',
+  acquaNota: 'attivita-acqua-nota-etichetta',
+  notaPassaggio: 'attivita-nota-passaggio',
+  stateKey: 'attivitaState'
+});
+
+let idsFormMiscela = { ...ID_FORM_MISCELA_LAVORO };
+
+/**
+ * Sceglie gli id del form miscela. Senza argomento torna a Gestione lavori.
+ * @param {object|null} [ids]
+ */
+export function usaFormMiscela(ids) {
+  idsFormMiscela = ids
+    ? Object.assign({}, ID_FORM_MISCELA_LAVORO, ids)
+    : { ...ID_FORM_MISCELA_LAVORO };
+  return idsFormMiscela;
+}
+
+export function idsFormMiscelaCorrenti() {
+  return idsFormMiscela;
+}
+
+export function idMiscela(chiave) {
+  const valore = idsFormMiscela[chiave];
+  return valore == null ? '' : String(valore);
+}
+
+export function elMiscela(chiave) {
+  const id = idMiscela(chiave);
+  if (!id || typeof document === 'undefined') return null;
+  return document.getElementById(id);
+}
+
+function statoFormMiscela(state) {
+  if (state) return state;
+  const chiave = idMiscela('stateKey') || 'lavoriState';
+  return (typeof window !== 'undefined' ? window[chiave] : null) || {};
+}
+
+/**
+ * Coltura per etichetta, dose e acqua. Se il form ha un risolutore (Diario),
+ * usa la stessa catena dei lavori; altrimenti resta la coltura scritta sul terreno.
+ */
+export async function colturaMiscelaDalForm(state) {
+  const risolvi = idsFormMiscela.risolviColtura;
+  if (typeof risolvi === 'function') {
+    const valore = await risolvi(state);
+    return valore ? String(valore).trim() : '';
+  }
+  return colturaTerrenoLavoroDalForm(state);
+}
+
 /**
  * Garantisce un'opzione nella select e la seleziona.
  * Serve in Modifica: prodotto/avversità salvati si vedono subito, senza aspettare
@@ -113,14 +242,14 @@ export function valoreTipoLavoroDaOpzioni(options, currentValue, currentText) {
 
 export function configuraMiscelaPerModuli(moduli = []) {
   const hasMagazzino = Array.isArray(moduli) && moduli.includes('magazzino');
-  const contenitore = document.getElementById('lavoro-miscela-prodotto-group');
-  const select = document.getElementById('lavoro-miscela-prodotto');
+  const contenitore = elMiscela('prodottoGroup');
+  const select = elMiscela('prodotto');
   if (contenitore) contenitore.hidden = !hasMagazzino;
   if (select) {
     select.disabled = !hasMagazzino;
     if (!hasMagazzino) select.value = '';
   }
-  const nome = document.getElementById('lavoro-miscela-nome-label');
+  const nome = elMiscela('nomeLabel');
   if (nome) nome.textContent = hasMagazzino ? 'Nome se non è in magazzino' : 'Nome prodotto';
   if (hasMagazzino) notificaSezioneMiscelaSeVisibile();
   return hasMagazzino;
@@ -144,12 +273,12 @@ export function registraCaricamentoProdottiMiscela(fn) {
  * @returns {{ visibile: boolean, prodottiUsatiVisibile?: boolean, prodottiUsatiSolaLettura?: boolean }}
  */
 export function aggiornaSezioneMiscelaLavoro(options = {}) {
-  const section = document.getElementById('lavoro-miscela-section');
-  const prodottiSection = document.getElementById('lavoro-prodotti-usati-section');
-  const prodottiInput = document.getElementById('lavoro-prodotti-usati');
+  const section = elMiscela('section');
+  const prodottiSection = elMiscela('prodottiUsatiSection');
+  const prodottiInput = elMiscela('prodottiUsati');
   if (!section && !prodottiSection) return { visibile: false };
   const attivo = moduloTrattamentiAttivoNota(options, () => aggiornaSezioneMiscelaLavoro(options));
-  const sel = document.getElementById('lavoro-tipo-lavoro');
+  const sel = elMiscela('tipoLavoro');
   const nome = sel && sel.options && sel.selectedIndex >= 0
     ? (sel.options[sel.selectedIndex].text || sel.value)
     : '';
@@ -158,9 +287,13 @@ export function aggiornaSezioneMiscelaLavoro(options = {}) {
   const eTrattamentoProdottiUsati = attivo
     ? eTrattamentoMiscela
     : String(nome || '').toLowerCase().includes('trattament');
-  const visibile = !!(section && attivo && eTrattamentoMiscela);
+  const formMiscela = elMiscela('form');
+  const lavoroCollegato = options && options.lavoroId != null
+    ? !!options.lavoroId
+    : !!(formMiscela && formMiscela.dataset.lavoroCollegato);
+  const visibile = !!(section && attivo && eTrattamentoMiscela && !lavoroCollegato);
   if (section) section.style.display = visibile ? 'block' : 'none';
-  const btnScheda = document.getElementById('btn-leggi-scheda-miscela');
+  const btnScheda = elMiscela('btnLeggiScheda');
   // Stesso stato già risolto sopra (tenant nelle opzioni, oppure cache della lettura async).
   // Una seconda chiamata senza tenant, a interruttore acceso, nasconderebbe il pulsante.
   const schedaDisponibile = attivo;
@@ -171,14 +304,14 @@ export function aggiornaSezioneMiscelaLavoro(options = {}) {
     });
   }
   if (!attivo) {
-    const banner = document.getElementById('lavoro-semaforo-banner');
+    const banner = elMiscela('semaforoBanner');
     if (banner) {
       banner.hidden = true;
       banner.textContent = '';
     }
-    const riga = document.getElementById('lavoro-semaforo-riga');
+    const riga = elMiscela('semaforoRiga');
     if (riga) riga.textContent = '';
-    document.querySelectorAll('#tbody-miscela-lavoro .lavoro-semaforo-pallino').forEach((el) => {
+    document.querySelectorAll('#' + idMiscela('tbody') + ' .lavoro-semaforo-pallino').forEach((el) => {
       el.textContent = '';
     });
   }
@@ -199,7 +332,7 @@ export function aggiornaSezioneMiscelaLavoro(options = {}) {
       prodottiInput.value = testoEsistente;
     }
   }
-  const hint = document.getElementById('lavoro-prodotti-usati-hint');
+  const hint = elMiscela('prodottiUsatiHint');
   if (hint) {
     hint.textContent = prodottiUsatiSolaLettura
       ? 'Testo salvato senza modulo Trattamenti: resta in sola lettura. La miscela non lo converte.'
@@ -211,21 +344,21 @@ export function aggiornaSezioneMiscelaLavoro(options = {}) {
 
 /** La tendina si riempie solo a sezione visibile e select abilitata (modulo Magazzino). */
 export function miscelaPuoCaricareProdotti() {
-  const section = document.getElementById('lavoro-miscela-section');
-  const select = document.getElementById('lavoro-miscela-prodotto');
+  const section = elMiscela('section');
+  const select = elMiscela('prodotto');
   if (!section || section.style.display === 'none') return false;
   if (!select || select.disabled) return false;
   return true;
 }
 
 export function scriviErroreProdottiMiscela(messaggio) {
-  const group = document.getElementById('lavoro-miscela-prodotto-group')
-    || document.getElementById('lavoro-miscela-section');
+  const group = elMiscela('prodottoGroup')
+    || elMiscela('section');
   if (!group) return;
-  let el = document.getElementById('lavoro-miscela-prodotti-errore');
+  let el = elMiscela('prodottiErrore');
   if (!el) {
     el = document.createElement('p');
-    el.id = 'lavoro-miscela-prodotti-errore';
+    el.id = idMiscela('prodottiErrore');
     el.style.color = '#842029';
     el.style.margin = '6px 0 0';
     group.appendChild(el);
@@ -237,10 +370,10 @@ export function scriviErroreProdottiMiscela(messaggio) {
 
 /**
  * Aggiorna la sezione e, se è visibile, carica i prodotti.
- * Copre il tipo impostato in codice, senza un change su #lavoro-tipo-lavoro.
+ * Copre il tipo impostato in codice, senza un change sul campo tipo lavoro.
  */
-export function notificaSezioneMiscelaSeVisibile() {
-  const esito = aggiornaSezioneMiscelaLavoro();
+export function notificaSezioneMiscelaSeVisibile(options = {}) {
+  const esito = aggiornaSezioneMiscelaLavoro(options);
   if (esito.visibile && typeof onCaricaProdottiMiscela === 'function') {
     return onCaricaProdottiMiscela();
   }
@@ -253,7 +386,7 @@ export function notificaSezioneMiscelaSeVisibile() {
  */
 export async function caricaProdottiMiscelaNelForm({ getProdotti, specie } = {}) {
   aggiornaSezioneMiscelaLavoro();
-  const section = document.getElementById('lavoro-miscela-section');
+  const section = elMiscela('section');
   if (!miscelaPuoCaricareProdotti()) {
     if (section) section.dataset.prodottiSaltati = '1';
     return { esito: 'saltato' };
@@ -397,9 +530,9 @@ function staccaLegameSeNomeDiverso(nodo) {
   if (!nodo || !nodoHaLegameScheda(nodo) || legameNomeAncoraValido(nodo)) return;
   scriviLegameSulNodo(nodo, null);
   scriviEsitoLavoro('');
-  const daEtichetta = document.getElementById('lavoro-dose-etichetta');
+  const daEtichetta = elMiscela('doseEtichetta');
   if (daEtichetta) daEtichetta.textContent = '';
-  const dose = document.getElementById('lavoro-miscela-dose-ha');
+  const dose = elMiscela('doseHa');
   if (dose) dose.dispatchEvent(new Event('change', { bubbles: true }));
 }
 
@@ -452,14 +585,14 @@ function leggiProdottiMiscelaDalForm() {
     if (rows.some((r) => stessoProdotto(r, riga))) return;
     rows.push(riga);
   };
-  const id = document.getElementById('lavoro-miscela-prodotto')?.value || '';
-  const nomeSel = document.getElementById('lavoro-miscela-prodotto');
+  const id = elMiscela('prodotto')?.value || '';
+  const nomeSel = elMiscela('prodotto');
   const nomeOpt = nomeSel && nomeSel.selectedIndex >= 0 ? nomeSel.options[nomeSel.selectedIndex].text : '';
-  const nomeInput = document.getElementById('lavoro-miscela-nome');
+  const nomeInput = elMiscela('nome');
   const nomeLibero = nomeInput?.value?.trim() || '';
-  const dose = document.getElementById('lavoro-miscela-dose-ha')?.value;
+  const dose = elMiscela('doseHa')?.value;
   const nome = id ? nomeOpt : nomeLibero;
-  const selectAvversita = document.getElementById('lavoro-miscela-avversita');
+  const selectAvversita = elMiscela('avversita');
   const avversitaPrincipale = avversitaDalCampo(selectAvversita);
   if (nome && nome !== '— Nessun prodotto —') {
     const opzione = id ? nomeSel?.selectedOptions?.[0] : null;
@@ -477,7 +610,7 @@ function leggiProdottiMiscelaDalForm() {
     if (legame) Object.assign(riga, legame);
     aggiungi(riga);
   }
-  document.querySelectorAll('#tbody-miscela-lavoro tr[data-extra]').forEach((tr) => {
+  document.querySelectorAll('#' + idMiscela('tbody') + ' tr[data-extra]').forEach((tr) => {
     const extraId = tr.getAttribute('data-prodotto-id') || null;
     const extraNome = tr.getAttribute('data-nome') || '';
     const extraDose = tr.querySelector('.miscela-dose-extra')?.value;
@@ -506,22 +639,18 @@ function leggiProdottiMiscelaDalForm() {
  * @returns {number|null}
  */
 export function ettariTerrenoLavoroDalForm(state) {
-  const terrenoId = document.getElementById('lavoro-terreno')?.value || '';
+  const terrenoId = elMiscela('terreno')?.value || '';
   if (!terrenoId) return null;
-  const sorgente = state
-    || (typeof window !== 'undefined' ? window.lavoriState : null)
-    || {};
+  const sorgente = statoFormMiscela(state);
   const terreno = (sorgente.terreniList || []).find((t) => t && t.id === terrenoId);
   const ha = terreno && terreno.superficie != null ? Number(terreno.superficie) : null;
   return Number.isFinite(ha) && ha > 0 ? ha : null;
 }
 
 export function colturaTerrenoLavoroDalForm(state) {
-  const terrenoId = document.getElementById('lavoro-terreno')?.value || '';
+  const terrenoId = elMiscela('terreno')?.value || '';
   if (!terrenoId) return '';
-  const sorgente = state
-    || (typeof window !== 'undefined' ? window.lavoriState : null)
-    || {};
+  const sorgente = statoFormMiscela(state);
   const terreno = (sorgente.terreniList || []).find((t) => t && t.id === terrenoId);
   return terreno && terreno.coltura ? String(terreno.coltura).trim() : '';
 }
@@ -533,8 +662,8 @@ export function colturaTerrenoLavoroDalForm(state) {
  * @param {number|null} [ettari]
  */
 export function ricalcolaAcquaCampiLavoro(sorgente, ettari) {
-  const perHa = document.getElementById('lavoro-acqua-hl-ha');
-  const tot = document.getElementById('lavoro-acqua-hl-tot');
+  const perHa = elMiscela('acquaHa');
+  const tot = elMiscela('acquaTot');
   if (!perHa || !tot) return null;
   const haVal = String(perHa.value || '').trim();
   const totVal = String(tot.value || '').trim();
@@ -568,11 +697,11 @@ export function ricalcolaAcquaCampiLavoro(sorgente, ettari) {
 }
 
 function notaAcquaEtichetta(testo) {
-  let el = document.getElementById('lavoro-acqua-nota-etichetta');
-  const perHa = document.getElementById('lavoro-acqua-hl-ha');
+  let el = elMiscela('acquaNota');
+  const perHa = elMiscela('acquaHa');
   if (!el && perHa && perHa.parentElement) {
     el = document.createElement('small');
-    el.id = 'lavoro-acqua-nota-etichetta';
+    el.id = idMiscela('acquaNota');
     el.style.cssText = 'color:#666;font-size:12px;margin-top:5px;display:block;';
     perHa.parentElement.appendChild(el);
   }
@@ -616,7 +745,7 @@ export function volumeAcquaEtichettaInHlHa(scheda, coltura, vocabolario) {
  * @returns {number|null} valore proposto, o null
  */
 export function proponiAcquaDaEtichettaSeVuoto(scheda, coltura, vocabolario) {
-  const perHa = document.getElementById('lavoro-acqua-hl-ha');
+  const perHa = elMiscela('acquaHa');
   if (!perHa || String(perHa.value || '').trim()) {
     return null;
   }
@@ -629,8 +758,8 @@ export function proponiAcquaDaEtichettaSeVuoto(scheda, coltura, vocabolario) {
 }
 
 export function bindAcquaCampiLavoro() {
-  const perHa = document.getElementById('lavoro-acqua-hl-ha');
-  const tot = document.getElementById('lavoro-acqua-hl-tot');
+  const perHa = elMiscela('acquaHa');
+  const tot = elMiscela('acquaTot');
   if (!perHa || !tot || perHa.dataset.acquaLavoroBound === '1') return;
   perHa.dataset.acquaLavoroBound = '1';
   const toccaHa = () => {
@@ -643,7 +772,7 @@ export function bindAcquaCampiLavoro() {
   };
   perHa.addEventListener('input', toccaHa);
   tot.addEventListener('input', toccaTot);
-  const terreno = document.getElementById('lavoro-terreno');
+  const terreno = elMiscela('terreno');
   if (terreno && terreno.dataset.acquaLavoroBound !== '1') {
     terreno.dataset.acquaLavoroBound = '1';
     terreno.addEventListener('change', () => {
@@ -659,8 +788,8 @@ export function componiMiscelaDalForm(ettari, attrezzo) {
   const quintali = attrezzo && attrezzo.capacitaBotteQuintali != null ? attrezzo.capacitaBotteQuintali : null;
   return calcolaMiscela({
     ettari,
-    ettolitriPerEttaro: document.getElementById('lavoro-acqua-hl-ha')?.value,
-    ettolitriTotali: document.getElementById('lavoro-acqua-hl-tot')?.value,
+    ettolitriPerEttaro: elMiscela('acquaHa')?.value,
+    ettolitriTotali: elMiscela('acquaTot')?.value,
     capacitaBotteQuintali: quintali,
     nomeAttrezzo: attrezzo && attrezzo.nome ? attrezzo.nome : null,
     prodotti: leggiProdottiMiscelaDalForm()
@@ -669,21 +798,21 @@ export function componiMiscelaDalForm(ettari, attrezzo) {
 
 export function scriviMiscelaNelForm(miscela) {
   const m = miscela || {};
-  const perHa = document.getElementById('lavoro-acqua-hl-ha');
-  const tot = document.getElementById('lavoro-acqua-hl-tot');
+  const perHa = elMiscela('acquaHa');
+  const tot = elMiscela('acquaTot');
   if (perHa) perHa.value = m.ettolitriPerEttaro != null ? m.ettolitriPerEttaro : '';
   if (tot) tot.value = m.ettolitriTotali != null ? m.ettolitriTotali : '';
   const prodotti = Array.isArray(m.prodotti) ? m.prodotti : [];
   const primo = prodotti[0];
-  const sel = document.getElementById('lavoro-miscela-prodotto');
-  const nome = document.getElementById('lavoro-miscela-nome');
-  const dose = document.getElementById('lavoro-miscela-dose-ha');
+  const sel = elMiscela('prodotto');
+  const nome = elMiscela('nome');
+  const dose = elMiscela('doseHa');
   if (sel && primo && primo.prodottoId) {
     assicuratiOpzioneSelect(sel, primo.prodottoId, nomeVisibileProdotto(primo));
   }
   if (nome) nome.value = primo && !primo.prodottoId ? nomeVisibileProdotto(primo) : '';
   if (dose) dose.value = primo && primo.dosePerEttaro != null ? primo.dosePerEttaro : '';
-  const avversita = document.getElementById('lavoro-miscela-avversita');
+  const avversita = elMiscela('avversita');
   if (avversita) {
     const testo = testoAvversitaProdotto(primo);
     if (testo) {
@@ -696,7 +825,7 @@ export function scriviMiscelaNelForm(miscela) {
   }
   // Anche il primo prodotto di magazzino ripristina il collegamento scheda (come le righe extra).
   scriviLegameSulNodo(nome, primo || null);
-  const tbody = document.getElementById('tbody-miscela-lavoro');
+  const tbody = elMiscela('tbody');
   if (!tbody) return;
   tbody.innerHTML = prodotti.slice(1).map((p) => rigaExtraMiscela(p)).join('');
 }
@@ -782,10 +911,10 @@ export function avvisiMiscelaLavoro({ miscela, terrenoId, data, precedenti, prod
 
 /** Dopo «Aggiungi» i campi di inserimento tornano vuoti: la riga è passata in tabella. */
 function puliscaCampiMiscela() {
-  const sel = document.getElementById('lavoro-miscela-prodotto');
-  const nome = document.getElementById('lavoro-miscela-nome');
-  const dose = document.getElementById('lavoro-miscela-dose-ha');
-  const avversita = document.getElementById('lavoro-miscela-avversita');
+  const sel = elMiscela('prodotto');
+  const nome = elMiscela('nome');
+  const dose = elMiscela('doseHa');
+  const avversita = elMiscela('avversita');
   if (sel) sel.value = '';
   if (nome) nome.value = '';
   if (dose) dose.value = '';
@@ -812,7 +941,7 @@ let suggerimentoAppenaScelto = false;
 let schedaInArrivo = null;
 
 function scriviEsitoLavoro(html) {
-  const el = document.getElementById('lavoro-scheda-esito');
+  const el = elMiscela('schedaEsito');
   if (!el) return null;
   el.innerHTML = html || '';
   return el;
@@ -820,7 +949,7 @@ function scriviEsitoLavoro(html) {
 
 /** Toglie l'elenco di scelta di «Leggi scheda» (resta la card se già agganciata). */
 export function togliElencoSceltaScheda() {
-  const el = document.getElementById('lavoro-scheda-esito');
+  const el = elMiscela('schedaEsito');
   if (!el) return false;
   if (!el.querySelector('[data-scegli-prodotto], [data-riprova-numero]')) return false;
   el.innerHTML = '';
@@ -845,11 +974,9 @@ function vociIndice(lista) {
 }
 
 function terrenoLavoroDalForm(state) {
-  const terrenoId = document.getElementById('lavoro-terreno')?.value || '';
+  const terrenoId = elMiscela('terreno')?.value || '';
   if (!terrenoId) return null;
-  const sorgente = state
-    || (typeof window !== 'undefined' ? window.lavoriState : null)
-    || {};
+  const sorgente = statoFormMiscela(state);
   return (sorgente.terreniList || []).find((t) => t && t.id === terrenoId) || null;
 }
 
@@ -900,12 +1027,12 @@ async function cercaEDisegna(nome) {
 }
 
 function assicuratiBoxSuggerimentiNome() {
-  let box = document.getElementById('lavoro-miscela-nome-suggerimenti');
+  let box = elMiscela('nomeSuggerimenti');
   if (box) return box;
-  const nomeCampo = document.getElementById('lavoro-miscela-nome');
+  const nomeCampo = elMiscela('nome');
   if (!nomeCampo || !nomeCampo.parentNode) return null;
   box = document.createElement('div');
-  box.id = 'lavoro-miscela-nome-suggerimenti';
+  box.id = idMiscela('nomeSuggerimenti');
   box.setAttribute('role', 'listbox');
   box.style.cssText = 'display:none;margin-top:6px;border:1px solid #ccc;border-radius:6px;background:#fff;max-height:220px;overflow:auto;';
   nomeCampo.parentNode.insertBefore(box, nomeCampo.nextSibling);
@@ -913,7 +1040,7 @@ function assicuratiBoxSuggerimentiNome() {
 }
 
 function nascondiSuggerimentiNome() {
-  const box = document.getElementById('lavoro-miscela-nome-suggerimenti');
+  const box = elMiscela('nomeSuggerimenti');
   if (!box) return;
   box.style.display = 'none';
   box.innerHTML = '';
@@ -1009,7 +1136,7 @@ function prodottoIdRigaLeggiScheda(nodo) {
   if (nodo.getAttribute && nodo.getAttribute('data-extra') != null) {
     return String(nodo.getAttribute('data-prodotto-id') || '').trim();
   }
-  return String(document.getElementById('lavoro-miscela-prodotto')?.value || '').trim();
+  return String(elMiscela('prodotto')?.value || '').trim();
 }
 
 /** Ruoli da Tony / sessionStorage (Gestione lavori usa dashboard.utente_corrente). */
@@ -1125,7 +1252,7 @@ async function applicaProdottoScelto(prodotto) {
   nascondiSuggerimentiNome();
   const numero = numeroFileEtichetta(prodotto.numeroRegistrazione);
   const nomeScheda = String(prodotto.denominazione || '').trim();
-  const nodo = rigaLeggiScheda || document.getElementById('lavoro-miscela-nome');
+  const nodo = rigaLeggiScheda || elMiscela('nome');
   const prodottoId = prodottoIdRigaLeggiScheda(nodo);
   // Sul magazzino non si rinomina la riga: resta il nome di magazzino.
   if (!prodottoId) scriviNomeScelto(nodo, nomeScheda);
@@ -1140,7 +1267,7 @@ async function applicaProdottoScelto(prodotto) {
       colturaScheda: ''
     }
   });
-  const coltura = colturaTerrenoLavoroDalForm();
+  const coltura = await colturaMiscelaDalForm();
   const lettura = (async () => {
     if (!numero) return { scheda: null, vocabolario: null };
     const s = await caricaSchedaEtichetta(numero);
@@ -1173,7 +1300,7 @@ async function applicaProdottoScelto(prodotto) {
     await proponiSalvataggioNumeroSuMagazzino(prodottoId, numero, nomeScheda);
   }
   if (ticket !== ticketApplicaScheda) return;
-  const dose = document.getElementById('lavoro-miscela-dose-ha');
+  const dose = elMiscela('doseHa');
   if (dose) dose.dispatchEvent(new Event('change', { bubbles: true }));
 }
 
@@ -1188,10 +1315,10 @@ function scegliProdottoDaSuggerimento(prodotto, evento) {
 
 /** «Leggi scheda» sulla miscela prevista: stesso indice e stesso pannello del registro, senza conferma. */
 export function attaccaLeggiSchedaLavoro() {
-  const section = document.getElementById('lavoro-miscela-section');
+  const section = elMiscela('section');
   if (!section || section.dataset.leggiScheda === '1') return;
   section.dataset.leggiScheda = '1';
-  const nomeCampo = document.getElementById('lavoro-miscela-nome');
+  const nomeCampo = elMiscela('nome');
   if (nomeCampo) {
     nomeCampo.addEventListener('input', () => {
       // Qualsiasi modifica al nome toglie l'elenco di «Leggi scheda» (anche dopo una riga Aggiungi).
@@ -1207,7 +1334,7 @@ export function attaccaLeggiSchedaLavoro() {
       }, 180);
     });
     nomeCampo.addEventListener('blur', (evento) => {
-      const box = document.getElementById('lavoro-miscela-nome-suggerimenti');
+      const box = elMiscela('nomeSuggerimenti');
       const verso = evento && evento.relatedTarget;
       if (box && verso && box.contains(verso)) return;
       // Con pointerdown+preventDefault il campo non perde il fuoco al tap sul suggerimento.
@@ -1269,12 +1396,12 @@ export function attaccaLeggiSchedaLavoro() {
     if (tr) {
       nome = String(tr.getAttribute('data-nome') || '').trim();
     } else {
-      const idMag = String(document.getElementById('lavoro-miscela-prodotto')?.value || '').trim();
-      const sel = document.getElementById('lavoro-miscela-prodotto');
+      const idMag = String(elMiscela('prodotto')?.value || '').trim();
+      const sel = elMiscela('prodotto');
       const nomeMag = idMag && sel && sel.selectedIndex >= 0
         ? String(sel.options[sel.selectedIndex].text || '').trim()
         : '';
-      nome = nomeMag || String(document.getElementById('lavoro-miscela-nome')?.value || '').trim();
+      nome = nomeMag || String(elMiscela('nome')?.value || '').trim();
     }
     nascondiSuggerimentiNome();
     cercaEDisegna(nome);
@@ -1282,30 +1409,31 @@ export function attaccaLeggiSchedaLavoro() {
 }
 
 export function installaMiscelaLavoro(opts = {}) {
-  const form = document.getElementById('lavoro-form');
+  if (opts && opts.ids) usaFormMiscela(opts.ids);
+  const form = elMiscela('form');
   if (!form || form.dataset.miscelaRegistro === '1') return;
   form.dataset.miscelaRegistro = '1';
   attaccaLeggiSchedaLavoro();
   bindAcquaCampiLavoro();
-  const nota = document.getElementById('lavoro-miscela-nota');
+  const nota = elMiscela('nota');
   if (nota) nota.textContent = NOTA_REGISTRO_PRIVATO;
   form.addEventListener('change', (e) => {
     const id = e.target && e.target.id;
     const target = e.target;
-    if (target && (target.id === 'lavoro-miscela-avversita' || (target.classList && target.classList.contains('miscela-avversita-extra')))) {
+    if (target && (target.id === idMiscela('avversita') || (target.classList && target.classList.contains('miscela-avversita-extra')))) {
       target.setAttribute('data-avversita', target.value || '');
       const tr = target.closest ? target.closest('tr') : null;
       if (tr) tr.setAttribute('data-avversita', target.value || '');
     }
-    if (id === 'lavoro-miscela-prodotto' && String(target && target.value || '').trim()) {
-      scriviLegameSulNodo(document.getElementById('lavoro-miscela-nome'), null);
+    if (id === idMiscela('prodotto') && String(target && target.value || '').trim()) {
+      scriviLegameSulNodo(elMiscela('nome'), null);
     }
-    if (id === 'lavoro-tipo-lavoro' || id === 'lavoro-categoria-principale' || id === 'lavoro-sottocategoria') {
+    if (id === idMiscela('tipoLavoro') || id === idMiscela('categoriaPrincipale') || id === idMiscela('sottocategoria')) {
       const esito = aggiornaSezioneMiscelaLavoro();
       if (esito.visibile && typeof onCaricaProdottiMiscela === 'function') onCaricaProdottiMiscela();
     }
   });
-  const btn = document.getElementById('btn-miscela-aggiungi');
+  const btn = elMiscela('btnAggiungi');
   if (btn) {
     // Senza questo il campo nome/dose perde il fuoco alla pressione, parte il «change»,
     // il banner sopra il bottone cambia altezza e il rilascio cade fuori: il primo clic si perde.
@@ -1313,14 +1441,14 @@ export function installaMiscelaLavoro(opts = {}) {
       if (evento.button == null || evento.button === 0) evento.preventDefault();
     });
     btn.addEventListener('click', () => {
-      const sel = document.getElementById('lavoro-miscela-prodotto');
-      const nomeLibero = document.getElementById('lavoro-miscela-nome')?.value?.trim() || '';
-      const dose = document.getElementById('lavoro-miscela-dose-ha')?.value || '';
-      const avversitaScelta = document.getElementById('lavoro-miscela-avversita')?.value?.trim() || '';
+      const sel = elMiscela('prodotto');
+      const nomeLibero = elMiscela('nome')?.value?.trim() || '';
+      const dose = elMiscela('doseHa')?.value || '';
+      const avversitaScelta = elMiscela('avversita')?.value?.trim() || '';
       const id = sel?.value || '';
       const nome = id && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].text : nomeLibero;
       if (!nome) return;
-      const tbody = document.getElementById('tbody-miscela-lavoro');
+      const tbody = elMiscela('tbody');
       if (!tbody) return;
       const nuovo = { prodottoId: id || null, nome };
       const giaPresente = Array.from(tbody.querySelectorAll('tr[data-extra]')).find((riga) => stessoProdotto({
@@ -1334,7 +1462,7 @@ export function installaMiscelaLavoro(opts = {}) {
         return;
       }
       const opzione = id ? sel?.selectedOptions?.[0] : null;
-      const nomeNodo = document.getElementById('lavoro-miscela-nome');
+      const nomeNodo = elMiscela('nome');
       const tr = document.createElement('tr');
       tr.setAttribute('data-extra', '1');
       tr.setAttribute('data-prodotto-id', id);
@@ -1368,7 +1496,7 @@ export function installaMiscelaLavoro(opts = {}) {
 }
 
 export async function riempiSelectProdottiMiscela(prodotti, specie) {
-  const sel = document.getElementById('lavoro-miscela-prodotto');
+  const sel = elMiscela('prodotto');
   if (!sel) return;
   const corrente = sel.value;
   const righe = (prodotti || []).filter((p) => p && p.attivo !== false);

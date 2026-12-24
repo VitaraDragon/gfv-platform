@@ -37,6 +37,12 @@ import {
     resolvePreserveCascadeSelection,
     terrenoHaColturaVite,
 } from './lavoro-cascade-filters.js';
+import {
+    DEFAULT_TIPO_LAVORO_TRATTAMENTO_GENERICO,
+    filterTipiLavoroNascondiTipiGenericiTrattamenti,
+    isCategoriaTrattamentiFitosanitari
+} from '../config/trattamenti-lavoro-defaults.js';
+import { chiaveNomeTipoLavoro } from '../../shared/js/registro-trattamenti-lavoro.js';
 import { oreNetteVisualizzate } from './attivita-utils.js';
 import { raggruppaCategorie, unisciColturePerCategoria } from './catalogo-dedupe.js';
 import {
@@ -934,7 +940,12 @@ export async function loadAttivita(
                 // Campi macchina (opzionali)
                 macchinaId: data.macchinaId || null,
                 attrezzoId: data.attrezzoId || null,
-                oreMacchina: data.oreMacchina !== null && data.oreMacchina !== undefined ? data.oreMacchina : null
+                oreMacchina: data.oreMacchina !== null && data.oreMacchina !== undefined ? data.oreMacchina : null,
+                miscelaPrevista: data.miscelaPrevista && typeof data.miscelaPrevista === 'object' ? data.miscelaPrevista : null,
+                registroAvvisi: Array.isArray(data.registroAvvisi) ? data.registroAvvisi.map((v) => String(v)) : [],
+                conformitaPianificazione: data.conformitaPianificazione && typeof data.conformitaPianificazione === 'object'
+                    ? data.conformitaPianificazione
+                    : null
             });
         });
         
@@ -1277,6 +1288,17 @@ export function populateTipoLavoroDropdown(
             keepNome: selectedValue || previousTipo || null
         });
     }
+
+    const keepNome = selectedValue || previousTipo || null;
+    tipiFiltrati = filterTipiLavoroNascondiTipiGenericiTrattamenti(
+        tipiFiltrati,
+        categoriaId,
+        categorieLavoriPrincipali,
+        sottocategorieLavoriMap
+    );
+    if (keepNome && !tipiFiltrati.some((t) => chiaveNomeTipoLavoro(t && t.nome) === chiaveNomeTipoLavoro(keepNome))) {
+        tipiFiltrati = tipiFiltrati.concat([{ nome: keepNome }]);
+    }
     
     if (tipiFiltrati.length === 0) {
         const option = document.createElement('option');
@@ -1286,19 +1308,32 @@ export function populateTipoLavoroDropdown(
         select.appendChild(option);
         return;
     }
-    
-    const preserveTipo = selectedValue
-        || (previousTipo && tipiFiltrati.some((t) => t.nome === previousTipo) ? previousTipo : null);
+
+    const matchNomeInLista = (nome) => {
+        const chiave = chiaveNomeTipoLavoro(nome);
+        if (!chiave) return null;
+        const trovato = tipiFiltrati.find((t) => chiaveNomeTipoLavoro(t && t.nome) === chiave);
+        return trovato ? trovato.nome : null;
+    };
+    let effectiveSelectedValue = matchNomeInLista(selectedValue)
+        || matchNomeInLista(previousTipo)
+        || null;
+    if (!effectiveSelectedValue && isCategoriaTrattamentiFitosanitari(categoriaId, categorieLavoriPrincipali, sottocategorieLavoriMap)) {
+        effectiveSelectedValue = matchNomeInLista(DEFAULT_TIPO_LAVORO_TRATTAMENTO_GENERICO);
+    }
 
     tipiFiltrati.forEach(tipo => {
         const option = document.createElement('option');
         option.value = tipo.nome; // Usa nome per retrocompatibilità con attività esistenti
         option.textContent = tipo.nome;
-        if (preserveTipo === tipo.nome) {
+        if (effectiveSelectedValue && chiaveNomeTipoLavoro(effectiveSelectedValue) === chiaveNomeTipoLavoro(tipo.nome)) {
             option.selected = true;
         }
         select.appendChild(option);
     });
+    if (!effectiveSelectedValue) {
+        select.value = '';
+    }
 }
 
 /**

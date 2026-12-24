@@ -15,6 +15,8 @@ import {
 } from './registro-trattamenti-conformita.js';
 import {
   componiMiscelaDalForm,
+  elMiscela,
+  idMiscela,
   tipoLavoroETrattamento
 } from './registro-trattamenti-lavoro.js';
 import { testoDoseDaEtichetta, valutaTrattamentoPianificato } from './semaforo-etichetta-pianificazione.js';
@@ -28,14 +30,16 @@ let leggiContestoRegistrato = null;
 let timerSemaforo = null;
 let cacheSemaforo = null;
 let attesaSemaforoMs = 400;
-const CAMPI_CHE_NON_RICALCOLANO = new Set(['lavoro-nome', 'lavoro-note']);
+function campiCheNonRicalcolano() {
+  return new Set([idMiscela('nomeEntita'), idMiscela('note')].filter(Boolean));
+}
 
 function dataCampoSemaforo() {
-  return document.getElementById('lavoro-data-inizio')?.value || '';
+  return elMiscela('data')?.value || '';
 }
 
 function chiaveCacheSemaforo() {
-  const terreno = document.getElementById('lavoro-terreno')?.value || '';
+  const terreno = elMiscela('terreno')?.value || '';
   return terreno + '|' + dataCampoSemaforo();
 }
 
@@ -48,7 +52,7 @@ function esc(value) {
 }
 
 function nomeTipoLavoro() {
-  const sel = document.getElementById('lavoro-tipo-lavoro');
+  const sel = elMiscela('tipoLavoro');
   if (!sel || sel.selectedIndex < 0) return '';
   return sel.options[sel.selectedIndex].text || sel.value || '';
 }
@@ -106,12 +110,12 @@ export function mostraNotaPassaggioNonRegistrato({
 }
 
 function lavoroCompletatoNelForm() {
-  const stato = String(document.getElementById('lavoro-stato')?.value || '').toLowerCase();
+  const stato = String(elMiscela('stato')?.value || '').toLowerCase();
   return stato === 'completato' || stato === 'completato_da_approvare';
 }
 
 function scriviNotaPassaggio(visibile) {
-  const nota = document.getElementById('lavoro-nota-passaggio');
+  const nota = elMiscela('notaPassaggio');
   if (!nota) return;
   if (!visibile) {
     nota.hidden = true;
@@ -133,21 +137,21 @@ function scriviNotaDaContesto(ctx) {
     dataLavoro: dataCampoSemaforo() || (ctx && ctx.data) || '',
     precedenti: (ctx && ctx.precedenti) || [],
     oggi: (ctx && ctx.oggi) || new Date(),
-    lavoroId: document.getElementById('lavoro-id')?.value || (ctx && ctx.lavoroId) || '',
+    lavoroId: elMiscela('idEntita')?.value || (ctx && ctx.lavoroId) || '',
     lavoroCompletato: lavoroCompletatoNelForm()
   }));
 }
 
 function nascondiBanner() {
-  const banner = document.getElementById('lavoro-semaforo-banner');
+  const banner = elMiscela('semaforoBanner');
   if (!banner) return;
   banner.hidden = true;
   banner.innerHTML = '';
-  const principale = document.getElementById('lavoro-semaforo-riga');
+  const principale = elMiscela('semaforoRiga');
   if (principale) principale.innerHTML = '';
-  const dose = document.getElementById('lavoro-dose-etichetta');
+  const dose = elMiscela('doseEtichetta');
   if (dose) dose.textContent = '';
-  document.querySelectorAll('#tbody-miscela-lavoro .lavoro-semaforo-pallino, #tbody-miscela-lavoro .lavoro-dose-etichetta-extra, #tbody-miscela-lavoro .lavoro-etichetta-meta-extra').forEach((el) => {
+  document.querySelectorAll('#' + idMiscela('tbody') + ' .lavoro-semaforo-pallino, #' + idMiscela('tbody') + ' .lavoro-dose-etichetta-extra, #' + idMiscela('tbody') + ' .lavoro-etichetta-meta-extra').forEach((el) => {
     el.innerHTML = '';
     el.textContent = '';
   });
@@ -231,14 +235,14 @@ function doseDaRigaMiscela(riga) {
 
 /** Toglie il risultato vecchio e mostra «in controllo…» finché arriva il nuovo. */
 function mostraSemaforoInControllo() {
-  const banner = document.getElementById('lavoro-semaforo-banner');
+  const banner = elMiscela('semaforoBanner');
   if (banner) {
     banner.hidden = false;
     banner.innerHTML = '<p class="gfv-semaforo-banner-titolo" style="margin:0;padding:8px 10px;color:#555;">In controllo…</p>';
   }
-  const principale = document.getElementById('lavoro-semaforo-riga');
+  const principale = elMiscela('semaforoRiga');
   if (principale) principale.innerHTML = '';
-  document.querySelectorAll('#tbody-miscela-lavoro .lavoro-semaforo-pallino').forEach((el) => {
+  document.querySelectorAll('#' + idMiscela('tbody') + ' .lavoro-semaforo-pallino').forEach((el) => {
     el.innerHTML = '';
   });
 }
@@ -249,14 +253,14 @@ function mostraSemaforoInControllo() {
  */
 export async function aggiornaSemaforoPianificazione(ctx = {}) {
   const seq = ++bannerSeq;
-  const banner = document.getElementById('lavoro-semaforo-banner');
+  const banner = elMiscela('semaforoBanner');
   if (!tipoLavoroETrattamento(nomeTipoLavoro())) {
     nascondiBanner();
     scriviNotaPassaggio(false);
     return null;
   }
   scriviNotaDaContesto(ctx);
-  const terreno = (ctx.terreni || []).find((t) => t && t.id === (document.getElementById('lavoro-terreno')?.value || ctx.terrenoId));
+  const terreno = (ctx.terreni || []).find((t) => t && t.id === (elMiscela('terreno')?.value || ctx.terrenoId));
   const ettari = terreno && terreno.superficie != null ? Number(terreno.superficie) : null;
   const miscela = componiMiscelaDalForm(Number.isFinite(ettari) ? ettari : null, ctx.attrezzo || null);
   const anagrafica = Array.isArray(ctx.prodotti) ? ctx.prodotti : [];
@@ -270,18 +274,18 @@ export async function aggiornaSemaforoPianificazione(ctx = {}) {
   if (seq !== bannerSeq) return null;
   const legami = legamiScheda(pacchetto, anagraficaDi);
   const coltura = ctx.specie || '';
-  const nomeLibero = document.getElementById('lavoro-miscela-nome')?.value?.trim() || '';
-  const idProdotto = document.getElementById('lavoro-miscela-prodotto')?.value || '';
+  const nomeLibero = elMiscela('nome')?.value?.trim() || '';
+  const idProdotto = elMiscela('prodotto')?.value || '';
   const haPrincipale = !!(nomeLibero || idProdotto);
   const prodottiBozza = miscela.prodotti || [];
-  const selectPrincipale = document.getElementById('lavoro-miscela-avversita');
+  const selectPrincipale = elMiscela('avversita');
   riempiTendinaAvversita(
     selectPrincipale,
     haPrincipale ? legami.schedaPerRiga(prodottiBozza[0]) : null,
     coltura,
     legami.vocabolario
   );
-  const extra = Array.from(document.querySelectorAll('#tbody-miscela-lavoro tr[data-extra]'));
+  const extra = Array.from(document.querySelectorAll('#' + idMiscela('tbody') + ' tr[data-extra]'));
   extra.forEach((tr, index) => {
     const riga = prodottiBozza[haPrincipale ? index + 1 : index];
     riempiTendinaAvversita(
@@ -294,10 +298,10 @@ export async function aggiornaSemaforoPianificazione(ctx = {}) {
   const miscelaValutata = componiMiscelaDalForm(Number.isFinite(ettari) ? ettari : null, ctx.attrezzo || null);
   const esito = valutaTrattamentoPianificato({
     miscela: miscelaValutata,
-    data: document.getElementById('lavoro-data-inizio')?.value || ctx.data,
-    terrenoId: document.getElementById('lavoro-terreno')?.value || ctx.terrenoId || null,
+    data: elMiscela('data')?.value || ctx.data,
+    terrenoId: elMiscela('terreno')?.value || ctx.terrenoId || null,
     specie: ctx.specie || '',
-    lavoroId: document.getElementById('lavoro-id')?.value || ctx.lavoroId || '',
+    lavoroId: elMiscela('idEntita')?.value || ctx.lavoroId || '',
     precedenti: ctx.precedenti || [],
     legami,
     oggi: ctx.oggi || new Date(),
@@ -313,14 +317,14 @@ export async function aggiornaSemaforoPianificazione(ctx = {}) {
   const principale = haPrincipale ? ((miscelaValutata.prodotti && miscelaValutata.prodotti[0]) || null) : null;
   const schedaPrincipale = principale ? legami.schedaPerRiga(principale) : null;
   scriviDose(
-    document.getElementById('lavoro-dose-etichetta'),
+    elMiscela('doseEtichetta'),
     schedaPrincipale,
     coltura,
     selectPrincipale ? selectPrincipale.value : '',
     doseDaRigaMiscela(principale),
     principale && esito.perRiga[0] ? esito.perRiga[0].esito : null
   );
-  const pallino = document.getElementById('lavoro-semaforo-riga');
+  const pallino = elMiscela('semaforoRiga');
   if (pallino) {
     pallino.innerHTML = haPrincipale && esito.perRiga[0]
       ? htmlSemaforoConformita(esito.perRiga[0].esito, { taglia: 'riga' })
@@ -432,12 +436,12 @@ export function chiediSemaforoPianificazione(opzioni = {}) {
 export function collegaSemaforoPianificazione(leggiContesto, opzioni = {}) {
   leggiContestoRegistrato = leggiContesto;
   if (opzioni && opzioni.attesaMs != null) attesaSemaforoMs = opzioni.attesaMs;
-  const form = document.getElementById('lavoro-form');
+  const form = elMiscela('form');
   if (!form || form.dataset.semaforoPianificazione === '1') return;
   form.dataset.semaforoPianificazione = '1';
   const suEvento = (evento) => {
     const id = evento && evento.target && evento.target.id;
-    if (CAMPI_CHE_NON_RICALCOLANO.has(id)) return;
+    if (campiCheNonRicalcolano().has(id)) return;
     programmaSemaforo(false);
   };
   form.addEventListener('input', suEvento);
@@ -445,6 +449,6 @@ export function collegaSemaforoPianificazione(leggiContesto, opzioni = {}) {
   form.addEventListener('click', (evento) => {
     const nodo = evento.target;
     if (!nodo || !nodo.closest) return;
-    if (nodo.closest('#btn-miscela-aggiungi, .miscela-togli')) programmaSemaforo(false);
+    if (nodo.closest('#' + idMiscela('btnAggiungi') + ', .miscela-togli')) programmaSemaforo(false);
   });
 }

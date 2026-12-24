@@ -37,6 +37,12 @@ import {
 } from '../../shared/js/avviso-carenza-raccolta.js';
 import { risolviColturaDaTerreno, isAttivitaSolaLettura, MESSAGGIO_SOLA_LETTURA } from '../../shared/js/storico-sola-lettura.js';
 import {
+    aggiornaMiscelaDiario,
+    impostaLavoroCollegatoMiscela,
+    miscelaAttivitaPerSalvataggio,
+    ripristinaMiscelaDiario
+} from './attivita-miscela.js';
+import {
     confermaSalvataggioMezzoInUso,
     mezzoGiaDellEntitaInModifica,
     isMezzoInUso,
@@ -627,6 +633,7 @@ export async function openAttivitaModal(params) {
         const categorieDaUsare = categorieCaricate && Array.isArray(categorieCaricate) ? [...categorieCaricate] : null;
         
         form.reset();
+        impostaLavoroCollegatoMiscela(null);
         
         // Reset esplicito dei dropdown categoria e coltura (ma NON categoria principale lavoro)
         const categoriaSelect = document.getElementById('attivita-coltura-categoria');
@@ -754,6 +761,7 @@ export async function openAttivitaModal(params) {
         // Carica dati attività
         const attivita = filteredAttivita.find(a => a.id === attivitaId);
         if (attivita) {
+            impostaLavoroCollegatoMiscela(attivita.lavoroId);
             document.getElementById('attivita-data').value = attivita.data || '';
             {
                 const terrenoSelectEdit = document.getElementById('attivita-terreno');
@@ -953,6 +961,13 @@ export async function openAttivitaModal(params) {
     installaCampoVolumeIrrigazione(CAMPO_VOLUME_IRRIGAZIONE_ATTIVITA);
     modal.classList.add('active');
     aggiornaAvvisoCarenzaAttivitaOra();
+    const attivitaAperta = attivitaId
+        ? (filteredAttivita || []).find((a) => a.id === attivitaId)
+        : null;
+    ripristinaMiscelaDiario(attivitaAperta).catch((err) => {
+        console.warn('[ATTIVITA] miscela', err);
+        aggiornaMiscelaDiario();
+    });
 }
 
 // ============================================
@@ -1255,6 +1270,33 @@ export async function handleSaveAttivita(params) {
         updatedAt: serverTimestamp(),
         ...volumeIrrigazione.campi
     };
+
+    const miscelaSalvata = await miscelaAttivitaPerSalvataggio({
+        terreni,
+        terrenoId,
+        data,
+        tipoLavoro,
+        attrezzoId: hasParcoMacchineModule ? (document.getElementById('attivita-attrezzo')?.value || null) : null,
+        attivitaOriginale: recordAttivita,
+        lavoroId: (recordAttivita && recordAttivita.lavoroId) || (isContoTerziMode ? lavoroId : null)
+    });
+    if (miscelaSalvata.annullato) return;
+    if (!miscelaSalvata.conserva) {
+        if (miscelaSalvata.miscela) {
+            attivitaData.miscelaPrevista = miscelaSalvata.miscela;
+            attivitaData.registroAvvisi = miscelaSalvata.avvisi;
+            if (miscelaSalvata.conformita) {
+                attivitaData.conformitaPianificazione = {
+                    colore: miscelaSalvata.conformita.colore || null,
+                    confermatoIl: miscelaSalvata.confermatoIl || null
+                };
+            }
+        } else if (currentAttivitaId && miscelaSalvata.sezioneAttiva) {
+            attivitaData.miscelaPrevista = deleteField();
+            attivitaData.registroAvvisi = deleteField();
+            attivitaData.conformitaPianificazione = deleteField();
+        }
+    }
     
     // Aggiungi campi Conto Terzi se modalità attiva
     if (isContoTerziMode) {
