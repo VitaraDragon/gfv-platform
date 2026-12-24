@@ -658,7 +658,7 @@
 
     <div id="manodopera-migrazione-spinner" hidden style="position:fixed;inset:0;background:rgba(255,255,255,.72);z-index:1200;align-items:center;justify-content:center;">
         <div style="background:#fff;border:1px solid #ddd;border-radius:8px;padding:18px 22px;box-shadow:0 8px 24px rgba(0,0,0,.08);">
-            Migrazione dati Manodopera in corso…
+            Sto sistemando i dati dei lavori…
         </div>
     </div>
     <div id="abbonamento-confirm-overlay" class="abbonamento-confirm-overlay variant-default" aria-hidden="true">
@@ -734,12 +734,30 @@
         import {
             allineaDatiManodopera,
             contaLavoriApertiTenant,
+            leggiStatoAllineamentoManodopera,
             messaggioLavoriAperti
         } from '../services/manodopera-migrazione-service.js';
         import {
             formatToastMigrazione,
             SOGLIA_SPINNER_MIGRAZIONE
         } from '../services/manodopera-migrazione-logic.js';
+        import {
+            servePropostaRinnovo,
+            scegliRinnovo,
+            passoSuccessivoDopoScelta,
+            testoPopupRinnovo,
+            testoPopupStorico,
+            pacchettoComprendeManodopera,
+            TITOLO_POPUP_RINNOVO,
+            TITOLO_POPUP_STORICO,
+            ETICHETTA_CONTINUA_SENZA,
+            ETICHETTA_SPOSTA_STORICO,
+            ETICHETTA_ANNULLA,
+            MESSAGGIO_PAGAMENTO_NON_APERTO,
+            SCELTA_RINNOVA,
+            SCELTA_CONTINUA_SENZA,
+            SCELTA_CHIUSURA
+        } from '../utils/abbonamento-rinnovo-flow.js';
 
         const app = getAppInstance();
         const auth = getAuthInstance();
@@ -757,6 +775,8 @@
         let activeBundles = [];
         let moduliOsservatiInPagina = null;
         let disattivazioneConfermata = false;
+        let flussoRinnovoGestitoInQuestaVisita = false;
+        let allineaManodoperaUiInCorso = null;
 
         function refreshModuleAccessFromTenant() {
             if (!currentTenantData) {
@@ -910,10 +930,193 @@
             el.style.display = on ? 'flex' : 'none';
         }
 
-        async function allineaManodoperaUi() {
+        function attendiDisegnoAbbonamento() {
+            return new Promise(function(resolve) {
+                requestAnimationFrame(function() {
+                    requestAnimationFrame(resolve);
+                });
+            });
+        }
+
+        async function ricaricaEDisegnaAbbonamento() {
+            await loadTenantData();
+            refreshSubscriptionUi();
+            await attendiDisegnoAbbonamento();
+            await allineaManodoperaUi();
+        }
+
+        function manodoperaOsservataPrimaInPagina() {
+            if (moduliOsservatiInPagina === true) return true;
+            if (moduliOsservatiInPagina === false) return false;
+            return !!(currentTenantData && currentTenantData.manodoperaModuloOsservato === true);
+        }
+
+        function trovaAddonManodoperaRiattivabile() {
+            const revoked = listRevokedPendingAddons();
+            const modulo = revoked.find(function(item) {
+                return item && item.type === 'module' && item.id === 'manodopera';
+            });
+            if (modulo) return { id: modulo.id, type: 'module', record: modulo.record };
+            const pacchetto = revoked.find(function(item) {
+                return item && item.type === 'bundle' && pacchettoComprendeManodopera(item.id);
+            });
+            if (pacchetto) return { id: pacchetto.id, type: 'bundle', record: pacchetto.record };
+            return null;
+        }
+
+        function trovaPacchettoManodoperaRimasto() {
+            const addons = (currentTenantData && currentTenantData.stripeAddons) || {};
+            const ids = Object.keys(addons);
+            for (let i = 0; i < ids.length; i += 1) {
+                const id = ids[i];
+                const rec = addons[id];
+                if (rec && rec.type === 'bundle' && pacchettoComprendeManodopera(id)) {
+                    return id;
+                }
+            }
+            return null;
+        }
+
+        function nomeVisibilePerRinnovo(addonRiattivabile, pacchettoRiconoscibile) {
+            if (addonRiattivabile && addonRiattivabile.type === 'bundle') {
+                const bundle = BUNDLES.find(function(b) { return b.id === addonRiattivabile.id; });
+                return { nome: bundle ? bundle.name : null, tipo: 'pacchetto' };
+            }
+            if (addonRiattivabile && addonRiattivabile.id === 'manodopera') {
+                const mod = getModuleConfig('manodopera');
+                return { nome: mod ? mod.name : 'Manodopera', tipo: 'modulo' };
+            }
+            if (pacchettoRiconoscibile) {
+                const bundle = BUNDLES.find(function(b) { return b.id === pacchettoRiconoscibile; });
+                return { nome: bundle ? bundle.name : null, tipo: 'pacchetto' };
+            }
+            return { nome: null, tipo: null };
+        }
+
+        async function eseguiSpostamentoStoricoManodopera(onBeforeWrite) {
+            const report = await allineaDatiManodopera(currentTenantId, false, {
+                previousEffective: true,
+                confermaLavoriAperti: true,
+                onBeforeWrite: onBeforeWrite
+            });
+            const toast = formatToastMigrazione(report);
+            if (toast) {
+                showAlert(toast, report && report.errori > 0 ? 'error' : 'success', 12000);
+            }
+            const allineato = report && !report.needsConfirm && (report.errori || 0) === 0;
+            if (allineato) moduliOsservatiInPagina = false;
+            return report;
+        }
+
+        async function riattivaAddonDaRinnovo(scelta) {
+            const reactivateFn = getHttpsCallable('reactivateStripeAddon');
+            await reactivateFn({
+                tenantId: currentTenantId,
+                addonId: scelta.catalogId,
+                addonType: scelta.addonType || scelta.checkoutType
+            });
+            clearCurrentTenantCache();
+            await loadTenantData();
+            refreshSubscriptionUi();
+            notifyClientModulesChanged();
+        }
+
+        async function gestisciPropostaRinnovoManodopera(stato, onBeforeWrite) {
+            const addonRiattivabile = trovaAddonManodoperaRiattivabile();
+            const pacchettoRiconoscibile = trovaPacchettoManodoperaRimasto();
+            const piano = resolvePlanIdFromTenant(currentTenantData);
+            const sceltaRinnovo = scegliRinnovo({
+                piano: piano,
+                addonRiattivabile: addonRiattivabile,
+                pacchettoRiconoscibile: pacchettoRiconoscibile
+            });
+            const nomeInfo = nomeVisibilePerRinnovo(addonRiattivabile, pacchettoRiconoscibile);
+            const rec = addonRiattivabile && addonRiattivabile.record;
+            const finoA = rec && (rec.deactivatesAt || rec.periodEnd);
+            const testo = testoPopupRinnovo({
+                nomeAbbonamento: nomeInfo.nome,
+                tipoNome: nomeInfo.tipo,
+                riattivabile: sceltaRinnovo.azione === 'riattiva',
+                messaggioRiattivazione: sceltaRinnovo.azione === 'riattiva'
+                    ? reactivationPolicyMessage(finoA)
+                    : '',
+                servePianoBase: piano === 'free' && sceltaRinnovo.azione !== 'riattiva'
+            });
+            const scelta = await showConfirmDialog({
+                title: TITOLO_POPUP_RINNOVO,
+                icon: '👷',
+                variant: 'default',
+                confirmLabel: sceltaRinnovo.etichettaPulsante,
+                cancelLabel: ETICHETTA_CONTINUA_SENZA,
+                confirmValue: SCELTA_RINNOVA,
+                cancelValue: SCELTA_CONTINUA_SENZA,
+                dismissValue: SCELTA_CHIUSURA,
+                bodyHtml: '<p class="confirm-lead">' + escapeConfirmHtml(testo) + '</p>'
+            });
+            const passo = passoSuccessivoDopoScelta(scelta);
+            if (passo === 'ferma') {
+                flussoRinnovoGestitoInQuestaVisita = true;
+                return;
+            }
+            if (passo === 'pagamento') {
+                flussoRinnovoGestitoInQuestaVisita = true;
+                try {
+                    if (sceltaRinnovo.azione === 'riattiva') {
+                        await riattivaAddonDaRinnovo(sceltaRinnovo);
+                        flussoRinnovoGestitoInQuestaVisita = false;
+                        await allineaDatiDopoRinnovoRiuscito(onBeforeWrite);
+                    } else {
+                        await startStripeCheckout(sceltaRinnovo.checkoutType, sceltaRinnovo.catalogId);
+                    }
+                } catch (err) {
+                    console.error('[abbonamento-rinnovo]', err);
+                    showAlert(MESSAGGIO_PAGAMENTO_NON_APERTO, 'error');
+                }
+                return;
+            }
+            const lavoriAperti = stato && stato.lavoriAperti ? stato.lavoriAperti : 0;
+            const testoStorico = testoPopupStorico(
+                lavoriAperti,
+                (stato && stato.messaggio) || messaggioLavoriAperti(lavoriAperti)
+            );
+            const confermaStorico = await showConfirmDialog({
+                title: TITOLO_POPUP_STORICO,
+                icon: '📒',
+                variant: 'danger',
+                confirmLabel: ETICHETTA_SPOSTA_STORICO,
+                cancelLabel: ETICHETTA_ANNULLA,
+                bodyHtml: '<p class="confirm-lead">' + escapeConfirmHtml(testoStorico) + '</p>'
+            });
+            if (!confermaStorico) {
+                flussoRinnovoGestitoInQuestaVisita = true;
+                return;
+            }
+            await eseguiSpostamentoStoricoManodopera(onBeforeWrite);
+            flussoRinnovoGestitoInQuestaVisita = true;
+        }
+
+        async function allineaDatiDopoRinnovoRiuscito(onBeforeWrite) {
+            const now = effectiveModules.includes('manodopera');
+            if (!now) return;
+            const previous = moduliOsservatiInPagina;
+            const report = await allineaDatiManodopera(currentTenantId, now, {
+                previousEffective: previous === null ? undefined : previous,
+                confermaLavoriAperti: false,
+                onBeforeWrite: onBeforeWrite
+            });
+            const toast = formatToastMigrazione(report);
+            if (toast) {
+                showAlert(toast, report && report.errori > 0 ? 'error' : 'success', 12000);
+            }
+            const allineato = report && !report.needsConfirm && (report.errori || 0) === 0;
+            if (allineato) moduliOsservatiInPagina = now;
+        }
+
+        async function eseguiAllineaManodoperaUi() {
             if (!currentTenantId) return;
             const now = effectiveModules.includes('manodopera');
             const previous = moduliOsservatiInPagina;
+            const disattivazioneFattaOra = disattivazioneConfermata === true;
             let spinnerOn = false;
             const onBeforeWrite = function(info) {
                 if (info && info.documenti >= SOGLIA_SPINNER_MIGRAZIONE) {
@@ -922,9 +1125,31 @@
                 }
             };
             try {
+                if (
+                    flussoRinnovoGestitoInQuestaVisita &&
+                    !now &&
+                    !disattivazioneFattaOra
+                ) {
+                    return;
+                }
+                const osservataPrima = manodoperaOsservataPrimaInPagina();
+                if (servePropostaRinnovo({
+                    manodoperaAttivaOra: now,
+                    manodoperaOsservataPrima: osservataPrima,
+                    disattivazioneFattaOraDallUtente: disattivazioneFattaOra,
+                    giaGestitoInQuestaVisita: flussoRinnovoGestitoInQuestaVisita
+                })) {
+                    const stato = await leggiStatoAllineamentoManodopera(currentTenantId, now, {
+                        previousEffective: previous === null ? undefined : previous
+                    });
+                    if (stato && stato.disattivazioneInSospeso) {
+                        await gestisciPropostaRinnovoManodopera(stato, onBeforeWrite);
+                        return;
+                    }
+                }
                 let report = await allineaDatiManodopera(currentTenantId, now, {
                     previousEffective: previous === null ? undefined : previous,
-                    confermaLavoriAperti: disattivazioneConfermata === true,
+                    confermaLavoriAperti: disattivazioneFattaOra,
                     onBeforeWrite: onBeforeWrite
                 });
                 if (report && report.needsConfirm) {
@@ -936,7 +1161,10 @@
                         cancelLabel: 'Annulla',
                         bodyHtml: '<p class="confirm-lead">' + escapeConfirmHtml(report.messaggio || messaggioLavoriAperti(report.lavoriAperti)) + '</p>'
                     });
-                    if (!ok) return;
+                    if (!ok) {
+                        flussoRinnovoGestitoInQuestaVisita = true;
+                        return;
+                    }
                     report = await allineaDatiManodopera(currentTenantId, now, {
                         previousEffective: true,
                         confermaLavoriAperti: true,
@@ -951,11 +1179,19 @@
                 if (allineato) moduliOsservatiInPagina = now;
             } catch (err) {
                 console.error('[manodopera-migrazione]', err);
-                showAlert('Migrazione dati Manodopera non completata. Puoi riprovare.', 'error');
+                showAlert('Non sono riuscito a sistemare i dati dei lavori. Puoi riprovare.', 'error');
             } finally {
                 disattivazioneConfermata = false;
                 if (spinnerOn) mostraSpinnerMigrazione(false);
             }
+        }
+
+        function allineaManodoperaUi() {
+            if (allineaManodoperaUiInCorso) return allineaManodoperaUiInCorso;
+            allineaManodoperaUiInCorso = eseguiAllineaManodoperaUi().finally(function() {
+                allineaManodoperaUiInCorso = null;
+            });
+            return allineaManodoperaUiInCorso;
         }
 
         function billingPriceHtml(monthly, options = {}) {
@@ -1075,6 +1311,8 @@
                 await handleCheckoutReturn();
 
                 refreshSubscriptionUi();
+                await attendiDisegnoAbbonamento();
+                await allineaManodoperaUi();
 
                 if (window.Tony && typeof window.Tony.setContext === 'function') {
                     window.Tony.setContext('dashboard', {
@@ -1185,7 +1423,6 @@
                 
                 // Aggiorna UI piano corrente con dati reali
                 updateCurrentPlanUI(planConfig, currentTenantData);
-                await allineaManodoperaUi();
             } catch (error) {
                 console.error('Errore caricamento tenant:', error);
                 showAlert('Errore caricamento dati tenant: ' + error.message, 'error');
@@ -1824,8 +2061,7 @@
                     addonType: 'bundle'
                 });
                 clearCurrentTenantCache();
-                await loadTenantData();
-                refreshSubscriptionUi();
+                await ricaricaEDisegnaAbbonamento();
 
                 const data = result.data || {};
                 if (data.immediate) {
@@ -1868,8 +2104,7 @@
                     addonType: 'bundle'
                 });
                 clearCurrentTenantCache();
-                await loadTenantData();
-                refreshSubscriptionUi();
+                await ricaricaEDisegnaAbbonamento();
                 showAlert(`Bundle "${bundle.name}" riattivato.`, 'success');
                 notifyClientModulesChanged();
             } catch (error) {
@@ -2020,6 +2255,8 @@
                             console.log('[Abbonamento] Moduli effettivi:', effectiveModules);
                         }
                         refreshSubscriptionUi();
+                        await attendiDisegnoAbbonamento();
+                        await allineaManodoperaUi();
                         showAlert('Prova gratuita attivata per "' + module.name + '".', 'success');
                         notifyClientModulesChanged();
                     } catch (error) {
@@ -2142,8 +2379,7 @@
         async function ricaricaAbbonamentoDopoErrore() {
             try {
                 clearCurrentTenantCache();
-                await loadTenantData();
-                refreshSubscriptionUi();
+                await ricaricaEDisegnaAbbonamento();
             } catch (reloadErr) {
                 console.warn('[Abbonamento] refresh dopo errore disattivazione:', reloadErr);
             }
@@ -2157,8 +2393,7 @@
                 addonType: 'module'
             });
             clearCurrentTenantCache();
-            await loadTenantData();
-            refreshSubscriptionUi();
+            await ricaricaEDisegnaAbbonamento();
 
             const data = (result && result.data) || {};
             function nomeModulo(id) {
@@ -2236,8 +2471,7 @@
                     addonType: 'module'
                 });
                 clearCurrentTenantCache();
-                await loadTenantData();
-                refreshSubscriptionUi();
+                await ricaricaEDisegnaAbbonamento();
                 showAlert(`Modulo "${module.name}" riattivato.`, 'success');
                 notifyClientModulesChanged();
             } catch (error) {
@@ -2247,6 +2481,9 @@
         };
 
         let confirmDialogResolver = null;
+        let confirmDialogConfirmValue = true;
+        let confirmDialogCancelValue = false;
+        let confirmDialogDismissValue = false;
 
         function escapeConfirmHtml(value) {
             return String(value == null ? '' : value)
@@ -2306,6 +2543,15 @@
                 cancelBtn.textContent = options.cancelLabel || 'Annulla';
                 iconEl.textContent = options.icon || (variant === 'danger' ? '⚠️' : variant === 'success' ? '✓' : '💳');
 
+                confirmDialogConfirmValue = Object.prototype.hasOwnProperty.call(options, 'confirmValue')
+                    ? options.confirmValue
+                    : true;
+                confirmDialogCancelValue = Object.prototype.hasOwnProperty.call(options, 'cancelValue')
+                    ? options.cancelValue
+                    : false;
+                confirmDialogDismissValue = Object.prototype.hasOwnProperty.call(options, 'dismissValue')
+                    ? options.dismissValue
+                    : false;
                 confirmDialogResolver = resolve;
                 document.body.style.overflow = 'hidden';
                 cancelBtn.focus();
@@ -2318,14 +2564,14 @@
             const cancelBtn = document.getElementById('abbonamento-confirm-cancel');
             if (!overlay || !confirmBtn || !cancelBtn) return;
 
-            confirmBtn.addEventListener('click', function() { closeConfirmDialog(true); });
-            cancelBtn.addEventListener('click', function() { closeConfirmDialog(false); });
+            confirmBtn.addEventListener('click', function() { closeConfirmDialog(confirmDialogConfirmValue); });
+            cancelBtn.addEventListener('click', function() { closeConfirmDialog(confirmDialogCancelValue); });
             overlay.addEventListener('click', function(event) {
-                if (event.target === overlay) closeConfirmDialog(false);
+                if (event.target === overlay) closeConfirmDialog(confirmDialogDismissValue);
             });
             document.addEventListener('keydown', function(event) {
                 if (event.key === 'Escape' && overlay.classList.contains('is-open')) {
-                    closeConfirmDialog(false);
+                    closeConfirmDialog(confirmDialogDismissValue);
                 }
             });
         })();

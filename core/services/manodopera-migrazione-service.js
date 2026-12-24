@@ -193,6 +193,62 @@ export async function elencoAttivitaSolaLettura(tenantId, options = {}) {
 }
 
 /**
+ * Legge se c'è una disattivazione in sospeso, senza scrivere sul tenant né sui lavori.
+ * Serve a mostrare la proposta di rinnovo prima di qualsiasi spostamento nello storico.
+ *
+ * @param {string} tenantId
+ * @param {boolean} manodoperaAttiva
+ * @param {object} [options]
+ * @param {boolean} [options.previousEffective]
+ * @param {object} [options.io]
+ * @returns {Promise<object>}
+ */
+export async function leggiStatoAllineamentoManodopera(tenantId, manodoperaAttiva, options = {}) {
+  const io = options.io || await createDefaultIo();
+  assertTenant(io, tenantId);
+  const attivo = !!manodoperaAttiva;
+  let previous = options.previousEffective;
+  if (typeof previous !== 'boolean') {
+    const tenant = await io.getTenant(tenantId);
+    if (tenant && typeof tenant.manodoperaModuloOsservato === 'boolean') {
+      previous = tenant.manodoperaModuloOsservato;
+    } else {
+      return {
+        baseline: true,
+        manodoperaAttiva: attivo,
+        disattivazioneInSospeso: false
+      };
+    }
+  }
+  const direzione = direzioneManodopera(previous, attivo);
+  if (!direzione) {
+    return {
+      unchanged: true,
+      manodoperaAttiva: attivo,
+      disattivazioneInSospeso: false
+    };
+  }
+  if (direzione === 'disattivazione') {
+    const lavori = await io.list('lavori', tenantId);
+    const aperti = contaLavoriAperti(lavori);
+    return {
+      disattivazioneInSospeso: true,
+      lavoriAperti: aperti,
+      messaggio: messaggioLavoriAperti(aperti),
+      direzione,
+      previousEffective: previous,
+      manodoperaAttiva: attivo
+    };
+  }
+  return {
+    attivazioneInSospeso: true,
+    direzione,
+    disattivazioneInSospeso: false,
+    manodoperaAttiva: attivo
+  };
+}
+
+/**
  * Allinea i dati allo stato effettivo di Manodopera.
  * Se manca l'osservazione precedente e non viene passata, registra solo la baseline
  * (i tenant che hanno già il modulo non vengono rimigrati).
