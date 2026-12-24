@@ -1110,6 +1110,22 @@ class TonyService {
   }
 
   /**
+   * Errore 4xx dello stream: la risposta è stata rifiutata, lo stream funziona.
+   * Non richiamare tonyAsk e non disabilitare SSE in sessione.
+   * @param {unknown} err
+   * @returns {boolean}
+   */
+  _isStreamClientErrorNoFallback(err) {
+    const status = err && (err.httpStatus != null ? err.httpStatus : err.status);
+    const statusNum = typeof status === 'number' ? status : Number(status);
+    if (Number.isFinite(statusNum) && statusNum >= 400 && statusNum < 500) return true;
+    const msg = String((err && err.message) || '');
+    if (/Errore chiamata Gemini: 4\d{2}/.test(msg)) return true;
+    if (/tonyAskStream HTTP 4\d{2}/.test(msg)) return true;
+    return false;
+  }
+
+  /**
    * @param {{ message: string, context: object, history: object[], onChunk?: (delta: string) => void }} payload
    * @returns {Promise<{ text: string, command: object|null }>}
    */
@@ -1178,7 +1194,9 @@ class TonyService {
         const errBody = await res.json();
         if (errBody && errBody.error) errMsg = String(errBody.error);
       } catch (_) {}
-      throw new Error(errMsg);
+      const httpErr = new Error(errMsg);
+      httpErr.httpStatus = res.status;
+      throw httpErr;
     }
 
     const contentType = res.headers.get('content-type') || '';
@@ -1847,6 +1865,9 @@ class TonyService {
       try {
         return await this._askStreamViaCallable(userPrompt, opts);
       } catch (streamErr) {
+        if (this._isStreamClientErrorNoFallback(streamErr)) {
+          throw streamErr;
+        }
         this._markStreamDisabled(streamErr && streamErr.message);
         console.warn('[Tony] tonyAskStream fallito, fallback ask():', streamErr && streamErr.message);
         return await this._askStreamCallableFallback(userPrompt, opts);
