@@ -144,6 +144,52 @@ tr.gfv-row-alert--yellow,
   gap: 4px;
 }
 
+#lavoro-miscela-section,
+#attivita-miscela-section {
+  margin-bottom: 20px;
+}
+
+#lavoro-miscela-section .form-row,
+#attivita-miscela-section .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+#lavoro-semaforo-banner .gfv-semaforo-banner,
+#attivita-semaforo-banner .gfv-semaforo-banner {
+  width: 100%;
+}
+
+#lavoro-nota-passaggio,
+#attivita-nota-passaggio {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #555;
+}
+
+#lavoro-semaforo-riga,
+#attivita-semaforo-riga {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+#lavoro-dose-etichetta,
+#attivita-dose-etichetta {
+  color: #555;
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+
+@media (max-width: 768px) {
+  #lavoro-miscela-section .form-row,
+  #attivita-miscela-section .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gfv-semaforo--pulse {
     animation: none;

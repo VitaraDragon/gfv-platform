@@ -10,6 +10,7 @@
     <link rel="manifest" href="../manifest.json">
     <meta name="theme-color" content="#2E8B57">
     <link rel="stylesheet" href="styles/responsive-standalone.css">
+    <link rel="stylesheet" href="styles/manodopera-semaforo.css">
     <style>
         * {
             margin: 0;
@@ -381,12 +382,17 @@
         .modal-content {
             background: white;
             border-radius: 12px;
-            width: 100%;
+            width: 90%;
             max-width: 700px;
             max-height: 90vh;
             overflow-y: auto;
             box-shadow: 0 10px 40px rgba(0,0,0,0.3);
             padding: 0;
+        }
+
+        #attivita-modal .modal-content {
+            width: 90%;
+            max-width: 700px;
         }
         
         /* Padding per il contenuto del modal (escluso header) */

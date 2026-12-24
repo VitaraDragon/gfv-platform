@@ -33,6 +33,7 @@ import {
 import {
   legamiScheda,
   parolaConformita,
+  PAROLA_DA_COMPILARE,
   PAROLA_SENZA_SCHEDA
 } from '../shared/js/registro-trattamenti-conformita.js';
 import { leggiRegistroUnico } from '../modules/trattamenti/services/registro-unico-lettura.js';
@@ -191,6 +192,7 @@ describe('aggregazione registro unico', () => {
     expect(righe[0].terrenoNome).toBe('Nord');
     expect(righe[0].haRecord).toBe(false);
     expect(righe[0].fase3).toEqual({});
+    expect(parolaConformita(righe[0].conformita)).toBe(PAROLA_DA_COMPILARE);
   });
 
   it('non modifica i dati in ingresso', () => {
@@ -608,6 +610,42 @@ describe('schede, acqua e dettaglio hub', () => {
     expect(html).toContain('fino al 20/01/2027');
     expect(html).not.toContain('30 giorni');
     expect(html).not.toContain('22/01/2027');
+  });
+
+  it('terreno Trebbiano senza vigneto: carenza Hub 28 giorni da vite da vino', () => {
+    const [riga] = aggregaRegistroUnico({
+      categoriaPerNomeTipo: CATEGORIE,
+      terreni: [{ id: 't-collina', nome: 'Collina', coltura: 'Trebbiano', colturaCategoria: 'Vite', superficie: 3 }],
+      attivita: [{
+        id: 'a-collina',
+        tipoLavoro: 'Trattamento',
+        terrenoId: 't-collina',
+        data: '2026-12-23',
+        note: 'Prova Collina',
+        miscelaPrevista: {
+          prodotti: [{
+            nome: 'FOLPAN® GOLD',
+            numeroRegistrazioneLetto: '012878',
+            riferimentoRiga: { nomeProdotto: 'FOLPAN® GOLD', numeroRegistrazione: '012878' }
+          }]
+        }
+      }]
+    });
+    expect(riga.colturaScheda).toBe('vite da vino');
+    expect(riga.superficieTrattata).toBe(3);
+    const pacchetto = {
+      schede: new Map([['012878', folpanGold]]),
+      vocabolario,
+      indice: null
+    };
+    const [ricalcolata] = ricalcolaConformitaRegistro([riga], legamiScheda(pacchetto, (item) => item));
+    expect(ricalcolata.giorniCarenza).toBe(28);
+    const html = htmlDettaglioRiga(ricalcolata);
+    expect(html).toContain('28 giorni');
+    expect(html).toContain('3 ha');
+    expect(html).toContain('<dt>Note</dt><dd>Prova Collina</dd>');
+    expect(html).not.toContain('Indica la coltura');
+    expect(parolaConformita(ricalcolata.conformita)).not.toBe(PAROLA_SENZA_SCHEDA);
   });
 
   it('sabato 26 e domenica 27 dicembre restano nel registro', () => {

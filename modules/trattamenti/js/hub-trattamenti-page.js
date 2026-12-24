@@ -7,7 +7,7 @@
 import { mostraModuloDisattivo } from '../../../core/js/module-page-guard.js';
 import { bindReportPeriodo } from '../../report/js/report-periodo-binder.js';
 import { periodoBounds } from '../../report/js/report-periodo.js';
-import { caricaPacchettoPerRighe, htmlCellaAvvisi, legamiScheda } from '../../../shared/js/registro-trattamenti-conformita.js';
+import { caricaPacchettoPerRighe, htmlCellaAvvisi, legamiScheda, PAROLA_DA_COMPILARE } from '../../../shared/js/registro-trattamenti-conformita.js';
 import { dosePerEttaroConUnita, numeroItaliano, quantitaConUnita } from '../../../shared/js/registro-trattamenti.js';
 import { hasModuleAccessFromTenant } from '../../../core/utils/module-access-resolver.js';
 import {
@@ -138,7 +138,7 @@ export function htmlDettaglioRiga(riga) {
     .filter(([chiave]) => String(fase3[chiave] || '').trim())
     .map(([chiave, etichetta]) => '<dt>' + esc(etichetta) + '</dt><dd>' + esc(fase3[chiave]) + '</dd>')
     .join('');
-  const cella = htmlCellaAvvisi(riga.conformita);
+  const cella = htmlCellaConformitaRiga(riga);
   const nomeLavoro = String(riga.lavoroNome || '').trim();
   const collegamento = riga.lavoroId
     ? '<p>Collegato al lavoro: ' + esc(nomeLavoro || riga.tipoLavoro || 'un lavoro') + '</p>'
@@ -161,6 +161,8 @@ export function htmlDettaglioRiga(riga) {
       fatti.push('<dt>Carenza</dt><dd>' + esc(giorni) + ' giorni' + (fino ? ' · fino al ' + esc(fino) : '') + '</dd>');
     }
   }
+  const note = String(riga.note || '').trim();
+  if (note) fatti.push('<dt>Note</dt><dd>' + esc(note) + '</dd>');
   return '<h3>' + esc(titolo) + '</h3>'
     + '<p>' + (cella && cella.html ? cella.html : '') + '</p>'
     + '<dl class="registro-dettaglio-fatti">'
@@ -234,8 +236,26 @@ function htmlAzioniRiga(riga) {
     + htmlAzioneCompila(riga);
 }
 
+function rigaHubDaCompilare(riga) {
+  if (!riga) return false;
+  if (riga.fonte !== 'attivita' && riga.fonte !== 'lavoro') return false;
+  if (riga.haRecord === true) return false;
+  const prodotti = Array.isArray(riga.prodotti) ? riga.prodotti.filter(Boolean) : [];
+  return prodotti.length === 0;
+}
+
+function htmlCellaConformitaRiga(riga) {
+  if (rigaHubDaCompilare(riga)) {
+    return htmlCellaAvvisi({
+      colore: 'grigio',
+      motivi: [{ codice: 'da_compilare', colore: 'grigio', testo: PAROLA_DA_COMPILARE }]
+    });
+  }
+  return htmlCellaAvvisi(riga && riga.conformita);
+}
+
 export function htmlRiga(riga) {
-  const cella = htmlCellaAvvisi(riga.conformita);
+  const cella = htmlCellaConformitaRiga(riga);
   const classe = cella && cella.rowClass ? ' class="' + esc(cella.rowClass) + '"' : '';
   return '<tr' + classe + '>'
     + '<td>' + esc(dataVisibile(riga.data)) + '</td>'
@@ -250,7 +270,7 @@ export function htmlRiga(riga) {
 }
 
 export function htmlScheda(riga) {
-  const cella = htmlCellaAvvisi(riga.conformita);
+  const cella = htmlCellaConformitaRiga(riga);
   return '<article class="registro-scheda">'
     + '<header><strong>' + esc(dataVisibile(riga.data)) + '</strong> · ' + esc(testoOTrattino(riga.coltura)) + '</header>'
     + '<p>' + esc(testoOTrattino(riga.terrenoNome)) + htmlNomeLavoroSotto(riga) + '</p>'

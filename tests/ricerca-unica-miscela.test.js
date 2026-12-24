@@ -13,8 +13,10 @@ import {
   cercaProdottiElencoMinistero,
   cercaProdottiSuggerimenti,
   cercaProdottiUnificata,
+  filtraProdottiSelezionabiliMiscela,
   gradoPrefissoSuggerimento,
-  parolaCoincideNelNome
+  parolaCoincideNelNome,
+  prodottoSelezionabileMiscela
 } from '../shared/js/registro-trattamenti-conformita.js';
 import {
   caricaSchedaEtichetta,
@@ -78,6 +80,24 @@ describe('ricerca unica sui dati veri', () => {
     const nomi = hits.map((p) => String(p.nome_prodotto || '').toUpperCase());
     expect(nomi.some((n) => n.includes('KARATHANE'))).toBe(true);
     expect(hits.some((p) => numeroFileEtichetta(p.numero_registrazione) === '016273')).toBe(false);
+  });
+
+  it('nella miscela i revocati e gli scaduti non restano selezionabili', () => {
+    const tutti = cercaProdottiUnificata('karat', indiceRaw, elencoRaw);
+    expect(tutti.some((p) => classificaStatoAmministrativo(p.stato) === 'revocato')).toBe(true);
+    const scelti = cercaProdottiUnificata('karat', indiceRaw, elencoRaw, {
+      soloSelezionabili: true,
+      dataTrattamento: '2026-12-24'
+    });
+    expect(scelti.every((p) => prodottoSelezionabileMiscela(p, '2026-12-24'))).toBe(true);
+    expect(scelti.some((p) => classificaStatoAmministrativo(p.stato) === 'revocato')).toBe(false);
+    const suggeriti = cercaProdottiSuggerimenti('karat', indiceRaw, elencoRaw, {
+      limite: 10,
+      soloSelezionabili: true,
+      dataTrattamento: '2026-12-24'
+    });
+    expect(suggeriti.every((p) => classificaStatoAmministrativo(p.stato) !== 'revocato')).toBe(true);
+    expect(filtraProdottiSelezionabiliMiscela(tutti, '2026-12-24').some((p) => classificaStatoAmministrativo(p.stato) === 'revocato')).toBe(false);
   });
 
   it('restano validi folpan gold, mimic, kerathane, karathane star, gold, microthiol', () => {

@@ -36,6 +36,7 @@ import {
   htmlScheda,
   hrefCompilaRiga
 } from '../modules/trattamenti/js/hub-trattamenti-page.js';
+import { parolaConformita, PAROLA_DA_COMPILARE, PAROLA_SENZA_SCHEDA } from '../shared/js/registro-trattamenti-conformita.js';
 import {
   aggiornaSezioneMiscelaLavoro,
   colturaMiscelaDalForm,
@@ -189,6 +190,7 @@ describe('coltura precisa del terreno', () => {
     expect(colturaSchedaDaTerreno({ coltura: 'Melo' })).toBe('melo');
     expect(colturaSchedaDaTerreno({ coltura: 'Noce' })).toBe('noce');
     expect(colturaSchedaDaTerreno({ coltura: 'Grano tenero' })).toBeTruthy();
+    expect(colturaSchedaDaTerreno({ coltura: 'Trebbiano' })).toBe('vite da vino');
     expect(colturaSchedaDaTerreno({ coltura: 'Frutteto' })).toBeNull();
 
     formDiario();
@@ -288,7 +290,49 @@ describe('Hub: stessa miscela da Diario e da lavoro', () => {
     righe.forEach((riga) => {
       expect(riga.prodotti).toEqual([]);
       expect(riga.haRecord).toBe(false);
+      expect(parolaConformita(riga.conformita)).toBe(PAROLA_DA_COMPILARE);
+      expect(parolaConformita(riga.conformita)).not.toBe(PAROLA_SENZA_SCHEDA);
+      expect(htmlRiga(riga)).toContain('Da compilare');
+      expect(htmlRiga(riga)).not.toContain('Scheda etichetta non disponibile');
+      expect(htmlDettaglioRiga(riga)).toContain('Da compilare');
+      expect(htmlDettaglioRiga(riga)).not.toContain('Scheda etichetta non disponibile');
     });
+  });
+
+  it('superficie e note del Diario arrivano nel Dettaglio anche senza ettari sull’attività', () => {
+    const [riga] = aggregaRegistroUnico({
+      ...datiBase,
+      attivita: [{
+        id: 'a-note',
+        tipoLavoro: 'Trattamento Anticrittogamico Meccanico',
+        terrenoId: 't1',
+        data: '2026-05-04',
+        note: 'Passata al mattino <dopo> la rugiada'
+      }],
+      lavori: []
+    });
+    expect(riga.superficieTrattata).toBe(2);
+    expect(riga.note).toBe('Passata al mattino <dopo> la rugiada');
+    const html = htmlDettaglioRiga(riga);
+    expect(html).toContain('<dt>Superficie trattata</dt><dd>2 ha</dd>');
+    expect(html).toContain('<dt>Note</dt><dd>Passata al mattino &lt;dopo&gt; la rugiada</dd>');
+  });
+
+  it('terreno Trebbiano: la riga Hub legge vite da vino', () => {
+    const [riga] = aggregaRegistroUnico({
+      categoriaPerNomeTipo: { 'trattamento anticrittogamico meccanico': 'trattamenti' },
+      terreni: [{ id: 't-collina', nome: 'Collina', coltura: 'Trebbiano', colturaCategoria: 'Vite', superficie: 3 }],
+      attivita: [{
+        id: 'a-trebb',
+        tipoLavoro: 'Trattamento Anticrittogamico Meccanico',
+        terrenoId: 't-collina',
+        data: '2026-12-24',
+        miscelaPrevista: MISCELA
+      }],
+      lavori: []
+    });
+    expect(riga.colturaScheda).toBe('vite da vino');
+    expect(riga.superficieTrattata).toBe(3);
   });
 
   it('le righe con record coltura restano sul record', () => {
@@ -365,6 +409,14 @@ describe('indirizzi di modifica', () => {
     const diario = leggi('core/attivita-standalone.html');
     expect(diario).toContain("urlParams.get('modificaAttivita')");
     expect(diario).toContain('openAttivitaModal(modificaAttivitaId)');
+    expect(diario).toContain('styles/manodopera-semaforo.css');
+    expect(diario).toContain('id="attivita-semaforo-banner"');
+    expect(diario).toContain('id="attivita-miscela-section"');
+    const cssSemaforo = leggi('core/styles/manodopera-semaforo.css');
+    expect(cssSemaforo).toContain('#attivita-semaforo-banner');
+    expect(cssSemaforo).toContain('#lavoro-semaforo-banner');
+    expect(cssSemaforo).toContain('#attivita-miscela-section');
+    expect(cssSemaforo).toContain('#lavoro-miscela-section');
     const lavori = leggi('core/admin/gestione-lavori-standalone.html');
     expect(lavori).toContain("urlParams.get('modificaLavoro')");
     expect(lavori).toContain('openModificaModalWrapper(modificaLavoroFromUrl)');

@@ -79,6 +79,10 @@ describe('colturaSchedaDaTerreno', () => {
     expect(colturaSchedaDaTerreno({ coltura: '  vite   da  vino ' })).toBe('vite da vino');
     expect(colturaSchedaDaTerreno({ coltura: 'Vite' })).toBe('vite da vino');
     expect(colturaSchedaDaTerreno({ coltura: 'Vite da Tavola' })).toBe('vite da tavola');
+    expect(colturaSchedaDaTerreno({ coltura: 'Trebbiano', colturaCategoria: 'Vite' })).toBe('vite da vino');
+    expect(colturaSchedaDaTerreno({ coltura: 'Sangiovese' })).toBe('vite da vino');
+    expect(colturaSchedaDaTerreno({ coltura: 'Pinot' })).toBe('vite da vino');
+    expect(colturaSchedaDaTerreno({ coltura: '', varieta: 'Trebbiano', colturaCategoria: 'Vite' })).toBe('vite da vino');
     expect(colturaSchedaDaTerreno({ coltura: 'Melo', colturaCategoria: 'Frutteto' })).toBe('melo');
     expect(colturaSchedaDaTerreno({ coltura: 'Noce', colturaCategoria: 'Frutteto' })).toBe('noce');
     expect(colturaSchedaDaTerreno({ coltura: 'Pesco' })).toBe('pesco');
@@ -100,6 +104,7 @@ describe('colturaSchedaDaTerreno', () => {
     expect(colturaSchedaDaTerreno({ coltura: 'Vigneto' })).toBeNull();
     expect(colturaSchedaDaTerreno({ coltura: 'Altro', colturaCategoria: 'Frutteto' })).toBeNull();
     expect(colturaSchedaDaTerreno({ coltura: 'Coltura inventata' })).toBeNull();
+    expect(colturaSchedaDaTerreno({ coltura: 'Ciliegio' })).toBe('ciliegio');
     expect(colturaSchedaDaTerreno({ colturaCategoria: 'Vite' })).toBeNull();
     expect(colturaSchedaDaTerreno(null)).toBeNull();
   });
@@ -117,6 +122,23 @@ describe('contestoRegistroTerreno senza scheda del modulo coltura', () => {
     const vista = preparaEtichetta({ scheda: folpan, coltura: ctx.specie, vocabolario, avversitaScelta: peronospora.chiave });
     expect(vista.campi.doseHa.voci.map((v) => v.testo)).toEqual(['da 1,25 a 1,5 kg/ha']);
     expect(vista.campi.carenza.scrivi).toBe('28');
+  });
+
+  it('terreno Trebbiano o Sangiovese: legge vite da vino, senza chiedere la coltura', async () => {
+    terreno('collina', 'Trebbiano', 'Vite');
+    terreno('sangiovese-v', 'Sangiovese', 'Vite');
+    for (const id of ['collina', 'sangiovese-v']) {
+      const ctx = await contestoRegistroTerreno(id);
+      expect(ctx.specie).toBe('vite da vino');
+      const prima = preparaEtichetta({ scheda: folpan, coltura: ctx.specie, vocabolario });
+      expect(prima.stato).toBe('pronto');
+      expect(prima.messaggio).not.toBe(MSG_ETICHETTA_SENZA_COLTURA);
+      const peronospora = prima.avversita.find((a) => /plasmopara viticola/i.test(a.testo));
+      expect(peronospora).toBeTruthy();
+      const vista = preparaEtichetta({ scheda: folpan, coltura: ctx.specie, vocabolario, avversitaScelta: peronospora.chiave });
+      expect(vista.campi.doseHa.voci.map((v) => v.testo)).toEqual(['da 1,25 a 1,5 kg/ha']);
+      expect(vista.campi.carenza.scrivi).toBe('28');
+    }
   });
 
   it('seminativo, frutteti diversi e olivo danno la coltura esatta', async () => {
