@@ -730,7 +730,11 @@
             formatTrialEndDate,
             resolveModuleToggleIntent
         } from '../utils/module-access-resolver.js';
-        import { buildAbbonamentoSummaryTrialState } from '../utils/abbonamento-summary.js';
+        import {
+            buildAbbonamentoSummaryTrialState,
+            applicaProvaModuloSuTenant,
+            conservaProvaLocaleSeRiletturaIndietro
+        } from '../utils/abbonamento-summary.js';
         import {
             allineaDatiManodopera,
             contaLavoriApertiTenant,
@@ -2227,33 +2231,21 @@
                         const startFn = getHttpsCallable('startModuleTrial');
                         const startResult = await startFn({ tenantId: currentTenantId, moduleId });
                         const startData = (startResult && startResult.data) || startResult || {};
+                        currentTenantData = applicaProvaModuloSuTenant(currentTenantData, moduleId, startData);
+                        refreshModuleAccessFromTenant();
+                        refreshSubscriptionUi();
+                        await attendiDisegnoAbbonamento();
+                        const provaLocale = currentTenantData;
                         clearCurrentTenantCache();
                         await loadTenantData();
-                        // Allinea subito log/UI se getDoc è in ritardo rispetto alla callable.
-                        if (startData.moduleId && Array.isArray(startData.effectiveModules)) {
-                            if (currentTenantData && startData.endsAt) {
-                                const trials = Object.assign({}, currentTenantData.moduleTrials || {});
-                                trials[startData.moduleId] = Object.assign({}, trials[startData.moduleId] || {}, {
-                                    status: 'active',
-                                    endsAt: startData.endsAt
-                                });
-                                currentTenantData = Object.assign({}, currentTenantData, { moduleTrials: trials });
-                            }
-                            refreshModuleAccessFromTenant();
-                            if (!effectiveModules.includes(startData.moduleId)) {
-                                effectiveModules = Array.from(new Set(
-                                    effectiveModules.concat(startData.effectiveModules)
-                                ));
-                            }
-                            if (
-                                !paidModules.includes(startData.moduleId) &&
-                                !trialModuleIds.includes(startData.moduleId)
-                            ) {
-                                trialModuleIds = trialModuleIds.concat([startData.moduleId]);
-                            }
-                            console.log('[Abbonamento] Moduli in prova:', trialModuleIds);
-                            console.log('[Abbonamento] Moduli effettivi:', effectiveModules);
-                        }
+                        currentTenantData = conservaProvaLocaleSeRiletturaIndietro(
+                            currentTenantData,
+                            moduleId,
+                            provaLocale
+                        );
+                        refreshModuleAccessFromTenant();
+                        console.log('[Abbonamento] Moduli in prova:', trialModuleIds);
+                        console.log('[Abbonamento] Moduli effettivi:', effectiveModules);
                         refreshSubscriptionUi();
                         await attendiDisegnoAbbonamento();
                         await allineaManodoperaUi();

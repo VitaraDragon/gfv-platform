@@ -55,6 +55,7 @@
         if (isGH) return window.location.origin + '/gfv-platform/core';
         if (path.indexOf('/core/dev/') >= 0) return '../';
         if (path.indexOf('/core/admin/') >= 0) return '../';
+        if (path.indexOf('/core/auth/') >= 0) return '../';
         if (path.indexOf('/core/mobile/') >= 0) return '../';
         if (path.indexOf('/modules/') >= 0) return '../../../core/';
         if (/\/core\/[^/]+\.html$/i.test(path)) return '';
