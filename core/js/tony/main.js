@@ -107,6 +107,7 @@ import {
 import { enrichMovimentoFormDataFromCatalog } from '../movimento-prezzo-catalogo.js';
 import { applyStreamingTtsChunks, consumeCompleteStreamingSentences, getStreamingTtsRemainder, resolveVoiceTtsRemainder, reconcileUnspokenVoiceSegments, batchSentencesForTts, joinSentencesForItalianTts, speakTextInSentenceChunks } from './stream-tts-chunk.js';
 import { tonyWantsDashboardRiassunto, tonyWantsDashboardArea, tonyResolveDashboardAreaReply, buildDashboardRiassuntoText, buildDashboardAreaText, formatDashboardOpsBriefingText, isTonyMeteoModuleNavRequest, isTonyDashboardPagePath, shouldUseDashboardMeteoQuickReply } from './meteo-dashboard-quick-reply-utils.js';
+import { tonyWantsDashboardLavoriOreOggi, tryDashboardLavoriOreOggiReply } from './tony-dashboard-lavori-ore-oggi.js';
 import { checkFarewellIntent, getFarewellReplyText, tonyIsConfirmOrCourtesyConfirm } from './tony-congedo.js';
 import {
     tonyComputeTonyOffriva as tonyComputeTonyOffrivaPure,
@@ -9316,7 +9317,10 @@ if (typeof window !== 'undefined') {
             var onDashboardBriefing = !hubBriefIdEarly || hubBriefIdEarly === 'dashboard';
             var onDashboardPage = false;
             try { onDashboardPage = isTonyDashboardPagePath(); } catch (_) { onDashboardPage = false; }
-            var areaChiesta = (!opts.proactive && onDashboardPage && onDashboardBriefing)
+            var lavoriOreOggiChiesta = (!opts.proactive && onDashboardPage && onDashboardBriefing)
+                ? tonyWantsDashboardLavoriOreOggi(text)
+                : null;
+            var areaChiesta = (!opts.proactive && onDashboardPage && onDashboardBriefing && !lavoriOreOggiChiesta)
                 ? tonyResolveDashboardAreaReply(tonyWantsDashboardArea(text), { tonyAdvancedActive: isTonyAdvancedActive })
                 : null;
             if (areaChiesta) {
@@ -10597,6 +10601,23 @@ if (typeof window !== 'undefined') {
             }
             }
 
+            if (!opts.proactive && !opts._displayOnly && lavoriOreOggiChiesta) {
+                _codaRispostaInArrivo = true;
+                tryDashboardLavoriOreOggiReply(text, {
+                    isDashboard: true,
+                    briefing: window.tonyGlobalBriefing || null
+                }).then(function(localLavOre) {
+                    if (localLavOre && localLavOre.handled && localLavOre.text) {
+                        tonyFinishLocalVoiceReply(localLavOre.text);
+                        return;
+                    }
+                    tonyFinalizeSendToCf();
+                }).catch(function(eLavOre) {
+                    console.warn('[Tony] Lavori e ore di oggi in dashboard:', eLavOre);
+                    tonyFinalizeSendToCf();
+                });
+                return;
+            }
             if (!opts.proactive && !opts._displayOnly && isTonyAdvancedActive === true) {
                 _codaRispostaInArrivo = true;
                 import('./meteo-dashboard-quick-reply.js').then(function(meteoMod) {

@@ -8,7 +8,7 @@
 
 import { hasModuleAccess } from './tenant-service.js';
 import { getCurrentTenantId } from './tenant-service.js';
-import { getDocumentData, updateDocument } from './firebase-service.js';
+import { getCollectionData, getDocumentData, updateDocument } from './firebase-service.js';
 
 function idsMovimenti(trattamento) {
   return Array.isArray(trattamento && trattamento.magazzinoMovimentoIds)
@@ -51,6 +51,58 @@ function nomeRigaProdotto(riga) {
 
 function prodottoIdAssente(riga) {
   return !(riga && riga.prodottoId && String(riga.prodottoId).trim());
+}
+
+function rigaGiaPresente(esistenti, candidata) {
+  const id = candidata && candidata.prodottoId ? String(candidata.prodottoId).trim() : '';
+  const nome = nomeRigaProdotto(candidata).toLowerCase();
+  return (Array.isArray(esistenti) ? esistenti : []).some((riga) => {
+    const idEsistente = riga && riga.prodottoId ? String(riga.prodottoId).trim() : '';
+    if (id && idEsistente && id === idEsistente) return true;
+    const nomeEsistente = nomeRigaProdotto(riga).toLowerCase();
+    return !!(nome && nomeEsistente && nome === nomeEsistente);
+  });
+}
+
+async function idsMovimentiEsistenti(ids) {
+  const tenantId = getCurrentTenantId();
+  const lista = (Array.isArray(ids) ? ids : []).map((id) => String(id || '').trim()).filter(Boolean);
+  if (!tenantId || !lista.length) return [];
+  const esistenti = [];
+  for (const id of lista) {
+    try {
+      const doc = await getDocumentData('movimentiMagazzino', id, tenantId);
+      if (doc) esistenti.push(id);
+    } catch (err) {
+      console.warn('[scarico-chiusura-lavoro] lettura movimento:', err && err.message);
+    }
+  }
+  return esistenti;
+}
+
+async function movimentiUscitaPerLavoro(lavoroId) {
+  const tenantId = getCurrentTenantId();
+  const idLavoro = String(lavoroId || '').trim();
+  if (!tenantId || !idLavoro) return [];
+  try {
+    const docs = await getCollectionData('movimentiMagazzino', {
+      tenantId,
+      where: [['lavoroId', '==', idLavoro]]
+    });
+    return (Array.isArray(docs) ? docs : [])
+      .filter((doc) => doc && String(doc.tipo || '').toLowerCase() === 'uscita')
+      .map((doc) => doc.id)
+      .filter(Boolean);
+  } catch (err) {
+    console.warn('[scarico-chiusura-lavoro] ricerca movimenti lavoro:', err && err.message);
+    return [];
+  }
+}
+
+async function idsScaricoGiaPresenti(idsSalvati, lavoroId) {
+  const daIds = await idsMovimentiEsistenti(idsSalvati);
+  if (daIds.length) return daIds;
+  return movimentiUscitaPerLavoro(lavoroId);
 }
 
 function logEsitoScarico(lavoroId, esito) {
@@ -284,18 +336,33 @@ async function superficiePerMiscela(lavoro) {
 }
 
 async function riempiProdottiDaMiscelaSeMancano(found, lavoro) {
-  if (prodottiValidiPerScarico(found.trattamento && found.trattamento.prodotti).length) {
-    return found;
-  }
   const miscela = lavoro && lavoro.miscelaPrevista;
   if (!miscela) return found;
+
+  const esistenti = Array.isArray(found.trattamento && found.trattamento.prodotti)
+    ? found.trattamento.prodotti.slice()
+    : [];
+  const validi = prodottiValidiPerScarico(esistenti);
 
   const { righeTrattamentoDaMiscela } = await import('../../shared/js/registro-trattamenti.js');
   const superficie = await superficiePerMiscela(lavoro);
   const daMiscela = righeTrattamentoDaMiscela(miscela, superficie);
   if (!daMiscela.prodotti.length) return found;
 
-  const prodotti = daMiscela.prodotti;
+  let prodotti;
+  if (!validi.length) {
+    prodotti = daMiscela.prodotti;
+  } else {
+    const mancanti = daMiscela.prodotti.filter((riga) => !rigaGiaPresente(esistenti, riga));
+    if (!mancanti.length) return found;
+    prodotti = esistenti.concat(mancanti);
+  }
+
+  if (righeSenzaProdottoIdConNome(prodotti)) {
+    const perNome = indiceProdottiPerNome(await caricaCatalogoProdottiTenant());
+    prodotti = prodotti.map((riga) => risolviRigaPerNomeUnivoco(riga, perNome));
+  }
+
   const tenantId = getCurrentTenantId();
   if (tenantId && found.collectionPath && found.trattamentoId) {
     await updateDocument(found.collectionPath, found.trattamentoId, { prodotti }, tenantId);
@@ -335,7 +402,10 @@ async function scaricaDirettoDaLavoro(lavoro, lavoroId) {
 
   const giaScaricato = idsMovimentiLavoro(lavoroLetto);
   if (giaScaricato.length) {
-    return { eseguito: false, skipped: true, motivo: 'gia-scaricato', movimentoIds: giaScaricato };
+    const esistenti = await idsScaricoGiaPresenti(giaScaricato, lavoroId);
+    if (esistenti.length) {
+      return { eseguito: false, skipped: true, motivo: 'gia-scaricato', movimentoIds: esistenti };
+    }
   }
 
   const risolto = await risolviProdottiPerNomeSeMancaId(lavoroLetto, null);
@@ -382,11 +452,21 @@ async function scaricaDirettoDaLavoro(lavoro, lavoroId) {
 async function fallbackScaricoDirettoDaMiscela(lavoro, lavoroId, found) {
   const giaScheda = idsMovimenti(found && found.trattamento);
   if (giaScheda.length) {
-    return { eseguito: true, skipped: true, motivo: 'gia-scaricato', movimentoIds: giaScheda };
+    const esistentiScheda = await idsScaricoGiaPresenti(giaScheda, lavoroId);
+    if (esistentiScheda.length) {
+      return { eseguito: true, skipped: true, motivo: 'gia-scaricato', movimentoIds: esistentiScheda };
+    }
   }
   const giaLavoro = idsMovimentiLavoro(lavoro);
   if (giaLavoro.length) {
-    return { eseguito: false, skipped: true, motivo: 'gia-scaricato', movimentoIds: giaLavoro };
+    const esistentiLavoro = await idsScaricoGiaPresenti(giaLavoro, lavoroId);
+    if (esistentiLavoro.length) {
+      return { eseguito: false, skipped: true, motivo: 'gia-scaricato', movimentoIds: esistentiLavoro };
+    }
+  }
+  const giaUscite = await movimentiUscitaPerLavoro(lavoroId);
+  if (giaUscite.length) {
+    return { eseguito: true, skipped: true, motivo: 'gia-scaricato', movimentoIds: giaUscite };
   }
   if (!(await lavoroEUnTrattamento(lavoro))) {
     return esitoSkip('nessun-prodotto-magazzino');
@@ -401,6 +481,8 @@ async function fallbackScaricoDirettoDaMiscela(lavoro, lavoroId, found) {
  */
 export async function scaricaMagazzinoSeTrattamentoChiuso(lavoro, opts = {}) {
   let lavoroId = '';
+  let lavoroCorrente = lavoro;
+  let found = null;
   try {
     lavoroId = String((opts && opts.lavoroId) || (lavoro && lavoro.id) || '').trim();
     if (!lavoroId) return logEsitoScarico(lavoroId, esitoSkip('lavoro-mancante'));
@@ -408,19 +490,22 @@ export async function scaricaMagazzinoSeTrattamentoChiuso(lavoro, opts = {}) {
     const hasMagazzino = await hasModuleAccess('magazzino');
     if (!hasMagazzino) return logEsitoScarico(lavoroId, esitoSkip('modulo-magazzino-spento'));
 
-    let lavoroCorrente = await rileggiEFondiLavoro(lavoro, lavoroId);
+    lavoroCorrente = await rileggiEFondiLavoro(lavoro, lavoroId);
 
     const giaSulLavoro = idsMovimentiLavoro(lavoroCorrente);
     if (giaSulLavoro.length) {
-      return logEsitoScarico(lavoroId, {
-        eseguito: false,
-        skipped: true,
-        motivo: 'gia-scaricato',
-        movimentoIds: giaSulLavoro
-      });
+      const esistentiLavoro = await idsScaricoGiaPresenti(giaSulLavoro, lavoroId);
+      if (esistentiLavoro.length) {
+        return logEsitoScarico(lavoroId, {
+          eseguito: false,
+          skipped: true,
+          motivo: 'gia-scaricato',
+          movimentoIds: esistentiLavoro
+        });
+      }
     }
 
-    let found = await trovaTrattamentoCollegato(lavoroId);
+    found = await trovaTrattamentoCollegato(lavoroId);
     if (!found) {
       await creaTrattamentoDaLavoro(lavoroId);
       found = await trovaTrattamentoCollegato(lavoroId);
@@ -439,12 +524,15 @@ export async function scaricaMagazzinoSeTrattamentoChiuso(lavoro, opts = {}) {
 
     const giaScaricato = idsMovimenti(found.trattamento);
     if (giaScaricato.length) {
-      return logEsitoScarico(lavoroId, {
-        eseguito: true,
-        skipped: true,
-        motivo: 'gia-scaricato',
-        movimentoIds: giaScaricato
-      });
+      const esistentiScheda = await idsScaricoGiaPresenti(giaScaricato, lavoroId);
+      if (esistentiScheda.length) {
+        return logEsitoScarico(lavoroId, {
+          eseguito: true,
+          skipped: true,
+          motivo: 'gia-scaricato',
+          movimentoIds: esistentiScheda
+        });
+      }
     }
 
     found = await riempiProdottiDaMiscelaSeMancano(found, lavoroCorrente);
@@ -486,6 +574,28 @@ export async function scaricaMagazzinoSeTrattamentoChiuso(lavoro, opts = {}) {
     return logEsitoScarico(lavoroId, { eseguito: true, skipped: false, movimentoIds });
   } catch (err) {
     console.warn('[scarico-chiusura-lavoro] scarico:', err && err.message);
+    try {
+      if (lavoroId) {
+        const idsSalvati = [
+          ...idsMovimentiLavoro(lavoroCorrente),
+          ...idsMovimenti(found && found.trattamento)
+        ];
+        const giaPresenti = await idsScaricoGiaPresenti(idsSalvati, lavoroId);
+        if (giaPresenti.length) {
+          return logEsitoScarico(lavoroId, {
+            eseguito: true,
+            skipped: true,
+            motivo: 'gia-scaricato',
+            movimentoIds: giaPresenti
+          });
+        }
+        if (lavoroCorrente && (await lavoroEUnTrattamento(lavoroCorrente))) {
+          return logEsitoScarico(lavoroId, await scaricaDirettoDaLavoro(lavoroCorrente, lavoroId));
+        }
+      }
+    } catch (fallbackErr) {
+      console.warn('[scarico-chiusura-lavoro] fallback miscela:', fallbackErr && fallbackErr.message);
+    }
     return logEsitoScarico(lavoroId, esitoSkip('errore-scrittura'));
   }
 }
