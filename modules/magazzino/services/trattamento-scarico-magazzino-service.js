@@ -27,7 +27,8 @@ const PATH_TRATTAMENTI_PER_MODULO = {
   vigneto: (colturaId) => `vigneti/${colturaId}/trattamenti`,
   frutteto: (colturaId) => `frutteti/${colturaId}/trattamenti`,
   seminativo: () => 'trattamentiSeminativo',
-  orticole: () => 'trattamentiOrticole'
+  orticole: () => 'trattamentiOrticole',
+  lavoro: () => 'lavori'
 };
 
 /**
@@ -190,12 +191,20 @@ export async function syncScarichiMagazzinoTrattamento(params) {
     return { movimentoIds: [] };
   }
 
-  const dataMov =
-    dataTrattamento instanceof Date
-      ? dataTrattamento
-      : dataTrattamento?.toDate
-        ? dataTrattamento.toDate()
-        : new Date(dataTrattamento);
+  const dataMov = (() => {
+    if (dataTrattamento instanceof Date && !Number.isNaN(dataTrattamento.getTime())) return dataTrattamento;
+    if (dataTrattamento && typeof dataTrattamento.toDate === 'function') {
+      try {
+        const d = dataTrattamento.toDate();
+        if (d instanceof Date && !Number.isNaN(d.getTime())) return d;
+      } catch (_) { /* data non leggibile */ }
+    }
+    if (dataTrattamento != null && dataTrattamento !== '') {
+      const d = new Date(dataTrattamento);
+      if (!Number.isNaN(d.getTime())) return d;
+    }
+    return new Date();
+  })();
 
   const user = getCurrentUser();
   const userId = user?.uid || null;
@@ -259,7 +268,9 @@ export async function aggiornaTrattamentoDopoStornoMovimento(movimento) {
   if (!tenantId) throw new Error('Nessun tenant corrente disponibile');
 
   const colturaId = movimento.origineTrattamentoColturaId;
-  if (modulo !== 'seminativo' && modulo !== 'orticole' && !colturaId) return { aggiornato: false };
+  if (modulo !== 'seminativo' && modulo !== 'orticole' && modulo !== 'lavoro' && !colturaId) {
+    return { aggiornato: false };
+  }
 
   const path = pathFor(colturaId);
   const trattamento = await getDocumentData(path, trattamentoId, tenantId);

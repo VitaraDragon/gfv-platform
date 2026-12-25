@@ -11,6 +11,7 @@ import { showAlert, escapeHtml } from './gestione-macchine-utils.js';
 import { formatDateTimeItalianReadable } from '../../js/date-format-it.js';
 import { isTipoFlotta } from '../../../modules/parco-macchine/lib/macchine-tipo-utils.js';
 import { chiaveBadgeStatoGuasto } from '../../services/guasto-stati.js';
+import { ordinaGuastiPerSegnalazione } from '../../services/guasto-ripristino.js';
 import { stimaCostoOrario } from '../../services/stima-costo-orario.js';
 import { buildStoricoCostoOraOnChange } from '../../services/tariffa-macchina.js';
 import { campiFase3TrattamentiVisibiliAsync } from '../../../shared/js/modulo-trattamenti-gate.js';
@@ -1035,11 +1036,9 @@ export async function loadStoricoGuasti(macchinaId, tenantId, dependencies, stat
         
         const guastiCount = guastiArray.length;
         
-        guastiArray.sort((a, b) => {
-            const dateA = a.segnalatoIl?.toDate ? a.segnalatoIl.toDate() : new Date(a.segnalatoIl || 0);
-            const dateB = b.segnalatoIl?.toDate ? b.segnalatoIl.toDate() : new Date(b.segnalatoIl || 0);
-            return dateB - dateA;
-        });
+        const guastiOrdinati = ordinaGuastiPerSegnalazione(guastiArray);
+        guastiArray.length = 0;
+        guastiOrdinati.forEach((g) => guastiArray.push(g));
         
         const guastiSnapshot = {
             empty: guastiArray.length === 0,

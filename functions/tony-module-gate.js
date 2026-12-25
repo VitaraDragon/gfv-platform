@@ -167,6 +167,7 @@ const TARGET_REQUIRES_MODULE = {
 
 const QUICK_REPLY_REQUIRES_MODULES = {
   query_scorte: ["magazzino"],
+  query_giacenze_prodotti: ["magazzino"],
   query_tariffa_costo: ["contoTerzi"],
   query_conteggi_clienti: ["contoTerzi"],
   query_conteggi_preventivi: ["contoTerzi"],

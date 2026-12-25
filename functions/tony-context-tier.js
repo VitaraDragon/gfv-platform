@@ -53,6 +53,7 @@ function sliceContextAziendaToTier(azienda, tierMax) {
     out.categorie = azienda.categorie;
     out.colture = azienda.colture;
     out.poderi = azienda.poderi;
+    if (azienda.riepilogoLavoriOreGiorno != null) out.riepilogoLavoriOreGiorno = azienda.riepilogoLavoriOreGiorno;
   }
   if (max >= 3) {
     out.terreni = azienda.terreni;

@@ -221,6 +221,13 @@ export function tipoLavoroETrattamento(nome) {
   return PAROLE_TIPO_TRATTAMENTO.some((p) => n.includes(p));
 }
 
+/** Vera se il tipo di lavoro è una concimazione (organica, minerale, fogliare…). */
+export function tipoLavoroEConcimazione(nome) {
+  const n = String(nome || '').toLowerCase();
+  if (!n) return false;
+  return n.includes('concim');
+}
+
 /** Chiave per confrontare tipi lavoro: minuscole, senza accenti né spazi. */
 export function chiaveNomeTipoLavoro(nome) {
   let s = String(nome == null ? '' : nome).toLowerCase().trim();
@@ -288,6 +295,7 @@ export function aggiornaSezioneMiscelaLavoro(options = {}) {
     : '';
   // Miscela (modulo acceso): riconoscimento allargato. «Prodotti usati» a modulo spento: solo «trattament».
   const eTrattamentoMiscela = tipoLavoroETrattamento(nome);
+  const eConcimazioneMiscela = tipoLavoroEConcimazione(nome);
   const eTrattamentoProdottiUsati = attivo
     ? eTrattamentoMiscela
     : String(nome || '').toLowerCase().includes('trattament');
@@ -295,12 +303,15 @@ export function aggiornaSezioneMiscelaLavoro(options = {}) {
   const lavoroCollegato = options && options.lavoroId != null
     ? !!options.lavoroId
     : !!(formMiscela && formMiscela.dataset.lavoroCollegato);
-  const visibile = !!(section && attivo && eTrattamentoMiscela && !lavoroCollegato);
+  // Concimazione: miscela anche a modulo Trattamenti spento, così il prodotto resta collegato al magazzino.
+  const visibile = !!(section && !lavoroCollegato && (
+    (attivo && eTrattamentoMiscela) || eConcimazioneMiscela
+  ));
   if (section) section.style.display = visibile ? 'block' : 'none';
   const btnScheda = elMiscela('btnLeggiScheda');
   // Stesso stato già risolto sopra (tenant nelle opzioni, oppure cache della lettura async).
   // Una seconda chiamata senza tenant, a interruttore acceso, nasconderebbe il pulsante.
-  const schedaDisponibile = attivo;
+  const schedaDisponibile = attivo && eTrattamentoMiscela;
   if (btnScheda) btnScheda.hidden = !schedaDisponibile;
   if (section) {
     section.querySelectorAll('.btn-leggi-scheda').forEach((btn) => {
@@ -325,8 +336,8 @@ export function aggiornaSezioneMiscelaLavoro(options = {}) {
       ? options.prodottiUsatiTesto
       : (prodottiInput && prodottiInput.value) || ''
   ).trim();
-  const prodottiUsatiSolaLettura = !!(attivo && eTrattamentoMiscela && testoEsistente);
-  const prodottiUsatiVisibile = !!(prodottiSection && eTrattamentoProdottiUsati && (!attivo || prodottiUsatiSolaLettura));
+  const prodottiUsatiSolaLettura = !!(((attivo && eTrattamentoMiscela) || eConcimazioneMiscela) && testoEsistente);
+  const prodottiUsatiVisibile = !!(prodottiSection && (eTrattamentoProdottiUsati || eConcimazioneMiscela) && ((!attivo && !eConcimazioneMiscela) || prodottiUsatiSolaLettura));
   if (prodottiSection) {
     prodottiSection.style.display = prodottiUsatiVisibile ? 'block' : 'none';
   }
