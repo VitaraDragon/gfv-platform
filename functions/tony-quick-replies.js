@@ -9,6 +9,12 @@ const {
   quickReplyBlockedMessage,
   filterScadenzeQuickReplyText,
 } = require("./tony-module-gate");
+const { formatGuastiAperti } = require("./tony-guasti-context");
+const { formatGiacenzeProdottiReply, isDomandaSottoScorta } = require("./tony-giacenze-prodotti");
+const {
+  tonyWantsRiepilogoLavoriOreOggi,
+  formatRiepilogoLavoriOreOggiReply,
+} = require("./tony-riepilogo-lavori-ore-giorno");
 
 function normalizeItTony(s) {
   return String(s || "")
@@ -201,22 +207,6 @@ function resolveTariffaDeterministica(azienda, message) {
   return `Costa ${euro} euro per ettaro (${tipoLavoroNome}${campoTxt}).`;
 }
 
-function formatGuastiAperti(guasti) {
-  const list = Array.isArray(guasti) ? guasti : [];
-  if (list.length === 0) return "Non risultano guasti aperti nel parco macchine.";
-  const n = list.length;
-  const lines = list.slice(0, 5).map((g) => {
-    const mac = g.macchina || g.nome || "Macchina";
-    const gr = g.gravita ? ` (${g.gravita})` : "";
-    return `${mac}${gr}`;
-  });
-  let text = n === 1 ? "C'è 1 guasto aperto" : `Ci sono ${n} guasti aperti`;
-  text += ": " + lines.join("; ");
-  if (n > 5) text += `; e altri ${n - 5}.`;
-  else text += ".";
-  return text;
-}
-
 /** invia | accetta_manager | null — allineato a index.js */
 function detectPreventivoListActionVerb(message) {
   const msgNorm = normalizeItTony(message);
@@ -371,7 +361,8 @@ const QUICK_REPLY_MAP = [
       /scorte\s+basse/i,
       /scorte\s+minime/i,
       /\besaurit/i,
-      /giacenz/i,
+      /da\s+riordin/i,
+      /in\s+esaurimento/i,
       /prodott\w+\s+(sotto|in\s+sotto)/i,
     ],
     tierRequired: "T1",
@@ -389,6 +380,42 @@ const QUICK_REPLY_MAP = [
         return `${nome}: giacenza ${giac}, soglia ${sog != null ? sog : "—"}`;
       });
       return `${det.length} prodotti sotto scorta: ${lines.join("; ")}${det.length > 8 ? "…" : ""}.`;
+    },
+  },
+  {
+    id: "query_giacenze_prodotti",
+    keywords: [
+      /giacenz/i,
+      /quanto\s+(ne\s+)?(ho|abbiamo|resta|rimane)\s+(di|del|della|dei)/i,
+      /scorte\s+(di|del|della)\s+\w+/i,
+    ],
+    tierRequired: "T4",
+    domains: ["magazzino"],
+    execute(ctx, message) {
+      if (isDomandaSottoScorta(message)) return null;
+      const a = ctx.azienda || {};
+      const prodotti = Array.isArray(a.prodotti) ? a.prodotti : [];
+      return formatGiacenzeProdottiReply(message, prodotti);
+    },
+  },
+  {
+    id: "query_lavori_ore_oggi",
+    keywords: [
+      /quant[ie]\s+lavor\w*.{0,60}(oggi|\d{1,2}[\/\-]\d{1,2}|\d{4}-\d{2}-\d{2})/i,
+      /quant[ie]\s+ore(?!\s+di\s+pioggia).{0,60}(oggi|\d{1,2}[\/\-]\d{1,2}|\d{4}-\d{2}-\d{2}|validat)/i,
+      /(lavori.{0,40}ore|ore.{0,40}lavori).{0,40}(oggi|\d{1,2}[\/\-]\d{1,2})/i,
+      /ore\s+(validate|da\s+validare)/i,
+      /stato\s+lavori\s+oggi/i,
+    ],
+    tierRequired: "T2",
+    domains: ["manodopera"],
+    execute(ctx, message) {
+      const a = ctx.azienda || {};
+      const riepilogo = a.riepilogoLavoriOreGiorno;
+      if (!riepilogo) return null;
+      const parsed = tonyWantsRiepilogoLavoriOreOggi(message, riepilogo.giorno);
+      if (!parsed) return null;
+      return formatRiepilogoLavoriOreOggiReply(parsed, riepilogo);
     },
   },
   {

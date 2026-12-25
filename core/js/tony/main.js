@@ -9317,7 +9317,7 @@ if (typeof window !== 'undefined') {
             var onDashboardBriefing = !hubBriefIdEarly || hubBriefIdEarly === 'dashboard';
             var onDashboardPage = false;
             try { onDashboardPage = isTonyDashboardPagePath(); } catch (_) { onDashboardPage = false; }
-            var lavoriOreOggiChiesta = (!opts.proactive && onDashboardPage && onDashboardBriefing)
+            var lavoriOreOggiChiesta = (!opts.proactive)
                 ? tonyWantsDashboardLavoriOreOggi(text)
                 : null;
             var areaChiesta = (!opts.proactive && onDashboardPage && onDashboardBriefing && !lavoriOreOggiChiesta)
@@ -10604,7 +10604,6 @@ if (typeof window !== 'undefined') {
             if (!opts.proactive && !opts._displayOnly && lavoriOreOggiChiesta) {
                 _codaRispostaInArrivo = true;
                 tryDashboardLavoriOreOggiReply(text, {
-                    isDashboard: true,
                     briefing: window.tonyGlobalBriefing || null
                 }).then(function(localLavOre) {
                     if (localLavOre && localLavOre.handled && localLavOre.text) {
@@ -10613,7 +10612,7 @@ if (typeof window !== 'undefined') {
                     }
                     tonyFinalizeSendToCf();
                 }).catch(function(eLavOre) {
-                    console.warn('[Tony] Lavori e ore di oggi in dashboard:', eLavOre);
+                    console.warn('[Tony] Lavori e ore di oggi:', eLavOre);
                     tonyFinalizeSendToCf();
                 });
                 return;

@@ -72,6 +72,16 @@ const { tryTonyMultiBlockQuickReply } = require("./tony-multi-block-quick-reply"
 const { resolveEffectiveTierMax, sliceContextAziendaToTier, tierRankNum, normalizeTierMax } = require("./tony-context-tier");
 const { tryTonyQuickReplies, isTonyOperationalCreationIntent, isTonyPreventivoFormFieldCorrection } = require("./tony-quick-replies");
 const {
+  GUASTI_CAMPI_TONY,
+  selezionaGuastiAperti,
+  arricchisciGuastiAperti,
+} = require("./tony-guasti-context");
+const {
+  oggiIsoRoma,
+  buildRiepilogoLavoriOreGiorno,
+  fetchOreOperaiTenant,
+} = require("./tony-riepilogo-lavori-ore-giorno");
+const {
   filterAziendaByModuliAttivi,
   sanitizeTonyResultForModules,
   hasActiveModule,
@@ -328,9 +338,8 @@ async function getCollectionLight(tenantId, collectionName, fields, limit = 100)
 }
 
 async function getGuastiAperti(tenantId, limit = 50) {
-  const all = await getCollectionLight(tenantId, "guasti", ["id", "macchina", "gravita", "stato", "dettagli"], limit);
-  const chiusi = ["risolto", "riparato", "chiuso"];
-  return all.filter((g) => !chiusi.includes(String(g.stato || "").toLowerCase()));
+  const all = await getCollectionLight(tenantId, "guasti", GUASTI_CAMPI_TONY, limit);
+  return selezionaGuastiAperti(all);
 }
 
 /** Ultimi movimenti magazzino (collection `movimentiMagazzino`), più recenti per campo `data`. */
@@ -639,7 +648,7 @@ function assembleContextAziendaFromParts(parts) {
     trattori,
     attrezzi,
     prodotti,
-    guastiAperti,
+    guastiAperti: arricchisciGuastiAperti(selezionaGuastiAperti(guastiAperti), macchine),
     summaryScadenze,
     summarySottoScorta,
     prodottiSottoScorta,
@@ -681,7 +690,7 @@ async function buildContextAziendaTier(tenantId, tierMax) {
       getCollectionLight(tenantId, "colture", ["nome", "categoriaId"], 100),
       getCollectionLight(tenantId, "categorie", ["nome", "codice", "applicabileA"], 50),
       getCollectionLight(tenantId, "tipiLavoro", ["nome", "categoriaId", "sottocategoriaId"], 150),
-      getCollectionLight(tenantId, "lavori", ["clienteId"], 500),
+      getCollectionLight(tenantId, "lavori", ["clienteId", "stato", "dataInizio", "dataFine", "completatoIl", "approvatoIl"], 500),
       getCollectionLight(tenantId, "preventivi", ["id", "numero", "clienteId", "stato", "tipoLavoro", "coltura"], 200),
       getCollectionLight(tenantId, "tariffe", ["id", "tipoLavoro", "coltura", "categoriaColturaId", "tipoCampo", "tariffaBase", "coefficiente", "attiva"], 200)
     );
@@ -703,6 +712,18 @@ async function buildContextAziendaTier(tenantId, tierMax) {
   });
 
   const assembled = assembleContextAziendaFromParts(parts);
+  if (tierNum >= 2) {
+    try {
+      const oreRighe = await fetchOreOperaiTenant(db, tenantId, parts.lavoriRaw || []);
+      assembled.riepilogoLavoriOreGiorno = buildRiepilogoLavoriOreGiorno(
+        parts.lavoriRaw || [],
+        oreRighe,
+        oggiIsoRoma()
+      );
+    } catch (oreErr) {
+      console.warn("[Tony Context Builder] riepilogoLavoriOreGiorno:", oreErr.message);
+    }
+  }
   return sliceContextAziendaToTier(assembled, tierMax);
 }
 
@@ -3205,6 +3226,14 @@ async function handleTonyAskRequest(request, streamOpts) {
         extraBlocks +=
           "azienda.trattori ha {id, nome, cavalli}; azienda.attrezzi ha {id, nome, cavalliMinimiRichiesti}. Per trattori compatibili: trattore.cavalli >= attrezzo.cavalliMinimiRichiesti. Elenca SEMPRE i nomi quando chiedi quale trattore/attrezzo.\n";
       }
+      if (ctxFinal.azienda && Array.isArray(ctxFinal.azienda.guastiAperti)) {
+        extraBlocks +=
+          "Per i guasti usa azienda.guastiAperti. Ogni guasto ha mezzoLabel, macchinaNome e attrezzoNome già risolti: cita quel mezzo e non abbinare un guasto a un trattore o attrezzo diverso.\n";
+      }
+      if (ctxFinal.azienda && ctxFinal.azienda.riepilogoLavoriOreGiorno) {
+        extraBlocks +=
+          "Per lavori e ore di oggi usa azienda.riepilogoLavoriOreGiorno: lavoriOggi {attivi, sospesi, completati, totale} e oreOggi {validate, daValidare, totale}. Sabato e domenica contano come giorni di lavoro. Distingui ore validate e ore da validare.\n";
+      }
       if (isTonyLavoroCreationIntent(message, ctxFinal)) {
         extraBlocks +=
           "\nCREA LAVORO ENTITY-FIRST (Fase 3b): Se il messaggio contiene operaio/caposquadra, trattore, attrezzo, terreno, tipo lavoro, data o durata già risolvibili dagli elenchi tenant (ctx.lavori.operaiList/caposquadraList, azienda.trattori/attrezzi/terreni/tipiLavoro), includili TUTTI nel primo INJECT_FORM_DATA o OPEN_MODAL fields. NON chiedere in chat ciò che è già nel messaggio e univoco (es. «per luca» + un solo Luca, «agrifull» + un solo Agrifull). Chiedi SOLO ambiguità reale (2+ match).\n";
@@ -3217,7 +3246,7 @@ async function handleTonyAskRequest(request, streamOpts) {
           "\nELENCO DATI (obbligatorio quando pertinente): clienti, preventivi, tariffe, tipiLavoro, categorie, colture — usa azienda.* corrispondente. Per **quanto costa [lavoro] × [campo/coltura]**: match categoria, tipoCampo, tipoLavoro; tariffaFinale = tariffaBase × coefficiente. Rispondi \"Costa X €/ettaro\".\n";
       } else if (includeMagazzinoRules && contextTierNum < 2) {
         extraBlocks +=
-          "\nELENCO DATI: per scadenze usa summaryScadenze; per scorte summarySottoScorta/prodottiSottoScorta; per guasti guastiAperti.\n";
+          "\nELENCO DATI: per scadenze usa summaryScadenze; per scorte summarySottoScorta/prodottiSottoScorta; per giacenze di prodotti usa azienda.prodotti (nome, giacenza, unitaMisura); per guasti usa azienda.guastiAperti e il campo mezzoLabel già risolto, senza scambiare i mezzi.\n";
       }
       if (needsFullPrompt || routerBinario === "C") {
         extraBlocks += SMARTFORMVALIDATOR_RULE;
@@ -3369,18 +3398,24 @@ async function handleTonyAskRequest(request, streamOpts) {
           "\n\n[Contesto server: nessun movimento in movimentiRecenti. Suggerisci APRI_PAGINA target movimenti per la lista aggiornata.]";
       }
     }
-    const isMagazzinoStockQuestion =
-      /\b(sotto\s*scorta|sotto\s+soglia|soglia\s+minima|scorte\s+basse|scorte\s+minime|giacenz|mancanz)\b/i.test(message) ||
+    const isMagazzinoSottoScortaQuestion =
+      /\b(sotto\s*scorta|sotto\s+soglia|soglia\s+minima|scorte\s+basse|scorte\s+minime|mancanz)\b/i.test(message) ||
       /\b(quanti|quante|quali|cosa)\b[\s\S]{0,80}\b(prodott|articol|referenz|merce)\b[\s\S]{0,60}\b(sotto\s*scorta|sotto\s+soglia)\b/i.test(message) ||
       /\bprodott[io]\s+(è|e'|sono)\s+(sotto|in\s+sotto)\b/i.test(message) ||
       /\b(c'è|ci sono)\b[\s\S]{0,40}\b(sotto\s*scorta|sotto\s+soglia)\b/i.test(message);
+    const isMagazzinoGiacenzaQuestion =
+      /\bgiacenz/i.test(message) && !isMagazzinoSottoScortaQuestion;
+    const isMagazzinoStockQuestion = isMagazzinoSottoScortaQuestion || isMagazzinoGiacenzaQuestion;
     const isMagazzinoHomePath =
       /magazzino-home/i.test(pagePath) ||
       (pagePath.includes("/magazzino/") && !/prodotti|movimenti|tracciabilita/i.test(pagePath));
     let magazzinoScorteReminder = "";
-    if (remindBiz && isMagazzinoStockQuestion && ctxFinal.azienda && typeof ctxFinal.azienda.summarySottoScorta === "string") {
+    if (remindBiz && isMagazzinoSottoScortaQuestion && ctxFinal.azienda && typeof ctxFinal.azienda.summarySottoScorta === "string") {
       magazzinoScorteReminder =
         "\n\n[OBBLIGATORIO MAGAZZINO / SCORTE: Usa context.azienda.summarySottoScorta e context.azienda.prodottiSottoScorta (nome, giacenza, sogliaMinima, unitaMisura). Per \"quanti prodotti sotto scorta\" il numero è prodottiSottoScorta.length (coerente col summary). Se prodottiSottoScorta è vuoto ma il summary indica zero sotto scorta, spiega che non risultano prodotti sotto soglia tra quelli con soglia impostata. NON dire \"non ho dati\" se summarySottoScorta è nel contesto JSON.]";
+    } else if (remindBiz && isMagazzinoGiacenzaQuestion && ctxFinal.azienda && Array.isArray(ctxFinal.azienda.prodotti)) {
+      magazzinoScorteReminder =
+        "\n\n[OBBLIGATORIO MAGAZZINO / GIACENZE: Usa context.azienda.prodotti (nome, giacenza, unitaMisura). Se l'utente nomina prodotti, rispondi con la giacenza attuale di ciascuno e di' chiaramente se un nome non è in magazzino. Non usare summarySottoScorta per una domanda sulle giacenze. NON dire \"non ho dati\" se prodotti è nel contesto JSON.]";
     }
     const isMagazzinoNavDup =
       /\b(portami|vai|mandami|apri)\b\s+(al|alla|nel|in)\s+magazzino\b/i.test(String(message)) &&
