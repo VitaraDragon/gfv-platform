@@ -17,6 +17,7 @@ import {
     collectMacchineIdsDaLavoriCheRiservano,
     collectMacchineIdsDaLavoriInCorso,
 } from './lavoro-macchine-lifecycle-utils.js';
+import { statoMacchinaBloccaLiberazione, normalizzaStatoMacchina } from './macchina-stati.js';
 
 export {
     LAVORO_STATI_CHE_RISERVANO_MACCHINA,
@@ -40,10 +41,11 @@ async function updateMacchinaStatoTenant(macchinaId, nuovoStato, tenantId) {
     const snap = await getDoc(ref);
     if (!snap.exists()) return;
     const current = snap.data()?.stato ? String(snap.data().stato) : '';
-    if (nuovoStato === 'disponibile' && (current === 'guasto' || current === 'in_manutenzione')) {
+    if (nuovoStato === 'disponibile' && statoMacchinaBloccaLiberazione(current)) {
         return;
     }
-    if (nuovoStato === 'in_uso' && current && current !== 'disponibile' && current !== 'in_uso') {
+    const currentNorm = normalizzaStatoMacchina(current);
+    if (nuovoStato === 'in_uso' && currentNorm && currentNorm !== 'disponibile' && currentNorm !== 'in_uso') {
         return;
     }
     await updateDoc(ref, {
