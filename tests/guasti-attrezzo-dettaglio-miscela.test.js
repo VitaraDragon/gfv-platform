@@ -39,6 +39,7 @@ import {
     openModificaModal
 } from '../core/admin/js/gestione-lavori-events.js';
 import { scriviMiscelaNelForm, testoAnteprimaMiscela } from '../shared/js/registro-trattamenti-lavoro.js';
+import { formatMezzoGuasto } from '../core/services/guasto-ripristino.js';
 
 const ROOT = process.cwd();
 const guastiListSrc = readFileSync(join(ROOT, 'modules/macchine/views/guasti-list-standalone.html'), 'utf8');
@@ -54,9 +55,7 @@ const MISCELA = {
 };
 
 function caricaGetMacchinaNome(macchineList) {
-    const match = guastiListSrc.match(/function getMacchinaNome\(guasto\) \{[\s\S]*?\n            \}/);
-    expect(match).toBeTruthy();
-    return new Function('macchineList', match[0] + '\nreturn getMacchinaNome;')(macchineList);
+    return (guasto) => formatMezzoGuasto(guasto, macchineList);
 }
 
 function costruisciRigaGuastoOperaio(guasto, macchineList) {
@@ -66,11 +65,12 @@ function costruisciRigaGuastoOperaio(guasto, macchineList) {
     expect(start).toBeGreaterThan(-1);
     expect(end).toBeGreaterThan(start);
     const blocco = segnalazioneSrc.slice(start, end + endMark.length);
-    const fn = new Function(
+        const fn = new Function(
         'guasto',
         'macchineList',
         't',
         'linguaGuasto',
+        'formatMezzoGuasto',
         `
         let tipoIcon = '❓';
         let titolo = '';
@@ -78,7 +78,7 @@ function costruisciRigaGuastoOperaio(guasto, macchineList) {
         return { tipoIcon, titolo, riga: tipoIcon + ' ' + titolo };
         `
     );
-    return fn(guasto, macchineList, (chiave) => chiave, () => 'it');
+    return fn(guasto, macchineList, (chiave) => chiave, () => 'it', formatMezzoGuasto);
 }
 
 function contaIcone(testo) {
@@ -135,13 +135,19 @@ describe('Officina & Guasti: nome attrezzo nella colonna Mezzo', () => {
     it('con solo attrezzoId mostra il nome dell\'attrezzo, anche nel contesto Tony', () => {
         const getMacchinaNome = caricaGetMacchinaNome(macchineList);
         expect(getMacchinaNome({ macchinaId: null, attrezzoId: 'at1' })).toBe('Vendemmiatrice Pellenc');
-        expect(guastiListSrc).toContain("macchina: g.tipoGuasto === 'generico' ? (g.ubicazione || '—') : getMacchinaNome(g)");
+        expect(guastiListSrc).toContain('macchina: getMacchinaNome(g)');
         expect(guastiListSrc).toContain('getMacchinaNome(g)');
+        expect(guastiListSrc).toContain('formatMezzoGuasto');
     });
 
-    it('con macchinaId continua a mostrare il trattore', () => {
+    it('con componente attrezzo mostra l\'attrezzo anche se c\'è macchinaId', () => {
         const getMacchinaNome = caricaGetMacchinaNome(macchineList);
-        expect(getMacchinaNome({ macchinaId: 'tr1', attrezzoId: 'at1' })).toBe('Fiat 880');
+        expect(getMacchinaNome({ componenteGuasto: 'attrezzo', macchinaId: 'tr1', attrezzoId: 'at1' })).toBe('Vendemmiatrice Pellenc');
+    });
+
+    it('con entrambi i mezzi mostra trattore e attrezzo', () => {
+        const getMacchinaNome = caricaGetMacchinaNome(macchineList);
+        expect(getMacchinaNome({ componenteGuasto: 'entrambi', macchinaId: 'tr1', attrezzoId: 'at1' })).toBe('Fiat 880 + Vendemmiatrice Pellenc');
     });
 
     it('senza macchina e senza attrezzo resta il trattino', () => {

@@ -9,6 +9,12 @@ import { Base } from '../../../core/models/Base.js';
 import { dateToTimestamp, timestampToDate } from '../../../core/services/firebase-service.js';
 import { isTipoFlotta } from '../lib/macchine-tipo-utils.js';
 import { numeroFinito } from '../../../shared/js/registro-trattamenti.js';
+import {
+  etichettaStatoMacchina,
+  isStatoMacchinaGuasto,
+  isStatoMacchinaValido,
+  normalizzaStatoMacchina
+} from '../../../core/services/macchina-stati.js';
 
 export class Macchina extends Base {
   /**
@@ -73,8 +79,8 @@ export class Macchina extends Base {
     const oreAttualiN = numeroFinito(data.oreAttuali);
     this.oreAttuali = oreAttualiN != null ? oreAttualiN : this.oreIniziali;
     
-    // Stato macchina: "disponibile" | "in_uso" | "in_manutenzione" | "guasto" | "dismesso"
-    this.stato = data.stato || 'disponibile';
+    // Stato macchina: disponibile, in uso, manutenzione, guasto, guasto con lavoro in corso, dismesso
+    this.stato = normalizzaStatoMacchina(data.stato) || 'disponibile';
     
     // Assegnazione operatore (opzionale, solo se Manodopera attivo)
     this.operatoreAssegnatoId = data.operatoreAssegnatoId || null;
@@ -207,9 +213,8 @@ export class Macchina extends Base {
       errors.push('La capacità della botte, se indicata, è in quintali e deve essere maggiore di zero');
     }
     
-    const statiValidi = ['disponibile', 'in_uso', 'in_manutenzione', 'guasto', 'dismesso'];
-    if (this.stato && !statiValidi.includes(this.stato)) {
-      errors.push(`Stato non valido. Stati validi: ${statiValidi.join(', ')}`);
+    if (this.stato && !isStatoMacchinaValido(this.stato)) {
+      errors.push('Stato non valido. Scegli uno stato dall\'elenco.');
     }
     
     if (this.oreIniziali !== null && this.oreIniziali < 0) {
@@ -282,7 +287,7 @@ export class Macchina extends Base {
    * @returns {boolean} true se guasta
    */
   isGuasta() {
-    return this.stato === 'guasto';
+    return isStatoMacchinaGuasto(this.stato);
   }
   
   /**
@@ -398,14 +403,7 @@ export class Macchina extends Base {
    * @returns {string} Stato formattato
    */
   getStatoFormattato() {
-    const statiFormattati = {
-      'disponibile': '✅ Disponibile',
-      'in_uso': '🔄 In uso',
-      'in_manutenzione': '🔧 In manutenzione',
-      'guasto': '❌ Guasto',
-      'dismesso': '🗑️ Dismesso'
-    };
-    return statiFormattati[this.stato] || this.stato;
+    return etichettaStatoMacchina(this.stato, { icone: true });
   }
   
   /**

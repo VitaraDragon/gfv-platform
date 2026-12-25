@@ -667,8 +667,11 @@
             campiMezziPerCreazione,
             mezziDaRipristinare,
             statoRipristinoMezzo,
-            altroGuastoAttivoSulMezzo
+            altroGuastoAttivoSulMezzo,
+            formatMezzoGuasto,
+            ordinaGuastiPerSegnalazione
         } from '../services/guasto-ripristino.js';
+        import { statoMacchinaDopoSegnalazione } from '../services/macchina-stati.js';
         import {
             puoAprireSegnalazioneGuasti,
             hrefRitornoSegnalazioneGuasti,
@@ -1904,25 +1907,10 @@
                                 ...d.data(),
                                 _pendingWrite: !!(d.metadata && d.metadata.hasPendingWrites)
                             }));
-                            const filtered = snapshot.docs
-                                .filter(doc => {
-                                    const data = doc.data();
-                                    return data.segnalatoDa === currentUser.uid;
-                                })
-                                .sort((a, b) => {
-                                    const dateA = a.data().segnalatoIl?.toDate 
-                                        ? a.data().segnalatoIl.toDate() 
-                                        : new Date(a.data().segnalatoIl || 0);
-                                    const dateB = b.data().segnalatoIl?.toDate 
-                                        ? b.data().segnalatoIl.toDate() 
-                                        : new Date(b.data().segnalatoIl || 0);
-                                    return dateB - dateA; // Più recente prima
-                                });
-                            guastiMiei = filtered.map((d) => ({
-                                id: d.id,
-                                ...d.data(),
-                                _pendingWrite: !!(d.metadata && d.metadata.hasPendingWrites)
-                            }));
+                            const filtered = ordinaGuastiPerSegnalazione(
+                                guastiTenant.filter((g) => g.segnalatoDa === currentUser.uid)
+                            );
+                            guastiMiei = filtered;
                             applicaMenuMezziDaGuasti();
                             
                             renderGuasti({ docs: filtered });
@@ -1987,7 +1975,8 @@
 
                 let html = '';
                 snapshot.docs.forEach(doc => {
-                    const guasto = { id: doc.id, ...doc.data() };
+                    const grezzo = typeof doc.data === 'function' ? doc.data() : doc;
+                    const guasto = { id: doc.id, ...grezzo };
                     const tipoGuasto = guasto.tipoGuasto || 'macchina'; // Default per retrocompatibilità
                     
                     let titolo = '';
@@ -2003,62 +1992,11 @@
                         // Guasto macchina (logica esistente)
                         tipoBadge = '<span class="guasto-badge" style="background: #6c757d; color: white; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600;">' + t('guasto.badgeMachine', linguaGuasto()) + '</span>';
                         const componenteGuasto = guasto.componenteGuasto || 'trattore'; // Default per retrocompatibilità
-                        let macchinaNome = '';
-                        
-                        if (componenteGuasto === 'trattore' && guasto.macchinaId) {
-                            const macchina = macchineList.find(m => m.id === guasto.macchinaId);
-                            if (macchina) {
-                                macchinaNome = macchina.nome;
-                                tipoIcon = '🚜';
-                            }
-                        } else if (componenteGuasto === 'attrezzo' && guasto.attrezzoId) {
-                            const attrezzo = macchineList.find(m => m.id === guasto.attrezzoId);
-                            if (attrezzo) {
-                                macchinaNome = attrezzo.nome;
-                                tipoIcon = '⚙️';
-                            }
-                        } else if (componenteGuasto === 'entrambi') {
-                            // Mostra entrambi
-                            if (guasto.macchinaId) {
-                                const macchina = macchineList.find(m => m.id === guasto.macchinaId);
-                                if (macchina) {
-                                    macchinaNome = macchina.nome;
-                                }
-                            }
-                            if (guasto.attrezzoId) {
-                                const attrezzo = macchineList.find(m => m.id === guasto.attrezzoId);
-                                if (attrezzo) {
-                                    if (macchinaNome) {
-                                        macchinaNome += ` + ${attrezzo.nome}`;
-                                    } else {
-                                        macchinaNome = attrezzo.nome;
-                                    }
-                                }
-                            }
-                            tipoIcon = '🚜⚙️';
-                        } else {
-                            // Fallback per dati legacy senza componenteGuasto
-                            if (guasto.macchinaId) {
-                                const macchina = macchineList.find(m => m.id === guasto.macchinaId);
-                                if (macchina) {
-                                    macchinaNome = macchina.nome;
-                                    tipoIcon = '🚜';
-                                }
-                            }
-                            if (guasto.attrezzoId) {
-                                const attrezzo = macchineList.find(m => m.id === guasto.attrezzoId);
-                                if (attrezzo) {
-                                    if (macchinaNome) {
-                                        macchinaNome += ` + ${attrezzo.nome}`;
-                                    } else {
-                                        macchinaNome = attrezzo.nome;
-                                        tipoIcon = '⚙️';
-                                    }
-                                }
-                            }
-                        }
-                        
-                        if (!macchinaNome) {
+                        let macchinaNome = formatMezzoGuasto(guasto, macchineList);
+                        if (componenteGuasto === 'attrezzo') tipoIcon = '⚙️';
+                        else if (componenteGuasto === 'entrambi') tipoIcon = '🚜';
+                        else tipoIcon = '🚜';
+                        if (!macchinaNome || macchinaNome === '—') {
                             macchinaNome = t('guasto.machineMissing', linguaGuasto());
                         }
                         titolo = macchinaNome;
@@ -2303,14 +2241,19 @@
                     }
 
                     if (scritturaPrincipaleOk && tipoGuasto === 'macchina') {
-                        const nuovoStatoMacchina = gravita === 'non-grave' ? 'guasto-lavoro-in-corso' : 'guasto';
                         for (let i = 0; i < mezziInGuastoCreazione.length; i += 1) {
                             const mezzoId = mezziInGuastoCreazione[i];
                             try {
                                 const mezzoRef = doc(db, `tenants/${currentTenantId}/macchine`, mezzoId);
                                 const mezzoDoc = await getDoc(mezzoRef);
                                 if (mezzoDoc.exists()) {
-                                    await updateDoc(mezzoRef, { stato: nuovoStatoMacchina });
+                                    await updateDoc(mezzoRef, {
+                                        stato: statoMacchinaDopoSegnalazione({
+                                            statoAttuale: mezzoDoc.data().stato,
+                                            gravita
+                                        }),
+                                        updatedAt: serverTimestamp()
+                                    });
                                 }
                             } catch (error) {
                                 console.warn('[segnalazione-guasti] stato mezzo:', error);

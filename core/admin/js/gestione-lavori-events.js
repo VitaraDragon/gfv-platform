@@ -61,24 +61,14 @@ import {
     scriviVolumeIrrigazioneNelForm
 } from '../../../shared/js/irrigazione-volume-form.js';
 
-const AVVISO_SCARICO_MAGAZZINO =
-    'Lavoro completato, ma lo scarico automatico dal magazzino non è riuscito: controlla i movimenti.';
-
-function scaricoMagazzinoDaAvvisare(esito) {
-    if (!esito) return false;
-    if (esito.eseguito === true && esito.skipped !== true) return false;
-    const motiviFisiologici = new Set([
-        'gia-scaricato',
-        'modulo-magazzino-spento',
-        'lavoro-mancante',
-        'non-trattamento'
-    ]);
-    return !motiviFisiologici.has(esito.motivo);
-}
+import {
+    messaggioScaricoMagazzinoNonRiuscito,
+    scaricoMagazzinoDaAvvisare
+} from '../../services/scarico-magazzino-avviso.js';
 
 function avvisaSeScaricoMagazzinoNonRiuscito(esito, scaricoErr) {
     if (scaricoErr || scaricoMagazzinoDaAvvisare(esito)) {
-        showAlert(AVVISO_SCARICO_MAGAZZINO, 'warning');
+        showAlert(messaggioScaricoMagazzinoNonRiuscito(esito, scaricoErr), 'warning');
         return true;
     }
     return false;
@@ -1814,6 +1804,7 @@ export async function approvaLavoro(
                 );
                 if (chiusuraOrigine.updated) {
                     console.log('[GESTIONE-LAVORI] Lavoro sospeso originale chiuso:', chiusuraOrigine.origineId);
+                    avvisaSeScaricoMagazzinoNonRiuscito(chiusuraOrigine.scaricoMagazzino);
                 } else {
                     console.warn('[GESTIONE-LAVORI] Origine sospeso non chiusa:', chiusuraOrigine);
                 }
@@ -3047,10 +3038,13 @@ export async function salvaLavoroCorpo(
                 if (lavoroOriginale?.ripresaDaLavoroId && lavoroData.completamentoParziale !== true) {
                     try {
                         const { completaLavoroSospesoOrigineDaRipresa } = await import('../../services/lavori-service.js');
-                        await completaLavoroSospesoOrigineDaRipresa(
+                        const chiusuraOrigine = await completaLavoroSospesoOrigineDaRipresa(
                             { ...lavoroOriginale, ...lavoroData, id: lavoroIdSalvataggio },
                             { tenantId: currentTenantId, ripresaStato: 'completato', isParziale: false }
                         );
+                        if (chiusuraOrigine && chiusuraOrigine.updated) {
+                            avvisaSeScaricoMagazzinoNonRiuscito(chiusuraOrigine.scaricoMagazzino);
+                        }
                     } catch (errOrigine) {
                         console.warn('[GESTIONE-LAVORI] Chiusura lavoro sospeso origine (non critico):', errOrigine);
                     }

@@ -9,6 +9,7 @@
 // ============================================
 import { formattaData, isManutenzioneInScadenza, isManutenzioneScaduta, escapeHtml } from './gestione-macchine-utils.js';
 import { taraturaScaduta } from '../../../modules/parco-macchine/lib/macchina-taratura.js';
+import { etichettaStatoMacchina, normalizzaStatoMacchina } from '../../services/macchina-stati.js';
 
 // ============================================
 // FUNZIONI CARICAMENTO CATEGORIE
@@ -416,7 +417,7 @@ export function filterMacchine(state, renderMacchineCallback) {
         }
 
         // Filtro stato
-        if (filterStato !== 'tutti' && macchina.stato !== filterStato) {
+        if (filterStato !== 'tutti' && normalizzaStatoMacchina(macchina.stato) !== normalizzaStatoMacchina(filterStato)) {
             return false;
         }
 
@@ -508,11 +509,13 @@ export function renderMacchine(macchineList, state, maybeAutoStartMacchineTourCa
     }
 
     const statoNames = {
-        'disponibile': '✅ Disponibile',
-        'in_uso': '🔄 In uso',
-        'in_manutenzione': '🔧 In manutenzione',
-        'guasto': '❌ Guasto',
-        'dismesso': '🗑️ Dismesso'
+        disponibile: etichettaStatoMacchina('disponibile', { icone: true }),
+        in_uso: etichettaStatoMacchina('in_uso', { icone: true }),
+        'in-uso': etichettaStatoMacchina('in-uso', { icone: true }),
+        in_manutenzione: etichettaStatoMacchina('in_manutenzione', { icone: true }),
+        guasto: etichettaStatoMacchina('guasto', { icone: true }),
+        'guasto-lavoro-in-corso': etichettaStatoMacchina('guasto-lavoro-in-corso', { icone: true }),
+        dismesso: etichettaStatoMacchina('dismesso', { icone: true })
     };
 
     let html = `
@@ -622,7 +625,7 @@ export function renderMacchine(macchineList, state, maybeAutoStartMacchineTourCa
                 <td>${tipoIcon} ${escapeHtml(tipoLabel)}</td>
                 <td>${escapeHtml(marcaModello)}</td>
                 <td>${dettagliHTML}</td>
-                <td>${statoNames[macchina.stato] || escapeHtml(macchina.stato || '-')}</td>
+                <td>${statoNames[macchina.stato] || escapeHtml(etichettaStatoMacchina(macchina.stato, { icone: true }))}</td>
                 <td>${contatoreHTML}</td>
                 <td>
                     ${macchina.prossimaManutenzione ? formattaData(macchina.prossimaManutenzione) : '-'}
