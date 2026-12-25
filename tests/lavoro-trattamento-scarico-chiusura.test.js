@@ -6,6 +6,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 const syncScarichiMagazzinoTrattamento = vi.fn();
 const updateDocument = vi.fn();
+const getDocumentData = vi.fn();
 const hasModuleAccess = vi.fn();
 const findVigneto = vi.fn();
 const createVigneto = vi.fn();
@@ -17,7 +18,8 @@ vi.mock('../core/services/tenant-service.js', () => ({
 }));
 
 vi.mock('../core/services/firebase-service.js', () => ({
-  updateDocument: (...args) => updateDocument(...args)
+  updateDocument: (...args) => updateDocument(...args),
+  getDocumentData: (...args) => getDocumentData(...args)
 }));
 
 vi.mock('../core/services/terreni-service.js', () => ({
@@ -71,9 +73,11 @@ describe('scaricaMagazzinoSeTrattamentoChiuso', () => {
     vi.clearAllMocks();
     hasModuleAccess.mockResolvedValue(true);
     updateDocument.mockResolvedValue(undefined);
+    getDocumentData.mockResolvedValue(null);
     syncScarichiMagazzinoTrattamento.mockResolvedValue({ movimentoIds: ['mov-1'] });
     createVigneto.mockResolvedValue(null);
     getTerreno.mockResolvedValue(null);
+    findVigneto.mockResolvedValue(null);
   });
 
   it('scarica una sola volta se il trattamento non ha ancora movimenti', async () => {
@@ -160,5 +164,63 @@ describe('scaricaMagazzinoSeTrattamentoChiuso', () => {
     expect(esito.skipped).toBe(true);
     expect(esito.motivo).toBeTruthy();
     expect(syncScarichiMagazzinoTrattamento).not.toHaveBeenCalled();
+  });
+
+  it('senza scheda coltura scarica dalla miscela del lavoro e salva i movimenti sul lavoro', async () => {
+    const lavoro = {
+      id: 'lav-6',
+      tipoLavoro: 'Trattamento Insetticida Meccanico',
+      terrenoId: 't-faenza',
+      dataInizio: '2026-12-20',
+      superficieTotaleLavorata: 1.63,
+      miscelaPrevista: {
+        prodotti: [{ prodottoId: 'karate-zeon', nome: 'KARATE ZEON 1.5', dosePerEttaro: 1.7, unita: 'l' }]
+      }
+    };
+
+    const primo = await scaricaMagazzinoSeTrattamentoChiuso(lavoro);
+    expect(createVigneto).toHaveBeenCalledWith('lav-6');
+    expect(primo.eseguito).toBe(true);
+    expect(primo.skipped).toBe(false);
+    expect(syncScarichiMagazzinoTrattamento).toHaveBeenCalledTimes(1);
+    const chiamata = syncScarichiMagazzinoTrattamento.mock.calls[0][0];
+    expect(chiamata.trattamentoId).toBe('lav-6');
+    expect(chiamata.colturaId).toBe('t-faenza');
+    expect(chiamata.prodotti[0].prodottoId).toBe('karate-zeon');
+    expect(chiamata.prodotti[0].quantita).toBeCloseTo(2.771, 3);
+    expect(updateDocument).toHaveBeenCalledWith(
+      'lavori',
+      'lav-6',
+      { magazzinoMovimentoIds: ['mov-1'] },
+      'tenant-faenza'
+    );
+
+    const secondo = await scaricaMagazzinoSeTrattamentoChiuso({
+      ...lavoro,
+      magazzinoMovimentoIds: ['mov-1']
+    });
+    expect(secondo.skipped).toBe(true);
+    expect(secondo.motivo).toBe('gia-scaricato');
+    expect(syncScarichiMagazzinoTrattamento).toHaveBeenCalledTimes(1);
+  });
+
+  it('seconda chiamata su lavoro già scaricato non duplica i movimenti', async () => {
+    getDocumentData.mockResolvedValue({
+      id: 'lav-7',
+      magazzinoMovimentoIds: ['mov-1']
+    });
+    const esito = await scaricaMagazzinoSeTrattamentoChiuso({
+      id: 'lav-7',
+      tipoLavoro: 'Trattamento Insetticida Meccanico',
+      terrenoId: 't-faenza',
+      superficieTotaleLavorata: 1.63,
+      miscelaPrevista: {
+        prodotti: [{ prodottoId: 'karate-zeon', nome: 'KARATE ZEON 1.5', dosePerEttaro: 1.7, unita: 'l' }]
+      }
+    });
+    expect(esito.skipped).toBe(true);
+    expect(esito.motivo).toBe('gia-scaricato');
+    expect(syncScarichiMagazzinoTrattamento).not.toHaveBeenCalled();
+    expect(updateDocument).not.toHaveBeenCalled();
   });
 });
