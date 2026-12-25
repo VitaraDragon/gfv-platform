@@ -73,6 +73,13 @@ describe('getGuastiAperti e formatGuastiAperti', () => {
 
     expect(risolviMezzoGuasto({
       tipoGuasto: 'macchina',
+      componenteGuasto: 'attrezzo',
+      macchinaId: 'tr1',
+      attrezzoId: 'at1',
+    }, macchine).mezzoLabel).toBe('Trincia 2m');
+
+    expect(risolviMezzoGuasto({
+      tipoGuasto: 'macchina',
       componenteGuasto: 'entrambi',
       macchinaId: 'tr1',
       attrezzoId: 'at2',
@@ -88,7 +95,7 @@ describe('getGuastiAperti e formatGuastiAperti', () => {
       tipoGuasto: 'generico',
       tipoProblema: 'Perdita acqua',
       ubicazione: 'Capannone',
-    }, macchine).mezzoLabel).toBe('Perdita acqua - Capannone');
+    }, macchine).mezzoLabel).toBe('Capannone / Perdita acqua');
 
     const arricchiti = arricchisciGuastiAperti([
       { id: 'g-tr', tipoGuasto: 'macchina', componenteGuasto: 'trattore', macchinaId: 'tr1', gravita: 'grave' },
