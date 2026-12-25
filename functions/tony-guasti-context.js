@@ -44,7 +44,7 @@ function testoGenericoGuasto(guasto) {
   const g = guasto || {};
   const tipo = String(g.tipoProblema || "").trim();
   const luogo = String(g.ubicazione || "").trim();
-  if (tipo && luogo) return tipo + " - " + luogo;
+  if (luogo && tipo) return luogo + " / " + tipo;
   return luogo || tipo || "Segnalazione generica";
 }
 
@@ -71,30 +71,53 @@ function risolviMezzoGuasto(guasto, macchine) {
     };
   }
 
-  const entrambi =
-    componente === "entrambi" || (macchinaId && attrezzoId);
-  if (entrambi) {
-    const parti = [macchinaNome, attrezzoNome].filter(Boolean);
+  if (componente === "attrezzo") {
     return {
       macchinaNome,
       attrezzoNome,
-      mezzoLabel: parti.join(" + ") || "Mezzo",
+      mezzoLabel: attrezzoNome || "Attrezzo",
     };
   }
 
-  if (componente === "attrezzo" || (!macchinaId && attrezzoId)) {
-    return {
-      macchinaNome,
-      attrezzoNome,
-      mezzoLabel: attrezzoNome || macchinaNome || "Attrezzo",
-    };
-  }
-
-  if (componente === "trattore" || macchinaId) {
+  if (componente === "trattore") {
     return {
       macchinaNome,
       attrezzoNome,
       mezzoLabel: macchinaNome || "Trattore",
+    };
+  }
+
+  const entrambi =
+    componente === "entrambi" ||
+    (macchinaId && attrezzoId && componente !== "trattore" && componente !== "attrezzo");
+  if (entrambi) {
+    if (macchinaNome && attrezzoNome) {
+      return {
+        macchinaNome,
+        attrezzoNome,
+        mezzoLabel: macchinaNome + " + " + attrezzoNome,
+      };
+    }
+    return {
+      macchinaNome,
+      attrezzoNome,
+      mezzoLabel: macchinaNome || attrezzoNome || "Mezzo",
+    };
+  }
+
+  if (macchinaNome) {
+    return {
+      macchinaNome,
+      attrezzoNome,
+      mezzoLabel: macchinaNome,
+    };
+  }
+
+  if (attrezzoNome) {
+    return {
+      macchinaNome,
+      attrezzoNome,
+      mezzoLabel: attrezzoNome,
     };
   }
 
