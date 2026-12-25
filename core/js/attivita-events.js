@@ -1958,6 +1958,16 @@ export async function salvaAttivitaRapida({
                     aggiornatoIl: serverTimestamp()
                 };
                 await updateDoc(lavoroRef, lavoroData);
+
+                try {
+                    const { scaricaMagazzinoSeTrattamentoChiuso } = await import('../services/lavoro-trattamento-scarico-chiusura.js');
+                    await scaricaMagazzinoSeTrattamentoChiuso(
+                        { ...(lavoroOriginale || {}), ...lavoroData, id: lavoroIdValue, stato: 'completato' },
+                        { lavoroId: lavoroIdValue }
+                    );
+                } catch (scaricoErr) {
+                    console.warn('[ATTIVITA-EVENTS] Scarico magazzino trattamento:', scaricoErr);
+                }
                 
                 // Genera voce diario automatica se lavoro conto terzi completato
                 if (!lavoroEraCompletato && lavoroOriginale?.clienteId && hasContoTerziModule) {

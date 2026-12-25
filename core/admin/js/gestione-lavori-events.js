@@ -66,12 +66,14 @@ const AVVISO_SCARICO_MAGAZZINO =
 
 function scaricoMagazzinoDaAvvisare(esito) {
     if (!esito) return false;
-    if (esito.motivo === 'gia-scaricato') return false;
     if (esito.eseguito === true && esito.skipped !== true) return false;
-    return esito.motivo === 'nessun-prodotto-magazzino'
-        || esito.motivo === 'scarico-saltato'
-        || esito.motivo === 'errore-scrittura'
-        || esito.motivo === 'trattamento-assente';
+    const motiviFisiologici = new Set([
+        'gia-scaricato',
+        'modulo-magazzino-spento',
+        'lavoro-mancante',
+        'non-trattamento'
+    ]);
+    return !motiviFisiologici.has(esito.motivo);
 }
 
 function avvisaSeScaricoMagazzinoNonRiuscito(esito, scaricoErr) {
