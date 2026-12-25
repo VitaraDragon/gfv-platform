@@ -571,6 +571,13 @@
         import { collection, getDocs, doc, getDoc, updateDoc, query, where, orderBy, serverTimestamp, onSnapshot } from '../services/firebase-service.js';
         import { onAuthStateChanged } from '../services/firebase-service.js';
         import { isGuastoAttivo, isGuastoNonDeciso, chiaveBadgeStatoGuasto } from '../services/guasto-stati.js';
+        import {
+            mezziDaRipristinare,
+            statoRipristinoMezzoDaGuastiResidui,
+            formatMezzoGuasto,
+            ordinaGuastiPerSegnalazione
+        } from '../services/guasto-ripristino.js';
+        import { statoMacchinaDopoSegnalazione } from '../services/macchina-stati.js';
 
         async function initApp() {
             const app = getAppInstance();
@@ -832,10 +839,15 @@
                     guastiUnsubscribe = onSnapshot(
                         guastiQuery,
                         (snapshot) => {
-                            guastiList = [];
+                            const grezzi = [];
                             snapshot.forEach(doc => {
-                                guastiList.push({ id: doc.id, ...doc.data() });
+                                grezzi.push({
+                                    id: doc.id,
+                                    ...doc.data(),
+                                    _pendingWrite: !!(doc.metadata && doc.metadata.hasPendingWrites)
+                                });
                             });
+                            guastiList = ordinaGuastiPerSegnalazione(grezzi);
                             updateStats();
                             filterGuasti();
                         },
@@ -846,15 +858,15 @@
                             guastiUnsubscribe = onSnapshot(
                                 allGuastiRef,
                                 (snapshot) => {
-                                    guastiList = [];
+                                    const grezzi = [];
                                     snapshot.forEach(doc => {
-                                        guastiList.push({ id: doc.id, ...doc.data() });
+                                        grezzi.push({
+                                            id: doc.id,
+                                            ...doc.data(),
+                                            _pendingWrite: !!(doc.metadata && doc.metadata.hasPendingWrites)
+                                        });
                                     });
-                                    guastiList.sort((a, b) => {
-                                        const dateA = a.segnalatoIl?.toDate ? a.segnalatoIl.toDate() : new Date(a.segnalatoIl || 0);
-                                        const dateB = b.segnalatoIl?.toDate ? b.segnalatoIl.toDate() : new Date(b.segnalatoIl || 0);
-                                        return dateB - dateA;
-                                    });
+                                    guastiList = ordinaGuastiPerSegnalazione(grezzi);
                                     updateStats();
                                     filterGuasti();
                                 },
@@ -943,19 +955,12 @@
                     } else {
                         // Guasto macchina
                         tipoBadge = '<span class="badge" style="background: #6c757d; color: white;">🔧 Macchina</span>';
-                        const macchina = macchineList.find(m => m.id === guasto.macchinaId);
-                        const attrezzo = (!guasto.macchinaId && guasto.attrezzoId)
-                            ? macchineList.find(m => m.id === guasto.attrezzoId)
-                            : null;
-                        const macchinaNome = macchina
-                            ? macchina.nome
-                            : (attrezzo
-                                ? attrezzo.nome
-                                : ((!guasto.macchinaId && guasto.attrezzoId) ? 'Attrezzo non trovato' : 'Macchina non trovata'));
-                        tipoIcon = macchina
-                            ? ((macchina.tipoMacchina || macchina.tipo) === 'trattore' ? '🚜' : '⚙️')
-                            : (guasto.attrezzoId ? '⚙️' : '❓');
-                        titolo = macchinaNome;
+                        const macchinaNome = formatMezzoGuasto(guasto, macchineList);
+                        const componente = String(guasto.componenteGuasto || '').toLowerCase();
+                        tipoIcon = componente === 'attrezzo'
+                            ? '⚙️'
+                            : (componente === 'entrambi' ? '🚜' : '🚜');
+                        titolo = macchinaNome === '—' ? 'Mezzo non trovato' : macchinaNome;
                     }
 
                     const operaio = usersMap.get(guasto.segnalatoDa);
@@ -1219,19 +1224,26 @@
 
                     await updateDoc(guastoRef, updateData);
 
-                    // Ripristina stato macchina SOLO se è un guasto macchina
-                    if (tipoGuasto === 'macchina' && guastoData.macchinaId) {
-                        const macchinaRef = doc(db, `tenants/${currentTenantId}/macchine`, guastoData.macchinaId);
-                        const macchinaDoc = await getDoc(macchinaRef);
-                        if (macchinaDoc.exists()) {
-                            const macchinaData = macchinaDoc.data();
-                            let nuovoStato = 'disponibile';
-                            if (macchinaData.stato === 'guasto-lavoro-in-corso') {
-                                nuovoStato = 'in-uso';
-                            }
-
+                    // Ripristina stato dei mezzi coinvolti, ricalcolando dal peggior guasto ancora aperto
+                    if (tipoGuasto === 'macchina') {
+                        const mezzi = mezziDaRipristinare({ id: guastoId, ...guastoData });
+                        const guastiResidui = guastiList.map((g) => (g.id === guastoId ? { ...g, stato: 'risolto' } : g));
+                        for (let i = 0; i < mezzi.length; i += 1) {
+                            const mezzo = mezzi[i];
+                            const macchinaRef = doc(db, `tenants/${currentTenantId}/macchine`, mezzo.id);
+                            const macchinaDoc = await getDoc(macchinaRef);
+                            if (!macchinaDoc.exists()) continue;
+                            const decisione = statoRipristinoMezzoDaGuastiResidui({
+                                statoAttuale: macchinaDoc.data().stato,
+                                statoPrima: mezzo.statoPrima,
+                                guasti: guastiResidui,
+                                mezzoId: mezzo.id,
+                                guastoId
+                            });
+                            if (!decisione.scrivi) continue;
                             await updateDoc(macchinaRef, {
-                                stato: nuovoStato
+                                stato: decisione.stato,
+                                updatedAt: serverTimestamp()
                             });
                         }
                     }
@@ -1309,12 +1321,22 @@
                         risoltoIl: null
                     });
 
-                    // Aggiorna stato macchina SOLO se è un guasto macchina
-                    if (tipoGuasto === 'macchina' && guastoData.macchinaId) {
-                        const macchinaRef = doc(db, `tenants/${currentTenantId}/macchine`, guastoData.macchinaId);
-                        await updateDoc(macchinaRef, {
-                            stato: guastoData.gravita === 'grave' ? 'guasto' : 'guasto-lavoro-in-corso'
-                        });
+                    // Aggiorna stato dei mezzi coinvolti, senza declassare un guasto grave già aperto
+                    if (tipoGuasto === 'macchina') {
+                        const mezzi = mezziDaRipristinare({ id: guastoId, ...guastoData });
+                        for (let i = 0; i < mezzi.length; i += 1) {
+                            const mezzo = mezzi[i];
+                            const macchinaRef = doc(db, `tenants/${currentTenantId}/macchine`, mezzo.id);
+                            const macchinaDoc = await getDoc(macchinaRef);
+                            if (!macchinaDoc.exists()) continue;
+                            await updateDoc(macchinaRef, {
+                                stato: statoMacchinaDopoSegnalazione({
+                                    statoAttuale: macchinaDoc.data().stato,
+                                    gravita: guastoData.gravita
+                                }),
+                                updatedAt: serverTimestamp()
+                            });
+                        }
                     }
 
                     showAlert('Guasto riaperto con successo!', 'success');

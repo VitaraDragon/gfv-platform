@@ -1961,12 +1961,23 @@ export async function salvaAttivitaRapida({
 
                 try {
                     const { scaricaMagazzinoSeTrattamentoChiuso } = await import('../services/lavoro-trattamento-scarico-chiusura.js');
-                    await scaricaMagazzinoSeTrattamentoChiuso(
+                    const {
+                        scaricoMagazzinoDaAvvisare,
+                        messaggioScaricoMagazzinoNonRiuscito
+                    } = await import('../services/scarico-magazzino-avviso.js');
+                    const esitoScarico = await scaricaMagazzinoSeTrattamentoChiuso(
                         { ...(lavoroOriginale || {}), ...lavoroData, id: lavoroIdValue, stato: 'completato' },
                         { lavoroId: lavoroIdValue }
                     );
+                    if (scaricoMagazzinoDaAvvisare(esitoScarico) && typeof showAlert === 'function') {
+                        showAlert(messaggioScaricoMagazzinoNonRiuscito(esitoScarico), 'warning');
+                    }
                 } catch (scaricoErr) {
                     console.warn('[ATTIVITA-EVENTS] Scarico magazzino trattamento:', scaricoErr);
+                    if (typeof showAlert === 'function') {
+                        const { messaggioScaricoMagazzinoNonRiuscito } = await import('../services/scarico-magazzino-avviso.js');
+                        showAlert(messaggioScaricoMagazzinoNonRiuscito(null, scaricoErr), 'warning');
+                    }
                 }
                 
                 // Genera voce diario automatica se lavoro conto terzi completato

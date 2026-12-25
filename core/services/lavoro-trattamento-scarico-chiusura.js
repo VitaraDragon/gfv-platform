@@ -49,17 +49,22 @@ function nomeRigaProdotto(riga) {
   return String(grezzo == null ? '' : grezzo).trim();
 }
 
+/** Nome confrontabile: trim, minuscole, spazi interni collassati. */
+export function chiaveNomeProdottoMagazzino(nome) {
+  return String(nome == null ? '' : nome).trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
 function prodottoIdAssente(riga) {
   return !(riga && riga.prodottoId && String(riga.prodottoId).trim());
 }
 
 function rigaGiaPresente(esistenti, candidata) {
   const id = candidata && candidata.prodottoId ? String(candidata.prodottoId).trim() : '';
-  const nome = nomeRigaProdotto(candidata).toLowerCase();
+  const nome = chiaveNomeProdottoMagazzino(nomeRigaProdotto(candidata));
   return (Array.isArray(esistenti) ? esistenti : []).some((riga) => {
     const idEsistente = riga && riga.prodottoId ? String(riga.prodottoId).trim() : '';
     if (id && idEsistente && id === idEsistente) return true;
-    const nomeEsistente = nomeRigaProdotto(riga).toLowerCase();
+    const nomeEsistente = chiaveNomeProdottoMagazzino(nomeRigaProdotto(riga));
     return !!(nome && nomeEsistente && nome === nomeEsistente);
   });
 }
@@ -161,7 +166,7 @@ async function caricaCatalogoProdottiTenant() {
 function indiceProdottiPerNome(catalogo) {
   const perNome = new Map();
   (Array.isArray(catalogo) ? catalogo : []).forEach((prodotto) => {
-    const chiave = String((prodotto && prodotto.nome) || '').trim().toLowerCase();
+    const chiave = chiaveNomeProdottoMagazzino(prodotto && prodotto.nome);
     if (!chiave) return;
     if (!perNome.has(chiave)) perNome.set(chiave, []);
     perNome.get(chiave).push(prodotto);
@@ -171,7 +176,7 @@ function indiceProdottiPerNome(catalogo) {
 
 function risolviRigaPerNomeUnivoco(riga, perNome) {
   if (!riga || typeof riga !== 'object' || !prodottoIdAssente(riga)) return riga;
-  const chiave = nomeRigaProdotto(riga).toLowerCase();
+  const chiave = chiaveNomeProdottoMagazzino(nomeRigaProdotto(riga));
   if (!chiave) return riga;
   const matches = perNome.get(chiave) || [];
   if (matches.length !== 1) return riga;
@@ -371,15 +376,53 @@ async function riempiProdottiDaMiscelaSeMancano(found, lavoro) {
   return found;
 }
 
-function dataScaricoDaLavoro(lavoro) {
-  if (!lavoro) return new Date();
-  return lavoro.dataInizio || lavoro.dataFine || lavoro.data || new Date();
+function dataScaricoValida(valore) {
+  if (valore instanceof Date && !Number.isNaN(valore.getTime())) return valore;
+  if (valore && typeof valore.toDate === 'function') {
+    try {
+      const d = valore.toDate();
+      if (d instanceof Date && !Number.isNaN(d.getTime())) return d;
+    } catch (_) { /* data non leggibile */ }
+  }
+  if (valore != null && valore !== '') {
+    const d = new Date(valore);
+    if (!Number.isNaN(d.getTime())) return d;
+  }
+  return null;
 }
 
-async function lavoroEUnTrattamento(lavoro) {
-  const tipo = lavoro && (lavoro.tipoLavoro || lavoro.tipo || '');
-  const { tipoLavoroETrattamento } = await import('../../shared/js/registro-trattamenti-lavoro.js');
-  if (tipoLavoroETrattamento(tipo)) return true;
+function dataScaricoDaLavoro(lavoro) {
+  if (!lavoro) return new Date();
+  return dataScaricoValida(lavoro.dataInizio)
+    || dataScaricoValida(lavoro.dataFine)
+    || dataScaricoValida(lavoro.data)
+    || new Date();
+}
+
+function tipoLavoroNome(lavoro) {
+  return String((lavoro && (lavoro.tipoLavoro || lavoro.tipo || lavoro.tipoLavoroNome)) || '');
+}
+
+async function lavoroEUnaConcimazione(lavoro, found) {
+  const tipo = tipoLavoroNome(lavoro);
+  const { tipoLavoroEConcimazione } = await import('../../shared/js/registro-trattamenti-lavoro.js');
+  if (tipoLavoroEConcimazione(tipo)) return true;
+  const tipoTrattamento = found && found.trattamento && found.trattamento.tipoTrattamento;
+  if (String(tipoTrattamento || '').toLowerCase() === 'fertilizzante') return true;
+  const categoria = lavoro && (lavoro.categoria || lavoro.categoriaRegistro);
+  return String(categoria || '').toLowerCase() === 'concimazione';
+}
+
+async function categoriaScaricoDaLavoro(lavoro, found) {
+  if (await lavoroEUnaConcimazione(lavoro, found)) return 'concimazione';
+  return 'trattamenti';
+}
+
+async function lavoroRichiedeScaricoMagazzino(lavoro, found) {
+  const tipo = tipoLavoroNome(lavoro);
+  const { tipoLavoroETrattamento, tipoLavoroEConcimazione } = await import('../../shared/js/registro-trattamenti-lavoro.js');
+  if (tipoLavoroETrattamento(tipo) || tipoLavoroEConcimazione(tipo)) return true;
+  if (await lavoroEUnaConcimazione(lavoro, found)) return true;
   const prodotti = lavoro && lavoro.miscelaPrevista && lavoro.miscelaPrevista.prodotti;
   return Array.isArray(prodotti) && prodotti.length > 0;
 }
@@ -430,7 +473,7 @@ async function scaricaDirettoDaLavoro(lavoro, lavoroId) {
     prodotti,
     registraScaricoMagazzino: true,
     previousMovimentoIds: [],
-    categoria: 'trattamenti'
+    categoria: await categoriaScaricoDaLavoro(lavoroLetto, null)
   });
 
   if (esito && esito.saltato) {
@@ -468,7 +511,7 @@ async function fallbackScaricoDirettoDaMiscela(lavoro, lavoroId, found) {
   if (giaUscite.length) {
     return { eseguito: true, skipped: true, motivo: 'gia-scaricato', movimentoIds: giaUscite };
   }
-  if (!(await lavoroEUnTrattamento(lavoro))) {
+  if (!(await lavoroRichiedeScaricoMagazzino(lavoro, found))) {
     return esitoSkip('nessun-prodotto-magazzino');
   }
   return scaricaDirettoDaLavoro(lavoro, lavoroId);
@@ -516,7 +559,7 @@ export async function scaricaMagazzinoSeTrattamentoChiuso(lavoro, opts = {}) {
     found = risolto.found;
 
     if (!found) {
-      if (!(await lavoroEUnTrattamento(lavoroCorrente))) {
+      if (!(await lavoroRichiedeScaricoMagazzino(lavoroCorrente, found))) {
         return logEsitoScarico(lavoroId, esitoSkip('non-trattamento'));
       }
       return logEsitoScarico(lavoroId, await scaricaDirettoDaLavoro(lavoroCorrente, lavoroId));
@@ -547,13 +590,13 @@ export async function scaricaMagazzinoSeTrattamentoChiuso(lavoro, opts = {}) {
       modulo: found.modulo,
       colturaId: found.colturaId,
       trattamentoId: found.trattamentoId,
-      dataTrattamento: found.trattamento.data,
+      dataTrattamento: dataScaricoValida(found.trattamento.data) || dataScaricoDaLavoro(lavoroCorrente),
       lavoroId,
       attivitaId: found.trattamento.attivitaId || null,
       prodotti: found.trattamento.prodotti,
       registraScaricoMagazzino: true,
       previousMovimentoIds: [],
-      categoria: 'trattamenti'
+      categoria: await categoriaScaricoDaLavoro(lavoroCorrente, found)
     });
 
     const movimentoIds = (esito && esito.movimentoIds) || [];
@@ -589,7 +632,7 @@ export async function scaricaMagazzinoSeTrattamentoChiuso(lavoro, opts = {}) {
             movimentoIds: giaPresenti
           });
         }
-        if (lavoroCorrente && (await lavoroEUnTrattamento(lavoroCorrente))) {
+        if (lavoroCorrente && (await lavoroRichiedeScaricoMagazzino(lavoroCorrente, found))) {
           return logEsitoScarico(lavoroId, await scaricaDirettoDaLavoro(lavoroCorrente, lavoroId));
         }
       }

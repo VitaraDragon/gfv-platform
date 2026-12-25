@@ -103,7 +103,12 @@ import { formatDateTimeItalianReadable } from '../../../core/js/date-format-it.j
             } = await import('../../../core/services/lavoro-ripresa-guasto.js');
             const { isGuastoAttivo, isGuastoChiuso, chiaveBadgeStatoGuasto } = await import('../../../core/services/guasto-stati.js');
             const { aggiungiVoceStorico, buildVoceStorico } = await import('../../../core/services/guasto-storico.js');
-            const { mezziDaRipristinare, statoRipristinoMezzo, altroGuastoAttivoSulMezzo } = await import('../../../core/services/guasto-ripristino.js');
+            const {
+                mezziDaRipristinare,
+                statoRipristinoMezzoDaGuastiResidui,
+                formatMezzoGuasto,
+                ordinaGuastiPerSegnalazione
+            } = await import('../../../core/services/guasto-ripristino.js');
             const auth = getAuthInstance();
             const db = getDb();
 
@@ -114,13 +119,7 @@ import { formatDateTimeItalianReadable } from '../../../core/js/date-format-it.j
                 return formatDateTimeItalianReadable(val);
             }
             function getMacchinaNome(guasto) {
-                const macchinaId = guasto && typeof guasto === 'object' ? guasto.macchinaId : guasto;
-                const attrezzoId = guasto && typeof guasto === 'object' ? guasto.attrezzoId : null;
-                const id = macchinaId || attrezzoId;
-                if (!id) return '—';
-                const m = macchineList.find(x => x.id === id);
-                if (m) return m.nome || id;
-                return macchinaId ? macchinaId : '—';
+                return formatMezzoGuasto(guasto, macchineList);
             }
             function statoBadge(stato) {
                 const chiave = chiaveBadgeStatoGuasto(stato);
@@ -158,7 +157,7 @@ import { formatDateTimeItalianReadable } from '../../../core/js/date-format-it.j
                     summary: summary,
                     guastiApertiCount: guastiApertiCount,
                     items: filtered.map(g => ({
-                        macchina: g.tipoGuasto === 'generico' ? (g.ubicazione || '—') : getMacchinaNome(g),
+                        macchina: getMacchinaNome(g),
                         descrizione: g.tipoGuasto === 'generico' ? (g.tipoProblema || 'Segnalazione') : (g.dettagli || getMacchinaNome(g) || '—'),
                         dataSegnalazione: formatDate(g.segnalatoIl),
                         priorita: (g.gravita || '').toLowerCase() === 'grave' ? 'grave' : 'non grave'
@@ -183,7 +182,7 @@ import { formatDateTimeItalianReadable } from '../../../core/js/date-format-it.j
                     return;
                 }
                 const rows = filtered.map(g => {
-                    const titolo = g.tipoGuasto === 'generico' ? (g.tipoProblema || 'Segnalazione') + ' – ' + (g.ubicazione || '') : getMacchinaNome(g);
+                    const titolo = getMacchinaNome(g);
                     const attivo = isGuastoAttivo(g.stato);
                     const lavoroNota = g.lavoroId ? lavoriById.get(g.lavoroId) : null;
                     const btnRiprendi = mostraRiprendiLavoro(g, lavoroNota)
@@ -348,10 +347,12 @@ import { formatDateTimeItalianReadable } from '../../../core/js/date-format-it.j
                         const mezzoRef = doc(db, 'tenants', tenantId, 'macchine', mezzo.id);
                         const mezzoSnap = await getDoc(mezzoRef);
                         if (!mezzoSnap.exists()) continue;
-                        const decisione = statoRipristinoMezzo({
+                        const decisione = statoRipristinoMezzoDaGuastiResidui({
                             statoAttuale: mezzoSnap.data().stato,
                             statoPrima: mezzo.statoPrima,
-                            altroGuastoAttivoSulMezzo: altroGuastoAttivoSulMezzo(guastiPerDecisione(guastoId), mezzo.id, guastoId)
+                            guasti: guastiPerDecisione(guastoId),
+                            mezzoId: mezzo.id,
+                            guastoId
                         });
                         if (!decisione.scrivi) continue;
                         await updateDoc(mezzoRef, { stato: decisione.stato, updatedAt: new Date() });
@@ -380,13 +381,13 @@ import { formatDateTimeItalianReadable } from '../../../core/js/date-format-it.j
                 let q;
                 try { q = query(guastiRef, orderBy('segnalatoIl', 'desc')); } catch (_) { q = guastiRef; }
                 return onSnapshot(q, (snap) => {
-                    guastiList = [];
-                    snap.forEach(d => guastiList.push({ id: d.id, ...d.data() }));
-                    if (!snap.query || !snap.query.orderBy) guastiList.sort((a, b) => {
-                        const ta = a.segnalatoIl?.toDate ? a.segnalatoIl.toDate().getTime() : (a.segnalatoIl ? new Date(a.segnalatoIl).getTime() : 0);
-                        const tb = b.segnalatoIl?.toDate ? b.segnalatoIl.toDate().getTime() : (b.segnalatoIl ? new Date(b.segnalatoIl).getTime() : 0);
-                        return tb - ta;
-                    });
+                    const grezzi = [];
+                    snap.forEach(d => grezzi.push({
+                        id: d.id,
+                        ...d.data(),
+                        _pendingWrite: !!(d.metadata && d.metadata.hasPendingWrites)
+                    }));
+                    guastiList = ordinaGuastiPerSegnalazione(grezzi);
                     renderTable();
                 }, (err) => {
                     console.error('Listener guasti:', err);
