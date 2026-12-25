@@ -944,8 +944,17 @@
                         // Guasto macchina
                         tipoBadge = '<span class="badge" style="background: #6c757d; color: white;">🔧 Macchina</span>';
                         const macchina = macchineList.find(m => m.id === guasto.macchinaId);
-                        const macchinaNome = macchina ? macchina.nome : 'Macchina non trovata';
-                        tipoIcon = macchina ? ((macchina.tipoMacchina || macchina.tipo) === 'trattore' ? '🚜' : '⚙️') : '❓';
+                        const attrezzo = (!guasto.macchinaId && guasto.attrezzoId)
+                            ? macchineList.find(m => m.id === guasto.attrezzoId)
+                            : null;
+                        const macchinaNome = macchina
+                            ? macchina.nome
+                            : (attrezzo
+                                ? attrezzo.nome
+                                : ((!guasto.macchinaId && guasto.attrezzoId) ? 'Attrezzo non trovato' : 'Macchina non trovata'));
+                        tipoIcon = macchina
+                            ? ((macchina.tipoMacchina || macchina.tipo) === 'trattore' ? '🚜' : '⚙️')
+                            : (guasto.attrezzoId ? '⚙️' : '❓');
                         titolo = macchinaNome;
                     }
 
