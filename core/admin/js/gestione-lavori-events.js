@@ -61,6 +61,26 @@ import {
     scriviVolumeIrrigazioneNelForm
 } from '../../../shared/js/irrigazione-volume-form.js';
 
+const AVVISO_SCARICO_MAGAZZINO =
+    'Lavoro completato, ma lo scarico automatico dal magazzino non è riuscito: controlla i movimenti.';
+
+function scaricoMagazzinoDaAvvisare(esito) {
+    if (!esito) return false;
+    if (esito.motivo === 'gia-scaricato') return false;
+    if (esito.eseguito === true && esito.skipped !== true) return false;
+    return esito.motivo === 'nessun-prodotto-magazzino'
+        || esito.motivo === 'scarico-saltato'
+        || esito.motivo === 'errore-scrittura';
+}
+
+function avvisaSeScaricoMagazzinoNonRiuscito(esito, scaricoErr) {
+    if (scaricoErr || scaricoMagazzinoDaAvvisare(esito)) {
+        showAlert(AVVISO_SCARICO_MAGAZZINO, 'warning');
+        return true;
+    }
+    return false;
+}
+
 const CAMPO_VOLUME_IRRIGAZIONE_LAVORO = {
     formId: 'lavoro-form',
     tipoSelectIds: ['lavoro-tipo-lavoro'],
@@ -1772,9 +1792,11 @@ export async function approvaLavoro(
 
         try {
             const { scaricaMagazzinoSeTrattamentoChiuso } = await import('../../services/lavoro-trattamento-scarico-chiusura.js');
-            await scaricaMagazzinoSeTrattamentoChiuso({ ...lavoro, ...lavoroCompletatoData, id: lavoroId });
+            const esitoScarico = await scaricaMagazzinoSeTrattamentoChiuso({ ...lavoro, ...lavoroCompletatoData, id: lavoroId });
+            avvisaSeScaricoMagazzinoNonRiuscito(esitoScarico);
         } catch (scaricoErr) {
             console.warn('[GESTIONE-LAVORI] Scarico magazzino trattamento:', scaricoErr);
+            avvisaSeScaricoMagazzinoNonRiuscito(null, scaricoErr);
         }
 
         if (lavoro.ripresaDaLavoroId && !isParziale) {
@@ -2996,9 +3018,11 @@ export async function salvaLavoroCorpo(
             if (lavoroData.stato === 'completato' && !lavoroEraCompletato) {
                 try {
                     const { scaricaMagazzinoSeTrattamentoChiuso } = await import('../../services/lavoro-trattamento-scarico-chiusura.js');
-                    await scaricaMagazzinoSeTrattamentoChiuso({ ...lavoroOriginale, ...lavoroData, id: lavoroIdSalvataggio });
+                    const esitoScarico = await scaricaMagazzinoSeTrattamentoChiuso({ ...lavoroOriginale, ...lavoroData, id: lavoroIdSalvataggio });
+                    avvisaSeScaricoMagazzinoNonRiuscito(esitoScarico);
                 } catch (scaricoErr) {
                     console.warn('[GESTIONE-LAVORI] Scarico magazzino trattamento:', scaricoErr);
+                    avvisaSeScaricoMagazzinoNonRiuscito(null, scaricoErr);
                 }
                 try {
                     const { hasModuleAccess } = await import('../../../core/services/tenant-service.js');
@@ -3241,23 +3265,37 @@ export async function completaLavoroRapido(
     const conferma = confirm(`Segnare come completato il lavoro «${lavoro.nome || ''}»?`);
     if (!conferma) return;
     try {
-        const { doc, updateDoc, serverTimestamp } = await import('../../services/firebase-service.js');
+        const { doc, getDoc, updateDoc, serverTimestamp } = await import('../../services/firebase-service.js');
         const lavoroRef = doc(db, 'tenants', currentTenantId, 'lavori', lavoroId);
+        let superficieTotale = 0;
+        if (lavoro.terrenoId) {
+            const terrenoDoc = await getDoc(doc(db, 'tenants', currentTenantId, 'terreni', lavoro.terrenoId));
+            const terreno = terrenoDoc.exists() ? terrenoDoc.data() : null;
+            superficieTotale = terreno?.superficie || 0;
+        }
+        if (!(Number(superficieTotale) > 0)) {
+            superficieTotale = Number(lavoro.superficie) || Number(lavoro.superficieTotaleLavorata) || 0;
+        }
         const patch = {
             stato: 'completato',
             percentualeCompletamento: 100,
+            superficieTotaleLavorata: superficieTotale,
+            superficieRimanente: 0,
             completatoIl: serverTimestamp(),
             aggiornatoIl: serverTimestamp(),
             completatoDa: currentUserData && (currentUserData.id || currentUserData.uid) || null
         };
         await updateDoc(lavoroRef, patch);
+        let scaricoAvvisato = false;
         try {
             const { scaricaMagazzinoSeTrattamentoChiuso } = await import('../../services/lavoro-trattamento-scarico-chiusura.js');
-            await scaricaMagazzinoSeTrattamentoChiuso({ ...lavoro, ...patch, id: lavoroId });
+            const esitoScarico = await scaricaMagazzinoSeTrattamentoChiuso({ ...lavoro, ...patch, id: lavoroId });
+            scaricoAvvisato = avvisaSeScaricoMagazzinoNonRiuscito(esitoScarico);
         } catch (scaricoErr) {
             console.warn('[GESTIONE-LAVORI] Scarico magazzino trattamento:', scaricoErr);
+            scaricoAvvisato = avvisaSeScaricoMagazzinoNonRiuscito(null, scaricoErr);
         }
-        showAlert('Lavoro completato.', 'success');
+        if (!scaricoAvvisato) showAlert('Lavoro completato.', 'success');
         if (loadLavoriCallback) await loadLavoriCallback();
     } catch (error) {
         console.error('Errore completamento lavoro:', error);
