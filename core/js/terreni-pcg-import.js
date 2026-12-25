@@ -261,7 +261,7 @@ function renderRows(deps) {
               <span class="pcg-badge">${badge}</span>
             </div>
             <div class="pcg-row-meta">
-              ${escapeHtml(p.colturaRaw || '—')}
+              ${escapeHtml(testoColturaAnteprimaPcg(p))}
               · ${(Number(p.superficieGrafica) || 0).toFixed(4)} ha
               ${p.comuneCatastale ? ` · ${escapeHtml(String(p.comuneCatastale))}` : ''}
               ${p.foglio != null ? ` · fg. ${escapeHtml(formatCatasto(p.foglio))}` : ''}
@@ -668,6 +668,21 @@ function clearPreviewMap() {
 function formatCatasto(val) {
   if (Array.isArray(val)) return val.join('+');
   return String(val);
+}
+
+/**
+ * Testo coltura in anteprima: codice CAA e, se diversa, la coltura riconosciuta.
+ * @param {{ colturaRaw?: string, colturaGfv?: string|null }} p
+ * @returns {string}
+ */
+export function testoColturaAnteprimaPcg(p) {
+  const raw = String((p && p.colturaRaw) || '').trim();
+  const gfv = String((p && p.colturaGfv) || '').trim();
+  if (!raw && !gfv) return '—';
+  if (!gfv) return raw;
+  if (!raw) return gfv;
+  if (raw.toLowerCase() === gfv.toLowerCase()) return raw;
+  return `${raw} → ${gfv}`;
 }
 
 function escapeHtml(s) {
