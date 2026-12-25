@@ -541,6 +541,26 @@ describe('PCG colture e nomi', () => {
       nomeDaFile: result.appezzamenti[0].nomeDaFile
     })).toBe('Campo del Pozzo');
   });
+
+  test('anteprima: 001 - FRUMENTO TENERO espone Grano e lo mostra accanto al testo CAA', async () => {
+    const proposte = await buildProposteImport(
+      [{
+        idAppezzamento: '1',
+        colturaRaw: '001 - FRUMENTO TENERO',
+        superficieGrafica: 1.2,
+        polygonCoords: squareAround({ lat: 44.27, lng: 11.78 }, 50)
+      }],
+      [],
+      { colture: ['Grano'] }
+    );
+    expect(proposte[0].colturaGfv).toBe('Grano');
+    expect(proposte[0].colturaRaw).toBe('001 - FRUMENTO TENERO');
+    const { testoColturaAnteprimaPcg } = await import('../core/js/terreni-pcg-import.js');
+    const testo = testoColturaAnteprimaPcg(proposte[0]);
+    expect(testo).toContain('001 - FRUMENTO TENERO');
+    expect(testo).toContain('Grano');
+    expect(testoColturaAnteprimaPcg({ colturaRaw: 'Grano', colturaGfv: 'Grano' })).toBe('Grano');
+  });
 });
 
 describe('PCG sovrapposizione e proposte', () => {
