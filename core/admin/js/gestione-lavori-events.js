@@ -70,7 +70,8 @@ function scaricoMagazzinoDaAvvisare(esito) {
     if (esito.eseguito === true && esito.skipped !== true) return false;
     return esito.motivo === 'nessun-prodotto-magazzino'
         || esito.motivo === 'scarico-saltato'
-        || esito.motivo === 'errore-scrittura';
+        || esito.motivo === 'errore-scrittura'
+        || esito.motivo === 'trattamento-assente';
 }
 
 function avvisaSeScaricoMagazzinoNonRiuscito(esito, scaricoErr) {

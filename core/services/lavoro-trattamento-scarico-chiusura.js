@@ -8,12 +8,21 @@
 
 import { hasModuleAccess } from './tenant-service.js';
 import { getCurrentTenantId } from './tenant-service.js';
-import { updateDocument } from './firebase-service.js';
+import { getDocumentData, updateDocument } from './firebase-service.js';
 
 function idsMovimenti(trattamento) {
   return Array.isArray(trattamento && trattamento.magazzinoMovimentoIds)
     ? trattamento.magazzinoMovimentoIds.filter(Boolean)
     : [];
+}
+
+/** Id movimenti già salvati sul lavoro (nome attuale e alias eventuale). */
+function idsMovimentiLavoro(lavoro) {
+  const daCampo = (campo) => (Array.isArray(campo) ? campo.filter(Boolean) : []);
+  return [
+    ...daCampo(lavoro && lavoro.magazzinoMovimentoIds),
+    ...daCampo(lavoro && lavoro.movimentiMagazzinoIds)
+  ];
 }
 
 function quantitaRiga(riga) {
@@ -167,6 +176,78 @@ async function riempiProdottiDaMiscelaSeMancano(found, lavoro) {
   return found;
 }
 
+function dataScaricoDaLavoro(lavoro) {
+  if (!lavoro) return new Date();
+  return lavoro.dataInizio || lavoro.dataFine || lavoro.data || new Date();
+}
+
+async function lavoroEUnTrattamento(lavoro) {
+  const tipo = lavoro && (lavoro.tipoLavoro || lavoro.tipo || '');
+  const { tipoLavoroETrattamento } = await import('../../shared/js/registro-trattamenti-lavoro.js');
+  if (tipoLavoroETrattamento(tipo)) return true;
+  const prodotti = lavoro && lavoro.miscelaPrevista && lavoro.miscelaPrevista.prodotti;
+  return Array.isArray(prodotti) && prodotti.length > 0;
+}
+
+/**
+ * Scarico diretto dalla miscela del lavoro, quando non esiste una scheda
+ * Vigneto/Frutteto/Seminativo/Orticole collegata.
+ */
+async function scaricaDirettoDaLavoro(lavoro, lavoroId) {
+  const tenantId = getCurrentTenantId();
+  let lavoroLetto = lavoro || {};
+  if (tenantId) {
+    try {
+      const fresco = await getDocumentData('lavori', lavoroId, tenantId);
+      if (fresco) lavoroLetto = { ...lavoroLetto, ...fresco, id: lavoroId };
+    } catch (err) {
+      console.warn('[scarico-chiusura-lavoro] rilettura lavoro:', err && err.message);
+    }
+  }
+
+  const giaScaricato = idsMovimentiLavoro(lavoroLetto);
+  if (giaScaricato.length) {
+    return { eseguito: false, skipped: true, motivo: 'gia-scaricato', movimentoIds: giaScaricato };
+  }
+
+  const { righeTrattamentoDaMiscela } = await import('../../shared/js/registro-trattamenti.js');
+  const superficie = await superficiePerMiscela(lavoroLetto);
+  const daMiscela = righeTrattamentoDaMiscela(lavoroLetto.miscelaPrevista, superficie);
+  const prodotti = prodottiValidiPerScarico(daMiscela.prodotti);
+  if (!prodotti.length) {
+    return esitoSkip('nessun-prodotto-magazzino');
+  }
+
+  const { syncScarichiMagazzinoTrattamento } = await import('../../modules/magazzino/services/trattamento-scarico-magazzino-service.js');
+  const esito = await syncScarichiMagazzinoTrattamento({
+    modulo: 'lavoro',
+    colturaId: lavoroLetto.terrenoId || '',
+    trattamentoId: lavoroId,
+    dataTrattamento: dataScaricoDaLavoro(lavoroLetto),
+    lavoroId,
+    attivitaId: null,
+    prodotti,
+    registraScaricoMagazzino: true,
+    previousMovimentoIds: [],
+    categoria: 'trattamenti'
+  });
+
+  if (esito && esito.saltato) {
+    return esitoSkip('scarico-saltato', { movimentoIds: esito.movimentoIds || [] });
+  }
+
+  const movimentoIds = (esito && esito.movimentoIds) || [];
+  if (!movimentoIds.length) {
+    return esitoSkip('scarico-saltato');
+  }
+
+  if (tenantId) {
+    await updateDocument('lavori', lavoroId, { magazzinoMovimentoIds: movimentoIds }, tenantId);
+  }
+
+  return { eseguito: true, skipped: false, movimentoIds };
+}
+
 /**
  * @param {object} lavoro
  * @param {{ lavoroId?: string }} [opts]
@@ -185,7 +266,10 @@ export async function scaricaMagazzinoSeTrattamentoChiuso(lavoro, opts = {}) {
       await creaTrattamentoDaLavoro(lavoroId);
       found = await trovaTrattamentoCollegato(lavoroId);
     }
-    if (!found) return esitoSkip('trattamento-assente');
+    if (!found) {
+      if (!(await lavoroEUnTrattamento(lavoro))) return esitoSkip('non-trattamento');
+      return scaricaDirettoDaLavoro(lavoro, lavoroId);
+    }
 
     const giaScaricato = idsMovimenti(found.trattamento);
     if (giaScaricato.length) {
