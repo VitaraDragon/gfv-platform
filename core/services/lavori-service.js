@@ -651,6 +651,17 @@ export async function completaLavoroSospesoOrigineDaRipresa(ripresaLavoro, optio
   } else {
     await updateDocument(COLLECTION_NAME, origineId, updates, tenantId);
   }
+
+  try {
+    const { scaricaMagazzinoSeTrattamentoChiuso } = await import('./lavoro-trattamento-scarico-chiusura.js');
+    await scaricaMagazzinoSeTrattamentoChiuso(
+      { ...origineData, ...updates, id: origineId, stato: 'completato' },
+      { lavoroId: origineId }
+    );
+  } catch (scaricoErr) {
+    console.warn('[lavori-service] Scarico magazzino trattamento origine:', scaricoErr && scaricoErr.message);
+  }
+
   return { updated: true, origineId };
 }
 
