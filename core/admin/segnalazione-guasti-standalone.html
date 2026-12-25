@@ -2008,13 +2008,13 @@
                         if (componenteGuasto === 'trattore' && guasto.macchinaId) {
                             const macchina = macchineList.find(m => m.id === guasto.macchinaId);
                             if (macchina) {
-                                macchinaNome = `🚜 ${macchina.nome}`;
+                                macchinaNome = macchina.nome;
                                 tipoIcon = '🚜';
                             }
                         } else if (componenteGuasto === 'attrezzo' && guasto.attrezzoId) {
                             const attrezzo = macchineList.find(m => m.id === guasto.attrezzoId);
                             if (attrezzo) {
-                                macchinaNome = `⚙️ ${attrezzo.nome}`;
+                                macchinaNome = attrezzo.nome;
                                 tipoIcon = '⚙️';
                             }
                         } else if (componenteGuasto === 'entrambi') {
@@ -2022,16 +2022,16 @@
                             if (guasto.macchinaId) {
                                 const macchina = macchineList.find(m => m.id === guasto.macchinaId);
                                 if (macchina) {
-                                    macchinaNome = `🚜 ${macchina.nome}`;
+                                    macchinaNome = macchina.nome;
                                 }
                             }
                             if (guasto.attrezzoId) {
                                 const attrezzo = macchineList.find(m => m.id === guasto.attrezzoId);
                                 if (attrezzo) {
                                     if (macchinaNome) {
-                                        macchinaNome += ` + ⚙️ ${attrezzo.nome}`;
+                                        macchinaNome += ` + ${attrezzo.nome}`;
                                     } else {
-                                        macchinaNome = `⚙️ ${attrezzo.nome}`;
+                                        macchinaNome = attrezzo.nome;
                                     }
                                 }
                             }
@@ -2041,7 +2041,7 @@
                             if (guasto.macchinaId) {
                                 const macchina = macchineList.find(m => m.id === guasto.macchinaId);
                                 if (macchina) {
-                                    macchinaNome = `🚜 ${macchina.nome}`;
+                                    macchinaNome = macchina.nome;
                                     tipoIcon = '🚜';
                                 }
                             }
@@ -2049,9 +2049,9 @@
                                 const attrezzo = macchineList.find(m => m.id === guasto.attrezzoId);
                                 if (attrezzo) {
                                     if (macchinaNome) {
-                                        macchinaNome += ` + ⚙️ ${attrezzo.nome}`;
+                                        macchinaNome += ` + ${attrezzo.nome}`;
                                     } else {
-                                        macchinaNome = `⚙️ ${attrezzo.nome}`;
+                                        macchinaNome = attrezzo.nome;
                                         tipoIcon = '⚙️';
                                     }
                                 }

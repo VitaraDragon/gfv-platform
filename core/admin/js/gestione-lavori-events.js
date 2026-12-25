@@ -29,7 +29,7 @@ import {
     trovaTerrenoPerId,
     confermaMezziInUsoAlSalvataggioLavoro,
     refreshAvvisoMezzoInUsoLavoro
-} from './gestione-lavori-controller.js?v=2026-12-24a';
+} from './gestione-lavori-controller.js?v=2026-12-25b';
 import {
     isLavoroSolaLettura,
     MESSAGGIO_SOLA_LETTURA,
@@ -140,16 +140,19 @@ async function avvisiLavoroAllApertura(sessione) {
     await aggiornaAvvisoCarenzaLavoro(null, sessione);
 }
 
+/** Scrive la miscela nel form, oppure la azzera se manca (Crea / lavoro senza miscela). */
+function scriviOAzzeraMiscelaApertura(miscela) {
+    scriviMiscelaNelForm(miscela || null);
+    const anteprima = document.getElementById('lavoro-miscela-anteprima');
+    if (anteprima) anteprima.textContent = miscela ? testoAnteprimaMiscela(miscela) : '';
+}
+
 /** Miscela, semaforo e carenza partono a modale già aperto. Un errore non lo chiude. */
 function avviaCalcoliAperturaLavoro(miscela, sessione) {
     installaCampoVolumeIrrigazione(CAMPO_VOLUME_IRRIGAZIONE_LAVORO);
     // Prima i valori salvati (prodotto/dose/avversità): non dipendono da magazzino/etichetta.
     installaMiscelaLavoro();
-    if (miscela) {
-        scriviMiscelaNelForm(miscela);
-        const anteprima = document.getElementById('lavoro-miscela-anteprima');
-        if (anteprima) anteprima.textContent = testoAnteprimaMiscela(miscela);
-    }
+    scriviOAzzeraMiscelaApertura(miscela);
     Promise.resolve()
         .then(() => {
             if (sessione !== lavoroModalSessione) return null;
@@ -169,11 +172,8 @@ async function preparaMiscelaNelForm(miscela, sessione) {
     await caricaProdottiMiscela();
     if (sessione != null && sessione !== lavoroModalSessione) return;
     // Dopo le opzioni magazzino, riapplica: la select prodotto resta agganciata.
-    if (miscela) {
-        scriviMiscelaNelForm(miscela);
-        const anteprima = document.getElementById('lavoro-miscela-anteprima');
-        if (anteprima) anteprima.textContent = testoAnteprimaMiscela(miscela);
-    }
+    // Senza miscela si azzera: form.reset() non toglie le righe extra della tabella.
+    scriviOAzzeraMiscelaApertura(miscela);
 }
 
 function installaMiscelaSulFormLavoro() {
@@ -1129,6 +1129,8 @@ export async function openCreaModal(
         lavoroForm.reset();
         // form.reset() non riaccende i campi spenti da un lavoro in sola lettura.
         applicaSolaLetturaAlForm(lavoroForm, { solaLettura: false });
+        // form.reset() non toglie le righe extra della miscela né l'anteprima.
+        scriviOAzzeraMiscelaApertura(null);
     } else if (lavoroForm) {
         applicaSolaLetturaAlForm(lavoroForm, { solaLettura: false });
     }
@@ -1261,6 +1263,7 @@ export function annullaBozzaLavoro(state, updateState) {
     window.__tonyLavoroBozzaNonSalvata = null;
     const form = document.getElementById('lavoro-form');
     if (form) form.reset();
+    scriviOAzzeraMiscelaApertura(null);
     closeLavoroModal(state, updateState);
 }
 

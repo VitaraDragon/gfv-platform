@@ -17,7 +17,8 @@ import {
 } from '../../config/trattamenti-lavoro-defaults.js';
 import {
     chiaveNomeTipoLavoro,
-    notificaSezioneMiscelaSeVisibile
+    notificaSezioneMiscelaSeVisibile,
+    testoAnteprimaMiscela
 } from '../../../shared/js/registro-trattamenti-lavoro.js';
 
 import {
@@ -2848,6 +2849,19 @@ export function populateOperatoreMacchinaDropdown(operaiList) {
 let isLoadingOverview = false;
 
 /**
+ * Voce «Miscela prevista» nel dettaglio lavoro. Vuota se non c'è anteprima.
+ * @param {Object} lavoro
+ * @param {Function} escapeHtml
+ * @returns {string}
+ */
+export function htmlMiscelaPrevistaDettaglio(lavoro, escapeHtml) {
+    const anteprima = testoAnteprimaMiscela(lavoro && lavoro.miscelaPrevista);
+    if (!anteprima) return '';
+    const escape = typeof escapeHtml === 'function' ? escapeHtml : (s) => String(s == null ? '' : s);
+    return `<div style="margin-top: 20px; white-space: pre-line;"><strong>Miscela prevista:</strong><br>${escape(anteprima)}</div>`;
+}
+
+/**
  * Carica dettaglio overview di un lavoro
  * @param {string} lavoroId - ID lavoro
  * @param {Array} lavoriList - Lista lavori
@@ -3025,6 +3039,7 @@ export async function loadDettaglioOverview(
             </div>
             
             ${lavoro.note ? `<div style="margin-top: 20px; white-space: pre-line;"><strong>Note:</strong><br>${escapeHtml(lavoro.note)}</div>` : ''}
+            ${htmlMiscelaPrevistaDettaglio(lavoro, escapeHtml)}
             ${lavoro.prodottiUsatiTesto ? `<div style="margin-top: 20px;"><strong>Prodotti usati:</strong><br>${escapeHtml(lavoro.prodottiUsatiTesto)}</div>` : ''}
             ${calcolatoreVmHtml}
             
