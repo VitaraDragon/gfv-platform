@@ -228,6 +228,11 @@ export function tipoLavoroEConcimazione(nome) {
   return n.includes('concim');
 }
 
+/** Trattamento fitosanitario oppure concimazione: entrambi usano la miscela prodotti. */
+export function tipoLavoroConMiscela(nome) {
+  return tipoLavoroETrattamento(nome) || tipoLavoroEConcimazione(nome);
+}
+
 /** Chiave per confrontare tipi lavoro: minuscole, senza accenti né spazi. */
 export function chiaveNomeTipoLavoro(nome) {
   let s = String(nome == null ? '' : nome).toLowerCase().trim();
@@ -880,6 +885,44 @@ function rigaExtraMiscela(p) {
   const unitaHl = p.unitaDosePerEttolitro ? ' data-dose-hl-unita="' + esc(p.unitaDosePerEttolitro) + '"' : '';
   return '<tr data-extra="1" data-prodotto-id="' + esc(p.prodottoId || '') + '" data-nome="' + esc(nome) + '" data-unita="' + esc(p.unita || '') + '" data-dose-hl="' + esc(p.dosePerEttolitro != null ? p.dosePerEttolitro : '') + '"' + unitaHl + ' data-avversita="' + esc(avversita) + '"' + attributiLegameHtml(p) + '>'
     + celleExtraMiscela(p) + '</tr>';
+}
+
+function ettariEAttrezzoDalFormMiscela() {
+  const terrenoId = elMiscela('terreno')?.value || '';
+  const lavori = (typeof window !== 'undefined' && window.lavoriState) || {};
+  const diario = (typeof window !== 'undefined' && window.attivitaState) || {};
+  const terreni = lavori.terreniList || diario.terreniList || [];
+  const terreno = (terreni || []).find((t) => t && t.id === terrenoId);
+  const ettari = terreno && terreno.superficie != null ? Number(terreno.superficie) : null;
+  const attrezzoId = (typeof document !== 'undefined' && (
+    document.getElementById('lavoro-attrezzo')?.value
+    || document.getElementById('attivita-attrezzo')?.value
+  )) || '';
+  const attrezzi = lavori.attrezziList || diario.macchineList || diario.attrezziList || [];
+  const attrezzo = (attrezzi || []).find((a) => a && a.id === attrezzoId) || null;
+  return {
+    ettari: Number.isFinite(ettari) ? ettari : null,
+    attrezzo
+  };
+}
+
+/** Aggiorna `#lavoro-miscela-anteprima` / diario su change e input, anche per le concimazioni. */
+export function aggiornaAnteprimaMiscelaDalForm() {
+  const anteprima = elMiscela('anteprima');
+  if (!anteprima) return '';
+  const sel = elMiscela('tipoLavoro');
+  const nome = sel && sel.options && sel.selectedIndex >= 0
+    ? (sel.options[sel.selectedIndex].text || sel.value)
+    : '';
+  if (!tipoLavoroConMiscela(nome)) {
+    anteprima.textContent = '';
+    return '';
+  }
+  const { ettari, attrezzo } = ettariEAttrezzoDalFormMiscela();
+  const miscela = componiMiscelaDalForm(ettari, attrezzo);
+  const testo = testoAnteprimaMiscela(miscela);
+  anteprima.textContent = testo;
+  return testo;
 }
 
 export function testoAnteprimaMiscela(miscela) {

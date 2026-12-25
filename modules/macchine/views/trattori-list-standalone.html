@@ -78,24 +78,25 @@
                 window.currentTableData = { pageType: 'trattori', summary: 'Caricamento dati in corso...', items: [] };
             }
             const firebaseService = await import('../../../core/services/firebase-service.js');
-            const { getAuthInstance, getDb, getDoc, doc } = firebaseService;
+            const { getAuthInstance, getDb, getDoc, doc, getCollectionData } = firebaseService;
             const { resolveAuthUser, loginPageUrl } = await import('../../../core/js/simulator-standalone-page.js');
             const { getCurrentTenantId, setCurrentTenantId } = await import('../../../core/services/tenant-service.js');
             const { getAllMacchine, createMacchina } = await import('../../parco-macchine/services/macchine-service.js');
             const { escapeHtml, showAlert } = await import('../../../core/js/gfv-page-utils.js');
             const { richiediModulo } = await import('../../../core/js/module-page-guard.js');
+            const { htmlBadgeStatoMacchina, etichettaStatoMacchina } = await import('../../../core/services/macchina-stati.js');
+            const { statoMacchinaMostrato } = await import('../../../core/services/guasto-ripristino.js');
             const auth = getAuthInstance();
             const db = getDb();
 
             let list = [];
+            let guasti = [];
             const TIPO = 'trattore';
+            function statoMostrato(m) {
+                return statoMacchinaMostrato(m && m.stato, guasti, m && m.id);
+            }
             function statoBadge(s) {
-                const v = (s || '').toLowerCase();
-                if (v === 'disponibile') return '<span class="badge badge-disponibile">Disponibile</span>';
-                if (v === 'in_uso') return '<span class="badge badge-in-uso">In uso</span>';
-                if (v === 'in_manutenzione') return '<span class="badge badge-manutenzione">Manutenzione</span>';
-                if (v === 'guasto') return '<span class="badge badge-guasto">Guasto</span>';
-                return escapeHtml(s || '-');
+                return htmlBadgeStatoMacchina(s, escapeHtml);
             }
 
             function filterList() {
@@ -114,7 +115,7 @@
                         nome: m.nome || '-',
                         marcaModello: [m.marca, m.modello].filter(Boolean).join(' ') || '-',
                         ore: m.oreAttuali != null ? m.oreAttuali : m.oreIniziali,
-                        stato: m.stato || '-'
+                        stato: etichettaStatoMacchina(statoMostrato(m))
                     }))
                 };
                 if (window.Tony && typeof window.Tony.setContext === 'function') {
@@ -128,7 +129,7 @@
                 container.innerHTML = '<table class="mezzi-table"><thead><tr><th>Nome</th><th>Marca / Modello</th><th>Ore</th><th>Stato</th></tr></thead><tbody>' +
                     filtered.map(m => {
                         const ore = m.oreAttuali != null ? m.oreAttuali : m.oreIniziali;
-                        return '<tr><td>' + escapeHtml(m.nome || '-') + '</td><td>' + escapeHtml([m.marca, m.modello].filter(Boolean).join(' ') || '-') + '</td><td>' + (ore != null ? Number(ore).toLocaleString('it-IT') : '-') + '</td><td>' + statoBadge(m.stato) + '</td></tr>';
+                        return '<tr><td>' + escapeHtml(m.nome || '-') + '</td><td>' + escapeHtml([m.marca, m.modello].filter(Boolean).join(' ') || '-') + '</td><td>' + (ore != null ? Number(ore).toLocaleString('it-IT') : '-') + '</td><td>' + statoBadge(statoMostrato(m)) + '</td></tr>';
                     }).join('') + '</tbody></table>';
             }
 
@@ -141,6 +142,12 @@
                 try {
                     const macchine = await getAllMacchine({ soloAttive: false });
                     list = (macchine || []).filter(m => (m.tipoMacchina || m.tipo || '').toLowerCase() === TIPO);
+                    try {
+                        guasti = (await getCollectionData('guasti', { tenantId: getCurrentTenantId() })) || [];
+                    } catch (errGuasti) {
+                        console.warn('Guasti non caricati:', errGuasti);
+                        guasti = [];
+                    }
                     renderTable();
                 } catch (err) {
                     console.error(err);

@@ -1209,8 +1209,10 @@ async function refreshSquadraConSostituto() {
 function syncMiscelaCampo() {
     const host = document.getElementById('miscela-lavoro-campo');
     if (!host) return;
-    const miscela = selectedWork && selectedWork.raw ? selectedWork.raw.miscelaPrevista : null;
-    void mostraMiscelaCampo(host, miscela, (key, params) => t(key, linguaCorrente(), params));
+    const raw = selectedWork && selectedWork.raw ? selectedWork.raw : null;
+    const miscela = raw ? raw.miscelaPrevista : null;
+    const tipoLavoro = raw ? (raw.tipoLavoro || raw.tipo || raw.tipoLavoroNome || '') : '';
+    void mostraMiscelaCampo(host, miscela, (key, params) => t(key, linguaCorrente(), params), { tipoLavoro });
 }
 
 function syncLavoroOperativoEmbeds() {

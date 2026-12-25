@@ -64,6 +64,34 @@ export function etichettaStatoMacchina(stato, options = {}) {
 }
 
 /**
+ * Classe CSS del badge stato, allineata alle liste standalone.
+ * @param {unknown} stato
+ * @returns {string}
+ */
+export function classeBadgeStatoMacchina(stato) {
+  const n = normalizzaStatoMacchina(stato);
+  if (n === 'disponibile') return 'badge-disponibile';
+  if (n === 'in_uso') return 'badge-in-uso';
+  if (n === 'in_manutenzione') return 'badge-manutenzione';
+  if (n === 'guasto' || n === 'guasto-lavoro-in-corso') return 'badge-guasto';
+  if (n === 'dismesso') return 'badge-dismesso';
+  return '';
+}
+
+/**
+ * Badge HTML con etichetta italiana. Mai la chiave grezza.
+ * @param {unknown} stato
+ * @param {(value: unknown) => string} [escapeHtml]
+ * @returns {string}
+ */
+export function htmlBadgeStatoMacchina(stato, escapeHtml) {
+  const label = etichettaStatoMacchina(stato);
+  const safe = typeof escapeHtml === 'function' ? escapeHtml(label) : String(label);
+  const cls = classeBadgeStatoMacchina(stato);
+  return cls ? '<span class="badge ' + cls + '">' + safe + '</span>' : safe;
+}
+
+/**
  * Mezzo fermo per guasto grave o per guasto mentre il lavoro è ancora in corso.
  * @param {unknown} stato
  * @returns {boolean}
