@@ -637,6 +637,33 @@ function osservaSlideGuasto() {
     observer.observe(slide);
 }
 
+function osservaSlideStatistiche() {
+    const slide = document.querySelector('.field-slide[data-slide-title="Statistiche"]');
+    if (!slide || typeof IntersectionObserver !== 'function') {
+        const attiva = document.querySelector('.field-slide[data-slide-title="Statistiche"]');
+        if (attiva) ensureStatsEmbedLoaded();
+        return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) ensureStatsEmbedLoaded();
+        });
+    }, { threshold: 0.35 });
+    observer.observe(slide);
+}
+
+function slideStatisticheVisibileOAttiva() {
+    const slideAttiva = activeSlides[currentSlideIndex];
+    if (slideAttiva && String(slideAttiva.dataset.slideTitle || '').trim() === 'Statistiche') {
+        return true;
+    }
+    const slide = document.querySelector('.field-slide[data-slide-title="Statistiche"]');
+    if (!slide || slide.hidden) return false;
+    const rect = slide.getBoundingClientRect();
+    const larghezzaVista = window.innerWidth || 0;
+    return rect.width > 0 && rect.right > 0 && rect.left < larghezzaVista;
+}
+
 function lavoroPredefinitoCampo(works) {
     const lista = Array.isArray(works) ? works : [];
     if (!lista.length) return null;
@@ -3022,6 +3049,7 @@ function bindToolbar() {
         btnRetryGuasto.addEventListener('click', () => ricaricaGuastoEmbed());
     }
     osservaSlideGuasto();
+    osservaSlideStatistiche();
     if (segnalaAssenzaFormEl) {
         segnalaAssenzaFormEl.addEventListener('submit', submitSegnalaAssenza);
     }
@@ -3252,6 +3280,7 @@ async function initFieldWorkspace() {
                         : ['Lavoro', 'Comunicazioni', 'Ore', 'Guasto', 'Statistiche'];
                     activeSlides.sort((a, b) => order.indexOf(a.dataset.slideTitle) - order.indexOf(b.dataset.slideTitle));
                     activeSlides.forEach((slide) => swiperEl.appendChild(slide));
+                    if (slideStatisticheVisibileOAttiva()) ensureStatsEmbedLoaded();
                 }
                 bindSwiperNavigation();
                 renderDots();

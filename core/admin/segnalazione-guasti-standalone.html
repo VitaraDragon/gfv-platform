@@ -1346,6 +1346,23 @@
                 else {
                     componenteSelect.value = '';
                 }
+                aggiornaObbligoTrattore();
+            }
+
+            function aggiornaObbligoTrattore() {
+                const select = document.getElementById('guasto-macchina');
+                const label = document.querySelector('label[for="guasto-macchina"]');
+                const tipoMacchina = document.getElementById('tipo-macchina');
+                const componente = document.getElementById('guasto-componente');
+                if (!select) return;
+                const isMacchina = !!(tipoMacchina && tipoMacchina.checked);
+                const soloAttrezzo = !!(componente && componente.value === 'attrezzo');
+                const obbligatorio = isMacchina && !soloAttrezzo;
+                select.required = obbligatorio;
+                if (!label) return;
+                const testoCatalogo = t('guasto.tractor', linguaGuasto());
+                const senzaAsterisco = String(testoCatalogo || 'Trattore (Macchina) *').replace(/\s*\*$/, '');
+                label.textContent = obbligatorio ? (senzaAsterisco + ' *') : senzaAsterisco;
             }
 
             function updateGpsStatus() {
@@ -1478,16 +1495,17 @@
                         sezioneMacchina.style.display = 'block';
                         sezioneGenerico.style.display = 'none';
                         // Rendi obbligatori i campi macchina
-                        document.getElementById('guasto-macchina').required = true;
                         document.getElementById('guasto-componente').required = true;
                         document.getElementById('guasto-ubicazione').required = false;
                         document.getElementById('guasto-tipo-problema').required = false;
+                        aggiornaObbligoTrattore();
                     } else if (isGenerico) {
                         sezioneMacchina.style.display = 'none';
                         sezioneGenerico.style.display = 'block';
                         // Rendi obbligatori i campi generico
                         document.getElementById('guasto-macchina').required = false;
                         document.getElementById('guasto-componente').required = false;
+                        aggiornaObbligoTrattore();
                         document.getElementById('guasto-ubicazione').required = true;
                         document.getElementById('guasto-tipo-problema').required = true;
                         
@@ -1521,6 +1539,11 @@
 
                 tipoMacchina.addEventListener('change', updateFormVisibility);
                 tipoGenerico.addEventListener('change', updateFormVisibility);
+                const componenteSelect = document.getElementById('guasto-componente');
+                if (componenteSelect && componenteSelect.dataset.obbligoTrattore !== '1') {
+                    componenteSelect.dataset.obbligoTrattore = '1';
+                    componenteSelect.addEventListener('change', aggiornaObbligoTrattore);
+                }
                 
                 // Inizializza
                 updateFormVisibility();
@@ -2634,6 +2657,7 @@
                 if (gpsBtn && gpsBtn.dataset.busy !== '1') gpsBtn.textContent = t('guasto.gpsBtn', linguaGuasto());
                 updateGpsStatus();
                 if (ultimoSnapshotGuasti) renderGuasti(ultimoSnapshotGuasti);
+                aggiornaObbligoTrattore();
             };
 
         }
