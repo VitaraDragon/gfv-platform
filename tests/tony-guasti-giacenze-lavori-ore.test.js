@@ -271,7 +271,10 @@ describe('riepilogo lavori e ore di oggi lato server', () => {
     expect(tonyWantsRiepilogoLavoriOreOggi('Quante ore risultano il 25/12/2026?', giorno)).toMatchObject({
       wantsOre: true,
     });
-    expect(tonyWantsRiepilogoLavoriOreOggi('Quante ore risultano il 24/12/2026?', giorno)).toBe(null);
+    expect(tonyWantsRiepilogoLavoriOreOggi('Quante ore risultano il 24/12/2026?', giorno)).toMatchObject({
+      wantsOre: true,
+      periodo: { tipo: 'giorno', from: '2026-12-24', to: '2026-12-24' },
+    });
     expect(tonyWantsRiepilogoLavoriOreOggi('Quante ore questa settimana?', giorno)).toMatchObject({
       wantsOre: true,
       periodo: { tipo: 'settimana' },
