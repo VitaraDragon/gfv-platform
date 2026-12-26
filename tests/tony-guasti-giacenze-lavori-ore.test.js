@@ -22,7 +22,14 @@ const {
   formatElencoLavoriSospesiReply,
   elencaLavoriSospesiAperti,
   oggiIsoRoma,
+  unisciOreOperaiEAttivita,
 } = require('../functions/tony-riepilogo-lavori-ore-giorno.js');
+const {
+  isDomandaGiacenze,
+  isDomandaSottoScorta,
+  formatGiacenzaNumero,
+  buildSummarySottoScortaFromProdotti,
+} = require('../functions/tony-giacenze-prodotti.js');
 
 const macchine = [
   { id: 'tr1', nome: 'Fiat 880', tipoMacchina: 'trattore' },
@@ -251,7 +258,7 @@ describe('riepilogo lavori e ore di oggi lato server', () => {
   });
 
   it('accetta data esplicita di oggi e la parola validate', () => {
-    expect(tonyWantsRiepilogoLavoriOreOggi('Quanti lavori e quante ore risultano oggi?', giorno)).toEqual({
+    expect(tonyWantsRiepilogoLavoriOreOggi('Quanti lavori e quante ore risultano oggi?', giorno)).toMatchObject({
       wantsLavori: true,
       wantsOre: true,
       wantsValidate: false,
@@ -265,6 +272,10 @@ describe('riepilogo lavori e ore di oggi lato server', () => {
       wantsOre: true,
     });
     expect(tonyWantsRiepilogoLavoriOreOggi('Quante ore risultano il 24/12/2026?', giorno)).toBe(null);
+    expect(tonyWantsRiepilogoLavoriOreOggi('Quante ore questa settimana?', giorno)).toMatchObject({
+      wantsOre: true,
+      periodo: { tipo: 'settimana' },
+    });
   });
 
   it('formatta validate e da validare e la quick reply usa il riepilogo', () => {
@@ -387,5 +398,121 @@ describe('elenco lavori sospesi per assenza e semplicemente sospesi', () => {
     expect(hit.text).toMatch(/Raccolta Sud/);
     expect(hit.text).toMatch(/Trinciatura Est/);
     expect(hit.text).toMatch(/Erpicatura Ovest/);
+  });
+});
+
+describe('giacenze, sotto zero e formattazione', () => {
+  const prodotti = [
+    { id: 'g1', nome: 'Gasolio Agricolo', categoria: 'carburante', giacenza: -3.699999999999997, unitaMisura: 'L', scortaMinima: 0, attivo: true },
+    { id: 'c1', nome: 'Urea 46%', categoria: 'fertilizzanti', giacenza: 2, unitaMisura: 'kg', scortaMinima: 10, attivo: true },
+    { id: 'f1', nome: 'Decis Evo', categoria: 'fitofarmaci', giacenza: 3.5, unitaMisura: 'L', scortaMinima: 1, attivo: true },
+    { id: 's1', nome: 'Semente grano', categoria: 'sementi', giacenza: 40, unitaMisura: 'kg', scortaMinima: 0, attivo: true },
+  ];
+
+  it('riconosce quanto + prodotto e le scorte negative, senza casi legati a un solo nome', () => {
+    expect(isDomandaGiacenze('Quanto gasolio agricolo abbiamo in magazzino?', prodotti)).toBe(true);
+    expect(isDomandaGiacenze('Quanti concimi ci sono?', prodotti)).toBe(true);
+    expect(isDomandaGiacenze('Quanti fitofarmaci rimangono?', prodotti)).toBe(true);
+    expect(isDomandaSottoScorta('Che prodotti abbiamo con scorta negativa o sotto scorta?')).toBe(true);
+    expect(isDomandaSottoScorta('Ci sono giacenze negative o prodotti sotto zero?')).toBe(true);
+    expect(isDomandaSottoScorta('Quali prodotti sono esauriti o a zero?')).toBe(true);
+  });
+
+  it('formatta i float IEEE-754 con virgola italiana', () => {
+    expect(formatGiacenzaNumero(-3.699999999999997)).toBe('-3,7');
+    expect(formatGiacenzaNumero(-0)).toBe('0');
+    expect(formatGiacenzaNumero(3.5)).toBe('3,5');
+    expect(formatGiacenzaNumero(12)).toBe('12');
+  });
+
+  it('include i prodotti sotto zero anche con scortaMinima 0 e li distingue dal sotto scorta', () => {
+    const summary = buildSummarySottoScortaFromProdotti(prodotti);
+    expect(summary.prodottiSottoScorta).toHaveLength(2);
+    expect(summary.summarySottoScorta).toMatch(/sotto zero/);
+    expect(summary.summarySottoScorta).toMatch(/Gasolio Agricolo/);
+    expect(summary.summarySottoScorta).toMatch(/-3,7/);
+    expect(summary.summarySottoScorta).toMatch(/sotto scorta/);
+    expect(summary.summarySottoScorta).toMatch(/Urea 46%/);
+    expect(summary.summarySottoScorta).not.toMatch(/-3\.699999/);
+
+    const hitQ = tryTonyQuickReplies({
+      message: 'Quanto gasolio agricolo abbiamo in magazzino?',
+      ctx: {
+        azienda: { prodotti, summarySottoScorta: summary.summarySottoScorta, prodottiSottoScorta: summary.prodottiSottoScorta },
+        moduli_attivi: ['magazzino', 'tony'],
+        dashboard: { moduli_attivi: ['magazzino', 'tony'] },
+      },
+    });
+    expect(hitQ).not.toBeNull();
+    expect(hitQ.id).toBe('query_giacenze_prodotti');
+    expect(hitQ.text).toMatch(/Gasolio Agricolo: -3,7 L/);
+
+    const hitS = tryTonyQuickReplies({
+      message: 'Che prodotti abbiamo con scorta negativa o sotto scorta?',
+      ctx: {
+        azienda: { prodotti, summarySottoScorta: summary.summarySottoScorta, prodottiSottoScorta: summary.prodottiSottoScorta },
+        moduli_attivi: ['magazzino', 'tony'],
+        dashboard: { moduli_attivi: ['magazzino', 'tony'] },
+      },
+    });
+    expect(hitS).not.toBeNull();
+    expect(hitS.id).toBe('query_scorte');
+    expect(hitS.text).toMatch(/sotto zero/);
+    expect(hitS.text).toMatch(/-3,7/);
+  });
+});
+
+describe('riepilogo ore Diario e periodo', () => {
+  it('unisce le ore del Diario e salta quelle già coperte da oreOperai dello stesso lavoro', () => {
+    const merged = unisciOreOperaiEAttivita(
+      [{ lavoroId: 'l1', data: '2026-12-25', oreNette: 4, stato: 'validate' }],
+      [
+        { id: 'a1', lavoroId: 'l1', data: '2026-12-25', oreNette: 4 },
+        { id: 'a2', lavoroId: 'l2', data: '2026-12-25', oreNette: 2.5 },
+        { id: 'a3', data: '2026-12-25', oreNette: 1.5 },
+      ]
+    );
+    expect(sommaOreGiorno(merged, '2026-12-25')).toEqual({
+      validate: 8,
+      daValidare: 0,
+      totale: 8,
+    });
+  });
+
+  it('aggrega la settimana e tiene distinti sospesi, sospesi per assenza e rinviati', () => {
+    const lavori = [
+      { id: 'l1', stato: 'in_corso', dataInizio: '2026-12-22' },
+      { id: 'l2', stato: 'sospeso', dataInizio: '2026-12-23' },
+      { id: 'l3', stato: 'sospeso_per_assenza', dataInizio: '2026-12-24' },
+      { id: 'l4', stato: 'rinviato', dataInizio: '2026-12-25' },
+      { id: 'l5', stato: 'completato', dataInizio: '2026-12-21', dataFine: '2026-12-26' },
+    ];
+    const ore = [
+      { data: '2026-12-22', oreNette: 3, stato: 'validate' },
+      { data: '2026-12-26', oreNette: 2, stato: 'da_validare' },
+    ];
+    const periodo = { tipo: 'settimana', from: '2026-12-21', to: '2026-12-27', prefisso: 'Questa settimana' };
+    const riepilogo = buildRiepilogoLavoriOreGiorno(lavori, ore, periodo);
+    expect(riepilogo.lavoriOggi.sospesiSemplici).toBe(1);
+    expect(riepilogo.lavoriOggi.sospesiPerAssenza).toBe(1);
+    expect(riepilogo.lavoriOggi.rinviati).toBe(1);
+    const parsed = tonyWantsRiepilogoLavoriOreOggi('Quanti lavori e quante ore risultano questa settimana?', '2026-12-26');
+    const text = formatRiepilogoLavoriOreOggiReply(parsed, riepilogo);
+    expect(text).toMatch(/Questa settimana/);
+    expect(text).toMatch(/sospeso/);
+    expect(text).toMatch(/sospeso per assenza/);
+    expect(text).toMatch(/rinviato/);
+    expect(text).toMatch(/3 validate/);
+    expect(text).toMatch(/2 da validare/);
+  });
+
+  it('con 0 ore esplicita comunque validate e da validare', () => {
+    const riepilogo = buildRiepilogoLavoriOreGiorno(
+      [{ stato: 'in_corso', dataInizio: '2026-12-25' }],
+      [],
+      '2026-12-25'
+    );
+    const parsed = tonyWantsRiepilogoLavoriOreOggi('Quanti lavori e quante ore risultano oggi?', '2026-12-25');
+    expect(formatRiepilogoLavoriOreOggiReply(parsed, riepilogo)).toMatch(/0 ore registrate \(0 validate e 0 da validare\)/);
   });
 });

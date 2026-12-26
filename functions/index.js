@@ -80,10 +80,13 @@ const {
   oggiIsoRoma,
   buildRiepilogoLavoriOreGiorno,
   fetchOreOperaiTenant,
+  fetchAttivitaTenant,
+  unisciOreOperaiEAttivita,
   unisciLavoriPerId,
   elencaLavoriSospesiAperti,
   STATI_SOSPESI_NOTI,
 } = require("./tony-riepilogo-lavori-ore-giorno");
+const { buildSummarySottoScortaFromProdotti } = require("./tony-giacenze-prodotti");
 const {
   filterAziendaByModuliAttivi,
   sanitizeTonyResultForModules,
@@ -570,37 +573,7 @@ function buildSummaryScadenze(terreni, macchine) {
  * Allineato alle liste magazzino (campo Firestore canonico: scortaMinima; accetta anche sogliaMinima legacy).
  */
 function buildSummarySottoScorta(prodotti) {
-  const list = [];
-  (prodotti || []).forEach((p) => {
-    if (p.attivo === false) return;
-    const smRaw = p.scortaMinima != null ? p.scortaMinima : p.sogliaMinima;
-    const sm = smRaw != null ? Number(smRaw) : NaN;
-    if (!Number.isFinite(sm) || sm <= 0) return;
-    const gRaw = p.giacenza;
-    const g = gRaw != null ? Number(gRaw) : null;
-    const under = g == null || !Number.isFinite(g) || g < sm;
-    if (!under) return;
-    list.push({
-      id: p.id,
-      nome: String(p.nome || p.codice || p.id || "").trim() || p.id,
-      giacenza: g != null && Number.isFinite(g) ? g : null,
-      sogliaMinima: sm,
-      unitaMisura: p.unitaMisura != null ? String(p.unitaMisura) : "",
-    });
-  });
-  if (list.length === 0) {
-    return {
-      summarySottoScorta:
-        "Nessun prodotto sotto scorta tra quelli con soglia minima impostata (giacenza inferiore alla soglia).",
-      prodottiSottoScorta: [],
-    };
-  }
-  const names = list.map((x) => x.nome).slice(0, 30);
-  const more = list.length > 30 ? ` (+${list.length - 30} altri)` : "";
-  return {
-    summarySottoScorta: `${list.length} prodotti sotto scorta: ${names.join(", ")}${more}.`,
-    prodottiSottoScorta: list,
-  };
+  return buildSummarySottoScortaFromProdotti(prodotti);
 }
 
 function assembleContextAziendaFromParts(parts) {
@@ -707,7 +680,7 @@ async function buildContextAziendaTier(tenantId, tierMax) {
     fetchJobs.push(
       getCollectionLight(tenantId, "terreni", ["nome", "podere", "coltura", "superficie", "tipoPossesso", "dataScadenzaAffitto", "clienteId", "tipoCampo", "stato"], 200),
       getCollectionLight(tenantId, "macchine", ["nome", "tipoMacchina", "stato", "cavalli", "cavalliMinimiRichiesti", "prossimaRevisione", "prossimaAssicurazione"], 100),
-      getCollectionLight(tenantId, "prodotti", ["nome", "codice", "unitaMisura", "scortaMinima", "sogliaMinima", "giacenza", "prezzoUnitario", "attivo"], 200),
+      getCollectionLight(tenantId, "prodotti", ["nome", "codice", "categoria", "unitaMisura", "scortaMinima", "sogliaMinima", "giacenza", "prezzoUnitario", "attivo"], 200),
       getGuastiAperti(tenantId, 50)
     );
   }
@@ -746,12 +719,18 @@ async function buildContextAziendaTier(tenantId, tierMax) {
     try {
       const lavoriTutti = unisciLavoriPerId([parts.lavoriRaw || [], parts.lavoriSospesiRaw || []]);
       assembled.lavoriSospesiAperti = elencaLavoriSospesiAperti(lavoriTutti);
-      const oreRighe = await fetchOreOperaiTenant(db, tenantId, lavoriTutti);
+      const oreOperai = await fetchOreOperaiTenant(db, tenantId, lavoriTutti);
+      const attivitaRighe = await fetchAttivitaTenant(db, tenantId);
+      const oreRighe = unisciOreOperaiEAttivita(oreOperai, attivitaRighe);
       assembled.riepilogoLavoriOreGiorno = buildRiepilogoLavoriOreGiorno(
         lavoriTutti,
         oreRighe,
         oggiIsoRoma()
       );
+      assembled.riepilogoLavoriOreFonte = {
+        lavori: lavoriTutti,
+        oreRighe,
+      };
     } catch (oreErr) {
       console.warn("[Tony Context Builder] riepilogoLavoriOreGiorno:", oreErr.message);
     }
