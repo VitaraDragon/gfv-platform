@@ -10,6 +10,7 @@ import {
     nomeTerrenoPerStorico
 } from '../../shared/js/terreno-archivio.js';
 import { formatIntervalloDateIt } from './date-format-it.js';
+import { formattaQuantitaIt } from '../../shared/js/formato-quantita.js';
 import { fetchLavoriWithOreOperai } from '../services/manodopera-lavori-ore-loader.js';
 import {
     mergeDiarioEOreValidate,
@@ -1105,9 +1106,9 @@ export async function loadStatisticheTerreni(currentTenantId, dependencies, getA
         if (statTerreniTotali) statTerreniTotali.textContent = totaleTerreni;
         if (statTerreniProprieta) statTerreniProprieta.textContent = terreniProprieta;
         if (statTerreniAffitto) statTerreniAffitto.textContent = terreniAffitto;
-        if (statSuperficieTotale) statSuperficieTotale.textContent = superficieTotale.toFixed(2);
-        if (statSuperficieProprieta) statSuperficieProprieta.textContent = superficieProprieta.toFixed(2);
-        if (statSuperficieAffitto) statSuperficieAffitto.textContent = superficieAffitto.toFixed(2);
+        if (statSuperficieTotale) statSuperficieTotale.textContent = formattaQuantitaIt(superficieTotale, 2) || '0';
+        if (statSuperficieProprieta) statSuperficieProprieta.textContent = formattaQuantitaIt(superficieProprieta, 2) || '0';
+        if (statSuperficieAffitto) statSuperficieAffitto.textContent = formattaQuantitaIt(superficieAffitto, 2) || '0';
         if (statCanoneMensile) statCanoneMensile.textContent = canoneMensileTotale > 0 ? `€${canoneMensileTotale.toFixed(2)}` : '-';
         if (statCanoneAnnuo) statCanoneAnnuo.textContent = canoneAnnuoTotale > 0 ? `€${canoneAnnuoTotale.toFixed(2)}` : '-';
         

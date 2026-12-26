@@ -38,6 +38,7 @@ import {
     lavoroCompletatoSenzaZone
 } from './lavoro-progresso-display.js?v=2026-10-20a';
 import { contaOreManagerDaValidareSuLavoro, isOraDelCaposquadraSuLavoroSquadra } from '../services/manodopera-ore-validazione-scope.js';
+import { formattaQuantitaIt } from '../../shared/js/formato-quantita.js';
 import {
     formatTracciaOra,
     chiValidaOra,
@@ -908,7 +909,7 @@ export async function loadRecentLavoriManagerManodopera(dependencies) {
                 <div style="margin-top: 8px;">
                     <div style="background: #e0e0e0; border-radius: 4px; height: 20px; overflow: hidden; position: relative;">
                         <div style="background: ${stato === 'completato' ? '#4CAF50' : '#2E8B57'}; height: 100%; width: ${Math.min(percentuale, 100)}%; display: flex; align-items: center; justify-content: center; color: white; font-size: 11px; font-weight: 600; transition: width 0.3s;">
-                            ${percentuale}%
+                            ${formattaQuantitaIt(percentuale, 1) || '0'}%
                         </div>
                     </div>
                 </div>
@@ -1120,7 +1121,7 @@ export async function loadRecentLavori(dependencies) {
                 <div style="margin-top: 8px;">
                     <div style="background: #e0e0e0; border-radius: 4px; height: 20px; overflow: hidden; position: relative;">
                         <div style="background: ${stato === 'completato' ? '#4CAF50' : '#2E8B57'}; height: 100%; width: ${Math.min(percentuale, 100)}%; display: flex; align-items: center; justify-content: center; color: white; font-size: 11px; font-weight: 600; transition: width 0.3s;">
-                            ${percentuale}%
+                            ${formattaQuantitaIt(percentuale, 1) || '0'}%
                         </div>
                     </div>
                 </div>

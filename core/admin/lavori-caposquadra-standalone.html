@@ -829,6 +829,7 @@
     <script type="module" src="../js/standalone-bootstrap.js" data-config-base="../"></script>
     <script type="module">
         import { formatDateLikeToItalianLongLocal, dateLikeToLocalCalendarIso } from '../js/date-format-it.js';
+        import { formattaQuantitaIt } from '../../shared/js/formato-quantita.js';
         import { escapeHtml, showAlert } from '../js/gfv-page-utils.js';
         import { getAppInstance, getAuthInstance, getDb } from '../services/firebase-service.js';
         import { collection, getDocs, doc, getDoc, addDoc, updateDoc, deleteDoc, query, where, orderBy, serverTimestamp, Timestamp, deleteField } from '../services/firebase-service.js';
@@ -1807,12 +1808,12 @@
                         <div class="progress-section">
                             <div class="progress-bar">
                                 <div class="progress-fill" style="width: ${percentuale}%">
-                                    ${percentuale}%
+                                    ${formattaQuantitaIt(percentuale, 1) || '0'}%
                                 </div>
                             </div>
                             <div class="progress-info">
-                                <span>Lavorato: ${parseFloat(superficieLavorata).toFixed(2)} ha</span>
-                                <span>Totale: ${parseFloat(superficieTotale).toFixed(2)} ha</span>
+                                <span>Lavorato: ${formattaQuantitaIt(superficieLavorata, 2) || '0'} ha</span>
+                                <span>Totale: ${formattaQuantitaIt(superficieTotale, 2) || '0'} ha</span>
                             </div>
                             ${lavoro.durataPrevista && lavoro.dataInizio && lavoro.giorniEffettivi != null ? `
                                 <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">

@@ -194,6 +194,22 @@ button.field-options-link {
     color: #fff;
 }
 
+.field-mobile-btn.primary:disabled,
+.field-mobile-main .field-mobile-btn.primary:disabled {
+    background: #9ca3af;
+    border-color: #9ca3af;
+    color: #f3f4f6;
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.field-mobile-btn.primary:disabled:hover,
+.field-mobile-main .field-mobile-btn.primary:disabled:hover {
+    background: #9ca3af;
+    border-color: #9ca3af;
+    color: #f3f4f6;
+}
+
 .field-mobile-main .field-mobile-btn:not(.primary) {
     background: #fff;
     color: #111827;

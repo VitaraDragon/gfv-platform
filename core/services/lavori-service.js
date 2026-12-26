@@ -717,7 +717,20 @@ export async function completaLavoroSospesoOrigineDaRipresa(ripresaLavoro, optio
     };
   }
 
-  return { updated: true, origineId, scaricoMagazzino };
+  let origineAggiornata = null;
+  try {
+    origineAggiornata = await getDocumentData(COLLECTION_NAME, origineId, tenantId);
+    if (origineAggiornata) origineAggiornata = { id: origineId, ...origineAggiornata };
+  } catch (readErr) {
+    console.warn('[lavori-service] Rilettura origine dopo chiusura:', readErr && readErr.message);
+    origineAggiornata = {
+      ...origineData,
+      id: origineId,
+      ...updates
+    };
+  }
+
+  return { updated: true, origineId, scaricoMagazzino, origineAggiornata };
 }
 
 const STATI_ORIGINE_GIA_CHIUSA = new Set(['completato', 'completato_da_approvare', 'annullato']);
@@ -744,28 +757,46 @@ export async function repairSospesiConRipresaGiaCompletata(lavoriList, tenantId,
   if (!tenantId || !Array.isArray(lavoriList) || lavoriList.length === 0) return [];
   const byId = new Map(lavoriList.map((l) => [String(l.id), l]));
   const repaired = [];
+  const { chiudiLavoroEScaricaMagazzino } = await import('./lavoro-trattamento-scarico-chiusura.js');
   for (const lav of lavoriList) {
     if (!lav.ripresaDaLavoroId || lav.stato !== 'completato') continue;
 
     const origineResolved = resolveOrigineSospesoForRipresa(lav, byId);
     if (origineResolved && origineResolved.data && origineGiaChiusa(origineResolved.data.stato)) {
+      try {
+        const { scaricaMagazzinoSeTrattamentoChiuso } = await import('./lavoro-trattamento-scarico-chiusura.js');
+        await scaricaMagazzinoSeTrattamentoChiuso({ ...lav, id: lav.id }, { lavoroId: lav.id });
+        if (origineResolved.data.completatoTramiteRipresaId) {
+          await scaricaMagazzinoSeTrattamentoChiuso(
+            { ...origineResolved.data, id: origineResolved.id },
+            { lavoroId: origineResolved.id }
+          );
+        }
+      } catch (scaricoGiaChiusoErr) {
+        console.warn('[lavori-service] repair scarico catena già chiusa:', scaricoGiaChiusoErr && scaricoGiaChiusoErr.message);
+      }
       continue;
     }
-    const res = await completaLavoroSospesoOrigineDaRipresa(lav, {
+    const chiusura = await chiudiLavoroEScaricaMagazzino(lav.id, {
+      origine: 'repair-lista',
       tenantId,
       db,
-      ripresaStato: 'completato',
       isParziale: false,
-      origineId: origineResolved?.id || null,
-      origineSnapshot: origineResolved?.data || null
+      lavoroSnapshot: lav
     });
+    const res = chiusura && chiusura.chiusuraOrigine
+      ? chiusura.chiusuraOrigine
+      : { updated: false, reason: 'origine_non_eligible', origineStato: origineResolved?.data?.stato || null };
     if (res.updated && res.origineId) {
       repaired.push(res.origineId);
       const origine = byId.get(String(res.origineId));
       if (origine) {
-        origine.stato = 'completato';
-        origine.percentualeCompletamento = 100;
-        origine.completatoTramiteRipresaId = lav.id;
+        applicaChiusuraPadreInLista(origine, res.origineAggiornata || {
+          stato: 'completato',
+          percentualeCompletamento: 100,
+          superficieRimanente: 0,
+          completatoTramiteRipresaId: lav.id
+        });
       }
     } else if (repairSkipDaAvvisare(res)) {
       console.warn('[lavori-service] repair ripresa→origine skip:', lav.id, res);
@@ -878,6 +909,31 @@ function numeroHa(valore) {
 }
 
 /**
+ * Quota ettari della ripresa: superficieRipresaHa, altrimenti rimanenza ancora positiva,
+ * altrimenti quantità salvata / dose. Mai la superficie piena del terreno.
+ * @param {object} lavoro
+ * @returns {number|null}
+ */
+export function quotaEttariRipresa(lavoro) {
+  if (!lavoro || !lavoro.ripresaDaLavoroId) return null;
+  const prevista = numeroHa(lavoro.superficieRipresaHa);
+  if (prevista != null && prevista > 0) return prevista;
+  const rimanente = numeroHa(lavoro.superficieRimanente);
+  if (rimanente != null && rimanente > 0) return rimanente;
+  const prodotti = lavoro.miscelaPrevista && Array.isArray(lavoro.miscelaPrevista.prodotti)
+    ? lavoro.miscelaPrevista.prodotti
+    : [];
+  for (const riga of prodotti) {
+    const quantita = numeroHa(riga && riga.quantita);
+    const dose = numeroHa(riga && (riga.dosePerEttaro != null ? riga.dosePerEttaro : riga.dosaggio));
+    if (quantita != null && quantita > 0 && dose != null && dose > 0) {
+      return quantita / dose;
+    }
+  }
+  return null;
+}
+
+/**
  * Superficie già svolta sul padre prima di chiuderlo per ripresa.
  * Snapshot immutabile: ettari lavorati se > 0; altrimenti percentuale pre-chiusura
  * tra 0 e 100 esclusi, proporzionale alla superficie del lavoro; altrimenti 0.
@@ -891,6 +947,8 @@ export function superficieEseguitaPrimaRipresaDaOrigine(origine, superficieTotal
   if (gia != null) return gia > 0 ? gia : 0;
   const lavorata = numeroHa(origine.superficieTotaleLavorata);
   if (lavorata != null && lavorata > 0) return lavorata;
+  const daZone = superficieDaZoneOrigine(origine);
+  if (daZone > 0) return daZone;
   const perc = numeroHa(origine.percentualeCompletamento);
   const tot = numeroHa(superficieTotale)
     || numeroHa(origine.superficie)
@@ -900,6 +958,43 @@ export function superficieEseguitaPrimaRipresaDaOrigine(origine, superficieTotal
     return tot * perc / 100;
   }
   return 0;
+}
+
+function superficieDaZoneOrigine(origine) {
+  const zone = origine && (origine.zone || origine.zoneLavorate);
+  if (!Array.isArray(zone) || !zone.length) return 0;
+  let somma = 0;
+  zone.forEach((zona) => {
+    const ha = numeroHa(zona && (zona.superficieHa != null ? zona.superficieHa : zona.superficie));
+    if (ha != null && ha > 0) somma += ha;
+  });
+  return somma;
+}
+
+/**
+ * Copia sulla riga in lista i campi di chiusura del padre, così lo stato passa
+ * subito a Completato senza ricaricare la pagina.
+ * @param {object|null|undefined} origineInLista
+ * @param {object|null|undefined} origineAggiornata
+ */
+export function applicaChiusuraPadreInLista(origineInLista, origineAggiornata) {
+  if (!origineInLista || !origineAggiornata) return origineInLista;
+  const campi = [
+    'stato',
+    'percentualeCompletamento',
+    'superficieTotaleLavorata',
+    'superficieRimanente',
+    'superficieEseguitaPrimaRipresa',
+    'completatoTramiteRipresaId',
+    'completamentoParziale',
+    'note',
+    'completatoIl',
+    'magazzinoMovimentoIds'
+  ];
+  campi.forEach((campo) => {
+    if (origineAggiornata[campo] !== undefined) origineInLista[campo] = origineAggiornata[campo];
+  });
+  return origineInLista;
 }
 
 /**
@@ -990,6 +1085,8 @@ export default {
   creaLavoroRipresa,
   pianoSuperficieRipresa,
   superficieEseguitaPrimaRipresaDaOrigine,
+  quotaEttariRipresa,
+  applicaChiusuraPadreInLista,
   miscelaPrevistaPerRipresa,
   normalizeLavoroFirestoreId,
   resolveOrigineSospesoForRipresa,

@@ -44,6 +44,7 @@ import {
 } from '../config/trattamenti-lavoro-defaults.js';
 import { chiaveNomeTipoLavoro } from '../../shared/js/registro-trattamenti-lavoro.js';
 import { oreNetteVisualizzate } from './attivita-utils.js';
+import { formattaQuantitaIt } from '../../shared/js/formato-quantita.js';
 import { raggruppaCategorie, unisciColturePerCategoria } from './catalogo-dedupe.js';
 import {
     etichettaOpzioneMezzo,
@@ -2178,11 +2179,11 @@ export async function caricaDettagliLavoriCompletati(params) {
                                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 10px;">
                                     ${superficieTotale > 0 ? `
                                     <div style="font-size: 13px; color: #1976D2;">
-                                        <strong>📊 Superficie:</strong> ${superficieLavorata > 0 ? `${superficieLavorata.toFixed(2)} / ${superficieTotale.toFixed(2)} ha` : `${superficieTotale.toFixed(2)} ha`}
+                                        <strong>📊 Superficie:</strong> ${superficieLavorata > 0 ? `${formattaQuantitaIt(superficieLavorata, 2)} / ${formattaQuantitaIt(superficieTotale, 2)} ha` : `${formattaQuantitaIt(superficieTotale, 2)} ha`}
                                     </div>
                                     ` : ''}
                                     <div style="font-size: 13px; color: #1976D2;">
-                                        <strong>✅ Completamento:</strong> ${senzaZone ? ETICHETTA_COMPLETATO_SENZA_ZONE : `${percentuale}%`}
+                                        <strong>✅ Completamento:</strong> ${senzaZone ? ETICHETTA_COMPLETATO_SENZA_ZONE : `${formattaQuantitaIt(percentuale, 1) || '0'}%`}
                                     </div>
                                     <div style="font-size: 13px; color: #1976D2;">
                                         <strong>⏱️ Ore ${hasManodoperaModule && totaleOreValidate > 0 ? 'Validate' : 'Lavorate'}:</strong> ${formatOreNette(oreDaMostrare)}
@@ -2225,7 +2226,7 @@ export async function caricaDettagliLavoriCompletati(params) {
                                                     <strong style="color: #1976D2;">📅 ${escapeHtml(dataFormatted)}</strong>
                                                     ${zoneGiorno.length > 0 ? `
                                                         <span style="color: #666; font-size: 12px;">
-                                                            🗺️ ${zoneGiorno.length} ${zoneGiorno.length === 1 ? 'zona' : 'zone'}, ${superficieGiorno.toFixed(2)} ha
+                                                            🗺️ ${zoneGiorno.length} ${zoneGiorno.length === 1 ? 'zona' : 'zone'}, ${formattaQuantitaIt(superficieGiorno, 2)} ha
                                                         </span>
                                                     ` : ''}
                                                     ${oreGiorno.totale > 0 ? `
