@@ -17,7 +17,7 @@ import {
   normalizeLatLngCoord,
   shouldAutoGenerateZoneEscluse,
   computeZoneEscluseAutomatiche
-} from './zone-escluse-service.js?v=2026-10-20a';
+} from './zone-escluse-service.js';
 
 /**
  * @param {Object|null|undefined} lavoro

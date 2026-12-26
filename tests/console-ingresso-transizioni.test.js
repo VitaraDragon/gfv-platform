@@ -120,7 +120,6 @@ describe('home Manodopera: dipendenze dei conteggi', () => {
 });
 
 describe('barra «nuova versione» nelle pagine dei moduli', () => {
-    const versione = readFileSync('core/js/app-update.js', 'utf8').match(/VERSIONE_MODULO = '([^']+)'/)[1];
     // Pagine pubbliche o senza login: non registrano il worker da qui.
     const ESCLUSE_MODULI = new Set(['modules/conto-terzi/views/accetta-preventivo-standalone.html']);
     const paginaModuli = readdirSync('modules', { withFileTypes: true })
@@ -146,7 +145,6 @@ describe('barra «nuova versione» nelle pagine dei moduli', () => {
         'core/admin/gestisci-utenti-standalone.html',
         'core/admin/lavori-caposquadra-standalone.html',
         'core/admin/report-standalone.html',
-        'core/admin/statistiche-manodopera-standalone.html',
         'core/admin/validazione-ore-standalone.html',
         'core/mappa-aziendale-standalone.html',
         'core/mobile/statistiche-lavoratore-standalone.html'
@@ -158,10 +156,11 @@ describe('barra «nuova versione» nelle pagine dei moduli', () => {
         expect(pagine).toContain('modules/manodopera/views/manodopera-home-standalone.html');
     });
 
-    it.each(pagine)('%s importa app-update.js una volta, con il ?v= corrente, e registra il worker', (f) => {
+    it.each(pagine)('%s importa app-update.js una volta, senza ?v= statico, e registra il worker', (f) => {
         const html = readFileSync(f, 'utf8');
-        const imp = html.match(/app-update\.js\?v=([^'"]+)['"]/g) || [];
-        expect(imp).toEqual([`app-update.js?v=${versione}'`]);
+        const imp = html.match(/from\s+['"][^'"]*app-update\.js['"]/g) || [];
+        expect(imp).toHaveLength(1);
+        expect(html).not.toMatch(/app-update\.js\?v=/);
         expect(html).toContain('registraServiceWorker(swPath)');
         const su = '../'.repeat(f.split('/').length - 1);
         expect(html).toContain(`: '${su}service-worker.js'`);

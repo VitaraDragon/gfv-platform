@@ -57,6 +57,17 @@ export function formattaQuantitaIt(val, decimali = 3) {
 }
 
 /**
+ * Ettari in italiano con 2 decimali fissi (0 → "0,00").
+ * @param {*} val
+ * @returns {string}
+ */
+export function formattaEttariIt(val) {
+  const n = arrotondaQuantita(val == null || val === '' ? 0 : val, 2);
+  const v = n == null ? 0 : n;
+  return v.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+/**
  * Testo quantità. `useGrouping: 'always'` tiene il punto delle migliaia
  * anche quando ci sono i decimali (senza, 1234,567 esce senza raggruppamento).
  *

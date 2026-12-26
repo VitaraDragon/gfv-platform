@@ -9,7 +9,7 @@ import {
   normalizeLatLngCoord,
   serializePolygonPath,
   sumExcludedAreaHectares
-} from '../services/zone-escluse-service.js?v=2026-10-20a';
+} from '../services/zone-escluse-service.js';
 
 const DEFAULT_CENTER = { lat: 44.4949, lng: 11.3426 };
 const SNAP_DISTANCE_METERS = 5;

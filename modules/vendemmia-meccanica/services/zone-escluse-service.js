@@ -3,7 +3,7 @@
  * @module modules/vendemmia-meccanica/services/zone-escluse-service
  */
 
-import { loadPolygonClipping } from '../../../core/services/zone-lavorate-area.js?v=2026-10-20a';
+import { loadPolygonClipping } from '../../../core/services/zone-lavorate-area.js';
 
 /**
  * Normalizza coordinate { lat, lng } da oggetto plain o google LatLng.

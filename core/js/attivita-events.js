@@ -2033,6 +2033,8 @@ export async function salvaAttivitaRapida({
                 
                 const lavoroData = {
                     stato: 'completato',
+                    percentualeCompletamento: 100,
+                    completamentoParziale: false,
                     aggiornatoIl: serverTimestamp()
                 };
                 await updateDoc(lavoroRef, lavoroData);
@@ -2053,6 +2055,9 @@ export async function salvaAttivitaRapida({
                         const origine = (lavoriList || []).find((l) => l.id === chiusura.chiusuraOrigine.origineId);
                         if (origine) {
                             applicaChiusuraPadreInLista(origine, chiusura.chiusuraOrigine.origineAggiornata);
+                        }
+                        if (typeof window !== 'undefined' && typeof window.applyFilters === 'function') {
+                            window.applyFilters();
                         }
                         if (await avvisaScaricoDiario(chiusura.chiusuraOrigine.scaricoMagazzino, null, showAlert)) {
                             scaricoAvvisatoRapido = true;

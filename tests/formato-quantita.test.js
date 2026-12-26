@@ -5,7 +5,7 @@ import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { formatQuantita, valoreQuantitaGrezzo, arrotondaQuantita, formattaQuantitaIt } from '../shared/js/formato-quantita.js';
+import { formatQuantita, valoreQuantitaGrezzo, arrotondaQuantita, formattaQuantitaIt, formattaEttariIt } from '../shared/js/formato-quantita.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -67,6 +67,11 @@ describe('arrotondaQuantita e formattaQuantitaIt', () => {
     expect(formattaQuantitaIt(12)).toBe('12');
     expect(formattaQuantitaIt(1.2344)).toBe('1,234');
     expect(formattaQuantitaIt(1.230)).toBe('1,23');
+  });
+
+  it('gli ettari restano a 2 decimali fissi, anche lo zero', () => {
+    expect(formattaEttariIt(0)).toBe('0,00');
+    expect(formattaEttariIt(21.07)).toBe('21,07');
   });
 });
 
