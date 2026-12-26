@@ -707,7 +707,7 @@ export function assembleMacchineReport(input, filters = {}) {
     notes.push('Costo orario non impostato: i costi con * sono parziali o mancanti (mai zero silenzioso).');
   }
   notes.push('Il totale conta ogni sessione una sola volta; la somma per mezzo può essere più alta perché trattore e attrezzo ricevono entrambi le ore (manutenzioni).');
-  notes.push('Carburante: solo pieni magazzino (origineCarburante=pieno). Economici li esclude dalle uscite — niente doppio conteggio.');
+  notes.push('Carburante: solo i pieni da rifornimento. Nei costi economici non si contano due volte.');
 
   const haCarburante = [...carbMap.values()].some((c) => (Number(c && c.litri) || 0) > 0
     || (c && c.costo != null && Number(c.costo) > 0));

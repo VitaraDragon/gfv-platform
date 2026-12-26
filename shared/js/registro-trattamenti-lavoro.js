@@ -37,6 +37,7 @@ import {
 } from './registro-trattamenti-etichetta.js';
 import { categoriaColturaPerRicercaProdotti } from './coltura-terreno.js';
 import { moduloTrattamentiAttivoNota } from './modulo-trattamenti-gate.js';
+import { formattaQuantitaIt } from './formato-quantita.js';
 
 function esc(value) {
   return String(value == null ? '' : value)
@@ -658,7 +659,7 @@ function unitaDellaRiga(opzioneMagazzino, nodo) {
   return daMagazzino || testoAttributo(nodo, 'data-unita') || null;
 }
 
-function leggiProdottiMiscelaDalForm() {
+export function leggiProdottiMiscelaDalForm() {
   const rows = [];
   const aggiungi = (riga) => {
     if (rows.some((r) => stessoProdotto(r, riga))) return;
@@ -882,31 +883,10 @@ export function scriviMiscelaNelForm(miscela) {
   if (perHa) perHa.value = m.ettolitriPerEttaro != null ? m.ettolitriPerEttaro : '';
   if (tot) tot.value = m.ettolitriTotali != null ? m.ettolitriTotali : '';
   const prodotti = Array.isArray(m.prodotti) ? m.prodotti : [];
-  const primo = prodotti[0];
-  const sel = elMiscela('prodotto');
-  const nome = elMiscela('nome');
-  const dose = elMiscela('doseHa');
-  if (sel && primo && primo.prodottoId) {
-    assicuratiOpzioneSelect(sel, primo.prodottoId, nomeVisibileProdotto(primo));
-  }
-  if (nome) nome.value = primo && !primo.prodottoId ? nomeVisibileProdotto(primo) : '';
-  if (dose) dose.value = primo && primo.dosePerEttaro != null ? primo.dosePerEttaro : '';
-  const avversita = elMiscela('avversita');
-  if (avversita) {
-    const testo = testoAvversitaProdotto(primo);
-    if (testo) {
-      avversita.setAttribute('data-avversita', testo);
-      assicuratiOpzioneSelect(avversita, testo);
-    } else {
-      avversita.removeAttribute('data-avversita');
-      avversita.value = '';
-    }
-  }
-  // Anche il primo prodotto di magazzino ripristina il collegamento scheda (come le righe extra).
-  scriviLegameSulNodo(nome, primo || null);
+  puliscaCampiMiscela();
   const tbody = elMiscela('tbody');
   if (!tbody) return;
-  tbody.innerHTML = prodotti.slice(1).map((p) => rigaExtraMiscela(p)).join('');
+  tbody.innerHTML = prodotti.map((p) => rigaExtraMiscela(p)).join('');
 }
 
 function attributiLegameHtml(p) {
@@ -984,24 +964,30 @@ export function aggiornaAnteprimaMiscelaDalForm() {
   return testo;
 }
 
+function testoNumeroMiscela(val) {
+  if (val == null || val === '') return '—';
+  const testo = formattaQuantitaIt(val);
+  return testo || '—';
+}
+
 export function testoAnteprimaMiscela(miscela) {
   if (!miscela || !miscela.prodotti || !miscela.prodotti.length) return '';
   const righe = miscela.prodotti.map((p) => {
     const pezzi = [
       p.nome,
-      'dose/ha ' + (p.dosePerEttaro != null ? p.dosePerEttaro : '—'),
-      'totale campo ' + (p.quantita != null ? p.quantita : '—') + (p.unita ? ' ' + p.unita : ''),
-      'dose/hl ' + (p.dosePerEttolitro != null ? p.dosePerEttolitro : '—')
+      'dose/ha ' + testoNumeroMiscela(p.dosePerEttaro),
+      'totale campo ' + testoNumeroMiscela(p.quantita) + (p.unita ? ' ' + p.unita : ''),
+      'dose/hl ' + testoNumeroMiscela(p.dosePerEttolitro)
     ];
-    if (p.doseBottePiena != null) pezzi.push('botte piena ' + p.doseBottePiena);
+    if (p.doseBottePiena != null) pezzi.push('botte piena ' + testoNumeroMiscela(p.doseBottePiena));
     return pezzi.join(' · ');
   });
-  let extra = 'Acqua ' + (miscela.ettolitriPerEttaro != null ? miscela.ettolitriPerEttaro : '—')
-    + ' hl/ha, totale ' + (miscela.ettolitriTotali != null ? miscela.ettolitriTotali : '—') + ' hl.';
+  let extra = 'Acqua ' + testoNumeroMiscela(miscela.ettolitriPerEttaro)
+    + ' hl/ha, totale ' + testoNumeroMiscela(miscela.ettolitriTotali) + ' hl.';
   if (miscela.nomeAttrezzo && miscela.capacitaBotteQuintali) {
-    extra += ' ' + miscela.nomeAttrezzo + ', ' + miscela.capacitaBotteQuintali + ' quintali, botti: ' + (miscela.bottiPiene != null ? miscela.bottiPiene : '—') + '.';
+    extra += ' ' + miscela.nomeAttrezzo + ', ' + testoNumeroMiscela(miscela.capacitaBotteQuintali) + ' quintali, botti: ' + testoNumeroMiscela(miscela.bottiPiene) + '.';
     if (miscela.ultimaBotte) {
-      extra += ' Ultima botte parziale ' + miscela.ultimaBotte.ettolitri + ' hl.';
+      extra += ' Ultima botte parziale ' + testoNumeroMiscela(miscela.ultimaBotte.ettolitri) + ' hl.';
     }
   }
   return righe.join('\n') + '\n' + extra;

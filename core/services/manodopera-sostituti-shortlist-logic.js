@@ -115,13 +115,51 @@ export function classifyDisponibilitaCandidato(options = {}) {
 }
 
 /**
- * @param {string} disponibilita
- * @param {Object|null} impegno
+ * @param {*} dataAssenza
+ * @param {Date} [oggi]
  * @returns {string}
  */
-export function buildMotivoDisponibilita(disponibilita, impegno) {
+function giornoIsoAssenza(dataAssenza) {
+  if (dataAssenza == null || dataAssenza === '') return '';
+  if (typeof dataAssenza === 'string') {
+    const iso = dataAssenza.trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
+    const it = dataAssenza.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if (it) return `${it[3]}-${String(it[2]).padStart(2, '0')}-${String(it[1]).padStart(2, '0')}`;
+  }
+  let d = null;
+  if (dataAssenza instanceof Date) d = dataAssenza;
+  else if (typeof dataAssenza === 'object' && typeof dataAssenza.toDate === 'function') {
+    try { d = dataAssenza.toDate(); } catch (e) { d = null; }
+  } else {
+    d = new Date(dataAssenza);
+  }
+  if (!d || Number.isNaN(d.getTime())) return '';
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+/**
+ * @param {*} dataAssenza
+ * @param {Date} [oggi]
+ * @returns {string}
+ */
+export function testoDisponibileAllaData(dataAssenza, oggi = new Date()) {
+  const giorno = giornoIsoAssenza(dataAssenza);
+  const oggiIso = giornoIsoAssenza(oggi instanceof Date ? oggi : new Date());
+  if (!giorno || !oggiIso || giorno === oggiIso) return 'Disponibile oggi';
+  const parti = giorno.split('-');
+  return `Disponibile il ${parti[2]}/${parti[1]}`;
+}
+
+/**
+ * @param {string} disponibilita
+ * @param {Object|null} impegno
+ * @param {*} [dataAssenza]
+ * @returns {string}
+ */
+export function buildMotivoDisponibilita(disponibilita, impegno, dataAssenza) {
   const nomeLav = impegno?.nome || impegno?.tipoLavoro || impegno?.id || '';
-  if (disponibilita === DISPONIBILITA_LIBERO) return 'Disponibile oggi';
+  if (disponibilita === DISPONIBILITA_LIBERO) return testoDisponibileAllaData(dataAssenza);
   if (disponibilita === DISPONIBILITA_SPOSTABILE) {
     return nomeLav
       ? `Spostabile con conferma da: ${nomeLav}`

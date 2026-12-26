@@ -9,7 +9,7 @@ import {
     isTerrenoArchiviato,
     nomeTerrenoPerStorico
 } from '../../shared/js/terreno-archivio.js';
-import { formatIsoDateToItalianShort } from './date-format-it.js';
+import { formatIntervalloDateIt } from './date-format-it.js';
 import { fetchLavoriWithOreOperai } from '../services/manodopera-lavori-ore-loader.js';
 import {
     mergeDiarioEOreValidate,
@@ -26,10 +26,7 @@ import {
 } from './statistiche-macchine-aggregazioni.js';
 
 function formatPeriodoFiltroText(dataDa, dataA) {
-    if (dataDa && dataA) {
-        return `${formatIsoDateToItalianShort(dataDa)} - ${formatIsoDateToItalianShort(dataA)}`;
-    }
-    return 'Tutti i periodi';
+    return formatIntervalloDateIt(dataDa, dataA, 'Tutti i periodi');
 }
 
 /** Cache snapshot Macchine: tenant + filtri. Dedup in-flight per evitare stampede in Promise.all. */

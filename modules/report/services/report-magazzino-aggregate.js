@@ -16,6 +16,7 @@ import {
   sumNullable
 } from './report-economici-aggregate.js';
 import { CATEGORIE_PRODOTTO } from '../../magazzino/config/categorie-prodotto.js';
+import { isProdottoSottoScortaONegativo } from '../../../shared/js/prodotto-sotto-scorta.js';
 
 /** @typedef {'trattamento'|'carburante'|'manuale'} OrigineUscita */
 
@@ -117,8 +118,10 @@ export function valoreEntrataFromMovimento(mov, prodottoAnag = null) {
 export function valoreGiacenzaProdotto(prodotto) {
   const giacenza = prodotto && prodotto.giacenza != null ? Number(prodotto.giacenza) : 0;
   const g = Number.isFinite(giacenza) ? giacenza : 0;
-  const scorta = prodotto && prodotto.scortaMinima != null ? Number(prodotto.scortaMinima) : 0;
-  const sottoScorta = scorta > 0 && g < scorta;
+  const sottoScorta = isProdottoSottoScortaONegativo({
+    ...(prodotto || {}),
+    giacenza: g
+  });
   const giacenzaNegativa = g < 0;
   const prezzo = prodotto && prodotto.prezzoUnitario != null ? Number(prodotto.prezzoUnitario) : null;
   if (prezzo == null || !(prezzo > 0) || Number.isNaN(prezzo)) {

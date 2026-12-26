@@ -12,6 +12,20 @@
 import { ensureStandaloneReadyPlaceholder, settleStandaloneReady } from './standalone-ready.js';
 import { avviaGuardiaRottaCampo } from './field-route-guard.js';
 
+(function disattivaTransizionePaginaInEmbed() {
+  try {
+    let inEmbed = false;
+    try { inEmbed = window.self !== window.top; } catch (e) { inEmbed = true; }
+    const q = String((window.location && window.location.search) || '');
+    if (!inEmbed) inEmbed = /(?:^|[?&])embed=1(?:&|$)/.test(q);
+    if (!inEmbed || typeof document === 'undefined') return;
+    const style = document.createElement('style');
+    style.setAttribute('data-gfv-no-view-transition', '1');
+    style.textContent = '@view-transition { navigation: none; }';
+    (document.head || document.documentElement).appendChild(style);
+  } catch (ignore) { /* la pagina resta usabile */ }
+})();
+
 (function bootstrap() {
   const step = (name) => `[standalone-bootstrap] ${name}`;
 

@@ -57,6 +57,68 @@ export function formatIsoDateToItalianShort(isoDateStr) {
 }
 
 /**
+ * Qualsiasi data valida → YYYY-MM-DD di calendario locale.
+ * Accetta ISO, gg/mm/aaaa, Date e Timestamp. Valore non valido → ''.
+ * @param {*} val
+ * @returns {string}
+ */
+export function normalizzaDataCalendarioIso(val) {
+  if (val == null || val === '') return '';
+  if (typeof val === 'string') {
+    const testo = val.trim();
+    const iso = testo.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (iso) {
+      const y = Number(iso[1]);
+      const m = Number(iso[2]);
+      const d = Number(iso[3]);
+      const dt = new Date(y, m - 1, d);
+      if (dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d) {
+        return `${iso[1]}-${iso[2]}-${iso[3]}`;
+      }
+      return '';
+    }
+    const italiana = testo.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if (italiana) {
+      const d = Number(italiana[1]);
+      const m = Number(italiana[2]);
+      const y = Number(italiana[3]);
+      const dt = new Date(y, m - 1, d);
+      if (dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d) {
+        return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      }
+      return '';
+    }
+  }
+  return dateLikeToLocalCalendarIso(val);
+}
+
+/**
+ * Intervallo in gg/mm/aaaa, sempre con dataDa <= dataA.
+ * Non stampa stringhe grezze né date troncate.
+ * @param {*} dataDa
+ * @param {*} dataA
+ * @param {string} [seVuoto='Tutti i periodi']
+ * @returns {string}
+ */
+export function formatIntervalloDateIt(dataDa, dataA, seVuoto = 'Tutti i periodi') {
+  const a = normalizzaDataCalendarioIso(dataDa);
+  const b = normalizzaDataCalendarioIso(dataA);
+  if (!a && !b) return seVuoto;
+  let inizio = a || b;
+  let fine = b || a;
+  if (inizio > fine) {
+    const tmp = inizio;
+    inizio = fine;
+    fine = tmp;
+  }
+  const sinistra = formatIsoDateToItalianShort(inizio);
+  const destra = formatIsoDateToItalianShort(fine);
+  if (!sinistra || !destra || sinistra.indexOf('/') < 0 || destra.indexOf('/') < 0) return seVuoto;
+  if (inizio === fine) return sinistra;
+  return `${sinistra} - ${destra}`;
+}
+
+/**
  * Qualsiasi valore data (Timestamp Firestore, Date, ISO, millis, {seconds}/{_seconds} da callable) → Date oppure null.
  * @param {*} val
  * @returns {Date|null}

@@ -28,7 +28,7 @@ function formMiscela() {
         <select id="lavoro-miscela-avversita"><option value="">— da scegliere —</option></select>
         <input id="lavoro-acqua-hl-ha">
         <input id="lavoro-acqua-hl-tot">
-        <tbody id="tbody-miscela-lavoro"></tbody>
+        <table><tbody id="tbody-miscela-lavoro"></tbody></table>
         <div id="lavoro-miscela-anteprima"></div>
         <div id="lavoro-semaforo-banner" hidden></div>
         <div id="lavoro-semaforo-riga"></div>
@@ -55,14 +55,18 @@ describe('miscela/avversità subito in Modifica', () => {
       ettolitriPerEttaro: 4
     });
 
-    const avversita = document.getElementById('lavoro-miscela-avversita');
+    const riga = document.querySelector('#tbody-miscela-lavoro tr[data-extra]');
+    const avversita = riga.querySelector('.miscela-avversita-extra');
     const prodotto = document.getElementById('lavoro-miscela-prodotto');
     const dose = document.getElementById('lavoro-miscela-dose-ha');
 
+    expect(document.getElementById('lavoro-miscela-nome').value).toBe('');
     expect(avversita.value).toBe('Afidi');
     expect(avversita.getAttribute('data-avversita')).toBe('Afidi');
-    expect(prodotto.value).toBe('prod-karate');
-    expect(dose.value).toBe('1.5');
+    expect(prodotto.value).toBe('');
+    expect(dose.value).toBe('');
+    expect(riga.getAttribute('data-prodotto-id')).toBe('prod-karate');
+    expect(riga.querySelector('.miscela-dose-extra').value).toBe('1.5');
   });
 
   it('assicuratiOpzioneSelect non duplica e seleziona', () => {
@@ -81,7 +85,7 @@ describe('miscela/avversità subito in Modifica', () => {
         avversitaPianificata: 'Oidio (Sphaerotheca pannosa)'
       }]
     });
-    expect(document.getElementById('lavoro-miscela-avversita').value).toBe('Oidio (Sphaerotheca pannosa)');
+    expect(document.querySelector('#tbody-miscela-lavoro .miscela-avversita-extra').value).toBe('Oidio (Sphaerotheca pannosa)');
 
     await aggiornaSemaforoPianificazione({
       specie: 'pesco',
@@ -92,7 +96,7 @@ describe('miscela/avversità subito in Modifica', () => {
       terreni: [{ id: 't1', superficie: 1 }]
     });
 
-    expect(document.getElementById('lavoro-miscela-avversita').value).toBe('Oidio (Sphaerotheca pannosa)');
+    expect(document.querySelector('#tbody-miscela-lavoro .miscela-avversita-extra').value).toBe('Oidio (Sphaerotheca pannosa)');
   });
 });
 

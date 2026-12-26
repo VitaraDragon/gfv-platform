@@ -1453,7 +1453,7 @@ export async function registerFatturaEntrata(params) {
       continue;
     }
 
-    var movId = await createMovimento({
+    var movCreato = await createMovimento({
       prodottoId: prodottoId,
       data: dataMov,
       tipo: 'entrata',
@@ -1466,6 +1466,9 @@ export async function registerFatturaEntrata(params) {
       userId: userId,
       confezione: r.confezione || '',
     });
+    var movId = (movCreato && typeof movCreato === 'object')
+      ? (movCreato.movimentoId || movCreato.id || '')
+      : movCreato;
     movimentoIds.push(movId);
   }
 
@@ -1606,7 +1609,7 @@ export async function registerBollaMovimenti(params) {
     if (prezzo != null && !Number.isFinite(prezzo)) prezzo = null;
     var prezzoInAttesa = prezzo == null;
 
-    var movId = await createMovimento({
+    var movCreato = await createMovimento({
       prodottoId: prodottoId,
       data: dataMov,
       tipo: 'entrata',
@@ -1618,6 +1621,9 @@ export async function registerBollaMovimenti(params) {
       userId: userId,
       confezione: r.confezione || '',
     });
+    var movId = (movCreato && typeof movCreato === 'object')
+      ? (movCreato.movimentoId || movCreato.id || '')
+      : movCreato;
     movimentoIds.push(movId);
   }
 
