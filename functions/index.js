@@ -84,6 +84,7 @@ const {
   unisciOreOperaiEAttivita,
   unisciLavoriPerId,
   elencaLavoriSospesiAperti,
+  applicaPeriodoRiepilogoAlContesto,
   STATI_SOSPESI_NOTI,
 } = require("./tony-riepilogo-lavori-ore-giorno");
 const { buildSummarySottoScortaFromProdotti } = require("./tony-giacenze-prodotti");
@@ -3004,7 +3005,7 @@ async function handleTonyAskRequest(request, streamOpts) {
     }
     const ctxFinal = {
       ...ctxBase,
-      azienda: aziendaFiltered,
+      azienda: applicaPeriodoRiepilogoAlContesto(aziendaFiltered, message),
       moduli_attivi: moduliAttiviEarly,
       dashboard: {
         ...(ctxBase.dashboard && typeof ctxBase.dashboard === "object" ? ctxBase.dashboard : {}),
@@ -3245,7 +3246,7 @@ async function handleTonyAskRequest(request, streamOpts) {
       }
       if (ctxFinal.azienda && ctxFinal.azienda.riepilogoLavoriOreGiorno) {
         extraBlocks +=
-          "Per lavori e ore di oggi usa azienda.riepilogoLavoriOreGiorno: lavoriOggi {attivi, sospesi, sospesiSemplici, sospesiPerAssenza, rinviati, completati, totale, sospesiAperti} e oreOggi {validate, daValidare, totale}. Sabato e domenica contano come giorni di lavoro. Distingui ore validate e ore da validare. Distingui i sospesi per assenza dai semplicemente sospesi e dai rinviati. I lavori ancora sospesi aperti nei giorni precedenti stanno in azienda.lavoriSospesiAperti e in lavoriOggi.sospesiAperti: elencali tutti, senza saltarne nessuno.\n";
+          "Per lavori e ore usa azienda.riepilogoLavoriOreGiorno del periodo chiesto (oggi, ieri, settimana, mese, intervallo): periodo {tipo, from, to, prefisso}, lavoriOggi {attivi, sospesi, sospesiSemplici, sospesiPerAssenza, rinviati, completati, totale, sospesiAperti} e oreOggi {validate, daValidare, totale}. Non usare le ore di oggi se l'utente ha chiesto un altro periodo. Sabato e domenica contano come giorni di lavoro. Distingui ore validate e ore da validare. Distingui i sospesi per assenza dai semplicemente sospesi e dai rinviati. I lavori ancora sospesi aperti nei giorni precedenti stanno in azienda.lavoriSospesiAperti e in lavoriOggi.sospesiAperti: elencali tutti, senza saltarne nessuno.\n";
       }
       if (isTonyLavoroCreationIntent(message, ctxFinal)) {
         extraBlocks +=

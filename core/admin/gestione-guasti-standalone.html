@@ -752,7 +752,8 @@
                                 cavalli: m.cavalli,
                                 cavalliMinimiRichiesti: m.cavalliMinimiRichiesti,
                                 categoriaFunzione: m.categoriaFunzione,
-                                ...(m.toFirestore ? m.toFirestore() : m)
+                                ...(m.toFirestore ? m.toFirestore() : m),
+                                haGuastoAperto: Boolean(m.haGuastoAperto)
                             }));
                             
                             // Popola dropdown

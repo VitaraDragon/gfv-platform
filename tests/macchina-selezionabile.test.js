@@ -95,4 +95,21 @@ describe('aggiornaOpzioniDaGuasti', () => {
     expect(out[0].suffisso).toBe(' (già in guasto)');
     expect(out[0].giaGuasto).toBe('1');
   });
+
+  it('marca già in guasto un mezzo ancora selezionabile se un altro utente ha un guasto aperto', () => {
+    const opzioneLibera = {
+      value: 't1',
+      disabled: false,
+      textContent: '🚜 Same Dorado 90',
+      dataset: { etichettaBase: '🚜 Same Dorado 90', suffisso: '', giaGuasto: '' }
+    };
+    const out = aggiornaOpzioniDaGuasti(
+      [opzioneLibera],
+      [{ stato: 'in-attesa', componenteGuasto: 'entrambi', macchinaId: 't1', attrezzoId: 'a1', segnalatoDa: 'altro' }],
+      { t1: { id: 't1', nome: 'Same Dorado 90', stato: 'disponibile', tipoMacchina: 'trattore' } }
+    );
+    expect(out[0].cambiata).toBe(true);
+    expect(out[0].disabled).toBe(true);
+    expect(out[0].suffisso).toBe(' (già in guasto)');
+  });
 });
