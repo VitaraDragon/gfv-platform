@@ -641,10 +641,6 @@ export async function completaLavoroSospesoOrigineDaRipresa(ripresaLavoro, optio
     aggiornatoIl: serverTimestamp(),
     note
   };
-  if (ripresaLavoro.superficieTotaleLavorata != null) {
-    updates.superficieTotaleLavorata = ripresaLavoro.superficieTotaleLavorata;
-  }
-
   if (options.db) {
     const origineRef = doc(options.db, 'tenants', tenantId, COLLECTION_NAME, origineId);
     await updateDoc(origineRef, updates);
@@ -656,7 +652,12 @@ export async function completaLavoroSospesoOrigineDaRipresa(ripresaLavoro, optio
   try {
     const { scaricaMagazzinoSeTrattamentoChiuso } = await import('./lavoro-trattamento-scarico-chiusura.js');
     scaricoMagazzino = await scaricaMagazzinoSeTrattamentoChiuso(
-      { ...origineData, ...updates, id: origineId, stato: 'completato' },
+      {
+        ...origineData,
+        id: origineId,
+        stato: 'completato',
+        completatoTramiteRipresaId: ripresaId || null
+      },
       { lavoroId: origineId }
     );
   } catch (scaricoErr) {
@@ -780,12 +781,25 @@ export async function creaLavoroRipresa(lavoroSospesoId, options = {}) {
 
   const isAutonomoRipresa = Boolean(prev.operaioId && !prev.caposquadraId);
 
+  const { getTerreno } = await import('./terreni-service.js');
+  const terreno = await getTerreno(prev.terrenoId);
+  if (!terreno) throw new Error('Terreno non trovato');
+  if (!prev.caposquadraId && !prev.operaioId) {
+    throw new Error('Il lavoro sospeso non ha un caposquadra o operaio assegnato');
+  }
+
+  const piano = pianoSuperficieRipresa(prev, terreno);
+  const miscelaRipresa = prev.miscelaPrevista
+    ? miscelaPrevistaPerRipresa(prev.miscelaPrevista, piano)
+    : null;
+
   const nuovo = new Lavoro({
     nome: `${nomeBase || 'Lavoro'} (ripresa)`,
     terrenoId: prev.terrenoId,
     caposquadraId: isAutonomoRipresa ? null : prev.caposquadraId,
     operaioId: prev.operaioId,
     tipoLavoro: prev.tipoLavoro,
+    tipoLavoroId: prev.tipoLavoroId,
     dataInizio: dataInizioRipresa,
     durataPrevista: prev.durataPrevista != null ? prev.durataPrevista : 1,
     stato: 'assegnato',
@@ -798,20 +812,93 @@ export async function creaLavoroRipresa(lavoroSospesoId, options = {}) {
     operatoreMacchinaId: prev.operatoreMacchinaId,
     ripresaDaLavoroId: normalizeLavoroFirestoreId(lavoroSospesoId) || lavoroSospesoId,
     lavoroRadiceId: normalizeLavoroFirestoreId(radiceId) || radiceId,
-    creatoDa: creatoDaId
+    creatoDa: creatoDaId,
+    miscelaPrevista: miscelaRipresa,
+    superficieRimanente: piano.superficieRimanente,
+    superficieRipresaHa: piano.superficieRimanente
   });
   const validation = nuovo.validate();
   if (!validation.valid) {
     throw new Error(`Validazione fallita: ${validation.errors.join(', ')}`);
   }
-  const { getTerreno } = await import('./terreni-service.js');
-  const terreno = await getTerreno(prev.terrenoId);
-  if (!terreno) throw new Error('Terreno non trovato');
-  if (!prev.caposquadraId && !prev.operaioId) {
-    throw new Error('Il lavoro sospeso non ha un caposquadra o operaio assegnato');
-  }
   const lavoroId = await createDocument(COLLECTION_NAME, nuovo.toFirestore(), tenantId);
   return lavoroId;
+}
+
+function numeroHa(valore) {
+  const n = Number(valore);
+  return Number.isFinite(n) ? n : null;
+}
+
+/**
+ * Quota di superficie e miscela da assegnare alla ripresa.
+ * Padre sospeso a 0% (nessuna superficie lavorata) → 100% sulla ripresa.
+ * @param {object} lavoroOrigine
+ * @param {{ superficie?: number }|null} terreno
+ */
+export function pianoSuperficieRipresa(lavoroOrigine, terreno) {
+  const totale = numeroHa(terreno && terreno.superficie)
+    || numeroHa(lavoroOrigine && lavoroOrigine.superficie)
+    || numeroHa(lavoroOrigine && lavoroOrigine.superficieHa)
+    || 0;
+  const lavorata = numeroHa(lavoroOrigine && lavoroOrigine.superficieTotaleLavorata) || 0;
+  const perc = numeroHa(lavoroOrigine && lavoroOrigine.percentualeCompletamento) || 0;
+  const rimanenteSalvata = numeroHa(lavoroOrigine && lavoroOrigine.superficieRimanente);
+  const sospesoAZero = lavorata <= 0 && perc <= 0;
+
+  let superficieRimanente;
+  if (sospesoAZero) {
+    superficieRimanente = totale > 0 ? totale : (rimanenteSalvata != null && rimanenteSalvata > 0 ? rimanenteSalvata : 0);
+  } else if (rimanenteSalvata != null && rimanenteSalvata >= 0 && totale > 0) {
+    superficieRimanente = rimanenteSalvata;
+  } else if (totale > 0) {
+    superficieRimanente = Math.max(0, totale - lavorata);
+  } else if (perc > 0 && perc < 100) {
+    superficieRimanente = 0;
+  } else {
+    superficieRimanente = 0;
+  }
+
+  const quota = sospesoAZero
+    ? 1
+    : (totale > 0 ? Math.max(0, Math.min(1, superficieRimanente / totale)) : (perc > 0 ? Math.max(0, (100 - perc) / 100) : 1));
+
+  return {
+    superficieTotale: totale,
+    superficieLavorata: sospesoAZero ? 0 : lavorata,
+    superficieRimanente,
+    quota,
+    sospesoAZero
+  };
+}
+
+/**
+ * Copia la miscela del padre ricalcolando le quantità sulla superficie residua.
+ * Non copia movimenti o flag di scarico già eseguito.
+ * @param {object} miscela
+ * @param {{ quota: number, superficieRimanente: number, sospesoAZero: boolean }} piano
+ */
+export function miscelaPrevistaPerRipresa(miscela, piano) {
+  if (!miscela || typeof miscela !== 'object') return null;
+  const quota = piano && Number.isFinite(piano.quota) ? piano.quota : 1;
+  const superficieRimanente = piano && Number.isFinite(piano.superficieRimanente) ? piano.superficieRimanente : 0;
+  const prodotti = (Array.isArray(miscela.prodotti) ? miscela.prodotti : []).map((riga) => {
+    if (!riga || typeof riga !== 'object') return riga;
+    const copia = { ...riga };
+    delete copia.magazzinoMovimentoIds;
+    delete copia.movimentoId;
+    const dose = Number(copia.dosePerEttaro != null ? copia.dosePerEttaro : copia.dosePerHa);
+    if (Number.isFinite(dose) && superficieRimanente > 0) {
+      copia.quantita = Math.round((dose * superficieRimanente + Number.EPSILON) * 1000) / 1000;
+    } else if (copia.quantita != null && Number.isFinite(Number(copia.quantita))) {
+      copia.quantita = Math.round((Number(copia.quantita) * quota + Number.EPSILON) * 1000) / 1000;
+    }
+    return copia;
+  });
+  const out = { ...miscela, prodotti };
+  delete out.magazzinoMovimentoIds;
+  delete out.movimentiMagazzinoIds;
+  return out;
 }
 
 // Export default
@@ -829,6 +916,8 @@ export default {
   getNumeroLavoriCaposquadra,
   sospendiLavoro,
   creaLavoroRipresa,
+  pianoSuperficieRipresa,
+  miscelaPrevistaPerRipresa,
   normalizeLavoroFirestoreId,
   resolveOrigineSospesoForRipresa,
   shouldCompletaLavoroSospesoOrigineDaRipresa,

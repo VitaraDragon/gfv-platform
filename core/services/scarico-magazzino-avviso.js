@@ -9,7 +9,8 @@ import { formattaQuantitaIt } from '../../shared/js/formato-quantita.js';
 const MOTIVI_SENZA_AVVISO = new Set([
   'gia-scaricato',
   'lavoro-mancante',
-  'non-trattamento'
+  'non-trattamento',
+  'niente-superficie-eseguita'
 ]);
 
 /**
@@ -34,6 +35,7 @@ export function causaScaricoMagazzinoNonRiuscito(motivo, scaricoErr) {
   if (m === 'modulo-magazzino-spento') return 'modulo Magazzino non attivo';
   if (m === 'scarico-saltato') return 'scarico non registrato (modulo Trattamenti non attivo o movimento saltato)';
   if (m === 'errore-scrittura') return 'errore di salvataggio';
+  if (m === 'scarico-parziale') return 'non tutti i prodotti sono stati scaricati';
   if (m === 'lavoro-mancante') return 'lavoro non trovato';
   return 'errore di salvataggio';
 }
@@ -45,6 +47,9 @@ export function causaScaricoMagazzinoNonRiuscito(motivo, scaricoErr) {
  */
 export function messaggioScaricoMagazzinoNonRiuscito(esito, scaricoErr) {
   const causa = causaScaricoMagazzinoNonRiuscito(esito && esito.motivo, scaricoErr);
+  if (esito && esito.motivo === 'scarico-parziale') {
+    return 'Lavoro completato, ma lo scarico dal magazzino non è riuscito per tutti i prodotti. Controlla i movimenti e riprova.';
+  }
   return 'Lavoro completato, ma lo scarico automatico dal magazzino non è riuscito: ' + causa + '. Controlla i movimenti.';
 }
 
