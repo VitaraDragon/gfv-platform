@@ -3,6 +3,8 @@
  * Separato da sotto-scorta / da riordinare; le domande miste riportano entrambi.
  */
 
+const { fraseAltriEccedenti } = require("./plurale-it");
+
 function normalizeItTony(s) {
   return String(s || "")
     .toLowerCase()
@@ -202,7 +204,7 @@ function formatElencoGiacenze(list) {
   const max = 20;
   const righe = list.slice(0, max).map(formatRigaGiacenza);
   let text = "Giacenze in magazzino: " + righe.join("; ");
-  if (list.length > max) text += `; e altri ${list.length - max}`;
+  if (list.length > max) text += `; e ${fraseAltriEccedenti(list.length - max)}`;
   return text + ".";
 }
 
@@ -283,7 +285,7 @@ function buildSummarySottoScortaFromProdotti(prodotti) {
   const parti = [];
   if (sottoZero.length) {
     const nomi = sottoZero.slice(0, 12).map(formatRigaAnomalia);
-    const more = sottoZero.length > 12 ? ` (+${sottoZero.length - 12} altri)` : "";
+    const more = sottoZero.length > 12 ? ` (+ ${fraseAltriEccedenti(sottoZero.length - 12)})` : "";
     parti.push(
       (sottoZero.length === 1 ? "1 prodotto sotto zero: " : sottoZero.length + " prodotti sotto zero: ") +
         nomi.join(", ") +
@@ -292,7 +294,7 @@ function buildSummarySottoScortaFromProdotti(prodotti) {
   }
   if (sottoScorta.length) {
     const nomi = sottoScorta.slice(0, 12).map((x) => x.nome);
-    const more = sottoScorta.length > 12 ? ` (+${sottoScorta.length - 12} altri)` : "";
+    const more = sottoScorta.length > 12 ? ` (+ ${fraseAltriEccedenti(sottoScorta.length - 12)})` : "";
     parti.push(
       (sottoScorta.length === 1 ? "1 prodotto sotto scorta: " : sottoScorta.length + " prodotti sotto scorta: ") +
         nomi.join(", ") +

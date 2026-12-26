@@ -34,7 +34,8 @@ describe('document-prodotto-reminder', () => {
       { nome: 'D' },
     ]);
     expect(msg).toContain('4 prodotti');
-    expect(msg).toContain('e altri 1');
+    expect(msg).toContain('e 1 altro');
+    expect(msg).not.toContain('e altri 1');
   });
 
   it('stash e pull sessionStorage', () => {
