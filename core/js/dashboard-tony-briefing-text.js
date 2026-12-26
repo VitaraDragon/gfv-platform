@@ -11,27 +11,43 @@ function isTipoFlottaBriefing(tipo) {
     return TIPI_FLOTTA.includes((tipo || '').toLowerCase());
 }
 
+function formatGiacenzaBriefing(val) {
+    if (val == null || val === '') return 'non indicata';
+    const n = Number(val);
+    if (!Number.isFinite(n)) return String(val);
+    let rounded = Math.round(n * 1000) / 1000;
+    if (!Number.isFinite(rounded) || Object.is(rounded, -0) || Math.abs(rounded) < 0.0005) rounded = 0;
+    if (Math.abs(rounded - Math.round(rounded)) < 1e-9) return String(Math.round(rounded));
+    return rounded.toFixed(3).replace(/0+$/, '').replace(/\.$/, '').replace('.', ',');
+}
+
 /**
  * @param {Array<{ id?: string, data?: () => object }|object>} prodottiDocsOrRows
  * @returns {{ count: number, summarySottoScorta: string }}
  */
 export function buildSottoScortaBriefingFromProdotti(prodottiDocsOrRows) {
-    const list = [];
+    const sottoZero = [];
+    const sottoScorta = [];
     (prodottiDocsOrRows || []).forEach(function (row) {
         const data = row && typeof row.data === 'function' ? row.data() : row;
         if (!data || data.attivo === false) return;
         const smRaw = data.scortaMinima != null ? data.scortaMinima : data.sogliaMinima;
         const sm = smRaw != null ? Number(smRaw) : NaN;
-        if (!Number.isFinite(sm) || sm <= 0) return;
         const gRaw = data.giacenza;
-        const g = gRaw != null ? Number(gRaw) : null;
+        const g = gRaw != null && gRaw !== '' ? Number(gRaw) : null;
+        const nome = String(data.nome || data.codice || row.id || '').trim() || String(row.id || 'Prodotto');
+        if (g != null && Number.isFinite(g) && g < 0) {
+            sottoZero.push(nome + ' (' + formatGiacenzaBriefing(g) + ')');
+            return;
+        }
+        if (!Number.isFinite(sm) || sm <= 0) return;
         const under = g == null || !Number.isFinite(g) || g < sm;
         if (!under) return;
-        const nome = String(data.nome || data.codice || row.id || '').trim() || String(row.id || 'Prodotto');
-        list.push(nome);
+        sottoScorta.push(nome);
     });
 
-    if (list.length === 0) {
+    const count = sottoZero.length + sottoScorta.length;
+    if (count === 0) {
         return {
             count: 0,
             summarySottoScorta:
@@ -39,18 +55,34 @@ export function buildSottoScortaBriefingFromProdotti(prodottiDocsOrRows) {
         };
     }
 
-    const names = list.slice(0, 12);
-    const more = list.length > 12 ? ' (+ altri ' + (list.length - 12) + ')' : '';
-    return {
-        count: list.length,
-        summarySottoScorta:
-            list.length +
+    const parti = [];
+    if (sottoZero.length) {
+        const names = sottoZero.slice(0, 12);
+        const more = sottoZero.length > 12 ? ' (+ altri ' + (sottoZero.length - 12) + ')' : '';
+        parti.push(
+            sottoZero.length +
             ' prodott' +
-            (list.length === 1 ? 'o' : 'i') +
+            (sottoZero.length === 1 ? 'o' : 'i') +
+            ' sotto zero: ' +
+            names.join(', ') +
+            more
+        );
+    }
+    if (sottoScorta.length) {
+        const names = sottoScorta.slice(0, 12);
+        const more = sottoScorta.length > 12 ? ' (+ altri ' + (sottoScorta.length - 12) + ')' : '';
+        parti.push(
+            sottoScorta.length +
+            ' prodott' +
+            (sottoScorta.length === 1 ? 'o' : 'i') +
             ' sotto scorta: ' +
             names.join(', ') +
-            more +
-            '.',
+            more
+        );
+    }
+    return {
+        count: count,
+        summarySottoScorta: parti.join('. ') + '.',
     };
 }
 

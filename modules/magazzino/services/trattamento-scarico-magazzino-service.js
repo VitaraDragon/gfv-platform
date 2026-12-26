@@ -15,6 +15,7 @@ import { hasModuleAccessFromTenant } from '../../../core/utils/module-access-res
 import { isModuloTrattamentiAttivoAsync } from '../../../shared/js/modulo-trattamenti-gate.js';
 import { getProdotto } from './prodotti-service.js';
 import { setMovimentoConId, deleteMovimento } from './movimenti-service.js';
+import { arrotondaQuantita } from '../../../shared/js/formato-quantita.js';
 
 /** Stesso valore di `MOVIMENTO_NON_TROVATO` in movimenti-service (non importato: resta mockabile nei test). */
 const CODICE_MOVIMENTO_NON_TROVATO = 'MOVIMENTO_NON_TROVATO';
@@ -28,7 +29,8 @@ const PATH_TRATTAMENTI_PER_MODULO = {
   frutteto: (colturaId) => `frutteti/${colturaId}/trattamenti`,
   seminativo: () => 'trattamentiSeminativo',
   orticole: () => 'trattamentiOrticole',
-  lavoro: () => 'lavori'
+  lavoro: () => 'lavori',
+  attivita: () => 'attivita'
 };
 
 /**
@@ -87,14 +89,15 @@ function aggregaRigheProdotto(rows) {
   const out = new Map();
   for (const row of Array.isArray(rows) ? rows : []) {
     const pid = row && row.prodottoId ? String(row.prodottoId).trim() : '';
-    const q = row && row.quantita != null ? parseFloat(row.quantita) : NaN;
+    const qGrezza = row && row.quantita != null ? parseFloat(row.quantita) : NaN;
+    const q = arrotondaQuantita(qGrezza, 3);
     if (!pid || !(q > 0)) continue;
     const costo = row.costo != null ? parseFloat(row.costo) : NaN;
     const prev = out.get(pid);
     if (!prev) {
       out.set(pid, { prodottoId: pid, quantita: q, costo: Number.isFinite(costo) ? costo : null });
     } else {
-      prev.quantita += q;
+      prev.quantita = arrotondaQuantita(prev.quantita + q, 3) || 0;
       if (Number.isFinite(costo)) prev.costo = (prev.costo == null ? 0 : prev.costo) + costo;
     }
   }
@@ -266,7 +269,7 @@ export async function elencaProdottiSottoSogliaDopoScarico(prodottoIds) {
     try {
       const prod = await getProdotto(id);
       if (!prod) continue;
-      const giacenza = prod.giacenza != null ? parseFloat(prod.giacenza) : NaN;
+      const giacenza = prod.giacenza != null ? arrotondaQuantita(parseFloat(prod.giacenza), 3) : NaN;
       if (!Number.isFinite(giacenza)) continue;
       const scorta = prod.scortaMinima != null ? parseFloat(prod.scortaMinima) : 0;
       const sottoZero = giacenza < 0;
@@ -305,7 +308,7 @@ export async function aggiornaTrattamentoDopoStornoMovimento(movimento) {
   if (!tenantId) throw new Error('Nessun tenant corrente disponibile');
 
   const colturaId = movimento.origineTrattamentoColturaId;
-  if (modulo !== 'seminativo' && modulo !== 'orticole' && modulo !== 'lavoro' && !colturaId) {
+  if (modulo !== 'seminativo' && modulo !== 'orticole' && modulo !== 'lavoro' && modulo !== 'attivita' && !colturaId) {
     return { aggiornato: false };
   }
 

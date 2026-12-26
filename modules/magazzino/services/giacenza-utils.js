@@ -5,6 +5,8 @@
  * @module modules/magazzino/services/giacenza-utils
  */
 
+import { arrotondaQuantita } from '../../../shared/js/formato-quantita.js';
+
 /**
  * @param {*} delta
  * @returns {number}
@@ -14,7 +16,8 @@ export function parseGiacenzaDelta(delta) {
   if (!Number.isFinite(n)) {
     throw new Error('Delta giacenza non valido');
   }
-  return n;
+  const arrotondato = arrotondaQuantita(n, 3);
+  return arrotondato == null ? n : arrotondato;
 }
 
 /**

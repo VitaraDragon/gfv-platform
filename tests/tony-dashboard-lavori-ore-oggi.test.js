@@ -9,6 +9,7 @@ import {
   oggiIsoLocale,
   leggiRigheOreOperaiTenant,
   tryDashboardLavoriOreOggiReply,
+  unisciOreOperaiEAttivitaClient,
 } from '../core/js/tony/tony-dashboard-lavori-ore-oggi.js';
 
 describe('tony dashboard lavori e ore di oggi', () => {
@@ -41,7 +42,7 @@ describe('tony dashboard lavori e ore di oggi', () => {
       wantsLavori: true,
       wantsOre: false,
     });
-    expect(tonyWantsDashboardLavoriOreOggi('Quante ore nella giornata di oggi?')).toEqual({
+    expect(tonyWantsDashboardLavoriOreOggi('Quante ore nella giornata di oggi?')).toMatchObject({
       wantsLavori: false,
       wantsOre: true,
       wantsValidate: false,
@@ -66,13 +67,25 @@ describe('tony dashboard lavori e ore di oggi', () => {
     )).toMatchObject({ wantsLavori: true, wantsOre: true });
   });
 
-  it('non ruba periodi diversi, comandi, meteo o elenchi', () => {
-    expect(tonyWantsDashboardLavoriOreOggi('Quante ore questa settimana?')).toBe(null);
+  it('riconosce anche ieri, settimana e mese', () => {
+    expect(tonyWantsDashboardLavoriOreOggi('Quante ore questa settimana?', new Date(2026, 11, 26))).toMatchObject({
+      wantsOre: true,
+      periodo: { tipo: 'settimana' },
+    });
+    expect(tonyWantsDashboardLavoriOreOggi('Quanti lavori ieri?', new Date(2026, 11, 26))).toMatchObject({
+      wantsLavori: true,
+      periodo: { tipo: 'ieri', from: '2026-12-25' },
+    });
+    expect(tonyWantsDashboardLavoriOreOggi('Quante ore questo mese?', new Date(2026, 11, 26))).toMatchObject({
+      wantsOre: true,
+      periodo: { tipo: 'mese' },
+    });
+  });
+
+  it('non ruba comandi, meteo o elenchi', () => {
     expect(tonyWantsDashboardLavoriOreOggi('Segna 4 ore oggi')).toBe(null);
     expect(tonyWantsDashboardLavoriOreOggi('Che tempo fa oggi?')).toBe(null);
-    expect(tonyWantsDashboardLavoriOreOggi('Quanti lavori ieri?')).toBe(null);
     expect(tonyWantsDashboardLavoriOreOggi('Quanti lavori domani?')).toBe(null);
-    expect(tonyWantsDashboardLavoriOreOggi('Quante ore questo mese?')).toBe(null);
     expect(tonyWantsDashboardLavoriOreOggi('Registra ore oggi')).toBe(null);
     expect(tonyWantsDashboardLavoriOreOggi('Crea lavoro oggi')).toBe(null);
     expect(tonyWantsDashboardLavoriOreOggi('Apri lavori')).toBe(null);
@@ -129,15 +142,15 @@ describe('tony dashboard lavori e ore di oggi', () => {
       wantsLavori: true,
       wantsOre: true,
       lavori: { aperti: 0, sospesi: 0, completati: 0, totale: 0 },
-      ore: 0,
-    })).toBe('Oggi non risultano lavori né ore registrate.');
+      ore: { validate: 0, daValidare: 0, totale: 0 },
+    })).toBe('Oggi non risultano lavori e risultano 0 ore registrate (0 validate e 0 da validare).');
 
     expect(formatDashboardLavoriOreOggiReply({
       wantsLavori: true,
       wantsOre: true,
       lavori: { aperti: 2, sospesi: 0, completati: 0, totale: 2 },
-      ore: 0,
-    })).toBe('Oggi risultano 2 lavori attivi e 0 ore registrate.');
+      ore: { validate: 0, daValidare: 0, totale: 0 },
+    })).toBe('Oggi risultano 2 lavori attivi e 0 ore registrate (0 validate e 0 da validare).');
 
     expect(formatDashboardLavoriOreOggiReply({
       wantsLavori: false,
@@ -277,5 +290,69 @@ describe('tony dashboard lavori e ore di oggi', () => {
     expect(fuoriDashboard.text).toBe(
       'Oggi risultano 2 lavori (1 attivo e 1 completato) e 6 ore registrate (4 validate e 2 da validare).'
     );
+  });
+
+  it('legge lo stato completo anche in dashboard e distingue sospesi, assenza e rinviati', async () => {
+    var reply = await tryDashboardLavoriOreOggiReply('Quanti lavori e quante ore risultano oggi?', {
+      isDashboard: true,
+      briefing: { lavoriOggiAperti: 1, lavoriOggiSospesi: 1, lavoriOggiCompletati: 0 },
+      tenantId: 't1',
+      now: new Date(2026, 11, 25),
+      leggiLavori: async function () {
+        return [
+          { stato: 'in_corso', dataInizio: '2026-12-25' },
+          { stato: 'sospeso', dataInizio: '2026-12-25' },
+          { stato: 'sospeso_per_assenza', dataInizio: '2026-12-25' },
+          { stato: 'rinviato', dataInizio: '2026-12-25' },
+          { stato: 'sospeso', dataInizio: '2026-12-20' },
+        ];
+      },
+      leggiRigheOre: async function () {
+        return [];
+      },
+    });
+    expect(reply.handled).toBe(true);
+    expect(reply.text).toMatch(/1 sospeso/);
+    expect(reply.text).toMatch(/sospeso per assenza/);
+    expect(reply.text).toMatch(/rinviato/);
+    expect(reply.text).toMatch(/giorni precedenti/);
+    expect(reply.text).toMatch(/0 validate e 0 da validare/);
+  });
+
+  it('include le ore del Diario e non duplica quelle già in oreOperai', () => {
+    var merged = unisciOreOperaiEAttivitaClient(
+      [{ lavoroId: 'l1', data: '2026-12-25', oreNette: 4, stato: 'da_validare' }],
+      [
+        { lavoroId: 'l1', data: '2026-12-25', oreNette: 4 },
+        { lavoroId: 'l2', data: '2026-12-25', oreNette: 3 },
+      ]
+    );
+    expect(sommaOreOggiDettaglio(merged, '2026-12-25')).toEqual({
+      validate: 3,
+      daValidare: 4,
+      totale: 7,
+    });
+  });
+
+  it('conta lavori e ore della settimana, sabato e domenica compresi', () => {
+    var periodo = { tipo: 'settimana', from: '2026-12-21', to: '2026-12-27', prefisso: 'Questa settimana' };
+    var lavori = contaLavoriOggiDaElenco([
+      { stato: 'in_corso', dataInizio: '2026-12-22' },
+      { stato: 'completato', dataInizio: '2026-12-26', dataFine: '2026-12-26' },
+    ], '2026-12-26', periodo);
+    expect(lavori.totale).toBe(2);
+    var ore = sommaOreOggiDettaglio([
+      { data: '2026-12-26', oreNette: 5, stato: 'validate' },
+      { data: '2026-12-27', oreNette: 2, stato: 'da_validare' },
+      { data: '2026-12-20', oreNette: 8, stato: 'validate' },
+    ], '2026-12-26', periodo);
+    expect(ore).toEqual({ validate: 5, daValidare: 2, totale: 7 });
+    expect(formatDashboardLavoriOreOggiReply({
+      wantsLavori: true,
+      wantsOre: true,
+      lavori: lavori,
+      ore: ore,
+      periodo: periodo,
+    })).toMatch(/Questa settimana risultano/);
   });
 });

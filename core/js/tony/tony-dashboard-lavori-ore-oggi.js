@@ -76,18 +76,25 @@ export function tonyWantsDashboardLavoriOreOggi(text, now) {
   if (/\b(segna|registra|crea|nuovo|apri|portami|riportami|vai a|vai al|vai alla|naviga|compila|salva|inserisci|aggiungi|modifica|cancella|elimina)\b/.test(m)) {
     return null;
   }
-  if (/\b(ieri|domani|dopodomani|settimana|settimanale|mese|mensile|anno|annuale|scorsa|scorso|prossima|prossimo)\b/.test(m)) {
+  if (/\b(domani|dopodomani|anno|annuale|prossima|prossimo)\b/.test(m)) {
     return null;
   }
   if (/\b(chi|nomi|nome|elenco|elenca|dettaglio|dettagli)\b/.test(m)) return null;
   if (/\bquali\s+(lavori|operai|operaio)\b/.test(m)) return null;
 
   var giorno = oggiIsoLocale(now);
+  var periodo = parsePeriodoRiepilogoClient(m, giorno);
   var dataOk = parseDataEsplicitaOggi(m, giorno);
-  if (dataOk === false) return null;
+  if (dataOk === false && periodo.tipo === 'oggi' && !/\b(ieri|settimana|settimanale|mese|mensile|dal)\b/.test(m)) {
+    return null;
+  }
 
-  var parlaDiOggi = /\boggi\b/.test(m) || /\bgiornata di oggi\b/.test(m) || dataOk === true;
-  if (!parlaDiOggi) return null;
+  var parlaDiPeriodo =
+    periodo.tipo !== 'oggi' ||
+    /\boggi\b/.test(m) ||
+    /\bgiornata di oggi\b/.test(m) ||
+    dataOk === true;
+  if (!parlaDiPeriodo) return null;
 
   var wantsLavori = /\blavor/.test(m);
   var wantsOre = /\bore\b/.test(m);
@@ -103,7 +110,51 @@ export function tonyWantsDashboardLavoriOreOggi(text, now) {
     wantsOre: wantsOre || wantsValidate || wantsDaValidare,
     wantsValidate: wantsValidate,
     wantsDaValidare: wantsDaValidare,
+    periodo: periodo,
   };
+}
+
+function addDaysIsoClient(iso, delta) {
+  var raw = String(iso || '').trim();
+  var m = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return '';
+  var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + Number(delta || 0));
+  function p(n) { return (n < 10 ? '0' : '') + n; }
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+
+export function parsePeriodoRiepilogoClient(msg, oggiIso) {
+  var oggi = String(oggiIso || oggiIsoLocale());
+  var m = String(msg || '');
+  var dalAl = m.match(/\bdal\s+(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\s+al\s+(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/);
+  if (dalAl) {
+    var y1 = dalAl[3] ? (String(dalAl[3]).length === 2 ? '20' + dalAl[3] : dalAl[3]) : oggi.slice(0, 4);
+    var y2 = dalAl[6] ? (String(dalAl[6]).length === 2 ? '20' + dalAl[6] : dalAl[6]) : y1;
+    var from = y1 + '-' + String(dalAl[2]).padStart(2, '0') + '-' + String(dalAl[1]).padStart(2, '0');
+    var to = y2 + '-' + String(dalAl[5]).padStart(2, '0') + '-' + String(dalAl[4]).padStart(2, '0');
+    return { tipo: 'intervallo', from: from, to: to, prefisso: 'Nel periodo' };
+  }
+  if (/\bieri\b/.test(m)) {
+    var ieri = addDaysIsoClient(oggi, -1);
+    return { tipo: 'ieri', from: ieri, to: ieri, prefisso: 'Ieri' };
+  }
+  if (/\b(questa\s+)?settimana\b|\bsettimanale\b/.test(m)) {
+    var parts = oggi.split('-');
+    var dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    var wd = dt.getDay();
+    var delta = wd === 0 ? -6 : 1 - wd;
+    var fromW = addDaysIsoClient(oggi, delta);
+    return { tipo: 'settimana', from: fromW, to: addDaysIsoClient(fromW, 6), prefisso: 'Questa settimana' };
+  }
+  if (/\b(questo\s+)?mese\b|\bmensile\b/.test(m)) {
+    var fromM = oggi.slice(0, 8) + '01';
+    var y = Number(oggi.slice(0, 4));
+    var mo = Number(oggi.slice(5, 7));
+    var last = new Date(y, mo, 0).getDate();
+    var toM = oggi.slice(0, 8) + (last < 10 ? '0' : '') + last;
+    return { tipo: 'mese', from: fromM, to: toM, prefisso: 'Questo mese' };
+  }
+  return { tipo: 'oggi', from: oggi, to: oggi, prefisso: 'Oggi' };
 }
 
 /**
@@ -146,8 +197,17 @@ function tipoSospensioneLavoroClient(lav) {
   return 'sospeso';
 }
 
-export function contaLavoriOggiDaElenco(lavori, giornoIso) {
+function isoInRangeClient(iso, from, to) {
+  var d = String(iso || '');
+  if (!d || !from || !to) return false;
+  return d >= from && d <= to;
+}
+
+export function contaLavoriOggiDaElenco(lavori, giornoIso, periodo) {
   var giorno = String(giornoIso || '').trim();
+  var from = periodo && periodo.from ? periodo.from : giorno;
+  var to = periodo && periodo.to ? periodo.to : giorno;
+  var range = !!(from && to && from !== to);
   var aperti = 0;
   var sospesi = 0;
   var sospesiSemplici = 0;
@@ -167,7 +227,9 @@ export function contaLavoriOggiDaElenco(lavori, giornoIso) {
     var fine = dataLavoroIso(lav.dataFine || lav.completatoIl || lav.approvatoIl);
     var stessoGiorno = !!(giorno && inizio === giorno);
     var chiusoOggi = !!(giorno && fine === giorno);
-    if (!stessoGiorno && !chiusoOggi) return;
+    if (range) {
+      if (!isoInRangeClient(inizio, from, to) && !isoInRangeClient(fine, from, to)) return;
+    } else if (!stessoGiorno && !chiusoOggi) return;
     if (stato === 'completato' || stato === 'completato_da_approvare') completati += 1;
     else if (tipoSosp === 'assenza') {
       sospesiPerAssenza += 1;
@@ -208,13 +270,19 @@ export function sommaOreOggiNette(righe, giornoIso) {
  * @param {string} giornoIso
  * @returns {{ validate: number, daValidare: number, totale: number }}
  */
-export function sommaOreOggiDettaglio(righe, giornoIso) {
+export function sommaOreOggiDettaglio(righe, giornoIso, periodo) {
   var giorno = String(giornoIso || '').trim();
+  var from = periodo && periodo.from ? periodo.from : giorno;
+  var to = periodo && periodo.to ? periodo.to : giorno;
+  var range = !!(from && to && from !== to);
   var validate = 0;
   var daValidare = 0;
   (Array.isArray(righe) ? righe : []).forEach(function (r) {
     if (!r || r.stato === 'rifiutate') return;
-    if (chiaveGiornoOra(r.data) !== giorno) return;
+    var iso = chiaveGiornoOra(r.data);
+    if (range) {
+      if (!isoInRangeClient(iso, from, to)) return;
+    } else if (iso !== (giorno || from)) return;
     var n = Number(r.oreNette);
     if (!Number.isFinite(n)) n = 0;
     if (r.stato === 'validate') validate += n;
@@ -301,7 +369,7 @@ function fraseOreOggi(ore, opts) {
   if (!Number.isFinite(n) || n < 0) n = 0;
   var txt = formatOreItaliane(n);
   var base = n === 1 ? '1 ora registrata' : txt + ' ore registrate';
-  if (n <= 0 || !haSplit) return base;
+  if (!haSplit) return base;
   return base + ' (' + formatOreItaliane(det.validate || 0) + ' validate e ' + formatOreItaliane(det.daValidare || 0) + ' da validare)';
 }
 
@@ -333,30 +401,25 @@ export function formatDashboardLavoriOreOggiReply(opts) {
   var oreN = Number(oreDet.totale || 0);
   if (!Number.isFinite(oreN) || oreN < 0) oreN = 0;
 
+  var prefisso = (o.periodo && o.periodo.prefisso) || 'Oggi';
   var corpo = '';
   if (wantsLavori && wantsOre) {
-    if (totLav <= 0 && oreN <= 0) {
-      corpo = 'Oggi non risultano lavori né ore registrate.';
-    } else if (totLav <= 0) {
-      corpo = 'Oggi non risultano lavori e risultano ' + fraseOreOggi(oreDet, o) + '.';
-    } else if (oreN <= 0) {
-      corpo = 'Oggi risultano ' + fraseLavoriOggi(lavori) + ' e 0 ore registrate.';
+    if (totLav <= 0) {
+      corpo = prefisso + ' non risultano lavori e risultano ' + fraseOreOggi(oreDet, o) + '.';
     } else {
-      corpo = 'Oggi risultano ' + fraseLavoriOggi(lavori) + ' e ' + fraseOreOggi(oreDet, o) + '.';
+      corpo = prefisso + ' risultano ' + fraseLavoriOggi(lavori) + ' e ' + fraseOreOggi(oreDet, o) + '.';
     }
   } else if (wantsLavori) {
-    if (totLav <= 0) corpo = 'Oggi non risultano lavori.';
-    else corpo = 'Oggi risultano ' + fraseLavoriOggi(lavori) + '.';
+    if (totLav <= 0) corpo = prefisso + ' non risultano lavori.';
+    else corpo = prefisso + ' risultano ' + fraseLavoriOggi(lavori) + '.';
   } else if (o.wantsValidate && !o.wantsDaValidare) {
-    if (Number(oreDet.validate || 0) <= 0) corpo = 'Oggi non risultano ore validate.';
-    else corpo = 'Oggi risultano ' + fraseOreOggi(oreDet, o) + '.';
+    if (Number(oreDet.validate || 0) <= 0) corpo = prefisso + ' non risultano ore validate.';
+    else corpo = prefisso + ' risultano ' + fraseOreOggi(oreDet, o) + '.';
   } else if (o.wantsDaValidare && !o.wantsValidate) {
-    if (Number(oreDet.daValidare || 0) <= 0) corpo = 'Oggi non risultano ore da validare.';
-    else corpo = 'Oggi risultano ' + fraseOreOggi(oreDet, o) + '.';
-  } else if (oreN <= 0) {
-    corpo = 'Oggi non risultano ore registrate.';
+    if (Number(oreDet.daValidare || 0) <= 0) corpo = prefisso + ' non risultano ore da validare.';
+    else corpo = prefisso + ' risultano ' + fraseOreOggi(oreDet, o) + '.';
   } else {
-    corpo = 'Oggi risultano ' + fraseOreOggi(oreDet, o) + '.';
+    corpo = prefisso + ' risultano ' + fraseOreOggi(oreDet, o) + '.';
   }
   if (wantsLavori) corpo = (corpo + fraseSospesiGiorniPrecedentiOggi(lavori)).trim();
   return corpo;
@@ -385,7 +448,7 @@ export async function leggiRigheOreOperaiTenant(tenantId, deps) {
     var oreDocs = (oreSnap && oreSnap.docs) ? oreSnap.docs : [];
     return oreDocs.map(function (oraDoc) {
       var data = oraDoc && typeof oraDoc.data === 'function' ? oraDoc.data() : {};
-      return Object.assign({ id: oraDoc && oraDoc.id ? oraDoc.id : '' }, data || {});
+      return Object.assign({ id: oraDoc && oraDoc.id ? oraDoc.id : '', lavoroId: lavoroId }, data || {});
     });
   }));
   var righe = [];
@@ -393,6 +456,46 @@ export async function leggiRigheOreOperaiTenant(tenantId, deps) {
     (blocco || []).forEach(function (riga) { righe.push(riga); });
   });
   return righe;
+}
+
+export function unisciOreOperaiEAttivitaClient(oreOperai, attivita) {
+  var righe = [];
+  var coperti = {};
+  (Array.isArray(oreOperai) ? oreOperai : []).forEach(function (r) {
+    if (!r) return;
+    righe.push(r);
+    if (r.lavoroId) coperti[String(r.lavoroId)] = true;
+  });
+  (Array.isArray(attivita) ? attivita : []).forEach(function (a) {
+    if (!a) return;
+    var lavoroId = a.lavoroId != null ? String(a.lavoroId) : '';
+    if (lavoroId && coperti[lavoroId]) return;
+    righe.push({
+      id: a.id || '',
+      data: a.data,
+      oreNette: a.oreNette != null ? a.oreNette : a.ore,
+      stato: 'validate',
+      fonte: 'attivita',
+      lavoroId: lavoroId || null,
+    });
+  });
+  return righe;
+}
+
+export async function leggiAttivitaTenant(tenantId, deps) {
+  var d = deps || {};
+  var db = d.db;
+  var collection = d.collection;
+  var getDocs = d.getDocs;
+  if (!tenantId || !db || typeof collection !== 'function' || typeof getDocs !== 'function') {
+    throw new Error('lettura attivita non disponibile');
+  }
+  var snap = await getDocs(collection(db, 'tenants', tenantId, 'attivita'));
+  var docs = (snap && snap.docs) ? snap.docs : [];
+  return docs.map(function (attDoc) {
+    var data = attDoc && typeof attDoc.data === 'function' ? attDoc.data() : {};
+    return Object.assign({ id: attDoc && attDoc.id ? attDoc.id : '' }, data || {});
+  });
 }
 
 export async function leggiLavoriTenant(tenantId, deps) {
@@ -452,6 +555,7 @@ export async function tryDashboardLavoriOreOggiReply(text, opts) {
   if (!parsed) return { handled: false };
 
   var giorno = oggiIsoLocale(o.now);
+  var periodo = parsed.periodo || { tipo: 'oggi', from: giorno, to: giorno, prefisso: 'Oggi' };
   var briefingHaLavori = !!(o.briefing && (
     o.briefing.lavoriOggiAperti != null ||
     o.briefing.lavoriOggiSospesi != null ||
@@ -459,26 +563,24 @@ export async function tryDashboardLavoriOreOggiReply(text, opts) {
   ));
   var lavori = null;
   if (parsed.wantsLavori) {
-    if (typeof o.leggiLavori === 'function' || !briefingHaLavori) {
-      var tenantIdLav = String(o.tenantId || '').trim();
-      if (!tenantIdLav) {
-        try { tenantIdLav = await resolveTenantIdDefault(); } catch (_) { tenantIdLav = ''; }
-      }
-      if (tenantIdLav) {
-        try {
-          var leggiLav = typeof o.leggiLavori === 'function'
-            ? o.leggiLavori
-            : async function (tid) {
-              var deps = await loadFirebaseDepsDefault();
-              return leggiLavoriTenant(tid, deps);
-            };
-          lavori = contaLavoriOggiDaElenco(await leggiLav(tenantIdLav, giorno), giorno);
-        } catch (_) {
-          lavori = null;
-        }
+    var tenantIdLav = String(o.tenantId || '').trim();
+    if (!tenantIdLav) {
+      try { tenantIdLav = await resolveTenantIdDefault(); } catch (_) { tenantIdLav = ''; }
+    }
+    if (typeof o.leggiLavori === 'function' || tenantIdLav) {
+      try {
+        var leggiLav = typeof o.leggiLavori === 'function'
+          ? o.leggiLavori
+          : async function (tid) {
+            var deps = await loadFirebaseDepsDefault();
+            return leggiLavoriTenant(tid, deps);
+          };
+        lavori = contaLavoriOggiDaElenco(await leggiLav(tenantIdLav, giorno), giorno, periodo);
+      } catch (_) {
+        lavori = null;
       }
     }
-    if (!lavori && briefingHaLavori) lavori = contaLavoriOggiDaBriefing(o.briefing);
+    if (!lavori && briefingHaLavori && periodo.tipo === 'oggi') lavori = contaLavoriOggiDaBriefing(o.briefing);
     if (!lavori) return { handled: false };
   }
 
@@ -494,10 +596,13 @@ export async function tryDashboardLavoriOreOggiReply(text, opts) {
         ? o.leggiRigheOre
         : async function (tid) {
           var deps = await loadFirebaseDepsDefault();
-          return leggiRigheOreOperaiTenant(tid, deps);
+          var oreOperai = await leggiRigheOreOperaiTenant(tid, deps);
+          var attivita = [];
+          try { attivita = await leggiAttivitaTenant(tid, deps); } catch (_) { attivita = []; }
+          return unisciOreOperaiEAttivitaClient(oreOperai, attivita);
         };
       var righe = await leggi(tenantId, giorno);
-      ore = sommaOreOggiDettaglio(righe, giorno);
+      ore = sommaOreOggiDettaglio(righe, giorno, periodo);
     } catch (_) {
       return { handled: false };
     }
@@ -510,6 +615,7 @@ export async function tryDashboardLavoriOreOggiReply(text, opts) {
     wantsDaValidare: parsed.wantsDaValidare,
     lavori: lavori,
     ore: ore,
+    periodo: periodo,
   });
   if (!reply) return { handled: false };
   return { handled: true, text: reply };

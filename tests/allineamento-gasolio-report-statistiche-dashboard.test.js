@@ -117,8 +117,8 @@ describe('Ore macchina: fallback da lavoro e ore nette', () => {
     expect(resolved.macchinaId).toBe('tr1');
   });
 
-  it('un valore esplicito 0 resta 0', () => {
-    expect(oreMacchinaEffettive({ macchinaId: 'tr1', oreMacchina: 0, oreNette: 4 })).toBe(0);
+  it('con mezzo, oreMacchina 0 ripiega sulle ore nette', () => {
+    expect(oreMacchinaEffettive({ macchinaId: 'tr1', oreMacchina: 0, oreNette: 4 })).toBe(4);
   });
 });
 

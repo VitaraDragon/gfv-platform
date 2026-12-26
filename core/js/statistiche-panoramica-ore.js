@@ -7,6 +7,10 @@
  */
 
 import { dateLikeToLocalCalendarIso } from './date-format-it.js';
+import {
+  oreMacchinaEffettiveDiario,
+  risolviOreMacchinaSuOreRows
+} from '../../modules/report/services/report-macchine-shared.js';
 
 /**
  * Data ISO locale da attività o riga ore.
@@ -47,7 +51,8 @@ export function oreValidateComeAttivita(oreRows, opts = {}) {
     return '';
   };
   const out = [];
-  for (const row of oreRows || []) {
+  const rowsRisolte = risolviOreMacchinaSuOreRows(oreRows);
+  for (const row of rowsRisolte || []) {
     const ora = row && (row.ora || row);
     const lavoro = (row && row.lavoro) || {};
     if (!ora) continue;
@@ -60,6 +65,9 @@ export function oreValidateComeAttivita(oreRows, opts = {}) {
       id: ora.id || `${lavoroId}:${data}:${ora.operaioId || ''}`,
       data,
       oreNette: Number(ora.oreNette) || 0,
+      oreMacchina: Number(ora.oreMacchina) || 0,
+      macchinaId: ora.macchinaId || null,
+      attrezzoId: ora.attrezzoId || null,
       tipoLavoro: ora.tipoLavoro || lavoro.tipoLavoro || 'Non specificato',
       terrenoId,
       terrenoNome: ora.terrenoNome || lavoro.terrenoNome || nomeTerreno(terrenoId) || 'Non specificato',
@@ -89,7 +97,12 @@ export function mergeDiarioEOreValidate(attivita, oreRows, periodo = {}) {
     if (diarioGiaCopertoDaLavoro(att, lavoroIds)) continue;
     if (periodo.terrenoId && String(att.terrenoId || '') !== String(periodo.terrenoId)) continue;
     if (periodo.tipoLavoro && String(att.tipoLavoro || '') !== String(periodo.tipoLavoro)) continue;
-    diario.push(att);
+    diario.push({
+      ...att,
+      oreMacchina: (att.macchinaId || att.attrezzoId)
+        ? oreMacchinaEffettiveDiario(att)
+        : (att.oreMacchina != null ? att.oreMacchina : null)
+    });
   }
   const oreFiltrate = oreComeAtt.filter((r) => {
     if (periodo.terrenoId && String(r.terrenoId || '') !== String(periodo.terrenoId)) return false;
