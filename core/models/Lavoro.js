@@ -83,6 +83,10 @@ export class Lavoro extends Base {
     this.superficieRimanente = data.superficieRimanente !== undefined 
       ? parseFloat(data.superficieRimanente) 
       : null;
+    /** Ettari da completare su questo lavoro di ripresa (quota residua del padre). */
+    this.superficieRipresaHa = data.superficieRipresaHa !== undefined && data.superficieRipresaHa !== null
+      ? parseFloat(data.superficieRipresaHa)
+      : null;
     this.percentualeCompletamento = data.percentualeCompletamento !== undefined 
       ? parseFloat(data.percentualeCompletamento) 
       : 0;
@@ -404,6 +408,9 @@ export class Lavoro extends Base {
     }
     if (data.superficieRimanente === null) {
       delete data.superficieRimanente;
+    }
+    if (data.superficieRipresaHa === null || !Number.isFinite(data.superficieRipresaHa)) {
+      delete data.superficieRipresaHa;
     }
     if (data.percentualeCompletamento === 0) {
       delete data.percentualeCompletamento;

@@ -42,7 +42,7 @@ describe('Gasolio: prezzo pieno campo e celle Movimenti', () => {
   });
 
   it('formatPrezzoTotaleCell usa il prezzo di anagrafica se il movimento non ce l\'ha', () => {
-    expect(formatPrezzoTotaleCell(null, 40, { prezzoUnitario: 1.35 })).toBe('54.00');
+    expect(formatPrezzoTotaleCell(null, 40, { prezzoUnitario: 1.35 })).toBe('54,00');
   });
 });
 

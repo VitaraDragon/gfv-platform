@@ -28,6 +28,7 @@ import {
 } from '../../js/date-format-it.js';
 
 import { filterAttrezziDropdownCompatibili } from '../../js/macchine-cv-compat.js';
+import { fraseConteggio } from '../../../shared/js/plurale-it.js';
 import { macchinaSelezionabile, suffissoMacchinaNonSelezionabile } from '../../js/macchina-selezionabile.js';
 import {
     etichettaOpzioneMezzo,
@@ -51,7 +52,7 @@ import {
     resolvePreserveCascadeSelection,
 } from '../../js/lavoro-cascade-filters.js';
 import { resolveRequiredSkillsForLavoro } from '../../config/manodopera-skills-config.js';
-import { calcolaGiorniEffettiviLavoro, testoGiorniPrevistiLavoro } from './lavoro-giorni-effettivi.js';
+import { calcolaGiorniEffettiviLavoro, testoGiorniPrevistiLavoro, statoProgressoCoerenteConCalendario } from './lavoro-giorni-effettivi.js';
 import {
     evaluateEquipaggioMinimo,
     resolvePrevistiOperaioIds
@@ -62,7 +63,7 @@ import {
     resolveLavoroManodoperaSeverita,
     renderSemaforoHtml
 } from '../../services/manodopera-problema-severita-logic.js';
-import { syncRequiredConVisibilita } from './gestione-lavori-utils.js';
+import { syncRequiredConVisibilita, calcolaStatoProgresso } from './gestione-lavori-utils.js';
 import { formattaOreMinuti } from '../../services/ore-operai-logic.js';
 
 // ============================================
@@ -512,7 +513,7 @@ export async function loadLavori(currentTenantId, db, lavoriList, hasParcoMacchi
             }));
             window.currentTableData = Object.assign({}, window.currentTableData || {}, {
                 pageType: 'lavori',
-                summary: 'Ci sono ' + lavoriList.length + ' lavori in elenco.',
+                summary: (lavoriList.length === 1 ? 'C\'è ' : 'Ci sono ') + fraseConteggio(lavoriList.length, 'lavoro', 'lavori') + ' in elenco.',
                 items: items
             });
             try {
@@ -836,7 +837,7 @@ function scriviValoreStat(id, testo, mancanti) {
     if (!el) return;
     const parziale = mancanti > 0;
     el.textContent = parziale ? `${testo}*` : String(testo);
-    if (parziale) el.title = `Dato parziale: ${mancanti} lavori non letti`;
+    if (parziale) el.title = `Dato parziale: ${fraseConteggio(mancanti, 'lavoro non letto', 'lavori non letti')}`;
     else el.removeAttribute('title');
     el.removeAttribute('aria-busy');
 }
@@ -866,9 +867,14 @@ function classificaProgresso(lavoro, superficieLavorataLavoro, superficieTotale)
     const percentualeCompletamento = superficieTotale > 0 ? (superficieLavorataLavoro / superficieTotale * 100) : 0;
     const percentualeTempo = ((giorniEffettivi - 1) / lavoro.durataPrevista) * 100;
     const tolleranza = 10;
-    if (percentualeCompletamento > percentualeTempo + tolleranza) return 'anticipo';
-    if (percentualeCompletamento < percentualeTempo - tolleranza) return 'ritardo';
-    return 'tempo';
+    let stato;
+    if (percentualeCompletamento > percentualeTempo + tolleranza) stato = 'anticipo';
+    else if (percentualeCompletamento < percentualeTempo - tolleranza) stato = 'ritardo';
+    else stato = 'tempo';
+    if (statoProgressoCoerenteConCalendario('in_' + stato, giorniEffettivi, lavoro.durataPrevista) === 'in_ritardo') {
+        return 'ritardo';
+    }
+    return stato;
 }
 
 async function leggiTerrenoConCache(db, getDoc, doc, currentTenantId, terrenoId, cache) {
@@ -2270,7 +2276,7 @@ export async function renderLavori(
     if (filteredLavoriList.length === 0) {
         summaryParts.push('Nessun lavoro in elenco.');
     } else {
-        summaryParts.push('Ci sono ' + filteredLavoriList.length + ' lavori in elenco.');
+        summaryParts.push((filteredLavoriList.length === 1 ? 'C\'è ' : 'Ci sono ') + fraseConteggio(filteredLavoriList.length, 'lavoro', 'lavori') + ' in elenco.');
         if (hasManodoperaModule) {
             const nRossi = itemsForTony.filter((i) => i.severitaManodopera === 'rosso').length;
             const nGialli = itemsForTony.filter((i) => i.severitaManodopera === 'giallo').length;
@@ -2339,30 +2345,18 @@ export async function renderLavori(
                 superficieLavorata: lavoro.superficieTotaleLavorata || lavoro.superficieLavorata || 0
             };
             
-            // Calcola stato progresso se non presente o se necessario ricalcolarlo
+            // Ricalcola sempre alla data odierna: il valore salvato può essere rimasto «in tempo».
             if (lavoroConProgressi.dataInizio && lavoroConProgressi.durataPrevista) {
                 const giorniEffettivi = calcolaGiorniEffettiviLavoro(lavoroConProgressi);
                 const giorniRimanenti = giorniEffettivi != null
                     ? Math.max(0, lavoroConProgressi.durataPrevista - giorniEffettivi)
                     : null;
-                
-                // Calcola stato progresso se non presente
-                if (!lavoroConProgressi.statoProgresso && giorniEffettivi != null && giorniEffettivi > 0) {
-                    const superficieTotale = lavoroConProgressi.terreno?.superficie || 0;
-                    const superficieLavorata = lavoroConProgressi.superficieTotaleLavorata || lavoroConProgressi.superficieLavorata || 0;
-                    const percentualeCompletamento = superficieTotale > 0 ? (superficieLavorata / superficieTotale * 100) : 0;
-                    const percentualeTempo = ((giorniEffettivi - 1) / lavoroConProgressi.durataPrevista) * 100;
-                    const tolleranza = 10; // Tolleranza del 10%
-                    
-                    if (percentualeCompletamento > percentualeTempo + tolleranza) {
-                        lavoroConProgressi.statoProgresso = 'in_anticipo';
-                    } else if (percentualeCompletamento < percentualeTempo - tolleranza) {
-                        lavoroConProgressi.statoProgresso = 'in_ritardo';
-                    } else {
-                        lavoroConProgressi.statoProgresso = 'in_tempo';
-                    }
-                }
-                
+
+                lavoroConProgressi.statoProgresso = calcolaStatoProgresso(
+                    lavoroConProgressi,
+                    lavoroConProgressi.terreno
+                );
+
                 if (giorniEffettivi != null) {
                     lavoroConProgressi.giorniEffettivi = giorniEffettivi;
                     lavoroConProgressi.giorniRimanenti = giorniRimanenti;

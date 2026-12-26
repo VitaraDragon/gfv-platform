@@ -232,22 +232,44 @@ export async function syncScarichiMagazzinoTrattamento(params) {
 
   const note = `Scarico da trattamento ${modulo} (${String(trattamentoId).slice(0, 8)}…)`;
   const movimentoIds = [];
+  const errori = [];
   for (const { id, riga } of target) {
-    await setMovimentoConId(id, {
-      prodottoId: riga.prodottoId,
-      data: dataMov,
-      tipo: 'uscita',
-      quantita: riga.quantita,
-      prezzoUnitario: prezzoUnitarioPerScarico(prezzoDaAnagrafica, riga.prodottoId, riga),
-      lavoroId: lavoroId || null,
-      attivitaId: attivitaId || null,
-      note,
-      userId,
-      origineTrattamentoModulo: modulo,
-      origineTrattamentoColturaId: colturaId,
-      origineTrattamentoId: trattamentoId
-    });
-    movimentoIds.push(id);
+    try {
+      await setMovimentoConId(id, {
+        prodottoId: riga.prodottoId,
+        data: dataMov,
+        tipo: 'uscita',
+        quantita: riga.quantita,
+        prezzoUnitario: prezzoUnitarioPerScarico(prezzoDaAnagrafica, riga.prodottoId, riga),
+        lavoroId: lavoroId || null,
+        attivitaId: attivitaId || null,
+        note,
+        userId,
+        origineTrattamentoModulo: modulo,
+        origineTrattamentoColturaId: colturaId,
+        origineTrattamentoId: trattamentoId
+      });
+      movimentoIds.push(id);
+    } catch (e) {
+      console.error('[trattamento-scarico-magazzino] scarico prodotto', riga.prodottoId, e);
+      errori.push({
+        prodottoId: riga.prodottoId,
+        movimentoId: id,
+        messaggio: (e && e.message) || String(e)
+      });
+    }
+  }
+
+  if (errori.length) {
+    const err = new Error(
+      errori.length === target.length
+        ? 'Scarico magazzino non riuscito per i prodotti previsti'
+        : 'Scarico magazzino incompleto: alcuni prodotti non sono stati scaricati'
+    );
+    err.code = 'SCARICO_PARZIALE';
+    err.movimentoIds = movimentoIds;
+    err.errori = errori;
+    throw err;
   }
 
   const prodottiSottoSoglia = await elencaProdottiSottoSogliaDopoScarico(

@@ -38,6 +38,34 @@ vi.mock('../core/services/firebase-service.js', () => ({
   }),
   getCollectionData: vi.fn(async () => []),
   getDb: vi.fn(() => ({})),
+  getDocument: vi.fn((coll, id) => ({ coll, id })),
+  serverTimestamp: vi.fn(() => 'ts'),
+  runFirestoreTransaction: vi.fn(async (fn) => {
+    const tx = {
+      get: async (ref) => {
+        const k = key(ref.coll, ref.id);
+        if (failRead.has(k)) throw new Error('boom lettura');
+        const data = store.get(k);
+        return {
+          exists: () => !!data,
+          data: () => (data ? { ...data } : undefined),
+          id: ref.id
+        };
+      },
+      set: (ref, data) => {
+        const k = key(ref.coll, ref.id);
+        store.set(k, { ...(store.get(k) || {}), ...data });
+      },
+      update: (ref, data) => {
+        const k = key(ref.coll, ref.id);
+        store.set(k, { ...(store.get(k) || {}), ...data });
+      },
+      delete: (ref) => {
+        store.delete(key(ref.coll, ref.id));
+      }
+    };
+    return fn(tx);
+  }),
   timestampToDate: (t) => (t && t.toDate ? t.toDate() : t),
   dateToTimestamp: (d) => d,
 }));

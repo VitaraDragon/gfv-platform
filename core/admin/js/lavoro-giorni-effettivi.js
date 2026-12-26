@@ -85,3 +85,18 @@ export function testoGiorniPrevistiLavoro(giorniEffettivi, durataPrevista) {
   if (rimanenti > 0) testo += ` · ne restano ${rimanenti}`;
   return testo;
 }
+
+/**
+ * Se il sottotitolo dice «In ritardo di N giorni», il badge non può restare «In tempo» o «In anticipo».
+ * @param {string|null|undefined} statoProgresso
+ * @param {number|null|undefined} giorniEffettivi
+ * @param {number|null|undefined} durataPrevista
+ * @returns {string|null}
+ */
+export function statoProgressoCoerenteConCalendario(statoProgresso, giorniEffettivi, durataPrevista) {
+  const durata = Number(durataPrevista);
+  if (giorniEffettivi != null && Number.isFinite(durata) && durata > 0 && giorniEffettivi > durata) {
+    return 'in_ritardo';
+  }
+  return statoProgresso || null;
+}

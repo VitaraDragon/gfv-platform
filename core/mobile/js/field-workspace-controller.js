@@ -109,6 +109,7 @@ import {
 import { isOraDelCaposquadraSuLavoroSquadra } from '../../services/manodopera-ore-validazione-scope.js';
 import { syncMezziLavoroCampo, syncPienoCampoSection, testoSegnapostoPieno } from './pieno-campo-ui.js';
 import { mostraMiscelaCampo } from '../../../shared/js/registro-trattamenti-campo.js';
+import { fraseConteggio } from '../../../shared/js/plurale-it.js';
 import { isLavoroSolaLettura, MESSAGGIO_ORE_SOLA_LETTURA } from '../../../shared/js/storico-sola-lettura.js';
 import { applicaLingua } from './field-ui-i18n-dom.js';
 import {
@@ -912,7 +913,7 @@ function syncTonyFieldWorkspaceTableData() {
                 ripresaDaLavoroId: raw.ripresaDaLavoroId || ''
             };
         });
-        var summary = 'Workspace mobile campo: ' + items.length + ' lavori in elenco. Ruolo: ' + ruolo + '.';
+        var summary = 'Workspace mobile campo: ' + fraseConteggio(items.length, 'lavoro', 'lavori') + ' in elenco. Ruolo: ' + ruolo + '.';
         if (!window.currentTableData) window.currentTableData = { pageType: 'field_workspace', summary: '', items: [] };
         window.currentTableData.pageType = 'field_workspace';
         window.currentTableData.summary = summary;
@@ -3355,5 +3356,14 @@ async function initFieldWorkspace() {
 }
 
 window.addEventListener('message', onMessaggioStatistiche);
+window.addEventListener('message', function onMessaggioStatoLavoro(event) {
+    if (event.origin !== window.location.origin) return;
+    if (!event.data || event.data.type !== 'gfv-lavoro-stato-aggiornato') return;
+    refreshWorkspaceData().catch(function () { /* elenco lavori si ricarica al prossimo giro */ });
+    if (lavoriDetailFrameEl) {
+        lavoriDetailFrameEl.removeAttribute('data-embed-loaded');
+        updateLavoriDetailEmbed(true);
+    }
+});
 
 initFieldWorkspace();

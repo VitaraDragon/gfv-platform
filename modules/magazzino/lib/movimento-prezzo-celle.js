@@ -2,7 +2,21 @@
  * Celle prezzo in Magazzino → Movimenti.
  * `Number(null)` vale 0: un prezzo assente non deve diventare «0,00 €».
  * Se il movimento non ha prezzo, si usa l'anagrafica prodotto; altrimenti «—».
+ * Importi in formato italiano (virgola decimale).
  */
+
+const formatoImportoIt = new Intl.NumberFormat('it-IT', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+});
+
+/**
+ * @param {number} n
+ * @returns {string}
+ */
+function formatImportoItaliano(n) {
+  return formatoImportoIt.format(n);
+}
 
 /**
  * @param {*} prezzo
@@ -34,7 +48,7 @@ export function prezzoUnitarioMovimentoOAnagrafica(prezzoMovimento, prodottoAnag
  */
 export function formatPrezzoCell(prezzo, prodottoAnag) {
   const n = prezzoUnitarioMovimentoOAnagrafica(prezzo, prodottoAnag);
-  return n == null ? '—' : n.toFixed(2);
+  return n == null ? '—' : formatImportoItaliano(n);
 }
 
 /**
@@ -48,5 +62,5 @@ export function formatPrezzoTotaleCell(prezzo, quantita, prodottoAnag) {
   const pu = prezzoUnitarioMovimentoOAnagrafica(prezzo, prodottoAnag);
   const q = Number(quantita);
   if (pu == null || !Number.isFinite(q)) return '—';
-  return (pu * q).toFixed(2);
+  return formatImportoItaliano(pu * q);
 }

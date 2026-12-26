@@ -40,8 +40,18 @@ describe('dashboard-tony-briefing-text', () => {
       ],
       macchine
     );
-    expect(r.count).toBe(2);
+    expect(r.count).toBe(1);
     expect(r.summaryGuasti).toContain('Trattore T5');
-    expect(r.summaryGuasti).toContain('Frana');
+    expect(r.summaryGuasti).not.toContain('Frana');
+  });
+
+  it('buildScadenzeUrgentiBriefingFromMacchine usa il singolare con una sola scadenza', () => {
+    var oggi = new Date();
+    var r = buildScadenzeUrgentiBriefingFromMacchine([
+      { id: 'm1', nome: 'Trattore T5', prossimaManutenzione: oggi.toISOString() },
+    ]);
+    expect(r.count).toBe(1);
+    expect(r.summaryScadenze).toMatch(/^1 scadenza urgente sui mezzi:/);
+    expect(r.summaryScadenze).not.toMatch(/1 scadenze/);
   });
 });
