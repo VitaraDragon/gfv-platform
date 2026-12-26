@@ -175,6 +175,8 @@ const QUICK_REPLY_REQUIRES_MODULES = {
   query_movimenti_recenti: ["magazzino"],
   query_guasti_aperti: ["parcoMacchine"],
   query_manodopera_giorno: ["manodopera"],
+  query_lavori_ore_oggi: ["manodopera"],
+  query_lavori_sospesi: ["manodopera"],
 };
 
 function normalizeTargetKey(raw) {
@@ -298,6 +300,8 @@ function filterAziendaByModuliAttivi(azienda, moduliAttivi, helpers) {
 
   if (!hasActiveModule(moduliAttivi, "manodopera")) {
     delete out.manodoperaGiorno;
+    delete out.riepilogoLavoriOreGiorno;
+    delete out.lavoriSospesiAperti;
   }
 
   return out;

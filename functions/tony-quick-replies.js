@@ -10,10 +10,16 @@ const {
   filterScadenzeQuickReplyText,
 } = require("./tony-module-gate");
 const { formatGuastiAperti } = require("./tony-guasti-context");
-const { formatGiacenzeProdottiReply, isDomandaSottoScorta } = require("./tony-giacenze-prodotti");
+const {
+  formatGiacenzeProdottiReply,
+  isDomandaSottoScorta,
+  isDomandaGiacenze,
+} = require("./tony-giacenze-prodotti");
 const {
   tonyWantsRiepilogoLavoriOreOggi,
   formatRiepilogoLavoriOreOggiReply,
+  tonyWantsElencoLavoriSospesi,
+  formatElencoLavoriSospesiReply,
 } = require("./tony-riepilogo-lavori-ore-giorno");
 
 function normalizeItTony(s) {
@@ -367,7 +373,8 @@ const QUICK_REPLY_MAP = [
     ],
     tierRequired: "T1",
     domains: ["magazzino"],
-    execute(ctx) {
+    execute(ctx, message) {
+      if (isDomandaGiacenze(message)) return null;
       const a = ctx.azienda || {};
       const summary = typeof a.summarySottoScorta === "string" ? a.summarySottoScorta.trim() : "";
       const det = Array.isArray(a.prodottiSottoScorta) ? a.prodottiSottoScorta : [];
@@ -392,10 +399,10 @@ const QUICK_REPLY_MAP = [
     tierRequired: "T4",
     domains: ["magazzino"],
     execute(ctx, message) {
-      if (isDomandaSottoScorta(message)) return null;
+      if (isDomandaSottoScorta(message) && !isDomandaGiacenze(message)) return null;
       const a = ctx.azienda || {};
       const prodotti = Array.isArray(a.prodotti) ? a.prodotti : [];
-      return formatGiacenzeProdottiReply(message, prodotti);
+      return formatGiacenzeProdottiReply(message, prodotti, a);
     },
   },
   {
@@ -416,6 +423,25 @@ const QUICK_REPLY_MAP = [
       const parsed = tonyWantsRiepilogoLavoriOreOggi(message, riepilogo.giorno);
       if (!parsed) return null;
       return formatRiepilogoLavoriOreOggiReply(parsed, riepilogo);
+    },
+  },
+  {
+    id: "query_lavori_sospesi",
+    keywords: [
+      /lavor\w*.{0,40}sospes/i,
+      /sospes\w*.{0,40}lavor/i,
+      /sospes[oi]\s+per\s+assenza/i,
+      /semplicemente\s+sospes/i,
+    ],
+    tierRequired: "T2",
+    domains: ["manodopera"],
+    execute(ctx, message) {
+      if (!tonyWantsElencoLavoriSospesi(message)) return null;
+      const a = ctx.azienda || {};
+      const elenco = Array.isArray(a.lavoriSospesiAperti)
+        ? a.lavoriSospesiAperti
+        : (a.riepilogoLavoriOreGiorno && a.riepilogoLavoriOreGiorno.lavoriSospesiAperti) || [];
+      return formatElencoLavoriSospesiReply(elenco, message);
     },
   },
   {

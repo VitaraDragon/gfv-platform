@@ -1,6 +1,6 @@
 /**
  * Giacenze magazzino per Tony: prodotti nominati o elenco sintetico.
- * Separato da sotto-scorta / da riordinare.
+ * Separato da sotto-scorta / da riordinare; le domande miste riportano entrambi.
  */
 
 function normalizeItTony(s) {
@@ -15,6 +15,20 @@ function normalizeItTony(s) {
 function isDomandaSottoScorta(message) {
   const m = normalizeItTony(message);
   return /\b(sotto\s*scorta|sotto\s+soglia|scorte\s+basse|scorte\s+minime|da\s+riordin|in\s+esaurimento|esaurit)/.test(m);
+}
+
+function isDomandaGiacenze(message) {
+  const m = normalizeItTony(message);
+  if (!m) return false;
+  if (/giacenz/.test(m)) return true;
+  if (/quanto\s+(ne\s+)?(ho|abbiamo|resta|rimane)\s+(di|del|della|dei|degli|delle)/.test(m)) return true;
+  if (/scorte\s+(di|del|della)\s+\w+/.test(m) && !isDomandaSottoScorta(message)) return true;
+  return false;
+}
+
+function isDomandaGiacenzeGenerali(message) {
+  const m = normalizeItTony(message);
+  return /\bgiacenz\w*\s+general/.test(m) || /\b(tutte le giacenze|giacenze in magazzino|giacenze dei prodotti)\b/.test(m);
 }
 
 function prodottiAttivi(prodotti) {
@@ -66,51 +80,29 @@ function trovaProdottiNominati(message, prodotti) {
   }
 
   const mancanti = [];
-  if (trovati.length === 0) {
-    const dopoDi = String(message || "").match(/\b(?:di|del|della|dei|degli|delle)\s+(.+)$/i);
-    if (dopoDi) {
-      dopoDi[1]
-        .split(/\s*(?:,| e | ed )\s*/i)
-        .map((s) => s.replace(/[?!.]+$/g, "").trim())
-        .filter((s) => s.length >= 2 && !/^(oggi|magazzino|prodotti|scorte)$/i.test(s))
-        .forEach((nome) => mancanti.push(nome));
-    }
-  } else {
-    const dopoDi = String(message || "").match(/\b(?:di|del|della|dei|degli|delle)\s+(.+)$/i);
-    if (dopoDi) {
-      const pezzi = dopoDi[1]
-        .split(/\s*(?:,| e | ed )\s*/i)
-        .map((s) => s.replace(/[?!.]+$/g, "").trim())
-        .filter((s) => s.length >= 2);
-      pezzi.forEach((pezzo) => {
-        const key = normalizeItTony(pezzo);
-        const hit = trovati.some((p) => {
-          const nk = normalizeItTony(nomeProdotto(p));
-          return nk === key || nk.includes(key) || key.includes(nk);
-        });
-        if (!hit && !/^(oggi|magazzino)$/.test(key)) mancanti.push(pezzo);
+  const dopoNome = String(message || "").match(/\b(?:di|del|della|dei|degli|delle|per)\s+(.+)$/i);
+  if (dopoNome) {
+    const pezzi = dopoNome[1]
+      .split(/\s*(?:,| e | ed )\s*/i)
+      .map((s) => s.replace(/[?!.]+$/g, "").trim())
+      .map((s) => s.replace(/\s+e\s+quali\b.*$/i, "").trim())
+      .filter((s) => s.length >= 2 && !/^(oggi|magazzino|prodotti|scorte|giacenze?\s+general)/i.test(s));
+    pezzi.forEach((pezzo) => {
+      const key = normalizeItTony(pezzo);
+      if (!key || /sotto\s*scorta|giacenz/.test(key)) return;
+      const hit = trovati.some((p) => {
+        const nk = normalizeItTony(nomeProdotto(p));
+        return nk === key || nk.includes(key) || key.includes(nk);
       });
-    }
+      if (!hit && !trovati.length && !/^(oggi|magazzino)$/.test(key)) mancanti.push(pezzo);
+      else if (!hit && trovati.length && !/^(oggi|magazzino)$/.test(key)) mancanti.push(pezzo);
+    });
   }
 
   return { trovati, mancanti };
 }
 
-function formatGiacenzeProdottiReply(message, prodotti) {
-  if (isDomandaSottoScorta(message)) return null;
-  const list = prodottiAttivi(prodotti);
-  const { trovati, mancanti } = trovaProdottiNominati(message, list);
-
-  if (trovati.length || mancanti.length) {
-    const parti = trovati.map(formatRigaGiacenza);
-    mancanti.forEach((nome) => {
-      parti.push(`${nome} non è in magazzino`);
-    });
-    if (!parti.length) return "Non ho trovato quei prodotti in magazzino.";
-    if (parti.length === 1) return parti[0] + ".";
-    return parti.join("; ") + ".";
-  }
-
+function formatElencoGiacenze(list) {
   if (!list.length) return "In magazzino non risultano prodotti.";
   const max = 20;
   const righe = list.slice(0, max).map(formatRigaGiacenza);
@@ -119,10 +111,60 @@ function formatGiacenzeProdottiReply(message, prodotti) {
   return text + ".";
 }
 
+function formatNotaSottoScorta(azienda) {
+  const a = azienda || {};
+  const summary = typeof a.summarySottoScorta === "string" ? a.summarySottoScorta.trim() : "";
+  if (summary) return summary;
+  const det = Array.isArray(a.prodottiSottoScorta) ? a.prodottiSottoScorta : [];
+  if (!det.length) {
+    return "Nessun prodotto sotto scorta tra quelli con soglia minima impostata (giacenza inferiore alla soglia).";
+  }
+  const lines = det.slice(0, 8).map((p) => {
+    const nome = p.nome || p.codice || "Prodotto";
+    const giac = p.giacenza != null ? p.giacenza : "?";
+    const sog = p.sogliaMinima != null ? p.sogliaMinima : p.scortaMinima;
+    return `${nome}: giacenza ${giac}, soglia ${sog != null ? sog : "—"}`;
+  });
+  return `${det.length} prodotti sotto scorta: ${lines.join("; ")}${det.length > 8 ? "…" : ""}.`;
+}
+
+function formatGiacenzeProdottiReply(message, prodotti, azienda) {
+  const soloSottoScorta = isDomandaSottoScorta(message) && !isDomandaGiacenze(message);
+  if (soloSottoScorta) return null;
+
+  const list = prodottiAttivi(prodotti);
+  const { trovati, mancanti } = trovaProdottiNominati(message, list);
+  const parti = [];
+
+  if (trovati.length || mancanti.length) {
+    const righe = trovati.map(formatRigaGiacenza);
+    mancanti.forEach((nome) => {
+      righe.push(`${nome} non è in magazzino`);
+    });
+    if (righe.length === 1) parti.push(righe[0] + ".");
+    else if (righe.length) parti.push(righe.join("; ") + ".");
+    if (isDomandaGiacenzeGenerali(message) && list.length) {
+      parti.push(formatElencoGiacenze(list));
+    }
+  } else if (isDomandaGiacenze(message) || !isDomandaSottoScorta(message)) {
+    parti.push(formatElencoGiacenze(list));
+  }
+
+  if (isDomandaSottoScorta(message)) {
+    parti.push(formatNotaSottoScorta(azienda || { prodottiSottoScorta: [], summarySottoScorta: "" }));
+  }
+
+  const text = parti.filter(Boolean).join(" ").trim();
+  return text || null;
+}
+
 module.exports = {
   normalizeItTony,
   isDomandaSottoScorta,
+  isDomandaGiacenze,
+  isDomandaGiacenzeGenerali,
   trovaProdottiNominati,
   formatGiacenzeProdottiReply,
   formatRigaGiacenza,
+  formatNotaSottoScorta,
 };

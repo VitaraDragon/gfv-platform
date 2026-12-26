@@ -92,7 +92,7 @@ export function tonyWantsDashboardLavoriOreOggi(text, now) {
   var wantsLavori = /\blavor/.test(m);
   var wantsOre = /\bore\b/.test(m);
   var wantsDaValidare = /\bda\s+valid/.test(m) || /\bin\s+attesa\s+di\s+valid/.test(m);
-  var wantsValidate = /\bvalidat/.test(m) && !wantsDaValidare;
+  var wantsValidate = /\bvalidat/.test(m);
   if (!wantsLavori && !wantsOre && !wantsValidate && !wantsDaValidare) return null;
 
   var countLike = /\b(quant[ie]|numero|risultano|risulta|ci sono|stato)\b/.test(m) || wantsValidate || wantsDaValidare;
@@ -132,29 +132,64 @@ export function contaLavoriOggiDaBriefing(briefing) {
  * @param {Array<object>|null|undefined} lavori
  * @param {string} giornoIso
  */
+function tipoSospensioneLavoroClient(lav) {
+  var stato = String((lav && lav.stato) || '').toLowerCase();
+  var causa = String((lav && (lav.sospensioneCausa || lav.standbyCausa)) || '').toLowerCase();
+  var sospesoLike = stato.indexOf('sospeso') === 0 || stato === 'in_standby' || stato === 'rinviato';
+  if (!sospesoLike) return null;
+  if (stato === 'in_standby' || stato === 'sospeso_per_assenza' || stato.indexOf('assenza') !== -1 || causa.indexOf('assenza') !== -1) {
+    return 'assenza';
+  }
+  if (stato === 'rinviato' || stato === 'sospeso_maltempo' || causa.indexOf('maltempo') === 0) {
+    return 'rinviato';
+  }
+  return 'sospeso';
+}
+
 export function contaLavoriOggiDaElenco(lavori, giornoIso) {
   var giorno = String(giornoIso || '').trim();
   var aperti = 0;
   var sospesi = 0;
+  var sospesiSemplici = 0;
+  var sospesiPerAssenza = 0;
+  var rinviati = 0;
   var completati = 0;
+  var sospesiAperti = { sospeso: 0, assenza: 0, rinviato: 0, totale: 0 };
   (Array.isArray(lavori) ? lavori : []).forEach(function (lav) {
     if (!lav) return;
     var stato = String(lav.stato || '').toLowerCase();
+    var tipoSosp = tipoSospensioneLavoroClient(lav);
+    if (tipoSosp) {
+      sospesiAperti[tipoSosp] += 1;
+      sospesiAperti.totale += 1;
+    }
     var inizio = dataLavoroIso(lav.dataInizio);
     var fine = dataLavoroIso(lav.dataFine || lav.completatoIl || lav.approvatoIl);
     var stessoGiorno = !!(giorno && inizio === giorno);
     var chiusoOggi = !!(giorno && fine === giorno);
     if (!stessoGiorno && !chiusoOggi) return;
     if (stato === 'completato' || stato === 'completato_da_approvare') completati += 1;
-    else if (stato === 'sospeso' || stato === 'in_standby' || stato === 'rinviato') sospesi += 1;
-    else if (stato !== 'annullato') aperti += 1;
+    else if (tipoSosp === 'assenza') {
+      sospesiPerAssenza += 1;
+      sospesi += 1;
+    } else if (tipoSosp === 'rinviato') {
+      rinviati += 1;
+      sospesi += 1;
+    } else if (tipoSosp === 'sospeso') {
+      sospesiSemplici += 1;
+      sospesi += 1;
+    } else if (stato !== 'annullato') aperti += 1;
   });
   return {
     aperti: aperti,
     attivi: aperti,
     sospesi: sospesi,
+    sospesiSemplici: sospesiSemplici,
+    sospesiPerAssenza: sospesiPerAssenza,
+    rinviati: rinviati,
     completati: completati,
     totale: aperti + sospesi + completati,
+    sospesiAperti: sospesiAperti,
   };
 }
 
@@ -213,7 +248,13 @@ function fraseLavoriOggi(conteggio) {
   if (tot <= 0) return '0 lavori';
   var parti = [];
   if (aperti > 0) parti.push(aperti === 1 ? '1 attivo' : aperti + ' attivi');
-  if (c.sospesi > 0) parti.push(c.sospesi === 1 ? '1 sospeso' : c.sospesi + ' sospesi');
+  var semplici = Number(c.sospesiSemplici != null ? c.sospesiSemplici : 0);
+  var assenza = Number(c.sospesiPerAssenza != null ? c.sospesiPerAssenza : 0);
+  var rinviatiN = Number(c.rinviati != null ? c.rinviati : 0);
+  if (semplici > 0) parti.push(semplici === 1 ? '1 sospeso' : semplici + ' sospesi');
+  else if (!assenza && !rinviatiN && c.sospesi > 0) parti.push(c.sospesi === 1 ? '1 sospeso' : c.sospesi + ' sospesi');
+  if (assenza > 0) parti.push(assenza === 1 ? '1 sospeso per assenza' : assenza + ' sospesi per assenza');
+  if (rinviatiN > 0) parti.push(rinviatiN === 1 ? '1 rinviato' : rinviatiN + ' rinviati');
   if (c.completati > 0) parti.push(c.completati === 1 ? '1 completato' : c.completati + ' completati');
   var testa = tot === 1 ? '1 lavoro' : tot + ' lavori';
   if (parti.length === 1 && tot === (aperti || c.sospesi || c.completati)) {
@@ -223,6 +264,14 @@ function fraseLavoriOggi(conteggio) {
   }
   if (!parti.length) return testa;
   return testa + ' (' + joinPartiItaliane(parti) + ')';
+}
+
+function fraseSospesiGiorniPrecedentiOggi(conteggio) {
+  var c = conteggio || {};
+  var apertiSosp = c.sospesiAperti || {};
+  var extraAperti = Math.max(0, Number(apertiSosp.totale || 0) - Number(c.sospesi || 0));
+  if (extraAperti <= 0) return '';
+  return ' Restano aperti anche ' + extraAperti + (extraAperti === 1 ? ' lavoro sospeso' : ' lavori sospesi') + ' dei giorni precedenti.';
 }
 
 function fraseOreOggi(ore, opts) {
@@ -241,6 +290,12 @@ function fraseOreOggi(ore, opts) {
     var nd = Number(det.daValidare || 0);
     if (nd === 1) return '1 ora da validare';
     return formatOreItaliane(nd) + ' ore da validare';
+  }
+  if (o.wantsValidate && o.wantsDaValidare) {
+    var nvBoth = Number(det.validate || 0);
+    var ndBoth = Number(det.daValidare || 0);
+    return formatOreItaliane(nvBoth) + (nvBoth === 1 ? ' ora validata' : ' ore validate') +
+      ' e ' + formatOreItaliane(ndBoth) + (ndBoth === 1 ? ' ora da validare' : ' ore da validare');
   }
   var n = Number(det.totale || 0);
   if (!Number.isFinite(n) || n < 0) n = 0;
@@ -303,6 +358,7 @@ export function formatDashboardLavoriOreOggiReply(opts) {
   } else {
     corpo = 'Oggi risultano ' + fraseOreOggi(oreDet, o) + '.';
   }
+  if (wantsLavori) corpo = (corpo + fraseSospesiGiorniPrecedentiOggi(lavori)).trim();
   return corpo;
 }
 
