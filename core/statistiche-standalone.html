@@ -1150,6 +1150,7 @@
             formattaDataScadenza as formattaDataScadenzaUtil
         } from './js/statistiche-utils.js';
         import { formatIntervalloDateIt } from './js/date-format-it.js';
+        import { formattaQuantitaIt } from '../shared/js/formato-quantita.js';
 
         import {
             getTenantId as getTenantIdModule,
@@ -2330,9 +2331,9 @@
                 document.getElementById('stat-terreni-totali').textContent = totaleTerreni;
                 document.getElementById('stat-terreni-proprieta').textContent = terreniProprieta;
                 document.getElementById('stat-terreni-affitto').textContent = terreniAffitto;
-                document.getElementById('stat-superficie-totale').textContent = superficieTotale.toFixed(2);
-                document.getElementById('stat-superficie-proprieta').textContent = superficieProprieta.toFixed(2);
-                document.getElementById('stat-superficie-affitto').textContent = superficieAffitto.toFixed(2);
+                document.getElementById('stat-superficie-totale').textContent = formattaQuantitaIt(superficieTotale, 2) || '0';
+                document.getElementById('stat-superficie-proprieta').textContent = formattaQuantitaIt(superficieProprieta, 2) || '0';
+                document.getElementById('stat-superficie-affitto').textContent = formattaQuantitaIt(superficieAffitto, 2) || '0';
                 document.getElementById('stat-canone-mensile').textContent = canoneMensileTotale > 0 ? `€${canoneMensileTotale.toFixed(2)}` : '-';
                 document.getElementById('stat-canone-annuo').textContent = canoneAnnuoTotale > 0 ? `€${canoneAnnuoTotale.toFixed(2)}` : '-';
                 
@@ -2458,8 +2459,8 @@
                             callbacks: {
                                 label: function(context) {
                                     const total = context.dataset.data.reduce((a, b) => a + b, 0);
-                                    const percentage = total > 0 ? ((context.parsed / total) * 100).toFixed(1) : 0;
-                                    return `${context.label}: ${context.parsed.toFixed(2)} ha (${percentage}%)`;
+                                    const percentage = total > 0 ? ((context.parsed / total) * 100) : 0;
+                                    return `${context.label}: ${formattaQuantitaIt(context.parsed, 2) || '0'} ha (${formattaQuantitaIt(percentage, 1) || '0'}%)`;
                                 }
                             }
                         }

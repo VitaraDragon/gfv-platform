@@ -573,12 +573,17 @@ export function righeTrattamentoDaMiscela(miscela, superficieHa) {
     const prodottoId = p.prodottoId ? String(p.prodottoId) : null;
     if (!nome && !prodottoId) return;
     const dosaggio = numeroFinito(p.dosePerEttaro != null ? p.dosePerEttaro : p.dosaggio);
+    const quantitaSalvata = numeroFinito(p.quantita);
+    const quantitaCalcolata = dosaggio != null && haSuperficie ? arrotonda(dosaggio * sup, 4) : null;
     const riga = {
       prodottoId,
       prodotto: nome,
       dosaggio,
       unitaDosaggio: p.unita ? String(p.unita) : (p.unitaDosaggio ? String(p.unitaDosaggio) : null),
-      quantita: dosaggio != null && haSuperficie ? arrotonda(dosaggio * sup, 4) : null,
+      // Dose × ettari se entrambi ci sono; altrimenti la quantità già scritta sulla miscela.
+      quantita: quantitaCalcolata != null
+        ? quantitaCalcolata
+        : (quantitaSalvata != null && quantitaSalvata > 0 ? quantitaSalvata : null),
       dosePerEttolitroScheda: numeroFinito(p.dosePerEttolitro != null ? p.dosePerEttolitro : p.dosePerEttolitroScheda)
     };
     const pianificata = String(p.avversitaPianificata || p.avversita || '').trim();

@@ -46,8 +46,8 @@ describe('Gestione lavori: scarico atteso e miscela non pronta', () => {
   it('crea, modifica, approva e completa aspettano lo scarico prima del toast verde', () => {
     const src = leggi('core/admin/js/gestione-lavori-events.js');
     expect(src).toContain('await eseguiScaricoMagazzinoLavoro({ ...lavoroData, id: nuovoLavoroId }, nuovoLavoroId)');
-    expect(src).toContain('await eseguiScaricoMagazzinoLavoro({ ...lavoroOriginale, ...lavoroData }, lavoroIdSalvataggio)');
-    expect(src).toContain('await eseguiScaricoMagazzinoLavoro({ ...lavoro, ...lavoroCompletatoData }, lavoroId)');
+    expect(src).toContain('await eseguiScaricoMagazzinoLavoro({ ...lavoroOriginale, ...lavoroData }, lavoroIdSalvataggio, {');
+    expect(src).toContain('await eseguiScaricoMagazzinoLavoro({ ...lavoro, ...lavoroCompletatoData }, lavoroId, {');
     expect(src).toContain('if (!scaricoAvvisatoCreazione) showAlert(\'Lavoro creato con successo!\', \'success\')');
     expect(src).toContain('if (!scaricoAvvisato) showAlert(\'Lavoro approvato con successo!\', \'success\')');
     expect(src).not.toMatch(/void \(async \(\) => \{\s*try \{\s*const \{ scaricaMagazzinoSeTrattamentoChiuso \}/);
