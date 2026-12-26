@@ -273,14 +273,42 @@ export async function updateMacchinaStato(macchinaId, nuovoStato, currentTenantI
             const { setCurrentTenantId } = await import('../services/tenant-service.js');
             setCurrentTenantId(currentTenantId);
             
+            if (nuovoStato === 'disponibile') {
+                const { getMacchina } = await import('../../modules/parco-macchine/services/macchine-service.js');
+                const { getCollectionData } = await import('../services/firebase-service.js');
+                const { macchinaBloccataDaGuastoOStato } = await import('../services/guasto-ripristino.js');
+                const macchinaAttuale = await getMacchina(macchinaId);
+                let guasti = [];
+                try {
+                    guasti = (await getCollectionData('guasti', { tenantId: currentTenantId })) || [];
+                } catch (errGuasti) {
+                    console.warn('Guasti non letti in updateMacchinaStato attività:', errGuasti);
+                }
+                if (macchinaBloccataDaGuastoOStato(macchinaAttuale && macchinaAttuale.stato, guasti, macchinaId)) {
+                    return macchinaAttuale;
+                }
+            }
             const { updateMacchina } = await import('../../modules/parco-macchine/services/macchine-service.js');
             const macchina = await updateMacchina(macchinaId, { stato: nuovoStato });
             return macchina;
         } catch (serviceError) {
             // Fallback: aggiorna direttamente da Firestore
             console.warn('Fallback: aggiornamento diretto Firestore per macchina', serviceError);
-            const { doc, updateDoc, serverTimestamp } = await import('../services/firebase-service.js');
+            const { doc, getDoc, updateDoc, serverTimestamp, getCollectionData } = await import('../services/firebase-service.js');
             const macchinaRef = doc(db, 'tenants', currentTenantId, 'macchine', macchinaId);
+            if (nuovoStato === 'disponibile') {
+                const snap = await getDoc(macchinaRef);
+                const { macchinaBloccataDaGuastoOStato } = await import('../services/guasto-ripristino.js');
+                let guasti = [];
+                try {
+                    guasti = (await getCollectionData('guasti', { tenantId: currentTenantId })) || [];
+                } catch (errGuasti) {
+                    console.warn('Guasti non letti nel fallback stato macchina:', errGuasti);
+                }
+                if (snap.exists() && macchinaBloccataDaGuastoOStato(snap.data()?.stato, guasti, macchinaId)) {
+                    return;
+                }
+            }
             await updateDoc(macchinaRef, {
                 stato: nuovoStato,
                 updatedAt: serverTimestamp()

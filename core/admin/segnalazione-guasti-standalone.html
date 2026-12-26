@@ -2254,6 +2254,12 @@
                                         }),
                                         updatedAt: serverTimestamp()
                                     });
+                                } else {
+                                    secondarie.push({
+                                        nome: 'macchina',
+                                        ok: false,
+                                        errore: 'Mezzo non trovato: ' + mezzoId
+                                    });
                                 }
                             } catch (error) {
                                 console.warn('[segnalazione-guasti] stato mezzo:', error);

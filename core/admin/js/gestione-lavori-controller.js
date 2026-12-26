@@ -1086,6 +1086,20 @@ export async function updateMacchinaStato(macchinaId, nuovoStato, currentTenantI
             return;
         }
         
+        if (nuovoStato === 'disponibile') {
+            const { macchinaBloccataDaGuastoOStato } = await import('../../services/guasto-ripristino.js');
+            const { getCollectionData } = await import('../../services/firebase-service.js');
+            let guasti = [];
+            try {
+                guasti = (await getCollectionData('guasti', { tenantId: currentTenantId })) || [];
+            } catch (errGuasti) {
+                console.warn('Guasti non letti in updateMacchinaStato:', errGuasti);
+            }
+            if (macchinaBloccataDaGuastoOStato(macchinaDoc.data()?.stato, guasti, macchinaId)) {
+                return;
+            }
+        }
+
         await updateDoc(macchinaRef, {
             stato: nuovoStato,
             updatedAt: serverTimestamp()
@@ -1181,10 +1195,20 @@ export async function correggiMacchineLavoriCompletati(currentTenantId, db, lavo
                         const attrezzoData = attrezzoDoc.data();
 
                         if (attrezzoData.stato === 'in_uso') {
-                            await updateDoc(doc(db, 'tenants', currentTenantId, 'macchine', lavoro.attrezzoId), {
-                                stato: 'disponibile',
-                                updatedAt: serverTimestamp()
-                            });
+                            const { macchinaBloccataDaGuastoOStato } = await import('../../services/guasto-ripristino.js');
+                            const { getCollectionData } = await import('../../services/firebase-service.js');
+                            let guasti = [];
+                            try {
+                                guasti = (await getCollectionData('guasti', { tenantId: currentTenantId })) || [];
+                            } catch (errGuasti) {
+                                console.warn('Guasti non letti in correzione attrezzo:', errGuasti);
+                            }
+                            if (!macchinaBloccataDaGuastoOStato(attrezzoData.stato, guasti, lavoro.attrezzoId)) {
+                                await updateDoc(doc(db, 'tenants', currentTenantId, 'macchine', lavoro.attrezzoId), {
+                                    stato: 'disponibile',
+                                    updatedAt: serverTimestamp()
+                                });
+                            }
                         }
                     }
                 } catch (error) {

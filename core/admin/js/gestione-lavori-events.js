@@ -43,6 +43,8 @@ import {
     scriviMiscelaNelForm,
     testoAnteprimaMiscela,
     tipoLavoroETrattamento,
+    tipoLavoroEConcimazione,
+    tipoLavoroConMiscela,
     valoreTipoLavoroDaOpzioni
 } from '../../../shared/js/registro-trattamenti-lavoro.js';
 import {
@@ -63,12 +65,19 @@ import {
 
 import {
     messaggioScaricoMagazzinoNonRiuscito,
-    scaricoMagazzinoDaAvvisare
+    scaricoMagazzinoDaAvvisare,
+    messaggioGiacenzaDopoScaricoAutomatico,
+    messaggioStornoScaricoRiapertura
 } from '../../services/scarico-magazzino-avviso.js';
 
 function avvisaSeScaricoMagazzinoNonRiuscito(esito, scaricoErr) {
     if (scaricoErr || scaricoMagazzinoDaAvvisare(esito)) {
         showAlert(messaggioScaricoMagazzinoNonRiuscito(esito, scaricoErr), 'warning');
+        return true;
+    }
+    const testoGiacenza = messaggioGiacenzaDopoScaricoAutomatico(esito && esito.prodottiSottoSoglia);
+    if (testoGiacenza) {
+        showAlert(testoGiacenza, 'warning');
         return true;
     }
     return false;
@@ -271,7 +280,13 @@ export async function aggiornaAvvisoCarenzaLavoro(state, sessione) {
 }
 
 export async function miscelaPrevistaPerSalvataggio(state, terrenoId, dataInizio, tipoLavoro, attrezzoId, extra = {}) {
-    if (!(await isModuloTrattamentiAttivoAsync(extra))) {
+    const sel = document.getElementById('lavoro-tipo-lavoro');
+    const nomeTipo = sel && sel.selectedIndex >= 0 ? (sel.options[sel.selectedIndex].text || '') : '';
+    const eConcimazione = tipoLavoroEConcimazione(nomeTipo) || tipoLavoroEConcimazione(tipoLavoro);
+    const eTrattamento = tipoLavoroETrattamento(nomeTipo) || tipoLavoroETrattamento(tipoLavoro);
+    const conMiscela = tipoLavoroConMiscela(nomeTipo) || tipoLavoroConMiscela(tipoLavoro);
+    const moduloTrattamentiAttivo = await isModuloTrattamentiAttivoAsync(extra);
+    if (!moduloTrattamentiAttivo && !eConcimazione) {
         return { annullato: false, conserva: true, miscela: undefined, avvisi: [], conformita: null, confermatoIl: null };
     }
     const { componiMiscelaDalForm, avvisiMiscelaLavoro, testoAnteprimaMiscela } = await import('../../../shared/js/registro-trattamenti-lavoro.js');
@@ -282,15 +297,18 @@ export async function miscelaPrevistaPerSalvataggio(state, terrenoId, dataInizio
         valutaTrattamentoPianificato
     } = await import('../../../shared/js/semaforo-etichetta-pianificazione.js');
     const { chiediSalvaComunque } = await import('../../../shared/js/registro-trattamenti-conformita.js');
-    const sel = document.getElementById('lavoro-tipo-lavoro');
-    const nomeTipo = sel && sel.selectedIndex >= 0 ? (sel.options[sel.selectedIndex].text || '') : '';
-    if (!tipoLavoroETrattamento(nomeTipo) && !tipoLavoroETrattamento(tipoLavoro)) {
+    if (!conMiscela) {
         return { annullato: false, miscela: null, avvisi: [], conformita: null, confermatoIl: null };
     }
     const terreno = (state.terreniList || []).find((t) => t.id === terrenoId);
     const ettari = terreno && terreno.superficie != null ? Number(terreno.superficie) : null;
     const attrezzo = (state.attrezziList || []).find((a) => a.id === attrezzoId) || null;
     const miscela = componiMiscelaDalForm(Number.isFinite(ettari) ? ettari : null, attrezzo);
+    const anteprimaSubito = document.getElementById('lavoro-miscela-anteprima');
+    if (anteprimaSubito) anteprimaSubito.textContent = testoAnteprimaMiscela(miscela);
+    if (!eTrattamento) {
+        return { annullato: false, miscela, avvisi: [], conformita: null, confermatoIl: null };
+    }
     const lavoroId = extra.lavoroId || document.getElementById('lavoro-id')?.value || '';
     let precedenti = [];
     let specie = null;
@@ -3048,6 +3066,16 @@ export async function salvaLavoroCorpo(
                     } catch (errOrigine) {
                         console.warn('[GESTIONE-LAVORI] Chiusura lavoro sospeso origine (non critico):', errOrigine);
                     }
+                }
+            }
+            if (lavoroEraCompletato && lavoroData.stato !== 'completato') {
+                try {
+                    const { stornaScaricoMagazzinoSeLavoroRiaperto } = await import('../../services/lavoro-trattamento-scarico-chiusura.js');
+                    const esitoStorno = await stornaScaricoMagazzinoSeLavoroRiaperto(lavoroIdSalvataggio, lavoroOriginale);
+                    showAlert(messaggioStornoScaricoRiapertura(esitoStorno && esitoStorno.stornati), 'info');
+                } catch (stornoErr) {
+                    console.warn('[GESTIONE-LAVORI] Storno magazzino alla riapertura:', stornoErr);
+                    showAlert('Lavoro riaperto, ma non sono riuscito a stornare i movimenti di magazzino. Controlla le giacenze.', 'warning');
                 }
             }
             })().catch((err) => console.warn('[GESTIONE-LAVORI] aggiornamenti dopo la modifica', err));

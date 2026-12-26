@@ -41,8 +41,15 @@ async function updateMacchinaStatoTenant(macchinaId, nuovoStato, tenantId) {
     const snap = await getDoc(ref);
     if (!snap.exists()) return;
     const current = snap.data()?.stato ? String(snap.data().stato) : '';
-    if (nuovoStato === 'disponibile' && statoMacchinaBloccaLiberazione(current)) {
-        return;
+    if (nuovoStato === 'disponibile') {
+        if (statoMacchinaBloccaLiberazione(current)) return;
+        try {
+            const { macchinaBloccataDaGuastoOStato } = await import('./guasto-ripristino.js');
+            const guasti = await getCollectionData('guasti', { tenantId });
+            if (macchinaBloccataDaGuastoOStato(current, guasti, macchinaId)) return;
+        } catch (err) {
+            console.warn('[lavoro-macchine-lifecycle] guasti per liberazione:', err && err.message);
+        }
     }
     const currentNorm = normalizzaStatoMacchina(current);
     if (nuovoStato === 'in_uso' && currentNorm && currentNorm !== 'disponibile' && currentNorm !== 'in_uso') {
