@@ -21,6 +21,7 @@ import {
     comunicazioneRiferisceLavoroInesistente
 } from '../services/lavoro-delete-cascade.js';
 import { nomeTerrenoPerStorico, isTerrenoArchiviato } from '../../shared/js/terreno-archivio.js';
+import { isProdottoSottoScortaONegativo } from '../../shared/js/prodotto-sotto-scorta.js';
 import {
     fetchLavoriDocumentsForFieldUser,
     isLavoroVisibileOperaioCampo,
@@ -2134,10 +2135,7 @@ export async function loadMagazzinoSottoScortaCount(dependencies, tenantIdOverri
         snapshot.forEach((d) => {
             const data = d.data();
             if (data.attivo === false) return;
-            const scortaMinima = data.scortaMinima != null ? parseFloat(data.scortaMinima) : 0;
-            if (scortaMinima <= 0) return;
-            const giacenza = data.giacenza != null ? parseFloat(data.giacenza) : 0;
-            if (giacenza < scortaMinima) count++;
+            if (isProdottoSottoScortaONegativo(data)) count++;
         });
         return count;
     } catch (err) {

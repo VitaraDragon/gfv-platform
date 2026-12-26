@@ -3965,6 +3965,7 @@
                     await Promise.all([statsPromise, macchinePromise, categoriePromise]);
 
                     applyFiltersWrapper();
+                    lavoriVistaProntaAlRitorno = true;
                     
                     // Tony inject: non bloccare la tabella se il context fallisce
                     try {
@@ -4005,6 +4006,25 @@
                 console.error('Errore:', error);
                 showAlert('Errore caricamento dati', 'error');
             }
+        });
+
+        let lavoriVistaProntaAlRitorno = false;
+        async function ricaricaLavoriAlRitorno() {
+            if (!lavoriVistaProntaAlRitorno) return;
+            if (document.visibilityState && document.visibilityState !== 'visible') return;
+            try {
+                await loadLavoriWrapper();
+                try { sessionStorage.removeItem('gfv_lavori_da_ricaricare'); } catch (eFlag) { /* ignore */ }
+            } catch (eReload) {
+                console.warn('[Gestione Lavori] ricarica al ritorno:', eReload);
+            }
+        }
+        window.addEventListener('pageshow', function () { ricaricaLavoriAlRitorno(); });
+        document.addEventListener('visibilitychange', function () { ricaricaLavoriAlRitorno(); });
+        window.addEventListener('message', function (event) {
+            if (event.origin !== window.location.origin) return;
+            if (!event.data || event.data.type !== 'gfv-lavoro-stato-aggiornato') return;
+            ricaricaLavoriAlRitorno();
         });
 
         // Funzione loadSquadre è stata estratta nel modulo gestione-lavori-controller.js

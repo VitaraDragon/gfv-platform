@@ -117,7 +117,8 @@ export function deveTentareSospensioneLavoroGuasto({ ruoli, ruoloSingolo, uid, l
     return n.includes('operaio') && autonomo;
 }
 
-const AVVISO_SECONDARIA_GUASTO = 'Non ho potuto aggiornare lo stato della macchina/il lavoro: avvisa il tuo responsabile.';
+export const AVVISO_SECONDARIA_GUASTO = 'Non ho potuto aggiornare lo stato della macchina/il lavoro: avvisa il tuo responsabile.';
+export const AVVISO_SOSPENSIONE_LAVORO = 'La segnalazione è salvata, ma non sono riuscito a sospendere il lavoro collegato. Avvisa il caposquadra o il manager.';
 
 /**
  * Esito dopo le scritture della segnalazione.
@@ -140,10 +141,13 @@ export function esitoSegnalazioneGuasto({ scritturaPrincipaleOk, secondarie } = 
     }
     const nonTentate = list.filter((s) => s && s.ok === false && s.errore === 'non-tentata');
     const fallite = list.filter((s) => s && s.ok === false && s.errore !== 'non-tentata');
+    const avvisi = [];
+    if (fallite.some((s) => s && s.nome === 'lavoro')) avvisi.push(AVVISO_SOSPENSIONE_LAVORO);
+    if (fallite.some((s) => s && s.nome !== 'lavoro')) avvisi.push(AVVISO_SECONDARIA_GUASTO);
     return {
         chiudi: true,
         successo: true,
-        avvisi: fallite.length ? [AVVISO_SECONDARIA_GUASTO] : [],
+        avvisi,
         info: nonTentate.length ? ['sospensione-non-tentata'] : [],
         errore: null
     };
@@ -164,7 +168,7 @@ export function testoConfermaSegnalazione({ dalCampo, haAvvisi, incorporata, inf
   const esceDalCampo = !!dalCampo && !haAvvisi && !incorporata && !capoDecide;
   let dettaglio = 'La trovi in «I Miei Guasti Segnalati».';
   if (haAvvisi) {
-    dettaglio = 'Non ho potuto aggiornare lo stato della macchina o del lavoro: avvisa il tuo responsabile.';
+    dettaglio = 'La segnalazione è salvata. Controlla l’avviso: lo stato del lavoro o della macchina potrebbe non essersi aggiornato.';
   } else if (capoDecide) {
     dettaglio = TESTO_SOSPENSIONE_CAPO;
   } else if (esceDalCampo) {

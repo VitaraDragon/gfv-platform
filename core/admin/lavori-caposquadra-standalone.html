@@ -831,7 +831,8 @@
         } from '../config/feature-flags.js';
         import {
             calcolaGiorniEffettiviLavoro,
-            testoGiorniPrevistiLavoro
+            testoGiorniPrevistiLavoro,
+            statoProgressoCoerenteConCalendario
         } from './js/lavoro-giorni-effettivi.js';
         import { macchinaBloccataDaGuastoOStato } from '../services/guasto-ripristino.js';
 
@@ -1497,6 +1498,7 @@
                     // Carica dati iniziali
                     await loadTerreni();
                     await loadLavori();
+                    lavoriVistaProntaAlRitorno = true;
                 } else {
                     window.location.href = await loginPageUrl('../auth/login-standalone.html');
                 }
@@ -1504,6 +1506,25 @@
                 console.error('Errore:', error);
                 showAlert('Errore caricamento dati', 'error');
             }
+        });
+
+        let lavoriVistaProntaAlRitorno = false;
+        async function ricaricaLavoriAlRitorno() {
+            if (!lavoriVistaProntaAlRitorno || !currentTenantId) return;
+            if (document.visibilityState && document.visibilityState !== 'visible') return;
+            try {
+                await loadLavori();
+                try { sessionStorage.removeItem('gfv_lavori_da_ricaricare'); } catch (eFlag) { /* ignore */ }
+            } catch (eReload) {
+                console.warn('[Lavori Caposquadra] ricarica al ritorno:', eReload);
+            }
+        }
+        window.addEventListener('pageshow', function () { ricaricaLavoriAlRitorno(); });
+        document.addEventListener('visibilitychange', function () { ricaricaLavoriAlRitorno(); });
+        window.addEventListener('message', function (event) {
+            if (event.origin !== window.location.origin) return;
+            if (!event.data || event.data.type !== 'gfv-lavoro-stato-aggiornato') return;
+            ricaricaLavoriAlRitorno();
         });
 
         // Carica terreni per riferimento
@@ -1631,8 +1652,8 @@
                         ? Math.min(100, (superficieLavorata / superficieTotale) * 100).toFixed(1)
                         : 0;
                     
-                    // Calcola stato progresso se non presente o se necessario ricalcolarlo
-                    let statoProgresso = lavoro.statoProgresso;
+                    // Ricalcola sempre alla data odierna, così badge e sottotitolo restano allineati.
+                    let statoProgresso = null;
                     let giorniEffettivi = null;
                     let giorniRimanenti = null;
                     
@@ -1642,8 +1663,7 @@
                             ? Math.max(0, lavoro.durataPrevista - giorniEffettivi)
                             : null;
 
-                        // Calcola stato progresso se non presente o se giorni sono cambiati
-                        if (giorniEffettivi != null && (!statoProgresso || giorniEffettivi !== (lavoro.giorniEffettivi || 0))) {
+                        if (giorniEffettivi != null) {
                             const percentualeTempo = ((giorniEffettivi - 1) / lavoro.durataPrevista) * 100;
                             const percentualeCompletamentoNum = parseFloat(percentuale);
                             const tolleranza = 10; // Tolleranza del 10%
@@ -1655,6 +1675,11 @@
                             } else {
                                 statoProgresso = 'in_tempo';
                             }
+                            statoProgresso = statoProgressoCoerenteConCalendario(
+                                statoProgresso,
+                                giorniEffettivi,
+                                lavoro.durataPrevista
+                            );
                         }
                     }
                     
