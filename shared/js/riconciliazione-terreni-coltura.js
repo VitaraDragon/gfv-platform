@@ -470,16 +470,16 @@ export function noteRiconciliazioneAnagrafica(somma, opts = {}) {
   if (s.terreni > 0) {
     notes.push(
       `* = ore su terreno senza anagrafica vigneto/frutteto/campagna `
-      + `(${s.terreni} terren${s.terreni === 1 ? 'o' : 'i'}, ${s.ore} h macchine`
+      + `(${s.terreni} terren${s.terreni === 1 ? 'o' : 'i'}, ${s.ore} h manodopera`
       + (opts.hasManodopera ? `, manodopera ${s.costoManodopera} €` : '')
-      + `, macchine ${s.costoMacchine} €). Comparono in Economici/Statistiche generale, non nelle Statistiche del modulo.`
+      + `, macchine ${s.costoMacchine} €). Compaiono in Economici/Statistiche generale, non nelle Statistiche del modulo.`
     );
   }
   const nr = somma.coltura_non_riconosciuta || emptyBucket();
   if (nr.terreni > 0) {
     notes.push(
       `? = coltura senza modulo dedicato o non riconosciuta `
-      + `(${nr.terreni} terren${nr.terreni === 1 ? 'o' : 'i'}, ${nr.ore} h macchine`
+      + `(${nr.terreni} terren${nr.terreni === 1 ? 'o' : 'i'}, ${nr.ore} h manodopera`
       + (opts.hasManodopera ? `, manodopera ${nr.costoManodopera} €` : '')
       + `, macchine ${nr.costoMacchine} €). Distinto da «modulo non attivo»; una sola voce in somma.`
     );
@@ -488,7 +488,7 @@ export function noteRiconciliazioneAnagrafica(somma, opts = {}) {
   const i = somma.modulo_inattivo || emptyBucket();
   const t = somma.totale || emptyBucket();
   notes.push(
-    `Riconciliazione ore macchine: nei record coltura ${a.ore} h`
+    `Riconciliazione ore manodopera: nei record coltura ${a.ore} h`
     + ` + modulo non attivo ${i.ore} h`
     + ` + senza anagrafica ${s.ore} h`
     + ` + (?) ${nr.ore} h`
