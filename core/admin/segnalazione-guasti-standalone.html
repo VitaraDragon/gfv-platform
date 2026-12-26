@@ -680,6 +680,8 @@
             deveTentareSospensioneLavoroGuasto,
             esitoSegnalazioneGuasto,
             testoConfermaSegnalazione,
+            AVVISO_SECONDARIA_GUASTO,
+            AVVISO_SOSPENSIONE_LAVORO,
             ritornoWorkspaceCampoDaGuasti,
             vistaSegnalazionePerModuli,
             scegliLavoroPredefinitoGuasto,
@@ -2355,11 +2357,18 @@
                         });
                     }
                     esito.avvisi.forEach((avviso) => {
-                        const testo = avviso === 'Non ho potuto aggiornare lo stato della macchina/il lavoro: avvisa il tuo responsabile.'
-                            ? t('guasto.secondaryWarn', linguaGuasto())
-                            : avviso;
+                        let testo = avviso;
+                        if (avviso === AVVISO_SOSPENSIONE_LAVORO) testo = t('guasto.jobSuspendWarn', linguaGuasto());
+                        else if (avviso === AVVISO_SECONDARIA_GUASTO) testo = t('guasto.secondaryWarn', linguaGuasto());
                         showAlert(testo, 'warning');
                     });
+                    try {
+                        sessionStorage.setItem('gfv_lavori_da_ricaricare', '1');
+                        if (window.parent && window.parent !== window) {
+                            window.parent.postMessage({ type: 'gfv-lavoro-stato-aggiornato' }, window.location.origin);
+                        }
+                    } catch (eReload) { /* storage o parent non disponibili */ }
+                    try { await loadLavori(); } catch (eLoadLav) { /* elenco lavori della scheda */ }
                     if (esito.chiudi) {
                         document.getElementById('segnala-guasto-form').reset();
                         if (mostraMacchinaSegnalazione) {
