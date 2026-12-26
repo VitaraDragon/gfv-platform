@@ -184,6 +184,7 @@
 import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, query, where, orderBy, limit, Timestamp, getDoc, doc } from '../../../core/services/firebase-service.js';
         import { showAlert } from '../../../core/js/gfv-page-utils.js';
         import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
+        import { isProdottoSottoScortaONegativo } from '../../../shared/js/prodotto-sotto-scorta.js';
 
         try {
             await window.GFVStandaloneReady;
@@ -246,13 +247,7 @@ import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, query,
                     const prodottiRef = collection(db, 'tenants', currentTenantId, 'prodotti');
                     const prodottiSnap = await getDocs(prodottiRef);
                     const rows = prodottiSnap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
-                    const sottoScorta = rows.filter((p) => {
-                        if (p.attivo === false) return false;
-                        const sm = p.scortaMinima != null ? Number(p.scortaMinima) : NaN;
-                        if (!Number.isFinite(sm) || sm <= 0) return false;
-                        const g = p.giacenza != null ? Number(p.giacenza) : null;
-                        return g == null || !Number.isFinite(g) || g < sm;
-                    }).length;
+                    const sottoScorta = rows.filter((p) => p.attivo !== false && isProdottoSottoScortaONegativo(p)).length;
                     let prezziInAttesa = 0;
                     try {
                         const movSnap = await getDocs(collection(db, 'tenants', currentTenantId, 'movimentiMagazzino'));
@@ -302,11 +297,7 @@ import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, query,
                 });
                 document.getElementById('stat-movimenti').textContent = movimentiRecenti.length;
 
-                const sottoScorta = prodottiAttivi.filter(d => {
-                    const g = d.data().giacenza;
-                    const sm = d.data().scortaMinima;
-                    return sm != null && sm > 0 && (g == null || g < sm);
-                });
+                const sottoScorta = prodottiAttivi.filter(d => isProdottoSottoScortaONegativo(d.data()));
                 document.getElementById('stat-sotto-scorta').textContent = sottoScorta.length;
                 if (sottoScorta.length > 0) {
                     document.getElementById('alert-sotto-scorta').style.display = 'block';
