@@ -4,7 +4,12 @@
  */
 
 import { dateLikeToLocalCalendarIso } from './date-format-it.js';
-import { chiaveLavoroDiario } from '../../modules/report/services/report-economici-aggregate.js';
+import {
+    chiaveAntiDoppioDaDiarioMacchina,
+    chiaveAntiDoppioDaOraMacchina,
+    chiaveDiarioMacchinaPeriodo,
+    dataIsoLocaleOreMacchina
+} from '../../shared/js/ore-macchine-periodo.js';
 import { isLavoroAziendalePerOreReport } from '../../modules/report/services/report-labour-ore-periodo.js';
 import { oreSessioneMacchinaFromLines } from '../../modules/report/services/report-macchine-aggregate.js';
 import {
@@ -150,8 +155,7 @@ export function collectOreValidateFiltrate(bundle, periodo = {}, terrenoById = n
  * @returns {string}
  */
 export function chiaveDiarioMacchina(terrenoId, dataIso, tipoLavoro, ore) {
-    const oreKey = Number.isFinite(Number(ore)) ? String(Number(ore)) : '0';
-    return `${chiaveLavoroDiario(terrenoId, dataIso, tipoLavoro)}|${oreKey}`;
+    return chiaveDiarioMacchinaPeriodo(terrenoId, dataIso, tipoLavoro, ore);
 }
 
 /**
@@ -164,13 +168,8 @@ export function buildChiaviDiarioDaOreRows(oreRows) {
     for (const row of risolviOreMacchinaSuOreRows(oreRows) || []) {
         const lavoro = row?.lavoro || {};
         const ora = row?.ora || {};
-        const tid = lavoro.terrenoId || ora.terrenoId;
-        if (!tid) continue;
-        const dataIso = dateLikeToLocalCalendarIso(ora.data);
-        if (!dataIso) continue;
-        const tipo = ora.tipoLavoro || lavoro.tipoLavoro || '';
-        const ore = Number(ora.oreMacchina) || 0;
-        chiavi.add(chiaveDiarioMacchina(tid, dataIso, tipo, ore));
+        const chiave = chiaveAntiDoppioDaOraMacchina(ora, lavoro, Number(ora.oreMacchina) || 0);
+        if (chiave) chiavi.add(chiave);
     }
     return chiavi;
 }
@@ -187,14 +186,9 @@ function oreDiarioPerMacchina(att) {
  */
 export function isDiarioGiaCopertoDaValidate(att, chiaviOre) {
     if (!att || !chiaviOre || !(chiaviOre instanceof Set)) return false;
-    const tid = att.terrenoId;
-    if (!tid) return false;
-    const dataIso = dateLikeToLocalCalendarIso(att.data)
-        || (typeof att.data === 'string' ? String(att.data).slice(0, 10) : '');
-    if (!dataIso) return false;
-    const tipo = att.tipoLavoro || '';
     const ore = oreDiarioPerMacchina(att);
-    return chiaviOre.has(chiaveDiarioMacchina(tid, dataIso, tipo, ore));
+    const chiave = chiaveAntiDoppioDaDiarioMacchina(att, ore);
+    return !!(chiave && chiaviOre.has(chiave));
 }
 
 /**
@@ -249,7 +243,7 @@ export function lineeSessioneDaOreEDiario(oreRows, attivita, opts = {}) {
         if (!rigaHaMezzoMacchina(resolved)) return;
         const ore = Number(resolved?.oreMacchina) || 0;
         if (!(ore > 0)) return;
-        const dataIso = dateLikeToLocalCalendarIso(resolved.data);
+        const dataIso = dataIsoLocaleOreMacchina(resolved.data);
         const lavoroId = row.lavoroId != null ? String(row.lavoroId) : '';
         const oraId = resolved.id != null ? String(resolved.id) : '';
         const operaioId = resolved.operaioId != null ? String(resolved.operaioId) : '';
@@ -269,8 +263,7 @@ export function lineeSessioneDaOreEDiario(oreRows, attivita, opts = {}) {
         if (!rigaHaMezzoMacchina(att)) return;
         const ore = oreDiarioPerMacchina(att);
         if (!(ore > 0)) return;
-        const dataIso = dateLikeToLocalCalendarIso(att.data)
-            || (typeof att.data === 'string' ? String(att.data).slice(0, 10) : '');
+        const dataIso = dataIsoLocaleOreMacchina(att.data);
         const tipoLavoro = att.tipoLavoro || '';
         const sessionId = att.id
             ? `att:${att.id}`
@@ -478,8 +471,7 @@ export function aggregaOreMacchinePerMese(attivita, oreRows, opts = {}) {
     (attivita || []).forEach((att) => {
         if (!isDiarioMacchinaAmmissibile(att, chiaviOre, terrenoMap)) return;
         if (!rigaHaMezzoMacchina(att)) return;
-        const iso = dateLikeToLocalCalendarIso(att.data)
-            || (typeof att.data === 'string' ? String(att.data).slice(0, 10) : '');
+        const iso = dataIsoLocaleOreMacchina(att.data);
         if (!iso || iso.length < 7) return;
         const mese = iso.substring(0, 7);
         orePerMese[mese] = (orePerMese[mese] || 0) + oreDiarioPerMacchina(att);
@@ -489,7 +481,7 @@ export function aggregaOreMacchinePerMese(attivita, oreRows, opts = {}) {
         const resolved = withMezzoOreMacchina(ora, lavoro);
         if (!(Number(resolved?.oreMacchina) > 0)) return;
         if (!rigaHaMezzoMacchina(resolved)) return;
-        const iso = dateLikeToLocalCalendarIso(resolved.data);
+        const iso = dataIsoLocaleOreMacchina(resolved.data);
         if (!iso) return;
         const mese = iso.substring(0, 7);
         orePerMese[mese] = (orePerMese[mese] || 0) + resolved.oreMacchina;
