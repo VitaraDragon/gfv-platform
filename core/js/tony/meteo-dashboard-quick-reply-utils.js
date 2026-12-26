@@ -361,7 +361,7 @@ export function buildDashboardAreaText(briefing, area) {
     var gN = briefingHasParco(data) ? Number(data.guastiAperti || 0) : 0;
     if (gN <= 0) return 'Sui guasti oggi è tutto a posto.';
     var gu = data.summaryGuasti ? String(data.summaryGuasti).trim() : '';
-    return gu || (gN === 1 ? 'C\'è 1 guasto da risolvere.' : 'Ci sono ' + gN + ' guasti da risolvere.');
+    return gu || (gN === 1 ? 'C\'è 1 guasto aperto nel parco macchine.' : 'Ci sono ' + gN + ' guasti aperti nel parco macchine.');
   }
   if (a === 'affitti') {
     var af = Number(data.affittiUrgenti || 0);
@@ -535,7 +535,9 @@ export function formatDashboardOpsBriefingText(data) {
     var gu = data.summaryGuasti ? String(data.summaryGuasti).trim() : '';
     parts.push(
       gu ||
-        ('C\'è qualche guasto di troppo da sistemare' + (z > 1 ? ' (' + z + ')' : ''))
+        (z === 1
+          ? 'C\'è 1 guasto aperto nel parco macchine'
+          : 'Ci sono ' + z + ' guasti aperti nel parco macchine')
     );
   }
 

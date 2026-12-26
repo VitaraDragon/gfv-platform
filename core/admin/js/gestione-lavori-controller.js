@@ -28,6 +28,7 @@ import {
 } from '../../js/date-format-it.js';
 
 import { filterAttrezziDropdownCompatibili } from '../../js/macchine-cv-compat.js';
+import { fraseConteggio } from '../../../shared/js/plurale-it.js';
 import { macchinaSelezionabile, suffissoMacchinaNonSelezionabile } from '../../js/macchina-selezionabile.js';
 import {
     etichettaOpzioneMezzo,
@@ -512,7 +513,7 @@ export async function loadLavori(currentTenantId, db, lavoriList, hasParcoMacchi
             }));
             window.currentTableData = Object.assign({}, window.currentTableData || {}, {
                 pageType: 'lavori',
-                summary: 'Ci sono ' + lavoriList.length + ' lavori in elenco.',
+                summary: (lavoriList.length === 1 ? 'C\'è ' : 'Ci sono ') + fraseConteggio(lavoriList.length, 'lavoro', 'lavori') + ' in elenco.',
                 items: items
             });
             try {
@@ -836,7 +837,7 @@ function scriviValoreStat(id, testo, mancanti) {
     if (!el) return;
     const parziale = mancanti > 0;
     el.textContent = parziale ? `${testo}*` : String(testo);
-    if (parziale) el.title = `Dato parziale: ${mancanti} lavori non letti`;
+    if (parziale) el.title = `Dato parziale: ${fraseConteggio(mancanti, 'lavoro non letto', 'lavori non letti')}`;
     else el.removeAttribute('title');
     el.removeAttribute('aria-busy');
 }
@@ -2275,7 +2276,7 @@ export async function renderLavori(
     if (filteredLavoriList.length === 0) {
         summaryParts.push('Nessun lavoro in elenco.');
     } else {
-        summaryParts.push('Ci sono ' + filteredLavoriList.length + ' lavori in elenco.');
+        summaryParts.push((filteredLavoriList.length === 1 ? 'C\'è ' : 'Ci sono ') + fraseConteggio(filteredLavoriList.length, 'lavoro', 'lavori') + ' in elenco.');
         if (hasManodoperaModule) {
             const nRossi = itemsForTony.filter((i) => i.severitaManodopera === 'rosso').length;
             const nGialli = itemsForTony.filter((i) => i.severitaManodopera === 'giallo').length;
