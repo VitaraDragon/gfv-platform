@@ -84,8 +84,22 @@ function normalizeDashboardIntentMsg(text) {
   return normalizeMeteoMsg(text)
     .replace(/[''`´’]/g, '')
     .replace(/[?!.,;:]+/g, ' ')
+    .replace(/([a-z])-([a-z])/g, '$1 $2')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function tonyDomandaScorteMagazzino(normalized) {
+  var m = String(normalized || '');
+  if (!m) return false;
+  return /\b(sotto scorta|sotto zero|giacenz\w* negativ\w*|scort\w* negativ\w*|esaurit\w*)\b/.test(m);
+}
+
+function tonyDomandaLavoriOrePeriodoNonOggi(normalized) {
+  var m = String(normalized || '');
+  if (!m) return false;
+  if (!/\blavor/.test(m) && !/\bore\b/.test(m)) return false;
+  return /\b(ieri|altro ieri|avantieri|settimana|settimanale|mese scorso|mese passato|questo mese|ultimi|dal|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\b/.test(m);
 }
 
 /**
@@ -149,6 +163,7 @@ export function tonyWantsDashboardArea(text) {
   if (/\blavor/.test(m) && /\b(oggi|domani|dopodomani|ieri|lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica|\d{1,2})\b/.test(m)) {
     return null;
   }
+  if (tonyDomandaLavoriOrePeriodoNonOggi(m)) return null;
   var words = m.split(' ').filter(Boolean);
   if (words.length > 12) return null;
   var looksLikeInfo =
@@ -159,6 +174,7 @@ export function tonyWantsDashboardArea(text) {
 
   var hits = [];
   if (/\bmagazzin/.test(m) && !tonyDomandaMagazzinoSpecifica(m)) hits.push('magazzino');
+  else if (tonyDomandaScorteMagazzino(m)) hits.push('magazzino');
   if (/\b(ore da validare|validazione ore|le ore|delle ore)\b/.test(m) || /^(e )?le ore$/.test(m) || /\bore\b/.test(m) && /\b(valid|da fare|come|dimmi|cosa)\b/.test(m)) {
     hits.push('ore');
   }
@@ -170,7 +186,8 @@ export function tonyWantsDashboardArea(text) {
   if (/\bassenz/.test(m)) hits.push('assenze');
   if (/\bvignet/.test(m)) hits.push('vigneto');
   if (/\bfruttet/.test(m)) hits.push('frutteto');
-  if (hits.length !== 1) return hits.length ? hits[0] : null;
+  if (hits.length !== 1) return null;
+  if (hits[0] === 'magazzino' && tonyDomandaMagazzinoSpecifica(m)) return null;
   return hits[0];
 }
 

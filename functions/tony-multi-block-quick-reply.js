@@ -36,7 +36,7 @@ async function tryTonyMultiBlockQuickReply(input) {
     domains.includes("magazzino") ||
     isDomandaGiacenze(message, prodottiCtx) ||
     isDomandaSottoScorta(message) ||
-    /\b(scort|concime|giacenz|sotto\s+zero|negativ)\b/i.test(normalizeItTony(message));
+    /\b(scort|concime|giacenz|sotto\s+zero|sotto\s+scorta|esaurit|negativ)\b/i.test(normalizeItTony(message));
   const needsScadenze = domains.includes("scadenze") || /\bscaden/i.test(normalizeItTony(message));
 
   if (needsMeteo && meteoFns) {

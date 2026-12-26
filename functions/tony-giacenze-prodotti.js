@@ -8,6 +8,7 @@ function normalizeItTony(s) {
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
+    .replace(/([a-z])-([a-z])/g, "$1 $2")
     .replace(/\s+/g, " ")
     .trim();
 }
