@@ -464,15 +464,18 @@ describe('diario carenza', () => {
     formLavoro();
     document.getElementById('lavoro-miscela-nome').value = '';
     scriviMiscelaNelForm(miscela);
-    expect(document.getElementById('lavoro-miscela-nome').value).toBe('FOLPAN 80 WDG');
-    expect(document.getElementById('lavoro-miscela-nome').getAttribute('data-numero-registrazione')).toBe('008601');
-    expect(document.getElementById('lavoro-miscela-nome').getAttribute('data-nome-scheda')).toBe('FOLPAN 80 WDG');
-    expect(document.getElementById('lavoro-miscela-avversita').getAttribute('data-avversita')).toContain('Peronospora');
+    const rigaRiaperta = document.querySelector('#tbody-miscela-lavoro tr[data-extra]');
+    expect(document.getElementById('lavoro-miscela-nome').value).toBe('');
+    expect(document.getElementById('lavoro-miscela-dose-ha').value).toBe('');
+    expect(rigaRiaperta.getAttribute('data-nome')).toBe('FOLPAN 80 WDG');
+    expect(rigaRiaperta.getAttribute('data-numero-registrazione')).toBe('008601');
+    expect(rigaRiaperta.getAttribute('data-nome-scheda')).toBe('FOLPAN 80 WDG');
+    expect(rigaRiaperta.getAttribute('data-avversita')).toContain('Peronospora');
     const riaperto = await aggiornaSemaforoPianificazione(ctx);
-    expect(document.getElementById('lavoro-miscela-avversita').value).toContain('Peronospora');
+    expect(rigaRiaperta.querySelector('.miscela-avversita-extra').value).toContain('Peronospora');
     expect(document.querySelector('.lavoro-avversita-suggerita')).toBeNull();
     expect(riaperto.colore).toBe('verde');
-    expect(document.getElementById('lavoro-miscela-dose-ha').value).toBe('1.4');
+    expect(rigaRiaperta.querySelector('.miscela-dose-extra').value).toBe('1.4');
 
     scriviMiscelaNelForm({
       prodotti: [
@@ -487,7 +490,8 @@ describe('diario carenza', () => {
     const extra = document.querySelector('#tbody-miscela-lavoro .btn-leggi-scheda');
     expect(extra).toBeTruthy();
     expect(extra.textContent).toContain('Leggi scheda');
-    expect(document.querySelector('#tbody-miscela-lavoro tr').textContent).toContain('POLTIGLIA DISPERSS');
+    expect(document.querySelector('#tbody-miscela-lavoro').textContent).toContain('POLTIGLIA DISPERSS');
+    expect(document.querySelector('#tbody-miscela-lavoro').textContent).toContain('FOLPAN 80 WDG');
 
     const sel = document.getElementById('lavoro-miscela-prodotto');
     sel.innerHTML = '<option value="">— Nessun prodotto —</option><option value="p1">Prodotto a magazzino</option>';
@@ -618,17 +622,11 @@ describe('diario carenza', () => {
     formLavoro();
     attaccaLeggiSchedaLavoro();
     scriviMiscelaNelForm(agganciata);
-    const riaperto = document.getElementById('lavoro-miscela-nome');
-    expect(riaperto.value).toBe('FOLPAN 80 WDG');
-    expect(riaperto.getAttribute('data-nome-legato')).toBe('FOLPAN 80 WDG');
-    expect(riaperto.getAttribute('data-numero-registrazione')).toBe('008601');
-    riaperto.dispatchEvent(new Event('input', { bubbles: true }));
-    expect(riaperto.getAttribute('data-numero-registrazione')).toBe('008601');
+    expect(document.getElementById('lavoro-miscela-nome').value).toBe('');
+    const rigaRiaperta = document.querySelector('#tbody-miscela-lavoro tr[data-extra]');
+    expect(rigaRiaperta.getAttribute('data-nome')).toBe('FOLPAN 80 WDG');
+    expect(rigaRiaperta.getAttribute('data-numero-registrazione')).toBe('008601');
     expect(componiMiscelaDalForm(1, null).prodotti[0].numeroRegistrazioneLetto).toBe('008601');
-    riaperto.value = 'Rame';
-    riaperto.dispatchEvent(new Event('input', { bubbles: true }));
-    expect(riaperto.getAttribute('data-numero-registrazione')).toBeNull();
-    expect(componiMiscelaDalForm(1, null).prodotti[0].numeroRegistrazioneLetto).toBeUndefined();
   });
 
   it('scegliere un prodotto di magazzino toglie il legame libero', async () => {
@@ -701,7 +699,7 @@ describe('riapertura Modifica ripristina l\'avversità salvata', () => {
       prodotti: [],
       terreni: [{ id: 't1', superficie: 1 }]
     });
-    const select = document.getElementById('lavoro-miscela-avversita');
+    const select = document.querySelector('#tbody-miscela-lavoro .miscela-avversita-extra');
     expect(select.value).toBe('Afidi');
     expect(document.querySelector('.lavoro-avversita-suggerita')).toBeNull();
     expect(String(document.getElementById('lavoro-semaforo-banner').textContent || '')).not.toMatch(/scegli l'avversit/i);
@@ -733,7 +731,7 @@ describe('riapertura Modifica ripristina l\'avversità salvata', () => {
       prodotti: [],
       terreni: [{ id: 't1', superficie: 1 }]
     });
-    const select = document.getElementById('lavoro-miscela-avversita');
+    const select = document.querySelector('#tbody-miscela-lavoro .miscela-avversita-extra');
     expect(select.value).toBe('Oidio (Sphaerotheca pannosa)');
     expect(document.querySelector('.lavoro-avversita-suggerita')).toBeNull();
     expect(String(document.getElementById('lavoro-semaforo-banner').textContent || '')).not.toMatch(/scegli l'avversit/i);

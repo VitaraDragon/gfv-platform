@@ -48,7 +48,7 @@ function formTrattamento() {
         <select id="lavoro-miscela-avversita"><option value="">—</option></select>
         <input id="lavoro-acqua-hl-ha">
         <input id="lavoro-acqua-hl-tot">
-        <tbody id="tbody-miscela-lavoro"></tbody>
+        <table><tbody id="tbody-miscela-lavoro"></tbody></table>
         <div id="lavoro-miscela-anteprima"></div>
       </div>
     </form>
@@ -85,16 +85,19 @@ describe('tipo/miscela dopo caricamento tipi tardivo', () => {
       prodotti: [{ prodottoId: 'p1', nome: 'KARATE ZEON', dosePerEttaro: 1.5 }],
       ettolitriPerEttaro: 4
     });
-    expect(document.getElementById('lavoro-miscela-prodotto').value).toBe('p1');
-    expect(document.getElementById('lavoro-miscela-dose-ha').value).toBe('1.5');
+    expect(document.getElementById('lavoro-miscela-prodotto').value).toBe('');
+    expect(document.getElementById('lavoro-miscela-dose-ha').value).toBe('');
+    expect(document.querySelector('#tbody-miscela-lavoro tr[data-extra]').getAttribute('data-prodotto-id')).toBe('p1');
+    expect(document.querySelector('#tbody-miscela-lavoro .miscela-dose-extra').value).toBe('1.5');
 
     // Simula loadTipiLavoro() di init che finisce dopo Modifica (categoriaId null).
     populateTipoLavoroDropdown(null, null, tipi, tipi, categorie, new Map());
 
     expect(document.getElementById('lavoro-tipo-lavoro').value).toBe('Trattamento Insetticida Manuale');
     expect(document.getElementById('tipo-lavoro-group').style.display).not.toBe('none');
-    expect(document.getElementById('lavoro-miscela-prodotto').value).toBe('p1');
-    expect(document.getElementById('lavoro-miscela-dose-ha').value).toBe('1.5');
+    expect(document.getElementById('lavoro-miscela-prodotto').value).toBe('');
+    expect(document.querySelector('#tbody-miscela-lavoro tr[data-extra]').getAttribute('data-prodotto-id')).toBe('p1');
+    expect(document.querySelector('#tbody-miscela-lavoro .miscela-dose-extra').value).toBe('1.5');
     aggiornaSezioneMiscelaLavoro(conModulo);
     expect(document.getElementById('lavoro-miscela-section').style.display).toBe('block');
   });

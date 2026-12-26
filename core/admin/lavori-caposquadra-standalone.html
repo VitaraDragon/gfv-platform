@@ -718,6 +718,35 @@
         </div>
     </div>
 
+    <!-- Modal sospensione: motivo e superficie già svolta -->
+    <div id="sospendi-capo-modal" class="modal">
+        <div class="modal-content" style="max-width: 480px;">
+            <div class="modal-header">
+                <h3>Sospendi lavoro</h3>
+                <button type="button" class="close-btn" onclick="closeSospendiCapoModal()">&times;</button>
+            </div>
+            <p style="margin-bottom: 12px; color: #555; font-size: 14px;">
+                Il lavoro si ferma. Il manager potrà creare il lavoro di ripresa.
+            </p>
+            <input type="hidden" id="sospendi-capo-lavoro-id" value="" />
+            <div class="form-group">
+                <label for="sospendi-capo-motivo">Motivo *</label>
+                <input type="text" id="sospendi-capo-motivo" placeholder="es. meteo, pioggia, guasto" />
+            </div>
+            <div class="form-group">
+                <label for="sospendi-capo-superficie">Superficie già svolta (ha)</label>
+                <input type="number" id="sospendi-capo-superficie" min="0" step="0.01" placeholder="Facoltativa" />
+                <small style="color: #666; font-size: 12px; margin-top: 5px; display: block;">
+                    Facoltativa. Se una parte del campo è già stata lavorata, indicala qui.
+                </small>
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button type="button" class="btn btn-primary" style="flex: 1;" id="sospendi-capo-conferma-btn" onclick="confermaSospendiCapo()">Sospendi</button>
+                <button type="button" class="btn btn-secondary" onclick="closeSospendiCapoModal()">Annulla</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal Traccia Zona Lavorata -->
     <div id="zona-modal" class="modal">
         <div class="modal-content">
@@ -836,6 +865,10 @@
             statoProgressoCoerenteConCalendario
         } from './js/lavoro-giorni-effettivi.js';
         import { macchinaBloccataDaGuastoOStato } from '../services/guasto-ripristino.js';
+        import {
+            progressoDaSuperficieSvolta,
+            validateSuperficieGiaSvolta
+        } from '../services/lavoro-sospensione.js';
 
         try {
             await window.GFVStandaloneReady;
@@ -3591,8 +3624,53 @@
             }
         }
 
+        window.closeSospendiCapoModal = function() {
+            const m = document.getElementById('sospendi-capo-modal');
+            if (m) m.classList.remove('active');
+        };
+
+        window.confermaSospendiCapo = async function() {
+            const lavoroId = document.getElementById('sospendi-capo-lavoro-id')?.value || '';
+            const causa = String(document.getElementById('sospendi-capo-motivo')?.value || '').trim();
+            const superficieVal = (document.getElementById('sospendi-capo-superficie')?.value || '').trim();
+            if (!causa) {
+                showAlert('Scrivi il motivo della sospensione.', 'error');
+                return;
+            }
+            window.closeSospendiCapoModal();
+            await window.sospendiLavoroDaCaposquadra(lavoroId, causa, superficieVal);
+        };
+
+        async function apriSospendiCapoModal(lavoroId) {
+            const lavoro = lavoriList.find((l) => l.id === lavoroId);
+            const idEl = document.getElementById('sospendi-capo-lavoro-id');
+            const motivoEl = document.getElementById('sospendi-capo-motivo');
+            const superficieEl = document.getElementById('sospendi-capo-superficie');
+            if (idEl) idEl.value = lavoroId || '';
+            if (motivoEl) motivoEl.value = '';
+            let gia = Number(lavoro && (lavoro.superficieTotaleLavorata || lavoro.superficieLavorata));
+            const terreno = lavoro ? terreniMap.get(lavoro.terrenoId) : null;
+            if (!(gia > 0) && lavoro) {
+                try {
+                    const zone = await loadZoneLavorate(lavoro.id);
+                    const daZone = await calcolaSuperficieLavorata(zone, terreno);
+                    if (daZone != null && Number(daZone) > 0) gia = Number(daZone);
+                } catch (zoneErr) {
+                    console.warn('[CAPOSQUADRA] Superficie zone per sospensione:', zoneErr);
+                }
+            }
+            if (superficieEl) {
+                superficieEl.value = Number.isFinite(gia) && gia > 0 ? String(Math.round(gia * 100) / 100) : '';
+                const tot = Number((terreno && terreno.superficie) || (lavoro && (lavoro.superficie || lavoro.superficieHa)) || 0);
+                if (tot > 0) superficieEl.max = String(tot);
+                else superficieEl.removeAttribute('max');
+            }
+            const m = document.getElementById('sospendi-capo-modal');
+            if (m) m.classList.add('active');
+        }
+
         /** Sospensione segmento: il Manager crea poi il “lavoro di ripresa” da Gestione lavori. */
-        window.sospendiLavoroDaCaposquadra = async function(lavoroId, causaOpt) {
+        window.sospendiLavoroDaCaposquadra = async function(lavoroId, causaOpt, superficieOpt) {
             const fail = (reason, extra) => {
                 try {
                     window.__gfvSuspendDebug = Object.assign({ reason }, extra || {});
@@ -3602,8 +3680,8 @@
 
             let causa = causaOpt;
             if (causa === undefined) {
-                causa = window.prompt('Motivo della sospensione (es. meteo, pioggia):', '');
-                if (causa === null) return fail('prompt_cancelled');
+                await apriSospendiCapoModal(lavoroId);
+                return fail('modal_aperto');
             }
             causa = String(causa || '').trim();
 
@@ -3647,12 +3725,24 @@
                 return fail('bad_stato', { stato: lavoro.stato || null });
             }
             try {
-                await updateDoc(doc(db, 'tenants', tenantId, 'lavori', lavoroId), {
+                const terrenoSosp = terreniMap.get(lavoro.terrenoId);
+                const superficieLavoroHa = Number((terrenoSosp && terrenoSosp.superficie) || lavoro.superficie || lavoro.superficieHa || 0);
+                const checkSup = validateSuperficieGiaSvolta(superficieOpt, superficieLavoroHa);
+                if (!checkSup.ok) {
+                    showAlert(checkSup.error, 'error');
+                    return fail('superficie_non_valida', { error: checkSup.error });
+                }
+                const patchSosp = {
                     stato: 'sospeso',
                     sospensioneCausa: causa,
                     sospensioneIl: serverTimestamp(),
                     aggiornatoIl: serverTimestamp()
-                });
+                };
+                if (!checkSup.vuoto && checkSup.ettari > 0) {
+                    const progresso = progressoDaSuperficieSvolta(checkSup.ettari, superficieLavoroHa);
+                    if (progresso) Object.assign(patchSosp, progresso);
+                }
+                await updateDoc(doc(db, 'tenants', tenantId, 'lavori', lavoroId), patchSosp);
                 if (lavoro.macchinaId || lavoro.attrezzoId) {
                     try {
                         const { liberaMacchineDaLavoro } = await import('../services/lavoro-macchine-lifecycle.js');
