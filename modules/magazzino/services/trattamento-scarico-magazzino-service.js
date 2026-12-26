@@ -247,7 +247,44 @@ export async function syncScarichiMagazzinoTrattamento(params) {
     movimentoIds.push(id);
   }
 
-  return { movimentoIds };
+  const prodottiSottoSoglia = await elencaProdottiSottoSogliaDopoScarico(
+    [...righe.values()].map((riga) => riga.prodottoId)
+  );
+  return { movimentoIds, prodottiSottoSoglia };
+}
+
+/**
+ * Dopo uno scarico automatico: prodotti con giacenza sotto zero o sotto scorta.
+ * Lo scarico oltre giacenza resta permesso; serve solo l'avviso.
+ * @param {string[]} prodottoIds
+ * @returns {Promise<Array<{ id: string, nome: string, giacenza: number, unita: string, sottoZero: boolean, sottoScorta: boolean }>>}
+ */
+export async function elencaProdottiSottoSogliaDopoScarico(prodottoIds) {
+  const ids = [...new Set((Array.isArray(prodottoIds) ? prodottoIds : []).map((id) => String(id || '').trim()).filter(Boolean))];
+  const out = [];
+  for (const id of ids) {
+    try {
+      const prod = await getProdotto(id);
+      if (!prod) continue;
+      const giacenza = prod.giacenza != null ? parseFloat(prod.giacenza) : NaN;
+      if (!Number.isFinite(giacenza)) continue;
+      const scorta = prod.scortaMinima != null ? parseFloat(prod.scortaMinima) : 0;
+      const sottoZero = giacenza < 0;
+      const sottoScorta = Number.isFinite(scorta) && scorta > 0 && giacenza < scorta;
+      if (!sottoZero && !sottoScorta) continue;
+      out.push({
+        id,
+        nome: String(prod.nome || id),
+        giacenza,
+        unita: String(prod.unitaMisura || ''),
+        sottoZero,
+        sottoScorta
+      });
+    } catch (e) {
+      console.warn('[trattamento-scarico-magazzino] giacenza dopo scarico', id, e);
+    }
+  }
+  return out;
 }
 
 /**

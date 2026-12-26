@@ -467,7 +467,13 @@ export function calcolaMiscela(input = {}) {
       dosePerEttaro,
       quantita,
       dosePerEttolitro,
-      doseBottePiena: haBotte ? doseBottePiena(dosePerEttolitro, quintali) : null
+      doseBottePiena: haBotte
+        ? (dosePerEttolitro != null
+          ? doseBottePiena(dosePerEttolitro, quintali)
+          : (quantita != null && acqua.ettolitriTotali != null && acqua.ettolitriTotali > 0
+            ? arrotonda(quantita * (quintali / acqua.ettolitriTotali), 4)
+            : null))
+        : null
     };
     const unitaHl = String(row.unitaDosePerEttolitro || '').trim();
     if (unitaHl) prodotto.unitaDosePerEttolitro = unitaHl;
@@ -489,7 +495,11 @@ export function calcolaMiscela(input = {}) {
         prodotti: prodotti.map((p) => ({
           nome: p.nome,
           unita: p.unita,
-          quantita: p.dosePerEttolitro != null ? arrotonda(p.dosePerEttolitro * resto, 4) : null
+          quantita: p.dosePerEttolitro != null
+            ? arrotonda(p.dosePerEttolitro * resto, 4)
+            : (p.quantita != null && acqua.ettolitriTotali != null && acqua.ettolitriTotali > 0
+              ? arrotonda(p.quantita * (resto / acqua.ettolitriTotali), 4)
+              : null)
         }))
       };
     }

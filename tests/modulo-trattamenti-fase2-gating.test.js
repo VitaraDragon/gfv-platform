@@ -515,7 +515,12 @@ describe('carenza, campo, pagina, magazzino', () => {
     expect(host.hidden).toBe(false);
     expect(host.innerHTML).toContain('Rame');
 
-    const nascosto = await fase2.mostraMiscelaCampo(host, miscela, traduci, accesoSenza);
+    const conProdotti = await fase2.mostraMiscelaCampo(host, miscela, traduci, accesoSenza);
+    expect(conProdotti.visibile).toBe(true);
+    expect(host.hidden).toBe(false);
+    expect(host.innerHTML).toContain('Rame');
+
+    const nascosto = await fase2.mostraMiscelaCampo(host, { prodotti: [] }, traduci, accesoSenza);
     expect(nascosto.visibile).toBe(false);
     expect(host.hidden).toBe(true);
     expect(host.innerHTML).toBe('');

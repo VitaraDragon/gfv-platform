@@ -10,6 +10,8 @@
 import { formattaData, isManutenzioneInScadenza, isManutenzioneScaduta, escapeHtml } from './gestione-macchine-utils.js';
 import { taraturaScaduta } from '../../../modules/parco-macchine/lib/macchina-taratura.js';
 import { etichettaStatoMacchina, normalizzaStatoMacchina } from '../../services/macchina-stati.js';
+import { statoMacchinaMostrato } from '../../services/guasto-ripristino.js';
+import { getCollectionData } from '../../services/firebase-service.js';
 
 // ============================================
 // FUNZIONI CARICAMENTO CATEGORIE
@@ -348,13 +350,19 @@ export async function setupMacchineRealtime(tenantId, dependencies, state, updat
                     });
                 });
 
-                // Aggiorna state
-                updateState({ macchine, macchineUnsubscribe: unsubscribe });
+                Promise.resolve()
+                    .then(() => getCollectionData('guasti', { tenantId }))
+                    .then((guasti) => {
+                        updateState({ macchine, guasti: guasti || [], macchineUnsubscribe: unsubscribe });
+                        if (filterMacchineCallback) filterMacchineCallback();
+                    })
+                    .catch((errGuasti) => {
+                        console.warn('Guasti non caricati per riconciliazione stato:', errGuasti);
+                        updateState({ macchine, macchineUnsubscribe: unsubscribe });
+                        if (filterMacchineCallback) filterMacchineCallback();
+                    });
+                return;
 
-                // Aggiorna visualizzazione automaticamente
-                if (filterMacchineCallback) {
-                    filterMacchineCallback();
-                }
             },
             (error) => {
                 console.error('Errore listener macchine:', error);
@@ -417,7 +425,8 @@ export function filterMacchine(state, renderMacchineCallback) {
         }
 
         // Filtro stato
-        if (filterStato !== 'tutti' && normalizzaStatoMacchina(macchina.stato) !== normalizzaStatoMacchina(filterStato)) {
+        const statoFiltro = statoMacchinaMostrato(macchina.stato, state.guasti || [], macchina.id);
+        if (filterStato !== 'tutti' && normalizzaStatoMacchina(statoFiltro) !== normalizzaStatoMacchina(filterStato)) {
             return false;
         }
 
@@ -625,7 +634,7 @@ export function renderMacchine(macchineList, state, maybeAutoStartMacchineTourCa
                 <td>${tipoIcon} ${escapeHtml(tipoLabel)}</td>
                 <td>${escapeHtml(marcaModello)}</td>
                 <td>${dettagliHTML}</td>
-                <td>${statoNames[macchina.stato] || escapeHtml(etichettaStatoMacchina(macchina.stato, { icone: true }))}</td>
+                <td>${escapeHtml(etichettaStatoMacchina(statoMacchinaMostrato(macchina.stato, (state && state.guasti) || [], macchina.id), { icone: true }))}</td>
                 <td>${contatoreHTML}</td>
                 <td>
                     ${macchina.prossimaManutenzione ? formattaData(macchina.prossimaManutenzione) : '-'}

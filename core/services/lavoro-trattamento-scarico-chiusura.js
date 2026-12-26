@@ -489,7 +489,12 @@ async function scaricaDirettoDaLavoro(lavoro, lavoroId) {
     await updateDocument('lavori', lavoroId, { magazzinoMovimentoIds: movimentoIds }, tenantId);
   }
 
-  return { eseguito: true, skipped: false, movimentoIds };
+  return {
+    eseguito: true,
+    skipped: false,
+    movimentoIds,
+    prodottiSottoSoglia: (esito && esito.prodottiSottoSoglia) || []
+  };
 }
 
 async function fallbackScaricoDirettoDaMiscela(lavoro, lavoroId, found) {
@@ -614,7 +619,12 @@ export async function scaricaMagazzinoSeTrattamentoChiuso(lavoro, opts = {}) {
       );
     }
 
-    return logEsitoScarico(lavoroId, { eseguito: true, skipped: false, movimentoIds });
+    return logEsitoScarico(lavoroId, {
+      eseguito: true,
+      skipped: false,
+      movimentoIds,
+      prodottiSottoSoglia: (esito && esito.prodottiSottoSoglia) || []
+    });
   } catch (err) {
     console.warn('[scarico-chiusura-lavoro] scarico:', err && err.message);
     try {
@@ -641,4 +651,72 @@ export async function scaricaMagazzinoSeTrattamentoChiuso(lavoro, opts = {}) {
     }
     return logEsitoScarico(lavoroId, esitoSkip('errore-scrittura'));
   }
+}
+
+/**
+ * Alla riapertura di un lavoro completato: storna gli scarichi automatici
+ * sul lavoro e sull'eventuale scheda trattamento collegata.
+ * @param {string} lavoroId
+ * @param {object|null|undefined} lavoroOriginale
+ * @returns {Promise<{ stornati: number, movimentoIds: string[] }>}
+ */
+export async function stornaScaricoMagazzinoSeLavoroRiaperto(lavoroId, lavoroOriginale) {
+  const id = String(lavoroId || (lavoroOriginale && lavoroOriginale.id) || '').trim();
+  if (!id) return { stornati: 0, movimentoIds: [] };
+
+  const tenantId = getCurrentTenantId();
+  let lavoro = lavoroOriginale && typeof lavoroOriginale === 'object' ? { ...lavoroOriginale } : {};
+  if (tenantId) {
+    try {
+      const fresco = await getDocumentData('lavori', id, tenantId);
+      if (fresco) lavoro = { ...lavoro, ...fresco, id };
+    } catch (err) {
+      console.warn('[scarico-chiusura-lavoro] rilettura lavoro per storno:', err && err.message);
+    }
+  }
+
+  const ids = new Set([
+    ...idsMovimentiLavoro(lavoro),
+    ...(await movimentiUscitaPerLavoro(id))
+  ]);
+
+  let found = null;
+  try {
+    found = await trovaTrattamentoCollegato(id);
+  } catch (err) {
+    console.warn('[scarico-chiusura-lavoro] scheda per storno:', err && err.message);
+  }
+  idsMovimenti(found && found.trattamento).forEach((movId) => ids.add(movId));
+
+  const movimentoIds = [...ids].filter(Boolean);
+  if (!movimentoIds.length) return { stornati: 0, movimentoIds: [] };
+
+  const { rimuoviMovimentiTrattamento } = await import('../../modules/magazzino/services/trattamento-scarico-magazzino-service.js');
+  await rimuoviMovimentiTrattamento(movimentoIds);
+
+  if (tenantId) {
+    try {
+      await updateDocument('lavori', id, {
+        magazzinoMovimentoIds: [],
+        movimentiMagazzinoIds: [],
+        magazzinoScaricoStornatoIl: new Date()
+      }, tenantId);
+    } catch (err) {
+      console.warn('[scarico-chiusura-lavoro] azzeramento movimenti lavoro:', err && err.message);
+    }
+    if (found && found.collectionPath && found.trattamentoId) {
+      try {
+        await updateDocument(
+          found.collectionPath,
+          found.trattamentoId,
+          { magazzinoMovimentoIds: [], magazzinoScaricoStornatoIl: new Date() },
+          tenantId
+        );
+      } catch (err) {
+        console.warn('[scarico-chiusura-lavoro] azzeramento movimenti scheda:', err && err.message);
+      }
+    }
+  }
+
+  return { stornati: movimentoIds.length, movimentoIds };
 }

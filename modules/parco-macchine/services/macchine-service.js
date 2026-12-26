@@ -450,6 +450,20 @@ export async function assegnaMacchina(macchinaId, operatoreId) {
  */
 export async function liberaMacchina(macchinaId) {
   try {
+    const tenantId = getCurrentTenantId();
+    const macchina = await getMacchina(macchinaId);
+    const statoAttuale = macchina && macchina.stato;
+    let guasti = [];
+    try {
+      guasti = (await getCollectionData('guasti', { tenantId })) || [];
+    } catch (err) {
+      console.warn('Guasti non letti in liberazione macchina:', err && err.message);
+    }
+    const { macchinaBloccataDaGuastoOStato } = await import('../../../core/services/guasto-ripristino.js');
+    if (macchinaBloccataDaGuastoOStato(statoAttuale, guasti, macchinaId)) {
+      await updateMacchina(macchinaId, { operatoreAssegnatoId: null });
+      return;
+    }
     await updateMacchina(macchinaId, {
       operatoreAssegnatoId: null,
       stato: 'disponibile'
