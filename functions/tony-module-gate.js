@@ -301,6 +301,7 @@ function filterAziendaByModuliAttivi(azienda, moduliAttivi, helpers) {
   if (!hasActiveModule(moduliAttivi, "manodopera")) {
     delete out.manodoperaGiorno;
     delete out.riepilogoLavoriOreGiorno;
+    delete out.riepilogoLavoriOreFonte;
     delete out.lavoriSospesiAperti;
   }
 

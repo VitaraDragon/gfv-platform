@@ -185,6 +185,16 @@ export class Prodotto extends Base {
   }
 
   /**
+   * Giacenza sotto zero, indipendente dalla soglia minima.
+   * I filtri UI restano su isSottoScortaMinima; briefing e Tony usano anche questo flag.
+   * @returns {boolean}
+   */
+  isGiacenzaNegativa() {
+    const g = Number(this.giacenza);
+    return Number.isFinite(g) && g < 0;
+  }
+
+  /**
    * Verifica se prodotto è attivo
    * @returns {boolean}
    */

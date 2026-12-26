@@ -31,11 +31,12 @@ async function tryTonyMultiBlockQuickReply(input) {
 
   const domandaMeteoVera = isTonyMeteoQuestion(message);
   const needsMeteo = domandaMeteoVera;
+  const prodottiCtx = (ctx.azienda && ctx.azienda.prodotti) || [];
   const needsMagazzino =
     domains.includes("magazzino") ||
-    isDomandaGiacenze(message) ||
+    isDomandaGiacenze(message, prodottiCtx) ||
     isDomandaSottoScorta(message) ||
-    /\b(scort|concime|giacenz)\b/i.test(normalizeItTony(message));
+    /\b(scort|concime|giacenz|sotto\s+zero|negativ)\b/i.test(normalizeItTony(message));
   const needsScadenze = domains.includes("scadenze") || /\bscaden/i.test(normalizeItTony(message));
 
   if (needsMeteo && meteoFns) {

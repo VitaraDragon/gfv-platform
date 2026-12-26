@@ -17,6 +17,20 @@ describe('dashboard-tony-briefing-text', () => {
     expect(r.summarySottoScorta).toContain('Glifosate');
   });
 
+  it('include i prodotti sotto zero anche con scorta minima assente o a zero', () => {
+    var r = buildSottoScortaBriefingFromProdotti([
+      { id: 'g1', nome: 'Gasolio Agricolo', scortaMinima: 0, giacenza: -3.699999999999997, attivo: true },
+      { id: 'c1', nome: 'Urea', scortaMinima: 10, giacenza: 2, attivo: true },
+      { id: 'ok', nome: 'Semente', scortaMinima: 0, giacenza: 12, attivo: true },
+    ]);
+    expect(r.count).toBe(2);
+    expect(r.summarySottoScorta).toMatch(/sotto zero/);
+    expect(r.summarySottoScorta).toContain('Gasolio Agricolo');
+    expect(r.summarySottoScorta).toContain('-3,7');
+    expect(r.summarySottoScorta).toContain('Urea');
+    expect(r.summarySottoScorta).not.toContain('Semente');
+  });
+
   it('buildGuastiApertiBriefingFromGuasti — macchina e generico', () => {
     var macchine = [{ id: 'm1', nome: 'Trattore T5' }];
     var r = buildGuastiApertiBriefingFromGuasti(

@@ -12,23 +12,41 @@ function normalizeItTony(s) {
     .trim();
 }
 
+const CATEGORIE_PRODOTTO_ALIAS = [
+  { keys: ["carburante", "carburanti"], re: /\b(carburant\w*|gasolio|benzina|diesel)\b/ },
+  { keys: ["fertilizzanti", "concimi", "concime"], re: /\b(concim\w*|fertilizz\w*)\b/ },
+  { keys: ["fitofarmaci", "fitofarmaco"], re: /\b(fitofarmac\w*|agrofarmac\w*)\b/ },
+  { keys: ["sementi", "semente"], re: /\b(sement\w*)\b/ },
+  { keys: ["ricambi", "ricambio"], re: /\b(ricamb\w*)\b/ },
+  { keys: ["materiale_impianto", "materiale impianto"], re: /\bmateriale\s+(da\s+)?impianto\b/ },
+];
+
 function isDomandaSottoScorta(message) {
   const m = normalizeItTony(message);
-  return /\b(sotto\s*scorta|sotto\s+soglia|scorte\s+basse|scorte\s+minime|da\s+riordin|in\s+esaurimento|esaurit)/.test(m);
-}
-
-function isDomandaGiacenze(message) {
-  const m = normalizeItTony(message);
   if (!m) return false;
-  if (/giacenz/.test(m)) return true;
-  if (/quanto\s+(ne\s+)?(ho|abbiamo|resta|rimane)\s+(di|del|della|dei|degli|delle)/.test(m)) return true;
-  if (/scorte\s+(di|del|della)\s+\w+/.test(m) && !isDomandaSottoScorta(message)) return true;
+  if (/\b(sotto\s*scorta|sotto\s+soglia|scorte\s+basse|scorte\s+minime|da\s+riordin|in\s+esaurimento)\b/.test(m)) {
+    return true;
+  }
+  if (/\b(sotto\s+zero|a\s+zero)\b/.test(m)) return true;
+  if (/\bscort\w*\s+negativ/.test(m) || /\bgiacenz\w*\s+negativ/.test(m)) return true;
+  if (/\b(esaurit\w*|finit\w*)\b/.test(m) && /\b(prodott|scort|giacenz|magazzin|rimast)\b/.test(m)) {
+    return true;
+  }
+  if (/\b(esaurit\w*|finit\w*)\b/.test(m) && !/\b(lavor|ore|giorn)\b/.test(m)) return true;
+  if (/\bnegativ\w*\b/.test(m) && /\b(prodott|scort|giacenz|magazzin)\b/.test(m)) return true;
   return false;
 }
 
-function isDomandaGiacenzeGenerali(message) {
-  const m = normalizeItTony(message);
-  return /\bgiacenz\w*\s+general/.test(m) || /\b(tutte le giacenze|giacenze in magazzino|giacenze dei prodotti)\b/.test(m);
+function messaggioEsclusoDaGiacenze(m) {
+  return /\b(lavor\w*|ore|ettar\w*|operai|preventiv\w*|tariff\w*|guast\w*|affitt\w*|scadenz\w*)\b/.test(m);
+}
+
+function messaggioHaSegnaleGiacenza(m) {
+  return (
+    /giacenz/.test(m) ||
+    /\b(abbiamo|ci sono|rimane|resta|rimasto|rimasti|rimasta|rimaste|in magazzino)\b/.test(m) ||
+    /\bscorte\s+(di|del|della|dei|degli|delle)\b/.test(m)
+  );
 }
 
 function prodottiAttivi(prodotti) {
@@ -39,13 +57,83 @@ function nomeProdotto(p) {
   return String((p && (p.nome || p.codice || p.id)) || "").trim();
 }
 
+function categoriaProdotto(p) {
+  return normalizeItTony((p && (p.categoria || p.categoriaNome)) || "");
+}
+
+function trovaProdottiPerCategoria(message, prodotti) {
+  const msg = normalizeItTony(message);
+  if (!msg) return [];
+  const list = prodottiAttivi(prodotti);
+  const hits = [];
+  const seen = new Set();
+  CATEGORIE_PRODOTTO_ALIAS.forEach((alias) => {
+    if (!alias.re.test(msg)) return;
+    list.forEach((p) => {
+      const cat = categoriaProdotto(p);
+      const nome = normalizeItTony(nomeProdotto(p));
+      const catHit = alias.keys.some((k) => cat === k || cat.indexOf(k) >= 0);
+      const nomeHit = alias.re.test(nome);
+      if (!catHit && !nomeHit) return;
+      const id = p.id || nome;
+      if (seen.has(id)) return;
+      seen.add(id);
+      hits.push(p);
+    });
+  });
+  list.forEach((p) => {
+    const cat = categoriaProdotto(p);
+    if (!cat || cat.length < 4) return;
+    if (msg.indexOf(cat) < 0) return;
+    const id = p.id || normalizeItTony(nomeProdotto(p));
+    if (seen.has(id)) return;
+    seen.add(id);
+    hits.push(p);
+  });
+  return hits;
+}
+
+function messaggioNominaCatalogo(message, prodotti) {
+  const nominati = trovaProdottiNominati(message, prodotti);
+  if (nominati.trovati.length) return true;
+  return trovaProdottiPerCategoria(message, prodotti).length > 0;
+}
+
+function isDomandaGiacenze(message, prodotti) {
+  const m = normalizeItTony(message);
+  if (!m) return false;
+  if (isDomandaSottoScorta(message) && !/giacenz/.test(m) && !/\bquant[oaie]\b/.test(m)) {
+    return false;
+  }
+  if (/giacenz/.test(m) && !/\bnegativ/.test(m)) return true;
+  if (/quanto\s+(ne\s+)?(ho|abbiamo|resta|rimane)\s+(di|del|della|dei|degli|delle)/.test(m)) return true;
+  if (/scorte\s+(di|del|della)\s+\w+/.test(m) && !isDomandaSottoScorta(message)) return true;
+  if (/\bquant[oaie]\b/.test(m) && messaggioHaSegnaleGiacenza(m) && !messaggioEsclusoDaGiacenze(m)) {
+    return true;
+  }
+  if (/\bquant[oaie]\b/.test(m) && messaggioNominaCatalogo(message, prodotti) && !messaggioEsclusoDaGiacenze(m)) {
+    return true;
+  }
+  if (messaggioNominaCatalogo(message, prodotti) && messaggioHaSegnaleGiacenza(m) && !isDomandaSottoScorta(message)) {
+    return true;
+  }
+  return false;
+}
+
+function isDomandaGiacenzeGenerali(message) {
+  const m = normalizeItTony(message);
+  return /\bgiacenz\w*\s+general/.test(m) || /\b(tutte le giacenze|giacenze in magazzino|giacenze dei prodotti)\b/.test(m);
+}
+
 function formatGiacenzaNumero(val) {
   if (val == null || val === "") return "non indicata";
   const n = Number(val);
   if (!Number.isFinite(n)) return String(val);
-  const rounded = Math.round((n + Number.EPSILON) * 1000) / 1000;
+  let rounded = Math.round(n * 1000) / 1000;
+  if (!Number.isFinite(rounded) || Object.is(rounded, -0) || Math.abs(rounded) < 0.0005) rounded = 0;
   if (Math.abs(rounded - Math.round(rounded)) < 1e-9) return String(Math.round(rounded));
-  return String(rounded).replace(".", ",");
+  const fixed = rounded.toFixed(3).replace(/0+$/, "").replace(/\.$/, "");
+  return fixed.replace(".", ",");
 }
 
 function formatRigaGiacenza(p) {
@@ -99,6 +187,12 @@ function trovaProdottiNominati(message, prodotti) {
     });
   }
 
+  if (!trovati.length) {
+    trovaProdottiPerCategoria(message, prodotti).forEach((p) => {
+      trovati.push(p);
+    });
+  }
+
   return { trovati, mancanti };
 }
 
@@ -111,25 +205,138 @@ function formatElencoGiacenze(list) {
   return text + ".";
 }
 
+function numeroGiacenza(p) {
+  const gRaw = p && p.giacenza;
+  if (gRaw == null || gRaw === "") return null;
+  const g = Number(gRaw);
+  return Number.isFinite(g) ? g : null;
+}
+
+function sogliaMinimaProdotto(p) {
+  const smRaw = p && (p.scortaMinima != null ? p.scortaMinima : p.sogliaMinima);
+  if (smRaw == null || smRaw === "") return NaN;
+  return Number(smRaw);
+}
+
+function isGiacenzaNegativaVal(g) {
+  return g != null && Number.isFinite(g) && g < 0;
+}
+
+function isSottoScortaMinimaVal(g, sm) {
+  if (!Number.isFinite(sm) || sm <= 0) return false;
+  return g == null || !Number.isFinite(g) || g < sm;
+}
+
+/**
+ * Prodotti anomali: giacenza sotto zero (sempre) e sotto scorta minima, senza duplicati.
+ * Un prodotto sotto zero compare solo nel gruppo «sotto zero».
+ */
+function classificaAnomalieScorte(prodotti) {
+  const sottoZero = [];
+  const sottoScorta = [];
+  (Array.isArray(prodotti) ? prodotti : []).forEach((p) => {
+    if (!p || p.attivo === false) return;
+    const g = numeroGiacenza(p);
+    const sm = sogliaMinimaProdotto(p);
+    const nome = String(p.nome || p.codice || p.id || "").trim() || String(p.id || "Prodotto");
+    const row = {
+      id: p.id,
+      nome,
+      giacenza: g,
+      sogliaMinima: Number.isFinite(sm) && sm > 0 ? sm : null,
+      unitaMisura: p.unitaMisura != null ? String(p.unitaMisura) : "",
+    };
+    if (isGiacenzaNegativaVal(g)) {
+      row.tipoAnomalia = "sotto_zero";
+      sottoZero.push(row);
+      return;
+    }
+    if (isSottoScortaMinimaVal(g, sm)) {
+      row.tipoAnomalia = "sotto_scorta";
+      sottoScorta.push(row);
+    }
+  });
+  return { sottoZero, sottoScorta, tutti: sottoZero.concat(sottoScorta) };
+}
+
+function formatRigaAnomalia(p) {
+  const nome = p.nome || "Prodotto";
+  const giac = formatGiacenzaNumero(p.giacenza);
+  const unita = p.unitaMisura ? " " + String(p.unitaMisura).trim() : "";
+  if (p.tipoAnomalia === "sotto_zero" || (p.giacenza != null && Number(p.giacenza) < 0)) {
+    return `${nome} (${giac}${unita})`;
+  }
+  const sog = p.sogliaMinima != null ? formatGiacenzaNumero(p.sogliaMinima) : "—";
+  return `${nome} (giacenza ${giac}${unita}, soglia ${sog})`;
+}
+
+function buildSummarySottoScortaFromProdotti(prodotti) {
+  const { sottoZero, sottoScorta, tutti } = classificaAnomalieScorte(prodotti);
+  if (!tutti.length) {
+    return {
+      summarySottoScorta:
+        "Nessun prodotto sotto scorta tra quelli con soglia minima impostata (giacenza inferiore alla soglia).",
+      prodottiSottoScorta: [],
+    };
+  }
+  const parti = [];
+  if (sottoZero.length) {
+    const nomi = sottoZero.slice(0, 12).map(formatRigaAnomalia);
+    const more = sottoZero.length > 12 ? ` (+${sottoZero.length - 12} altri)` : "";
+    parti.push(
+      (sottoZero.length === 1 ? "1 prodotto sotto zero: " : sottoZero.length + " prodotti sotto zero: ") +
+        nomi.join(", ") +
+        more
+    );
+  }
+  if (sottoScorta.length) {
+    const nomi = sottoScorta.slice(0, 12).map((x) => x.nome);
+    const more = sottoScorta.length > 12 ? ` (+${sottoScorta.length - 12} altri)` : "";
+    parti.push(
+      (sottoScorta.length === 1 ? "1 prodotto sotto scorta: " : sottoScorta.length + " prodotti sotto scorta: ") +
+        nomi.join(", ") +
+        more
+    );
+  }
+  return {
+    summarySottoScorta: parti.join(". ") + ".",
+    prodottiSottoScorta: tutti,
+  };
+}
+
 function formatNotaSottoScorta(azienda) {
   const a = azienda || {};
   const summary = typeof a.summarySottoScorta === "string" ? a.summarySottoScorta.trim() : "";
   if (summary) return summary;
   const det = Array.isArray(a.prodottiSottoScorta) ? a.prodottiSottoScorta : [];
   if (!det.length) {
+    const rebuilt = Array.isArray(a.prodotti) ? buildSummarySottoScortaFromProdotti(a.prodotti) : null;
+    if (rebuilt && rebuilt.prodottiSottoScorta.length) return rebuilt.summarySottoScorta;
     return "Nessun prodotto sotto scorta tra quelli con soglia minima impostata (giacenza inferiore alla soglia).";
+  }
+  const classified = classificaAnomalieScorte(det);
+  if (classified.tutti.length) {
+    return buildSummarySottoScortaFromProdotti(
+      classified.tutti.map((p) =>
+        Object.assign({}, p, {
+          scortaMinima: p.sogliaMinima,
+          attivo: true,
+        })
+      )
+    ).summarySottoScorta;
   }
   const lines = det.slice(0, 8).map((p) => {
     const nome = p.nome || p.codice || "Prodotto";
-    const giac = p.giacenza != null ? p.giacenza : "?";
-    const sog = p.sogliaMinima != null ? p.sogliaMinima : p.scortaMinima;
-    return `${nome}: giacenza ${giac}, soglia ${sog != null ? sog : "—"}`;
+    const giac = formatGiacenzaNumero(p.giacenza);
+    const sogRaw = p.sogliaMinima != null ? p.sogliaMinima : p.scortaMinima;
+    const sog = sogRaw != null ? formatGiacenzaNumero(sogRaw) : "—";
+    return `${nome}: giacenza ${giac}, soglia ${sog}`;
   });
   return `${det.length} prodotti sotto scorta: ${lines.join("; ")}${det.length > 8 ? "…" : ""}.`;
 }
 
 function formatGiacenzeProdottiReply(message, prodotti, azienda) {
-  const soloSottoScorta = isDomandaSottoScorta(message) && !isDomandaGiacenze(message);
+  const soloSottoScorta = isDomandaSottoScorta(message) && !isDomandaGiacenze(message, prodotti);
   if (soloSottoScorta) return null;
 
   const list = prodottiAttivi(prodotti);
@@ -146,12 +353,12 @@ function formatGiacenzeProdottiReply(message, prodotti, azienda) {
     if (isDomandaGiacenzeGenerali(message) && list.length) {
       parti.push(formatElencoGiacenze(list));
     }
-  } else if (isDomandaGiacenze(message) || !isDomandaSottoScorta(message)) {
+  } else if (isDomandaGiacenze(message, list) || !isDomandaSottoScorta(message)) {
     parti.push(formatElencoGiacenze(list));
   }
 
   if (isDomandaSottoScorta(message)) {
-    parti.push(formatNotaSottoScorta(azienda || { prodottiSottoScorta: [], summarySottoScorta: "" }));
+    parti.push(formatNotaSottoScorta(azienda || { prodottiSottoScorta: [], summarySottoScorta: "", prodotti: list }));
   }
 
   const text = parti.filter(Boolean).join(" ").trim();
@@ -164,7 +371,11 @@ module.exports = {
   isDomandaGiacenze,
   isDomandaGiacenzeGenerali,
   trovaProdottiNominati,
+  trovaProdottiPerCategoria,
   formatGiacenzeProdottiReply,
   formatRigaGiacenza,
   formatNotaSottoScorta,
+  formatGiacenzaNumero,
+  classificaAnomalieScorte,
+  buildSummarySottoScortaFromProdotti,
 };
