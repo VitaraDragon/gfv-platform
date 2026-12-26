@@ -475,4 +475,135 @@ describe('chiusura padre anche da completa rapido e Diario', () => {
     expect(diario).toContain('completaLavoroSospesoOrigineDaRipresa');
     expect(diario).toContain('lavoroOriginale?.ripresaDaLavoroId');
   });
+
+  it('approvazione e Modifica chiudono il lavoro sospeso di origine', () => {
+    const src = readFileSync(join(process.cwd(), 'core/admin/js/gestione-lavori-events.js'), 'utf8');
+    expect(src).toContain('completaLavoroSospesoOrigineDaRipresa');
+    const approvazione = src.slice(src.indexOf('export async function approvaLavoro'));
+    expect(approvazione).toContain('completaLavoroSospesoOrigineDaRipresa');
+  });
+});
+
+function miscelaDue(prodotti) {
+  return { prodotti };
+}
+
+async function chiudiRipresaEPadre({ padreId, ripresaId, padre, ripresa }) {
+  store.set(key('lavori', padreId), padre);
+  store.set(key('lavori', ripresaId), ripresa);
+  const scaricoRipresa = await scaricaMagazzinoSeTrattamentoChiuso({
+    id: ripresaId,
+    ...store.get(key('lavori', ripresaId))
+  });
+  expect(scaricoRipresa.eseguito).toBe(true);
+  const chiusura = await completaLavoroSospesoOrigineDaRipresa(
+    { id: ripresaId, ripresaDaLavoroId: padreId, stato: 'completato' },
+    { tenantId: 't1', ripresaStato: 'completato', isParziale: false }
+  );
+  return chiusura;
+}
+
+describe('padre come lo salva Lavoro.toFirestore: zeri assenti', () => {
+  it('trattamento a 0% senza percentuale né superficie lavorata: solo 2 uscite dalla ripresa', async () => {
+    const chiusura = await chiudiRipresaEPadre({
+      padreId: 'padre-fs-tratt',
+      ripresaId: 'rip-fs-tratt',
+      padre: {
+        tipoLavoro: 'Trattamento insetticida',
+        terrenoId: 'ter1',
+        stato: 'sospeso',
+        miscelaPrevista: miscelaDue([
+          { prodottoId: 'poltiglia', nome: 'POLTIGLIA BORDOLESE', dosePerEttaro: 5 },
+          { prodottoId: 'karate', nome: 'KARATE ZEON 1.5', dosePerEttaro: 1 }
+        ])
+      },
+      ripresa: {
+        tipoLavoro: 'Trattamento insetticida',
+        terrenoId: 'ter1',
+        stato: 'completato',
+        ripresaDaLavoroId: 'padre-fs-tratt',
+        superficieRipresaHa: 10,
+        miscelaPrevista: miscelaDue([
+          { prodottoId: 'poltiglia', nome: 'POLTIGLIA BORDOLESE', dosePerEttaro: 5, quantita: 50 },
+          { prodottoId: 'karate', nome: 'KARATE ZEON 1.5', dosePerEttaro: 1, quantita: 10 }
+        ])
+      }
+    });
+    expect(chiusura.updated).toBe(true);
+    expect(chiusura.scaricoMagazzino.motivo).toBe('niente-superficie-eseguita');
+    expect(store.get(key('lavori', 'padre-fs-tratt')).superficieEseguitaPrimaRipresa).toBe(0);
+    expect(giacenza('poltiglia')).toBe(30);
+    expect(giacenza('karate')).toBe(30);
+    expect(movimentiUscita()).toHaveLength(2);
+    expect(movimentiUscita().every((m) => m.lavoroId === 'rip-fs-tratt')).toBe(true);
+  });
+
+  it('concimazione a 0% senza percentuale né superficie lavorata: solo 2 uscite dalla ripresa', async () => {
+    const chiusura = await chiudiRipresaEPadre({
+      padreId: 'padre-fs-conc',
+      ripresaId: 'rip-fs-conc',
+      padre: {
+        tipoLavoro: 'Concimazione minerale',
+        terrenoId: 'ter1',
+        stato: 'sospeso',
+        miscelaPrevista: miscelaDue([
+          { prodottoId: 'nitrato', nome: 'NITRATO AMMONICO 27%', dosePerEttaro: 2 },
+          { prodottoId: 'urea', nome: 'UREA 46%', dosePerEttaro: 1.5 }
+        ])
+      },
+      ripresa: {
+        tipoLavoro: 'Concimazione minerale',
+        terrenoId: 'ter1',
+        stato: 'completato',
+        ripresaDaLavoroId: 'padre-fs-conc',
+        superficieRipresaHa: 10,
+        miscelaPrevista: miscelaDue([
+          { prodottoId: 'nitrato', nome: 'NITRATO AMMONICO 27%', dosePerEttaro: 2, quantita: 20 },
+          { prodottoId: 'urea', nome: 'UREA 46%', dosePerEttaro: 1.5, quantita: 15 }
+        ])
+      }
+    });
+    expect(chiusura.scaricoMagazzino.motivo).toBe('niente-superficie-eseguita');
+    expect(giacenza('nitrato')).toBe(180);
+    expect(giacenza('urea')).toBe(135);
+    expect(movimentiUscita()).toHaveLength(2);
+    expect(movimentiUscita().every((m) => m.lavoroId === 'rip-fs-conc')).toBe(true);
+  });
+
+  it('padre parziale con sola percentuale pre-chiusura scarica solo la quota svolta', async () => {
+    store.set(key('lavori', 'padre-perc'), {
+      tipoLavoro: 'Trattamento insetticida',
+      terrenoId: 'ter1',
+      stato: 'sospeso',
+      percentualeCompletamento: 40,
+      miscelaPrevista: miscelaDue([
+        { prodottoId: 'poltiglia', nome: 'POLTIGLIA BORDOLESE', dosePerEttaro: 5 },
+        { prodottoId: 'karate', nome: 'KARATE ZEON 1.5', dosePerEttaro: 1 }
+      ])
+    });
+    store.set(key('lavori', 'rip-perc'), {
+      tipoLavoro: 'Trattamento insetticida',
+      terrenoId: 'ter1',
+      stato: 'completato',
+      ripresaDaLavoroId: 'padre-perc',
+      superficieRipresaHa: 6,
+      miscelaPrevista: miscelaDue([
+        { prodottoId: 'poltiglia', nome: 'POLTIGLIA BORDOLESE', dosePerEttaro: 5, quantita: 30 },
+        { prodottoId: 'karate', nome: 'KARATE ZEON 1.5', dosePerEttaro: 1, quantita: 6 }
+      ])
+    });
+
+    await scaricaMagazzinoSeTrattamentoChiuso({ id: 'rip-perc', ...store.get(key('lavori', 'rip-perc')) });
+    expect(giacenza('poltiglia')).toBe(50);
+    expect(giacenza('karate')).toBe(34);
+
+    await completaLavoroSospesoOrigineDaRipresa(
+      { id: 'rip-perc', ripresaDaLavoroId: 'padre-perc', stato: 'completato' },
+      { tenantId: 't1', ripresaStato: 'completato', isParziale: false }
+    );
+    expect(store.get(key('lavori', 'padre-perc')).superficieEseguitaPrimaRipresa).toBe(4);
+    expect(giacenza('poltiglia')).toBe(30);
+    expect(giacenza('karate')).toBe(30);
+    expect(movimentiUscita()).toHaveLength(4);
+  });
 });
