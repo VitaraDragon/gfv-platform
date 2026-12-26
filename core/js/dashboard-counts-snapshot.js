@@ -3,11 +3,11 @@
  * @module core/js/dashboard-counts-snapshot
  */
 
-import { parseLavoroDataInizio } from '../services/manodopera-lavori-scope.js?v=2026-10-17b';
+import { parseLavoroDataInizio } from '../services/manodopera-lavori-scope.js';
 import {
     calcolaAlertAffitto,
     countOreDaValidareFromLavoriDocs,
-} from './dashboard-data.js?v=2026-10-20a';
+} from './dashboard-data.js';
 import { isLavoroAutonomo, isLavoroSquadra } from '../services/manodopera-ore-validazione-scope.js';
 import { leggiCollezioneTenantCondivisa, azzeraLettureCondivise } from './dashboard-letture-condivise.js';
 import {

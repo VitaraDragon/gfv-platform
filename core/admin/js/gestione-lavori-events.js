@@ -29,7 +29,7 @@ import {
     trovaTerrenoPerId,
     confermaMezziInUsoAlSalvataggioLavoro,
     refreshAvvisoMezzoInUsoLavoro
-} from './gestione-lavori-controller.js?v=2026-12-25b';
+} from './gestione-lavori-controller.js';
 import {
     isLavoroSolaLettura,
     MESSAGGIO_SOLA_LETTURA,
@@ -172,9 +172,6 @@ async function aggiornaPadreInListaDopoRipresa(lavoriList, chiusuraOrigine) {
     });
     if (typeof window !== 'undefined' && typeof window.applyFilters === 'function') {
         window.applyFilters();
-    }
-    if (typeof window !== 'undefined' && typeof window.renderLavori === 'function') {
-        window.renderLavori();
     }
 }
 
@@ -2901,6 +2898,10 @@ export async function salvaLavoroCorpo(
             aggiornatoIl: serverTimestamp(),
             pianificazioneId: pianificazioneId || null // Collegamento a pianificazione impianto
         };
+        if (nuovoStato === 'completato') {
+            lavoroData.completamentoParziale = false;
+            lavoroData.percentualeCompletamento = 100;
+        }
         Object.assign(lavoroData, campiVolumeIrrigazione({
             tipoLavoro,
             valore: volumeIrrigazioneValore,
@@ -3453,6 +3454,7 @@ export async function completaLavoroRapido(
         const patch = {
             stato: 'completato',
             percentualeCompletamento: 100,
+            completamentoParziale: false,
             ...patchRipresa,
             completatoIl: serverTimestamp(),
             aggiornatoIl: serverTimestamp(),
@@ -3461,6 +3463,7 @@ export async function completaLavoroRapido(
         await updateDoc(lavoroRef, patch);
         lavoro.stato = 'completato';
         lavoro.percentualeCompletamento = 100;
+        lavoro.completamentoParziale = false;
         if (patch.superficieTotaleLavorata != null) lavoro.superficieTotaleLavorata = patch.superficieTotaleLavorata;
         if (patch.superficieRimanente != null) lavoro.superficieRimanente = patch.superficieRimanente;
         if (patch.superficieRipresaHa != null) lavoro.superficieRipresaHa = patch.superficieRipresaHa;

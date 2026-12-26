@@ -24,7 +24,7 @@ import { formatPosizioneRilevamentoCompactHtml } from './geo-capture.js';
 import {
     ETICHETTA_COMPLETATO_SENZA_ZONE,
     lavoroCompletatoSenzaZone
-} from './lavoro-progresso-display.js?v=2026-10-20a';
+} from './lavoro-progresso-display.js';
 import {
     applyFiltriTipiPerColtura,
     coltureDisponibiliPerCategoria,

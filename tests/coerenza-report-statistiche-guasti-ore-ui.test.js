@@ -44,7 +44,7 @@ import {
   filtraLavoriCorrentiSegnalazioneGuasto,
   isLavoroCorrenteSegnalazioneGuasto
 } from '../core/js/lavoro-corrente-guasto.js';
-import { lavoroSelezionabilePerOre } from '../core/services/ore-lavoro-selezionabile.js?v=2026-10-16a';
+import { lavoroSelezionabilePerOre } from '../core/services/ore-lavoro-selezionabile.js';
 import '../core/services/manodopera-lavori-scope.js';
 import { assertGiornoOreAmmesso } from '../core/services/ore-service.js';
 import { t } from '../core/services/field-ui-i18n.js';

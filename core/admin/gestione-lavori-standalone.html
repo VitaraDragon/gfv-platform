@@ -1772,7 +1772,7 @@
             applyAssegnazioneToLavoroForm as applyAssegnazioneToLavoroFormModule,
             loadDettaglioOverview as loadDettaglioOverviewModule,
             loadDettaglioOre as loadDettaglioOreModule
-        } from './js/gestione-lavori-controller.js?v=2026-12-25b';
+        } from './js/gestione-lavori-controller.js';
 
         import { resolveLavoroCascadeParents } from '../js/lavoro-cascade-filters.js';
 
@@ -1794,7 +1794,7 @@
             aggiornaListaZone as aggiornaListaZoneModule,
             aggiornaInfoZone as aggiornaInfoZoneModule,
             mostraTutteLeZone as mostraTutteLeZoneModule
-        } from './js/gestione-lavori-maps.js?v=2026-10-20a';
+        } from './js/gestione-lavori-maps.js';
 
         import {
             setupTipoAssegnazioneHandlers as setupTipoAssegnazioneHandlersModule,
@@ -1822,7 +1822,7 @@
             handleSalvaTipoLavoro as handleSalvaTipoLavoroModule,
             syncLavoroSospensioneFields as syncLavoroSospensioneFieldsModule,
             completaLavoroRapido as completaLavoroRapidoModule
-        } from './js/gestione-lavori-events.js?v=2026-12-25c';
+        } from './js/gestione-lavori-events.js';
 
         import {
             initGestioneLavoriAssenzeUi,
@@ -4364,7 +4364,7 @@
     </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../service-worker.js';

@@ -165,14 +165,14 @@ function quantitaPerLavoro(lavoroId) {
     .sort((a, b) => a - b);
 }
 
-function seedScenario({ padrePerc = 46, padreHa = 0.3, ripresaHa = 0.35, senzaQuota = false } = {}) {
+function seedScenario({ padrePerc = 46, padreHa = 0.3, ripresaHa = 0.35, senzaQuota = false, tipoLavoro = 'Concimazione minerale', completamentoParziale = false } = {}) {
   store.set(key('tenants', 't1'), { modules: ['magazzino', 'trattamenti', 'orticole'], moduleTrials: {} });
   store.set(key('prodotti', 'nitrato'), { nome: 'NITRATO', unitaMisura: 'kg', giacenza: 200, attivo: true });
   store.set(key('prodotti', 'urea'), { nome: 'UREA', unitaMisura: 'kg', giacenza: 150, attivo: true });
   store.set(key('terreni', 'orto-zucchine'), { nome: 'Orto Nord Zucchine', superficie: 0.65 });
   store.set(key('lavori', 'padre'), {
-    nome: 'Concimazione minerale',
-    tipoLavoro: 'Concimazione minerale',
+    nome: tipoLavoro,
+    tipoLavoro,
     terrenoId: 'orto-zucchine',
     stato: 'sospeso',
     dataInizio: '2026-12-20',
@@ -182,8 +182,8 @@ function seedScenario({ padrePerc = 46, padreHa = 0.3, ripresaHa = 0.35, senzaQu
     miscelaPrevista: miscelaPadre
   });
   const ripresa = {
-    nome: 'Concimazione minerale (ripresa)',
-    tipoLavoro: 'Concimazione minerale',
+    nome: tipoLavoro + ' (ripresa)',
+    tipoLavoro,
     terrenoId: 'orto-zucchine',
     stato: 'in_corso',
     dataInizio: '2026-12-22',
@@ -192,6 +192,7 @@ function seedScenario({ padrePerc = 46, padreHa = 0.3, ripresaHa = 0.35, senzaQu
     miscelaPrevista: miscelaRipresa
   };
   if (!senzaQuota) ripresa.superficieRipresaHa = ripresaHa;
+  if (completamentoParziale) ripresa.completamentoParziale = true;
   store.set(key('lavori', 'rip'), ripresa);
   return [
     { id: 'padre', ...store.get(key('lavori', 'padre')) },
@@ -373,6 +374,24 @@ describe('approvaLavoro e chiusura unificata Modifica/Diario', () => {
     });
     assertScaricoPadreERipresa();
     expect(lavoriList.find((l) => l.id === 'padre').stato).toBe('completato');
+  });
+});
+
+describe('ripresa con completamentoParziale residuo', () => {
+  it.each(['Concimazione minerale', 'Trattamento'])('%s: completaLavoroRapido azzera il flag, chiude il padre e scarica una sola volta', async (tipoLavoro) => {
+    const lavoriList = seedScenario({ tipoLavoro, completamentoParziale: true });
+    lavoriList[1].completamentoParziale = true;
+    const { completaLavoroRapido } = await import('../core/admin/js/gestione-lavori-events.js');
+    await completaLavoroRapido('rip', lavoriList, 't1', {}, { id: 'mgr1' }, async () => {});
+    expect(store.get(key('lavori', 'rip')).completamentoParziale).toBe(false);
+    expect(lavoriList.find((l) => l.id === 'rip').completamentoParziale).toBe(false);
+    assertScaricoPadreERipresa();
+    const padre = lavoriList.find((l) => l.id === 'padre');
+    expect(padre.stato).toBe('completato');
+    expect(window.applyFilters).toHaveBeenCalled();
+    const movimentiPrima = movimentiUscita().length;
+    await completaLavoroRapido('rip', lavoriList, 't1', {}, { id: 'mgr1' }, async () => {});
+    expect(movimentiUscita()).toHaveLength(movimentiPrima);
   });
 });
 

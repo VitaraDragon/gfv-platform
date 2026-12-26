@@ -736,7 +736,7 @@
                 }
 
                 try {
-                    const { CHIAVE_RIMBALZI_INGRESSO } = await import('../js/tony/tony-ingresso-login.js?v=2026-11-03b');
+                    const { CHIAVE_RIMBALZI_INGRESSO } = await import('../js/tony/tony-ingresso-login.js');
                     sessionStorage.removeItem(CHIAVE_RIMBALZI_INGRESSO);
                 } catch (rimbalziErr) {
                     try { sessionStorage.removeItem('gfv_workspace_rimbalzi'); } catch (e2) { /* ignore */ }
@@ -905,7 +905,7 @@
     
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

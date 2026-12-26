@@ -5,7 +5,7 @@
  */
 
 import { STATI_GUASTO_CHIUSI } from '../services/guasto-stati.js';
-import { fraseConteggio } from '../../shared/js/plurale-it.js';
+import { fraseConteggio, fraseAltriEccedenti } from '../../shared/js/plurale-it.js';
 import { etichettaGravitaGuasto } from '../../shared/js/etichetta-gravita-guasto.js';
 import {
     filtroGravitaGuastiDaMessaggio,
@@ -62,7 +62,7 @@ export function buildSottoScortaBriefingFromProdotti(prodottiDocsOrRows) {
     const parti = [];
     if (sottoZero.length) {
         const names = sottoZero.slice(0, 12);
-        const more = sottoZero.length > 12 ? ' (+ altri ' + (sottoZero.length - 12) + ')' : '';
+        const more = sottoZero.length > 12 ? ' (+ ' + fraseAltriEccedenti(sottoZero.length - 12) + ')' : '';
         parti.push(
             sottoZero.length +
             ' prodott' +
@@ -74,7 +74,7 @@ export function buildSottoScortaBriefingFromProdotti(prodottiDocsOrRows) {
     }
     if (sottoScorta.length) {
         const names = sottoScorta.slice(0, 12);
-        const more = sottoScorta.length > 12 ? ' (+ altri ' + (sottoScorta.length - 12) + ')' : '';
+        const more = sottoScorta.length > 12 ? ' (+ ' + fraseAltriEccedenti(sottoScorta.length - 12) + ')' : '';
         parti.push(
             sottoScorta.length +
             ' prodott' +
@@ -180,7 +180,7 @@ export function buildGuastiApertiBriefingFromGuasti(guastiDocsOrRows, macchineLi
     var text =
         aperti.length === 1 ? 'C\'è 1 guasto aperto' : 'Ci sono ' + aperti.length + ' guasti aperti';
     text += ': ' + lines.join('; ');
-    if (aperti.length > 6) text += '; e altri ' + (aperti.length - 6) + '.';
+    if (aperti.length > 6) text += '; e ' + fraseAltriEccedenti(aperti.length - 6) + '.';
     else text += '.';
 
     return { count: aperti.length, summaryGuasti: text, elenco: elenco };
@@ -220,7 +220,7 @@ export function formatDashboardGuastiReply(briefing, message) {
                 ? 'C\'è 1 guasto' + gravS + ' aperto'
                 : 'Ci sono ' + n + ' guasti' + gravP + ' aperti';
         testo += ': ' + lines.join('; ');
-        if (n > 6) testo += '; e altri ' + (n - 6) + '.';
+        if (n > 6) testo += '; e ' + fraseAltriEccedenti(n - 6) + '.';
         else testo += '.';
         return testo;
     }
@@ -312,7 +312,7 @@ export function buildScadenzeUrgentiBriefingFromMacchine(macchineDocsOrRows) {
     }
 
     const shown = items.slice(0, 8);
-    const more = items.length > 8 ? ' (+ altri ' + (items.length - 8) + ')' : '';
+    const more = items.length > 8 ? ' (+ ' + fraseAltriEccedenti(items.length - 8, 'f') + ')' : '';
     return {
         count: items.length,
         summaryScadenze:

@@ -3,6 +3,8 @@
  * Nessun Firebase: getGuastiAperti in index.js legge Firestore e passa i documenti qui.
  */
 
+const { fraseAltriEccedenti } = require("./plurale-it");
+
 const GUASTI_CAMPI_TONY = Object.freeze([
   "macchinaId",
   "attrezzoId",
@@ -309,7 +311,8 @@ function formatGuastiAperti(guasti, message, filtriOpt) {
   });
   let text = intestazioneGuasti(n, filtroTipo, filtroGravita, filtroStato);
   text += ": " + lines.join("; ");
-  if (n > 5) text += `; e altri ${n - 5}.`;
+  const genereCoda = filtroTipo === "generici" || filtroTipo === "tutti" ? "f" : "m";
+  if (n > 5) text += `; e ${fraseAltriEccedenti(n - 5, genereCoda)}.`;
   else text += ".";
   return text;
 }

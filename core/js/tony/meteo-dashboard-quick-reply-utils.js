@@ -1,6 +1,6 @@
 /** Pure helpers — testabili senza Firebase. */
 
-import { isTonyMainDashboardPath } from './engine.js?v=2026-12-19c';
+import { isTonyMainDashboardPath } from './engine.js';
 import {
   filtroStatoGuastiDaMessaggio,
   tonyDashboardPuoRispondereGuastiInLocale,

@@ -70,7 +70,7 @@ export async function handleLogout(auth, db, cleanupCallbacks = {}) {
         sessionStorage.removeItem('gfv_user_just_registered');
         sessionStorage.removeItem('tony_session_state');
         try {
-            const { pulisciIndizioIngresso } = await import('./tony/tony-ingresso-login.js?v=2026-11-03b');
+            const { pulisciIndizioIngresso } = await import('./tony/tony-ingresso-login.js');
             pulisciIndizioIngresso();
         } catch (e) { /* ignore */ }
         

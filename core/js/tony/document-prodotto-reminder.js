@@ -3,6 +3,8 @@
  * @module core/js/tony/document-prodotto-reminder
  */
 
+import { fraseAltriEccedenti } from '../../../shared/js/plurale-it.js';
+
 export const TONY_PRODOTTI_REMINDER_STORAGE_KEY = 'tony-occhi-prodotti-da-completare';
 
 /**
@@ -13,7 +15,7 @@ export function buildProdottoCompletamentoReminderMessage(prodottiCreati) {
   var list = Array.isArray(prodottiCreati) ? prodottiCreati : [];
   if (!list.length) return '';
   var names = list.slice(0, 3).map(function (p) { return p.nome || 'prodotto'; }).join(', ');
-  var extra = list.length > 3 ? ' e altri ' + (list.length - 3) : '';
+  var extra = list.length > 3 ? ' e ' + fraseAltriEccedenti(list.length - 3) : '';
   return (
     'Ho creato ' + list.length + ' prodott' + (list.length === 1 ? 'o' : 'i') +
     ' nuov' + (list.length === 1 ? 'o' : 'i') + ' in anagrafica (' + names + extra +

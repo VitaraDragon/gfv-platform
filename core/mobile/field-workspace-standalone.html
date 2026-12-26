@@ -339,7 +339,25 @@
             }
         }
         if (!bloccato) {
-            await import('./js/field-workspace-controller.js?v=2026-12-24a');
+            try {
+                await import('./js/field-workspace-controller.js');
+            } catch (errController) {
+                console.error('[field-workspace] caricamento controller:', errController);
+                const status = document.getElementById('field-mobile-status');
+                if (status) {
+                    status.textContent = 'Aggiornamento in corso o connessione instabile. Ricarica la pagina.';
+                }
+                if (!document.getElementById('field-workspace-reload')) {
+                    const btn = document.createElement('button');
+                    btn.id = 'field-workspace-reload';
+                    btn.type = 'button';
+                    btn.textContent = 'Ricarica';
+                    btn.style.cssText = 'margin:12px 16px;padding:12px 16px;background:#2E8B57;color:#fff;border:0;border-radius:8px;font:16px/1.4 system-ui,sans-serif;';
+                    btn.addEventListener('click', function () { window.location.reload(); });
+                    const host = (status && status.parentNode) || document.body;
+                    host.appendChild(btn);
+                }
+            }
         }
     </script>
 </body>
