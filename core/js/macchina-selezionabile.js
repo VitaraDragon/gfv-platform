@@ -35,8 +35,9 @@ export function macchinaSelezionabile(macchina, contesto) {
   const giaAssegnata = !!opzioni.giaAssegnataAlLavoro && (ctx === 'nuovo-lavoro' || ctx === 'nuove-ore');
   if (giaAssegnata) return { ok: true, motivo: 'gia-assegnata' };
 
-  if (opzioni.guastoAperto || STATI_ESCLUSI.has(stato)) {
-    const motivo = opzioni.guastoAperto && !STATI_ESCLUSI.has(stato) ? 'guasto' : (STATI_ESCLUSI.has(stato) ? stato : 'guasto');
+  const guastoAperto = Boolean(opzioni.guastoAperto || (macchina && macchina.haGuastoAperto));
+  if (guastoAperto || STATI_ESCLUSI.has(stato)) {
+    const motivo = guastoAperto && !STATI_ESCLUSI.has(stato) ? 'guasto' : (STATI_ESCLUSI.has(stato) ? stato : 'guasto');
     return { ok: false, motivo };
   }
   return { ok: true, motivo: '' };

@@ -605,6 +605,7 @@
             resolveSegnaturaOreRoleFlags
         } from './services/manodopera-lavori-scope.js?v=2026-10-17b';
         import { eLavoroSospeso } from './js/tony/tony-ora-lavoro-match.js?v=2026-12-19c';
+        import { macchinaSelezionabile, suffissoMacchinaNonSelezionabile } from './js/macchina-selezionabile.js';
 
         const app = getAppInstance();
         const auth = getAuthInstance();
@@ -1426,8 +1427,14 @@
                 if (tipoMacchina === 'trattore' && macchina.stato !== 'dismesso') {
                     const option = document.createElement('option');
                     option.value = macchina.id;
-                    option.textContent = macchina.nome || 'Trattore senza nome';
-                    if (selectedMacchinaId === macchina.id) {
+                    const isCurrent = selectedMacchinaId && String(macchina.id) === String(selectedMacchinaId);
+                    const sel = macchinaSelezionabile(macchina, {
+                        contesto: 'nuove-ore',
+                        giaAssegnataAlLavoro: !!isCurrent
+                    });
+                    option.textContent = (macchina.nome || 'Trattore senza nome') + suffissoMacchinaNonSelezionabile(sel);
+                    option.disabled = !isCurrent && !sel.ok;
+                    if (isCurrent) {
                         option.selected = true;
                     }
                     macchinaSelect.appendChild(option);
@@ -1446,8 +1453,14 @@
                             if (trattore.cavalli >= cavalliMinimi) {
                                 const option = document.createElement('option');
                                 option.value = macchina.id;
-                                option.textContent = macchina.nome || 'Attrezzo senza nome';
-                                if (selectedAttrezzoId === macchina.id) {
+                                const isCurrent = selectedAttrezzoId && String(macchina.id) === String(selectedAttrezzoId);
+                                const sel = macchinaSelezionabile(macchina, {
+                                    contesto: 'nuove-ore',
+                                    giaAssegnataAlLavoro: !!isCurrent
+                                });
+                                option.textContent = (macchina.nome || 'Attrezzo senza nome') + suffissoMacchinaNonSelezionabile(sel);
+                                option.disabled = !isCurrent && !sel.ok;
+                                if (isCurrent) {
                                     option.selected = true;
                                 }
                                 attrezzoSelect.appendChild(option);

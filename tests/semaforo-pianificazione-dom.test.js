@@ -140,6 +140,9 @@ describe('miscelaPrevistaPerSalvataggio', () => {
     select.value = '';
     select.setAttribute('data-avversita', 'Peronospora (Plasmopara viticola)');
     document.getElementById('lavoro-miscela-dose-ha').value = '3';
+    const form = document.getElementById('lavoro-form');
+    form.dataset.miscelaPronta = '1';
+    form.dataset.miscelaToccata = '1';
     let chiesto = false;
     const esito = await miscelaPrevistaPerSalvataggio(
       { terreniList: [{ id: 't1', superficie: 1 }], attrezziList: [], lavoriList: [] },

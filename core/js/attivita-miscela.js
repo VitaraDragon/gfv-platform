@@ -202,7 +202,8 @@ export async function miscelaAttivitaPerSalvataggio({
   const eConcimazione = tipoLavoroEConcimazione(nomeTipo) || tipoLavoroEConcimazione(tipoLavoro);
   const eTrattamento = tipoLavoroETrattamento(nomeTipo) || tipoLavoroETrattamento(tipoLavoro);
   const conMiscela = tipoLavoroConMiscela(nomeTipo) || tipoLavoroConMiscela(tipoLavoro);
-  if (!(await isModuloTrattamentiAttivoAsync()) && !eConcimazione) {
+  const prodottiSenzaRegistro = eConcimazione || (conMiscela && !eTrattamento);
+  if (!(await isModuloTrattamentiAttivoAsync()) && !prodottiSenzaRegistro) {
     return { annullato: false, conserva: true, miscela: undefined, avvisi: [], conformita: null, confermatoIl: null, sezioneAttiva: false };
   }
   if (!conMiscela) {

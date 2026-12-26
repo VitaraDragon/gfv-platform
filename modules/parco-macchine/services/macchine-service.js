@@ -15,8 +15,34 @@ import {
 } from '../../../core/services/firebase-service.js';
 import { getCurrentTenantId } from '../../../core/services/tenant-service.js';
 import { Macchina } from '../models/Macchina.js';
+import { isGuastoAttivo } from '../../../core/services/guasto-stati.js';
+import { idMezziCoinvolti } from '../../../core/services/guasto-ripristino.js';
 
 const COLLECTION_NAME = 'macchine';
+
+/**
+ * Id dei mezzi con almeno un guasto ancora aperto.
+ * Se la lettura dei guasti fallisce (permessi o rete), torna un insieme vuoto
+ * e il caricamento macchine continua.
+ * @param {string} tenantId
+ * @returns {Promise<Set<string>>}
+ */
+async function idsMezziConGuastoAperto(tenantId) {
+  const ids = new Set();
+  if (!tenantId) return ids;
+  try {
+    const guasti = (await getCollectionData('guasti', { tenantId })) || [];
+    (Array.isArray(guasti) ? guasti : []).forEach((guasto) => {
+      if (!guasto || !isGuastoAttivo(guasto.stato)) return;
+      idMezziCoinvolti(guasto).forEach((id) => {
+        if (id) ids.add(String(id));
+      });
+    });
+  } catch (err) {
+    console.warn('Guasti non letti in elenco macchine:', err && err.message);
+  }
+  return ids;
+}
 
 const SCADENZA_PATCH_FIELDS = new Set([
   'prossimaManutenzione',
@@ -120,8 +146,14 @@ export async function getAllMacchine(options = {}) {
       orderDirection,
       where: whereConditions.length > 0 ? whereConditions : undefined
     });
-    
-    return documents.map(doc => Macchina.fromData(doc));
+
+    const macchine = documents.map(doc => Macchina.fromData(doc));
+    const idsGuastoAperto = await idsMezziConGuastoAperto(tenantId);
+    macchine.forEach((macchina) => {
+      if (!macchina) return;
+      macchina.haGuastoAperto = !!(macchina.id && idsGuastoAperto.has(String(macchina.id)));
+    });
+    return macchine;
   } catch (error) {
     console.error('Errore recupero macchine:', error);
     throw new Error(`Errore recupero macchine: ${error.message}`);

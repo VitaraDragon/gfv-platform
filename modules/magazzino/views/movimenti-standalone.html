@@ -253,6 +253,8 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
         import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
         import { escapeHtml, showAlert } from '../../../core/js/gfv-page-utils.js';
         import { formatQuantita } from '../../../shared/js/formato-quantita.js';
+        import { getAllMacchine } from '../../parco-macchine/services/macchine-service.js';
+        import { macchinaSelezionabile, suffissoMacchinaNonSelezionabile } from '../../../core/js/macchina-selezionabile.js';
         import { hasModuleAccessFromTenant } from '../../../core/utils/module-access-resolver.js';
         import { MovimentoMagazzino } from '../models/MovimentoMagazzino.js';
         import { getCurrentTenantId, setCurrentTenantId } from '../../../core/services/tenant-service.js';
@@ -463,7 +465,13 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
             const opts = mezziPieno.map(function (m) {
                 const tipo = String(m.tipoMacchina || m.tipo || '').toLowerCase();
                 const extra = tipo && tipo !== 'trattore' ? ' (' + tipo + ')' : '';
-                return `<option value="${m.id}">${escapeHtml(m.nome || m.id)}${extra}</option>`;
+                const isCurrent = prev && String(m.id) === String(prev);
+                const sel = macchinaSelezionabile(m, {
+                    contesto: 'nuovo-lavoro',
+                    giaAssegnataAlLavoro: !!isCurrent
+                });
+                const disabled = !isCurrent && !sel.ok ? ' disabled' : '';
+                return `<option value="${m.id}"${disabled}>${escapeHtml(m.nome || m.id)}${extra}${suffissoMacchinaNonSelezionabile(sel)}</option>`;
             }).join('');
             sel.innerHTML = '<option value="">Seleziona mezzo</option>' + opts;
             const prefer = prev || fromQuery;
@@ -484,10 +492,9 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
                 return;
             }
             try {
-                const snapshot = await getDocs(collection(db, 'tenants', currentTenantId, 'macchine'));
+                const lista = await getAllMacchine({ orderBy: 'nome', orderDirection: 'asc' });
                 mezziPieno = [];
-                snapshot.forEach(function (d) {
-                    const row = Object.assign({ id: d.id }, d.data());
+                (lista || []).forEach(function (row) {
                     if (isMezzoRifornibile(row)) mezziPieno.push(row);
                 });
                 mezziPieno.sort(function (a, b) {

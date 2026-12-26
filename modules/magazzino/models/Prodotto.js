@@ -13,6 +13,7 @@ import {
   normalizzaTipoConcime,
   normalizzaTitolo
 } from '../services/concime-nutrienti.js';
+import { arrotondaQuantita } from '../../../shared/js/formato-quantita.js';
 
 export class Prodotto extends Base {
   /**
@@ -56,6 +57,10 @@ export class Prodotto extends Base {
       : null;
     this.prezzoMedioAggiornatoAt = data.prezzoMedioAggiornatoAt || null;
     this.giacenza = data.giacenza !== undefined ? parseFloat(data.giacenza) : 0;
+    if (Number.isFinite(this.giacenza)) {
+      const arrotondata = arrotondaQuantita(this.giacenza, 3);
+      this.giacenza = arrotondata == null ? this.giacenza : arrotondata;
+    }
     // Range dosaggio: min e max per ha (es. 0,5–1 L/ha, 2–5 kg/ha). Retrocompatibilità: se esiste solo dosaggioConsigliato, usalo per entrambi.
     const dMin = data.dosaggioMin !== undefined && data.dosaggioMin !== '' ? parseFloat(data.dosaggioMin) : null;
     const dMax = data.dosaggioMax !== undefined && data.dosaggioMax !== '' ? parseFloat(data.dosaggioMax) : null;
