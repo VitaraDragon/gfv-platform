@@ -53,6 +53,7 @@ import {
     aggiornaAvvisoSottoTendina,
     confermaSalvataggioMezzoInUso
 } from './mezzo-in-uso-avviso.js';
+import { macchinaSelezionabile, suffissoMacchinaNonSelezionabile } from './macchina-selezionabile.js';
 
 // ============================================
 // FUNZIONI HELPER
@@ -570,10 +571,15 @@ export function populateTrattoriDropdown(macchineList = [], selectedTrattoreId =
         option.value = trattore.id;
         const nome = trattore.nome || 'Trattore senza nome';
         const cavalli = trattore.cavalli ? ` (${trattore.cavalli} CV)` : '';
+        const isCurrent = selectedTrattoreId && String(trattore.id) === String(selectedTrattoreId);
+        const sel = macchinaSelezionabile(trattore, {
+            contesto: 'nuovo-lavoro',
+            giaAssegnataAlLavoro: !!isCurrent
+        });
         // Mezzo in uso resta selezionabile (B6): etichetta «— in uso», non disabled.
-        option.textContent = etichettaOpzioneMezzo(`${nome}${cavalli}`, trattore);
-        option.disabled = false;
-        if (trattore.id === selectedTrattoreId) {
+        option.textContent = etichettaOpzioneMezzo(`${nome}${cavalli}${suffissoMacchinaNonSelezionabile(sel)}`, trattore);
+        option.disabled = !isCurrent && !sel.ok;
+        if (isCurrent) {
             option.selected = true;
         }
         select.appendChild(option);
@@ -630,9 +636,14 @@ export function populateAttrezziDropdown(trattoreId, macchineList = [], selected
         const option = document.createElement('option');
         option.value = macchina.id;
         const nome = macchina.nome || 'Attrezzo senza nome';
-        option.textContent = etichettaOpzioneMezzo(nome, macchina);
-        option.disabled = false;
-        if (macchina.id === selectedAttrezzoId) {
+        const isCurrent = selectedAttrezzoId && String(macchina.id) === String(selectedAttrezzoId);
+        const sel = macchinaSelezionabile(macchina, {
+            contesto: 'nuovo-lavoro',
+            giaAssegnataAlLavoro: !!isCurrent
+        });
+        option.textContent = etichettaOpzioneMezzo(`${nome}${suffissoMacchinaNonSelezionabile(sel)}`, macchina);
+        option.disabled = !isCurrent && !sel.ok;
+        if (isCurrent) {
             option.selected = true;
         }
         select.appendChild(option);

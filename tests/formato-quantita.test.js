@@ -5,7 +5,7 @@ import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { formatQuantita, valoreQuantitaGrezzo } from '../shared/js/formato-quantita.js';
+import { formatQuantita, valoreQuantitaGrezzo, arrotondaQuantita, formattaQuantitaIt } from '../shared/js/formato-quantita.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -55,6 +55,18 @@ describe('formatQuantita', () => {
     expect(valoreQuantitaGrezzo(-0)).toBe('0');
     expect(valoreQuantitaGrezzo(null)).toBe('');
     expect(valoreQuantitaGrezzo(Number.NaN)).toBe('');
+  });
+});
+
+describe('arrotondaQuantita e formattaQuantitaIt', () => {
+  it('toglie i residui IEEE-754 e usa la virgola italiana', () => {
+    expect(arrotondaQuantita(-3.699999999999997)).toBe(-3.7);
+    expect(formattaQuantitaIt(-3.699999999999997)).toBe('-3,7');
+    expect(arrotondaQuantita(-0)).toBe(0);
+    expect(formattaQuantitaIt(-0)).toBe('0');
+    expect(formattaQuantitaIt(12)).toBe('12');
+    expect(formattaQuantitaIt(1.2344)).toBe('1,234');
+    expect(formattaQuantitaIt(1.230)).toBe('1,23');
   });
 });
 

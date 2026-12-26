@@ -42,6 +42,59 @@ import {
     miscelaAttivitaPerSalvataggio,
     ripristinaMiscelaDiario
 } from './attivita-miscela.js';
+
+async function avvisaScaricoDiario(esito, scaricoErr, showAlertFn) {
+    const {
+        scaricoMagazzinoDaAvvisare,
+        messaggioScaricoMagazzinoNonRiuscito,
+        messaggioGiacenzaDopoScaricoAutomatico
+    } = await import('../services/scarico-magazzino-avviso.js');
+    if (typeof showAlertFn !== 'function') return false;
+    if (scaricoErr || scaricoMagazzinoDaAvvisare(esito)) {
+        showAlertFn(messaggioScaricoMagazzinoNonRiuscito(esito, scaricoErr), 'warning');
+        return true;
+    }
+    const testoGiacenza = messaggioGiacenzaDopoScaricoAutomatico(esito && esito.prodottiSottoSoglia);
+    if (testoGiacenza) {
+        showAlertFn(testoGiacenza, 'warning');
+        return true;
+    }
+    return false;
+}
+
+function prodottiMiscelaAttivita(attivitaData) {
+    const prodotti = attivitaData && attivitaData.miscelaPrevista && attivitaData.miscelaPrevista.prodotti;
+    return Array.isArray(prodotti) ? prodotti : [];
+}
+
+async function scaricoOStornoAttivitaStandalone({
+    attivitaId,
+    attivitaData,
+    attivitaOriginale,
+    lavoroId,
+    showAlert: showAlertFn
+}) {
+    const collegataALavoro = !!(lavoroId || (attivitaOriginale && attivitaOriginale.lavoroId) || (attivitaData && attivitaData.lavoroId));
+    if (collegataALavoro || !attivitaId) return false;
+    const prodottiOra = prodottiMiscelaAttivita(attivitaData);
+    const prodottiPrima = prodottiMiscelaAttivita(attivitaOriginale);
+    try {
+        const chiusura = await import('../services/lavoro-trattamento-scarico-chiusura.js');
+        if (!prodottiOra.length && (prodottiPrima.length || (attivitaOriginale && (attivitaOriginale.magazzinoMovimentoIds || []).length))) {
+            await chiusura.stornaScaricoMagazzinoSeAttivitaStandalone(attivitaId, attivitaOriginale);
+            return false;
+        }
+        if (!prodottiOra.length) return false;
+        const esito = await chiusura.scaricaMagazzinoSeAttivitaStandalone(
+            { ...(attivitaOriginale || {}), ...attivitaData, id: attivitaId },
+            { attivitaId }
+        );
+        return avvisaScaricoDiario(esito, null, showAlertFn);
+    } catch (err) {
+        console.warn('[ATTIVITA-EVENTS] Scarico magazzino attività:', err);
+        return avvisaScaricoDiario(null, err, showAlertFn);
+    }
+}
 import {
     confermaSalvataggioMezzoInUso,
     mezzoGiaDellEntitaInModifica,
@@ -356,6 +409,17 @@ export async function confirmDeleteAttivita(
         const esistente = await getAttivita(attivitaId);
         if (esistente) await assertAttivitaModificabile(esistente);
         
+        try {
+            const { getAttivita } = await import('../services/attivita-service.js');
+            const esistenteScarico = esistente || await getAttivita(attivitaId);
+            if (esistenteScarico && !esistenteScarico.lavoroId) {
+                const { stornaScaricoMagazzinoSeAttivitaStandalone } = await import('../services/lavoro-trattamento-scarico-chiusura.js');
+                await stornaScaricoMagazzinoSeAttivitaStandalone(attivitaId, esistenteScarico);
+            }
+        } catch (stornoErr) {
+            console.warn('[ATTIVITA-EVENTS] Storno magazzino attività:', stornoErr);
+        }
+
         // Gestione vendemmia collegata (se modulo vigneto attivo)
         try {
             const { hasModuleAccess } = await import('../../core/services/tenant-service.js');
@@ -1386,7 +1450,14 @@ export async function handleSaveAttivita(params) {
             
             const attivitaRef = doc(attivitaCollection, currentAttivitaId);
             await updateDoc(attivitaRef, attivitaData);
-            showAlert('Attività aggiornata con successo!', 'success');
+            const scaricoAvvisatoAggiorna = await scaricoOStornoAttivitaStandalone({
+                attivitaId: currentAttivitaId,
+                attivitaData,
+                attivitaOriginale: recordAttivita,
+                lavoroId: (recordAttivita && recordAttivita.lavoroId) || lavoroId,
+                showAlert
+            });
+            if (!scaricoAvvisatoAggiorna) showAlert('Attività aggiornata con successo!', 'success');
             segnaAttivitaSalvata();
         } else {
             const { assertCanCreateAttivita } = await import('../services/plan-limits-service.js');
@@ -1416,7 +1487,14 @@ export async function handleSaveAttivita(params) {
                 }
             }
 
-            showAlert('Attività creata con successo!', 'success');
+            const scaricoAvvisatoCrea = await scaricoOStornoAttivitaStandalone({
+                attivitaId,
+                attivitaData,
+                attivitaOriginale: null,
+                lavoroId,
+                showAlert
+            });
+            if (!scaricoAvvisatoCrea) showAlert('Attività creata con successo!', 'success');
             segnaAttivitaSalvata();
             closeAttivitaModal();
             
@@ -1959,25 +2037,17 @@ export async function salvaAttivitaRapida({
                 };
                 await updateDoc(lavoroRef, lavoroData);
 
+                let scaricoAvvisatoRapido = false;
                 try {
                     const { scaricaMagazzinoSeTrattamentoChiuso } = await import('../services/lavoro-trattamento-scarico-chiusura.js');
-                    const {
-                        scaricoMagazzinoDaAvvisare,
-                        messaggioScaricoMagazzinoNonRiuscito
-                    } = await import('../services/scarico-magazzino-avviso.js');
                     const esitoScarico = await scaricaMagazzinoSeTrattamentoChiuso(
                         { ...(lavoroOriginale || {}), ...lavoroData, id: lavoroIdValue, stato: 'completato' },
                         { lavoroId: lavoroIdValue }
                     );
-                    if (scaricoMagazzinoDaAvvisare(esitoScarico) && typeof showAlert === 'function') {
-                        showAlert(messaggioScaricoMagazzinoNonRiuscito(esitoScarico), 'warning');
-                    }
+                    scaricoAvvisatoRapido = await avvisaScaricoDiario(esitoScarico, null, showAlert);
                 } catch (scaricoErr) {
                     console.warn('[ATTIVITA-EVENTS] Scarico magazzino trattamento:', scaricoErr);
-                    if (typeof showAlert === 'function') {
-                        const { messaggioScaricoMagazzinoNonRiuscito } = await import('../services/scarico-magazzino-avviso.js');
-                        showAlert(messaggioScaricoMagazzinoNonRiuscito(null, scaricoErr), 'warning');
-                    }
+                    scaricoAvvisatoRapido = await avvisaScaricoDiario(null, scaricoErr, showAlert);
                 }
                 
                 // Genera voce diario automatica se lavoro conto terzi completato
@@ -2026,7 +2096,7 @@ export async function salvaAttivitaRapida({
                     // Non blocchiamo l'operazione principale
                 }
                 
-                showAlert('Attività creata e lavoro segnato come completato!', 'success');
+                if (!scaricoAvvisatoRapido) showAlert('Attività creata e lavoro segnato come completato!', 'success');
                 
                 // Ricarica lavori per aggiornare lista
                 await loadLavoriContoTerzi();

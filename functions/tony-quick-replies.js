@@ -12,6 +12,7 @@ const {
 const { formatGuastiAperti } = require("./tony-guasti-context");
 const {
   formatGiacenzeProdottiReply,
+  formatNotaSottoScorta,
   isDomandaSottoScorta,
   isDomandaGiacenze,
 } = require("./tony-giacenze-prodotti");
@@ -367,26 +368,24 @@ const QUICK_REPLY_MAP = [
       /scorte\s+basse/i,
       /scorte\s+minime/i,
       /\besaurit/i,
+      /\bfinit/i,
       /da\s+riordin/i,
       /in\s+esaurimento/i,
       /prodott\w+\s+(sotto|in\s+sotto)/i,
+      /sotto\s+zero/i,
+      /a\s+zero/i,
+      /scort\w*\s+negativ/i,
+      /giacenz\w*\s+negativ/i,
+      /negativ/i,
     ],
     tierRequired: "T1",
     domains: ["magazzino"],
     execute(ctx, message) {
-      if (isDomandaGiacenze(message)) return null;
       const a = ctx.azienda || {};
-      const summary = typeof a.summarySottoScorta === "string" ? a.summarySottoScorta.trim() : "";
-      const det = Array.isArray(a.prodottiSottoScorta) ? a.prodottiSottoScorta : [];
-      if (summary) return summary;
-      if (det.length === 0) return "Non risultano prodotti sotto scorta tra quelli con soglia impostata.";
-      const lines = det.slice(0, 8).map((p) => {
-        const nome = p.nome || p.codice || "Prodotto";
-        const giac = p.giacenza != null ? p.giacenza : "?";
-        const sog = p.sogliaMinima != null ? p.sogliaMinima : p.scortaMinima;
-        return `${nome}: giacenza ${giac}, soglia ${sog != null ? sog : "—"}`;
-      });
-      return `${det.length} prodotti sotto scorta: ${lines.join("; ")}${det.length > 8 ? "…" : ""}.`;
+      const prodotti = Array.isArray(a.prodotti) ? a.prodotti : [];
+      if (isDomandaGiacenze(message, prodotti)) return null;
+      if (!isDomandaSottoScorta(message)) return null;
+      return formatNotaSottoScorta(a);
     },
   },
   {
@@ -394,34 +393,47 @@ const QUICK_REPLY_MAP = [
     keywords: [
       /giacenz/i,
       /quanto\s+(ne\s+)?(ho|abbiamo|resta|rimane)\s+(di|del|della|dei)/i,
+      /quant[oaie].{0,50}(abbiamo|ci sono|rimane|resta|in magazzino)/i,
       /scorte\s+(di|del|della)\s+\w+/i,
     ],
     tierRequired: "T4",
     domains: ["magazzino"],
     execute(ctx, message) {
-      if (isDomandaSottoScorta(message) && !isDomandaGiacenze(message)) return null;
       const a = ctx.azienda || {};
       const prodotti = Array.isArray(a.prodotti) ? a.prodotti : [];
+      if (isDomandaSottoScorta(message) && !isDomandaGiacenze(message, prodotti)) return null;
       return formatGiacenzeProdottiReply(message, prodotti, a);
     },
   },
   {
     id: "query_lavori_ore_oggi",
     keywords: [
-      /quant[ie]\s+lavor\w*.{0,60}(oggi|\d{1,2}[\/\-]\d{1,2}|\d{4}-\d{2}-\d{2})/i,
-      /quant[ie]\s+ore(?!\s+di\s+pioggia).{0,60}(oggi|\d{1,2}[\/\-]\d{1,2}|\d{4}-\d{2}-\d{2}|validat)/i,
-      /(lavori.{0,40}ore|ore.{0,40}lavori).{0,40}(oggi|\d{1,2}[\/\-]\d{1,2})/i,
+      /quant[ie]\s+lavor\w*.{0,60}(oggi|ieri|settimana|mese|\d{1,2}[\/\-]\d{1,2}|\d{4}-\d{2}-\d{2})/i,
+      /quant[ie]\s+ore(?!\s+di\s+pioggia).{0,60}(oggi|ieri|settimana|mese|\d{1,2}[\/\-]\d{1,2}|\d{4}-\d{2}-\d{2}|validat)/i,
+      /(lavori.{0,40}ore|ore.{0,40}lavori).{0,40}(oggi|ieri|settimana|mese|\d{1,2}[\/\-]\d{1,2})/i,
       /ore\s+(validate|da\s+validare)/i,
-      /stato\s+lavori\s+oggi/i,
+      /stato\s+lavori\s+(oggi|ieri|settimana|mese)/i,
     ],
     tierRequired: "T2",
     domains: ["manodopera"],
     execute(ctx, message) {
       const a = ctx.azienda || {};
-      const riepilogo = a.riepilogoLavoriOreGiorno;
-      if (!riepilogo) return null;
-      const parsed = tonyWantsRiepilogoLavoriOreOggi(message, riepilogo.giorno);
+      const base = a.riepilogoLavoriOreGiorno;
+      if (!base) return null;
+      const parsed = tonyWantsRiepilogoLavoriOreOggi(message, base.giorno);
       if (!parsed) return null;
+      let riepilogo = base;
+      const fonte = a.riepilogoLavoriOreFonte;
+      if (
+        parsed.periodo &&
+        parsed.periodo.tipo !== "oggi" &&
+        fonte &&
+        Array.isArray(fonte.lavori) &&
+        Array.isArray(fonte.oreRighe)
+      ) {
+        const { buildRiepilogoLavoriOreGiorno } = require("./tony-riepilogo-lavori-ore-giorno");
+        riepilogo = buildRiepilogoLavoriOreGiorno(fonte.lavori, fonte.oreRighe, parsed.periodo);
+      }
       return formatRiepilogoLavoriOreOggiReply(parsed, riepilogo);
     },
   },

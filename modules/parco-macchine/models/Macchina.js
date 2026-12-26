@@ -490,6 +490,9 @@ export class Macchina extends Base {
     if (this.scadenzaTaratura instanceof Date) {
       data.scadenzaTaratura = dateToTimestamp(this.scadenzaTaratura);
     }
+
+    // Campo di sola lettura in elenco: non va scritto sul documento macchina.
+    delete data.haGuastoAperto;
     
     return data;
   }

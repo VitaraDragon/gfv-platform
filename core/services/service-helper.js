@@ -335,12 +335,12 @@ export async function loadMacchineViaService(options) {
             };
             
             // Aggiungi altri campi se presenti (da toFirestore o direttamente)
-            if (typeof m.toFirestore === 'function') {
-                const firestoreData = m.toFirestore();
-                return { ...base, ...firestoreData };
-            }
-            
-            return { ...base, ...m };
+            const convertita = (typeof m.toFirestore === 'function')
+                ? { ...base, ...m.toFirestore() }
+                : { ...base, ...m };
+            // Segnale di sola lettura dai guasti aperti: toFirestore lo toglie apposta.
+            convertita.haGuastoAperto = !!(m && m.haGuastoAperto);
+            return convertita;
         }
     });
 }

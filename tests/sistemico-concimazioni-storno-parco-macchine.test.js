@@ -83,15 +83,24 @@ describe('tipoLavoroConMiscela', () => {
     expect(tipoLavoroETrattamento('Concimazione organica')).toBe(false);
     expect(tipoLavoroEConcimazione('Concimazione fogliare')).toBe(true);
     expect(tipoLavoroConMiscela('Potatura')).toBe(false);
+    expect(tipoLavoroConMiscela('Fertirrigazione')).toBe(true);
+    expect(tipoLavoroConMiscela('Spandimento letame')).toBe(true);
+    expect(tipoLavoroConMiscela('Semina mais')).toBe(true);
+    expect(tipoLavoroConMiscela('Trapianto pomodoro')).toBe(true);
+    expect(tipoLavoroConMiscela('Lavorazione speciale', { categoria: 'semina_piantagione' })).toBe(true);
+    expect(tipoLavoroConMiscela('Tipo creato in azienda', {
+      miscelaPrevista: { prodotti: [{ prodottoId: 'p1', nome: 'Urea' }] }
+    })).toBe(true);
   });
 
   it('Gestione lavori e Diario salvano la miscela anche a modulo Trattamenti spento', () => {
     const lavori = leggi('core/admin/js/gestione-lavori-events.js');
     const diario = leggi('core/js/attivita-miscela.js');
     expect(lavori).toContain('tipoLavoroConMiscela');
-    expect(lavori).toContain('!moduloTrattamentiAttivo && !eConcimazione');
+    expect(lavori).toContain('prodottiSenzaRegistro');
+    expect(lavori).toContain('!moduloTrattamentiAttivo && !prodottiSenzaRegistro');
     expect(diario).toContain('tipoLavoroConMiscela');
-    expect(diario).toContain('!eConcimazione');
+    expect(diario).toContain('prodottiSenzaRegistro');
     const campo = leggi('shared/js/registro-trattamenti-campo.js');
     expect(campo).toContain('tipoLavoroEConcimazione');
     expect(campo).toContain('haProdotti');
@@ -140,6 +149,14 @@ describe('storno riapertura e giacenza negativa', () => {
     expect(testo).toContain('Urea');
     expect(testo).toContain('sotto zero');
     expect(testo).toContain('-4 kg');
+  });
+
+  it('il toast di giacenza arrotonda i residui IEEE-754', () => {
+    const testo = messaggioGiacenzaDopoScaricoAutomatico([
+      { nome: 'Urea', giacenza: -3.699999999999997, unita: 'kg', sottoZero: true }
+    ]);
+    expect(testo).toContain('-3,7 kg');
+    expect(testo).not.toContain('3.699999999999997');
   });
 });
 

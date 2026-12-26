@@ -1371,6 +1371,7 @@
 
         import { filterTipiLavoroByCategoria } from './js/lavoro-cascade-filters.js';
         import { dateLikeToLocalCalendarIso } from './js/date-format-it.js';
+        import { macchinaSelezionabile, suffissoMacchinaNonSelezionabile } from './js/macchina-selezionabile.js';
 
         try {
             await window.GFVStandaloneReady;
@@ -2662,11 +2663,9 @@
                 option.value = trattore.id;
                 const nome = trattore.nome || 'Trattore senza nome';
                 const cavalli = trattore.cavalli ? ` (${trattore.cavalli} CV)` : '';
-                const stato = trattore.stato === 'disponibile' ? '✅' : 
-                             trattore.stato === 'in_uso' ? '🔄' : 
-                             trattore.stato === 'in_manutenzione' ? '🔧' : 
-                             trattore.stato === 'guasto' ? '❌' : '';
-                option.textContent = `${stato} ${nome}${cavalli}`;
+                const sel = macchinaSelezionabile(trattore, { contesto: 'nuovo-lavoro' });
+                option.textContent = `${nome}${cavalli}${suffissoMacchinaNonSelezionabile(sel)}`;
+                option.disabled = !sel.ok;
                 select.appendChild(option);
             });
             
@@ -2713,7 +2712,9 @@
             attrezziCompatibili.forEach(attrezzo => {
                 const option = document.createElement('option');
                 option.value = attrezzo.id;
-                option.textContent = attrezzo.nome || 'Attrezzo senza nome';
+                const sel = macchinaSelezionabile(attrezzo, { contesto: 'nuovo-lavoro' });
+                option.textContent = (attrezzo.nome || 'Attrezzo senza nome') + suffissoMacchinaNonSelezionabile(sel);
+                option.disabled = !sel.ok;
                 select.appendChild(option);
             });
         }
