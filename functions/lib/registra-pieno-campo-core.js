@@ -9,6 +9,18 @@ function normId(value) {
   return String(value).trim();
 }
 
+/**
+ * Prezzo unitario da salvare sul movimento di pieno.
+ * Prende l'anagrafica carburante; se manca resta null (mai 0 finto).
+ * @param {{ prezzoUnitario?: * }|null|undefined} prodotto
+ * @returns {number|null}
+ */
+function prezzoUnitarioDaProdotto(prodotto) {
+  if (!prodotto || prodotto.prezzoUnitario == null || prodotto.prezzoUnitario === '') return null;
+  var n = Number(prodotto.prezzoUnitario);
+  return Number.isFinite(n) ? n : null;
+}
+
 function lavoroRichiedeRifornimento(lavoro) {
   if (!lavoro) return false;
   var stato = String(lavoro.stato || '').toLowerCase();
@@ -105,5 +117,6 @@ function validaPienoCampo(input) {
 module.exports = {
   lavoroRichiedeRifornimento,
   utenteAssegnatoAlLavoro,
-  validaPienoCampo
+  validaPienoCampo,
+  prezzoUnitarioDaProdotto
 };

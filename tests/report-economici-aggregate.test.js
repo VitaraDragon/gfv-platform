@@ -276,11 +276,12 @@ describe('Report Economici — aggregazione', () => {
         { id: 'mov-trat', tipo: 'uscita', quantita: 2, prezzoUnitario: 10 },
         { id: 'mov-concime', tipo: 'uscita', quantita: 5, prezzoUnitario: 4 },
         { id: 'mov-fuel', tipo: 'uscita', quantita: 1, prezzoUnitario: 1.5, origineCarburante: 'pieno' },
-        { id: 'mov-linked', tipo: 'uscita', quantita: 1, prezzoUnitario: 9, origineTrattamentoId: 'tr1' }
+        { id: 'mov-linked', tipo: 'uscita', quantita: 1, prezzoUnitario: 9, origineTrattamentoId: 'tr1' },
+        { id: 'mov-lavoro', tipo: 'uscita', quantita: 2, prezzoUnitario: 5, origineTrattamentoId: 'lav1', origineTrattamentoModulo: 'lavoro' }
       ],
       ['mov-trat']
     );
-    expect(uscite.map((m) => m.id)).toEqual(['mov-concime']);
+    expect(uscite.map((m) => m.id)).toEqual(['mov-concime', 'mov-lavoro']);
 
     const pTrat = prodottoCostFromTrattamento({
       costoProdotto: 20,

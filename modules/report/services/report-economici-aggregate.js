@@ -970,7 +970,9 @@ export function filterUsciteMagazzinoPerEconomici(movimenti, excludedMovimentoId
   return (movimenti || []).filter((m) => {
     if (!m || m.tipo !== 'uscita') return false;
     if (m.origineCarburante) return false;
-    if (m.origineTrattamentoId) return false;
+    // Scarico da scheda trattamento coltura: il costo è già nel trattamento.
+    // Scarico diretto da lavoro (concimazione / terreno senza scheda) resta nei costi prodotti.
+    if (m.origineTrattamentoId && m.origineTrattamentoModulo !== 'lavoro') return false;
     if (excluded.has(String(m.id || ''))) return false;
     return true;
   });

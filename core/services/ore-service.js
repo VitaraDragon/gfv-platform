@@ -30,6 +30,7 @@ import {
   pianoRettificaOreMacchina,
   oreMacchinaDaSalvare,
   mezzoDaLavoroInValidazione,
+  operaioEreditaMezzoDelLavoro,
   deveRichiedereRefreshSkill
 } from './ore-operai-logic.js';
 
@@ -596,6 +597,25 @@ export async function caricaOreUtente(db, tenantId, userId, userData) {
   }
 }
 
+/**
+ * Se la riga non ha mezzo e il lavoro sì, copia trattore/attrezzo per chi li usa.
+ * @param {object} oraData
+ * @param {object} lavoro
+ * @param {string} operaioId
+ * @returns {object}
+ */
+function conMezzoDelLavoroSeManca(oraData, lavoro, operaioId) {
+  const base = oraData && typeof oraData === 'object' ? oraData : {};
+  if (base.macchinaId || base.attrezzoId) return base;
+  if (!operaioEreditaMezzoDelLavoro(operaioId, lavoro)) return base;
+  if (!(lavoro && (lavoro.macchinaId || lavoro.attrezzoId))) return base;
+  return {
+    ...base,
+    macchinaId: lavoro.macchinaId || null,
+    attrezzoId: lavoro.attrezzoId || null
+  };
+}
+
 function normalizzaPayloadOra(oraData) {
   const pauseMinuti = Number(oraData && oraData.pauseMinuti) || 0;
   const orarioInizio = oraData && oraData.orarioInizio;
@@ -639,9 +659,10 @@ export async function salvaNuovaOra(db, tenantId, user, oraData) {
   if (oraData.operaioId && String(oraData.operaioId) !== userId) {
     throw new Error('Puoi segnare solo le tue ore');
   }
-  const norm = normalizzaPayloadOra(oraData);
   const { collection, addDoc, doc, getDoc, Timestamp, serverTimestamp } = await firebaseOre();
   const lavoro = await leggiLavoro(db, doc, getDoc, tenantId, oraData.lavoroId);
+  const oraConMezzo = conMezzoDelLavoroSeManca(oraData, lavoro, userId);
+  const norm = normalizzaPayloadOra(oraConMezzo);
   const terreno = await leggiTerrenoDelLavoro(db, doc, getDoc, tenantId, lavoro);
   assertGiornoOreAmmesso(lavoro, user, norm.giornoKey, terreno);
   const candidata = {
@@ -710,8 +731,9 @@ export async function modificaOraPropria(db, tenantId, user, lavoroId, oraId, pa
     oreMacchina: patch && Object.prototype.hasOwnProperty.call(patch, 'oreMacchina') ? patch.oreMacchina : ora.oreMacchina,
     posizioneRilevamento: patch && patch.posizioneRilevamento ? patch.posizioneRilevamento : null
   };
+  const unitoConMezzo = conMezzoDelLavoroSeManca(unito, lavoro, userId);
   const giornoPrima = chiaveGiornoOra(ora.data);
-  const norm = normalizzaPayloadOra(unito);
+  const norm = normalizzaPayloadOra(unitoConMezzo);
   if (norm.giornoKey && norm.giornoKey !== giornoPrima) {
     assertGiornoOreAmmesso(lavoro, user, norm.giornoKey, terreno);
   }

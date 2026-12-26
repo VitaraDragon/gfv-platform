@@ -12,6 +12,10 @@ import {
 import { formatIsoDateToItalianShort } from './date-format-it.js';
 import { fetchLavoriWithOreOperai } from '../services/manodopera-lavori-ore-loader.js';
 import {
+    mergeDiarioEOreValidate,
+    totaleOrePanoramica
+} from './statistiche-panoramica-ore.js';
+import {
     periodoCacheKey,
     collectOreValidateFiltrate,
     aggregaOreMacchineTotali,
@@ -35,6 +39,13 @@ let _macchineSnapshotCache = {
     promise: null
 };
 
+/** Cache ore validate per Panoramica (stesso periodo). */
+let _panoramicaOreCache = {
+    key: null,
+    data: null,
+    promise: null
+};
+
 /** Evita alert/banner ripetuti quando getAllAttivita è chiamata in parallelo nello stesso carico. */
 let _indexWarningShownForLoad = false;
 
@@ -43,6 +54,7 @@ let _indexWarningShownForLoad = false;
  */
 export function invalidateStatisticheMacchineCache() {
     _macchineSnapshotCache = { key: null, data: null, promise: null };
+    _panoramicaOreCache = { key: null, data: null, promise: null };
 }
 
 /**
@@ -551,8 +563,81 @@ export async function getTotaleTerreni(getAllTerreniCallback, periodo = {}) {
 export async function getTotaleOre(periodo, getAllAttivitaCallback) {
     if (!getAllAttivitaCallback) return 0;
     const attivita = await getAllAttivitaCallback(periodo);
-    const totaleOre = attivita.reduce((sum, att) => sum + (att.oreNette || 0), 0);
-    return parseFloat(totaleOre.toFixed(2));
+    return totaleOrePanoramica(attivita);
+}
+
+/**
+ * Diario + ore validate Gestione Lavori per la Panoramica.
+ * @param {Object} periodo
+ * @param {Function} getAllAttivitaCallback
+ * @param {string} currentTenantId
+ * @param {Object} dependencies
+ * @returns {Promise<object[]>}
+ */
+export async function loadRighePanoramica(periodo, getAllAttivitaCallback, currentTenantId, dependencies) {
+    const attivita = getAllAttivitaCallback ? await getAllAttivitaCallback(periodo || {}) : [];
+    const orePack = await loadOreValidatePanoramica(periodo || {}, currentTenantId, dependencies);
+    return mergeDiarioEOreValidate(attivita, orePack.oreRows, {
+        ...(periodo || {}),
+        terrenoNomeById: orePack.terrenoNomeById
+    });
+}
+
+/**
+ * @param {Object} periodo
+ * @param {string} currentTenantId
+ * @param {Object} dependencies
+ * @returns {Promise<{ oreRows: object[], terrenoNomeById: Record<string, string> }>}
+ */
+async function loadOreValidatePanoramica(periodo, currentTenantId, dependencies) {
+    const empty = { oreRows: [], terrenoNomeById: {} };
+    if (!currentTenantId || !dependencies?.db) return empty;
+    const key = `${currentTenantId}|${periodoCacheKey(periodo || {})}`;
+    if (_panoramicaOreCache.key === key && _panoramicaOreCache.data) {
+        return _panoramicaOreCache.data;
+    }
+    if (_panoramicaOreCache.key === key && _panoramicaOreCache.promise) {
+        return _panoramicaOreCache.promise;
+    }
+    _panoramicaOreCache.key = key;
+    _panoramicaOreCache.promise = (async () => {
+        try {
+            const { getDoc, doc, collection, getDocs } = dependencies;
+            const tenantDoc = await getDoc(doc(dependencies.db, 'tenants', currentTenantId));
+            const hasManodopera = tenantDoc.exists()
+                && resolveEffectiveModules(tenantDoc.data()).includes('manodopera');
+            if (!hasManodopera) {
+                const data = empty;
+                _panoramicaOreCache.data = data;
+                return data;
+            }
+            const bundle = await fetchLavoriWithOreOperai(currentTenantId, dependencies, {
+                statoFilter: 'validate'
+            });
+            const terreniSnap = await getDocs(collection(dependencies.db, `tenants/${currentTenantId}/terreni`));
+            const terreniMap = {};
+            const terrenoNomeById = {};
+            terreniSnap.docs.forEach((tDoc) => {
+                const data = tDoc.data() || {};
+                if (data.clienteId && String(data.clienteId).trim()) return;
+                terreniMap[tDoc.id] = data;
+                terrenoNomeById[tDoc.id] = data.nome || data.nomeTerreno || '';
+            });
+            const oreRows = collectOreValidateFiltrate(bundle, periodo || {}, terreniMap);
+            const data = { oreRows, terrenoNomeById };
+            _panoramicaOreCache.data = data;
+            return data;
+        } catch (error) {
+            console.warn('Errore caricamento ore validate per Panoramica:', error);
+            _panoramicaOreCache.data = empty;
+            return empty;
+        }
+    })();
+    try {
+        return await _panoramicaOreCache.promise;
+    } finally {
+        _panoramicaOreCache.promise = null;
+    }
 }
 
 /**
@@ -891,15 +976,23 @@ export async function loadStatistiche(currentTenantId, dependencies, callbacks, 
         if (terrenoId) periodo.terrenoId = terrenoId;
         if (tipoLavoro) periodo.tipoLavoro = tipoLavoro;
 
-        // Calcola statistiche
+        const righePanoramica = await loadRighePanoramica(
+            periodo,
+            callbacks.getAllAttivita,
+            currentTenantId,
+            dependencies
+        );
+        const daPanoramica = async () => righePanoramica;
+
+        // Calcola statistiche (Diario + ore validate Gestione Lavori)
         const [totaleTerreni, totaleOre, totaleAttivita, orePerTipoLavoro, attivitaPerTerreno, orePerMese, tipiLavoroPiuFrequenti] = await Promise.all([
             callbacks.getTotaleTerreni?.(periodo),
-            callbacks.getTotaleOre?.(periodo),
-            callbacks.getTotaleAttivita?.(periodo),
-            callbacks.getOrePerTipoLavoro?.(periodo),
-            callbacks.getAttivitaPerTerreno?.(periodo),
-            callbacks.getOrePerMese?.(periodo),
-            callbacks.getTipiLavoroPiuFrequenti?.(periodo, 5)
+            getTotaleOre(periodo, daPanoramica),
+            getTotaleAttivita(periodo, daPanoramica),
+            getOrePerTipoLavoro(periodo, daPanoramica),
+            getAttivitaPerTerreno(periodo, daPanoramica),
+            getOrePerMese(periodo, daPanoramica),
+            getTipiLavoroPiuFrequenti(periodo, 5, daPanoramica)
         ]);
 
         // Aggiorna metriche

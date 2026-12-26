@@ -5,7 +5,7 @@
 const admin = require("firebase-admin");
 const { FieldValue, Timestamp } = require("firebase-admin/firestore");
 const { HttpsError } = require("firebase-functions/v2/https");
-const { validaPienoCampo } = require("./lib/registra-pieno-campo-core");
+const { validaPienoCampo, prezzoUnitarioDaProdotto } = require("./lib/registra-pieno-campo-core");
 const { resolveEffectiveModules } = require("./module-trial");
 
 function normId(value) {
@@ -115,7 +115,7 @@ async function handleRegistraPienoCampo(request) {
       data: now,
       tipo: "uscita",
       quantita,
-      prezzoUnitario: null,
+      prezzoUnitario: prezzoUnitarioDaProdotto(prodotto),
       lavoroId,
       attivitaId: null,
       note: "Pieno registrato in campo",

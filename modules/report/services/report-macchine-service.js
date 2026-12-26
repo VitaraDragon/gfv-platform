@@ -42,6 +42,7 @@ import {
 import {
   bumpOreMacchinaPerMezzo,
   costiMacchineFromOreMap,
+  oraConOreMacchinaEffettive,
   oreMacchinaMapFromAttivita
 } from './report-macchine-shared.js';
 import {
@@ -103,7 +104,7 @@ function buildLinesFromOre(lavoriForOre, oreByLavoroId, ctx) {
     const tipoLavoro = lav.tipoLavoro || '';
 
     for (const oraDoc of entry.oreDocs || []) {
-      const ora = normalizeOraDoc(oraDoc);
+      const ora = oraConOreMacchinaEffettive(normalizeOraDoc(oraDoc), lav);
       if (!oraInPeriodoReport(ora, isoFrom, isoTo, {
         campoOre: 'oreMacchina',
         stati: ['validate']
@@ -165,7 +166,7 @@ function buildLinesDaValidare(lavoriDocs, oreByLavoroId, ctx) {
     const metaT = terrenoMeta(terrenoById, lavData.terrenoId);
 
     for (const oraDoc of entry.oreDocs || []) {
-      const ora = normalizeOraDoc(oraDoc);
+      const ora = oraConOreMacchinaEffettive(normalizeOraDoc(oraDoc), lavData);
       if (!oraInPeriodoReport(ora, isoFrom, isoTo, {
         campoOre: 'oreMacchina',
         stati: ['da_validare']
