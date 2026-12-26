@@ -52,7 +52,7 @@ import {
     resolvePreserveCascadeSelection,
 } from '../../js/lavoro-cascade-filters.js';
 import { resolveRequiredSkillsForLavoro } from '../../config/manodopera-skills-config.js';
-import { calcolaGiorniEffettiviLavoro, testoGiorniPrevistiLavoro } from './lavoro-giorni-effettivi.js';
+import { calcolaGiorniEffettiviLavoro, testoGiorniPrevistiLavoro, statoProgressoCoerenteConCalendario } from './lavoro-giorni-effettivi.js';
 import {
     evaluateEquipaggioMinimo,
     resolvePrevistiOperaioIds
@@ -63,7 +63,7 @@ import {
     resolveLavoroManodoperaSeverita,
     renderSemaforoHtml
 } from '../../services/manodopera-problema-severita-logic.js';
-import { syncRequiredConVisibilita } from './gestione-lavori-utils.js';
+import { syncRequiredConVisibilita, calcolaStatoProgresso } from './gestione-lavori-utils.js';
 import { formattaOreMinuti } from '../../services/ore-operai-logic.js';
 
 // ============================================
@@ -867,9 +867,14 @@ function classificaProgresso(lavoro, superficieLavorataLavoro, superficieTotale)
     const percentualeCompletamento = superficieTotale > 0 ? (superficieLavorataLavoro / superficieTotale * 100) : 0;
     const percentualeTempo = ((giorniEffettivi - 1) / lavoro.durataPrevista) * 100;
     const tolleranza = 10;
-    if (percentualeCompletamento > percentualeTempo + tolleranza) return 'anticipo';
-    if (percentualeCompletamento < percentualeTempo - tolleranza) return 'ritardo';
-    return 'tempo';
+    let stato;
+    if (percentualeCompletamento > percentualeTempo + tolleranza) stato = 'anticipo';
+    else if (percentualeCompletamento < percentualeTempo - tolleranza) stato = 'ritardo';
+    else stato = 'tempo';
+    if (statoProgressoCoerenteConCalendario('in_' + stato, giorniEffettivi, lavoro.durataPrevista) === 'in_ritardo') {
+        return 'ritardo';
+    }
+    return stato;
 }
 
 async function leggiTerrenoConCache(db, getDoc, doc, currentTenantId, terrenoId, cache) {
@@ -2340,30 +2345,18 @@ export async function renderLavori(
                 superficieLavorata: lavoro.superficieTotaleLavorata || lavoro.superficieLavorata || 0
             };
             
-            // Calcola stato progresso se non presente o se necessario ricalcolarlo
+            // Ricalcola sempre alla data odierna: il valore salvato può essere rimasto «in tempo».
             if (lavoroConProgressi.dataInizio && lavoroConProgressi.durataPrevista) {
                 const giorniEffettivi = calcolaGiorniEffettiviLavoro(lavoroConProgressi);
                 const giorniRimanenti = giorniEffettivi != null
                     ? Math.max(0, lavoroConProgressi.durataPrevista - giorniEffettivi)
                     : null;
-                
-                // Calcola stato progresso se non presente
-                if (!lavoroConProgressi.statoProgresso && giorniEffettivi != null && giorniEffettivi > 0) {
-                    const superficieTotale = lavoroConProgressi.terreno?.superficie || 0;
-                    const superficieLavorata = lavoroConProgressi.superficieTotaleLavorata || lavoroConProgressi.superficieLavorata || 0;
-                    const percentualeCompletamento = superficieTotale > 0 ? (superficieLavorata / superficieTotale * 100) : 0;
-                    const percentualeTempo = ((giorniEffettivi - 1) / lavoroConProgressi.durataPrevista) * 100;
-                    const tolleranza = 10; // Tolleranza del 10%
-                    
-                    if (percentualeCompletamento > percentualeTempo + tolleranza) {
-                        lavoroConProgressi.statoProgresso = 'in_anticipo';
-                    } else if (percentualeCompletamento < percentualeTempo - tolleranza) {
-                        lavoroConProgressi.statoProgresso = 'in_ritardo';
-                    } else {
-                        lavoroConProgressi.statoProgresso = 'in_tempo';
-                    }
-                }
-                
+
+                lavoroConProgressi.statoProgresso = calcolaStatoProgresso(
+                    lavoroConProgressi,
+                    lavoroConProgressi.terreno
+                );
+
                 if (giorniEffettivi != null) {
                     lavoroConProgressi.giorniEffettivi = giorniEffettivi;
                     lavoroConProgressi.giorniRimanenti = giorniRimanenti;

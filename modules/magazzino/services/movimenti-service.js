@@ -6,22 +6,74 @@
  */
 
 import {
-  createDocument,
   getDocumentData,
   getCollectionData,
   updateDocument,
-  deleteDocument,
-  setDocument
+  getDocument,
+  runFirestoreTransaction,
+  serverTimestamp
 } from '../../../core/services/firebase-service.js';
 import { getCurrentTenantId } from '../../../core/services/tenant-service.js';
 import { MovimentoMagazzino } from '../models/MovimentoMagazzino.js';
-import { getProdotto, aggiornaGiacenzaProdotto, getAllProdotti } from './prodotti-service.js';
-import { movimentoGiacenzaDelta } from './giacenza-utils.js';
+import { getAllProdotti } from './prodotti-service.js';
+import { movimentoGiacenzaDelta, parseGiacenzaDelta } from './giacenza-utils.js';
+import { arrotondaQuantita } from '../../../shared/js/formato-quantita.js';
 
 const COLLECTION_NAME = 'movimentiMagazzino';
+const PRODOTTI_COLLECTION = 'prodotti';
 
 /** `error.code` di deleteMovimento quando il documento non esiste più (già eliminato). */
 export const MOVIMENTO_NON_TROVATO = 'MOVIMENTO_NON_TROVATO';
+
+function snapEsiste(snap) {
+  if (!snap) return false;
+  if (typeof snap.exists === 'function') return snap.exists();
+  return snap.exists === true;
+}
+
+function snapDati(snap) {
+  if (!snap) return null;
+  if (typeof snap.data === 'function') return snap.data() || null;
+  return null;
+}
+
+function giacenzaPulita(valore) {
+  const n = arrotondaQuantita(valore, 3);
+  return n == null ? 0 : n;
+}
+
+function giacenzaDopoDelta(attuale, delta) {
+  return giacenzaPulita(giacenzaPulita(attuale) + parseGiacenzaDelta(delta));
+}
+
+function quantitaPulita(quantita) {
+  const n = arrotondaQuantita(quantita, 3);
+  return n == null ? quantita : n;
+}
+
+function nuovoIdMovimento() {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return `mov-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+function payloadMovimento(movimento, { created }) {
+  const payload = movimento.toFirestore();
+  delete payload.createdAt;
+  delete payload.updatedAt;
+  payload.quantita = quantitaPulita(movimento.quantita);
+  payload.giacenzaApplicata = true;
+  payload.updatedAt = serverTimestamp();
+  if (created) payload.createdAt = serverTimestamp();
+  return payload;
+}
+
+function erroreMovimentoNonTrovato() {
+  const nonTrovato = new Error('Movimento non trovato');
+  nonTrovato.code = MOVIMENTO_NON_TROVATO;
+  return nonTrovato;
+}
 
 /**
  * Ottieni tutti i movimenti del tenant
@@ -110,18 +162,29 @@ export async function createMovimento(movimentoData) {
     }
 
     const movimento = new MovimentoMagazzino(movimentoData);
+    movimento.quantita = quantitaPulita(movimento.quantita);
     const validation = movimento.validate();
     if (!validation.valid) {
       throw new Error(`Validazione fallita: ${validation.errors.join(', ')}`);
     }
 
-    const movimentoId = await createDocument(COLLECTION_NAME, movimento.toFirestore(), tenantId);
+    const movimentoId = nuovoIdMovimento();
+    const movimentoRef = getDocument(COLLECTION_NAME, movimentoId, tenantId);
+    const prodottoRef = getDocument(PRODOTTI_COLLECTION, movimento.prodottoId, tenantId);
+    const delta = movimentoGiacenzaDelta(movimento.tipo, movimento.quantita);
 
-    // Giacenza atomica: entrata +quantita, uscita -quantita (permesso negativo)
-    await aggiornaGiacenzaProdotto(
-      movimento.prodottoId,
-      movimentoGiacenzaDelta(movimento.tipo, movimento.quantita)
-    );
+    await runFirestoreTransaction(async (transaction) => {
+      const prodSnap = await transaction.get(prodottoRef);
+      if (!snapEsiste(prodSnap)) {
+        throw new Error('Prodotto non trovato');
+      }
+      const prodotto = snapDati(prodSnap) || {};
+      transaction.set(movimentoRef, payloadMovimento(movimento, { created: true }));
+      transaction.update(prodottoRef, {
+        giacenza: giacenzaDopoDelta(prodotto.giacenza, delta),
+        updatedAt: serverTimestamp()
+      });
+    });
 
     return movimentoId;
   } catch (error) {
@@ -191,20 +254,35 @@ export async function deleteMovimento(movimentoId) {
       throw new Error('ID movimento obbligatorio');
     }
 
-    const movimento = await getMovimento(movimentoId);
-    if (!movimento) {
-      const nonTrovato = new Error('Movimento non trovato');
-      nonTrovato.code = MOVIMENTO_NON_TROVATO;
-      throw nonTrovato;
-    }
+    const movimentoRef = getDocument(COLLECTION_NAME, movimentoId, tenantId);
 
-    // Ripristina giacenza: inverti il delta atomico (entrata -quantita, uscita +quantita)
-    await aggiornaGiacenzaProdotto(
-      movimento.prodottoId,
-      -movimentoGiacenzaDelta(movimento.tipo, movimento.quantita)
-    );
-
-    await deleteDocument(COLLECTION_NAME, movimentoId, tenantId);
+    await runFirestoreTransaction(async (transaction) => {
+      const movSnap = await transaction.get(movimentoRef);
+      if (!snapEsiste(movSnap)) {
+        throw erroreMovimentoNonTrovato();
+      }
+      const movimento = snapDati(movSnap) || {};
+      const prodottoId = movimento.prodottoId;
+      const applicaRipristino = movimento.giacenzaApplicata !== false && prodottoId;
+      let prodottoRef = null;
+      let prodotto = null;
+      if (applicaRipristino) {
+        prodottoRef = getDocument(PRODOTTI_COLLECTION, prodottoId, tenantId);
+        const prodSnap = await transaction.get(prodottoRef);
+        if (!snapEsiste(prodSnap)) {
+          throw new Error('Prodotto non trovato');
+        }
+        prodotto = snapDati(prodSnap) || {};
+      }
+      if (applicaRipristino && prodottoRef) {
+        const deltaRipristino = -movimentoGiacenzaDelta(movimento.tipo, movimento.quantita);
+        transaction.update(prodottoRef, {
+          giacenza: giacenzaDopoDelta(prodotto.giacenza, deltaRipristino),
+          updatedAt: serverTimestamp()
+        });
+      }
+      transaction.delete(movimentoRef);
+    });
   } catch (error) {
     if (!error || error.code !== MOVIMENTO_NON_TROVATO) {
       console.error('Errore eliminazione movimento:', error);
@@ -234,39 +312,75 @@ export async function setMovimentoConId(movimentoId, movimentoData) {
     }
 
     const movimento = new MovimentoMagazzino(movimentoData);
+    movimento.quantita = quantitaPulita(movimento.quantita);
     const validation = movimento.validate();
     if (!validation.valid) {
       throw new Error(`Validazione fallita: ${validation.errors.join(', ')}`);
     }
 
-    const existing = await getMovimento(movimentoId);
-    const nuovoEffetto = movimentoGiacenzaDelta(movimento.tipo, movimento.quantita);
-    let delta = nuovoEffetto;
-    /** @type {{ prodottoId: string, delta: number }|null} */
-    let ripristinoVecchioProdotto = null;
-    if (existing) {
-      const vecchioEffetto = movimentoGiacenzaDelta(existing.tipo, existing.quantita);
-      if (existing.prodottoId === movimento.prodottoId) {
-        delta = nuovoEffetto - vecchioEffetto;
-      } else {
-        ripristinoVecchioProdotto = { prodottoId: existing.prodottoId, delta: -vecchioEffetto };
+    const movimentoRef = getDocument(COLLECTION_NAME, movimentoId, tenantId);
+    const prodottoNuovoRef = getDocument(PRODOTTI_COLLECTION, movimento.prodottoId, tenantId);
+
+    const esito = await runFirestoreTransaction(async (transaction) => {
+      const movSnap = await transaction.get(movimentoRef);
+      const existing = snapEsiste(movSnap) ? (snapDati(movSnap) || {}) : null;
+      const nuovoEffetto = movimentoGiacenzaDelta(movimento.tipo, movimento.quantita);
+      let delta = nuovoEffetto;
+      /** @type {{ prodottoId: string, delta: number }|null} */
+      let ripristinoVecchioProdotto = null;
+
+      if (existing) {
+        if (existing.giacenzaApplicata === false) {
+          delta = nuovoEffetto;
+        } else {
+          const vecchioEffetto = movimentoGiacenzaDelta(existing.tipo, existing.quantita);
+          if (existing.prodottoId === movimento.prodottoId) {
+            delta = parseGiacenzaDelta(nuovoEffetto - vecchioEffetto);
+          } else {
+            ripristinoVecchioProdotto = {
+              prodottoId: existing.prodottoId,
+              delta: parseGiacenzaDelta(-vecchioEffetto)
+            };
+          }
+        }
       }
-    }
 
-    // createdAt/updatedAt li gestisce setDocument: un null qui sovrascriverebbe createdAt esistente.
-    const payload = movimento.toFirestore();
-    delete payload.createdAt;
-    delete payload.updatedAt;
-    await setDocument(COLLECTION_NAME, movimentoId, payload, tenantId);
+      const prodNuovoSnap = await transaction.get(prodottoNuovoRef);
+      if (!snapEsiste(prodNuovoSnap)) {
+        throw new Error('Prodotto non trovato');
+      }
+      const prodottoNuovo = snapDati(prodNuovoSnap) || {};
 
-    if (ripristinoVecchioProdotto) {
-      await aggiornaGiacenzaProdotto(ripristinoVecchioProdotto.prodottoId, ripristinoVecchioProdotto.delta);
-    }
-    if (delta !== 0) {
-      await aggiornaGiacenzaProdotto(movimento.prodottoId, delta);
-    }
+      let prodottoVecchio = null;
+      let prodottoVecchioRef = null;
+      if (ripristinoVecchioProdotto) {
+        prodottoVecchioRef = getDocument(PRODOTTI_COLLECTION, ripristinoVecchioProdotto.prodottoId, tenantId);
+        const prodVecchioSnap = await transaction.get(prodottoVecchioRef);
+        if (!snapEsiste(prodVecchioSnap)) {
+          throw new Error('Prodotto non trovato');
+        }
+        prodottoVecchio = snapDati(prodVecchioSnap) || {};
+      }
 
-    return { movimentoId, created: !existing, delta };
+      transaction.set(movimentoRef, payloadMovimento(movimento, { created: !existing }), { merge: true });
+
+      if (ripristinoVecchioProdotto && prodottoVecchioRef) {
+        transaction.update(prodottoVecchioRef, {
+          giacenza: giacenzaDopoDelta(prodottoVecchio.giacenza, ripristinoVecchioProdotto.delta),
+          updatedAt: serverTimestamp()
+        });
+      }
+      if (delta !== 0) {
+        transaction.update(prodottoNuovoRef, {
+          giacenza: giacenzaDopoDelta(prodottoNuovo.giacenza, delta),
+          updatedAt: serverTimestamp()
+        });
+      }
+
+      return { movimentoId, created: !existing, delta };
+    });
+
+    return esito;
   } catch (error) {
     console.error('Errore scrittura movimento con ID:', error);
     throw new Error(`Errore scrittura movimento: ${error.message}`);

@@ -6,6 +6,7 @@
 
 import { STATI_GUASTO_CHIUSI } from '../services/guasto-stati.js';
 import { fraseConteggio } from '../../shared/js/plurale-it.js';
+import { isProdottoSottoScortaONegativo } from '../../shared/js/prodotto-sotto-scorta.js';
 const TIPI_FLOTTA = ['automezzo', 'veicolo', 'furgone'];
 
 function isTipoFlottaBriefing(tipo) {
@@ -32,8 +33,7 @@ export function buildSottoScortaBriefingFromProdotti(prodottiDocsOrRows) {
     (prodottiDocsOrRows || []).forEach(function (row) {
         const data = row && typeof row.data === 'function' ? row.data() : row;
         if (!data || data.attivo === false) return;
-        const smRaw = data.scortaMinima != null ? data.scortaMinima : data.sogliaMinima;
-        const sm = smRaw != null ? Number(smRaw) : NaN;
+        if (!isProdottoSottoScortaONegativo(data)) return;
         const gRaw = data.giacenza;
         const g = gRaw != null && gRaw !== '' ? Number(gRaw) : null;
         const nome = String(data.nome || data.codice || row.id || '').trim() || String(row.id || 'Prodotto');
@@ -41,9 +41,6 @@ export function buildSottoScortaBriefingFromProdotti(prodottiDocsOrRows) {
             sottoZero.push(nome + ' (' + formatGiacenzaBriefing(g) + ')');
             return;
         }
-        if (!Number.isFinite(sm) || sm <= 0) return;
-        const under = g == null || !Number.isFinite(g) || g < sm;
-        if (!under) return;
         sottoScorta.push(nome);
     });
 

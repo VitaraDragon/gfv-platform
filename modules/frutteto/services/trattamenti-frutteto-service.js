@@ -200,7 +200,7 @@ export async function updateTrattamento(fruttetoId, trattamentoId, updates, opti
         colturaId: fruttetoId,
         trattamentoId,
         dataTrattamento: merged.data,
-        lavoroId: merged.lavoroId,
+        lavoroId: merged.lavoroId || options.lavoroId || null,
         attivitaId: merged.attivitaId,
         prodotti: merged.prodotti,
         registraScaricoMagazzino: !!registraOpt,

@@ -2049,6 +2049,23 @@ export async function salvaAttivitaRapida({
                     console.warn('[ATTIVITA-EVENTS] Scarico magazzino trattamento:', scaricoErr);
                     scaricoAvvisatoRapido = await avvisaScaricoDiario(null, scaricoErr, showAlert);
                 }
+
+                if (lavoroOriginale?.ripresaDaLavoroId) {
+                    try {
+                        const { completaLavoroSospesoOrigineDaRipresa } = await import('../services/lavori-service.js');
+                        const chiusuraOrigine = await completaLavoroSospesoOrigineDaRipresa(
+                            { ...(lavoroOriginale || {}), ...lavoroData, id: lavoroIdValue, stato: 'completato' },
+                            { tenantId: currentTenantId, ripresaStato: 'completato', isParziale: false }
+                        );
+                        if (chiusuraOrigine && chiusuraOrigine.updated) {
+                            if (await avvisaScaricoDiario(chiusuraOrigine.scaricoMagazzino, null, showAlert)) {
+                                scaricoAvvisatoRapido = true;
+                            }
+                        }
+                    } catch (errOrigine) {
+                        console.warn('[ATTIVITA-EVENTS] Chiusura lavoro sospeso origine:', errOrigine);
+                    }
+                }
                 
                 // Genera voce diario automatica se lavoro conto terzi completato
                 if (!lavoroEraCompletato && lavoroOriginale?.clienteId && hasContoTerziModule) {

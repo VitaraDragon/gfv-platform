@@ -123,7 +123,7 @@ async function syncScarico(trattamentoId, payload, registraScaricoMagazzino, pre
     colturaId: payload.campagnaId,
     trattamentoId,
     dataTrattamento: payload.data,
-    lavoroId: payload.lavoroId,
+    lavoroId: payload.lavoroId || options.lavoroId || null,
     attivitaId: payload.attivitaId,
     prodotti: payload.prodotti,
     registraScaricoMagazzino: !!registraScaricoMagazzino,

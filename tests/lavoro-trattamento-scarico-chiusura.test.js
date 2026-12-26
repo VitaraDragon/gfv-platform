@@ -461,7 +461,7 @@ describe('scaricaMagazzinoSeTrattamentoChiuso', () => {
     });
     syncScarichiMagazzinoTrattamento
       .mockResolvedValueOnce({ movimentoIds: ['mov-scheda'] })
-      .mockResolvedValueOnce({ movimentoIds: ['mov-1'] });
+      .mockResolvedValueOnce({ movimentoIds: ['mov-1', 'mov-2'] });
 
     const lavoro = {
       id: 'lav-16',
@@ -479,11 +479,12 @@ describe('scaricaMagazzinoSeTrattamentoChiuso', () => {
     expect(updateDocument).toHaveBeenCalledWith(
       'lavori',
       'lav-16',
-      { magazzinoMovimentoIds: ['mov-1'] },
+      { magazzinoMovimentoIds: ['mov-1', 'mov-2'] },
       'tenant-faenza'
     );
 
-    lavoroRiletto = { id: 'lav-16', magazzinoMovimentoIds: ['mov-1'] };
+    movimentiEsistenti.add('mov-2');
+    lavoroRiletto = { id: 'lav-16', magazzinoMovimentoIds: ['mov-1', 'mov-2'] };
     const secondo = await scaricaMagazzinoSeTrattamentoChiuso(lavoro);
     expect(secondo.skipped).toBe(true);
     expect(secondo.motivo).toBe('gia-scaricato');

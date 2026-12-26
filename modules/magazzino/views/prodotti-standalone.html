@@ -309,6 +309,7 @@ import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, doc, g
         import { escapeHtml, showAlert } from '../../../core/js/gfv-page-utils.js';
         import { htmlSemaforoLetturaScheda, htmlAttribuzioneOpenData, AVVISO_ETICHETTA_FA_FEDE } from '../../../shared/js/registro-trattamenti.js';
         import { formatQuantita } from '../../../shared/js/formato-quantita.js';
+        import { isProdottoSottoScortaONegativo } from '../../../shared/js/prodotto-sotto-scorta.js';
         import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
         import { campiConcimePerSalvataggio } from '../services/concime-nutrienti.js';
         import {
@@ -572,7 +573,7 @@ import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, doc, g
             document.getElementById('prodotti-count').textContent = filtered.length + ' prodotti';
             const container = document.getElementById('prodotti-container');
 
-            const sottoScortaCount = filtered.filter(p => p.scortaMinima != null && p.scortaMinima > 0 && (p.giacenza == null || p.giacenza < p.scortaMinima)).length;
+            const sottoScortaCount = filtered.filter(p => isProdottoSottoScortaONegativo(p)).length;
             const daCompletareCount = prodotti.filter(p => p.daCompletare === true && p.attivo !== false).length;
             const summaryParts = [];
             const n = filtered.length;
@@ -593,7 +594,7 @@ import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, doc, g
                     unitaMisura: p.unitaMisura || '-',
                     giacenza: p.giacenza != null ? p.giacenza : '-',
                     scortaMinima: p.scortaMinima != null ? p.scortaMinima : '-',
-                    sottoScorta: (p.scortaMinima != null && p.scortaMinima > 0 && (p.giacenza == null || p.giacenza < p.scortaMinima)),
+                    sottoScorta: isProdottoSottoScortaONegativo(p),
                     daCompletare: p.daCompletare === true,
                     attivo: p.attivo !== false
                 }))
@@ -637,7 +638,7 @@ import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, doc, g
                     </tr></thead>
                     <tbody>
                         ${filtered.map(p => {
-                            const sottoScorta = (p.scortaMinima != null && p.scortaMinima > 0 && (p.giacenza == null || p.giacenza < p.scortaMinima));
+                            const sottoScorta = isProdottoSottoScortaONegativo(p);
                             const daCompletare = p.daCompletare === true;
                             const checked = selectedProdottoIds.has(p.id) ? ' checked' : '';
                             return `<tr>

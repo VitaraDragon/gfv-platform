@@ -1507,6 +1507,8 @@ async function saveTrattamento(e) {
         const scaricoOpts = (scaricoGroup && scaricoGroup.style.display !== 'none')
             ? { registraScaricoMagazzino: !!document.getElementById('trattamento-registra-scarico-magazzino')?.checked }
             : {};
+        scaricoOpts.categoriaRegistro = 'concimazione';
+        if (lavoroIdVal) scaricoOpts.lavoroId = lavoroIdVal;
         await updateTrattamento(fruttetoId, id, data, scaricoOpts);
         showAlert('Concimazione aggiornata.', 'success');
         closeModal();

@@ -12,6 +12,7 @@ import {
     resolvePrevistiOperaioIds
 } from '../services/manodopera-sostituti-shortlist-logic.js';
 import { resolveLavoroManodoperaSeverita } from '../services/manodopera-problema-severita-logic.js';
+import { calcolaGiorniEffettiviLavoro, statoProgressoCoerenteConCalendario } from '../admin/js/lavoro-giorni-effettivi.js';
 
 // ============================================
 // IMPORTS
@@ -948,28 +949,19 @@ export async function loadMappaAziendale(userData, hasManodopera = false, depend
 
                 const lavoriSnapshot = await getDocs(lavoriCollection);
                 const lavoriConProgressi = [];
-                const oggi = new Date();
-                oggi.setHours(0, 0, 0, 0);
 
                 lavoriSnapshot.forEach((docSnap) => {
                     const data = docSnap.data();
                     const stato = data.stato || 'assegnato';
                     if (stato === 'completato' || stato === 'annullato') return;
 
-                    let giorniEffettivi = data.giorniEffettivi || 0;
-                    if (data.dataInizio && data.durataPrevista) {
-                        const dataInizio = data.dataInizio?.toDate
-                            ? data.dataInizio.toDate()
-                            : (data.dataInizio ? new Date(data.dataInizio) : null);
-                        if (dataInizio) {
-                            const dataInizioSenzaOra = new Date(dataInizio);
-                            dataInizioSenzaOra.setHours(0, 0, 0, 0);
-                            giorniEffettivi = Math.max(
-                                0,
-                                Math.floor((oggi - dataInizioSenzaOra) / (1000 * 60 * 60 * 24)) + 1
-                            );
-                        }
-                    }
+                    let giorniEffettivi = calcolaGiorniEffettiviLavoro({
+                        dataInizio: data.dataInizio,
+                        stato,
+                        completatoIl: data.completatoIl,
+                        approvatoIl: data.approvatoIl
+                    });
+                    if (giorniEffettivi == null) giorniEffettivi = data.giorniEffettivi || 0;
 
                     const severitaInfo = resolveSeveritaManodoperaPerMappa(
                         { ...data, id: docSnap.id },
@@ -1009,7 +1001,7 @@ export async function loadMappaAziendale(userData, hasManodopera = false, depend
                             continue;
                         }
 
-                        if (!lavoro.statoProgresso && lavoro.dataInizio && lavoro.durataPrevista && lavoro.giorniEffettivi > 0) {
+                        if (lavoro.dataInizio && lavoro.durataPrevista && lavoro.giorniEffettivi > 0) {
                             const superficieTotale = terreno.superficie || 0;
                             const superficieLavorata = lavoro.superficieTotaleLavorata || 0;
                             let percentualeCompletamento = lavoro.percentualeCompletamento;
@@ -1025,6 +1017,11 @@ export async function loadMappaAziendale(userData, hasManodopera = false, depend
                             } else {
                                 lavoro.statoProgresso = 'in_tempo';
                             }
+                            lavoro.statoProgresso = statoProgressoCoerenteConCalendario(
+                                lavoro.statoProgresso,
+                                lavoro.giorniEffettivi,
+                                lavoro.durataPrevista
+                            );
                             if (!lavoro.percentualeCompletamento && superficieTotale > 0) {
                                 lavoro.percentualeCompletamento = percentualeCompletamento;
                             }

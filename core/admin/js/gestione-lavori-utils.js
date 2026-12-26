@@ -5,9 +5,9 @@
  */
 
 import { showStandaloneAlert } from '../../js/standalone-alert.js';
-import { calcolaGiorniEffettiviLavoro } from './lavoro-giorni-effettivi.js';
+import { calcolaGiorniEffettiviLavoro, statoProgressoCoerenteConCalendario } from './lavoro-giorni-effettivi.js';
 
-export { calcolaGiorniEffettiviLavoro, testoGiorniPrevistiLavoro } from './lavoro-giorni-effettivi.js';
+export { calcolaGiorniEffettiviLavoro, testoGiorniPrevistiLavoro, statoProgressoCoerenteConCalendario } from './lavoro-giorni-effettivi.js';
 
 // ============================================
 // FUNZIONI UTILITY GENERICHE
@@ -237,13 +237,15 @@ export function calcolaStatoProgresso(lavoro, terreno) {
     const percentualeTempo = ((giorniEffettivi - 1) / lavoro.durataPrevista) * 100;
     const tolleranza = 10; // Tolleranza del 10%
     
+    let stato;
     if (percentualeCompletamento > percentualeTempo + tolleranza) {
-        return 'in_anticipo';
+        stato = 'in_anticipo';
     } else if (percentualeCompletamento < percentualeTempo - tolleranza) {
-        return 'in_ritardo';
+        stato = 'in_ritardo';
     } else {
-        return 'in_tempo';
+        stato = 'in_tempo';
     }
+    return statoProgressoCoerenteConCalendario(stato, giorniEffettivi, lavoro.durataPrevista);
 }
 
 // ============================================

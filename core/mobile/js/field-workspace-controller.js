@@ -3356,5 +3356,14 @@ async function initFieldWorkspace() {
 }
 
 window.addEventListener('message', onMessaggioStatistiche);
+window.addEventListener('message', function onMessaggioStatoLavoro(event) {
+    if (event.origin !== window.location.origin) return;
+    if (!event.data || event.data.type !== 'gfv-lavoro-stato-aggiornato') return;
+    refreshWorkspaceData().catch(function () { /* elenco lavori si ricarica al prossimo giro */ });
+    if (lavoriDetailFrameEl) {
+        lavoriDetailFrameEl.removeAttribute('data-embed-loaded');
+        updateLavoriDetailEmbed(true);
+    }
+});
 
 initFieldWorkspace();
