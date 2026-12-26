@@ -42,8 +42,9 @@ import {
 import {
   bumpOreMacchinaPerMezzo,
   costiMacchineFromOreMap,
-  oraConOreMacchinaEffettive,
-  oreMacchinaMapFromAttivita
+  oreMacchinaEffettiveDiario,
+  oreMacchinaMapFromAttivita,
+  risolviOreMacchinaListaLavoro
 } from './report-macchine-shared.js';
 import {
   assembleMacchineReport,
@@ -103,8 +104,15 @@ function buildLinesFromOre(lavoriForOre, oreByLavoroId, ctx) {
     const metaT = terrenoMeta(terrenoById, lav.terrenoId);
     const tipoLavoro = lav.tipoLavoro || '';
 
+    const oreValidate = [];
     for (const oraDoc of entry.oreDocs || []) {
-      const ora = oraConOreMacchinaEffettive(normalizeOraDoc(oraDoc), lav);
+      const raw = normalizeOraDoc(oraDoc);
+      if (!raw || String(raw.stato || '') !== 'validate') continue;
+      const id = oraDoc && oraDoc.id != null ? String(oraDoc.id) : (raw.id != null ? String(raw.id) : '');
+      oreValidate.push(id ? { ...raw, id } : raw);
+    }
+    const oreRisolte = risolviOreMacchinaListaLavoro(oreValidate, lav);
+    for (const ora of oreRisolte) {
       if (!oraInPeriodoReport(ora, isoFrom, isoTo, {
         campoOre: 'oreMacchina',
         stati: ['validate']
@@ -119,7 +127,7 @@ function buildLinesFromOre(lavoriForOre, oreByLavoroId, ctx) {
       const user = operaioId ? usersById.get(operaioId) : null;
       const dataIso = dataIsoFromOra(ora);
       if (!dataIso) continue;
-      const oraId = oraDoc && oraDoc.id != null ? String(oraDoc.id) : '';
+      const oraId = ora.id != null ? String(ora.id) : '';
       const sessionId = `ora:${lav.id || ''}:${oraId || `${dataIso}|${operaioId || ''}|${Number(ora.oreMacchina) || 0}`}`;
 
       for (const [mid, ore] of Object.entries(perMezzo)) {
@@ -165,8 +173,15 @@ function buildLinesDaValidare(lavoriDocs, oreByLavoroId, ctx) {
     const entry = oreByLavoroId.get(id) || { oreDocs: [] };
     const metaT = terrenoMeta(terrenoById, lavData.terrenoId);
 
+    const oreDaValidareDocs = [];
     for (const oraDoc of entry.oreDocs || []) {
-      const ora = oraConOreMacchinaEffettive(normalizeOraDoc(oraDoc), lavData);
+      const raw = normalizeOraDoc(oraDoc);
+      if (!raw || String(raw.stato || '') !== 'da_validare') continue;
+      const id = oraDoc && oraDoc.id != null ? String(oraDoc.id) : (raw.id != null ? String(raw.id) : '');
+      oreDaValidareDocs.push(id ? { ...raw, id } : raw);
+    }
+    const oreDaValidareRisolte = risolviOreMacchinaListaLavoro(oreDaValidareDocs, lavData);
+    for (const ora of oreDaValidareRisolte) {
       if (!oraInPeriodoReport(ora, isoFrom, isoTo, {
         campoOre: 'oreMacchina',
         stati: ['da_validare']
@@ -229,7 +244,7 @@ function buildLinesFromAttivita(attivitaDocs, chiaviOreValidate, terrenoById, ma
     if (!a.terrenoId || !terrenoById.has(String(a.terrenoId))) continue;
     const dataIso = dataIsoFromAny(a.data);
     const tipoLavoro = a.tipoLavoro || '';
-    const oreMac = Number(a.oreMacchina) || 0;
+    const oreMac = oreMacchinaEffettiveDiario(a);
     // Chiave con ore: Diario genuino (stesso giorno/terreno, ore diverse) non viene scartato.
     const chiave = `${chiaveLavoroDiario(a.terrenoId, dataIso, tipoLavoro)}|${oreMac}`;
     if (chiavi.has(chiave)) continue;
@@ -269,9 +284,14 @@ function buildEconomiciAlignedMacchineCosts(lavoriInRange, oreByLavoroId, attivi
     const entry = oreByLavoroId.get(lav.id) || { oreDocs: [] };
     /** @type {Record<string, number>} */
     const oreMacchinaPerId = {};
+    const oreValidate = [];
     for (const oraDoc of entry.oreDocs || []) {
       const ora = typeof oraDoc.data === 'function' ? oraDoc.data() : oraDoc;
       if (!ora || ora.stato !== 'validate') continue;
+      const id = oraDoc && oraDoc.id != null ? String(oraDoc.id) : (ora.id != null ? String(ora.id) : '');
+      oreValidate.push(id ? { ...ora, id } : ora);
+    }
+    for (const ora of risolviOreMacchinaListaLavoro(oreValidate, lav)) {
       bumpOreMacchinaPerMezzo(oreMacchinaPerId, ora, lav);
     }
     const mac = costiMacchineFromOreMap(oreMacchinaPerId, macchineCostoById, macchineNomiById, {

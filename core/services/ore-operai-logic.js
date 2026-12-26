@@ -416,7 +416,7 @@ export function mezzoDaLavoroInValidazione(ora, lavoro) {
 
 /**
  * Ore macchina da usare in report/statistiche.
- * Valore esplicito (anche 0) resta; se manca e c'è un mezzo, si usano le ore nette.
+ * Con mezzo assegnato, valore mancante o 0 (non distinto) → ore nette.
  * @param {object|null|undefined} ora
  * @param {object|null|undefined} [lavoro]
  * @returns {number}
@@ -424,14 +424,169 @@ export function mezzoDaLavoroInValidazione(ora, lavoro) {
 export function oreMacchinaEffettive(ora, lavoro) {
   if (!ora) return 0;
   const mezzo = mezzoDaLavoroInValidazione(ora, lavoro);
-  const haMezzo = !!(mezzo.macchinaId || mezzo.attrezzoId);
+  const haMezzo = !!(mezzo.macchinaId || mezzo.attrezzoId || ora.macchinaId || ora.attrezzoId);
   const raw = ora.oreMacchina;
-  if (raw != null && raw !== '') {
-    const n = Number(raw);
-    return Number.isFinite(n) ? n : 0;
-  }
-  if (!haMezzo) return 0;
+  const n = (raw != null && raw !== '') ? Number(raw) : NaN;
+  if (Number.isFinite(n) && n > 0) return n;
+  if (!haMezzo) return Number.isFinite(n) ? n : 0;
   const nette = Number(ora.oreNette);
+  return Number.isFinite(nette) && nette > 0 ? nette : 0;
+}
+
+/**
+ * Lavoro di squadra con mezzo e senza operatore macchina indicato.
+ * @param {object|null|undefined} lavoro
+ * @returns {boolean}
+ */
+export function isLavoroSquadraSenzaOperatoreMacchina(lavoro) {
+  if (!lavoro) return false;
+  if (!(lavoro.macchinaId || lavoro.attrezzoId)) return false;
+  if (lavoro.operatoreMacchinaId) return false;
+  return isLavoroSquadra(lavoro);
+}
+
+/**
+ * Operatore macchina da salvare sul lavoro.
+ * Autonomo: se manca, l'operaio. Squadra: resta facoltativo (null).
+ * @param {{ hasManodopera?: boolean, tipoAssegnazione?: string, operaioId?: string|null, operatoreMacchinaId?: string|null, operatoreToccato?: boolean }} input
+ * @returns {string|null}
+ */
+export function operatoreMacchinaIdPerSalvataggio(input = {}) {
+  if (!input.hasManodopera) return null;
+  const scelto = input.operatoreMacchinaId ? String(input.operatoreMacchinaId) : '';
+  if (scelto) return scelto;
+  if (!input.operatoreToccato && input.tipoAssegnazione === 'autonomo' && input.operaioId) {
+    return String(input.operaioId);
+  }
+  return null;
+}
+
+function confrontaRigheSessioneOreMacchina(a, b) {
+  const na = Number(a && a.oreNette) || 0;
+  const nb = Number(b && b.oreNette) || 0;
+  if (nb !== na) return nb - na;
+  const ida = String((a && a.id) || '');
+  const idb = String((b && b.id) || '');
+  if (ida !== idb) return ida.localeCompare(idb);
+  return String((a && a.operaioId) || '').localeCompare(String((b && b.operaioId) || ''));
+}
+
+/**
+ * Una sola riga per (lavoro, data): caposquadra se ha segnato, altrimenti più ore nette.
+ * @param {object[]} oreDelGiorno
+ * @param {object|null|undefined} lavoro
+ * @returns {object|null}
+ */
+export function scegliRigaSessioneOreMacchina(oreDelGiorno, lavoro) {
+  const rows = (oreDelGiorno || []).filter(Boolean);
+  if (!rows.length) return null;
+  const capoId = lavoro && lavoro.caposquadraId ? String(lavoro.caposquadraId) : '';
+  const capoRows = capoId ? rows.filter((r) => String(r.operaioId || '') === capoId) : [];
+  const pool = capoRows.length ? capoRows : rows;
+  return [...pool].sort(confrontaRigheSessioneOreMacchina)[0] || null;
+}
+
+function rigaOreMacchinaEsclusa(ora) {
+  return {
+    ...ora,
+    macchinaId: null,
+    attrezzoId: null,
+    oreMacchina: 0,
+    oreMacchinaAttribuzioneRisolta: true,
+    oreMacchinaSessioneEsclusa: true
+  };
+}
+
+function rigaOreMacchinaInclusa(ora, lavoro) {
+  const macchinaId = (ora && ora.macchinaId) || (lavoro && lavoro.macchinaId) || null;
+  const attrezzoId = (ora && ora.attrezzoId) || (lavoro && lavoro.attrezzoId) || null;
+  const conMezzo = {
+    ...ora,
+    macchinaId: macchinaId ? String(macchinaId) : null,
+    attrezzoId: attrezzoId ? String(attrezzoId) : null
+  };
+  return {
+    ...conMezzo,
+    oreMacchina: oreMacchinaEffettive(conMezzo, lavoro),
+    oreMacchinaAttribuzioneRisolta: true,
+    oreMacchinaSessioneEsclusa: false
+  };
+}
+
+function rigaCopiaMezzoLavoro(ora, lavoro) {
+  if (!ora) return ora;
+  if (ora.oreMacchinaAttribuzioneRisolta) return ora;
+  const operatore = lavoro && lavoro.operatoreMacchinaId ? String(lavoro.operatoreMacchinaId) : '';
+  if (operatore && String(ora.operaioId || '') !== operatore) {
+    const stessoTrattore = ora.macchinaId && lavoro.macchinaId
+      && String(ora.macchinaId) === String(lavoro.macchinaId);
+    const stessoAttrezzo = ora.attrezzoId && lavoro.attrezzoId
+      && String(ora.attrezzoId) === String(lavoro.attrezzoId);
+    if (stessoTrattore || stessoAttrezzo || !(ora.macchinaId || ora.attrezzoId)) {
+      return rigaOreMacchinaEsclusa(ora);
+    }
+  }
+  const mezzo = mezzoDaLavoroInValidazione(ora, lavoro);
+  if (!(mezzo.macchinaId || mezzo.attrezzoId)) {
+    return {
+      ...ora,
+      oreMacchina: oreMacchinaEffettive(ora, lavoro),
+      oreMacchinaAttribuzioneRisolta: true,
+      oreMacchinaSessioneEsclusa: false
+    };
+  }
+  return rigaOreMacchinaInclusa({
+    ...ora,
+    macchinaId: mezzo.macchinaId,
+    attrezzoId: mezzo.attrezzoId
+  }, lavoro);
+}
+
+/**
+ * Attribuisce le ore macchina sulle righe di un lavoro.
+ * Squadra senza operatore: una sola sessione per giorno, senza moltiplicare per N operai.
+ * @param {object[]} oreList
+ * @param {object|null|undefined} lavoro
+ * @returns {object[]}
+ */
+export function attribuisciOreMacchinaRigheLavoro(oreList, lavoro) {
+  const list = Array.isArray(oreList) ? oreList : [];
+  if (!isLavoroSquadraSenzaOperatoreMacchina(lavoro)) {
+    return list.map((ora) => rigaCopiaMezzoLavoro(ora, lavoro));
+  }
+  /** @type {Map<string, number[]>} */
+  const byDay = new Map();
+  list.forEach((ora, idx) => {
+    const day = chiaveGiornoOra(ora && ora.data) || `__nodata_${idx}`;
+    if (!byDay.has(day)) byDay.set(day, []);
+    byDay.get(day).push(idx);
+  });
+  const scelti = new Set();
+  byDay.forEach((indices) => {
+    const rows = indices.map((i) => list[i]);
+    const chosen = scegliRigaSessioneOreMacchina(rows, lavoro);
+    if (!chosen) return;
+    const pos = rows.indexOf(chosen);
+    if (pos >= 0) scelti.add(indices[pos]);
+  });
+  return list.map((ora, idx) => (
+    scelti.has(idx) ? rigaOreMacchinaInclusa(ora, lavoro) : rigaOreMacchinaEsclusa(ora)
+  ));
+}
+
+/**
+ * Ore macchina Diario: con mezzo, se manca o è 0 si usano le ore nette.
+ * @param {object|null|undefined} att
+ * @returns {number}
+ */
+export function oreMacchinaEffettiveDiario(att) {
+  if (!att) return 0;
+  const haMezzo = !!(att.macchinaId || att.attrezzoId);
+  const raw = att.oreMacchina;
+  const n = (raw != null && raw !== '') ? Number(raw) : NaN;
+  if (Number.isFinite(n) && n > 0) return n;
+  if (!haMezzo) return 0;
+  const nette = Number(att.oreNette);
   return Number.isFinite(nette) && nette > 0 ? nette : 0;
 }
 

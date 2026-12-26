@@ -6,9 +6,16 @@
  * @module modules/report/services/report-macchine-shared
  */
 
-import { mezzoDaLavoroInValidazione, oreMacchinaEffettive } from '../../../core/services/ore-operai-logic.js';
+import {
+  attribuisciOreMacchinaRigheLavoro,
+  mezzoDaLavoroInValidazione,
+  oreMacchinaEffettive,
+  oreMacchinaEffettiveDiario
+} from '../../../core/services/ore-operai-logic.js';
 import { tariffaMacchinaAllaData } from '../../../core/services/tariffa-macchina.js';
 import { euro } from './report-economici-aggregate.js';
+
+export { oreMacchinaEffettiveDiario };
 
 /**
  * Mezzo effettivo per ore macchina (punto unico Stats + Report).
@@ -20,6 +27,15 @@ import { euro } from './report-economici-aggregate.js';
  * @returns {{ macchinaId: string|null, attrezzoId: string|null }}
  */
 export function resolveMezzoOreMacchina(ora, lavoro) {
+  if (ora && ora.oreMacchinaSessioneEsclusa) {
+    return { macchinaId: null, attrezzoId: null };
+  }
+  if (ora && ora.oreMacchinaAttribuzioneRisolta) {
+    return {
+      macchinaId: ora.macchinaId ? String(ora.macchinaId) : null,
+      attrezzoId: ora.attrezzoId ? String(ora.attrezzoId) : null
+    };
+  }
   const fromValidazione = mezzoDaLavoroInValidazione(ora, lavoro);
   if (fromValidazione.macchinaId || fromValidazione.attrezzoId) {
     return fromValidazione;
@@ -42,6 +58,9 @@ export function resolveMezzoOreMacchina(ora, lavoro) {
  */
 export function withMezzoOreMacchina(ora, lavoro) {
   if (!ora) return ora;
+  if (ora.oreMacchinaAttribuzioneRisolta) {
+    return { ...ora };
+  }
   const mezzo = resolveMezzoOreMacchina(ora, lavoro);
   return {
     ...ora,
@@ -52,6 +71,51 @@ export function withMezzoOreMacchina(ora, lavoro) {
       lavoro
     )
   };
+}
+
+/**
+ * Risolve mezzo e ore macchina su tutte le righe validate di un lavoro
+ * (una sessione al giorno se squadra senza operatore macchina).
+ * @param {object[]} oreList
+ * @param {object|null|undefined} lavoro
+ * @returns {object[]}
+ */
+export function risolviOreMacchinaListaLavoro(oreList, lavoro) {
+  return attribuisciOreMacchinaRigheLavoro(oreList, lavoro);
+}
+
+/**
+ * Stessa attribuzione sulle righe `{ lavoroId, lavoro, ora }` di Statistiche.
+ * @param {{ lavoroId?: string, lavoro?: object, ora?: object }[]} oreRows
+ * @returns {{ lavoroId?: string, lavoro?: object, ora?: object }[]}
+ */
+export function risolviOreMacchinaSuOreRows(oreRows) {
+  const list = Array.isArray(oreRows) ? oreRows : [];
+  /** @type {Map<string, number[]>} */
+  const byLavoro = new Map();
+  list.forEach((row, idx) => {
+    const key = row && row.lavoroId != null && row.lavoroId !== ''
+      ? String(row.lavoroId)
+      : `_row_${idx}`;
+    if (!byLavoro.has(key)) byLavoro.set(key, []);
+    byLavoro.get(key).push(idx);
+  });
+  const resolvedOra = new Array(list.length);
+  byLavoro.forEach((indices) => {
+    const lavoro = (list[indices[0]] && list[indices[0]].lavoro) || {};
+    const oreList = indices.map((i) => {
+      const ora = (list[i] && (list[i].ora || list[i])) || {};
+      return { ...ora, id: ora.id != null ? ora.id : `idx-${i}` };
+    });
+    const resolved = attribuisciOreMacchinaRigheLavoro(oreList, lavoro);
+    indices.forEach((origIdx, j) => {
+      resolvedOra[origIdx] = resolved[j];
+    });
+  });
+  return list.map((row, i) => {
+    if (row && row.ora) return { ...row, ora: resolvedOra[i] || row.ora };
+    return resolvedOra[i] || row;
+  });
 }
 
 /**
@@ -306,7 +370,7 @@ export function oreMacchinaMapFromAttivita(att) {
   /** @type {Record<string, number>} */
   const map = {};
   if (!att) return map;
-  const oreMac = Number(att.oreMacchina) || 0;
+  const oreMac = oreMacchinaEffettiveDiario(att);
   if (oreMac <= 0) return map;
   const ids = [att.macchinaId, att.attrezzoId].filter(Boolean).map(String);
   for (const mid of [...new Set(ids)]) {

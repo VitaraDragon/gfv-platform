@@ -9,7 +9,10 @@
 import { dateLikeToLocalCalendarIso } from '../../../core/js/date-format-it.js';
 import { oraInPeriodoIso } from '../../../core/js/statistiche-ore-report.js';
 import { chiaveLavoroDiario, dataIsoFromAny } from './report-economici-aggregate.js';
-import { oreMacchinaEffettive } from '../../../core/services/ore-operai-logic.js';
+import {
+  attribuisciOreMacchinaRigheLavoro,
+  oreMacchinaEffettive
+} from '../../../core/services/ore-operai-logic.js';
 
 /**
  * @param {Date|string|*} start
@@ -105,9 +108,18 @@ export function buildChiaviDiarioDaOreValidate(lavori, oreByLavoroId, isoFrom, i
     const tid = String(lav.terrenoId);
     const tipoLavoro = lav.tipoLavoro || '';
     const entry = map && lav.id != null ? map.get(String(lav.id)) : null;
+    const rawOre = [];
     for (const oraDoc of (entry && entry.oreDocs) || []) {
       const oraRaw = normalizeOraDoc(oraDoc);
-      const ora = campoOre === 'oreMacchina'
+      if (!oraRaw) continue;
+      const id = oraDoc && oraDoc.id != null ? String(oraDoc.id) : (oraRaw.id != null ? String(oraRaw.id) : '');
+      rawOre.push(id ? { ...oraRaw, id } : oraRaw);
+    }
+    const oreLavoro = campoOre === 'oreMacchina'
+      ? attribuisciOreMacchinaRigheLavoro(rawOre, lav)
+      : rawOre;
+    for (const oraRaw of oreLavoro) {
+      const ora = campoOre === 'oreMacchina' && !oraRaw.oreMacchinaAttribuzioneRisolta
         ? { ...oraRaw, oreMacchina: oreMacchinaEffettive(oraRaw, lav) }
         : oraRaw;
       if (!oraInPeriodoReport(ora, isoFrom, isoTo, { campoOre, stati: ['validate'] })) continue;

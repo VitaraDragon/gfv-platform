@@ -581,7 +581,8 @@
             chiValidaOra,
             messaggioOraSegnataConSuccesso,
             formattaDataItalianaConGiorno,
-            calcolaOreNette as oreNetteDaOrari
+            calcolaOreNette as oreNetteDaOrari,
+            oreMacchinaDaSalvare
         } from './services/ore-operai-logic.js';
         import {
             righeGiornoDopoEliminazione,
@@ -2021,7 +2022,10 @@
                 const macchinaId = hasParcoMacchineModule ? (document.getElementById('ora-macchina').value || null) : null;
                 const attrezzoId = hasParcoMacchineModule ? (document.getElementById('ora-attrezzo').value || null) : null;
                 const oreMacchinaInput = hasParcoMacchineModule ? document.getElementById('ora-ore-macchina').value : '';
-                const oreMacchina = oreMacchinaInput ? parseFloat(oreMacchinaInput) : null;
+                const oreNetteSalvataggio = oreNetteDaOrari(orarioInizio, orarioFine, pauseMinuti);
+                const oreMacchina = hasParcoMacchineModule
+                    ? oreMacchinaDaSalvare({ macchinaId, attrezzoId, oreMacchina: oreMacchinaInput }, oreNetteSalvataggio)
+                    : null;
 
                 let posizioneRilevamento = null;
                 const inclGps = document.getElementById('ora-includi-posizione');
