@@ -406,10 +406,11 @@ const QUICK_REPLY_MAP = [
   {
     id: "query_lavori_ore_oggi",
     keywords: [
-      /quant[ie]\s+lavor\w*.{0,80}(oggi|ieri|altro\s+ieri|settimana|mese|ultimi|\d{1,2}[\/\-]\d{1,2}|\d{4}-\d{2}-\d{2}|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|luned|marted|mercoled|gioved|venerd|sabato|domenica)/i,
-      /quant[ie]\s+ore(?!\s+di\s+pioggia).{0,80}(oggi|ieri|altro\s+ieri|settimana|mese|ultimi|\d{1,2}[\/\-]\d{1,2}|\d{4}-\d{2}-\d{2}|validat|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|luned|marted|mercoled|gioved|venerd|sabato|domenica)/i,
-      /(lavori.{0,40}ore|ore.{0,40}lavori).{0,60}(oggi|ieri|altro\s+ieri|settimana|mese|ultimi|\d{1,2}[\/\-]\d{1,2}|dicembre|luned|venerd|sabato|domenica)/i,
+      /quant[ie]\s+lavor\w*.{0,80}(oggi|ieri|altro\s+ieri|avantieri|settimana|mese|ultimi|\d{1,2}[\/\-]\d{1,2}|\d{4}-\d{2}-\d{2}|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|luned|marted|mercoled|gioved|venerd|sabato|domenica)/i,
+      /quant[ie]\s+ore(?!\s+di\s+pioggia).{0,80}(oggi|ieri|altro\s+ieri|avantieri|settimana|mese|ultimi|\d{1,2}[\/\-]\d{1,2}|\d{4}-\d{2}-\d{2}|validat|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|luned|marted|mercoled|gioved|venerd|sabato|domenica)/i,
+      /(lavori.{0,40}ore|ore.{0,40}lavori).{0,60}(oggi|ieri|altro\s+ieri|avantieri|settimana|mese|ultimi|\d{1,2}[\/\-]\d{1,2}|dicembre|luned|venerd|sabato|domenica)/i,
       /(dimmi|dammi|mostrami|fammi sapere|riepilogo|resoconto|totale).{0,80}(lavor|ore)/i,
+      /\b(?:lavori|ore)\b.{0,80}(?:oggi|ieri|altro\s+ieri|avantieri|settimana|mese|ultimi|\d{1,2}[\/\-]\d{1,2}|\d{4}-\d{2}-\d{2}|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|luned|marted|mercoled|gioved|venerd|sabato|domenica)/i,
       /ore\s+(validate|da\s+validare)/i,
       /stato\s+lavori\s+(oggi|ieri|settimana|mese)/i,
     ],
@@ -433,7 +434,7 @@ const QUICK_REPLY_MAP = [
       if (periodoDiversoDaOggi && !fonteOk) return null;
       let riepilogo = a.riepilogoLavoriOreGiorno;
       if (fonteOk) {
-        riepilogo = buildRiepilogoLavoriOreGiorno(fonte.lavori, fonte.oreRighe, parsed.periodo);
+        riepilogo = buildRiepilogoLavoriOreGiorno(fonte.lavori, fonte.oreRighe, parsed.periodo, giornoBase);
       }
       if (!riepilogo) return null;
       return formatRiepilogoLavoriOreOggiReply(parsed, riepilogo);
