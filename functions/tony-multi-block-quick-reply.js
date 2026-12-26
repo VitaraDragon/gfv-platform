@@ -6,6 +6,7 @@
 const { normalizeItTony, shouldSkipQuickReply, isTonyOperationalCreationIntent, tryTonyQuickReplies } = require("./tony-quick-replies");
 const { detectDomains } = require("./tony-intent-router");
 const { isTonyMeteoQuestion } = require("./meteo-service");
+const { isDomandaGiacenze, isDomandaSottoScorta } = require("./tony-giacenze-prodotti");
 
 const MULTI_DOMAIN_MIN = 2;
 
@@ -28,10 +29,13 @@ async function tryTonyMultiBlockQuickReply(input) {
   const blocks = [];
   const usedDomains = new Set();
 
-  const needsMeteo =
-    domains.includes("meteo") ||
-    /\b(meteo|pioggia|prevision|tempo|domani|trattament)\b/i.test(normalizeItTony(message));
-  const needsMagazzino = domains.includes("magazzino") || /\b(scort|concime|giacenz)\b/i.test(normalizeItTony(message));
+  const domandaMeteoVera = isTonyMeteoQuestion(message);
+  const needsMeteo = domandaMeteoVera;
+  const needsMagazzino =
+    domains.includes("magazzino") ||
+    isDomandaGiacenze(message) ||
+    isDomandaSottoScorta(message) ||
+    /\b(scort|concime|giacenz)\b/i.test(normalizeItTony(message));
   const needsScadenze = domains.includes("scadenze") || /\bscaden/i.test(normalizeItTony(message));
 
   if (needsMeteo && meteoFns) {
@@ -39,7 +43,7 @@ async function tryTonyMultiBlockQuickReply(input) {
     const tryGiorno = meteoFns.tryMeteoGiornoQuickReply;
     const tryCondizioni = meteoFns.tryMeteoCondizioniQuickReply;
     const aziendaMeteo = (ctx.azienda && ctx.azienda.meteo) || null;
-    if (aziendaMeteo && aziendaMeteo.disponibile && (isTonyMeteoQuestion(message) || needsMeteo)) {
+    if (aziendaMeteo && aziendaMeteo.disponibile && isTonyMeteoQuestion(message)) {
       const terreniNames = ((ctx.azienda && ctx.azienda.terreni) || [])
         .map((t) => String(t.nome || "").trim())
         .filter(Boolean);
@@ -82,13 +86,17 @@ async function tryTonyMultiBlockQuickReply(input) {
   }
 
   if (needsMagazzino) {
-    const scorteHit = tryTonyQuickReplies({
-      message: "cosa abbiamo sotto scorta?",
+    const magHit = tryTonyQuickReplies({
+      message,
       ctx,
       history: input.history,
     });
-    if (scorteHit && scorteHit.id === "query_scorte" && scorteHit.text) {
-      blocks.push({ domain: "magazzino", text: scorteHit.text });
+    if (
+      magHit &&
+      magHit.text &&
+      (magHit.id === "query_scorte" || magHit.id === "query_giacenze_prodotti")
+    ) {
+      blocks.push({ domain: "magazzino", text: magHit.text });
       usedDomains.add("magazzino");
     }
   }

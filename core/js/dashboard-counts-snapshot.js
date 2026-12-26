@@ -190,7 +190,7 @@ export function computeLavoriCountsFromDocs(docs) {
 
         if (stessoGiorno || chiusoOggi) {
             if (stato === 'completato' || stato === 'completato_da_approvare') lavoriOggiCompletati += 1;
-            else if (stato === 'sospeso' || stato === 'in_standby' || stato === 'rinviato') lavoriOggiSospesi += 1;
+            else if (stato.indexOf('sospeso') === 0 || stato === 'in_standby' || stato === 'rinviato') lavoriOggiSospesi += 1;
             else if (stato !== 'annullato') lavoriOggiAperti += 1;
         }
 

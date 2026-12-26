@@ -833,6 +833,7 @@
             calcolaGiorniEffettiviLavoro,
             testoGiorniPrevistiLavoro
         } from './js/lavoro-giorni-effettivi.js';
+        import { macchinaBloccataDaGuastoOStato } from '../services/guasto-ripristino.js';
 
         try {
             await window.GFVStandaloneReady;
@@ -3310,20 +3311,27 @@
                             const hasParcoMacchineModule = _effLav.includes('parcoMacchine');
                             
                             if (hasParcoMacchineModule) {
-                                // Libera trattore
-                                if (lavoro.macchinaId) {
-                                    await updateDoc(doc(db, 'tenants', currentTenantId, 'macchine', lavoro.macchinaId), {
+                                let guastiAperti = [];
+                                try {
+                                    const guastiSnap = await getDocs(collection(db, 'tenants', currentTenantId, 'guasti'));
+                                    guastiAperti = guastiSnap.docs.map((g) => ({ id: g.id, ...g.data() }));
+                                } catch (errGuasti) {
+                                    console.warn('Guasti non letti in liberazione capo:', errGuasti);
+                                }
+                                const liberaSeConsentito = async (mezzoId) => {
+                                    if (!mezzoId) return;
+                                    const mezzoRef = doc(db, 'tenants', currentTenantId, 'macchine', mezzoId);
+                                    const mezzoSnap = await getDoc(mezzoRef);
+                                    if (!mezzoSnap.exists()) return;
+                                    const statoAttuale = mezzoSnap.data() && mezzoSnap.data().stato;
+                                    if (macchinaBloccataDaGuastoOStato(statoAttuale, guastiAperti, mezzoId)) return;
+                                    await updateDoc(mezzoRef, {
                                         stato: 'disponibile',
                                         updatedAt: serverTimestamp()
                                     });
-                                }
-                                // Libera attrezzo
-                                if (lavoro.attrezzoId) {
-                                    await updateDoc(doc(db, 'tenants', currentTenantId, 'macchine', lavoro.attrezzoId), {
-                                        stato: 'disponibile',
-                                        updatedAt: serverTimestamp()
-                                    });
-                                }
+                                };
+                                await liberaSeConsentito(lavoro.macchinaId);
+                                await liberaSeConsentito(lavoro.attrezzoId);
                             }
                         }
                     } catch (error) {
