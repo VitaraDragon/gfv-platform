@@ -84,7 +84,7 @@ export function ensureGoogleMapsLoaded() {
         const apiKey = (typeof window !== 'undefined' && window.GOOGLE_MAPS_API_KEY)
             || 'AIzaSyDno2cpcMHfs_FqhD4-hi_esj6pBixyJBk';
         const script = document.createElement('script');
-        script.src = 'https://maps.googleapis.com/maps/api/js?key=' + apiKey + '&libraries=geometry&callback=initGoogleMaps';
+        script.src = 'https://maps.googleapis.com/maps/api/js?key=' + apiKey + '&libraries=geometry&loading=async&callback=initGoogleMaps';
         script.async = true;
         script.defer = true;
         script.onerror = function () {

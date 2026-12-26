@@ -29,6 +29,15 @@ import {
 
 import { filterAttrezziDropdownCompatibili } from '../../js/macchine-cv-compat.js';
 import { fraseConteggio } from '../../../shared/js/plurale-it.js';
+import { formattaQuantitaIt } from '../../../shared/js/formato-quantita.js';
+
+function testoEttariNumeroIt(valore) {
+    return formattaQuantitaIt(valore, 2) || '0';
+}
+
+function testoEttariIt(valore) {
+    return `${testoEttariNumeroIt(valore)} ha`;
+}
 import { macchinaSelezionabile, suffissoMacchinaNonSelezionabile } from '../../js/macchina-selezionabile.js';
 import {
     etichettaOpzioneMezzo,
@@ -988,7 +997,7 @@ export async function loadStatistics(currentTenantId, db, lavoriList) {
 
         aggiornaCardDaLista(lista);
         scriviValoreStat('stat-ore-validate', formattaOreMinuti(totaleOreValidate), mancanti);
-        scriviValoreStat('stat-superficie-lavorata', `${totaleSuperficieLavorata.toFixed(2)} ha`, mancanti);
+        scriviValoreStat('stat-superficie-lavorata', testoEttariIt(totaleSuperficieLavorata), mancanti);
         scriviValoreStat('stat-lavori-ritardo', lavoriInRitardo, mancanti);
         scriviValoreStat('stat-lavori-tempo', lavoriInTempo, mancanti);
         scriviValoreStat('stat-lavori-anticipo', lavoriInAnticipo, mancanti);
@@ -2530,9 +2539,9 @@ export async function renderLavori(
             <div class="progress-bar-inline">
                 <div class="progress-fill-inline" style="width: ${Math.min(percentuale, 100)}%">${percentuale}%</div>
             </div>
-            <div class="progress-text">${superficieLavorata.toFixed(2)} / ${superficieTotale.toFixed(2)} ha</div>
+            <div class="progress-text">${testoEttariNumeroIt(superficieLavorata)} / ${testoEttariIt(superficieTotale)}</div>
         ` : superficieLavorata > 0 ? `
-            <div class="progress-text" style="color: #666;">Superficie lavorata: ${superficieLavorata.toFixed(2)} ha</div>
+            <div class="progress-text" style="color: #666;">Superficie lavorata: ${testoEttariIt(superficieLavorata)}</div>
         ` : '<div class="progress-text" style="color: #999;">Nessun progresso</div>';
 
         // Badge stato progresso
@@ -3049,7 +3058,7 @@ export async function loadDettaglioOverview(
         container.innerHTML = `
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 20px;">
                 <div class="ore-stat-card">
-                    <div class="ore-stat-value">${superficieLavorata.toFixed(2)} / ${superficieTotale.toFixed(2)} ha</div>
+                    <div class="ore-stat-value">${testoEttariNumeroIt(superficieLavorata)} / ${testoEttariIt(superficieTotale)}</div>
                     <div class="ore-stat-label">Superficie Lavorata</div>
                 </div>
                 <div class="ore-stat-card">

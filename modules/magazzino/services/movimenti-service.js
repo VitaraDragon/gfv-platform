@@ -18,6 +18,7 @@ import { MovimentoMagazzino } from '../models/MovimentoMagazzino.js';
 import { getAllProdotti } from './prodotti-service.js';
 import { movimentoGiacenzaDelta, parseGiacenzaDelta } from './giacenza-utils.js';
 import { arrotondaQuantita } from '../../../shared/js/formato-quantita.js';
+import { isProdottoSottoScortaONegativo } from '../../../shared/js/prodotto-sotto-scorta.js';
 
 const COLLECTION_NAME = 'movimentiMagazzino';
 const PRODOTTI_COLLECTION = 'prodotti';
@@ -73,6 +74,33 @@ function erroreMovimentoNonTrovato() {
   const nonTrovato = new Error('Movimento non trovato');
   nonTrovato.code = MOVIMENTO_NON_TROVATO;
   return nonTrovato;
+}
+
+/**
+ * Id movimento da stringa o dall'esito di createMovimento / setMovimentoConId.
+ * @param {*} esito
+ * @returns {string}
+ */
+export function idMovimentoDaEsito(esito) {
+  if (esito == null) return '';
+  if (typeof esito === 'string' || typeof esito === 'number') return String(esito);
+  if (typeof esito === 'object') return String(esito.movimentoId || esito.id || '');
+  return '';
+}
+
+/**
+ * Giacenza e avvisi dopo un movimento.
+ * @param {object|null|undefined} prodotto
+ * @param {number} giacenza
+ * @returns {{ giacenza: number, sottoZero: boolean, sottoScorta: boolean }}
+ */
+export function esitoGiacenzaDopoMovimento(prodotto, giacenza) {
+  const g = giacenzaPulita(giacenza);
+  return {
+    giacenza: g,
+    sottoZero: g < 0,
+    sottoScorta: isProdottoSottoScortaONegativo({ ...(prodotto || {}), giacenza: g })
+  };
 }
 
 /**
@@ -152,7 +180,7 @@ export async function getMovimento(movimentoId) {
  * Crea un nuovo movimento e aggiorna la giacenza del prodotto
  * Scarico oltre giacenza è permesso (la giacenza può diventare negativa; alert in UI).
  * @param {Object} movimentoData - Dati movimento (prodottoId, data, tipo, quantita, prezzoUnitario?, lavoroId?, attivitaId?, note?, userId?)
- * @returns {Promise<string>} ID movimento creato
+ * @returns {Promise<{ movimentoId: string, giacenza: number, sottoZero: boolean, sottoScorta: boolean }>}
  */
 export async function createMovimento(movimentoData) {
   try {
@@ -173,20 +201,22 @@ export async function createMovimento(movimentoData) {
     const prodottoRef = getDocument(PRODOTTI_COLLECTION, movimento.prodottoId, tenantId);
     const delta = movimentoGiacenzaDelta(movimento.tipo, movimento.quantita);
 
-    await runFirestoreTransaction(async (transaction) => {
+    const esito = await runFirestoreTransaction(async (transaction) => {
       const prodSnap = await transaction.get(prodottoRef);
       if (!snapEsiste(prodSnap)) {
         throw new Error('Prodotto non trovato');
       }
       const prodotto = snapDati(prodSnap) || {};
+      const giacenza = giacenzaDopoDelta(prodotto.giacenza, delta);
       transaction.set(movimentoRef, payloadMovimento(movimento, { created: true }));
       transaction.update(prodottoRef, {
-        giacenza: giacenzaDopoDelta(prodotto.giacenza, delta),
+        giacenza,
         updatedAt: serverTimestamp()
       });
+      return esitoGiacenzaDopoMovimento(prodotto, giacenza);
     });
 
-    return movimentoId;
+    return { movimentoId, ...esito };
   } catch (error) {
     console.error('Errore creazione movimento:', error);
     throw new Error(`Errore creazione movimento: ${error.message}`);
@@ -198,7 +228,7 @@ export async function createMovimento(movimentoData) {
  * Consentito solo per campi che non alterano quantità, tipo o prodotto.
  * @param {string} movimentoId - ID movimento
  * @param {Object} updates - Campi da aggiornare (prezzoUnitario, prezzoInAttesa, note, documentoFatturaId, …)
- * @returns {Promise<void>}
+ * @returns {Promise<{ movimentoId: string, giacenza: number, sottoZero: boolean, sottoScorta: boolean }>}
  */
 export async function updateMovimento(movimentoId, updates = {}) {
   try {
@@ -233,6 +263,11 @@ export async function updateMovimento(movimentoId, updates = {}) {
     }
 
     await updateDocument(COLLECTION_NAME, movimentoId, movimento.toFirestore(), tenantId);
+    const prodotto = await getDocumentData(PRODOTTI_COLLECTION, movimento.prodottoId, tenantId);
+    return {
+      movimentoId,
+      ...esitoGiacenzaDopoMovimento(prodotto || {}, prodotto && prodotto.giacenza)
+    };
   } catch (error) {
     console.error('Errore aggiornamento movimento:', error);
     throw new Error(`Errore aggiornamento movimento: ${error.message}`);
@@ -299,7 +334,7 @@ export async function deleteMovimento(movimentoId) {
  * (stesso ID + stessa quantità = nessuna variazione, quindi salvataggi ripetuti non scaricano due volte).
  * @param {string} movimentoId - ID deterministico
  * @param {Object} movimentoData - Stessi campi di createMovimento
- * @returns {Promise<{ movimentoId: string, created: boolean, delta: number }>}
+ * @returns {Promise<{ movimentoId: string, created: boolean, delta: number, giacenza: number, sottoZero: boolean, sottoScorta: boolean }>}
  */
 export async function setMovimentoConId(movimentoId, movimentoData) {
   try {
@@ -370,14 +405,22 @@ export async function setMovimentoConId(movimentoId, movimentoData) {
           updatedAt: serverTimestamp()
         });
       }
+      const giacenza = delta !== 0
+        ? giacenzaDopoDelta(prodottoNuovo.giacenza, delta)
+        : giacenzaPulita(prodottoNuovo.giacenza);
       if (delta !== 0) {
         transaction.update(prodottoNuovoRef, {
-          giacenza: giacenzaDopoDelta(prodottoNuovo.giacenza, delta),
+          giacenza,
           updatedAt: serverTimestamp()
         });
       }
 
-      return { movimentoId, created: !existing, delta };
+      return {
+        movimentoId,
+        created: !existing,
+        delta,
+        ...esitoGiacenzaDopoMovimento(prodottoNuovo, giacenza)
+      };
     });
 
     return esito;

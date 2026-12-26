@@ -234,7 +234,7 @@ export async function buildShortlistSostitutiPerLavoroStandby(options) {
       impegnoLavoroId: impegno?.id || null,
       impegnoLavoroNome: impegno?.nome || impegno?.tipoLavoro || null,
       origineSottoSogliaDopoPrestito,
-      motivo: buildMotivoDisponibilita(disponibilita, impegno),
+      motivo: buildMotivoDisponibilita(disponibilita, impegno, giornoKey),
       skillLabels: requiredSkillIds.map(getManodoperaSkillLabel),
       stessoTerreno: prox.stessoTerreno,
       stessoPodere: prox.stessoPodere,

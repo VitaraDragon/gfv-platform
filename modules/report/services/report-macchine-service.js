@@ -20,12 +20,15 @@ import { getCurrentTenantId, getCurrentTenant } from '../../../core/services/ten
 import { resolveEffectiveModules } from '../../../core/utils/module-access-resolver.js';
 import { fetchOreOperaiForLavori, fetchUsersByIds } from '../../../core/services/manodopera-lavori-ore-loader.js';
 import {
-  chiaveLavoroDiario,
   dataIsoFromAny,
   euro,
   formatLocalIsoDate,
   inRange
 } from './report-economici-aggregate.js';
+import {
+  chiaveAntiDoppioDaDiarioMacchina,
+  dataIsoLocaleOreMacchina
+} from '../../../shared/js/ore-macchine-periodo.js';
 import {
   displayNameUser,
   loadAttivitaInRange,
@@ -125,7 +128,7 @@ function buildLinesFromOre(lavoriForOre, oreByLavoroId, ctx) {
       bumpOreMacchinaPerMezzo(perMezzo, ora, lav);
       const operaioId = ora.operaioId ? String(ora.operaioId) : null;
       const user = operaioId ? usersById.get(operaioId) : null;
-      const dataIso = dataIsoFromOra(ora);
+      const dataIso = dataIsoLocaleOreMacchina(ora.data) || dataIsoFromOra(ora);
       if (!dataIso) continue;
       const oraId = ora.id != null ? String(ora.id) : '';
       const sessionId = `ora:${lav.id || ''}:${oraId || `${dataIso}|${operaioId || ''}|${Number(ora.oreMacchina) || 0}`}`;
@@ -242,12 +245,12 @@ function buildLinesFromAttivita(attivitaDocs, chiaviOreValidate, terrenoById, ma
   for (const a of attivitaDocs || []) {
     if (!a || a.lavoroId || a.clienteId) continue;
     if (!a.terrenoId || !terrenoById.has(String(a.terrenoId))) continue;
-    const dataIso = dataIsoFromAny(a.data);
+    const dataIso = dataIsoLocaleOreMacchina(a.data) || dataIsoFromAny(a.data);
     const tipoLavoro = a.tipoLavoro || '';
     const oreMac = oreMacchinaEffettiveDiario(a);
     // Chiave con ore: Diario genuino (stesso giorno/terreno, ore diverse) non viene scartato.
-    const chiave = `${chiaveLavoroDiario(a.terrenoId, dataIso, tipoLavoro)}|${oreMac}`;
-    if (chiavi.has(chiave)) continue;
+    const chiave = chiaveAntiDoppioDaDiarioMacchina(a, oreMac);
+    if (chiave && chiavi.has(chiave)) continue;
 
     const perMezzo = oreMacchinaMapFromAttivita(a);
     const metaT = terrenoMeta(terrenoById, a.terrenoId);

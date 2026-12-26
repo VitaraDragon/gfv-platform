@@ -53,7 +53,9 @@ describe('lavoroSelezionabilePerOre — stati non completati, stessa regola del 
                 giorno: '2026-10-11'
             });
             expect(menu.ok, caso.nome).toBe(atteso);
-            expect(salva.ok, `${caso.nome} salvataggio`).toBe(atteso);
+            const inizio = caso.lavoro.dataInizio instanceof Date ? caso.lavoro.dataInizio : null;
+            const primaDellInizio = !!(inizio && inizio > OGGI);
+            expect(salva.ok, `${caso.nome} salvataggio`).toBe(atteso && !primaDellInizio);
         }
     });
 
