@@ -50,6 +50,8 @@ function parseDataEsplicitaOggi(msg, giornoIso) {
   var giorno = String(giornoIso || '');
   var iso = msg.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
   if (iso) return iso[1] + '-' + iso[2] + '-' + iso[3] === giorno;
+  var named = parseDataNominataClient(msg, giorno);
+  if (named) return named === giorno;
   var it = msg.match(/\b(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/);
   if (!it) return null;
   var dd = String(it[1]).padStart(2, '0');
@@ -57,6 +59,72 @@ function parseDataEsplicitaOggi(msg, giornoIso) {
   var yy = it[3] ? String(it[3]) : giorno.slice(0, 4);
   if (yy.length === 2) yy = '20' + yy;
   return yy + '-' + mm + '-' + dd === giorno;
+}
+
+var MESI_IT_CLIENT = {
+  gennaio: '01', febbraio: '02', marzo: '03', aprile: '04',
+  maggio: '05', giugno: '06', luglio: '07', agosto: '08',
+  settembre: '09', ottobre: '10', novembre: '11', dicembre: '12'
+};
+
+var GIORNI_SETTIMANA_CLIENT = {
+  lunedi: 1, martedi: 2, mercoledi: 3, giovedi: 4, venerdi: 5, sabato: 6, domenica: 0
+};
+
+function parseDataNominataClient(msg, oggiIso) {
+  var named = String(msg || '').match(/\b(\d{1,2})\s+(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)(?:\s+(\d{4}))?\b/);
+  if (!named) return '';
+  var yy = named[3] ? String(named[3]) : String(oggiIso || '').slice(0, 4);
+  var mm = MESI_IT_CLIENT[named[2]];
+  var dd = String(named[1]).padStart(2, '0');
+  if (!yy || !mm) return '';
+  return yy + '-' + mm + '-' + dd;
+}
+
+function parseDataSingolaClient(msg, oggiIso) {
+  var m = String(msg || '');
+  var iso = m.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
+  if (iso) return iso[1] + '-' + iso[2] + '-' + iso[3];
+  var named = parseDataNominataClient(m, oggiIso);
+  if (named) return named;
+  var it = m.match(/\b(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/);
+  if (!it) return '';
+  var dd = String(it[1]).padStart(2, '0');
+  var mm = String(it[2]).padStart(2, '0');
+  var yy = it[3] ? String(it[3]) : String(oggiIso || '').slice(0, 4);
+  if (yy.length === 2) yy = '20' + yy;
+  return yy + '-' + mm + '-' + dd;
+}
+
+function isoGiornoSettimanaClient(oggi, targetWd, scorso) {
+  var parts = String(oggi || '').split('-');
+  if (parts.length !== 3) return oggi;
+  var dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  var wd = dt.getDay();
+  var delta = targetWd - wd;
+  if (scorso) {
+    if (delta >= 0) delta -= 7;
+  } else if (delta > 0) {
+    delta -= 7;
+  }
+  return addDaysIsoClient(oggi, delta);
+}
+
+function etichettaGiornoIsoClient(iso, oggi) {
+  if (iso === oggi) return 'Oggi';
+  if (iso === addDaysIsoClient(oggi, -1)) return 'Ieri';
+  if (iso === addDaysIsoClient(oggi, -2)) return "L'altro ieri";
+  var parts = String(iso || '').split('-');
+  if (parts.length !== 3) return 'Il giorno';
+  return 'Il ' + parts[2] + '/' + parts[1] + '/' + parts[0];
+}
+
+function isRichiestaConteggioLavoriOreClient(m, wantsValidate, wantsDaValidare) {
+  if (wantsValidate || wantsDaValidare) return true;
+  if (/\b(quant[ie]|numero|risultano|risulta|ci sono|stato)\b/.test(m)) return true;
+  if (/\b(dimmi|dammi|mostrami|fammi sapere|riepilogo|resoconto|totale)\b/.test(m)) return true;
+  if (/\blavor/.test(m) && /\bore\b/.test(m)) return true;
+  return false;
 }
 
 /**
@@ -71,7 +139,8 @@ export function tonyWantsDashboardLavoriOreOggi(text, now) {
   if (!m) return null;
 
   if (isDashboardMeteoQuestion(raw)) return null;
-  if (tonyWantsDashboardRiassunto(raw)) return null;
+  var parlaLavoriOre = /\blavor/.test(m) || /\bore\b/.test(m);
+  if (!parlaLavoriOre && tonyWantsDashboardRiassunto(raw)) return null;
 
   if (/\b(segna|registra|crea|nuovo|apri|portami|riportami|vai a|vai al|vai alla|naviga|compila|salva|inserisci|aggiungi|modifica|cancella|elimina)\b/.test(m)) {
     return null;
@@ -85,7 +154,7 @@ export function tonyWantsDashboardLavoriOreOggi(text, now) {
   var giorno = oggiIsoLocale(now);
   var periodo = parsePeriodoRiepilogoClient(m, giorno);
   var dataOk = parseDataEsplicitaOggi(m, giorno);
-  if (dataOk === false && periodo.tipo === 'oggi' && !/\b(ieri|settimana|settimanale|mese|mensile|dal)\b/.test(m)) {
+  if (dataOk === false && periodo.tipo === 'oggi' && !/\b(ieri|altro ieri|settimana|settimanale|mese|mensile|dal|ultimi|lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\b/.test(m)) {
     return null;
   }
 
@@ -102,8 +171,7 @@ export function tonyWantsDashboardLavoriOreOggi(text, now) {
   var wantsValidate = /\bvalidat/.test(m);
   if (!wantsLavori && !wantsOre && !wantsValidate && !wantsDaValidare) return null;
 
-  var countLike = /\b(quant[ie]|numero|risultano|risulta|ci sono|stato)\b/.test(m) || wantsValidate || wantsDaValidare;
-  if (!countLike) return null;
+  if (!isRichiestaConteggioLavoriOreClient(m, wantsValidate, wantsDaValidare)) return null;
 
   return {
     wantsLavori: wantsLavori,
@@ -125,7 +193,7 @@ function addDaysIsoClient(iso, delta) {
 
 export function parsePeriodoRiepilogoClient(msg, oggiIso) {
   var oggi = String(oggiIso || oggiIsoLocale());
-  var m = String(msg || '');
+  var m = normalizeIntentMsg(msg);
   var dalAl = m.match(/\bdal\s+(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\s+al\s+(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/);
   if (dalAl) {
     var y1 = dalAl[3] ? (String(dalAl[3]).length === 2 ? '20' + dalAl[3] : dalAl[3]) : oggi.slice(0, 4);
@@ -134,9 +202,33 @@ export function parsePeriodoRiepilogoClient(msg, oggiIso) {
     var to = y2 + '-' + String(dalAl[5]).padStart(2, '0') + '-' + String(dalAl[4]).padStart(2, '0');
     return { tipo: 'intervallo', from: from, to: to, prefisso: 'Nel periodo' };
   }
+  var ultimi = m.match(/\bultimi\s+(\d{1,3})\s+giorni\b/);
+  if (ultimi) {
+    var nGiorni = Number(ultimi[1]);
+    if (nGiorni > 0) {
+      return {
+        tipo: 'ultimi',
+        from: addDaysIsoClient(oggi, 1 - nGiorni),
+        to: oggi,
+        prefisso: nGiorni === 1 ? 'Oggi' : ('Negli ultimi ' + nGiorni + ' giorni')
+      };
+    }
+  }
+  if (/\b(laltro ieri|l altro ieri|altro ieri)\b/.test(m)) {
+    var altroIeri = addDaysIsoClient(oggi, -2);
+    return { tipo: 'altro_ieri', from: altroIeri, to: altroIeri, prefisso: "L'altro ieri" };
+  }
   if (/\bieri\b/.test(m)) {
     var ieri = addDaysIsoClient(oggi, -1);
     return { tipo: 'ieri', from: ieri, to: ieri, prefisso: 'Ieri' };
+  }
+  if (/\bsettimana\s+(scorsa|passata)\b|\b(scorsa|passata)\s+settimana\b/.test(m)) {
+    var partsPrev = oggi.split('-');
+    var dtPrev = new Date(Number(partsPrev[0]), Number(partsPrev[1]) - 1, Number(partsPrev[2]));
+    var wdPrev = dtPrev.getDay();
+    var deltaPrev = wdPrev === 0 ? -6 : 1 - wdPrev;
+    var fromPrev = addDaysIsoClient(oggi, deltaPrev - 7);
+    return { tipo: 'settimana_scorsa', from: fromPrev, to: addDaysIsoClient(fromPrev, 6), prefisso: 'La settimana scorsa' };
   }
   if (/\b(questa\s+)?settimana\b|\bsettimanale\b/.test(m)) {
     var parts = oggi.split('-');
@@ -146,6 +238,18 @@ export function parsePeriodoRiepilogoClient(msg, oggiIso) {
     var fromW = addDaysIsoClient(oggi, delta);
     return { tipo: 'settimana', from: fromW, to: addDaysIsoClient(fromW, 6), prefisso: 'Questa settimana' };
   }
+  if (/\bmese\s+(scorso|passato)\b|\b(scorso|passato)\s+mese\b/.test(m)) {
+    var yPrev = Number(oggi.slice(0, 4));
+    var moPrev = Number(oggi.slice(5, 7)) - 1;
+    if (moPrev === 0) {
+      moPrev = 12;
+      yPrev -= 1;
+    }
+    var fromPrevM = String(yPrev) + '-' + (moPrev < 10 ? '0' : '') + moPrev + '-01';
+    var lastPrev = new Date(yPrev, moPrev, 0).getDate();
+    var toPrevM = String(yPrev) + '-' + (moPrev < 10 ? '0' : '') + moPrev + '-' + (lastPrev < 10 ? '0' : '') + lastPrev;
+    return { tipo: 'mese_scorso', from: fromPrevM, to: toPrevM, prefisso: 'Il mese scorso' };
+  }
   if (/\b(questo\s+)?mese\b|\bmensile\b/.test(m)) {
     var fromM = oggi.slice(0, 8) + '01';
     var y = Number(oggi.slice(0, 4));
@@ -153,6 +257,15 @@ export function parsePeriodoRiepilogoClient(msg, oggiIso) {
     var last = new Date(y, mo, 0).getDate();
     var toM = oggi.slice(0, 8) + (last < 10 ? '0' : '') + last;
     return { tipo: 'mese', from: fromM, to: toM, prefisso: 'Questo mese' };
+  }
+  var weekday = m.match(/\b(lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)(?:\s+(scorso|passato))?\b/);
+  if (weekday) {
+    var giornoWd = isoGiornoSettimanaClient(oggi, GIORNI_SETTIMANA_CLIENT[weekday[1]], !!weekday[2]);
+    return { tipo: 'giorno', from: giornoWd, to: giornoWd, prefisso: etichettaGiornoIsoClient(giornoWd, oggi) };
+  }
+  var giornoSingolo = parseDataSingolaClient(m, oggi);
+  if (giornoSingolo) {
+    return { tipo: giornoSingolo === oggi ? 'oggi' : 'giorno', from: giornoSingolo, to: giornoSingolo, prefisso: etichettaGiornoIsoClient(giornoSingolo, oggi) };
   }
   return { tipo: 'oggi', from: oggi, to: oggi, prefisso: 'Oggi' };
 }
@@ -458,18 +571,22 @@ export async function leggiRigheOreOperaiTenant(tenantId, deps) {
   return righe;
 }
 
+function chiaveLavoroGiornoClient(lavoroId, data) {
+  return String(lavoroId) + '|' + String(chiaveGiornoOra(data) || '');
+}
+
 export function unisciOreOperaiEAttivitaClient(oreOperai, attivita) {
   var righe = [];
   var coperti = {};
   (Array.isArray(oreOperai) ? oreOperai : []).forEach(function (r) {
     if (!r) return;
     righe.push(r);
-    if (r.lavoroId) coperti[String(r.lavoroId)] = true;
+    if (r.lavoroId) coperti[chiaveLavoroGiornoClient(r.lavoroId, r.data)] = true;
   });
   (Array.isArray(attivita) ? attivita : []).forEach(function (a) {
     if (!a) return;
     var lavoroId = a.lavoroId != null ? String(a.lavoroId) : '';
-    if (lavoroId && coperti[lavoroId]) return;
+    if (lavoroId && coperti[chiaveLavoroGiornoClient(lavoroId, a.data)]) return;
     righe.push({
       id: a.id || '',
       data: a.data,

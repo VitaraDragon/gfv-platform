@@ -92,7 +92,10 @@ describe('tony dashboard lavori e ore di oggi', () => {
     expect(tonyWantsDashboardLavoriOreOggi('Quali lavori ci sono oggi?')).toBe(null);
     expect(tonyWantsDashboardLavoriOreOggi('Chi ha fatto le ore oggi?')).toBe(null);
     expect(tonyWantsDashboardLavoriOreOggi('Fammi un riassunto')).toBe(null);
-    expect(tonyWantsDashboardLavoriOreOggi('Quante ore il 24/12/2026?', new Date(2026, 11, 25))).toBe(null);
+    expect(tonyWantsDashboardLavoriOreOggi('Quante ore il 24/12/2026?', new Date(2026, 11, 25))).toMatchObject({
+      wantsOre: true,
+      periodo: { tipo: 'giorno', from: '2026-12-24', to: '2026-12-24' },
+    });
   });
 
   it('somma i lavori di oggi dal briefing, come il riepilogo dashboard', () => {

@@ -17,8 +17,6 @@ const {
   isDomandaGiacenze,
 } = require("./tony-giacenze-prodotti");
 const {
-  tonyWantsRiepilogoLavoriOreOggi,
-  formatRiepilogoLavoriOreOggiReply,
   tonyWantsElencoLavoriSospesi,
   formatElencoLavoriSospesiReply,
 } = require("./tony-riepilogo-lavori-ore-giorno");
@@ -408,9 +406,10 @@ const QUICK_REPLY_MAP = [
   {
     id: "query_lavori_ore_oggi",
     keywords: [
-      /quant[ie]\s+lavor\w*.{0,60}(oggi|ieri|settimana|mese|\d{1,2}[\/\-]\d{1,2}|\d{4}-\d{2}-\d{2})/i,
-      /quant[ie]\s+ore(?!\s+di\s+pioggia).{0,60}(oggi|ieri|settimana|mese|\d{1,2}[\/\-]\d{1,2}|\d{4}-\d{2}-\d{2}|validat)/i,
-      /(lavori.{0,40}ore|ore.{0,40}lavori).{0,40}(oggi|ieri|settimana|mese|\d{1,2}[\/\-]\d{1,2})/i,
+      /quant[ie]\s+lavor\w*.{0,80}(oggi|ieri|altro\s+ieri|settimana|mese|ultimi|\d{1,2}[\/\-]\d{1,2}|\d{4}-\d{2}-\d{2}|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|luned|marted|mercoled|gioved|venerd|sabato|domenica)/i,
+      /quant[ie]\s+ore(?!\s+di\s+pioggia).{0,80}(oggi|ieri|altro\s+ieri|settimana|mese|ultimi|\d{1,2}[\/\-]\d{1,2}|\d{4}-\d{2}-\d{2}|validat|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|luned|marted|mercoled|gioved|venerd|sabato|domenica)/i,
+      /(lavori.{0,40}ore|ore.{0,40}lavori).{0,60}(oggi|ieri|altro\s+ieri|settimana|mese|ultimi|\d{1,2}[\/\-]\d{1,2}|dicembre|luned|venerd|sabato|domenica)/i,
+      /(dimmi|dammi|mostrami|fammi sapere|riepilogo|resoconto|totale).{0,80}(lavor|ore)/i,
       /ore\s+(validate|da\s+validare)/i,
       /stato\s+lavori\s+(oggi|ieri|settimana|mese)/i,
     ],
@@ -418,22 +417,25 @@ const QUICK_REPLY_MAP = [
     domains: ["manodopera"],
     execute(ctx, message) {
       const a = ctx.azienda || {};
-      const base = a.riepilogoLavoriOreGiorno;
-      if (!base) return null;
-      const parsed = tonyWantsRiepilogoLavoriOreOggi(message, base.giorno);
+      const {
+        tonyWantsRiepilogoLavoriOreOggi,
+        formatRiepilogoLavoriOreOggiReply,
+        buildRiepilogoLavoriOreGiorno,
+      } = require("./tony-riepilogo-lavori-ore-giorno");
+      const giornoBase =
+        (a.riepilogoLavoriOreGiorno && a.riepilogoLavoriOreGiorno.giorno) ||
+        require("./tony-riepilogo-lavori-ore-giorno").oggiIsoRoma();
+      const parsed = tonyWantsRiepilogoLavoriOreOggi(message, giornoBase);
       if (!parsed) return null;
-      let riepilogo = base;
       const fonte = a.riepilogoLavoriOreFonte;
-      if (
-        parsed.periodo &&
-        parsed.periodo.tipo !== "oggi" &&
-        fonte &&
-        Array.isArray(fonte.lavori) &&
-        Array.isArray(fonte.oreRighe)
-      ) {
-        const { buildRiepilogoLavoriOreGiorno } = require("./tony-riepilogo-lavori-ore-giorno");
+      const fonteOk = fonte && Array.isArray(fonte.lavori) && Array.isArray(fonte.oreRighe);
+      const periodoDiversoDaOggi = parsed.periodo && parsed.periodo.tipo !== "oggi";
+      if (periodoDiversoDaOggi && !fonteOk) return null;
+      let riepilogo = a.riepilogoLavoriOreGiorno;
+      if (fonteOk) {
         riepilogo = buildRiepilogoLavoriOreGiorno(fonte.lavori, fonte.oreRighe, parsed.periodo);
       }
+      if (!riepilogo) return null;
       return formatRiepilogoLavoriOreOggiReply(parsed, riepilogo);
     },
   },

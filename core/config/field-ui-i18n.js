@@ -313,6 +313,7 @@ export const FIELD_UI_STRINGS = {
     "guasto.badgeDone": { it: "✅ Risolto", ro: "✅ Rezolvat", en: "✅ Fixed", sq: "✅ Zgjidhur", fr: "✅ Réglé" },
     "guasto.badgeWait": { it: "⏳ In attesa", ro: "⏳ În așteptare", en: "⏳ Waiting", sq: "⏳ Në pritje", fr: "⏳ En attente" },
     "guasto.already": { it: " (già in guasto)", ro: " (deja în defecțiune)", en: " (already faulty)", sq: " (tashmë në defekt)", fr: " (déjà en panne)" },
+    "guasto.alreadyOpen": { it: "Questo mezzo è già in guasto: non puoi segnalarlo di nuovo.", ro: "Acest utilaj este deja în defecțiune: nu îl poți semnala din nou.", en: "This machine is already faulty: you cannot report it again.", sq: "Kjo makinë është tashmë në defekt: nuk mund ta njoftoni përsëri.", fr: "Cette machine est déjà en panne : vous ne pouvez pas la signaler à nouveau." },
     "guasto.maintenance": { it: " (in manutenzione)", ro: " (în mentenanță)", en: " (in maintenance)", sq: " (në mirëmbajtje)", fr: " (en entretien)" },
     "guasto.retired": { it: " (dismesso)", ro: " (scos din uz)", en: " (retired)", sq: " (i hequr)", fr: " (retiré)" },
     "guasto.machineMissing": { it: "Macchina non trovata", ro: "Utilaj negăsit", en: "Machine not found", sq: "Makina nuk u gjet", fr: "Machine introuvable" },

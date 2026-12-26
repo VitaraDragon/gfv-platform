@@ -68,9 +68,8 @@ function idsConGuastoAperto(guastiAperti) {
 }
 
 /**
- * Opzioni già segnate «già in guasto» che non hanno più un guasto aperto.
- * Ricalcola disabled e suffisso dallo stato aggiornato della macchina.
- * Le altre opzioni restano com'erano: il listener le disabilita quando un guasto si apre.
+ * Rivaluta tutte le opzioni macchina dai guasti attivi del tenant
+ * e da haGuastoAperto / stato salvato.
  *
  * @param {Array<{ value?: string, disabled?: boolean, textContent?: string, dataset?: { giaGuasto?: string, etichettaBase?: string, suffisso?: string } }>} opzioni
  * @param {Array<object>} guastiAperti
@@ -92,24 +91,27 @@ export function aggiornaOpzioniDaGuasti(opzioni, guastiAperti, macchinePerId) {
       textContent: String((opt && opt.textContent) || ''),
       cambiata: false
     };
-    if (!value || dataset.giaGuasto !== '1' || aperti.has(value)) return invariata;
+    if (!value) return invariata;
 
-    const esito = macchinaSelezionabile(macchinaDaMappa(macchinePerId, value), {
+    const macchina = macchinaDaMappa(macchinePerId, value);
+    const esito = macchinaSelezionabile(macchina, {
       contesto: 'nuovo-guasto',
-      guastoAperto: false
+      guastoAperto: aperti.has(value) || Boolean(macchina && macchina.haGuastoAperto)
     });
     const suffisso = suffissoMacchinaNonSelezionabile(esito);
     const giaGuasto = suffisso === ' (già in guasto)' ? '1' : '';
+    const etichetta = etichettaBase || String((opt && opt.textContent) || '');
     return {
       value,
       disabled: !esito.ok,
       giaGuasto,
       suffisso,
-      etichettaBase,
-      textContent: etichettaBase + suffisso,
+      etichettaBase: etichetta,
+      textContent: etichetta + suffisso,
       cambiata: invariata.disabled !== !esito.ok
         || invariata.suffisso !== suffisso
         || invariata.giaGuasto !== giaGuasto
+        || invariata.textContent !== (etichetta + suffisso)
     };
   });
 }

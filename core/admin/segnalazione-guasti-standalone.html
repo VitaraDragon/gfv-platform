@@ -1040,8 +1040,11 @@
             }
 
             function guastoApertoSuMacchina(macchinaId) {
-                if (!macchinaId || !Array.isArray(guastiMiei)) return false;
-                return guastiMiei.some((g) => {
+                if (!macchinaId) return false;
+                const macchina = (Array.isArray(macchineList) ? macchineList : []).find((m) => m && m.id === macchinaId);
+                if (macchina && macchina.haGuastoAperto) return true;
+                const lista = Array.isArray(guastiTenant) ? guastiTenant : [];
+                return lista.some((g) => {
                     if (!g) return false;
                     if (!isGuastoAttivo(g.stato)) return false;
                     return idMezziCoinvolti(g).includes(macchinaId);
@@ -1137,7 +1140,8 @@
                                 cavalli: m.cavalli,
                                 cavalliMinimiRichiesti: m.cavalliMinimiRichiesti,
                                 categoriaFunzione: m.categoriaFunzione,
-                                ...(m.toFirestore ? m.toFirestore() : m)
+                                ...(m.toFirestore ? m.toFirestore() : m),
+                                haGuastoAperto: Boolean(m.haGuastoAperto)
                             })));
                         } catch (error) {
                             console.error('Errore caricamento macchine dal servizio:', error);
@@ -2127,6 +2131,20 @@
                     }
                     if (componenteGuasto === 'entrambi' && (!macchinaId || !attrezzoId)) {
                         showAlert(t('guasto.needBoth', linguaGuasto()), 'error');
+                        return;
+                    }
+                    if ((macchinaId && guastoApertoSuMacchina(macchinaId)) || (attrezzoId && guastoApertoSuMacchina(attrezzoId))) {
+                        showAlert(t('guasto.alreadyOpen', linguaGuasto()), 'error');
+                        return;
+                    }
+                    const trattoreSel = (Array.isArray(macchineList) ? macchineList : []).find((m) => m && m.id === macchinaId);
+                    const attrezzoSel = (Array.isArray(macchineList) ? macchineList : []).find((m) => m && m.id === attrezzoId);
+                    if (trattoreSel && !macchinaSelezionabile(trattoreSel, { contesto: 'nuovo-guasto', guastoAperto: guastoApertoSuMacchina(macchinaId) }).ok) {
+                        showAlert(t('guasto.alreadyOpen', linguaGuasto()), 'error');
+                        return;
+                    }
+                    if (attrezzoSel && !macchinaSelezionabile(attrezzoSel, { contesto: 'nuovo-guasto', guastoAperto: guastoApertoSuMacchina(attrezzoId) }).ok) {
+                        showAlert(t('guasto.alreadyOpen', linguaGuasto()), 'error');
                         return;
                     }
                 }
