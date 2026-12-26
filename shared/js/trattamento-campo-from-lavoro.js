@@ -42,6 +42,9 @@ function simCodiceCategoria(tipoLavoroNome) {
   for (const [nome, cod] of Object.entries(TIPO_LAVORO_CATEGORIA_CODICE)) {
     if (nome.toLowerCase() === lower && CODICI_TRATTAMENTI.includes(cod)) return cod;
   }
+  // Tipi come «Concimazione minerale» non sono nella mappa corta: vale la parola nel nome.
+  if (lower.includes('concim') || lower.includes('fertirrig')) return 'concimazione';
+  if (lower.includes('trattament') || lower.includes('fitosan')) return 'trattamenti';
   return null;
 }
 

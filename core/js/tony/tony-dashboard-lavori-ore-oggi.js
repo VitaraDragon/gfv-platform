@@ -636,7 +636,9 @@ function fraseSospesiGiorniPrecedentiOggi(conteggio) {
   var apertiSosp = c.sospesiAperti || {};
   var extraAperti = Math.max(0, Number(apertiSosp.totale || 0) - Number(c.sospesi || 0));
   if (extraAperti <= 0) return '';
-  return ' Restano aperti anche ' + extraAperti + (extraAperti === 1 ? ' lavoro sospeso' : ' lavori sospesi') + ' dei giorni precedenti.';
+  return extraAperti === 1
+    ? ' Resta aperto anche 1 lavoro sospeso dei giorni precedenti.'
+    : ' Restano aperti anche ' + extraAperti + ' lavori sospesi dei giorni precedenti.';
 }
 
 function fraseOreOggi(ore, opts) {
@@ -667,7 +669,10 @@ function fraseOreOggi(ore, opts) {
   var txt = formatOreItaliane(n);
   var base = n === 1 ? '1 ora registrata' : txt + ' ore registrate';
   if (!haSplit) return base;
-  return base + ' (' + formatOreItaliane(det.validate || 0) + ' validate e ' + formatOreItaliane(det.daValidare || 0) + ' da validare)';
+  var nVal = Number(det.validate || 0);
+  var nDa = Number(det.daValidare || 0);
+  return base + ' (' + formatOreItaliane(nVal) + (nVal === 1 ? ' validata' : ' validate') +
+    ' e ' + formatOreItaliane(nDa) + ' da validare)';
 }
 
 /**

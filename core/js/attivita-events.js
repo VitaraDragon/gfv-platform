@@ -2039,32 +2039,28 @@ export async function salvaAttivitaRapida({
 
                 let scaricoAvvisatoRapido = false;
                 try {
-                    const { scaricaMagazzinoSeTrattamentoChiuso } = await import('../services/lavoro-trattamento-scarico-chiusura.js');
-                    const esitoScarico = await scaricaMagazzinoSeTrattamentoChiuso(
-                        { ...(lavoroOriginale || {}), ...lavoroData, id: lavoroIdValue, stato: 'completato' },
-                        { lavoroId: lavoroIdValue }
-                    );
-                    scaricoAvvisatoRapido = await avvisaScaricoDiario(esitoScarico, null, showAlert);
+                    const { chiudiLavoroEScaricaMagazzino } = await import('../services/lavoro-trattamento-scarico-chiusura.js');
+                    const chiusura = await chiudiLavoroEScaricaMagazzino(lavoroIdValue, {
+                        origine: 'diario-lavoro-terminato',
+                        tenantId: currentTenantId,
+                        db,
+                        isParziale: false,
+                        lavoroSnapshot: { ...(lavoroOriginale || {}), ...lavoroData, id: lavoroIdValue, stato: 'completato' }
+                    });
+                    scaricoAvvisatoRapido = await avvisaScaricoDiario(chiusura && chiusura.esitoScarico, null, showAlert);
+                    if (chiusura && chiusura.chiusuraOrigine && chiusura.chiusuraOrigine.updated) {
+                        const { applicaChiusuraPadreInLista } = await import('../services/lavori-service.js');
+                        const origine = (lavoriList || []).find((l) => l.id === chiusura.chiusuraOrigine.origineId);
+                        if (origine) {
+                            applicaChiusuraPadreInLista(origine, chiusura.chiusuraOrigine.origineAggiornata);
+                        }
+                        if (await avvisaScaricoDiario(chiusura.chiusuraOrigine.scaricoMagazzino, null, showAlert)) {
+                            scaricoAvvisatoRapido = true;
+                        }
+                    }
                 } catch (scaricoErr) {
                     console.warn('[ATTIVITA-EVENTS] Scarico magazzino trattamento:', scaricoErr);
                     scaricoAvvisatoRapido = await avvisaScaricoDiario(null, scaricoErr, showAlert);
-                }
-
-                if (lavoroOriginale?.ripresaDaLavoroId) {
-                    try {
-                        const { completaLavoroSospesoOrigineDaRipresa } = await import('../services/lavori-service.js');
-                        const chiusuraOrigine = await completaLavoroSospesoOrigineDaRipresa(
-                            { ...(lavoroOriginale || {}), ...lavoroData, id: lavoroIdValue, stato: 'completato' },
-                            { tenantId: currentTenantId, ripresaStato: 'completato', isParziale: false }
-                        );
-                        if (chiusuraOrigine && chiusuraOrigine.updated) {
-                            if (await avvisaScaricoDiario(chiusuraOrigine.scaricoMagazzino, null, showAlert)) {
-                                scaricoAvvisatoRapido = true;
-                            }
-                        }
-                    } catch (errOrigine) {
-                        console.warn('[ATTIVITA-EVENTS] Chiusura lavoro sospeso origine:', errOrigine);
-                    }
                 }
                 
                 // Genera voce diario automatica se lavoro conto terzi completato

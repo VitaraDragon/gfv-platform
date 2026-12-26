@@ -137,15 +137,64 @@ function devePreservareMiscelaOriginale(lavoroOriginale) {
     return !pronta || !toccata;
 }
 
-async function eseguiScaricoMagazzinoLavoro(lavoro, lavoroId) {
+async function eseguiScaricoMagazzinoLavoro(lavoro, lavoroId, extra = {}) {
     try {
-        const { scaricaMagazzinoSeTrattamentoChiuso } = await import('../../services/lavoro-trattamento-scarico-chiusura.js');
-        const esito = await scaricaMagazzinoSeTrattamentoChiuso({ ...lavoro, id: lavoroId });
-        return { esito, err: null };
+        const { chiudiLavoroEScaricaMagazzino } = await import('../../services/lavoro-trattamento-scarico-chiusura.js');
+        const chiusura = await chiudiLavoroEScaricaMagazzino(lavoroId, {
+            origine: extra.origine || 'gestione-lavori',
+            tenantId: extra.tenantId,
+            db: extra.db || null,
+            isParziale: extra.isParziale === true,
+            lavoroSnapshot: { ...lavoro, id: lavoroId }
+        });
+        return {
+            esito: chiusura && chiusura.esitoScarico,
+            chiusuraOrigine: chiusura && chiusura.chiusuraOrigine,
+            err: null
+        };
     } catch (err) {
         console.warn('[GESTIONE-LAVORI] Scarico magazzino trattamento:', err);
-        return { esito: null, err };
+        return { esito: null, chiusuraOrigine: null, err };
     }
+}
+
+async function aggiornaPadreInListaDopoRipresa(lavoriList, chiusuraOrigine) {
+    if (!chiusuraOrigine || !chiusuraOrigine.updated || !chiusuraOrigine.origineId) return;
+    const origine = (lavoriList || []).find((l) => l.id === chiusuraOrigine.origineId);
+    if (!origine) return;
+    const { applicaChiusuraPadreInLista } = await import('../../services/lavori-service.js');
+    applicaChiusuraPadreInLista(origine, chiusuraOrigine.origineAggiornata || {
+        stato: 'completato',
+        percentualeCompletamento: 100,
+        superficieRimanente: 0,
+        completatoTramiteRipresaId: chiusuraOrigine.ripresaId || null,
+        note: origine.note
+    });
+    if (typeof window !== 'undefined' && typeof window.applyFilters === 'function') {
+        window.applyFilters();
+    }
+    if (typeof window !== 'undefined' && typeof window.renderLavori === 'function') {
+        window.renderLavori();
+    }
+}
+
+async function patchChiusuraSenzaCorrompereRipresa(lavoro, superficieTerreno) {
+    const isRipresa = Boolean(lavoro && lavoro.ripresaDaLavoroId);
+    if (!isRipresa) {
+        return {
+            superficieTotaleLavorata: superficieTerreno,
+            superficieRimanente: 0
+        };
+    }
+    const { quotaEttariRipresa } = await import('../../services/lavori-service.js');
+    const quota = quotaEttariRipresa(lavoro);
+    const patch = {};
+    if (quota != null && quota > 0) {
+        patch.superficieTotaleLavorata = quota;
+        if (!(Number(lavoro.superficieRipresaHa) > 0)) patch.superficieRipresaHa = quota;
+    }
+    // Non azzerare superficieRimanente prima dello scarico: è il fallback della quota.
+    return patch;
 }
 
 async function eseguiStornoMagazzinoLavoro(lavoroId, lavoroOriginale) {
@@ -1875,6 +1924,9 @@ export async function approvaLavoro(
                 : superficieTotale;
         }
 
+        const patchRipresa = !isParziale
+            ? await patchChiusuraSenzaCorrompereRipresa(lavoro, superficieTotale)
+            : {};
         const lavoroCompletatoData = isParziale
             ? {
                 stato: 'completato',
@@ -1888,8 +1940,7 @@ export async function approvaLavoro(
             }
             : {
                 stato: 'completato',
-                superficieTotaleLavorata: superficieTotale,
-                superficieRimanente: 0,
+                ...patchRipresa,
                 percentualeCompletamento: 100,
                 completamentoParziale: false,
                 approvatoDa: currentUserData.id,
@@ -1900,25 +1951,27 @@ export async function approvaLavoro(
 
         let scaricoAvvisato = false;
         {
-            const scarico = await eseguiScaricoMagazzinoLavoro({ ...lavoro, ...lavoroCompletatoData }, lavoroId);
+            const scarico = await eseguiScaricoMagazzinoLavoro({ ...lavoro, ...lavoroCompletatoData }, lavoroId, {
+                origine: 'approvaLavoro',
+                tenantId: currentTenantId,
+                db,
+                isParziale
+            });
             scaricoAvvisato = avvisaSeScaricoMagazzinoNonRiuscito(scarico.esito, scarico.err);
-        }
-
-        if (lavoro.ripresaDaLavoroId && !isParziale) {
-            try {
-                const { completaLavoroSospesoOrigineDaRipresa } = await import('../../services/lavori-service.js');
-                const chiusuraOrigine = await completaLavoroSospesoOrigineDaRipresa(
-                    { ...lavoro, ...lavoroCompletatoData, id: lavoroId },
-                    { tenantId: currentTenantId, db, ripresaStato: 'completato', isParziale: false }
-                );
-                if (chiusuraOrigine.updated) {
-                    console.log('[GESTIONE-LAVORI] Lavoro sospeso originale chiuso:', chiusuraOrigine.origineId);
-                    if (avvisaSeScaricoMagazzinoNonRiuscito(chiusuraOrigine.scaricoMagazzino)) scaricoAvvisato = true;
-                } else {
-                    console.warn('[GESTIONE-LAVORI] Origine sospeso non chiusa:', chiusuraOrigine);
+            if (scarico.chiusuraOrigine && scarico.chiusuraOrigine.updated) {
+                console.log('[GESTIONE-LAVORI] Lavoro sospeso originale chiuso:', scarico.chiusuraOrigine.origineId);
+                await aggiornaPadreInListaDopoRipresa(lavoriList, scarico.chiusuraOrigine);
+                if (avvisaSeScaricoMagazzinoNonRiuscito(scarico.chiusuraOrigine.scaricoMagazzino)) scaricoAvvisato = true;
+            } else if (lavoro.ripresaDaLavoroId && !isParziale && scarico.chiusuraOrigine) {
+                console.warn('[GESTIONE-LAVORI] Origine sospeso non chiusa:', scarico.chiusuraOrigine);
+            }
+            if (lavoro.ripresaDaLavoroId && !isParziale) {
+                try {
+                    await updateDoc(lavoroRef, { superficieRimanente: 0, aggiornatoIl: serverTimestamp() });
+                    lavoro.superficieRimanente = 0;
+                } catch (rimErr) {
+                    console.warn('[GESTIONE-LAVORI] Azzeramento rimanenza ripresa dopo scarico:', rimErr);
                 }
-            } catch (errOrigine) {
-                console.warn('[GESTIONE-LAVORI] Chiusura lavoro sospeso origine (non critico):', errOrigine);
             }
         }
         
@@ -3001,22 +3054,17 @@ export async function salvaLavoroCorpo(
 
             let scaricoAvvisatoModifica = false;
             if (lavoroData.stato === 'completato' && !lavoroEraCompletato) {
-                const scarico = await eseguiScaricoMagazzinoLavoro({ ...lavoroOriginale, ...lavoroData }, lavoroIdSalvataggio);
+                const scarico = await eseguiScaricoMagazzinoLavoro({ ...lavoroOriginale, ...lavoroData }, lavoroIdSalvataggio, {
+                    origine: 'modificaLavoro',
+                    tenantId: currentTenantId,
+                    db,
+                    isParziale: lavoroData.completamentoParziale === true
+                });
                 scaricoAvvisatoModifica = avvisaSeScaricoMagazzinoNonRiuscito(scarico.esito, scarico.err);
-                if (lavoroOriginale?.ripresaDaLavoroId && lavoroData.completamentoParziale !== true) {
-                    try {
-                        const { completaLavoroSospesoOrigineDaRipresa } = await import('../../services/lavori-service.js');
-                        const chiusuraOrigine = await completaLavoroSospesoOrigineDaRipresa(
-                            { ...lavoroOriginale, ...lavoroData, id: lavoroIdSalvataggio },
-                            { tenantId: currentTenantId, ripresaStato: 'completato', isParziale: false }
-                        );
-                        if (chiusuraOrigine && chiusuraOrigine.updated) {
-                            if (avvisaSeScaricoMagazzinoNonRiuscito(chiusuraOrigine.scaricoMagazzino)) {
-                                scaricoAvvisatoModifica = true;
-                            }
-                        }
-                    } catch (errOrigine) {
-                        console.warn('[GESTIONE-LAVORI] Chiusura lavoro sospeso origine (non critico):', errOrigine);
+                if (scarico.chiusuraOrigine && scarico.chiusuraOrigine.updated) {
+                    await aggiornaPadreInListaDopoRipresa(state.lavoriList, scarico.chiusuraOrigine);
+                    if (avvisaSeScaricoMagazzinoNonRiuscito(scarico.chiusuraOrigine.scaricoMagazzino)) {
+                        scaricoAvvisatoModifica = true;
                     }
                 }
             }
@@ -3401,11 +3449,11 @@ export async function completaLavoroRapido(
         if (!(Number(superficieTotale) > 0)) {
             superficieTotale = Number(lavoro.superficie) || Number(lavoro.superficieTotaleLavorata) || 0;
         }
+        const patchRipresa = await patchChiusuraSenzaCorrompereRipresa(lavoro, superficieTotale);
         const patch = {
             stato: 'completato',
             percentualeCompletamento: 100,
-            superficieTotaleLavorata: superficieTotale,
-            superficieRimanente: 0,
+            ...patchRipresa,
             completatoIl: serverTimestamp(),
             aggiornatoIl: serverTimestamp(),
             completatoDa: currentUserData && (currentUserData.id || currentUserData.uid) || null
@@ -3413,45 +3461,38 @@ export async function completaLavoroRapido(
         await updateDoc(lavoroRef, patch);
         lavoro.stato = 'completato';
         lavoro.percentualeCompletamento = 100;
-        lavoro.superficieTotaleLavorata = superficieTotale;
-        lavoro.superficieRimanente = 0;
+        if (patch.superficieTotaleLavorata != null) lavoro.superficieTotaleLavorata = patch.superficieTotaleLavorata;
+        if (patch.superficieRimanente != null) lavoro.superficieRimanente = patch.superficieRimanente;
+        if (patch.superficieRipresaHa != null) lavoro.superficieRipresaHa = patch.superficieRipresaHa;
         if (typeof window !== 'undefined' && typeof window.applyFilters === 'function') {
             window.applyFilters();
         }
         let scaricoAvvisato = false;
         try {
-            const { scaricaMagazzinoSeTrattamentoChiuso } = await import('../../services/lavoro-trattamento-scarico-chiusura.js');
-            const esitoScarico = await scaricaMagazzinoSeTrattamentoChiuso({ ...lavoro, ...patch, id: lavoroId });
-            scaricoAvvisato = avvisaSeScaricoMagazzinoNonRiuscito(esitoScarico);
+            const scarico = await eseguiScaricoMagazzinoLavoro({ ...lavoro, ...patch, id: lavoroId }, lavoroId, {
+                origine: 'completaLavoroRapido',
+                tenantId: currentTenantId,
+                db,
+                isParziale: false
+            });
+            scaricoAvvisato = avvisaSeScaricoMagazzinoNonRiuscito(scarico.esito, scarico.err);
+            if (scarico.chiusuraOrigine && scarico.chiusuraOrigine.updated) {
+                await aggiornaPadreInListaDopoRipresa(lavoriList, scarico.chiusuraOrigine);
+                if (avvisaSeScaricoMagazzinoNonRiuscito(scarico.chiusuraOrigine.scaricoMagazzino)) {
+                    scaricoAvvisato = true;
+                }
+            }
+            if (lavoro.ripresaDaLavoroId) {
+                try {
+                    await updateDoc(lavoroRef, { superficieRimanente: 0, aggiornatoIl: serverTimestamp() });
+                    lavoro.superficieRimanente = 0;
+                } catch (rimErr) {
+                    console.warn('[GESTIONE-LAVORI] Azzeramento rimanenza ripresa dopo scarico:', rimErr);
+                }
+            }
         } catch (scaricoErr) {
             console.warn('[GESTIONE-LAVORI] Scarico magazzino trattamento:', scaricoErr);
             scaricoAvvisato = avvisaSeScaricoMagazzinoNonRiuscito(null, scaricoErr);
-        }
-        if (lavoro.ripresaDaLavoroId) {
-            try {
-                const { completaLavoroSospesoOrigineDaRipresa } = await import('../../services/lavori-service.js');
-                const chiusuraOrigine = await completaLavoroSospesoOrigineDaRipresa(
-                    { ...lavoro, ...patch, id: lavoroId },
-                    { tenantId: currentTenantId, db, ripresaStato: 'completato', isParziale: false }
-                );
-                if (chiusuraOrigine && chiusuraOrigine.updated) {
-                    const origine = (lavoriList || []).find((l) => l.id === chiusuraOrigine.origineId);
-                    if (origine) {
-                        origine.stato = 'completato';
-                        origine.percentualeCompletamento = 100;
-                        origine.superficieRimanente = 0;
-                        origine.completatoTramiteRipresaId = lavoroId;
-                    }
-                    if (typeof window !== 'undefined' && typeof window.applyFilters === 'function') {
-                        window.applyFilters();
-                    }
-                    if (avvisaSeScaricoMagazzinoNonRiuscito(chiusuraOrigine.scaricoMagazzino)) {
-                        scaricoAvvisato = true;
-                    }
-                }
-            } catch (errOrigine) {
-                console.warn('[GESTIONE-LAVORI] Chiusura lavoro sospeso origine (non critico):', errOrigine);
-            }
         }
         if (!scaricoAvvisato) showAlert('Lavoro completato.', 'success');
         if (loadLavoriCallback) await loadLavoriCallback();

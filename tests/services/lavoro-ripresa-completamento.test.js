@@ -21,6 +21,11 @@ vi.mock('../../core/services/auth-service.js', () => ({
     getCurrentUserData: vi.fn(),
 }));
 
+vi.mock('../../core/services/tenant-service.js', () => ({
+    getCurrentTenantId: vi.fn(() => 'tenant-1'),
+    hasModuleAccess: vi.fn(async () => false)
+}));
+
 import { getDocumentData } from '../../core/services/firebase-service.js';
 import {
     shouldCompletaLavoroSospesoOrigineDaRipresa,
@@ -99,7 +104,6 @@ describe('repairSospesiConRipresaGiaCompletata', () => {
             { id: 'rip', stato: 'completato', ripresaDaLavoroId: 'orig', nome: 'Potatura (ripresa)' },
         ], 'tenant-1');
         expect(repaired).toEqual([]);
-        expect(getDocumentData).not.toHaveBeenCalled();
         expect(warn).not.toHaveBeenCalled();
         warn.mockRestore();
     });

@@ -169,7 +169,8 @@ function numeroSuperficie(valore) {
 }
 
 function lavoroPadreChiusoDaRipresa(lavoro) {
-  return !!(lavoro && lavoro.completatoTramiteRipresaId);
+  // Una ripresa non è mai il padre chiuso, anche se per errore avesse il campo.
+  return !!(lavoro && lavoro.completatoTramiteRipresaId && !lavoro.ripresaDaLavoroId);
 }
 
 /**
@@ -183,6 +184,20 @@ function superficieEseguitaPadre(lavoro) {
   if (snap != null) return snap > 0 ? snap : 0;
   const lavorata = numeroSuperficie(lavoro && lavoro.superficieTotaleLavorata);
   if (lavorata != null && lavorata > 0) return lavorata;
+  const zone = lavoro && (lavoro.zone || lavoro.zoneLavorate);
+  if (Array.isArray(zone) && zone.length) {
+    let somma = 0;
+    zone.forEach((zona) => {
+      const ha = numeroSuperficie(zona && (zona.superficieHa != null ? zona.superficieHa : zona.superficie));
+      if (ha != null && ha > 0) somma += ha;
+    });
+    if (somma > 0) return somma;
+  }
+  const perc = numeroSuperficie(lavoro && lavoro.percentualeCompletamento);
+  const tot = numeroSuperficie(lavoro && (lavoro.superficie != null ? lavoro.superficie : lavoro.superficieHa));
+  if (perc != null && perc > 0 && perc < 100 && tot != null && tot > 0) {
+    return tot * perc / 100;
+  }
   return 0;
 }
 
@@ -190,15 +205,38 @@ function padreSospesoSenzaLavorazione(lavoro) {
   return superficieEseguitaPadre(lavoro) <= 0;
 }
 
+function miscelaHaProdottiMagazzino(lavoro) {
+  const prodotti = lavoro && lavoro.miscelaPrevista && lavoro.miscelaPrevista.prodotti;
+  if (!Array.isArray(prodotti) || !prodotti.length) return false;
+  return prodotti.some((riga) => riga && (
+    (riga.prodottoId && String(riga.prodottoId).trim())
+    || nomeRigaProdotto(riga)
+  ));
+}
+
+function skipScaricoAnomalo(esito) {
+  if (!esito || (esito.eseguito === true && esito.skipped !== true)) return false;
+  const motivo = String(esito.motivo || '');
+  return motivo === 'nessun-prodotto-magazzino'
+    || motivo === 'scarico-saltato'
+    || motivo === 'errore-scrittura'
+    || motivo === 'scarico-parziale';
+}
+
 function logEsitoScarico(lavoroId, esito) {
   const movimentoIds = Array.isArray(esito && esito.movimentoIds) ? esito.movimentoIds.filter(Boolean) : [];
-  console.info('[scarico-chiusura-lavoro]', {
+  const payload = {
     lavoroId: lavoroId || '',
     eseguito: !!(esito && esito.eseguito),
     skipped: !!(esito && esito.skipped),
     motivo: (esito && esito.motivo) || (esito && esito.eseguito && !esito.skipped ? 'eseguito' : ''),
     movimenti: movimentoIds.length
-  });
+  };
+  if (skipScaricoAnomalo(esito) && movimentoIds.length === 0) {
+    console.warn('[scarico-chiusura-lavoro] lavoro completato senza movimenti di scarico:', payload);
+  } else {
+    console.info('[scarico-chiusura-lavoro]', payload);
+  }
   return esito;
 }
 
@@ -208,13 +246,16 @@ function campiPatchRilevanti(lavoroPassato) {
   if (lavoroPassato.stato != null && String(lavoroPassato.stato).trim() !== '') {
     patch.stato = lavoroPassato.stato;
   }
-  if (lavoroPassato.superficieTotaleLavorata != null) {
+  const isRipresa = !!lavoroPassato.ripresaDaLavoroId;
+  // Sulla ripresa la quota stabile è superficieRipresaHa: non far vincere
+  // un patch di chiusura che ha messo la superficie piena o azzerato la rimanenza.
+  if (!isRipresa && lavoroPassato.superficieTotaleLavorata != null) {
     patch.superficieTotaleLavorata = lavoroPassato.superficieTotaleLavorata;
   }
   if (lavoroPassato.percentualeCompletamento != null) {
     patch.percentualeCompletamento = lavoroPassato.percentualeCompletamento;
   }
-  if (lavoroPassato.superficieRimanente != null) {
+  if (!isRipresa && lavoroPassato.superficieRimanente != null) {
     patch.superficieRimanente = lavoroPassato.superficieRimanente;
   }
   if (lavoroPassato.superficieRipresaHa != null) {
@@ -420,12 +461,30 @@ async function creaTrattamentoDaLavoro(lavoroId) {
   return null;
 }
 
+function superficieDaQuantitaMiscela(lavoro) {
+  const prodotti = lavoro && lavoro.miscelaPrevista && Array.isArray(lavoro.miscelaPrevista.prodotti)
+    ? lavoro.miscelaPrevista.prodotti
+    : [];
+  for (const riga of prodotti) {
+    const quantita = numeroSuperficie(riga && riga.quantita);
+    const dose = numeroSuperficie(riga && (riga.dosePerEttaro != null ? riga.dosePerEttaro : riga.dosaggio));
+    if (quantita != null && quantita > 0 && dose != null && dose > 0) {
+      return quantita / dose;
+    }
+  }
+  return null;
+}
+
 async function superficiePerMiscela(lavoro) {
+  // Ripresa: mai trattarla come padre chiuso e mai usare la superficie piena del terreno.
   if (lavoro && lavoro.ripresaDaLavoroId) {
     const prevista = numeroSuperficie(lavoro.superficieRipresaHa);
     if (prevista != null && prevista > 0) return prevista;
     const rimanente = numeroSuperficie(lavoro.superficieRimanente);
     if (rimanente != null && rimanente > 0) return rimanente;
+    const daQuantita = superficieDaQuantitaMiscela(lavoro);
+    if (daQuantita != null && daQuantita > 0) return daQuantita;
+    return null;
   }
   if (lavoroPadreChiusoDaRipresa(lavoro)) {
     return superficieEseguitaPadre(lavoro);
@@ -684,7 +743,8 @@ export async function scaricaMagazzinoSeTrattamentoChiuso(lavoro, opts = {}) {
     found = risolto.found;
 
     if (!found) {
-      if (!(await lavoroRichiedeScaricoMagazzino(lavoroCorrente, found))) {
+      const richiede = await lavoroRichiedeScaricoMagazzino(lavoroCorrente, found);
+      if (!richiede && !miscelaHaProdottiMagazzino(lavoroCorrente)) {
         return logEsitoScarico(lavoroId, esitoSkip('non-trattamento'));
       }
       return logEsitoScarico(lavoroId, await scaricaDirettoDaLavoro(lavoroCorrente, lavoroId));
@@ -710,11 +770,13 @@ export async function scaricaMagazzinoSeTrattamentoChiuso(lavoro, opts = {}) {
     }
 
     let prodotti = prodottiValidiPerScarico(found.trattamento && found.trattamento.prodotti);
-    if (lavoroPadreChiusoDaRipresa(lavoroCorrente) && !padreSospesoSenzaLavorazione(lavoroCorrente)) {
-      const superficiePadre = await superficiePerMiscela(lavoroCorrente);
+    const ricalcolaDaMiscela = (lavoroCorrente && lavoroCorrente.ripresaDaLavoroId)
+      || (lavoroPadreChiusoDaRipresa(lavoroCorrente) && !padreSospesoSenzaLavorazione(lavoroCorrente));
+    if (ricalcolaDaMiscela) {
+      const superficieQuota = await superficiePerMiscela(lavoroCorrente);
       const { righeTrattamentoDaMiscela } = await import('../../shared/js/registro-trattamenti.js');
-      const daMiscelaPadre = righeTrattamentoDaMiscela(lavoroCorrente.miscelaPrevista, superficiePadre);
-      const daMiscelaValidi = prodottiValidiPerScarico(daMiscelaPadre.prodotti);
+      const daMiscelaQuota = righeTrattamentoDaMiscela(lavoroCorrente.miscelaPrevista, superficieQuota);
+      const daMiscelaValidi = prodottiValidiPerScarico(daMiscelaQuota.prodotti);
       if (daMiscelaValidi.length) prodotti = daMiscelaValidi;
     }
     if (!prodotti.length) {
@@ -802,6 +864,71 @@ export async function scaricaMagazzinoSeTrattamentoChiuso(lavoro, opts = {}) {
       movimentoIds: (err && err.movimentoIds) || []
     }));
   }
+}
+
+/**
+ * Dopo che un lavoro è stato salvato come completato: rilegge il documento,
+ * scarica il magazzino dalla quota stabile e, se è una ripresa, chiude il padre.
+ * Non riscrive ettari né azzera la rimanenza della ripresa.
+ *
+ * @param {string} lavoroId
+ * @param {{ origine?: string, tenantId?: string, db?: object, isParziale?: boolean, lavoroSnapshot?: object }} [options]
+ */
+export async function chiudiLavoroEScaricaMagazzino(lavoroId, options = {}) {
+  const id = String(lavoroId || '').trim();
+  const origine = String((options && options.origine) || '').trim();
+  if (!id) {
+    return {
+      esitoScarico: esitoSkip('lavoro-mancante'),
+      chiusuraOrigine: null,
+      lavoro: null
+    };
+  }
+
+  const tenantId = (options && options.tenantId) || getCurrentTenantId();
+  let lavoro = options && options.lavoroSnapshot && typeof options.lavoroSnapshot === 'object'
+    ? { ...options.lavoroSnapshot, id }
+    : { id };
+  if (tenantId) {
+    try {
+      const fresco = await getDocumentData('lavori', id, tenantId);
+      if (fresco) lavoro = { ...lavoro, ...fresco, id };
+    } catch (err) {
+      console.warn('[scarico-chiusura-lavoro] rilettura prima dello scarico:', err && err.message);
+    }
+  }
+
+  const esitoScarico = await scaricaMagazzinoSeTrattamentoChiuso(lavoro, { lavoroId: id });
+
+  let chiusuraOrigine = null;
+  const isParziale = options.isParziale === true || lavoro.completamentoParziale === true;
+  if (lavoro.ripresaDaLavoroId && !isParziale) {
+    try {
+      const { completaLavoroSospesoOrigineDaRipresa } = await import('./lavori-service.js');
+      chiusuraOrigine = await completaLavoroSospesoOrigineDaRipresa(
+        { ...lavoro, id, stato: lavoro.stato || 'completato' },
+        {
+          tenantId,
+          db: options.db || null,
+          ripresaStato: 'completato',
+          isParziale: false
+        }
+      );
+    } catch (errOrigine) {
+      console.warn('[scarico-chiusura-lavoro] chiusura padre da ripresa:', errOrigine && errOrigine.message);
+      chiusuraOrigine = {
+        updated: false,
+        reason: 'errore-chiusura-origine',
+        scaricoMagazzino: esitoSkip('errore-scrittura')
+      };
+    }
+  }
+
+  if (origine) {
+    console.info('[scarico-chiusura-lavoro] chiusura+scarico', { lavoroId: id, origine });
+  }
+
+  return { esitoScarico, chiusuraOrigine, lavoro };
 }
 
 /**

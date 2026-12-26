@@ -9,7 +9,10 @@ const {
   quickReplyBlockedMessage,
   filterScadenzeQuickReplyText,
 } = require("./tony-module-gate");
-const { formatGuastiAperti } = require("./tony-guasti-context");
+const {
+  formatGuastiAperti,
+  filtroStatoGuastiDaMessaggio,
+} = require("./tony-guasti-context");
 const {
   formatGiacenzeProdottiReply,
   formatNotaSottoScorta,
@@ -605,13 +608,33 @@ const QUICK_REPLY_MAP = [
   },
   {
     id: "query_guasti_aperti",
-    keywords: [/guasti?\s+apert/i, /quanti\s+guasti/i, /guasti?\s+da\s+(risolver|ripar)/i, /officina/i],
+    keywords: [
+      /guasti?\s+apert/i,
+      /quanti\s+guasti/i,
+      /guasti?\s+da\s+(risolver|ripar)/i,
+      /officina/i,
+      /\bquali\s+guasti\b/i,
+      /\bci sono\s+guasti\b/i,
+      /\bguasti\s+(non\s+)?(grav|liev|piccol|bloccant|ferm)/i,
+      /\bguasti\s+(risolt|riparat|chius)/i,
+      /\b(risolt|riparat|chius)\w*\s+guasti\b/i,
+      /\bguasti\s+abbiamo\b/i,
+    ],
     tierRequired: "T1",
     domains: ["macchine"],
     execute(ctx, message) {
       const msg = normalizeItTony(message);
       if (/\bportami|\bapri\s+(la\s+)?pagina/i.test(msg)) return null;
-      return formatGuastiAperti(ctx.azienda && ctx.azienda.guastiAperti, message);
+      if (/\b(segnala|segnalare|nuovo guasto|registra)\b/i.test(msg)) return null;
+      const azienda = (ctx && ctx.azienda) || {};
+      const stato = filtroStatoGuastiDaMessaggio(message);
+      const fonte =
+        stato === "aperti"
+          ? azienda.guastiAperti
+          : Array.isArray(azienda.guastiTutti)
+            ? azienda.guastiTutti
+            : azienda.guastiAperti;
+      return formatGuastiAperti(fonte, message);
     },
   },
 ];

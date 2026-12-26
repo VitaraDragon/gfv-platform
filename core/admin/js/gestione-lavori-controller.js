@@ -38,6 +38,10 @@ function testoEttariNumeroIt(valore) {
 function testoEttariIt(valore) {
     return `${testoEttariNumeroIt(valore)} ha`;
 }
+
+function testoPercentualeIt(valore) {
+    return `${formattaQuantitaIt(valore, 1) || '0'}%`;
+}
 import { macchinaSelezionabile, suffissoMacchinaNonSelezionabile } from '../../js/macchina-selezionabile.js';
 import {
     etichettaOpzioneMezzo,
@@ -2445,10 +2449,10 @@ export async function renderLavori(
                     <td>
                         <div class="progress-bar-inline">
                             <div class="progress-fill-inline" style="width: ${Math.min(percentualeTracciata, 100)}%; background: #ffc107;">
-                                ${percentualeTracciata}%
+                                ${testoPercentualeIt(percentualeTracciata)}
                             </div>
                         </div>
-                        <div class="progress-text">Superficie tracciata: ${percentualeTracciata}%</div>
+                        <div class="progress-text">Superficie tracciata: ${testoPercentualeIt(percentualeTracciata)}</div>
                     </td>
                     <td>
                         <div class="action-buttons">
@@ -2537,7 +2541,7 @@ export async function renderLavori(
             <div class="progress-text">${ETICHETTA_COMPLETATO_SENZA_ZONE}</div>
         ` : superficieTotale > 0 ? `
             <div class="progress-bar-inline">
-                <div class="progress-fill-inline" style="width: ${Math.min(percentuale, 100)}%">${percentuale}%</div>
+                <div class="progress-fill-inline" style="width: ${Math.min(percentuale, 100)}%">${testoPercentualeIt(percentuale)}</div>
             </div>
             <div class="progress-text">${testoEttariNumeroIt(superficieLavorata)} / ${testoEttariIt(superficieTotale)}</div>
         ` : superficieLavorata > 0 ? `
@@ -3062,7 +3066,7 @@ export async function loadDettaglioOverview(
                     <div class="ore-stat-label">Superficie Lavorata</div>
                 </div>
                 <div class="ore-stat-card">
-                    <div class="ore-stat-value">${percentuale}%</div>
+                    <div class="ore-stat-value">${testoPercentualeIt(percentuale)}</div>
                     <div class="ore-stat-label">Percentuale Completamento</div>
                 </div>
                 <div class="ore-stat-card">
@@ -3078,7 +3082,7 @@ export async function loadDettaglioOverview(
             <div style="margin-bottom: 20px;">
                 <h4 style="margin-bottom: 10px;">Progressi</h4>
                 <div class="progress-bar-inline" style="height: 30px;">
-                    <div class="progress-fill-inline" style="width: ${Math.min(percentuale, 100)}%; height: 30px; font-size: 14px;">${percentuale}%</div>
+                    <div class="progress-fill-inline" style="width: ${Math.min(percentuale, 100)}%; height: 30px; font-size: 14px;">${testoPercentualeIt(percentuale)}</div>
                 </div>
             </div>
             

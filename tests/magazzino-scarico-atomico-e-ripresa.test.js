@@ -471,16 +471,19 @@ describe('chiusura padre anche da completa rapido e Diario', () => {
     const rapido = readFileSync(join(process.cwd(), 'core/admin/js/gestione-lavori-events.js'), 'utf8');
     const diario = readFileSync(join(process.cwd(), 'core/js/attivita-events.js'), 'utf8');
     const rapidoFn = rapido.slice(rapido.indexOf('export async function completaLavoroRapido'));
-    expect(rapidoFn).toContain('completaLavoroSospesoOrigineDaRipresa');
-    expect(diario).toContain('completaLavoroSospesoOrigineDaRipresa');
-    expect(diario).toContain('lavoroOriginale?.ripresaDaLavoroId');
+    expect(rapidoFn).toContain('eseguiScaricoMagazzinoLavoro');
+    expect(rapido).toContain('chiudiLavoroEScaricaMagazzino');
+    expect(diario).toContain('chiudiLavoroEScaricaMagazzino');
+    expect(diario).toContain('diario-lavoro-terminato');
   });
 
   it('approvazione e Modifica chiudono il lavoro sospeso di origine', () => {
     const src = readFileSync(join(process.cwd(), 'core/admin/js/gestione-lavori-events.js'), 'utf8');
-    expect(src).toContain('completaLavoroSospesoOrigineDaRipresa');
+    expect(src).toContain('chiudiLavoroEScaricaMagazzino');
     const approvazione = src.slice(src.indexOf('export async function approvaLavoro'));
-    expect(approvazione).toContain('completaLavoroSospesoOrigineDaRipresa');
+    expect(approvazione).toContain('approvaLavoro');
+    expect(src).toContain("origine: 'approvaLavoro'");
+    expect(src).toContain("origine: 'modificaLavoro'");
   });
 });
 
@@ -605,5 +608,56 @@ describe('padre come lo salva Lavoro.toFirestore: zeri assenti', () => {
     expect(giacenza('poltiglia')).toBe(30);
     expect(giacenza('karate')).toBe(30);
     expect(movimentiUscita()).toHaveLength(4);
+  });
+});
+
+describe('quota ripresa e quantita salvata', () => {
+  it('miscela con quantita salvata e senza dosePerEttaro scarica la quantita', async () => {
+    store.set(key('lavori', 'rip-qta'), {
+      tipoLavoro: 'Concimazione minerale',
+      terrenoId: 'ter1',
+      stato: 'completato',
+      ripresaDaLavoroId: 'padre-qta',
+      superficieRipresaHa: 0.35,
+      miscelaPrevista: {
+        prodotti: [
+          { prodottoId: 'nitrato', nome: 'NITRATO AMMONICO 27%', unita: 'kg', quantita: 3.5 },
+          { prodottoId: 'urea', nome: 'UREA 46%', unita: 'kg', quantita: 1.75 }
+        ]
+      }
+    });
+    const esito = await scaricaMagazzinoSeTrattamentoChiuso({
+      id: 'rip-qta',
+      ...store.get(key('lavori', 'rip-qta'))
+    });
+    expect(esito.eseguito).toBe(true);
+    const qta = movimentiUscita().map((m) => m.quantita).sort((a, b) => a - b);
+    expect(qta).toEqual([1.75, 3.5]);
+  });
+
+  it('ripresa senza superficieRipresaHa non usa rimanenza azzerata né superficie piena', async () => {
+    store.set(key('lavori', 'rip-noquota'), {
+      tipoLavoro: 'Concimazione minerale',
+      terrenoId: 'ter1',
+      stato: 'completato',
+      ripresaDaLavoroId: 'padre-noquota',
+      superficieRimanente: 0,
+      superficieTotaleLavorata: 0.65,
+      miscelaPrevista: {
+        prodotti: [
+          { prodottoId: 'nitrato', nome: 'NITRATO AMMONICO 27%', dosePerEttaro: 10, unita: 'kg', quantita: 3.5 },
+          { prodottoId: 'urea', nome: 'UREA 46%', dosePerEttaro: 5, unita: 'kg', quantita: 1.75 }
+        ]
+      }
+    });
+    const esito = await scaricaMagazzinoSeTrattamentoChiuso({
+      id: 'rip-noquota',
+      ...store.get(key('lavori', 'rip-noquota')),
+      superficieRimanente: 0,
+      superficieTotaleLavorata: 0.65
+    });
+    expect(esito.eseguito).toBe(true);
+    const qta = movimentiUscita().map((m) => m.quantita).sort((a, b) => a - b);
+    expect(qta).toEqual([1.75, 3.5]);
   });
 });
