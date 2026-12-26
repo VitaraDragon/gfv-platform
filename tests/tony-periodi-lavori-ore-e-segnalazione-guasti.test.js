@@ -39,6 +39,14 @@ describe('parser periodi client e server', () => {
       ['25 dicembre', { tipo: 'giorno', from: '2026-12-25', to: '2026-12-25' }],
       ['2026-12-25', { tipo: 'giorno', from: '2026-12-25', to: '2026-12-25' }],
       ['venerdi scorso', { tipo: 'giorno', from: '2026-12-25', to: '2026-12-25' }],
+      ["dell'altro ieri", { tipo: 'altro_ieri', from: '2026-12-24', to: '2026-12-24' }],
+      ["all'altro ieri", { tipo: 'altro_ieri', from: '2026-12-24', to: '2026-12-24' }],
+      ["ieri l'altro", { tipo: 'altro_ieri', from: '2026-12-24', to: '2026-12-24' }],
+      ['avantieri', { tipo: 'altro_ieri', from: '2026-12-24', to: '2026-12-24' }],
+      ['dal 24/12 al 25/12', { tipo: 'intervallo', from: '2026-12-24', to: '2026-12-25' }],
+      ['dal 20 dicembre al 25 dicembre', { tipo: 'intervallo', from: '2026-12-20', to: '2026-12-25' }],
+      ['dal 20 dicembre 2026 al 25 dicembre 2026', { tipo: 'intervallo', from: '2026-12-20', to: '2026-12-25' }],
+      ['tra il 20 dicembre e il 25 dicembre', { tipo: 'intervallo', from: '2026-12-20', to: '2026-12-25' }],
     ];
     casi.forEach(([frase, atteso]) => {
       expect(parsePeriodoRiepilogoClient(frase, OGGI)).toMatchObject(atteso);
@@ -86,6 +94,37 @@ describe('formulazioni naturali su lavori e ore', () => {
     expect(tonyWantsDashboardLavoriOreOggi('Fammi un riassunto', NOW)).toBe(null);
     expect(tonyWantsRiepilogoLavoriOreOggi('Segna 4 ore questa settimana', OGGI)).toBe(null);
     expect(tonyWantsRiepilogoLavoriOreOggi('Quali lavori ci sono questa settimana?', OGGI)).toBe(null);
+  });
+
+  it('accetta formulazioni dirette senza quanti o dimmi', () => {
+    const frasi = [
+      'ore degli ultimi 7 giorni',
+      'ore di ieri',
+      'ore di questa settimana',
+      'ore del 25 dicembre',
+      'lavori di ieri',
+      'lavori e ore di venerdì',
+      'riepilogo ore settimana scorsa',
+    ];
+    frasi.forEach((frase) => {
+      expect(tonyWantsDashboardLavoriOreOggi(frase, NOW)).not.toBe(null);
+      expect(tonyWantsRiepilogoLavoriOreOggi(frase, OGGI)).not.toBe(null);
+    });
+    expect(tonyWantsDashboardLavoriOreOggi('ore di ieri', NOW)).toMatchObject({ wantsOre: true, periodo: { tipo: 'ieri' } });
+    expect(tonyWantsRiepilogoLavoriOreOggi('lavori di ieri', OGGI)).toMatchObject({ wantsLavori: true, periodo: { tipo: 'ieri' } });
+  });
+
+  it('non intercetta meteo, magazzino, guasti o inserimento ore', () => {
+    expect(tonyWantsDashboardLavoriOreOggi('Che tempo fa ieri?', NOW)).toBe(null);
+    expect(tonyWantsDashboardLavoriOreOggi('ore di pioggia ieri', NOW)).toBe(null);
+    expect(tonyWantsDashboardLavoriOreOggi('giacenze di ieri', NOW)).toBe(null);
+    expect(tonyWantsDashboardLavoriOreOggi('guasti aperti di ieri', NOW)).toBe(null);
+    expect(tonyWantsDashboardLavoriOreOggi('Segna le ore di ieri', NOW)).toBe(null);
+    expect(tonyWantsRiepilogoLavoriOreOggi('Che tempo fa ieri?', OGGI)).toBe(null);
+    expect(tonyWantsRiepilogoLavoriOreOggi('ore di pioggia ieri', OGGI)).toBe(null);
+    expect(tonyWantsRiepilogoLavoriOreOggi('giacenze di ieri', OGGI)).toBe(null);
+    expect(tonyWantsRiepilogoLavoriOreOggi('guasti aperti di ieri', OGGI)).toBe(null);
+    expect(tonyWantsRiepilogoLavoriOreOggi('Segna le ore di ieri', OGGI)).toBe(null);
   });
 });
 
@@ -200,6 +239,109 @@ describe('quick reply senza falso fallback alle ore di oggi', () => {
     );
     expect(testo).toMatch(/Ieri/);
     expect(testo).toMatch(/6 ore/);
+  });
+});
+
+describe('singoli giorni e periodi: numeri ed etichette distinti', () => {
+  const lavori = [
+    { id: 'l22', stato: 'sospeso', dataInizio: '2026-12-22' },
+    { id: 'l24', stato: 'in_corso', dataInizio: '2026-12-24' },
+    { id: 'l25a', stato: 'in_corso', dataInizio: '2026-12-25' },
+    { id: 'l25b', stato: 'completato', dataInizio: '2026-12-25', dataFine: '2026-12-25' },
+    { id: 'l26', stato: 'in_corso', dataInizio: '2026-12-26' },
+  ];
+  const oreOperai = [
+    { lavoroId: 'l24', data: '2026-12-24', oreNette: 3, stato: 'validate' },
+    { lavoroId: 'l25a', data: '2026-12-25', oreNette: 2, stato: 'da_validare' },
+  ];
+  const diario = [
+    { lavoroId: 'l25b', data: '2026-12-25', oreNette: 4.5 },
+  ];
+  const oreClient = unisciOreOperaiEAttivitaClient(oreOperai, diario);
+  const oreServer = unisciOreOperaiEAttivita(oreOperai, diario);
+  const fonte = { lavori, oreRighe: oreServer };
+  const oggiRiepilogo = buildRiepilogoLavoriOreGiorno(lavori, oreServer, OGGI);
+
+  const casi = [
+    { frase: 'oggi', prefisso: 'Oggi', lavori: '1 lavoro', ore: '0 ore', vietatoOggi: false },
+    { frase: 'ieri', prefisso: 'Ieri', lavori: '2 lavori', ore: '6,5 ore', validate: '4,5 validate', daValidare: '2 da validare', vietatoOggi: true },
+    { frase: 'dimmi i lavori e le ore di ieri', prefisso: 'Ieri', lavori: '2 lavori', ore: '6,5 ore', vietatoOggi: true },
+    { frase: "l'altro ieri", prefisso: "L'altro ieri", lavori: '1 lavoro', ore: '3 ore', vietatoOggi: true },
+    { frase: "dell'altro ieri", prefisso: "L'altro ieri", lavori: '1 lavoro', ore: '3 ore', vietatoOggi: true },
+    { frase: "ieri l'altro", prefisso: "L'altro ieri", lavori: '1 lavoro', ore: '3 ore', vietatoOggi: true },
+    { frase: 'avantieri', prefisso: "L'altro ieri", lavori: '1 lavoro', ore: '3 ore', vietatoOggi: true },
+    { frase: '25/12', prefisso: 'Ieri', lavori: '2 lavori', ore: '6,5 ore', vietatoOggi: true },
+    { frase: '25 dicembre', prefisso: 'Ieri', lavori: '2 lavori', ore: '6,5 ore', vietatoOggi: true },
+    { frase: '2026-12-25', prefisso: 'Ieri', lavori: '2 lavori', ore: '6,5 ore', vietatoOggi: true },
+    { frase: 'venerdì', prefisso: 'Ieri', lavori: '2 lavori', ore: '6,5 ore', vietatoOggi: true },
+    { frase: 'lunedì scorso', prefisso: 'Il 21/12/2026', lavori: '0 lavori', ore: '0 ore', vietatoOggi: true },
+    { frase: 'questa settimana', prefisso: 'Questa settimana', lavori: '5 lavori', ore: '9,5 ore', vietatoOggi: true },
+    { frase: 'settimana scorsa', prefisso: 'La settimana scorsa', lavori: '0 lavori', ore: '0 ore', vietatoOggi: true },
+    { frase: 'questo mese', prefisso: 'Questo mese', lavori: '5 lavori', ore: '9,5 ore', vietatoOggi: true },
+    { frase: 'mese scorso', prefisso: 'Il mese scorso', lavori: '0 lavori', ore: '0 ore', vietatoOggi: true },
+    { frase: 'ultimi 7 giorni', prefisso: 'Negli ultimi 7 giorni', lavori: '5 lavori', ore: '9,5 ore', vietatoOggi: true },
+    { frase: 'ore degli ultimi 7 giorni', prefisso: 'Negli ultimi 7 giorni', ore: '9,5 ore', soloOre: true, vietatoOggi: true },
+    { frase: 'dal 24/12 al 25/12', prefisso: 'Nel periodo', lavori: '3 lavori', ore: '9,5 ore', vietatoOggi: true },
+    { frase: 'dal 20 dicembre al 25 dicembre', prefisso: 'Nel periodo', lavori: '4 lavori', ore: '9,5 ore', vietatoOggi: true },
+  ];
+
+  function domanda(caso) {
+    if (caso.soloOre) return caso.frase;
+    if (/lavori e ore/i.test(caso.frase)) return caso.frase;
+    if (/^(dal|tra)\b/i.test(caso.frase)) return 'lavori e ore ' + caso.frase;
+    return 'lavori e ore di ' + caso.frase;
+  }
+
+  function assertRisposta(text, caso) {
+    expect(text).toBeTruthy();
+    expect(text).toMatch(new RegExp('^' + caso.prefisso.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    if (caso.vietatoOggi) expect(text).not.toMatch(/^Oggi\b/);
+    if (caso.lavori === '0 lavori') expect(text).toMatch(/non risultano lavori|0 lavori/);
+    else if (caso.lavori) expect(text).toMatch(caso.lavori);
+    if (caso.ore) expect(text).toMatch(caso.ore);
+    if (caso.validate) expect(text).toMatch(caso.validate);
+    if (caso.daValidare) expect(text).toMatch(caso.daValidare);
+    if (caso.prefisso !== 'Oggi' && caso.ore !== '0 ore') {
+      expect(text).not.toMatch(/0 ore registrate/);
+    }
+  }
+
+  it('il client filtra ieri e gli altri giorni singoli sui numeri di quel giorno', async () => {
+    for (const caso of casi) {
+      const reply = await tryDashboardLavoriOreOggiReply(domanda(caso), {
+        tenantId: 't1',
+        now: NOW,
+        leggiLavori: async () => lavori,
+        leggiRigheOre: async () => oreClient,
+      });
+      expect(reply.handled).toBe(true);
+      assertRisposta(reply.text, caso);
+    }
+  });
+
+  it('il server, dopo applicaPeriodoRiepilogoAlContesto, non slitta la data e non etichetta Oggi un giorno passato', () => {
+    expect(oggiRiepilogo.giorno).toBe(OGGI);
+    for (const caso of casi) {
+      const message = domanda(caso);
+      const azienda = applicaPeriodoRiepilogoAlContesto({
+        riepilogoLavoriOreGiorno: oggiRiepilogo,
+        riepilogoLavoriOreFonte: fonte,
+      }, message);
+      if (caso.prefisso !== 'Oggi') {
+        expect(azienda.riepilogoLavoriOreGiorno.giorno).toBe(OGGI);
+      }
+      const hit = tryTonyQuickReplies({
+        message,
+        ctx: {
+          azienda,
+          moduli_attivi: ['manodopera', 'tony'],
+          dashboard: { moduli_attivi: ['manodopera', 'tony'] },
+        },
+      });
+      expect(hit).not.toBeNull();
+      expect(hit.id).toBe('query_lavori_ore_oggi');
+      assertRisposta(hit.text, caso);
+    }
   });
 });
 

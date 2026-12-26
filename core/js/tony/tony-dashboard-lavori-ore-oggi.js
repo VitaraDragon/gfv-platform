@@ -119,11 +119,58 @@ function etichettaGiornoIsoClient(iso, oggi) {
   return 'Il ' + parts[2] + '/' + parts[1] + '/' + parts[0];
 }
 
-function isRichiestaConteggioLavoriOreClient(m, wantsValidate, wantsDaValidare) {
+function isAltroIeriMsgClient(m) {
+  return /\b(?:(?:dell|all|l)?altro ieri|l altro ieri|ieri laltro|ieri l altro|avantieri)\b/.test(m);
+}
+
+function periodoIncludeOggiClient(periodo, oggi) {
+  if (!periodo || !periodo.from || !periodo.to || !oggi) return true;
+  return periodo.from <= oggi && oggi <= periodo.to;
+}
+
+function annoIntervalloClient(token, fallback) {
+  if (!token) return fallback;
+  var yy = String(token);
+  if (yy.length === 2) yy = '20' + yy;
+  return yy;
+}
+
+function isoGiornoMeseClient(dd, mm, yy) {
+  return String(yy) + '-' + String(mm).padStart(2, '0') + '-' + String(dd).padStart(2, '0');
+}
+
+function chiudiPassaggioAnnoClient(from, to, annoFineEsplicito) {
+  if (annoFineEsplicito || !from || !to || to >= from) return to;
+  return String(Number(String(to).slice(0, 4)) + 1) + String(to).slice(4);
+}
+
+function parseIntervalloPeriodoClient(m, oggi) {
+  var mesi = 'gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre';
+  var dalAl = m.match(/\bdal\s+(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\s+al\s+(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/);
+  if (dalAl) {
+    var y1 = annoIntervalloClient(dalAl[3], oggi.slice(0, 4));
+    var y2 = annoIntervalloClient(dalAl[6], y1);
+    var fromNum = isoGiornoMeseClient(dalAl[1], dalAl[2], y1);
+    var toNum = chiudiPassaggioAnnoClient(fromNum, isoGiornoMeseClient(dalAl[4], dalAl[5], y2), !!dalAl[6]);
+    return { tipo: 'intervallo', from: fromNum, to: toNum, prefisso: 'Nel periodo' };
+  }
+  var named = m.match(new RegExp(
+    '\\b(?:dal|tra(?:\\s+il)?)\\s+(\\d{1,2})\\s+(' + mesi + ')(?:\\s+(\\d{4}))?\\s+(?:al|e(?:\\s+il)?)\\s+(\\d{1,2})\\s+(' + mesi + ')(?:\\s+(\\d{4}))?\\b'
+  ));
+  if (!named) return null;
+  var y1n = named[3] || oggi.slice(0, 4);
+  var y2n = named[6] || y1n;
+  var fromNamed = isoGiornoMeseClient(named[1], MESI_IT_CLIENT[named[2]], y1n);
+  var toNamed = chiudiPassaggioAnnoClient(fromNamed, isoGiornoMeseClient(named[4], MESI_IT_CLIENT[named[5]], y2n), !!named[6]);
+  return { tipo: 'intervallo', from: fromNamed, to: toNamed, prefisso: 'Nel periodo' };
+}
+
+function isRichiestaConteggioLavoriOreClient(m, wantsValidate, wantsDaValidare, parlaDiPeriodo) {
   if (wantsValidate || wantsDaValidare) return true;
   if (/\b(quant[ie]|numero|risultano|risulta|ci sono|stato)\b/.test(m)) return true;
   if (/\b(dimmi|dammi|mostrami|fammi sapere|riepilogo|resoconto|totale)\b/.test(m)) return true;
   if (/\blavor/.test(m) && /\bore\b/.test(m)) return true;
+  if (parlaDiPeriodo && (/\blavor/.test(m) || /\bore\b/.test(m))) return true;
   return false;
 }
 
@@ -141,6 +188,8 @@ export function tonyWantsDashboardLavoriOreOggi(text, now) {
   if (isDashboardMeteoQuestion(raw)) return null;
   var parlaLavoriOre = /\blavor/.test(m) || /\bore\b/.test(m);
   if (!parlaLavoriOre && tonyWantsDashboardRiassunto(raw)) return null;
+  if (/\b(meteo|pioggia|giacenz|sotto\s+scorta|guast)\b/.test(m)) return null;
+  if (/\bmagazzino\b/.test(m) && !/\blavor/.test(m)) return null;
 
   if (/\b(segna|registra|crea|nuovo|apri|portami|riportami|vai a|vai al|vai alla|naviga|compila|salva|inserisci|aggiungi|modifica|cancella|elimina)\b/.test(m)) {
     return null;
@@ -154,7 +203,7 @@ export function tonyWantsDashboardLavoriOreOggi(text, now) {
   var giorno = oggiIsoLocale(now);
   var periodo = parsePeriodoRiepilogoClient(m, giorno);
   var dataOk = parseDataEsplicitaOggi(m, giorno);
-  if (dataOk === false && periodo.tipo === 'oggi' && !/\b(ieri|altro ieri|settimana|settimanale|mese|mensile|dal|ultimi|lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\b/.test(m)) {
+  if (dataOk === false && periodo.tipo === 'oggi' && !/\b(ieri|altro ieri|avantieri|settimana|settimanale|mese|mensile|dal|tra|ultimi|lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\b/.test(m)) {
     return null;
   }
 
@@ -171,7 +220,7 @@ export function tonyWantsDashboardLavoriOreOggi(text, now) {
   var wantsValidate = /\bvalidat/.test(m);
   if (!wantsLavori && !wantsOre && !wantsValidate && !wantsDaValidare) return null;
 
-  if (!isRichiestaConteggioLavoriOreClient(m, wantsValidate, wantsDaValidare)) return null;
+  if (!isRichiestaConteggioLavoriOreClient(m, wantsValidate, wantsDaValidare, parlaDiPeriodo)) return null;
 
   return {
     wantsLavori: wantsLavori,
@@ -194,14 +243,8 @@ function addDaysIsoClient(iso, delta) {
 export function parsePeriodoRiepilogoClient(msg, oggiIso) {
   var oggi = String(oggiIso || oggiIsoLocale());
   var m = normalizeIntentMsg(msg);
-  var dalAl = m.match(/\bdal\s+(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\s+al\s+(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/);
-  if (dalAl) {
-    var y1 = dalAl[3] ? (String(dalAl[3]).length === 2 ? '20' + dalAl[3] : dalAl[3]) : oggi.slice(0, 4);
-    var y2 = dalAl[6] ? (String(dalAl[6]).length === 2 ? '20' + dalAl[6] : dalAl[6]) : y1;
-    var from = y1 + '-' + String(dalAl[2]).padStart(2, '0') + '-' + String(dalAl[1]).padStart(2, '0');
-    var to = y2 + '-' + String(dalAl[5]).padStart(2, '0') + '-' + String(dalAl[4]).padStart(2, '0');
-    return { tipo: 'intervallo', from: from, to: to, prefisso: 'Nel periodo' };
-  }
+  var intervallo = parseIntervalloPeriodoClient(m, oggi);
+  if (intervallo) return intervallo;
   var ultimi = m.match(/\bultimi\s+(\d{1,3})\s+giorni\b/);
   if (ultimi) {
     var nGiorni = Number(ultimi[1]);
@@ -214,7 +257,7 @@ export function parsePeriodoRiepilogoClient(msg, oggiIso) {
       };
     }
   }
-  if (/\b(laltro ieri|l altro ieri|altro ieri)\b/.test(m)) {
+  if (isAltroIeriMsgClient(m)) {
     var altroIeri = addDaysIsoClient(oggi, -2);
     return { tipo: 'altro_ieri', from: altroIeri, to: altroIeri, prefisso: "L'altro ieri" };
   }
@@ -318,9 +361,9 @@ function isoInRangeClient(iso, from, to) {
 
 export function contaLavoriOggiDaElenco(lavori, giornoIso, periodo) {
   var giorno = String(giornoIso || '').trim();
-  var from = periodo && periodo.from ? periodo.from : giorno;
-  var to = periodo && periodo.to ? periodo.to : giorno;
-  var range = !!(from && to && from !== to);
+  var usaPeriodo = !!(periodo && periodo.from && periodo.to);
+  var from = usaPeriodo ? periodo.from : giorno;
+  var to = usaPeriodo ? periodo.to : giorno;
   var aperti = 0;
   var sospesi = 0;
   var sospesiSemplici = 0;
@@ -340,7 +383,7 @@ export function contaLavoriOggiDaElenco(lavori, giornoIso, periodo) {
     var fine = dataLavoroIso(lav.dataFine || lav.completatoIl || lav.approvatoIl);
     var stessoGiorno = !!(giorno && inizio === giorno);
     var chiusoOggi = !!(giorno && fine === giorno);
-    if (range) {
+    if (usaPeriodo) {
       if (!isoInRangeClient(inizio, from, to) && !isoInRangeClient(fine, from, to)) return;
     } else if (!stessoGiorno && !chiusoOggi) return;
     if (stato === 'completato' || stato === 'completato_da_approvare') completati += 1;
@@ -385,15 +428,15 @@ export function sommaOreOggiNette(righe, giornoIso) {
  */
 export function sommaOreOggiDettaglio(righe, giornoIso, periodo) {
   var giorno = String(giornoIso || '').trim();
-  var from = periodo && periodo.from ? periodo.from : giorno;
-  var to = periodo && periodo.to ? periodo.to : giorno;
-  var range = !!(from && to && from !== to);
+  var usaPeriodo = !!(periodo && periodo.from && periodo.to);
+  var from = usaPeriodo ? periodo.from : giorno;
+  var to = usaPeriodo ? periodo.to : giorno;
   var validate = 0;
   var daValidare = 0;
   (Array.isArray(righe) ? righe : []).forEach(function (r) {
     if (!r || r.stato === 'rifiutate') return;
     var iso = chiaveGiornoOra(r.data);
-    if (range) {
+    if (usaPeriodo) {
       if (!isoInRangeClient(iso, from, to)) return;
     } else if (iso !== (giorno || from)) return;
     var n = Number(r.oreNette);
@@ -534,7 +577,9 @@ export function formatDashboardLavoriOreOggiReply(opts) {
   } else {
     corpo = prefisso + ' risultano ' + fraseOreOggi(oreDet, o) + '.';
   }
-  if (wantsLavori) corpo = (corpo + fraseSospesiGiorniPrecedentiOggi(lavori)).trim();
+  if (wantsLavori && periodoIncludeOggiClient(o.periodo, o.giorno)) {
+    corpo = (corpo + fraseSospesiGiorniPrecedentiOggi(lavori)).trim();
+  }
   return corpo;
 }
 
@@ -733,6 +778,7 @@ export async function tryDashboardLavoriOreOggiReply(text, opts) {
     lavori: lavori,
     ore: ore,
     periodo: periodo,
+    giorno: giorno,
   });
   if (!reply) return { handled: false };
   return { handled: true, text: reply };
