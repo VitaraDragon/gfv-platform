@@ -62,6 +62,7 @@ import {
     installaCampoVolumeIrrigazione,
     scriviVolumeIrrigazioneNelForm
 } from '../../../shared/js/irrigazione-volume-form.js';
+import { operatoreMacchinaIdPerSalvataggio } from '../../services/ore-operai-logic.js';
 
 import {
     messaggioScaricoMagazzinoNonRiuscito,
@@ -2881,10 +2882,13 @@ export async function salvaLavoroCorpo(
         if (state.hasParcoMacchineModule) {
             let macchinaId = macchineScelte.macchinaId;
             let attrezzoId = macchineScelte.attrezzoId;
-            let operatoreMacchinaId = state.hasManodoperaModule ? macchineScelte.operatoreMacchinaId : null;
-            if (state.hasManodoperaModule && !operatoreMacchinaId && !macchineScelte.operatoreToccato && tipoAssegnazione === 'autonomo' && operaioId) {
-                operatoreMacchinaId = operaioId;
-            }
+            const operatoreMacchinaId = operatoreMacchinaIdPerSalvataggio({
+                hasManodopera: state.hasManodoperaModule,
+                tipoAssegnazione,
+                operaioId,
+                operatoreMacchinaId: macchineScelte.operatoreMacchinaId,
+                operatoreToccato: macchineScelte.operatoreToccato
+            });
             
             lavoroData.macchinaId = macchinaId || null;
             lavoroData.attrezzoId = attrezzoId || null;
