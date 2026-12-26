@@ -25,6 +25,38 @@ function leggiNumero(valore) {
 }
 
 /**
+ * Arrotonda una quantità per togliere i residui IEEE-754 (es. -3.699999999999997 → -3.7).
+ * @param {*} val
+ * @param {number} [decimali=3]
+ * @returns {number|null}
+ */
+export function arrotondaQuantita(val, decimali = 3) {
+  const n = leggiNumero(val);
+  if (n == null) return null;
+  const d = Number.isFinite(Number(decimali)) ? Math.max(0, Math.floor(Number(decimali))) : 3;
+  const fattore = 10 ** d;
+  const arrotondato = Math.round((n + Number.EPSILON) * fattore) / fattore;
+  return arrotondato === 0 ? 0 : arrotondato;
+}
+
+/**
+ * Testo quantità con virgola italiana, senza zeri finali superflui e senza raggruppamento migliaia.
+ * Pensato per avvisi e messaggi (es. -3.699999999999997 → "-3,7").
+ * @param {*} val
+ * @param {number} [decimali=3]
+ * @returns {string}
+ */
+export function formattaQuantitaIt(val, decimali = 3) {
+  const n = arrotondaQuantita(val, decimali);
+  if (n == null) return '';
+  const d = Number.isFinite(Number(decimali)) ? Math.max(0, Math.floor(Number(decimali))) : 3;
+  let testo = n.toFixed(d);
+  if (d > 0) testo = testo.replace(/\.?0+$/, '');
+  if (testo === '-0') testo = '0';
+  return testo.replace('.', ',');
+}
+
+/**
  * Testo quantità. `useGrouping: 'always'` tiene il punto delle migliaia
  * anche quando ci sono i decimali (senza, 1234,567 esce senza raggruppamento).
  *
@@ -35,7 +67,7 @@ function leggiNumero(valore) {
  */
 export function formatQuantita(valore, unita, vuoto) {
   const segnaposto = vuoto == null ? '-' : String(vuoto);
-  const n = leggiNumero(valore);
+  const n = arrotondaQuantita(valore, 3);
   if (n == null) return segnaposto;
   const testo = formatoQuantitaIt.format(n);
   const u = unita == null ? '' : String(unita).trim();

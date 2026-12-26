@@ -228,9 +228,67 @@ export function tipoLavoroEConcimazione(nome) {
   return n.includes('concim');
 }
 
-/** Trattamento fitosanitario oppure concimazione: entrambi usano la miscela prodotti. */
-export function tipoLavoroConMiscela(nome) {
-  return tipoLavoroETrattamento(nome) || tipoLavoroEConcimazione(nome);
+const PAROLE_TIPO_CON_PRODOTTI = [
+  'concim',
+  'fertirrig',
+  'spand',
+  'letam',
+  'liquam',
+  'semin',
+  'trapiant'
+];
+
+const CATEGORIE_CON_PRODOTTI = new Set([
+  'trattamenti',
+  'concimazione',
+  'diserbo',
+  'semina_piantagione',
+  'semina',
+  'piantagione'
+]);
+
+function testoCategoriaLavoro(extra) {
+  if (extra == null) return '';
+  if (typeof extra === 'string') return extra;
+  if (typeof extra !== 'object') return '';
+  return [
+    extra.categoria,
+    extra.categoriaId,
+    extra.categoriaRegistro,
+    extra.categoriaNome,
+    extra.categoriaLavoro,
+    extra.categoriaLavoroNome,
+    extra.sottocategoria,
+    extra.sottocategoriaNome
+  ].map((v) => String(v || '').toLowerCase()).join(' ');
+}
+
+function lavoroHaProdottiMiscela(extra) {
+  const prodotti = extra && extra.miscelaPrevista && extra.miscelaPrevista.prodotti;
+  return Array.isArray(prodotti) && prodotti.length > 0;
+}
+
+/**
+ * Trattamento, concimazione, fertirrigazione, spandimento, semina/trapianto
+ * o qualsiasi lavoro/attività con prodotti in miscela (anche tipi creati in azienda).
+ * @param {string} [nome]
+ * @param {object|string} [extra] lavoro/attività, oppure nome categoria
+ * @returns {boolean}
+ */
+export function tipoLavoroConMiscela(nome, extra) {
+  const n = String(nome || '').toLowerCase();
+  if (n && PAROLE_TIPO_TRATTAMENTO.some((p) => n.includes(p))) return true;
+  if (n && PAROLE_TIPO_CON_PRODOTTI.some((p) => n.includes(p))) return true;
+  const cat = testoCategoriaLavoro(extra);
+  if (cat) {
+    for (const chiave of CATEGORIE_CON_PRODOTTI) {
+      if (cat.includes(chiave)) return true;
+    }
+    if (PAROLE_TIPO_CON_PRODOTTI.some((p) => cat.includes(p))) return true;
+    if (PAROLE_TIPO_TRATTAMENTO.some((p) => cat.includes(p))) return true;
+  }
+  if (lavoroHaProdottiMiscela(extra) || lavoroHaProdottiMiscela(nome)) return true;
+  return false;
 }
 
 /** Chiave per confrontare tipi lavoro: minuscole, senza accenti né spazi. */
@@ -308,9 +366,10 @@ export function aggiornaSezioneMiscelaLavoro(options = {}) {
   const lavoroCollegato = options && options.lavoroId != null
     ? !!options.lavoroId
     : !!(formMiscela && formMiscela.dataset.lavoroCollegato);
-  // Concimazione: miscela anche a modulo Trattamenti spento, così il prodotto resta collegato al magazzino.
+  // Concimazione e altri lavori con prodotti: miscela anche a modulo Trattamenti spento.
+  const eLavoroConProdotti = tipoLavoroConMiscela(nome) && !eTrattamentoMiscela;
   const visibile = !!(section && !lavoroCollegato && (
-    (attivo && eTrattamentoMiscela) || eConcimazioneMiscela
+    (attivo && (eTrattamentoMiscela || tipoLavoroConMiscela(nome))) || eConcimazioneMiscela || eLavoroConProdotti
   ));
   if (section) section.style.display = visibile ? 'block' : 'none';
   const btnScheda = elMiscela('btnLeggiScheda');

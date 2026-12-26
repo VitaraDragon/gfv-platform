@@ -4,6 +4,8 @@
  * @module core/services/scarico-magazzino-avviso
  */
 
+import { formattaQuantitaIt } from '../../shared/js/formato-quantita.js';
+
 const MOTIVI_SENZA_AVVISO = new Set([
   'gia-scaricato',
   'lavoro-mancante',
@@ -56,7 +58,7 @@ export function messaggioGiacenzaDopoScaricoAutomatico(prodotti) {
   const pezzi = lista.map((p) => {
     const nome = String(p.nome || 'prodotto').trim() || 'prodotto';
     const q = p.giacenza != null && Number.isFinite(Number(p.giacenza))
-      ? String(p.giacenza).replace('.', ',')
+      ? (formattaQuantitaIt(p.giacenza) || '?')
       : '?';
     const unita = String(p.unita || '').trim();
     const valore = unita ? q + ' ' + unita : q;

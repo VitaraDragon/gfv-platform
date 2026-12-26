@@ -39,6 +39,22 @@ describe('macchinaSelezionabile', () => {
     expect(esito.ok).toBe(false);
     expect(suffissoMacchinaNonSelezionabile(esito)).toBe(' (già in guasto)');
   });
+
+  it('haGuastoAperto blocca trattore e attrezzo anche se lo stato non è ancora guasto', () => {
+    const trattore = { id: 't1', nome: 'T4', stato: 'disponibile', tipoMacchina: 'trattore', haGuastoAperto: true };
+    const attrezzo = { id: 'a1', nome: 'Botte', stato: 'in_uso', tipoMacchina: 'attrezzo', haGuastoAperto: true };
+    expect(macchinaSelezionabile(trattore, { contesto: 'nuovo-lavoro' }).ok).toBe(false);
+    expect(macchinaSelezionabile(attrezzo, { contesto: 'nuove-ore' }).ok).toBe(false);
+    expect(suffissoMacchinaNonSelezionabile(macchinaSelezionabile(trattore, { contesto: 'nuovo-lavoro' }))).toBe(' (già in guasto)');
+  });
+
+  it('in modifica il mezzo già assegnato resta selezionabile anche con haGuastoAperto', () => {
+    const trattore = { id: 't1', nome: 'T4', stato: 'disponibile', tipoMacchina: 'trattore', haGuastoAperto: true };
+    expect(macchinaSelezionabile(trattore, {
+      contesto: 'nuovo-lavoro',
+      giaAssegnataAlLavoro: true
+    }).ok).toBe(true);
+  });
 });
 
 describe('aggiornaOpzioniDaGuasti', () => {

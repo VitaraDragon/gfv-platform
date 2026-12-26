@@ -2699,13 +2699,6 @@ export function populateAttrezziDropdown(trattoreId, trattoriList, attrezziList,
     }
     
     let attrezziCompatibili = filterAttrezziDropdownCompatibili(trattore, attrezziList);
-    attrezziCompatibili = attrezziCompatibili.filter((attrezzo) => {
-        const isCurrent = selectedAttrezzoId && String(attrezzo.id) === String(selectedAttrezzoId);
-        return macchinaSelezionabile(attrezzo, {
-            contesto: 'nuovo-lavoro',
-            giaAssegnataAlLavoro: !!isCurrent
-        }).ok;
-    });
     if (selectedAttrezzoId) {
         const assigned = attrezziList.find((a) => String(a.id) === String(selectedAttrezzoId));
         if (assigned && !attrezziCompatibili.some((a) => String(a.id) === String(selectedAttrezzoId))) {
@@ -2734,9 +2727,17 @@ export function populateAttrezziDropdown(trattoreId, trattoriList, attrezziList,
         const categoriaRef = attrezzo.categoriaId || attrezzo.categoriaFunzione;
         const categoriaNome = getNomeCategoria ? getNomeCategoria(categoriaRef) : 'Senza categoria';
         const cvMin = attrezzo.cavalliMinimiRichiesti ? ` (min ${attrezzo.cavalliMinimiRichiesti} CV)` : '';
+        const isCurrentAttrezzo = selectedAttrezzoId && String(attrezzo.id) === String(selectedAttrezzoId);
+        const selAttrezzo = macchinaSelezionabile(attrezzo, {
+            contesto: 'nuovo-lavoro',
+            giaAssegnataAlLavoro: !!isCurrentAttrezzo
+        });
         // B6: in uso selezionabile, etichetta «— in uso»
-        option.textContent = etichettaOpzioneMezzo(`${nome} - ${categoriaNome}${cvMin}`, attrezzo);
-        option.disabled = false;
+        option.textContent = etichettaOpzioneMezzo(
+            `${nome} - ${categoriaNome}${cvMin}${suffissoMacchinaNonSelezionabile(selAttrezzo)}`,
+            attrezzo
+        );
+        option.disabled = !isCurrentAttrezzo && !selAttrezzo.ok;
         select.appendChild(option);
     });
 
