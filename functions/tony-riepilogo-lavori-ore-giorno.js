@@ -750,15 +750,12 @@ function fraseSospesiGiorniPrecedenti(conteggio) {
   if (extraSemplici > 0) extraParti.push(fraseConteggio(extraSemplici, "sospeso", "sospesi"));
   if (extraAssenza > 0) extraParti.push(fraseConteggio(extraAssenza, "sospeso per assenza", "sospesi per assenza"));
   if (extraRinviati > 0) extraParti.push(fraseConteggio(extraRinviati, "rinviato", "rinviati"));
-  const extraTxt = extraParti.length ? joinPartiItaliane(extraParti) : extraAperti + " sospesi";
-  return (
-    " Restano aperti anche " +
-    extraAperti +
-    (extraAperti === 1 ? " lavoro sospeso" : " lavori sospesi") +
-    " dei giorni precedenti (" +
-    extraTxt +
-    ")."
-  );
+  const extraTxt = extraParti.length ? joinPartiItaliane(extraParti) : fraseConteggio(extraAperti, "sospeso", "sospesi");
+  const testa =
+    extraAperti === 1
+      ? " Resta aperto anche 1 lavoro sospeso dei giorni precedenti ("
+      : " Restano aperti anche " + extraAperti + " lavori sospesi dei giorni precedenti (";
+  return testa + extraTxt + ").";
 }
 
 function fraseOre(oreOggi, opts) {
@@ -792,7 +789,8 @@ function fraseOre(oreOggi, opts) {
     base +
     " (" +
     formatOreItaliane(v) +
-    " validate e " +
+    (v === 1 ? " validata" : " validate") +
+    " e " +
     formatOreItaliane(d) +
     " da validare)"
   );

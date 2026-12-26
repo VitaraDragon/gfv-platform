@@ -44,6 +44,7 @@ function sliceContextAziendaToTier(azienda, tierMax) {
     out.summarySottoScorta = azienda.summarySottoScorta;
     out.prodottiSottoScorta = azienda.prodottiSottoScorta;
     out.guastiAperti = azienda.guastiAperti;
+    if (azienda.guastiTutti != null) out.guastiTutti = azienda.guastiTutti;
   }
   if (max >= 2) {
     out.clienti = azienda.clienti;

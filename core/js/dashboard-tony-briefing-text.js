@@ -7,6 +7,11 @@
 import { STATI_GUASTO_CHIUSI } from '../services/guasto-stati.js';
 import { fraseConteggio } from '../../shared/js/plurale-it.js';
 import { etichettaGravitaGuasto } from '../../shared/js/etichetta-gravita-guasto.js';
+import {
+    filtroGravitaGuastiDaMessaggio,
+    filtroStatoGuastiDaMessaggio,
+    filtraGuastiPerGravitaEStato,
+} from '../../shared/js/filtro-guasti-tony.js';
 import { isProdottoSottoScortaONegativo } from '../../shared/js/prodotto-sotto-scorta.js';
 const TIPI_FLOTTA = ['automezzo', 'veicolo', 'furgone'];
 
@@ -134,12 +139,12 @@ function resolveMezzoGuastoBriefing(g, macchineList) {
 /**
  * @param {Array<{ id?: string, data?: () => object }|object>} guastiDocsOrRows
  * @param {Array<{ id?: string, nome?: string, codice?: string }>} macchineList
- * @returns {{ count: number, summaryGuasti: string }}
+ * @returns {{ count: number, summaryGuasti: string, elenco: Array<object> }}
  */
 export function buildGuastiApertiBriefingFromGuasti(guastiDocsOrRows, macchineList) {
     const aperti = [];
     (guastiDocsOrRows || []).forEach(function (row) {
-        const g = row && typeof row.data === 'function' ? row.data() : row;
+        const g = row && typeof row.data === 'function' ? Object.assign({ id: row.id }, row.data()) : row;
         if (!g) return;
         const stato = String(g.stato || '').toLowerCase();
         if (STATI_GUASTO_CHIUSI.indexOf(stato) >= 0) return;
@@ -147,15 +152,29 @@ export function buildGuastiApertiBriefingFromGuasti(guastiDocsOrRows, macchineLi
         aperti.push(g);
     });
 
+    const elenco = aperti.map(function (g) {
+        return {
+            id: g.id || '',
+            mezzoLabel: resolveMezzoGuastoBriefing(g, macchineList),
+            gravita: g.gravita || '',
+            stato: g.stato || 'in-attesa',
+            tipoGuasto: g.tipoGuasto || 'macchina',
+            componenteGuasto: g.componenteGuasto || '',
+        };
+    });
+
     if (aperti.length === 0) {
-        return { count: 0, summaryGuasti: 'Non risultano guasti aperti nel parco macchine.' };
+        return {
+            count: 0,
+            summaryGuasti: 'Non risultano guasti aperti nel parco macchine.',
+            elenco: [],
+        };
     }
 
-    const lines = aperti.slice(0, 6).map(function (g) {
-        const mac = resolveMezzoGuastoBriefing(g, macchineList);
+    const lines = elenco.slice(0, 6).map(function (g) {
         const etichettaGr = etichettaGravitaGuasto(g.gravita);
         const gr = etichettaGr ? ' (' + etichettaGr + ')' : '';
-        return String(mac || 'Mezzo') + gr;
+        return String(g.mezzoLabel || 'Mezzo') + gr;
     });
 
     var text =
@@ -164,7 +183,51 @@ export function buildGuastiApertiBriefingFromGuasti(guastiDocsOrRows, macchineLi
     if (aperti.length > 6) text += '; e altri ' + (aperti.length - 6) + '.';
     else text += '.';
 
-    return { count: aperti.length, summaryGuasti: text };
+    return { count: aperti.length, summaryGuasti: text, elenco: elenco };
+}
+
+/**
+ * Risposta locale sui guasti aperti, con filtro di gravità se chiesto.
+ * @param {object|null|undefined} briefing
+ * @param {string} [message]
+ * @returns {string}
+ */
+export function formatDashboardGuastiReply(briefing, message) {
+    const data = briefing || {};
+    const gravita = filtroGravitaGuastiDaMessaggio(message);
+    const stato = filtroStatoGuastiDaMessaggio(message);
+    const elenco = Array.isArray(data.guastiApertiElenco) ? data.guastiApertiElenco : null;
+    if (stato !== 'aperti') {
+        return data.summaryGuasti ? String(data.summaryGuasti).trim() : '';
+    }
+    if (gravita !== 'tutti' && elenco) {
+        const filtrati = filtraGuastiPerGravitaEStato(elenco, { gravita: gravita, stato: 'aperti' });
+        if (!filtrati.length) {
+            return gravita === 'non-grave'
+                ? 'Non risultano guasti non gravi aperti.'
+                : 'Non risultano guasti gravi aperti.';
+        }
+        const n = filtrati.length;
+        const gravS = gravita === 'non-grave' ? ' non grave' : ' grave';
+        const gravP = gravita === 'non-grave' ? ' non gravi' : ' gravi';
+        const lines = filtrati.slice(0, 6).map(function (g) {
+            const etichettaGr = etichettaGravitaGuasto(g.gravita);
+            const gr = etichettaGr ? ' (' + etichettaGr + ')' : '';
+            return String(g.mezzoLabel || 'Mezzo') + gr;
+        });
+        var testo =
+            n === 1
+                ? 'C\'è 1 guasto' + gravS + ' aperto'
+                : 'Ci sono ' + n + ' guasti' + gravP + ' aperti';
+        testo += ': ' + lines.join('; ');
+        if (n > 6) testo += '; e altri ' + (n - 6) + '.';
+        else testo += '.';
+        return testo;
+    }
+    const gN = Number(data.guastiAperti || (elenco ? elenco.length : 0) || 0);
+    if (gN <= 0) return 'Sui guasti oggi è tutto a posto.';
+    const gu = data.summaryGuasti ? String(data.summaryGuasti).trim() : '';
+    return gu || (gN === 1 ? 'C\'è 1 guasto aperto nel parco macchine.' : 'Ci sono ' + gN + ' guasti aperti nel parco macchine.');
 }
 
 /**

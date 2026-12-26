@@ -291,6 +291,7 @@ function filterAziendaByModuliAttivi(azienda, moduliAttivi, helpers) {
     out.trattori = [];
     out.attrezzi = [];
     out.guastiAperti = [];
+    out.guastiTutti = [];
     if (buildScadenze && Array.isArray(out.terreni)) {
       out.summaryScadenze = buildScadenze(out.terreni, []);
     } else if (typeof out.summaryScadenze === "string" && /mezzi|revisione|assicurazione|trattor/i.test(out.summaryScadenze)) {
