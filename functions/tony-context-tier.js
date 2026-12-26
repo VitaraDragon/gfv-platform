@@ -54,6 +54,7 @@ function sliceContextAziendaToTier(azienda, tierMax) {
     out.colture = azienda.colture;
     out.poderi = azienda.poderi;
     if (azienda.riepilogoLavoriOreGiorno != null) out.riepilogoLavoriOreGiorno = azienda.riepilogoLavoriOreGiorno;
+    if (azienda.riepilogoLavoriOreFonte != null) out.riepilogoLavoriOreFonte = azienda.riepilogoLavoriOreFonte;
     if (azienda.lavoriSospesiAperti != null) out.lavoriSospesiAperti = azienda.lavoriSospesiAperti;
   }
   if (max >= 3) {

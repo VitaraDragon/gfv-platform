@@ -97,6 +97,73 @@ function lavoroDelGiorno(lav, giorno) {
   return stessoGiorno || chiusoOggi;
 }
 
+function isoInRange(iso, from, to) {
+  const d = String(iso || "");
+  if (!d || !from || !to) return false;
+  return d >= from && d <= to;
+}
+
+function lavoroNelPeriodo(lav, from, to) {
+  const inizio = dataAIsoGiorno(lav.dataInizio);
+  const fine = dataAIsoGiorno(lav.dataFine || lav.completatoIl || lav.approvatoIl);
+  return isoInRange(inizio, from, to) || isoInRange(fine, from, to);
+}
+
+function addDaysIso(iso, delta) {
+  const raw = String(iso || "").trim();
+  const m = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return "";
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + Number(delta || 0)));
+  const y = d.getUTCFullYear();
+  const mo = String(d.getUTCMonth() + 1).padStart(2, "0");
+  const da = String(d.getUTCDate()).padStart(2, "0");
+  return y + "-" + mo + "-" + da;
+}
+
+function weekdayUtcIso(iso) {
+  const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return null;
+  return new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))).getUTCDay();
+}
+
+function lunediSettimanaIso(iso) {
+  const wd = weekdayUtcIso(iso);
+  if (wd == null) return iso;
+  const delta = wd === 0 ? -6 : 1 - wd;
+  return addDaysIso(iso, delta);
+}
+
+function parsePeriodoRiepilogo(msg, oggiIso) {
+  const oggi = String(oggiIso || oggiIsoRoma());
+  const m = String(msg || "");
+  const dalAl = m.match(/\bdal\s+(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\s+al\s+(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/);
+  if (dalAl) {
+    const y1 = dalAl[3] ? (String(dalAl[3]).length === 2 ? "20" + dalAl[3] : dalAl[3]) : oggi.slice(0, 4);
+    const y2 = dalAl[6] ? (String(dalAl[6]).length === 2 ? "20" + dalAl[6] : dalAl[6]) : y1;
+    const from = y1 + "-" + String(dalAl[2]).padStart(2, "0") + "-" + String(dalAl[1]).padStart(2, "0");
+    const to = y2 + "-" + String(dalAl[5]).padStart(2, "0") + "-" + String(dalAl[4]).padStart(2, "0");
+    return { tipo: "intervallo", from, to, etichetta: "Nel periodo", prefisso: "Nel periodo" };
+  }
+  if (/\bieri\b/.test(m)) {
+    const ieri = addDaysIso(oggi, -1);
+    return { tipo: "ieri", from: ieri, to: ieri, etichetta: "Ieri", prefisso: "Ieri" };
+  }
+  if (/\b(questa\s+)?settimana\b|\bsettimanale\b/.test(m)) {
+    const from = lunediSettimanaIso(oggi);
+    const to = addDaysIso(from, 6);
+    return { tipo: "settimana", from, to, etichetta: "Questa settimana", prefisso: "Questa settimana" };
+  }
+  if (/\b(questo\s+)?mese\b|\bmensile\b/.test(m)) {
+    const from = oggi.slice(0, 8) + "01";
+    const y = Number(oggi.slice(0, 4));
+    const mo = Number(oggi.slice(5, 7));
+    const last = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+    const to = oggi.slice(0, 8) + String(last).padStart(2, "0");
+    return { tipo: "mese", from, to, etichetta: "Questo mese", prefisso: "Questo mese" };
+  }
+  return { tipo: "oggi", from: oggi, to: oggi, etichetta: "Oggi", prefisso: "Oggi" };
+}
+
 function contaTipiSospensione(list) {
   const out = { sospeso: 0, assenza: 0, rinviato: 0, totale: 0 };
   (Array.isArray(list) ? list : []).forEach((lav) => {
@@ -124,8 +191,11 @@ function unisciLavoriPerId(liste) {
   return Array.from(map.values());
 }
 
-function contaLavoriGiorno(lavori, giornoIso) {
+function contaLavoriGiorno(lavori, giornoIso, periodo) {
   const giorno = String(giornoIso || "").trim();
+  const from = periodo && periodo.from ? periodo.from : giorno;
+  const to = periodo && periodo.to ? periodo.to : giorno;
+  const range = !!(from && to && from !== to);
   let attivi = 0;
   let sospesi = 0;
   let sospesiSemplici = 0;
@@ -137,7 +207,7 @@ function contaLavoriGiorno(lavori, giornoIso) {
     if (!lav) return;
     const tipoSosp = tipoSospensioneLavoro(lav);
     if (tipoSosp) aperti.push(lav);
-    if (!lavoroDelGiorno(lav, giorno)) return;
+    if (range ? !lavoroNelPeriodo(lav, from, to) : !lavoroDelGiorno(lav, giorno || from)) return;
     const stato = statoLavoroNorm(lav);
     if (stato === "completato" || stato === "completato_da_approvare") completati += 1;
     else if (tipoSosp === "assenza") {
@@ -169,14 +239,19 @@ function oreNetteRiga(riga) {
   return Number.isFinite(n) ? n : 0;
 }
 
-function sommaOreGiorno(righe, giornoIso) {
+function sommaOreGiorno(righe, giornoIso, periodo) {
   const giorno = String(giornoIso || "").trim();
+  const from = periodo && periodo.from ? periodo.from : giorno;
+  const to = periodo && periodo.to ? periodo.to : giorno;
   let validate = 0;
   let daValidare = 0;
   (Array.isArray(righe) ? righe : []).forEach((r) => {
     if (!r) return;
     if (String(r.stato || "") === "rifiutate") return;
-    if (dataAIsoGiorno(r.data) !== giorno) return;
+    const iso = dataAIsoGiorno(r.data);
+    if (from && to && from !== to) {
+      if (!isoInRange(iso, from, to)) return;
+    } else if (iso !== (giorno || from)) return;
     const ore = oreNetteRiga(r);
     if (String(r.stato || "") === "validate") validate += ore;
     else daValidare += ore;
@@ -214,15 +289,57 @@ function elencaLavoriSospesiAperti(lavori) {
     .filter(Boolean);
 }
 
-function buildRiepilogoLavoriOreGiorno(lavori, oreRighe, giornoIso) {
-  const giorno = String(giornoIso || oggiIsoRoma()).trim();
+function normalizzaPeriodoRiepilogo(giornoIsoOrPeriodo) {
+  if (giornoIsoOrPeriodo && typeof giornoIsoOrPeriodo === "object") {
+    const from = String(giornoIsoOrPeriodo.from || giornoIsoOrPeriodo.giorno || oggiIsoRoma());
+    const to = String(giornoIsoOrPeriodo.to || from);
+    return {
+      tipo: giornoIsoOrPeriodo.tipo || (from === to ? "oggi" : "intervallo"),
+      from,
+      to,
+      etichetta: giornoIsoOrPeriodo.etichetta || giornoIsoOrPeriodo.prefisso || (from === to ? "Oggi" : "Nel periodo"),
+      prefisso: giornoIsoOrPeriodo.prefisso || giornoIsoOrPeriodo.etichetta || (from === to ? "Oggi" : "Nel periodo"),
+    };
+  }
+  const giorno = String(giornoIsoOrPeriodo || oggiIsoRoma()).trim();
+  return { tipo: "oggi", from: giorno, to: giorno, etichetta: "Oggi", prefisso: "Oggi" };
+}
+
+function buildRiepilogoLavoriOreGiorno(lavori, oreRighe, giornoIsoOrPeriodo) {
+  const periodo = normalizzaPeriodoRiepilogo(giornoIsoOrPeriodo);
   const lista = Array.isArray(lavori) ? lavori : [];
   return {
-    giorno,
-    lavoriOggi: contaLavoriGiorno(lista, giorno),
-    oreOggi: sommaOreGiorno(oreRighe, giorno),
+    giorno: periodo.to,
+    periodo,
+    lavoriOggi: contaLavoriGiorno(lista, periodo.to, periodo),
+    oreOggi: sommaOreGiorno(oreRighe, periodo.to, periodo),
     lavoriSospesiAperti: elencaLavoriSospesiAperti(lista),
   };
+}
+
+function unisciOreOperaiEAttivita(oreOperai, attivita) {
+  const righe = [];
+  const coperti = new Set();
+  (Array.isArray(oreOperai) ? oreOperai : []).forEach((r) => {
+    if (!r) return;
+    righe.push(r);
+    if (r.lavoroId) coperti.add(String(r.lavoroId));
+  });
+  (Array.isArray(attivita) ? attivita : []).forEach((a) => {
+    if (!a) return;
+    const lavoroId = a.lavoroId != null ? String(a.lavoroId) : "";
+    if (lavoroId && coperti.has(lavoroId)) return;
+    const ore = a.oreNette != null ? a.oreNette : a.ore;
+    righe.push({
+      id: a.id || null,
+      data: a.data,
+      oreNette: ore,
+      stato: "validate",
+      fonte: "attivita",
+      lavoroId: lavoroId || null,
+    });
+  });
+  return righe;
 }
 
 function formatOreItaliane(n) {
@@ -340,9 +457,7 @@ function fraseOre(oreOggi, opts) {
     );
   }
   const tot = Number(o.totale || 0);
-  if (tot <= 0) return "0 ore registrate";
-  const base = formatOreItaliane(tot) + (tot === 1 ? " ora registrata" : " ore registrate");
-  if (v <= 0 && d <= 0) return base;
+  const base = tot === 1 ? "1 ora registrata" : formatOreItaliane(tot) + " ore registrate";
   return (
     base +
     " (" +
@@ -387,18 +502,25 @@ function tonyWantsRiepilogoLavoriOreOggi(text, giornoIso) {
   if (/\b(segna|registra|crea|nuovo|apri|portami|riportami|vai a|vai al|vai alla|naviga|compila|salva|inserisci|aggiungi|modifica|cancella|elimina)\b/.test(m)) {
     return null;
   }
-  if (/\b(ieri|domani|dopodomani|settimana|settimanale|mese|mensile|anno|annuale|scorsa|scorso|prossima|prossimo)\b/.test(m)) {
+  if (/\b(domani|dopodomani|anno|annuale|prossima|prossimo)\b/.test(m)) {
     return null;
   }
   if (/\b(chi|nomi|nome|elenco|elenca|dettaglio|dettagli)\b/.test(m)) return null;
   if (/\bquali\s+(lavori|operai|operaio)\b/.test(m)) return null;
 
   const giorno = String(giornoIso || oggiIsoRoma());
+  const periodo = parsePeriodoRiepilogo(m, giorno);
   const dataOk = parseDataEsplicitaOggi(m, giorno);
-  if (dataOk === false) return null;
+  if (dataOk === false && periodo.tipo === "oggi" && !/\b(ieri|settimana|settimanale|mese|mensile|dal)\b/.test(m)) {
+    return null;
+  }
 
-  const parlaDiOggi = /\boggi\b/.test(m) || /\bgiornata di oggi\b/.test(m) || dataOk === true;
-  if (!parlaDiOggi) {
+  const parlaDiPeriodo =
+    periodo.tipo !== "oggi" ||
+    /\boggi\b/.test(m) ||
+    /\bgiornata di oggi\b/.test(m) ||
+    dataOk === true;
+  if (!parlaDiPeriodo) {
     const weekday = m.match(/\b(lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\b/);
     if (weekday) return null;
     return null;
@@ -419,6 +541,7 @@ function tonyWantsRiepilogoLavoriOreOggi(text, giornoIso) {
     wantsOre: wantsOre || wantsValidate || wantsDaValidare,
     wantsValidate,
     wantsDaValidare,
+    periodo,
   };
 }
 
@@ -479,32 +602,32 @@ function formatRiepilogoLavoriOreOggiReply(parsed, riepilogo) {
     Number((lavori.sospesiAperti && lavori.sospesiAperti.totale) || 0) - Number(lavori.sospesi || 0)
   );
 
+  const prefisso = (r.periodo && (r.periodo.prefisso || r.periodo.etichetta)) || (p.periodo && (p.periodo.prefisso || p.periodo.etichetta)) || "Oggi";
   const extraFrase = wantsLavori ? fraseSospesiGiorniPrecedenti(lavori) : "";
   if (wantsLavori && wantsOre) {
-    if (totLav <= 0 && totOre <= 0 && extraSospesi <= 0) return "Oggi non risultano lavori né ore registrate.";
-    if (totLav <= 0 && extraSospesi <= 0) return "Oggi non risultano lavori e risultano " + fraseOre(ore, p) + ".";
-    if (totOre <= 0 && !(p.wantsValidate || p.wantsDaValidare)) {
-      return ("Oggi risultano " + fraseLavori(lavori) + " e 0 ore registrate." + extraFrase).trim();
+    if (totLav <= 0 && totOre <= 0 && extraSospesi <= 0) {
+      return prefisso + " non risultano lavori e risultano " + fraseOre(ore, p) + ".";
     }
-    return ("Oggi risultano " + fraseLavori(lavori) + " e " + fraseOre(ore, p) + "." + extraFrase).trim();
+    if (totLav <= 0 && extraSospesi <= 0) return prefisso + " non risultano lavori e risultano " + fraseOre(ore, p) + ".";
+    return (prefisso + " risultano " + fraseLavori(lavori) + " e " + fraseOre(ore, p) + "." + extraFrase).trim();
   }
   if (wantsLavori) {
-    if (totLav <= 0 && extraSospesi <= 0) return "Oggi non risultano lavori.";
-    return ("Oggi risultano " + fraseLavori(lavori) + "." + extraFrase).trim();
+    if (totLav <= 0 && extraSospesi <= 0) return prefisso + " non risultano lavori.";
+    return (prefisso + " risultano " + fraseLavori(lavori) + "." + extraFrase).trim();
   }
   if (p.wantsValidate && !p.wantsDaValidare) {
-    if (Number(ore.validate || 0) <= 0) return "Oggi non risultano ore validate.";
-    return "Oggi risultano " + fraseOre(ore, p) + ".";
+    if (Number(ore.validate || 0) <= 0) return prefisso + " non risultano ore validate.";
+    return prefisso + " risultano " + fraseOre(ore, p) + ".";
   }
   if (p.wantsDaValidare && !p.wantsValidate) {
-    if (Number(ore.daValidare || 0) <= 0) return "Oggi non risultano ore da validare.";
-    return "Oggi risultano " + fraseOre(ore, p) + ".";
+    if (Number(ore.daValidare || 0) <= 0) return prefisso + " non risultano ore da validare.";
+    return prefisso + " risultano " + fraseOre(ore, p) + ".";
   }
   if (p.wantsValidate && p.wantsDaValidare) {
-    return "Oggi risultano " + fraseOre(ore, p) + ".";
+    return prefisso + " risultano " + fraseOre(ore, p) + ".";
   }
-  if (totOre <= 0) return "Oggi non risultano ore registrate.";
-  return "Oggi risultano " + fraseOre(ore, p) + ".";
+  if (totOre <= 0) return prefisso + " risultano " + fraseOre(ore, p) + ".";
+  return prefisso + " risultano " + fraseOre(ore, p) + ".";
 }
 
 /**
@@ -526,7 +649,7 @@ async function fetchOreOperaiTenant(db, tenantId, lavori) {
         .doc(lavoroId)
         .collection("oreOperai")
         .get();
-      return snap.docs.map((d) => Object.assign({ id: d.id }, d.data() || {}));
+      return snap.docs.map((d) => Object.assign({ id: d.id, lavoroId }, d.data() || {}));
     })
   );
   const righe = [];
@@ -534,6 +657,12 @@ async function fetchOreOperaiTenant(db, tenantId, lavori) {
     (b || []).forEach((r) => righe.push(r));
   });
   return righe;
+}
+
+async function fetchAttivitaTenant(db, tenantId) {
+  if (!db || !tenantId) return [];
+  const snap = await db.collection("tenants").doc(tenantId).collection("attivita").limit(500).get();
+  return snap.docs.map((d) => Object.assign({ id: d.id }, d.data() || {}));
 }
 
 module.exports = {
@@ -553,4 +682,7 @@ module.exports = {
   formatElencoLavoriSospesiReply,
   formatRiepilogoLavoriOreOggiReply,
   fetchOreOperaiTenant,
+  fetchAttivitaTenant,
+  unisciOreOperaiEAttivita,
+  parsePeriodoRiepilogo,
 };

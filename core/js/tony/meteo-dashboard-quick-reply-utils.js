@@ -88,6 +88,22 @@ function normalizeDashboardIntentMsg(text) {
     .trim();
 }
 
+/**
+ * Domande di magazzino su un prodotto, una categoria o una scorta specifica.
+ * Restano fuori dal riepilogo locale: vanno al backend / giacenze.
+ * @param {string} normalized
+ * @returns {boolean}
+ */
+export function tonyDomandaMagazzinoSpecifica(normalized) {
+  var m = String(normalized || '');
+  if (!m) return false;
+  if (/\bquant[oaie]\b/.test(m)) return true;
+  if (/\b(giacenz|scort|sotto\s*scorta|sotto\s*zero|negativ|esaurit|finit|rimast|riman|resta|rimasto)\b/.test(m)) return true;
+  if (/\b(carburant|gasolio|benzina|diesel|concim|fertilizz|fitofarmac|sement|ricamb)\b/.test(m)) return true;
+  if (/\bprodott/.test(m) && !/\b(come siamo|situazione|panoramica|riepilogo)\b/.test(m)) return true;
+  return false;
+}
+
 function tonyIsDashboardRiassuntoConfirm(normalized) {
   var m = String(normalized || '').trim();
   if (!m) return false;
@@ -142,7 +158,7 @@ export function tonyWantsDashboardArea(text) {
   if (!looksLikeInfo) return null;
 
   var hits = [];
-  if (/\bmagazzin/.test(m)) hits.push('magazzino');
+  if (/\bmagazzin/.test(m) && !tonyDomandaMagazzinoSpecifica(m)) hits.push('magazzino');
   if (/\b(ore da validare|validazione ore|le ore|delle ore)\b/.test(m) || /^(e )?le ore$/.test(m) || /\bore\b/.test(m) && /\b(valid|da fare|come|dimmi|cosa)\b/.test(m)) {
     hits.push('ore');
   }
