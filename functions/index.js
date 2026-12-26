@@ -75,6 +75,7 @@ const {
   GUASTI_CAMPI_TONY,
   selezionaGuastiAperti,
   arricchisciGuastiAperti,
+  applicaFiltroGuastiAlContestoLlm,
 } = require("./tony-guasti-context");
 const {
   oggiIsoRoma,
@@ -345,9 +346,8 @@ async function getCollectionLight(tenantId, collectionName, fields, limit = 100)
   });
 }
 
-async function getGuastiAperti(tenantId, limit = 50) {
-  const all = await getCollectionLight(tenantId, "guasti", GUASTI_CAMPI_TONY, limit);
-  return selezionaGuastiAperti(all, "tutti");
+async function getGuastiAperti(tenantId, limit = 200) {
+  return getCollectionLight(tenantId, "guasti", GUASTI_CAMPI_TONY, limit);
 }
 
 const LAVORI_CAMPI_TONY = [
@@ -653,6 +653,12 @@ function assembleContextAziendaFromParts(parts) {
     attrezzi,
     prodotti,
     guastiAperti: arricchisciGuastiAperti(selezionaGuastiAperti(guastiAperti, "tutti"), macchine),
+    guastiTutti: arricchisciGuastiAperti(
+      (Array.isArray(guastiAperti) ? guastiAperti : []).filter(
+        (g) => g && String(g.stato || "").trim().toLowerCase() !== "annullato"
+      ),
+      macchine
+    ),
     summaryScadenze,
     summarySottoScorta,
     prodottiSottoScorta,
@@ -3184,6 +3190,10 @@ async function handleTonyAskRequest(request, streamOpts) {
         routerDomains.includes("form_operativo") ||
         needsFullPrompt);
 
+    if (ctxFinal && ctxFinal.azienda) {
+      ctxFinal.azienda = applicaFiltroGuastiAlContestoLlm(ctxFinal.azienda, message);
+    }
+
     let extraBlocks = "";
     if (subscriptionPlanId !== "free" && !tonyFieldProfile) {
       extraBlocks += TONY_MODULE_RECOMMENDATION_RULES;
@@ -3243,7 +3253,7 @@ async function handleTonyAskRequest(request, streamOpts) {
       }
       if (ctxFinal.azienda && Array.isArray(ctxFinal.azienda.guastiAperti)) {
         extraBlocks +=
-          "Per i guasti usa azienda.guastiAperti. Ogni guasto ha mezzoLabel, macchinaNome e attrezzoNome già risolti: cita quel mezzo e non abbinare un guasto a un trattore o attrezzo diverso. Se l'utente chiede i guasti delle macchine, dei mezzi o degli attrezzi, elenca solo i guasti di macchina/attrezzo e non le segnalazioni generiche di terreno (tipoGuasto generico). Elenca le segnalazioni generiche solo se chiede segnalazioni generiche, di terreno, oppure tutte le segnalazioni.\n";
+          "Per i guasti usa azienda.guastiAperti. Ogni guasto ha mezzoLabel, macchinaNome e attrezzoNome già risolti: cita quel mezzo e non abbinare un guasto a un trattore o attrezzo diverso. Se l'utente chiede i guasti delle macchine, dei mezzi o degli attrezzi, elenca solo i guasti di macchina/attrezzo e non le segnalazioni generiche di terreno (tipoGuasto generico). Elenca le segnalazioni generiche solo se chiede segnalazioni generiche, di terreno, oppure tutte le segnalazioni. Se l'utente chiede solo i guasti gravi, non gravi, lievi o bloccanti, oppure solo quelli risolti, elenca unicamente azienda.guastiAperti già filtrati e non aggiungere gli altri. In risposta usa sempre «grave» o «non grave», mai l'etichetta interna non-grave.\n";
       }
       if (ctxFinal.azienda && ctxFinal.azienda.riepilogoLavoriOreGiorno) {
         extraBlocks +=

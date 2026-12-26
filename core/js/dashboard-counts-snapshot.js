@@ -58,6 +58,7 @@ let _loadTenantId = null;
  * @property {Promise<void>} [oreRefreshPromise]
  * @property {string} [summarySottoScorta]
  * @property {string} [summaryGuasti]
+ * @property {Array<object>} [guastiApertiElenco]
  * @property {string} [summaryScadenze]
  */
 
@@ -116,6 +117,7 @@ function serializeSnapshotForPrefetch(snapshot) {
         operativitaOggi: Object.assign({}, EMPTY_OPERATIVITA, snapshot.operativitaOggi || {}),
         summarySottoScorta: snapshot.summarySottoScorta || '',
         summaryGuasti: snapshot.summaryGuasti || '',
+        guastiApertiElenco: Array.isArray(snapshot.guastiApertiElenco) ? snapshot.guastiApertiElenco : [],
         summaryScadenze: snapshot.summaryScadenze || '',
     };
 }
@@ -390,6 +392,7 @@ async function buildSnapshot(tenantId, ctx, dependencies) {
         prodottiDaCompletare: 0,
         prezziInAttesa: 0,
         guastiAperti: 0,
+        guastiApertiElenco: [],
         scadenzeUrgenti: 0,
         affittiUrgenti: 0,
         affittiTotal: 0,
@@ -458,6 +461,7 @@ async function buildSnapshot(tenantId, ctx, dependencies) {
                 result.summaryScadenze = scadenzeBrief.summaryScadenze || '';
                 result.guastiAperti = guastiBrief.count || 0;
                 result.summaryGuasti = guastiBrief.summaryGuasti || '';
+                result.guastiApertiElenco = Array.isArray(guastiBrief.elenco) ? guastiBrief.elenco : [];
             })
         );
     }
