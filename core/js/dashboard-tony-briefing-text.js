@@ -6,6 +6,7 @@
 
 import { STATI_GUASTO_CHIUSI } from '../services/guasto-stati.js';
 import { fraseConteggio } from '../../shared/js/plurale-it.js';
+import { etichettaGravitaGuasto } from '../../shared/js/etichetta-gravita-guasto.js';
 import { isProdottoSottoScortaONegativo } from '../../shared/js/prodotto-sotto-scorta.js';
 const TIPI_FLOTTA = ['automezzo', 'veicolo', 'furgone'];
 
@@ -152,7 +153,8 @@ export function buildGuastiApertiBriefingFromGuasti(guastiDocsOrRows, macchineLi
 
     const lines = aperti.slice(0, 6).map(function (g) {
         const mac = resolveMezzoGuastoBriefing(g, macchineList);
-        const gr = g.gravita ? ' (' + String(g.gravita) + ')' : '';
+        const etichettaGr = etichettaGravitaGuasto(g.gravita);
+        const gr = etichettaGr ? ' (' + etichettaGr + ')' : '';
         return String(mac || 'Mezzo') + gr;
     });
 

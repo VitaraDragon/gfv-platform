@@ -5,8 +5,10 @@ import {
   formatSospensioneCausa,
   isLavoroStatoSospendibile,
   parseSospensioneCausa,
+  progressoDaSuperficieSvolta,
   sospensioneFieldsForModificaSave,
   validateSospensioneInput,
+  validateSuperficieGiaSvolta,
 } from '../../core/services/lavoro-sospensione.js';
 
 describe('sospensione operativa vs standby assenza', () => {
@@ -67,6 +69,25 @@ describe('sospensione operativa vs standby assenza', () => {
     expect(daAttivo.patch.statoPrimaSospensione).toBe('in_corso');
     const daAssegnato = buildSospendiLavoroPatch('Guasto', now, 'assegnato');
     expect(daAssegnato.patch.statoPrimaSospensione).toBe('assegnato');
+  });
+
+  it('superficie già svolta: facoltativa, tra 0 e la superficie del lavoro, salva avanzamento solo se > 0', () => {
+    expect(validateSuperficieGiaSvolta('', 10).vuoto).toBe(true);
+    expect(validateSuperficieGiaSvolta('4,5', 10)).toMatchObject({ ok: true, ettari: 4.5 });
+    expect(validateSuperficieGiaSvolta(-1, 10).ok).toBe(false);
+    expect(validateSuperficieGiaSvolta(11, 10).ok).toBe(false);
+    expect(progressoDaSuperficieSvolta(4, 10)).toEqual({
+      superficieTotaleLavorata: 4,
+      superficieRimanente: 6,
+      percentualeCompletamento: 40,
+    });
+    const now = new Date('2026-10-07T10:00:00');
+    const built = buildSospendiLavoroPatch('Maltempo', now, 'in_corso', progressoDaSuperficieSvolta(4, 10));
+    expect(built.patch.superficieTotaleLavorata).toBe(4);
+    expect(built.patch.superficieRimanente).toBe(6);
+    expect(built.patch.percentualeCompletamento).toBe(40);
+    const senza = buildSospendiLavoroPatch('Maltempo', now, 'in_corso', progressoDaSuperficieSvolta(0, 10));
+    expect(senza.patch.superficieTotaleLavorata).toBeUndefined();
   });
 
   it('Modifica: passaggio a sospeso scrive la causa e il timestamp', () => {

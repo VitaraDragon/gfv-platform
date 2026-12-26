@@ -10,7 +10,7 @@ import {
 } from './tenant-service.js';
 import { getCurrentUserData } from './auth-service.js';
 import { isOraDelCaposquadraSuLavoroSquadra, assertUtentePuoValidareOra } from './manodopera-ore-validazione-scope.js';
-import { lavoroSelezionabilePerOre } from './ore-lavoro-selezionabile.js?v=2026-10-16a';
+import { lavoroSelezionabilePerOre, esitoGiornoOreRispettoInizio } from './ore-lavoro-selezionabile.js?v=2026-10-16a';
 import { isLavoroSolaLettura, MESSAGGIO_ORE_SOLA_LETTURA } from '../../shared/js/storico-sola-lettura.js';
 import { assertOraLavoroModificabile } from './ore-sola-lettura.js';
 import {
@@ -499,7 +499,12 @@ export function assertGiornoOreAmmesso(lavoro, user, giornoKey, terreno) {
     throw new Error(MESSAGGIO_ORE_SOLA_LETTURA);
   }
   const stato = lavoro && lavoro.stato;
-  if (stato !== 'completato' && stato !== 'completato_da_approvare') return;
+  if (stato === 'sospeso' || stato === 'annullato') return;
+  if (stato !== 'completato' && stato !== 'completato_da_approvare') {
+    const giornoEsito = esitoGiornoOreRispettoInizio(lavoro, giornoKey, new Date());
+    if (!giornoEsito.ok) throw new Error(giornoEsito.motivo);
+    return;
+  }
   const ruolo = ruoloPerSelezioneOre(user);
   if (!ruolo) return;
   const esito = lavoroSelezionabilePerOre({

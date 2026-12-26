@@ -23,6 +23,14 @@ function normalizzaStatoGuasto(stato) {
   return testo || "in-attesa";
 }
 
+function etichettaGravitaGuasto(gravita) {
+  const g = String(gravita == null ? "" : gravita).trim().toLowerCase();
+  if (!g) return "";
+  if (g === "non-grave" || g === "non grave") return "non grave";
+  if (g === "grave") return "grave";
+  return g.replace(/-/g, " ");
+}
+
 function isGuastoChiuso(stato) {
   return STATI_GUASTO_CHIUSI.includes(normalizzaStatoGuasto(stato));
 }
@@ -185,7 +193,8 @@ function formatGuastiAperti(guasti, message) {
       return (g && (g.mezzoLabel || testoGenericoGuasto(g))) || "Segnalazione generica";
     }
     const mezzo = (g && (g.mezzoLabel || g.attrezzoNome || g.macchinaNome || g.macchina || g.nome)) || "Mezzo";
-    const gr = g && g.gravita ? ` (${g.gravita})` : "";
+    const etichettaGr = etichettaGravitaGuasto(g && g.gravita);
+    const gr = etichettaGr ? ` (${etichettaGr})` : "";
     return `${mezzo}${gr}`;
   });
   let text;
@@ -206,6 +215,7 @@ module.exports = {
   GUASTI_CAMPI_TONY,
   STATI_GUASTO_CHIUSI,
   normalizzaStatoGuasto,
+  etichettaGravitaGuasto,
   isGuastoChiuso,
   isGuastoAperto,
   nomeMezzoDaId,

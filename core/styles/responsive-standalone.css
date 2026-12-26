@@ -1,7 +1,9 @@
 @import url('./ui-pelle-proposta.css');
 
+/* Le pagine dentro il telefono cambiano spesso dentro un iframe.
+   La transizione automatica lì si interrompe e il browser segnala un errore. */
 @view-transition {
-  navigation: auto;
+  navigation: none;
 }
 
 /**

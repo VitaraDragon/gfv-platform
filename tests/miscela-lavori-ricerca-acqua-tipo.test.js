@@ -191,10 +191,12 @@ describe('Leggi scheda anche su riga magazzino', () => {
         riferimentoRiga: { nomeProdotto: 'FOLPAN 80 WDG', numeroRegistrazione: '008601', colturaScheda: '' }
       }]
     });
-    const nome = document.getElementById('lavoro-miscela-nome');
-    expect(document.getElementById('lavoro-miscela-prodotto').value).toBe('p1');
-    expect(nome.getAttribute('data-numero-registrazione')).toBe('008601');
-    expect(nome.getAttribute('data-nome-scheda')).toBe('FOLPAN 80 WDG');
+    const riga = document.querySelector('#tbody-miscela-lavoro tr[data-extra]');
+    expect(document.getElementById('lavoro-miscela-prodotto').value).toBe('');
+    expect(document.getElementById('lavoro-miscela-nome').value).toBe('');
+    expect(riga.getAttribute('data-prodotto-id')).toBe('p1');
+    expect(riga.getAttribute('data-numero-registrazione')).toBe('008601');
+    expect(riga.getAttribute('data-nome-scheda')).toBe('FOLPAN 80 WDG');
   });
 });
 

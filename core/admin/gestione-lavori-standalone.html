@@ -1488,6 +1488,13 @@
                 <textarea id="sospendi-rinvia-note" placeholder="Facoltative per guasto e maltempo. Obbligatorie se il motivo è Altro."></textarea>
             </div>
             <div class="form-group">
+                <label for="sospendi-rinvia-superficie">Superficie già svolta (ha)</label>
+                <input type="number" id="sospendi-rinvia-superficie" min="0" step="0.01" placeholder="Facoltativa" />
+                <small style="color: #666; font-size: 12px; margin-top: 5px; display: block;">
+                    Facoltativa. Se una parte del campo è già stata lavorata, indicala qui: la ripresa continuerà solo sul resto.
+                </small>
+            </div>
+            <div class="form-group">
                 <label for="sospendi-rinvia-data">Data di ripresa (facoltativa)</label>
                 <input type="date" id="sospendi-rinvia-data" oninput="syncSospendiRinviaConfermaLabel()" />
                 <small style="color: #666; font-size: 12px; margin-top: 5px; display: block;">
@@ -1708,7 +1715,7 @@
                 window.initGoogleMaps = function () { resolve(); };
                 const apiKey = window.GOOGLE_MAPS_API_KEY || 'AIzaSyDno2cpcMHfs_FqhD4-hi_esj6pBixyJBk';
                 const script = document.createElement('script');
-                script.src = 'https://maps.googleapis.com/maps/api/js?key=' + apiKey + '&libraries=geometry&callback=initGoogleMaps';
+                script.src = 'https://maps.googleapis.com/maps/api/js?key=' + apiKey + '&libraries=geometry&loading=async&callback=initGoogleMaps';
                 script.async = true;
                 script.defer = true;
                 script.onerror = function () {
@@ -3311,8 +3318,18 @@
             const motivo = document.getElementById('sospendi-rinvia-motivo');
             const note = document.getElementById('sospendi-rinvia-note');
             const data = document.getElementById('sospendi-rinvia-data');
+            const superficieEl = document.getElementById('sospendi-rinvia-superficie');
             if (motivo) motivo.value = '';
             if (note) note.value = '';
+            if (superficieEl) {
+                const lavoro = (lavoriState.lavoriList || []).find((l) => l.id === lavoroId);
+                const gia = Number(lavoro && (lavoro.superficieTotaleLavorata || lavoro.superficieLavorata));
+                superficieEl.value = Number.isFinite(gia) && gia > 0 ? String(gia) : '';
+                const terreno = lavoro && (lavoriState.terreniList || []).find((t) => t && t.id === lavoro.terrenoId);
+                const tot = Number((terreno && terreno.superficie) || (lavoro && (lavoro.superficie || lavoro.superficieHa)) || 0);
+                if (tot > 0) superficieEl.max = String(tot);
+                else superficieEl.removeAttribute('max');
+            }
             if (data) {
                 const today = new Date();
                 const minD = new Date(today);
@@ -3335,7 +3352,8 @@
             const motivo = document.getElementById('sospendi-rinvia-motivo')?.value || '';
             const note = document.getElementById('sospendi-rinvia-note')?.value || '';
             const dataVal = (document.getElementById('sospendi-rinvia-data')?.value || '').trim();
-            const { validateSospensioneInput } = await import('../services/lavoro-sospensione.js');
+            const superficieVal = (document.getElementById('sospendi-rinvia-superficie')?.value || '').trim();
+            const { validateSospensioneInput, validateSuperficieGiaSvolta } = await import('../services/lavoro-sospensione.js');
             const check = validateSospensioneInput(motivo, note);
             if (!lavoroId) {
                 showAlertUtil('Lavoro non selezionato.', 'error');
@@ -3343,6 +3361,14 @@
             }
             if (!check.ok) {
                 showAlertUtil(check.error, 'error');
+                return;
+            }
+            const lavoroCorrente = (lavoriState.lavoriList || []).find((l) => l.id === lavoroId);
+            const terrenoCorrente = lavoroCorrente && (lavoriState.terreniList || []).find((t) => t && t.id === lavoroCorrente.terrenoId);
+            const superficieLavoroHa = Number((terrenoCorrente && terrenoCorrente.superficie) || (lavoroCorrente && (lavoroCorrente.superficie || lavoroCorrente.superficieHa)) || 0);
+            const checkSup = validateSuperficieGiaSvolta(superficieVal, superficieLavoroHa);
+            if (!checkSup.ok) {
+                showAlertUtil(checkSup.error, 'error');
                 return;
             }
             const btn = document.getElementById('sospendi-rinvia-conferma-btn');
@@ -3363,7 +3389,9 @@
                 await sospendiLavoro(lavoroId, check.causa, {
                     tenantId: tid,
                     userData: udata,
-                    lavoriList: lavoriState.lavoriList
+                    lavoriList: lavoriState.lavoriList,
+                    superficieGiaSvoltaHa: checkSup.vuoto ? '' : checkSup.ettari,
+                    superficieLavoroHa
                 });
                 suspended = true;
                 let nuovoId = null;

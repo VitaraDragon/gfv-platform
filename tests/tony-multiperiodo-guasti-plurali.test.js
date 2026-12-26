@@ -3,9 +3,11 @@ import { describe, it, expect } from 'vitest';
 import {
   parsePeriodiRiepilogoClient,
   parsePeriodoRiepilogoClient,
+  tonyWantsDashboardLavoriOreOggi,
   tryDashboardLavoriOreOggiReply,
   unisciOreOperaiEAttivitaClient,
 } from '../core/js/tony/tony-dashboard-lavori-ore-oggi.js';
+import { tonyWantsDashboardArea, buildDashboardAreaText } from '../core/js/tony/meteo-dashboard-quick-reply-utils.js';
 import { buildGuastiApertiBriefingFromGuasti, buildScadenzeUrgentiBriefingFromMacchine } from '../core/js/dashboard-tony-briefing-text.js';
 import { fraseConteggio as fraseConteggioClient } from '../shared/js/plurale-it.js';
 
@@ -25,6 +27,8 @@ const {
   risolviMezzoGuasto,
 } = require('../functions/tony-guasti-context.js');
 const { tryTonyQuickReplies } = require('../functions/tony-quick-replies.js');
+const { tryTonyMultiBlockQuickReply } = require('../functions/tony-multi-block-quick-reply.js');
+const { isDomandaSottoScorta } = require('../functions/tony-giacenze-prodotti.js');
 const { fraseConteggio } = require('../functions/plurale-it.js');
 
 const OGGI = '2026-12-26';
@@ -136,6 +140,28 @@ describe('Tony multi-periodo client e server', () => {
     expect(reply.handled).toBe(true);
     expect(reply.text).toMatch(/Questa settimana/);
     expect(reply.text).toMatch(/La settimana scorsa/);
+    expect(reply.text).toMatch(/5 lavori/);
+    expect(reply.text).toMatch(/9,5 ore/);
+    expect(reply.text).toMatch(/La settimana scorsa non risultano lavori/);
+    expect(reply.text).not.toMatch(/Sulle ore oggi è tutto a posto/);
+  });
+
+  it('questa settimana e la settimana scorsa, con articolo, riporta entrambi i periodi', async () => {
+    const frase = 'Dimmi i lavori e le ore di questa settimana e la settimana scorsa';
+    expect(parsePeriodiRiepilogoClient(frase, OGGI).map((p) => p.tipo)).toEqual(['settimana', 'settimana_scorsa']);
+    expect(parsePeriodiRiepilogo(frase, OGGI).map((p) => p.tipo)).toEqual(['settimana', 'settimana_scorsa']);
+    const reply = await tryDashboardLavoriOreOggiReply(frase, {
+      tenantId: 't1',
+      now: NOW,
+      leggiLavori: async () => lavori,
+      leggiRigheOre: async () => oreClient,
+    });
+    expect(reply.handled).toBe(true);
+    expect(reply.text).toMatch(/Questa settimana/);
+    expect(reply.text).toMatch(/La settimana scorsa/);
+    expect(reply.text).toMatch(/5 lavori/);
+    expect(reply.text).toMatch(/9,5 ore/);
+    expect(reply.text).not.toMatch(/Sulle ore oggi è tutto a posto/);
   });
 
   it('il client riporta ultimi 7 giorni e questo mese', async () => {
@@ -193,6 +219,132 @@ describe('Tony multi-periodo client e server', () => {
       caso.numeri.forEach((re) => expect(hit.text).toMatch(re));
     });
   });
+
+  it('estrae ottobre, novembre e dicembre come tre mesi distinti', () => {
+    const frase = 'lavori e ore di ottobre, novembre e dicembre';
+    const client = parsePeriodiRiepilogoClient(frase, OGGI);
+    const server = parsePeriodiRiepilogo(frase, OGGI);
+    expect(client).toHaveLength(3);
+    expect(server).toHaveLength(3);
+    expect(client[0]).toMatchObject({ tipo: 'mese_nominato', from: '2026-10-01', to: '2026-10-31' });
+    expect(client[1]).toMatchObject({ tipo: 'mese_nominato', from: '2026-11-01', to: '2026-11-30' });
+    expect(client[2]).toMatchObject({ tipo: 'mese_nominato', from: '2026-12-01', to: '2026-12-31' });
+    expect(server[0]).toMatchObject({ from: '2026-10-01', to: '2026-10-31' });
+    expect(server[1]).toMatchObject({ from: '2026-11-01', to: '2026-11-30' });
+    expect(server[2]).toMatchObject({ from: '2026-12-01', to: '2026-12-31' });
+    expect(tonyWantsDashboardLavoriOreOggi('Dimmi i lavori e le ore di ottobre, novembre e dicembre', NOW).periodi).toHaveLength(3);
+    expect(tonyWantsRiepilogoLavoriOreOggi('Dimmi i lavori e le ore di ottobre, novembre e dicembre', OGGI).periodi).toHaveLength(3);
+    expect(tonyWantsDashboardArea('Dimmi i lavori e le ore di ottobre, novembre e dicembre')).toBe(null);
+    expect(buildDashboardAreaText({ hasManodopera: true, oreDaValidare: 0 }, 'ore')).toBe('Sulle ore oggi è tutto a posto.');
+  });
+
+  it('da ottobre a dicembre è un solo intervallo 01/10–31/12', () => {
+    const frasi = ['da ottobre a dicembre', 'dal mese di ottobre a dicembre', 'lavori e ore da ottobre a dicembre'];
+    frasi.forEach((frase) => {
+      const client = parsePeriodiRiepilogoClient(frase, OGGI);
+      const server = parsePeriodiRiepilogo(frase, OGGI);
+      expect(client).toHaveLength(1);
+      expect(server).toHaveLength(1);
+      expect(client[0]).toMatchObject({ tipo: 'intervallo', from: '2026-10-01', to: '2026-12-31' });
+      expect(server[0]).toMatchObject({ tipo: 'intervallo', from: '2026-10-01', to: '2026-12-31' });
+    });
+  });
+
+  it('il client e il server riportano i tre mesi con conteggi reali, mai il fallback di oggi', async () => {
+    const lavoriMesi = lavori.concat([
+      { id: 'l-ott', stato: 'completato', dataInizio: '2026-10-10', dataFine: '2026-10-10' },
+      { id: 'l-nov1', stato: 'in_corso', dataInizio: '2026-11-05' },
+      { id: 'l-nov2', stato: 'completato', dataInizio: '2026-11-20', dataFine: '2026-11-20' },
+    ]);
+    const oreMesiOperai = oreOperai.concat([
+      { lavoroId: 'l-ott', data: '2026-10-10', oreNette: 4, stato: 'validate' },
+      { lavoroId: 'l-nov1', data: '2026-11-05', oreNette: 1.5, stato: 'validate' },
+    ]);
+    const oreMesiClient = unisciOreOperaiEAttivitaClient(oreMesiOperai, diario);
+    const oreMesiServer = unisciOreOperaiEAttivita(oreMesiOperai, diario);
+    const frase = 'Dimmi i lavori e le ore di ottobre, novembre e dicembre';
+
+    const reply = await tryDashboardLavoriOreOggiReply(frase, {
+      tenantId: 't1',
+      now: NOW,
+      leggiLavori: async () => lavoriMesi,
+      leggiRigheOre: async () => oreMesiClient,
+    });
+    expect(reply.handled).toBe(true);
+    expect(reply.text).toMatch(/A ottobre/);
+    expect(reply.text).toMatch(/A novembre/);
+    expect(reply.text).toMatch(/A dicembre/);
+    expect(reply.text).toMatch(/1 lavoro/);
+    expect(reply.text).toMatch(/4 ore/);
+    expect(reply.text).toMatch(/2 lavori/);
+    expect(reply.text).toMatch(/1,5 ore/);
+    expect(reply.text).toMatch(/5 lavori/);
+    expect(reply.text).toMatch(/9,5 ore/);
+    expect(reply.text).not.toMatch(/Sulle ore oggi è tutto a posto/);
+    expect(reply.text.indexOf('A ottobre')).toBeLessThan(reply.text.indexOf('A novembre'));
+    expect(reply.text.indexOf('A novembre')).toBeLessThan(reply.text.indexOf('A dicembre'));
+
+    const azienda = applicaPeriodoRiepilogoAlContesto({
+      riepilogoLavoriOreGiorno: oggiRiepilogo,
+      riepilogoLavoriOreFonte: { lavori: lavoriMesi, oreRighe: oreMesiServer },
+    }, frase);
+    expect(azienda.riepiloghiLavoriOrePeriodi).toHaveLength(3);
+    const hit = tryTonyQuickReplies({
+      message: frase,
+      ctx: {
+        azienda,
+        moduli_attivi: ['manodopera', 'tony'],
+        dashboard: { moduli_attivi: ['manodopera', 'tony'] },
+      },
+    });
+    expect(hit).not.toBeNull();
+    expect(hit.id).toBe('query_lavori_ore_oggi');
+    expect(hit.text).toMatch(/A ottobre/);
+    expect(hit.text).toMatch(/A novembre/);
+    expect(hit.text).toMatch(/A dicembre/);
+    expect(hit.text).toMatch(/4 ore/);
+    expect(hit.text).toMatch(/1,5 ore/);
+    expect(hit.text).toMatch(/9,5 ore/);
+    expect(hit.text).not.toMatch(/Sulle ore oggi è tutto a posto/);
+  });
+});
+
+describe('scadenze e sotto-scorta', () => {
+  const ctxScorte = {
+    moduli_attivi: ['tony', 'magazzino', 'parcoMacchine'],
+    dashboard: { moduli_attivi: ['tony', 'magazzino', 'parcoMacchine'] },
+    azienda: {
+      summaryScadenze: '2 scadenze urgenti sui mezzi: Fiat 880, T5.',
+      summarySottoScorta: '1 prodotto sotto zero: Gasolio Agricolo (-4,7 kg).',
+      prodottiSottoScorta: [{ nome: 'Gasolio Agricolo', giacenza: -4.7, unitaMisura: 'kg' }],
+      prodotti: [{ id: 'p-gas', nome: 'Gasolio Agricolo', giacenza: -4.7, unitaMisura: 'kg', attivo: true }],
+    },
+  };
+
+  it('riconosce sotto-scorta con e senza trattino', () => {
+    expect(isDomandaSottoScorta('prodotti sotto-scorta')).toBe(true);
+    expect(isDomandaSottoScorta('prodotti sotto scorta')).toBe(true);
+    expect(tonyWantsDashboardArea('scadenze e prodotti sotto-scorta')).toBe(null);
+    expect(tonyWantsDashboardArea('scadenze e prodotti sotto scorta')).toBe(null);
+    expect(tonyWantsDashboardArea('dimmi le scadenze')).toBe('scadenze');
+  });
+
+  it('la domanda combinata risponde sia sulle scadenze sia sui prodotti negativi', async () => {
+    const frasi = ['scadenze e prodotti sotto-scorta', 'scadenze e prodotti sotto scorta'];
+    for (const message of frasi) {
+      const hit = await tryTonyMultiBlockQuickReply({
+        message,
+        ctx: ctxScorte,
+        meteoFns: {},
+      });
+      expect(hit).not.toBeNull();
+      expect(hit.id).toBe('multi_block');
+      expect(hit.text).toMatch(/scadenz/i);
+      expect(hit.text).toMatch(/Fiat 880|T5/);
+      expect(hit.text).toMatch(/-4,7 kg/);
+      expect(hit.text).toMatch(/Gasolio Agricolo/);
+    }
+  });
 });
 
 describe('guasti macchine client e server', () => {
@@ -226,8 +378,13 @@ describe('guasti macchine client e server', () => {
 
     const briefing = buildGuastiApertiBriefingFromGuasti(guastiAperti, macchine);
     expect(briefing.summaryGuasti).not.toMatch(/Macchina \(non-grave\)/);
-    expect(briefing.summaryGuasti).toMatch(/Atomizzatore Nobili 800 L \(non-grave\)/);
-    expect(briefing.summaryGuasti).toMatch(/Vendemmiatrice Pellenc \(non-grave\)/);
+    expect(briefing.summaryGuasti).toMatch(/Atomizzatore Nobili 800 L \(non grave\)/);
+    expect(briefing.summaryGuasti).toMatch(/Vendemmiatrice Pellenc \(non grave\)/);
+    expect(briefing.summaryGuasti).toMatch(/Fiat 880 \(grave\)/);
+    expect(briefing.summaryGuasti).not.toMatch(/non-grave/);
+    expect(testo).toMatch(/\(non grave\)/);
+    expect(testo).toMatch(/\(grave\)/);
+    expect(testo).not.toMatch(/non-grave/);
   });
 
   it('elenca le segnalazioni generiche solo se chieste', () => {

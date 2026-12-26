@@ -249,10 +249,11 @@
         import { richiediModulo } from '../../../core/js/module-page-guard.js';
 import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-it.js';
         import { suggestMovPrezzoInDom } from '../../../core/js/movimento-prezzo-catalogo.js';
-        import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, getDoc, doc, addDoc, updateDoc, deleteDoc, query, orderBy, where, serverTimestamp, Timestamp, increment } from '../../../core/services/firebase-service.js';
+        import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, getDoc, doc, deleteDoc, query, orderBy, where } from '../../../core/services/firebase-service.js';
         import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
         import { escapeHtml, showAlert } from '../../../core/js/gfv-page-utils.js';
-        import { formatQuantita } from '../../../shared/js/formato-quantita.js';
+        import { formatQuantita, formattaQuantitaIt } from '../../../shared/js/formato-quantita.js';
+        import { createMovimento, setMovimentoConId } from '../services/movimenti-service.js';
         import { getAllMacchine } from '../../parco-macchine/services/macchine-service.js';
         import { macchinaSelezionabile, suffissoMacchinaNonSelezionabile } from '../../../core/js/macchina-selezionabile.js';
         import { hasModuleAccessFromTenant } from '../../../core/utils/module-access-resolver.js';
@@ -992,16 +993,6 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
             document.getElementById('movimento-modal').classList.add('active');
         };
 
-        async function applyGiacenzaDelta(prodottoId, delta) {
-            if (!prodottoId) return;
-            const n = Number(delta);
-            if (!Number.isFinite(n) || n === 0) return;
-            const prodRef = doc(db, 'tenants', currentTenantId, 'prodotti', prodottoId);
-            const prodSnap = await getDoc(prodRef);
-            if (!prodSnap.exists()) return;
-            await updateDoc(prodRef, { giacenza: increment(n), updatedAt: serverTimestamp() });
-        }
-
         /**
          * @param {string} movimentoId
          * @returns {Promise<{ ok: boolean, reason?: string }>}
@@ -1172,9 +1163,10 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
                 return;
             }
             try {
-                const movimentoData = {
+                if (getCurrentTenantId() !== currentTenantId) setCurrentTenantId(currentTenantId);
+                const payloadServizio = {
                     prodottoId,
-                    data: Timestamp.fromDate(new Date(dataVal)),
+                    data: new Date(dataVal),
                     tipo,
                     quantita,
                     prezzoUnitario: tipo === 'entrata' ? prezzoUnitario : null,
@@ -1184,25 +1176,24 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
                     attivitaId,
                     macchinaId: modello.macchinaId,
                     origineCarburante: modello.origineCarburante,
-                    userId: auth.currentUser?.uid || null,
-                    updatedAt: serverTimestamp()
+                    userId: auth.currentUser?.uid || null
                 };
-
+                let esitoMovimento;
                 if (editingMovimentoId) {
-                    const movRef = doc(db, 'tenants', currentTenantId, 'movimentiMagazzino', editingMovimentoId);
-                    const movOld = movimenti.find(x => x.id === editingMovimentoId);
-                    const deltaOld = movOld.tipo === 'entrata' ? -movOld.quantita : movOld.quantita;
-                    const deltaNew = tipo === 'entrata' ? quantita : -quantita;
-
-                    await applyGiacenzaDelta(movOld.prodottoId, deltaOld);
-                    await applyGiacenzaDelta(prodottoId, deltaNew);
-                    await updateDoc(movRef, movimentoData);
-                    showAlert('Movimento aggiornato.', 'success');
+                    esitoMovimento = await setMovimentoConId(editingMovimentoId, payloadServizio);
                 } else {
-                    movimentoData.createdAt = serverTimestamp();
-                    await addDoc(collection(db, 'tenants', currentTenantId, 'movimentiMagazzino'), movimentoData);
-                    await applyGiacenzaDelta(prodottoId, tipo === 'entrata' ? quantita : -quantita);
-                    showAlert('Movimento registrato.', 'success');
+                    esitoMovimento = await createMovimento(payloadServizio);
+                }
+                const giacenzaDopo = esitoMovimento && esitoMovimento.giacenza;
+                if (giacenzaDopo != null && Number(giacenzaDopo) < 0) {
+                    const qta = formattaQuantitaIt(giacenzaDopo);
+                    showAlert(
+                        (editingMovimentoId ? 'Movimento aggiornato.' : 'Movimento registrato.')
+                            + ' Attenzione: in magazzino restano ' + qta + '. La giacenza è sotto zero.',
+                        'warning'
+                    );
+                } else {
+                    showAlert(editingMovimentoId ? 'Movimento aggiornato.' : 'Movimento registrato.', 'success');
                 }
 
                 closeModal();

@@ -278,8 +278,9 @@ describe('Crea Nuovo Lavoro: miscela sempre pulita', () => {
             false,
             null, null, null, null, null, null, null, null, null, null, null, null, null
         );
-        expect(document.getElementById('lavoro-miscela-dose-ha').value).toBe('1.5');
-        expect(document.querySelectorAll('#tbody-miscela-lavoro tr[data-extra]').length).toBe(1);
+        expect(document.getElementById('lavoro-miscela-dose-ha').value).toBe('');
+        expect(document.querySelectorAll('#tbody-miscela-lavoro tr[data-extra]').length).toBe(2);
+        expect(document.querySelector('#tbody-miscela-lavoro .miscela-dose-extra').value).toBe('1.5');
 
         annullaBozzaLavoro({ currentLavoroId: 'lav-miscela' }, () => {});
         expect(document.querySelectorAll('#tbody-miscela-lavoro tr').length).toBe(0);
@@ -304,7 +305,7 @@ describe('Crea Nuovo Lavoro: miscela sempre pulita', () => {
         scriviMiscelaNelForm(MISCELA);
         document.getElementById('lavoro-miscela-anteprima').textContent = testoAnteprimaMiscela(MISCELA);
         document.getElementById('lavoro-form').reset();
-        expect(document.querySelectorAll('#tbody-miscela-lavoro tr[data-extra]').length).toBe(1);
+        expect(document.querySelectorAll('#tbody-miscela-lavoro tr[data-extra]').length).toBe(2);
 
         await openCreaModal(
             { currentLavoroId: null },

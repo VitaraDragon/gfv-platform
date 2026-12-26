@@ -325,6 +325,42 @@ function intervalloDaMatchNominato(match, oggi) {
   return periodoConEtichetta("intervallo", fromNamed, toNamed, "Nel periodo");
 }
 
+function annoPerMeseNominato(mm, oggi, annoEsplicito) {
+  if (annoEsplicito) return String(annoEsplicito);
+  const y = Number(String(oggi || "").slice(0, 4));
+  const meseOggi = Number(String(oggi || "").slice(5, 7));
+  if (Number(mm) <= meseOggi) return String(y);
+  return String(y - 1);
+}
+
+function ultimoGiornoMeseIso(yy, mm) {
+  const last = new Date(Date.UTC(Number(yy), Number(mm), 0)).getUTCDate();
+  return String(yy) + "-" + String(mm).padStart(2, "0") + "-" + String(last).padStart(2, "0");
+}
+
+function periodoMeseNominato(nomeMese, annoEsplicito, oggi) {
+  const mm = MESI_IT[nomeMese];
+  if (!mm) return null;
+  const yy = annoPerMeseNominato(mm, oggi, annoEsplicito);
+  const from = yy + "-" + mm + "-01";
+  const to = ultimoGiornoMeseIso(yy, mm);
+  const prefisso =
+    String(yy) === String(oggi || "").slice(0, 4) ? "A " + nomeMese : "A " + nomeMese + " " + yy;
+  return periodoConEtichetta("mese_nominato", from, to, prefisso);
+}
+
+function periodoIntervalloMesiNominati(mese1, anno1, mese2, anno2, oggi) {
+  const mm1 = MESI_IT[mese1];
+  const mm2 = MESI_IT[mese2];
+  if (!mm1 || !mm2) return null;
+  const y1 = annoPerMeseNominato(mm1, oggi, anno1);
+  let y2 = anno2 ? String(anno2) : y1;
+  if (!anno2 && Number(mm2) < Number(mm1)) y2 = String(Number(y1) + 1);
+  const from = y1 + "-" + mm1 + "-01";
+  const to = ultimoGiornoMeseIso(y2, mm2);
+  return periodoConEtichetta("intervallo", from, to, "Nel periodo");
+}
+
 /**
  * Estrae tutti i periodi citati, nell'ordine della frase.
  * Non spezza un intervallo «dal … al …» né «l'altro ieri» in periodi falsi.
@@ -374,6 +410,16 @@ function parsePeriodiRiepilogo(msg, oggiIso) {
     ),
     (match) => intervalloDaMatchNominato(match, oggi)
   );
+  take(
+    new RegExp(
+      "\\b(?:da(?:l)?(?:\\s+mese\\s+di)?|dal\\s+mese\\s+di)\\s+(" +
+        mesi +
+        ")(?:\\s+(\\d{4}))?\\s+a(?:l)?(?:\\s+mese\\s+di)?\\s+(" +
+        mesi +
+        ")(?:\\s+(\\d{4}))?\\b"
+    ),
+    (match) => periodoIntervalloMesiNominati(match[1], match[2], match[3], match[4], oggi)
+  );
   take(/\bultimi\s+(\d{1,3})\s+giorni\b/, (match) => {
     const nGiorni = Number(match[1]);
     if (!(nGiorni > 0)) return null;
@@ -416,6 +462,12 @@ function parsePeriodiRiepilogo(msg, oggiIso) {
     if (yy.length === 2) yy = "20" + yy;
     return periodoDaGiornoIso(yy + "-" + mm + "-" + dd, oggi);
   });
+  take(
+    new RegExp(
+      "\\b(?:(?:a|di|del|nel|nello)\\s+)?(?:mese\\s+di\\s+)?(" + mesi + ")(?:\\s+(\\d{4}))?\\b"
+    ),
+    (match) => periodoMeseNominato(match[1], match[2], oggi)
+  );
 
   hits.sort((a, b) => a.start - b.start);
   const out = [];
@@ -746,15 +798,21 @@ function fraseOre(oreOggi, opts) {
   );
 }
 
+function normalizzaTrattiniTraParole(text) {
+  return String(text || "").replace(/([a-z])-([a-z])/g, "$1 $2");
+}
+
 function normalizeIntentMsg(text) {
-  return String(text || "")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[''`´’]/g, "")
-    .replace(/[?!.,;:]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+  return normalizzaTrattiniTraParole(
+    String(text || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[''`´’]/g, "")
+      .replace(/[?!.,;:]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+  );
 }
 
 function parseDataEsplicitaOggi(msg, giornoIso) {
@@ -808,7 +866,7 @@ function tonyWantsRiepilogoLavoriOreOggi(text, giornoIso) {
     dataOk === false &&
     periodo.tipo === "oggi" &&
     periodi.length < 2 &&
-    !/\b(ieri|altro ieri|avantieri|settimana|settimanale|mese|mensile|dal|tra|ultimi|lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\b/.test(m)
+    !/\b(ieri|altro ieri|avantieri|settimana|settimanale|mese|mensile|dal|tra|ultimi|lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\b/.test(m)
   ) {
     return null;
   }

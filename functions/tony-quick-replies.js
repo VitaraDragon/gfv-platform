@@ -26,6 +26,7 @@ function normalizeItTony(s) {
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
+    .replace(/([a-z])-([a-z])/g, "$1 $2")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -362,7 +363,7 @@ const QUICK_REPLY_MAP = [
   {
     id: "query_scorte",
     keywords: [
-      /sotto\s*scorta/i,
+      /sotto[\s-]*scorta/i,
       /scorte\s+basse/i,
       /scorte\s+minime/i,
       /\besaurit/i,
@@ -370,7 +371,7 @@ const QUICK_REPLY_MAP = [
       /da\s+riordin/i,
       /in\s+esaurimento/i,
       /prodott\w+\s+(sotto|in\s+sotto)/i,
-      /sotto\s+zero/i,
+      /sotto[\s-]+zero/i,
       /a\s+zero/i,
       /scort\w*\s+negativ/i,
       /giacenz\w*\s+negativ/i,
@@ -628,9 +629,14 @@ function tryTonyQuickReplies(input) {
 
   for (const entry of QUICK_REPLY_MAP) {
     const keywords = entry.keywords || [];
+    const msgNorm = normalizeItTony(message);
     const matched = keywords.some((kw) => {
-      if (kw instanceof RegExp) return kw.test(message);
-      return String(message || "").toLowerCase().includes(String(kw).toLowerCase());
+      if (kw instanceof RegExp) {
+        const rx = new RegExp(kw.source, kw.flags.replace("g", ""));
+        return rx.test(String(message || "")) || rx.test(msgNorm);
+      }
+      const needle = String(kw).toLowerCase();
+      return String(message || "").toLowerCase().includes(needle) || msgNorm.includes(needle);
     });
     if (!matched) continue;
     if (!isQuickReplyAllowed(entry.id, moduliAttivi)) {

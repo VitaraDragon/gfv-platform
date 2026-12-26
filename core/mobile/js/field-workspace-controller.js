@@ -2303,8 +2303,6 @@ function esitoFinestraOreCompletate(lavoro, giorno) {
     if (isLavoroSolaLettura(lavoro, lavoro.terreno)) {
         return { ok: false, motivo: MESSAGGIO_ORE_SOLA_LETTURA };
     }
-    const stato = lavoro.stato;
-    if (stato !== 'completato' && stato !== 'completato_da_approvare') return { ok: true, motivo: '' };
     return lavoroSelezionabilePerOre({
         lavoro,
         ruolo: ruoloCampoPerOre(),
