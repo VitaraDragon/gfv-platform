@@ -767,7 +767,7 @@ export async function countOreDaValidareFromLavoriDocs(tenantId, lavoriDocs, dep
 
     const counts = await Promise.all(
         docs.map(async (lavoroDoc) => {
-            const lavoroData = lavoroDoc.data();
+            const lavoroData = typeof lavoroDoc.data === 'function' ? lavoroDoc.data() : lavoroDoc;
             const lavoroId = lavoroDoc.id;
             try {
                 const oreRef = collection(db, `tenants/${tenantId}/lavori/${lavoroId}/oreOperai`);

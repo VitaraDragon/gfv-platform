@@ -189,9 +189,28 @@ export function aggregateByMezzo(lines, extra = {}) {
     }
   }
 
-  // Includi mezzi con solo carburante/guasti nel periodo (senza ore) se filtrati via extra maps? No:
-  // la tabella «Per mezzo» è sui mezzi con ore; dettaglio mostra pieni/guasti.
-  // Mezzi solo-guasti/pieno senza ore non entrano in byMezzo (periodo vuoto se zero ore).
+  // Mezzi con solo pieno o guasti nel periodo: entrano in tabella anche senza ore validate,
+  // così litri e costo gasolio restano visibili.
+  const extraIds = new Set([
+    ...carbById.keys(),
+    ...guastiById.keys()
+  ]);
+  for (const id of extraIds) {
+    if (!id || map.has(id)) continue;
+    const meta = metaById.get(id) || {};
+    map.set(id, {
+      macchinaId: id,
+      nome: meta.nome || meta.targa || id,
+      tipoMezzo: meta.tipoMacchina || meta.tipo || '',
+      ore: 0,
+      costoOra: null,
+      costoOraMissing: true,
+      costoKnown: 0,
+      costoMissing: true,
+      lines: [],
+      lavoriIds: new Set()
+    });
+  }
 
   return [...map.values()].map((r) => {
     const costo = r.costoMissing
@@ -690,7 +709,9 @@ export function assembleMacchineReport(input, filters = {}) {
   notes.push('Il totale conta ogni sessione una sola volta; la somma per mezzo può essere più alta perché trattore e attrezzo ricevono entrambi le ore (manutenzioni).');
   notes.push('Carburante: solo pieni magazzino (origineCarburante=pieno). Economici li esclude dalle uscite — niente doppio conteggio.');
 
-  const empty = (kpi.oreTotali || 0) === 0 && byMezzo.length === 0;
+  const haCarburante = [...carbMap.values()].some((c) => (Number(c && c.litri) || 0) > 0
+    || (c && c.costo != null && Number(c.costo) > 0));
+  const empty = (kpi.oreTotali || 0) === 0 && byMezzo.length === 0 && !haCarburante;
 
   return {
     byMezzo,

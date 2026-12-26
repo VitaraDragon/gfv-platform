@@ -365,14 +365,28 @@ export function oreMacchinaDaSalvare(oraData, oreNette) {
  * @param {{ lavoro?: object, operaioId?: string, moduli?: string[] }} input
  * @returns {{ macchinaId: string|null, attrezzoId: string|null, oreMacchina: null }|null}
  */
+/**
+ * Chi può ereditare trattore/attrezzo dal lavoro sulla riga ore.
+ * Operatore macchina indicato; se manca, l'operaio autonomo o il caposquadra del lavoro.
+ * @param {string|null|undefined} operaioId
+ * @param {object|null|undefined} lavoro
+ * @returns {boolean}
+ */
+export function operaioEreditaMezzoDelLavoro(operaioId, lavoro) {
+  if (!lavoro || !operaioId) return false;
+  const uid = String(operaioId);
+  const operatore = String(lavoro.operatoreMacchinaId || '');
+  if (operatore) return operatore === uid;
+  const isAutonomoSuo = String(lavoro.operaioId || '') === uid && !lavoro.caposquadraId;
+  const isCapoSuo = String(lavoro.caposquadraId || '') === uid && !lavoro.operaioId;
+  return isAutonomoSuo || isCapoSuo;
+}
+
 export function mezzoDaLavoroPerSegnaturaOre({ lavoro, operaioId, moduli } = {}) {
   const list = Array.isArray(moduli) ? moduli : [];
   if (!list.includes('parcoMacchine')) return null;
   if (!lavoro || !operaioId) return null;
-  const uid = String(operaioId);
-  const isOperatore = String(lavoro.operatoreMacchinaId || '') === uid;
-  const isAutonomoSuo = String(lavoro.operaioId || '') === uid && !lavoro.caposquadraId;
-  if (!isOperatore && !isAutonomoSuo) return null;
+  if (!operaioEreditaMezzoDelLavoro(operaioId, lavoro)) return null;
   const macchinaId = lavoro.macchinaId ? String(lavoro.macchinaId) : null;
   const attrezzoId = lavoro.attrezzoId ? String(lavoro.attrezzoId) : null;
   if (!macchinaId && !attrezzoId) return null;
@@ -391,13 +405,34 @@ export function mezzoDaLavoroInValidazione(ora, lavoro) {
   const attrezzoId = ora && ora.attrezzoId ? String(ora.attrezzoId) : null;
   if (macchinaId || attrezzoId) return { macchinaId, attrezzoId };
   if (!lavoro || !ora) return { macchinaId: null, attrezzoId: null };
-  if (String(ora.operaioId || '') !== String(lavoro.operatoreMacchinaId || '')) {
+  if (!operaioEreditaMezzoDelLavoro(ora.operaioId, lavoro)) {
     return { macchinaId: null, attrezzoId: null };
   }
   return {
     macchinaId: lavoro.macchinaId ? String(lavoro.macchinaId) : null,
     attrezzoId: lavoro.attrezzoId ? String(lavoro.attrezzoId) : null
   };
+}
+
+/**
+ * Ore macchina da usare in report/statistiche.
+ * Valore esplicito (anche 0) resta; se manca e c'è un mezzo, si usano le ore nette.
+ * @param {object|null|undefined} ora
+ * @param {object|null|undefined} [lavoro]
+ * @returns {number}
+ */
+export function oreMacchinaEffettive(ora, lavoro) {
+  if (!ora) return 0;
+  const mezzo = mezzoDaLavoroInValidazione(ora, lavoro);
+  const haMezzo = !!(mezzo.macchinaId || mezzo.attrezzoId);
+  const raw = ora.oreMacchina;
+  if (raw != null && raw !== '') {
+    const n = Number(raw);
+    return Number.isFinite(n) ? n : 0;
+  }
+  if (!haMezzo) return 0;
+  const nette = Number(ora.oreNette);
+  return Number.isFinite(nette) && nette > 0 ? nette : 0;
 }
 
 /**

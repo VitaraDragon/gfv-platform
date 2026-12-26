@@ -60,7 +60,7 @@ describe('manodopera-ore-validazione-scope', () => {
             { stato: 'da_validare', operaioId: 'capo1' },
             { stato: 'validate', operaioId: 'op1' }
         ];
-        expect(contaOreManagerDaValidareSuLavoro(lavoroAutonomo, ore)).toBe(1);
+        expect(contaOreManagerDaValidareSuLavoro(lavoroAutonomo, ore)).toBe(2);
         expect(contaOreManagerDaValidareSuLavoro(lavoroSquadra, ore)).toBe(1);
     });
 });

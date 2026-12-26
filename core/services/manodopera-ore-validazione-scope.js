@@ -53,20 +53,39 @@ export function assertUtentePuoValidareOra({ oraData, lavoroData, userId, isCapo
     throw new Error('Lavoro non valido (deve essere assegnato a caposquadra o operaio)');
 }
 
-/** Conteggio ore da_validare visibili al manager (autonomi + ore capo su squadra). */
-export function contaOreManagerDaValidareSuLavoro(lavoroData, oreRecords) {
+/**
+ * Conteggio ore da_validare nella coda di default del ruolo corrente.
+ * Stessa regola di Validazione Ore (`oreVisibileInCodaValidazione`).
+ * @param {object} lavoroData
+ * @param {Array} oreRecords
+ * @param {{ userId?: string, isCaposquadra?: boolean, isManager?: boolean }} [flags]
+ * @returns {number}
+ */
+export function contaOreCodaValidazioneSuLavoro(lavoroData, oreRecords, flags = {}) {
+    const isManager = flags.isManager !== false;
+    const isCaposquadra = !!flags.isCaposquadra;
+    const userId = flags.userId || '';
     let n = 0;
     const list = Array.isArray(oreRecords) ? oreRecords : [];
     for (const rec of list) {
         const data = rec && typeof rec.data === 'function' ? rec.data() : rec;
         if (!data || data.stato !== 'da_validare') continue;
-        if (isLavoroAutonomo(lavoroData)) {
-            n += 1;
-        } else if (isOraDelCaposquadraSuLavoroSquadra(data, lavoroData)) {
+        if (oreVisibileInCodaValidazione({
+            oraData: data,
+            lavoroData,
+            userId,
+            isCaposquadra,
+            isManager
+        })) {
             n += 1;
         }
     }
     return n;
+}
+
+/** Conteggio ore da_validare visibili al manager (autonomi + ore capo su squadra). */
+export function contaOreManagerDaValidareSuLavoro(lavoroData, oreRecords) {
+    return contaOreCodaValidazioneSuLavoro(lavoroData, oreRecords, { isManager: true });
 }
 
 /**

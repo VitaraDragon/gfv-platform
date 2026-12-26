@@ -284,6 +284,7 @@ async function refreshOreDaValidareInSnapshot(tenantId, lavoriDocs, dependencies
         _cache.oreDaValidare = result.oreDaValidare;
         _cache.operativitaOggi.oreDaValidare = result.oreDaValidare;
         _cache.oreDaValidarePending = false;
+        persistPrefetchSnapshot(_cache);
     }
 
     try {

@@ -2,7 +2,7 @@ import { createRequire } from 'node:module';
 import { describe, it, expect } from 'vitest';
 
 const require = createRequire(import.meta.url);
-const { validaPienoCampo, utenteAssegnatoAlLavoro } = require('../functions/lib/registra-pieno-campo-core.js');
+const { validaPienoCampo, utenteAssegnatoAlLavoro, prezzoUnitarioDaProdotto } = require('../functions/lib/registra-pieno-campo-core.js');
 
 const base = {
   userIds: ['op1'],
@@ -50,5 +50,17 @@ describe('validaPienoCampo', () => {
     }));
     expect(r.ok).toBe(false);
     expect(r.error).toMatch(/cisterna/);
+  });
+});
+
+describe('prezzoUnitarioDaProdotto', () => {
+  it('salva il prezzo unitario del carburante in anagrafica', () => {
+    expect(prezzoUnitarioDaProdotto({ prezzoUnitario: 1.35 })).toBe(1.35);
+  });
+
+  it('resta null se il prezzo manca, senza diventare 0', () => {
+    expect(prezzoUnitarioDaProdotto({})).toBe(null);
+    expect(prezzoUnitarioDaProdotto({ prezzoUnitario: null })).toBe(null);
+    expect(prezzoUnitarioDaProdotto(null)).toBe(null);
   });
 });
