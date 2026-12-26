@@ -201,13 +201,16 @@ export function tonyWantsDashboardLavoriOreOggi(text, now) {
   if (/\bquali\s+(lavori|operai|operaio)\b/.test(m)) return null;
 
   var giorno = oggiIsoLocale(now);
-  var periodo = parsePeriodoRiepilogoClient(m, giorno);
+  var periodiTrovati = parsePeriodiRiepilogoClient(m, giorno);
+  var periodi = periodiTrovati.length ? periodiTrovati : [{ tipo: 'oggi', from: giorno, to: giorno, prefisso: 'Oggi' }];
+  var periodo = periodi[0];
   var dataOk = parseDataEsplicitaOggi(m, giorno);
-  if (dataOk === false && periodo.tipo === 'oggi' && !/\b(ieri|altro ieri|avantieri|settimana|settimanale|mese|mensile|dal|tra|ultimi|lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\b/.test(m)) {
+  if (dataOk === false && periodo.tipo === 'oggi' && periodi.length < 2 && !/\b(ieri|altro ieri|avantieri|settimana|settimanale|mese|mensile|dal|tra|ultimi|lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\b/.test(m)) {
     return null;
   }
 
   var parlaDiPeriodo =
+    periodi.length >= 2 ||
     periodo.tipo !== 'oggi' ||
     /\boggi\b/.test(m) ||
     /\bgiornata di oggi\b/.test(m) ||
@@ -228,6 +231,7 @@ export function tonyWantsDashboardLavoriOreOggi(text, now) {
     wantsValidate: wantsValidate,
     wantsDaValidare: wantsDaValidare,
     periodo: periodo,
+    periodi: periodi,
   };
 }
 
@@ -240,48 +244,94 @@ function addDaysIsoClient(iso, delta) {
   return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
 }
 
-export function parsePeriodoRiepilogoClient(msg, oggiIso) {
+function lunediSettimanaIsoClient(oggi) {
+  var parts = String(oggi || '').split('-');
+  if (parts.length !== 3) return oggi;
+  var dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  var wd = dt.getDay();
+  var delta = wd === 0 ? -6 : 1 - wd;
+  return addDaysIsoClient(oggi, delta);
+}
+
+function periodoOggiDefaultClient(oggi) {
+  return { tipo: 'oggi', from: oggi, to: oggi, prefisso: 'Oggi' };
+}
+
+function periodoDaGiornoIsoClient(iso, oggi) {
+  return { tipo: iso === oggi ? 'oggi' : 'giorno', from: iso, to: iso, prefisso: etichettaGiornoIsoClient(iso, oggi) };
+}
+
+/**
+ * Estrae tutti i periodi citati, nell'ordine della frase.
+ * Non spezza un intervallo «dal … al …» né «l'altro ieri» in periodi falsi.
+ * @returns {Array<{tipo:string, from:string, to:string, prefisso:string}>}
+ */
+export function parsePeriodiRiepilogoClient(msg, oggiIso) {
   var oggi = String(oggiIso || oggiIsoLocale());
   var m = normalizeIntentMsg(msg);
-  var intervallo = parseIntervalloPeriodoClient(m, oggi);
-  if (intervallo) return intervallo;
-  var ultimi = m.match(/\bultimi\s+(\d{1,3})\s+giorni\b/);
-  if (ultimi) {
-    var nGiorni = Number(ultimi[1]);
-    if (nGiorni > 0) {
-      return {
-        tipo: 'ultimi',
-        from: addDaysIsoClient(oggi, 1 - nGiorni),
-        to: oggi,
-        prefisso: nGiorni === 1 ? 'Oggi' : ('Negli ultimi ' + nGiorni + ' giorni')
-      };
+  if (!m) return [];
+  var hits = [];
+  var used = [];
+
+  function overlaps(start, end) {
+    return used.some(function (span) { return start < span[1] && end > span[0]; });
+  }
+
+  function take(re, builder) {
+    var flags = re.flags.indexOf('g') >= 0 ? re.flags : re.flags + 'g';
+    var rx = new RegExp(re.source, flags);
+    var match;
+    while ((match = rx.exec(m))) {
+      var start = match.index;
+      var end = start + match[0].length;
+      if (!match[0]) {
+        rx.lastIndex += 1;
+        continue;
+      }
+      if (overlaps(start, end)) continue;
+      var periodo = builder(match);
+      if (!periodo || !periodo.from || !periodo.to) continue;
+      hits.push({ start: start, periodo: periodo });
+      used.push([start, end]);
     }
   }
-  if (isAltroIeriMsgClient(m)) {
+
+  var mesi = 'gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre';
+  take(/\bdal\s+(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\s+al\s+(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/, function (match) {
+    var y1 = annoIntervalloClient(match[3], oggi.slice(0, 4));
+    var y2 = annoIntervalloClient(match[6], y1);
+    var fromNum = isoGiornoMeseClient(match[1], match[2], y1);
+    var toNum = chiudiPassaggioAnnoClient(fromNum, isoGiornoMeseClient(match[4], match[5], y2), !!match[6]);
+    return { tipo: 'intervallo', from: fromNum, to: toNum, prefisso: 'Nel periodo' };
+  });
+  take(new RegExp(
+    '\\b(?:dal|tra(?:\\s+il)?)\\s+(\\d{1,2})\\s+(' + mesi + ')(?:\\s+(\\d{4}))?\\s+(?:al|e(?:\\s+il)?)\\s+(\\d{1,2})\\s+(' + mesi + ')(?:\\s+(\\d{4}))?\\b'
+  ), function (match) {
+    var y1n = match[3] || oggi.slice(0, 4);
+    var y2n = match[6] || y1n;
+    var fromNamed = isoGiornoMeseClient(match[1], MESI_IT_CLIENT[match[2]], y1n);
+    var toNamed = chiudiPassaggioAnnoClient(fromNamed, isoGiornoMeseClient(match[4], MESI_IT_CLIENT[match[5]], y2n), !!match[6]);
+    return { tipo: 'intervallo', from: fromNamed, to: toNamed, prefisso: 'Nel periodo' };
+  });
+  take(/\bultimi\s+(\d{1,3})\s+giorni\b/, function (match) {
+    var nGiorni = Number(match[1]);
+    if (!(nGiorni > 0)) return null;
+    return {
+      tipo: 'ultimi',
+      from: addDaysIsoClient(oggi, 1 - nGiorni),
+      to: oggi,
+      prefisso: nGiorni === 1 ? 'Oggi' : ('Negli ultimi ' + nGiorni + ' giorni')
+    };
+  });
+  take(/\b(?:(?:dell|all|l)?altro ieri|l altro ieri|ieri laltro|ieri l altro|avantieri)\b/, function () {
     var altroIeri = addDaysIsoClient(oggi, -2);
     return { tipo: 'altro_ieri', from: altroIeri, to: altroIeri, prefisso: "L'altro ieri" };
-  }
-  if (/\bieri\b/.test(m)) {
-    var ieri = addDaysIsoClient(oggi, -1);
-    return { tipo: 'ieri', from: ieri, to: ieri, prefisso: 'Ieri' };
-  }
-  if (/\bsettimana\s+(scorsa|passata)\b|\b(scorsa|passata)\s+settimana\b/.test(m)) {
-    var partsPrev = oggi.split('-');
-    var dtPrev = new Date(Number(partsPrev[0]), Number(partsPrev[1]) - 1, Number(partsPrev[2]));
-    var wdPrev = dtPrev.getDay();
-    var deltaPrev = wdPrev === 0 ? -6 : 1 - wdPrev;
-    var fromPrev = addDaysIsoClient(oggi, deltaPrev - 7);
+  });
+  take(/\bsettimana\s+(scorsa|passata)\b|\b(scorsa|passata)\s+settimana\b/, function () {
+    var fromPrev = addDaysIsoClient(lunediSettimanaIsoClient(oggi), -7);
     return { tipo: 'settimana_scorsa', from: fromPrev, to: addDaysIsoClient(fromPrev, 6), prefisso: 'La settimana scorsa' };
-  }
-  if (/\b(questa\s+)?settimana\b|\bsettimanale\b/.test(m)) {
-    var parts = oggi.split('-');
-    var dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-    var wd = dt.getDay();
-    var delta = wd === 0 ? -6 : 1 - wd;
-    var fromW = addDaysIsoClient(oggi, delta);
-    return { tipo: 'settimana', from: fromW, to: addDaysIsoClient(fromW, 6), prefisso: 'Questa settimana' };
-  }
-  if (/\bmese\s+(scorso|passato)\b|\b(scorso|passato)\s+mese\b/.test(m)) {
+  });
+  take(/\bmese\s+(scorso|passato)\b|\b(scorso|passato)\s+mese\b/, function () {
     var yPrev = Number(oggi.slice(0, 4));
     var moPrev = Number(oggi.slice(5, 7)) - 1;
     if (moPrev === 0) {
@@ -292,25 +342,65 @@ export function parsePeriodoRiepilogoClient(msg, oggiIso) {
     var lastPrev = new Date(yPrev, moPrev, 0).getDate();
     var toPrevM = String(yPrev) + '-' + (moPrev < 10 ? '0' : '') + moPrev + '-' + (lastPrev < 10 ? '0' : '') + lastPrev;
     return { tipo: 'mese_scorso', from: fromPrevM, to: toPrevM, prefisso: 'Il mese scorso' };
-  }
-  if (/\b(questo\s+)?mese\b|\bmensile\b/.test(m)) {
+  });
+  take(/\bieri\b/, function () {
+    var ieri = addDaysIsoClient(oggi, -1);
+    return { tipo: 'ieri', from: ieri, to: ieri, prefisso: 'Ieri' };
+  });
+  take(/\b(questa\s+)?settimana\b|\bsettimanale\b/, function () {
+    var fromW = lunediSettimanaIsoClient(oggi);
+    return { tipo: 'settimana', from: fromW, to: addDaysIsoClient(fromW, 6), prefisso: 'Questa settimana' };
+  });
+  take(/\b(questo\s+)?mese\b|\bmensile\b/, function () {
     var fromM = oggi.slice(0, 8) + '01';
     var y = Number(oggi.slice(0, 4));
     var mo = Number(oggi.slice(5, 7));
     var last = new Date(y, mo, 0).getDate();
     var toM = oggi.slice(0, 8) + (last < 10 ? '0' : '') + last;
     return { tipo: 'mese', from: fromM, to: toM, prefisso: 'Questo mese' };
-  }
-  var weekday = m.match(/\b(lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)(?:\s+(scorso|passato))?\b/);
-  if (weekday) {
-    var giornoWd = isoGiornoSettimanaClient(oggi, GIORNI_SETTIMANA_CLIENT[weekday[1]], !!weekday[2]);
-    return { tipo: 'giorno', from: giornoWd, to: giornoWd, prefisso: etichettaGiornoIsoClient(giornoWd, oggi) };
-  }
-  var giornoSingolo = parseDataSingolaClient(m, oggi);
-  if (giornoSingolo) {
-    return { tipo: giornoSingolo === oggi ? 'oggi' : 'giorno', from: giornoSingolo, to: giornoSingolo, prefisso: etichettaGiornoIsoClient(giornoSingolo, oggi) };
-  }
-  return { tipo: 'oggi', from: oggi, to: oggi, prefisso: 'Oggi' };
+  });
+  take(/\boggi\b|\bgiornata di oggi\b/, function () {
+    return periodoOggiDefaultClient(oggi);
+  });
+  take(/\b(lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)(?:\s+(scorso|passato))?\b/, function (match) {
+    var giornoWd = isoGiornoSettimanaClient(oggi, GIORNI_SETTIMANA_CLIENT[match[1]], !!match[2]);
+    return periodoDaGiornoIsoClient(giornoWd, oggi);
+  });
+  take(/\b(\d{4})-(\d{2})-(\d{2})\b/, function (match) {
+    return periodoDaGiornoIsoClient(match[1] + '-' + match[2] + '-' + match[3], oggi);
+  });
+  take(new RegExp('\\b(\\d{1,2})\\s+(' + mesi + ')(?:\\s+(\\d{4}))?\\b'), function (match) {
+    var yy = match[3] ? String(match[3]) : oggi.slice(0, 4);
+    var mm = MESI_IT_CLIENT[match[2]];
+    var dd = String(match[1]).padStart(2, '0');
+    if (!yy || !mm) return null;
+    return periodoDaGiornoIsoClient(yy + '-' + mm + '-' + dd, oggi);
+  });
+  take(/\b(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/, function (match) {
+    var dd = String(match[1]).padStart(2, '0');
+    var mm = String(match[2]).padStart(2, '0');
+    var yy = match[3] ? String(match[3]) : oggi.slice(0, 4);
+    if (yy.length === 2) yy = '20' + yy;
+    return periodoDaGiornoIsoClient(yy + '-' + mm + '-' + dd, oggi);
+  });
+
+  hits.sort(function (a, b) { return a.start - b.start; });
+  var out = [];
+  var seen = {};
+  hits.forEach(function (hit) {
+    var key = hit.periodo.from + '..' + hit.periodo.to;
+    if (seen[key]) return;
+    seen[key] = true;
+    out.push(hit.periodo);
+  });
+  return out;
+}
+
+export function parsePeriodoRiepilogoClient(msg, oggiIso) {
+  var oggi = String(oggiIso || oggiIsoLocale());
+  var periodi = parsePeriodiRiepilogoClient(msg, oggi);
+  if (periodi.length) return periodi[0];
+  return periodoOggiDefaultClient(oggi);
 }
 
 /**
@@ -717,13 +807,16 @@ export async function tryDashboardLavoriOreOggiReply(text, opts) {
   if (!parsed) return { handled: false };
 
   var giorno = oggiIsoLocale(o.now);
-  var periodo = parsed.periodo || { tipo: 'oggi', from: giorno, to: giorno, prefisso: 'Oggi' };
+  var periodi = Array.isArray(parsed.periodi) && parsed.periodi.length
+    ? parsed.periodi
+    : [parsed.periodo || { tipo: 'oggi', from: giorno, to: giorno, prefisso: 'Oggi' }];
+  var periodo = periodi[0];
   var briefingHaLavori = !!(o.briefing && (
     o.briefing.lavoriOggiAperti != null ||
     o.briefing.lavoriOggiSospesi != null ||
     o.briefing.lavoriOggiCompletati != null
   ));
-  var lavori = null;
+  var elencoLavori = null;
   if (parsed.wantsLavori) {
     var tenantIdLav = String(o.tenantId || '').trim();
     if (!tenantIdLav) {
@@ -737,16 +830,17 @@ export async function tryDashboardLavoriOreOggiReply(text, opts) {
             var deps = await loadFirebaseDepsDefault();
             return leggiLavoriTenant(tid, deps);
           };
-        lavori = contaLavoriOggiDaElenco(await leggiLav(tenantIdLav, giorno), giorno, periodo);
+        elencoLavori = await leggiLav(tenantIdLav, giorno);
       } catch (_) {
-        lavori = null;
+        elencoLavori = null;
       }
     }
-    if (!lavori && briefingHaLavori && periodo.tipo === 'oggi') lavori = contaLavoriOggiDaBriefing(o.briefing);
-    if (!lavori) return { handled: false };
+    if (!elencoLavori && !(briefingHaLavori && periodi.length === 1 && periodo.tipo === 'oggi')) {
+      return { handled: false };
+    }
   }
 
-  var ore = null;
+  var righeOre = null;
   if (parsed.wantsOre) {
     var tenantId = String(o.tenantId || '').trim();
     if (!tenantId) {
@@ -763,23 +857,39 @@ export async function tryDashboardLavoriOreOggiReply(text, opts) {
           try { attivita = await leggiAttivitaTenant(tid, deps); } catch (_) { attivita = []; }
           return unisciOreOperaiEAttivitaClient(oreOperai, attivita);
         };
-      var righe = await leggi(tenantId, giorno);
-      ore = sommaOreOggiDettaglio(righe, giorno, periodo);
+      righeOre = await leggi(tenantId, giorno);
     } catch (_) {
       return { handled: false };
     }
   }
 
-  var reply = formatDashboardLavoriOreOggiReply({
-    wantsLavori: parsed.wantsLavori,
-    wantsOre: parsed.wantsOre,
-    wantsValidate: parsed.wantsValidate,
-    wantsDaValidare: parsed.wantsDaValidare,
-    lavori: lavori,
-    ore: ore,
-    periodo: periodo,
-    giorno: giorno,
-  });
+  var pezzi = [];
+  for (var i = 0; i < periodi.length; i += 1) {
+    var periodoUno = periodi[i];
+    var lavori = null;
+    if (parsed.wantsLavori) {
+      if (elencoLavori) lavori = contaLavoriOggiDaElenco(elencoLavori, giorno, periodoUno);
+      else if (briefingHaLavori && periodoUno.tipo === 'oggi') lavori = contaLavoriOggiDaBriefing(o.briefing);
+      if (!lavori) return { handled: false };
+    }
+    var ore = null;
+    if (parsed.wantsOre) {
+      ore = sommaOreOggiDettaglio(righeOre, giorno, periodoUno);
+    }
+    var pezzo = formatDashboardLavoriOreOggiReply({
+      wantsLavori: parsed.wantsLavori,
+      wantsOre: parsed.wantsOre,
+      wantsValidate: parsed.wantsValidate,
+      wantsDaValidare: parsed.wantsDaValidare,
+      lavori: lavori,
+      ore: ore,
+      periodo: periodoUno,
+      giorno: giorno,
+    });
+    if (!pezzo) return { handled: false };
+    pezzi.push(pezzo);
+  }
+  var reply = pezzi.join(' ');
   if (!reply) return { handled: false };
   return { handled: true, text: reply };
 }

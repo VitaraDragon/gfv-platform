@@ -88,6 +88,7 @@ const {
   STATI_SOSPESI_NOTI,
 } = require("./tony-riepilogo-lavori-ore-giorno");
 const { buildSummarySottoScortaFromProdotti } = require("./tony-giacenze-prodotti");
+const { fraseConteggio } = require("./plurale-it");
 const {
   filterAziendaByModuliAttivi,
   sanitizeTonyResultForModules,
@@ -346,7 +347,7 @@ async function getCollectionLight(tenantId, collectionName, fields, limit = 100)
 
 async function getGuastiAperti(tenantId, limit = 50) {
   const all = await getCollectionLight(tenantId, "guasti", GUASTI_CAMPI_TONY, limit);
-  return selezionaGuastiAperti(all);
+  return selezionaGuastiAperti(all, "tutti");
 }
 
 const LAVORI_CAMPI_TONY = [
@@ -546,7 +547,7 @@ function buildSummaryScadenze(terreni, macchine) {
         return label ? `${t.nome || t.id} scadenza ${label}` : `${t.nome || t.id}`;
       })
       .join(", ");
-    parts.push(`${affittiInScadenza.length} affitti in scadenza (${elenco})`);
+    parts.push(`${fraseConteggio(affittiInScadenza.length, "affitto in scadenza", "affitti in scadenza")} (${elenco})`);
   }
 
   const mezziConScadenza = (macchine || []).filter((m) => m.prossimaRevisione || m.prossimaAssicurazione);
@@ -561,7 +562,7 @@ function buildSummaryScadenze(terreni, macchine) {
       return bits.length ? `${nome} (${bits.join(", ")})` : nome;
     });
     parts.push(
-      `${mezziConScadenza.length} mezzi con scadenze imminenti o da monitorare: ${dettagli.join("; ")}` +
+      `${fraseConteggio(mezziConScadenza.length, "mezzo con scadenze imminenti o da monitorare", "mezzi con scadenze imminenti o da monitorare")}: ${dettagli.join("; ")}` +
         (mezziConScadenza.length > 12 ? " (altri mezzi in contesto JSON.)" : "")
     );
   }
@@ -651,7 +652,7 @@ function assembleContextAziendaFromParts(parts) {
     trattori,
     attrezzi,
     prodotti,
-    guastiAperti: arricchisciGuastiAperti(selezionaGuastiAperti(guastiAperti), macchine),
+    guastiAperti: arricchisciGuastiAperti(selezionaGuastiAperti(guastiAperti, "tutti"), macchine),
     summaryScadenze,
     summarySottoScorta,
     prodottiSottoScorta,
@@ -3242,11 +3243,11 @@ async function handleTonyAskRequest(request, streamOpts) {
       }
       if (ctxFinal.azienda && Array.isArray(ctxFinal.azienda.guastiAperti)) {
         extraBlocks +=
-          "Per i guasti usa azienda.guastiAperti. Ogni guasto ha mezzoLabel, macchinaNome e attrezzoNome già risolti: cita quel mezzo e non abbinare un guasto a un trattore o attrezzo diverso.\n";
+          "Per i guasti usa azienda.guastiAperti. Ogni guasto ha mezzoLabel, macchinaNome e attrezzoNome già risolti: cita quel mezzo e non abbinare un guasto a un trattore o attrezzo diverso. Se l'utente chiede i guasti delle macchine, dei mezzi o degli attrezzi, elenca solo i guasti di macchina/attrezzo e non le segnalazioni generiche di terreno (tipoGuasto generico). Elenca le segnalazioni generiche solo se chiede segnalazioni generiche, di terreno, oppure tutte le segnalazioni.\n";
       }
       if (ctxFinal.azienda && ctxFinal.azienda.riepilogoLavoriOreGiorno) {
         extraBlocks +=
-          "Per lavori e ore usa azienda.riepilogoLavoriOreGiorno del periodo chiesto (oggi, ieri, settimana, mese, intervallo): periodo {tipo, from, to, prefisso}, lavoriOggi {attivi, sospesi, sospesiSemplici, sospesiPerAssenza, rinviati, completati, totale, sospesiAperti} e oreOggi {validate, daValidare, totale}. Non usare le ore di oggi se l'utente ha chiesto un altro periodo. Sabato e domenica contano come giorni di lavoro. Distingui ore validate e ore da validare. Distingui i sospesi per assenza dai semplicemente sospesi e dai rinviati. I lavori ancora sospesi aperti nei giorni precedenti stanno in azienda.lavoriSospesiAperti e in lavoriOggi.sospesiAperti: elencali tutti, senza saltarne nessuno.\n";
+          "Per lavori e ore usa azienda.riepilogoLavoriOreGiorno del periodo chiesto (oggi, ieri, settimana, mese, intervallo): periodo {tipo, from, to, prefisso}, lavoriOggi {attivi, sospesi, sospesiSemplici, sospesiPerAssenza, rinviati, completati, totale, sospesiAperti} e oreOggi {validate, daValidare, totale}. Se l'utente cita due o più periodi nella stessa domanda, usa azienda.riepiloghiLavoriOrePeriodi e rispondi per ciascun periodo, nell'ordine chiesto. Non usare le ore di oggi se l'utente ha chiesto un altro periodo. Sabato e domenica contano come giorni di lavoro. Distingui ore validate e ore da validare. Distingui i sospesi per assenza dai semplicemente sospesi e dai rinviati. I lavori ancora sospesi aperti nei giorni precedenti stanno in azienda.lavoriSospesiAperti e in lavoriOggi.sospesiAperti: elencali tutti, senza saltarne nessuno.\n";
       }
       if (isTonyLavoroCreationIntent(message, ctxFinal)) {
         extraBlocks +=

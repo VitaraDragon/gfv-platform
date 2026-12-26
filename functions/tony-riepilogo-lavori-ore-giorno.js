@@ -269,75 +269,171 @@ function oggiRiferimentoRiepilogo(giornoIsoOrPeriodo, oggiEsplicito) {
   return oggiIsoRoma();
 }
 
-function parsePeriodoRiepilogo(msg, oggiIso) {
+function periodoOggiDefault(oggi) {
+  return periodoConEtichetta("oggi", oggi, oggi, "Oggi");
+}
+
+function periodoSettimanaScorsa(oggi) {
+  const from = addDaysIso(lunediSettimanaIso(oggi), -7);
+  return periodoConEtichetta("settimana_scorsa", from, addDaysIso(from, 6), "La settimana scorsa");
+}
+
+function periodoQuestaSettimana(oggi) {
+  const from = lunediSettimanaIso(oggi);
+  return periodoConEtichetta("settimana", from, addDaysIso(from, 6), "Questa settimana");
+}
+
+function periodoMeseScorso(oggi) {
+  let yPrev = Number(oggi.slice(0, 4));
+  let moPrev = Number(oggi.slice(5, 7)) - 1;
+  if (moPrev === 0) {
+    moPrev = 12;
+    yPrev -= 1;
+  }
+  const from = String(yPrev) + "-" + String(moPrev).padStart(2, "0") + "-01";
+  const last = new Date(Date.UTC(yPrev, moPrev, 0)).getUTCDate();
+  const to = String(yPrev) + "-" + String(moPrev).padStart(2, "0") + "-" + String(last).padStart(2, "0");
+  return periodoConEtichetta("mese_scorso", from, to, "Il mese scorso");
+}
+
+function periodoQuestoMese(oggi) {
+  const from = oggi.slice(0, 8) + "01";
+  const y = Number(oggi.slice(0, 4));
+  const mo = Number(oggi.slice(5, 7));
+  const last = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+  const to = oggi.slice(0, 8) + String(last).padStart(2, "0");
+  return periodoConEtichetta("mese", from, to, "Questo mese");
+}
+
+function periodoDaGiornoIso(iso, oggi) {
+  return periodoConEtichetta(iso === oggi ? "oggi" : "giorno", iso, iso, etichettaGiornoIso(iso, oggi));
+}
+
+function intervalloDaMatchDalAl(match, oggi) {
+  const y1 = annoIntervallo(match[3], oggi.slice(0, 4));
+  const y2 = annoIntervallo(match[6], y1);
+  const from = isoGiornoMese(match[1], match[2], y1);
+  const to = chiudiPassaggioAnno(from, isoGiornoMese(match[4], match[5], y2), !!match[6]);
+  return periodoConEtichetta("intervallo", from, to, "Nel periodo");
+}
+
+function intervalloDaMatchNominato(match, oggi) {
+  const y1n = match[3] || oggi.slice(0, 4);
+  const y2n = match[6] || y1n;
+  const fromNamed = isoGiornoMese(match[1], MESI_IT[match[2]], y1n);
+  const toNamed = chiudiPassaggioAnno(fromNamed, isoGiornoMese(match[4], MESI_IT[match[5]], y2n), !!match[6]);
+  return periodoConEtichetta("intervallo", fromNamed, toNamed, "Nel periodo");
+}
+
+/**
+ * Estrae tutti i periodi citati, nell'ordine della frase.
+ * Non spezza un intervallo «dal … al …» né «l'altro ieri» in periodi falsi.
+ * @returns {Array<{tipo:string, from:string, to:string, etichetta:string, prefisso:string}>}
+ */
+function parsePeriodiRiepilogo(msg, oggiIso) {
   const oggi = String(oggiIso || oggiIsoRoma());
   const m = normalizeIntentMsg(msg);
-  const intervallo = parseIntervalloPeriodo(m, oggi);
-  if (intervallo) return intervallo;
-  const ultimi = m.match(/\bultimi\s+(\d{1,3})\s+giorni\b/);
-  if (ultimi) {
-    const nGiorni = Number(ultimi[1]);
-    if (nGiorni > 0) {
-      return periodoConEtichetta(
-        "ultimi",
-        addDaysIso(oggi, 1 - nGiorni),
-        oggi,
-        nGiorni === 1 ? "Oggi" : "Negli ultimi " + nGiorni + " giorni"
-      );
+  if (!m) return [];
+  const hits = [];
+  const used = [];
+
+  function overlaps(start, end) {
+    return used.some((span) => start < span[1] && end > span[0]);
+  }
+
+  function take(re, builder) {
+    const rx = new RegExp(re.source, re.flags.indexOf("g") >= 0 ? re.flags : re.flags + "g");
+    let match;
+    while ((match = rx.exec(m))) {
+      const start = match.index;
+      const end = start + match[0].length;
+      if (!match[0]) {
+        rx.lastIndex += 1;
+        continue;
+      }
+      if (overlaps(start, end)) continue;
+      const periodo = builder(match);
+      if (!periodo || !periodo.from || !periodo.to) continue;
+      hits.push({ start, periodo });
+      used.push([start, end]);
     }
   }
-  if (isAltroIeriMsg(m)) {
+
+  const mesi = "gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre";
+  take(
+    /\bdal\s+(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\s+al\s+(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/,
+    (match) => intervalloDaMatchDalAl(match, oggi)
+  );
+  take(
+    new RegExp(
+      "\\b(?:dal|tra(?:\\s+il)?)\\s+(\\d{1,2})\\s+(" +
+        mesi +
+        ")(?:\\s+(\\d{4}))?\\s+(?:al|e(?:\\s+il)?)\\s+(\\d{1,2})\\s+(" +
+        mesi +
+        ")(?:\\s+(\\d{4}))?\\b"
+    ),
+    (match) => intervalloDaMatchNominato(match, oggi)
+  );
+  take(/\bultimi\s+(\d{1,3})\s+giorni\b/, (match) => {
+    const nGiorni = Number(match[1]);
+    if (!(nGiorni > 0)) return null;
+    return periodoConEtichetta(
+      "ultimi",
+      addDaysIso(oggi, 1 - nGiorni),
+      oggi,
+      nGiorni === 1 ? "Oggi" : "Negli ultimi " + nGiorni + " giorni"
+    );
+  });
+  take(/\b(?:(?:dell|all|l)?altro ieri|l altro ieri|ieri laltro|ieri l altro|avantieri)\b/, () => {
     const altroIeri = addDaysIso(oggi, -2);
     return periodoConEtichetta("altro_ieri", altroIeri, altroIeri, "L'altro ieri");
-  }
-  if (/\bieri\b/.test(m)) {
+  });
+  take(/\bsettimana\s+(scorsa|passata)\b|\b(scorsa|passata)\s+settimana\b/, () => periodoSettimanaScorsa(oggi));
+  take(/\bmese\s+(scorso|passato)\b|\b(scorso|passato)\s+mese\b/, () => periodoMeseScorso(oggi));
+  take(/\bieri\b/, () => {
     const ieri = addDaysIso(oggi, -1);
     return periodoConEtichetta("ieri", ieri, ieri, "Ieri");
-  }
-  if (/\bsettimana\s+(scorsa|passata)\b|\b(scorsa|passata)\s+settimana\b/.test(m)) {
-    const from = addDaysIso(lunediSettimanaIso(oggi), -7);
-    return periodoConEtichetta("settimana_scorsa", from, addDaysIso(from, 6), "La settimana scorsa");
-  }
-  if (/\b(questa\s+)?settimana\b|\bsettimanale\b/.test(m)) {
-    const from = lunediSettimanaIso(oggi);
-    const to = addDaysIso(from, 6);
-    return periodoConEtichetta("settimana", from, to, "Questa settimana");
-  }
-  if (/\bmese\s+(scorso|passato)\b|\b(scorso|passato)\s+mese\b/.test(m)) {
-    let yPrev = Number(oggi.slice(0, 4));
-    let moPrev = Number(oggi.slice(5, 7)) - 1;
-    if (moPrev === 0) {
-      moPrev = 12;
-      yPrev -= 1;
-    }
-    const from = String(yPrev) + "-" + String(moPrev).padStart(2, "0") + "-01";
-    const last = new Date(Date.UTC(yPrev, moPrev, 0)).getUTCDate();
-    const to = String(yPrev) + "-" + String(moPrev).padStart(2, "0") + "-" + String(last).padStart(2, "0");
-    return periodoConEtichetta("mese_scorso", from, to, "Il mese scorso");
-  }
-  if (/\b(questo\s+)?mese\b|\bmensile\b/.test(m)) {
-    const from = oggi.slice(0, 8) + "01";
-    const y = Number(oggi.slice(0, 4));
-    const mo = Number(oggi.slice(5, 7));
-    const last = new Date(Date.UTC(y, mo, 0)).getUTCDate();
-    const to = oggi.slice(0, 8) + String(last).padStart(2, "0");
-    return periodoConEtichetta("mese", from, to, "Questo mese");
-  }
-  const weekday = m.match(/\b(lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)(?:\s+(scorso|passato))?\b/);
-  if (weekday) {
-    const giornoWd = isoGiornoSettimana(oggi, GIORNI_SETTIMANA[weekday[1]], !!weekday[2]);
-    return periodoConEtichetta("giorno", giornoWd, giornoWd, etichettaGiornoIso(giornoWd, oggi));
-  }
-  const giornoSingolo = parseDataSingola(m, oggi);
-  if (giornoSingolo) {
-    return periodoConEtichetta(
-      giornoSingolo === oggi ? "oggi" : "giorno",
-      giornoSingolo,
-      giornoSingolo,
-      etichettaGiornoIso(giornoSingolo, oggi)
-    );
-  }
-  return periodoConEtichetta("oggi", oggi, oggi, "Oggi");
+  });
+  take(/\b(questa\s+)?settimana\b|\bsettimanale\b/, () => periodoQuestaSettimana(oggi));
+  take(/\b(questo\s+)?mese\b|\bmensile\b/, () => periodoQuestoMese(oggi));
+  take(/\boggi\b|\bgiornata di oggi\b/, () => periodoOggiDefault(oggi));
+  take(/\b(lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)(?:\s+(scorso|passato))?\b/, (match) => {
+    const giornoWd = isoGiornoSettimana(oggi, GIORNI_SETTIMANA[match[1]], !!match[2]);
+    return periodoDaGiornoIso(giornoWd, oggi);
+  });
+  take(/\b(\d{4})-(\d{2})-(\d{2})\b/, (match) => periodoDaGiornoIso(match[1] + "-" + match[2] + "-" + match[3], oggi));
+  take(new RegExp("\\b(\\d{1,2})\\s+(" + mesi + ")(?:\\s+(\\d{4}))?\\b"), (match) => {
+    const yy = match[3] ? String(match[3]) : oggi.slice(0, 4);
+    const mm = MESI_IT[match[2]];
+    const dd = String(match[1]).padStart(2, "0");
+    if (!yy || !mm) return null;
+    return periodoDaGiornoIso(yy + "-" + mm + "-" + dd, oggi);
+  });
+  take(/\b(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/, (match) => {
+    const dd = String(match[1]).padStart(2, "0");
+    const mm = String(match[2]).padStart(2, "0");
+    let yy = match[3] ? String(match[3]) : oggi.slice(0, 4);
+    if (yy.length === 2) yy = "20" + yy;
+    return periodoDaGiornoIso(yy + "-" + mm + "-" + dd, oggi);
+  });
+
+  hits.sort((a, b) => a.start - b.start);
+  const out = [];
+  const seen = new Set();
+  hits.forEach((hit) => {
+    const key = hit.periodo.from + ".." + hit.periodo.to;
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push(hit.periodo);
+  });
+  return out;
+}
+
+function parsePeriodoRiepilogo(msg, oggiIso) {
+  const oggi = String(oggiIso || oggiIsoRoma());
+  const periodi = parsePeriodiRiepilogo(msg, oggi);
+  if (periodi.length) return periodi[0];
+  return periodoOggiDefault(oggi);
 }
 
 function contaTipiSospensione(list) {
@@ -704,17 +800,21 @@ function tonyWantsRiepilogoLavoriOreOggi(text, giornoIso) {
   if (/\bquali\s+(lavori|operai|operaio)\b/.test(m)) return null;
 
   const giorno = String(giornoIso || oggiIsoRoma());
-  const periodo = parsePeriodoRiepilogo(m, giorno);
+  const periodiTrovati = parsePeriodiRiepilogo(m, giorno);
+  const periodi = periodiTrovati.length ? periodiTrovati : [periodoOggiDefault(giorno)];
+  const periodo = periodi[0];
   const dataOk = parseDataEsplicitaOggi(m, giorno);
   if (
     dataOk === false &&
     periodo.tipo === "oggi" &&
+    periodi.length < 2 &&
     !/\b(ieri|altro ieri|avantieri|settimana|settimanale|mese|mensile|dal|tra|ultimi|lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica)\b/.test(m)
   ) {
     return null;
   }
 
   const parlaDiPeriodo =
+    periodi.length >= 2 ||
     periodo.tipo !== "oggi" ||
     /\boggi\b/.test(m) ||
     /\bgiornata di oggi\b/.test(m) ||
@@ -735,6 +835,7 @@ function tonyWantsRiepilogoLavoriOreOggi(text, giornoIso) {
     wantsValidate,
     wantsDaValidare,
     periodo,
+    periodi,
   };
 }
 
@@ -783,6 +884,12 @@ function formatElencoLavoriSospesiReply(elenco, message) {
 function formatRiepilogoLavoriOreOggiReply(parsed, riepilogo) {
   const p = parsed || {};
   const r = riepilogo || {};
+  if (Array.isArray(r.periodi) && r.periodi.length >= 2) {
+    return r.periodi
+      .map((uno) => formatRiepilogoLavoriOreOggiReply(p, uno))
+      .filter(Boolean)
+      .join(" ");
+  }
   const wantsLavori = p.wantsLavori === true;
   const wantsOre = p.wantsOre === true;
   if (!wantsLavori && !wantsOre) return "";
@@ -878,14 +985,35 @@ function applicaPeriodoRiepilogoAlContesto(azienda, message) {
   const m = normalizeIntentMsg(message);
   const parlaLavoriOre = /\blavor/.test(m) || /\bore\b/.test(m);
   if (!parsed && !parlaLavoriOre) return out;
-  const periodo = (parsed && parsed.periodo) || parsePeriodoRiepilogo(message, giorno);
-  if (!periodo || periodo.tipo === "oggi") return out;
+  const periodi =
+    (parsed && Array.isArray(parsed.periodi) && parsed.periodi.length
+      ? parsed.periodi
+      : parsePeriodiRiepilogo(message, giorno));
+  const periodo = (parsed && parsed.periodo) || (periodi[0] || parsePeriodoRiepilogo(message, giorno));
+  const multi = periodi.length >= 2;
+  if (!multi && (!periodo || periodo.tipo === "oggi")) return out;
   const fonte = out.riepilogoLavoriOreFonte;
   if (fonte && Array.isArray(fonte.lavori) && Array.isArray(fonte.oreRighe)) {
+    if (multi) {
+      const riepiloghi = periodi.map((uno) =>
+        buildRiepilogoLavoriOreGiorno(fonte.lavori, fonte.oreRighe, uno, giorno)
+      );
+      out.riepiloghiLavoriOrePeriodi = riepiloghi;
+      out.riepilogoLavoriOreGiorno = {
+        giorno,
+        periodo: riepiloghi[0] && riepiloghi[0].periodo,
+        periodi: riepiloghi,
+        lavoriOggi: riepiloghi[0] && riepiloghi[0].lavoriOggi,
+        oreOggi: riepiloghi[0] && riepiloghi[0].oreOggi,
+        lavoriSospesiAperti: riepiloghi[0] && riepiloghi[0].lavoriSospesiAperti,
+      };
+      return out;
+    }
     out.riepilogoLavoriOreGiorno = buildRiepilogoLavoriOreGiorno(fonte.lavori, fonte.oreRighe, periodo, giorno);
     return out;
   }
   out.riepilogoLavoriOreGiorno = null;
+  if (multi) out.riepiloghiLavoriOrePeriodi = null;
   return out;
 }
 
@@ -909,6 +1037,7 @@ module.exports = {
   fetchAttivitaTenant,
   unisciOreOperaiEAttivita,
   parsePeriodoRiepilogo,
+  parsePeriodiRiepilogo,
   applicaPeriodoRiepilogoAlContesto,
 };
 

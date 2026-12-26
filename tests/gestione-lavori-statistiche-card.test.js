@@ -266,8 +266,8 @@ describe('card statistiche gestione lavori', () => {
 
         const ore = document.getElementById('stat-ore-validate');
         expect(ore.textContent).toBe('5h*');
-        expect(ore.title).toBe('Dato parziale: 1 lavori non letti');
-        expect(document.getElementById('stat-superficie-lavorata').title).toBe('Dato parziale: 1 lavori non letti');
+        expect(ore.title).toBe('Dato parziale: 1 lavoro non letto');
+        expect(document.getElementById('stat-superficie-lavorata').title).toBe('Dato parziale: 1 lavoro non letto');
         expect(document.getElementById('stat-lavori-ritardo').textContent).toBe('0*');
         expect(testo('stat-totale-lavori')).toBe('3');
         expect(testo('stat-lavori-corso')).toBe('1');

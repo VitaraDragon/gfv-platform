@@ -430,11 +430,27 @@ const QUICK_REPLY_MAP = [
       if (!parsed) return null;
       const fonte = a.riepilogoLavoriOreFonte;
       const fonteOk = fonte && Array.isArray(fonte.lavori) && Array.isArray(fonte.oreRighe);
+      const periodi = Array.isArray(parsed.periodi) && parsed.periodi.length ? parsed.periodi : [parsed.periodo];
+      const multi = periodi.length >= 2;
       const periodoDiversoDaOggi = parsed.periodo && parsed.periodo.tipo !== "oggi";
-      if (periodoDiversoDaOggi && !fonteOk) return null;
+      if ((multi || periodoDiversoDaOggi) && !fonteOk) return null;
       let riepilogo = a.riepilogoLavoriOreGiorno;
       if (fonteOk) {
-        riepilogo = buildRiepilogoLavoriOreGiorno(fonte.lavori, fonte.oreRighe, parsed.periodo, giornoBase);
+        if (multi) {
+          const riepiloghi = periodi.map((uno) =>
+            buildRiepilogoLavoriOreGiorno(fonte.lavori, fonte.oreRighe, uno, giornoBase)
+          );
+          riepilogo = {
+            giorno: giornoBase,
+            periodo: riepiloghi[0] && riepiloghi[0].periodo,
+            periodi: riepiloghi,
+            lavoriOggi: riepiloghi[0] && riepiloghi[0].lavoriOggi,
+            oreOggi: riepiloghi[0] && riepiloghi[0].oreOggi,
+            lavoriSospesiAperti: riepiloghi[0] && riepiloghi[0].lavoriSospesiAperti,
+          };
+        } else {
+          riepilogo = buildRiepilogoLavoriOreGiorno(fonte.lavori, fonte.oreRighe, parsed.periodo, giornoBase);
+        }
       }
       if (!riepilogo) return null;
       return formatRiepilogoLavoriOreOggiReply(parsed, riepilogo);
@@ -594,7 +610,7 @@ const QUICK_REPLY_MAP = [
     execute(ctx, message) {
       const msg = normalizeItTony(message);
       if (/\bportami|\bapri\s+(la\s+)?pagina/i.test(msg)) return null;
-      return formatGuastiAperti(ctx.azienda && ctx.azienda.guastiAperti);
+      return formatGuastiAperti(ctx.azienda && ctx.azienda.guastiAperti, message);
     },
   },
 ];

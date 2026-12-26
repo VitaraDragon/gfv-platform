@@ -5,6 +5,7 @@
  */
 
 import { STATI_GUASTO_CHIUSI } from '../services/guasto-stati.js';
+import { fraseConteggio } from '../../shared/js/plurale-it.js';
 const TIPI_FLOTTA = ['automezzo', 'veicolo', 'furgone'];
 
 function isTipoFlottaBriefing(tipo) {
@@ -92,12 +93,44 @@ export function buildSottoScortaBriefingFromProdotti(prodottiDocsOrRows) {
  * @returns {string}
  */
 function resolveMacchinaNome(macchineList, macchinaId) {
-    if (!macchinaId) return 'Macchina';
+    if (!macchinaId) return '';
     const hit = (macchineList || []).find(function (m) {
         return m && m.id === macchinaId;
     });
     if (!hit) return String(macchinaId);
     return String(hit.nome || hit.codice || hit.id || macchinaId).trim() || String(macchinaId);
+}
+
+function isSegnalazioneGenericaBriefing(g) {
+    const tipo = String((g && g.tipoGuasto) || '').trim().toLowerCase();
+    const componente = String((g && g.componenteGuasto) || '').trim().toLowerCase();
+    return tipo === 'generico' || componente === 'generico';
+}
+
+/**
+ * Allineato a functions/tony-guasti-context.js: macchinaId, attrezzoId, entrambi.
+ * @param {object} g
+ * @param {Array<{ id?: string, nome?: string, codice?: string }>} macchineList
+ * @returns {string}
+ */
+function resolveMezzoGuastoBriefing(g, macchineList) {
+    const macchinaId = g && g.macchinaId != null ? String(g.macchinaId).trim() : '';
+    const attrezzoId = g && g.attrezzoId != null ? String(g.attrezzoId).trim() : '';
+    const componente = String((g && g.componenteGuasto) || '').trim().toLowerCase();
+    const macchinaNome = (g && g.macchina) || resolveMacchinaNome(macchineList, macchinaId);
+    const attrezzoNome = resolveMacchinaNome(macchineList, attrezzoId);
+    const entrambi = componente === 'entrambi' || (macchinaId && attrezzoId);
+    if (entrambi) {
+        const parti = [macchinaNome, attrezzoNome].filter(Boolean);
+        return parti.join(' + ') || 'Mezzo';
+    }
+    if (componente === 'attrezzo' || (!macchinaId && attrezzoId)) {
+        return attrezzoNome || macchinaNome || 'Attrezzo';
+    }
+    if (componente === 'trattore' || macchinaId) {
+        return macchinaNome || 'Trattore';
+    }
+    return macchinaNome || attrezzoNome || 'Mezzo';
 }
 
 /**
@@ -112,6 +145,7 @@ export function buildGuastiApertiBriefingFromGuasti(guastiDocsOrRows, macchineLi
         if (!g) return;
         const stato = String(g.stato || '').toLowerCase();
         if (STATI_GUASTO_CHIUSI.indexOf(stato) >= 0) return;
+        if (isSegnalazioneGenericaBriefing(g)) return;
         aperti.push(g);
     });
 
@@ -120,14 +154,9 @@ export function buildGuastiApertiBriefingFromGuasti(guastiDocsOrRows, macchineLi
     }
 
     const lines = aperti.slice(0, 6).map(function (g) {
-        if (String(g.tipoGuasto || '').toLowerCase() === 'generico') {
-            const titolo = String(g.tipoProblema || 'Segnalazione').trim();
-            const where = String(g.ubicazione || '').trim();
-            return where ? titolo + ' (' + where + ')' : titolo;
-        }
-        const mac = g.macchina || resolveMacchinaNome(macchineList, g.macchinaId);
+        const mac = resolveMezzoGuastoBriefing(g, macchineList);
         const gr = g.gravita ? ' (' + String(g.gravita) + ')' : '';
-        return String(mac || 'Macchina') + gr;
+        return String(mac || 'Mezzo') + gr;
     });
 
     var text =
@@ -225,8 +254,8 @@ export function buildScadenzeUrgentiBriefingFromMacchine(macchineDocsOrRows) {
     return {
         count: items.length,
         summaryScadenze:
-            items.length +
-            ' scadenze urgenti sui mezzi: ' +
+            fraseConteggio(items.length, 'scadenza urgente sui mezzi', 'scadenze urgenti sui mezzi') +
+            ': ' +
             shown.join('; ') +
             more +
             '.',

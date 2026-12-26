@@ -123,20 +123,79 @@ function arricchisciGuastiAperti(guasti, macchine) {
   return (Array.isArray(guasti) ? guasti : []).map((g) => arricchisciGuastoAperto(g, macchine));
 }
 
-function selezionaGuastiAperti(guasti) {
-  return (Array.isArray(guasti) ? guasti : []).filter((g) => g && isGuastoAperto(g.stato));
+function isSegnalazioneGenericaGuasto(guasto) {
+  const g = guasto || {};
+  const tipo = String(g.tipoGuasto || "").trim().toLowerCase();
+  const componente = String(g.componenteGuasto || "").trim().toLowerCase();
+  return tipo === "generico" || componente === "generico";
 }
 
-function formatGuastiAperti(guasti) {
-  const list = Array.isArray(guasti) ? guasti : [];
-  if (list.length === 0) return "Non risultano guasti aperti nel parco macchine.";
+function normalizeGuastiMsg(text) {
+  return String(text || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[''`´’]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Distingue la domanda: macchine/mezzi/attrezzi, segnalazioni generiche di terreno, oppure tutte.
+ * @param {string} [message]
+ * @returns {"macchine"|"generici"|"tutti"}
+ */
+function filtroGuastiDaMessaggio(message) {
+  const m = normalizeGuastiMsg(message);
+  if (!m) return "macchine";
+  const chiedeTutte =
+    /\b(tutte le segnalazioni|tutti i guasti e le segnalazioni|tutte le segnalazioni aperte)\b/.test(m) ||
+    (/\bsegnalazion/.test(m) && /\b(tutte|tutti)\b/.test(m));
+  if (chiedeTutte) return "tutti";
+  const chiedeGeneriche =
+    /\bsegnalazion[ei]\s+generic/.test(m) ||
+    /\b(generic[oaie]|di terreno|sul terreno|dei terreni|del terreno)\b/.test(m);
+  const chiedeMacchine = /\b(macchin|mezz|attrez|trattor|parco macchine|officina)\b/.test(m);
+  if (chiedeGeneriche && !chiedeMacchine) return "generici";
+  return "macchine";
+}
+
+function selezionaGuastiAperti(guasti, filtro) {
+  const modo = filtro === "generici" || filtro === "tutti" ? filtro : "macchine";
+  return (Array.isArray(guasti) ? guasti : []).filter((g) => {
+    if (!g || !isGuastoAperto(g.stato)) return false;
+    const generico = isSegnalazioneGenericaGuasto(g);
+    if (modo === "tutti") return true;
+    if (modo === "generici") return generico;
+    return !generico;
+  });
+}
+
+function formatGuastiAperti(guasti, message) {
+  const filtro = filtroGuastiDaMessaggio(message);
+  const list = selezionaGuastiAperti(guasti, filtro);
+  if (list.length === 0) {
+    if (filtro === "generici") return "Non risultano segnalazioni generiche aperte.";
+    if (filtro === "tutti") return "Non risultano segnalazioni aperte.";
+    return "Non risultano guasti aperti nel parco macchine.";
+  }
   const n = list.length;
   const lines = list.slice(0, 5).map((g) => {
-    const mezzo = (g && (g.mezzoLabel || g.macchinaNome || g.macchina || g.nome)) || "Mezzo";
+    if (isSegnalazioneGenericaGuasto(g)) {
+      return (g && (g.mezzoLabel || testoGenericoGuasto(g))) || "Segnalazione generica";
+    }
+    const mezzo = (g && (g.mezzoLabel || g.attrezzoNome || g.macchinaNome || g.macchina || g.nome)) || "Mezzo";
     const gr = g && g.gravita ? ` (${g.gravita})` : "";
     return `${mezzo}${gr}`;
   });
-  let text = n === 1 ? "C'è 1 guasto aperto" : `Ci sono ${n} guasti aperti`;
+  let text;
+  if (filtro === "generici") {
+    text = n === 1 ? "C'è 1 segnalazione generica aperta" : `Ci sono ${n} segnalazioni generiche aperte`;
+  } else if (filtro === "tutti") {
+    text = n === 1 ? "C'è 1 segnalazione aperta" : `Ci sono ${n} segnalazioni aperte`;
+  } else {
+    text = n === 1 ? "C'è 1 guasto aperto" : `Ci sono ${n} guasti aperti`;
+  }
   text += ": " + lines.join("; ");
   if (n > 5) text += `; e altri ${n - 5}.`;
   else text += ".";
@@ -153,6 +212,8 @@ module.exports = {
   risolviMezzoGuasto,
   arricchisciGuastoAperto,
   arricchisciGuastiAperti,
+  isSegnalazioneGenericaGuasto,
+  filtroGuastiDaMessaggio,
   selezionaGuastiAperti,
   formatGuastiAperti,
 };
