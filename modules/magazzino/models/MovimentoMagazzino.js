@@ -62,6 +62,14 @@ export class MovimentoMagazzino extends Base {
     this.macchinaId = data.macchinaId ? String(data.macchinaId).trim() : null;
     /** carico_cisterna | pieno | null. Non è un tipo movimento. */
     this.origineCarburante = data.origineCarburante || null;
+    /**
+     * true: giacenza già aggiornata insieme al movimento.
+     * false: movimento orfano, la giacenza va ancora applicata.
+     * assente: movimento legacy, si considera già applicata.
+     */
+    this.giacenzaApplicata = data.giacenzaApplicata === false
+      ? false
+      : (data.giacenzaApplicata === true ? true : null);
   }
 
   /**
@@ -114,6 +122,9 @@ export class MovimentoMagazzino extends Base {
     const data = super.toFirestore();
     if (this.data instanceof Date) {
       data.data = dateToTimestamp(this.data);
+    }
+    if (this.giacenzaApplicata !== true && this.giacenzaApplicata !== false) {
+      delete data.giacenzaApplicata;
     }
     return data;
   }
