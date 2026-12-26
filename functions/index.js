@@ -80,6 +80,9 @@ const {
   oggiIsoRoma,
   buildRiepilogoLavoriOreGiorno,
   fetchOreOperaiTenant,
+  unisciLavoriPerId,
+  elencaLavoriSospesiAperti,
+  STATI_SOSPESI_NOTI,
 } = require("./tony-riepilogo-lavori-ore-giorno");
 const {
   filterAziendaByModuliAttivi,
@@ -340,6 +343,32 @@ async function getCollectionLight(tenantId, collectionName, fields, limit = 100)
 async function getGuastiAperti(tenantId, limit = 50) {
   const all = await getCollectionLight(tenantId, "guasti", GUASTI_CAMPI_TONY, limit);
   return selezionaGuastiAperti(all);
+}
+
+const LAVORI_CAMPI_TONY = [
+  "nome",
+  "clienteId",
+  "stato",
+  "dataInizio",
+  "dataFine",
+  "completatoIl",
+  "approvatoIl",
+  "sospensioneCausa",
+  "standbyCausa",
+  "tipoLavoro",
+];
+
+async function getLavoriSospesiAperti(tenantId) {
+  const ref = db.collection("tenants").doc(tenantId).collection("lavori");
+  const snap = await ref.where("stato", "in", STATI_SOSPESI_NOTI).get();
+  return snap.docs.map((d) => {
+    const data = d.data() || {};
+    const out = { id: d.id };
+    LAVORI_CAMPI_TONY.forEach((f) => {
+      if (data[f] != null) out[f] = data[f];
+    });
+    return out;
+  });
 }
 
 /** Ultimi movimenti magazzino (collection `movimentiMagazzino`), più recenti per campo `data`. */
@@ -683,14 +712,15 @@ async function buildContextAziendaTier(tenantId, tierMax) {
     );
   }
   if (tierNum >= 2) {
-    jobKeys.push("clienti", "poderi", "colture", "categorie", "tipiLavoro", "lavoriRaw", "preventivi", "tariffe");
+    jobKeys.push("clienti", "poderi", "colture", "categorie", "tipiLavoro", "lavoriRaw", "lavoriSospesiRaw", "preventivi", "tariffe");
     fetchJobs.push(
       getCollectionLight(tenantId, "clienti", ["id", "ragioneSociale", "stato", "totaleLavori"], 100),
       getCollectionLight(tenantId, "poderi", ["nome"], 100),
       getCollectionLight(tenantId, "colture", ["nome", "categoriaId"], 100),
       getCollectionLight(tenantId, "categorie", ["nome", "codice", "applicabileA"], 50),
       getCollectionLight(tenantId, "tipiLavoro", ["nome", "categoriaId", "sottocategoriaId"], 150),
-      getCollectionLight(tenantId, "lavori", ["clienteId", "stato", "dataInizio", "dataFine", "completatoIl", "approvatoIl"], 500),
+      getCollectionLight(tenantId, "lavori", LAVORI_CAMPI_TONY, 500),
+      getLavoriSospesiAperti(tenantId),
       getCollectionLight(tenantId, "preventivi", ["id", "numero", "clienteId", "stato", "tipoLavoro", "coltura"], 200),
       getCollectionLight(tenantId, "tariffe", ["id", "tipoLavoro", "coltura", "categoriaColturaId", "tipoCampo", "tariffaBase", "coefficiente", "attiva"], 200)
     );
@@ -714,9 +744,11 @@ async function buildContextAziendaTier(tenantId, tierMax) {
   const assembled = assembleContextAziendaFromParts(parts);
   if (tierNum >= 2) {
     try {
-      const oreRighe = await fetchOreOperaiTenant(db, tenantId, parts.lavoriRaw || []);
+      const lavoriTutti = unisciLavoriPerId([parts.lavoriRaw || [], parts.lavoriSospesiRaw || []]);
+      assembled.lavoriSospesiAperti = elencaLavoriSospesiAperti(lavoriTutti);
+      const oreRighe = await fetchOreOperaiTenant(db, tenantId, lavoriTutti);
       assembled.riepilogoLavoriOreGiorno = buildRiepilogoLavoriOreGiorno(
-        parts.lavoriRaw || [],
+        lavoriTutti,
         oreRighe,
         oggiIsoRoma()
       );
@@ -1268,12 +1300,14 @@ function sanitizeContextForTonyField(ctx) {
     out.page.currentTableData = {
       pageType: "lavori",
       summary: ct.summary || "",
-      items: items.slice(0, 50).map((it) => ({
+      items: items.map((it) => ({
         id: it.id,
         stato: it.stato,
         nome: it.nome || it.titolo,
         terreno: it.terreno,
         tipoLavoro: it.tipoLavoro,
+        sospensioneCausa: it.sospensioneCausa || it.standbyCausa || null,
+        tipoSospensione: it.tipoSospensione || null,
       })),
     };
   }
@@ -3232,7 +3266,7 @@ async function handleTonyAskRequest(request, streamOpts) {
       }
       if (ctxFinal.azienda && ctxFinal.azienda.riepilogoLavoriOreGiorno) {
         extraBlocks +=
-          "Per lavori e ore di oggi usa azienda.riepilogoLavoriOreGiorno: lavoriOggi {attivi, sospesi, completati, totale} e oreOggi {validate, daValidare, totale}. Sabato e domenica contano come giorni di lavoro. Distingui ore validate e ore da validare.\n";
+          "Per lavori e ore di oggi usa azienda.riepilogoLavoriOreGiorno: lavoriOggi {attivi, sospesi, sospesiSemplici, sospesiPerAssenza, rinviati, completati, totale, sospesiAperti} e oreOggi {validate, daValidare, totale}. Sabato e domenica contano come giorni di lavoro. Distingui ore validate e ore da validare. Distingui i sospesi per assenza dai semplicemente sospesi e dai rinviati. I lavori ancora sospesi aperti nei giorni precedenti stanno in azienda.lavoriSospesiAperti e in lavoriOggi.sospesiAperti: elencali tutti, senza saltarne nessuno.\n";
       }
       if (isTonyLavoroCreationIntent(message, ctxFinal)) {
         extraBlocks +=

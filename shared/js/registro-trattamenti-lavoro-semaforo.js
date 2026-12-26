@@ -17,7 +17,9 @@ import {
   componiMiscelaDalForm,
   elMiscela,
   idMiscela,
-  tipoLavoroETrattamento
+  tipoLavoroETrattamento,
+  tipoLavoroConMiscela,
+  aggiornaAnteprimaMiscelaDalForm
 } from './registro-trattamenti-lavoro.js';
 import { testoDoseDaEtichetta, valutaTrattamentoPianificato } from './semaforo-etichetta-pianificazione.js';
 import { NOTA_PASSAGGIO_NON_REGISTRATO } from './registro-trattamenti.js';
@@ -442,6 +444,11 @@ export function collegaSemaforoPianificazione(leggiContesto, opzioni = {}) {
   const suEvento = (evento) => {
     const id = evento && evento.target && evento.target.id;
     if (campiCheNonRicalcolano().has(id)) return;
+    if (tipoLavoroConMiscela(nomeTipoLavoro())) aggiornaAnteprimaMiscelaDalForm();
+    else {
+      const anteprima = elMiscela('anteprima');
+      if (anteprima) anteprima.textContent = '';
+    }
     programmaSemaforo(false);
   };
   form.addEventListener('input', suEvento);
@@ -451,4 +458,5 @@ export function collegaSemaforoPianificazione(leggiContesto, opzioni = {}) {
     if (!nodo || !nodo.closest) return;
     if (nodo.closest('#' + idMiscela('btnAggiungi') + ', .miscela-togli')) programmaSemaforo(false);
   });
+  aggiornaAnteprimaMiscelaDalForm();
 }

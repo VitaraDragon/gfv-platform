@@ -392,6 +392,11 @@ describe('ore macchina di default', () => {
       operaioId: 'op1',
       moduli: ['manodopera'],
     })).toBeNull();
+    expect(mezzoDaLavoroPerSegnaturaOre({
+      lavoro: { macchinaId: 'tr1', caposquadraId: 'capo1' },
+      operaioId: 'capo1',
+      moduli: ['parcoMacchine'],
+    })).toEqual({ macchinaId: 'tr1', attrezzoId: null, oreMacchina: null });
   });
 
   it('validazione: ripiego sul lavoro solo per l’operatore macchina', () => {

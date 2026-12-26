@@ -15,6 +15,8 @@ import {
   scriviMiscelaNelForm,
   testoAnteprimaMiscela,
   tipoLavoroETrattamento,
+  tipoLavoroEConcimazione,
+  tipoLavoroConMiscela,
   usaFormMiscela
 } from '../../shared/js/registro-trattamenti-lavoro.js';
 import {
@@ -194,14 +196,16 @@ export async function miscelaAttivitaPerSalvataggio({
   if (lavoroId) {
     return { annullato: false, conserva: true, miscela: undefined, avvisi: [], conformita: null, confermatoIl: null, sezioneAttiva: false };
   }
-  if (!(await isModuloTrattamentiAttivoAsync())) {
-    return { annullato: false, conserva: true, miscela: undefined, avvisi: [], conformita: null, confermatoIl: null, sezioneAttiva: false };
-  }
   usaFormMiscela(idsDiario());
   const sel = document.getElementById('attivita-tipo-lavoro-gerarchico');
   const nomeTipo = sel && sel.selectedIndex >= 0 ? (sel.options[sel.selectedIndex].text || sel.value || '') : '';
+  const eConcimazione = tipoLavoroEConcimazione(nomeTipo) || tipoLavoroEConcimazione(tipoLavoro);
   const eTrattamento = tipoLavoroETrattamento(nomeTipo) || tipoLavoroETrattamento(tipoLavoro);
-  if (!eTrattamento) {
+  const conMiscela = tipoLavoroConMiscela(nomeTipo) || tipoLavoroConMiscela(tipoLavoro);
+  if (!(await isModuloTrattamentiAttivoAsync()) && !eConcimazione) {
+    return { annullato: false, conserva: true, miscela: undefined, avvisi: [], conformita: null, confermatoIl: null, sezioneAttiva: false };
+  }
+  if (!conMiscela) {
     return { annullato: false, miscela: null, avvisi: [], conformita: null, confermatoIl: null, sezioneAttiva: true };
   }
   const {
@@ -219,6 +223,11 @@ export async function miscelaAttivitaPerSalvataggio({
   const macchine = (window.attivitaState && window.attivitaState.macchineList) || [];
   const attrezzo = macchine.find((a) => a && a.id === attrezzoId) || null;
   const miscela = componiMiscelaDalForm(Number.isFinite(ettari) ? ettari : null, attrezzo);
+  const anteprimaSubito = document.getElementById('attivita-miscela-anteprima');
+  if (anteprimaSubito) anteprimaSubito.textContent = testoAnteprimaMiscela(miscela);
+  if (!eTrattamento) {
+    return { annullato: false, miscela, avvisi: [], conformita: null, confermatoIl: null, sezioneAttiva: true };
+  }
   let precedenti = [];
   let specie = null;
   try {

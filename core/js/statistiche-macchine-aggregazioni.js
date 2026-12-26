@@ -113,10 +113,11 @@ export function collectOreValidateFiltrate(bundle, periodo = {}, terrenoById = n
             const oreDocs = entry?.oreDocs || [];
             for (const oraDoc of oreDocs) {
                 try {
-                    const ora = typeof oraDoc?.data === 'function' ? oraDoc.data() : (oraDoc || {});
-                    if (String(ora.stato || '') !== 'validate') continue;
-                    if (!oraMatchesPeriodo(ora, periodo)) continue;
-                    if (!lavoroMatchesTerrenoTipo(lavoro, periodo, ora)) continue;
+                    const oraRaw = typeof oraDoc?.data === 'function' ? oraDoc.data() : (oraDoc || {});
+                    if (String(oraRaw.stato || '') !== 'validate') continue;
+                    if (!oraMatchesPeriodo(oraRaw, periodo)) continue;
+                    if (!lavoroMatchesTerrenoTipo(lavoro, periodo, oraRaw)) continue;
+                    const ora = withMezzoOreMacchina(oraRaw, lavoro);
                     rows.push({ lavoroId: String(lavoroId), lavoro, ora });
                 } catch (_) {
                     // scarta solo questa riga

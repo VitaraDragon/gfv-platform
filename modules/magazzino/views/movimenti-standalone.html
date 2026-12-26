@@ -260,6 +260,7 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
         import * as CarburanteMovimento from '../lib/carburante-movimento.js';
         import { etichettaAttivitaMovimento, etichettaLavoroMovimento } from '../../../shared/js/magazzino-etichette.js';
         import { isMovimentoPrezzoInAttesa } from '../../../core/js/tony/document-register.js';
+        import { formatPrezzoCell, formatPrezzoTotaleCell } from '../lib/movimento-prezzo-celle.js';
 
         window.GFVCarburanteMovimento = CarburanteMovimento;
 
@@ -292,17 +293,8 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
             return s || '-';
         }
 
-        function formatPrezzoCell(prezzo) {
-            if (prezzo === undefined || prezzo === null || prezzo === '') return '-';
-            const n = Number(prezzo);
-            return Number.isFinite(n) ? n.toFixed(2) : '-';
-        }
-
-        function formatPrezzoTotaleCell(prezzo, quantita) {
-            const pu = Number(prezzo);
-            const q = Number(quantita);
-            if (!Number.isFinite(pu) || !Number.isFinite(q)) return '-';
-            return (pu * q).toFixed(2);
+        function prodottoAnagMovimento(prodottoId) {
+            return prodotti.find(function (p) { return p.id === prodottoId; }) || null;
         }
 
         onAuthStateChanged(auth, async (user) => {
@@ -884,8 +876,8 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
                                 <td>${escapeHtml(formatQuantita(m.quantita, getProdottoUnita(m.prodottoId) || '', '-'))}</td>
                                 ${showMezzo ? `<td>${escapeHtml(getMacchinaNome(m.macchinaId))}</td>` : ''}
                                 <td>${escapeHtml((m.confezione || '').substring(0, 25))}${(m.confezione || '').length > 25 ? '...' : ''}</td>
-                                <td>${formatPrezzoCell(m.prezzoUnitario)}</td>
-                                <td>${formatPrezzoTotaleCell(m.prezzoUnitario, m.quantita)}</td>
+                                <td>${formatPrezzoCell(m.prezzoUnitario, prodottoAnagMovimento(m.prodottoId))}</td>
+                                <td>${formatPrezzoTotaleCell(m.prezzoUnitario, m.quantita, prodottoAnagMovimento(m.prodottoId))}</td>
                                 <td>${escapeHtml(getLavoroNome(m.lavoroId))}</td>
                                 <td>${escapeHtml(getAttivitaLabel(m.attivitaId))}</td>
                                 <td>${escapeHtml((m.note || '').substring(0, 30))}${(m.note || '').length > 30 ? '...' : ''}</td>

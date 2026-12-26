@@ -6,7 +6,7 @@
  * @module modules/report/services/report-macchine-shared
  */
 
-import { mezzoDaLavoroInValidazione } from '../../../core/services/ore-operai-logic.js';
+import { mezzoDaLavoroInValidazione, oreMacchinaEffettive } from '../../../core/services/ore-operai-logic.js';
 import { tariffaMacchinaAllaData } from '../../../core/services/tariffa-macchina.js';
 import { euro } from './report-economici-aggregate.js';
 
@@ -46,8 +46,22 @@ export function withMezzoOreMacchina(ora, lavoro) {
   return {
     ...ora,
     macchinaId: mezzo.macchinaId,
-    attrezzoId: mezzo.attrezzoId
+    attrezzoId: mezzo.attrezzoId,
+    oreMacchina: oreMacchinaEffettive(
+      { ...ora, macchinaId: mezzo.macchinaId, attrezzoId: mezzo.attrezzoId },
+      lavoro
+    )
   };
+}
+
+/**
+ * Copia della riga con mezzo e ore macchina effettive (fallback ore nette).
+ * @param {object|null|undefined} ora
+ * @param {object|null|undefined} [lavoro]
+ * @returns {object|null|undefined}
+ */
+export function oraConOreMacchinaEffettive(ora, lavoro) {
+  return withMezzoOreMacchina(ora, lavoro);
 }
 
 /**

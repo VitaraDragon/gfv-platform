@@ -5,7 +5,11 @@
  */
 
 import { isGuastoAttivo } from './guasto-stati.js';
-import { normalizzaStatoMacchina, statoMacchinaDopoSegnalazione } from './macchina-stati.js';
+import {
+  normalizzaStatoMacchina,
+  statoMacchinaDopoSegnalazione,
+  statoMacchinaBloccaLiberazione
+} from './macchina-stati.js';
 
 export { statoMacchinaDopoSegnalazione };
 
@@ -197,6 +201,36 @@ export function ordinaGuastiPerSegnalazione(lista, now = Date.now()) {
 
 function gravitaGuasto(guasto) {
   return testo(guasto && guasto.gravita).toLowerCase();
+}
+
+/**
+ * Stato da mostrare in elenco: un guasto aperto non può lasciare il mezzo «Disponibile».
+ * @param {unknown} statoSalvato
+ * @param {Array<object>|null|undefined} guasti
+ * @param {string} mezzoId
+ * @returns {string}
+ */
+export function statoMacchinaMostrato(statoSalvato, guasti, mezzoId) {
+  const attuale = normalizzaStatoMacchina(statoSalvato);
+  if (attuale === 'dismesso') return 'dismesso';
+  const daGuasti = statoDaGuastiAttiviResidui(guasti, mezzoId);
+  if (daGuasti) {
+    if (attuale === 'guasto' || daGuasti === 'guasto') return 'guasto';
+    return daGuasti;
+  }
+  return attuale || String(statoSalvato == null ? '' : statoSalvato);
+}
+
+/**
+ * True se chiudere un lavoro o liberare il mezzo non deve rimetterlo disponibile.
+ * @param {unknown} stato
+ * @param {Array<object>|null|undefined} guasti
+ * @param {string} mezzoId
+ * @returns {boolean}
+ */
+export function macchinaBloccataDaGuastoOStato(stato, guasti, mezzoId) {
+  if (statoMacchinaBloccaLiberazione(stato)) return true;
+  return !!statoDaGuastiAttiviResidui(guasti, mezzoId);
 }
 
 /**

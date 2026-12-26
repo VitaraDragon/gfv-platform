@@ -45,3 +45,34 @@ export function messaggioScaricoMagazzinoNonRiuscito(esito, scaricoErr) {
   const causa = causaScaricoMagazzinoNonRiuscito(esito && esito.motivo, scaricoErr);
   return 'Lavoro completato, ma lo scarico automatico dal magazzino non è riuscito: ' + causa + '. Controlla i movimenti.';
 }
+
+/**
+ * @param {Array<{ nome?: string, giacenza?: number, unita?: string, sottoZero?: boolean, sottoScorta?: boolean }>|null|undefined} prodotti
+ * @returns {string}
+ */
+export function messaggioGiacenzaDopoScaricoAutomatico(prodotti) {
+  const lista = Array.isArray(prodotti) ? prodotti.filter(Boolean) : [];
+  if (!lista.length) return '';
+  const pezzi = lista.map((p) => {
+    const nome = String(p.nome || 'prodotto').trim() || 'prodotto';
+    const q = p.giacenza != null && Number.isFinite(Number(p.giacenza))
+      ? String(p.giacenza).replace('.', ',')
+      : '?';
+    const unita = String(p.unita || '').trim();
+    const valore = unita ? q + ' ' + unita : q;
+    if (p.sottoZero) return nome + ' è andato sotto zero (ora ' + valore + ')';
+    return nome + ' è sotto scorta (ora ' + valore + ')';
+  });
+  return 'Attenzione in magazzino: ' + pezzi.join('; ') + '. Controlla le giacenze.';
+}
+
+/**
+ * @param {number} quanti
+ * @returns {string}
+ */
+export function messaggioStornoScaricoRiapertura(quanti) {
+  const n = Number(quanti) || 0;
+  if (n <= 0) return 'Lavoro riaperto. Non c’erano movimenti di magazzino da stornare.';
+  if (n === 1) return 'Lavoro riaperto: ho stornato 1 movimento di magazzino e ripristinato la giacenza.';
+  return 'Lavoro riaperto: ho stornato ' + n + ' movimenti di magazzino e ripristinato le giacenze.';
+}

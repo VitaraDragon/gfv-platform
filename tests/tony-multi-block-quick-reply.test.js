@@ -58,6 +58,27 @@ describe('tryTonyMultiBlockQuickReply', () => {
     expect(hit.text).toMatch(/scort|Concime/i);
   });
 
+  it('giacenze e sotto scorta non attivano il blocco meteo', async () => {
+    const hit = await tryTonyMultiBlockQuickReply({
+      message: 'Che giacenza ho per Gasolio Agricolo e quali prodotti sono sotto scorta?',
+      ctx: {
+        ...ctxMulti,
+        azienda: {
+          ...ctxMulti.azienda,
+          meteo: { disponibile: false, moduloMeteoAttivo: false },
+          prodotti: [{ id: 'p1', nome: 'Gasolio Agricolo', giacenza: 40, unitaMisura: 'L', attivo: true }],
+        },
+      },
+      meteoFns: {},
+    });
+    if (hit) {
+      expect(hit.text).not.toMatch(/modulo Meteo/i);
+      expect(hit.text).toMatch(/Gasolio Agricolo|giacenz|scorta/i);
+    } else {
+      expect(hit).toBeNull();
+    }
+  });
+
   it('singolo dominio → null', async () => {
     const hit = await tryTonyMultiBlockQuickReply({
       message: 'quanto costa trinciatura?',

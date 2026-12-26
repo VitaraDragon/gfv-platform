@@ -5,6 +5,14 @@
 
 const TZ_ROMA = "Europe/Rome";
 
+const STATI_SOSPESI_NOTI = Object.freeze([
+  "sospeso",
+  "in_standby",
+  "rinviato",
+  "sospeso_per_assenza",
+  "sospeso_maltempo",
+]);
+
 function oggiIsoRoma(now) {
   const d = now instanceof Date ? now : new Date();
   return new Intl.DateTimeFormat("en-CA", {
@@ -40,28 +48,119 @@ function dataAIsoGiorno(val) {
   return oggiIsoRoma(d);
 }
 
+function statoLavoroNorm(lav) {
+  return String((lav && lav.stato) || "")
+    .toLowerCase()
+    .trim();
+}
+
+function causaSospensioneNorm(lav) {
+  return String((lav && (lav.sospensioneCausa || lav.standbyCausa)) || "")
+    .toLowerCase()
+    .trim();
+}
+
+function isStatoSospesoLike(stato) {
+  const s = String(stato || "")
+    .toLowerCase()
+    .trim();
+  return s.startsWith("sospeso") || s === "in_standby" || s === "rinviato";
+}
+
+/**
+ * @returns {"assenza"|"rinviato"|"sospeso"|null}
+ */
+function tipoSospensioneLavoro(lav) {
+  if (!lav) return null;
+  const stato = statoLavoroNorm(lav);
+  const causa = causaSospensioneNorm(lav);
+  if (!isStatoSospesoLike(stato)) return null;
+  if (
+    stato === "in_standby" ||
+    stato === "sospeso_per_assenza" ||
+    stato.includes("assenza") ||
+    causa.includes("assenza")
+  ) {
+    return "assenza";
+  }
+  if (stato === "rinviato" || stato === "sospeso_maltempo" || causa.startsWith("maltempo")) {
+    return "rinviato";
+  }
+  return "sospeso";
+}
+
+function lavoroDelGiorno(lav, giorno) {
+  const inizio = dataAIsoGiorno(lav.dataInizio);
+  const fine = dataAIsoGiorno(lav.dataFine || lav.completatoIl || lav.approvatoIl);
+  const stessoGiorno = !!(giorno && inizio === giorno);
+  const chiusoOggi = !!(giorno && fine === giorno);
+  return stessoGiorno || chiusoOggi;
+}
+
+function contaTipiSospensione(list) {
+  const out = { sospeso: 0, assenza: 0, rinviato: 0, totale: 0 };
+  (Array.isArray(list) ? list : []).forEach((lav) => {
+    const tipo = tipoSospensioneLavoro(lav);
+    if (!tipo) return;
+    out[tipo] += 1;
+    out.totale += 1;
+  });
+  return out;
+}
+
+function unisciLavoriPerId(liste) {
+  const map = new Map();
+  (Array.isArray(liste) ? liste : []).forEach((list) => {
+    (Array.isArray(list) ? list : []).forEach((lav) => {
+      if (!lav) return;
+      const id = lav.id != null ? String(lav.id) : "";
+      if (id) {
+        map.set(id, Object.assign({}, map.get(id) || {}, lav));
+      } else {
+        map.set("anon-" + map.size, lav);
+      }
+    });
+  });
+  return Array.from(map.values());
+}
+
 function contaLavoriGiorno(lavori, giornoIso) {
   const giorno = String(giornoIso || "").trim();
   let attivi = 0;
   let sospesi = 0;
+  let sospesiSemplici = 0;
+  let sospesiPerAssenza = 0;
+  let rinviati = 0;
   let completati = 0;
+  const aperti = [];
   (Array.isArray(lavori) ? lavori : []).forEach((lav) => {
     if (!lav) return;
-    const stato = String(lav.stato || "").toLowerCase();
-    const inizio = dataAIsoGiorno(lav.dataInizio);
-    const fine = dataAIsoGiorno(lav.dataFine || lav.completatoIl || lav.approvatoIl);
-    const stessoGiorno = !!(giorno && inizio === giorno);
-    const chiusoOggi = !!(giorno && fine === giorno);
-    if (!stessoGiorno && !chiusoOggi) return;
+    const tipoSosp = tipoSospensioneLavoro(lav);
+    if (tipoSosp) aperti.push(lav);
+    if (!lavoroDelGiorno(lav, giorno)) return;
+    const stato = statoLavoroNorm(lav);
     if (stato === "completato" || stato === "completato_da_approvare") completati += 1;
-    else if (stato === "sospeso" || stato === "in_standby" || stato === "rinviato") sospesi += 1;
-    else if (stato !== "annullato") attivi += 1;
+    else if (tipoSosp === "assenza") {
+      sospesiPerAssenza += 1;
+      sospesi += 1;
+    } else if (tipoSosp === "rinviato") {
+      rinviati += 1;
+      sospesi += 1;
+    } else if (tipoSosp === "sospeso") {
+      sospesiSemplici += 1;
+      sospesi += 1;
+    } else if (stato !== "annullato") attivi += 1;
   });
+  const sospesiAperti = contaTipiSospensione(aperti);
   return {
     attivi,
     sospesi,
+    sospesiSemplici,
+    sospesiPerAssenza,
+    rinviati,
     completati,
     totale: attivi + sospesi + completati,
+    sospesiAperti,
   };
 }
 
@@ -92,12 +191,37 @@ function sommaOreGiorno(righe, giornoIso) {
   };
 }
 
+function nomeLavoroElenco(lav) {
+  const nome = String((lav && (lav.nome || lav.titolo || lav.tipoLavoro)) || "").trim();
+  if (nome) return nome;
+  return lav && lav.id ? "lavoro " + lav.id : "lavoro senza nome";
+}
+
+function elencaLavoriSospesiAperti(lavori) {
+  return (Array.isArray(lavori) ? lavori : [])
+    .map((lav) => {
+      const tipo = tipoSospensioneLavoro(lav);
+      if (!tipo) return null;
+      return {
+        id: lav.id || null,
+        nome: nomeLavoroElenco(lav),
+        stato: lav.stato || "",
+        tipoSospensione: tipo,
+        sospensioneCausa: lav.sospensioneCausa || lav.standbyCausa || null,
+        dataInizio: dataAIsoGiorno(lav.dataInizio) || null,
+      };
+    })
+    .filter(Boolean);
+}
+
 function buildRiepilogoLavoriOreGiorno(lavori, oreRighe, giornoIso) {
   const giorno = String(giornoIso || oggiIsoRoma()).trim();
+  const lista = Array.isArray(lavori) ? lavori : [];
   return {
     giorno,
-    lavoriOggi: contaLavoriGiorno(lavori, giorno),
+    lavoriOggi: contaLavoriGiorno(lista, giorno),
     oreOggi: sommaOreGiorno(oreRighe, giorno),
+    lavoriSospesiAperti: elencaLavoriSospesiAperti(lista),
   };
 }
 
@@ -116,22 +240,78 @@ function joinPartiItaliane(list) {
   return list.slice(0, -1).join(", ") + " e " + list[list.length - 1];
 }
 
+function fraseConteggio(n, uno, molti) {
+  const x = Number(n || 0);
+  if (x <= 0) return "";
+  return x === 1 ? "1 " + uno : x + " " + molti;
+}
+
+function partiSospesi(conteggio, prefissoAperti) {
+  const c = conteggio || {};
+  const parti = [];
+  const semplici = Number(c.sospesiSemplici != null ? c.sospesiSemplici : c.sospeso || 0);
+  const assenza = Number(c.sospesiPerAssenza != null ? c.sospesiPerAssenza : c.assenza || 0);
+  const rinviati = Number(c.rinviati != null ? c.rinviati : c.rinviato || 0);
+  if (semplici > 0) parti.push(fraseConteggio(semplici, "sospeso", "sospesi"));
+  if (assenza > 0) parti.push(fraseConteggio(assenza, "sospeso per assenza", "sospesi per assenza"));
+  if (rinviati > 0) parti.push(fraseConteggio(rinviati, "rinviato", "rinviati"));
+  if (!parti.length && Number(c.sospesi || c.totale || 0) > 0) {
+    const n = Number(c.sospesi || c.totale || 0);
+    parti.push(fraseConteggio(n, "sospeso", "sospesi"));
+  }
+  if (prefissoAperti && parti.length) return parti;
+  return parti;
+}
+
 function fraseLavori(conteggio) {
   const c = conteggio || { attivi: 0, sospesi: 0, completati: 0, totale: 0 };
   const tot = Number(c.totale || 0);
-  if (tot <= 0) return "0 lavori";
+  const aperti = c.sospesiAperti || {};
+  const extraAperti = Math.max(0, Number(aperti.totale || 0) - Number(c.sospesi || 0));
+  if (tot <= 0 && extraAperti <= 0) return "0 lavori";
   const parti = [];
   if (c.attivi > 0) parti.push(c.attivi === 1 ? "1 attivo" : c.attivi + " attivi");
-  if (c.sospesi > 0) parti.push(c.sospesi === 1 ? "1 sospeso" : c.sospesi + " sospesi");
+  partiSospesi(c).forEach((p) => parti.push(p));
   if (c.completati > 0) parti.push(c.completati === 1 ? "1 completato" : c.completati + " completati");
-  const testa = tot === 1 ? "1 lavoro" : tot + " lavori";
-  if (parti.length === 1 && tot === (c.attivi || c.sospesi || c.completati)) {
-    if (c.attivi === tot) return tot === 1 ? "1 lavoro attivo" : tot + " lavori attivi";
-    if (c.sospesi === tot) return tot === 1 ? "1 lavoro sospeso" : tot + " lavori sospesi";
-    if (c.completati === tot) return tot === 1 ? "1 lavoro completato" : tot + " lavori completati";
+  const testa = tot <= 0 ? "0 lavori di oggi" : tot === 1 ? "1 lavoro" : tot + " lavori";
+  let text;
+  if (tot > 0 && parti.length === 1 && tot === (c.attivi || c.sospesi || c.completati) && extraAperti <= 0) {
+    if (c.attivi === tot) text = tot === 1 ? "1 lavoro attivo" : tot + " lavori attivi";
+    else if (c.sospesi === tot && !c.sospesiPerAssenza && !c.rinviati) {
+      text = tot === 1 ? "1 lavoro sospeso" : tot + " lavori sospesi";
+    } else if (c.completati === tot) text = tot === 1 ? "1 lavoro completato" : tot + " lavori completati";
+    else text = testa + " (" + joinPartiItaliane(parti) + ")";
+  } else if (!parti.length) {
+    text = testa;
+  } else if (tot <= 0) {
+    text = testa;
+  } else {
+    text = testa + " (" + joinPartiItaliane(parti) + ")";
   }
-  if (!parti.length) return testa;
-  return testa + " (" + joinPartiItaliane(parti) + ")";
+  return text;
+}
+
+function fraseSospesiGiorniPrecedenti(conteggio) {
+  const c = conteggio || {};
+  const aperti = c.sospesiAperti || {};
+  const extraAperti = Math.max(0, Number(aperti.totale || 0) - Number(c.sospesi || 0));
+  if (extraAperti <= 0) return "";
+  const extraParti = [];
+  const extraAssenza = Math.max(0, Number(aperti.assenza || 0) - Number(c.sospesiPerAssenza || 0));
+  const extraSemplici = Math.max(0, Number(aperti.sospeso || 0) - Number(c.sospesiSemplici || 0));
+  const extraRinviati = Math.max(0, Number(aperti.rinviato || 0) - Number(c.rinviati || 0));
+  if (extraSemplici > 0) extraParti.push(fraseConteggio(extraSemplici, "sospeso", "sospesi"));
+  if (extraAssenza > 0) extraParti.push(fraseConteggio(extraAssenza, "sospeso per assenza", "sospesi per assenza"));
+  if (extraRinviati > 0) extraParti.push(fraseConteggio(extraRinviati, "rinviato", "rinviati"));
+  const extraTxt = extraParti.length ? joinPartiItaliane(extraParti) : extraAperti + " sospesi";
+  return (
+    " Restano aperti anche " +
+    extraAperti +
+    (extraAperti === 1 ? " lavoro sospeso" : " lavori sospesi") +
+    " dei giorni precedenti (" +
+    extraTxt +
+    ")."
+  );
 }
 
 function fraseOre(oreOggi, opts) {
@@ -148,11 +328,20 @@ function fraseOre(oreOggi, opts) {
     if (n <= 0) return "0 ore da validare";
     return formatOreItaliane(n) + (n === 1 ? " ora da validare" : " ore da validare");
   }
+  const v = Number(o.validate || 0);
+  const d = Number(o.daValidare || 0);
+  if (wantsValidate && wantsDaValidare) {
+    return (
+      formatOreItaliane(v) +
+      (v === 1 ? " ora validata" : " ore validate") +
+      " e " +
+      formatOreItaliane(d) +
+      (d === 1 ? " ora da validare" : " ore da validare")
+    );
+  }
   const tot = Number(o.totale || 0);
   if (tot <= 0) return "0 ore registrate";
   const base = formatOreItaliane(tot) + (tot === 1 ? " ora registrata" : " ore registrate");
-  const v = Number(o.validate || 0);
-  const d = Number(o.daValidare || 0);
   if (v <= 0 && d <= 0) return base;
   return (
     base +
@@ -223,7 +412,7 @@ function tonyWantsRiepilogoLavoriOreOggi(text, giornoIso) {
   if (!countLike) return null;
 
   const wantsDaValidare = /\bda\s+valid/.test(m) || /\bin\s+attesa\s+di\s+valid/.test(m);
-  const wantsValidate = /\bvalidat/.test(m) && !wantsDaValidare;
+  const wantsValidate = /\bvalidat/.test(m);
 
   return {
     wantsLavori,
@@ -231,6 +420,48 @@ function tonyWantsRiepilogoLavoriOreOggi(text, giornoIso) {
     wantsValidate,
     wantsDaValidare,
   };
+}
+
+function tonyWantsElencoLavoriSospesi(text) {
+  const m = normalizeIntentMsg(text);
+  if (!m) return false;
+  if (/\b(segna|registra|crea|nuovo|apri|portami|riprendi|ripresa)\b/.test(m)) return false;
+  const parlaSospesi = /\bsospes/.test(m) || /\bin\s+standby\b/.test(m) || /\brinvi/.test(m);
+  if (!parlaSospesi) return false;
+  if (/\b(quali|elenco|elenca|lista|quali sono)\b/.test(m)) return true;
+  if (/\bsospes[oi]\s+per\s+assenza\b/.test(m) && /\bsospes/.test(m)) return true;
+  if (/\bsemplicemente\s+sospes/.test(m)) return true;
+  return /\blavor/.test(m) && /\b(quali|elenco|elenca)\b/.test(m);
+}
+
+function formatElencoLavoriSospesiReply(elenco, message) {
+  const list = Array.isArray(elenco) ? elenco : [];
+  const assenza = list.filter((x) => x && x.tipoSospensione === "assenza");
+  const semplici = list.filter((x) => x && x.tipoSospensione === "sospeso");
+  const rinviati = list.filter((x) => x && x.tipoSospensione === "rinviato");
+  const m = normalizeIntentMsg(message);
+  const soloAssenza = /\bper\s+assenza\b/.test(m) && !/\bsemplicemente\s+sospes/.test(m) && !/\bquali semplicemente\b/.test(m);
+  const soloSemplici = /\bsemplicemente\s+sospes/.test(m) && !/\bper\s+assenza\b/.test(m);
+
+  function nomi(arr) {
+    return arr.map((x) => x.nome).filter(Boolean);
+  }
+
+  if (!list.length) return "Non risultano lavori sospesi aperti.";
+
+  const parti = [];
+  if (!soloSemplici) {
+    if (!assenza.length) parti.push("Nessun lavoro è sospeso per assenza.");
+    else parti.push("Sospesi per assenza: " + joinPartiItaliane(nomi(assenza)) + ".");
+  }
+  if (!soloAssenza) {
+    if (!semplici.length) parti.push("Nessun lavoro è semplicemente sospeso.");
+    else parti.push("Semplicemente sospesi: " + joinPartiItaliane(nomi(semplici)) + ".");
+  }
+  if (!soloAssenza && !soloSemplici && rinviati.length) {
+    parti.push("Rinviati: " + joinPartiItaliane(nomi(rinviati)) + ".");
+  }
+  return parti.join(" ");
 }
 
 function formatRiepilogoLavoriOreOggiReply(parsed, riepilogo) {
@@ -243,18 +474,23 @@ function formatRiepilogoLavoriOreOggiReply(parsed, riepilogo) {
   const ore = r.oreOggi || { validate: 0, daValidare: 0, totale: 0 };
   const totLav = Number(lavori.totale || 0);
   const totOre = Number(ore.totale || 0);
+  const extraSospesi = Math.max(
+    0,
+    Number((lavori.sospesiAperti && lavori.sospesiAperti.totale) || 0) - Number(lavori.sospesi || 0)
+  );
 
+  const extraFrase = wantsLavori ? fraseSospesiGiorniPrecedenti(lavori) : "";
   if (wantsLavori && wantsOre) {
-    if (totLav <= 0 && totOre <= 0) return "Oggi non risultano lavori né ore registrate.";
-    if (totLav <= 0) return "Oggi non risultano lavori e risultano " + fraseOre(ore, p) + ".";
+    if (totLav <= 0 && totOre <= 0 && extraSospesi <= 0) return "Oggi non risultano lavori né ore registrate.";
+    if (totLav <= 0 && extraSospesi <= 0) return "Oggi non risultano lavori e risultano " + fraseOre(ore, p) + ".";
     if (totOre <= 0 && !(p.wantsValidate || p.wantsDaValidare)) {
-      return "Oggi risultano " + fraseLavori(lavori) + " e 0 ore registrate.";
+      return ("Oggi risultano " + fraseLavori(lavori) + " e 0 ore registrate." + extraFrase).trim();
     }
-    return "Oggi risultano " + fraseLavori(lavori) + " e " + fraseOre(ore, p) + ".";
+    return ("Oggi risultano " + fraseLavori(lavori) + " e " + fraseOre(ore, p) + "." + extraFrase).trim();
   }
   if (wantsLavori) {
-    if (totLav <= 0) return "Oggi non risultano lavori.";
-    return "Oggi risultano " + fraseLavori(lavori) + ".";
+    if (totLav <= 0 && extraSospesi <= 0) return "Oggi non risultano lavori.";
+    return ("Oggi risultano " + fraseLavori(lavori) + "." + extraFrase).trim();
   }
   if (p.wantsValidate && !p.wantsDaValidare) {
     if (Number(ore.validate || 0) <= 0) return "Oggi non risultano ore validate.";
@@ -262,6 +498,9 @@ function formatRiepilogoLavoriOreOggiReply(parsed, riepilogo) {
   }
   if (p.wantsDaValidare && !p.wantsValidate) {
     if (Number(ore.daValidare || 0) <= 0) return "Oggi non risultano ore da validare.";
+    return "Oggi risultano " + fraseOre(ore, p) + ".";
+  }
+  if (p.wantsValidate && p.wantsDaValidare) {
     return "Oggi risultano " + fraseOre(ore, p) + ".";
   }
   if (totOre <= 0) return "Oggi non risultano ore registrate.";
@@ -299,12 +538,19 @@ async function fetchOreOperaiTenant(db, tenantId, lavori) {
 
 module.exports = {
   TZ_ROMA,
+  STATI_SOSPESI_NOTI,
   oggiIsoRoma,
   dataAIsoGiorno,
+  isStatoSospesoLike,
+  tipoSospensioneLavoro,
+  unisciLavoriPerId,
   contaLavoriGiorno,
   sommaOreGiorno,
+  elencaLavoriSospesiAperti,
   buildRiepilogoLavoriOreGiorno,
   tonyWantsRiepilogoLavoriOreOggi,
+  tonyWantsElencoLavoriSospesi,
+  formatElencoLavoriSospesiReply,
   formatRiepilogoLavoriOreOggiReply,
   fetchOreOperaiTenant,
 };

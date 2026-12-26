@@ -9,6 +9,7 @@
 import { dateLikeToLocalCalendarIso } from '../../../core/js/date-format-it.js';
 import { oraInPeriodoIso } from '../../../core/js/statistiche-ore-report.js';
 import { chiaveLavoroDiario, dataIsoFromAny } from './report-economici-aggregate.js';
+import { oreMacchinaEffettive } from '../../../core/services/ore-operai-logic.js';
 
 /**
  * @param {Date|string|*} start
@@ -105,7 +106,10 @@ export function buildChiaviDiarioDaOreValidate(lavori, oreByLavoroId, isoFrom, i
     const tipoLavoro = lav.tipoLavoro || '';
     const entry = map && lav.id != null ? map.get(String(lav.id)) : null;
     for (const oraDoc of (entry && entry.oreDocs) || []) {
-      const ora = normalizeOraDoc(oraDoc);
+      const oraRaw = normalizeOraDoc(oraDoc);
+      const ora = campoOre === 'oreMacchina'
+        ? { ...oraRaw, oreMacchina: oreMacchinaEffettive(oraRaw, lav) }
+        : oraRaw;
       if (!oraInPeriodoReport(ora, isoFrom, isoTo, { campoOre, stati: ['validate'] })) continue;
       const dataIso = dataIsoFromOra(ora);
       if (!dataIso) continue;

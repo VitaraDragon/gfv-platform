@@ -812,7 +812,7 @@
     function renderTables(data) {
       const byMezzo = sortRows(data.byMezzo, sortState.key, sortState.dir);
       if (!byMezzo.length) {
-        tablesHost.innerHTML = '<div class="alert alert-info">Nessuna ora macchina nel periodo selezionato</div>';
+        tablesHost.innerHTML = '<div class="alert alert-info">Nessuna ora macchina né pieno di carburante nel periodo selezionato</div>';
         if (mobileHost) mobileHost.innerHTML = '';
         return;
       }
@@ -886,7 +886,7 @@
       if (data.empty) {
         destroyCharts();
         kpiHost.innerHTML = '';
-        tablesHost.innerHTML = '<div class="alert alert-info">Nessuna ora macchina nel periodo selezionato</div>';
+        tablesHost.innerHTML = '<div class="alert alert-info">Nessuna ora macchina né pieno di carburante nel periodo selezionato</div>';
         if (mobileHost) mobileHost.innerHTML = '';
         notesBox.innerHTML = '';
         partialBanner.classList.add('hidden');
