@@ -501,11 +501,14 @@ export async function loadLavori(currentTenantId, db, lavoriList, hasParcoMacchi
         });
 
         if (typeof window !== 'undefined' && lavoriList.length > 0) {
-            const items = lavoriList.slice(0, 80).map((lav) => ({
+            window.__tonyLavoriListaCompleta = lavoriList;
+            const items = lavoriList.map((lav) => ({
                 id: lav.id,
                 nome: lav.nome || '-',
                 stato: lav.stato || '-',
-                tipoLavoro: lav.tipoLavoro || lav.tipoLavoroNome || '-'
+                tipoLavoro: lav.tipoLavoro || lav.tipoLavoroNome || '-',
+                sospensioneCausa: lav.sospensioneCausa || lav.standbyCausa || null,
+                standbyCausa: lav.standbyCausa || null
             }));
             window.currentTableData = Object.assign({}, window.currentTableData || {}, {
                 pageType: 'lavori',
@@ -2204,9 +2207,40 @@ export async function renderLavori(
             dataInizioItaliana: diIso ? formatIsoDateToItalianLong(diIso) : '-',
             caposquadra: caposquadra ? `${(caposquadra.nome || '').trim()} ${(caposquadra.cognome || '').trim()}`.trim() || '-' : '-',
             operaio: operaio ? `${(operaio.nome || '').trim()} ${(operaio.cognome || '').trim()}`.trim() || '-' : '-',
+            sospensioneCausa: lav.sospensioneCausa || lav.standbyCausa || null,
+            standbyCausa: lav.standbyCausa || null,
             severitaManodopera: sev.severita || null,
             problemaManodopera: sev.motivo || null
         };
+    });
+    const idsTony = new Set(itemsForTony.map((i) => i.id));
+    const listaCompletaTony = (typeof window !== 'undefined' && Array.isArray(window.__tonyLavoriListaCompleta))
+        ? window.__tonyLavoriListaCompleta
+        : [];
+    listaCompletaTony.forEach((lav) => {
+        if (!lav || idsTony.has(lav.id)) return;
+        const stato = String(lav.stato || '').toLowerCase();
+        const sospesoLike = stato.indexOf('sospeso') === 0 || stato === 'in_standby' || stato === 'rinviato';
+        if (!sospesoLike) return;
+        const terreno = trovaTerrenoPerId(terreniListToUse, lav.terrenoId);
+        const diIso = dateLikeToIsoDateString(lav.dataInizio);
+        itemsForTony.push({
+            id: lav.id,
+            nome: lav.nome || '-',
+            terreno: nomeTerrenoPerStorico(terreno, '-'),
+            stato: lav.stato || '-',
+            tipo: lav.clienteId ? 'conto_terzi' : 'interno',
+            tipoLavoro: lav.tipoLavoro || lav.tipoLavoroNome || lav.categoriaLavoroNome || '-',
+            dataInizio: diIso || '-',
+            dataInizioItaliana: diIso ? formatIsoDateToItalianLong(diIso) : '-',
+            caposquadra: '-',
+            operaio: '-',
+            sospensioneCausa: lav.sospensioneCausa || lav.standbyCausa || null,
+            standbyCausa: lav.standbyCausa || null,
+            severitaManodopera: null,
+            problemaManodopera: null
+        });
+        idsTony.add(lav.id);
     });
     const summaryParts = [];
     if (filteredLavoriList.length === 0) {

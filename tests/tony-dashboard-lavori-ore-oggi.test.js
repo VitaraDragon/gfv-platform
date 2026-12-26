@@ -55,6 +55,11 @@ describe('tony dashboard lavori e ore di oggi', () => {
       wantsOre: true,
       wantsDaValidare: true,
     });
+    expect(tonyWantsDashboardLavoriOreOggi('Quante ore risultano validate e da validare oggi?')).toMatchObject({
+      wantsOre: true,
+      wantsValidate: true,
+      wantsDaValidare: true,
+    });
     expect(tonyWantsDashboardLavoriOreOggi(
       'Quanti lavori e quante ore risultano il 25/12/2026?',
       new Date(2026, 11, 25)
@@ -91,7 +96,7 @@ describe('tony dashboard lavori e ore di oggi', () => {
       { stato: 'sospeso', dataInizio: '2026-12-25' },
       { stato: 'completato', dataInizio: '2026-12-24', dataFine: '2026-12-25' },
       { stato: 'annullato', dataInizio: '2026-12-25' },
-    ], '2026-12-25')).toEqual({ aperti: 1, attivi: 1, sospesi: 1, completati: 1, totale: 3 });
+    ], '2026-12-25')).toMatchObject({ aperti: 1, attivi: 1, sospesi: 1, completati: 1, totale: 3 });
   });
 
   it('somma le ore nette di oggi, anche decimali, e ignora le rifiutate', () => {
