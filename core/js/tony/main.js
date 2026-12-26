@@ -9321,14 +9321,18 @@ if (typeof window !== 'undefined') {
                 ? tonyWantsDashboardLavoriOreOggi(text)
                 : null;
             var areaChiesta = (!opts.proactive && onDashboardPage && onDashboardBriefing && !lavoriOreOggiChiesta)
-                ? tonyResolveDashboardAreaReply(tonyWantsDashboardArea(text), { tonyAdvancedActive: isTonyAdvancedActive })
+                ? tonyResolveDashboardAreaReply(tonyWantsDashboardArea(text), {
+                    tonyAdvancedActive: isTonyAdvancedActive,
+                    message: text,
+                    briefing: window.tonyGlobalBriefing
+                })
                 : null;
             if (areaChiesta) {
                 if (!window.tonyGlobalBriefing) {
                     tonyDeliverDashboardRiassunto('Sto ancora caricando il riepilogo dashboard. Riprova tra qualche secondo.', { fromVoice: opts.fromVoice });
                     return;
                 }
-                tonyDeliverDashboardRiassunto(buildDashboardAreaText(window.tonyGlobalBriefing, areaChiesta), { fromVoice: opts.fromVoice });
+                tonyDeliverDashboardRiassunto(buildDashboardAreaText(window.tonyGlobalBriefing, areaChiesta, text), { fromVoice: opts.fromVoice });
                 return;
             }
             var confirmRoute = (!opts.proactive) ? tonyResolveConfirmTurn(text, tonyConfirmRoutingOpts()) : { kind: 'none' };

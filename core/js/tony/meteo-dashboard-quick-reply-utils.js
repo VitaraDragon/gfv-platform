@@ -1,6 +1,11 @@
 /** Pure helpers — testabili senza Firebase. */
 
 import { isTonyMainDashboardPath } from './engine.js?v=2026-12-19c';
+import {
+  filtroStatoGuastiDaMessaggio,
+  tonyDashboardPuoRispondereGuastiInLocale,
+} from '../../../shared/js/filtro-guasti-tony.js';
+import { formatDashboardGuastiReply } from '../dashboard-tony-briefing-text.js';
 
 export function normalizeMeteoMsg(text) {
   return String(text || '')
@@ -180,7 +185,11 @@ export function tonyWantsDashboardArea(text) {
   }
   if (/\blavor/.test(m) && !/\bore\b/.test(m)) hits.push('lavori');
   if (/\bscaden/.test(m)) hits.push('scadenze');
-  if (/\bguast/.test(m)) hits.push('guasti');
+  if (/\bguast/.test(m)) {
+    var statoGuasti = filtroStatoGuastiDaMessaggio(raw);
+    if (statoGuasti === 'risolti' || statoGuasti === 'tutti') return null;
+    hits.push('guasti');
+  }
   if (/\baffitt/.test(m)) hits.push('affitti');
   if (/\bmeteo\b/.test(m) && !/\b(apri|portami)\b/.test(m)) hits.push('meteo');
   if (/\bassenz/.test(m)) hits.push('assenze');
@@ -202,6 +211,9 @@ export function tonyResolveDashboardAreaReply(area, opts) {
   if (!area) return null;
   var o = opts || {};
   if (area === 'meteo' && o.tonyAdvancedActive !== true) return null;
+  if (area === 'guasti' && o.message && !tonyDashboardPuoRispondereGuastiInLocale(o.message, o.briefing)) {
+    return null;
+  }
   return area;
 }
 
@@ -310,9 +322,10 @@ export function buildDashboardRiassuntoBreve(briefing, opts) {
  * Dettaglio di una sola area del briefing.
  * @param {object|null|undefined} briefing
  * @param {string} area
+ * @param {string} [message]
  * @returns {string}
  */
-export function buildDashboardAreaText(briefing, area) {
+export function buildDashboardAreaText(briefing, area, message) {
   var data = briefing || {};
   var a = String(area || '');
   if (a === 'magazzino') {
@@ -375,10 +388,8 @@ export function buildDashboardAreaText(briefing, area) {
     return sc || (scN === 1 ? 'C\'è 1 scadenza dei mezzi da controllare.' : 'Ci sono ' + scN + ' scadenze dei mezzi da controllare.');
   }
   if (a === 'guasti') {
-    var gN = briefingHasParco(data) ? Number(data.guastiAperti || 0) : 0;
-    if (gN <= 0) return 'Sui guasti oggi è tutto a posto.';
-    var gu = data.summaryGuasti ? String(data.summaryGuasti).trim() : '';
-    return gu || (gN === 1 ? 'C\'è 1 guasto aperto nel parco macchine.' : 'Ci sono ' + gN + ' guasti aperti nel parco macchine.');
+    if (!briefingHasParco(data)) return 'Sui guasti oggi è tutto a posto.';
+    return formatDashboardGuastiReply(data, message);
   }
   if (a === 'affitti') {
     var af = Number(data.affittiUrgenti || 0);

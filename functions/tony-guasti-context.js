@@ -144,8 +144,71 @@ function normalizeGuastiMsg(text) {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[''`´’]/g, "")
+    .replace(/-/g, " ")
+    .replace(/[?!.,;:]+/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+/**
+ * Allineato a shared/js/filtro-guasti-tony.js.
+ * @param {string} [message]
+ * @returns {"grave"|"non-grave"|"tutti"}
+ */
+function filtroGravitaGuastiDaMessaggio(message) {
+  const m = normalizeGuastiMsg(message);
+  if (!m) return "tutti";
+  if (/\bnon\s+grav[ei]\b/.test(m)) return "non-grave";
+  if (/\b(liev[ei]|piccol[oi]|non\s+bloccant[ei])\b/.test(m)) return "non-grave";
+  if (/\bgrav[ei]\b/.test(m) && !/\bnon\s+grav/.test(m)) return "grave";
+  if (/\bbloccant[ei]\b/.test(m) && !/\bnon\s+bloccant/.test(m)) return "grave";
+  if (/\bferm[oi]\b/.test(m) && !/\bnon\s+ferm/.test(m)) return "grave";
+  return "tutti";
+}
+
+/**
+ * @param {string} [message]
+ * @returns {"aperti"|"risolti"|"tutti"}
+ */
+function filtroStatoGuastiDaMessaggio(message) {
+  const m = normalizeGuastiMsg(message);
+  if (!m) return "aperti";
+  if (/\b(risolt[oi]|riparat[oi]|chius[oi])\b/.test(m)) return "risolti";
+  const haStatoAperto = /\b(apert[oi]|in corso|da riparare|da risolvere|attiv[oi]|adesso|ora)\b/.test(m);
+  if (/\btutti i guasti\b/.test(m) && !haStatoAperto) return "tutti";
+  return "aperti";
+}
+
+function gravitaGuastoSalvata(gravita) {
+  const g = String(gravita == null ? "" : gravita).trim().toLowerCase().replace(/_/g, "-");
+  if (g === "grave" || g === "alta" || g === "bloccante") return "grave";
+  if (g === "non-grave" || g === "non grave" || g === "lieve" || g === "bassa") return "non-grave";
+  return "";
+}
+
+function isGuastoRisolto(stato) {
+  const s = normalizzaStatoGuasto(stato);
+  return s === "risolto" || s === "riparato" || s === "chiuso";
+}
+
+function filtraGuastiPerGravitaEStato(guasti, filtri) {
+  const f = filtri || {};
+  const gravita = f.gravita === "grave" || f.gravita === "non-grave" ? f.gravita : "tutti";
+  const stato = f.stato === "risolti" || f.stato === "tutti" ? f.stato : "aperti";
+  return (Array.isArray(guasti) ? guasti : []).filter((g) => {
+    if (!g) return false;
+    if (stato === "aperti" && !isGuastoAperto(g.stato)) return false;
+    if (stato === "risolti" && !isGuastoRisolto(g.stato)) return false;
+    if (stato === "tutti" && normalizzaStatoGuasto(g.stato) === "annullato") return false;
+    if (gravita === "tutti") return true;
+    return gravitaGuastoSalvata(g.gravita) === gravita;
+  });
+}
+
+function etichettaFiltroGravita(filtroGravita, plurale) {
+  if (filtroGravita === "non-grave") return plurale ? "non gravi" : "non grave";
+  if (filtroGravita === "grave") return plurale ? "gravi" : "grave";
+  return "";
 }
 
 /**
@@ -179,13 +242,60 @@ function selezionaGuastiAperti(guasti, filtro) {
   });
 }
 
-function formatGuastiAperti(guasti, message) {
-  const filtro = filtroGuastiDaMessaggio(message);
-  const list = selezionaGuastiAperti(guasti, filtro);
+function selezionaGuastiPerTipo(guasti, filtroTipo) {
+  const modo = filtroTipo === "generici" || filtroTipo === "tutti" ? filtroTipo : "macchine";
+  return (Array.isArray(guasti) ? guasti : []).filter((g) => {
+    if (!g) return false;
+    const generico = isSegnalazioneGenericaGuasto(g);
+    if (modo === "tutti") return true;
+    if (modo === "generici") return generico;
+    return !generico;
+  });
+}
+
+function messaggioGuastiVuoto(filtroTipo, filtroGravita, filtroStato) {
+  if (filtroStato === "risolti") {
+    if (filtroGravita === "non-grave") return "Non risultano guasti non gravi risolti.";
+    if (filtroGravita === "grave") return "Non risultano guasti gravi risolti.";
+    return "Non risultano guasti risolti.";
+  }
+  if (filtroGravita === "non-grave") return "Non risultano guasti non gravi aperti.";
+  if (filtroGravita === "grave") return "Non risultano guasti gravi aperti.";
+  if (filtroTipo === "generici") return "Non risultano segnalazioni generiche aperte.";
+  if (filtroTipo === "tutti") return "Non risultano segnalazioni aperte.";
+  return "Non risultano guasti aperti nel parco macchine.";
+}
+
+function intestazioneGuasti(n, filtroTipo, filtroGravita, filtroStato) {
+  const gravS = etichettaFiltroGravita(filtroGravita, false);
+  const gravP = etichettaFiltroGravita(filtroGravita, true);
+  const gravTxtS = gravS ? " " + gravS : "";
+  const gravTxtP = gravP ? " " + gravP : "";
+  if (filtroStato === "risolti") {
+    return n === 1
+      ? "C'è 1 guasto" + gravTxtS + " risolto"
+      : "Ci sono " + n + " guasti" + gravTxtP + " risolti";
+  }
+  if (filtroTipo === "generici") {
+    return n === 1 ? "C'è 1 segnalazione generica aperta" : "Ci sono " + n + " segnalazioni generiche aperte";
+  }
+  if (filtroTipo === "tutti") {
+    return n === 1 ? "C'è 1 segnalazione aperta" : "Ci sono " + n + " segnalazioni aperte";
+  }
+  if (n === 1) return "C'è 1 guasto" + gravTxtS + " aperto";
+  return "Ci sono " + n + " guasti" + gravTxtP + " aperti";
+}
+
+function formatGuastiAperti(guasti, message, filtriOpt) {
+  const filtroTipo = filtroGuastiDaMessaggio(message);
+  const filtroGravita =
+    (filtriOpt && filtriOpt.filtroGravita) || filtroGravitaGuastiDaMessaggio(message);
+  const filtroStato =
+    (filtriOpt && filtriOpt.filtroStato) || filtroStatoGuastiDaMessaggio(message);
+  const perTipo = selezionaGuastiPerTipo(guasti, filtroTipo);
+  const list = filtraGuastiPerGravitaEStato(perTipo, { gravita: filtroGravita, stato: filtroStato });
   if (list.length === 0) {
-    if (filtro === "generici") return "Non risultano segnalazioni generiche aperte.";
-    if (filtro === "tutti") return "Non risultano segnalazioni aperte.";
-    return "Non risultano guasti aperti nel parco macchine.";
+    return messaggioGuastiVuoto(filtroTipo, filtroGravita, filtroStato);
   }
   const n = list.length;
   const lines = list.slice(0, 5).map((g) => {
@@ -197,18 +307,39 @@ function formatGuastiAperti(guasti, message) {
     const gr = etichettaGr ? ` (${etichettaGr})` : "";
     return `${mezzo}${gr}`;
   });
-  let text;
-  if (filtro === "generici") {
-    text = n === 1 ? "C'è 1 segnalazione generica aperta" : `Ci sono ${n} segnalazioni generiche aperte`;
-  } else if (filtro === "tutti") {
-    text = n === 1 ? "C'è 1 segnalazione aperta" : `Ci sono ${n} segnalazioni aperte`;
-  } else {
-    text = n === 1 ? "C'è 1 guasto aperto" : `Ci sono ${n} guasti aperti`;
-  }
+  let text = intestazioneGuasti(n, filtroTipo, filtroGravita, filtroStato);
   text += ": " + lines.join("; ");
   if (n > 5) text += `; e altri ${n - 5}.`;
   else text += ".";
   return text;
+}
+
+/**
+ * Quando la domanda ha un filtro esplicito, riduce l'elenco passato all'LLM.
+ * @param {object} azienda
+ * @param {string} message
+ * @returns {object}
+ */
+function applicaFiltroGuastiAlContestoLlm(azienda, message) {
+  if (!azienda || typeof azienda !== "object") return azienda;
+  const gravita = filtroGravitaGuastiDaMessaggio(message);
+  const stato = filtroStatoGuastiDaMessaggio(message);
+  if (gravita === "tutti" && stato === "aperti") return azienda;
+  const fonte =
+    stato === "aperti"
+      ? azienda.guastiAperti
+      : Array.isArray(azienda.guastiTutti)
+        ? azienda.guastiTutti
+        : azienda.guastiAperti;
+  const tipo = filtroGuastiDaMessaggio(message);
+  const filtrati = filtraGuastiPerGravitaEStato(selezionaGuastiPerTipo(fonte, tipo), {
+    gravita,
+    stato,
+  });
+  return Object.assign({}, azienda, {
+    guastiAperti: filtrati,
+    filtroGuastiApplicato: { gravita, stato, tipo },
+  });
 }
 
 module.exports = {
@@ -224,6 +355,13 @@ module.exports = {
   arricchisciGuastiAperti,
   isSegnalazioneGenericaGuasto,
   filtroGuastiDaMessaggio,
+  filtroGravitaGuastiDaMessaggio,
+  filtroStatoGuastiDaMessaggio,
+  gravitaGuastoSalvata,
+  isGuastoRisolto,
+  filtraGuastiPerGravitaEStato,
   selezionaGuastiAperti,
+  selezionaGuastiPerTipo,
   formatGuastiAperti,
+  applicaFiltroGuastiAlContestoLlm,
 };
