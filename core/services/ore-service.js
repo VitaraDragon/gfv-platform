@@ -10,7 +10,7 @@ import {
 } from './tenant-service.js';
 import { getCurrentUserData } from './auth-service.js';
 import { isOraDelCaposquadraSuLavoroSquadra, assertUtentePuoValidareOra } from './manodopera-ore-validazione-scope.js';
-import { lavoroSelezionabilePerOre, esitoGiornoOreRispettoInizio } from './ore-lavoro-selezionabile.js?v=2026-10-16a';
+import { lavoroSelezionabilePerOre, esitoGiornoOreRispettoInizio } from './ore-lavoro-selezionabile.js';
 import { isLavoroSolaLettura, MESSAGGIO_ORE_SOLA_LETTURA } from '../../shared/js/storico-sola-lettura.js';
 import { assertOraLavoroModificabile } from './ore-sola-lettura.js';
 import {
@@ -33,6 +33,18 @@ import {
   operaioEreditaMezzoDelLavoro,
   deveRichiedereRefreshSkill
 } from './ore-operai-logic.js';
+
+async function invalidaPrefetchDashboardOre() {
+  try {
+    const snap = await import('../js/dashboard-counts-snapshot.js');
+    if (typeof snap.invalidateDashboardCountsSnapshot === 'function') {
+      snap.invalidateDashboardCountsSnapshot();
+    }
+    if (typeof snap.clearDashboardCountsPrefetch === 'function') {
+      snap.clearDashboardCountsPrefetch();
+    }
+  } catch (_) { /* la dashboard ricarica comunque al pageshow */ }
+}
 
 /**
  * Ottieni tutte le ore di un lavoro
@@ -208,7 +220,7 @@ export async function getOreOperaio(operaioId, options = {}) {
 
     // Import dinamico
     const { getDb, collection, getDocs, query, where, doc, getDoc } = await import('./firebase-service.js');
-    const { fetchLavoriDocumentsForFieldUser } = await import('./manodopera-lavori-scope.js?v=2026-10-17b');
+    const { fetchLavoriDocumentsForFieldUser } = await import('./manodopera-lavori-scope.js');
     const db = getDb();
     if (!db) throw new Error('Firebase non inizializzato');
 
@@ -574,7 +586,7 @@ export async function caricaOreUtente(db, tenantId, userId, userData) {
     fetchLavoriDocumentsForFieldUser,
     resolveSegnaturaOreRoleFlags,
     resolveFieldWorkspaceLavoriRoleFlags
-  } = await import('./manodopera-lavori-scope.js?v=2026-10-17b');
+  } = await import('./manodopera-lavori-scope.js');
   const flags = ruoliUtente(userData);
   const roleFlags = flags.isCaposquadra
     ? resolveFieldWorkspaceLavoriRoleFlags(userData || { ruoli: ['caposquadra'] })
@@ -925,6 +937,7 @@ export async function validaOraContesto(db, tenantId, user, lavoroId, oraId) {
   await updateDoc(ora.ref, update);
   await chiediRefreshSkill(tenantId, ora.operaioId, userId, isManager);
   await sincronizzaRegistriColturaDaLavoro(lavoroId);
+  await invalidaPrefetchDashboardOre();
   return { avvisi: macchina.avviso ? [macchina.avviso] : [] };
 }
 
@@ -962,6 +975,7 @@ export async function rifiutaOraContesto(db, tenantId, user, lavoroId, oraId, mo
       voceStorico('rifiuto', userId, motivo, ora, dopo, Timestamp)
     )
   });
+  await invalidaPrefetchDashboardOre();
 }
 
 /**
@@ -1102,6 +1116,7 @@ async function togliValidazioneConRettifica(db, tenantId, user, lavoroId, oraId,
   if (azzera) update.oreMacchinaContabilizzate = null;
   await updateDoc(ora.ref, update);
   await chiediRefreshSkill(tenantId, ora.operaioId, userId, isManager);
+  await invalidaPrefetchDashboardOre();
   return { avvisi };
 }
 

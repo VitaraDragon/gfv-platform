@@ -6,7 +6,7 @@
 
 import { formatDateLikeToItalianLongWeekday, dateLikeToLocalCalendarIso } from '../../js/date-format-it.js';
 import { withDemoPrivacyMapOptions } from '../../js/demo-map-privacy.js';
-import { computeWorkedAreaHa } from '../../services/zone-lavorate-area.js?v=2026-10-20a';
+import { computeWorkedAreaHa } from '../../services/zone-lavorate-area.js';
 
 let terrenoCoordsUnione = null;
 

@@ -28,15 +28,15 @@ import {
     giornoRiquadroOre,
     testoRiquadroOreNonDisponibile,
     vistaOreGiornoInAttesa
-} from './field-ore-riquadro.js?v=2026-10-18a';
-import { scegliSuggerimentoRapido } from '../../js/field-suggerimento-lavoro.js?v=2026-10-18a';
-import { eLavoroSospeso } from '../../js/tony/tony-ora-lavoro-match.js?v=2026-12-19c';
-import { CHIAVE_RIMBALZI_INGRESSO, scriviIndizioIngresso, pulisciIndizioIngresso, decidiGuardiaWorkspace } from '../../js/tony/tony-ingresso-login.js?v=2026-11-03b';
-import { conTimeout, prossimaAttesaRiprova } from '../../js/tony/tony-attesa-riprova.js?v=2026-12-19c';
+} from './field-ore-riquadro.js';
+import { scegliSuggerimentoRapido } from '../../js/field-suggerimento-lavoro.js';
+import { eLavoroSospeso } from '../../js/tony/tony-ora-lavoro-match.js';
+import { CHIAVE_RIMBALZI_INGRESSO, scriviIndizioIngresso, pulisciIndizioIngresso, decidiGuardiaWorkspace } from '../../js/tony/tony-ingresso-login.js';
+import { conTimeout, prossimaAttesaRiprova } from '../../js/tony/tony-attesa-riprova.js';
 import {
     righeGiornoDopoEliminazione,
     righeGiornoDopoSalvataggio
-} from '../../js/tony/tony-riepilogo-giorno.js?v=2026-12-19c';
+} from '../../js/tony/tony-riepilogo-giorno.js';
 import {
     salvaNuovaOra,
     modificaOraPropria,
@@ -64,8 +64,8 @@ import {
     oreMacchinaDaSalvare
 } from '../../services/ore-operai-logic.js';
 
-import { registraServiceWorker } from '../../js/app-update.js?v=2026-10-21a';
-import { scegliLavoroPredefinitoGuasto } from '../../js/field-guasti-access.js?v=2026-10-19a';
+import { registraServiceWorker } from '../../js/app-update.js';
+import { scegliLavoroPredefinitoGuasto } from '../../js/field-guasti-access.js';
 import {
     fetchLavoriDocumentsForFieldUser,
     resolveCaposquadraIdsForOperaio,
@@ -74,11 +74,11 @@ import {
     resolveSegnaturaOreRoleFlags,
     resolveFieldWorkspaceLavoriRoleFlags,
     sliceOperaioLavoriWindow,
-} from '../../services/manodopera-lavori-scope.js?v=2026-10-17b';
+} from '../../services/manodopera-lavori-scope.js';
 import {
     lavoroSelezionabilePerOre,
     componiEtichettaLavoroOre
-} from '../../services/ore-lavoro-selezionabile.js?v=2026-10-16a';
+} from '../../services/ore-lavoro-selezionabile.js';
 import { fetchOperaioIdsForCaposquadraSquadre } from '../../services/comunicazioni-squadra-service.js';
 import { segnalaAssenza } from '../../services/manodopera-assenze-service.js';
 import { lavoriCandidatiAssenza } from '../../services/assenza-lavori-giorno-logic.js';
@@ -1495,7 +1495,7 @@ function renderPendingHours() {
 
 function renderPendingHourRowHtml(row, showLavoro) {
     const who = escapeHtmlUnsafe(row.operaioNome || row.operaioId || t('ruolo.operaio', linguaCorrente()));
-    const ore = Number(row.oreNette || 0).toFixed(2);
+    const ore = Number(row.oreNette || 0).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const time = `${escapeHtmlUnsafe(row.orarioInizio || '--:--')} - ${escapeHtmlUnsafe(row.orarioFine || '--:--')}`;
     const pausa = escapeHtmlUnsafe(t('valida.pauseMin', linguaCorrente(), { n: Number(row.pauseMinuti) || 0 }));
     const notaRaw = String(row.note || '').replace(/\s+/g, ' ').trim();

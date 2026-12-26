@@ -6,11 +6,11 @@
  */
 
 import { GUIDA_APP_PER_TONY } from './tony-guida-app.js';
-import { normalizeTonyCommand, resolveTonyUserVisibleText } from '../js/tony/engine.js?v=2026-12-19c';
+import { normalizeTonyCommand, resolveTonyUserVisibleText } from '../js/tony/engine.js';
 import { isTonySaveConfirmText, isTonyQuickHoursCfFakeSaveText } from '../js/tony-form-save-local.js';
 import { tryTonyTerrenoEntityParse } from '../js/tony-terreno-entity-parser.js';
 import { formatFieldWorkspaceJobStatoLabel } from '../js/tony/tony-lavoro-stato-label.js';
-import { sliceChatHistoryForTonyAsk } from '../js/tony/tony-segna-ora-local-engine.js?v=2026-12-19c';
+import { sliceChatHistoryForTonyAsk } from '../js/tony/tony-segna-ora-local-engine.js';
 
 /** Blocca QUICK_SAVE CF su workspace Segna ore senza conferma utente («sì»/«salva»). */
 function _blockFieldWorkspaceQuickHoursSaveCommand(command, historyUserText, context) {

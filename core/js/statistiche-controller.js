@@ -10,7 +10,7 @@ import {
     nomeTerrenoPerStorico
 } from '../../shared/js/terreno-archivio.js';
 import { formatIntervalloDateIt } from './date-format-it.js';
-import { formattaQuantitaIt } from '../../shared/js/formato-quantita.js';
+import { formattaEttariIt } from '../../shared/js/formato-quantita.js';
 import { fetchLavoriWithOreOperai } from '../services/manodopera-lavori-ore-loader.js';
 import {
     mergeDiarioEOreValidate,
@@ -1106,9 +1106,9 @@ export async function loadStatisticheTerreni(currentTenantId, dependencies, getA
         if (statTerreniTotali) statTerreniTotali.textContent = totaleTerreni;
         if (statTerreniProprieta) statTerreniProprieta.textContent = terreniProprieta;
         if (statTerreniAffitto) statTerreniAffitto.textContent = terreniAffitto;
-        if (statSuperficieTotale) statSuperficieTotale.textContent = formattaQuantitaIt(superficieTotale, 2) || '0';
-        if (statSuperficieProprieta) statSuperficieProprieta.textContent = formattaQuantitaIt(superficieProprieta, 2) || '0';
-        if (statSuperficieAffitto) statSuperficieAffitto.textContent = formattaQuantitaIt(superficieAffitto, 2) || '0';
+        if (statSuperficieTotale) statSuperficieTotale.textContent = formattaEttariIt(superficieTotale);
+        if (statSuperficieProprieta) statSuperficieProprieta.textContent = formattaEttariIt(superficieProprieta);
+        if (statSuperficieAffitto) statSuperficieAffitto.textContent = formattaEttariIt(superficieAffitto);
         if (statCanoneMensile) statCanoneMensile.textContent = canoneMensileTotale > 0 ? `€${canoneMensileTotale.toFixed(2)}` : '-';
         if (statCanoneAnnuo) statCanoneAnnuo.textContent = canoneAnnuoTotale > 0 ? `€${canoneAnnuoTotale.toFixed(2)}` : '-';
         
@@ -1234,7 +1234,13 @@ export async function loadStatisticheMacchine(periodo, hasParcoMacchineModule, c
         if (metricUtilizzoMedio) metricUtilizzoMedio.textContent = utils.formatOre(parseFloat(utilizzoMedio));
         if (metricManutenzioniScadenza) metricManutenzioniScadenza.textContent = manutenzioniScadenza || 0;
 
-        const periodoText = formatPeriodoFiltroText(periodo.dataDa, periodo.dataA);
+        const isoPeriodo = (utils && typeof utils.getPeriodoIso === 'function')
+            ? (utils.getPeriodoIso() || {})
+            : {};
+        const periodoText = formatPeriodoFiltroText(
+            isoPeriodo.dataDa || (periodo && periodo.dataDa) || '',
+            isoPeriodo.dataA || (periodo && periodo.dataA) || ''
+        );
         const metricOreMacchineSubtitle = document.getElementById('metric-ore-macchine-subtitle');
         const metricMacchineUtilizzateSubtitle = document.getElementById('metric-macchine-utilizzate-subtitle');
         

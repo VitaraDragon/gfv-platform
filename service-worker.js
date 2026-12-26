@@ -4,7 +4,7 @@
 // in .githooks) oppure da `npm run bump:pwa-cache`. Ogni commit ottiene un ID nuovo
 // così CACHE_NAME cambia; in activate() si cancellano le cache gfv-platform-* precedenti.
 // Setup hook (una tantum): git config core.hooksPath .githooks
-const SW_CACHE_BUILD_ID = 't1798303233778';
+const SW_CACHE_BUILD_ID = 't1798307650495';
 const CACHE_NAME = 'gfv-platform-' + SW_CACHE_BUILD_ID;
 
 // Scelta della strategia e pulizia cache: funzioni pure in sw-strategy.js (test vitest).
@@ -141,15 +141,24 @@ function salvaInCache(request, response) {
     .catch(() => { /* richiesta non cachabile: si ignora */ });
 }
 
+function opzioniMatchCache(request) {
+  try {
+    const raw = typeof request === 'string' ? request : (request && request.url);
+    const pathname = new URL(raw, self.location.origin).pathname;
+    if (/\.(?:js|mjs)$/i.test(pathname)) return { ignoreSearch: true };
+  } catch (e) { /* ignore */ }
+  return undefined;
+}
+
 function cercaInCorrente(request) {
-  return caches.open(CACHE_NAME).then((cache) => cache.match(request)).catch(() => null);
+  return caches.open(CACHE_NAME).then((cache) => cache.match(request, opzioniMatchCache(request))).catch(() => null);
 }
 
 function cercaInPrecedenti(request) {
   return caches.keys().then((nomi) => {
     let catena = Promise.resolve(null);
     STRATEGIA.cachePrecedenti(nomi, CACHE_NAME).forEach((nome) => {
-      catena = catena.then((trovata) => trovata || caches.open(nome).then((c) => c.match(request)));
+      catena = catena.then((trovata) => trovata || caches.open(nome).then((c) => c.match(request, opzioniMatchCache(request))));
     });
     return catena;
   }).catch(() => null);
@@ -168,7 +177,7 @@ function daCachePerTipo(request, tipo) {
       }
       let catena = Promise.resolve();
       STRATEGIA.cachePrecedenti(nomi, CACHE_NAME).forEach((nome) => {
-        catena = catena.then(() => caches.open(nome).then((cache) => cache.match(request)).then((risposta) => {
+        catena = catena.then(() => caches.open(nome).then((cache) => cache.match(request, opzioniMatchCache(request))).then((risposta) => {
           aggiungi(nome, risposta);
         }));
       });
@@ -282,7 +291,8 @@ function rispostaCachePrima(request, tipo) {
 }
 
 // Fetch:
-// - versionato (?v= o hash nel nome): cache prima, solo nella cache della build corrente
+// - moduli .js/.mjs (anche con ?v= di schede vecchie): rete prima, fallback cache solo offline;
+// - versionato (CSS con ?v= o hash nel nome): cache prima, solo nella cache della build corrente
 //   (niente shell dalla build precedente, neanche se la rete è giù);
 // - statico (immagini, font, icone): cache prima; la build precedente è riserva solo per questi;
 // - HTML/navigazioni e file senza versione: rete prima, dopo 3 s solo la cache della build corrente;

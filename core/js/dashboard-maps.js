@@ -13,6 +13,7 @@ import {
 } from '../services/manodopera-sostituti-shortlist-logic.js';
 import { resolveLavoroManodoperaSeverita } from '../services/manodopera-problema-severita-logic.js';
 import { calcolaGiorniEffettiviLavoro, statoProgressoCoerenteConCalendario } from '../admin/js/lavoro-giorni-effettivi.js';
+import { fraseConteggio } from '../../shared/js/plurale-it.js';
 
 // ============================================
 // IMPORTS
@@ -1155,7 +1156,7 @@ export async function loadMappaAziendale(userData, hasManodopera = false, depend
                                 ${lavoro.percentualeCompletamento ? `<p><strong>Completamento:</strong> ${Number(lavoro.percentualeCompletamento).toFixed(1)}%</p>` : ''}
                                 ${lavoro.superficieTotaleLavorata ? `<p><strong>Superficie Lavorata:</strong> ${lavoro.superficieTotaleLavorata.toFixed(2)} ha</p>` : ''}
                                 ${lavoro.dataInizio ? `<p><strong>Data Inizio:</strong> ${formatDateLikeToItalianLongLocal(lavoro.dataInizio)}</p>` : ''}
-                                ${lavoro.durataPrevista ? `<p><strong>Durata Prevista:</strong> ${lavoro.durataPrevista} giorni</p>` : ''}
+                                ${lavoro.durataPrevista ? `<p><strong>Durata Prevista:</strong> ${fraseConteggio(lavoro.durataPrevista, 'giorno', 'giorni')}</p>` : ''}
                                 ${lavoro.giorniEffettivi ? `<p><strong>Giorni Trascorsi:</strong> ${lavoro.giorniEffettivi}</p>` : ''}
                                 <p style="margin-top: 10px;">
                                     <a href="admin/gestione-lavori-standalone.html" style="color: #2E8B57; text-decoration: underline; font-size: 12px;">

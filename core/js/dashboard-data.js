@@ -28,7 +28,7 @@ import {
     parseLavoroDataInizio,
     resolveCaposquadraIdsForOperaio,
     resolveSegnaturaOreRoleFlags
-} from '../services/manodopera-lavori-scope.js?v=2026-10-17b';
+} from '../services/manodopera-lavori-scope.js';
 import {
     formatDateLikeToItalianLongLocal,
     formatDateLikeToItalianLongWeekday
@@ -36,7 +36,7 @@ import {
 import {
     ETICHETTA_COMPLETATO_SENZA_ZONE,
     lavoroCompletatoSenzaZone
-} from './lavoro-progresso-display.js?v=2026-10-20a';
+} from './lavoro-progresso-display.js';
 import { contaOreManagerDaValidareSuLavoro, isOraDelCaposquadraSuLavoroSquadra } from '../services/manodopera-ore-validazione-scope.js';
 import { formattaQuantitaIt } from '../../shared/js/formato-quantita.js';
 import {
