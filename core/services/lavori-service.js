@@ -27,7 +27,12 @@ import {
   collectLiveLavoroIdSet,
   LAVORO_HAS_RIPRESE_FIGLIE
 } from './lavoro-delete-cascade.js';
-import { buildSospendiLavoroPatch, isLavoroStatoSospendibile } from './lavoro-sospensione.js';
+import {
+  buildSospendiLavoroPatch,
+  isLavoroStatoSospendibile,
+  progressoDaSuperficieSvolta,
+  validateSuperficieGiaSvolta
+} from './lavoro-sospensione.js';
 
 export {
   countRelatedLavoroData,
@@ -450,7 +455,7 @@ function puoSospendereLavoro(user, lavoro) {
  * ammesso qui; il Capo continua a scrivere da solo via updateDoc.
  * @param {string} lavoroId
  * @param {string} [causa] Testo già pronto (es. "Maltempo" o "Altro: …")
- * @param {{ tenantId?: string, userData?: Object, lavoriList?: Array }} [options]
+ * @param {{ tenantId?: string, userData?: Object, lavoriList?: Array, superficieGiaSvoltaHa?: number|string, superficieLavoroHa?: number }} [options]
  */
 export async function sospendiLavoro(lavoroId, causa = '', options = {}) {
   const tenantId = options.tenantId ?? getCurrentTenantId();
@@ -466,7 +471,29 @@ export async function sospendiLavoro(lavoroId, causa = '', options = {}) {
     throw new Error('Non hai i permessi per sospendere questo lavoro');
   }
 
-  const built = buildSospendiLavoroPatch(causa, new Date(), lavoro.stato);
+  let progresso = null;
+  if (options.superficieGiaSvoltaHa != null && String(options.superficieGiaSvoltaHa).trim() !== '') {
+    let superficieLavoro = Number(options.superficieLavoroHa);
+    if (!(superficieLavoro > 0)) {
+      superficieLavoro = Number(lavoro.superficie) || Number(lavoro.superficieHa) || 0;
+    }
+    if (!(superficieLavoro > 0) && lavoro.terrenoId) {
+      try {
+        const { getTerreno } = await import('./terreni-service.js');
+        const terreno = await getTerreno(lavoro.terrenoId);
+        superficieLavoro = Number(terreno && terreno.superficie) || 0;
+      } catch (terrErr) {
+        console.warn('[lavori-service] Superficie terreno per sospensione:', terrErr && terrErr.message);
+      }
+    }
+    const checkSup = validateSuperficieGiaSvolta(options.superficieGiaSvoltaHa, superficieLavoro);
+    if (!checkSup.ok) throw new Error(checkSup.error);
+    if (!checkSup.vuoto && checkSup.ettari > 0) {
+      progresso = progressoDaSuperficieSvolta(checkSup.ettari, superficieLavoro);
+    }
+  }
+
+  const built = buildSospendiLavoroPatch(causa, new Date(), lavoro.stato, progresso);
   if (!built.ok) throw new Error(built.error);
 
   await updateDocument(COLLECTION_NAME, lavoroId, {
@@ -631,12 +658,28 @@ export async function completaLavoroSospesoOrigineDaRipresa(ripresaLavoro, optio
     : 'Chiuso automaticamente al completamento della ripresa collegata.';
   const note = [origineData.note, noteExtra].filter(Boolean).join(' ').trim();
 
+  let superficieTotaleOrigine = numeroHa(origineData.superficie) || numeroHa(origineData.superficieHa) || 0;
+  if (!(superficieTotaleOrigine > 0) && origineData.terrenoId) {
+    try {
+      const { getTerreno } = await import('./terreni-service.js');
+      const terreno = await getTerreno(origineData.terrenoId);
+      superficieTotaleOrigine = numeroHa(terreno && terreno.superficie) || 0;
+    } catch (terrErr) {
+      console.warn('[lavori-service] Superficie terreno per chiusura origine:', terrErr && terrErr.message);
+    }
+  }
+  const snapshotGiaSalvato = origineData.superficieEseguitaPrimaRipresa;
+  const superficieEseguitaPrimaRipresa = snapshotGiaSalvato != null && snapshotGiaSalvato !== ''
+    ? (numeroHa(snapshotGiaSalvato) || 0)
+    : superficieEseguitaPrimaRipresaDaOrigine(origineData, superficieTotaleOrigine);
+
   const updates = {
     stato: 'completato',
     percentualeCompletamento: 100,
     superficieRimanente: 0,
     completamentoParziale: false,
     completatoTramiteRipresaId: ripresaId || null,
+    superficieEseguitaPrimaRipresa,
     completatoIl: options.completatoIl ?? serverTimestamp(),
     aggiornatoIl: serverTimestamp(),
     note
@@ -656,7 +699,11 @@ export async function completaLavoroSospesoOrigineDaRipresa(ripresaLavoro, optio
         ...origineData,
         id: origineId,
         stato: 'completato',
-        completatoTramiteRipresaId: ripresaId || null
+        completatoTramiteRipresaId: ripresaId || null,
+        superficieEseguitaPrimaRipresa,
+        superficieTotaleLavorata: origineData.superficieTotaleLavorata,
+        percentualeCompletamento: origineData.percentualeCompletamento,
+        superficieRimanente: origineData.superficieRimanente
       },
       { lavoroId: origineId }
     );
@@ -831,6 +878,31 @@ function numeroHa(valore) {
 }
 
 /**
+ * Superficie già svolta sul padre prima di chiuderlo per ripresa.
+ * Snapshot immutabile: ettari lavorati se > 0; altrimenti percentuale pre-chiusura
+ * tra 0 e 100 esclusi, proporzionale alla superficie del lavoro; altrimenti 0.
+ * @param {object} origine
+ * @param {number} superficieTotale
+ * @returns {number}
+ */
+export function superficieEseguitaPrimaRipresaDaOrigine(origine, superficieTotale) {
+  if (!origine || typeof origine !== 'object') return 0;
+  const gia = numeroHa(origine.superficieEseguitaPrimaRipresa);
+  if (gia != null) return gia > 0 ? gia : 0;
+  const lavorata = numeroHa(origine.superficieTotaleLavorata);
+  if (lavorata != null && lavorata > 0) return lavorata;
+  const perc = numeroHa(origine.percentualeCompletamento);
+  const tot = numeroHa(superficieTotale)
+    || numeroHa(origine.superficie)
+    || numeroHa(origine.superficieHa)
+    || 0;
+  if (perc != null && perc > 0 && perc < 100 && tot > 0) {
+    return tot * perc / 100;
+  }
+  return 0;
+}
+
+/**
  * Quota di superficie e miscela da assegnare alla ripresa.
  * Padre sospeso a 0% (nessuna superficie lavorata) → 100% sulla ripresa.
  * @param {object} lavoroOrigine
@@ -917,6 +989,7 @@ export default {
   sospendiLavoro,
   creaLavoroRipresa,
   pianoSuperficieRipresa,
+  superficieEseguitaPrimaRipresaDaOrigine,
   miscelaPrevistaPerRipresa,
   normalizeLavoroFirestoreId,
   resolveOrigineSospesoForRipresa,

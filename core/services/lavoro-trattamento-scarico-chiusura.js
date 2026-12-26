@@ -172,18 +172,22 @@ function lavoroPadreChiusoDaRipresa(lavoro) {
   return !!(lavoro && lavoro.completatoTramiteRipresaId);
 }
 
+/**
+ * Ettari già svolti sul padre chiuso da ripresa.
+ * Snapshot `superficieEseguitaPrimaRipresa` se presente (anche 0);
+ * sui documenti vecchi solo `superficieTotaleLavorata` > 0.
+ * Mai la percentuale dopo la chiusura e mai la superficie piena del terreno.
+ */
 function superficieEseguitaPadre(lavoro) {
+  const snap = numeroSuperficie(lavoro && lavoro.superficieEseguitaPrimaRipresa);
+  if (snap != null) return snap > 0 ? snap : 0;
   const lavorata = numeroSuperficie(lavoro && lavoro.superficieTotaleLavorata);
   if (lavorata != null && lavorata > 0) return lavorata;
-  const perc = numeroSuperficie(lavoro && lavoro.percentualeCompletamento);
-  if (perc != null && perc > 0) return perc;
   return 0;
 }
 
 function padreSospesoSenzaLavorazione(lavoro) {
-  const lavorata = numeroSuperficie(lavoro && lavoro.superficieTotaleLavorata) || 0;
-  const perc = numeroSuperficie(lavoro && lavoro.percentualeCompletamento) || 0;
-  return lavorata <= 0 && perc <= 0;
+  return superficieEseguitaPadre(lavoro) <= 0;
 }
 
 function logEsitoScarico(lavoroId, esito) {
@@ -218,6 +222,9 @@ function campiPatchRilevanti(lavoroPassato) {
   }
   if (lavoroPassato.completatoTramiteRipresaId != null) {
     patch.completatoTramiteRipresaId = lavoroPassato.completatoTramiteRipresaId;
+  }
+  if (lavoroPassato.superficieEseguitaPrimaRipresa != null) {
+    patch.superficieEseguitaPrimaRipresa = lavoroPassato.superficieEseguitaPrimaRipresa;
   }
   if (lavoroPassato.ripresaDaLavoroId != null) {
     patch.ripresaDaLavoroId = lavoroPassato.ripresaDaLavoroId;
@@ -421,9 +428,7 @@ async function superficiePerMiscela(lavoro) {
     if (rimanente != null && rimanente > 0) return rimanente;
   }
   if (lavoroPadreChiusoDaRipresa(lavoro)) {
-    if (padreSospesoSenzaLavorazione(lavoro)) return 0;
-    const eseguita = numeroSuperficie(lavoro.superficieTotaleLavorata);
-    if (eseguita != null && eseguita > 0) return eseguita;
+    return superficieEseguitaPadre(lavoro);
   }
   const { superficieRealeLavoro } = await import('../../shared/js/registro-trattamenti.js');
   const daLavoro = superficieRealeLavoro(lavoro, null);
@@ -555,6 +560,10 @@ async function scaricaDirettoDaLavoro(lavoro, lavoroId) {
 
   const risolto = await risolviProdottiPerNomeSeMancaId(lavoroLetto, null);
   lavoroLetto = risolto.lavoro;
+
+  if (lavoroPadreChiusoDaRipresa(lavoroLetto) && padreSospesoSenzaLavorazione(lavoroLetto)) {
+    return esitoSkip('niente-superficie-eseguita');
+  }
 
   const { righeTrattamentoDaMiscela } = await import('../../shared/js/registro-trattamenti.js');
   const superficie = await superficiePerMiscela(lavoroLetto);
@@ -695,6 +704,10 @@ export async function scaricaMagazzinoSeTrattamentoChiuso(lavoro, opts = {}) {
     }
 
     found = await riempiProdottiDaMiscelaSeMancano(found, lavoroCorrente);
+
+    if (lavoroPadreChiusoDaRipresa(lavoroCorrente) && padreSospesoSenzaLavorazione(lavoroCorrente)) {
+      return logEsitoScarico(lavoroId, esitoSkip('niente-superficie-eseguita'));
+    }
 
     let prodotti = prodottiValidiPerScarico(found.trattamento && found.trattamento.prodotti);
     if (lavoroPadreChiusoDaRipresa(lavoroCorrente) && !padreSospesoSenzaLavorazione(lavoroCorrente)) {

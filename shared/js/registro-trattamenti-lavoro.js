@@ -658,7 +658,7 @@ function unitaDellaRiga(opzioneMagazzino, nodo) {
   return daMagazzino || testoAttributo(nodo, 'data-unita') || null;
 }
 
-function leggiProdottiMiscelaDalForm() {
+export function leggiProdottiMiscelaDalForm() {
   const rows = [];
   const aggiungi = (riga) => {
     if (rows.some((r) => stessoProdotto(r, riga))) return;
@@ -882,31 +882,10 @@ export function scriviMiscelaNelForm(miscela) {
   if (perHa) perHa.value = m.ettolitriPerEttaro != null ? m.ettolitriPerEttaro : '';
   if (tot) tot.value = m.ettolitriTotali != null ? m.ettolitriTotali : '';
   const prodotti = Array.isArray(m.prodotti) ? m.prodotti : [];
-  const primo = prodotti[0];
-  const sel = elMiscela('prodotto');
-  const nome = elMiscela('nome');
-  const dose = elMiscela('doseHa');
-  if (sel && primo && primo.prodottoId) {
-    assicuratiOpzioneSelect(sel, primo.prodottoId, nomeVisibileProdotto(primo));
-  }
-  if (nome) nome.value = primo && !primo.prodottoId ? nomeVisibileProdotto(primo) : '';
-  if (dose) dose.value = primo && primo.dosePerEttaro != null ? primo.dosePerEttaro : '';
-  const avversita = elMiscela('avversita');
-  if (avversita) {
-    const testo = testoAvversitaProdotto(primo);
-    if (testo) {
-      avversita.setAttribute('data-avversita', testo);
-      assicuratiOpzioneSelect(avversita, testo);
-    } else {
-      avversita.removeAttribute('data-avversita');
-      avversita.value = '';
-    }
-  }
-  // Anche il primo prodotto di magazzino ripristina il collegamento scheda (come le righe extra).
-  scriviLegameSulNodo(nome, primo || null);
+  puliscaCampiMiscela();
   const tbody = elMiscela('tbody');
   if (!tbody) return;
-  tbody.innerHTML = prodotti.slice(1).map((p) => rigaExtraMiscela(p)).join('');
+  tbody.innerHTML = prodotti.map((p) => rigaExtraMiscela(p)).join('');
 }
 
 function attributiLegameHtml(p) {

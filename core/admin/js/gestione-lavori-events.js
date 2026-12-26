@@ -1657,7 +1657,10 @@ export async function openModificaModal(
             const dose = document.getElementById('lavoro-miscela-dose-ha');
             const prodotto = document.getElementById('lavoro-miscela-prodotto');
             const nomeLibero = document.getElementById('lavoro-miscela-nome');
-            const vuota = !(dose && String(dose.value || '').trim())
+            const tbodyMiscela = document.getElementById('tbody-miscela-lavoro');
+            const haRigheMiscela = !!(tbodyMiscela && tbodyMiscela.querySelector('tr[data-extra]'));
+            const vuota = !haRigheMiscela
+                && !(dose && String(dose.value || '').trim())
                 && !(prodotto && String(prodotto.value || '').trim())
                 && !(nomeLibero && String(nomeLibero.value || '').trim());
             if (section && section.style.display !== 'none' && vuota) {
@@ -3408,6 +3411,13 @@ export async function completaLavoroRapido(
             completatoDa: currentUserData && (currentUserData.id || currentUserData.uid) || null
         };
         await updateDoc(lavoroRef, patch);
+        lavoro.stato = 'completato';
+        lavoro.percentualeCompletamento = 100;
+        lavoro.superficieTotaleLavorata = superficieTotale;
+        lavoro.superficieRimanente = 0;
+        if (typeof window !== 'undefined' && typeof window.applyFilters === 'function') {
+            window.applyFilters();
+        }
         let scaricoAvvisato = false;
         try {
             const { scaricaMagazzinoSeTrattamentoChiuso } = await import('../../services/lavoro-trattamento-scarico-chiusura.js');
@@ -3425,6 +3435,16 @@ export async function completaLavoroRapido(
                     { tenantId: currentTenantId, db, ripresaStato: 'completato', isParziale: false }
                 );
                 if (chiusuraOrigine && chiusuraOrigine.updated) {
+                    const origine = (lavoriList || []).find((l) => l.id === chiusuraOrigine.origineId);
+                    if (origine) {
+                        origine.stato = 'completato';
+                        origine.percentualeCompletamento = 100;
+                        origine.superficieRimanente = 0;
+                        origine.completatoTramiteRipresaId = lavoroId;
+                    }
+                    if (typeof window !== 'undefined' && typeof window.applyFilters === 'function') {
+                        window.applyFilters();
+                    }
                     if (avvisaSeScaricoMagazzinoNonRiuscito(chiusuraOrigine.scaricoMagazzino)) {
                         scaricoAvvisato = true;
                     }
@@ -3435,6 +3455,9 @@ export async function completaLavoroRapido(
         }
         if (!scaricoAvvisato) showAlert('Lavoro completato.', 'success');
         if (loadLavoriCallback) await loadLavoriCallback();
+        if (typeof window !== 'undefined' && typeof window.applyFilters === 'function') {
+            window.applyFilters();
+        }
     } catch (error) {
         console.error('Errore completamento lavoro:', error);
         showAlert(`Errore: ${error.message}`, 'error');
