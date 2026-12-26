@@ -60,7 +60,7 @@ describe('stessa formula in tutte le copie', () => {
         const root = join(__dirname, '..');
         const attese = {
             'core/admin/js/gestione-lavori-utils.js': 1,
-            'core/admin/js/gestione-lavori-controller.js': 2,
+            'core/admin/js/gestione-lavori-controller.js': 1,
             'core/admin/lavori-caposquadra-standalone.html': 1,
             'core/js/dashboard-maps.js': 1
         };

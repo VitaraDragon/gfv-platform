@@ -149,6 +149,18 @@ describe('esitoSegnalazioneGuasto', () => {
         expect(esito).toEqual({ chiudi: true, successo: true, avvisi: [], info: [], errore: null });
     });
 
+    it('sospensione lavoro fallita: avviso chiaro, segnalazione comunque salvata', () => {
+        const esito = esitoSegnalazioneGuasto({
+            scritturaPrincipaleOk: true,
+            secondarie: [{ nome: 'lavoro', ok: false, errore: 'Missing or insufficient permissions' }],
+        });
+        expect(esito.chiudi).toBe(true);
+        expect(esito.successo).toBe(true);
+        expect(esito.avvisi).toEqual([
+            'La segnalazione è salvata, ma non sono riuscito a sospendere il lavoro collegato. Avvisa il caposquadra o il manager.',
+        ]);
+    });
+
     it('sospensione non tentata: info, senza avviso di errore', () => {
         const esito = esitoSegnalazioneGuasto({
             scritturaPrincipaleOk: true,
