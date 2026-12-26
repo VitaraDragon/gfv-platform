@@ -69,7 +69,14 @@ function rigaGiaPresente(esistenti, candidata) {
   });
 }
 
-async function idsMovimentiEsistenti(ids) {
+function movimentoScaricoValido(doc) {
+  if (!doc) return false;
+  if (String(doc.tipo || '').toLowerCase() !== 'uscita') return false;
+  if (doc.giacenzaApplicata === false) return false;
+  return true;
+}
+
+async function documentiMovimentiEsistenti(ids) {
   const tenantId = getCurrentTenantId();
   const lista = (Array.isArray(ids) ? ids : []).map((id) => String(id || '').trim()).filter(Boolean);
   if (!tenantId || !lista.length) return [];
@@ -77,7 +84,7 @@ async function idsMovimentiEsistenti(ids) {
   for (const id of lista) {
     try {
       const doc = await getDocumentData('movimentiMagazzino', id, tenantId);
-      if (doc) esistenti.push(id);
+      if (doc) esistenti.push({ id, ...doc });
     } catch (err) {
       console.warn('[scarico-chiusura-lavoro] lettura movimento:', err && err.message);
     }
@@ -85,7 +92,7 @@ async function idsMovimentiEsistenti(ids) {
   return esistenti;
 }
 
-async function movimentiUscitaPerLavoro(lavoroId) {
+async function documentiUscitaPerLavoro(lavoroId) {
   const tenantId = getCurrentTenantId();
   const idLavoro = String(lavoroId || '').trim();
   if (!tenantId || !idLavoro) return [];
@@ -96,18 +103,87 @@ async function movimentiUscitaPerLavoro(lavoroId) {
     });
     return (Array.isArray(docs) ? docs : [])
       .filter((doc) => doc && String(doc.tipo || '').toLowerCase() === 'uscita')
-      .map((doc) => doc.id)
-      .filter(Boolean);
+      .map((doc) => ({ id: doc.id, ...doc }))
+      .filter((doc) => doc.id);
   } catch (err) {
     console.warn('[scarico-chiusura-lavoro] ricerca movimenti lavoro:', err && err.message);
     return [];
   }
 }
 
-async function idsScaricoGiaPresenti(idsSalvati, lavoroId) {
-  const daIds = await idsMovimentiEsistenti(idsSalvati);
+async function idsMovimentiEsistenti(ids) {
+  return (await documentiMovimentiEsistenti(ids)).map((doc) => doc.id).filter(Boolean);
+}
+
+async function movimentiUscitaPerLavoro(lavoroId) {
+  return (await documentiUscitaPerLavoro(lavoroId)).map((doc) => doc.id).filter(Boolean);
+}
+
+async function documentiScaricoGiaPresenti(idsSalvati, lavoroId) {
+  const daIds = await documentiMovimentiEsistenti(idsSalvati);
   if (daIds.length) return daIds;
-  return movimentiUscitaPerLavoro(lavoroId);
+  return documentiUscitaPerLavoro(lavoroId);
+}
+
+async function idsScaricoGiaPresenti(idsSalvati, lavoroId) {
+  return (await documentiScaricoGiaPresenti(idsSalvati, lavoroId)).map((doc) => doc.id).filter(Boolean);
+}
+
+function prodottiAttesiDaScarico(lavoro, found) {
+  const daScheda = prodottiValidiPerScarico(found && found.trattamento && found.trattamento.prodotti);
+  if (daScheda.length) return daScheda;
+  const daMiscela = lavoro && lavoro.miscelaPrevista && Array.isArray(lavoro.miscelaPrevista.prodotti)
+    ? lavoro.miscelaPrevista.prodotti
+    : [];
+  return daMiscela.filter((riga) => riga && riga.prodottoId && String(riga.prodottoId).trim());
+}
+
+function scaricoCopreProdottiAttesi(movimenti, prodottiAttesi) {
+  const validi = (Array.isArray(movimenti) ? movimenti : []).filter(movimentoScaricoValido);
+  if (!validi.length) return false;
+  const idsAttesi = (Array.isArray(prodottiAttesi) ? prodottiAttesi : [])
+    .map((riga) => (riga && riga.prodottoId ? String(riga.prodottoId).trim() : ''))
+    .filter(Boolean);
+  if (!idsAttesi.length) return true;
+  const coperti = new Set(validi.map((mov) => String(mov.prodottoId || '').trim()).filter(Boolean));
+  if (idsAttesi.every((id) => coperti.has(id))) return true;
+  const senzaProdotto = validi.filter((mov) => !mov.prodottoId);
+  return senzaProdotto.length === validi.length && validi.length >= idsAttesi.length;
+}
+
+async function scaricoLavoroGiaCompleto(idsSalvati, lavoroId, lavoro, found) {
+  const documenti = await documentiScaricoGiaPresenti(idsSalvati, lavoroId);
+  if (!documenti.length) return { completo: false, documenti: [], ids: [] };
+  const attesi = prodottiAttesiDaScarico(lavoro, found);
+  const completo = scaricoCopreProdottiAttesi(documenti, attesi);
+  return {
+    completo,
+    documenti,
+    ids: documenti.map((doc) => doc.id).filter(Boolean)
+  };
+}
+
+function numeroSuperficie(valore) {
+  const n = Number(valore);
+  return Number.isFinite(n) ? n : null;
+}
+
+function lavoroPadreChiusoDaRipresa(lavoro) {
+  return !!(lavoro && lavoro.completatoTramiteRipresaId);
+}
+
+function superficieEseguitaPadre(lavoro) {
+  const lavorata = numeroSuperficie(lavoro && lavoro.superficieTotaleLavorata);
+  if (lavorata != null && lavorata > 0) return lavorata;
+  const perc = numeroSuperficie(lavoro && lavoro.percentualeCompletamento);
+  if (perc != null && perc > 0) return perc;
+  return 0;
+}
+
+function padreSospesoSenzaLavorazione(lavoro) {
+  const lavorata = numeroSuperficie(lavoro && lavoro.superficieTotaleLavorata) || 0;
+  const perc = numeroSuperficie(lavoro && lavoro.percentualeCompletamento) || 0;
+  return lavorata <= 0 && perc <= 0;
 }
 
 function logEsitoScarico(lavoroId, esito) {
@@ -130,6 +206,21 @@ function campiPatchRilevanti(lavoroPassato) {
   }
   if (lavoroPassato.superficieTotaleLavorata != null) {
     patch.superficieTotaleLavorata = lavoroPassato.superficieTotaleLavorata;
+  }
+  if (lavoroPassato.percentualeCompletamento != null) {
+    patch.percentualeCompletamento = lavoroPassato.percentualeCompletamento;
+  }
+  if (lavoroPassato.superficieRimanente != null) {
+    patch.superficieRimanente = lavoroPassato.superficieRimanente;
+  }
+  if (lavoroPassato.superficieRipresaHa != null) {
+    patch.superficieRipresaHa = lavoroPassato.superficieRipresaHa;
+  }
+  if (lavoroPassato.completatoTramiteRipresaId != null) {
+    patch.completatoTramiteRipresaId = lavoroPassato.completatoTramiteRipresaId;
+  }
+  if (lavoroPassato.ripresaDaLavoroId != null) {
+    patch.ripresaDaLavoroId = lavoroPassato.ripresaDaLavoroId;
   }
   return patch;
 }
@@ -323,6 +414,17 @@ async function creaTrattamentoDaLavoro(lavoroId) {
 }
 
 async function superficiePerMiscela(lavoro) {
+  if (lavoro && lavoro.ripresaDaLavoroId) {
+    const prevista = numeroSuperficie(lavoro.superficieRipresaHa);
+    if (prevista != null && prevista > 0) return prevista;
+    const rimanente = numeroSuperficie(lavoro.superficieRimanente);
+    if (rimanente != null && rimanente > 0) return rimanente;
+  }
+  if (lavoroPadreChiusoDaRipresa(lavoro)) {
+    if (padreSospesoSenzaLavorazione(lavoro)) return 0;
+    const eseguita = numeroSuperficie(lavoro.superficieTotaleLavorata);
+    if (eseguita != null && eseguita > 0) return eseguita;
+  }
   const { superficieRealeLavoro } = await import('../../shared/js/registro-trattamenti.js');
   const daLavoro = superficieRealeLavoro(lavoro, null);
   if (daLavoro != null) return daLavoro;
@@ -445,9 +547,9 @@ async function scaricaDirettoDaLavoro(lavoro, lavoroId) {
 
   const giaScaricato = idsMovimentiLavoro(lavoroLetto);
   if (giaScaricato.length) {
-    const esistenti = await idsScaricoGiaPresenti(giaScaricato, lavoroId);
-    if (esistenti.length) {
-      return { eseguito: false, skipped: true, motivo: 'gia-scaricato', movimentoIds: esistenti };
+    const stato = await scaricoLavoroGiaCompleto(giaScaricato, lavoroId, lavoroLetto, null);
+    if (stato.completo) {
+      return { eseguito: false, skipped: true, motivo: 'gia-scaricato', movimentoIds: stato.ids };
     }
   }
 
@@ -472,7 +574,7 @@ async function scaricaDirettoDaLavoro(lavoro, lavoroId) {
     attivitaId: null,
     prodotti,
     registraScaricoMagazzino: true,
-    previousMovimentoIds: [],
+    previousMovimentoIds: giaScaricato,
     categoria: await categoriaScaricoDaLavoro(lavoroLetto, null)
   });
 
@@ -500,21 +602,26 @@ async function scaricaDirettoDaLavoro(lavoro, lavoroId) {
 async function fallbackScaricoDirettoDaMiscela(lavoro, lavoroId, found) {
   const giaScheda = idsMovimenti(found && found.trattamento);
   if (giaScheda.length) {
-    const esistentiScheda = await idsScaricoGiaPresenti(giaScheda, lavoroId);
-    if (esistentiScheda.length) {
-      return { eseguito: true, skipped: true, motivo: 'gia-scaricato', movimentoIds: esistentiScheda };
+    const statoScheda = await scaricoLavoroGiaCompleto(giaScheda, lavoroId, lavoro, found);
+    if (statoScheda.completo) {
+      return { eseguito: true, skipped: true, motivo: 'gia-scaricato', movimentoIds: statoScheda.ids };
     }
   }
   const giaLavoro = idsMovimentiLavoro(lavoro);
   if (giaLavoro.length) {
-    const esistentiLavoro = await idsScaricoGiaPresenti(giaLavoro, lavoroId);
-    if (esistentiLavoro.length) {
-      return { eseguito: false, skipped: true, motivo: 'gia-scaricato', movimentoIds: esistentiLavoro };
+    const statoLavoro = await scaricoLavoroGiaCompleto(giaLavoro, lavoroId, lavoro, found);
+    if (statoLavoro.completo) {
+      return { eseguito: false, skipped: true, motivo: 'gia-scaricato', movimentoIds: statoLavoro.ids };
     }
   }
-  const giaUscite = await movimentiUscitaPerLavoro(lavoroId);
-  if (giaUscite.length) {
-    return { eseguito: true, skipped: true, motivo: 'gia-scaricato', movimentoIds: giaUscite };
+  const giaUscite = await documentiUscitaPerLavoro(lavoroId);
+  if (giaUscite.length && scaricoCopreProdottiAttesi(giaUscite, prodottiAttesiDaScarico(lavoro, found))) {
+    return {
+      eseguito: true,
+      skipped: true,
+      motivo: 'gia-scaricato',
+      movimentoIds: giaUscite.map((doc) => doc.id).filter(Boolean)
+    };
   }
   if (!(await lavoroRichiedeScaricoMagazzino(lavoro, found))) {
     return esitoSkip('nessun-prodotto-magazzino');
@@ -540,15 +647,19 @@ export async function scaricaMagazzinoSeTrattamentoChiuso(lavoro, opts = {}) {
 
     lavoroCorrente = await rileggiEFondiLavoro(lavoro, lavoroId);
 
+    if (lavoroPadreChiusoDaRipresa(lavoroCorrente) && padreSospesoSenzaLavorazione(lavoroCorrente)) {
+      return logEsitoScarico(lavoroId, esitoSkip('niente-superficie-eseguita'));
+    }
+
     const giaSulLavoro = idsMovimentiLavoro(lavoroCorrente);
     if (giaSulLavoro.length) {
-      const esistentiLavoro = await idsScaricoGiaPresenti(giaSulLavoro, lavoroId);
-      if (esistentiLavoro.length) {
+      const statoLavoro = await scaricoLavoroGiaCompleto(giaSulLavoro, lavoroId, lavoroCorrente, found);
+      if (statoLavoro.completo) {
         return logEsitoScarico(lavoroId, {
           eseguito: false,
           skipped: true,
           motivo: 'gia-scaricato',
-          movimentoIds: esistentiLavoro
+          movimentoIds: statoLavoro.ids
         });
       }
     }
@@ -572,20 +683,27 @@ export async function scaricaMagazzinoSeTrattamentoChiuso(lavoro, opts = {}) {
 
     const giaScaricato = idsMovimenti(found.trattamento);
     if (giaScaricato.length) {
-      const esistentiScheda = await idsScaricoGiaPresenti(giaScaricato, lavoroId);
-      if (esistentiScheda.length) {
+      const statoScheda = await scaricoLavoroGiaCompleto(giaScaricato, lavoroId, lavoroCorrente, found);
+      if (statoScheda.completo) {
         return logEsitoScarico(lavoroId, {
           eseguito: true,
           skipped: true,
           motivo: 'gia-scaricato',
-          movimentoIds: esistentiScheda
+          movimentoIds: statoScheda.ids
         });
       }
     }
 
     found = await riempiProdottiDaMiscelaSeMancano(found, lavoroCorrente);
 
-    const prodotti = prodottiValidiPerScarico(found.trattamento && found.trattamento.prodotti);
+    let prodotti = prodottiValidiPerScarico(found.trattamento && found.trattamento.prodotti);
+    if (lavoroPadreChiusoDaRipresa(lavoroCorrente) && !padreSospesoSenzaLavorazione(lavoroCorrente)) {
+      const superficiePadre = await superficiePerMiscela(lavoroCorrente);
+      const { righeTrattamentoDaMiscela } = await import('../../shared/js/registro-trattamenti.js');
+      const daMiscelaPadre = righeTrattamentoDaMiscela(lavoroCorrente.miscelaPrevista, superficiePadre);
+      const daMiscelaValidi = prodottiValidiPerScarico(daMiscelaPadre.prodotti);
+      if (daMiscelaValidi.length) prodotti = daMiscelaValidi;
+    }
     if (!prodotti.length) {
       return logEsitoScarico(lavoroId, await fallbackScaricoDirettoDaMiscela(lavoroCorrente, lavoroId, found));
     }
@@ -598,9 +716,9 @@ export async function scaricaMagazzinoSeTrattamentoChiuso(lavoro, opts = {}) {
       dataTrattamento: dataScaricoValida(found.trattamento.data) || dataScaricoDaLavoro(lavoroCorrente),
       lavoroId,
       attivitaId: found.trattamento.attivitaId || null,
-      prodotti: found.trattamento.prodotti,
+      prodotti,
       registraScaricoMagazzino: true,
-      previousMovimentoIds: [],
+      previousMovimentoIds: giaScaricato,
       categoria: await categoriaScaricoDaLavoro(lavoroCorrente, found)
     });
 
@@ -639,23 +757,37 @@ export async function scaricaMagazzinoSeTrattamentoChiuso(lavoro, opts = {}) {
           ...idsMovimentiLavoro(lavoroCorrente),
           ...idsMovimenti(found && found.trattamento)
         ];
-        const giaPresenti = await idsScaricoGiaPresenti(idsSalvati, lavoroId);
-        if (giaPresenti.length) {
+        const statoPresenti = await scaricoLavoroGiaCompleto(idsSalvati, lavoroId, lavoroCorrente, found);
+        if (statoPresenti.completo) {
           return logEsitoScarico(lavoroId, {
             eseguito: true,
             skipped: true,
             motivo: 'gia-scaricato',
-            movimentoIds: giaPresenti
+            movimentoIds: statoPresenti.ids
           });
         }
         if (lavoroCorrente && (await lavoroRichiedeScaricoMagazzino(lavoroCorrente, found))) {
-          return logEsitoScarico(lavoroId, await scaricaDirettoDaLavoro(lavoroCorrente, lavoroId));
+          try {
+            return logEsitoScarico(lavoroId, await scaricaDirettoDaLavoro(lavoroCorrente, lavoroId));
+          } catch (retryErr) {
+            console.warn('[scarico-chiusura-lavoro] retry miscela:', retryErr && retryErr.message);
+            const motivoRetry = retryErr && retryErr.code === 'SCARICO_PARZIALE' ? 'scarico-parziale' : 'errore-scrittura';
+            return logEsitoScarico(lavoroId, esitoSkip(motivoRetry, {
+              movimentoIds: (retryErr && retryErr.movimentoIds) || statoPresenti.ids
+            }));
+          }
+        }
+        if (statoPresenti.ids.length) {
+          return logEsitoScarico(lavoroId, esitoSkip('scarico-parziale', { movimentoIds: statoPresenti.ids }));
         }
       }
     } catch (fallbackErr) {
       console.warn('[scarico-chiusura-lavoro] fallback miscela:', fallbackErr && fallbackErr.message);
     }
-    return logEsitoScarico(lavoroId, esitoSkip('errore-scrittura'));
+    const motivoCatch = err && err.code === 'SCARICO_PARZIALE' ? 'scarico-parziale' : 'errore-scrittura';
+    return logEsitoScarico(lavoroId, esitoSkip(motivoCatch, {
+      movimentoIds: (err && err.movimentoIds) || []
+    }));
   }
 }
 
@@ -765,9 +897,9 @@ export async function scaricaMagazzinoSeAttivitaStandalone(attivita, opts = {}) 
 
     const gia = idsMovimentiAttivita(corrente);
     if (gia.length) {
-      const esistenti = await idsScaricoGiaPresenti(gia, attivitaId);
-      if (esistenti.length) {
-        return { eseguito: false, skipped: true, motivo: 'gia-scaricato', movimentoIds: esistenti };
+      const stato = await scaricoLavoroGiaCompleto(gia, attivitaId, corrente, null);
+      if (stato.completo) {
+        return { eseguito: false, skipped: true, motivo: 'gia-scaricato', movimentoIds: stato.ids };
       }
     }
 
@@ -815,7 +947,8 @@ export async function scaricaMagazzinoSeAttivitaStandalone(attivita, opts = {}) 
     };
   } catch (err) {
     console.warn('[scarico-chiusura-lavoro] scarico attività:', err && err.message);
-    return esitoSkip('errore-scrittura');
+    const motivo = err && err.code === 'SCARICO_PARZIALE' ? 'scarico-parziale' : 'errore-scrittura';
+    return esitoSkip(motivo, { movimentoIds: (err && err.movimentoIds) || [] });
   }
 }
 

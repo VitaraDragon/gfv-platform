@@ -3417,6 +3417,22 @@ export async function completaLavoroRapido(
             console.warn('[GESTIONE-LAVORI] Scarico magazzino trattamento:', scaricoErr);
             scaricoAvvisato = avvisaSeScaricoMagazzinoNonRiuscito(null, scaricoErr);
         }
+        if (lavoro.ripresaDaLavoroId) {
+            try {
+                const { completaLavoroSospesoOrigineDaRipresa } = await import('../../services/lavori-service.js');
+                const chiusuraOrigine = await completaLavoroSospesoOrigineDaRipresa(
+                    { ...lavoro, ...patch, id: lavoroId },
+                    { tenantId: currentTenantId, db, ripresaStato: 'completato', isParziale: false }
+                );
+                if (chiusuraOrigine && chiusuraOrigine.updated) {
+                    if (avvisaSeScaricoMagazzinoNonRiuscito(chiusuraOrigine.scaricoMagazzino)) {
+                        scaricoAvvisato = true;
+                    }
+                }
+            } catch (errOrigine) {
+                console.warn('[GESTIONE-LAVORI] Chiusura lavoro sospeso origine (non critico):', errOrigine);
+            }
+        }
         if (!scaricoAvvisato) showAlert('Lavoro completato.', 'success');
         if (loadLavoriCallback) await loadLavoriCallback();
     } catch (error) {

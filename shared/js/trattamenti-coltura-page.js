@@ -1959,6 +1959,7 @@ async function saveTrattamento(e) {
             ? { registraScaricoMagazzino: !!document.getElementById('trattamento-registra-scarico-magazzino')?.checked }
             : {};
         scaricoOpts.categoriaRegistro = 'trattamenti';
+        if (lavoroIdVal) scaricoOpts.lavoroId = lavoroIdVal;
         await updateTrattamento(colturaId, id, data, scaricoOpts);
         showAlert('Trattamento aggiornato.', 'success');
         closeModal();

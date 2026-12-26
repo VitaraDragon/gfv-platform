@@ -916,7 +916,7 @@ async function onSubmit(event) {
       ...campiFase3DaInviare(document, registro.categoria, campiFase3Visibili)
     }, Object.assign(
       registra === undefined ? {} : { registraScaricoMagazzino: registra },
-      registro.categoria === 'trattamenti' ? { categoriaRegistro: 'trattamenti' } : {}
+      { categoriaRegistro: registro.categoria, lavoroId: editingRow.lavoroId || null }
     ));
     closeModal();
     await loadRighe();
