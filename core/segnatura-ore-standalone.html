@@ -571,6 +571,7 @@
             formatPosizioneRilevamentoCompactHtml
         } from './js/geo-capture.js';
         import { showAlert, escapeHtml } from './js/gfv-page-utils.js';
+        import { fraseConteggio } from '../shared/js/plurale-it.js';
         import { resolveAuthUser, loginPageUrl } from './js/simulator-standalone-page.js';
         import {
             salvaNuovaOra,
@@ -579,7 +580,7 @@
             caricaOreUtenteGiorno,
             testoIntestazioneOreDelGiorno
         } from './services/ore-service.js';
-        import { dataCompletamentoLavoro, FINESTRA_ORE_IN_RITARDO_GIORNI, lavoroSelezionabilePerOre } from './services/ore-lavoro-selezionabile.js?v=2026-10-16a';
+        import { dataCompletamentoLavoro, FINESTRA_ORE_IN_RITARDO_GIORNI, lavoroSelezionabilePerOre } from './services/ore-lavoro-selezionabile.js';
         import { getAllTerreni } from './services/terreni-service.js';
         import { isLavoroSolaLettura, MESSAGGIO_ORE_SOLA_LETTURA } from '../shared/js/storico-sola-lettura.js';
         import {
@@ -601,7 +602,7 @@
         import {
             righeGiornoDopoEliminazione,
             righeGiornoDopoSalvataggio
-        } from './js/tony/tony-riepilogo-giorno.js?v=2026-12-19c';
+        } from './js/tony/tony-riepilogo-giorno.js';
 
         try {
             await window.GFVStandaloneReady;
@@ -618,8 +619,8 @@
             isLavoroVisibileOperaioCampo,
             isLavoroSegnabileOperaio,
             resolveSegnaturaOreRoleFlags
-        } from './services/manodopera-lavori-scope.js?v=2026-10-17b';
-        import { eLavoroSospeso } from './js/tony/tony-ora-lavoro-match.js?v=2026-12-19c';
+        } from './services/manodopera-lavori-scope.js';
+        import { eLavoroSospeso } from './js/tony/tony-ora-lavoro-match.js';
         import { macchinaSelezionabile, suffissoMacchinaNonSelezionabile } from './js/macchina-selezionabile.js';
 
         const app = getAppInstance();
@@ -1000,7 +1001,7 @@
                             </div>
                             <div class="lavoro-info">
                                 <div><strong>Data inizio:</strong> ${dataInizio}</div>
-                                <div><strong>Durata prevista:</strong> ${lavoro.durataPrevista || 'N/A'} giorni</div>
+                                <div><strong>Durata prevista:</strong> ${lavoro.durataPrevista ? fraseConteggio(lavoro.durataPrevista, 'giorno', 'giorni') : 'N/A'}</div>
                             </div>
                         </div>
                     `;
@@ -2179,7 +2180,7 @@
 
     </script>
     <script type="module">
-        import { registraServiceWorker } from './js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from './js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../service-worker.js';

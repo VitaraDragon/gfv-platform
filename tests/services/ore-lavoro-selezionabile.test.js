@@ -14,8 +14,7 @@ import {
     messaggioOreFuoriFinestra,
     suffissoEtichettaLavoroOre,
     componiEtichettaLavoroOre,
-} from '../../core/services/ore-lavoro-selezionabile.js?v=2026-10-16a';
-// Lo stesso ?v= degli import in pagina: se lo specifier cambia, Vitest carica due copie e la delega del menu ore resta sull'altra.
+} from '../../core/services/ore-lavoro-selezionabile.js';
 import { isLavoroInDropdownSegnaOre } from '../../core/services/manodopera-lavori-scope.js';
 
 const OGGI = new Date(2026, 9, 11);

@@ -61,7 +61,7 @@ import {
 import {
   loadAffittiUrgentiCount,
   countOreDaValidareFromLavoriDocs,
-} from '../core/js/dashboard-data.js?v=2026-10-20a';
+} from '../core/js/dashboard-data.js';
 import {
   fetchScadenzeAmministrazioneItems,
   fetchInArrivoItems,

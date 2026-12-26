@@ -4,7 +4,7 @@
  */
 
 import { tonyDebugLog } from './debug.js';
-import { normalizeTonyTextWhitespace } from './engine.js?v=2026-12-19c';
+import { normalizeTonyTextWhitespace } from './engine.js';
 
 var lastTTSCache = { text: '', audioBase64: '', voice: '' };
 var ttsInflightFetches = new Map();

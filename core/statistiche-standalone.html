@@ -1150,7 +1150,7 @@
             formattaDataScadenza as formattaDataScadenzaUtil
         } from './js/statistiche-utils.js';
         import { formatIntervalloDateIt } from './js/date-format-it.js';
-        import { formattaQuantitaIt } from '../shared/js/formato-quantita.js';
+        import { formattaEttariIt } from '../shared/js/formato-quantita.js';
 
         import {
             getTenantId as getTenantIdModule,
@@ -2331,9 +2331,9 @@
                 document.getElementById('stat-terreni-totali').textContent = totaleTerreni;
                 document.getElementById('stat-terreni-proprieta').textContent = terreniProprieta;
                 document.getElementById('stat-terreni-affitto').textContent = terreniAffitto;
-                document.getElementById('stat-superficie-totale').textContent = formattaQuantitaIt(superficieTotale, 2) || '0';
-                document.getElementById('stat-superficie-proprieta').textContent = formattaQuantitaIt(superficieProprieta, 2) || '0';
-                document.getElementById('stat-superficie-affitto').textContent = formattaQuantitaIt(superficieAffitto, 2) || '0';
+                document.getElementById('stat-superficie-totale').textContent = formattaEttariIt(superficieTotale);
+                document.getElementById('stat-superficie-proprieta').textContent = formattaEttariIt(superficieProprieta);
+                document.getElementById('stat-superficie-affitto').textContent = formattaEttariIt(superficieAffitto);
                 document.getElementById('stat-canone-mensile').textContent = canoneMensileTotale > 0 ? `€${canoneMensileTotale.toFixed(2)}` : '-';
                 document.getElementById('stat-canone-annuo').textContent = canoneAnnuoTotale > 0 ? `€${canoneAnnuoTotale.toFixed(2)}` : '-';
                 
@@ -2581,7 +2581,7 @@
     
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from './js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from './js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../service-worker.js';

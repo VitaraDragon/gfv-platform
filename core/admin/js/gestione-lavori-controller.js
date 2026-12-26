@@ -51,11 +51,11 @@ import {
     aggiornaAvvisoSottoTendina,
     confermaSalvataggioMezzoInUso
 } from '../../js/mezzo-in-uso-avviso.js';
-import { computeWorkedAreaHaAsync } from '../../services/zone-lavorate-area.js?v=2026-10-20a';
+import { computeWorkedAreaHaAsync } from '../../services/zone-lavorate-area.js';
 import {
     ETICHETTA_COMPLETATO_SENZA_ZONE,
     lavoroCompletatoSenzaZone
-} from '../../js/lavoro-progresso-display.js?v=2026-10-20a';
+} from '../../js/lavoro-progresso-display.js';
 import {
     allCategorieFlat,
     applyFiltriTipiPerColtura,
@@ -2516,7 +2516,7 @@ export async function renderLavori(
         const dataInizioFormatted = lavoro.dataInizio
             ? formatDateLikeToItalianLongLocal(lavoro.dataInizio)
             : CELLA_VUOTA;
-        const durata = lavoro.durataPrevista ? `${lavoro.durataPrevista} giorni` : CELLA_VUOTA;
+        const durata = lavoro.durataPrevista ? fraseConteggio(lavoro.durataPrevista, 'giorno', 'giorni') : CELLA_VUOTA;
         const semaforo = renderManodoperaSemaforo(lavoro);
         const statoBadge = `${semaforo.html}<span class="badge badge-${lavoro.stato || 'assegnato'}">${getStatoFormattato(lavoro.stato, lavoro.sospensioneCausa)}</span>${renderEquipaggioMinimoHint(lavoro)}`;
         
@@ -3097,7 +3097,7 @@ export async function loadDettaglioOverview(
                     <strong>Data Inizio:</strong> ${lavoro.dataInizio ? formatDateLikeToItalianLongLocal(lavoro.dataInizio) : CELLA_VUOTA}
                 </div>
                 <div>
-                    <strong>Durata Prevista:</strong> ${lavoro.durataPrevista || 0} giorni
+                    <strong>Durata Prevista:</strong> ${fraseConteggio(lavoro.durataPrevista || 0, 'giorno', 'giorni')}
                 </div>
                 <div>
                     <strong>Stato:</strong> <span class="badge badge-${lavoro.stato || 'assegnato'}">${getStatoFormattato(lavoro.stato, lavoro.sospensioneCausa)}</span>

@@ -867,6 +867,24 @@ export async function scaricaMagazzinoSeTrattamentoChiuso(lavoro, opts = {}) {
 }
 
 /**
+ * True se la ripresa è ancora parziale. Il chiamante e lo stato `completato`
+ * vincono su un `completamentoParziale: true` rimasto sul documento.
+ * @param {{ isParziale?: boolean }} [options]
+ * @param {{ stato?: string, percentualeCompletamento?: number, completamentoParziale?: boolean }} [lavoro]
+ * @returns {boolean}
+ */
+export function chiusuraRipresaParziale(options, lavoro) {
+  if (options && options.isParziale === true) return true;
+  if (options && options.isParziale === false) return false;
+  const stato = String((lavoro && lavoro.stato) || '');
+  if (stato === 'completato') {
+    const perc = Number(lavoro && lavoro.percentualeCompletamento);
+    if (!Number.isFinite(perc) || perc >= 100) return false;
+  }
+  return Boolean(lavoro && lavoro.completamentoParziale === true);
+}
+
+/**
  * Dopo che un lavoro è stato salvato come completato: rilegge il documento,
  * scarica il magazzino dalla quota stabile e, se è una ripresa, chiude il padre.
  * Non riscrive ettari né azzera la rimanenza della ripresa.
@@ -901,7 +919,7 @@ export async function chiudiLavoroEScaricaMagazzino(lavoroId, options = {}) {
   const esitoScarico = await scaricaMagazzinoSeTrattamentoChiuso(lavoro, { lavoroId: id });
 
   let chiusuraOrigine = null;
-  const isParziale = options.isParziale === true || lavoro.completamentoParziale === true;
+  const isParziale = chiusuraRipresaParziale(options, lavoro);
   if (lavoro.ripresaDaLavoroId && !isParziale) {
     try {
       const { completaLavoroSospesoOrigineDaRipresa } = await import('./lavori-service.js');

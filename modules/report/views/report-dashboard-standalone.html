@@ -101,6 +101,12 @@
     .alert-error { background: #fef2f2; border-color: #fecaca; color: #7f1d1d; }
     .alert-info { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }
     .hidden { display: none !important; }
+    #report-retry {
+      margin-top: 12px;
+      border-color: #1F2937;
+      background: #1F2937;
+      color: #fff;
+    }
   </style>
 </head>
 <body>
@@ -111,6 +117,11 @@
         <p>Sintesi e confronti per area. I dettagli operativi restano nei moduli dedicati.</p>
       </div>
       <a class="btn" href="../../../core/dashboard-standalone.html">Dashboard principale</a>
+    </div>
+
+    <div id="report-loading" class="panel">
+      <p id="report-loading-text">Carico i report…</p>
+      <button type="button" class="btn" id="report-retry" hidden>Riprova</button>
     </div>
 
     <div id="gate-blocked" class="panel hidden">
@@ -151,13 +162,43 @@
     const gateBlocked = document.getElementById('gate-blocked');
     const gateMessage = document.getElementById('gate-message');
     const reportMain = document.getElementById('report-main');
+    const reportLoading = document.getElementById('report-loading');
+    const reportLoadingText = document.getElementById('report-loading-text');
+    const reportRetry = document.getElementById('report-retry');
     const grid = document.getElementById('sections-grid');
+    let reportPronto = false;
+    const REPORT_LOAD_TIMEOUT_MS = 9000;
+
+    function hideLoading() {
+      if (reportLoading) reportLoading.classList.add('hidden');
+    }
 
     function showBlocked(msg) {
+      reportPronto = true;
+      hideLoading();
       gateMessage.textContent = msg;
       gateBlocked.classList.remove('hidden');
       reportMain.classList.add('hidden');
     }
+
+    function showLoadError(msg) {
+      reportPronto = true;
+      if (reportLoading) reportLoading.classList.remove('hidden');
+      if (reportLoadingText) reportLoadingText.textContent = msg;
+      if (reportRetry) reportRetry.hidden = false;
+      gateBlocked.classList.add('hidden');
+      reportMain.classList.add('hidden');
+    }
+
+    if (reportRetry) {
+      reportRetry.addEventListener('click', function () { window.location.reload(); });
+    }
+
+    const reportTimeout = setTimeout(function () {
+      if (!reportPronto) {
+        showLoadError('Non riesco a caricare i report. Controlla la connessione e riprova.');
+      }
+    }, REPORT_LOAD_TIMEOUT_MS);
 
     function buildSectionCards(activeModules, periodo) {
       const rows = buildReportSectionCards(activeModules, { periodo: periodo || null });
@@ -182,55 +223,64 @@
     }
 
     onAuthStateChanged(auth, async (user) => {
-      if (!user) user = await resolveAuthUser(auth);
-      if (!user) {
-        window.location.href = await loginPageUrl('../../../core/auth/login-standalone.html');
-        return;
-      }
+      try {
+        if (!user) user = await resolveAuthUser(auth);
+        if (!user) {
+          window.location.href = await loginPageUrl('../../../core/auth/login-standalone.html');
+          return;
+        }
 
-      const userData = await getDocumentData('users', user.uid);
-      if (!userData) {
-        showBlocked('Profilo utente non trovato.');
-        return;
-      }
+        const userData = await getDocumentData('users', user.uid);
+        if (!userData) {
+          showBlocked('Profilo utente non trovato.');
+          return;
+        }
 
-      if (userData.tenantId) {
-        setCurrentTenantId(userData.tenantId);
-      }
+        if (userData.tenantId) {
+          setCurrentTenantId(userData.tenantId);
+        }
 
-      const okReport = await hasReportModuleAccess();
-      if (!okReport) {
-        showBlocked('Il modulo Report non è attivo per questo account. Attivalo da Abbonamento oppure contatta l’amministratore.');
-        return;
-      }
+        const okReport = await hasReportModuleAccess();
+        if (!okReport) {
+          showBlocked('Il modulo Report non è attivo per questo account. Attivalo da Abbonamento oppure contatta l’amministratore.');
+          return;
+        }
 
-      if (!canAccessStrategicReports(userData)) {
-        showBlocked('Questa area è riservata a Manager e Amministratore.');
-        return;
-      }
-      const tenant = await getCurrentTenant();
-      const { resolveEffectiveModules } = await import('../../../core/utils/module-access-resolver.js');
-      const activeModules = resolveEffectiveModules(tenant);
+        if (!canAccessStrategicReports(userData)) {
+          showBlocked('Questa area è riservata a Manager e Amministratore.');
+          return;
+        }
+        const tenant = await getCurrentTenant();
+        const { resolveEffectiveModules } = await import('../../../core/utils/module-access-resolver.js');
+        const activeModules = resolveEffectiveModules(tenant);
 
-      // Validazione più ampia (12 anni come Vigneto/Terreni), non Sintesi (8)
-      const periodoResolved = resolvePeriodoStato({
-        pageId: 'terreni',
-        search: location.search || '',
-        storage: typeof localStorage !== 'undefined' ? localStorage : null,
-        tenantId: getCurrentTenantId(),
-        uid: user.uid || null
-      });
-      // Solo url/storage: default non mette parametri sulle card
-      const periodoPerCard = (periodoResolved.source === 'url' || periodoResolved.source === 'storage')
-        ? periodoResolved.stato
-        : null;
-      buildSectionCards(activeModules, periodoPerCard);
-      reportMain.classList.remove('hidden');
+        // Validazione più ampia (12 anni come Vigneto/Terreni), non Sintesi (8)
+        const periodoResolved = resolvePeriodoStato({
+          pageId: 'terreni',
+          search: location.search || '',
+          storage: typeof localStorage !== 'undefined' ? localStorage : null,
+          tenantId: getCurrentTenantId(),
+          uid: user.uid || null
+        });
+        // Solo url/storage: default non mette parametri sulle card
+        const periodoPerCard = (periodoResolved.source === 'url' || periodoResolved.source === 'storage')
+          ? periodoResolved.stato
+          : null;
+        buildSectionCards(activeModules, periodoPerCard);
+        reportPronto = true;
+        clearTimeout(reportTimeout);
+        hideLoading();
+        reportMain.classList.remove('hidden');
+      } catch (err) {
+        console.error('[report-dashboard] caricamento:', err);
+        clearTimeout(reportTimeout);
+        showLoadError('Non riesco a caricare i report. Controlla la connessione e riprova.');
+      }
     });
   </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

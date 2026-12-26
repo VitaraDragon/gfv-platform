@@ -5,7 +5,7 @@
  * @module core/services/terreno-dividi
  */
 
-import { loadPolygonClipping } from './zone-lavorate-area.js?v=2026-10-20a';
+import { loadPolygonClipping } from './zone-lavorate-area.js';
 import { areaHa, anelloClipLngLat, areaAnelloM2 } from './pcg-import/pcg-overlap.js';
 import { aggiornaStoricoColture } from '../../shared/js/effetti-salvataggio-terreno.js';
 

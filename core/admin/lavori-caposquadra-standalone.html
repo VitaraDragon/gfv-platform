@@ -830,15 +830,16 @@
     <script type="module">
         import { formatDateLikeToItalianLongLocal, dateLikeToLocalCalendarIso } from '../js/date-format-it.js';
         import { formattaQuantitaIt } from '../../shared/js/formato-quantita.js';
+        import { fraseConteggio } from '../../shared/js/plurale-it.js';
         import { escapeHtml, showAlert } from '../js/gfv-page-utils.js';
         import { getAppInstance, getAuthInstance, getDb } from '../services/firebase-service.js';
         import { collection, getDocs, doc, getDoc, addDoc, updateDoc, deleteDoc, query, where, orderBy, serverTimestamp, Timestamp, deleteField } from '../services/firebase-service.js';
         import { onAuthStateChanged } from '../services/firebase-service.js';
         import { resolveAuthUser, loginPageUrl } from '../js/simulator-standalone-page.js';
         import { shouldUseFirebaseEmulator } from '../js/firebase-emulator-dev.js';
-        import { fetchLavoriDocumentsForFieldUser, sliceOperaioLavoriWindow } from '../services/manodopera-lavori-scope.js?v=2026-10-17b';
-        import { puoSegnareZona, MSG_ZONA_NON_PERMESSA } from '../services/zone-lavorate-permessi.js?v=2026-10-20a';
-        import { computeWorkedAreaHaAsync } from '../services/zone-lavorate-area.js?v=2026-10-20a';
+        import { fetchLavoriDocumentsForFieldUser, sliceOperaioLavoriWindow } from '../services/manodopera-lavori-scope.js';
+        import { puoSegnareZona, MSG_ZONA_NON_PERMESSA } from '../services/zone-lavorate-permessi.js';
+        import { computeWorkedAreaHaAsync } from '../services/zone-lavorate-area.js';
         import { hrefElencoLavoriCampo } from '../mobile/js/field-lavori-embed.js';
         import { chiediConfermaMiscela, lavoroHaMiscelaPrevista, noteConMiscela, testoNotaMiscela } from '../../shared/js/miscela-conferma-operaio.js';
         import { t as tCampo, leggiLinguaCampo } from '../services/field-ui-i18n.js';
@@ -1753,7 +1754,7 @@
                 const dataInizioFormatted = lavoro.dataInizio 
                     ? (formatDateLikeToItalianLongLocal(lavoro.dataInizio) || 'N/A')
                     : 'N/A';
-                const durata = lavoro.durataPrevista ? `${lavoro.durataPrevista} giorni` : 'N/A';
+                const durata = lavoro.durataPrevista ? fraseConteggio(lavoro.durataPrevista, 'giorno', 'giorni') : 'N/A';
                 const statoBadge = `<span class="badge badge-${lavoro.stato || 'assegnato'}">${getStatoFormattato(lavoro.stato, lavoro.sospensioneCausa)}</span>`;
                 
                 // Calcola percentuale completamento
@@ -3894,7 +3895,7 @@
     </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../service-worker.js';
