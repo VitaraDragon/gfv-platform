@@ -1171,18 +1171,13 @@
                 document.head.appendChild(script);
                 
                 window.initGoogleMapsPodere = function() {
-                    const avvia = function() {
-                        window.googleMapsReadyPodere = true;
-                        sedeMapInitAttempts = 0;
-                        tryInitSedeMap();
-                    };
-                    import('../../shared/js/google-maps-ready.js').then(function(mod) {
-                        return mod.ensureGoogleMapsReady({ libraries: ['maps', 'geometry'], timeoutMs: 15000 });
-                    }).then(avvia).catch(function() {
-                        if (typeof google !== 'undefined' && google.maps && google.maps.Map && google.maps.MapTypeId) {
-                            avvia();
-                        }
-                    });
+                    if (!(typeof google !== 'undefined' && google.maps && google.maps.Map && google.maps.MapTypeId)) {
+                        setTimeout(window.initGoogleMapsPodere, 50);
+                        return;
+                    }
+                    window.googleMapsReadyPodere = true;
+                    sedeMapInitAttempts = 0;
+                    tryInitSedeMap();
                 };
             } else {
                 console.warn('Google Maps API key non disponibile');
