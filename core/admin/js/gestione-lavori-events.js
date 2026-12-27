@@ -71,7 +71,7 @@ import {
     messaggioStornoScaricoRiapertura,
     messaggioChiusuraPadreRipresaNonRiuscita
 } from '../../services/scarico-magazzino-avviso.js';
-import { chiusuraRipresaParziale } from '../../services/lavoro-trattamento-scarico-chiusura.js';
+import { chiusuraRipresaParziale } from '../../services/lavoro-ripresa-criteri.js';
 
 function avvisaSeScaricoMagazzinoNonRiuscito(esito, scaricoErr) {
     if (scaricoErr || scaricoMagazzinoDaAvvisare(esito)) {

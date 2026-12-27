@@ -9,6 +9,9 @@
 import { hasModuleAccess } from './tenant-service.js';
 import { getCurrentTenantId } from './tenant-service.js';
 import { getCollectionData, getDocumentData, updateDocument } from './firebase-service.js';
+import { chiusuraRipresaParziale } from './lavoro-ripresa-criteri.js';
+
+export { chiusuraRipresaParziale };
 
 function idsMovimenti(trattamento) {
   return Array.isArray(trattamento && trattamento.magazzinoMovimentoIds)
@@ -1054,25 +1057,6 @@ export async function scaricaMagazzinoSeTrattamentoChiuso(lavoro, opts = {}) {
       movimentoIds: (err && err.movimentoIds) || []
     }));
   }
-}
-
-/**
- * True se la ripresa è ancora parziale. Il chiamante e lo stato `completato`
- * vincono su un `completamentoParziale: true` rimasto sul documento.
- * @param {{ isParziale?: boolean }} [options]
- * @param {{ stato?: string, percentualeCompletamento?: number, completamentoParziale?: boolean }} [lavoro]
- * @returns {boolean}
- */
-export function chiusuraRipresaParziale(options, lavoro) {
-  if (options && options.isParziale === true) return true;
-  if (options && options.isParziale === false) return false;
-  const stato = String((lavoro && lavoro.stato) || '');
-  const perc = Number(lavoro && lavoro.percentualeCompletamento);
-  if (stato === 'completato' || stato === 'completato_da_approvare') {
-    if (!Number.isFinite(perc) || perc >= 100) return false;
-  }
-  if (Number.isFinite(perc) && perc >= 100) return false;
-  return Boolean(lavoro && lavoro.completamentoParziale === true);
 }
 
 function lavoroSembraRipresa(lavoro) {

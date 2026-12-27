@@ -30,7 +30,7 @@ import {
 import { filterAttrezziDropdownCompatibili } from '../../js/macchine-cv-compat.js';
 import { fraseConteggio } from '../../../shared/js/plurale-it.js';
 import { formattaQuantitaIt } from '../../../shared/js/formato-quantita.js';
-import { quotaEttariRipresa } from '../../services/lavori-service.js';
+import { quotaEttariRipresa } from '../../services/lavoro-ripresa-criteri.js';
 import { messaggioCatenaRipresaIncompleta } from '../../services/scarico-magazzino-avviso.js';
 
 function testoEttariNumeroIt(valore) {
