@@ -300,6 +300,23 @@ function isTonyPreventivoFormFieldCorrection(message, ctx) {
   return false;
 }
 
+/**
+ * True se la frase chiede anche un altro dominio (niente early-return a un solo argomento).
+ * @param {string} msgNormalizzato
+ * @param {"guasti"|"scadenze"|"magazzino"|"meteo"} dominioCorrente
+ */
+function messaggioHaSecondoDominioOltre(msgNormalizzato, dominioCorrente) {
+  const msg = String(msgNormalizzato || "");
+  if (!msg) return false;
+  const flags = {
+    guasti: /\bguast/.test(msg),
+    scadenze: /\b(scaden|scad(?:e|ono|ut[oaie]|enz)\w*|manutenzion|affitt|assicuraz|revision)/.test(msg),
+    magazzino: /\b(magazzin|scort|giacenz|sotto\s+scorta|prodott)/.test(msg),
+    meteo: /\b(meteo|pioggia|prevision|vento)\b/.test(msg),
+  };
+  return Object.keys(flags).some((k) => k !== dominioCorrente && flags[k]);
+}
+
 function shouldSkipQuickReply(message, ctx) {
   if (!message || typeof message !== "string") return true;
   if (detectPreventivoListActionVerb(message)) return true;
@@ -368,6 +385,7 @@ const QUICK_REPLY_MAP = [
     keywords: [
       /sotto[\s-]*scorta/i,
       /scorte\s+basse/i,
+      /scorte\s+di\s+.+\bbass/i,
       /scorte\s+minime/i,
       /\besaurit/i,
       /\bfinit/i,
@@ -394,8 +412,8 @@ const QUICK_REPLY_MAP = [
     id: "query_giacenze_prodotti",
     keywords: [
       /giacenz/i,
-      /quanto\s+(ne\s+)?(ho|abbiamo|resta|rimane)\s+(di|del|della|dei)/i,
-      /quant[oaie].{0,50}(abbiamo|ci sono|rimane|resta|in magazzino)/i,
+      /quanto\s+(ne\s+)?(ho|abbiamo|resta|rimane|restano|rimangono)\s+(di|del|della|dei)/i,
+      /quant[oaie].{0,50}(abbiamo|ci sono|rimane|resta|restano|rimangono|avanzano|in magazzino)/i,
       /scorte\s+(di|del|della)\s+\w+/i,
     ],
     tierRequired: "T4",
@@ -481,12 +499,13 @@ const QUICK_REPLY_MAP = [
   },
   {
     id: "query_scadenze",
-    keywords: [/scadenze?/i, /affitt/i, /revisione/i, /assicurazione/i, /cosa\s+scade/i],
+    keywords: [/scadenze?/i, /affitt/i, /revisione/i, /assicurazione/i, /cosa\s+scade/i, /manutenzion/i, /scad(?:e|ono)\b/i],
     tierRequired: "T1",
     domains: ["scadenze", "macchine", "terreni"],
     execute(ctx, message) {
       const msg = normalizeItTony(message);
-      if (/\btariff|clienti|preventiv|moviment|scort|guast/i.test(msg) && !/scaden/i.test(msg)) {
+      if (messaggioHaSecondoDominioOltre(msg, "scadenze")) return null;
+      if (/\btariff|clienti|preventiv|moviment|scort|guast/i.test(msg) && !/scaden|scad(?:e|ono)|manutenzion/i.test(msg)) {
         return null;
       }
       const a = ctx.azienda || {};
@@ -624,6 +643,7 @@ const QUICK_REPLY_MAP = [
     domains: ["macchine"],
     execute(ctx, message) {
       const msg = normalizeItTony(message);
+      if (messaggioHaSecondoDominioOltre(msg, "guasti")) return null;
       if (/\bportami|\bapri\s+(la\s+)?pagina/i.test(msg)) return null;
       if (/\b(segnala|segnalare|nuovo guasto|registra)\b/i.test(msg)) return null;
       const azienda = (ctx && ctx.azienda) || {};

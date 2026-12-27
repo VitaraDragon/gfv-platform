@@ -183,6 +183,74 @@ describe('tony-quick-replies giacenze e sotto scorta', () => {
     expect(hit.text).toMatch(/Nessun prodotto sotto scorta/);
   });
 
+  it('nomi corti Rame e Zolfo trovano le varianti in anagrafica, senza residui di frase', () => {
+    const ctxMp = {
+      azienda: {
+        summarySottoScorta: 'Nessun prodotto sotto scorta tra quelli con soglia minima impostata (giacenza inferiore alla soglia).',
+        prodottiSottoScorta: [],
+        prodotti: [
+          { id: 'r1', nome: 'Rame ossicloruro 50', giacenza: 44.52, unitaMisura: 'kg', attivo: true },
+          { id: 'z1', nome: 'Zolfo bagnabile 80', giacenza: 71.42, unitaMisura: 'kg', attivo: true },
+        ],
+      },
+      moduli_attivi: ['magazzino', 'tony'],
+      dashboard: { moduli_attivi: ['magazzino', 'tony'] },
+    };
+    const hit = tryTonyQuickReplies({
+      message: 'Quanti chili di Rame e Zolfo mi restano in magazzino?',
+      ctx: ctxMp,
+    });
+    expect(hit).not.toBeNull();
+    expect(hit.id).toBe('query_giacenze_prodotti');
+    expect(hit.text).toMatch(/Rame ossicloruro 50: 44,52 kg/);
+    expect(hit.text).toMatch(/Zolfo bagnabile 80: 71,42 kg/);
+    expect(hit.text).not.toMatch(/non è in magazzino/i);
+    expect(hit.text).not.toMatch(/mi restano/i);
+  });
+
+  it('un prodotto presente e uno assente: mancanti solo il nome pulito', () => {
+    const ctxMp = {
+      azienda: {
+        prodotti: [
+          { id: 'r1', nome: 'Rame ossicloruro 50', giacenza: 44.52, unitaMisura: 'kg', attivo: true },
+        ],
+      },
+      moduli_attivi: ['magazzino', 'tony'],
+      dashboard: { moduli_attivi: ['magazzino', 'tony'] },
+    };
+    const hit = tryTonyQuickReplies({
+      message: 'Quanti chili di Rame e Zolfo mi restano in magazzino?',
+      ctx: ctxMp,
+    });
+    expect(hit.id).toBe('query_giacenze_prodotti');
+    expect(hit.text).toMatch(/Rame ossicloruro 50: 44,52 kg/);
+    expect(hit.text).toMatch(/Zolfo non è in magazzino/);
+    expect(hit.text).not.toMatch(/Zolfo mi restano/i);
+    expect(hit.text).not.toMatch(/in magazzino non è in magazzino/i);
+  });
+
+  it('domanda con tre prodotti riporta tutte le giacenze', () => {
+    const ctxMp = {
+      azienda: {
+        prodotti: [
+          { id: 'r1', nome: 'Rame ossicloruro 50', giacenza: 44.52, unitaMisura: 'kg', attivo: true },
+          { id: 'z1', nome: 'Zolfo bagnabile 80', giacenza: 71.42, unitaMisura: 'kg', attivo: true },
+          { id: 'u1', nome: 'Urea 46%', giacenza: 40, unitaMisura: 'kg', attivo: true },
+        ],
+      },
+      moduli_attivi: ['magazzino', 'tony'],
+      dashboard: { moduli_attivi: ['magazzino', 'tony'] },
+    };
+    const hit = tryTonyQuickReplies({
+      message: 'Quanti chili di Rame, Zolfo e Urea mi restano in magazzino?',
+      ctx: ctxMp,
+    });
+    expect(hit.id).toBe('query_giacenze_prodotti');
+    expect(hit.text).toMatch(/Rame ossicloruro 50: 44,52 kg/);
+    expect(hit.text).toMatch(/Zolfo bagnabile 80: 71,42 kg/);
+    expect(hit.text).toMatch(/Urea 46%: 40 kg/);
+  });
+
   it('domanda mista giacenze specifiche e sotto scorta riporta entrambi, senza meteo', async () => {
     const ctxMisto = {
       moduli_attivi: ['magazzino', 'tony'],

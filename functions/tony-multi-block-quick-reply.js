@@ -37,7 +37,13 @@ async function tryTonyMultiBlockQuickReply(input) {
     isDomandaGiacenze(message, prodottiCtx) ||
     isDomandaSottoScorta(message) ||
     /\b(scort|concime|giacenz|sotto\s+zero|sotto\s+scorta|esaurit|negativ)\b/i.test(normalizeItTony(message));
-  const needsScadenze = domains.includes("scadenze") || /\bscaden/i.test(normalizeItTony(message));
+  const msgNorm = normalizeItTony(message);
+  const needsScadenze =
+    domains.includes("scadenze") ||
+    /\bscaden/i.test(msgNorm) ||
+    /\bscad(?:e|ono)\b/i.test(msgNorm) ||
+    /manutenzion/i.test(msgNorm);
+  const needsGuasti = /\bguast/i.test(msgNorm);
 
   if (needsMeteo && meteoFns) {
     const tryOperativo = meteoFns.tryMeteoOperativoQuickReply;
@@ -114,9 +120,24 @@ async function tryTonyMultiBlockQuickReply(input) {
     }
   }
 
-  const required = [needsMeteo && "meteo", needsMagazzino && "magazzino", needsScadenze && "scadenze"].filter(
-    Boolean
-  );
+  if (needsGuasti) {
+    const guastiHit = tryTonyQuickReplies({
+      message: "quali guasti sono aperti?",
+      ctx,
+      history: input.history,
+    });
+    if (guastiHit && String(guastiHit.id || "").indexOf("query_guasti_aperti") === 0 && guastiHit.text) {
+      blocks.push({ domain: "guasti", text: guastiHit.text });
+      usedDomains.add("guasti");
+    }
+  }
+
+  const required = [
+    needsMeteo && "meteo",
+    needsMagazzino && "magazzino",
+    needsScadenze && "scadenze",
+    needsGuasti && "guasti",
+  ].filter(Boolean);
   const gotAll = required.every((d) => usedDomains.has(d));
   if (!gotAll || blocks.length < MULTI_DOMAIN_MIN) return null;
 

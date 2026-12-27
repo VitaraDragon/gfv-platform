@@ -12,7 +12,7 @@ const TIER_RANK = { T0: 0, T1: 1, T2: 2, T3: 3, T4: 4 };
 const DOMAIN_SIGNALS = [
   { domain: "magazzino", tier: "T4", patterns: [/magazzin/i, /scort/i, /giacenz/i, /moviment/i, /prodott/i, /carich/i, /scarich/i] },
   { domain: "conto_terzi", tier: "T2", patterns: [/tariff/i, /client/i, /preventiv/i, /conto\s*terzi/i, /offerta/i, /quotazion/i] },
-  { domain: "macchine", tier: "T3", patterns: [/trattor/i, /macchin/i, /mezzi/i, /guast/i, /attrezz/i, /flotta/i, /revision/i] },
+  { domain: "macchine", tier: "T3", patterns: [/trattor/i, /macchin/i, /mezzi/i, /guast/i, /attrezz/i, /flotta/i, /revision/i, /manutenzion/i] },
   { domain: "terreni", tier: "T3", patterns: [/terren/i, /appezzament/i, /podere/i, /vignet/i, /fruttet/i] },
   {
     domain: "manodopera",
@@ -38,7 +38,7 @@ const DOMAIN_SIGNALS = [
       /trattorist/i,
     ],
   },
-  { domain: "scadenze", tier: "T1", patterns: [/scaden/i, /affitt/i, /assicuraz/i] },
+  { domain: "scadenze", tier: "T1", patterns: [/scaden/i, /scad(?:e|ono|ut[oaie]|enz)\w*/i, /affitt/i, /assicuraz/i, /manutenzion/i] },
   { domain: "meteo", tier: "T3", patterns: [/meteo/i, /pioggia/i, /prevision/i, /tempo\b/i, /vento/i, /trattor/i] },
   { domain: "riepilogo", tier: "T1", patterns: [/riassunto/i, /briefing/i, /cosa devo fare/i, /riepilog/i, /dimmi tutto/i, /elencami/i, /cosa c.?e di nuovo/i, /quali sono i problemi/i, /cosa (dobbiamo|devo) controllare/i, /situazione/i] },
   { domain: "navigazione", tier: "T1", patterns: [/\b(apri|portami|vai a|mostrami la pagina|aprire)\b/i] },

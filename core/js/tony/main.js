@@ -121,11 +121,18 @@ import {
     buildHubProactiveRiassuntoReply,
     getProactiveHub,
 } from '../../config/tony-proactive-signals.js';
+import {
+    marcaChatHistoryProattivi,
+    marcaMessaggioProattivo,
+    filtraProattiviAltrePagine,
+    chatHistoryHaRispostaReale,
+    isPaginaNonHubModulo,
+} from './tony-session-page-context.js';
 import { initTonyDocumentCapture } from './document-capture.js';
 import { chooseSttEngine, createRecorderSpeechRecognition, isIosLikeDevice, isStandaloneDisplayMode } from './voice-recorder-stt.js';
 
     /** Bump con tony-widget-standalone.js TONY_LOADER_BUILD — verifica in console: [Tony] Client build */
-    export const TONY_CLIENT_BUILD = '2026-12-19c';
+    export const TONY_CLIENT_BUILD = '2026-12-27a';
     /** Kill switch: false = come prima, il messaggio prima del pronto viene scartato. */
     var TONY_QUEUE_ENABLED = true;
 if (typeof window !== 'undefined') {
@@ -7780,8 +7787,11 @@ if (typeof window !== 'undefined') {
 
         function saveTonyState() {
             try {
-                var chatHistory = togliConfermeSalvataggioVecchie(
-                    (window.Tony && window.Tony.chatHistory) ? window.Tony.chatHistory : []
+                var chatHistory = marcaChatHistoryProattivi(
+                    togliConfermeSalvataggioVecchie(
+                        (window.Tony && window.Tony.chatHistory) ? window.Tony.chatHistory : []
+                    ),
+                    window.location.pathname
                 );
                 var state = {
                     uid: tonySessionOwnerUid(),
@@ -7809,6 +7819,9 @@ if (typeof window !== 'undefined') {
                         }
                     } catch (e) {}
                 }
+                if (isPaginaNonHubModulo(window.location.pathname) && window.Tony && typeof window.Tony.setContext === 'function') {
+                    try { window.Tony.setContext('hubStatus', null); } catch (eHubClr0) { /* ignore */ }
+                }
                 var saved = sessionStorage.getItem(TONY_SESSION_STATE_KEY);
                 if (!saved) return;
                 var state = JSON.parse(saved);
@@ -7824,9 +7837,14 @@ if (typeof window !== 'undefined') {
 
                 if (state.chatHistory && state.chatHistory.length && window.Tony) {
                     // Collapse user turns duplicati consecutivi (regressione ensure+CF _pushChatTurn).
+                    var filtrata = filtraProattiviAltrePagine(
+                        state.chatHistory,
+                        state.lastPath,
+                        window.location.pathname
+                    );
                     var deduped = [];
-                    for (var di = 0; di < state.chatHistory.length; di++) {
-                        var dm = state.chatHistory[di];
+                    for (var di = 0; di < filtrata.length; di++) {
+                        var dm = filtrata[di];
                         if (!dm) continue;
                         var dTxt = (dm.parts && dm.parts[0]) ? String(dm.parts[0].text || '').trim() : '';
                         var prev = deduped.length ? deduped[deduped.length - 1] : null;
@@ -7866,12 +7884,7 @@ if (typeof window !== 'undefined') {
         function tonyHasAlreadyRespondedInSession() {
             try {
                 var hist = (window.Tony && window.Tony.chatHistory) ? window.Tony.chatHistory : [];
-                for (var hi = 0; hi < hist.length; hi++) {
-                    var entry = hist[hi];
-                    if (!entry) continue;
-                    var role = entry.role;
-                    if (role === 'model' || role === 'assistant' || role === 'tony') return true;
-                }
+                return chatHistoryHaRispostaReale(hist, window.location.pathname);
             } catch (eHist) { /* ignore */ }
             return false;
         }
@@ -8310,7 +8323,10 @@ if (typeof window !== 'undefined') {
             if (opts.proactive && opts._displayOnly) {
                 appendMessage(text, 'tony');
                 if (window.Tony && Array.isArray(window.Tony.chatHistory)) {
-                    window.Tony.chatHistory.push({ role: 'model', parts: [{ text: text }] });
+                    window.Tony.chatHistory.push(marcaMessaggioProattivo(
+                        { role: 'model', parts: [{ text: text }] },
+                        window.location.pathname
+                    ));
                 }
                 var shouldOpenPanel = opts.openPanel === true ||
                     (opts.openPanel !== false && tonyIsCoarsePointerOrMobile() && opts.speak === false);

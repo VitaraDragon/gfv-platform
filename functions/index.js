@@ -89,6 +89,7 @@ const {
   STATI_SOSPESI_NOTI,
 } = require("./tony-riepilogo-lavori-ore-giorno");
 const { buildSummarySottoScortaFromProdotti } = require("./tony-giacenze-prodotti");
+const { buildSummaryScadenze } = require("./tony-summary-scadenze");
 const { fraseConteggio } = require("./plurale-it");
 const {
   filterAziendaByModuliAttivi,
@@ -511,63 +512,6 @@ function enrichMovimentiMagazzinoContext(movimentiRaw, prodotti) {
     }
   }
   return { movimentiRecenti, summaryMovimentiRecenti };
-}
-
-function formatScadenza(val) {
-  if (!val) return "";
-  if (typeof val.toDate === "function") return val.toDate().toISOString().slice(0, 10);
-  return String(val).slice(0, 10);
-}
-
-/** Data affitto/revisione → testo per riepiloghi vocali (stesso stile di formatDataItaliana). */
-function formatScadenzaItaliana(val) {
-  const iso = formatScadenza(val);
-  return iso ? formatDataItaliana(iso) : "";
-}
-
-function buildSummaryScadenze(terreni, macchine) {
-  const parts = [];
-  const oggi = new Date();
-  oggi.setHours(0, 0, 0, 0);
-
-  const affittiInScadenza = (terreni || []).filter((t) => {
-    if ((t.tipoPossesso || "").toLowerCase() !== "affitto") return false;
-    const scad = t.dataScadenzaAffitto;
-    if (!scad) return false;
-    const d = typeof scad.toDate === "function" ? scad.toDate() : new Date(scad);
-    if (isNaN(d.getTime())) return false;
-    d.setHours(0, 0, 0, 0);
-    const giorni = Math.ceil((d - oggi) / (24 * 60 * 60 * 1000));
-    return giorni >= 0 && giorni <= 90;
-  });
-  if (affittiInScadenza.length > 0) {
-    const elenco = affittiInScadenza
-      .map((t) => {
-        const label = formatScadenzaItaliana(t.dataScadenzaAffitto);
-        return label ? `${t.nome || t.id} scadenza ${label}` : `${t.nome || t.id}`;
-      })
-      .join(", ");
-    parts.push(`${fraseConteggio(affittiInScadenza.length, "affitto in scadenza", "affitti in scadenza")} (${elenco})`);
-  }
-
-  const mezziConScadenza = (macchine || []).filter((m) => m.prossimaRevisione || m.prossimaAssicurazione);
-  if (mezziConScadenza.length > 0) {
-    const dettagli = mezziConScadenza.slice(0, 12).map((m) => {
-      const nome = m.nome || m.id || "?";
-      const rev = m.prossimaRevisione ? formatScadenzaItaliana(m.prossimaRevisione) : "";
-      const ass = m.prossimaAssicurazione ? formatScadenzaItaliana(m.prossimaAssicurazione) : "";
-      const bits = [];
-      if (rev) bits.push(`revisione ${rev}`);
-      if (ass) bits.push(`assicurazione ${ass}`);
-      return bits.length ? `${nome} (${bits.join(", ")})` : nome;
-    });
-    parts.push(
-      `${fraseConteggio(mezziConScadenza.length, "mezzo con scadenze imminenti o da monitorare", "mezzi con scadenze imminenti o da monitorare")}: ${dettagli.join("; ")}` +
-        (mezziConScadenza.length > 12 ? " (altri mezzi in contesto JSON.)" : "")
-    );
-  }
-
-  return parts.length > 0 ? parts.join(". ") : "Nessuna scadenza imminente.";
 }
 
 /**
