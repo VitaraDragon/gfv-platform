@@ -12,6 +12,7 @@ import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standa
 import { tieniImpiantoNellaTendina } from '../../../shared/js/impianto-tendina.js';
 import { htmlAzioniRegistro, isRegistroSolaLettura } from '../../../shared/js/storico-sola-lettura.js';
 import { formatQuantita, valoreQuantitaGrezzo } from '../../../shared/js/formato-quantita.js';
+import { ensureGoogleMapsReady } from '../../../shared/js/google-maps-ready.js';
 import { htmlOpzioniProdottoRiga, nomeOpzioneProdotto } from '../../../shared/js/prodotto-select-riga.js';
 import { leggiOperatoreDalForm, mostraOperatoreNelForm } from '../../../shared/js/registro-operatore.js';
 import {
@@ -596,16 +597,11 @@ window.apriMappaTracciamentoTrattamento = async function apriMappaTracciamentoTr
     if (cbAnagrafe && cbAnagrafe.checked && !cbAnagrafe.disabled) {
         return;
     }
-    if (typeof google === 'undefined' || !google.maps) {
-        let attempts = 0;
-        while (attempts < 50 && (typeof google === 'undefined' || !google.maps)) {
-            await new Promise(r => setTimeout(r, 100));
-            attempts++;
-        }
-        if (typeof google === 'undefined' || !google.maps) {
-            alert('Google Maps non è ancora caricato. Attendi e riprova.');
-            return;
-        }
+    try {
+        await ensureGoogleMapsReady({ libraries: ['maps', 'geometry'], timeoutMs: 15000 });
+    } catch (e) {
+        alert('Google Maps non è ancora caricato. Attendi e riprova.');
+        return;
     }
     const lavoroId = document.getElementById('trattamento-lavoro-id').value.trim();
     const soloConsultazione = lavoroId !== '' && !trattamentoFromAttivitaOnly;

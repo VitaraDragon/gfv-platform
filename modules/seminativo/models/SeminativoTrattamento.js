@@ -12,16 +12,22 @@ import { messaggiDoseFuoriProdotti } from '../../../shared/js/registro-trattamen
 import { etichettaTerrenoStorico } from '../../../shared/js/terreno-archivio.js';
 import { dataIsoLavorazione, isLavorazioneDiFilare } from './SeminativoLavorazione.js';
 import { intervalloCampagna } from './SeminativoSpese.js';
+import { defaultCampagnaLabel } from './SeminativoCampagna.js';
 import { TIPI_LAVORO_PREDEFINITI } from '../../../core/config/app-catalog-seed-data.js';
 
 export const TRATTAMENTO_UNITA = ['kg/ha', 'l/ha', 'kg', 'l'];
 
 export function nomiSeedCategoriaCampo(codice) {
   const root = String(codice || '').toLowerCase();
+  const escludiFilare = root !== 'concimazione' && root !== 'trattamenti';
   return TIPI_LAVORO_PREDEFINITI
-    .filter((tipo) => String(tipo.sottocategoriaCodice || '').startsWith(root))
+    .filter((tipo) => {
+      const sotto = String(tipo.sottocategoriaCodice || '').toLowerCase();
+      const cat = String(tipo.categoriaCodice || '').toLowerCase();
+      return sotto === root || sotto.startsWith(root) || cat === root;
+    })
     .map((tipo) => String(tipo.nome || '').trim())
-    .filter((nome) => nome && !isLavorazioneDiFilare(nome))
+    .filter((nome) => nome && (!escludiFilare || !isLavorazioneDiFilare(nome)))
     .map((nome) => nome.toLowerCase());
 }
 
@@ -152,6 +158,16 @@ function campagnaPer(terrenoId, dataIso, campagne) {
   }) || null;
 }
 
+function campagnaDaDataLavoro(dataIso) {
+  const quando = dataIso ? new Date(dataIso + 'T12:00:00') : new Date();
+  return {
+    id: null,
+    campagna: defaultCampagnaLabel(quando),
+    colturaNome: '',
+    superficieEttari: null
+  };
+}
+
 /**
  * Righe di lista: lavori e diario di categoria Trattamenti, sul terreno di una campagna.
  * @param {Object} input
@@ -173,7 +189,12 @@ export function selezionaRigheTrattamento(input = {}) {
     if (trattamento && trattamento.attivitaId) byAttivita.set(String(trattamento.attivitaId), trattamento);
   });
 
-  const tipoOk = (nome) => nomi.has(String(nome || '').trim().toLowerCase());
+  const listaConcimazione = Array.from(nomi).some((n) => n.includes('concim') || n.includes('fertirrig'));
+  const tipoOk = (nome) => {
+    const n = String(nome || '').trim().toLowerCase();
+    if (nomi.has(n)) return true;
+    return listaConcimazione && (n.includes('concim') || n.includes('fertirrig'));
+  };
   const righe = [];
   const chiaviLavoro = new Set();
 
@@ -185,8 +206,8 @@ export function selezionaRigheTrattamento(input = {}) {
       const tipo = String(lavoro.tipoLavoro || '').trim();
       if (!tipoOk(tipo)) return;
       const data = dataIsoLavorazione(lavoro.dataInizio || lavoro.data);
-      const campagna = campagnaPer(terrenoId, data, campagne);
-      if (!data || !campagna) return;
+      if (!data) return;
+      const campagna = campagnaPer(terrenoId, data, campagne) || campagnaDaDataLavoro(data);
       chiaviLavoro.add(`${terrenoId}|${data}|${tipo.toLowerCase()}`);
       righe.push({
         source: 'lavoro',
@@ -222,8 +243,8 @@ export function selezionaRigheTrattamento(input = {}) {
     if (!tipoOk(tipo)) return;
     const data = dataIsoLavorazione(att.data);
     if (chiaviLavoro.has(`${terrenoId}|${data}|${tipo.toLowerCase()}`)) return;
-    const campagna = campagnaPer(terrenoId, data, campagne);
-    if (!data || !campagna) return;
+    if (!data) return;
+    const campagna = campagnaPer(terrenoId, data, campagne) || campagnaDaDataLavoro(data);
     righe.push({
       source: 'diario',
       lavoroId: null,

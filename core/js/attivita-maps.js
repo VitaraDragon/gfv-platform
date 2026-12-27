@@ -5,6 +5,7 @@
  */
 
 import { dateLikeToLocalCalendarIso } from './date-format-it.js';
+import { ensureGoogleMapsReady } from '../../shared/js/google-maps-ready.js';
 
 /**
  * Mostra mappa con zone lavorate per un lavoro conto terzi in una data specifica
@@ -70,8 +71,11 @@ export async function mostraMappaZonaLavorata(params) {
         if (loadGoogleMapsAPI) {
             await loadGoogleMapsAPI();
         }
+        try {
+            await ensureGoogleMapsReady({ libraries: ['maps', 'geometry'], timeoutMs: 15000 });
+        } catch (e) { /* sotto: messaggio se Map non è pronto */ }
         
-        if (typeof google === 'undefined' || !google.maps) {
+        if (typeof google === 'undefined' || !google.maps || !google.maps.Map) {
             console.error('❌ Google Maps non disponibile');
             if (showAlert) {
                 showAlert('Google Maps non disponibile. Verifica che il file config/google-maps-config.js sia presente e configurato correttamente.', 'error');

@@ -301,13 +301,14 @@
 
     <script>
         (function() {
-            if (typeof google !== 'undefined' && google.maps) return;
-            if (document.querySelector('script[src*="maps.googleapis.com"]')) return;
             var apiKey = window.GOOGLE_MAPS_API_KEY || 'AIzaSyDno2cpcMHfs_FqhD4-hi_esj6pBixyJBk';
-            var s = document.createElement('script');
-            s.src = 'https://maps.googleapis.com/maps/api/js?key=' + apiKey + '&libraries=geometry&loading=async';
-            s.async = true;
-            document.head.appendChild(s);
+            import('../../../shared/js/google-maps-ready.js').then(function(mod) {
+                return mod.ensureGoogleMapsReady({
+                    libraries: ['maps', 'geometry'],
+                    timeoutMs: 15000,
+                    apiKey: apiKey
+                });
+            }).catch(function() { /* la pagina riprova all'apertura mappa */ });
         })();
     </script>
     <script>window.currentTableData = window.currentTableData || { pageType: 'concimazioni_frutteto', summary: 'Caricamento dati in corso...', items: [] };</script>

@@ -13,6 +13,7 @@ import { resolvePath } from '../../../core/js/gfv-path.js';
 import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
 import { htmlAzioniRegistro, isRegistroSolaLettura } from '../../../shared/js/storico-sola-lettura.js';
 import { aggiornaAvvisoCarenzaFruttetoOra, azzeraAvvisoCarenzaRaccolta, installaAvvisoCarenzaFrutteto } from '../../../shared/js/avviso-carenza-raccolta.js';
+import { ensureGoogleMapsReady } from '../../../shared/js/google-maps-ready.js';
 
 try {
     await window.GFVStandaloneReady;
@@ -925,7 +926,9 @@ async function onRaccoltaSubmit(event) {
 }
 
 window.apriMappaTracciamento = async function() {
-    if (typeof google === 'undefined' || !google.maps) {
+    try {
+        await ensureGoogleMapsReady({ libraries: ['maps', 'geometry'], timeoutMs: 15000 });
+    } catch (e) {
         alert('Google Maps non è ancora caricato. Attendi e riprova.');
         return;
     }

@@ -10,6 +10,7 @@ import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standa
 import { resolveEffectiveModules } from '../../../core/utils/module-access-resolver.js';
 import { richiediModulo } from '../../../core/js/module-page-guard.js';
 import { createPianificazione, getPianificazione, updatePianificazione } from '../services/pianificazione-impianto-service.js';
+import { ensureGoogleMapsReady } from '../../../shared/js/google-maps-ready.js';
 
 try {
     await window.GFVStandaloneReady;
@@ -469,7 +470,7 @@ async function initMap() {
     map = new google.maps.Map(document.getElementById('map'), {
         zoom: 15,
         center: defaultCenter,
-        mapTypeId: google.maps.MapTypeId.SATELLITE
+        mapTypeId: google.maps.MapTypeId?.SATELLITE || 'satellite'
     });
 
     // Disegna poligono terreno
@@ -503,30 +504,8 @@ async function initMap() {
 
 // Verifica se Google Maps è pronto
 function waitForGoogleMaps() {
-    return new Promise((resolve) => {
-        if (typeof google !== 'undefined' && google.maps) {
-            resolve();
-            return;
-        }
-
-        // Aspetta che Google Maps sia caricato
-        const checkInterval = setInterval(() => {
-            if (typeof google !== 'undefined' && google.maps) {
-                clearInterval(checkInterval);
-                resolve();
-            }
-        }, 100);
-        
-        // Timeout dopo 10 secondi
-        setTimeout(() => {
-            clearInterval(checkInterval);
-            if (typeof google !== 'undefined' && google.maps) {
-                resolve();
-            } else {
-                console.warn('⚠️ Google Maps non disponibile dopo timeout');
-                resolve(); // Non bloccare, continua comunque
-            }
-        }, 10000);
+    return ensureGoogleMapsReady({ libraries: ['maps', 'geometry'], timeoutMs: 15000 }).catch(function() {
+        console.warn('⚠️ Google Maps non disponibile dopo timeout');
     });
 }
 

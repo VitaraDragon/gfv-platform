@@ -1171,9 +1171,18 @@
                 document.head.appendChild(script);
                 
                 window.initGoogleMapsPodere = function() {
-                    window.googleMapsReadyPodere = true;
-                    sedeMapInitAttempts = 0;
-                    tryInitSedeMap();
+                    const avvia = function() {
+                        window.googleMapsReadyPodere = true;
+                        sedeMapInitAttempts = 0;
+                        tryInitSedeMap();
+                    };
+                    import('../../shared/js/google-maps-ready.js').then(function(mod) {
+                        return mod.ensureGoogleMapsReady({ libraries: ['maps', 'geometry'], timeoutMs: 15000 });
+                    }).then(avvia).catch(function() {
+                        if (typeof google !== 'undefined' && google.maps && google.maps.Map && google.maps.MapTypeId) {
+                            avvia();
+                        }
+                    });
                 };
             } else {
                 console.warn('Google Maps API key non disponibile');
@@ -1810,7 +1819,7 @@
                 sedeMap = new google.maps.Map(mapDiv, {
                     zoom: normalizedCenter ? 17 : 6,
                     center: defaultCenter,
-                    mapTypeId: google.maps.MapTypeId.SATELLITE
+                    mapTypeId: google.maps.MapTypeId?.SATELLITE || 'satellite'
                 });
 
                 sedeMap.setOptions({
@@ -1819,9 +1828,9 @@
                         style: google.maps.MapTypeControlStyle.HORIZONTAL_BAR,
                         position: google.maps.ControlPosition.TOP_RIGHT,
                         mapTypeIds: [
-                            google.maps.MapTypeId.SATELLITE,
-                            google.maps.MapTypeId.HYBRID,
-                            google.maps.MapTypeId.ROADMAP
+                            google.maps.MapTypeId?.SATELLITE || 'satellite',
+                            google.maps.MapTypeId?.HYBRID || 'hybrid',
+                            google.maps.MapTypeId?.ROADMAP || 'roadmap'
                         ]
                     }
                 });
@@ -4880,7 +4889,7 @@
                 podereMap = new google.maps.Map(mapDiv, {
                     zoom: center ? 17 : 10,
                     center: defaultCenter,
-                    mapTypeId: google.maps.MapTypeId.SATELLITE
+                    mapTypeId: google.maps.MapTypeId?.SATELLITE || 'satellite'
                 });
                 
                 // Aggiungi controlli per cambiare tipo mappa
@@ -4890,9 +4899,9 @@
                         style: google.maps.MapTypeControlStyle.HORIZONTAL_BAR,
                         position: google.maps.ControlPosition.TOP_RIGHT,
                         mapTypeIds: [
-                            google.maps.MapTypeId.SATELLITE,
-                            google.maps.MapTypeId.HYBRID,
-                            google.maps.MapTypeId.ROADMAP
+                            google.maps.MapTypeId?.SATELLITE || 'satellite',
+                            google.maps.MapTypeId?.HYBRID || 'hybrid',
+                            google.maps.MapTypeId?.ROADMAP || 'roadmap'
                         ]
                     }
                 });

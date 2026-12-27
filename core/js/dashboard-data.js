@@ -49,6 +49,13 @@ import {
 // UTILITY FUNCTIONS
 // ============================================
 
+function htmlAnteprimaNotaLavoro(note, escapeHtml) {
+    const testo = String(note || '').trim();
+    if (!testo) return '';
+    const corto = testo.length > 90 ? testo.slice(0, 87) + '…' : testo;
+    return `<div class="recent-item-note" style="white-space: pre-line; font-size: 12px; color: #555; margin-top: 4px;"><strong>Note del lavoro:</strong> ${escapeHtml(corto)}</div>`;
+}
+
 /**
  * Calcola alert scadenza affitto
  * @param {Object} dataScadenza - Timestamp Firestore
@@ -1281,7 +1288,8 @@ export async function loadRecentLavoriCaposquadra(userData, dependencies) {
                 id: doc.id,
                 nome: lavoro.nome || 'Senza nome',
                 stato: lavoro.stato || 'assegnato',
-                createdAt: lavoro.createdAt || lavoro.creatoIl
+                createdAt: lavoro.createdAt || lavoro.creatoIl,
+                note: lavoro.note || ''
             });
         });
         
@@ -1323,6 +1331,7 @@ export async function loadRecentLavoriCaposquadra(userData, dependencies) {
                     <div>
                         <div class="recent-item-title">${escapeHtml(lavoro.nome)}</div>
                         <div class="recent-item-meta">${statoLabel}</div>
+                        ${htmlAnteprimaNotaLavoro(lavoro.note, escapeHtml)}
                     </div>
                 </li>
             `;
@@ -1581,6 +1590,7 @@ export async function loadLavoriOggiOperaio(userData, dependencies) {
                         <div class="recent-item-description">
                             ${escapeHtml(lavoro.terreno || 'Terreno non specificato')} • ${dataFormatted} • ${statoLabel}
                         </div>
+                        ${htmlAnteprimaNotaLavoro(lavoro.note, escapeHtml)}
                         ${checkboxCompletato}
                     </div>
                 </li>
