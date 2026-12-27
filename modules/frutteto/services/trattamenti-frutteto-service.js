@@ -101,9 +101,12 @@ export async function getTrattamenti(fruttetoId, options = {}) {
     if (!tenantId) throw new Error('Nessun tenant corrente disponibile');
     if (!fruttetoId) throw new Error('ID frutteto obbligatorio');
 
-    const { orderBy = 'data', orderDirection = 'desc', tipoTrattamento = null, anno = null } = options;
+    const lavoroIdFiltro = options.lavoroId ? String(options.lavoroId).trim() : '';
+    const { orderBy = lavoroIdFiltro ? null : 'data', orderDirection = 'desc', tipoTrattamento = null, anno = null } = options;
     const collectionPath = getTrattamentiPath(fruttetoId);
-    const whereFilters = tipoTrattamento ? [['tipoTrattamento', '==', tipoTrattamento]] : [];
+    const whereFilters = [];
+    if (lavoroIdFiltro) whereFilters.push(['lavoroId', '==', lavoroIdFiltro]);
+    if (tipoTrattamento) whereFilters.push(['tipoTrattamento', '==', tipoTrattamento]);
 
     let documents = await fetchSubcollectionDocuments(collectionPath, tenantId, {
       orderBy,
@@ -706,24 +709,37 @@ export async function getDatiPrecompilazioneTrattamento(fruttetoId, trattamento)
   return out;
 }
 
-export async function findTrattamentoByLavoroId(lavoroId) {
+async function cercaTrattamentoSuFrutteti(frutteti, lavoroId) {
+  for (const frutteto of Array.isArray(frutteti) ? frutteti : []) {
+    const trattamenti = await getTrattamenti(frutteto.id, { lavoroId, orderBy: null });
+    const trattamento = (trattamenti || []).find((t) => t.lavoroId === lavoroId);
+    if (trattamento) {
+      return { fruttetoId: frutteto.id, trattamentoId: trattamento.id, trattamento };
+    }
+  }
+  return null;
+}
+
+export async function findTrattamentoByLavoroId(lavoroId, options = {}) {
   try {
     const tenantId = getCurrentTenantId();
     if (!tenantId || !lavoroId) return null;
-    const { getLavoro } = await import('../../../core/services/lavori-service.js');
-    const lavoro = await getLavoro(lavoroId);
-    if (!lavoro?.terrenoId) return null;
     const { getAllFrutteti } = await import('./frutteti-service.js');
-    const frutteti = await getAllFrutteti({ terrenoId: lavoro.terrenoId });
-    if (!frutteti.length) return null;
-    const lists = await Promise.all(frutteti.map(f => getTrattamenti(f.id)));
-    for (let i = 0; i < frutteti.length; i++) {
-      const trattamento = lists[i].find(t => t.lavoroId === lavoroId);
-      if (trattamento) {
-        return { fruttetoId: frutteti[i].id, trattamentoId: trattamento.id, trattamento };
+    let terrenoId = options && options.terrenoId ? String(options.terrenoId).trim() : '';
+    if (!terrenoId) {
+      try {
+        const lavoro = await getDocumentData('lavori', lavoroId, tenantId);
+        terrenoId = lavoro && lavoro.terrenoId ? String(lavoro.terrenoId).trim() : '';
+      } catch (lavoroErr) {
+        console.warn('[TRATTAMENTI-FRUTTETO] lettura lavoro per ricerca scheda:', lavoroErr && lavoroErr.message);
       }
     }
-    return null;
+    if (terrenoId) {
+      const fruttetiTerreno = await getAllFrutteti({ terrenoId });
+      return cercaTrattamentoSuFrutteti(fruttetiTerreno, lavoroId);
+    }
+    const frutteti = await getAllFrutteti();
+    return cercaTrattamentoSuFrutteti(frutteti, lavoroId);
   } catch (error) {
     console.error('[TRATTAMENTI-FRUTTETO] findTrattamentoByLavoroId:', error);
     return null;
@@ -794,7 +810,7 @@ export async function createTrattamentoFromLavoro(lavoroId, options = {}) {
     if (!frutteti || frutteti.length === 0) return null;
     const colturaLower = (terreno.coltura || '').toLowerCase();
     const frutteto = frutteti.find(f => (f.specie || '').toLowerCase() === colturaLower) || frutteti[0];
-    const trattamentiEsistenti = await getTrattamenti(frutteto.id);
+    const trattamentiEsistenti = await getTrattamenti(frutteto.id, { lavoroId, orderBy: null });
     const esistente = trattamentiEsistenti.find(t => t.lavoroId === lavoroId);
     if (codice === 'trattamenti' && !(await creaRecordFitosanitarioDaLavoroConsentito(codice, options))) {
       return esistente ? esistente.id : null;

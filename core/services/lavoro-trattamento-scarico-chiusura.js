@@ -10,6 +10,51 @@ import { hasModuleAccess } from './tenant-service.js';
 import { getCurrentTenantId } from './tenant-service.js';
 import { getCollectionData, getDocumentData, updateDocument } from './firebase-service.js';
 import { chiusuraRipresaParziale } from './lavoro-ripresa-criteri.js';
+import { entraLockChiusura, esciLockChiusura } from './chiusura-lavoro-lock.js';
+
+const cacheSchedaChiusura = new Map();
+
+function chiaveCacheScheda(lavoroId) {
+  return String(lavoroId || '').trim();
+}
+
+export function svuotaCacheSchedaChiusura() {
+  cacheSchedaChiusura.clear();
+}
+
+async function marcaChiusuraMagazzinoInCorso(lavoroId) {
+  const tenantId = getCurrentTenantId();
+  const id = String(lavoroId || '').trim();
+  if (!tenantId || !id) return;
+  try {
+    await updateDocument('lavori', id, { chiusuraMagazzino: 'in_corso' }, tenantId);
+  } catch (err) {
+    console.warn('[scarico-chiusura-lavoro] marcatore chiusura:', err && err.message);
+  }
+}
+
+async function pulisciChiusuraMagazzino(lavoroId) {
+  const tenantId = getCurrentTenantId();
+  const id = String(lavoroId || '').trim();
+  if (!tenantId || !id) return;
+  try {
+    await updateDocument('lavori', id, { chiusuraMagazzino: null }, tenantId);
+  } catch (err) {
+    console.warn('[scarico-chiusura-lavoro] pulizia marcatore chiusura:', err && err.message);
+  }
+}
+
+function scaricoChiusuraRiuscito(esito) {
+  if (!esito) return false;
+  if (esito.eseguito === true && esito.skipped !== true) return true;
+  const motivo = String(esito.motivo || '');
+  return motivo === 'gia-scaricato'
+    || motivo === 'non-trattamento'
+    || motivo === 'modulo-magazzino-spento'
+    || motivo === 'niente-superficie-eseguita'
+    || motivo === 'nessun-prodotto-magazzino'
+    || motivo === 'lavoro-mancante';
+}
 
 export { chiusuraRipresaParziale };
 
@@ -412,11 +457,17 @@ async function risolviProdottiPerNomeSeMancaId(lavoro, found) {
   return { lavoro: lavoroOut, found: foundOut };
 }
 
-async function trovaTrattamentoCollegato(lavoroId) {
+async function trovaTrattamentoCollegato(lavoroId, lavoro = null) {
+  const cacheKey = chiaveCacheScheda(lavoroId);
+  if (cacheKey && cacheSchedaChiusura.has(cacheKey)) {
+    return cacheSchedaChiusura.get(cacheKey);
+  }
+  const terrenoId = lavoro && lavoro.terrenoId ? String(lavoro.terrenoId).trim() : '';
+  const optsFind = terrenoId ? { terrenoId } : {};
   const tentativi = [
     async () => {
       const { findTrattamentoByLavoroId } = await import('../../modules/vigneto/services/trattamenti-vigneto-service.js');
-      const found = await findTrattamentoByLavoroId(lavoroId);
+      const found = await findTrattamentoByLavoroId(lavoroId, optsFind);
       if (!found) return null;
       return {
         modulo: 'vigneto',
@@ -428,7 +479,7 @@ async function trovaTrattamentoCollegato(lavoroId) {
     },
     async () => {
       const { findTrattamentoByLavoroId } = await import('../../modules/frutteto/services/trattamenti-frutteto-service.js');
-      const found = await findTrattamentoByLavoroId(lavoroId);
+      const found = await findTrattamentoByLavoroId(lavoroId, optsFind);
       if (!found) return null;
       return {
         modulo: 'frutteto',
@@ -467,11 +518,15 @@ async function trovaTrattamentoCollegato(lavoroId) {
   for (const cerca of tentativi) {
     try {
       const found = await cerca();
-      if (found && found.trattamentoId) return found;
+      if (found && found.trattamentoId) {
+        if (cacheKey) cacheSchedaChiusura.set(cacheKey, found);
+        return found;
+      }
     } catch (err) {
       console.warn('[scarico-chiusura-lavoro] ricerca trattamento:', err && err.message);
     }
   }
+  if (cacheKey) cacheSchedaChiusura.set(cacheKey, null);
   return null;
 }
 
@@ -879,6 +934,7 @@ export async function scaricaMagazzinoSeTrattamentoChiuso(lavoro, opts = {}) {
   let found = null;
   try {
     lavoroId = String((opts && opts.lavoroId) || (lavoro && lavoro.id) || '').trim();
+    if (lavoroId) cacheSchedaChiusura.delete(chiaveCacheScheda(lavoroId));
     if (!lavoroId) return logEsitoScarico(lavoroId, esitoSkip('lavoro-mancante'));
 
     const hasMagazzino = await hasModuleAccess('magazzino');
@@ -903,10 +959,11 @@ export async function scaricaMagazzinoSeTrattamentoChiuso(lavoro, opts = {}) {
       }
     }
 
-    found = await trovaTrattamentoCollegato(lavoroId);
+    found = await trovaTrattamentoCollegato(lavoroId, lavoroCorrente);
     if (!found) {
       await creaTrattamentoDaLavoro(lavoroId);
-      found = await trovaTrattamentoCollegato(lavoroId);
+      if (lavoroId) cacheSchedaChiusura.delete(chiaveCacheScheda(lavoroId));
+      found = await trovaTrattamentoCollegato(lavoroId, lavoroCorrente);
     }
 
     const risolto = await risolviProdottiPerNomeSeMancaId(lavoroCorrente, found);
@@ -1107,74 +1164,99 @@ export async function chiudiLavoroEScaricaMagazzino(lavoroId, options = {}) {
   }
 
   const tenantId = (options && options.tenantId) || getCurrentTenantId();
+  entraLockChiusura(tenantId);
+  svuotaCacheSchedaChiusura();
   let lavoro = options && options.lavoroSnapshot && typeof options.lavoroSnapshot === 'object'
     ? { ...options.lavoroSnapshot, id }
     : { id };
-  if (tenantId) {
-    try {
-      const fresco = await getDocumentData('lavori', id, tenantId);
-      if (fresco) lavoro = { ...lavoro, ...fresco, id };
-    } catch (err) {
-      console.warn('[scarico-chiusura-lavoro] rilettura prima dello scarico:', err && err.message);
-    }
-  }
-
-  const esitoScarico = await scaricaMagazzinoSeTrattamentoChiuso(lavoro, { lavoroId: id });
-
+  let esitoScarico = esitoSkip('errore-scrittura');
   let chiusuraOrigine = null;
-  const isParziale = chiusuraRipresaParziale(options, lavoro);
-  const padre = !isParziale ? await risolviPadrePerChiusuraRipresa(lavoro, tenantId) : { origineId: '', risolto: false };
-  if (!isParziale && (lavoro.ripresaDaLavoroId || lavoroSembraRipresa(lavoro))) {
-    if (!padre.origineId) {
-      chiusuraOrigine = {
-        updated: false,
-        reason: 'origine_not_found',
-        scaricoMagazzino: esitoSkip('lavoro-mancante')
-      };
-    } else {
+  try {
+    if (tenantId) {
       try {
-        const { completaLavoroSospesoOrigineDaRipresa } = await import('./lavori-service.js');
-        chiusuraOrigine = await completaLavoroSospesoOrigineDaRipresa(
-          { ...lavoro, id, ripresaDaLavoroId: padre.origineId, stato: lavoro.stato || 'completato' },
-          {
-            tenantId,
-            db: options.db || null,
-            origineId: padre.origineId,
-            ripresaStato: 'completato',
-            isParziale: false
-          }
-        );
-        if (chiusuraOrigine && chiusuraOrigine.updated && chiusuraOrigine.origineId) {
-          const padreRiletto = chiusuraOrigine.origineAggiornata || { id: chiusuraOrigine.origineId, stato: 'completato' };
-          const scaricoPadre = await scaricaMagazzinoSeTrattamentoChiuso(
-            { ...padreRiletto, id: chiusuraOrigine.origineId },
-            { lavoroId: chiusuraOrigine.origineId }
-          );
-          chiusuraOrigine = { ...chiusuraOrigine, scaricoMagazzino: scaricoPadre };
-        } else if (chiusuraOrigine && chiusuraOrigine.reason === 'origine_non_eligible'
-          && (chiusuraOrigine.origineStato === 'completato' || chiusuraOrigine.origineStato === 'completato_da_approvare')) {
-          const scaricoPadre = await scaricaMagazzinoSeTrattamentoChiuso(
-            { id: padre.origineId, stato: 'completato' },
-            { lavoroId: padre.origineId }
-          );
-          chiusuraOrigine = { ...chiusuraOrigine, scaricoMagazzino: scaricoPadre };
-        }
-      } catch (errOrigine) {
-        console.warn('[scarico-chiusura-lavoro] chiusura padre da ripresa:', errOrigine && errOrigine.message);
-        chiusuraOrigine = {
-          updated: false,
-          reason: 'errore-chiusura-origine',
-          scaricoMagazzino: esitoSkip('errore-scrittura')
-        };
+        const fresco = await getDocumentData('lavori', id, tenantId);
+        if (fresco) lavoro = { ...lavoro, ...fresco, id };
+      } catch (err) {
+        console.warn('[scarico-chiusura-lavoro] rilettura prima dello scarico:', err && err.message);
       }
     }
-  }
 
-  if (origine) {
-    console.info('[scarico-chiusura-lavoro] chiusura+scarico', { lavoroId: id, origine });
-  }
+    await marcaChiusuraMagazzinoInCorso(id);
+    lavoro = { ...lavoro, chiusuraMagazzino: 'in_corso' };
 
-  return { esitoScarico, chiusuraOrigine, lavoro };
+    if (typeof globalThis.__gfvHoldChiusuraPerTest === 'function') {
+      await globalThis.__gfvHoldChiusuraPerTest();
+    }
+
+    esitoScarico = await scaricaMagazzinoSeTrattamentoChiuso(lavoro, { lavoroId: id });
+
+    const isParziale = chiusuraRipresaParziale(options, lavoro);
+    const padre = !isParziale ? await risolviPadrePerChiusuraRipresa(lavoro, tenantId) : { origineId: '', risolto: false };
+    if (!isParziale && (lavoro.ripresaDaLavoroId || lavoroSembraRipresa(lavoro))) {
+      if (!padre.origineId) {
+        chiusuraOrigine = {
+          updated: false,
+          reason: 'origine_not_found',
+          scaricoMagazzino: esitoSkip('lavoro-mancante')
+        };
+      } else {
+        try {
+          await marcaChiusuraMagazzinoInCorso(padre.origineId);
+          const { completaLavoroSospesoOrigineDaRipresa } = await import('./lavori-service.js');
+          chiusuraOrigine = await completaLavoroSospesoOrigineDaRipresa(
+            { ...lavoro, id, ripresaDaLavoroId: padre.origineId, stato: lavoro.stato || 'completato' },
+            {
+              tenantId,
+              db: options.db || null,
+              origineId: padre.origineId,
+              ripresaStato: 'completato',
+              isParziale: false
+            }
+          );
+          // Il padre viene scaricato una sola volta dentro completaLavoroSospesoOrigineDaRipresa.
+          if (chiusuraOrigine && chiusuraOrigine.updated && chiusuraOrigine.origineId) {
+            // scarico già presente in chiusuraOrigine.scaricoMagazzino
+          } else if (chiusuraOrigine && chiusuraOrigine.reason === 'origine_non_eligible'
+            && (chiusuraOrigine.origineStato === 'completato' || chiusuraOrigine.origineStato === 'completato_da_approvare')) {
+            const scaricoPadre = await scaricaMagazzinoSeTrattamentoChiuso(
+              { id: padre.origineId, stato: 'completato' },
+              { lavoroId: padre.origineId }
+            );
+            chiusuraOrigine = { ...chiusuraOrigine, scaricoMagazzino: scaricoPadre };
+          }
+        } catch (errOrigine) {
+          console.warn('[scarico-chiusura-lavoro] chiusura padre da ripresa:', errOrigine && errOrigine.message);
+          chiusuraOrigine = {
+            updated: false,
+            reason: 'errore-chiusura-origine',
+            scaricoMagazzino: esitoSkip('errore-scrittura')
+          };
+        }
+      }
+    }
+
+    const ripresaOk = scaricoChiusuraRiuscito(esitoScarico);
+    const padreCoinvolto = !!(chiusuraOrigine && (chiusuraOrigine.updated || chiusuraOrigine.origineId || chiusuraOrigine.reason));
+    const padreOk = !padreCoinvolto
+      || (chiusuraOrigine.reason === 'origine_non_eligible' && !chiusuraOrigine.scaricoMagazzino)
+      || (chiusuraOrigine.updated && scaricoChiusuraRiuscito(chiusuraOrigine.scaricoMagazzino))
+      || (chiusuraOrigine.reason === 'origine_non_eligible'
+        && scaricoChiusuraRiuscito(chiusuraOrigine.scaricoMagazzino));
+    if (ripresaOk && padreOk) {
+      await pulisciChiusuraMagazzino(id);
+      if (padre.origineId) await pulisciChiusuraMagazzino(padre.origineId);
+      lavoro = { ...lavoro, chiusuraMagazzino: null };
+    }
+
+    if (origine) {
+      console.info('[scarico-chiusura-lavoro] chiusura+scarico', { lavoroId: id, origine });
+    }
+
+    return { esitoScarico, chiusuraOrigine, lavoro };
+  } finally {
+    svuotaCacheSchedaChiusura();
+    esciLockChiusura(tenantId);
+  }
 }
 
 /**
@@ -1206,7 +1288,7 @@ export async function stornaScaricoMagazzinoSeLavoroRiaperto(lavoroId, lavoroOri
 
   let found = null;
   try {
-    found = await trovaTrattamentoCollegato(id);
+    found = await trovaTrattamentoCollegato(id, lavoro);
   } catch (err) {
     console.warn('[scarico-chiusura-lavoro] scheda per storno:', err && err.message);
   }
