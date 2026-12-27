@@ -33,6 +33,9 @@ import {
   progressoDaSuperficieSvolta,
   validateSuperficieGiaSvolta
 } from './lavoro-sospensione.js';
+import { quotaEttariRipresa } from './lavoro-ripresa-criteri.js';
+
+export { quotaEttariRipresa };
 
 export {
   countRelatedLavoroData,
@@ -623,8 +626,18 @@ export function shouldCompletaLavoroSospesoOrigineDaRipresa(ripresaLavoro, origi
  */
 export async function completaLavoroSospesoOrigineDaRipresa(ripresaLavoro, options = {}) {
   const tenantId = options.tenantId ?? getCurrentTenantId();
-  const origineId = normalizeLavoroFirestoreId(ripresaLavoro?.ripresaDaLavoroId)
+  let origineId = normalizeLavoroFirestoreId(ripresaLavoro?.ripresaDaLavoroId)
     ?? normalizeLavoroFirestoreId(options.origineId);
+  if (!origineId && tenantId) {
+    try {
+      const docs = await getCollectionData(COLLECTION_NAME, { tenantId });
+      const byId = new Map((Array.isArray(docs) ? docs : []).map((row) => [String(row.id), row]));
+      const resolved = resolveOrigineSospesoForRipresa(ripresaLavoro, byId);
+      if (resolved && resolved.id) origineId = String(resolved.id);
+    } catch (resolveErr) {
+      console.warn('[lavori-service] ricerca origine ripresa:', resolveErr && resolveErr.message);
+    }
+  }
   if (!tenantId || !origineId) {
     return { updated: false, reason: 'no_ripresa_link' };
   }
@@ -751,29 +764,54 @@ function repairSkipDaAvvisare(res) {
  * Se l'origine è già nell'elenco e chiusa, non richiama la chiusura.
  * @param {Array<{ id: string, stato?: string, ripresaDaLavoroId?: string|null }>} lavoriList
  * @param {string} tenantId
- * @returns {Promise<string[]>} ID lavori origine aggiornati
+ * @returns {Promise<{ repairedIds: string[], aggiornati: boolean, incoerenze: Array<object> }>}
  */
+function lavoroListaSembraRipresa(lav) {
+  if (!lav) return false;
+  if (lav.ripresaDaLavoroId) return true;
+  if (lav.lavoroRadiceId) return true;
+  if (Number(lav.superficieRipresaHa) > 0) return true;
+  return /\(ripresa\)\s*$/i.test(String(lav.nome || ''));
+}
+
 export async function repairSospesiConRipresaGiaCompletata(lavoriList, tenantId, db = null) {
-  if (!tenantId || !Array.isArray(lavoriList) || lavoriList.length === 0) return [];
+  if (!tenantId || !Array.isArray(lavoriList) || lavoriList.length === 0) {
+    return { repairedIds: [], aggiornati: false, incoerenze: [] };
+  }
   const byId = new Map(lavoriList.map((l) => [String(l.id), l]));
   const repaired = [];
-  const { chiudiLavoroEScaricaMagazzino } = await import('./lavoro-trattamento-scarico-chiusura.js');
+  const incoerenze = [];
+  let aggiornati = false;
+  const { chiudiLavoroEScaricaMagazzino, scaricaMagazzinoSeTrattamentoChiuso } = await import('./lavoro-trattamento-scarico-chiusura.js');
   for (const lav of lavoriList) {
-    if (!lav.ripresaDaLavoroId || lav.stato !== 'completato') continue;
+    if (lav.stato !== 'completato' || !lavoroListaSembraRipresa(lav)) continue;
 
     const origineResolved = resolveOrigineSospesoForRipresa(lav, byId);
     if (origineResolved && origineResolved.data && origineGiaChiusa(origineResolved.data.stato)) {
       try {
-        const { scaricaMagazzinoSeTrattamentoChiuso } = await import('./lavoro-trattamento-scarico-chiusura.js');
-        await scaricaMagazzinoSeTrattamentoChiuso({ ...lav, id: lav.id }, { lavoroId: lav.id });
-        if (origineResolved.data.completatoTramiteRipresaId) {
-          await scaricaMagazzinoSeTrattamentoChiuso(
-            { ...origineResolved.data, id: origineResolved.id },
-            { lavoroId: origineResolved.id }
-          );
+        const scaricoRipresa = await scaricaMagazzinoSeTrattamentoChiuso({ ...lav, id: lav.id }, { lavoroId: lav.id });
+        const scaricoPadre = await scaricaMagazzinoSeTrattamentoChiuso(
+          { ...origineResolved.data, id: origineResolved.id },
+          { lavoroId: origineResolved.id }
+        );
+        if ((scaricoRipresa && scaricoRipresa.eseguito) || (scaricoPadre && scaricoPadre.eseguito)) {
+          aggiornati = true;
+        }
+        if (scaricoPadre && scaricoPadre.motivo === 'scarico-parziale') {
+          incoerenze.push({
+            ripresaId: lav.id,
+            origineId: origineResolved.id,
+            motivo: 'scarico-padre-incompleto',
+            prodottiMancanti: scaricoPadre.prodottiMancanti || []
+          });
         }
       } catch (scaricoGiaChiusoErr) {
         console.warn('[lavori-service] repair scarico catena già chiusa:', scaricoGiaChiusoErr && scaricoGiaChiusoErr.message);
+        incoerenze.push({
+          ripresaId: lav.id,
+          origineId: origineResolved.id,
+          motivo: 'errore-scarico-padre'
+        });
       }
       continue;
     }
@@ -789,6 +827,7 @@ export async function repairSospesiConRipresaGiaCompletata(lavoriList, tenantId,
       : { updated: false, reason: 'origine_non_eligible', origineStato: origineResolved?.data?.stato || null };
     if (res.updated && res.origineId) {
       repaired.push(res.origineId);
+      aggiornati = true;
       const origine = byId.get(String(res.origineId));
       if (origine) {
         applicaChiusuraPadreInLista(origine, res.origineAggiornata || {
@@ -798,11 +837,24 @@ export async function repairSospesiConRipresaGiaCompletata(lavoriList, tenantId,
           completatoTramiteRipresaId: lav.id
         });
       }
+      if (res.scaricoMagazzino && res.scaricoMagazzino.motivo === 'scarico-parziale') {
+        incoerenze.push({
+          ripresaId: lav.id,
+          origineId: res.origineId,
+          motivo: 'scarico-padre-incompleto',
+          prodottiMancanti: res.scaricoMagazzino.prodottiMancanti || []
+        });
+      }
     } else if (repairSkipDaAvvisare(res)) {
       console.warn('[lavori-service] repair ripresa→origine skip:', lav.id, res);
+      incoerenze.push({
+        ripresaId: lav.id,
+        origineId: (res && res.origineId) || (origineResolved && origineResolved.id) || null,
+        motivo: (res && res.reason) || 'origine_non_allineata'
+      });
     }
   }
-  return repaired;
+  return { repairedIds: repaired, aggiornati: aggiornati || repaired.length > 0, incoerenze };
 }
 
 /**
@@ -906,31 +958,6 @@ export async function creaLavoroRipresa(lavoroSospesoId, options = {}) {
 function numeroHa(valore) {
   const n = Number(valore);
   return Number.isFinite(n) ? n : null;
-}
-
-/**
- * Quota ettari della ripresa: superficieRipresaHa, altrimenti rimanenza ancora positiva,
- * altrimenti quantità salvata / dose. Mai la superficie piena del terreno.
- * @param {object} lavoro
- * @returns {number|null}
- */
-export function quotaEttariRipresa(lavoro) {
-  if (!lavoro || !lavoro.ripresaDaLavoroId) return null;
-  const prevista = numeroHa(lavoro.superficieRipresaHa);
-  if (prevista != null && prevista > 0) return prevista;
-  const rimanente = numeroHa(lavoro.superficieRimanente);
-  if (rimanente != null && rimanente > 0) return rimanente;
-  const prodotti = lavoro.miscelaPrevista && Array.isArray(lavoro.miscelaPrevista.prodotti)
-    ? lavoro.miscelaPrevista.prodotti
-    : [];
-  for (const riga of prodotti) {
-    const quantita = numeroHa(riga && riga.quantita);
-    const dose = numeroHa(riga && (riga.dosePerEttaro != null ? riga.dosePerEttaro : riga.dosaggio));
-    if (quantita != null && quantita > 0 && dose != null && dose > 0) {
-      return quantita / dose;
-    }
-  }
-  return null;
 }
 
 /**

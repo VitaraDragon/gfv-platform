@@ -79,29 +79,47 @@ export function movimentoIdScaricoTrattamento({ modulo, colturaId, trattamentoId
   return `trattamento_${part(modulo)}_${part(colturaId)}_${part(trattamentoId)}_${part(prodottoId)}`;
 }
 
+function nomeRigaScarico(row) {
+  if (!row || typeof row !== 'object') return '';
+  const grezzo = row.nome != null ? row.nome : row.prodotto;
+  return String(grezzo == null ? '' : grezzo).trim();
+}
+
 /**
- * Righe prodotto con lo stesso prodottoId sommate (quantità e costo); scartate righe senza prodotto o quantità ≤ 0.
- * @param {Array<{prodottoId?: string|null, quantita?: number|null, costo?: number|null}>} rows
- * @returns {Map<string, { prodottoId: string, quantita: number, costo: number|null }>}
+ * Righe prodotto con lo stesso prodottoId sommate; restituisce anche le righe scartate.
+ * @param {Array<{prodottoId?: string|null, quantita?: number|null, costo?: number|null, nome?: string, prodotto?: string}>} rows
+ * @returns {{ perId: Map<string, { prodottoId: string, quantita: number, costo: number|null }>, scartate: Array<{ prodottoId: string, nome: string, motivo: string, quantita: * }> }}
  */
-function aggregaRigheProdotto(rows) {
+export function aggregaRigheProdottoConScarti(rows) {
   /** @type {Map<string, { prodottoId: string, quantita: number, costo: number|null }>} */
-  const out = new Map();
+  const perId = new Map();
+  /** @type {Array<{ prodottoId: string, nome: string, motivo: string, quantita: * }>} */
+  const scartate = [];
   for (const row of Array.isArray(rows) ? rows : []) {
     const pid = row && row.prodottoId ? String(row.prodottoId).trim() : '';
-    const qGrezza = row && row.quantita != null ? parseFloat(row.quantita) : NaN;
-    const q = arrotondaQuantita(qGrezza, 3);
-    if (!pid || !(q > 0)) continue;
-    const costo = row.costo != null ? parseFloat(row.costo) : NaN;
-    const prev = out.get(pid);
+    const q = arrotondaQuantita(row && row.quantita != null ? row.quantita : null, 3);
+    const nome = nomeRigaScarico(row);
+    if (!pid) {
+      if (nome || (row && row.quantita != null && row.quantita !== '')) {
+        scartate.push({ prodottoId: '', nome, motivo: 'senza-prodotto', quantita: row && row.quantita });
+      }
+      continue;
+    }
+    if (!(q > 0)) {
+      scartate.push({ prodottoId: pid, nome, motivo: 'quantita-non-valida', quantita: row && row.quantita });
+      continue;
+    }
+    const costo = row.costo != null ? arrotondaQuantita(row.costo, 3) : null;
+    const costoNum = costo != null ? costo : (row.costo != null ? parseFloat(String(row.costo).replace(',', '.')) : NaN);
+    const prev = perId.get(pid);
     if (!prev) {
-      out.set(pid, { prodottoId: pid, quantita: q, costo: Number.isFinite(costo) ? costo : null });
+      perId.set(pid, { prodottoId: pid, quantita: q, costo: Number.isFinite(costoNum) ? costoNum : null });
     } else {
       prev.quantita = arrotondaQuantita(prev.quantita + q, 3) || 0;
-      if (Number.isFinite(costo)) prev.costo = (prev.costo == null ? 0 : prev.costo) + costo;
+      if (Number.isFinite(costoNum)) prev.costo = (prev.costo == null ? 0 : prev.costo) + costoNum;
     }
   }
-  return out;
+  return { perId, scartate };
 }
 
 /**
@@ -178,7 +196,10 @@ export async function syncScarichiMagazzinoTrattamento(params) {
   }
 
   const hasMod = await tenantHasMagazzinoModule();
-  const righe = hasMod && registraScaricoMagazzino ? aggregaRigheProdotto(prodotti) : new Map();
+  const aggregato = hasMod && registraScaricoMagazzino
+    ? aggregaRigheProdottoConScarti(prodotti)
+    : { perId: new Map(), scartate: [] };
+  const righe = aggregato.perId;
 
   /** @type {Array<{ id: string, riga: { prodottoId: string, quantita: number, costo: number|null } }>} */
   const target = [...righe.values()].map((riga) => ({
@@ -191,7 +212,7 @@ export async function syncScarichiMagazzinoTrattamento(params) {
   await rimuoviMovimentiTrattamento(prev.filter((id) => !targetIds.has(id)));
 
   if (!target.length) {
-    return { movimentoIds: [] };
+    return { movimentoIds: [], scartate: aggregato.scartate };
   }
 
   const dataMov = (() => {
@@ -275,7 +296,7 @@ export async function syncScarichiMagazzinoTrattamento(params) {
   const prodottiSottoSoglia = await elencaProdottiSottoSogliaDopoScarico(
     [...righe.values()].map((riga) => riga.prodottoId)
   );
-  return { movimentoIds, prodottiSottoSoglia };
+  return { movimentoIds, prodottiSottoSoglia, scartate: aggregato.scartate };
 }
 
 /**
