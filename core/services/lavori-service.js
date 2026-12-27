@@ -34,6 +34,7 @@ import {
   validateSuperficieGiaSvolta
 } from './lavoro-sospensione.js';
 import { quotaEttariRipresa } from './lavoro-ripresa-criteri.js';
+import { provaLockRepair, rilasciaLockRepair } from './chiusura-lavoro-lock.js';
 
 export { quotaEttariRipresa };
 
@@ -774,87 +775,186 @@ function lavoroListaSembraRipresa(lav) {
   return /\(ripresa\)\s*$/i.test(String(lav.nome || ''));
 }
 
+function idsProdottiMiscelaLista(lavoro) {
+  const prodotti = lavoro && lavoro.miscelaPrevista && lavoro.miscelaPrevista.prodotti;
+  return (Array.isArray(prodotti) ? prodotti : [])
+    .map((riga) => (riga && riga.prodottoId ? String(riga.prodottoId).trim() : ''))
+    .filter(Boolean);
+}
+
+function idsMovimentiLista(lavoro) {
+  const daCampo = (campo) => (Array.isArray(campo) ? campo.filter(Boolean).map(String) : []);
+  return [
+    ...daCampo(lavoro && lavoro.magazzinoMovimentoIds),
+    ...daCampo(lavoro && lavoro.movimentiMagazzinoIds)
+  ];
+}
+
+function movimentiListaCoerenti(lavoro) {
+  const attesi = idsProdottiMiscelaLista(lavoro);
+  if (!attesi.length) return true;
+  const ids = idsMovimentiLista(lavoro);
+  if (ids.length < attesi.length) return false;
+  return attesi.every((pid) => ids.some((id) => id.includes(pid)));
+}
+
+function marcatoreChiusuraAperto(lavoro) {
+  return String((lavoro && lavoro.chiusuraMagazzino) || '') === 'in_corso';
+}
+
+function padreRichiedeScaricoLista(padre) {
+  if (!padre) return false;
+  if (!idsProdottiMiscelaLista(padre).length) return false;
+  const eseguita = Number(
+    padre.superficieEseguitaPrimaRipresa != null
+      ? padre.superficieEseguitaPrimaRipresa
+      : padre.superficieTotaleLavorata
+  );
+  return Number.isFinite(eseguita) ? eseguita > 0 : true;
+}
+
+function catenaRipresaGiaCoerente(rip, padre) {
+  if (!padre || String(padre.stato || '') !== 'completato') return false;
+  if (marcatoreChiusuraAperto(rip) || marcatoreChiusuraAperto(padre)) return false;
+  if (!movimentiListaCoerenti(rip)) return false;
+  if (padreRichiedeScaricoLista(padre) && !movimentiListaCoerenti(padre)) return false;
+  return true;
+}
+
 export async function repairSospesiConRipresaGiaCompletata(lavoriList, tenantId, db = null) {
   if (!tenantId || !Array.isArray(lavoriList) || lavoriList.length === 0) {
     return { repairedIds: [], aggiornati: false, incoerenze: [] };
+  }
+  if (!provaLockRepair(tenantId)) {
+    return { repairedIds: [], aggiornati: false, incoerenze: [], skipped: true };
   }
   const byId = new Map(lavoriList.map((l) => [String(l.id), l]));
   const repaired = [];
   const incoerenze = [];
   let aggiornati = false;
-  const { chiudiLavoroEScaricaMagazzino, scaricaMagazzinoSeTrattamentoChiuso } = await import('./lavoro-trattamento-scarico-chiusura.js');
-  for (const lav of lavoriList) {
-    if (lav.stato !== 'completato' || !lavoroListaSembraRipresa(lav)) continue;
+  try {
+    const { chiudiLavoroEScaricaMagazzino, scaricaMagazzinoSeTrattamentoChiuso } = await import('./lavoro-trattamento-scarico-chiusura.js');
 
-    const origineResolved = resolveOrigineSospesoForRipresa(lav, byId);
-    if (origineResolved && origineResolved.data && origineGiaChiusa(origineResolved.data.stato)) {
+    for (const lav of lavoriList) {
+      if (!marcatoreChiusuraAperto(lav) || lavoroListaSembraRipresa(lav)) continue;
+      if (lav.stato !== 'completato' && lav.stato !== 'completato_da_approvare') continue;
       try {
-        const scaricoRipresa = await scaricaMagazzinoSeTrattamentoChiuso({ ...lav, id: lav.id }, { lavoroId: lav.id });
-        const scaricoPadre = await scaricaMagazzinoSeTrattamentoChiuso(
-          { ...origineResolved.data, id: origineResolved.id },
-          { lavoroId: origineResolved.id }
-        );
-        if ((scaricoRipresa && scaricoRipresa.eseguito) || (scaricoPadre && scaricoPadre.eseguito)) {
-          aggiornati = true;
-        }
-        if (scaricoPadre && scaricoPadre.motivo === 'scarico-parziale') {
+        const chiusura = await chiudiLavoroEScaricaMagazzino(lav.id, {
+          origine: 'repair-marcatore',
+          tenantId,
+          db,
+          isParziale: false,
+          lavoroSnapshot: lav
+        });
+        if (chiusura && chiusura.esitoScarico && chiusura.esitoScarico.eseguito) aggiornati = true;
+      } catch (marcErr) {
+        console.warn('[lavori-service] repair marcatore chiusura:', marcErr && marcErr.message);
+      }
+    }
+
+    for (const lav of lavoriList) {
+      if (lav.stato !== 'completato' || !lavoroListaSembraRipresa(lav)) continue;
+
+      const origineResolved = resolveOrigineSospesoForRipresa(lav, byId);
+      const padre = origineResolved && origineResolved.data ? origineResolved.data : null;
+      if (catenaRipresaGiaCoerente(lav, padre)) {
+        continue;
+      }
+
+      if (origineResolved && padre && origineGiaChiusa(padre.stato)) {
+        try {
+          const scaricoRipresa = await scaricaMagazzinoSeTrattamentoChiuso({ ...lav, id: lav.id }, { lavoroId: lav.id });
+          const scaricoPadre = await scaricaMagazzinoSeTrattamentoChiuso(
+            { ...padre, id: origineResolved.id },
+            { lavoroId: origineResolved.id }
+          );
+          if ((scaricoRipresa && scaricoRipresa.eseguito) || (scaricoPadre && scaricoPadre.eseguito)) {
+            aggiornati = true;
+          }
+          if (scaricoPadre && scaricoPadre.motivo === 'scarico-parziale') {
+            incoerenze.push({
+              ripresaId: lav.id,
+              origineId: origineResolved.id,
+              motivo: 'scarico-padre-incompleto',
+              prodottiMancanti: scaricoPadre.prodottiMancanti || []
+            });
+          }
+          if (!marcatoreChiusuraAperto({ chiusuraMagazzino: lav.chiusuraMagazzino })
+            && scaricoRipresa && scaricoRipresa.motivo !== 'scarico-parziale'
+            && scaricoPadre && scaricoPadre.motivo !== 'scarico-parziale') {
+            try {
+              await updateDocument(COLLECTION_NAME, lav.id, { chiusuraMagazzino: null }, tenantId);
+              await updateDocument(COLLECTION_NAME, origineResolved.id, { chiusuraMagazzino: null }, tenantId);
+            } catch (puliziaErr) {
+              console.warn('[lavori-service] pulizia marcatore repair:', puliziaErr && puliziaErr.message);
+            }
+          } else if (marcatoreChiusuraAperto(lav) || marcatoreChiusuraAperto(padre)) {
+            const ripresaOk = scaricoRipresa && scaricoRipresa.motivo !== 'scarico-parziale' && scaricoRipresa.motivo !== 'errore-scrittura';
+            const padreOk = scaricoPadre && scaricoPadre.motivo !== 'scarico-parziale' && scaricoPadre.motivo !== 'errore-scrittura';
+            if (ripresaOk && padreOk) {
+              try {
+                await updateDocument(COLLECTION_NAME, lav.id, { chiusuraMagazzino: null }, tenantId);
+                await updateDocument(COLLECTION_NAME, origineResolved.id, { chiusuraMagazzino: null }, tenantId);
+                lav.chiusuraMagazzino = null;
+                padre.chiusuraMagazzino = null;
+              } catch (puliziaErr) {
+                console.warn('[lavori-service] pulizia marcatore repair:', puliziaErr && puliziaErr.message);
+              }
+            }
+          }
+        } catch (scaricoGiaChiusoErr) {
+          console.warn('[lavori-service] repair scarico catena già chiusa:', scaricoGiaChiusoErr && scaricoGiaChiusoErr.message);
           incoerenze.push({
             ripresaId: lav.id,
             origineId: origineResolved.id,
-            motivo: 'scarico-padre-incompleto',
-            prodottiMancanti: scaricoPadre.prodottiMancanti || []
+            motivo: 'errore-scarico-padre'
           });
         }
-      } catch (scaricoGiaChiusoErr) {
-        console.warn('[lavori-service] repair scarico catena già chiusa:', scaricoGiaChiusoErr && scaricoGiaChiusoErr.message);
-        incoerenze.push({
-          ripresaId: lav.id,
-          origineId: origineResolved.id,
-          motivo: 'errore-scarico-padre'
-        });
+        continue;
       }
-      continue;
-    }
-    const chiusura = await chiudiLavoroEScaricaMagazzino(lav.id, {
-      origine: 'repair-lista',
-      tenantId,
-      db,
-      isParziale: false,
-      lavoroSnapshot: lav
-    });
-    const res = chiusura && chiusura.chiusuraOrigine
-      ? chiusura.chiusuraOrigine
-      : { updated: false, reason: 'origine_non_eligible', origineStato: origineResolved?.data?.stato || null };
-    if (res.updated && res.origineId) {
-      repaired.push(res.origineId);
-      aggiornati = true;
-      const origine = byId.get(String(res.origineId));
-      if (origine) {
-        applicaChiusuraPadreInLista(origine, res.origineAggiornata || {
-          stato: 'completato',
-          percentualeCompletamento: 100,
-          superficieRimanente: 0,
-          completatoTramiteRipresaId: lav.id
-        });
-      }
-      if (res.scaricoMagazzino && res.scaricoMagazzino.motivo === 'scarico-parziale') {
-        incoerenze.push({
-          ripresaId: lav.id,
-          origineId: res.origineId,
-          motivo: 'scarico-padre-incompleto',
-          prodottiMancanti: res.scaricoMagazzino.prodottiMancanti || []
-        });
-      }
-    } else if (repairSkipDaAvvisare(res)) {
-      console.warn('[lavori-service] repair ripresa→origine skip:', lav.id, res);
-      incoerenze.push({
-        ripresaId: lav.id,
-        origineId: (res && res.origineId) || (origineResolved && origineResolved.id) || null,
-        motivo: (res && res.reason) || 'origine_non_allineata'
+      const chiusura = await chiudiLavoroEScaricaMagazzino(lav.id, {
+        origine: 'repair-lista',
+        tenantId,
+        db,
+        isParziale: false,
+        lavoroSnapshot: lav
       });
+      const res = chiusura && chiusura.chiusuraOrigine
+        ? chiusura.chiusuraOrigine
+        : { updated: false, reason: 'origine_non_eligible', origineStato: origineResolved?.data?.stato || null };
+      if (res.updated && res.origineId) {
+        repaired.push(res.origineId);
+        aggiornati = true;
+        const origine = byId.get(String(res.origineId));
+        if (origine) {
+          applicaChiusuraPadreInLista(origine, res.origineAggiornata || {
+            stato: 'completato',
+            percentualeCompletamento: 100,
+            superficieRimanente: 0,
+            completatoTramiteRipresaId: lav.id
+          });
+        }
+        if (res.scaricoMagazzino && res.scaricoMagazzino.motivo === 'scarico-parziale') {
+          incoerenze.push({
+            ripresaId: lav.id,
+            origineId: res.origineId,
+            motivo: 'scarico-padre-incompleto',
+            prodottiMancanti: res.scaricoMagazzino.prodottiMancanti || []
+          });
+        }
+      } else if (repairSkipDaAvvisare(res)) {
+        console.warn('[lavori-service] repair ripresa→origine skip:', lav.id, res);
+        incoerenze.push({
+          ripresaId: lav.id,
+          origineId: (res && res.origineId) || (origineResolved && origineResolved.id) || null,
+          motivo: (res && res.reason) || 'origine_non_allineata'
+        });
+      }
     }
+    return { repairedIds: repaired, aggiornati: aggiornati || repaired.length > 0, incoerenze };
+  } finally {
+    rilasciaLockRepair(tenantId);
   }
-  return { repairedIds: repaired, aggiornati: aggiornati || repaired.length > 0, incoerenze };
 }
 
 /**

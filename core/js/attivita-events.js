@@ -11,6 +11,7 @@
 // Questo modulo assume che db, auth, currentTenantId siano disponibili globalmente
 
 import { Timestamp, deleteField } from '../services/firebase-service.js';
+import { conAttesaChiusuraLavoro } from '../../shared/js/chiusura-lavoro-attesa.js';
 import {
     campiVolumeIrrigazione,
     installaCampoVolumeIrrigazione,
@@ -2026,6 +2027,7 @@ export async function salvaAttivitaRapida({
         
         // Se checkbox "lavoro terminato" è selezionato, aggiorna stato lavoro
         if (lavoroTerminato) {
+            await conAttesaChiusuraLavoro(async () => {
             try {
                 const lavoroRef = doc(db, 'tenants', currentTenantId, 'lavori', lavoroIdValue);
                 const lavoroOriginale = lavoriList.find(l => l.id === lavoroIdValue);
@@ -2035,6 +2037,7 @@ export async function salvaAttivitaRapida({
                     stato: 'completato',
                     percentualeCompletamento: 100,
                     completamentoParziale: false,
+                    chiusuraMagazzino: 'in_corso',
                     aggiornatoIl: serverTimestamp()
                 };
                 await updateDoc(lavoroRef, lavoroData);
@@ -2128,6 +2131,7 @@ export async function salvaAttivitaRapida({
                 console.error('Errore aggiornamento stato lavoro:', error);
                 showAlert('Attività creata, ma errore nell\'aggiornamento stato lavoro', 'warning');
             }
+            });
         } else {
             showAlert('Attività creata con successo!', 'success');
         }

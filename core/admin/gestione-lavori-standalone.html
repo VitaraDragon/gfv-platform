@@ -4040,6 +4040,7 @@
         async function ricaricaLavoriAlRitorno() {
             if (!lavoriVistaProntaAlRitorno) return;
             if (document.visibilityState && document.visibilityState !== 'visible') return;
+            if (window.__gfvChiusuraLavoroInCorso) return;
             try {
                 await loadLavoriWrapper();
                 try { sessionStorage.removeItem('gfv_lavori_da_ricaricare'); } catch (eFlag) { /* ignore */ }

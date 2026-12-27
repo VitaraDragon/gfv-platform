@@ -138,6 +138,8 @@ vi.mock('../modules/orticole/services/trattamenti-service.js', () => ({
 import { formattaQuantitaIt } from '../shared/js/formato-quantita.js';
 import { chiudiLavoroEScaricaMagazzino } from '../core/services/lavoro-trattamento-scarico-chiusura.js';
 import { applicaChiusuraPadreInLista } from '../core/services/lavori-service.js';
+import { resetLockChiusuraPerTest } from '../core/services/chiusura-lavoro-lock.js';
+import { resetAttesaChiusuraLavoroPerTest } from '../shared/js/chiusura-lavoro-attesa.js';
 
 const miscelaPadre = {
   prodotti: [
@@ -214,6 +216,9 @@ beforeEach(() => {
   store.clear();
   sheetState.found = null;
   vi.clearAllMocks();
+  resetLockChiusuraPerTest();
+  resetAttesaChiusuraLavoroPerTest();
+  delete globalThis.__gfvHoldChiusuraPerTest;
   window.confirm = vi.fn(() => true);
   window.applyFilters = vi.fn();
   window.renderLavori = vi.fn();

@@ -136,6 +136,8 @@ import { aggregaRigheProdottoConScarti } from '../modules/magazzino/services/tra
 import { chiudiLavoroEScaricaMagazzino, scaricaMagazzinoSeTrattamentoChiuso } from '../core/services/lavoro-trattamento-scarico-chiusura.js';
 import { repairSospesiConRipresaGiaCompletata } from '../core/services/lavori-service.js';
 import { testoProgressoEttariLista, ettariLavoratiListaLavoro } from '../core/admin/js/gestione-lavori-controller.js';
+import { resetLockChiusuraPerTest } from '../core/services/chiusura-lavoro-lock.js';
+import { resetAttesaChiusuraLavoroPerTest } from '../shared/js/chiusura-lavoro-attesa.js';
 
 const COLTURE = {
   vigneto: { coltura: 'vite', terrenoId: 'vigneto-1', impiantoColl: 'vigneti', impiantoId: 'v1', schedaColl: 'vigneti/v1/trattamenti' },
@@ -290,6 +292,9 @@ beforeEach(() => {
   failOnceProdotto.id = null;
   failOnceProdotto.remaining = 0;
   vi.clearAllMocks();
+  resetLockChiusuraPerTest();
+  resetAttesaChiusuraLavoroPerTest();
+  delete globalThis.__gfvHoldChiusuraPerTest;
   window.confirm = vi.fn(() => true);
   window.applyFilters = vi.fn();
   window.renderLavori = vi.fn();

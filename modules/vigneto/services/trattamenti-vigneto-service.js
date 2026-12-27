@@ -76,16 +76,21 @@ export async function getTrattamenti(vignetoId, options = {}) {
       throw new Error('ID vigneto obbligatorio');
     }
     
-    const { 
-      orderBy = 'data', 
+    const lavoroIdFiltro = options.lavoroId ? String(options.lavoroId).trim() : '';
+    const {
+      orderBy = lavoroIdFiltro ? null : 'data',
       orderDirection = 'desc',
       tipoTrattamento = null,
       anno = null
     } = options;
-    
+
     const collectionPath = getTrattamentiPath(vignetoId);
     const whereFilters = [];
-    
+
+    if (lavoroIdFiltro) {
+      whereFilters.push(['lavoroId', '==', lavoroIdFiltro]);
+    }
+
     if (tipoTrattamento) {
       whereFilters.push(['tipoTrattamento', '==', tipoTrattamento]);
     }
@@ -813,22 +818,38 @@ export async function getDatiPrecompilazioneTrattamento(vignetoId, trattamento) 
  * @param {string} lavoroId - ID lavoro
  * @returns {Promise<{vignetoId: string, trattamentoId: string, trattamento: TrattamentoVigneto}|null>}
  */
-export async function findTrattamentoByLavoroId(lavoroId) {
+async function cercaTrattamentoSuVigneti(vigneti, lavoroId) {
+  for (const vigneto of Array.isArray(vigneti) ? vigneti : []) {
+    const trattamenti = await getTrattamenti(vigneto.id, { lavoroId, orderBy: null });
+    const trattamento = (trattamenti || []).find((t) => t.lavoroId === lavoroId);
+    if (trattamento) {
+      return { vignetoId: vigneto.id, trattamentoId: trattamento.id, trattamento };
+    }
+  }
+  return null;
+}
+
+export async function findTrattamentoByLavoroId(lavoroId, options = {}) {
   try {
     const tenantId = getCurrentTenantId();
     if (!tenantId || !lavoroId) return null;
-    // Cerca su tutti i vigneti: dopo un cambio terrenoId il lavoro punta altrove
-    // ma il trattamento resta sul vigneto originale (serve per scollegare, non cancellare).
     const { getAllVigneti } = await import('./vigneti-service.js');
-    const vigneti = await getAllVigneti();
-    for (const vigneto of vigneti) {
-      const trattamenti = await getTrattamenti(vigneto.id);
-      const trattamento = trattamenti.find((t) => t.lavoroId === lavoroId);
-      if (trattamento) {
-        return { vignetoId: vigneto.id, trattamentoId: trattamento.id, trattamento };
+    let terrenoId = options && options.terrenoId ? String(options.terrenoId).trim() : '';
+    if (!terrenoId) {
+      try {
+        const lavoro = await getDocumentData('lavori', lavoroId, tenantId);
+        terrenoId = lavoro && lavoro.terrenoId ? String(lavoro.terrenoId).trim() : '';
+      } catch (lavoroErr) {
+        console.warn('[TRATTAMENTI-VIGNETO] lettura lavoro per ricerca scheda:', lavoroErr && lavoroErr.message);
       }
     }
-    return null;
+    if (terrenoId) {
+      const vignetiTerreno = await getAllVigneti({ terrenoId });
+      return cercaTrattamentoSuVigneti(vignetiTerreno, lavoroId);
+    }
+    // Senza terreno sul lavoro: scansione di tutti i vigneti (cambio terreno o dato mancante).
+    const vigneti = await getAllVigneti();
+    return cercaTrattamentoSuVigneti(vigneti, lavoroId);
   } catch (error) {
     console.error('[TRATTAMENTI-VIGNETO] findTrattamentoByLavoroId:', error);
     return null;
@@ -882,10 +903,10 @@ export async function createTrattamentoFromLavoro(lavoroId, options = {}) {
     const terreno = await getTerreno(lavoro.terrenoId);
     if (!terreno || !(terreno.coltura || '').toLowerCase().includes('vite')) return null;
     const { getAllVigneti } = await import('./vigneti-service.js');
-    const vigneti = await getAllVigneti();
-    const vigneto = vigneti.find(v => v.terrenoId === terreno.id);
+    const vigneti = await getAllVigneti({ terrenoId: terreno.id });
+    const vigneto = vigneti.find(v => v.terrenoId === terreno.id) || vigneti[0];
     if (!vigneto) return null;
-    const trattamentiEsistenti = await getTrattamenti(vigneto.id);
+    const trattamentiEsistenti = await getTrattamenti(vigneto.id, { lavoroId, orderBy: null });
     const esistente = trattamentiEsistenti.find(t => t.lavoroId === lavoroId);
     if (codice === 'trattamenti' && !(await creaRecordFitosanitarioDaLavoroConsentito(codice, options))) {
       return esistente ? esistente.id : null;

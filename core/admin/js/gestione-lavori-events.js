@@ -72,6 +72,11 @@ import {
     messaggioChiusuraPadreRipresaNonRiuscita
 } from '../../services/scarico-magazzino-avviso.js';
 import { chiusuraRipresaParziale } from '../../services/lavoro-ripresa-criteri.js';
+import {
+    conAttesaChiusuraLavoro,
+    iniziaAttesaChiusuraLavoro,
+    fineAttesaChiusuraLavoro
+} from '../../../shared/js/chiusura-lavoro-attesa.js';
 
 function avvisaSeScaricoMagazzinoNonRiuscito(esito, scaricoErr) {
     if (scaricoErr || scaricoMagazzinoDaAvvisare(esito)) {
@@ -1905,7 +1910,8 @@ export async function approvaLavoro(
     );
     
     if (!conferma) return;
-    
+
+    return conAttesaChiusuraLavoro(async () => {
     try {
         const { doc, getDoc, updateDoc, serverTimestamp } = await import('../../services/firebase-service.js');
         const lavoroRef = doc(db, 'tenants', currentTenantId, 'lavori', lavoroId);
@@ -1933,6 +1939,7 @@ export async function approvaLavoro(
                 superficieRimanente: Math.max(0, superficieTotale - superficieLavorata),
                 percentualeCompletamento: Math.round(percTracciata * 10) / 10,
                 completamentoParziale: true,
+                chiusuraMagazzino: 'in_corso',
                 approvatoDa: currentUserData.id,
                 approvatoIl: serverTimestamp(),
                 aggiornatoIl: serverTimestamp()
@@ -1942,6 +1949,7 @@ export async function approvaLavoro(
                 ...patchRipresa,
                 percentualeCompletamento: 100,
                 completamentoParziale: false,
+                chiusuraMagazzino: 'in_corso',
                 approvatoDa: currentUserData.id,
                 approvatoIl: serverTimestamp(),
                 aggiornatoIl: serverTimestamp()
@@ -2037,6 +2045,7 @@ export async function approvaLavoro(
         console.error('Errore approvazione lavoro:', error);
         showAlert(`Errore: ${error.message}`, 'error');
     }
+    });
 }
 
 /**
@@ -3055,13 +3064,18 @@ export async function salvaLavoroCorpo(
             
             lavoroData.aggiornatoIl = serverTimestamp();
             
+            if (lavoroData.stato === 'completato' && !lavoroEraCompletato) {
+                lavoroData.chiusuraMagazzino = 'in_corso';
+            }
             await updateDoc(doc(db, 'tenants', currentTenantId, 'lavori', lavoroIdSalvataggio), lavoroData);
             lavoroSalvato = true;
-            rilasciaSalvataggioLavoro();
 
             let scaricoAvvisatoModifica = false;
             if (lavoroData.stato === 'completato' && !lavoroEraCompletato) {
-                const scarico = await eseguiScaricoMagazzinoLavoro({ ...lavoroOriginale, ...lavoroData }, lavoroIdSalvataggio, {
+                iniziaAttesaChiusuraLavoro();
+                let scarico;
+                try {
+                scarico = await eseguiScaricoMagazzinoLavoro({ ...lavoroOriginale, ...lavoroData }, lavoroIdSalvataggio, {
                     origine: 'modificaLavoro',
                     tenantId: currentTenantId,
                     db,
@@ -3078,6 +3092,9 @@ export async function salvaLavoroCorpo(
                     && scarico.chiusuraOrigine.reason !== 'origine_non_eligible') {
                     showAlert(messaggioChiusuraPadreRipresaNonRiuscita(scarico.chiusuraOrigine), 'warning');
                     scaricoAvvisatoModifica = true;
+                }
+                } finally {
+                    fineAttesaChiusuraLavoro();
                 }
             }
             if (lavoroEraCompletato && lavoroData.stato !== 'completato') {
@@ -3237,14 +3254,21 @@ export async function salvaLavoroCorpo(
             lavoroData.creatoDa = currentUserData.id;
             lavoroData.creatoIl = serverTimestamp();
             
+            if (lavoroData.stato === 'completato') {
+                lavoroData.chiusuraMagazzino = 'in_corso';
+            }
             const nuovoLavoroRef = await addDoc(collection(db, 'tenants', currentTenantId, 'lavori'), lavoroData);
             nuovoLavoroId = nuovoLavoroRef.id;
             lavoroSalvato = true;
-            rilasciaSalvataggioLavoro();
             let scaricoAvvisatoCreazione = false;
             if (lavoroData.stato === 'completato') {
-                const scarico = await eseguiScaricoMagazzinoLavoro({ ...lavoroData, id: nuovoLavoroId }, nuovoLavoroId);
-                scaricoAvvisatoCreazione = avvisaSeScaricoMagazzinoNonRiuscito(scarico.esito, scarico.err);
+                iniziaAttesaChiusuraLavoro();
+                try {
+                    const scarico = await eseguiScaricoMagazzinoLavoro({ ...lavoroData, id: nuovoLavoroId }, nuovoLavoroId);
+                    scaricoAvvisatoCreazione = avvisaSeScaricoMagazzinoNonRiuscito(scarico.esito, scarico.err);
+                } finally {
+                    fineAttesaChiusuraLavoro();
+                }
             }
             if (!scaricoAvvisatoCreazione) showAlert('Lavoro creato con successo!', 'success');
             chiudiModaleLavoroSeSessione(sessioneSalvataggio, closeLavoroModalCallback);
@@ -3449,6 +3473,7 @@ export async function completaLavoroRapido(
     }
     const conferma = confirm(`Segnare come completato il lavoro «${lavoro.nome || ''}»?`);
     if (!conferma) return;
+    return conAttesaChiusuraLavoro(async () => {
     try {
         const { doc, getDoc, updateDoc, serverTimestamp } = await import('../../services/firebase-service.js');
         const lavoroRef = doc(db, 'tenants', currentTenantId, 'lavori', lavoroId);
@@ -3466,21 +3491,13 @@ export async function completaLavoroRapido(
             stato: 'completato',
             percentualeCompletamento: 100,
             completamentoParziale: false,
+            chiusuraMagazzino: 'in_corso',
             ...patchRipresa,
             completatoIl: serverTimestamp(),
             aggiornatoIl: serverTimestamp(),
             completatoDa: currentUserData && (currentUserData.id || currentUserData.uid) || null
         };
         await updateDoc(lavoroRef, patch);
-        lavoro.stato = 'completato';
-        lavoro.percentualeCompletamento = 100;
-        lavoro.completamentoParziale = false;
-        if (patch.superficieTotaleLavorata != null) lavoro.superficieTotaleLavorata = patch.superficieTotaleLavorata;
-        if (patch.superficieRimanente != null) lavoro.superficieRimanente = patch.superficieRimanente;
-        if (patch.superficieRipresaHa != null) lavoro.superficieRipresaHa = patch.superficieRipresaHa;
-        if (typeof window !== 'undefined' && typeof window.applyFilters === 'function') {
-            window.applyFilters();
-        }
         let scaricoAvvisato = false;
         try {
             const scarico = await eseguiScaricoMagazzinoLavoro({ ...lavoro, ...patch, id: lavoroId }, lavoroId, {
@@ -3513,6 +3530,13 @@ export async function completaLavoroRapido(
             console.warn('[GESTIONE-LAVORI] Scarico magazzino trattamento:', scaricoErr);
             scaricoAvvisato = avvisaSeScaricoMagazzinoNonRiuscito(null, scaricoErr);
         }
+        lavoro.stato = 'completato';
+        lavoro.percentualeCompletamento = 100;
+        lavoro.completamentoParziale = false;
+        lavoro.chiusuraMagazzino = null;
+        if (patch.superficieTotaleLavorata != null) lavoro.superficieTotaleLavorata = patch.superficieTotaleLavorata;
+        if (patch.superficieRimanente != null) lavoro.superficieRimanente = patch.superficieRimanente;
+        if (patch.superficieRipresaHa != null) lavoro.superficieRipresaHa = patch.superficieRipresaHa;
         if (!scaricoAvvisato) showAlert('Lavoro completato.', 'success');
         if (loadLavoriCallback) await loadLavoriCallback();
         if (typeof window !== 'undefined' && typeof window.applyFilters === 'function') {
@@ -3522,4 +3546,5 @@ export async function completaLavoroRapido(
         console.error('Errore completamento lavoro:', error);
         showAlert(`Errore: ${error.message}`, 'error');
     }
+    });
 }
