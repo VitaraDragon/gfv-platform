@@ -17,9 +17,18 @@ const formatoQuantitaIt = new Intl.NumberFormat('it-IT', {
  */
 function leggiNumero(valore) {
   if (valore == null || valore === '') return null;
-  const n = typeof valore === 'number'
-    ? valore
-    : (typeof valore === 'string' ? Number(valore.trim()) : Number.NaN);
+  if (typeof valore === 'number') {
+    if (!Number.isFinite(valore)) return null;
+    return valore === 0 ? 0 : valore;
+  }
+  if (typeof valore !== 'string') return null;
+  const testo = valore.trim();
+  if (!testo) return null;
+  // Virgola decimale italiana (`3,00`, `1.234,5`); il punto resta valido (`3.00`).
+  const normalizzato = testo.includes(',')
+    ? testo.replace(/\./g, '').replace(',', '.')
+    : testo;
+  const n = Number(normalizzato);
   if (!Number.isFinite(n)) return null;
   return n === 0 ? 0 : n;
 }

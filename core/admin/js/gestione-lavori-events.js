@@ -68,8 +68,10 @@ import {
     messaggioScaricoMagazzinoNonRiuscito,
     scaricoMagazzinoDaAvvisare,
     messaggioGiacenzaDopoScaricoAutomatico,
-    messaggioStornoScaricoRiapertura
+    messaggioStornoScaricoRiapertura,
+    messaggioChiusuraPadreRipresaNonRiuscita
 } from '../../services/scarico-magazzino-avviso.js';
+import { chiusuraRipresaParziale } from '../../services/lavoro-trattamento-scarico-chiusura.js';
 
 function avvisaSeScaricoMagazzinoNonRiuscito(esito, scaricoErr) {
     if (scaricoErr || scaricoMagazzinoDaAvvisare(esito)) {
@@ -1884,7 +1886,7 @@ export async function approvaLavoro(
     );
     const isRipresa = Boolean(lavoro.ripresaDaLavoroId);
     const isParzialePreview = isRipresa
-        ? lavoro.completamentoParziale === true
+        ? chiusuraRipresaParziale({}, lavoro)
         : (lavoro.completamentoParziale === true ||
             (Number.isFinite(percTracciataPreview) && percTracciataPreview > 0 && percTracciataPreview < 100));
     const msgParzialePreview = isParzialePreview
@@ -1959,10 +1961,14 @@ export async function approvaLavoro(
                 console.log('[GESTIONE-LAVORI] Lavoro sospeso originale chiuso:', scarico.chiusuraOrigine.origineId);
                 await aggiornaPadreInListaDopoRipresa(lavoriList, scarico.chiusuraOrigine);
                 if (avvisaSeScaricoMagazzinoNonRiuscito(scarico.chiusuraOrigine.scaricoMagazzino)) scaricoAvvisato = true;
-            } else if (lavoro.ripresaDaLavoroId && !isParziale && scarico.chiusuraOrigine) {
+            } else if (!isParziale && scarico.chiusuraOrigine && !scarico.chiusuraOrigine.updated
+                && scarico.chiusuraOrigine.reason
+                && scarico.chiusuraOrigine.reason !== 'origine_non_eligible') {
                 console.warn('[GESTIONE-LAVORI] Origine sospeso non chiusa:', scarico.chiusuraOrigine);
+                showAlert(messaggioChiusuraPadreRipresaNonRiuscita(scarico.chiusuraOrigine), 'warning');
+                scaricoAvvisato = true;
             }
-            if (lavoro.ripresaDaLavoroId && !isParziale) {
+            if (!isParziale && (lavoro.ripresaDaLavoroId || (scarico.chiusuraOrigine && scarico.chiusuraOrigine.origineId))) {
                 try {
                     await updateDoc(lavoroRef, { superficieRimanente: 0, aggiornatoIl: serverTimestamp() });
                     lavoro.superficieRimanente = 0;
@@ -3059,7 +3065,7 @@ export async function salvaLavoroCorpo(
                     origine: 'modificaLavoro',
                     tenantId: currentTenantId,
                     db,
-                    isParziale: lavoroData.completamentoParziale === true
+                    isParziale: chiusuraRipresaParziale({}, { ...lavoroOriginale, ...lavoroData })
                 });
                 scaricoAvvisatoModifica = avvisaSeScaricoMagazzinoNonRiuscito(scarico.esito, scarico.err);
                 if (scarico.chiusuraOrigine && scarico.chiusuraOrigine.updated) {
@@ -3067,6 +3073,11 @@ export async function salvaLavoroCorpo(
                     if (avvisaSeScaricoMagazzinoNonRiuscito(scarico.chiusuraOrigine.scaricoMagazzino)) {
                         scaricoAvvisatoModifica = true;
                     }
+                } else if (scarico.chiusuraOrigine && !scarico.chiusuraOrigine.updated
+                    && scarico.chiusuraOrigine.reason
+                    && scarico.chiusuraOrigine.reason !== 'origine_non_eligible') {
+                    showAlert(messaggioChiusuraPadreRipresaNonRiuscita(scarico.chiusuraOrigine), 'warning');
+                    scaricoAvvisatoModifica = true;
                 }
             }
             if (lavoroEraCompletato && lavoroData.stato !== 'completato') {
@@ -3484,6 +3495,11 @@ export async function completaLavoroRapido(
                 if (avvisaSeScaricoMagazzinoNonRiuscito(scarico.chiusuraOrigine.scaricoMagazzino)) {
                     scaricoAvvisato = true;
                 }
+            } else if (scarico.chiusuraOrigine && !scarico.chiusuraOrigine.updated
+                && scarico.chiusuraOrigine.reason
+                && scarico.chiusuraOrigine.reason !== 'origine_non_eligible') {
+                showAlert(messaggioChiusuraPadreRipresaNonRiuscita(scarico.chiusuraOrigine), 'warning');
+                scaricoAvvisato = true;
             }
             if (lavoro.ripresaDaLavoroId) {
                 try {

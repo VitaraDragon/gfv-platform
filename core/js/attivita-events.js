@@ -2062,6 +2062,12 @@ export async function salvaAttivitaRapida({
                         if (await avvisaScaricoDiario(chiusura.chiusuraOrigine.scaricoMagazzino, null, showAlert)) {
                             scaricoAvvisatoRapido = true;
                         }
+                    } else if (chiusura && chiusura.chiusuraOrigine && !chiusura.chiusuraOrigine.updated
+                        && chiusura.chiusuraOrigine.reason
+                        && chiusura.chiusuraOrigine.reason !== 'origine_non_eligible') {
+                        const { messaggioChiusuraPadreRipresaNonRiuscita } = await import('../services/scarico-magazzino-avviso.js');
+                        showAlert(messaggioChiusuraPadreRipresaNonRiuscita(chiusura.chiusuraOrigine), 'warning');
+                        scaricoAvvisatoRapido = true;
                     }
                 } catch (scaricoErr) {
                     console.warn('[ATTIVITA-EVENTS] Scarico magazzino trattamento:', scaricoErr);

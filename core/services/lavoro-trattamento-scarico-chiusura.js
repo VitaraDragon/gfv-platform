@@ -26,7 +26,13 @@ function idsMovimentiLavoro(lavoro) {
 }
 
 function quantitaRiga(riga) {
-  const q = riga && riga.quantita != null ? parseFloat(riga.quantita) : NaN;
+  if (!riga || riga.quantita == null || riga.quantita === '') return NaN;
+  const grezza = riga.quantita;
+  if (typeof grezza === 'number') return Number.isFinite(grezza) ? grezza : NaN;
+  const testo = String(grezza).trim();
+  if (!testo) return NaN;
+  const normalizzato = testo.includes(',') ? testo.replace(/\./g, '').replace(',', '.') : testo;
+  const q = Number(normalizzato);
   return Number.isFinite(q) ? q : NaN;
 }
 
@@ -92,23 +98,31 @@ async function documentiMovimentiEsistenti(ids) {
   return esistenti;
 }
 
-async function documentiUscitaPerLavoro(lavoroId) {
+async function documentiUscitaPerCampo(campo, valore) {
   const tenantId = getCurrentTenantId();
-  const idLavoro = String(lavoroId || '').trim();
-  if (!tenantId || !idLavoro) return [];
+  const id = String(valore || '').trim();
+  if (!tenantId || !id) return [];
   try {
     const docs = await getCollectionData('movimentiMagazzino', {
       tenantId,
-      where: [['lavoroId', '==', idLavoro]]
+      where: [[campo, '==', id]]
     });
     return (Array.isArray(docs) ? docs : [])
       .filter((doc) => doc && String(doc.tipo || '').toLowerCase() === 'uscita')
       .map((doc) => ({ id: doc.id, ...doc }))
       .filter((doc) => doc.id);
   } catch (err) {
-    console.warn('[scarico-chiusura-lavoro] ricerca movimenti lavoro:', err && err.message);
+    console.warn('[scarico-chiusura-lavoro] ricerca movimenti:', err && err.message);
     return [];
   }
+}
+
+async function documentiUscitaPerLavoro(lavoroId) {
+  return documentiUscitaPerCampo('lavoroId', lavoroId);
+}
+
+async function documentiUscitaPerAttivita(attivitaId) {
+  return documentiUscitaPerCampo('attivitaId', attivitaId);
 }
 
 async function idsMovimentiEsistenti(ids) {
@@ -129,22 +143,50 @@ async function idsScaricoGiaPresenti(idsSalvati, lavoroId) {
   return (await documentiScaricoGiaPresenti(idsSalvati, lavoroId)).map((doc) => doc.id).filter(Boolean);
 }
 
-function prodottiAttesiDaScarico(lavoro, found) {
-  const daScheda = prodottiValidiPerScarico(found && found.trattamento && found.trattamento.prodotti);
+function prodottiDaFonteScarico(lavoro, found) {
+  const daScheda = found && found.trattamento && Array.isArray(found.trattamento.prodotti)
+    ? found.trattamento.prodotti
+    : [];
   if (daScheda.length) return daScheda;
-  const daMiscela = lavoro && lavoro.miscelaPrevista && Array.isArray(lavoro.miscelaPrevista.prodotti)
+  return lavoro && lavoro.miscelaPrevista && Array.isArray(lavoro.miscelaPrevista.prodotti)
     ? lavoro.miscelaPrevista.prodotti
     : [];
-  return daMiscela.filter((riga) => riga && riga.prodottoId && String(riga.prodottoId).trim());
+}
+
+function prodottiAttesiDaScarico(lavoro, found) {
+  const fonte = prodottiDaFonteScarico(lavoro, found);
+  const conId = (Array.isArray(fonte) ? fonte : []).filter((riga) => riga && riga.prodottoId && String(riga.prodottoId).trim());
+  if (conId.length) return conId;
+  return prodottiValidiPerScarico(fonte);
+}
+
+function prodottiNonCollegabili(lavoro, found) {
+  return (Array.isArray(prodottiDaFonteScarico(lavoro, found)) ? prodottiDaFonteScarico(lavoro, found) : [])
+    .filter((riga) => riga && prodottoIdAssente(riga) && (nomeRigaProdotto(riga) || quantitaRiga(riga) > 0));
+}
+
+function nomiProdottiMancanti(righe) {
+  return (Array.isArray(righe) ? righe : [])
+    .map((riga) => nomeRigaProdotto(riga) || (riga && riga.prodottoId) || 'prodotto')
+    .filter(Boolean);
+}
+
+function prodottiMancantiDaCopertura(movimenti, prodottiAttesi) {
+  const validi = (Array.isArray(movimenti) ? movimenti : []).filter(movimentoScaricoValido);
+  const coperti = new Set(validi.map((mov) => String(mov.prodottoId || '').trim()).filter(Boolean));
+  return (Array.isArray(prodottiAttesi) ? prodottiAttesi : []).filter((riga) => {
+    const id = riga && riga.prodottoId ? String(riga.prodottoId).trim() : '';
+    return !id || !coperti.has(id);
+  });
 }
 
 function scaricoCopreProdottiAttesi(movimenti, prodottiAttesi) {
   const validi = (Array.isArray(movimenti) ? movimenti : []).filter(movimentoScaricoValido);
-  if (!validi.length) return false;
   const idsAttesi = (Array.isArray(prodottiAttesi) ? prodottiAttesi : [])
     .map((riga) => (riga && riga.prodottoId ? String(riga.prodottoId).trim() : ''))
     .filter(Boolean);
-  if (!idsAttesi.length) return true;
+  if (!idsAttesi.length) return validi.length > 0;
+  if (!validi.length) return false;
   const coperti = new Set(validi.map((mov) => String(mov.prodottoId || '').trim()).filter(Boolean));
   if (idsAttesi.every((id) => coperti.has(id))) return true;
   const senzaProdotto = validi.filter((mov) => !mov.prodottoId);
@@ -651,20 +693,31 @@ async function scaricaDirettoDaLavoro(lavoro, lavoroId) {
   }
 
   const movimentoIds = (esito && esito.movimentoIds) || [];
-  if (!movimentoIds.length) {
+  if (!movimentoIds.length && !(esito && Array.isArray(esito.scartate) && esito.scartate.length)) {
     return esitoSkip('scarico-saltato');
   }
 
-  if (tenantId) {
-    await updateDocument('lavori', lavoroId, { magazzinoMovimentoIds: movimentoIds }, tenantId);
-  }
-
-  return {
-    eseguito: true,
-    skipped: false,
+  return riconciliaScaricoDopoScrittura({
+    lavoro: lavoroLetto,
+    lavoroId,
+    found: null,
+    prodotti,
+    syncParams: {
+      modulo: 'lavoro',
+      colturaId: lavoroLetto.terrenoId || '',
+      trattamentoId: lavoroId,
+      dataTrattamento: dataScaricoDaLavoro(lavoroLetto),
+      lavoroId,
+      attivitaId: null,
+      prodotti,
+      registraScaricoMagazzino: true,
+      previousMovimentoIds: giaScaricato,
+      categoria: await categoriaScaricoDaLavoro(lavoroLetto, null)
+    },
     movimentoIds,
-    prodottiSottoSoglia: (esito && esito.prodottiSottoSoglia) || []
-  };
+    prodottiSottoSoglia: (esito && esito.prodottiSottoSoglia) || [],
+    aggiornaScheda: false
+  });
 }
 
 async function fallbackScaricoDirettoDaMiscela(lavoro, lavoroId, found) {
@@ -695,6 +748,121 @@ async function fallbackScaricoDirettoDaMiscela(lavoro, lavoroId, found) {
     return esitoSkip('nessun-prodotto-magazzino');
   }
   return scaricaDirettoDaLavoro(lavoro, lavoroId);
+}
+
+/**
+ * Dopo la scrittura: rilegge le uscite, riprova solo i prodotti mancanti
+ * (ID deterministico, quindi senza duplicare) e, se resta un buco, esito esplicito.
+ */
+async function riconciliaScaricoDopoScrittura(opts) {
+  const lavoro = opts.lavoro;
+  const lavoroId = opts.lavoroId;
+  const found = opts.found;
+  const prodotti = Array.isArray(opts.prodotti) ? opts.prodotti : [];
+  const attivitaId = opts.attivitaId || null;
+  const tenantId = getCurrentTenantId();
+
+  const leggiUscite = async () => {
+    if (attivitaId && !lavoroId) return documentiUscitaPerAttivita(attivitaId);
+    const daLavoro = lavoroId ? await documentiUscitaPerLavoro(lavoroId) : [];
+    if (daLavoro.length) return daLavoro;
+    if (attivitaId) return documentiUscitaPerAttivita(attivitaId);
+    return daLavoro;
+  };
+
+  const unisciUscite = async (idsExtra) => {
+    const daCampo = await leggiUscite();
+    const visti = new Set(daCampo.map((doc) => doc.id));
+    const daIds = await documentiMovimentiEsistenti(idsExtra);
+    daIds.forEach((doc) => {
+      if (doc && doc.id && !visti.has(doc.id) && movimentoScaricoValido(doc)) {
+        daCampo.push(doc);
+        visti.add(doc.id);
+      }
+    });
+    return daCampo;
+  };
+
+  let uscite = await unisciUscite(opts.movimentoIds);
+  let attesi = prodottiAttesiDaScarico(lavoro, found);
+  if (!attesi.length) attesi = prodottiValidiPerScarico(prodotti);
+  let coperturaOk = scaricoCopreProdottiAttesi(uscite, attesi);
+  let mancanti = coperturaOk ? [] : prodottiMancantiDaCopertura(uscite, attesi);
+  const nonCollegabili = prodottiNonCollegabili(lavoro, found);
+
+  if (mancanti.length && opts.syncParams) {
+    try {
+      const { syncScarichiMagazzinoTrattamento } = await import('../../modules/magazzino/services/trattamento-scarico-magazzino-service.js');
+      const retry = await syncScarichiMagazzinoTrattamento({
+        ...opts.syncParams,
+        prodotti: attesi.length ? attesi : prodotti,
+        previousMovimentoIds: uscite.map((doc) => doc.id).filter(Boolean)
+      });
+      if (retry && Array.isArray(retry.movimentoIds) && retry.movimentoIds.length) {
+        opts.movimentoIds = retry.movimentoIds;
+      }
+      if (retry && Array.isArray(retry.prodottiSottoSoglia)) {
+        opts.prodottiSottoSoglia = retry.prodottiSottoSoglia;
+      }
+    } catch (retryErr) {
+      console.warn('[scarico-chiusura-lavoro] retry prodotti mancanti:', retryErr && retryErr.message);
+      if (retryErr && Array.isArray(retryErr.movimentoIds)) {
+        opts.movimentoIds = retryErr.movimentoIds;
+      }
+    }
+    uscite = await unisciUscite(opts.movimentoIds);
+    coperturaOk = scaricoCopreProdottiAttesi(uscite, attesi);
+    mancanti = coperturaOk ? [] : prodottiMancantiDaCopertura(uscite, attesi);
+  }
+
+  const movimentoIds = (uscite.length
+    ? uscite.map((doc) => doc.id)
+    : (Array.isArray(opts.movimentoIds) ? opts.movimentoIds : [])
+  ).filter(Boolean);
+
+  if (tenantId && movimentoIds.length) {
+    if (attivitaId && !lavoroId) {
+      await updateDocument('attivita', attivitaId, {
+        magazzinoMovimentoIds: movimentoIds,
+        magazzinoScaricoStornatoIl: null
+      }, tenantId);
+    } else if (lavoroId) {
+      await updateDocument('lavori', lavoroId, {
+        magazzinoMovimentoIds: movimentoIds
+      }, tenantId);
+      if (opts.aggiornaScheda && found && found.collectionPath && found.trattamentoId) {
+        try {
+          await updateDocument(
+            found.collectionPath,
+            found.trattamentoId,
+            { magazzinoMovimentoIds: movimentoIds, magazzinoScaricoStornatoIl: null },
+            tenantId
+          );
+        } catch (schedaErr) {
+          console.warn('[scarico-chiusura-lavoro] aggiornamento scheda:', schedaErr && schedaErr.message);
+        }
+      }
+    }
+  }
+
+  if (mancanti.length || nonCollegabili.length) {
+    return esitoSkip('scarico-parziale', {
+      movimentoIds,
+      prodottiMancanti: nomiProdottiMancanti(mancanti.concat(nonCollegabili)),
+      prodottiSottoSoglia: opts.prodottiSottoSoglia || []
+    });
+  }
+
+  if (!movimentoIds.length) {
+    return esitoSkip(attesi.length ? 'scarico-saltato' : 'nessun-prodotto-magazzino');
+  }
+
+  return {
+    eseguito: true,
+    skipped: false,
+    movimentoIds,
+    prodottiSottoSoglia: opts.prodottiSottoSoglia || []
+  };
 }
 
 /**
@@ -798,32 +966,31 @@ export async function scaricaMagazzinoSeTrattamentoChiuso(lavoro, opts = {}) {
     });
 
     const movimentoIds = (esito && esito.movimentoIds) || [];
-    if ((esito && esito.saltato) || !movimentoIds.length) {
+    if ((esito && esito.saltato) || (!movimentoIds.length && !(esito && Array.isArray(esito.scartate) && esito.scartate.length))) {
       return logEsitoScarico(lavoroId, await fallbackScaricoDirettoDaMiscela(lavoroCorrente, lavoroId, found));
     }
 
-    const tenantId = getCurrentTenantId();
-    if (tenantId) {
-      await updateDocument(
-        found.collectionPath,
-        found.trattamentoId,
-        { magazzinoMovimentoIds: movimentoIds, magazzinoScaricoStornatoIl: null },
-        tenantId
-      );
-      await updateDocument(
-        'lavori',
+    return logEsitoScarico(lavoroId, await riconciliaScaricoDopoScrittura({
+      lavoro: lavoroCorrente,
+      lavoroId,
+      found,
+      prodotti,
+      syncParams: {
+        modulo: found.modulo,
+        colturaId: found.colturaId,
+        trattamentoId: found.trattamentoId,
+        dataTrattamento: dataScaricoValida(found.trattamento.data) || dataScaricoDaLavoro(lavoroCorrente),
         lavoroId,
-        { magazzinoMovimentoIds: movimentoIds, magazzinoScaricoStornatoIl: null },
-        tenantId
-      );
-    }
-
-    return logEsitoScarico(lavoroId, {
-      eseguito: true,
-      skipped: false,
+        attivitaId: found.trattamento.attivitaId || null,
+        prodotti,
+        registraScaricoMagazzino: true,
+        previousMovimentoIds: giaScaricato,
+        categoria: await categoriaScaricoDaLavoro(lavoroCorrente, found)
+      },
       movimentoIds,
-      prodottiSottoSoglia: (esito && esito.prodottiSottoSoglia) || []
-    });
+      prodottiSottoSoglia: (esito && esito.prodottiSottoSoglia) || [],
+      aggiornaScheda: true
+    }));
   } catch (err) {
     console.warn('[scarico-chiusura-lavoro] scarico:', err && err.message);
     try {
@@ -843,6 +1010,29 @@ export async function scaricaMagazzinoSeTrattamentoChiuso(lavoro, opts = {}) {
         }
         if (lavoroCorrente && (await lavoroRichiedeScaricoMagazzino(lavoroCorrente, found))) {
           try {
+            if (found && found.modulo && found.trattamentoId) {
+              return logEsitoScarico(lavoroId, await riconciliaScaricoDopoScrittura({
+                lavoro: lavoroCorrente,
+                lavoroId,
+                found,
+                prodotti: prodottiAttesiDaScarico(lavoroCorrente, found),
+                syncParams: {
+                  modulo: found.modulo,
+                  colturaId: found.colturaId,
+                  trattamentoId: found.trattamentoId,
+                  dataTrattamento: dataScaricoValida(found.trattamento && found.trattamento.data) || dataScaricoDaLavoro(lavoroCorrente),
+                  lavoroId,
+                  attivitaId: (found.trattamento && found.trattamento.attivitaId) || null,
+                  prodotti: prodottiAttesiDaScarico(lavoroCorrente, found),
+                  registraScaricoMagazzino: true,
+                  previousMovimentoIds: statoPresenti.ids,
+                  categoria: await categoriaScaricoDaLavoro(lavoroCorrente, found)
+                },
+                movimentoIds: (err && err.movimentoIds) || statoPresenti.ids,
+                prodottiSottoSoglia: [],
+                aggiornaScheda: true
+              }));
+            }
             return logEsitoScarico(lavoroId, await scaricaDirettoDaLavoro(lavoroCorrente, lavoroId));
           } catch (retryErr) {
             console.warn('[scarico-chiusura-lavoro] retry miscela:', retryErr && retryErr.message);
@@ -877,11 +1067,40 @@ export function chiusuraRipresaParziale(options, lavoro) {
   if (options && options.isParziale === true) return true;
   if (options && options.isParziale === false) return false;
   const stato = String((lavoro && lavoro.stato) || '');
-  if (stato === 'completato') {
-    const perc = Number(lavoro && lavoro.percentualeCompletamento);
+  const perc = Number(lavoro && lavoro.percentualeCompletamento);
+  if (stato === 'completato' || stato === 'completato_da_approvare') {
     if (!Number.isFinite(perc) || perc >= 100) return false;
   }
+  if (Number.isFinite(perc) && perc >= 100) return false;
   return Boolean(lavoro && lavoro.completamentoParziale === true);
+}
+
+function lavoroSembraRipresa(lavoro) {
+  if (!lavoro || typeof lavoro !== 'object') return false;
+  if (lavoro.ripresaDaLavoroId) return true;
+  if (lavoro.lavoroRadiceId) return true;
+  if (Number(lavoro.superficieRipresaHa) > 0) return true;
+  return /\(ripresa\)\s*$/i.test(String(lavoro.nome || ''));
+}
+
+async function risolviPadrePerChiusuraRipresa(lavoro, tenantId) {
+  const diretto = lavoro && lavoro.ripresaDaLavoroId
+    ? String(lavoro.ripresaDaLavoroId).trim()
+    : '';
+  if (diretto) return { origineId: diretto, risolto: true };
+  if (!lavoroSembraRipresa(lavoro) || !tenantId) {
+    return { origineId: '', risolto: false };
+  }
+  try {
+    const { resolveOrigineSospesoForRipresa } = await import('./lavori-service.js');
+    const docs = await getCollectionData('lavori', { tenantId });
+    const byId = new Map((Array.isArray(docs) ? docs : []).map((row) => [String(row.id), row]));
+    const resolved = resolveOrigineSospesoForRipresa(lavoro, byId);
+    if (resolved && resolved.id) return { origineId: String(resolved.id), risolto: true };
+  } catch (err) {
+    console.warn('[scarico-chiusura-lavoro] ricerca padre ripresa:', err && err.message);
+  }
+  return { origineId: '', risolto: false };
 }
 
 /**
@@ -920,25 +1139,50 @@ export async function chiudiLavoroEScaricaMagazzino(lavoroId, options = {}) {
 
   let chiusuraOrigine = null;
   const isParziale = chiusuraRipresaParziale(options, lavoro);
-  if (lavoro.ripresaDaLavoroId && !isParziale) {
-    try {
-      const { completaLavoroSospesoOrigineDaRipresa } = await import('./lavori-service.js');
-      chiusuraOrigine = await completaLavoroSospesoOrigineDaRipresa(
-        { ...lavoro, id, stato: lavoro.stato || 'completato' },
-        {
-          tenantId,
-          db: options.db || null,
-          ripresaStato: 'completato',
-          isParziale: false
-        }
-      );
-    } catch (errOrigine) {
-      console.warn('[scarico-chiusura-lavoro] chiusura padre da ripresa:', errOrigine && errOrigine.message);
+  const padre = !isParziale ? await risolviPadrePerChiusuraRipresa(lavoro, tenantId) : { origineId: '', risolto: false };
+  if (!isParziale && (lavoro.ripresaDaLavoroId || lavoroSembraRipresa(lavoro))) {
+    if (!padre.origineId) {
       chiusuraOrigine = {
         updated: false,
-        reason: 'errore-chiusura-origine',
-        scaricoMagazzino: esitoSkip('errore-scrittura')
+        reason: 'origine_not_found',
+        scaricoMagazzino: esitoSkip('lavoro-mancante')
       };
+    } else {
+      try {
+        const { completaLavoroSospesoOrigineDaRipresa } = await import('./lavori-service.js');
+        chiusuraOrigine = await completaLavoroSospesoOrigineDaRipresa(
+          { ...lavoro, id, ripresaDaLavoroId: padre.origineId, stato: lavoro.stato || 'completato' },
+          {
+            tenantId,
+            db: options.db || null,
+            origineId: padre.origineId,
+            ripresaStato: 'completato',
+            isParziale: false
+          }
+        );
+        if (chiusuraOrigine && chiusuraOrigine.updated && chiusuraOrigine.origineId) {
+          const padreRiletto = chiusuraOrigine.origineAggiornata || { id: chiusuraOrigine.origineId, stato: 'completato' };
+          const scaricoPadre = await scaricaMagazzinoSeTrattamentoChiuso(
+            { ...padreRiletto, id: chiusuraOrigine.origineId },
+            { lavoroId: chiusuraOrigine.origineId }
+          );
+          chiusuraOrigine = { ...chiusuraOrigine, scaricoMagazzino: scaricoPadre };
+        } else if (chiusuraOrigine && chiusuraOrigine.reason === 'origine_non_eligible'
+          && (chiusuraOrigine.origineStato === 'completato' || chiusuraOrigine.origineStato === 'completato_da_approvare')) {
+          const scaricoPadre = await scaricaMagazzinoSeTrattamentoChiuso(
+            { id: padre.origineId, stato: 'completato' },
+            { lavoroId: padre.origineId }
+          );
+          chiusuraOrigine = { ...chiusuraOrigine, scaricoMagazzino: scaricoPadre };
+        }
+      } catch (errOrigine) {
+        console.warn('[scarico-chiusura-lavoro] chiusura padre da ripresa:', errOrigine && errOrigine.message);
+        chiusuraOrigine = {
+          updated: false,
+          reason: 'errore-chiusura-origine',
+          scaricoMagazzino: esitoSkip('errore-scrittura')
+        };
+      }
     }
   }
 
@@ -1088,21 +1332,32 @@ export async function scaricaMagazzinoSeAttivitaStandalone(attivita, opts = {}) 
       return esitoSkip('scarico-saltato', { movimentoIds: esito.movimentoIds || [] });
     }
     const movimentoIds = (esito && esito.movimentoIds) || [];
-    if (!movimentoIds.length) return esitoSkip('scarico-saltato');
-
-    if (tenantId) {
-      await updateDocument('attivita', attivitaId, {
-        magazzinoMovimentoIds: movimentoIds,
-        magazzinoScaricoStornatoIl: null
-      }, tenantId);
+    if (!movimentoIds.length && !(esito && Array.isArray(esito.scartate) && esito.scartate.length)) {
+      return esitoSkip('scarico-saltato');
     }
 
-    return {
-      eseguito: true,
-      skipped: false,
+    return riconciliaScaricoDopoScrittura({
+      lavoro: corrente,
+      lavoroId: null,
+      found: null,
+      prodotti,
+      attivitaId,
+      syncParams: {
+        modulo: 'attivita',
+        colturaId: corrente.terrenoId || '',
+        trattamentoId: attivitaId,
+        dataTrattamento: dataScaricoDaLavoro(corrente),
+        lavoroId: null,
+        attivitaId,
+        prodotti,
+        registraScaricoMagazzino: true,
+        previousMovimentoIds: gia,
+        categoria: await categoriaScaricoDaLavoro(corrente, null)
+      },
       movimentoIds,
-      prodottiSottoSoglia: (esito && esito.prodottiSottoSoglia) || []
-    };
+      prodottiSottoSoglia: (esito && esito.prodottiSottoSoglia) || [],
+      aggiornaScheda: false
+    });
   } catch (err) {
     console.warn('[scarico-chiusura-lavoro] scarico attività:', err && err.message);
     const motivo = err && err.code === 'SCARICO_PARZIALE' ? 'scarico-parziale' : 'errore-scrittura';

@@ -48,9 +48,47 @@ export function causaScaricoMagazzinoNonRiuscito(motivo, scaricoErr) {
 export function messaggioScaricoMagazzinoNonRiuscito(esito, scaricoErr) {
   const causa = causaScaricoMagazzinoNonRiuscito(esito && esito.motivo, scaricoErr);
   if (esito && esito.motivo === 'scarico-parziale') {
+    const mancanti = Array.isArray(esito.prodottiMancanti)
+      ? esito.prodottiMancanti.map((n) => String(n || '').trim()).filter(Boolean)
+      : [];
+    if (mancanti.length) {
+      return 'Lavoro completato, ma non ho scaricato dal magazzino: ' + mancanti.join(', ') + '. Controlla i movimenti e riprova.';
+    }
     return 'Lavoro completato, ma lo scarico dal magazzino non è riuscito per tutti i prodotti. Controlla i movimenti e riprova.';
   }
   return 'Lavoro completato, ma lo scarico automatico dal magazzino non è riuscito: ' + causa + '. Controlla i movimenti.';
+}
+
+/**
+ * @param {{ reason?: string }|null|undefined} chiusuraOrigine
+ * @returns {string}
+ */
+export function messaggioChiusuraPadreRipresaNonRiuscita(chiusuraOrigine) {
+  const reason = String((chiusuraOrigine && chiusuraOrigine.reason) || '');
+  if (reason === 'origine_not_found' || reason === 'no_ripresa_link') {
+    return 'Il lavoro è completato, ma non trovo il lavoro sospeso da cui è partita questa ripresa. Controlla la lista lavori.';
+  }
+  return 'Il lavoro è completato, ma non sono riuscito a chiudere il lavoro sospeso di origine. Controlla la lista lavori.';
+}
+
+/**
+ * @param {Array<{ motivo?: string, prodottiMancanti?: string[] }>|null|undefined} incoerenze
+ * @returns {string}
+ */
+export function messaggioCatenaRipresaIncompleta(incoerenze) {
+  const lista = Array.isArray(incoerenze) ? incoerenze.filter(Boolean) : [];
+  if (!lista.length) return '';
+  const mancanti = [];
+  lista.forEach((voce) => {
+    (Array.isArray(voce.prodottiMancanti) ? voce.prodottiMancanti : []).forEach((nome) => {
+      const n = String(nome || '').trim();
+      if (n && !mancanti.includes(n)) mancanti.push(n);
+    });
+  });
+  if (mancanti.length) {
+    return 'Alcuni lavori di ripresa non sono allineati con il lavoro sospeso di origine. Manca lo scarico di: ' + mancanti.join(', ') + '. Controlla la lista e i movimenti di magazzino.';
+  }
+  return 'Alcuni lavori di ripresa non sono allineati con il lavoro sospeso di origine. Controlla la lista lavori.';
 }
 
 /**
