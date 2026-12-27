@@ -97,6 +97,8 @@ describe('scaricaMagazzinoSeTrattamentoChiuso', () => {
     vi.clearAllMocks();
     movimentiEsistenti.clear();
     movimentiEsistenti.add('mov-1');
+    movimentiEsistenti.add('mov-2');
+    movimentiEsistenti.add('mov-scheda');
     lavoroRiletto = null;
     hasModuleAccess.mockResolvedValue(true);
     updateDocument.mockResolvedValue(undefined);
@@ -108,7 +110,12 @@ describe('scaricaMagazzinoSeTrattamentoChiuso', () => {
       if (collection === 'lavori') return lavoroRiletto;
       return null;
     });
-    syncScarichiMagazzinoTrattamento.mockResolvedValue({ movimentoIds: ['mov-1'] });
+    syncScarichiMagazzinoTrattamento.mockImplementation(async (params) => {
+      const prodotti = Array.isArray(params && params.prodotti) ? params.prodotti : [];
+      const movimentoIds = prodotti.length > 1 ? ['mov-1', 'mov-2'] : ['mov-1'];
+      movimentoIds.forEach((id) => movimentiEsistenti.add(id));
+      return { movimentoIds };
+    });
     createVigneto.mockResolvedValue(null);
     getTerreno.mockResolvedValue(null);
     findVigneto.mockResolvedValue(null);
@@ -475,7 +482,8 @@ describe('scaricaMagazzinoSeTrattamentoChiuso', () => {
     expect(primo.eseguito).toBe(true);
     expect(primo.skipped).toBe(false);
     expect(syncScarichiMagazzinoTrattamento).toHaveBeenCalledTimes(2);
-    expect(syncScarichiMagazzinoTrattamento.mock.calls[1][0].modulo).toBe('lavoro');
+    expect(syncScarichiMagazzinoTrattamento.mock.calls[0][0].modulo).toBe('vigneto');
+    expect(syncScarichiMagazzinoTrattamento.mock.calls[1][0].modulo).toBe('vigneto');
     expect(updateDocument).toHaveBeenCalledWith(
       'lavori',
       'lav-16',
@@ -515,9 +523,15 @@ describe('scaricaMagazzinoSeTrattamentoChiuso', () => {
       }
     });
 
-    expect(esito.skipped).toBe(true);
-    expect(esito.motivo).toBe('gia-scaricato');
+    expect(esito.eseguito).toBe(true);
+    expect(esito.skipped).toBe(false);
     expect(syncScarichiMagazzinoTrattamento).toHaveBeenCalledTimes(1);
+    expect(updateDocument).toHaveBeenCalledWith(
+      'lavori',
+      'lav-17',
+      { magazzinoMovimentoIds: ['mov-scheda'] },
+      'tenant-faenza'
+    );
   });
 
   it('ID movimento orfani sul lavoro non bloccano con un falso già scaricato', async () => {
@@ -614,6 +628,7 @@ describe('scarico e storno attività standalone del Diario', () => {
       if (collection === 'attivita') return lavoroRiletto;
       return null;
     });
+    movimentiEsistenti.add('mov-att-1');
     syncScarichiMagazzinoTrattamento.mockResolvedValue({ movimentoIds: ['mov-att-1'] });
     rimuoviMovimentiTrattamento.mockResolvedValue(undefined);
     getAllProdotti.mockResolvedValue([]);

@@ -103,7 +103,7 @@ describe('repairSospesiConRipresaGiaCompletata', () => {
             { id: 'orig', stato: 'completato', nome: 'Potatura' },
             { id: 'rip', stato: 'completato', ripresaDaLavoroId: 'orig', nome: 'Potatura (ripresa)' },
         ], 'tenant-1');
-        expect(repaired).toEqual([]);
+        expect(repaired.repairedIds || repaired).toEqual([]);
         expect(warn).not.toHaveBeenCalled();
         warn.mockRestore();
     });

@@ -73,6 +73,14 @@ describe('arrotondaQuantita e formattaQuantitaIt', () => {
     expect(formattaEttariIt(0)).toBe('0,00');
     expect(formattaEttariIt(21.07)).toBe('21,07');
   });
+
+  it('legge anche la virgola decimale italiana, senza rompere il punto', () => {
+    expect(arrotondaQuantita('3,00')).toBe(3);
+    expect(arrotondaQuantita('2,55')).toBe(2.55);
+    expect(arrotondaQuantita('3.00')).toBe(3);
+    expect(arrotondaQuantita('1.234,5')).toBe(1234.5);
+    expect(formattaQuantitaIt('3,00')).toBe('3');
+  });
 });
 
 describe('quantità: niente toFixed(3) e niente testo nel value', () => {

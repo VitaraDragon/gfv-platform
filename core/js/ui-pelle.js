@@ -25,6 +25,7 @@ import {
   filterPelleListHosts
 } from './ui-pelle-state.js';
 import { iconNameForEmoji, iconNameForModule, iconSvg } from './ui-pelle-icons.js';
+import { nascondiConFocusSicuro, mostraConFocusSicuro } from '../../shared/js/focus-sicuro.js';
 
 const FONT_ID = 'gfv-pelle-font';
 const FONT_HREF = 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap';
@@ -202,8 +203,14 @@ function setLab(which) {
   const altLab = document.getElementById('gfv-pelle-alt-lab');
   if (handle) handle.setAttribute('aria-expanded', open === 'moduli' ? 'true' : 'false');
   if (alt) alt.setAttribute('aria-expanded', open === 'altro' ? 'true' : 'false');
-  if (lab) lab.setAttribute('aria-hidden', open === 'moduli' ? 'false' : 'true');
-  if (altLab) altLab.setAttribute('aria-hidden', open === 'altro' ? 'false' : 'true');
+  if (lab) {
+    if (open === 'moduli') mostraConFocusSicuro(lab);
+    else nascondiConFocusSicuro(lab, handle);
+  }
+  if (altLab) {
+    if (open === 'altro') mostraConFocusSicuro(altLab);
+    else nascondiConFocusSicuro(altLab, alt);
+  }
 }
 
 function toggleLab(which) {
@@ -296,12 +303,12 @@ function mountShell(entries) {
     '</button>' +
     '</div>' +
     '<div class="gfv-pelle-backdrop" id="gfv-pelle-backdrop" hidden></div>' +
-    '<nav class="gfv-pelle-lab" id="gfv-pelle-lab" aria-hidden="true" aria-label="Moduli">' +
+    '<nav class="gfv-pelle-lab" id="gfv-pelle-lab" aria-hidden="true" inert aria-label="Moduli">' +
     '<p class="gfv-pelle-kicker gfv-pelle-kicker--phone">Scegli un modulo. Il menu si chiude.</p>' +
     '<p class="gfv-pelle-kicker gfv-pelle-kicker--desk">Scegli un modulo. Il menu si chiude.</p>' +
     '<div class="gfv-pelle-mods">' + links + '</div>' +
     '</nav>' +
-    '<nav class="gfv-pelle-lab gfv-pelle-lab--altro" id="gfv-pelle-alt-lab" aria-hidden="true" aria-label="Opzioni">' +
+    '<nav class="gfv-pelle-lab gfv-pelle-lab--altro" id="gfv-pelle-alt-lab" aria-hidden="true" inert aria-label="Opzioni">' +
     '<p class="gfv-pelle-kicker">Impostazioni, abbonamento, guide e logout. Il menu si chiude.</p>' +
     '<div class="gfv-pelle-mods" id="gfv-pelle-alt-mods">' + accountLinks + '</div>' +
     '</nav>';

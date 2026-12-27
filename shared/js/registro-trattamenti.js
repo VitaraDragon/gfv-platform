@@ -150,7 +150,7 @@ export function numeroExportRegistro(value) {
   if (n == null) return '';
   const r = arrotonda(n, 3);
   if (r == null || !Number.isFinite(r)) return '';
-  const out = Number(r.toFixed(3));
+  const out = Number(r);
   return Number.isFinite(out) ? out : '';
 }
 

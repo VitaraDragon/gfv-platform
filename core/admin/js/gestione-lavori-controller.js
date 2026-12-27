@@ -30,6 +30,8 @@ import {
 import { filterAttrezziDropdownCompatibili } from '../../js/macchine-cv-compat.js';
 import { fraseConteggio } from '../../../shared/js/plurale-it.js';
 import { formattaQuantitaIt } from '../../../shared/js/formato-quantita.js';
+import { quotaEttariRipresa } from '../../services/lavoro-ripresa-criteri.js';
+import { messaggioCatenaRipresaIncompleta } from '../../services/scarico-magazzino-avviso.js';
 
 function testoEttariNumeroIt(valore) {
     return formattaQuantitaIt(valore, 2) || '0';
@@ -37,6 +39,29 @@ function testoEttariNumeroIt(valore) {
 
 function testoEttariIt(valore) {
     return `${testoEttariNumeroIt(valore)} ha`;
+}
+
+/** Ettari da mostrare in lista: sulla ripresa la quota, mai 0 / superficie piena del terreno. */
+export function ettariLavoratiListaLavoro(lavoro) {
+    if (lavoro && lavoro.ripresaDaLavoroId) {
+        const quota = quotaEttariRipresa(lavoro);
+        if (quota != null && quota > 0) return quota;
+    }
+    const lavorata = Number(lavoro && (lavoro.superficieTotaleLavorata || lavoro.superficieLavorata));
+    return Number.isFinite(lavorata) ? lavorata : 0;
+}
+
+export function testoProgressoEttariLista(lavoro, superficieTotaleTerreno) {
+    const lavorata = ettariLavoratiListaLavoro(lavoro);
+    if (lavoro && lavoro.ripresaDaLavoroId) {
+        if (lavorata > 0) return testoEttariIt(lavorata);
+        return '';
+    }
+    if (superficieTotaleTerreno > 0) {
+        return `${testoEttariNumeroIt(lavorata)} / ${testoEttariIt(superficieTotaleTerreno)}`;
+    }
+    if (lavorata > 0) return `Superficie lavorata: ${testoEttariIt(lavorata)}`;
+    return '';
 }
 
 function testoPercentualeIt(valore) {
@@ -303,6 +328,9 @@ export async function loadTerreni(currentTenantId, db, app, auth, terreniList, p
 
         if (populateTerrenoFilter) populateTerrenoFilter();
         if (populateTerrenoDropdown) populateTerrenoDropdown();
+        if (typeof window !== 'undefined' && typeof window.applyFilters === 'function') {
+            window.applyFilters();
+        }
     } catch (error) {
         console.error('Errore caricamento terreni:', error);
         terreniList.length = 0;
@@ -545,10 +573,20 @@ export async function loadLavori(currentTenantId, db, lavoriList, hasParcoMacchi
         void (async () => {
             try {
                 const { repairSospesiConRipresaGiaCompletata } = await import('../../services/lavori-service.js');
-                const repairedIds = await repairSospesiConRipresaGiaCompletata(lavoriList, currentTenantId, db);
+                const esitoRepair = await repairSospesiConRipresaGiaCompletata(lavoriList, currentTenantId, db);
+                const repairedIds = Array.isArray(esitoRepair)
+                    ? esitoRepair
+                    : ((esitoRepair && esitoRepair.repairedIds) || []);
+                const aggiornati = Array.isArray(esitoRepair)
+                    ? repairedIds.length > 0
+                    : !!(esitoRepair && esitoRepair.aggiornati);
                 if (repairedIds.length > 0) {
                     console.log('[GESTIONE-LAVORI] Allineati lavori sospesi con ripresa già completata:', repairedIds);
-                    if (applyFilters) applyFilters();
+                }
+                if (aggiornati && applyFilters) applyFilters();
+                const incoerenze = esitoRepair && Array.isArray(esitoRepair.incoerenze) ? esitoRepair.incoerenze : [];
+                if (incoerenze.length && showAlert) {
+                    showAlert(messaggioCatenaRipresaIncompleta(incoerenze), 'warning');
                 }
             } catch (repairErr) {
                 console.warn('[GESTIONE-LAVORI] Repair catena ripresa (non critico):', repairErr);
@@ -2431,8 +2469,7 @@ export async function renderLavori(
             }
             
             const superficieTotale = lavoro.terreno?.superficie || 0;
-            // Usa superficieTotaleLavorata dal documento lavoro
-            const superficieLavorata = lavoro.superficieTotaleLavorata || 0;
+            const superficieLavorata = ettariLavoratiListaLavoro(lavoro);
             const percentualeTracciata = lavoro.percentualeCompletamentoTracciata || 
                 (superficieTotale > 0 ? Math.round((superficieLavorata / superficieTotale) * 100) : 0);
             
@@ -2522,7 +2559,7 @@ export async function renderLavori(
         
         // Calcola progressi
         const superficieTotale = lavoro.terreno?.superficie || 0;
-        const superficieLavorata = lavoro.superficieTotaleLavorata || lavoro.superficieLavorata || 0;
+        const superficieLavorata = ettariLavoratiListaLavoro(lavoro);
         const senzaZone = lavoroCompletatoSenzaZone(lavoro);
         let percentuale = lavoro.percentualeCompletamento || 0;
         
@@ -2537,8 +2574,14 @@ export async function renderLavori(
         }
         
         // Mostra barra di progresso se abbiamo dati, altrimenti mostra messaggio
+        const testoEttariRiga = testoProgressoEttariLista(lavoro, superficieTotale);
         const progressBar = senzaZone ? `
             <div class="progress-text">${ETICHETTA_COMPLETATO_SENZA_ZONE}</div>
+        ` : lavoro.ripresaDaLavoroId && testoEttariRiga ? `
+            <div class="progress-bar-inline">
+                <div class="progress-fill-inline" style="width: ${Math.min(percentuale || (lavoro.stato === 'completato' ? 100 : 0), 100)}%">${testoPercentualeIt(percentuale || (lavoro.stato === 'completato' ? 100 : 0))}</div>
+            </div>
+            <div class="progress-text">${testoEttariRiga}</div>
         ` : superficieTotale > 0 ? `
             <div class="progress-bar-inline">
                 <div class="progress-fill-inline" style="width: ${Math.min(percentuale, 100)}%">${testoPercentualeIt(percentuale)}</div>
