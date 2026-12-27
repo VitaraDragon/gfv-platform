@@ -254,8 +254,33 @@ export async function syncScarichiMagazzinoTrattamento(params) {
   const note = `Scarico da trattamento ${modulo} (${String(trattamentoId).slice(0, 8)}…)`;
   const movimentoIds = [];
   const errori = [];
-  for (const { id, riga } of target) {
+  const tenantId = getCurrentTenantId();
+
+  const movimentoGiaConforme = (esistente, riga) => {
+    if (!esistente) return false;
+    if (String(esistente.tipo || '').toLowerCase() !== 'uscita') return false;
+    if (esistente.giacenzaApplicata === false) return false;
+    if (String(esistente.prodottoId || '') !== String(riga.prodottoId || '')) return false;
+    const qEsistente = arrotondaQuantita(esistente.quantita, 3);
+    const qAttesa = arrotondaQuantita(riga.quantita, 3);
+    if (!(qEsistente > 0) || qEsistente !== qAttesa) return false;
+    if (lavoroId && String(esistente.lavoroId || '') !== String(lavoroId)) return false;
+    if (attivitaId && !lavoroId && String(esistente.attivitaId || '') !== String(attivitaId)) return false;
+    return true;
+  };
+
+  const esitiParalleli = await Promise.all(target.map(async ({ id, riga }) => {
     try {
+      if (tenantId) {
+        try {
+          const esistente = await getDocumentData('movimentiMagazzino', id, tenantId);
+          if (movimentoGiaConforme(esistente, riga)) {
+            return { ok: true, id };
+          }
+        } catch (letturaErr) {
+          console.warn('[trattamento-scarico-magazzino] lettura movimento esistente', id, letturaErr);
+        }
+      }
       await setMovimentoConId(id, {
         prodottoId: riga.prodottoId,
         data: dataMov,
@@ -270,16 +295,28 @@ export async function syncScarichiMagazzinoTrattamento(params) {
         origineTrattamentoColturaId: colturaId,
         origineTrattamentoId: trattamentoId
       });
-      movimentoIds.push(id);
+      return { ok: true, id };
     } catch (e) {
       console.error('[trattamento-scarico-magazzino] scarico prodotto', riga.prodottoId, e);
-      errori.push({
+      return {
+        ok: false,
+        id,
         prodottoId: riga.prodottoId,
-        movimentoId: id,
         messaggio: (e && e.message) || String(e)
+      };
+    }
+  }));
+
+  esitiParalleli.forEach((esito) => {
+    if (esito && esito.ok) movimentoIds.push(esito.id);
+    else if (esito) {
+      errori.push({
+        prodottoId: esito.prodottoId,
+        movimentoId: esito.id,
+        messaggio: esito.messaggio
       });
     }
-  }
+  });
 
   if (errori.length) {
     const err = new Error(

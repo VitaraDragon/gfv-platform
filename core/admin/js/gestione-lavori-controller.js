@@ -572,6 +572,10 @@ export async function loadLavori(currentTenantId, db, lavoriList, hasParcoMacchi
 
         void (async () => {
             try {
+                const { chiusuraORepairInCorso } = await import('../../services/chiusura-lavoro-lock.js');
+                const chiusuraInCorso = chiusuraORepairInCorso(currentTenantId)
+                    || (typeof window !== 'undefined' && window.__gfvChiusuraLavoroInCorso);
+                if (!chiusuraInCorso) {
                 const { repairSospesiConRipresaGiaCompletata } = await import('../../services/lavori-service.js');
                 const esitoRepair = await repairSospesiConRipresaGiaCompletata(lavoriList, currentTenantId, db);
                 const repairedIds = Array.isArray(esitoRepair)
@@ -587,6 +591,7 @@ export async function loadLavori(currentTenantId, db, lavoriList, hasParcoMacchi
                 const incoerenze = esitoRepair && Array.isArray(esitoRepair.incoerenze) ? esitoRepair.incoerenze : [];
                 if (incoerenze.length && showAlert) {
                     showAlert(messaggioCatenaRipresaIncompleta(incoerenze), 'warning');
+                }
                 }
             } catch (repairErr) {
                 console.warn('[GESTIONE-LAVORI] Repair catena ripresa (non critico):', repairErr);
