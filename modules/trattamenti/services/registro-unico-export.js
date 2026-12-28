@@ -286,10 +286,10 @@ function rigaRegistro(riga, prodotto, nomiOperatori) {
     quantitaTotale: quantita,
     unita: conScheda ? unitaDi(prodotto) : '',
     avversita: primoTesto(
-      prodotto.avversita,
-      prodotto.avversitaPianificata,
-      riga.avversita,
-      riga.avversitaPianificata
+      prodotto && prodotto.avversita,
+      prodotto && prodotto.avversitaPianificata,
+      riga && riga.avversita,
+      riga && riga.avversitaPianificata
     ),
     operatore: etichettaOperatoreExport(riga.operatore, nomiOperatori),
     patentino: patentinoDi(riga),

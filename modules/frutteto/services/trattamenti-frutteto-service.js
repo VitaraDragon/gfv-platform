@@ -538,15 +538,24 @@ export async function getLavoriAttivitaTrattamentiTuttiFrutteti(anno, options = 
       })
     );
     const { righeRegistroTerreniSenzaAnagrafica } = await import('../../trattamenti/services/registro-terreni-senza-anagrafica.js');
+    const gia = chunks.flat();
     const extra = await righeRegistroTerreniSenzaAnagrafica({
       categoria: 'frutteto',
       idKey: 'fruttetoId',
       impianti: frutteti || [],
       anno,
       filtroCategoria: options.filtroCategoria || 'trattamenti',
-      getCodiceCategoria: getCodiceCategoriaModuloTrattamentiColtura
+      getCodiceCategoria: getCodiceCategoriaModuloTrattamentiColtura,
+      idsGiaPresenti: gia.flatMap((row) => [row.lavoroId, row.attivitaId].filter(Boolean))
     });
-    const allRows = chunks.flat().concat(extra.map((row) => ({ ...row, fruttetoNome: row.terrenoLabel })));
+    const visti = new Set(gia.map((row) => (row.lavoroId ? 'lavoro:' + row.lavoroId : (row.attivitaId ? 'attivita:' + row.attivitaId : ''))).filter(Boolean));
+    const extraUnici = extra.filter((row) => {
+      const chiave = row.lavoroId ? 'lavoro:' + row.lavoroId : (row.attivitaId ? 'attivita:' + row.attivitaId : '');
+      if (chiave && visti.has(chiave)) return false;
+      if (chiave) visti.add(chiave);
+      return true;
+    });
+    const allRows = gia.concat(extraUnici.map((row) => ({ ...row, fruttetoNome: row.fruttetoNome || row.terrenoLabel })));
     allRows.sort((a, b) => (b.data.getTime ? b.data.getTime() : 0) - (a.data.getTime ? a.data.getTime() : 0));
     return allRows;
   } catch (error) {
