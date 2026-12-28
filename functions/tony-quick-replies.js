@@ -422,6 +422,7 @@ const QUICK_REPLY_MAP = [
       const a = ctx.azienda || {};
       const prodotti = Array.isArray(a.prodotti) ? a.prodotti : [];
       if (isDomandaSottoScorta(message) && !isDomandaGiacenze(message, prodotti)) return null;
+      if (!isDomandaGiacenze(message, prodotti)) return null;
       return formatGiacenzeProdottiReply(message, prodotti, a);
     },
   },
@@ -469,6 +470,7 @@ const QUICK_REPLY_MAP = [
             lavoriOggi: riepiloghi[0] && riepiloghi[0].lavoriOggi,
             oreOggi: riepiloghi[0] && riepiloghi[0].oreOggi,
             lavoriSospesiAperti: riepiloghi[0] && riepiloghi[0].lavoriSospesiAperti,
+            lavoriApertiRiepilogo: riepiloghi[0] && riepiloghi[0].lavoriApertiRiepilogo,
           };
         } else {
           riepilogo = buildRiepilogoLavoriOreGiorno(fonte.lavori, fonte.oreRighe, parsed.periodo, giornoBase);

@@ -515,6 +515,53 @@ function unisciLavoriPerId(liste) {
   return Array.from(map.values());
 }
 
+function statoLavoroApertoNorm(lav) {
+  return statoLavoroNorm(lav).replace(/\s+/g, "_");
+}
+
+/**
+ * Riepilogo globale dei lavori ancora aperti (non completati e non annullati).
+ * I lavori `assegnato` / `da_pianificare` entrano in `assegnati` e in `totaleAperti`.
+ * @param {object[]} lavori
+ * @returns {{
+ *   assegnati: number,
+ *   inCorso: number,
+ *   inAttesaApprovazione: number,
+ *   sospesiSemplici: number,
+ *   sospesiPerAssenza: number,
+ *   rinviati: number,
+ *   totaleAperti: number
+ * }}
+ */
+function contaLavoriApertiRiepilogo(lavori) {
+  const out = {
+    assegnati: 0,
+    inCorso: 0,
+    inAttesaApprovazione: 0,
+    sospesiSemplici: 0,
+    sospesiPerAssenza: 0,
+    rinviati: 0,
+    totaleAperti: 0,
+  };
+  (Array.isArray(lavori) ? lavori : []).forEach((lav) => {
+    if (!lav) return;
+    const stato = statoLavoroApertoNorm(lav);
+    if (stato === "completato" || stato === "annullato") return;
+    const tipoSosp = tipoSospensioneLavoro(lav);
+    if (tipoSosp === "assenza") out.sospesiPerAssenza += 1;
+    else if (tipoSosp === "rinviato") out.rinviati += 1;
+    else if (tipoSosp === "sospeso") out.sospesiSemplici += 1;
+    else if (stato === "in_corso") out.inCorso += 1;
+    else if (stato === "completato_da_approvare" || stato === "in_attesa_approvazione") {
+      out.inAttesaApprovazione += 1;
+    } else {
+      out.assegnati += 1;
+    }
+    out.totaleAperti += 1;
+  });
+  return out;
+}
+
 function contaLavoriGiorno(lavori, giornoIso, periodo) {
   const giorno = String(giornoIso || "").trim();
   const usaPeriodo = !!(periodo && periodo.from && periodo.to);
@@ -640,6 +687,7 @@ function buildRiepilogoLavoriOreGiorno(lavori, oreRighe, giornoIsoOrPeriodo, ogg
     lavoriOggi: contaLavoriGiorno(lista, oggi, periodo),
     oreOggi: sommaOreGiorno(oreRighe, oggi, periodo),
     lavoriSospesiAperti: elencaLavoriSospesiAperti(lista),
+    lavoriApertiRiepilogo: contaLavoriApertiRiepilogo(lista),
   };
 }
 
@@ -1062,6 +1110,7 @@ function applicaPeriodoRiepilogoAlContesto(azienda, message) {
         lavoriOggi: riepiloghi[0] && riepiloghi[0].lavoriOggi,
         oreOggi: riepiloghi[0] && riepiloghi[0].oreOggi,
         lavoriSospesiAperti: riepiloghi[0] && riepiloghi[0].lavoriSospesiAperti,
+        lavoriApertiRiepilogo: contaLavoriApertiRiepilogo(fonte.lavori),
       };
       return out;
     }
@@ -1082,6 +1131,7 @@ module.exports = {
   tipoSospensioneLavoro,
   unisciLavoriPerId,
   contaLavoriGiorno,
+  contaLavoriApertiRiepilogo,
   sommaOreGiorno,
   elencaLavoriSospesiAperti,
   buildRiepilogoLavoriOreGiorno,

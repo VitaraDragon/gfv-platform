@@ -304,6 +304,7 @@ function filterAziendaByModuliAttivi(azienda, moduliAttivi, helpers) {
     delete out.riepilogoLavoriOreGiorno;
     delete out.riepilogoLavoriOreFonte;
     delete out.lavoriSospesiAperti;
+    delete out.lavoriApertiRiepilogo;
   }
 
   return out;
