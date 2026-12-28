@@ -16,7 +16,12 @@ import {
 import { getCurrentTenantId } from '../../../core/services/tenant-service.js';
 import { MovimentoMagazzino } from '../models/MovimentoMagazzino.js';
 import { getAllProdotti } from './prodotti-service.js';
-import { movimentoGiacenzaDelta, parseGiacenzaDelta } from './giacenza-utils.js';
+import {
+  movimentoGiacenzaDelta,
+  parseGiacenzaDelta,
+  calcolaGiacenzaDaMovimenti,
+  rilevaScartoGiacenza
+} from './giacenza-utils.js';
 import { arrotondaQuantita } from '../../../shared/js/formato-quantita.js';
 import { isProdottoSottoScortaONegativo } from '../../../shared/js/prodotto-sotto-scorta.js';
 
@@ -428,6 +433,58 @@ export async function setMovimentoConId(movimentoId, movimentoData) {
     console.error('Errore scrittura movimento con ID:', error);
     throw new Error(`Errore scrittura movimento: ${error.message}`);
   }
+}
+
+/**
+ * Riallinea la giacenza in anagrafica alla somma dei movimenti del prodotto.
+ * @param {string} prodottoId
+ * @returns {Promise<{ prodottoId: string, aggiornato: boolean, giacenza: number, scarto: number }>}
+ */
+export async function riconciliaGiacenzaProdotto(prodottoId) {
+  const tenantId = getCurrentTenantId();
+  if (!tenantId) throw new Error('Nessun tenant corrente disponibile');
+  if (!prodottoId) throw new Error('ID prodotto obbligatorio');
+
+  const movimenti = await getAllMovimenti({ prodottoId });
+  const daMovimenti = calcolaGiacenzaDaMovimenti(movimenti, prodottoId);
+  const prodottoRef = getDocument(PRODOTTI_COLLECTION, prodottoId, tenantId);
+
+  return runFirestoreTransaction(async (transaction) => {
+    const prodSnap = await transaction.get(prodottoRef);
+    if (!snapEsiste(prodSnap)) throw new Error('Prodotto non trovato');
+    const prodotto = snapDati(prodSnap) || {};
+    const rilevato = rilevaScartoGiacenza(prodotto.giacenza, daMovimenti);
+    if (rilevato.allineato) {
+      return { prodottoId, aggiornato: false, giacenza: rilevato.daMovimenti, scarto: 0 };
+    }
+    transaction.update(prodottoRef, {
+      giacenza: rilevato.daMovimenti,
+      updatedAt: serverTimestamp()
+    });
+    return {
+      prodottoId,
+      aggiornato: true,
+      giacenza: rilevato.daMovimenti,
+      scarto: rilevato.scarto
+    };
+  });
+}
+
+/**
+ * Riallinea tutte le giacenze prodotto alla somma dei rispettivi movimenti.
+ * @returns {Promise<{ aggiornati: number, giaAllineati: number }>}
+ */
+export async function riconciliaGiacenzeDaMovimenti() {
+  const prodotti = await getAllProdotti({ soloAttivi: false });
+  let aggiornati = 0;
+  let giaAllineati = 0;
+  for (const prodotto of prodotti || []) {
+    if (!prodotto || !prodotto.id) continue;
+    const esito = await riconciliaGiacenzaProdotto(prodotto.id);
+    if (esito.aggiornato) aggiornati += 1;
+    else giaAllineati += 1;
+  }
+  return { aggiornati, giaAllineati };
 }
 
 /**

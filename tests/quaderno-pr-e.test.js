@@ -134,7 +134,7 @@ describe('2. irrigazione con volume in m³ fuori dalle orticole', () => {
   it('il record orticole collegato vince sul volume del lavoro', () => {
     const q = costruisciQuadernoCompleto({
       categoriaPerNomeTipo,
-      lavori: [{ id: 'l1', tipoLavoro: 'Irrigazione a goccia', terrenoId: 't1', dataInizio: '2026-07-10', volumeM3: 120 }],
+      lavori: [{ id: 'l1', tipoLavoro: 'Irrigazione a goccia', terrenoId: 't1', dataInizio: '2026-07-10', stato: 'completato', volumeM3: 120 }],
       irrigazioni: [{ id: 'i1', lavoroId: 'l1', data: '2026-07-10', volumeM3: 95 }]
     }, meta);
     expect(colonna(foglio(q, 'irrigazioni'), 'Volume (m³)')).toEqual([95]);

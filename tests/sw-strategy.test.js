@@ -139,6 +139,7 @@ describe('shell non esce dalla cache precedente', () => {
 describe('reteConTimeout (HTML e file senza versione)', () => {
     it('il timeout è al massimo 3 s', () => {
         expect(S.TIMEOUT_RETE_MS).toBeLessThanOrEqual(3000);
+        expect(S.TIMEOUT_RETE_JS_MS).toBe(5000);
         expect(S.ABORT_RETE_MS).toBeGreaterThan(S.TIMEOUT_RETE_MS);
     });
 

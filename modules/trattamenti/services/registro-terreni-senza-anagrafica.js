@@ -9,7 +9,8 @@ import { contestoFamigliaDaCategorie, famigliaColtura } from '../../../shared/js
 import {
   allegaMovimentiLavoroAlleRighe,
   campiLavoroPerRigaRegistro,
-  caricaMovimentiUscitaRegistro
+  caricaMovimentiUscitaRegistro,
+  lavoroAmmessoInVistaEseguita
 } from '../../../shared/js/riga-registro-da-lavoro.js';
 
 function testo(v) {
@@ -136,7 +137,7 @@ export async function righeRegistroTerreniSenzaAnagrafica(opts) {
     } catch (_) { attivitaRaw = []; }
 
     for (const lavoro of lavoriRaw) {
-      if (!lavoro || lavoroAnnullato(lavoro)) continue;
+      if (!lavoro || !lavoroAmmessoInVistaEseguita(lavoro, false)) continue;
       if (!stessoAnno(lavoro.dataInizio || lavoro.data, anno)) continue;
       if (lavoro.id && giaPresenti.has(String(lavoro.id))) continue;
       const cod = await opts.getCodiceCategoria(lavoro.tipoLavoro || '', tipoCache);

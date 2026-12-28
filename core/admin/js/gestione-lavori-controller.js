@@ -29,6 +29,7 @@ import {
 
 import { filterAttrezziDropdownCompatibili } from '../../js/macchine-cv-compat.js';
 import { fraseConteggio } from '../../../shared/js/plurale-it.js';
+import { pulisciNoteDaIdTecnici } from '../../../shared/js/note-agricole.js';
 import { formattaQuantitaIt } from '../../../shared/js/formato-quantita.js';
 import {
     calcolaProgressoSuperficieLavoro,
@@ -3157,7 +3158,7 @@ export async function loadDettaglioOverview(
                 </div>
             </div>
             
-            ${lavoro.note ? `<div style="margin-top: 20px; white-space: pre-line;"><strong>Note:</strong><br>${escapeHtml(lavoro.note)}</div>` : ''}
+            ${pulisciNoteDaIdTecnici(lavoro.note) ? `<div style="margin-top: 20px; white-space: pre-line;"><strong>Note:</strong><br>${escapeHtml(pulisciNoteDaIdTecnici(lavoro.note))}</div>` : ''}
             ${htmlMiscelaPrevistaDettaglio(lavoro, escapeHtml)}
             ${lavoro.prodottiUsatiTesto ? `<div style="margin-top: 20px;"><strong>Prodotti usati:</strong><br>${escapeHtml(lavoro.prodottiUsatiTesto)}</div>` : ''}
             ${calcolatoreVmHtml}

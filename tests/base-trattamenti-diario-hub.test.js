@@ -267,7 +267,7 @@ describe('Hub: stessa miscela da Diario e da lavoro', () => {
       tipoLavoro: 'Trattamento Anticrittogamico Meccanico',
       terrenoId: 't1',
       dataInizio: '2026-05-02',
-      stato: 'assegnato',
+      stato: 'completato',
       miscelaPrevista: MISCELA
     };
     const rigaA = aggregaRegistroUnico({ ...datiBase, attivita: [attivita], lavori: [] })[0];
@@ -286,7 +286,7 @@ describe('Hub: stessa miscela da Diario e da lavoro', () => {
     const righe = aggregaRegistroUnico({
       ...datiBase,
       attivita: [{ id: 'a2', tipoLavoro: 'Trattamento Anticrittogamico Meccanico', terrenoId: 't1', data: '2026-05-03' }],
-      lavori: [{ id: 'l2', tipoLavoro: 'Trattamento Anticrittogamico Meccanico', terrenoId: 't2', dataInizio: '2026-05-03', stato: 'assegnato' }]
+      lavori: [{ id: 'l2', tipoLavoro: 'Trattamento Anticrittogamico Meccanico', terrenoId: 't2', dataInizio: '2026-05-03', stato: 'completato' }]
     });
     expect(righe).toHaveLength(2);
     righe.forEach((riga) => {

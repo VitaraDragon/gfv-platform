@@ -109,7 +109,7 @@ function base() {
     lavori: [
       { id: 'lv', tipoLavoro: 'Trattamento', terrenoId: 't1', dataInizio: '2026-05-02', stato: 'completato' },
       { id: 'ls', tipoLavoro: 'Trattamento', terrenoId: 't1', dataInizio: '2026-06-06', stato: 'completato' },
-      { id: 'l-solo', tipoLavoro: 'Trattamento', terrenoId: 't2', dataInizio: '2026-06-06', stato: 'assegnato', macchinaId: 'm1' },
+      { id: 'l-solo', tipoLavoro: 'Trattamento', terrenoId: 't2', dataInizio: '2026-06-06', stato: 'completato', macchinaId: 'm1' },
       { id: 'l-conc', tipoLavoro: 'Concimazione', terrenoId: 't1', dataInizio: '2026-04-01', stato: 'completato' },
       { id: 'l-ann', tipoLavoro: 'Trattamento', terrenoId: 't1', dataInizio: '2026-05-01', stato: 'annullato' }
     ],

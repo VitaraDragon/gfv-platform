@@ -14,7 +14,7 @@ import { dataIsoLavorazione, isLavorazioneDiFilare } from './SeminativoLavorazio
 import { intervalloCampagna } from './SeminativoSpese.js';
 import { defaultCampagnaLabel } from './SeminativoCampagna.js';
 import { TIPI_LAVORO_PREDEFINITI } from '../../../core/config/app-catalog-seed-data.js';
-import { campiLavoroPerRigaRegistro } from '../../../shared/js/riga-registro-da-lavoro.js';
+import { campiLavoroPerRigaRegistro, lavoroAmmessoInVistaEseguita } from '../../../shared/js/riga-registro-da-lavoro.js';
 
 export const TRATTAMENTO_UNITA = ['kg/ha', 'l/ha', 'kg', 'l'];
 
@@ -203,7 +203,9 @@ export function selezionaRigheTrattamento(input = {}) {
 
   if (includeLavori) {
     (input.lavori || []).forEach((lavoro) => {
-      if (!lavoro || lavoro.stato === 'annullato') return;
+      if (!lavoro) return;
+      const trattamentoEsistente = byLavoro.get(String(lavoro.id)) || null;
+      if (!lavoroAmmessoInVistaEseguita(lavoro, !!trattamentoEsistente)) return;
       const terrenoId = String(lavoro.terrenoId || '');
       if (!terrenoIds.has(terrenoId)) return;
       const tipo = String(lavoro.tipoLavoro || '').trim();
@@ -233,7 +235,7 @@ export function selezionaRigheTrattamento(input = {}) {
         superficieLavorata: lavoro.superficieTotaleLavorata != null ? lavoro.superficieTotaleLavorata : (lavoro.superficieLavorata != null ? lavoro.superficieLavorata : null),
         macchinaId: lavoro.macchinaId || '',
         macchinaNome: lavoro.macchinaNome || '',
-        trattamento: byLavoro.get(String(lavoro.id)) || null
+        trattamento: trattamentoEsistente
       });
     });
   }

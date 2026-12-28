@@ -287,7 +287,7 @@ export async function syncScarichiMagazzinoTrattamento(params) {
     })
   );
 
-  const note = `Scarico da trattamento ${modulo} (${String(trattamentoId).slice(0, 8)}…)`;
+  const note = `Scarico da trattamento ${modulo}`;
   const movimentoIds = [];
   const errori = [];
   const tenantId = getCurrentTenantId();
@@ -295,7 +295,7 @@ export async function syncScarichiMagazzinoTrattamento(params) {
   const movimentoGiaConforme = (esistente, riga) => {
     if (!esistente) return false;
     if (String(esistente.tipo || '').toLowerCase() !== 'uscita') return false;
-    if (esistente.giacenzaApplicata === false) return false;
+    if (esistente.giacenzaApplicata !== true) return false;
     if (String(esistente.prodottoId || '') !== String(riga.prodottoId || '')) return false;
     const qEsistente = arrotondaQuantita(esistente.quantita, 3);
     const qAttesa = arrotondaQuantita(riga.quantita, 3);

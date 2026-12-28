@@ -154,6 +154,28 @@ export function lavoroRegistroCompletato(stato) {
   return s === 'completato' || s === 'completato_da_approvare';
 }
 
+/**
+ * True solo se il lavoro è stato eseguito. Un incarico assegnato, in corso o sospeso
+ * non entra nel Quaderno UE né nelle viste di registro/storico eseguito.
+ * @param {object|string|null|undefined} lavoro
+ * @returns {boolean}
+ */
+export function isLavoroEseguitoPerRegistro(lavoro) {
+  const stato = lavoro && typeof lavoro === 'object' ? lavoro.stato : lavoro;
+  return lavoroRegistroCompletato(stato);
+}
+
+/**
+ * Scheda già registrata resta in elenco; senza scheda entra solo il lavoro eseguito.
+ * @param {object|null|undefined} lavoro
+ * @param {boolean} haRecord
+ * @returns {boolean}
+ */
+export function lavoroAmmessoInVistaEseguita(lavoro, haRecord) {
+  if (haRecord) return true;
+  return isLavoroEseguitoPerRegistro(lavoro);
+}
+
 export function testoProdottiRigaRegistro(prodotti) {
   const nomi = (Array.isArray(prodotti) ? prodotti : [])
     .map((p) => testo(p && (p.prodotto || p.nome)))

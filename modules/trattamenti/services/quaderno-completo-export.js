@@ -20,6 +20,9 @@ import { isTipoIrrigazione, volumeM3DaRecord } from '../../orticole/models/Ortic
 import { taraturaScaduta } from '../../parco-macchine/lib/macchina-taratura.js';
 import { etichettaOperatoreLista } from '../../../shared/js/registro-operatore.js';
 import { categoriaDaMappa, dataIsoRegistro, filtraRegistroUnico } from './registro-unico.js';
+import { isLavoroEseguitoPerRegistro } from '../../../shared/js/riga-registro-da-lavoro.js';
+import { pulisciNoteDaIdTecnici } from '../../../shared/js/note-agricole.js';
+import { colturaSchedaDaTerreno } from '../../../core/config/registro-trattamenti-specie.js';
 import {
   COLONNE_EXPORT_REGISTRO_UE,
   NOTA_EXPORT_PRIVATO,
@@ -288,6 +291,7 @@ function contesto(dati, meta) {
     oggi: m.oggi instanceof Date ? m.oggi : new Date(),
     fase3: d.fase3Visibile !== false,
     terreniById: indexById(d.terreni),
+    campagneById: indexById([].concat(d.campagneSeminativo || [], d.campagneOrticole || [])),
     macchineById: indexById(d.macchine),
     lavoriById: indexById(d.lavori),
     prodottiById,
@@ -321,11 +325,11 @@ function chiaveData(a, b) {
   return String(a.dataIso || '').localeCompare(String(b.dataIso || ''));
 }
 
-/** Lavori e attività del Diario non collegate, nel periodo, senza annullati e conto terzi. */
+/** Lavori e attività del Diario non collegate, nel periodo, solo lavori eseguiti e senza conto terzi. */
 function interventiNelPeriodo(dati, ctx) {
   const out = [];
   (dati.lavori || []).forEach((lavoro) => {
-    if (!lavoro || lavoro.stato === 'annullato' || lavoro.clienteId) return;
+    if (!lavoro || !isLavoroEseguitoPerRegistro(lavoro) || lavoro.clienteId) return;
     const dataIso = dataIsoRegistro(lavoro.dataInizio || lavoro.data);
     if (!nelPeriodo(dataIso, ctx.periodo)) return;
     out.push({
@@ -334,6 +338,7 @@ function interventiNelPeriodo(dati, ctx) {
       dataIso,
       terrenoId: testo(lavoro.terrenoId),
       terrenoNome: testo(lavoro.terrenoNome),
+      campagnaId: testo(lavoro.campagnaId),
       coltura: testo(lavoro.coltura),
       tipoLavoro: testo(lavoro.tipoLavoro || lavoro.tipo),
       operatore: lavoro.operatore || lavoro.operaioId || lavoro.operatoreMacchinaId || lavoro.caposquadraId,
@@ -341,7 +346,7 @@ function interventiNelPeriodo(dati, ctx) {
       attrezzoId: lavoro.attrezzoId,
       ore: numero(lavoro.oreTotali),
       volumeM3: volumeM3DaRecord(lavoro),
-      note: testo(lavoro.note)
+      note: pulisciNoteDaIdTecnici(testo(lavoro.note))
     });
   });
   (dati.attivita || []).forEach((att) => {
@@ -354,6 +359,7 @@ function interventiNelPeriodo(dati, ctx) {
       dataIso,
       terrenoId: testo(att.terrenoId),
       terrenoNome: testo(att.terrenoNome),
+      campagnaId: testo(att.campagnaId),
       coltura: testo(att.coltura),
       tipoLavoro: testo(att.tipoLavoro),
       operatore: att.operatore || att.operaioId || att.userId,
@@ -361,7 +367,7 @@ function interventiNelPeriodo(dati, ctx) {
       attrezzoId: att.attrezzoId,
       ore: numero(att.oreNette) || null,
       volumeM3: volumeM3DaRecord(att),
-      note: testo(att.note)
+      note: pulisciNoteDaIdTecnici(testo(att.note))
     });
   });
   return out.sort(chiaveData);
@@ -369,8 +375,13 @@ function interventiNelPeriodo(dati, ctx) {
 
 function colturaTerreno(intervento, ctx) {
   if (intervento.coltura) return intervento.coltura;
+  const campagna = intervento.campagnaId && ctx.campagneById
+    ? ctx.campagneById.get(String(intervento.campagnaId))
+    : null;
+  const colturaDaCampagna = testo(campagna && (campagna.colturaNome || campagna.coltura || campagna.nome));
+  if (colturaDaCampagna) return colturaDaCampagna;
   const terreno = ctx.terreniById.get(intervento.terrenoId);
-  return testo(terreno && terreno.coltura);
+  return testo(terreno && terreno.coltura) || (terreno ? (colturaSchedaDaTerreno(terreno) || '') : '');
 }
 
 function oggettoConCatasto(base, terrenoId, ctx) {
@@ -421,7 +432,7 @@ function foglioIrrigazioni(interventi, dati, ctx) {
         volume: delRecord != null ? delRecord : i.volumeM3,
         ore: i.ore,
         operatore: operatore(i.operatore, ctx),
-        note: i.note || testo(rec && rec.note)
+        note: pulisciNoteDaIdTecnici(i.note || testo(rec && rec.note))
       };
     });
   (dati.irrigazioni || []).forEach((rec) => {
@@ -437,7 +448,7 @@ function foglioIrrigazioni(interventi, dati, ctx) {
       volume: volumeM3DaRecord(rec),
       ore: null,
       operatore: '',
-      note: testo(rec.note)
+      note: pulisciNoteDaIdTecnici(testo(rec.note))
     });
   });
   const righe = voci.sort(chiaveData).map((v) => riga(COLONNE_IRRIGAZIONI, oggettoConCatasto({
@@ -622,7 +633,7 @@ function vociConcimazione(dati, nutrizioneMiscele, ctx) {
         kgP2O5Ha: perEttaro(titoloP2O5),
         kgK2OHa: perEttaro(titoloK2O),
         operatore: operatore(v.rec.operatore, ctx),
-        note: testo(v.rec.note)
+        note: pulisciNoteDaIdTecnici(testo(v.rec.note))
       }, v.rec.terrenoId, ctx)
     };
   });

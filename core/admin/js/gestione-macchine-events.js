@@ -11,7 +11,8 @@ import { showAlert, escapeHtml } from './gestione-macchine-utils.js';
 import { formatDateTimeItalianReadable } from '../../js/date-format-it.js';
 import { isTipoFlotta } from '../../../modules/parco-macchine/lib/macchine-tipo-utils.js';
 import { chiaveBadgeStatoGuasto } from '../../services/guasto-stati.js';
-import { ordinaGuastiPerSegnalazione } from '../../services/guasto-ripristino.js';
+import { ordinaGuastiPerSegnalazione, statoMacchinaMostrato, idMezziCoinvolti } from '../../services/guasto-ripristino.js';
+import { isGuastoAttivo } from '../../services/guasto-stati.js';
 import { stimaCostoOrario } from '../../services/stima-costo-orario.js';
 import { buildStoricoCostoOraOnChange } from '../../services/tariffa-macchina.js';
 import { campiFase3TrattamentiVisibiliAsync } from '../../../shared/js/modulo-trattamenti-gate.js';
@@ -404,7 +405,15 @@ export async function openMacchinaModal(macchinaId, state, populateSottocategori
         const numeroTelaioInput = document.getElementById('macchina-numero-telaio');
         
         if (nomeInput) nomeInput.value = macchina.nome || '';
-        if (statoSelect) statoSelect.value = macchina.stato || 'disponibile';
+        if (statoSelect) {
+            const mostrato = statoMacchinaMostrato(
+                macchina.stato,
+                (state && state.guasti) || [],
+                macchina.id,
+                state && state.lavoriInCorso
+            );
+            statoSelect.value = mostrato || macchina.stato || 'disponibile';
+        }
         if (marcaInput) marcaInput.value = macchina.marca || '';
         if (modelloInput) modelloInput.value = macchina.modello || '';
         if (targaInput) targaInput.value = macchina.targa || '';
@@ -609,6 +618,14 @@ export async function handleSalvaMacchina(e, tenantId, userId, dependencies, sho
         tipoMacchina = document.getElementById('macchina-tipo-flotta')?.value || 'automezzo';
     }
     const stato = statoSelect?.value || 'disponibile';
+    if (stato === 'disponibile' && macchinaId && state) {
+        const guastiAperti = ((state.guasti || []).filter((g) => g && isGuastoAttivo(g.stato)));
+        const mezzoHaGuasto = guastiAperti.some((g) => idMezziCoinvolti(g).includes(String(macchinaId)));
+        if (mezzoHaGuasto) {
+            if (showAlertCallback) showAlertCallback('C\'è un guasto ancora aperto su questo mezzo: chiudilo prima di rimetterlo disponibile.', 'error');
+            return;
+        }
+    }
     const marca = marcaInput?.value.trim() || null;
     const modello = modelloInput?.value.trim() || null;
     const targa = targaInput?.value.trim() || null;

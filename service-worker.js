@@ -4,7 +4,7 @@
 // in .githooks) oppure da `npm run bump:pwa-cache`. Ogni commit ottiene un ID nuovo
 // così CACHE_NAME cambia; in activate() si cancellano le cache gfv-platform-* precedenti.
 // Setup hook (una tantum): git config core.hooksPath .githooks
-const SW_CACHE_BUILD_ID = 't1798470798993';
+const SW_CACHE_BUILD_ID = 't1798477587027';
 const CACHE_NAME = 'gfv-platform-' + SW_CACHE_BUILD_ID;
 
 // Scelta della strategia e pulizia cache: funzioni pure in sw-strategy.js (test vitest).
@@ -246,6 +246,7 @@ function daRete(request, modoCache, senzaAnnullo) {
   const opzioni = {};
   if (modoCache) opzioni.cache = modoCache;
   if (controllo) opzioni.signal = controllo.signal;
+  let annullata = false;
   const risposta = fetch(request, opzioni).then((response) => {
     if (timer) clearTimeout(timer);
     salvaInCache(request, response);
@@ -254,9 +255,12 @@ function daRete(request, modoCache, senzaAnnullo) {
   }, (errore) => {
     if (timer) clearTimeout(timer);
     rilasciaControllo(controllo);
+    if (annullata) return undefined;
     throw errore;
   });
   risposta.annulla = () => {
+    annullata = true;
+    risposta.catch(() => {});
     if (controllo) controllo.abort();
   };
   return risposta;
@@ -273,7 +277,9 @@ function rispostaReteConTimeout(request) {
     },
     daCache: () => daCachePerTipo(request, 'html'),
     fallback: () => paginaDiRiserva(request),
-    timeoutMs: STRATEGIA.TIMEOUT_RETE_MS,
+    timeoutMs: /\.m?js(?:$|\?)/i.test(String(request.url || ''))
+      ? (STRATEGIA.TIMEOUT_RETE_JS_MS || STRATEGIA.TIMEOUT_RETE_MS)
+      : STRATEGIA.TIMEOUT_RETE_MS,
     annullaRete: () => {
       if (richiesta && typeof richiesta.annulla === 'function') richiesta.annulla();
     }

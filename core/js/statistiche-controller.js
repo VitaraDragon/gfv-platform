@@ -207,6 +207,16 @@ function setMacchineKpiLoading() {
         });
 }
 
+function setPanoramicaKpiLoading() {
+    ['metric-terreni', 'metric-ore', 'metric-attivita', 'metric-ore-mese']
+        .forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = 'Caricamento…';
+        });
+}
+
+let _loadStatisticheSeq = 0;
+
 // ============================================
 // FUNZIONI HELPER
 // ============================================
@@ -960,8 +970,10 @@ export async function getOreMacchinePerMese(periodo, hasParcoMacchineModule, cur
  * @param {boolean} hasParcoMacchineModule - Se modulo Parco Macchine è attivo
  */
 export async function loadStatistiche(currentTenantId, dependencies, callbacks, utils, hasParcoMacchineModule) {
+    const seq = ++_loadStatisticheSeq;
     try {
         resetStatisticheIndexWarning();
+        setPanoramicaKpiLoading();
 
         // Ottieni filtri
         const { dataDa = '', dataA = '' } = utils.getPeriodoIso?.() || {};
@@ -980,6 +992,7 @@ export async function loadStatistiche(currentTenantId, dependencies, callbacks, 
             currentTenantId,
             dependencies
         );
+        if (seq !== _loadStatisticheSeq) return;
         const daPanoramica = async () => righePanoramica;
 
         // Calcola statistiche (Diario + ore validate Gestione Lavori)
@@ -992,6 +1005,7 @@ export async function loadStatistiche(currentTenantId, dependencies, callbacks, 
             getOrePerMese(periodo, daPanoramica),
             getTipiLavoroPiuFrequenti(periodo, 5, daPanoramica)
         ]);
+        if (seq !== _loadStatisticheSeq) return;
 
         // Aggiorna metriche
         const metricTerreni = document.getElementById('metric-terreni');
@@ -1050,7 +1064,9 @@ export async function loadStatistiche(currentTenantId, dependencies, callbacks, 
         if (sideLoads.length) {
             await Promise.all(sideLoads);
         }
+        if (seq !== _loadStatisticheSeq) return;
     } catch (error) {
+        if (seq !== _loadStatisticheSeq) return;
         console.error('Errore caricamento statistiche:', error);
         alert('Errore nel caricamento delle statistiche: ' + error.message);
     }
