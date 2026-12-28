@@ -209,6 +209,12 @@ export async function syncScarichiMagazzinoTrattamento(params) {
   } = params;
 
   const prev = Array.isArray(previousMovimentoIds) ? previousMovimentoIds.filter(Boolean) : [];
+  const idsScaricoLavoro = prev.filter((id) => String(id).startsWith('trattamento_lavoro_'));
+  // Solo Modifica della scheda coltura: la chiusura lavoro (modulo 'lavoro') deve poter
+  // completare uno scarico parziale senza cancellare gli ID già scritti.
+  if (modulo !== 'lavoro' && lavoroId && idsScaricoLavoro.length) {
+    return { movimentoIds: prev, giaScaricato: true };
+  }
 
   if (lavoroId && registraScaricoMagazzino && prev.length === 0) {
     const giaUscite = await usciteMagazzinoGiaPresentiPerLavoro(lavoroId);

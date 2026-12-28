@@ -47,7 +47,8 @@ export const COLONNE_EXPORT_REGISTRO_UE = Object.freeze([
   { id: 'patentino', etichetta: 'Patentino' },
   { id: 'macchina', etichetta: 'Macchina' },
   { id: 'controlloFunzionale', etichetta: 'Controllo funzionale' },
-  { id: 'giorniCarenza', etichetta: 'Giorni di carenza' }
+  { id: 'giorniCarenza', etichetta: 'Giorni di carenza' },
+  { id: 'note', etichetta: 'Note' }
 ]);
 
 const CHIAVI_BASE = COLONNE_EXPORT_BASE.map((colonna) => colonna.id);
@@ -276,7 +277,7 @@ function rigaRegistro(riga, prodotto, nomiOperatori) {
     numeroRegistrazione: conScheda ? numeroRegistrazioneDi(prodotto) : '',
     data: dataExportRegistro(riga.data),
     ora: testo(extra.oraTrattamento),
-    appezzamento: testo(extra.parcella),
+    appezzamento: primoTesto(extra.parcella, riga.terreno, riga.terrenoNome),
     coltura: testo(riga.coltura),
     codiceColtura: testo(extra.codiceColturaEppo),
     bbch: testo(extra.stadioFenologicoBbch),
@@ -284,14 +285,15 @@ function rigaRegistro(riga, prodotto, nomiOperatori) {
     doseHa: dose,
     quantitaTotale: quantita,
     unita: conScheda ? unitaDi(prodotto) : '',
-    avversita: conScheda ? testo(prodotto.avversita) : '',
+    avversita: primoTesto(conScheda ? prodotto.avversita : '', riga.avversita),
     operatore: etichettaOperatoreExport(riga.operatore, nomiOperatori),
     patentino: patentinoDi(riga),
     macchina: testo(riga.macchinaNome),
     controlloFunzionale: testo(extra.dataControlloFunzionale),
     giorniCarenza: conScheda
       ? carenzaValida(prodotto.giorniCarenzaConfermata != null ? prodotto.giorniCarenzaConfermata : riga.giorniCarenza)
-      : ''
+      : '',
+    note: testo(riga.note)
   };
 }
 

@@ -30,7 +30,10 @@ import {
 import { filterAttrezziDropdownCompatibili } from '../../js/macchine-cv-compat.js';
 import { fraseConteggio } from '../../../shared/js/plurale-it.js';
 import { formattaQuantitaIt } from '../../../shared/js/formato-quantita.js';
-import { quotaEttariRipresa } from '../../services/lavoro-ripresa-criteri.js';
+import {
+    calcolaProgressoSuperficieLavoro,
+    mappaPadriConRipresa
+} from '../../services/lavoro-ripresa-criteri.js';
 import { messaggioCatenaRipresaIncompleta } from '../../services/scarico-magazzino-avviso.js';
 
 function testoEttariNumeroIt(valore) {
@@ -41,26 +44,17 @@ function testoEttariIt(valore) {
     return `${testoEttariNumeroIt(valore)} ha`;
 }
 
-/** Ettari da mostrare in lista: sulla ripresa la quota, mai 0 / superficie piena del terreno. */
-export function ettariLavoratiListaLavoro(lavoro) {
-    if (lavoro && lavoro.ripresaDaLavoroId) {
-        const quota = quotaEttariRipresa(lavoro);
-        if (quota != null && quota > 0) return quota;
-    }
-    const lavorata = Number(lavoro && (lavoro.superficieTotaleLavorata || lavoro.superficieLavorata));
-    return Number.isFinite(lavorata) ? lavorata : 0;
+/** Ettari lavorati da mostrare in lista: sulla ripresa la quota è l'obiettivo, non il già fatto. */
+export function ettariLavoratiListaLavoro(lavoro, superficieTotaleTerreno) {
+    return calcolaProgressoSuperficieLavoro(lavoro, superficieTotaleTerreno).superficieLavorata;
 }
 
 export function testoProgressoEttariLista(lavoro, superficieTotaleTerreno) {
-    const lavorata = ettariLavoratiListaLavoro(lavoro);
-    if (lavoro && lavoro.ripresaDaLavoroId) {
-        if (lavorata > 0) return testoEttariIt(lavorata);
-        return '';
+    const progresso = calcolaProgressoSuperficieLavoro(lavoro, superficieTotaleTerreno);
+    if (progresso.superficieObiettivo > 0) {
+        return `${testoEttariNumeroIt(progresso.superficieLavorata)} / ${testoEttariIt(progresso.superficieObiettivo)}`;
     }
-    if (superficieTotaleTerreno > 0) {
-        return `${testoEttariNumeroIt(lavorata)} / ${testoEttariIt(superficieTotaleTerreno)}`;
-    }
-    if (lavorata > 0) return `Superficie lavorata: ${testoEttariIt(lavorata)}`;
+    if (progresso.superficieLavorata > 0) return `Superficie lavorata: ${testoEttariIt(progresso.superficieLavorata)}`;
     return '';
 }
 
@@ -2374,6 +2368,10 @@ export async function renderLavori(
     const squadreListToUse = squadreList || [];
     const trattoriListToUse = trattoriList || [];
     const attrezziListToUse = attrezziList || [];
+    const listaCompletaPerRipresa = (typeof window !== 'undefined' && Array.isArray(window.__tonyLavoriListaCompleta))
+        ? window.__tonyLavoriListaCompleta
+        : filteredLavoriList;
+    const padriConRipresa = mappaPadriConRipresa(listaCompletaPerRipresa);
     // operaiListToUse già dichiarato sopra per currentTableData
 
     // Debug: verifica che i terreni siano caricati
@@ -2473,10 +2471,10 @@ export async function renderLavori(
                 responsabileHtml = `👤 ${escapeHtml(operaioNome)}`;
             }
             
-            const superficieTotale = lavoro.terreno?.superficie || 0;
-            const superficieLavorata = ettariLavoratiListaLavoro(lavoro);
-            const percentualeTracciata = lavoro.percentualeCompletamentoTracciata || 
-                (superficieTotale > 0 ? Math.round((superficieLavorata / superficieTotale) * 100) : 0);
+            const progressoListaAttesa = calcolaProgressoSuperficieLavoro(lavoro, lavoro.terreno?.superficie || 0);
+            const superficieTotale = progressoListaAttesa.superficieObiettivo;
+            const superficieLavorata = progressoListaAttesa.superficieLavorata;
+            const percentualeTracciata = lavoro.percentualeCompletamentoTracciata || progressoListaAttesa.percentuale;
             
             // Applica stile conto terzi se presente clienteId
             const isContoTerzi = !!lavoro.clienteId;
@@ -2563,28 +2561,31 @@ export async function renderLavori(
         const statoBadge = `${semaforo.html}<span class="badge badge-${lavoro.stato || 'assegnato'}">${getStatoFormattato(lavoro.stato, lavoro.sospensioneCausa)}</span>${renderEquipaggioMinimoHint(lavoro)}`;
         
         // Calcola progressi
-        const superficieTotale = lavoro.terreno?.superficie || 0;
-        const superficieLavorata = ettariLavoratiListaLavoro(lavoro);
+        const progressoLista = calcolaProgressoSuperficieLavoro(lavoro, lavoro.terreno?.superficie || 0);
+        const superficieTotale = progressoLista.superficieObiettivo;
+        const superficieLavorata = progressoLista.superficieLavorata;
         const senzaZone = lavoroCompletatoSenzaZone(lavoro);
-        let percentuale = lavoro.percentualeCompletamento || 0;
+        let percentuale = lavoro.ripresaDaLavoroId
+            ? progressoLista.percentuale
+            : (lavoro.percentualeCompletamento || 0);
         
-        if (!senzaZone && (lavoro.stato === 'completato' || lavoro.stato === 'completato_da_approvare') && (!percentuale || percentuale === 0)) {
+        if (!lavoro.ripresaDaLavoroId && !senzaZone && (lavoro.stato === 'completato' || lavoro.stato === 'completato_da_approvare') && (!percentuale || percentuale === 0)) {
             percentuale = 100;
-        } else if (!percentuale && superficieTotale > 0) {
+        } else if (!lavoro.ripresaDaLavoroId && !percentuale && superficieTotale > 0) {
             // Calcola percentuale da superficie lavorata / superficie totale
             percentuale = Math.round((superficieLavorata / superficieTotale) * 100);
-        } else if (!percentuale && superficieLavorata > 0) {
+        } else if (!lavoro.ripresaDaLavoroId && !percentuale && superficieLavorata > 0) {
             // Se abbiamo superficie lavorata ma non superficie totale, mostra almeno la superficie lavorata
             percentuale = 0; // Non possiamo calcolare la percentuale senza superficie totale
         }
         
         // Mostra barra di progresso se abbiamo dati, altrimenti mostra messaggio
-        const testoEttariRiga = testoProgressoEttariLista(lavoro, superficieTotale);
+        const testoEttariRiga = testoProgressoEttariLista(lavoro, lavoro.terreno?.superficie || 0);
         const progressBar = senzaZone ? `
             <div class="progress-text">${ETICHETTA_COMPLETATO_SENZA_ZONE}</div>
         ` : lavoro.ripresaDaLavoroId && testoEttariRiga ? `
             <div class="progress-bar-inline">
-                <div class="progress-fill-inline" style="width: ${Math.min(percentuale || (lavoro.stato === 'completato' ? 100 : 0), 100)}%">${testoPercentualeIt(percentuale || (lavoro.stato === 'completato' ? 100 : 0))}</div>
+                <div class="progress-fill-inline" style="width: ${Math.min(percentuale, 100)}%">${testoPercentualeIt(percentuale)}</div>
             </div>
             <div class="progress-text">${testoEttariRiga}</div>
         ` : superficieTotale > 0 ? `
@@ -2660,7 +2661,7 @@ export async function renderLavori(
                         ${isLavoroStatoSospendibile(lavoro.stato) ? `<button type="button" class="btn btn-secondary btn-sm" onclick="openSospendiRinviaModal('${lavoro.id}', 'sospendi')" title="Ferma il lavoro per guasto o altro motivo. Non è un'assenza del personale.">⏳ Sospendi</button><button type="button" class="btn btn-secondary btn-sm" onclick="openSospendiRinviaModal('${lavoro.id}', 'rinvia')" title="Rimanda il lavoro a un altro giorno, per esempio per la pioggia.">🌧️ Rinvia</button>` : ''}
                         ${hasManodoperaModule && lavoro.stato === 'in_standby' ? `<button type="button" class="btn btn-success btn-sm" onclick="openSostitutoAssenzaModal('${lavoro.id}')" title="Scegli sostituto dalla shortlist">👤 Assegna sostituto</button><button type="button" class="btn btn-primary btn-sm" onclick="openStandbyAssenzaModal('${lavoro.id}')" title="Ripristina senza sostituto">▶️ Ripristina</button>` : ''}
                         ${hasManodoperaModule && lavoro.stato !== 'completato' && lavoro.stato !== 'annullato' && lavoro.stato !== 'sospeso' && lavoro.stato !== 'in_standby' ? `<button type="button" class="btn btn-warning btn-sm" onclick="openStandbyAssenzaModal('${lavoro.id}')" title="Assenza operaio: sospendi il lavoro per assenza">⏸️ Sospendi per assenza</button>` : ''}
-                        ${lavoro.stato === 'sospeso' ? `<button type="button" class="btn btn-primary btn-sm" onclick="creaLavoroRipresa('${lavoro.id}')" title="Nuovo lavoro collegato per completare dopo la sospensione">🔁 Crea ripresa</button>` : ''}
+                        ${lavoro.stato === 'sospeso' && !padriConRipresa.has(String(lavoro.id)) ? `<button type="button" class="btn btn-primary btn-sm" onclick="creaLavoroRipresa('${lavoro.id}')" title="Nuovo lavoro collegato per completare dopo la sospensione">🔁 Crea ripresa</button>` : ''}
                         <button class="btn btn-danger btn-sm" onclick="openEliminaModal('${lavoro.id}')">🗑️ Elimina</button>`;
                         })()}
                     </div>
@@ -3085,9 +3086,13 @@ export async function loadDettaglioOverview(
             }
         }
 
-        const superficieTotale = terreno?.superficie || 0;
-        const superficieLavorata = progressi.superficieLavorata || 0;
-        const percentuale = superficieTotale > 0 ? Math.round((superficieLavorata / superficieTotale) * 100) : 0;
+        const progressoDettaglio = calcolaProgressoSuperficieLavoro(
+            { ...lavoro, superficieTotaleLavorata: progressi.superficieLavorata || lavoro.superficieTotaleLavorata || 0 },
+            terreno?.superficie || 0
+        );
+        const superficieTotale = progressoDettaglio.superficieObiettivo;
+        const superficieLavorata = progressoDettaglio.superficieLavorata;
+        const percentuale = progressoDettaglio.percentuale;
 
         let calcolatoreVmHtml = '';
         if (hasVendemmiaMeccanicaModule) {

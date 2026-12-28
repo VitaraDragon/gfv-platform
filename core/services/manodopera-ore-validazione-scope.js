@@ -146,3 +146,118 @@ export function testoCodaValidazioneVuota(args) {
         inAttesaCapisquadra
     };
 }
+
+function oreNetteRiga(riga) {
+    const n = Number(riga && riga.oreNette);
+    return Number.isFinite(n) ? n : 0;
+}
+
+function lavoroDellaRiga(riga) {
+    return (riga && (riga.lavoro || riga.lavoroData)) || null;
+}
+
+function terrenoDellaRiga(riga, lavoro) {
+    if (riga && riga.terreno) return riga.terreno;
+    if (lavoro && lavoro.terreno && typeof lavoro.terreno === 'object') return lavoro.terreno;
+    return null;
+}
+
+/**
+ * Riparto ore da validare: coda di chi guarda, attesa capisquadra, totale aziendale.
+ * Non cambia chi può validare.
+ * @param {object[]|null|undefined} righe
+ * @param {{ userId?: string, isCaposquadra?: boolean, isManager?: boolean }} [ctx]
+ * @returns {{
+ *   oreCodaCorrente: number,
+ *   righeCodaCorrente: object[],
+ *   oreInAttesaCapisquadra: number,
+ *   righeInAttesaCapisquadra: object[],
+ *   oreTotaliAziendali: number
+ * }}
+ */
+export function ripartisciOreDaValidare(righe, ctx) {
+    const flags = ctx || {};
+    const lista = Array.isArray(righe) ? righe : [];
+    const righeCodaCorrente = [];
+    const righeInAttesaCapisquadra = [];
+    let oreCodaCorrente = 0;
+    let oreInAttesaCapisquadra = 0;
+    let oreTotaliAziendali = 0;
+
+    for (const riga of lista) {
+        if (!riga || riga.stato !== 'da_validare') continue;
+        const lavoro = lavoroDellaRiga(riga);
+        const terreno = terrenoDellaRiga(riga, lavoro);
+        if (isLavoroSolaLettura(lavoro, terreno)) continue;
+        const ore = oreNetteRiga(riga);
+        oreTotaliAziendali += ore;
+        const visibile = oreVisibileInCodaValidazione({
+            oraData: riga,
+            lavoroData: lavoro,
+            userId: flags.userId,
+            isCaposquadra: !!flags.isCaposquadra,
+            isManager: !!flags.isManager
+        });
+        if (visibile) {
+            righeCodaCorrente.push(riga);
+            oreCodaCorrente += ore;
+            continue;
+        }
+        if (
+            flags.isManager
+            && isLavoroSquadra(lavoro)
+            && !isOraDelCaposquadraSuLavoroSquadra(riga, lavoro)
+        ) {
+            righeInAttesaCapisquadra.push(riga);
+            oreInAttesaCapisquadra += ore;
+        }
+    }
+
+    return {
+        oreCodaCorrente,
+        righeCodaCorrente,
+        oreInAttesaCapisquadra,
+        righeInAttesaCapisquadra,
+        oreTotaliAziendali
+    };
+}
+
+function testoOreMinutiSempre(oreDecimali) {
+    const n = Number(oreDecimali);
+    if (!Number.isFinite(n) || n <= 0) return '0h 00min';
+    const ore = Math.floor(n + 1e-9);
+    let minuti = Math.round((n - ore) * 60);
+    let oreOut = ore;
+    if (minuti >= 60) {
+        oreOut += 1;
+        minuti = 0;
+    }
+    return `${oreOut}h ${String(minuti).padStart(2, '0')}min`;
+}
+
+/**
+ * Riga informativa per il Manager: ore operai ancora dai capisquadra + totale aziendale.
+ * @param {{ oreInAttesaCapisquadra?: number, oreTotaliAziendali?: number }} riparto
+ * @returns {string}
+ */
+export function testoOreInAttesaCapisquadraManager(riparto) {
+    const attesa = Number(riparto && riparto.oreInAttesaCapisquadra) || 0;
+    if (!(attesa > 0)) return '';
+    const totale = Number(riparto && riparto.oreTotaliAziendali) || 0;
+    return `+ ${testoOreMinutiSempre(attesa)} di operai in squadra in attesa di validazione dai capisquadra (totale aziendale: ${testoOreMinutiSempre(totale)})`;
+}
+
+/**
+ * Sottotitolo Statistiche / Report: totale aziendale con riparto se serve.
+ * @param {{ oreTotaliAziendali?: number, oreInAttesaCapisquadra?: number, oreCodaManager?: number }} riparto
+ * @returns {string}
+ */
+export function testoOreDaValidareAziendali(riparto) {
+    const totale = Number(riparto && riparto.oreTotaliAziendali) || 0;
+    const attesa = Number(riparto && riparto.oreInAttesaCapisquadra) || 0;
+    const base = 'Totale aziendale (Manager + Capisquadra)';
+    if (!(attesa > 0)) return base;
+    const manager = Number(riparto && riparto.oreCodaManager);
+    const parteManager = Number.isFinite(manager) ? manager : Math.max(0, totale - attesa);
+    return `${base}: ${testoOreMinutiSempre(parteManager)} da validare in ufficio, ${testoOreMinutiSempre(attesa)} in attesa dei capisquadra`;
+}

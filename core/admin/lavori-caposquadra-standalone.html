@@ -872,6 +872,9 @@
             progressoDaSuperficieSvolta,
             validateSuperficieGiaSvolta
         } from '../services/lavoro-sospensione.js';
+        import { calcolaProgressoSuperficieLavoro } from '../services/lavoro-ripresa-criteri.js';
+
+        const MSG_TERRENO_SENZA_PERIMETRO_CAMPO = 'Questo terreno non ha ancora il perimetro disegnato sulla mappa. Per segnare la zona lavorata chiedi al Manager (ufficio) di disegnare prima i confini del terreno sulla mappa.';
 
         try {
             await window.GFVStandaloneReady;
@@ -1108,7 +1111,7 @@
                 const messages = {
                     punti_troppo_vicini: 'Inizio e fine sono troppo vicini. Allontana il secondo tocco.',
                     zona_vuota: 'I due punti non tagliano il terreno. Tocca due punti sul campo, più distanti lungo il lavoro.',
-                    terreno_senza_perimetro: 'Manca il perimetro del terreno. Traccialo in Terreni oppure usa il disegno a mano.',
+                    terreno_senza_perimetro: MSG_TERRENO_SENZA_PERIMETRO_CAMPO,
                     punti_non_validi: 'Punti non validi.'
                 };
                 showAlert(messages[result.error] || 'Impossibile calcolare la zona.', 'error');
@@ -1140,7 +1143,7 @@
         function handleSliceMapClick(event) {
             if (!isDrawing) return;
             if (!terrenoHasPolygon()) {
-                showAlert('Per i due punti serve il perimetro del terreno già tracciato.', 'error');
+                showAlert(MSG_TERRENO_SENZA_PERIMETRO_CAMPO, 'error');
                 return;
             }
             const snappedPoint = snapAndValidateMapPoint(event, { maxOutsideMeters: SLICE_MAX_OUTSIDE_METERS });
@@ -1236,7 +1239,7 @@
                 return;
             }
             if (next === 'slice' && !terrenoHasPolygon()) {
-                showAlert('Per i due punti serve il perimetro del terreno già tracciato in Terreni.', 'error');
+                showAlert(MSG_TERRENO_SENZA_PERIMETRO_CAMPO, 'error');
                 return;
             }
             window.clearSegment();
@@ -1682,9 +1685,14 @@
                     const zone = await loadZoneLavorate(lavoro.id);
                     
                     // Calcola progressi usando unione geometrica invece di somma semplice
-                    const superficieTotale = terreno?.superficie || 0;
                     const unione = await calcolaSuperficieLavorata(zone, terreno);
-                    const superficieLavorata = unione != null ? unione : (Number(lavoro.superficieTotaleLavorata) || 0);
+                    const superficieDaZone = unione != null ? unione : (Number(lavoro.superficieTotaleLavorata) || 0);
+                    const progressoCampo = calcolaProgressoSuperficieLavoro(
+                        { ...lavoro, superficieTotaleLavorata: superficieDaZone },
+                        terreno?.superficie || 0
+                    );
+                    const superficieTotale = progressoCampo.superficieObiettivo;
+                    const superficieLavorata = progressoCampo.superficieLavorata;
                     const percentuale = superficieTotale > 0
                         ? Math.min(100, (superficieLavorata / superficieTotale) * 100).toFixed(1)
                         : 0;
@@ -1759,8 +1767,13 @@
                 const statoBadge = `<span class="badge badge-${lavoro.stato || 'assegnato'}">${getStatoFormattato(lavoro.stato, lavoro.sospensioneCausa)}</span>`;
                 
                 // Calcola percentuale completamento
-                const superficieLavorata = lavoro.superficieLavorata || lavoro.superficieTotaleLavorata || 0;
-                const superficieTotale = lavoro.superficieTotale || 0;
+                const progressoCard = calcolaProgressoSuperficieLavoro(lavoro, lavoro.superficieTotale || 0);
+                const superficieLavorata = lavoro.ripresaDaLavoroId
+                    ? progressoCard.superficieLavorata
+                    : (lavoro.superficieLavorata || lavoro.superficieTotaleLavorata || 0);
+                const superficieTotale = lavoro.ripresaDaLavoroId
+                    ? progressoCard.superficieObiettivo
+                    : (lavoro.superficieTotale || 0);
                 const percentuale = superficieTotale > 0 ? Math.min((superficieLavorata / superficieTotale * 100), 100).toFixed(1) : 0;
                 const sogliaSegnaCompletato = getSogliaMinimaSegnaCompletato(lavoro, {
                     hasVmModule: hasVendemmiaMeccanicaModule
@@ -1808,7 +1821,7 @@
                             </div>
                             <div class="info-item">
                                 <span class="info-label">Segmenti Lavorati</span>
-                                <span class="info-value">${lavoro.zone.length} segmenti</span>
+                                <span class="info-value">${fraseConteggio(lavoro.zone.length, 'segmento', 'segmenti')}</span>
                             </div>
                         </div>
 
@@ -2036,7 +2049,7 @@
             if (zonaDrawMode === 'slice') {
                 showAlert('Tocca inizio e fine sul terreno: la zona segue i bordi del campo.', 'info');
             } else if (!terrenoHasPolygon()) {
-                showAlert('Questo terreno non ha il perimetro sulla mappa. Usa il tracciamento a mano, oppure traccia i confini in Terreni.', 'info');
+                showAlert(MSG_TERRENO_SENZA_PERIMETRO_CAMPO, 'info');
             }
             
             // Aggiungi listener per aggiornare superficie quando cambia larghezza

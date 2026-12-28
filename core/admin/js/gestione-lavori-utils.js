@@ -220,6 +220,9 @@ export function getStatoProgressoFormattato(statoProgresso, options) {
  * @returns {string|null} Stato progresso: 'in_anticipo', 'in_tempo', 'in_ritardo', o null se non calcolabile
  */
 export function calcolaStatoProgresso(lavoro, terreno) {
+    if (!lavoro || ['sospeso', 'sospeso_assenza', 'in_standby', 'annullato', 'completato'].includes(lavoro.stato)) {
+        return null;
+    }
     if (!lavoro.dataInizio || !lavoro.durataPrevista) {
         return null;
     }
