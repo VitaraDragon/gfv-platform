@@ -152,6 +152,34 @@ export async function findTrattamentoCampoByLavoroId(opts) {
 
 /**
  * @param {object} opts
+ * @returns {Promise<{ trattamentoId: string, campagnaId: string|null, trattamento: object }|null>}
+ */
+export async function findTrattamentoCampoByAttivitaId(opts) {
+  const { collectionName, attivitaId, tenantId, mapDocs } = opts;
+  if (!tenantId || !attivitaId) return null;
+  const { getCollectionData } = await import('../../core/services/firebase-service.js');
+  let docs = [];
+  try {
+    docs = await getCollectionData(collectionName, {
+      tenantId,
+      where: [['attivitaId', '==', attivitaId]]
+    });
+  } catch (_) {
+    const all = await getCollectionData(collectionName, { tenantId });
+    docs = (all || []).filter((d) => d && String(d.attivitaId) === String(attivitaId));
+  }
+  const list = typeof mapDocs === 'function' ? mapDocs(docs || []) : (docs || []);
+  const found = list[0];
+  if (!found || !found.id) return null;
+  return {
+    trattamentoId: found.id,
+    campagnaId: found.campagnaId || null,
+    trattamento: found
+  };
+}
+
+/**
+ * @param {object} opts
  * @param {string} opts.collectionName
  * @param {string} opts.logPrefix
  * @param {string} opts.lavoroId
@@ -357,4 +385,105 @@ export async function syncTrattamentoCampoFromLavoro(opts) {
   const { updateDocument } = await import('../../core/services/firebase-service.js');
   await updateDocument(collectionName, found.trattamentoId, merged.toFirestore(), tenantId);
   return found.trattamentoId;
+}
+
+/**
+ * Crea la scheda di campo da un'attività di diario standalone (senza lavoro).
+ * @param {object} opts
+ * @returns {Promise<string|null>}
+ */
+export async function createTrattamentoCampoFromAttivita(opts) {
+  const {
+    collectionName,
+    logPrefix,
+    attivitaId,
+    tenantId,
+    loadCampagne,
+    intervalloCampagna,
+    resolveCampagna,
+    Model,
+    mapDocs
+  } = opts;
+  if (!tenantId || !attivitaId) return null;
+
+  const { getAttivita } = await import('../../core/services/attivita-service.js');
+  const attivita = await getAttivita(attivitaId);
+  if (!attivita || attivita.lavoroId) return null;
+  const codice = await codiceCategoriaTrattamentiCampo(attivita.tipoLavoro || '');
+  if (codice !== 'trattamenti' && codice !== 'concimazione') return null;
+  if (!attivita.terrenoId) return null;
+
+  const esistente = await findTrattamentoCampoByAttivitaId({
+    collectionName,
+    attivitaId,
+    tenantId,
+    mapDocs
+  });
+  const gate = opts.gate || {};
+  if (codice === 'trattamenti' && !(await creaRecordFitosanitarioDaLavoroConsentito(codice, gate))) {
+    return esistente ? esistente.trattamentoId : null;
+  }
+  if (esistente) return esistente.trattamentoId;
+
+  const dataTrattamento = dataLavoro(attivita);
+  const iso = dataIso(attivita.data || dataTrattamento);
+  const campagne = await loadCampagne();
+  const campagna = typeof resolveCampagna === 'function'
+    ? resolveCampagna({
+      campagne: campagne || [],
+      terrenoId: attivita.terrenoId,
+      dataIso: iso,
+      intervalloCampagna,
+      lavoro: attivita
+    })
+    : (campagne || []).find((c) => {
+      if (String(c.terrenoId || '') !== String(attivita.terrenoId)) return false;
+      const range = intervalloCampagna(c.campagna);
+      return !!(range && iso && iso >= range.inizio && iso <= range.fine);
+    });
+  const campagnaRisolta = campagna && campagna.id
+    ? campagna
+    : { id: null, campagna: campagnaLabelDaData(iso) };
+  if (!campagna || !campagna.id) {
+    console.info(`[${logPrefix}] createFromAttivita: nessuna campagna per terreno/data, uso etichetta calcolata`, attivita.terrenoId, iso);
+  }
+
+  const { getTerreno } = await import('../../core/services/terreni-service.js');
+  const terreno = await getTerreno(attivita.terrenoId);
+  const superficiePiena = superficieRealeLavoro(attivita, terreno);
+  const superficieTrattata = arrotonda(superficiePiena, 2);
+
+  const trattamentoData = {
+    campagnaId: campagnaRisolta.id,
+    terrenoId: attivita.terrenoId,
+    attivitaId,
+    data: iso || dataTrattamento,
+    tipoLavoro: String(attivita.tipoLavoro || '').trim(),
+    tipoTrattamento: inferTipoTrattamentoColturaFromTipoLavoroNome(attivita.tipoLavoro || ''),
+    prodotti: [],
+    operatore: attivita.operatore || attivita.userId || '',
+    superficieTrattata: superficieTrattata != null ? superficieTrattata : null,
+    superficieDaAnagrafeTerreno: superficieTrattata != null,
+    costoProdotto: 0,
+    note: noteTrattamentoConMiscelaLavoro(
+      codice === 'concimazione'
+        ? `Concimazione registrata dal diario: ${attivita.tipoLavoro || attivitaId}`
+        : `Trattamento creato da attività: ${attivita.tipoLavoro || attivitaId}`,
+      attivita.note
+    )
+  };
+  if (trattamentoData.superficieTrattata == null) delete trattamentoData.superficieTrattata;
+
+  const daMiscela = righeTrattamentoDaMiscela(attivita.miscelaPrevista, superficiePiena);
+  if (daMiscela.prodotti.length) {
+    const conCosti = applicaCostiDaAnagrafica(daMiscela.prodotti, await caricaAnagraficaProdotti(logPrefix));
+    trattamentoData.prodotti = righeSenzaCampiVuoti(conCosti.prodotti);
+    trattamentoData.costoProdotto = conCosti.costoProdotto;
+    trattamentoData.acquaEttolitriPerEttaro = daMiscela.acquaEttolitriPerEttaro;
+    trattamentoData.acquaEttolitriTotali = daMiscela.acquaEttolitriTotali;
+  }
+
+  const { createDocument } = await import('../../core/services/firebase-service.js');
+  const payload = new Model(trattamentoData).toFirestore();
+  return createDocument(collectionName, payload, tenantId);
 }

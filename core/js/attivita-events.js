@@ -1617,6 +1617,14 @@ export async function handleSaveAttivita(params) {
                         await createPotaturaFromAttivita(attivitaId);
                         await createTrattamentoFromAttivita(attivitaId);
                     }
+                    if (await hasModuleAccess('seminativo')) {
+                        const { createTrattamentoFromAttivita } = await import('../../modules/seminativo/services/trattamenti-service.js');
+                        await createTrattamentoFromAttivita(attivitaId);
+                    }
+                    if (await hasModuleAccess('orticole')) {
+                        const { createTrattamentoFromAttivita } = await import('../../modules/orticole/services/trattamenti-service.js');
+                        await createTrattamentoFromAttivita(attivitaId);
+                    }
                 } catch (error) {
                     console.warn('[ATTIVITA-EVENTS] Errore rilevamento potatura/trattamenti:', error);
                 }
@@ -2018,6 +2026,14 @@ export async function salvaAttivitaRapida({
                     const { createPotaturaFromAttivita } = await import('../../modules/frutteto/services/potatura-frutteto-service.js');
                     const { createTrattamentoFromAttivita } = await import('../../modules/frutteto/services/trattamenti-frutteto-service.js');
                     await createPotaturaFromAttivita(attivitaId);
+                    await createTrattamentoFromAttivita(attivitaId);
+                }
+                if (await hasModuleAccess('seminativo')) {
+                    const { createTrattamentoFromAttivita } = await import('../../modules/seminativo/services/trattamenti-service.js');
+                    await createTrattamentoFromAttivita(attivitaId);
+                }
+                if (await hasModuleAccess('orticole')) {
+                    const { createTrattamentoFromAttivita } = await import('../../modules/orticole/services/trattamenti-service.js');
                     await createTrattamentoFromAttivita(attivitaId);
                 }
             } catch (error) {

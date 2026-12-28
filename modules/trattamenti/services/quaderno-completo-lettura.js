@@ -6,7 +6,11 @@
  */
 
 import { OPERATORE_NON_DISPONIBILE } from '../../../shared/js/registro-operatore.js';
-import { righeTrattamentoDaMiscela } from '../../../shared/js/registro-trattamenti.js';
+import {
+  indiceMovimentiUscitaPerLavoro,
+  prodottiRigaRegistro,
+  superficieRigaRegistro
+} from '../../../shared/js/riga-registro-da-lavoro.js';
 import { categoriaDaMappa, dataIsoRegistro, eRecordFertilizzante } from './registro-unico.js';
 import { creaLettriciPredefinite } from './registro-unico-lettura.js';
 
@@ -39,36 +43,14 @@ function indexById(lista) {
 }
 
 function superficieDi(record, entity) {
-  const chiavi = ['superficieTotaleLavorata', 'superficieLavorata', 'superficieHa'];
-  const dalRecord = numero(record && record.superficieTrattata);
-  if (dalRecord != null) return dalRecord;
+  const daHelper = superficieRigaRegistro(record, entity, null);
+  if (daHelper != null) return daHelper;
+  const chiavi = ['superficieTotaleLavorata', 'superficieLavorata', 'superficieHa', 'superficieRipresaHa'];
   for (let i = 0; i < chiavi.length; i += 1) {
     const n = numero(entity && entity[chiavi[i]]);
     if (n != null) return n;
   }
   return null;
-}
-
-function prodottiDaRecord(record) {
-  if (record && Array.isArray(record.prodotti)) {
-    const righe = record.prodotti.filter(Boolean);
-    if (righe.length) return righe;
-  }
-  if (record && testo(record.prodotto)) return [{ prodotto: testo(record.prodotto) }];
-  return [];
-}
-
-function prodottiDaMovimenti(lavoroId, movimentiByLavoroId) {
-  if (!lavoroId || !movimentiByLavoroId) return [];
-  const lista = movimentiByLavoroId.get(String(lavoroId)) || [];
-  return lista.map((m) => ({
-    prodottoId: m.prodottoId || null,
-    prodotto: testo(m.prodotto || m.nomeProdotto || m.nome),
-    quantita: numero(m.quantita),
-    unita: testo(m.unita || m.unitaMisura) || null,
-    tipoConcime: m.tipoConcime || null,
-    titoloN: m.titoloN != null ? m.titoloN : null
-  })).filter((p) => p.prodottoId || p.prodotto || p.quantita != null);
 }
 
 /**
@@ -80,15 +62,7 @@ function prodottiDaMovimenti(lavoroId, movimentiByLavoroId) {
  * @returns {object[]}
  */
 export function prodottiConcimazioneDaEntita(record, entity, superficieHa, movimentiByLavoroId) {
-  const daRecord = prodottiDaRecord(record);
-  if (daRecord.length) return daRecord;
-  const miscela = (entity && entity.miscelaPrevista) || (record && record.miscelaPrevista) || null;
-  if (miscela) {
-    const daMiscela = righeTrattamentoDaMiscela(miscela, superficieHa);
-    if (daMiscela.prodotti.length) return daMiscela.prodotti;
-  }
-  const lavoroId = (record && record.lavoroId) || (entity && (entity.lavoroId || entity.id));
-  return prodottiDaMovimenti(lavoroId, movimentiByLavoroId);
+  return prodottiRigaRegistro(record, entity, superficieHa, movimentiByLavoroId);
 }
 
 function noteConcimazioneQuaderno(note) {
@@ -100,16 +74,7 @@ function noteConcimazioneQuaderno(note) {
 }
 
 function indiceMovimentiPerLavoro(movimenti) {
-  const map = new Map();
-  (movimenti || []).forEach((m) => {
-    if (!m || !m.lavoroId) return;
-    const tipo = String(m.tipo || '').toLowerCase();
-    if (tipo && tipo !== 'uscita' && tipo !== 'scarico') return;
-    const id = String(m.lavoroId);
-    if (!map.has(id)) map.set(id, []);
-    map.get(id).push(m);
-  });
-  return map;
+  return indiceMovimentiUscitaPerLavoro(movimenti);
 }
 
 function colturaDi(fonte, impianto, record, campagneById) {
