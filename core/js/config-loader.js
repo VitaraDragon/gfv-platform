@@ -140,14 +140,33 @@ window.GFVConfigLoader.waitForGoogleMapsConfig = async function waitForGoogleMap
     });
 }
 
+function googleMapsClassiPronteLoader() {
+    return typeof google !== 'undefined'
+        && google.maps
+        && google.maps.Map
+        && google.maps.MapTypeId
+        && google.maps.MapTypeId.SATELLITE
+        && google.maps.Geocoder;
+}
+
 /**
- * Con loading=async le classi (Geocoder, Map) arrivano dopo google.maps:
- * aspetta importLibrary('maps'|'geocoding') o la presenza di Geocoder.
+ * Con loading=async le classi (Geocoder, Map, MapTypeId) arrivano dopo google.maps:
+ * aspetta importLibrary e la presenza effettiva di Map + MapTypeId.
  * @param {number} [timeoutMs]
  * @returns {Promise<boolean>}
  */
 window.GFVConfigLoader.waitForGoogleMapsReady = function waitForGoogleMapsReady(timeoutMs) {
     const limit = typeof timeoutMs === 'number' && timeoutMs > 0 ? timeoutMs : 10000;
+    if (typeof window.ensureGoogleMapsReady === 'function') {
+        return window.ensureGoogleMapsReady({
+            libraries: ['maps', 'geometry', 'geocoding'],
+            timeoutMs: limit
+        }).then(function () {
+            return !!googleMapsClassiPronteLoader() || !!(typeof google !== 'undefined' && google.maps && google.maps.Map && google.maps.MapTypeId);
+        }).catch(function () {
+            return false;
+        });
+    }
     return new Promise((resolve) => {
         const started = Date.now();
         let settled = false;
@@ -162,13 +181,14 @@ window.GFVConfigLoader.waitForGoogleMapsReady = function waitForGoogleMapsReady(
                 if (typeof google.maps.importLibrary === 'function') {
                     await Promise.all([
                         google.maps.importLibrary('maps'),
+                        google.maps.importLibrary('geometry'),
                         google.maps.importLibrary('geocoding'),
                     ]);
                 }
             } catch (e) {
                 console.warn('[Maps] importLibrary', e);
             }
-            return !!(google.maps && google.maps.Geocoder);
+            return !!googleMapsClassiPronteLoader();
         }
         (async function poll() {
             while (Date.now() - started < limit) {
@@ -219,24 +239,44 @@ window.GFVConfigLoader.loadGoogleMapsAPI = function loadGoogleMapsAPI() {
 
 function loadGoogleMapsAPIImplementation(GOOGLE_MAPS_API_KEY) {
     return new Promise((resolve) => {
-        if (typeof google !== 'undefined' && google.maps) {
+        const started = Date.now();
+        const timeoutMs = 15000;
+        let settled = false;
+        function finish() {
+            if (settled) return;
+            settled = true;
             resolve();
+        }
+        async function classiPronte() {
+            if (typeof google === 'undefined' || !google.maps) return false;
+            try {
+                if (typeof google.maps.importLibrary === 'function') {
+                    await google.maps.importLibrary('maps');
+                    await google.maps.importLibrary('geometry');
+                }
+            } catch (e) {
+                console.warn('[Maps] importLibrary', e);
+            }
+            return !!(google.maps.Map && google.maps.MapTypeId && google.maps.MapTypeId.SATELLITE);
+        }
+        (async function poll() {
+            while (Date.now() - started < timeoutMs) {
+                try {
+                    if (await classiPronte()) {
+                        finish();
+                        return;
+                    }
+                } catch (e) { /* continua */ }
+                await new Promise((r) => setTimeout(r, 50));
+            }
+            finish();
+        })();
+
+        if (typeof google !== 'undefined' && google.maps) {
             return;
         }
 
-        // Verifica se lo script è già stato aggiunto
         if (document.querySelector('script[src*="maps.googleapis.com"]')) {
-            // Aspetta che google.maps esista (le classi arrivano dopo via waitForGoogleMapsReady)
-            const checkInterval = setInterval(() => {
-                if (typeof google !== 'undefined' && google.maps) {
-                    clearInterval(checkInterval);
-                    resolve();
-                }
-            }, 100);
-            setTimeout(() => {
-                clearInterval(checkInterval);
-                resolve();
-            }, 5000);
             return;
         }
 
@@ -244,16 +284,15 @@ function loadGoogleMapsAPIImplementation(GOOGLE_MAPS_API_KEY) {
         script.src = `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}&libraries=geometry&loading=async&language=it&region=IT`;
         script.async = true;
         script.defer = true;
-        
-        script.onload = function() {
-            resolve();
-        };
-        
+
+        // loading=async: onload scatta sullo stub, prima di Map e MapTypeId.
+        script.onload = function() {};
+
         script.onerror = function() {
             console.warn('Failed to load Google Maps API');
-            resolve(); // Non bloccare il caricamento
+            finish();
         };
-        
+
         document.head.appendChild(script);
     });
 }

@@ -206,7 +206,7 @@ class VmZoneMappaController {
     this.map = new google.maps.Map(this.mapInnerEl, {
       zoom: 15,
       center: DEFAULT_CENTER,
-      mapTypeId: google.maps.MapTypeId.SATELLITE
+      mapTypeId: google.maps.MapTypeId?.SATELLITE || 'satellite'
     });
     this.mapReady = true;
     return true;

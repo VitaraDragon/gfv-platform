@@ -436,7 +436,7 @@ export function initMap(state, updateState, getState = () => state) {
         const map = new google.maps.Map(document.getElementById('map'), {
             zoom: 15,
             center: defaultCenter,
-            mapTypeId: google.maps.MapTypeId.SATELLITE
+            mapTypeId: google.maps.MapTypeId?.SATELLITE || 'satellite'
         });
 
         // Aggiorna state

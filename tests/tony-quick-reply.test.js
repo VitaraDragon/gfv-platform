@@ -9,6 +9,7 @@ const {
   isTonyOperationalCreationIntent,
   isTonyPreventivoFormFieldCorrection,
 } = require('../functions/tony-quick-replies.js');
+const { buildSummaryScadenze } = require('../functions/tony-summary-scadenze.js');
 
 const minimalAzienda = {
   summarySottoScorta: '2 prodotti sotto scorta: Concime A (giacenza 3, soglia 10); Fitofarmaco B (giacenza 0, soglia 5).',
@@ -83,6 +84,58 @@ describe('tryTonyQuickReplies', () => {
     expect(hit).not.toBeNull();
     expect(hit.id).toBe('query_scadenze');
     expect(hit.text).toMatch(/affitto|revisioni/i);
+  });
+
+  it('buildSummaryScadenze include manutenzione per data e per ore', () => {
+    const oggi = new Date();
+    oggi.setHours(0, 0, 0, 0);
+    const domani = new Date(oggi.getTime() + 24 * 60 * 60 * 1000);
+    const isoDomani = domani.toISOString().slice(0, 10);
+    const summary = buildSummaryScadenze(
+      [],
+      [
+        {
+          id: 'm1',
+          nome: 'Same Dorado 90',
+          prossimaManutenzione: isoDomani,
+          oreAttuali: 120,
+          oreProssimaManutenzione: 150,
+        },
+      ]
+    );
+    expect(summary).toMatch(/Same Dorado 90/);
+    expect(summary).toMatch(/manutenzione/i);
+    expect(summary).toMatch(/manutenzione ore/i);
+  });
+
+  it('manutenzioni che scadono a breve usano query_scadenze', () => {
+    const hit = tryTonyQuickReplies({
+      message: 'Quali manutenzioni scadono a breve?',
+      ctx: ctxWithAzienda({
+        azienda: {
+          ...minimalAzienda,
+          summaryScadenze: '1 mezzo con scadenze imminenti o da monitorare: Same Dorado 90 (manutenzione 28 dicembre 2026)',
+        },
+      }),
+    });
+    expect(hit).not.toBeNull();
+    expect(hit.id).toBe('query_scadenze');
+    expect(hit.text).toMatch(/Same Dorado 90/);
+    expect(hit.text).toMatch(/manutenzione/i);
+  });
+
+  it('guasti aperti + manutenzioni non fanno early-return su un solo argomento', () => {
+    const hit = tryTonyQuickReplies({
+      message: 'Quali guasti sono aperti e quali manutenzioni scadono a breve?',
+      ctx: ctxWithAzienda({
+        azienda: {
+          ...minimalAzienda,
+          summaryScadenze: '1 mezzo con scadenze imminenti o da monitorare: Same Dorado 90 (manutenzione 28 dicembre 2026)',
+          guastiAperti: [{ mezzoLabel: 'Fiat 880', gravita: 'alta', stato: 'in-attesa' }],
+        },
+      }),
+    });
+    expect(hit).toBeNull();
   });
 
   it('risponde su costo tariffa collina', () => {

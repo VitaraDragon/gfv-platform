@@ -63,7 +63,8 @@ export async function nomiTipiCategoriaCampo(codice) {
     (tipi || []).forEach((tipo) => {
       const cat = byId.get(String(tipo.categoriaId || tipo.sottocategoriaId || ''));
       const nome = String(tipo.nome || '').trim();
-      if (cat && rootCodice(cat) === root && nome && !isLavorazioneDiFilare(nome)) {
+      const escludiFilare = root !== 'concimazione' && root !== 'trattamenti';
+      if (cat && rootCodice(cat) === root && nome && (!escludiFilare || !isLavorazioneDiFilare(nome))) {
         names.add(nome.toLowerCase());
       }
     });

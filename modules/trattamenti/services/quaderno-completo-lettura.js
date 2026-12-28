@@ -6,6 +6,7 @@
  */
 
 import { OPERATORE_NON_DISPONIBILE } from '../../../shared/js/registro-operatore.js';
+import { righeTrattamentoDaMiscela } from '../../../shared/js/registro-trattamenti.js';
 import { categoriaDaMappa, dataIsoRegistro, eRecordFertilizzante } from './registro-unico.js';
 import { creaLettriciPredefinite } from './registro-unico-lettura.js';
 
@@ -48,6 +49,69 @@ function superficieDi(record, entity) {
   return null;
 }
 
+function prodottiDaRecord(record) {
+  if (record && Array.isArray(record.prodotti)) {
+    const righe = record.prodotti.filter(Boolean);
+    if (righe.length) return righe;
+  }
+  if (record && testo(record.prodotto)) return [{ prodotto: testo(record.prodotto) }];
+  return [];
+}
+
+function prodottiDaMovimenti(lavoroId, movimentiByLavoroId) {
+  if (!lavoroId || !movimentiByLavoroId) return [];
+  const lista = movimentiByLavoroId.get(String(lavoroId)) || [];
+  return lista.map((m) => ({
+    prodottoId: m.prodottoId || null,
+    prodotto: testo(m.prodotto || m.nomeProdotto || m.nome),
+    quantita: numero(m.quantita),
+    unita: testo(m.unita || m.unitaMisura) || null,
+    tipoConcime: m.tipoConcime || null,
+    titoloN: m.titoloN != null ? m.titoloN : null
+  })).filter((p) => p.prodottoId || p.prodotto || p.quantita != null);
+}
+
+/**
+ * Prodotti della concimazione: scheda, miscela del lavoro, poi uscite di magazzino.
+ * @param {object|null} record
+ * @param {object|null} entity
+ * @param {number|null} superficieHa
+ * @param {Map<string, object[]>} [movimentiByLavoroId]
+ * @returns {object[]}
+ */
+export function prodottiConcimazioneDaEntita(record, entity, superficieHa, movimentiByLavoroId) {
+  const daRecord = prodottiDaRecord(record);
+  if (daRecord.length) return daRecord;
+  const miscela = (entity && entity.miscelaPrevista) || (record && record.miscelaPrevista) || null;
+  if (miscela) {
+    const daMiscela = righeTrattamentoDaMiscela(miscela, superficieHa);
+    if (daMiscela.prodotti.length) return daMiscela.prodotti;
+  }
+  const lavoroId = (record && record.lavoroId) || (entity && (entity.lavoroId || entity.id));
+  return prodottiDaMovimenti(lavoroId, movimentiByLavoroId);
+}
+
+function noteConcimazioneQuaderno(note) {
+  const n = testo(note);
+  if (/^Trattamento creato da lavoro/i.test(n)) {
+    return n.replace(/^Trattamento creato da lavoro/i, 'Concimazione registrata dal lavoro');
+  }
+  return n;
+}
+
+function indiceMovimentiPerLavoro(movimenti) {
+  const map = new Map();
+  (movimenti || []).forEach((m) => {
+    if (!m || !m.lavoroId) return;
+    const tipo = String(m.tipo || '').toLowerCase();
+    if (tipo && tipo !== 'uscita' && tipo !== 'scarico') return;
+    const id = String(m.lavoroId);
+    if (!map.has(id)) map.set(id, []);
+    map.get(id).push(m);
+  });
+  return map;
+}
+
 function colturaDi(fonte, impianto, record, campagneById) {
   const specie = testo(record && record.specieUsata);
   if (specie) return specie;
@@ -75,6 +139,7 @@ export function concimazioniDaFonti(fonti = {}) {
   const attivitaById = indexById(f.attivita);
   const campagneById = indexById([].concat(f.campagneSeminativo || [], f.campagneOrticole || []));
   const cat = (nome) => categoriaDaMappa(f.categoriaPerNomeTipo, nome);
+  const movimentiByLavoroId = indiceMovimentiPerLavoro(f.movimenti);
   const chiavi = new Set();
   const out = [];
 
@@ -89,6 +154,7 @@ export function concimazioniDaFonti(fonti = {}) {
       : (record.attivitaId ? 'attivita:' + record.attivitaId : fonte + ':' + (record.id || out.length));
     if (chiavi.has(chiave)) return;
     chiavi.add(chiave);
+    const superficieHa = superficieDi(record, lavoro || att);
     out.push({
       id: chiave,
       fonte,
@@ -96,15 +162,13 @@ export function concimazioniDaFonti(fonti = {}) {
       terrenoId: testo((impianto && impianto.terrenoId) || record.terrenoId || (lavoro && lavoro.terrenoId) || (att && att.terrenoId)),
       terrenoNome: testo(record.terrenoNome || (att && att.terrenoNome)),
       coltura: colturaDi(fonte, impianto, record, campagneById),
-      superficieHa: superficieDi(record, lavoro || att),
+      superficieHa,
       operatore: testo(record.operatore)
         || testo(lavoro && (lavoro.operaioId || lavoro.operatoreMacchinaId || lavoro.caposquadraId))
         || testo(att && (att.operaioId || att.userId)),
-      note: testo(record.note),
+      note: noteConcimazioneQuaderno(record.note),
       tipoLavoro: nome,
-      prodotti: Array.isArray(record.prodotti) && record.prodotti.length
-        ? record.prodotti.filter(Boolean)
-        : (testo(record.prodotto) ? [{ prodotto: testo(record.prodotto) }] : [])
+      prodotti: prodottiConcimazioneDaEntita(record, lavoro || att, superficieHa, movimentiByLavoroId)
     });
   }
 
@@ -121,6 +185,7 @@ export function concimazioniDaFonti(fonti = {}) {
     const chiave = fonte + ':' + entity.id;
     if (chiavi.has(chiave)) return;
     chiavi.add(chiave);
+    const superficieHa = superficieDi(null, entity);
     out.push({
       id: chiave,
       fonte,
@@ -128,11 +193,11 @@ export function concimazioniDaFonti(fonti = {}) {
       terrenoId: testo(entity.terrenoId),
       terrenoNome: testo(entity.terrenoNome),
       coltura: testo(entity.coltura),
-      superficieHa: superficieDi(null, entity),
+      superficieHa,
       operatore: testo(entity.operatore || entity.operaioId || entity.operatoreMacchinaId || entity.caposquadraId || entity.userId),
-      note: testo(entity.note),
+      note: noteConcimazioneQuaderno(entity.note),
       tipoLavoro: testo(entity.tipoLavoro),
-      prodotti: []
+      prodotti: prodottiConcimazioneDaEntita(null, entity, superficieHa, movimentiByLavoroId)
     });
   };
   (f.lavori || []).forEach((lavoro) => {
@@ -246,7 +311,7 @@ export async function leggiDatiQuaderno(opzioni = {}) {
 
   const concimazioni = concimazioniDaFonti({
     recordVigneto, recordFrutteto, recordSeminativo, recordOrticole,
-    lavori, attivita, campagneSeminativo, campagneOrticole, categoriaPerNomeTipo
+    lavori, attivita, campagneSeminativo, campagneOrticole, categoriaPerNomeTipo, movimenti
   });
 
   const daRisolvere = [];

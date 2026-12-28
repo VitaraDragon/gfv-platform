@@ -18,6 +18,7 @@ import { tieniImpiantoNellaTendina } from '../../../shared/js/impianto-tendina.j
 import { htmlAzioniRegistro, isRegistroSolaLettura } from '../../../shared/js/storico-sola-lettura.js';
 import { getDestinazioneLabel } from '../../../shared/js/destinazione-vendemmia.js';
 import { aggiornaAvvisoCarenzaVendemmiaOra, azzeraAvvisoCarenzaRaccolta, installaAvvisoCarenzaVendemmia } from '../../../shared/js/avviso-carenza-raccolta.js';
+import { ensureGoogleMapsReady } from '../../../shared/js/google-maps-ready.js';
 
 // Import dinamici dei servizi core con risoluzione percorsi per GitHub Pages
 const lavoriServiceModule = await import(resolvePath('../../../core/services/lavori-service.js'));
@@ -1630,19 +1631,11 @@ document.getElementById('vendemmia-modal').addEventListener('click', (e) => {
 
 window.apriMappaTracciamento = async function() {
     // Verifica che Google Maps sia caricato
-    if (typeof google === 'undefined' || !google.maps) {
-        // Aspetta che Google Maps sia caricato
-        let attempts = 0;
-        const maxAttempts = 50;
-        while (attempts < maxAttempts && (typeof google === 'undefined' || !google.maps)) {
-            await new Promise(resolve => setTimeout(resolve, 100));
-            attempts++;
-        }
-        
-        if (typeof google === 'undefined' || !google.maps) {
-            alert('Google Maps non è ancora caricato. Attendi qualche secondo e riprova.');
-            return;
-        }
+    try {
+        await ensureGoogleMapsReady({ libraries: ['maps', 'geometry'], timeoutMs: 15000 });
+    } catch (e) {
+        alert('Google Maps non è ancora caricato. Attendi qualche secondo e riprova.');
+        return;
     }
     
     const vignetoId = document.getElementById('vignetoId').value;
