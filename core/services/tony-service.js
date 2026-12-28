@@ -85,7 +85,7 @@ const GUIDA_LOAD_ENTRIES = [
 function guidaFetchCacheBust() {
   const v =
     (typeof window !== 'undefined' && window.__TONY_CLIENT_BUILD) ||
-    '2026-12-19c';
+    '2026-12-27a';
   return encodeURIComponent(String(v));
 }
 

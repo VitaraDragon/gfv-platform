@@ -30,6 +30,7 @@ function isDomandaSottoScorta(message) {
   if (/\b(sotto\s*scorta|sotto\s+soglia|scorte\s+basse|scorte\s+minime|da\s+riordin|in\s+esaurimento)\b/.test(m)) {
     return true;
   }
+  if (/\bscort\w*\b/.test(m) && /\bbass/.test(m)) return true;
   if (/\b(sotto\s+zero|a\s+zero)\b/.test(m)) return true;
   if (/\bscort\w*\s+negativ/.test(m) || /\bgiacenz\w*\s+negativ/.test(m)) return true;
   if (/\b(esaurit\w*|finit\w*)\b/.test(m) && /\b(prodott|scort|giacenz|magazzin|rimast)\b/.test(m)) {
@@ -47,7 +48,7 @@ function messaggioEsclusoDaGiacenze(m) {
 function messaggioHaSegnaleGiacenza(m) {
   return (
     /giacenz/.test(m) ||
-    /\b(abbiamo|ci sono|rimane|resta|rimasto|rimasti|rimasta|rimaste|in magazzino)\b/.test(m) ||
+    /\b(abbiamo|ci sono|rimane|resta|restano|rimangono|avanzano|rimasto|rimasti|rimasta|rimaste|in magazzino)\b/.test(m) ||
     /\bscorte\s+(di|del|della|dei|degli|delle)\b/.test(m)
   );
 }
@@ -109,7 +110,7 @@ function isDomandaGiacenze(message, prodotti) {
     return false;
   }
   if (/giacenz/.test(m) && !/\bnegativ/.test(m)) return true;
-  if (/quanto\s+(ne\s+)?(ho|abbiamo|resta|rimane)\s+(di|del|della|dei|degli|delle)/.test(m)) return true;
+  if (/quanto\s+(ne\s+)?(ho|abbiamo|resta|rimane|restano|rimangono)\s+(di|del|della|dei|degli|delle)/.test(m)) return true;
   if (/scorte\s+(di|del|della)\s+\w+/.test(m) && !isDomandaSottoScorta(message)) return true;
   if (/\bquant[oaie]\b/.test(m) && messaggioHaSegnaleGiacenza(m) && !messaggioEsclusoDaGiacenze(m)) {
     return true;
@@ -146,53 +147,198 @@ function formatRigaGiacenza(p) {
   return `${nome}: ${giac}${unita}`;
 }
 
+const CANDIDATI_STOP = new Set([
+  "oggi",
+  "magazzino",
+  "prodotti",
+  "prodotto",
+  "scorte",
+  "scorta",
+  "giacenza",
+  "giacenze",
+  "chili",
+  "chilo",
+  "kg",
+  "litri",
+  "litro",
+  "disponibili",
+  "disponibile",
+  "generali",
+  "generale",
+  "rimasti",
+  "rimaste",
+  "ancora",
+]);
+
+function escapeRegExp(s) {
+  return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function hasWholeWord(hay, needle) {
+  const h = String(hay || "");
+  const n = String(needle || "");
+  if (!h || !n) return false;
+  return new RegExp("(^|\\s)" + escapeRegExp(n) + "(\\s|$)").test(h);
+}
+
+function isCandidatoCategoria(candidato) {
+  const key = normalizeItTony(candidato);
+  if (!key) return false;
+  return CATEGORIE_PRODOTTO_ALIAS.some((alias) => {
+    if (alias.re.test(key)) return true;
+    return alias.keys.some((k) => key === k || key.indexOf(k) >= 0);
+  });
+}
+
+/**
+ * Estrae i nomi prodotto candidati da una domanda di giacenza.
+ * Toglie prefissi interrogativi e code locative, poi spezza su congiunzioni.
+ * @param {string} testo
+ * @returns {string[]}
+ */
+function candidatoSembraFrammentoFrase(candidato) {
+  const key = normalizeItTony(candidato);
+  if (!key) return true;
+  if (/\b(meteo|trattament|guast|scaden|manutenzion|domani|oggi|dopodomani|prevision|pioggia)\b/.test(key)) {
+    return true;
+  }
+  if (/\b(ho|hai|abbiamo|che|quali|quale|come|sono|basse|bassi)\b/.test(key)) return true;
+  return false;
+}
+
+function estraiCandidatiProdottiDaDomanda(testo) {
+  const originale = String(testo || "").trim();
+  if (!originale) return [];
+  const norm = normalizeItTony(originale);
+  if (isDomandaGiacenzeGenerali(originale)) return [];
+  if (/\bgiacenz\w*\s+(?:ho|abbiamo)?\s*in\s+magazzino\b/.test(norm) && !/\b(?:di|del|della|dei|degli|delle|per)\s+\w+/.test(norm)) {
+    return [];
+  }
+
+  let m = originale.replace(/[?!.;:]+$/g, "").trim();
+  m = m.replace(/\s+e\s+quali\b.*$/i, "").trim();
+
+  const prefixes = [
+    /^(?:mi\s+dici|dimmi|sai)\s+/i,
+    /^(?:quanti|quante|quanto)\s+(?:chili|chilo|kg|litri|litro|l)?\s*(?:di|del|della|dei|degli|delle)?\s*/i,
+    /^(?:quanto)\s+(?:ne\s+)?(?:ho|abbiamo|resta|rimane|restano|rimangono)?\s*(?:di|del|della|dei|degli|delle)?\s*/i,
+    /^(?:che|quale|quali)\s+giacenz\w*\s+(?:ho|abbiamo|ci\s+sono)?\s*(?:di|del|della|dei|degli|delle|per)?\s*/i,
+    /^giacenz\w*\s+(?:di|del|della|dei|degli|delle|per)?\s*/i,
+    /^scorte\s+(?:di|del|della|dei|degli|delle)\s+/i,
+  ];
+  prefixes.forEach((re) => {
+    m = m.replace(re, "").trim();
+  });
+
+  const tailRe =
+    /\s+(?:mi\s+restano|mi\s+rimangono|mi\s+avanzano|restano|rimangono|avanzano|ci\s+sono|abbiamo|ho\s+ancora|ho\s+in\s+magazzino|in\s+magazzino|in\s+scorta|disponibili)\b.*$/i;
+  let prev = "";
+  while (m && m !== prev) {
+    prev = m;
+    m = m.replace(tailRe, "").trim();
+    m = m.replace(/^(?:in\s+magazzino|in\s+scorta|disponibili)$/i, "").trim();
+    m = m.replace(/\s+(?:in\s+magazzino|in\s+scorta|disponibili)$/i, "").trim();
+  }
+
+  if (!m) return [];
+  if (/^(?:tutte\s+le\s+)?giacenz/i.test(m) || /^magazzino$/i.test(m)) return [];
+
+  return m
+    .split(/\s*(?:,|;|\be\b|\bed\b|\bo\b|\boppure\b|\+|&)\s*/i)
+    .map((s) => s.replace(/[?!.]+$/g, "").trim())
+    .map((s) => s.replace(/^(?:di|del|della|dei|degli|delle|il|la|lo|i|gli|le|un|una)\s+/i, "").trim())
+    .filter((s) => {
+      const key = normalizeItTony(s);
+      if (!key || key.length < 2) return false;
+      if (CANDIDATI_STOP.has(key)) return false;
+      if (/sotto\s*scorta|giacenz/.test(key)) return false;
+      if (candidatoSembraFrammentoFrase(s)) return false;
+      return true;
+    });
+}
+
+function indicizzaCatalogo(prodotti) {
+  return prodottiAttivi(prodotti)
+    .map((p) => ({ p, nome: nomeProdotto(p), key: normalizeItTony(nomeProdotto(p)) }))
+    .filter((x) => x.key.length >= 2)
+    .sort((a, b) => b.key.length - a.key.length);
+}
+
+/**
+ * Matching a 3 livelli: nome intero, token parola intera, prefisso ≥ 4.
+ * @returns {object[]}
+ */
+function matchCandidatoCatalogo(candidato, indexed) {
+  const key = normalizeItTony(candidato);
+  if (!key || key.length < 2) return [];
+
+  const livello1 = indexed.filter((it) => it.key === key || hasWholeWord(key, it.key));
+  if (livello1.length) return livello1.map((it) => it.p);
+
+  const candTokens = key.split(/\s+/).filter(Boolean);
+  const livello2 = indexed.filter((it) => {
+    if (candTokens.length === 1) return hasWholeWord(it.key, candTokens[0]);
+    if (hasWholeWord(it.key, key)) return true;
+    return candTokens.every((tok) => tok.length >= 2 && hasWholeWord(it.key, tok));
+  });
+  if (livello2.length) return livello2.map((it) => it.p);
+
+  if (key.length >= 4 && candTokens.length === 1) {
+    const livello3 = indexed.filter((it) =>
+      it.key.split(/\s+/).some((tok) => tok.length >= 4 && tok.indexOf(key) === 0)
+    );
+    if (livello3.length) return livello3.map((it) => it.p);
+  }
+  return [];
+}
+
 /**
  * Trova i prodotti citati nel messaggio, dal nome più lungo.
  * @returns {{ trovati: object[], mancanti: string[] }}
  */
 function trovaProdottiNominati(message, prodotti) {
   const msg = normalizeItTony(message);
-  const list = prodottiAttivi(prodotti)
-    .map((p) => ({ p, nome: nomeProdotto(p), key: normalizeItTony(nomeProdotto(p)) }))
-    .filter((x) => x.key.length >= 2)
-    .sort((a, b) => b.key.length - a.key.length);
+  const indexed = indicizzaCatalogo(prodotti);
 
   const trovati = [];
   const used = new Set();
+  const addHit = (p) => {
+    const id = (p && p.id) || normalizeItTony(nomeProdotto(p));
+    if (!p || used.has(id)) return;
+    used.add(id);
+    trovati.push(p);
+  };
+
   let resto = " " + msg + " ";
-  for (const item of list) {
-    if (used.has(item.p.id || item.key)) continue;
+  for (const item of indexed) {
     const needle = " " + item.key + " ";
     if (resto.includes(needle) || resto.includes(item.key)) {
-      trovati.push(item.p);
-      used.add(item.p.id || item.key);
+      addHit(item.p);
       resto = resto.split(item.key).join(" ");
     }
   }
 
   const mancanti = [];
-  const dopoNome = String(message || "").match(/\b(?:di|del|della|dei|degli|delle|per)\s+(.+)$/i);
-  if (dopoNome) {
-    const pezzi = dopoNome[1]
-      .split(/\s*(?:,| e | ed )\s*/i)
-      .map((s) => s.replace(/[?!.]+$/g, "").trim())
-      .map((s) => s.replace(/\s+e\s+quali\b.*$/i, "").trim())
-      .filter((s) => s.length >= 2 && !/^(oggi|magazzino|prodotti|scorte|giacenze?\s+general)/i.test(s));
-    pezzi.forEach((pezzo) => {
-      const key = normalizeItTony(pezzo);
-      if (!key || /sotto\s*scorta|giacenz/.test(key)) return;
-      const hit = trovati.some((p) => {
-        const nk = normalizeItTony(nomeProdotto(p));
-        return nk === key || nk.includes(key) || key.includes(nk);
-      });
-      if (!hit && !trovati.length && !/^(oggi|magazzino)$/.test(key)) mancanti.push(pezzo);
-      else if (!hit && trovati.length && !/^(oggi|magazzino)$/.test(key)) mancanti.push(pezzo);
-    });
-  }
+  const msgPulito = msg.replace(/[?!.,;:]+/g, " ").replace(/\s+/g, " ").trim();
+  const sembraDomandaProdotti = /\b(giacenz\w*|quant[oaie]|restan\w*|rimang\w*|avanz\w*|rimane|resta|in magazzino|scorte\s+di)\b/.test(
+    msgPulito
+  );
+  const candidati = sembraDomandaProdotti ? estraiCandidatiProdottiDaDomanda(message) : [];
+  candidati.forEach((candidato) => {
+    const hits = matchCandidatoCatalogo(candidato, indexed);
+    if (hits.length) {
+      hits.forEach(addHit);
+      return;
+    }
+    if (isCandidatoCategoria(candidato)) return;
+    const key = normalizeItTony(candidato);
+    if (!key || /^(oggi|magazzino)$/.test(key)) return;
+    mancanti.push(candidato);
+  });
 
   if (!trovati.length) {
     trovaProdottiPerCategoria(message, prodotti).forEach((p) => {
-      trovati.push(p);
+      addHit(p);
     });
   }
 
@@ -373,6 +519,7 @@ module.exports = {
   isDomandaSottoScorta,
   isDomandaGiacenze,
   isDomandaGiacenzeGenerali,
+  estraiCandidatiProdottiDaDomanda,
   trovaProdottiNominati,
   trovaProdottiPerCategoria,
   formatGiacenzeProdottiReply,

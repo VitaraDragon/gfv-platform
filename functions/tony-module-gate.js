@@ -318,7 +318,7 @@ function filterScadenzeQuickReplyText(summary, moduliAttivi) {
   const hasMacchine = hasActiveModule(moduliAttivi, "parcoMacchine");
   if (hasMacchine) return text;
   if (/affitt/i.test(text)) return text;
-  if (/mezzi|revisione|assicurazione|trattor/i.test(text)) {
+  if (/mezzi|revisione|assicurazione|trattor|manutenzion/i.test(text)) {
     return "Nessuna scadenza imminente sui terreni.";
   }
   return text;
