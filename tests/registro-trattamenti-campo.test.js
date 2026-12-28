@@ -67,14 +67,14 @@ describe('htmlMiscelaCampo', () => {
       ]
     }, traduci);
     expect(html).toContain('2 kg/ha');
-    expect(html).toContain('7,68 kg');
+    expect(html).toContain('7,683 kg');
     expect(html).toContain('1,7 L/ha');
     expect(html).toContain('6,53 L');
-    expect(html).toContain('Dose per ettaro');
-    expect(html).toContain('Quantità totale');
+    expect(html).toContain('Dose scelta');
+    expect(html).toContain('Totale per il campo');
     expect(html).toContain('8');
     expect(html).toContain('30,72');
-    expect(html).toContain('200 g/hl');
+    expect(html).toContain('250 g/hl');
     expect(html).not.toMatch(/non confermata/i);
     expect(html).not.toMatch(/Carenza/i);
     expect(html).not.toMatch(/avversit/i);
@@ -84,7 +84,7 @@ describe('htmlMiscelaCampo', () => {
     const html = htmlMiscelaCampo({
       prodotti: [{ nome: 'Folpan', unita: 'kg', dosePerEttaro: 2, quantita: 4, dosePerEttolitro: 200 }]
     }, traduci);
-    expect(html).not.toMatch(/ettolitro/i);
+    expect(html).not.toMatch(/g\/hl|ml\/hl/i);
     expect(html).not.toMatch(/non confermata/i);
   });
 });

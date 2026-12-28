@@ -298,6 +298,7 @@ export async function createTrattamentoCampoFromLavoro(opts) {
     trattamentoData.costoProdotto = conCosti.costoProdotto;
     trattamentoData.acquaEttolitriPerEttaro = daMiscela.acquaEttolitriPerEttaro;
     trattamentoData.acquaEttolitriTotali = daMiscela.acquaEttolitriTotali;
+    if (daMiscela.capacitaBotteHl != null) trattamentoData.capacitaBotteHl = daMiscela.capacitaBotteHl;
   }
 
   const { createDocument } = await import('../../core/services/firebase-service.js');
@@ -377,6 +378,9 @@ export async function syncTrattamentoCampoFromLavoro(opts) {
       }
       if (found.trattamento.acquaEttolitriTotali == null) {
         updates.acquaEttolitriTotali = daMiscela.acquaEttolitriTotali;
+      }
+      if (found.trattamento.capacitaBotteHl == null && daMiscela.capacitaBotteHl != null) {
+        updates.capacitaBotteHl = daMiscela.capacitaBotteHl;
       }
     }
   }
@@ -481,6 +485,7 @@ export async function createTrattamentoCampoFromAttivita(opts) {
     trattamentoData.costoProdotto = conCosti.costoProdotto;
     trattamentoData.acquaEttolitriPerEttaro = daMiscela.acquaEttolitriPerEttaro;
     trattamentoData.acquaEttolitriTotali = daMiscela.acquaEttolitriTotali;
+    if (daMiscela.capacitaBotteHl != null) trattamentoData.capacitaBotteHl = daMiscela.capacitaBotteHl;
   }
 
   const { createDocument } = await import('../../core/services/firebase-service.js');

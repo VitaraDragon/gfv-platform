@@ -451,12 +451,19 @@ export function calcolaMiscela(input = {}) {
     ettolitriPerEttaro: input.ettolitriPerEttaro,
     ettolitriTotali: input.ettolitriTotali
   });
-  const quintali = numeroFinito(input.capacitaBotteQuintali);
+  const quintali = numeroFinito(
+    input.capacitaBotteHl != null && input.capacitaBotteHl !== ''
+      ? input.capacitaBotteHl
+      : input.capacitaBotteQuintali
+  );
   const haBotte = quintali != null && quintali > 0;
   const prodottiIn = Array.isArray(input.prodotti) ? input.prodotti : [];
   const prodotti = prodottiIn.map((row) => {
     const dosePerEttaro = numeroFinito(row.dosePerEttaro != null ? row.dosePerEttaro : row.dosaggio);
-    const dosePerEttolitro = numeroFinito(row.dosePerEttolitro != null ? row.dosePerEttolitro : row.dosePerEttolitroScheda);
+    let dosePerEttolitro = numeroFinito(row.dosePerEttolitro != null ? row.dosePerEttolitro : row.dosePerEttolitroScheda);
+    if (dosePerEttolitro == null && dosePerEttaro != null && acqua.ettolitriPerEttaro != null && acqua.ettolitriPerEttaro > 0) {
+      dosePerEttolitro = arrotonda(dosePerEttaro / acqua.ettolitriPerEttaro, 4);
+    }
     const quantita = dosePerEttaro != null && ettari != null && ettari > 0
       ? arrotonda(dosePerEttaro * ettari, 4)
       : numeroFinito(row.quantita);
@@ -486,10 +493,11 @@ export function calcolaMiscela(input = {}) {
   let bottiPiene = null;
   let ultimaBotte = null;
   if (haBotte && acqua.ettolitriTotali != null && acqua.ettolitriTotali > 0) {
-    const intere = Math.floor(acqua.ettolitriTotali / quintali + 1e-9);
-    const resto = arrotonda(acqua.ettolitriTotali - intere * quintali, 4);
-    bottiPiene = resto != null && resto > 0.0001 ? intere : Math.round(acqua.ettolitriTotali / quintali);
-    if (resto != null && resto > 0.0001) {
+    const intere = Math.floor(acqua.ettolitriTotali / quintali + 1e-6);
+    let resto = arrotonda(acqua.ettolitriTotali - intere * quintali, 4);
+    if (resto != null && resto < 0.01) resto = 0;
+    bottiPiene = resto != null && resto > 0 ? intere : Math.round(acqua.ettolitriTotali / quintali);
+    if (resto != null && resto > 0) {
       ultimaBotte = {
         ettolitri: resto,
         prodotti: prodotti.map((p) => ({
@@ -508,6 +516,8 @@ export function calcolaMiscela(input = {}) {
   return {
     ettolitriPerEttaro: acqua.ettolitriPerEttaro,
     ettolitriTotali: acqua.ettolitriTotali,
+    superficieHa: ettari != null && ettari > 0 ? ettari : null,
+    capacitaBotteHl: haBotte ? quintali : null,
     capacitaBotteQuintali: haBotte ? quintali : null,
     nomeAttrezzo: input.nomeAttrezzo || null,
     prodotti,
@@ -601,7 +611,11 @@ export function righeTrattamentoDaMiscela(miscela, superficieHa) {
   return {
     prodotti,
     acquaEttolitriPerEttaro: numeroFinito(m.ettolitriPerEttaro),
-    acquaEttolitriTotali: numeroFinito(m.ettolitriTotali)
+    acquaEttolitriTotali: numeroFinito(m.ettolitriTotali),
+    capacitaBotteHl: (() => {
+      const hl = numeroFinito(m.capacitaBotteHl != null ? m.capacitaBotteHl : m.capacitaBotteQuintali);
+      return hl != null && hl > 0 ? hl : null;
+    })()
   };
 }
 

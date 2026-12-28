@@ -93,6 +93,14 @@ import {
   operatoreDaSalvareTrattamento
 } from '../../../shared/js/trattamenti-form-supporto.js';
 import { valoriEffettiviRigaRegistro } from '../../../shared/js/riga-registro-da-lavoro.js';
+import { titoloModaleRegistro, noteModaleDaLavoro } from '../../../shared/js/integra-modale-registro.js';
+import {
+  collegaRiepilogoFormTrattamento,
+  aggiornaRiepilogoFormTrattamento,
+  capacitaBotteHlDalFormTrattamento,
+  scriviCapacitaBotteNelFormTrattamento,
+  capacitaBotteHlPerAperturaTrattamento
+} from '../../../shared/js/riepilogo-miscela.js';
 
 const DIARIO_HREF = '../../../core/attivita-standalone.html';
 const LAVORI_HREF = '../../../core/admin/gestione-lavori-standalone.html';
@@ -484,7 +492,7 @@ function renderProdottiTrattamento(rows) {
         <input type="text" class="prodotto-nome-altro" data-idx="${idx}" placeholder="Nome se Altro" value="${altro ? escapeHtml(row.prodotto) : ''}" style="margin-top:4px;display:${altro ? 'block' : 'none'};width:100%">
         ${registro.categoria === 'trattamenti' ? htmlMetaRegistro(row, { moduloAttivo: moduloTrattamentiAttivo }) : ''}
       </td>
-      <td><input type="number" class="prodotto-dosaggio" data-idx="${idx}" min="0" step="0.001" value="${dose != null ? dose : ''}" style="width:75px"><span class="registro-pallino-riga" data-idx="${idx}"></span></td>
+      <td><input type="number" class="prodotto-dosaggio" data-idx="${idx}" min="0" step="0.001" value="${dose != null ? dose : ''}" style="min-width:5.75rem;width:6.25rem;box-sizing:border-box;padding:6px 8px"><span class="registro-pallino-riga" data-idx="${idx}"></span></td>
       <td>${htmlCellaUnitaDose(idx, unita)}</td>
       <td><span class="prodotto-quantita"${grezzo !== '' ? ` data-valore="${grezzo}"` : ''}>${formatQuantita(qta, '', '—')}</span></td>
       <td><input type="number" class="prodotto-costo" data-idx="${idx}" min="0" step="0.01" value="${(Number(costo) || 0).toFixed(2)}" ${row.prodottoId && prezzo > 0 ? 'readonly' : ''} style="width:100px"></td>
@@ -795,7 +803,14 @@ async function compilaModuloTrattamento(row) {
     acquaEttolitriPerEttaro: scheda.acquaEttolitriPerEttaro,
     acquaEttolitriTotali: scheda.acquaEttolitriTotali
   });
+  const noteCampo = document.getElementById('trattamento-note');
+  if (noteCampo) noteCampo.value = noteModaleDaLavoro(trattamento ? trattamento.note : '', lavoroScheda);
+  scriviCapacitaBotteNelFormTrattamento(
+    await capacitaBotteHlPerAperturaTrattamento(trattamento, lavoroScheda)
+  );
   renderProdottiTrattamento(scheda.prodotti);
+  collegaRiepilogoFormTrattamento();
+  aggiornaRiepilogoFormTrattamento();
   await ripristinaCardProdottoSalvato(scheda.prodotti, { coltura: specieSchedaCorrente() || '' });
   const operatoreGia = trattamento && String(trattamento.operatore || '').trim();
   const operatoreValore = operatoreGia || (operatoreDaLavoro(lavoroScheda) || '');
@@ -826,7 +841,14 @@ async function compilaModuloTrattamento(row) {
     console.warn('[trattamenti] prefill costi:', err);
   }
   const title = document.getElementById('modal-trattamento-title');
-  if (title) title.textContent = trattamento ? registro.modifica : registro.completa;
+  if (title) {
+    const valori = valoriEffettiviRigaRegistro(row);
+    title.textContent = titoloModaleRegistro({
+      azione: trattamento ? 'modifica' : valori.azione,
+      categoria: registro.categoria,
+      modifica: !!trattamento
+    });
+  }
   const info = document.getElementById('trattamento-contesto');
   if (info) {
     info.textContent = `${row.data || ''} · ${row.tipoLavoro || ''} · ${getTerrenoLabel(row.terrenoId)} · ${campagnaLabel(row)}`;
@@ -928,6 +950,7 @@ async function onSubmit(event) {
       giorniCarenza: document.getElementById('trattamento-giorni-carenza').value,
       acquaEttolitriPerEttaro: acquaUsata.ettolitriPerEttaro,
       acquaEttolitriTotali: acquaUsata.ettolitriTotali,
+      capacitaBotteHl: capacitaBotteHlDalFormTrattamento(),
       specieUsata: specieSchedaCorrente(),
       costoManodopera: document.getElementById('trattamento-costo-mano').value,
       costoMacchina: document.getElementById('trattamento-costo-macchina').value,
@@ -1049,6 +1072,7 @@ function setupEventListeners() {
   });
   const form = document.getElementById('form-trattamento');
   if (form) form.addEventListener('submit', onSubmit);
+  collegaRiepilogoFormTrattamento();
   const closeBtn = document.getElementById('btn-close-trattamento-modal');
   if (closeBtn) closeBtn.addEventListener('click', closeModal);
   const cancelBtn = document.getElementById('cancel-btn');

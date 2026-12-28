@@ -38,6 +38,8 @@ import {
 import { categoriaColturaPerRicercaProdotti } from './coltura-terreno.js';
 import { moduloTrattamentiAttivoNota } from './modulo-trattamenti-gate.js';
 import { formattaQuantitaIt } from './formato-quantita.js';
+import { capacitaBotteHlDaFonte, concentrazioneMiscela } from './carico-botte.js';
+import { htmlRiepilogoMiscela, scriviRiepilogoMiscelaNelNodo, testoRiepilogoMiscela } from './riepilogo-miscela.js';
 
 function esc(value) {
   return String(value == null ? '' : value)
@@ -72,6 +74,7 @@ export const ID_FORM_MISCELA_LAVORO = Object.freeze({
   doseHa: 'lavoro-miscela-dose-ha',
   acquaHa: 'lavoro-acqua-hl-ha',
   acquaTot: 'lavoro-acqua-hl-tot',
+  capacitaBotte: 'lavoro-capacita-botte-hl',
   tbody: 'tbody-miscela-lavoro',
   btnAggiungi: 'btn-miscela-aggiungi',
   btnLeggiScheda: 'btn-leggi-scheda-miscela',
@@ -113,6 +116,7 @@ export const ID_FORM_MISCELA_ATTIVITA = Object.freeze({
   doseHa: 'attivita-miscela-dose-ha',
   acquaHa: 'attivita-acqua-hl-ha',
   acquaTot: 'attivita-acqua-hl-tot',
+  capacitaBotte: 'attivita-capacita-botte-hl',
   tbody: 'tbody-miscela-attivita',
   btnAggiungi: 'btn-attivita-miscela-aggiungi',
   btnLeggiScheda: 'btn-attivita-leggi-scheda-miscela',
@@ -865,12 +869,15 @@ export function bindAcquaCampiLavoro() {
 }
 
 export function componiMiscelaDalForm(ettari, attrezzo) {
-  const quintali = attrezzo && attrezzo.capacitaBotteQuintali != null ? attrezzo.capacitaBotteQuintali : null;
+  const dalCampo = numeroFinito(elMiscela('capacitaBotte')?.value);
+  const dallAttrezzo = capacitaBotteHlDaFonte(attrezzo);
+  const capacita = dalCampo != null && dalCampo > 0 ? dalCampo : dallAttrezzo;
   return calcolaMiscela({
     ettari,
     ettolitriPerEttaro: elMiscela('acquaHa')?.value,
     ettolitriTotali: elMiscela('acquaTot')?.value,
-    capacitaBotteQuintali: quintali,
+    capacitaBotteHl: capacita,
+    capacitaBotteQuintali: capacita,
     nomeAttrezzo: attrezzo && attrezzo.nome ? attrezzo.nome : null,
     prodotti: leggiProdottiMiscelaDalForm()
   });
@@ -882,6 +889,11 @@ export function scriviMiscelaNelForm(miscela) {
   const tot = elMiscela('acquaTot');
   if (perHa) perHa.value = m.ettolitriPerEttaro != null ? m.ettolitriPerEttaro : '';
   if (tot) tot.value = m.ettolitriTotali != null ? m.ettolitriTotali : '';
+  const capacita = elMiscela('capacitaBotte');
+  if (capacita) {
+    const hl = capacitaBotteHlDaFonte(m);
+    capacita.value = hl != null ? hl : '';
+  }
   const prodotti = Array.isArray(m.prodotti) ? m.prodotti : [];
   puliscaCampiMiscela();
   const tbody = elMiscela('tbody');
@@ -911,9 +923,9 @@ function celleExtraMiscela(p) {
     ? '<option value="' + esc(avversita) + '" selected>' + esc(avversita) + '</option>'
     : '';
   return '<td>' + esc(nome) + ' <span class="lavoro-semaforo-pallino"></span><span class="lavoro-etichetta-meta-extra"></span></td>'
-    + '<td><select class="miscela-avversita-extra" data-avversita="' + esc(avversita) + '"><option value="">— da scegliere —</option>' + optAvversita + '</select></td>'
-    + '<td><input type="number" class="miscela-dose-extra" min="0" step="0.001" value="' + esc(p.dosePerEttaro != null ? p.dosePerEttaro : '') + '"></td>'
-    + '<td><span class="lavoro-dose-etichetta-extra"></span></td>'
+    + '<td class="miscela-cella-avversita"><select class="miscela-avversita-extra" data-avversita="' + esc(avversita) + '"><option value="">— da scegliere —</option>' + optAvversita + '</select></td>'
+    + '<td class="miscela-cella-dose"><input type="number" class="miscela-dose-extra" min="0" step="0.001" value="' + esc(p.dosePerEttaro != null ? p.dosePerEttaro : '') + '"></td>'
+    + '<td class="miscela-cella-etichetta"><span class="lavoro-dose-etichetta-extra"></span><span class="lavoro-dose-hl-extra"></span></td>'
     + '<td><button type="button" class="btn btn-sm btn-secondary btn-leggi-scheda">Leggi scheda</button> '
     + '<button type="button" class="btn btn-sm btn-danger miscela-togli">Togli</button></td>';
 }
@@ -958,10 +970,63 @@ export function aggiornaAnteprimaMiscelaDalForm() {
     return '';
   }
   const { ettari, attrezzo } = ettariEAttrezzoDalFormMiscela();
+  prefillCapacitaBotteDaAttrezzo(attrezzo);
   const miscela = componiMiscelaDalForm(ettari, attrezzo);
-  const testo = testoAnteprimaMiscela(miscela);
-  anteprima.textContent = testo;
-  return testo;
+  scriviRiepilogoMiscelaNelNodo(anteprima, miscela, { superficieHa: ettari });
+  aggiornaConcentrazioneRigheMiscela(miscela);
+  return testoAnteprimaMiscela(miscela);
+}
+
+function aggiornaConcentrazioneRigheMiscela(miscela) {
+  const acqua = miscela && miscela.ettolitriPerEttaro;
+  const prodotti = (miscela && miscela.prodotti) || [];
+  const extra = Array.from(document.querySelectorAll('#' + idMiscela('tbody') + ' tr[data-extra]'));
+  const offset = prodotti.length > extra.length ? prodotti.length - extra.length : 0;
+  extra.forEach((tr, index) => {
+    const cella = tr.querySelector('.lavoro-dose-hl-extra');
+    if (!cella) return;
+    const p = prodotti[index + offset] || null;
+    const conc = p ? concentrazioneMiscela({
+      doseHa: p.dosePerEttaro,
+      unita: p.unita,
+      acquaHlHa: acqua,
+      dosePerEttolitro: p.dosePerEttolitro,
+      unitaDosePerEttolitro: p.unitaDosePerEttolitro
+    }) : null;
+    cella.textContent = conc && acqua > 0 ? conc.testo : '';
+  });
+}
+
+export function prefillCapacitaBotteDaAttrezzo(attrezzo) {
+  const campo = elMiscela('capacitaBotte');
+  if (!campo) return;
+  if (campo.dataset.utente === '1' && String(campo.value || '').trim()) return;
+  const hl = capacitaBotteHlDaFonte(attrezzo);
+  if (hl != null) campo.value = String(hl);
+}
+
+export function bindCapacitaBotteLavoro() {
+  const campo = elMiscela('capacitaBotte');
+  if (campo && campo.dataset.botteBound !== '1') {
+    campo.dataset.botteBound = '1';
+    campo.addEventListener('input', () => {
+      campo.dataset.utente = '1';
+      aggiornaAnteprimaMiscelaDalForm();
+    });
+  }
+  const attrezzo = (typeof document !== 'undefined' && (
+    document.getElementById('lavoro-attrezzo') || document.getElementById('attivita-attrezzo')
+  )) || null;
+  if (attrezzo && attrezzo.dataset.botteBound !== '1') {
+    attrezzo.dataset.botteBound = '1';
+    attrezzo.addEventListener('change', () => {
+      const campoCap = elMiscela('capacitaBotte');
+      if (campoCap) delete campoCap.dataset.utente;
+      const { attrezzo: scelto } = ettariEAttrezzoDalFormMiscela();
+      prefillCapacitaBotteDaAttrezzo(scelto);
+      aggiornaAnteprimaMiscelaDalForm();
+    });
+  }
 }
 
 function testoNumeroMiscela(val) {
@@ -972,25 +1037,16 @@ function testoNumeroMiscela(val) {
 
 export function testoAnteprimaMiscela(miscela) {
   if (!miscela || !miscela.prodotti || !miscela.prodotti.length) return '';
-  const righe = miscela.prodotti.map((p) => {
-    const pezzi = [
-      p.nome,
-      'dose/ha ' + testoNumeroMiscela(p.dosePerEttaro),
-      'totale campo ' + testoNumeroMiscela(p.quantita) + (p.unita ? ' ' + p.unita : ''),
-      'dose/hl ' + testoNumeroMiscela(p.dosePerEttolitro)
-    ];
-    if (p.doseBottePiena != null) pezzi.push('botte piena ' + testoNumeroMiscela(p.doseBottePiena));
-    return pezzi.join(' · ');
-  });
-  let extra = 'Acqua ' + testoNumeroMiscela(miscela.ettolitriPerEttaro)
-    + ' hl/ha, totale ' + testoNumeroMiscela(miscela.ettolitriTotali) + ' hl.';
-  if (miscela.nomeAttrezzo && miscela.capacitaBotteQuintali) {
-    extra += ' ' + miscela.nomeAttrezzo + ', ' + testoNumeroMiscela(miscela.capacitaBotteQuintali) + ' quintali, botti: ' + testoNumeroMiscela(miscela.bottiPiene) + '.';
-    if (miscela.ultimaBotte) {
-      extra += ' Ultima botte parziale ' + testoNumeroMiscela(miscela.ultimaBotte.ettolitri) + ' hl.';
-    }
+  return testoRiepilogoMiscela(miscela, miscela.superficieHa);
+}
+
+export function scriviAnteprimaMiscela(nodo, miscela) {
+  if (!nodo) return '';
+  if (!miscela || !miscela.prodotti || !miscela.prodotti.length) {
+    nodo.innerHTML = '';
+    return '';
   }
-  return righe.join('\n') + '\n' + extra;
+  return scriviRiepilogoMiscelaNelNodo(nodo, miscela, { superficieHa: miscela.superficieHa });
 }
 
 export function avvisiMiscelaLavoro({ miscela, terrenoId, data, precedenti, prodottiAnagrafica, specie }) {
@@ -1027,6 +1083,7 @@ function puliscaCampiMiscela() {
   }
   scriviLegameSulNodo(nome, null);
   togliElencoSceltaScheda();
+  scriviEsitoLavoro('');
   nascondiSuggerimentiNome();
   ticketCercaScheda += 1;
   ticketApplicaScheda += 1;
@@ -1437,6 +1494,9 @@ export function attaccaLeggiSchedaLavoro() {
       if (!nodoHaLegameScheda(nomeCampo)) nomeCampo.removeAttribute('data-unita');
       if (timerSuggerimentiNome) clearTimeout(timerSuggerimentiNome);
       const testo = nomeCampo.value || '';
+      if (!String(testo).trim() && !(elMiscela('prodotto') && elMiscela('prodotto').value)) {
+        scriviEsitoLavoro('');
+      }
       timerSuggerimentiNome = setTimeout(() => {
         aggiornaSuggerimentiNome(testo);
       }, 180);
@@ -1517,12 +1577,14 @@ export function attaccaLeggiSchedaLavoro() {
 }
 
 export function installaMiscelaLavoro(opts = {}) {
+  bindCapacitaBotteLavoro();
   if (opts && opts.ids) usaFormMiscela(opts.ids);
   const form = elMiscela('form');
   if (!form || form.dataset.miscelaRegistro === '1') return;
   form.dataset.miscelaRegistro = '1';
   attaccaLeggiSchedaLavoro();
   bindAcquaCampiLavoro();
+  bindCapacitaBotteLavoro();
   const nota = elMiscela('nota');
   if (nota) nota.textContent = NOTA_REGISTRO_PRIVATO;
   form.addEventListener('change', (e) => {

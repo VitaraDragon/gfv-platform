@@ -100,6 +100,7 @@ export class TrattamentoVigneto extends Base {
     this.giorniCarenza = data.giorniCarenza !== undefined ? parseInt(data.giorniCarenza) : null;
     this.acquaEttolitriPerEttaro = numeroFinito(data.acquaEttolitriPerEttaro);
     this.acquaEttolitriTotali = numeroFinito(data.acquaEttolitriTotali);
+    this.capacitaBotteHl = numeroFinito(data.capacitaBotteHl != null ? data.capacitaBotteHl : data.capacitaBotteQuintali);
     this.specieUsata = data.specieUsata || null;
     this.dataRaccoltaMinima = data.dataRaccoltaMinima || null;
     

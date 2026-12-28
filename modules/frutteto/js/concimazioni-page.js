@@ -21,6 +21,7 @@ import {
     operatoreDaSalvareTrattamento
 } from '../../../shared/js/trattamenti-form-supporto.js';
 import { valoriEffettiviRigaRegistro } from '../../../shared/js/riga-registro-da-lavoro.js';
+import { titoloModaleRegistro, noteModaleDaLavoro } from '../../../shared/js/integra-modale-registro.js';
 
 try {
     await window.GFVStandaloneReady;
@@ -281,7 +282,7 @@ function renderProdottiTrattamento(rows, prodottiAnagrafica) {
                 </select>
                 <input type="text" class="prodotto-nome-altro" data-idx="${idx}" placeholder="Nome se Altro" value="${isAltro ? (r.prodotto || '').replace(/"/g, '&quot;') : ''}" style="margin-top: 4px; width: 100%; max-width: 180px; display: ${isAltro ? 'block' : 'none'};">
             </td>
-            <td style="padding: 6px 8px;"><input type="number" class="prodotto-dosaggio" data-idx="${idx}" min="0" step="0.001" value="${(r.dosaggio != null && Number.isFinite(Number(r.dosaggio))) ? r.dosaggio : ''}" style="width: 65px; max-width: 75px; box-sizing: border-box;"></td>
+            <td style="padding: 6px 8px;"><input type="number" class="prodotto-dosaggio" data-idx="${idx}" min="0" step="0.001" value="${(r.dosaggio != null && Number.isFinite(Number(r.dosaggio))) ? r.dosaggio : ''}" style="min-width: 5.75rem; width: 6.25rem; box-sizing: border-box; padding: 6px 8px;"></td>
             <td style="padding: 6px 8px;"><span class="prodotto-unita" data-idx="${idx}">${unita}</span></td>
             <td style="padding: 6px 8px;"><span class="prodotto-quantita" data-idx="${idx}"${grezzo !== '' ? ` data-valore="${grezzo}"` : ''}>${formatQuantita(qta, '', '-')}</span></td>
             <td style="padding: 6px 8px;"><input type="number" class="prodotto-costo" data-idx="${idx}" min="0" step="0.01" value="${(Number(costo) || 0).toFixed(2)}" style="width: 100px; min-width: 100px; box-sizing: border-box;" ${r.prodottoId && prezzoUnit ? 'readonly' : ''} title="${r.prodottoId ? 'Calcolato da anagrafica' : 'Inserisci manuale'}"></td>
@@ -1108,6 +1109,7 @@ async function openModalCompleta(idx) {
     const row = listRows[idx];
     if (!row) return;
     if (row.trattamento) { openModalEditRow(idx); return; }
+    const azioneApertura = valoriEffettiviRigaRegistro(row).azione;
     try {
         const svc = await import(resolvePath('../services/trattamenti-frutteto-service.js'));
         if (row.lavoroId) {
@@ -1118,7 +1120,10 @@ async function openModalCompleta(idx) {
         const found = row.lavoroId ? await svc.findTrattamentoByLavoroId(row.lavoroId) : await svc.findTrattamentoByAttivitaId(row.attivitaId);
         if (!found || found.fruttetoId !== row.fruttetoId) { showAlert('Intervento creato ma non trovato per questo frutteto', 'error'); await loadTrattamenti(); return; }
         row.trattamento = found.trattamento;
-        document.getElementById('modal-title').textContent = 'Completa dati concimazione';
+        document.getElementById('modal-title').textContent = titoloModaleRegistro({
+            azione: azioneApertura,
+            categoria: 'concimazione'
+        });
         setDatiBaseReadOnly(row.data, row.terrenoLabel, row.lavoroLabel);
         document.getElementById('trattamento-id').value = found.trattamentoId;
         document.getElementById('trattamento-frutteto-id').value = row.fruttetoId;
@@ -1145,6 +1150,7 @@ async function openModalCompleta(idx) {
             const { getLavoro } = await import(resolvePath('../../../core/services/lavori-service.js'));
             const lav = await getLavoro(row.lavoroId);
             lavoroRipresaDa = lav && lav.ripresaDaLavoroId ? lav.ripresaDaLavoroId : null;
+            document.getElementById('trattamento-note').value = noteModaleDaLavoro(t.note, lav);
         }
         const prosegueP = !!(t.prosegueDaTrattamentoId) || !!lavoroRipresaDa;
         document.getElementById('trattamento-prosegue-precedente').checked = prosegueP;
@@ -1221,7 +1227,11 @@ async function openModalEditRow(idx) {
     const t = row.trattamento;
     const fruttetoId = row.fruttetoId;
     const trattamentoId = t.id;
-    document.getElementById('modal-title').textContent = 'Modifica dati concimazione';
+    document.getElementById('modal-title').textContent = titoloModaleRegistro({
+        azione: 'modifica',
+        categoria: 'concimazione',
+        modifica: true
+    });
     setDatiBaseReadOnly(row.data, row.terrenoLabel, row.lavoroLabel);
     document.getElementById('trattamento-id').value = trattamentoId;
     document.getElementById('trattamento-frutteto-id').value = fruttetoId;
@@ -1246,6 +1256,7 @@ async function openModalEditRow(idx) {
     if (row.lavoroId) {
         const { getLavoro } = await import(resolvePath('../../../core/services/lavori-service.js'));
         const lavEd = await getLavoro(row.lavoroId);
+        document.getElementById('trattamento-note').value = noteModaleDaLavoro(t.note, lavEd);
         lavoroRipresaDaEd = lavEd && lavEd.ripresaDaLavoroId ? lavEd.ripresaDaLavoroId : null;
     }
     const prosegueEd = !!(t.prosegueDaTrattamentoId) || !!lavoroRipresaDaEd;
