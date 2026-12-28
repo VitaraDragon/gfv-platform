@@ -459,12 +459,12 @@ function htmlFonteEtichetta(voce) {
   const pag = voce.pagina != null ? 'da etichetta, pag. ' + voce.pagina : 'da etichetta';
   let html = '<span class="registro-blocco-fonte">';
   html += '<span class="registro-fonte-etichetta"> ' + esc(pag);
-  if (voce.citazione) {
-    html += ' <button type="button" class="btn btn-sm btn-secondary" data-mostra-frase="1">mostra frase</button>';
-  }
   html += '</span>';
   if (voce.citazione) {
-    html += '<span class="registro-citazione" hidden>«' + esc(voce.citazione) + '»</span>';
+    html += '<details class="registro-frase-etichetta" style="display:inline;margin-left:4px;">'
+      + '<summary data-mostra-frase="1" style="cursor:pointer;display:inline;color:#2E8B57;">ⓘ frase</summary>'
+      + '<span class="registro-citazione">«' + esc(voce.citazione) + '»</span>'
+      + '</details>';
   }
   html += '</span>';
   return html;
@@ -912,11 +912,10 @@ function aggiornaFonteCampo(input, bottone) {
     ? blocco
     : blocco.querySelector('.registro-fonte-etichetta');
   if (!riga) return;
-  const pulsante = riga.querySelector('[data-mostra-frase]');
+  const frase = blocco.querySelector('.registro-frase-etichetta');
   riga.textContent = ' ' + testoFonteCampo(bottone);
-  if (pulsante) {
-    riga.appendChild(document.createTextNode(' '));
-    riga.appendChild(pulsante);
+  if (frase) {
+    blocco.appendChild(frase);
   }
 }
 
@@ -982,6 +981,8 @@ function applicaVoceEtichetta(box, bottone, etichetta) {
 }
 
 function toggleFraseEtichetta(bottone) {
+  const details = bottone.closest && bottone.closest('details.registro-frase-etichetta');
+  if (details) return;
   const blocco = bottone.closest('.registro-blocco-fonte') || bottone.parentElement;
   const span = blocco && blocco.querySelector('.registro-citazione');
   if (!span) return;
@@ -989,7 +990,6 @@ function toggleFraseEtichetta(bottone) {
   span.hidden = !apri;
   span.style.display = apri ? 'block' : 'none';
   if (apri) span.style.fontStyle = 'italic';
-  bottone.textContent = apri ? 'nascondi frase' : 'mostra frase';
 }
 
 /** Clic sulle voci d'etichetta e su «mostra frase». Stesso comportamento in ogni modulo. */

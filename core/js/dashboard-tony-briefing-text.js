@@ -13,6 +13,7 @@ import {
     filtraGuastiPerGravitaEStato,
 } from '../../shared/js/filtro-guasti-tony.js';
 import { isProdottoSottoScortaONegativo } from '../../shared/js/prodotto-sotto-scorta.js';
+import { buildScadenze } from '../../modules/parco-macchine/services/scadenze-macchine-utils.js';
 const TIPI_FLOTTA = ['automezzo', 'veicolo', 'furgone'];
 
 function isTipoFlottaBriefing(tipo) {
@@ -239,71 +240,52 @@ export function buildScadenzeUrgentiBriefingFromMacchine(macchineDocsOrRows) {
     oggi.setHours(0, 0, 0, 0);
     const items = [];
     const seen = new Set();
-
-    (macchineDocsOrRows || []).forEach(function (row) {
+    const macchine = (macchineDocsOrRows || []).map(function (row) {
         const m = row && typeof row.data === 'function' ? row.data() : row;
-        if (!m) return;
-        const nome = String(m.nome || m.codice || row.id || 'Mezzo').trim() || 'Mezzo';
-        const keyBase = String(row.id || nome);
+        if (!m) return null;
+        return Object.assign({}, m, { id: m.id || row.id });
+    }).filter(Boolean);
 
-        if (m.prossimaManutenzione != null) {
-            const scadenza =
-                m.prossimaManutenzione.toDate && typeof m.prossimaManutenzione.toDate === 'function'
-                    ? m.prossimaManutenzione.toDate()
-                    : new Date(m.prossimaManutenzione);
-            if (!Number.isNaN(scadenza.getTime())) {
-                scadenza.setHours(0, 0, 0, 0);
-                const giorni = Math.ceil((scadenza - oggi) / (1000 * 60 * 60 * 24));
-                if (giorni < 0 || (giorni >= 0 && giorni <= 15)) {
-                    const label =
-                        giorni < 0
-                            ? nome + ' (manutenzione scaduta)'
-                            : nome + ' (manutenzione tra ' + giorni + ' giorni)';
-                    const key = keyBase + ':man';
-                    if (!seen.has(key)) {
-                        seen.add(key);
-                        items.push(label);
-                    }
-                }
-            }
+    buildScadenze(macchine, oggi).forEach(function (s) {
+        const nome = String(s.mezzo || 'Mezzo').trim() || 'Mezzo';
+        const key = String(s.macchinaId || nome) + ':' + String(s.campo || s.tipoScadenza);
+        if (seen.has(key)) return;
+        if (s.tipoValore === 'data') {
+            const scadenza = s.valoreLimite instanceof Date ? s.valoreLimite : new Date(s.valoreLimite);
+            if (Number.isNaN(scadenza.getTime())) return;
+            scadenza.setHours(0, 0, 0, 0);
+            const giorni = Math.ceil((scadenza - oggi) / (1000 * 60 * 60 * 24));
+            if (!(giorni < 0 || (giorni >= 0 && giorni <= 15))) return;
+            const tipo = String(s.tipoScadenza || 'scadenza').toLowerCase();
+            const label = giorni < 0
+                ? nome + ' (' + tipo + ' scaduta)'
+                : nome + ' (' + tipo + ' tra ' + giorni + ' giorni)';
+            seen.add(key);
+            items.push(label);
+            return;
         }
-
-        const flotta = isTipoFlottaBriefing(m.tipoMacchina || m.tipo);
-
-        if (flotta && m.kmProssimaManutenzione != null) {
-            const km = m.kmAttuali != null ? parseFloat(m.kmAttuali) : (m.kmIniziali != null ? parseFloat(m.kmIniziali) : 0);
-            const soglia = parseFloat(m.kmProssimaManutenzione);
-            if (Number.isFinite(soglia)) {
-                const rim = soglia - km;
-                if (rim <= 0 || rim < 500) {
-                    const label =
-                        rim <= 0
-                            ? nome + ' (tagliando km superato)'
-                            : nome + ' (tagliando tra ' + Math.round(rim).toLocaleString('it-IT') + ' km)';
-                    const key = keyBase + ':km';
-                    if (!seen.has(key)) {
-                        seen.add(key);
-                        items.push(label);
-                    }
-                }
-            }
-        } else if (!flotta && m.oreProssimaManutenzione != null) {
-            const ore = m.oreAttuali != null ? parseFloat(m.oreAttuali) : 0;
-            const soglia = parseFloat(m.oreProssimaManutenzione);
-            if (Number.isFinite(soglia)) {
-                const rim = soglia - ore;
-                if (rim <= 0 || rim < 15) {
-                    const label =
-                        rim <= 0
-                            ? nome + ' (ore manutenzione esaurite)'
-                            : nome + ' (ore manutenzione tra ' + Math.round(rim) + ' ore)';
-                    const key = keyBase + ':ore';
-                    if (!seen.has(key)) {
-                        seen.add(key);
-                        items.push(label);
-                    }
-                }
-            }
+        if (s.tipoValore === 'km') {
+            const km = s.contatoreAttuale != null ? parseFloat(s.contatoreAttuale) : 0;
+            const soglia = parseFloat(s.valoreLimite);
+            if (!Number.isFinite(soglia)) return;
+            const rim = soglia - km;
+            if (!(rim <= 0 || rim < 500)) return;
+            seen.add(key);
+            items.push(rim <= 0
+                ? nome + ' (tagliando km superato)'
+                : nome + ' (tagliando tra ' + Math.round(rim).toLocaleString('it-IT') + ' km)');
+            return;
+        }
+        if (s.tipoValore === 'ore') {
+            const ore = s.contatoreAttuale != null ? parseFloat(s.contatoreAttuale) : 0;
+            const soglia = parseFloat(s.valoreLimite);
+            if (!Number.isFinite(soglia)) return;
+            const rim = soglia - ore;
+            if (!(rim <= 0 || rim < 15)) return;
+            seen.add(key);
+            items.push(rim <= 0
+                ? nome + ' (ore manutenzione esaurite)'
+                : nome + ' (ore manutenzione tra ' + Math.round(rim) + ' ore)');
         }
     });
 

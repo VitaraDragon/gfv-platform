@@ -3537,6 +3537,15 @@ export async function completaLavoroRapido(
         if (patch.superficieTotaleLavorata != null) lavoro.superficieTotaleLavorata = patch.superficieTotaleLavorata;
         if (patch.superficieRimanente != null) lavoro.superficieRimanente = patch.superficieRimanente;
         if (patch.superficieRipresaHa != null) lavoro.superficieRipresaHa = patch.superficieRipresaHa;
+        try {
+            const { liberaMacchineDaLavoro } = await import('../../services/lavoro-macchine-lifecycle.js');
+            await liberaMacchineDaLavoro(
+                { id: lavoroId, macchinaId: lavoro.macchinaId, attrezzoId: lavoro.attrezzoId },
+                { tenantId: currentTenantId, lavoriList }
+            );
+        } catch (liberaErr) {
+            console.warn('[GESTIONE-LAVORI] Liberazione macchine dopo completamento rapido:', liberaErr);
+        }
         if (!scaricoAvvisato) showAlert('Lavoro completato.', 'success');
         if (loadLavoriCallback) await loadLavoriCallback();
         if (typeof window !== 'undefined' && typeof window.applyFilters === 'function') {

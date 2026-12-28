@@ -285,7 +285,12 @@ function rigaRegistro(riga, prodotto, nomiOperatori) {
     doseHa: dose,
     quantitaTotale: quantita,
     unita: conScheda ? unitaDi(prodotto) : '',
-    avversita: primoTesto(conScheda ? prodotto.avversita : '', riga.avversita),
+    avversita: primoTesto(
+      prodotto.avversita,
+      prodotto.avversitaPianificata,
+      riga.avversita,
+      riga.avversitaPianificata
+    ),
     operatore: etichettaOperatoreExport(riga.operatore, nomiOperatori),
     patentino: patentinoDi(riga),
     macchina: testo(riga.macchinaNome),

@@ -1389,7 +1389,7 @@ async function loadTrattamenti() {
         }
         const avvisiCell = cellaConformita.html;
         const foundColtura = colture.find(v => v.id === row[cfg.idKey]);
-        const azioni = ridotto ? '' : htmlAzioniRegistro(
+        const azioni = (ridotto || row.solaLetturaSenzaAnagrafica) ? '' : htmlAzioniRegistro(
             isRegistroSolaLettura({
                 registro: t || row,
                 terreno: row.terrenoStato ? { stato: row.terrenoStato } : null,
@@ -1400,7 +1400,9 @@ async function loadTrattamenti() {
                <button type="button" class="btn btn-danger btn-sm" data-delete-row="${idx}">Elimina</button>`
                 : `<button type="button" class="btn btn-success btn-sm" data-completa-row="${idx}">${escapeHtml(valori.etichettaAzione)}</button>`
         );
-        const colturaLabel = row[cfg.nomeKey] || (foundColtura ? cfg.optionLabel(foundColtura) : '') || row[cfg.idKey] || '-';
+        const colturaLabel = row.solaLetturaSenzaAnagrafica
+            ? (row.notaAnagraficaMancante || 'Manca l\'anagrafica: puoi solo consultare.')
+            : (row[cfg.nomeKey] || (foundColtura ? cfg.optionLabel(foundColtura) : '') || row[cfg.idKey] || '-');
         return `<tr class="${cellaConformita.rowClass}">
             <td>${formatDate(row.data)}</td>
             <td>${colturaLabel}</td>
@@ -1684,7 +1686,7 @@ async function apriModificaTrattamento(idx) {
         const lavEd = await getLavoro(row.lavoroId);
         lavoroRipresaDaEd = lavEd && lavEd.ripresaDaLavoroId ? lavEd.ripresaDaLavoroId : null;
         const campoNoteEd = document.getElementById('trattamento-note');
-        if (campoNoteEd) campoNoteEd.value = noteModaleDaLavoro(t.note, lavEd);
+        if (campoNoteEd) campoNoteEd.value = t.note || '';
         scriviCapacitaBotteNelFormTrattamento(
             await capacitaBotteHlPerAperturaTrattamento(t, lavEd)
         );

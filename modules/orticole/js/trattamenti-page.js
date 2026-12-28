@@ -808,7 +808,11 @@ async function compilaModuloTrattamento(row) {
     acquaEttolitriTotali: scheda.acquaEttolitriTotali
   });
   const noteCampo = document.getElementById('trattamento-note');
-  if (noteCampo) noteCampo.value = noteModaleDaLavoro(trattamento ? trattamento.note : '', lavoroScheda);
+  if (noteCampo) {
+    noteCampo.value = trattamento
+      ? (trattamento.note || '')
+      : noteModaleDaLavoro('', lavoroScheda);
+  }
   scriviCapacitaBotteNelFormTrattamento(
     await capacitaBotteHlPerAperturaTrattamento(trattamento, lavoroScheda)
   );

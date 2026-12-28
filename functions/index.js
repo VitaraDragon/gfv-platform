@@ -631,7 +631,7 @@ async function buildContextAziendaTier(tenantId, tierMax) {
     jobKeys.push("terreniRaw", "macchine", "prodotti", "guastiAperti");
     fetchJobs.push(
       getCollectionLight(tenantId, "terreni", ["nome", "podere", "coltura", "superficie", "tipoPossesso", "dataScadenzaAffitto", "clienteId", "tipoCampo", "stato"], 200),
-      getCollectionLight(tenantId, "macchine", ["nome", "tipoMacchina", "stato", "cavalli", "cavalliMinimiRichiesti", "prossimaRevisione", "prossimaAssicurazione"], 100),
+      getCollectionLight(tenantId, "macchine", ["nome", "tipoMacchina", "stato", "cavalli", "cavalliMinimiRichiesti", "prossimaRevisione", "prossimaAssicurazione", "prossimaManutenzione", "oreProssimaManutenzione", "oreAttuali", "kmProssimaManutenzione", "kmAttuali"], 100),
       getCollectionLight(tenantId, "prodotti", ["nome", "codice", "categoria", "unitaMisura", "scortaMinima", "sogliaMinima", "giacenza", "prezzoUnitario", "attivo"], 200),
       getGuastiAperti(tenantId, 50)
     );

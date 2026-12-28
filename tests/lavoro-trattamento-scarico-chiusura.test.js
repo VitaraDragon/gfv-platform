@@ -210,7 +210,7 @@ describe('scaricaMagazzinoSeTrattamentoChiuso', () => {
     });
     expect(esito.eseguito).toBe(false);
     expect(esito.skipped).toBe(true);
-    expect(esito.motivo).toBeTruthy();
+    expect(esito.motivo).toBe('nessun-prodotto-previsto');
     expect(syncScarichiMagazzinoTrattamento).not.toHaveBeenCalled();
   });
 

@@ -6,11 +6,12 @@
 
 import { formattaQuantitaIt } from '../../shared/js/formato-quantita.js';
 
-const MOTIVI_SENZA_AVVISO = new Set([
+export const MOTIVI_SENZA_AVVISO = new Set([
   'gia-scaricato',
   'lavoro-mancante',
   'non-trattamento',
-  'niente-superficie-eseguita'
+  'niente-superficie-eseguita',
+  'nessun-prodotto-previsto'
 ]);
 
 /**

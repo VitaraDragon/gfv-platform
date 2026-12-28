@@ -83,13 +83,19 @@ export function arrotonda(value, decimals = 2) {
 
 /**
  * Ettari del trattamento: quelli lavorati davvero sul lavoro, se ci sono, altrimenti l'anagrafe del terreno.
- * Non arrotonda: le quantità si calcolano sul valore pieno, i 2 decimali sono solo da mostrare o salvare.
+ * Arrotonda a 2 decimali. Se il poligono copre il 100% entro ±1%, usa la superficie del terreno.
  */
 export function superficieRealeLavoro(lavoro, terreno) {
   const lavorata = numeroFinito(lavoro && lavoro.superficieTotaleLavorata);
-  if (lavorata != null && lavorata > 0) return lavorata;
   const anagrafe = numeroFinito(terreno && terreno.superficie);
-  return anagrafe != null && anagrafe > 0 ? anagrafe : null;
+  if (lavorata != null && lavorata > 0) {
+    if (anagrafe != null && anagrafe > 0) {
+      const scarto = Math.abs(lavorata - anagrafe) / anagrafe;
+      if (scarto <= 0.01) return arrotonda(anagrafe, 2);
+    }
+    return arrotonda(lavorata, 2);
+  }
+  return anagrafe != null && anagrafe > 0 ? arrotonda(anagrafe, 2) : null;
 }
 
 /**
@@ -395,7 +401,15 @@ export function messaggioDoseFuoriRiga(riga, anagrafica, scheda) {
 }
 
 export function rigaHaConferma(riga) {
-  return !!(riga && (riga.confermatoIl || riga.avversita));
+  if (!riga) return false;
+  if (riga.confermatoIl) return true;
+  if (!riga.avversita) return false;
+  const numero = String(
+    riga.numeroRegistrazioneLetto
+    || (riga.riferimentoRiga && riga.riferimentoRiga.numeroRegistrazione)
+    || ''
+  ).trim();
+  return !!numero;
 }
 
 export function trattamentoHaConferma(trattamento) {
@@ -599,11 +613,12 @@ export function righeTrattamentoDaMiscela(miscela, superficieHa) {
     const pianificata = String(p.avversitaPianificata || p.avversita || '').trim();
     if (pianificata) riga.avversitaPianificata = pianificata;
     applicaLegameProposto(riga, p);
-    // Scelta dalla scheda etichetta (c'è il numero): è già confermata, non va richiesta di nuovo.
-    if (pianificata && riga.numeroRegistrazioneLetto) {
+    if (pianificata) {
       riga.avversita = pianificata;
-      const coltura = riga.riferimentoRiga && riga.riferimentoRiga.colturaScheda;
-      if (coltura) riga.specieUsata = coltura;
+      if (riga.numeroRegistrazioneLetto) {
+        const coltura = riga.riferimentoRiga && riga.riferimentoRiga.colturaScheda;
+        if (coltura) riga.specieUsata = coltura;
+      }
     }
     if (prodotti.some((r) => stessoProdotto(r, riga))) return;
     prodotti.push(riga);
