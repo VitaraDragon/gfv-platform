@@ -33,10 +33,15 @@ import {
   progressoDaSuperficieSvolta,
   validateSuperficieGiaSvolta
 } from './lavoro-sospensione.js';
-import { quotaEttariRipresa } from './lavoro-ripresa-criteri.js';
+import {
+  quotaEttariRipresa,
+  costruisciNoteRipresa,
+  mappaPadriConRipresa,
+  calcolaProgressoSuperficieLavoro
+} from './lavoro-ripresa-criteri.js';
 import { provaLockRepair, rilasciaLockRepair } from './chiusura-lavoro-lock.js';
 
-export { quotaEttariRipresa };
+export { quotaEttariRipresa, costruisciNoteRipresa, mappaPadriConRipresa, calcolaProgressoSuperficieLavoro };
 
 export {
   countRelatedLavoroData,
@@ -985,6 +990,12 @@ export async function creaLavoroRipresa(lavoroSospesoId, options = {}) {
   if (prev.ripresaDaLavoroId) {
     throw new Error('Usa il lavoro originale sospeso, non un lavoro di ripresa');
   }
+  const padreId = normalizeLavoroFirestoreId(lavoroSospesoId) || lavoroSospesoId;
+  const lavoriTenant = await getCollectionData(COLLECTION_NAME, { tenantId });
+  const padriConRipresa = mappaPadriConRipresa(lavoriTenant);
+  if (padriConRipresa.has(String(padreId)) || padriConRipresa.has(String(lavoroSospesoId))) {
+    throw new Error('Esiste già un lavoro di ripresa collegato a questo lavoro');
+  }
   if (prev.macchinaId || prev.attrezzoId) {
     const { liberaMacchineDaLavoro } = await import('./lavoro-macchine-lifecycle.js');
     await liberaMacchineDaLavoro(
@@ -994,11 +1005,7 @@ export async function creaLavoroRipresa(lavoroSospesoId, options = {}) {
   }
   const radiceId = prev.lavoroRadiceId || lavoroSospesoId;
   const nomeBase = (prev.nome || 'Lavoro').replace(/\s*\(ripresa\)\s*$/i, '').trim();
-  const noteRipresa = [
-    `Ripresa da lavoro sospeso (${lavoroSospesoId}).`,
-    prev.sospensioneCausa ? `Motivo sospensione: ${prev.sospensioneCausa}.` : '',
-    prev.note || ''
-  ].filter(Boolean).join(' ');
+  const noteRipresa = costruisciNoteRipresa({ ...prev, id: lavoroSospesoId });
 
   let dataInizioRipresa = options.dataInizio != null ? options.dataInizio : new Date();
   if (typeof dataInizioRipresa === 'string') {

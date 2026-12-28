@@ -1,3 +1,8 @@
+:root,
+body.field-mobile-shell {
+    --gfv-mobile-bottom-offset: 64px;
+}
+
 .field-mobile-shell {
     min-height: 100vh;
     background: linear-gradient(180deg, #e8f5e9 0%, #f4f7f6 28%, #f4f7f6 100%);
@@ -294,7 +299,7 @@ button.field-options-link {
     -webkit-overflow-scrolling: touch;
     max-height: calc(100dvh - 180px);
     padding: 10px;
-    padding-bottom: 72px; /* spazio sopra nav/Tony così lista comunicazioni non resta tagliata */
+    padding-bottom: calc(136px + env(safe-area-inset-bottom, 0px)); /* nav + FAB Tony: l'ultimo contenuto a destra resta sopra il pallino */
 }
 
 .slide-body-brand {

@@ -20,6 +20,11 @@ import {
   isOraRifiutata,
   oraInPeriodoIso
 } from './statistiche-ore-report.js';
+import {
+  isLavoroSquadra,
+  isOraDelCaposquadraSuLavoroSquadra,
+  testoOreDaValidareAziendali
+} from '../services/manodopera-ore-validazione-scope.js';
 
 const MESI_IT_BREVI = [
   'Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu',
@@ -324,6 +329,7 @@ export function calcolaBloccoManodoperaAnnata(input) {
     ? { isoFrom: periodo.isoFrom, isoTo: periodo.isoTo }
     : boundsIsoAnnata(annoNum);
   let oreDaValidare = 0;
+  let oreInAttesaCapisquadra = 0;
   /** Validate + da_validare operative (no sola lettura, no CT) → stesso perimetro KPI/tipo/top */
   const oreAnnoPerOperai = [];
   /** Solo validate aziendali → media mese e serie mensile allineate al KPI */
@@ -347,6 +353,9 @@ export function calcolaBloccoManodoperaAnnata(input) {
       if (lav && isSolaLettura(lav, terreno)) continue;
       const oreNette = typeof ora.oreNette === 'number' && Number.isFinite(ora.oreNette) ? ora.oreNette : 0;
       oreDaValidare += oreNette;
+      if (lav && isLavoroSquadra(lav) && !isOraDelCaposquadraSuLavoroSquadra(ora, lav)) {
+        oreInAttesaCapisquadra += oreNette;
+      }
       oreAnnoPerOperai.push(ora);
     }
   }
@@ -394,6 +403,12 @@ export function calcolaBloccoManodoperaAnnata(input) {
     periodo: periodo || null,
     oreValidateAnno,
     oreDaValidare,
+    oreInAttesaCapisquadra,
+    testoOreDaValidare: testoOreDaValidareAziendali({
+      oreTotaliAziendali: oreDaValidare,
+      oreInAttesaCapisquadra,
+      oreCodaManager: Math.max(0, oreDaValidare - oreInAttesaCapisquadra)
+    }),
     lavoriAttiviAnno: lavoriStats.attivi,
     lavoriCompletatiAnno: lavoriStats.completati,
     lavoriAnnullatiAnno: lavoriStats.annullati,

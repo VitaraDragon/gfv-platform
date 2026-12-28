@@ -49,6 +49,17 @@ describe('calcolaStatoProgresso, oggi 21/10/2026', () => {
         alle(13, 48);
         expect(calcolaStatoProgresso({ dataInizio: giorno(2026, 10, 22), durataPrevista: 1 }, TERRENO)).toBe(null);
     });
+
+    it('sospeso, rinviato, assenza, annullato e completato non mostrano la tabella di marcia', () => {
+        alle(13, 48);
+        const base = { dataInizio: giorno(2026, 10, 21), durataPrevista: 1 };
+        expect(calcolaStatoProgresso({ ...base, stato: 'sospeso' }, TERRENO)).toBe(null);
+        expect(calcolaStatoProgresso({ ...base, stato: 'sospeso', sospensioneCausa: 'Maltempo' }, TERRENO)).toBe(null);
+        expect(calcolaStatoProgresso({ ...base, stato: 'sospeso_assenza' }, TERRENO)).toBe(null);
+        expect(calcolaStatoProgresso({ ...base, stato: 'in_standby' }, TERRENO)).toBe(null);
+        expect(calcolaStatoProgresso({ ...base, stato: 'annullato' }, TERRENO)).toBe(null);
+        expect(calcolaStatoProgresso({ ...base, stato: 'completato' }, TERRENO)).toBe(null);
+    });
 });
 
 describe('stessa formula in tutte le copie', () => {

@@ -76,7 +76,7 @@ describe('colonne registro UE/AGEA', () => {
     expect(ids).toEqual([
       'prodotto', 'numeroRegistrazione', 'data', 'ora', 'appezzamento', 'coltura', 'codiceColtura',
       'bbch', 'superficieHa', 'doseHa', 'quantitaTotale', 'unita', 'avversita', 'operatore',
-      'patentino', 'macchina', 'controlloFunzionale', 'giorniCarenza'
+      'patentino', 'macchina', 'controlloFunzionale', 'giorniCarenza', 'note'
     ]);
     const righe = righeExportRegistroUe([rigaProdotto({
       prodotti: [

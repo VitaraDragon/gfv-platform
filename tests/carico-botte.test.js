@@ -140,6 +140,13 @@ describe('riquadro Totale per il campo', () => {
     expect(html).toContain('2,188 kg');
     expect(html).toContain('Carico botte');
     expect(html).toContain('2 botti piene da 4 hl');
+    expect(html).toMatch(/Dose scelta:.* · Concentrazione:/);
+  });
+
+  it('arrotonda g/hl e ml/hl a un decimale in visualizzazione', () => {
+    expect(concentrazioneMiscela({ doseHa: 1, unita: 'kg', acquaHlHa: 3 }).testo).toBe('333,3 g/hl');
+    expect(concentrazioneMiscela({ doseHa: 0.48, unita: 'L', acquaHlHa: 10 }).testo).toBe('48 ml/hl');
+    expect(concentrazioneMiscela({ doseHa: 1, unita: 'kg', acquaHlHa: 3 }).valore).toBeCloseTo(333.333, 3);
   });
 });
 

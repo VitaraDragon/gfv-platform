@@ -301,6 +301,53 @@ describe('applyScaricoMagazzinoUi — checkbox derivato dai movimenti', () => {
     await applyScaricoMagazzinoUi({ magazzinoMovimentoIds: ['x'] }, { hasMagazzinoModule: false, doc });
     expect(doc.els['trattamento-scarico-magazzino-group'].style.display).toBe('none');
   });
+
+  it('record da lavoro già scaricato: checkbox selezionata e disabilitata', async () => {
+    await sync();
+    const doc = fakeDoc();
+    doc.els['trattamento-registra-scarico-magazzino'].disabled = false;
+    await applyScaricoMagazzinoUi(
+      { magazzinoMovimentoIds: [idMov('p1')], lavoroId: 'lav-1' },
+      { hasMagazzinoModule: true, doc }
+    );
+    expect(doc.els['trattamento-registra-scarico-magazzino'].checked).toBe(true);
+    expect(doc.els['trattamento-registra-scarico-magazzino'].disabled).toBe(true);
+    expect(doc.els['trattamento-scarico-magazzino-nota'].textContent).toMatch(/Scarico già registrato alla chiusura del lavoro/);
+  });
+
+  it('scarico da lavoro stornato: nota di storno e checkbox sbloccata', async () => {
+    const doc = fakeDoc();
+    doc.els['trattamento-registra-scarico-magazzino'].disabled = true;
+    await applyScaricoMagazzinoUi(
+      { magazzinoMovimentoIds: ['sparito'], lavoroId: 'lav-1' },
+      { hasMagazzinoModule: true, doc }
+    );
+    expect(doc.els['trattamento-registra-scarico-magazzino'].checked).toBe(false);
+    expect(doc.els['trattamento-registra-scarico-magazzino'].disabled).toBe(false);
+    expect(doc.els['trattamento-scarico-magazzino-nota'].textContent).toBe('Scarico stornato da Movimenti');
+  });
+});
+
+describe('Modifica scheda con scarico già fatto alla chiusura lavoro', () => {
+  it('conserva gli ID trattamento_lavoro_ senza doppio scarico né cancellazione', async () => {
+    const idLavoro = 'trattamento_lavoro_t1_lav-1_p1';
+    store.set(`movimentiMagazzino/${idLavoro}`, {
+      tipo: 'uscita',
+      prodottoId: 'p1',
+      quantita: 2,
+      lavoroId: 'lav-1',
+      giacenzaApplicata: true
+    });
+    store.set('prodotti/p1', { nome: 'Rame', unitaMisura: 'kg', giacenza: 98 });
+    const out = await sync({
+      lavoroId: 'lav-1',
+      previousMovimentoIds: [idLavoro]
+    });
+    expect(out.movimentoIds).toEqual([idLavoro]);
+    expect(store.has(`movimentiMagazzino/${idLavoro}`)).toBe(true);
+    expect(store.has(`movimentiMagazzino/${idMov('p1')}`)).toBe(false);
+    expect(giacenza('p1')).toBe(98);
+  });
 });
 
 describe('eliminazione da Movimenti → aggiorna il trattamento', () => {

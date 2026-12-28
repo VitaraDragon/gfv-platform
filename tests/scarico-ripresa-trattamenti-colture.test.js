@@ -513,17 +513,16 @@ describe('matrice colture × categorie × rami', () => {
 });
 
 describe('lista ripresa e aggregazione', () => {
-  it('ripresa appena creata mostra la quota anche senza terreni', () => {
+  it('ripresa appena creata mostra 0 sulla quota, non la superficie piena', () => {
     const ripresa = {
       ripresaDaLavoroId: 'padre',
       superficieRipresaHa: 1,
       superficieRimanente: 1,
       superficieTotaleLavorata: 0
     };
-    expect(ettariLavoratiListaLavoro(ripresa)).toBe(1);
-    expect(testoProgressoEttariLista(ripresa, 0)).toMatch(/1/);
+    expect(ettariLavoratiListaLavoro(ripresa, 1.85)).toBe(0);
+    expect(testoProgressoEttariLista(ripresa, 1.85)).toMatch(/0 \/ 1 ha/);
     expect(testoProgressoEttariLista(ripresa, 1.85)).not.toMatch(/0 \/ 1,85/);
-    expect(testoProgressoEttariLista(ripresa, 1.85)).not.toMatch(/0,00 \/ 1,85/);
   });
 
   it('aggregaRigheProdotto segnala le righe scartate e legge la virgola', () => {

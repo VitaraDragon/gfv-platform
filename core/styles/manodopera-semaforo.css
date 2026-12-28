@@ -275,6 +275,14 @@ tr.gfv-row-alert--yellow,
   white-space: nowrap;
 }
 
+.gfv-totale-campo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 13px;
+  color: #445;
+}
+
 .gfv-carico-botte-prodotti li {
   display: flex;
   justify-content: space-between;

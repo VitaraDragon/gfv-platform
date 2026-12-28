@@ -3176,6 +3176,14 @@
         }
 
         function openRipresaLavoroModal(lavoroId) {
+            const lista = (typeof window !== 'undefined' && Array.isArray(window.__tonyLavoriListaCompleta))
+                ? window.__tonyLavoriListaCompleta
+                : (lavoriState.lavoriList || []);
+            const giaRipresa = lista.some((lav) => lav && String(lav.ripresaDaLavoroId || '') === String(lavoroId) && lav.stato !== 'annullato');
+            if (giaRipresa) {
+                showAlertUtil('Esiste già un lavoro di ripresa collegato a questo lavoro.', 'info');
+                return;
+            }
             ripresaLavoroPendingId = lavoroId;
             const input = document.getElementById('ripresa-data-inizio');
             if (input) {
