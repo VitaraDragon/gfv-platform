@@ -211,14 +211,18 @@ function gravitaGuasto(guasto) {
  * @param {string} mezzoId
  * @returns {string}
  */
-export function statoMacchinaMostrato(statoSalvato, guasti, mezzoId) {
+export function statoMacchinaMostrato(statoSalvato, guasti, mezzoId, lavoriInCorso) {
   const attuale = normalizzaStatoMacchina(statoSalvato);
   if (attuale === 'dismesso') return 'dismesso';
+  const lavoriForniti = Array.isArray(lavoriInCorso);
+  const impegnato = lavoriForniti ? mezzoImpegnatoDaLavoriInCorso(mezzoId, lavoriInCorso) : null;
   const daGuasti = statoDaGuastiAttiviResidui(guasti, mezzoId);
   if (daGuasti) {
     if (attuale === 'guasto' || daGuasti === 'guasto') return 'guasto';
+    if (lavoriForniti && !impegnato && daGuasti === 'guasto-lavoro-in-corso') return 'guasto';
     return daGuasti;
   }
+  if (lavoriForniti && attuale === 'in_uso' && !impegnato) return 'disponibile';
   return attuale || String(statoSalvato == null ? '' : statoSalvato);
 }
 

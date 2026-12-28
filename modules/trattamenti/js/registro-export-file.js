@@ -8,6 +8,7 @@
 import { aziendaDaTenant } from '../../../shared/js/registro-trattamenti.js';
 import { formatEttari } from '../../../shared/js/formato-importi.js';
 import { risolviNomeUtente, risolviNomiOperatoriExport } from '../../../shared/js/registro-operatore.js';
+import { pulisciNoteDaIdTecnici } from '../../../shared/js/note-agricole.js';
 import {
   dataLetturaRighe,
   operatoriGrezziExport,
@@ -700,7 +701,7 @@ export function righeRegistroDaListaColtura(listRows, opzioni = {}) {
       macchinaNome: testo(t.macchinaNome),
       prodotti,
       superficieTrattata: t.superficieTrattata != null ? t.superficieTrattata : null,
-      note: testo(t.note),
+      note: pulisciNoteDaIdTecnici(testo(t.note)),
       giorniCarenza: t.giorniCarenza != null ? t.giorniCarenza : null,
       fase3
     });
@@ -899,6 +900,8 @@ export async function scaricaQuadernoCompletoExcel(quaderno, meta) {
       righe: foglio.righe,
       chiusura: []
     });
+    const headerRowExcel = (preambolo.length ? preambolo.length + 1 : 0) + 1;
+    applicaNumFmtQuadernoExcel(ws, foglio.colonne, headerRowExcel, (foglio.righe || []).length);
     (foglio.tabelleExtra || []).forEach((extra) => {
       ws.addRow([extra.titolo]).font = { bold: true, size: 11 };
       if (extra.nota) ws.addRow([extra.nota]);
@@ -918,21 +921,62 @@ export async function scaricaQuadernoCompletoExcel(quaderno, meta) {
   await scaricaWorkbook(wb, (meta && meta.nomeFile) || 'quaderno-di-campagna');
 }
 
-/** Colonne in ettari: nel PDF del quaderno con la virgola («3,841»), in Excel restano numeri. */
-const COLONNE_PDF_ETTARI = Object.freeze(['superficieHa']);
+/** Colonne numeriche del quaderno: PDF e testi in italiano, Excel con formato numero. */
+const COLONNE_PDF_NUMERICHE = Object.freeze([
+  'superficieHa', 'quantita', 'quantitaTotale', 'doseHa', 'volume', 'ore',
+  'titoloN', 'titoloP2O5', 'titoloK2O', 'kgN', 'kgNHa', 'kgP2O5Ha', 'kgK2OHa',
+  'iniziale', 'carichi', 'scarichi', 'finale'
+]);
+
+const formatoNumeroQuadernoIt = new Intl.NumberFormat('it-IT', {
+  maximumFractionDigits: 4
+});
+
+function testoNumeroQuaderno(value, colonnaId) {
+  if (colonnaId === 'superficieHa') return formatEttari(value);
+  return formatoNumeroQuadernoIt.format(value);
+}
 
 /**
- * Righe per il PDF del quaderno: le superfici numeriche diventano testo italiano.
+ * Righe per il PDF del quaderno: quantità, superfici e dosi diventano testo italiano.
  * @param {Array<{ id: string }>} colonne
  * @param {Array<Array<*>>} righe
  * @returns {Array<Array<*>>}
  */
 export function righePdfQuaderno(colonne, righe) {
-  const ettari = (colonne || []).map((c) => COLONNE_PDF_ETTARI.includes(c && c.id));
-  if (!ettari.some(Boolean)) return righe || [];
+  const numeriche = (colonne || []).map((c) => COLONNE_PDF_NUMERICHE.includes(c && c.id));
+  if (!numeriche.some(Boolean)) {
+    return (righe || []).map((riga) => (riga || []).map((cella) => (
+      typeof cella === 'number' && Number.isFinite(cella) ? formatoNumeroQuadernoIt.format(cella) : cella
+    )));
+  }
   return (righe || []).map((riga) => (riga || []).map((cella, i) => (
-    ettari[i] && typeof cella === 'number' && Number.isFinite(cella) ? formatEttari(cella) : cella
+    typeof cella === 'number' && Number.isFinite(cella)
+      ? (numeriche[i] || true ? testoNumeroQuaderno(cella, (colonne[i] && colonne[i].id) || '') : cella)
+      : cella
   )));
+}
+
+export const NUMFMT_EXCEL_QUADERNO = '#,##0.00##';
+
+/**
+ * Formato numerico Excel sulle colonne quantità/superficie/dose, lasciando il valore numerico.
+ * @param {object} ws
+ * @param {Array<{ id: string }>} colonne
+ * @param {number} headerRow
+ * @param {number} dataCount
+ */
+export function applicaNumFmtQuadernoExcel(ws, colonne, headerRow, dataCount) {
+  if (!ws || !Array.isArray(colonne)) return;
+  colonne.forEach((colonna, idx) => {
+    if (!colonna || !COLONNE_PDF_NUMERICHE.includes(colonna.id)) return;
+    for (let i = 0; i < dataCount; i += 1) {
+      const cell = ws.getRow(headerRow + 1 + i).getCell(idx + 1);
+      if (typeof cell.value === 'number' && Number.isFinite(cell.value)) {
+        cell.numFmt = NUMFMT_EXCEL_QUADERNO;
+      }
+    }
+  });
 }
 
 /**
@@ -959,7 +1003,8 @@ export async function scaricaQuadernoCompletoPdf(quaderno, meta) {
       disegno.scriviRighe(extra.titolo, 10, true);
       if (extra.nota) disegno.scriviRighe(extra.nota, 9, false);
       disegno.avanza(1);
-      disegno.tabella(disegno.layoutTabella(extra.intestazioni, extra.righe, extra.colonne, true), extra.righe);
+      const extraRighe = righePdfQuaderno(extra.colonne, extra.righe);
+      disegno.tabella(disegno.layoutTabella(extra.intestazioni, extraRighe, extra.colonne, true), extraRighe);
     });
     if ((foglio.chiusura || []).length) {
       disegno.avanza(3);

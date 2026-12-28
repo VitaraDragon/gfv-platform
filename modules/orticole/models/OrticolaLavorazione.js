@@ -8,6 +8,7 @@
 import { TIPI_LAVORO_PREDEFINITI } from '../../../core/config/app-catalog-seed-data.js';
 import { etichettaTerrenoStorico } from '../../../shared/js/terreno-archivio.js';
 import { defaultCampagnaLabel } from './OrticolaCampagna.js';
+import { isLavoroEseguitoPerRegistro } from '../../../shared/js/riga-registro-da-lavoro.js';
 
 export const SOTTOCATEGORIA_LAVORAZIONE_CAMPO_APERTO = 'lavorazione_terreno_generale';
 
@@ -101,7 +102,7 @@ export function selezionaLavorazioniCollegate(input = {}) {
 
   if (includeLavori) {
     (input.lavori || []).forEach((lavoro) => {
-      if (!lavoro || lavoro.stato === 'annullato') return;
+      if (!lavoro || !isLavoroEseguitoPerRegistro(lavoro)) return;
       const terrenoId = String(lavoro.terrenoId || '');
       if (!terrenoIds.has(terrenoId)) return;
       const tipo = String(lavoro.tipoLavoro || '').trim();

@@ -10,6 +10,7 @@ import { dataExportRegistro, numeroExportRegistro } from '../../../shared/js/reg
 import { etichettaOperatoreExport } from '../../../shared/js/registro-operatore.js';
 import { testoAttribuzioneOpenData } from '../../../shared/js/registro-trattamenti-fonte.js';
 import { eRecordFertilizzante } from './registro-unico.js';
+import { pulisciNoteDaIdTecnici } from '../../../shared/js/note-agricole.js';
 
 export const NOTA_EXPORT_PRIVATO = 'Registro privato. GFV non invia nulla al SIAN.';
 
@@ -177,7 +178,7 @@ function campiBaseDi(riga) {
       t && t.prodottiUsatiTesto
     ),
     macchina: primoTesto(t && t.macchinaNome, riga.macchinaNome),
-    note: primoTesto(t && t.note, riga.note)
+    note: pulisciNoteDaIdTecnici(primoTesto(t && t.note, riga.note))
   };
 }
 
@@ -190,7 +191,7 @@ function rigaBase(campi, nomiOperatori) {
     operatore: etichettaOperatoreExport(campi.operatore, nomiOperatori),
     prodottiUsati: campi.prodottiUsati || '',
     macchina: campi.macchina || '',
-    note: campi.note || ''
+    note: pulisciNoteDaIdTecnici(campi.note || '')
   };
 }
 
@@ -298,7 +299,7 @@ function rigaRegistro(riga, prodotto, nomiOperatori) {
     giorniCarenza: conScheda
       ? carenzaValida(prodotto.giorniCarenzaConfermata != null ? prodotto.giorniCarenzaConfermata : riga.giorniCarenza)
       : '',
-    note: testo(riga.note)
+    note: pulisciNoteDaIdTecnici(testo(riga.note))
   };
 }
 

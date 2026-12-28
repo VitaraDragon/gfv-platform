@@ -343,6 +343,7 @@ import { escapeHtml } from '../../../core/js/gfv-page-utils.js';
             }
 
             const { isGuastoAttivo } = await import('../../../core/services/guasto-stati.js');
+            const { statoMacchinaMostrato } = await import('../../../core/services/guasto-ripristino.js');
             const firebaseService = await import('../../../core/services/firebase-service.js');
             const { getAuthInstance, getDb, getDoc, doc } = firebaseService;
             const { getCurrentTenantId, getCurrentTenant, setCurrentTenantId, initializeTenantService } = await import('../../../core/services/tenant-service.js');
@@ -359,16 +360,17 @@ import { escapeHtml } from '../../../core/js/gfv-page-utils.js';
                 if (el) el.innerHTML = html;
             }
 
-            function renderDashboard(macchine, guasti) {
+            function renderDashboard(macchine, guasti, lavoriInCorso) {
                 const list = (macchine || []);
+                const statoDi = (m) => statoMacchinaMostrato(m && m.stato, guasti, m && m.id, lavoriInCorso);
                 const trattori = list.filter(m => (m.tipoMacchina || m.tipo || '').toLowerCase() === 'trattore');
                 const attrezzi = list.filter(m => (m.tipoMacchina || m.tipo || '').toLowerCase() === 'attrezzo');
                 const tipiFlotta = ['automezzo', 'veicolo', 'furgone'];
                 const flotta = list.filter(m => {
                     const tipo = (m.tipoMacchina || m.tipo || '').toLowerCase();
-                    return tipo && tipiFlotta.includes(tipo) && (m.stato || '').toLowerCase() !== 'dismesso';
+                    return tipo && tipiFlotta.includes(tipo) && statoDi(m) !== 'dismesso';
                 });
-                const inManutenzione = list.filter(m => (m.stato || '').toLowerCase() === 'in_manutenzione');
+                const inManutenzione = list.filter(m => statoDi(m) === 'in_manutenzione');
                 const scadenzeCount = scadenzeEntro30Giorni(list).length;
                 const guastiAperti = (guasti || []).filter(g => isGuastoAttivo(g && g.stato));
 
@@ -458,7 +460,12 @@ import { escapeHtml } from '../../../core/js/gfv-page-utils.js';
                     const macchine = await getAllMacchine({ soloAttive: false });
                     const guastiRaw = await getCollectionData('guasti', { tenantId });
                     const guasti = (guastiRaw || []).map(g => ({ ...g, stato: (g.stato || 'in-attesa').toLowerCase() }));
-                    renderDashboard(macchine, guasti);
+                    let lavoriInCorso = [];
+                    try {
+                        const lavoriRaw = await getCollectionData('lavori', { tenantId });
+                        lavoriInCorso = (lavoriRaw || []).filter((l) => String((l && l.stato) || '').toLowerCase() === 'in_corso');
+                    } catch (_) { lavoriInCorso = []; }
+                    renderDashboard(macchine, guasti, lavoriInCorso);
 
                     // §15.6 hub entry Parco macchine
                     try {

@@ -14,7 +14,7 @@ import { dataIsoLavorazione, isLavorazioneDiFilare } from './OrticolaLavorazione
 import { cicliAttiviPerTerrenoData, defaultCampagnaLabel } from './OrticolaCampagna.js';
 import { intervalloCampagna } from './OrticolaSpese.js';
 import { TIPI_LAVORO_PREDEFINITI } from '../../../core/config/app-catalog-seed-data.js';
-import { campiLavoroPerRigaRegistro } from '../../../shared/js/riga-registro-da-lavoro.js';
+import { campiLavoroPerRigaRegistro, lavoroAmmessoInVistaEseguita } from '../../../shared/js/riga-registro-da-lavoro.js';
 
 export const TRATTAMENTO_UNITA = ['kg/ha', 'l/ha', 'kg', 'l'];
 
@@ -242,14 +242,15 @@ export function selezionaRigheTrattamento(input = {}) {
 
   if (includeLavori) {
     (input.lavori || []).forEach((lavoro) => {
-      if (!lavoro || lavoro.stato === 'annullato') return;
+      if (!lavoro) return;
+      const trattamento = byLavoro.get(String(lavoro.id)) || null;
+      if (!lavoroAmmessoInVistaEseguita(lavoro, !!trattamento)) return;
       const terrenoId = String(lavoro.terrenoId || '');
       if (!terrenoIds.has(terrenoId)) return;
       const tipo = String(lavoro.tipoLavoro || '').trim();
       if (!tipoOk(tipo)) return;
       const data = dataIsoLavorazione(lavoro.dataInizio || lavoro.data);
       if (!data) return;
-      const trattamento = byLavoro.get(String(lavoro.id)) || null;
       const campagna = campagnaPerRiga(terrenoId, data, campagne, trattamento) || campagnaDaDataLavoro(data);
       chiaviLavoro.add(`${terrenoId}|${data}|${tipo.toLowerCase()}`);
       righe.push({

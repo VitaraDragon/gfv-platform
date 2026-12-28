@@ -198,7 +198,8 @@
         }
 
         body.embed-mobile.map-fullscreen #zona-modal .form-group.map-group {
-            display: block;
+            display: flex;
+            flex-direction: column;
             height: 100%;
             margin: 0;
         }
@@ -209,7 +210,9 @@
         }
 
         body.embed-mobile.map-fullscreen #zona-modal .map-container {
-            height: 100%;
+            flex: 1 1 auto;
+            height: auto;
+            min-height: 0;
             border-radius: 0;
             margin-top: 0;
         }
@@ -299,12 +302,12 @@
         }
 
         body.embed-mobile.map-fullscreen #zona-perimetro-banner.active {
-            position: absolute;
-            top: 54px;
-            left: 8px;
-            right: 8px;
+            position: relative;
+            top: auto;
+            left: auto;
+            right: auto;
             z-index: 27;
-            margin: 0;
+            margin: 8px;
         }
 
         body.embed-mobile.map-fullscreen #zona-modal .form-actions .btn {
@@ -881,6 +884,7 @@
         import { computeWorkedAreaHaAsync } from '../services/zone-lavorate-area.js';
         import { hrefElencoLavoriCampo } from '../mobile/js/field-lavori-embed.js';
         import { chiediConfermaMiscela, lavoroHaMiscelaPrevista, noteConMiscela, testoNotaMiscela } from '../../shared/js/miscela-conferma-operaio.js';
+        import { pulisciNoteDaIdTecnici } from '../../shared/js/note-agricole.js';
         import { ensureGoogleMapsReady } from '../../shared/js/google-maps-ready.js';
         import { t as tCampo, leggiLinguaCampo } from '../services/field-ui-i18n.js';
         import {
@@ -1866,7 +1870,7 @@
                         ${String(lavoro.note || '').trim() ? `
                             <div class="lavoro-note-manager" style="background:#fff8e1;border-left:4px solid #f9a825;padding:10px 12px;margin:10px 0;border-radius:6px;font-size:13px;">
                                 <strong>Note del lavoro</strong>
-                                <div style="white-space: pre-line; margin-top: 4px;">${escapeHtml(String(lavoro.note).trim())}</div>
+                                <div style="white-space: pre-line; margin-top: 4px;">${escapeHtml(pulisciNoteDaIdTecnici(lavoro.note))}</div>
                             </div>
                         ` : ''}
                         <div class="lavoro-info">

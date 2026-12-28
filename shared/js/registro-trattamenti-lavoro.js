@@ -934,6 +934,21 @@ export function scriviMiscelaNelForm(miscela) {
   }
   const prodotti = Array.isArray(m.prodotti) ? m.prodotti : [];
   puliscaCampiMiscela();
+  if (!miscela) {
+    ['lavoro-semaforo-banner', 'attivita-semaforo-banner'].forEach((id) => {
+      const banner = document.getElementById(id);
+      if (!banner) return;
+      banner.hidden = true;
+      banner.textContent = '';
+      banner.innerHTML = '';
+    });
+    const bannerMappato = elMiscela('semaforoBanner');
+    if (bannerMappato) {
+      bannerMappato.hidden = true;
+      bannerMappato.textContent = '';
+      bannerMappato.innerHTML = '';
+    }
+  }
   const tbody = elMiscela('tbody');
   if (!tbody) return;
   tbody.innerHTML = prodotti.map((p) => rigaExtraMiscela(p)).join('');

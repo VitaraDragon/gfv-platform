@@ -22,6 +22,7 @@ import {
     menuCampoAbilitato,
 } from './field-menu-visibility.js';
 import { urlDettaglioLavoroIncorporato } from './field-lavori-embed.js';
+import { pulisciNoteDaIdTecnici } from '../../../shared/js/note-agricole.js';
 import {
     creaSegnalatoreRiquadroOre,
     esitoRiquadroOreSuErrore,
@@ -1210,7 +1211,7 @@ async function refreshSquadraConSostituto() {
 
 function syncLavoroNoteBanner() {
     if (!lavoroNoteBannerEl) return;
-    const note = selectedWork && selectedWork.raw ? String(selectedWork.raw.note || '').trim() : '';
+    const note = pulisciNoteDaIdTecnici(selectedWork && selectedWork.raw ? selectedWork.raw.note : '');
     if (!note) {
         lavoroNoteBannerEl.hidden = true;
         lavoroNoteBannerEl.innerHTML = '';

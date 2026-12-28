@@ -35,7 +35,8 @@ import { macchinePrefillDaLavoro } from '../../../shared/js/trattamenti-form-sup
 import {
   allegaMovimentiLavoroAlleRighe,
   campiLavoroPerRigaRegistro,
-  caricaMovimentiUscitaRegistro
+  caricaMovimentiUscitaRegistro,
+  lavoroAmmessoInVistaEseguita
 } from '../../../shared/js/riga-registro-da-lavoro.js';
 
 const SUB_COLLECTION_NAME = 'trattamenti';
@@ -569,6 +570,7 @@ export async function getLavoriAttivitaTrattamentiPerVigneto(vignetoId, anno, op
       const found = byLavoro.get(lavoro.id);
       if (!nelFiltro(found)) continue;
       const trattamento = found && found.vignetoId === vignetoId ? found.trattamento : null;
+      if (!lavoroAmmessoInVistaEseguita(lavoro, !!trattamento)) continue;
       rows.push({
         source: 'lavoro',
         lavoroId: lavoro.id,

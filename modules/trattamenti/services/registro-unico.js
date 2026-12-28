@@ -10,6 +10,8 @@ import { etichettaTerrenoStorico } from '../../../shared/js/terreno-archivio.js'
 import { righePerColtura } from '../../../shared/js/registro-trattamenti-etichetta.js';
 import { colturaSchedaDaTerreno, colturaSchedaRegistro } from '../../../core/config/registro-trattamenti-specie.js';
 import { righeTrattamentoDaMiscela } from '../../../shared/js/registro-trattamenti.js';
+import { isLavoroEseguitoPerRegistro } from '../../../shared/js/riga-registro-da-lavoro.js';
+import { pulisciNoteDaIdTecnici } from '../../../shared/js/note-agricole.js';
 
 const FONTI_RECORD = Object.freeze(['vigneto', 'frutteto', 'seminativo', 'orticole']);
 
@@ -184,7 +186,7 @@ function campiOperativi(record, entity) {
   };
   return {
     superficieTrattata: dalRecord != null ? dalRecord : superficieEntita(entity),
-    note: testo(record && record.note) || testo(entity && entity.note),
+    note: pulisciNoteDaIdTecnici(testo(record && record.note) || testo(entity && entity.note)),
     prodottiUsatiTesto: testo(entity && entity.prodottiUsatiTesto) || testo(record && record.prodottiUsatiTesto),
     giorniCarenza: giorni,
     giorniCarenzaRecord: giorni,
@@ -450,7 +452,7 @@ export function aggregaRegistroUnico(input = {}) {
   (dati.recordOrticole || []).forEach((record) => aggiungiRecord('orticole', record, null));
 
   lavori.forEach((lavoro) => {
-    if (!lavoro || lavoro.stato === 'annullato') return;
+    if (!lavoro || !isLavoroEseguitoPerRegistro(lavoro)) return;
     if (cat(nomeTipo(lavoro)) !== 'trattamenti') return;
     const chiave = `lavoro:${lavoro.id}`;
     if (!rivendica(chiave)) return;

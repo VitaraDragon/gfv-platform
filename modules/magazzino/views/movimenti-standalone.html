@@ -249,11 +249,12 @@
         import { richiediModulo } from '../../../core/js/module-page-guard.js';
 import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-it.js';
         import { suggestMovPrezzoInDom } from '../../../core/js/movimento-prezzo-catalogo.js';
-        import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, getDoc, doc, deleteDoc, query, orderBy, where } from '../../../core/services/firebase-service.js';
+        import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, getDoc, doc, query, orderBy, where } from '../../../core/services/firebase-service.js';
         import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
         import { escapeHtml, showAlert } from '../../../core/js/gfv-page-utils.js';
         import { formatQuantita, formattaQuantitaIt } from '../../../shared/js/formato-quantita.js';
-        import { createMovimento, setMovimentoConId } from '../services/movimenti-service.js';
+        import { createMovimento, setMovimentoConId, deleteMovimento } from '../services/movimenti-service.js';
+        import { pulisciNoteDaIdTecnici } from '../../../shared/js/note-agricole.js';
         import { getAllMacchine } from '../../parco-macchine/services/macchine-service.js';
         import { macchinaSelezionabile, suffissoMacchinaNonSelezionabile } from '../../../core/js/macchina-selezionabile.js';
         import { hasModuleAccessFromTenant } from '../../../core/utils/module-access-resolver.js';
@@ -888,7 +889,7 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
                                 <td>${formatPrezzoTotaleCell(m.prezzoUnitario, m.quantita, prodottoAnagMovimento(m.prodottoId))}</td>
                                 <td>${escapeHtml(getLavoroNome(m.lavoroId))}</td>
                                 <td>${escapeHtml(getAttivitaLabel(m.attivitaId))}</td>
-                                <td>${escapeHtml((m.note || '').substring(0, 30))}${(m.note || '').length > 30 ? '...' : ''}</td>
+                                <td>${escapeHtml((pulisciNoteDaIdTecnici(m.note) || '').substring(0, 30))}${(pulisciNoteDaIdTecnici(m.note) || '').length > 30 ? '...' : ''}</td>
                                 <td class="action-buttons">
                                     ${(m.documentoAcquisitoId || m.documentoFatturaId)
                                         ? `<a class="btn btn-secondary btn-sm" href="documenti-acquisiti-standalone.html?id=${encodeURIComponent(m.documentoAcquisitoId || m.documentoFatturaId)}" title="Apri originale in Archivio documenti">Documento</a>`
@@ -1000,12 +1001,12 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
         async function tryDeleteMovimentoById(movimentoId) {
             const mov = movimenti.find(m => m.id === movimentoId);
             if (!mov) return { ok: false, reason: 'non trovato' };
+            if (getCurrentTenantId() !== currentTenantId) setCurrentTenantId(currentTenantId);
             if (mov.prodottoId) {
                 // Servizio condiviso: ripristina la giacenza e, per uno scarico da trattamento, aggiorna il trattamento.
-                if (getCurrentTenantId() !== currentTenantId) setCurrentTenantId(currentTenantId);
                 await eliminaMovimentoConStornoTrattamento(mov);
             } else {
-                await deleteDoc(doc(db, 'tenants', currentTenantId, 'movimentiMagazzino', movimentoId));
+                await deleteMovimento(movimentoId);
             }
             selectedMovimentoIds.delete(movimentoId);
             return { ok: true };

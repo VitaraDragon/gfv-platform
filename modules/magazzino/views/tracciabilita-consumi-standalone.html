@@ -156,6 +156,7 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
         import { escapeHtml } from '../../../core/js/gfv-page-utils.js';
         import { nomeAppezzamentoConsumo, terreniPerFiltro } from '../../../shared/js/filtri-storico.js';
         import { formatQuantita } from '../../../shared/js/formato-quantita.js';
+        import { pulisciNoteDaIdTecnici } from '../../../shared/js/note-agricole.js';
         import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
         import { CATEGORIE_PRODOTTO } from '../config/categorie-prodotto.js';
 
@@ -215,7 +216,7 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
         /** Note automatiche scarico: niente ID in vista */
         function sanitizeNote(note) {
             if (!note || !String(note).trim()) return '';
-            let t = String(note).trim();
+            let t = pulisciNoteDaIdTecnici(note);
             if (/^Scarico da trattamento\s+\w+\s*\([^)]*\)\s*\.?$/i.test(t)) {
                 return 'Scarico da trattamento (registrato automaticamente)';
             }

@@ -13,7 +13,7 @@ describe('note del lavoro sulle viste operative', () => {
     const html = read('core/admin/lavori-caposquadra-standalone.html');
     expect(html).toContain('Note del lavoro');
     expect(html).toContain('lavoro-note-manager');
-    expect(html).toContain('escapeHtml(String(lavoro.note).trim())');
+    expect(html).toContain('escapeHtml(pulisciNoteDaIdTecnici(lavoro.note))');
     expect(html).toContain('white-space: pre-line');
   });
 
