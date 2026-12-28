@@ -16,6 +16,7 @@ import {
   DOUBLE_TAP_M
 } from './terreni-draw-helpers.js';
 import { toLatLngPoint, haversineMeters } from './zona-lavorata-slice.js';
+import { formattaEttariIt } from '../../shared/js/formato-quantita.js';
 
 /** Overlay ultima posizione GPS (non persistito in Firestore) */
 let userLocationMarker = null;
@@ -516,7 +517,7 @@ export function toggleDrawing(state, updateState) {
         syncNeighborOverlays(state.map, { ...state, polygon: null, currentPolygonCoords: [] });
         applyDrawingUi(state, true);
         updateState({ isDrawing: true });
-        showAlert('Tocca gli angoli. Vicino al primo punto, o un doppio tap, chiude il perimetro.', 'success');
+        showAlert('Tocca gli angoli. Vicino al primo punto, o un doppio tocco, chiude il perimetro.', 'success');
     } else {
         stopDrawing(state, updateState);
     }
@@ -576,7 +577,7 @@ export function updateAreaInfo(state) {
     
     const calculatedAreaElement = document.getElementById('calculated-area');
     if (calculatedAreaElement) {
-        calculatedAreaElement.textContent = areaHectares.toFixed(2);
+        calculatedAreaElement.textContent = formattaEttariIt(areaHectares);
     }
     
     // Aggiorna SEMPRE il campo superficie con il valore calcolato dalla mappa
@@ -587,7 +588,7 @@ export function updateAreaInfo(state) {
         }
         const manualAreaElement = document.getElementById('manual-area');
         if (manualAreaElement) {
-            manualAreaElement.textContent = areaHectares.toFixed(2);
+            manualAreaElement.textContent = formattaEttariIt(areaHectares);
         }
     }
 }

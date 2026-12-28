@@ -153,7 +153,7 @@
       display: inline-block; font-size: 11px; font-weight: 700;
       padding: 2px 7px; border-radius: 999px;
       background: #fff7ed; color: var(--warn); border: 1px solid #fed7aa;
-      margin-left: 6px;
+      margin-left: 8px;
     }
     .notes { margin-top: 12px; font-size: 12px; color: var(--muted); line-height: 1.5; }
     .notes ul { margin: 6px 0 0 18px; }
@@ -243,7 +243,7 @@
       </div>
       <div class="nav-row">
         <a class="btn" id="link-dashboard" href="./report-dashboard-standalone.html">← Tutti i report</a>
-        <a class="btn" href="../../../core/dashboard-standalone.html">Dashboard principale</a>
+        <a class="btn" href="../../../core/dashboard-standalone.html">Home</a>
         <button type="button" class="btn btn-accent" id="btn-export" disabled>Esporta Excel</button>
       </div>
     </div>
@@ -537,10 +537,10 @@
     function warnBadge(r) {
       if (!r) return '';
       if (r.tariffaMissing && (r.costo == null || Number(r.costo) === 0) && !r.partialCosto) {
-        return '<span class="warn-badge">tariffa mancante</span>';
+        return ' <span class="warn-badge">tariffa mancante</span>';
       }
       if (r.partialCosto || r.tariffaMissing) {
-        return '<span class="warn-badge">parziale</span>';
+        return ' <span class="warn-badge">parziale</span>';
       }
       return '';
     }
@@ -903,7 +903,7 @@
           html += `<tr>
             <td>${escapeHtml(r.nome)}</td>
             <td class="num">${escapeHtml(fmtNum(r.ore, 1))}</td>
-            <td class="num${partial ? ' warn-text' : ''}">${escapeHtml(fmtEuro(r.costo, partial))}${partial ? '<span class="warn-badge">parziale</span>' : ''}</td>
+            <td class="num${partial ? ' warn-text' : ''}">${escapeHtml(fmtEuro(r.costo, partial))}${partial ? ' <span class="warn-badge">parziale</span>' : ''}</td>
             <td class="num">${r.nOperai}</td>
             <td class="num">${r.nLavori}</td>
           </tr>`;
@@ -931,7 +931,7 @@
             <td>${escapeHtml(r.terrenoNome)}</td>
             <td class="num">${escapeHtml(fmtNum(r.ettari, 2))}</td>
             <td class="num">${escapeHtml(fmtNum(r.ore, 1))}</td>
-            <td class="num${partial ? ' warn-text' : ''}">${escapeHtml(fmtEuro(r.costo, partial))}${partial ? '<span class="warn-badge">parziale</span>' : ''}</td>
+            <td class="num${partial ? ' warn-text' : ''}">${escapeHtml(fmtEuro(r.costo, partial))}${partial ? ' <span class="warn-badge">parziale</span>' : ''}</td>
             <td class="num">${escapeHtml(fmtEuro(r.euroHa, r.partialCosto))}</td>
           </tr>`;
         }

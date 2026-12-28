@@ -488,7 +488,7 @@ export function noteRiconciliazioneAnagrafica(somma, opts = {}) {
   const i = somma.modulo_inattivo || emptyBucket();
   const t = somma.totale || emptyBucket();
   notes.push(
-    `Riconciliazione ore manodopera: nei record coltura ${a.ore} h`
+    `Riconciliazione ore manodopera: nelle schede coltura ${a.ore} h`
     + ` + modulo non attivo ${i.ore} h`
     + ` + senza anagrafica ${s.ore} h`
     + ` + (?) ${nr.ore} h`
@@ -497,8 +497,8 @@ export function noteRiconciliazioneAnagrafica(somma, opts = {}) {
   notes.push(
     `Riconciliazione costi macchine`
     + (opts.hasManodopera ? '/manodopera' : '')
-    + `: record ${roundEuro(a)}`
-    + ` + modulo off ${roundEuro(i)}`
+    + `: schede ${roundEuro(a)}`
+    + ` + modulo non attivo ${roundEuro(i)}`
     + ` + senza anagrafica ${roundEuro(s)}`
     + ` + (?) ${roundEuro(nr)}`
     + ` = totale ${roundEuro(t)}.`

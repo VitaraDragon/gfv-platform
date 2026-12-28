@@ -721,7 +721,7 @@ function buildDashboardTourSteps(userData) {
     if (header) {
         steps.push({
             element: header,
-            title: 'Dashboard Principale',
+            title: 'Home',
             intro: 'Qui trovi i tuoi dati, i ruoli assegnati e tutte le scorciatoie principali. Puoi sempre tornare qui dalla dashboard o aprire le guide.'
         });
     }

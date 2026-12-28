@@ -423,10 +423,10 @@ function renderVendemmie() {
                 <td>${dataFormattata}</td>
                 <td>${vendemmia.vignetoNome || '-'}</td>
                 <td><strong>${vendemmia.varieta || '-'}</strong></td>
-                <td>${vendemmia.quantitaQli ? vendemmia.quantitaQli.toFixed(2) : '-'}</td>
-                <td>${vendemmia.quantitaEttari ? vendemmia.quantitaEttari.toFixed(2) : '-'}</td>
-                <td>${vendemmia.resaQliHa ? vendemmia.resaQliHa.toFixed(2) : '-'}</td>
-                <td>${vendemmia.gradazione ? vendemmia.gradazione.toFixed(1) : '-'}</td>
+                <td>${vendemmia.quantitaQli ? Number(vendemmia.quantitaQli).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-'}</td>
+                <td>${vendemmia.quantitaEttari ? Number(vendemmia.quantitaEttari).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-'}</td>
+                <td>${vendemmia.resaQliHa ? Number(vendemmia.resaQliHa).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-'}</td>
+                <td>${vendemmia.gradazione ? Number(vendemmia.gradazione).toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : '-'}</td>
                 <td>${getDestinazioneLabel(vendemmia.destinazione)}</td>
                 <td style="font-size:12px;line-height:1.35;">${posLabel || '-'}</td>
                 <td>${statoBadge}${linkLavoro}</td>
@@ -465,7 +465,7 @@ window.calcolaResa = function() {
     
     if (quantitaEttari > 0) {
         const resa = quantitaQli / quantitaEttari;
-        document.getElementById('resa-calcolata').textContent = resa.toFixed(2);
+        document.getElementById('resa-calcolata').textContent = Number(resa).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         document.getElementById('resa-info').style.display = 'block';
     } else {
         document.getElementById('resa-info').style.display = 'none';

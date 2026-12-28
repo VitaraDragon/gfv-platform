@@ -49,7 +49,7 @@ describe('segnalazione guasti — profilo campo', () => {
     });
 
     it('capo dal desktop torna in dashboard', () => {
-        expect(etichettaRitornoSegnalazioneGuasti(['caposquadra'])).toBe('← Dashboard');
+        expect(etichettaRitornoSegnalazioneGuasti(['caposquadra'])).toBe('← Home');
         expect(hrefRitornoSegnalazioneGuasti(['caposquadra'])).toMatch(/dashboard-standalone\.html/);
     });
 
@@ -60,13 +60,13 @@ describe('segnalazione guasti — profilo campo', () => {
     });
 
     it('manager con from=field torna in dashboard', () => {
-        expect(etichettaRitornoSegnalazioneGuasti(['manager', 'caposquadra'], null, 'field')).toBe('← Dashboard');
+        expect(etichettaRitornoSegnalazioneGuasti(['manager', 'caposquadra'], null, 'field')).toBe('← Home');
         expect(hrefRitornoSegnalazioneGuasti(['manager', 'operaio'], null, 'field')).toMatch(/dashboard-standalone\.html/);
         expect(hrefRitornoSegnalazioneGuasti(['amministratore', 'caposquadra'], null, 'mobile')).toMatch(/dashboard-standalone\.html/);
     });
 
     it('operaio da desktop torna in dashboard', () => {
-        expect(etichettaRitornoSegnalazioneGuasti(['operaio'])).toBe('← Dashboard');
+        expect(etichettaRitornoSegnalazioneGuasti(['operaio'])).toBe('← Home');
         expect(hrefRitornoSegnalazioneGuasti(['operaio'], null, '')).toMatch(/dashboard-standalone\.html/);
     });
 
@@ -373,11 +373,11 @@ describe('menu campo', () => {
         });
         expect(ritornoValidazioneOre({ ruoli: ['operaio'] }).etichetta).toBe('← Campo');
         expect(ritornoValidazioneOre({ da: 'field', ruoli: ['manager', 'caposquadra'] })).toEqual({
-            etichetta: '← Dashboard',
+            etichetta: '← Home',
             href: '../dashboard-standalone.html',
         });
         expect(ritornoValidazioneOre({ ruoli: ['manager'] })).toEqual({
-            etichetta: '← Dashboard',
+            etichetta: '← Home',
             href: '../dashboard-standalone.html',
         });
         expect(ritornoValidazioneOre({ da: 'field', ruoli: ['manager'] }).href).toBe('../dashboard-standalone.html');
@@ -395,7 +395,7 @@ describe('menu campo', () => {
             href: '../mobile/field-workspace-standalone.html',
         });
         expect(ritornoValidazioneOre({ ruoloSingolo: 'caposquadra' }).etichetta).toBe('← Campo');
-        expect(ritornoValidazioneOre({ da: 'field', ruoli: ['amministratore', 'caposquadra'] }).etichetta).toBe('← Dashboard');
+        expect(ritornoValidazioneOre({ da: 'field', ruoli: ['amministratore', 'caposquadra'] }).etichetta).toBe('← Home');
     });
 
     it('menuCampoAbilitato', () => {

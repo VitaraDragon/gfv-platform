@@ -52,6 +52,6 @@ test.describe('GFV Farm Simulator v4 — field workspace manodopera', () => {
     expect(href || '').toContain('ruolo=caposquadra');
     expect(href || '').not.toContain('ruolo=operaio');
     await expect(page.locator('#field-options-menu')).toHaveAttribute('data-pronto', '1');
-    await expect(page.locator('#field-mobile-status')).not.toHaveText(/Workspace mobile attivo/i);
+    await expect(page.locator('#field-mobile-status')).not.toHaveText(/Vista da campo attiva/i);
   });
 });

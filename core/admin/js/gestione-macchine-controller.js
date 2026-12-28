@@ -598,7 +598,7 @@ export function renderMacchine(macchineList, state, maybeAutoStartMacchineTourCa
                 <div><strong>CV min:</strong> ${macchina.cavalliMinimiRichiesti || '-'}</div>
                 <div><strong>Botte (hl):</strong> ${(macchina.capacitaBotteHl != null ? macchina.capacitaBotteHl : macchina.capacitaBotteQuintali) != null ? (macchina.capacitaBotteHl != null ? macchina.capacitaBotteHl : macchina.capacitaBotteQuintali) : '—'}</div>
                 ${trattoriCompatibili.length > 0 
-                    ? `<div><small style="color: #28a745;">✅ ${trattoriCompatibili.length} trattore/i compatibile/i</small></div>`
+                    ? `<div><small style="color: #28a745;">✅ ${trattoriCompatibili.length} ${trattoriCompatibili.length === 1 ? 'trattore compatibile' : 'trattori compatibili'}</small></div>`
                     : `<div><small style="color: #dc3545;">⚠️ Nessun trattore compatibile</small></div>`
                 }
             `;

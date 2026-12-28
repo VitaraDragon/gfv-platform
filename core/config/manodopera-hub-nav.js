@@ -28,12 +28,12 @@ export function getManagerHomeHref(hasManodopera, scope = 'core-admin') {
  */
 export function getManagerHomeLabel(_hasManodopera) {
     // Destinazione cambia (hub vs home app), etichetta no.
-    // «← Dashboard Principale» sta solo sugli hub modulo.
-    return '← Dashboard';
+    // «← Home» sta solo sugli hub modulo.
+    return '← Home';
 }
 
 /**
- * Aggiorna href del link di uscita in header pagine admin (etichetta sempre «← Dashboard»).
+ * Aggiorna href del link di uscita in header pagine admin (etichetta sempre «← Home»).
  * @param {HTMLElement|string|null} target
  * @param {boolean} hasManodopera
  * @param {'core-admin'|'core-root'} [scope]

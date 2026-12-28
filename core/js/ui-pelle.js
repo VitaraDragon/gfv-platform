@@ -261,7 +261,7 @@ function logoutFromPelle() {
     } catch (e) { /* sessione non disponibile */ }
     window.location.href = url;
   }).catch(() => {
-    window.alert('Errore durante il logout');
+    window.alert('Non riesco a uscire. Riprova.');
   });
 }
 
@@ -309,7 +309,7 @@ function mountShell(entries) {
     '<div class="gfv-pelle-mods">' + links + '</div>' +
     '</nav>' +
     '<nav class="gfv-pelle-lab gfv-pelle-lab--altro" id="gfv-pelle-alt-lab" aria-hidden="true" inert aria-label="Opzioni">' +
-    '<p class="gfv-pelle-kicker">Impostazioni, abbonamento, guide e logout. Il menu si chiude.</p>' +
+    '<p class="gfv-pelle-kicker">Impostazioni, abbonamento, guide e uscita. Il menu si chiude.</p>' +
     '<div class="gfv-pelle-mods" id="gfv-pelle-alt-mods">' + accountLinks + '</div>' +
     '</nav>';
   markCurrent(root);

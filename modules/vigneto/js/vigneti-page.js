@@ -400,7 +400,7 @@ function renderVigneti() {
                 <td>${vigneto.superficieEttari ? vigneto.superficieEttari.toFixed(2) : '-'}</td>
                 <td>${vigneto.annataImpianto || '-'}</td>
                 <td>${vigneto.produzioneTotaleAnno ? vigneto.produzioneTotaleAnno.toFixed(2) : '0.00'}</td>
-                <td>${vigneto.resaMediaQliHa ? vigneto.resaMediaQliHa.toFixed(2) : '-'}</td>
+                <td>${vigneto.resaMediaQliHa ? Number(vigneto.resaMediaQliHa).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-'}</td>
                 <td>${vigneto.costoTotaleAnno ? vigneto.costoTotaleAnno.toFixed(2) : '0.00'}</td>
                 <td>
                     <span class="badge ${getStatoBadgeClass(vigneto.statoImpianto)}">

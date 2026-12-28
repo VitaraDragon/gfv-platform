@@ -127,8 +127,9 @@ export function avvisoAnagraficaTerreno(t, famigliaGruppo) {
   if (!t) return null;
   const stato = String(t.stato || t.statoAnagrafica || '').toLowerCase();
   const coltura = String(t.coltura || t.colturaCategoria || 'n/d').trim() || 'n/d';
+  const nomeTerreno = String(t.terrenoNome || t.nome || '').trim() || labelTerreno(t);
   if (stato === 'senza_anagrafica') {
-    return `Terreno ${coltura} senza campagna in anagrafica: costi e ore entrano nei totali; ricavi, produzione e margine non calcolabili.`;
+    return `${nomeTerreno} senza campagna in anagrafica: costi e ore entrano nei totali; ricavi, produzione e margine non calcolabili.`;
   }
   if (
     stato === 'coltura_non_riconosciuta'
