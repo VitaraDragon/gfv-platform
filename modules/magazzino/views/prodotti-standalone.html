@@ -93,7 +93,7 @@
                 <button class="btn btn-primary" id="btn-nuovo-prodotto">➕ Nuovo Prodotto</button>
                 <button type="button" class="btn btn-primary" id="btn-ricalcola-prezzi-medi" title="Ricalcola media ponderata dalle entrate con prezzo nei movimenti">↻ Aggiorna prezzi medi</button>
                 <button type="button" class="btn btn-secondary" id="btn-riallinea-giacenze" title="Riallinea la giacenza in anagrafica alla somma dei movimenti">Riallinea giacenze da movimenti</button>
-                <a id="link-dashboard-sezione" href="magazzino-home-standalone.html" class="btn btn-secondary">← Dashboard</a>
+                <a id="link-dashboard-sezione" href="magazzino-home-standalone.html" class="btn btn-secondary">← Home</a>
                 <script src="../js/dashboard-sezione-link.js"></script>
             </div>
         </div>
@@ -217,7 +217,7 @@
                     <div class="form-group">
                         <label for="prodotto-dosaggio-max">Dosaggio max (per ha)</label>
                         <input type="number" id="prodotto-dosaggio-max" min="0" step="0.01" placeholder="Es. 1">
-                        <span class="form-hint">Range per ettaro (obbligatorio per fitofarmaci e fertilizzanti).</span>
+                        <span class="form-hint">Dose per ettaro (obbligatorio per fitofarmaci e fertilizzanti).</span>
                     </div>
                 </div>
                 <div class="form-row">
@@ -317,6 +317,7 @@ import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, doc, g
         import { formattaQuantitaIt } from '../../../shared/js/formato-quantita.js';
         import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
         import { campiConcimePerSalvataggio } from '../services/concime-nutrienti.js';
+        import { CATEGORIE_PRODOTTO } from '../config/categorie-prodotto.js';
         import {
             collegaConcimeAlForm,
             campiConcimeAttivi,
@@ -352,6 +353,14 @@ import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, doc, g
         }
         if (!window.currentTableData || !window.currentTableData.summary || window.currentTableData.summary === '') {
             window.currentTableData = { pageType: 'prodotti', summary: 'Caricamento dati in corso...', items: [] };
+        }
+
+        const CATEGORIA_NOME_PRODOTTO = Object.fromEntries(CATEGORIE_PRODOTTO.map(function (c) { return [c.id, c.nome]; }));
+        function etichettaCategoriaProdotto(id) {
+            const raw = String(id || '').trim();
+            if (!raw || raw === '-') return '-';
+            if (CATEGORIA_NOME_PRODOTTO[raw]) return CATEGORIA_NOME_PRODOTTO[raw];
+            return raw.charAt(0).toUpperCase() + raw.slice(1);
         }
 
         function parsePrezzoNum(v) {
@@ -614,7 +623,7 @@ import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, doc, g
                     id: p.id,
                     codice: p.codice || '-',
                     nome: p.nome || '-',
-                    categoria: p.categoria || '-',
+                    categoria: etichettaCategoriaProdotto(p.categoria),
                     unitaMisura: p.unitaMisura || '-',
                     giacenza: p.giacenza != null ? p.giacenza : '-',
                     scortaMinima: p.scortaMinima != null ? p.scortaMinima : '-',
@@ -658,7 +667,7 @@ import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, doc, g
                 <table class="prodotti-table">
                     <thead><tr>
                         <th class="col-check"><input type="checkbox" id="check-select-all" title="Seleziona tutti i prodotti visibili" ${allVisibleSelected ? 'checked' : ''}></th>
-                        <th>Codice</th><th>Nome</th><th>Categoria</th><th>Um</th><th>Giacenza</th><th>Scorta min.</th><th>Stato</th><th>Azioni</th>
+                        <th>Codice</th><th>Nome</th><th>Categoria</th><th>Unità</th><th>Giacenza</th><th>Scorta min.</th><th>Stato</th><th>Azioni</th>
                     </tr></thead>
                     <tbody>
                         ${filtered.map(p => {
@@ -672,7 +681,7 @@ import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, doc, g
                                 <td class="col-check"><input type="checkbox" class="prod-row-check" data-id="${p.id}"${checked}></td>
                                 <td>${escapeHtml(p.codice || '-')}</td>
                                 <td>${htmlSemaforoLetturaScheda(p)}${escapeHtml(p.nome || '-')}</td>
-                                <td>${escapeHtml(p.categoria || '-')}</td>
+                                <td>${escapeHtml(etichettaCategoriaProdotto(p.categoria))}</td>
                                 <td>${escapeHtml(p.unitaMisura || '-')}</td>
                                 <td>${formatNum(p.giacenza)}</td>
                                 <td>${formatNum(p.scortaMinima)}</td>

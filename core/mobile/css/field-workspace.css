@@ -290,6 +290,14 @@ button.field-options-link {
     color: #4b5563;
 }
 
+.slide-head.slide-head-brand h2 {
+    color: #ffffff;
+}
+
+.slide-head.slide-head-brand p {
+    color: rgba(255, 255, 255, 0.92);
+}
+
 .slide-body {
     background: #fff;
     border: 1px solid #e5e7eb;
@@ -830,4 +838,35 @@ button.field-options-link {
     .field-mobile-title { font-size: 16px; }
     .field-mobile-btn,
     .field-link-btn { font-size: 12px; }
+    .field-mobile-header {
+        padding: calc(6px + env(safe-area-inset-top, 0px)) 8px 4px;
+    }
+    .field-mobile-note {
+        margin: 2px 0 0;
+    }
+    .field-mobile-main {
+        padding: 6px 0 72px;
+    }
+    .slide-head {
+        padding: 8px 10px;
+        margin-bottom: 6px;
+    }
+    .slide-body {
+        padding: 8px;
+        padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px));
+        max-height: calc(100dvh - 156px);
+    }
+    .inline-team-section {
+        margin-top: 10px;
+        padding-top: 8px;
+    }
+    .quick-comm-form {
+        gap: 6px;
+    }
+}
+
+@media (min-width: 769px) {
+    .field-mobile-note[data-ready="1"] {
+        display: none;
+    }
 }

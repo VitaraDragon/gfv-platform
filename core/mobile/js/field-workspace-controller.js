@@ -271,6 +271,13 @@ function setStatus(text, isError = false) {
     if (!statusEl) return;
     statusEl.textContent = text;
     statusEl.style.color = isError ? '#fecaca' : 'rgba(255, 255, 255, 0.92)';
+    const readyText = t('status.ready', linguaCorrente());
+    const isReady = !isError && String(text || '') === readyText;
+    statusEl.dataset.ready = isReady ? '1' : '0';
+    const desktop = typeof window !== 'undefined'
+        && window.matchMedia
+        && window.matchMedia('(min-width: 769px)').matches;
+    statusEl.hidden = !!(isReady && desktop);
 }
 
 /** Link guida: solo capitolo Operaio o Caposquadra (nessun tab Manager / intro condivisa). */
@@ -3369,6 +3376,11 @@ async function initFieldWorkspace() {
     }
 }
 
+window.addEventListener('resize', function onRidimensionaBannerCampo() {
+    if (!statusEl || statusEl.dataset.ready !== '1') return;
+    const desktop = window.matchMedia && window.matchMedia('(min-width: 769px)').matches;
+    statusEl.hidden = !!desktop;
+});
 window.addEventListener('message', onMessaggioStatistiche);
 window.addEventListener('message', function onMessaggioStatoLavoro(event) {
     if (event.origin !== window.location.origin) return;

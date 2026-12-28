@@ -843,12 +843,12 @@
                         </p>
                         <div id="map"></div>
                         <div class="map-info" id="map-info">
-                            <p><strong id="zona-length-label">Distanza inizio–fine:</strong> <span id="calculated-length">0.00</span> metri</p>
-                            <p><strong>Superficie lavorata:</strong> <span id="calculated-area">0.00</span> ettari</p>
+                            <p><strong id="zona-length-label">Distanza inizio–fine:</strong> <span id="calculated-length">0,00</span> metri</p>
+                            <p><strong>Superficie lavorata:</strong> <span id="calculated-area">0,00</span> ettari</p>
                         </div>
                     </div>
                     <small id="zona-map-footnote" style="color: #666; font-size: 12px; margin-top: 5px; display: block;">
-                        💡 Tocca inizio e fine sul terreno già mappato. La zona segue i bordi del campo (non la diagonale tra i due punti). I punti vicini al confine si agganciano da soli (tieni Shift per posizionare a mano).
+                        💡 Tocca inizio e fine sul terreno già mappato. La zona segue i bordi del campo (non la diagonale tra i due punti). I punti vicini al confine si agganciano da soli (tieni premuto Maiusc per tracciare a mano libera).
                     </small>
                 </div>
 
@@ -1081,8 +1081,8 @@
             }
             if (footnote) {
                 footnote.innerHTML = isSlice
-                    ? '💡 Tocca inizio e fine sul terreno già mappato. La zona segue i bordi del campo (non la diagonale tra i due punti). I punti vicini al confine si agganciano da soli (tieni Shift per posizionare a mano).'
-                    : '💡 Clicca sulla mappa per tracciare il percorso. I punti vicini al confine si agganciano da soli (tieni Shift per disattivare lo snap).';
+                    ? '💡 Tocca inizio e fine sul terreno già mappato. La zona segue i bordi del campo (non la diagonale tra i due punti). I punti vicini al confine si agganciano da soli (tieni premuto Maiusc per tracciare a mano libera).'
+                    : '💡 Clicca sulla mappa per tracciare il percorso. I punti vicini al confine si agganciano da soli (tieni premuto Maiusc per tracciare a mano libera).';
             }
             applicaBloccoTerrenoSenzaPerimetro();
             if (btnDraw) {
@@ -1157,8 +1157,8 @@
             const areaEl = document.getElementById('calculated-area');
             const info = document.getElementById('map-info');
             if (info) info.classList.add('active');
-            if (lengthEl) lengthEl.textContent = (result.lengthMeters || 0).toFixed(2);
-            if (areaEl) areaEl.textContent = (result.areaHa || 0).toFixed(4);
+            if (lengthEl) lengthEl.textContent = Number(result.lengthMeters || 0).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            if (areaEl) areaEl.textContent = Number(result.areaHa || 0).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
         }
 
         function applySlicePreview() {
@@ -1961,7 +1961,7 @@
                                 ${parzialeVm ? '<p style="font-size:12px;color:#666;margin:8px 0 0;">Vendemmia meccanica: puoi chiudere al manager anche sotto il 90% se non riesci a finire tutto il campo.</p>' : ''}
                             ` : ''}
                             
-                            <a href="${(function(){try{var u=localStorage.getItem('gfv_ingresso_ultimo');var ruoli=(currentUserData&&currentUserData.ruoli)||[];var low=ruoli.map(function(r){return String(r).toLowerCase()});var manager=low.indexOf('manager')>=0||low.indexOf('amministratore')>=0;var campo=low.indexOf('operaio')>=0||low.indexOf('caposquadra')>=0;if(u==='workspace'||(!manager&&campo))return '../mobile/field-workspace-standalone.html';}catch(e){}return '../dashboard-standalone.html';})()}" class="btn btn-secondary lavori-ritorno">${(function(){try{var u=localStorage.getItem('gfv_ingresso_ultimo');var ruoli=(currentUserData&&currentUserData.ruoli)||[];var low=ruoli.map(function(r){return String(r).toLowerCase()});var manager=low.indexOf('manager')>=0||low.indexOf('amministratore')>=0;var campo=low.indexOf('operaio')>=0||low.indexOf('caposquadra')>=0;if(u==='workspace'||(!manager&&campo))return '← Campo';}catch(e){}return '← Dashboard';})()}</a>
+                            <a href="${(function(){try{var u=localStorage.getItem('gfv_ingresso_ultimo');var ruoli=(currentUserData&&currentUserData.ruoli)||[];var low=ruoli.map(function(r){return String(r).toLowerCase()});var manager=low.indexOf('manager')>=0||low.indexOf('amministratore')>=0;var campo=low.indexOf('operaio')>=0||low.indexOf('caposquadra')>=0;if(u==='workspace'||(!manager&&campo))return '../mobile/field-workspace-standalone.html';}catch(e){}return '../dashboard-standalone.html';})()}" class="btn btn-secondary lavori-ritorno">${(function(){try{var u=localStorage.getItem('gfv_ingresso_ultimo');var ruoli=(currentUserData&&currentUserData.ruoli)||[];var low=ruoli.map(function(r){return String(r).toLowerCase()});var manager=low.indexOf('manager')>=0||low.indexOf('amministratore')>=0;var campo=low.indexOf('operaio')>=0||low.indexOf('caposquadra')>=0;if(u==='workspace'||(!manager&&campo))return '← Campo';}catch(e){}return '← Home';})()}</a>
                         </div>
                     </div>
                 `;
@@ -3018,9 +3018,9 @@
                 // Aggiorna UI
                 const lengthEl = document.getElementById('calculated-length');
                 const areaEl = document.getElementById('calculated-area');
-                if (lengthEl) lengthEl.textContent = lunghezzaTotale.toFixed(2);
+                if (lengthEl) lengthEl.textContent = Number(lunghezzaTotale).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
                 if (areaEl) {
-                    areaEl.textContent = superficie.toFixed(4);
+                    areaEl.textContent = Number(superficie).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
                     // Mostra indicazione se è stata applicata tolleranza
                     if (coordsForCalculation !== currentSegmentCoords) {
                         areaEl.title = 'Superficie calcolata estendendo fino al confine (tolleranza applicata)';

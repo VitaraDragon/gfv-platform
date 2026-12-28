@@ -9,9 +9,9 @@ import {
 } from '../core/config/manodopera-hub-nav.js';
 
 describe('manodopera-hub-nav labels', () => {
-  test('figlia verso hub e pagina core verso home usano ← Dashboard', () => {
-    expect(getManagerHomeLabel(true)).toBe('← Dashboard');
-    expect(getManagerHomeLabel(false)).toBe('← Dashboard');
+  test('figlia verso hub e pagina core verso home usano ← Home', () => {
+    expect(getManagerHomeLabel(true)).toBe('← Home');
+    expect(getManagerHomeLabel(false)).toBe('← Home');
   });
 
   test('con modulo manodopera il link punta all’hub, non alla home app', () => {

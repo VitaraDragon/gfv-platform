@@ -12,6 +12,7 @@ import {
   filterNotesForTerreniView,
   prepareTerreniExportData,
   totaliFromTerreniView,
+  avvisoAnagraficaTerreno,
   AVVISO_DIVERSO_SINTESI,
   FAMIGLIA_SENZA_COLTURA
 } from '../modules/report/services/report-terreni-aggregate.js';
@@ -81,6 +82,50 @@ describe('report-terreni-aggregate', () => {
     expect(built.byTerreno.find((r) => r.id === 't-senza').famigliaGruppo).toBe(FAMIGLIA_SENZA_COLTURA);
     expect(built.byTerreno.find((r) => r.id === 't-nocamp').avviso).toMatch(/senza campagna/i);
     expect(built.notes.some((n) => n.includes(AVVISO_DIVERSO_SINTESI.slice(0, 40)))).toBe(true);
+  });
+
+  it('terreni senza campagna: l’avviso riporta il nome distinto di ciascun terreno', () => {
+    const a = avvisoAnagraficaTerreno({
+      terrenoNome: 'Campo Nord',
+      nome: 'Campo Nord',
+      coltura: 'Pomodoro',
+      stato: 'senza_anagrafica'
+    }, 'orticole');
+    const b = avvisoAnagraficaTerreno({
+      terrenoNome: 'Campo Sud',
+      nome: 'Campo Sud',
+      coltura: 'Pomodoro',
+      stato: 'senza_anagrafica'
+    }, 'orticole');
+    expect(a).toMatch(/Campo Nord/);
+    expect(b).toMatch(/Campo Sud/);
+    expect(a).not.toBe(b);
+    expect(a).not.toMatch(/Terreno Pomodoro/);
+    expect(b).not.toMatch(/Terreno Pomodoro/);
+
+    const built = buildTerreniCampagna({
+      terreni: [
+        { terrenoId: 't-nord', terrenoNome: 'Campo Nord', famiglia: 'orticole', stato: 'senza_anagrafica', ettari: 1, coltura: 'Pomodoro' },
+        { terrenoId: 't-sud', terrenoNome: 'Campo Sud', famiglia: 'orticole', stato: 'senza_anagrafica', ettari: 1, coltura: 'Pomodoro' },
+        { terrenoId: 't-est', nome: 'Campo Est', famiglia: 'orticole', stato: 'senza_anagrafica', ettari: 1, coltura: 'Pomodoro' }
+      ],
+      impianti: { vigneti: [], frutteti: [] },
+      raccolte: { seminativo: [], orticole: [], frutteto: [] },
+      vendemmie: [],
+      entrate: [],
+      consegne: [],
+      economiciRows: [],
+      famiglieAttive: famiglieAll,
+      hasParco: false,
+      startIso: '2025-09-01',
+      endIso: '2026-08-31',
+      includeCosti: true
+    });
+    const avvisi = built.byTerreno.map((r) => r.avviso);
+    expect(avvisi.some((t) => /Campo Nord/.test(t || ''))).toBe(true);
+    expect(avvisi.some((t) => /Campo Sud/.test(t || ''))).toBe(true);
+    expect(avvisi.some((t) => /Campo Est/.test(t || ''))).toBe(true);
+    expect(new Set(avvisi).size).toBe(3);
   });
 
   it('ore senza tariffa: Tutte=320, filtri famiglia/terreno; totale aziendale ignorato', () => {
@@ -450,7 +495,7 @@ describe('report-terreni-aggregate', () => {
     // Report Terreni: solo terreni in elenco → vigneto 100; non attribuiti fuori + in nota
     expect(sumFam('vigneto')).toBe(100);
     expect(terreniRep.notes.some((n) => /Costi non attribuiti/.test(n))).toBe(true);
-    expect(terreniRep.notes.some((n) => /[Pp]erimetro diverso dalla Sintesi/.test(n))).toBe(true);
+    expect(terreniRep.notes.some((n) => n.includes(AVVISO_DIVERSO_SINTESI.slice(0, 40)))).toBe(true);
     // Economici: Σ terreni + non attribuiti = totale aziendale sulle righe iniettate
     expect((terreniRep.totali.costi || 0) + (terreniRep.meta.costiNonAttribuitiEuro || 0)).toBe(302);
   });

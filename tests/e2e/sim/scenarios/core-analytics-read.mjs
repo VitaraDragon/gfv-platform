@@ -14,7 +14,7 @@ export async function runMappaAziendaleAssertions(page, expect) {
 export async function runStatisticheCoreAssertions(page, expect) {
 
   await expect(page).toHaveURL(/statistiche-standalone\.html/);
-  await expect(page.locator('h1').filter({ hasText: 'Statistiche e Dashboard' })).toBeVisible();
+  await expect(page.locator('h1').filter({ hasText: 'Statistiche' })).toBeVisible();
 
   const terreni = page.locator('#metric-terreni');
   await expect(terreni).not.toHaveText('-');

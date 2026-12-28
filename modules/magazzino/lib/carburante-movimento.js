@@ -222,9 +222,9 @@ export function matchMezzoByName(list, hint) {
 
 /** Destinazione del pulsante in testata sulle sottopagine Magazzino. */
 export var DASHBOARD_MAGAZZINO_HREF = 'magazzino-home-standalone.html';
-export var DASHBOARD_MAGAZZINO_LABEL = '← Dashboard';
+export var DASHBOARD_MAGAZZINO_LABEL = '← Home';
 export var DASHBOARD_CARBURANTE_HREF = 'carburante-home-standalone.html';
-export var DASHBOARD_CARBURANTE_LABEL = '← Dashboard carburante';
+export var DASHBOARD_CARBURANTE_LABEL = '← Carburante';
 
 /**
  * Il pieno in campo serve solo se il lavoro ha un mezzo (il trattore si rifornisce).

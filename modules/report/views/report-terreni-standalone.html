@@ -205,7 +205,7 @@
       </div>
       <div class="nav-row">
         <a class="btn" id="link-dashboard" href="./report-dashboard-standalone.html">← Tutti i report</a>
-        <a class="btn" href="../../../core/dashboard-standalone.html">Dashboard principale</a>
+        <a class="btn" href="../../../core/dashboard-standalone.html">Home</a>
         <button type="button" class="btn btn-accent" id="btn-export" disabled>Esporta Excel</button>
       </div>
     </div>
@@ -467,7 +467,7 @@
       const d = Number(delta).toLocaleString('it-IT', { maximumFractionDigits: 2 });
       const sign = Number(delta) > 0 ? '+' : '';
       if (deltaPct == null) return sign + d;
-      return sign + d + ' (' + (Number(deltaPct) > 0 ? '+' : '') + Number(deltaPct).toFixed(1) + '%)';
+      return sign + d + ' (' + (Number(deltaPct) > 0 ? '+' : '') + Number(deltaPct).toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%)';
     }
 
     function destroyCharts() {
