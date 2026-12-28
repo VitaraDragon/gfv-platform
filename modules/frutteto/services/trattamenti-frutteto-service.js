@@ -530,16 +530,23 @@ export async function getLavoriAttivitaTrattamentiTuttiFrutteti(anno, options = 
   try {
     const { getAllFrutteti } = await import('./frutteti-service.js');
     const frutteti = await getAllFrutteti();
-    if (!frutteti || frutteti.length === 0) return [];
-
     const chunks = await Promise.all(
-      frutteti.map(async f => {
+      (frutteti || []).map(async f => {
         const rows = await getLavoriAttivitaTrattamentiPerFrutteto(f.id, anno, options);
         const fruttetoNome = f.specie || f.varieta || f.nome || f.id;
         return rows.map(row => ({ ...row, fruttetoNome }));
       })
     );
-    const allRows = chunks.flat();
+    const { righeRegistroTerreniSenzaAnagrafica } = await import('../../trattamenti/services/registro-terreni-senza-anagrafica.js');
+    const extra = await righeRegistroTerreniSenzaAnagrafica({
+      categoria: 'frutteto',
+      idKey: 'fruttetoId',
+      impianti: frutteti || [],
+      anno,
+      filtroCategoria: options.filtroCategoria || 'trattamenti',
+      getCodiceCategoria: getCodiceCategoriaModuloTrattamentiColtura
+    });
+    const allRows = chunks.flat().concat(extra.map((row) => ({ ...row, fruttetoNome: row.terrenoLabel })));
     allRows.sort((a, b) => (b.data.getTime ? b.data.getTime() : 0) - (a.data.getTime ? a.data.getTime() : 0));
     return allRows;
   } catch (error) {

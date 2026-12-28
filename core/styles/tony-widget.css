@@ -16,7 +16,7 @@
 
 .tony-widget-fab {
     position: fixed;
-    bottom: 24px;
+    bottom: calc(24px + var(--gfv-mobile-bottom-offset, 0px));
     right: 24px;
     z-index: 9998;
     width: 64px;
@@ -63,7 +63,7 @@
 
 .tony-widget-panel {
     position: fixed;
-    bottom: calc(92px + var(--tony-keyboard-inset, 0px));
+    bottom: calc(92px + var(--tony-keyboard-inset, 0px) + var(--gfv-mobile-bottom-offset, 0px));
     right: 24px;
     left: auto;
     z-index: 9999;

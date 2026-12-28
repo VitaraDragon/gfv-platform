@@ -634,16 +634,23 @@ export async function getLavoriAttivitaTrattamentiTuttiVigneti(anno, options = {
   try {
     const { getAllVigneti } = await import('./vigneti-service.js');
     const vigneti = await getAllVigneti();
-    if (!vigneti || vigneti.length === 0) return [];
-
     const chunks = await Promise.all(
-      vigneti.map(async v => {
+      (vigneti || []).map(async v => {
         const rows = await getLavoriAttivitaTrattamentiPerVigneto(v.id, anno, { ...options, vistaTutti: true });
         const vignetoNome = v.varieta || v.nome || v.id;
         return rows.map(row => ({ ...row, vignetoNome }));
       })
     );
-    const allRows = chunks.flat();
+    const { righeRegistroTerreniSenzaAnagrafica } = await import('../../trattamenti/services/registro-terreni-senza-anagrafica.js');
+    const extra = await righeRegistroTerreniSenzaAnagrafica({
+      categoria: 'vigneto',
+      idKey: 'vignetoId',
+      impianti: vigneti || [],
+      anno,
+      filtroCategoria: options.filtroCategoria || 'trattamenti',
+      getCodiceCategoria: getCodiceCategoriaModuloTrattamentiColtura
+    });
+    const allRows = chunks.flat().concat(extra.map((row) => ({ ...row, vignetoNome: row.terrenoLabel })));
     allRows.sort((a, b) => (b.data.getTime ? b.data.getTime() : 0) - (a.data.getTime ? a.data.getTime() : 0));
     return allRows;
   } catch (error) {

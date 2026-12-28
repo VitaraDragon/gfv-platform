@@ -568,15 +568,22 @@
         }
 
         import { getAppInstance, getAuthInstance, getDb } from '../services/firebase-service.js';
-        import { collection, getDocs, doc, getDoc, updateDoc, query, where, orderBy, serverTimestamp, onSnapshot } from '../services/firebase-service.js';
+        import { collection, getDocs, doc, getDoc, updateDoc, query, where, orderBy, serverTimestamp, onSnapshot, deleteField } from '../services/firebase-service.js';
         import { onAuthStateChanged } from '../services/firebase-service.js';
         import { isGuastoAttivo, isGuastoNonDeciso, chiaveBadgeStatoGuasto } from '../services/guasto-stati.js';
         import {
             mezziDaRipristinare,
             statoRipristinoMezzoDaGuastiResidui,
+            mezzoImpegnatoDaLavoriInCorso,
             formatMezzoGuasto,
             ordinaGuastiPerSegnalazione
         } from '../services/guasto-ripristino.js';
+        import {
+            esitoRipresaDopoGuasto,
+            buildRiprendiLavoroPatch,
+            patchRipresaPerFirestore,
+            testoToastRipresa
+        } from '../services/lavoro-ripresa-guasto.js';
         import { statoMacchinaDopoSegnalazione } from '../services/macchina-stati.js';
 
         async function initApp() {
@@ -1225,7 +1232,31 @@
 
                     await updateDoc(guastoRef, updateData);
 
-                    // Ripristina stato dei mezzi coinvolti, ricalcolando dal peggior guasto ancora aperto
+                    // Se c'era un lavoro sospeso da guasto, riprendilo con lo helper condiviso
+                    if (guastoData.lavoroId) {
+                        const lavoroRef = doc(db, `tenants/${currentTenantId}/lavori`, guastoData.lavoroId);
+                        const lavoroDoc = await getDoc(lavoroRef);
+                        if (lavoroDoc.exists()) {
+                            const lavoro = { id: lavoroDoc.id, ...lavoroDoc.data() };
+                            const guastiAggiornati = guastiList.map((g) => (g.id === guastoId ? { ...g, stato: 'risolto' } : g));
+                            const esitoRipresa = esitoRipresaDopoGuasto({
+                                lavoro,
+                                guasti: guastiAggiornati,
+                                guastoId
+                            });
+                            if (esitoRipresa.riprendi) {
+                                const patch = buildRiprendiLavoroPatch(lavoro, new Date());
+                                await updateDoc(lavoroRef, patchRipresaPerFirestore(patch, deleteField));
+                            } else if (esitoRipresa.motivo === 'altro-guasto') {
+                                showAlert(testoToastRipresa(lavoro.nome, { altroGuasto: true }), 'warning');
+                            }
+                        }
+                    }
+
+                    await loadLavori();
+                    const lavoriInCorso = Array.from(lavoriMap.entries()).map(([id, data]) => ({ id, ...data }));
+
+                    // Ripristina stato dei mezzi coinvolti dopo la ripresa, con lo stato reale dei lavori in corso
                     if (tipoGuasto === 'macchina') {
                         const mezzi = mezziDaRipristinare({ id: guastoId, ...guastoData });
                         const guastiResidui = guastiList.map((g) => (g.id === guastoId ? { ...g, stato: 'risolto' } : g));
@@ -1239,31 +1270,14 @@
                                 statoPrima: mezzo.statoPrima,
                                 guasti: guastiResidui,
                                 mezzoId: mezzo.id,
-                                guastoId
+                                guastoId,
+                                impegnato: mezzoImpegnatoDaLavoriInCorso(mezzo.id, lavoriInCorso)
                             });
                             if (!decisione.scrivi) continue;
                             await updateDoc(macchinaRef, {
                                 stato: decisione.stato,
                                 updatedAt: serverTimestamp()
                             });
-                        }
-                    }
-
-                    // Se c'era un lavoro sospeso, riattivalo
-                    if (guastoData.lavoroId) {
-                        const lavoroRef = doc(db, `tenants/${currentTenantId}/lavori`, guastoData.lavoroId);
-                        const lavoroDoc = await getDoc(lavoroRef);
-                        if (lavoroDoc.exists()) {
-                            const lavoroData = lavoroDoc.data();
-                            const motivoSospensione = tipoGuasto === 'macchina' 
-                                ? 'Guasto macchina'
-                                : 'Segnalazione';
-                            if (lavoroData.stato === 'sospeso' && lavoroData.motivoSospensione?.includes(motivoSospensione)) {
-                                await updateDoc(lavoroRef, {
-                                    stato: 'attivo',
-                                    motivoSospensione: null
-                                });
-                            }
                         }
                     }
 

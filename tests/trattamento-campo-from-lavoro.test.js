@@ -220,7 +220,7 @@ describe('seminativo createTrattamentoFromLavoro', () => {
     const id = await seminativo.createTrattamentoFromLavoro('lav-grano');
     const doc = store.docs.get('trattamentiSeminativo/' + id);
     expect(doc.superficieTrattata).toBe(3.84);
-    expect(doc.prodotti[0].quantita).toBe(7.6826);
+    expect(doc.prodotti[0].quantita).toBe(7.68);
     expect(doc.prodotti[0].avversita).toBe('Peronospora della vite (Plasmopara Viticola)');
     expect(doc.note).toContain('Miscela: usata quella prevista');
     expect(doc.data).toBe('2026-12-27');

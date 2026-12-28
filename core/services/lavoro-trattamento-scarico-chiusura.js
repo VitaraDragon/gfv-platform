@@ -53,6 +53,7 @@ function scaricoChiusuraRiuscito(esito) {
     || motivo === 'modulo-magazzino-spento'
     || motivo === 'niente-superficie-eseguita'
     || motivo === 'nessun-prodotto-magazzino'
+    || motivo === 'nessun-prodotto-previsto'
     || motivo === 'lavoro-mancante';
 }
 
@@ -91,6 +92,19 @@ function rigaValidaPerScarico(riga) {
 
 function prodottiValidiPerScarico(prodotti) {
   return (Array.isArray(prodotti) ? prodotti : []).filter(rigaValidaPerScarico);
+}
+
+function prodottiPresentiInMiscela(prodotti) {
+  return (Array.isArray(prodotti) ? prodotti : []).filter((riga) => {
+    if (!riga || typeof riga !== 'object') return false;
+    return !!(nomeRigaProdotto(riga) || (riga.prodottoId && String(riga.prodottoId).trim()));
+  });
+}
+
+/** Nessun prodotto in miscela/scheda → skip silenzioso; prodotto senza magazzino → avviso. */
+function motivoProdottiAssentiPerScarico(prodotti) {
+  if (!prodottiPresentiInMiscela(prodotti).length) return 'nessun-prodotto-previsto';
+  return 'nessun-prodotto-magazzino';
 }
 
 function esitoSkip(motivo, extra = {}) {
@@ -729,7 +743,7 @@ async function scaricaDirettoDaLavoro(lavoro, lavoroId) {
   const daMiscela = righeTrattamentoDaMiscela(lavoroLetto.miscelaPrevista, superficie);
   const prodotti = prodottiValidiPerScarico(daMiscela.prodotti);
   if (!prodotti.length) {
-    return esitoSkip('nessun-prodotto-magazzino');
+    return esitoSkip(motivoProdottiAssentiPerScarico(daMiscela.prodotti));
   }
 
   const { syncScarichiMagazzinoTrattamento } = await import('../../modules/magazzino/services/trattamento-scarico-magazzino-service.js');
@@ -803,7 +817,10 @@ async function fallbackScaricoDirettoDaMiscela(lavoro, lavoroId, found) {
     };
   }
   if (!(await lavoroRichiedeScaricoMagazzino(lavoro, found))) {
-    return esitoSkip('nessun-prodotto-magazzino');
+    const prodottiScheda = (found && found.trattamento && found.trattamento.prodotti)
+      || (lavoro && lavoro.miscelaPrevista && lavoro.miscelaPrevista.prodotti)
+      || [];
+    return esitoSkip(motivoProdottiAssentiPerScarico(prodottiScheda));
   }
   return scaricaDirettoDaLavoro(lavoro, lavoroId);
 }
@@ -912,7 +929,7 @@ async function riconciliaScaricoDopoScrittura(opts) {
   }
 
   if (!movimentoIds.length) {
-    return esitoSkip(attesi.length ? 'scarico-saltato' : 'nessun-prodotto-magazzino');
+    return esitoSkip(attesi.length ? 'scarico-saltato' : motivoProdottiAssentiPerScarico(attesi));
   }
 
   return {
@@ -1378,7 +1395,7 @@ export async function scaricaMagazzinoSeAttivitaStandalone(attivita, opts = {}) 
     const superficie = await superficiePerMiscela(corrente);
     const daMiscela = righeTrattamentoDaMiscela(corrente.miscelaPrevista, superficie);
     const prodotti = prodottiValidiPerScarico(daMiscela.prodotti);
-    if (!prodotti.length) return esitoSkip('nessun-prodotto-magazzino');
+    if (!prodotti.length) return esitoSkip(motivoProdottiAssentiPerScarico(daMiscela.prodotti));
 
     const { syncScarichiMagazzinoTrattamento } = await import('../../modules/magazzino/services/trattamento-scarico-magazzino-service.js');
     const esito = await syncScarichiMagazzinoTrattamento({

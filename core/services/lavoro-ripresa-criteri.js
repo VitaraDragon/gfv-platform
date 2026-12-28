@@ -163,6 +163,24 @@ export function calcolaProgressoSuperficieLavoro(lavoro, superficieTerreno) {
   };
 }
 
+/** Stesso arrotondamento della UI (un decimale). */
+export function percentualeArrotondataComeUi(percentuale) {
+  const n = Number(percentuale);
+  if (!Number.isFinite(n)) return 0;
+  return Math.round(n * 10) / 10;
+}
+
+/**
+ * True se la percentuale mostrata è 100% e il lavoro può passare in attesa di approvazione.
+ * @param {number} percentuale
+ * @param {string} [stato]
+ */
+export function lavoroRaggiungeCentoPerCentoUi(percentuale, stato) {
+  const s = String(stato || '');
+  if (s === 'completato' || s === 'completato_da_approvare') return false;
+  return percentualeArrotondataComeUi(percentuale) >= 100;
+}
+
 /**
  * Padri che hanno già una ripresa collegata (figli `annullato` esclusi).
  * Va calcolato sulla lista completa, non su quella filtrata.

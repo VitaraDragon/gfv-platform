@@ -788,7 +788,11 @@ async function compilaModuloTrattamento(row) {
     acquaEttolitriPerEttaro: scheda.acquaEttolitriPerEttaro,
     acquaEttolitriTotali: scheda.acquaEttolitriTotali
   });
-  if (note) note.value = noteModaleDaLavoro(trattamento ? trattamento.note : '', lavoroScheda);
+  if (note) {
+    note.value = trattamento
+      ? (trattamento.note || '')
+      : noteModaleDaLavoro('', lavoroScheda);
+  }
   scriviCapacitaBotteNelFormTrattamento(
     await capacitaBotteHlPerAperturaTrattamento(trattamento, lavoroScheda)
   );
