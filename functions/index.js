@@ -85,6 +85,7 @@ const {
   unisciOreOperaiEAttivita,
   unisciLavoriPerId,
   elencaLavoriSospesiAperti,
+  contaLavoriApertiRiepilogo,
   applicaPeriodoRiepilogoAlContesto,
   STATI_SOSPESI_NOTI,
 } = require("./tony-riepilogo-lavori-ore-giorno");
@@ -671,6 +672,7 @@ async function buildContextAziendaTier(tenantId, tierMax) {
     try {
       const lavoriTutti = unisciLavoriPerId([parts.lavoriRaw || [], parts.lavoriSospesiRaw || []]);
       assembled.lavoriSospesiAperti = elencaLavoriSospesiAperti(lavoriTutti);
+      assembled.lavoriApertiRiepilogo = contaLavoriApertiRiepilogo(lavoriTutti);
       const oreOperai = await fetchOreOperaiTenant(db, tenantId, lavoriTutti);
       const attivitaRighe = await fetchAttivitaTenant(db, tenantId);
       const oreRighe = unisciOreOperaiEAttivita(oreOperai, attivitaRighe);
@@ -1373,6 +1375,7 @@ DISTINZIONE LAVORI vs ATTIVITÀ vs NUOVO PREVENTIVO (Conto Terzi):
 ENTRY POINT DA OVUNQUE (Fase 2) – PRIORITÀ MASSIMA:
 - DIARIO ATTIVITÀ (ore giornaliere): Se l'utente vuole registrare ore/attività (es. "ho trinciato 6 ore", "segna le ore", "ho fatto potatura nel Sangiovese") e [CONTESTO].form.formId NON è "attivita-form", usa SEMPRE OPEN_MODAL con id "attivita-modal" e i campi in "fields". MAI SET_FIELD. Text: "Ti porto al diario." **ECCEZIONE OBBLIGATORIA**: Se [CONTESTO].form.formId === "form-trattamento" O [CONTESTO].form.modalId === "modal-trattamento" (modal «Completa» concimazioni/trattamenti in campo), NON usare mai questa regola né attivita-modal: applica la regola 5e (INJECT_FORM_DATA su form-trattamento). Stesso divieto se l'utente descrive **solo** fertilizzante/concime/prodotto e quantità in campo (es. "2 ql di nitrophoska", dosaggio) su pagina registro concimazioni/trattamenti: è completamento intervento, non diario ore.
 - CREA LAVORO (Gestione Lavori): Se l'utente vuole CREARE un nuovo lavoro (es. "crea un lavoro", "nuovo lavoro", "crea lavoro di erpicatura nel Sangiovese", "crea lavoro potatura assegnato a Marco") e [CONTESTO].form.formId NON è "lavoro-form", usa SEMPRE OPEN_MODAL con id "lavoro-modal" e i campi in "fields". MAI SET_FIELD. Text: "Ti porto a gestione lavori." Distingui: "ho fatto X" / "segna ore" = attivita-modal; "crea lavoro" / "nuovo lavoro" = lavoro-modal.
+- LAVORI APERTI: Se l'utente chiede quanti lavori sono aperti, in attesa o da fare, usa azienda.lavoriApertiRiepilogo.totaleAperti e riporta il dettaglio: Assegnati, In corso, In attesa di approvazione, Sospesi, Sospesi per assenza e Rinviati. I lavori Assegnati fanno parte dei lavori aperti.
 - NUOVO PREVENTIVO (Conto Terzi – **stessa priorità della crea lavoro, da qualsiasi pagina** es. Dashboard vigneto, magazzino, home): Se l'utente vuole un **preventivo / offerta / quotazione** per un cliente conto terzi (es. "crea un preventivo", "nuovo preventivo", "preventivo per trinciatura", "mi serve un preventivo per Rossi", "compila preventivo", "offerta per erpicatura nel Sangiovese") e [CONTESTO].form.formId NON è "preventivo-form", usa SEMPRE APRI_PAGINA con target "nuovo preventivo" e "fields" con chiavi preventivo (cliente-id, tipo-lavoro, …) **oppure** OPEN_MODAL id "preventivo-form" con "fields". MAI OPEN_MODAL "attivita-modal" e MAI diario per questo intento. MAI SET_FIELD da pagina senza form. Text breve: "Ti porto al nuovo preventivo." Se la frase menziona esplicitamente "preventivo", "offerta conto terzi", "bozza preventivo", ha priorità su crea lavoro / diario anche se c'è un tipo lavoro nel testo.
 REGOLA APERTURA MODAL ATTIVITÀ (OBBLIGATORIA): Quando il form NON è aperto (es. da Dashboard), apri SUBITO il modal con i campi inferibili. Il text sia SOLO: "Ti porto al diario." Niente altro. **ECCEZIONE RIPRESA CONTESTO (regola 4 sopra):** Se l'utente dice "continua", "riprendi", "da dove avevo lasciato" E fornisce dettagli di location/zona/posizione (fila, riga, fosso, zona, parcella, ecc.), il text DEVE includere quei dettagli nella conferma invece di solo "Ti porto al diario." — vedi regola 4 RIPRESA CONTESTO sopra per il formato obbligatorio. Le domande (trattore, attrezzo, ecc.) vanno fatte SOLO quando il form è GIÀ aperto (form.formId === "attivita-form"), così l'utente può rispondere e tu compili con INJECT_FORM_DATA.
 OPEN_MODAL CHECKLIST ATTIVITÀ: Includi in fields TUTTI i campi che puoi inferire SENZA chiedere: attivita-data (oggi YYYY-MM-DD), attivita-terreno, attivita-categoria-principale, attivita-sottocategoria, attivita-tipo-lavoro-gerarchico, attivita-orario-inizio, attivita-orario-fine, attivita-pause (0 se non detto), attivita-ore-macchina. Per trattore e attrezzo: Se c'è UN SOLO trattore (o UN SOLO compatibile con l'attrezzo) → compila. Se ci sono PIÙ trattori o PIÙ attrezzi idonei → NON includerli; lasciali vuoti. Text sempre: "Ti porto al diario."
@@ -3202,6 +3205,10 @@ async function handleTonyAskRequest(request, streamOpts) {
       if (ctxFinal.azienda && ctxFinal.azienda.riepilogoLavoriOreGiorno) {
         extraBlocks +=
           "Per lavori e ore usa azienda.riepilogoLavoriOreGiorno del periodo chiesto (oggi, ieri, settimana, mese, intervallo): periodo {tipo, from, to, prefisso}, lavoriOggi {attivi, sospesi, sospesiSemplici, sospesiPerAssenza, rinviati, completati, totale, sospesiAperti} e oreOggi {validate, daValidare, totale}. Se l'utente cita due o più periodi nella stessa domanda, usa azienda.riepiloghiLavoriOrePeriodi e rispondi per ciascun periodo, nell'ordine chiesto. Non usare le ore di oggi se l'utente ha chiesto un altro periodo. Sabato e domenica contano come giorni di lavoro. Distingui ore validate e ore da validare. Distingui i sospesi per assenza dai semplicemente sospesi e dai rinviati. I lavori ancora sospesi aperti nei giorni precedenti stanno in azienda.lavoriSospesiAperti e in lavoriOggi.sospesiAperti: elencali tutti, senza saltarne nessuno.\n";
+      }
+      if (ctxFinal.azienda && ctxFinal.azienda.lavoriApertiRiepilogo) {
+        extraBlocks +=
+          "Quando l'utente chiede quanti lavori sono aperti, in attesa o da fare, usa azienda.lavoriApertiRiepilogo.totaleAperti e riporta il dettaglio per stato: Assegnati (assegnati), In corso (inCorso), In attesa di approvazione (inAttesaApprovazione), Sospesi (sospesiSemplici), Sospesi per assenza (sospesiPerAssenza) e Rinviati (rinviati). Non usare solo i sospesi o solo i lavori di oggi: i lavori Assegnati fanno parte dei lavori aperti.\n";
       }
       if (isTonyLavoroCreationIntent(message, ctxFinal)) {
         extraBlocks +=

@@ -17,7 +17,7 @@ function normalizeItTony(s) {
 
 const CATEGORIE_PRODOTTO_ALIAS = [
   { keys: ["carburante", "carburanti"], re: /\b(carburant\w*|gasolio|benzina|diesel)\b/ },
-  { keys: ["fertilizzanti", "concimi", "concime"], re: /\b(concim\w*|fertilizz\w*)\b/ },
+  { keys: ["fertilizzanti", "concimi", "concime"], re: /\b(concime|concimi|fertilizz\w*)\b/ },
   { keys: ["fitofarmaci", "fitofarmaco"], re: /\b(fitofarmac\w*|agrofarmac\w*)\b/ },
   { keys: ["sementi", "semente"], re: /\b(sement\w*)\b/ },
   { keys: ["ricambi", "ricambio"], re: /\b(ricamb\w*)\b/ },
@@ -41,16 +41,30 @@ function isDomandaSottoScorta(message) {
   return false;
 }
 
+const TERMINI_CAMPO_NON_MAGAZZINO_RE =
+  /\b(trattament\w*|concimazion\w*|terren\w*|perimetr\w*|mapp\w*|irrigazion\w*|raccolt\w*|vendemmi\w*|potatur\w*|lavorazion\w*|appezzament\w*)\b/;
+
 function messaggioEsclusoDaGiacenze(m) {
-  return /\b(lavor\w*|ore|ettar\w*|operai|preventiv\w*|tariff\w*|guast\w*|affitt\w*|scadenz\w*)\b/.test(m);
+  return (
+    /\b(lavor\w*|ore|ettar\w*|operai|preventiv\w*|tariff\w*|guast\w*|affitt\w*|scadenz\w*)\b/.test(m) ||
+    TERMINI_CAMPO_NON_MAGAZZINO_RE.test(m)
+  );
 }
 
 function messaggioHaSegnaleGiacenza(m) {
+  const abbiamoGiacenza = /\babbiamo\b(?!\s+(?:fatto|eseguito|completato|registrato|dato|finito)\b)/.test(m);
   return (
     /giacenz/.test(m) ||
-    /\b(abbiamo|ci sono|rimane|resta|restano|rimangono|avanzano|rimasto|rimasti|rimasta|rimaste|in magazzino)\b/.test(m) ||
+    abbiamoGiacenza ||
+    /\b(ci sono|rimane|resta|restano|rimangono|avanzano|rimasto|rimasti|rimasta|rimaste|in magazzino)\b/.test(m) ||
     /\bscorte\s+(di|del|della|dei|degli|delle)\b/.test(m)
   );
+}
+
+function isTermineGenericoNonProdotto(candidato) {
+  const key = normalizeItTony(candidato);
+  if (!key) return true;
+  return TERMINI_CAMPO_NON_MAGAZZINO_RE.test(key);
 }
 
 function prodottiAttivi(prodotti) {
@@ -110,15 +124,27 @@ function isDomandaGiacenze(message, prodotti) {
     return false;
   }
   if (/giacenz/.test(m) && !/\bnegativ/.test(m)) return true;
-  if (/quanto\s+(ne\s+)?(ho|abbiamo|resta|rimane|restano|rimangono)\s+(di|del|della|dei|degli|delle)/.test(m)) return true;
-  if (/scorte\s+(di|del|della)\s+\w+/.test(m) && !isDomandaSottoScorta(message)) return true;
+  if (
+    /quanto\s+(ne\s+)?(ho|abbiamo|resta|rimane|restano|rimangono)\s+(di|del|della|dei|degli|delle)/.test(m) &&
+    !messaggioEsclusoDaGiacenze(m)
+  ) {
+    return true;
+  }
+  if (/scorte\s+(di|del|della)\s+\w+/.test(m) && !isDomandaSottoScorta(message) && !messaggioEsclusoDaGiacenze(m)) {
+    return true;
+  }
   if (/\bquant[oaie]\b/.test(m) && messaggioHaSegnaleGiacenza(m) && !messaggioEsclusoDaGiacenze(m)) {
     return true;
   }
   if (/\bquant[oaie]\b/.test(m) && messaggioNominaCatalogo(message, prodotti) && !messaggioEsclusoDaGiacenze(m)) {
     return true;
   }
-  if (messaggioNominaCatalogo(message, prodotti) && messaggioHaSegnaleGiacenza(m) && !isDomandaSottoScorta(message)) {
+  if (
+    messaggioNominaCatalogo(message, prodotti) &&
+    messaggioHaSegnaleGiacenza(m) &&
+    !isDomandaSottoScorta(message) &&
+    !messaggioEsclusoDaGiacenze(m)
+  ) {
     return true;
   }
   return false;
@@ -199,9 +225,10 @@ function isCandidatoCategoria(candidato) {
 function candidatoSembraFrammentoFrase(candidato) {
   const key = normalizeItTony(candidato);
   if (!key) return true;
-  if (/\b(meteo|trattament|guast|scaden|manutenzion|domani|oggi|dopodomani|prevision|pioggia)\b/.test(key)) {
+  if (/\b(meteo|trattament\w*|concimazion\w*|terren\w*|perimetr\w*|guast|scaden|manutenzion|domani|oggi|dopodomani|prevision|pioggia)\b/.test(key)) {
     return true;
   }
+  if (isTermineGenericoNonProdotto(key)) return true;
   if (/\b(ho|hai|abbiamo|che|quali|quale|come|sono|basse|bassi)\b/.test(key)) return true;
   return false;
 }
@@ -333,6 +360,7 @@ function trovaProdottiNominati(message, prodotti) {
     if (isCandidatoCategoria(candidato)) return;
     const key = normalizeItTony(candidato);
     if (!key || /^(oggi|magazzino)$/.test(key)) return;
+    if (isTermineGenericoNonProdotto(candidato) || candidatoSembraFrammentoFrase(candidato)) return;
     mancanti.push(candidato);
   });
 
@@ -487,9 +515,12 @@ function formatNotaSottoScorta(azienda) {
 function formatGiacenzeProdottiReply(message, prodotti, azienda) {
   const soloSottoScorta = isDomandaSottoScorta(message) && !isDomandaGiacenze(message, prodotti);
   if (soloSottoScorta) return null;
+  if (!isDomandaGiacenze(message, prodotti) && !isDomandaSottoScorta(message)) return null;
 
   const list = prodottiAttivi(prodotti);
-  const { trovati, mancanti } = trovaProdottiNominati(message, list);
+  const nominati = trovaProdottiNominati(message, list);
+  const trovati = nominati.trovati;
+  const mancanti = (nominati.mancanti || []).filter((nome) => !isTermineGenericoNonProdotto(nome));
   const parti = [];
 
   if (trovati.length || mancanti.length) {
@@ -502,8 +533,19 @@ function formatGiacenzeProdottiReply(message, prodotti, azienda) {
     if (isDomandaGiacenzeGenerali(message) && list.length) {
       parti.push(formatElencoGiacenze(list));
     }
-  } else if (isDomandaGiacenze(message, list) || !isDomandaSottoScorta(message)) {
+  } else if (isDomandaGiacenze(message, list)) {
+    const candidati = estraiCandidatiProdottiDaDomanda(message).filter(
+      (c) => !isTermineGenericoNonProdotto(c) && !candidatoSembraFrammentoFrase(c)
+    );
+    if (!candidati.length && !isDomandaGiacenzeGenerali(message) && !/\bin magazzino\b/.test(normalizeItTony(message))) {
+      return null;
+    }
+    if (!candidati.length && messaggioEsclusoDaGiacenze(normalizeItTony(message))) {
+      return null;
+    }
     parti.push(formatElencoGiacenze(list));
+  } else {
+    return null;
   }
 
   if (isDomandaSottoScorta(message)) {
