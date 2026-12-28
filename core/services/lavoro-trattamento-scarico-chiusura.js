@@ -937,10 +937,17 @@ export async function scaricaMagazzinoSeTrattamentoChiuso(lavoro, opts = {}) {
     if (lavoroId) cacheSchedaChiusura.delete(chiaveCacheScheda(lavoroId));
     if (!lavoroId) return logEsitoScarico(lavoroId, esitoSkip('lavoro-mancante'));
 
+    lavoroCorrente = await rileggiEFondiLavoro(lavoro, lavoroId);
+
+    found = await trovaTrattamentoCollegato(lavoroId, lavoroCorrente);
+    if (!found) {
+      await creaTrattamentoDaLavoro(lavoroId);
+      if (lavoroId) cacheSchedaChiusura.delete(chiaveCacheScheda(lavoroId));
+      found = await trovaTrattamentoCollegato(lavoroId, lavoroCorrente);
+    }
+
     const hasMagazzino = await hasModuleAccess('magazzino');
     if (!hasMagazzino) return logEsitoScarico(lavoroId, esitoSkip('modulo-magazzino-spento'));
-
-    lavoroCorrente = await rileggiEFondiLavoro(lavoro, lavoroId);
 
     if (lavoroPadreChiusoDaRipresa(lavoroCorrente) && padreSospesoSenzaLavorazione(lavoroCorrente)) {
       return logEsitoScarico(lavoroId, esitoSkip('niente-superficie-eseguita'));
@@ -957,13 +964,6 @@ export async function scaricaMagazzinoSeTrattamentoChiuso(lavoro, opts = {}) {
           movimentoIds: statoLavoro.ids
         });
       }
-    }
-
-    found = await trovaTrattamentoCollegato(lavoroId, lavoroCorrente);
-    if (!found) {
-      await creaTrattamentoDaLavoro(lavoroId);
-      if (lavoroId) cacheSchedaChiusura.delete(chiaveCacheScheda(lavoroId));
-      found = await trovaTrattamentoCollegato(lavoroId, lavoroCorrente);
     }
 
     const risolto = await risolviProdottiPerNomeSeMancaId(lavoroCorrente, found);

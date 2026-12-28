@@ -9,7 +9,7 @@
  * @module modules/magazzino/services/trattamento-scarico-magazzino-service
  */
 
-import { getDocumentData, updateDocument } from '../../../core/services/firebase-service.js';
+import { getCollectionData, getDocumentData, updateDocument } from '../../../core/services/firebase-service.js';
 import { getCurrentTenantId, getCurrentUser } from '../../../core/services/tenant-service.js';
 import { hasModuleAccessFromTenant } from '../../../core/utils/module-access-resolver.js';
 import { isModuloTrattamentiAttivoAsync } from '../../../shared/js/modulo-trattamenti-gate.js';
@@ -175,6 +175,26 @@ export async function rimuoviMovimentiTrattamento(movimentoIds) {
  * @param {string[]|null|undefined} params.previousMovimentoIds - ID registrati sul trattamento
  * @returns {Promise<{ movimentoIds: string[] }>}
  */
+async function usciteMagazzinoGiaPresentiPerLavoro(lavoroId) {
+  const tenantId = getCurrentTenantId();
+  const id = String(lavoroId || '').trim();
+  if (!tenantId || !id) return [];
+  try {
+    const docs = await getCollectionData('movimentiMagazzino', {
+      tenantId,
+      where: [['lavoroId', '==', id]]
+    });
+    return (Array.isArray(docs) ? docs : []).filter((doc) => {
+      if (!doc || !doc.id) return false;
+      const tipo = String(doc.tipo || '').toLowerCase();
+      return tipo === 'uscita' || tipo === 'scarico';
+    });
+  } catch (err) {
+    console.warn('[trattamento-scarico-magazzino] ricerca uscite lavoro:', err && err.message);
+    return [];
+  }
+}
+
 export async function syncScarichiMagazzinoTrattamento(params) {
   const {
     modulo,
@@ -189,6 +209,16 @@ export async function syncScarichiMagazzinoTrattamento(params) {
   } = params;
 
   const prev = Array.isArray(previousMovimentoIds) ? previousMovimentoIds.filter(Boolean) : [];
+
+  if (lavoroId && registraScaricoMagazzino && prev.length === 0) {
+    const giaUscite = await usciteMagazzinoGiaPresentiPerLavoro(lavoroId);
+    if (giaUscite.length) {
+      return {
+        movimentoIds: giaUscite.map((doc) => doc.id).filter(Boolean),
+        giaScaricato: true
+      };
+    }
+  }
 
   if (params.categoria === 'trattamenti') {
     const attivo = await isModuloTrattamentiAttivoAsync(params);

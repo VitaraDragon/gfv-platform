@@ -20,6 +20,7 @@ import {
     leggiManodoperaAttiva,
     operatoreDaSalvareTrattamento
 } from '../../../shared/js/trattamenti-form-supporto.js';
+import { valoriEffettiviRigaRegistro } from '../../../shared/js/riga-registro-da-lavoro.js';
 
 try {
     await window.GFVStandaloneReady;
@@ -1017,9 +1018,10 @@ async function loadTrattamenti() {
         const avviso = avvisoDosaggioTrattamento(row);
         const hasTrattamento = !!t;
         const vignetoLabel = row.vignetoNome || (vigneti.find(v => v.id === row.vignetoId) && (vigneti.find(v => v.id === row.vignetoId).varieta || vigneti.find(v => v.id === row.vignetoId).nome)) || row.vignetoId || '-';
-        const prod = t ? (t.prodotti && t.prodotti.length ? t.prodotti.map(p => (p.prodotto || '-').trim()).filter(Boolean).join(', ') || '-' : (t.prodotto || '-')) : '-';
-        const supNum = t && t.superficieTrattata != null ? Number(t.superficieTrattata) : null;
-        const costoNum = t && t.costoTotale != null ? Number(t.costoTotale) : null;
+        const valori = valoriEffettiviRigaRegistro(row);
+        const prod = t ? (t.prodotti && t.prodotti.length ? t.prodotti.map(p => (p.prodotto || '-').trim()).filter(Boolean).join(', ') || '-' : (t.prodotto || '-')) : (valori.prodottoTesto || '-');
+        const supNum = t && t.superficieTrattata != null ? Number(t.superficieTrattata) : valori.superficieHa;
+        const costoNum = t && t.costoTotale != null ? Number(t.costoTotale) : valori.costo;
         return {
             data: formatDate(row.data),
             vigneto: vignetoLabel,
@@ -1046,8 +1048,9 @@ async function loadTrattamenti() {
     const attivitaUrl = `${rootPrefix}/core/attivita-standalone.html`;
     tbody.innerHTML = listRows.map((row, idx) => {
         const t = row.trattamento;
-        const costo = t && t.costoTotale != null ? t.costoTotale.toFixed(2) : '-';
-        const sup = t && t.superficieTrattata != null ? t.superficieTrattata.toFixed(2) : '-';
+        const valori = valoriEffettiviRigaRegistro(row);
+        const costo = t && t.costoTotale != null ? t.costoTotale.toFixed(2) : (valori.costo != null ? Number(valori.costo).toFixed(2) : '-');
+        const sup = t && t.superficieTrattata != null ? t.superficieTrattata.toFixed(2) : (valori.superficieHa != null ? Number(valori.superficieHa).toFixed(2) : '-');
         let refCell = '-';
         if (row.lavoroId) {
             refCell = `<a href="${gestioneLavoriUrl}?lavoroId=${encodeURIComponent(row.lavoroId)}" target="_blank" class="link-lavoro">🔗 Vedi Lavoro</a>`;
@@ -1066,7 +1069,7 @@ async function loadTrattamenti() {
             hasTrattamento
                 ? `<button type="button" class="btn btn-secondary btn-sm" data-edit-row="${idx}">Modifica</button>
                <button type="button" class="btn btn-danger btn-sm" data-delete-row="${idx}">Elimina</button>`
-                : `<button type="button" class="btn btn-success btn-sm" data-completa-row="${idx}">Completa</button>`
+                : `<button type="button" class="btn btn-success btn-sm" data-completa-row="${idx}">${valori.etichettaAzione}</button>`
         );
         const vignetoLabel = row.vignetoNome || (vigneti.find(v => v.id === row.vignetoId) && (vigneti.find(v => v.id === row.vignetoId).varieta || vigneti.find(v => v.id === row.vignetoId).nome)) || row.vignetoId || '-';
         return `<tr>
@@ -1074,7 +1077,7 @@ async function loadTrattamenti() {
             <td>${vignetoLabel}</td>
             <td>${(row.lavoroLabel || '').substring(0, 40)}${(row.lavoroLabel && row.lavoroLabel.length > 40) ? '…' : ''}</td>
             <td>${row.terrenoLabel || '-'}</td>
-            <td>${t ? (t.prodotti && t.prodotti.length ? t.prodotti.map(p => (p.prodotto || '-').trim()).filter(Boolean).join(', ') || '-' : (t.prodotto || '-')) : '-'}</td>
+            <td>${t ? (t.prodotti && t.prodotti.length ? t.prodotti.map(p => (p.prodotto || '-').trim()).filter(Boolean).join(', ') || '-' : (t.prodotto || '-')) : (valori.prodottoTesto || '-')}</td>
             <td>${sup}</td>
             <td>${costo}</td>
             <td>${refCell}</td>

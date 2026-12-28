@@ -14,6 +14,7 @@ import { dataIsoLavorazione, isLavorazioneDiFilare } from './OrticolaLavorazione
 import { cicliAttiviPerTerrenoData, defaultCampagnaLabel } from './OrticolaCampagna.js';
 import { intervalloCampagna } from './OrticolaSpese.js';
 import { TIPI_LAVORO_PREDEFINITI } from '../../../core/config/app-catalog-seed-data.js';
+import { campiLavoroPerRigaRegistro } from '../../../shared/js/riga-registro-da-lavoro.js';
 
 export const TRATTAMENTO_UNITA = ['kg/ha', 'l/ha', 'kg', 'l'];
 
@@ -100,7 +101,7 @@ export class OrticolaTrattamento {
 
   validate() {
     const errors = [];
-    if (!this.campagnaId) errors.push('Campagna obbligatoria');
+    if (!this.campagnaId && !this.lavoroId && !this.attivitaId) errors.push('Campagna obbligatoria');
     if (!this.lavoroId && !this.attivitaId) errors.push('Serve un lavoro o un\'attività di diario');
     if (!this.data) errors.push('Data obbligatoria');
     const conNome = (this.prodotti || []).filter((row) => String(row.prodotto || '').trim());
@@ -258,7 +259,7 @@ export function selezionaRigheTrattamento(input = {}) {
         terrenoId,
         terrenoNome: nomeTerrenoRiga(terreniById, terrenoId),
         ...campiCampagnaRiga(campagna),
-        stato: lavoro.stato || '',
+        ...campiLavoroPerRigaRegistro(lavoro),
         completatoIl: lavoro.completatoIl || null,
         approvatoIl: lavoro.approvatoIl || null,
         note: lavoro.note || '',
@@ -295,6 +296,9 @@ export function selezionaRigheTrattamento(input = {}) {
       note: att.note || '',
       operatore: att.operatore || att.userId || '',
       superficieLavorata: att.superficieTotaleLavorata != null ? att.superficieTotaleLavorata : (att.superficieLavorata != null ? att.superficieLavorata : null),
+      miscelaPrevista: att.miscelaPrevista || null,
+      superficieRipresaHa: att.superficieRipresaHa != null ? att.superficieRipresaHa : null,
+      superficieTotaleLavorata: att.superficieTotaleLavorata != null ? att.superficieTotaleLavorata : null,
       macchinaId: att.macchinaId || '',
       macchinaNome: att.macchinaNome || '',
       trattamento

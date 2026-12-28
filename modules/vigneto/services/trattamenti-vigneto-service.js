@@ -32,6 +32,11 @@ import {
 import { noteTrattamentoConMiscelaLavoro } from '../../../shared/js/miscela-conferma-operaio.js';
 import { creaRecordFitosanitarioDaLavoroConsentito } from '../../../shared/js/modulo-trattamenti-gate.js';
 import { macchinePrefillDaLavoro } from '../../../shared/js/trattamenti-form-supporto.js';
+import {
+  allegaMovimentiLavoroAlleRighe,
+  campiLavoroPerRigaRegistro,
+  caricaMovimentiUscitaRegistro
+} from '../../../shared/js/riga-registro-da-lavoro.js';
 
 const SUB_COLLECTION_NAME = 'trattamenti';
 
@@ -186,6 +191,14 @@ export async function createTrattamento(vignetoId, trattamentoData) {
     
     // TODO: Calcola costo manodopera e macchina (da implementare)
     
+    if (trattamento.lavoroId) {
+      const esistente = await findTrattamentoByLavoroId(trattamento.lavoroId, { terrenoId: vigneto.terrenoId });
+      if (esistente && esistente.trattamentoId) {
+        await updateTrattamento(vignetoId, esistente.trattamentoId, trattamentoData);
+        return esistente.trattamentoId;
+      }
+    }
+
     const collectionPath = getTrattamentiPath(vignetoId);
     const trattamentoId = await createDocument(collectionPath, trattamento.toFirestore(), tenantId);
     
@@ -569,6 +582,7 @@ export async function getLavoriAttivitaTrattamentiPerVigneto(vignetoId, anno, op
         prodottiUsatiTesto: lavoro.prodottiUsatiTesto || '',
         operatore: lavoro.operatore || lavoro.operaioId || lavoro.caposquadraId || '',
         superficieLavorata: lavoro.superficieTotaleLavorata != null ? lavoro.superficieTotaleLavorata : (lavoro.superficieLavorata != null ? lavoro.superficieLavorata : null),
+        ...campiLavoroPerRigaRegistro(lavoro),
         macchinaId: lavoro.macchinaId || '',
         macchinaNome: lavoro.macchinaNome || '',
         trattamento
@@ -592,6 +606,9 @@ export async function getLavoriAttivitaTrattamentiPerVigneto(vignetoId, anno, op
         note: att.note || '',
         operatore: att.operatore || att.userId || '',
         superficieLavorata: att.superficieTotaleLavorata != null ? att.superficieTotaleLavorata : (att.superficieLavorata != null ? att.superficieLavorata : null),
+        miscelaPrevista: att.miscelaPrevista || null,
+        superficieRipresaHa: att.superficieRipresaHa != null ? att.superficieRipresaHa : null,
+        superficieTotaleLavorata: att.superficieTotaleLavorata != null ? att.superficieTotaleLavorata : null,
         macchinaId: att.macchinaId || '',
         macchinaNome: att.macchinaNome || '',
         trattamento
@@ -599,7 +616,7 @@ export async function getLavoriAttivitaTrattamentiPerVigneto(vignetoId, anno, op
     }
 
     rows.sort((a, b) => (b.data.getTime ? b.data.getTime() : 0) - (a.data.getTime ? a.data.getTime() : 0));
-    return rows;
+    return allegaMovimentiLavoroAlleRighe(rows, await caricaMovimentiUscitaRegistro());
   } catch (error) {
     console.error('[TRATTAMENTI-VIGNETO] getLavoriAttivitaTrattamentiPerVigneto:', error);
     return [];
