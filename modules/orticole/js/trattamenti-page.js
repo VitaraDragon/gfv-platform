@@ -92,6 +92,7 @@ import {
   leggiManodoperaAttiva,
   operatoreDaSalvareTrattamento
 } from '../../../shared/js/trattamenti-form-supporto.js';
+import { valoriEffettiviRigaRegistro } from '../../../shared/js/riga-registro-da-lavoro.js';
 
 const DIARIO_HREF = '../../../core/attivita-standalone.html';
 const LAVORI_HREF = '../../../core/admin/gestione-lavori-standalone.html';
@@ -216,8 +217,14 @@ function buildTableData(rows) {
       campagnaId: row.campagnaId,
       terreno: getTerrenoLabel(row.terrenoId),
       tipoLavoro: row.tipoLavoro,
-      prodotto: ridotto ? '' : (trattamento ? trattamento.prodotto : ''),
-      costoTotale: ridotto ? null : (trattamento ? trattamento.costoTotale : null)
+      prodotto: ridotto ? '' : (valoriEffettiviRigaRegistro(row, {
+        anagrafica: listProdottiAnagrafica,
+        terreno: terreni.find((item) => item.id === row.terrenoId)
+      }).prodottoTesto || ''),
+      costoTotale: ridotto ? null : valoriEffettiviRigaRegistro(row, {
+        anagrafica: listProdottiAnagrafica,
+        terreno: terreni.find((item) => item.id === row.terrenoId)
+      }).costo
     };
   });
   return {
@@ -240,7 +247,10 @@ function applyFilters() {
         campagnaLabel(row),
         row.tipoLavoro,
         row.data,
-        registroFitosanitarioRidotto(registro.categoria, moduloTrattamentiAttivo) ? '' : (row.trattamento && row.trattamento.prodotto)
+        registroFitosanitarioRidotto(registro.categoria, moduloTrattamentiAttivo) ? '' : (valoriEffettiviRigaRegistro(row, {
+          anagrafica: listProdottiAnagrafica,
+          terreno: terreni.find((item) => item.id === row.terrenoId)
+        }).prodottoTesto || '')
       ].join(' ').toLowerCase();
       if (!blob.includes(ricerca)) return false;
     }
@@ -284,28 +294,37 @@ async function renderTable() {
   if (seq !== renderSeq) return;
   tbody.innerHTML = visible.map((row, index) => {
     const trattamento = row.trattamento;
+    const terrenoRiga = terreni.find((item) => item.id === row.terrenoId);
+    const valori = valoriEffettiviRigaRegistro(row, { anagrafica: listProdottiAnagrafica, terreno: terrenoRiga });
     const ref = row.source === 'lavoro'
       ? `<a class="btn btn-sm btn-secondary" href="${LAVORI_HREF}?lavoroId=${encodeURIComponent(row.lavoroId)}">🔗 Vedi Lavoro</a>`
       : `<a class="btn btn-sm btn-secondary" href="${DIARIO_HREF}?attivitaId=${encodeURIComponent(row.attivitaId || '')}">🔗 Vedi Attività</a>`;
     const azioni = ridotto ? '' : htmlAzioniRegistro(
       isRegistroSolaLettura({
         registro: trattamento || row,
-        terreno: terreni.find((item) => item.id === row.terrenoId)
+        terreno: terrenoRiga
       }),
       trattamento
         ? `<button type="button" class="btn btn-sm btn-secondary" data-edit-row="${index}">Modifica</button>
          <button type="button" class="btn btn-sm btn-danger" data-delete-row="${index}">Elimina</button>`
-        : `<button type="button" class="btn btn-sm btn-success" data-completa-row="${index}">Completa</button>`
+        : `<button type="button" class="btn btn-sm btn-success" data-completa-row="${index}">${escapeHtml(valori.etichettaAzione)}</button>`
     );
     const cella = ridotto ? { html: '—', rowClass: '' } : avvisoHtml(row, pacchetto);
+    const prodottiCell = ridotto
+      ? (String(row.prodottiUsatiTesto || '').trim() || '—')
+      : (trattamento ? (trattamento.prodotto || '—') : (valori.prodottoTesto || '—'));
+    const superficieCell = trattamento && trattamento.superficieTrattata != null
+      ? formatSuperficieLista(trattamento.superficieTrattata)
+      : (valori.superficieHa != null ? formatSuperficieLista(valori.superficieHa) : '—');
+    const costoCell = trattamento ? euro(trattamento.costoTotale) : euro(valori.costo);
     return `<tr class="${cella.rowClass}">
       <td>${escapeHtml(row.data || '—')}</td>
       <td>${escapeHtml(campagnaLabel(row) || '—')}</td>
       <td><strong>${escapeHtml(row.tipoLavoro || '—')}</strong></td>
       <td>${escapeHtml(getTerrenoLabel(row.terrenoId))}</td>
-      <td>${escapeHtml(ridotto ? (String(row.prodottiUsatiTesto || '').trim() || '—') : (trattamento ? trattamento.prodotto : '—'))}</td>
-      <td>${trattamento && trattamento.superficieTrattata != null ? escapeHtml(formatSuperficieLista(trattamento.superficieTrattata)) : '—'}</td>
-      <td>${trattamento ? euro(trattamento.costoTotale) : '—'}</td>
+      <td>${escapeHtml(prodottiCell)}</td>
+      <td>${escapeHtml(superficieCell)}</td>
+      <td>${costoCell}</td>
       <td>${ref}</td>
       <td>${cella.html}</td>
       <td class="actions-cell">${azioni}</td>
@@ -410,6 +429,14 @@ function superficieDefault(row) {
   const trattamento = row.trattamento;
   if (trattamento && trattamento.superficieTrattata != null && !Number.isNaN(Number(trattamento.superficieTrattata))) {
     const n = arrotonda(trattamento.superficieTrattata, 2);
+    return n == null ? '' : String(n);
+  }
+  const valori = valoriEffettiviRigaRegistro(row, {
+    anagrafica: listProdottiAnagrafica,
+    terreno: terreni.find((item) => item.id === row.terrenoId)
+  });
+  if (valori.superficieHa != null) {
+    const n = arrotonda(valori.superficieHa, 2);
     return n == null ? '' : String(n);
   }
   if (row.superficieEttari != null && row.superficieEttari !== '') {

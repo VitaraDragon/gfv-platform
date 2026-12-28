@@ -8,6 +8,7 @@
 import { formatDateLikeToItalianLongLocal } from '../../core/js/date-format-it.js';
 import { escapeHtml, showAlert } from '../../core/js/gfv-page-utils.js';
 import { ensureGoogleMapsReady } from './google-maps-ready.js';
+import { valoriEffettiviRigaRegistro } from './riga-registro-da-lavoro.js';
 
 /**
  * Contenuto della colonna prodotti in lista, già escaped per innerHTML.
@@ -18,13 +19,14 @@ import { ensureGoogleMapsReady } from './google-maps-ready.js';
  */
 export function htmlCellaProdottiLista(row, ridotto) {
     const t = row && row.trattamento;
+    const valori = !ridotto && !t ? valoriEffettiviRigaRegistro(row) : null;
     const grezzo = ridotto
         ? (String((row && row.prodottiUsatiTesto) || '').trim() || '—')
         : (t
             ? (t.prodotti && t.prodotti.length
                 ? t.prodotti.map((p) => (p.prodotto || '-').trim()).filter(Boolean).join(', ') || '-'
                 : (t.prodotto || '-'))
-            : '-');
+            : ((valori && valori.prodottoTesto) || '-'));
     return escapeHtml(grezzo);
 }
 import { resolvePath, getBasePath } from '../../core/js/gfv-path.js';
@@ -1345,8 +1347,13 @@ async function loadTrattamenti() {
     const attivitaUrl = `${rootPrefix}/core/attivita-standalone.html`;
     tbody.innerHTML = listRows.map((row, idx) => {
         const t = row.trattamento;
-        const costo = t && t.costoTotale != null ? t.costoTotale.toFixed(2) : '-';
-        const sup = t && Number.isFinite(Number(t.superficieTrattata)) ? Number(t.superficieTrattata).toFixed(2) : '-';
+        const valori = valoriEffettiviRigaRegistro(row);
+        const costo = t && t.costoTotale != null
+            ? t.costoTotale.toFixed(2)
+            : (valori.costo != null ? Number(valori.costo).toFixed(2) : '-');
+        const sup = t && Number.isFinite(Number(t.superficieTrattata))
+            ? Number(t.superficieTrattata).toFixed(2)
+            : (valori.superficieHa != null ? Number(valori.superficieHa).toFixed(2) : '-');
         let refCell = '-';
         if (row.lavoroId) {
             refCell = `<a href="${gestioneLavoriUrl}?lavoroId=${encodeURIComponent(row.lavoroId)}" target="_blank" class="link-lavoro">🔗 Vedi Lavoro</a>`;
@@ -1383,7 +1390,7 @@ async function loadTrattamenti() {
             hasTrattamento
                 ? `<button type="button" class="btn btn-secondary btn-sm" data-edit-row="${idx}">Modifica</button>
                <button type="button" class="btn btn-danger btn-sm" data-delete-row="${idx}">Elimina</button>`
-                : `<button type="button" class="btn btn-success btn-sm" data-completa-row="${idx}">Completa</button>`
+                : `<button type="button" class="btn btn-success btn-sm" data-completa-row="${idx}">${escapeHtml(valori.etichettaAzione)}</button>`
         );
         const colturaLabel = row[cfg.nomeKey] || (foundColtura ? cfg.optionLabel(foundColtura) : '') || row[cfg.idKey] || '-';
         return `<tr class="${cellaConformita.rowClass}">
