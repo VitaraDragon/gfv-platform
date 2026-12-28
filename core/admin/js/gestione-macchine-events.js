@@ -456,7 +456,10 @@ export async function openMacchinaModal(macchinaId, state, populateSottocategori
             const cavalliMinimiInput = document.getElementById('macchina-cavalli-minimi');
             if (cavalliMinimiInput) cavalliMinimiInput.value = macchina.cavalliMinimiRichiesti || '';
             const capacitaBotteInput = document.getElementById('macchina-capacita-botte');
-            if (capacitaBotteInput) capacitaBotteInput.value = macchina.capacitaBotteQuintali != null ? macchina.capacitaBotteQuintali : '';
+            if (capacitaBotteInput) {
+                const hl = macchina.capacitaBotteHl != null ? macchina.capacitaBotteHl : macchina.capacitaBotteQuintali;
+                capacitaBotteInput.value = hl != null ? hl : '';
+            }
         }
         
         // Campi comuni
@@ -756,6 +759,7 @@ export async function handleSalvaMacchina(e, tenantId, userId, dependencies, sho
             macchinaData.categoriaFunzione = null;
             macchinaData.cavalliMinimiRichiesti = null;
             macchinaData.capacitaBotteQuintali = null;
+            macchinaData.capacitaBotteHl = null;
             macchinaData.kmIniziali = null;
             macchinaData.kmAttuali = null;
             macchinaData.kmProssimaManutenzione = null;
@@ -767,10 +771,11 @@ export async function handleSalvaMacchina(e, tenantId, userId, dependencies, sho
             const capacitaRaw = document.getElementById('macchina-capacita-botte')?.value;
             const capacitaNum = capacitaRaw != null && String(capacitaRaw).trim() !== '' ? parseFloat(capacitaRaw) : null;
             if (capacitaNum != null && (!Number.isFinite(capacitaNum) || capacitaNum <= 0)) {
-                if (showAlertCallback) showAlertCallback('La capacità della botte, se indicata, è in quintali e deve essere maggiore di zero', 'error');
+                if (showAlertCallback) showAlertCallback('La capacità della botte, se indicata, è in ettolitri e deve essere maggiore di zero', 'error');
                 return;
             }
             macchinaData.capacitaBotteQuintali = capacitaNum;
+            macchinaData.capacitaBotteHl = capacitaNum;
             macchinaData.cavalli = null;
             macchinaData.prossimaRevisione = null;
             macchinaData.prossimaAssicurazione = null;
@@ -783,6 +788,7 @@ export async function handleSalvaMacchina(e, tenantId, userId, dependencies, sho
             macchinaData.categoriaFunzione = null;
             macchinaData.cavalliMinimiRichiesti = null;
             macchinaData.capacitaBotteQuintali = null;
+            macchinaData.capacitaBotteHl = null;
             macchinaData.costoOra = null;
             macchinaData.oreIniziali = null;
             macchinaData.oreAttuali = null;

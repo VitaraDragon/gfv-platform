@@ -13,7 +13,7 @@ import {
   installaMiscelaLavoro,
   registraCaricamentoProdottiMiscela,
   scriviMiscelaNelForm,
-  testoAnteprimaMiscela,
+  scriviAnteprimaMiscela,
   tipoLavoroETrattamento,
   tipoLavoroEConcimazione,
   tipoLavoroConMiscela,
@@ -144,7 +144,7 @@ export async function ripristinaMiscelaDiario(attivita) {
   if (miscela) {
     scriviMiscelaNelForm(miscela);
     const anteprima = document.getElementById('attivita-miscela-anteprima');
-    if (anteprima) anteprima.textContent = testoAnteprimaMiscela(miscela);
+    if (anteprima) scriviAnteprimaMiscela(anteprima, miscela);
   } else {
     scriviMiscelaNelForm(null);
   }
@@ -153,7 +153,7 @@ export async function ripristinaMiscelaDiario(attivita) {
   if (miscela) {
     scriviMiscelaNelForm(miscela);
     const anteprima = document.getElementById('attivita-miscela-anteprima');
-    if (anteprima) anteprima.textContent = testoAnteprimaMiscela(miscela);
+    if (anteprima) scriviAnteprimaMiscela(anteprima, miscela);
   }
   aggiornaMiscelaDiario();
   chiediSemaforoPianificazione({ subito: true });
@@ -225,7 +225,7 @@ export async function miscelaAttivitaPerSalvataggio({
   const attrezzo = macchine.find((a) => a && a.id === attrezzoId) || null;
   const miscela = componiMiscelaDalForm(Number.isFinite(ettari) ? ettari : null, attrezzo);
   const anteprimaSubito = document.getElementById('attivita-miscela-anteprima');
-  if (anteprimaSubito) anteprimaSubito.textContent = testoAnteprimaMiscela(miscela);
+  if (anteprimaSubito) scriviAnteprimaMiscela(anteprimaSubito, miscela);
   if (!eTrattamento) {
     return { annullato: false, miscela, avvisi: [], conformita: null, confermatoIl: null, sezioneAttiva: true };
   }
@@ -279,7 +279,7 @@ export async function miscelaAttivitaPerSalvataggio({
   });
   const avvisi = avvisiSenzaConteggioDoppione(avvisiVecchi, conformita);
   const anteprima = document.getElementById('attivita-miscela-anteprima');
-  if (anteprima) anteprima.textContent = testoAnteprimaMiscela(miscela);
+  if (anteprima) scriviAnteprimaMiscela(anteprima, miscela);
   const avvisoEl = document.getElementById('attivita-registro-avviso');
   if (avvisoEl) avvisoEl.textContent = avvisi.join(' ');
   const giaConfermata = pianificazioneGiaConfermata(attivitaOriginale, {

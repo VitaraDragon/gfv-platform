@@ -41,7 +41,7 @@ import {
     installaMiscelaLavoro,
     registraCaricamentoProdottiMiscela,
     scriviMiscelaNelForm,
-    testoAnteprimaMiscela,
+    scriviAnteprimaMiscela,
     tipoLavoroETrattamento,
     tipoLavoroEConcimazione,
     tipoLavoroConMiscela,
@@ -272,7 +272,7 @@ async function avvisiLavoroAllApertura(sessione) {
 function scriviOAzzeraMiscelaApertura(miscela) {
     scriviMiscelaNelForm(miscela || null);
     const anteprima = document.getElementById('lavoro-miscela-anteprima');
-    if (anteprima) anteprima.textContent = miscela ? testoAnteprimaMiscela(miscela) : '';
+    if (anteprima) scriviAnteprimaMiscela(anteprima, miscela);
 }
 
 /** Miscela, semaforo e carenza partono a modale già aperto. Un errore non lo chiude. */
@@ -432,7 +432,7 @@ export async function miscelaPrevistaPerSalvataggio(state, terrenoId, dataInizio
     if (!moduloTrattamentiAttivo && !prodottiSenzaRegistro) {
         return { annullato: false, conserva: true, miscela: undefined, avvisi: [], conformita: null, confermatoIl: null };
     }
-    const { componiMiscelaDalForm, avvisiMiscelaLavoro, testoAnteprimaMiscela } = await import('../../../shared/js/registro-trattamenti-lavoro.js');
+    const { componiMiscelaDalForm, avvisiMiscelaLavoro } = await import('../../../shared/js/registro-trattamenti-lavoro.js');
     const {
         avvisiSenzaConteggioDoppione,
         messaggiConfermaPianificazione,
@@ -448,7 +448,7 @@ export async function miscelaPrevistaPerSalvataggio(state, terrenoId, dataInizio
     const attrezzo = (state.attrezziList || []).find((a) => a.id === attrezzoId) || null;
     const miscela = componiMiscelaDalForm(Number.isFinite(ettari) ? ettari : null, attrezzo);
     const anteprimaSubito = document.getElementById('lavoro-miscela-anteprima');
-    if (anteprimaSubito) anteprimaSubito.textContent = testoAnteprimaMiscela(miscela);
+    if (anteprimaSubito) scriviAnteprimaMiscela(anteprimaSubito, miscela);
     if (!eTrattamento) {
         return { annullato: false, miscela, avvisi: [], conformita: null, confermatoIl: null };
     }
@@ -503,7 +503,7 @@ export async function miscelaPrevistaPerSalvataggio(state, terrenoId, dataInizio
     });
     const avvisi = avvisiSenzaConteggioDoppione(avvisiVecchi, conformita);
     const anteprima = document.getElementById('lavoro-miscela-anteprima');
-    if (anteprima) anteprima.textContent = testoAnteprimaMiscela(miscela);
+    if (anteprima) scriviAnteprimaMiscela(anteprima, miscela);
     const avvisoEl = document.getElementById('lavoro-registro-avviso');
     if (avvisoEl) avvisoEl.textContent = avvisi.join(' ');
     const originale = extra.lavoroOriginale || null;
@@ -1719,7 +1719,7 @@ export async function openModificaModal(
             if (section && section.style.display !== 'none' && vuota) {
                 scriviMiscelaNelForm(lavoro.miscelaPrevista);
                 const anteprima = document.getElementById('lavoro-miscela-anteprima');
-                if (anteprima) anteprima.textContent = testoAnteprimaMiscela(lavoro.miscelaPrevista);
+                if (anteprima) scriviAnteprimaMiscela(anteprima, lavoro.miscelaPrevista);
             }
         }
         if (sessioneApertura === lavoroModalSessione) segnaMiscelaLavoroPronta();

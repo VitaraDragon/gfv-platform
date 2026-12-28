@@ -169,7 +169,7 @@ describe('calcolaMiscela senza dose/hl', () => {
       prodotti: [{ nome: 'Urea', dosePerEttaro: 10, unita: 'kg' }]
     });
     expect(miscela.prodotti[0].quantita).toBe(20);
-    expect(miscela.prodotti[0].dosePerEttolitro).toBeNull();
+    expect(miscela.prodotti[0].dosePerEttolitro).toBeCloseTo(10 / 3, 3);
     expect(miscela.prodotti[0].doseBottePiena).toBeCloseTo(13.3333, 3);
     expect(miscela.ultimaBotte.ettolitri).toBe(2);
     expect(miscela.ultimaBotte.prodotti[0].quantita).toBeCloseTo(6.6667, 3);

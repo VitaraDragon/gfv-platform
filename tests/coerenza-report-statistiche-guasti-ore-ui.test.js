@@ -273,10 +273,10 @@ describe('Testi utente', () => {
       ettolitriPerEttaro: 4.5,
       ettolitriTotali: 9
     });
-    expect(testo).toContain('dose/ha 1,5');
-    expect(testo).toContain('totale campo 3,2 kg');
-    expect(testo).toContain('dose/hl 0,375');
-    expect(testo).toContain('Acqua 4,5 hl/ha');
+    expect(testo).toContain('1,5');
+    expect(testo).toContain('3,2 kg');
+    expect(testo).toContain('333,333 g/hl');
+    expect(testo).toContain('4,5 hl/ha');
     expect(testo).not.toContain('1.5');
     expect(formattaQuantitaIt(12.5, 2)).toBe('12,5');
     const controller = leggi('core/admin/js/gestione-lavori-controller.js');

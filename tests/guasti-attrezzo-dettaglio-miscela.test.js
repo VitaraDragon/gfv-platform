@@ -229,7 +229,8 @@ describe('Dettaglio lavoro: Miscela prevista', () => {
         );
         const conMiscela = document.getElementById('dettaglio-overview-content').innerHTML;
         expect(conMiscela).toContain('Miscela prevista');
-        expect(conMiscela).toContain(escapeHtml(testoAnteprimaMiscela(MISCELA)).split('\n')[0]);
+        expect(conMiscela).toContain('Totale per il campo');
+        expect(conMiscela).toContain('FOLPAN 80 WDG');
 
         document.getElementById('dettaglio-overview-content').innerHTML = '';
         await loadDettaglioOverview(

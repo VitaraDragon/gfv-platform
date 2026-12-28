@@ -17,9 +17,9 @@ import {
 } from '../../config/trattamenti-lavoro-defaults.js';
 import {
     chiaveNomeTipoLavoro,
-    notificaSezioneMiscelaSeVisibile,
-    testoAnteprimaMiscela
+    notificaSezioneMiscelaSeVisibile
 } from '../../../shared/js/registro-trattamenti-lavoro.js';
+import { htmlRiepilogoMiscela } from '../../../shared/js/riepilogo-miscela.js';
 
 import {
     dateLikeToIsoDateString,
@@ -2969,10 +2969,10 @@ let isLoadingOverview = false;
  * @returns {string}
  */
 export function htmlMiscelaPrevistaDettaglio(lavoro, escapeHtml) {
-    const anteprima = testoAnteprimaMiscela(lavoro && lavoro.miscelaPrevista);
-    if (!anteprima) return '';
-    const escape = typeof escapeHtml === 'function' ? escapeHtml : (s) => String(s == null ? '' : s);
-    return `<div style="margin-top: 20px; white-space: pre-line;"><strong>Miscela prevista:</strong><br>${escape(anteprima)}</div>`;
+    const miscela = lavoro && lavoro.miscelaPrevista;
+    const html = htmlRiepilogoMiscela(miscela);
+    if (!html) return '';
+    return `<div style="margin-top: 20px;"><strong>Miscela prevista</strong>${html}</div>`;
 }
 
 /**

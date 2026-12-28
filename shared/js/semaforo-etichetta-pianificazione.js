@@ -302,7 +302,12 @@ export function testoDoseDaEtichetta(scheda, coltura, avversita, dose) {
     avversita: avversita || '',
     dose
   });
-  if (!intervallo) return '';
+  if (!intervallo) {
+    if (scheda && Array.isArray(scheda.righe) && scheda.righe.length) {
+      return 'Da etichetta: vedi scheda del prodotto';
+    }
+    return '';
+  }
   let fascia;
   if (intervallo.min != null && intervallo.max != null) {
     fascia = Number(intervallo.min) === Number(intervallo.max)

@@ -82,6 +82,14 @@ import {
 } from './registro-trattamenti-form.js';
 import { leggiSchedaRegistroTrattamento } from './registro-trattamenti-scheda-client.js';
 import { noteTrattamentoConMiscelaLavoro } from './miscela-conferma-operaio.js';
+import { titoloModaleRegistro, noteModaleDaLavoro } from './integra-modale-registro.js';
+import {
+    collegaRiepilogoFormTrattamento,
+    aggiornaRiepilogoFormTrattamento,
+    capacitaBotteHlDalFormTrattamento,
+    scriviCapacitaBotteNelFormTrattamento,
+    capacitaBotteHlPerAperturaTrattamento
+} from './riepilogo-miscela.js';
 import { htmlOpzioniProdottoRiga, nomeOpzioneProdotto } from './prodotto-select-riga.js';
 import { quantitaRigaProdotto, formattaQuantita } from './quantita-dose.js';
 import { valoreQuantitaGrezzo } from './formato-quantita.js';
@@ -361,7 +369,7 @@ function renderProdottiTrattamento(rows, prodottiAnagrafica) {
                 <input type="text" class="prodotto-nome-altro" data-idx="${idx}" placeholder="Nome se Altro" value="${isAltro ? (r.prodotto || '').replace(/"/g, '&quot;') : ''}" style="margin-top: 4px; width: 100%; max-width: 180px; display: ${isAltro ? 'block' : 'none'};">
                 ${htmlMetaRegistro(r, { moduloAttivo: moduloTrattamentiAttivo })}
             </td>
-            <td style="padding: 6px 8px;"><input type="number" class="prodotto-dosaggio" data-idx="${idx}" min="0" step="0.001" value="${(r.dosaggio != null && Number.isFinite(Number(r.dosaggio))) ? r.dosaggio : ''}" style="width: 65px; max-width: 75px; box-sizing: border-box;"><span class="registro-pallino-riga" data-idx="${idx}"></span></td>
+            <td style="padding: 6px 8px;"><input type="number" class="prodotto-dosaggio" data-idx="${idx}" min="0" step="0.001" value="${(r.dosaggio != null && Number.isFinite(Number(r.dosaggio))) ? r.dosaggio : ''}" style="min-width: 5.75rem; width: 6.25rem; box-sizing: border-box; padding: 6px 8px;"><span class="registro-pallino-riga" data-idx="${idx}"></span></td>
             <td style="padding: 6px 8px;">${htmlCellaUnitaDose(idx, unita)}</td>
             <td style="padding: 6px 8px;"><span class="prodotto-quantita" data-idx="${idx}"${grezzo !== '' ? ` data-valore="${grezzo}"` : ''}>${formattaQuantita(qta)}</span></td>
             <td style="padding: 6px 8px;"><input type="number" class="prodotto-costo" data-idx="${idx}" min="0" step="0.01" value="${(Number(costo) || 0).toFixed(2)}" style="width: 100px; min-width: 100px; box-sizing: border-box;" ${r.prodottoId && prezzoUnit ? 'readonly' : ''} title="${r.prodottoId ? 'Calcolato da anagrafica' : 'Inserisci manuale'}"></td>
@@ -1500,6 +1508,7 @@ async function openModalCompleta(idx) {
     const row = listRows[idx];
     if (!row) return;
     if (row.trattamento) { openModalEditRow(idx); return; }
+    const azioneApertura = valoriEffettiviRigaRegistro(row).azione;
     try {
         const svc = await import(resolvePath(cfg.servicePath));
         if (row.lavoroId) {
@@ -1510,7 +1519,10 @@ async function openModalCompleta(idx) {
         const found = row.lavoroId ? await svc.findTrattamentoByLavoroId(row.lavoroId) : await svc.findTrattamentoByAttivitaId(row.attivitaId);
         if (!found || found[cfg.idKey] !== row[cfg.idKey]) { showAlert(cfg.alertNotFound, 'error'); await loadTrattamenti(); return; }
         row.trattamento = found.trattamento;
-        document.getElementById('modal-title').textContent = 'Completa dati trattamento';
+        document.getElementById('modal-title').textContent = titoloModaleRegistro({
+            azione: azioneApertura,
+            categoria: 'trattamenti'
+        });
         setDatiBaseReadOnly(row.data, row.terrenoLabel, row.lavoroLabel);
         document.getElementById('trattamento-id').value = found.trattamentoId;
         document.getElementById(cfg.hiddenId).value = row[cfg.idKey];
@@ -1538,8 +1550,16 @@ async function openModalCompleta(idx) {
             const { getLavoro } = await import(resolvePath('../../../core/services/lavori-service.js'));
             const lav = await getLavoro(row.lavoroId);
             lavoroRipresaDa = lav && lav.ripresaDaLavoroId ? lav.ripresaDaLavoroId : null;
-            scriviNotaMiscelaDalLavoro(t.note, lav);
+            const campoNote = document.getElementById('trattamento-note');
+            if (campoNote) campoNote.value = noteModaleDaLavoro(t.note, lav);
+            scriviCapacitaBotteNelFormTrattamento(
+                await capacitaBotteHlPerAperturaTrattamento(t, lav)
+            );
+        } else {
+            scriviCapacitaBotteNelFormTrattamento(await capacitaBotteHlPerAperturaTrattamento(t, null));
         }
+        collegaRiepilogoFormTrattamento();
+        aggiornaRiepilogoFormTrattamento();
         const prosegueP = !!(t.prosegueDaTrattamentoId) || !!lavoroRipresaDa;
         document.getElementById('trattamento-prosegue-precedente').checked = prosegueP;
         document.getElementById('trattamento-precedente-wrap').style.display = prosegueP ? 'block' : 'none';
@@ -1632,7 +1652,11 @@ async function apriModificaTrattamento(idx) {
     const t = row.trattamento;
     const colturaId = row[cfg.idKey];
     const trattamentoId = t.id;
-    document.getElementById('modal-title').textContent = 'Modifica dati trattamento';
+    document.getElementById('modal-title').textContent = titoloModaleRegistro({
+        azione: 'modifica',
+        categoria: 'trattamenti',
+        modifica: true
+    });
     setDatiBaseReadOnly(row.data, row.terrenoLabel, row.lavoroLabel);
     document.getElementById('trattamento-id').value = trattamentoId;
     document.getElementById(cfg.hiddenId).value = colturaId;
@@ -1659,8 +1683,16 @@ async function apriModificaTrattamento(idx) {
         const { getLavoro } = await import(resolvePath('../../../core/services/lavori-service.js'));
         const lavEd = await getLavoro(row.lavoroId);
         lavoroRipresaDaEd = lavEd && lavEd.ripresaDaLavoroId ? lavEd.ripresaDaLavoroId : null;
-        scriviNotaMiscelaDalLavoro(t.note, lavEd);
+        const campoNoteEd = document.getElementById('trattamento-note');
+        if (campoNoteEd) campoNoteEd.value = noteModaleDaLavoro(t.note, lavEd);
+        scriviCapacitaBotteNelFormTrattamento(
+            await capacitaBotteHlPerAperturaTrattamento(t, lavEd)
+        );
+    } else {
+        scriviCapacitaBotteNelFormTrattamento(await capacitaBotteHlPerAperturaTrattamento(t, null));
     }
+    collegaRiepilogoFormTrattamento();
+    aggiornaRiepilogoFormTrattamento();
     const prosegueEd = !!(t.prosegueDaTrattamentoId) || !!lavoroRipresaDaEd;
     document.getElementById('trattamento-prosegue-precedente').checked = prosegueEd;
     document.getElementById('trattamento-precedente-wrap').style.display = prosegueEd ? 'block' : 'none';
@@ -1911,6 +1943,7 @@ async function saveTrattamento(e) {
         giorniCarenza: giorniCarenzaVal ? parseInt(giorniCarenzaVal, 10) : null,
         acquaEttolitriPerEttaro: acquaUsata.ettolitriPerEttaro,
         acquaEttolitriTotali: acquaUsata.ettolitriTotali,
+        capacitaBotteHl: capacitaBotteHlDalFormTrattamento(),
         specieUsata: specieSchedaCorrente(),
         note: document.getElementById('trattamento-note').value.trim() || null,
         condizioniMeteo: readCondizioniMeteoFromForm()
@@ -2087,6 +2120,7 @@ async function init() {
         document.getElementById('close-modal').addEventListener('click', closeModal);
         document.getElementById('cancel-btn').addEventListener('click', closeModal);
         document.getElementById('form-trattamento').addEventListener('submit', saveTrattamento);
+        collegaRiepilogoFormTrattamento();
         const cbProsegue = document.getElementById('trattamento-prosegue-precedente');
         if (cbProsegue) {
             cbProsegue.addEventListener('change', function() {
