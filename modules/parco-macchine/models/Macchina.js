@@ -145,9 +145,14 @@ export class Macchina extends Base {
     this.cavalliMinimiRichiesti = data.cavalliMinimiRichiesti !== undefined 
       ? parseFloat(data.cavalliMinimiRichiesti) 
       : null;
-    this.capacitaBotteQuintali = data.capacitaBotteQuintali !== undefined && data.capacitaBotteQuintali !== null && data.capacitaBotteQuintali !== ''
-      ? parseFloat(data.capacitaBotteQuintali)
+    const capacitaHlRaw = data.capacitaBotteHl !== undefined && data.capacitaBotteHl !== null && data.capacitaBotteHl !== ''
+      ? data.capacitaBotteHl
+      : data.capacitaBotteQuintali;
+    const capacitaHl = capacitaHlRaw !== undefined && capacitaHlRaw !== null && capacitaHlRaw !== ''
+      ? parseFloat(capacitaHlRaw)
       : null;
+    this.capacitaBotteHl = capacitaHl;
+    this.capacitaBotteQuintali = capacitaHl;
     
     this.creatoDa = data.creatoDa || null;
     
@@ -209,8 +214,8 @@ export class Macchina extends Base {
       }
     }
 
-    if (this.capacitaBotteQuintali != null && (!Number.isFinite(this.capacitaBotteQuintali) || this.capacitaBotteQuintali <= 0)) {
-      errors.push('La capacità della botte, se indicata, è in quintali e deve essere maggiore di zero');
+    if (this.capacitaBotteHl != null && (!Number.isFinite(this.capacitaBotteHl) || this.capacitaBotteHl <= 0)) {
+      errors.push('La capacità della botte, se indicata, è in ettolitri e deve essere maggiore di zero');
     }
     
     if (this.stato && !isStatoMacchinaValido(this.stato)) {

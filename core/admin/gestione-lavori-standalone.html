@@ -1391,7 +1391,7 @@
                     </div>
                     <div id="lavoro-semaforo-banner" hidden></div>
                     <p id="lavoro-nota-passaggio" hidden></p>
-                    <div class="form-row">
+                    <div class="form-row miscela-riga-inserimento">
                         <div class="form-group" id="lavoro-miscela-prodotto-group">
                             <label for="lavoro-miscela-prodotto">Prodotto</label>
                             <select id="lavoro-miscela-prodotto">
@@ -1404,13 +1404,13 @@
                             <div id="lavoro-miscela-nome-suggerimenti" role="listbox" style="display:none;margin-top:6px;border:1px solid #ccc;border-radius:6px;background:#fff;max-height:220px;overflow:auto;"></div>
                             <button type="button" class="btn btn-sm btn-secondary btn-leggi-scheda" id="btn-leggi-scheda-miscela">Leggi scheda</button>
                         </div>
-                        <div class="form-group">
+                        <div class="form-group miscela-campo-avversita">
                             <label for="lavoro-miscela-avversita">Avversità</label>
                             <select id="lavoro-miscela-avversita">
                                 <option value="">— da scegliere —</option>
                             </select>
                         </div>
-                        <div class="form-group">
+                        <div class="form-group miscela-campo-dose">
                             <label for="lavoro-miscela-dose-ha">Dose scelta (per ettaro)</label>
                             <input type="number" id="lavoro-miscela-dose-ha" min="0" step="0.01" placeholder="kg o L per ha">
                             <span id="lavoro-semaforo-riga"></span>
@@ -1419,10 +1419,24 @@
                     </div>
                     <button type="button" class="btn btn-secondary" id="btn-miscela-aggiungi">Aggiungi prodotto</button>
                     <div id="lavoro-scheda-esito"></div>
-                    <table style="width:100%;margin-top:8px;">
+                    <div class="form-group" style="margin-top:10px;">
+                        <label for="lavoro-capacita-botte-hl">Capacità botte (hl)</label>
+                        <input type="number" id="lavoro-capacita-botte-hl" min="0.01" step="0.01" placeholder="Es. 4">
+                        <small style="color:#666;font-size:12px;display:block;margin-top:4px;">Facoltativo. Es. 4 hl = 400 litri. Si riempie dall'attrezzo se c'è in anagrafica.</small>
+                    </div>
+                    <table class="miscela-tabella" style="width:100%;margin-top:8px;">
+                        <thead>
+                            <tr>
+                                <th>Prodotto</th>
+                                <th>Avversità</th>
+                                <th>Dose</th>
+                                <th>Da etichetta</th>
+                                <th></th>
+                            </tr>
+                        </thead>
                         <tbody id="tbody-miscela-lavoro"></tbody>
                     </table>
-                    <p id="lavoro-miscela-anteprima" style="white-space:pre-wrap;font-size:13px;"></p>
+                    <div id="lavoro-miscela-anteprima" class="gfv-miscela-anteprima"></div>
                     <p id="lavoro-registro-avviso" style="color:#8a5a00;font-size:13px;"></p>
                 </div>
 

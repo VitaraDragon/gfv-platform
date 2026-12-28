@@ -804,7 +804,8 @@ async function copiaNumeroDallaMiscelaSeManca(frutteto, trattamento, lavoro) {
     prodotti: righeSenzaCampiVuoti(conCosti.prodotti),
     costoProdotto: conCosti.costoProdotto,
     acquaEttolitriPerEttaro: da.acquaEttolitriPerEttaro,
-    acquaEttolitriTotali: da.acquaEttolitriTotali
+    acquaEttolitriTotali: da.acquaEttolitriTotali,
+    ...(da.capacitaBotteHl != null ? { capacitaBotteHl: da.capacitaBotteHl } : {})
   });
 }
 
@@ -866,6 +867,7 @@ export async function createTrattamentoFromLavoro(lavoroId, options = {}) {
       trattamentoData.costoProdotto = conCosti.costoProdotto;
       trattamentoData.acquaEttolitriPerEttaro = daMiscela.acquaEttolitriPerEttaro;
       trattamentoData.acquaEttolitriTotali = daMiscela.acquaEttolitriTotali;
+      if (daMiscela.capacitaBotteHl != null) trattamentoData.capacitaBotteHl = daMiscela.capacitaBotteHl;
     }
     const trattamento = new TrattamentoFrutteto(trattamentoData);
     trattamento.aggiornaCalcoli();
@@ -958,6 +960,9 @@ export async function syncTrattamentoFromLavoro(lavoroId) {
         updates.costoProdotto = conCosti.costoProdotto;
         if (found.trattamento.acquaEttolitriPerEttaro == null) updates.acquaEttolitriPerEttaro = daMiscela.acquaEttolitriPerEttaro;
         if (found.trattamento.acquaEttolitriTotali == null) updates.acquaEttolitriTotali = daMiscela.acquaEttolitriTotali;
+        if (found.trattamento.capacitaBotteHl == null && daMiscela.capacitaBotteHl != null) {
+          updates.capacitaBotteHl = daMiscela.capacitaBotteHl;
+        }
       }
     }
     await updateTrattamento(found.fruttetoId, found.trattamentoId, updates);

@@ -1022,7 +1022,7 @@
                     </div>
                     <div id="attivita-semaforo-banner" hidden></div>
                     <p id="attivita-nota-passaggio" hidden></p>
-                    <div class="form-row">
+                    <div class="form-row miscela-riga-inserimento">
                         <div class="form-group" id="attivita-miscela-prodotto-group">
                             <label for="attivita-miscela-prodotto">Prodotto</label>
                             <select id="attivita-miscela-prodotto">
@@ -1035,13 +1035,13 @@
                             <div id="attivita-miscela-nome-suggerimenti" role="listbox" style="display:none;margin-top:6px;border:1px solid #ccc;border-radius:6px;background:#fff;max-height:220px;overflow:auto;"></div>
                             <button type="button" class="btn btn-sm btn-secondary btn-leggi-scheda" id="btn-attivita-leggi-scheda-miscela">Leggi scheda</button>
                         </div>
-                        <div class="form-group">
+                        <div class="form-group miscela-campo-avversita">
                             <label for="attivita-miscela-avversita">Avversità</label>
                             <select id="attivita-miscela-avversita">
                                 <option value="">— da scegliere —</option>
                             </select>
                         </div>
-                        <div class="form-group">
+                        <div class="form-group miscela-campo-dose">
                             <label for="attivita-miscela-dose-ha">Dose scelta (per ettaro)</label>
                             <input type="number" id="attivita-miscela-dose-ha" min="0" step="0.01" placeholder="kg o L per ha">
                             <span id="attivita-semaforo-riga"></span>
@@ -1050,10 +1050,24 @@
                     </div>
                     <button type="button" class="btn btn-secondary" id="btn-attivita-miscela-aggiungi">Aggiungi prodotto</button>
                     <div id="attivita-scheda-esito"></div>
-                    <table style="width:100%;margin-top:8px;">
+                    <div class="form-group" style="margin-top:10px;">
+                        <label for="attivita-capacita-botte-hl">Capacità botte (hl)</label>
+                        <input type="number" id="attivita-capacita-botte-hl" min="0.01" step="0.01" placeholder="Es. 4">
+                        <small style="color:#666;font-size:12px;display:block;margin-top:4px;">Facoltativo. Es. 4 hl = 400 litri. Si riempie dall'attrezzo se c'è in anagrafica.</small>
+                    </div>
+                    <table class="miscela-tabella" style="width:100%;margin-top:8px;">
+                        <thead>
+                            <tr>
+                                <th>Prodotto</th>
+                                <th>Avversità</th>
+                                <th>Dose</th>
+                                <th>Da etichetta</th>
+                                <th></th>
+                            </tr>
+                        </thead>
                         <tbody id="tbody-miscela-attivita"></tbody>
                     </table>
-                    <p id="attivita-miscela-anteprima" style="white-space:pre-wrap;font-size:13px;"></p>
+                    <div id="attivita-miscela-anteprima" class="gfv-miscela-anteprima"></div>
                     <p id="attivita-registro-avviso" style="color:#8a5a00;font-size:13px;"></p>
                 </div>
 

@@ -77,6 +77,7 @@ export class OrticolaTrattamento {
       : null;
     this.acquaEttolitriPerEttaro = numeroFinito(data.acquaEttolitriPerEttaro);
     this.acquaEttolitriTotali = numeroFinito(data.acquaEttolitriTotali);
+    this.capacitaBotteHl = numeroFinito(data.capacitaBotteHl != null ? data.capacitaBotteHl : data.capacitaBotteQuintali);
     this.specieUsata = data.specieUsata || null;
     this.costoProdotto = this.prodotti.reduce((sum, row) => sum + (Number(row.costo) || 0), 0);
     this.costoManodopera = Number(data.costoManodopera) || 0;
@@ -128,6 +129,7 @@ export class OrticolaTrattamento {
       giorniCarenza: this.giorniCarenza,
       acquaEttolitriPerEttaro: this.acquaEttolitriPerEttaro,
       acquaEttolitriTotali: this.acquaEttolitriTotali,
+      capacitaBotteHl: this.capacitaBotteHl,
       specieUsata: this.specieUsata,
       costoProdotto: this.costoProdotto,
       costoManodopera: this.costoManodopera,
