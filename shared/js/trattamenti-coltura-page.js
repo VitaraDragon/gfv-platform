@@ -1616,7 +1616,7 @@ async function openModalCompleta(idx) {
         }
         const poligonoInfo = document.getElementById('poligono-info-trattamento');
         if (poligonoInfo) poligonoInfo.style.display = (!t.superficieDaAnagrafeTerreno && poligonoCoordsTrattamento.length >= 3) ? 'block' : 'none';
-        await applyScaricoMagazzinoUi(t);
+        await applyScaricoMagazzinoUi({ ...t, lavoroId: row.lavoroId || t.lavoroId });
         document.getElementById('modal-trattamento').classList.add('active');
         suggestTrattamentoMeteoIfAvailable();
     } catch (err) {
@@ -1756,7 +1756,7 @@ async function apriModificaTrattamento(idx) {
     }
     const poligonoInfo = document.getElementById('poligono-info-trattamento');
     if (poligonoInfo) poligonoInfo.style.display = (!t.superficieDaAnagrafeTerreno && poligonoCoordsTrattamento.length >= 3) ? 'block' : 'none';
-    await applyScaricoMagazzinoUi(t);
+    await applyScaricoMagazzinoUi({ ...t, lavoroId: row.lavoroId || t.lavoroId });
     document.getElementById('modal-trattamento').classList.add('active');
     suggestTrattamentoMeteoIfAvailable();
 }

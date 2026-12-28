@@ -48,6 +48,11 @@ import {
   PROPRIETARIO_NOME,
   PROPRIETARIO_TIPO
 } from './report-manodopera-aggregate.js';
+import { isLavoroSolaLettura } from '../../../shared/js/storico-sola-lettura.js';
+import {
+  isLavoroSquadra,
+  isOraDelCaposquadraSuLavoroSquadra
+} from '../../../core/services/manodopera-ore-validazione-scope.js';
 
 /** @type {{ key: string, data: object }|null} */
 let periodBundleCache = null;
@@ -149,12 +154,15 @@ function buildLinesDaValidare(lavoriDocs, oreByLavoroId, ctx) {
   /** @type {Array<object>} */
   const lines = [];
   let oreDaValidare = 0;
+  let oreInAttesaCapisquadra = 0;
 
   for (const lav of lavoriDocs || []) {
     const id = lav && lav.id;
     if (!id) continue;
     const lavData = typeof lav.data === 'function' ? lav.data() : lav;
     if (!lavData) continue;
+    const terreno = lavData.terrenoId && terrenoById ? terrenoById.get(String(lavData.terrenoId)) : null;
+    if (isLavoroSolaLettura(lavData, terreno || null)) continue;
     const entry = oreByLavoroId.get(id) || { oreDocs: [] };
     const metaT = terrenoMeta(terrenoById, lavData.terrenoId);
     const caposquadraId = lavData.caposquadraId ? String(lavData.caposquadraId) : null;
@@ -170,6 +178,9 @@ function buildLinesDaValidare(lavoriDocs, oreByLavoroId, ctx) {
       }
       const oreNette = Number(ora.oreNette) || 0;
       oreDaValidare += oreNette;
+      if (isLavoroSquadra(lavData) && !isOraDelCaposquadraSuLavoroSquadra(ora, lavData)) {
+        oreInAttesaCapisquadra += oreNette;
+      }
       const operaioId = ora.operaioId ? String(ora.operaioId) : '';
       const user = operaioId && usersById ? usersById.get(operaioId) : null;
       const dataIso = dataIsoFromOra(ora);
@@ -197,7 +208,11 @@ function buildLinesDaValidare(lavoriDocs, oreByLavoroId, ctx) {
     }
   }
 
-  return { lines, oreDaValidare: euro(oreDaValidare) || 0 };
+  return {
+    lines,
+    oreDaValidare: euro(oreDaValidare) || 0,
+    oreInAttesaCapisquadra: euro(oreInAttesaCapisquadra) || 0
+  };
 }
 
 /**
@@ -341,6 +356,7 @@ export async function loadManodoperaPeriodBundle(start, end, opts = {}) {
   });
   const linesDaValidare = daValidare.lines;
   const oreDaValidare = daValidare.oreDaValidare;
+  const oreInAttesaCapisquadra = daValidare.oreInAttesaCapisquadra || 0;
 
   // Anti-doppio su ora.data (validate), non dataInizio / non solo completati.
   const chiaviLavoro = buildChiaviDiarioDaOreValidate(
@@ -385,6 +401,7 @@ export async function loadManodoperaPeriodBundle(start, end, opts = {}) {
     lines,
     linesDaValidare,
     oreDaValidare,
+    oreInAttesaCapisquadra,
     hasCaposquadraData,
     costoManodoperaTotale,
     terreni: terreni.map((t) => ({
@@ -437,6 +454,7 @@ export function assembleManodoperaFromBundle(bundle, filters = {}) {
     lines: bundle.lines,
     linesDaValidare: bundle.linesDaValidare || [],
     oreDaValidare: bundle.oreDaValidare,
+    oreInAttesaCapisquadra: bundle.oreInAttesaCapisquadra,
     hasCaposquadraData: bundle.hasCaposquadraData
   }, filters);
 }

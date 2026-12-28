@@ -114,6 +114,7 @@ export async function renderManodoperaBlocco(tenantId, annoOPeriodo, dependencie
 
     setText('kpi-mano-ore-validate', formatOre(kpi.oreValidateAnno));
     setText('kpi-mano-ore-da-validare', formatOre(kpi.oreDaValidare));
+    setText('kpi-mano-ore-da-validare-sub', kpi.testoOreDaValidare || 'Totale aziendale (Manager + Capisquadra)');
     setText('kpi-mano-lavori-attivi', String(kpi.lavoriAttiviAnno));
     setText('kpi-mano-lavori-completati', String(kpi.lavoriCompletatiAnno));
     setText(

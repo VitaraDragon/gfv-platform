@@ -1,5 +1,9 @@
 /* Tony Widget - Assistente IA (Fase 5 UI) */
 
+:root {
+    --gfv-mobile-bottom-offset: 0px;
+}
+
 .tony-widget-fab,
 .tony-widget-panel,
 .tony-widget-panel *,
@@ -951,7 +955,7 @@ body.tony-doc-review-modal-open {
     }
 
     .tony-widget-fab {
-        bottom: max(16px, env(safe-area-inset-bottom, 16px));
+        bottom: calc(max(16px, env(safe-area-inset-bottom, 16px)) + var(--gfv-mobile-bottom-offset, 0px));
         right: max(16px, env(safe-area-inset-right, 16px));
     }
 
@@ -969,6 +973,18 @@ body.tony-doc-review-modal-open {
     .tony-widget-messages {
         min-height: 120px;
         max-height: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .tony-widget-fab {
+        width: 52px;
+        height: 52px;
+    }
+
+    .tony-widget-fab .tony-fab-icon {
+        width: 44px;
+        height: 44px;
     }
 }
 

@@ -101,6 +101,7 @@ import {
   scriviCapacitaBotteNelFormTrattamento,
   capacitaBotteHlPerAperturaTrattamento
 } from '../../../shared/js/riepilogo-miscela.js';
+import { applyScaricoMagazzinoUi } from '../../../shared/js/scarico-magazzino-ui.js';
 
 const DIARIO_HREF = '../../../core/attivita-standalone.html';
 const LAVORI_HREF = '../../../core/admin/gestione-lavori-standalone.html';
@@ -779,11 +780,14 @@ async function compilaModuloTrattamento(row) {
     operatore: trattamento && trattamento.operatore,
     lavoroId: row.lavoroId
   });
-  const scaricoGroup = document.getElementById('trattamento-scarico-magazzino-group');
-  const scaricoVisibile = hasMagazzino && !registroFitosanitarioRidotto(registro.categoria, moduloTrattamentiAttivo);
-  if (scaricoGroup) scaricoGroup.style.display = scaricoVisibile ? '' : 'none';
-  const scarico = document.getElementById('trattamento-registra-scarico-magazzino');
-  if (scarico) scarico.checked = !!(trattamento && trattamento.magazzinoMovimentoIds && trattamento.magazzinoMovimentoIds.length);
+  await applyScaricoMagazzinoUi(
+    { ...(trattamento || {}), lavoroId: row.lavoroId || (trattamento && trattamento.lavoroId) },
+    {
+      hasMagazzinoModule: hasMagazzino,
+      categoria: registro.categoria,
+      moduloTrattamentiAttivo
+    }
+  );
   let lavoroScheda = null;
   if (row.lavoroId) {
     try {

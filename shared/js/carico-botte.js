@@ -21,6 +21,10 @@ function testoIt(valore, decimali = 3) {
   return formattaQuantitaIt(valore, decimali);
 }
 
+function testoConcentrazione(valore, unita) {
+  return testoIt(valore, 1) + ' ' + unita;
+}
+
 /**
  * Capacità botte in ettolitri: prima il campo nuovo, poi i quintali già in anagrafica.
  * @param {object|null|undefined} fonte
@@ -51,13 +55,13 @@ export function concentrazioneMiscela({
       const grammi = breve === 'kg' ? dose * 1000 : dose;
       const valore = arrotonda(grammi / acqua, 3);
       if (valore == null || !Number.isFinite(valore)) return null;
-      return { valore, unita: 'g/hl', testo: testoIt(valore) + ' g/hl' };
+      return { valore, unita: 'g/hl', testo: testoConcentrazione(valore, 'g/hl') };
     }
     if (breve === 'L' || breve === 'ml') {
       const ml = breve === 'L' ? dose * 1000 : dose;
       const valore = arrotonda(ml / acqua, 3);
       if (valore == null || !Number.isFinite(valore)) return null;
-      return { valore, unita: 'ml/hl', testo: testoIt(valore) + ' ml/hl' };
+      return { valore, unita: 'ml/hl', testo: testoConcentrazione(valore, 'ml/hl') };
     }
   }
   const doseHl = numeroFinito(dosePerEttolitro);
@@ -66,17 +70,17 @@ export function concentrazioneMiscela({
   if (!breveHl) return null;
   if (breveHl === 'g' || breveHl === 'ml') {
     const unitaTxt = breveHl === 'g' ? 'g/hl' : 'ml/hl';
-    return { valore: doseHl, unita: unitaTxt, testo: testoIt(doseHl) + ' ' + unitaTxt };
+    return { valore: doseHl, unita: unitaTxt, testo: testoConcentrazione(doseHl, unitaTxt) };
   }
   if (breveHl === 'kg') {
     const valore = arrotonda(doseHl * 1000, 3);
     if (valore == null) return null;
-    return { valore, unita: 'g/hl', testo: testoIt(valore) + ' g/hl' };
+    return { valore, unita: 'g/hl', testo: testoConcentrazione(valore, 'g/hl') };
   }
   if (breveHl === 'L') {
     const valore = arrotonda(doseHl * 1000, 3);
     if (valore == null) return null;
-    return { valore, unita: 'ml/hl', testo: testoIt(valore) + ' ml/hl' };
+    return { valore, unita: 'ml/hl', testo: testoConcentrazione(valore, 'ml/hl') };
   }
   return null;
 }

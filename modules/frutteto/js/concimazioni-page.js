@@ -22,6 +22,7 @@ import {
 } from '../../../shared/js/trattamenti-form-supporto.js';
 import { valoriEffettiviRigaRegistro } from '../../../shared/js/riga-registro-da-lavoro.js';
 import { titoloModaleRegistro, noteModaleDaLavoro } from '../../../shared/js/integra-modale-registro.js';
+import { applyScaricoMagazzinoUi as applyScaricoMagazzinoUiShared } from '../../../shared/js/scarico-magazzino-ui.js';
 
 try {
     await window.GFVStandaloneReady;
@@ -1201,7 +1202,7 @@ async function openModalCompleta(idx) {
         }
         const poligonoInfo = document.getElementById('poligono-info-trattamento');
         if (poligonoInfo) poligonoInfo.style.display = (!t.superficieDaAnagrafeTerreno && poligonoCoordsTrattamento.length >= 3) ? 'block' : 'none';
-        applyScaricoMagazzinoUi(t);
+        await applyScaricoMagazzinoUi({ ...t, lavoroId: row.lavoroId || t.lavoroId });
         document.getElementById('modal-trattamento').classList.add('active');
         suggestTrattamentoMeteoIfAvailable();
     } catch (err) {
@@ -1210,15 +1211,8 @@ async function openModalCompleta(idx) {
     }
 }
 
-function applyScaricoMagazzinoUi(t) {
-    const scaricoGrp = document.getElementById('trattamento-scarico-magazzino-group');
-    const scaricoCb = document.getElementById('trattamento-registra-scarico-magazzino');
-    if (!scaricoGrp || !scaricoCb) return;
-    scaricoGrp.style.display = hasMagazzinoModule ? 'block' : 'none';
-    if (hasMagazzinoModule) {
-        const ids = t && t.magazzinoMovimentoIds;
-        scaricoCb.checked = Array.isArray(ids) && ids.length > 0;
-    }
+async function applyScaricoMagazzinoUi(t) {
+    await applyScaricoMagazzinoUiShared(t, { hasMagazzinoModule });
 }
 
 async function openModalEditRow(idx) {
@@ -1316,7 +1310,7 @@ async function openModalEditRow(idx) {
     }
     const poligonoInfo = document.getElementById('poligono-info-trattamento');
     if (poligonoInfo) poligonoInfo.style.display = (!t.superficieDaAnagrafeTerreno && poligonoCoordsTrattamento.length >= 3) ? 'block' : 'none';
-    applyScaricoMagazzinoUi(t);
+    await applyScaricoMagazzinoUi({ ...t, lavoroId: row.lavoroId || t.lavoroId });
     document.getElementById('modal-trattamento').classList.add('active');
     suggestTrattamentoMeteoIfAvailable();
 }

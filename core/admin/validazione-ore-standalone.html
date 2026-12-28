@@ -424,6 +424,8 @@
                 </div>
             </div>
 
+            <p id="ore-attesa-capisquadra" hidden style="margin: 0 0 12px; padding: 10px 12px; background: #fff8e1; border-left: 4px solid #f9a825; border-radius: 6px; font-size: 14px;"></p>
+
             <div class="section-header">
                 <h2>Ore da Validare</h2>
                 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
@@ -578,7 +580,9 @@
             oreVisibileInCodaValidazione,
             assertUtentePuoValidareOra,
             isLavoroAutonomo,
-            testoCodaValidazioneVuota
+            testoCodaValidazioneVuota,
+            ripartisciOreDaValidare,
+            testoOreInAttesaCapisquadraManager
         } from '../services/manodopera-ore-validazione-scope.js';
         import {
             getManodoperaDisplayNameFromMap,
@@ -720,7 +724,23 @@
             return filtraOreValidabiliOperative(oreDaValidare);
         }
 
+        function aggiornaRigaAttesaCapisquadra() {
+            const el = document.getElementById('ore-attesa-capisquadra');
+            if (!el) return;
+            const flags = flagValidazione();
+            if (!flags.isManager) {
+                el.hidden = true;
+                el.textContent = '';
+                return;
+            }
+            const riparto = ripartisciOreDaValidare(oreTutteRighe, flags);
+            const testo = testoOreInAttesaCapisquadraManager(riparto);
+            el.textContent = testo;
+            el.hidden = !testo;
+        }
+
         function aggiornaContatoriValidazione() {
+            aggiornaRigaAttesaCapisquadra();
             const flags = flagValidazione();
             const op = document.getElementById('filtro-validate-operaio');
             const lav = document.getElementById('filtro-validate-lavoro');

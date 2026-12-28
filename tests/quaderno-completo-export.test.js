@@ -547,7 +547,8 @@ describe('regressione export esistenti', () => {
       patentino: 'PAT-1',
       macchina: 'Atomizzatore',
       controlloFunzionale: '2025-03-01',
-      giorniCarenza: 20
+      giorniCarenza: 20,
+      note: ''
     }]);
     expect(righeExportBase([riga])).toEqual([{
       data: '2026-05-02',

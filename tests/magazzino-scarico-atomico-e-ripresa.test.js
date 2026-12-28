@@ -348,6 +348,19 @@ describe('creaLavoroRipresa con miscela', () => {
     expect(creato[1].miscelaPrevista.prodotti[1].quantita).toBe(10.2);
   });
 
+  it('non crea una seconda ripresa se ne esiste già una collegata', async () => {
+    store.set(key('lavori', 'padre-dup'), {
+      nome: 'Trattamento vigna',
+      stato: 'sospeso',
+      terrenoId: 'ter1',
+      caposquadraId: 'cap1',
+      tipoLavoro: 'Trattamento',
+      durataPrevista: 1
+    });
+    await creaLavoroRipresa('padre-dup', { tenantId: 't1' });
+    await expect(creaLavoroRipresa('padre-dup', { tenantId: 't1' })).rejects.toThrow(/già un lavoro di ripresa/);
+  });
+
   it('piano e miscela: 0% → quota 1; 40% → quota 0,6', () => {
     const piano0 = pianoSuperficieRipresa(
       { percentualeCompletamento: 0, superficieTotaleLavorata: 0 },
