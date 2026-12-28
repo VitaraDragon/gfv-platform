@@ -1691,37 +1691,18 @@
         window.initGoogleMaps = function () {};
 
         window.ensureGoogleMapsLoaded = function ensureGoogleMapsLoaded() {
-            if (typeof google !== 'undefined' && google.maps) {
+            if (typeof google !== 'undefined' && google.maps && google.maps.Map && google.maps.MapTypeId) {
                 return Promise.resolve();
             }
             if (gfvLavoriMapsLoadPromise) return gfvLavoriMapsLoadPromise;
 
-            gfvLavoriMapsLoadPromise = new Promise(function (resolve, reject) {
-                const existing = document.querySelector('script[src*="maps.googleapis.com"]');
-                if (existing) {
-                    const started = Date.now();
-                    const timer = setInterval(function () {
-                        if (typeof google !== 'undefined' && google.maps) {
-                            clearInterval(timer);
-                            resolve();
-                        } else if (Date.now() - started > 15000) {
-                            clearInterval(timer);
-                            reject(new Error('Google Maps timeout'));
-                        }
-                    }, 50);
-                    return;
-                }
-
-                window.initGoogleMaps = function () { resolve(); };
+            gfvLavoriMapsLoadPromise = import('../../shared/js/google-maps-ready.js').then(function (mod) {
                 const apiKey = window.GOOGLE_MAPS_API_KEY || 'AIzaSyDno2cpcMHfs_FqhD4-hi_esj6pBixyJBk';
-                const script = document.createElement('script');
-                script.src = 'https://maps.googleapis.com/maps/api/js?key=' + apiKey + '&libraries=geometry&loading=async&callback=initGoogleMaps';
-                script.async = true;
-                script.defer = true;
-                script.onerror = function () {
-                    reject(new Error('Google Maps load failed'));
-                };
-                document.head.appendChild(script);
+                return mod.ensureGoogleMapsReady({
+                    libraries: ['maps', 'geometry'],
+                    timeoutMs: 15000,
+                    apiKey: apiKey
+                });
             });
             return gfvLavoriMapsLoadPromise;
         };

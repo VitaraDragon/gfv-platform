@@ -1419,7 +1419,7 @@ import { getAppInstance, getAuthInstance, getDb, onAuthStateChanged, collection,
                         viewMap = new google.maps.Map(mapContainer, {
                             zoom: 15,
                             center: bounds.getCenter(),
-                            mapTypeId: google.maps.MapTypeId.SATELLITE
+                            mapTypeId: google.maps.MapTypeId?.SATELLITE || 'satellite'
                         });
                         viewMapPolygon = new google.maps.Polygon({
                             paths: coords,
@@ -2378,9 +2378,18 @@ import { getAppInstance, getAuthInstance, getDb, onAuthStateChanged, collection,
                     document.head.appendChild(script);
                     
                     window.initGoogleMapsCallback = function() {
-                        console.log('✅ Google Maps initialized');
-                        window.googleMapsReady = true;
-                        resolve();
+                        import('../../../shared/js/google-maps-ready.js').then(function(mod) {
+                            return mod.ensureGoogleMapsReady({ libraries: ['maps', 'geometry'], timeoutMs: 15000 });
+                        }).then(function() {
+                            console.log('✅ Google Maps initialized');
+                            window.googleMapsReady = true;
+                            resolve();
+                        }).catch(function() {
+                            if (typeof google !== 'undefined' && google.maps && google.maps.Map && google.maps.MapTypeId) {
+                                window.googleMapsReady = true;
+                            }
+                            resolve();
+                        });
                     };
                     
                     script.onerror = () => {
@@ -2458,7 +2467,7 @@ import { getAppInstance, getAuthInstance, getDb, onAuthStateChanged, collection,
                 podereMap = new google.maps.Map(document.getElementById('podere-map'), {
                     zoom: 15,
                     center: defaultCenter,
-                    mapTypeId: google.maps.MapTypeId.ROADMAP
+                    mapTypeId: google.maps.MapTypeId?.ROADMAP || 'roadmap'
                 });
 
                 // Click listener per posizionare marker

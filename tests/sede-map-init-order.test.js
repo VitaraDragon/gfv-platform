@@ -45,7 +45,11 @@ describe('mappa sede impostazioni — init senza TDZ', () => {
       return match[0];
     }).join('\n');
 
-    const sandbox = { window: null, result: null };
+    const sandbox = {
+      window: null,
+      result: null,
+      google: { maps: { Map: function Map() {}, MapTypeId: { SATELLITE: 'satellite' } } }
+    };
     sandbox.window = sandbox;
     const code = `
       ${lets}

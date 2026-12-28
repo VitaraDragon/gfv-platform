@@ -842,6 +842,7 @@
         import { computeWorkedAreaHaAsync } from '../services/zone-lavorate-area.js';
         import { hrefElencoLavoriCampo } from '../mobile/js/field-lavori-embed.js';
         import { chiediConfermaMiscela, lavoroHaMiscelaPrevista, noteConMiscela, testoNotaMiscela } from '../../shared/js/miscela-conferma-operaio.js';
+        import { ensureGoogleMapsReady } from '../../shared/js/google-maps-ready.js';
         import { t as tCampo, leggiLinguaCampo } from '../services/field-ui-i18n.js';
         import {
             isLavoroVendemmiaMeccanica,
@@ -1786,6 +1787,12 @@
                                 <small>Il sostituto segna ore da Segna ore; in workspace mobile le approvi in «Valida ore».</small>
                             </div>
                         ` : ''}
+                        ${String(lavoro.note || '').trim() ? `
+                            <div class="lavoro-note-manager" style="background:#fff8e1;border-left:4px solid #f9a825;padding:10px 12px;margin:10px 0;border-radius:6px;font-size:13px;">
+                                <strong>Note del lavoro</strong>
+                                <div style="white-space: pre-line; margin-top: 4px;">${escapeHtml(String(lavoro.note).trim())}</div>
+                            </div>
+                        ` : ''}
                         <div class="lavoro-info">
                             <div class="info-item">
                                 <span class="info-label">Terreno</span>
@@ -2193,10 +2200,8 @@
                 });
             }
 
-            // Attendi caricamento script Google Maps
-            if (typeof google === 'undefined' || typeof google.maps === 'undefined') {
-                await loadGoogleMaps();
-            }
+            // Attendi Map e MapTypeId: con loading=async google.maps da solo non basta.
+            await loadGoogleMaps();
 
             if (map) {
                 syncTerrenoOverlay();
@@ -2209,7 +2214,7 @@
                 map = new google.maps.Map(document.getElementById('map'), {
                     zoom: 15,
                     center: center,
-                    mapTypeId: google.maps.MapTypeId.SATELLITE
+                    mapTypeId: google.maps.MapTypeId?.SATELLITE || 'satellite'
                 });
 
                 syncTerrenoOverlay();
@@ -2622,27 +2627,16 @@
             return { lat: 44.4949, lng: 11.3426 }; // Default: Bologna
         }
 
-        // Carica Google Maps API
+        // Carica Google Maps API e attende Map + MapTypeId (loading=async).
         function loadGoogleMaps() {
-            return new Promise((resolve, reject) => {
-                if (typeof google !== 'undefined' && typeof google.maps !== 'undefined') {
-                    resolve();
-                    return;
-                }
-
-                const apiKey = window.GOOGLE_MAPS_API_KEY || 'YOUR_GOOGLE_MAPS_API_KEY_HERE';
-                if (apiKey === 'YOUR_GOOGLE_MAPS_API_KEY_HERE') {
-                    reject(new Error('Google Maps API key not configured'));
-                    return;
-                }
-
-                const script = document.createElement('script');
-                script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=geometry,places&loading=async`;
-                script.async = true;
-                script.defer = true;
-                script.onload = resolve;
-                script.onerror = reject;
-                document.head.appendChild(script);
+            const apiKey = window.GOOGLE_MAPS_API_KEY || 'YOUR_GOOGLE_MAPS_API_KEY_HERE';
+            if (apiKey === 'YOUR_GOOGLE_MAPS_API_KEY_HERE') {
+                return Promise.reject(new Error('Google Maps API key not configured'));
+            }
+            return ensureGoogleMapsReady({
+                libraries: ['maps', 'geometry', 'places'],
+                timeoutMs: 15000,
+                apiKey
             });
         }
 

@@ -3,6 +3,8 @@
  * @module modules/vendemmia-meccanica/js/vm-maps-loader
  */
 
+import { ensureGoogleMapsReady } from '../../../shared/js/google-maps-ready.js';
+
 let loadPromise = null;
 
 function loadScript(src) {
@@ -37,7 +39,7 @@ function resolveApiKey() {
  * @returns {Promise<boolean>} true se google.maps è disponibile
  */
 export async function loadVmGoogleMaps() {
-  if (typeof google !== 'undefined' && google.maps && google.maps.geometry) {
+  if (typeof google !== 'undefined' && google.maps && google.maps.Map && google.maps.MapTypeId && google.maps.geometry) {
     window.googleMapsReady = true;
     return true;
   }
@@ -59,30 +61,13 @@ export async function loadVmGoogleMaps() {
         return false;
       }
 
-      await new Promise((resolve) => {
-        let settled = false;
-        const done = () => {
-          if (settled) return;
-          settled = true;
-          window.googleMapsReady = true;
-          resolve(true);
-        };
-        const cbName = 'initVmGoogleMapsCallback';
-        window[cbName] = done;
-        const url = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(apiKey) +
-          '&libraries=geometry&loading=async&callback=' + cbName;
-        const script = document.createElement('script');
-        script.src = url;
-        script.async = true;
-        script.defer = true;
-        script.onerror = () => done();
-        document.head.appendChild(script);
-        setTimeout(() => {
-          if (typeof google !== 'undefined' && google.maps) done();
-        }, 15000);
+      await ensureGoogleMapsReady({
+        libraries: ['maps', 'geometry'],
+        timeoutMs: 15000,
+        apiKey
       });
-
-      return typeof google !== 'undefined' && !!google.maps;
+      window.googleMapsReady = true;
+      return typeof google !== 'undefined' && !!google.maps && !!google.maps.Map && !!google.maps.MapTypeId;
     } catch (err) {
       console.warn('loadVmGoogleMaps:', err);
       return false;

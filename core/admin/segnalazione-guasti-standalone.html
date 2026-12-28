@@ -1696,16 +1696,19 @@
 
                         // Crea callback globale per inizializzazione
                         window.initProblemaMapCallback = function() {
-                            // Piccolo delay per assicurarsi che tutto sia pronto
-                            setTimeout(() => {
+                            import('../../shared/js/google-maps-ready.js').then(function(mod) {
+                                return mod.ensureGoogleMapsReady({ libraries: ['maps', 'geometry'], timeoutMs: 15000 });
+                            }).then(function() {
+                                initProblemaMapImplementation();
+                                resolve();
+                            }).catch(function() {
                                 if (typeof google !== 'undefined' && google.maps && google.maps.Map && google.maps.MapTypeId) {
                                     initProblemaMapImplementation();
-                                    resolve();
                                 } else {
                                     mapContainer.replaceChildren(boxMappa('guasto.mapInitError', '#d32f2f'));
-                                    resolve();
                                 }
-                            }, 200);
+                                resolve();
+                            });
                         };
 
                         const script = document.createElement('script');
@@ -1792,7 +1795,7 @@
                 problemaMap = new google.maps.Map(mapContainer, {
                     zoom: zoom,
                     center: center,
-                    mapTypeId: google.maps.MapTypeId.SATELLITE,
+                    mapTypeId: google.maps.MapTypeId?.SATELLITE || 'satellite',
                     disableDefaultUI: false,
                     clickableIcons: false // Disabilita click su POI (punti di interesse)
                 });

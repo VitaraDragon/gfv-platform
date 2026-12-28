@@ -166,6 +166,7 @@ const assenzaSegnalaOperaioEl = document.getElementById('assenza-segnala-operaio
 const assenzaSegnalaGiornoEl = document.getElementById('assenza-segnala-giorno');
 const assenzaSegnalaStatusEl = document.getElementById('assenza-segnala-status');
 const lavoroSostitutoBannerEl = document.getElementById('lavoro-sostituto-banner');
+const lavoroNoteBannerEl = document.getElementById('lavoro-note-banner');
 const pendingHoursListEl = document.getElementById('pending-hours-list');
 const pendingHoursAllListEl = document.getElementById('pending-hours-all-list');
 const btnRefreshPendingHoursEl = document.getElementById('btn-refresh-pending-hours');
@@ -1207,6 +1208,19 @@ async function refreshSquadraConSostituto() {
     renderSquadList(label, members);
 }
 
+function syncLavoroNoteBanner() {
+    if (!lavoroNoteBannerEl) return;
+    const note = selectedWork && selectedWork.raw ? String(selectedWork.raw.note || '').trim() : '';
+    if (!note) {
+        lavoroNoteBannerEl.hidden = true;
+        lavoroNoteBannerEl.innerHTML = '';
+        return;
+    }
+    lavoroNoteBannerEl.hidden = false;
+    lavoroNoteBannerEl.innerHTML = '<strong>Note del lavoro</strong><div style="white-space: pre-line; margin-top: 4px;">'
+        + escapeHtmlUnsafe(note) + '</div>';
+}
+
 function syncMiscelaCampo() {
     const host = document.getElementById('miscela-lavoro-campo');
     if (!host) return;
@@ -1217,6 +1231,7 @@ function syncMiscelaCampo() {
 }
 
 function syncLavoroOperativoEmbeds() {
+    syncLavoroNoteBanner();
     syncMiscelaCampo();
     syncMezziLavoroCampo({
         db: getDb(),
