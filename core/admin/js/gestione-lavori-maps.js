@@ -24,7 +24,7 @@ function superficieUnioneHa(zone, terrenoCoords) {
 
 function formatEttari(value) {
     if (value == null || Number.isNaN(Number(value))) return '—';
-    return Number(value).toFixed(2);
+    return Number(value).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 // ============================================
@@ -383,7 +383,7 @@ export function aggiornaListaZone(zone, state) {
                     return `
                         <div class="zone-item" style="margin-left: 10px; margin-bottom: 5px;">
                             <div class="zone-info">
-                                <div class="zone-surface" style="font-weight: 500;">${(zona.superficieHa || 0).toFixed(2)} ha</div>
+                                <div class="zone-surface" style="font-weight: 500;">${Number(zona.superficieHa || 0).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ha</div>
                             </div>
                         </div>
                     `;

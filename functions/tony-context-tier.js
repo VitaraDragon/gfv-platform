@@ -57,6 +57,7 @@ function sliceContextAziendaToTier(azienda, tierMax) {
     if (azienda.riepilogoLavoriOreGiorno != null) out.riepilogoLavoriOreGiorno = azienda.riepilogoLavoriOreGiorno;
     if (azienda.riepilogoLavoriOreFonte != null) out.riepilogoLavoriOreFonte = azienda.riepilogoLavoriOreFonte;
     if (azienda.lavoriSospesiAperti != null) out.lavoriSospesiAperti = azienda.lavoriSospesiAperti;
+    if (azienda.lavoriApertiRiepilogo != null) out.lavoriApertiRiepilogo = azienda.lavoriApertiRiepilogo;
   }
   if (max >= 3) {
     out.terreni = azienda.terreni;

@@ -85,7 +85,7 @@ export function ritornoSegnalazioneGuasti(ruoli, ruoloSingolo, da) {
     const versoCampo = dalCampo && ritornoWorkspaceCampoDaGuasti(ruoli, ruoloSingolo);
     return versoCampo
         ? { href: '../mobile/field-workspace-standalone.html', etichetta: '← Campo' }
-        : { href: '../dashboard-standalone.html', etichetta: '← Dashboard' };
+        : { href: '../dashboard-standalone.html', etichetta: '← Home' };
 }
 
 export function hrefRitornoSegnalazioneGuasti(ruoli, ruoloSingolo, da) {

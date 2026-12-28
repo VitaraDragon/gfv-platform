@@ -81,7 +81,7 @@ window.calcolaResa = function() {
     const resaInfo = document.getElementById('resa-info');
     const resaCalcolata = document.getElementById('resa-calcolata');
     if (ha > 0 && q >= 0) {
-        const resa = (q / ha).toFixed(2);
+        const resa = (q / ha).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         if (resaInfo) resaInfo.style.display = 'block';
         if (resaCalcolata) resaCalcolata.textContent = resa;
     } else {
@@ -544,7 +544,7 @@ function renderRaccolte() {
             <td>${r.varieta || '-'}</td>
             <td>${r.quantitaKg != null ? Number(r.quantitaKg).toFixed(2) : '-'}</td>
             <td>${r.quantitaEttari != null ? Number(r.quantitaEttari).toFixed(2) : '-'}</td>
-            <td>${r.resaKgHa != null ? Number(r.resaKgHa).toFixed(2) : '-'}</td>
+            <td>${r.resaKgHa != null ? Number(r.resaKgHa).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-'}</td>
             <td style="font-size:12px;line-height:1.35;">${posLabel}</td>
             <td>${linkLavoro}</td>
             <td>

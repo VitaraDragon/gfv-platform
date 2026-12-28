@@ -80,7 +80,7 @@ function collectUpcomingForecastDays(meteo, maxDays = 3) {
 
 function renderAttribution() {
   return `<p class="dashboard-meteo__attribution">
-      Dati meteo by <a href="https://openweathermap.org" target="_blank" rel="noopener noreferrer">OpenWeather</a>
+      Dati meteo da <a href="https://openweathermap.org" target="_blank" rel="noopener noreferrer">OpenWeather</a>
     </p>`;
 }
 
@@ -164,7 +164,7 @@ function renderMeteoContent(meteo, cached, { expanded = false } = {}) {
   const iconUrl = c.icon ? `${OW_ICON_BASE}${c.icon}@2x.png` : '';
   const label = (meteo.location && meteo.location.label) || 'Sede aziendale';
   const updated = formatUpdatedAt(meteo.updatedAt);
-  const cacheNote = cached ? ' · dati in cache' : '';
+  const cacheNote = cached ? ' · dati salvati sul dispositivo' : '';
 
   const todayCopy = buildTodayForecastCopy(meteo);
 

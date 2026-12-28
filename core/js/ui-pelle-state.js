@@ -301,7 +301,7 @@ export function accountMenuEntries(entries, ruoli) {
     ...gestisciUtenti,
     ...fromShell,
     { id: 'guide', label: 'Guide', hint: 'Come si usa', href: '../documentazione-utente/index.html', blank: true },
-    { id: 'logout', label: 'Logout', hint: 'Esci dall’account', action: 'logout' }
+    { id: 'logout', label: 'Esci', hint: 'Esci dall’account', action: 'logout' }
   ];
 }
 

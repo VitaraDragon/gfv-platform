@@ -126,14 +126,14 @@ describe('avvio workspace di campo', () => {
 
     it('operaio entra e non vede la squadra', async () => {
         await avvia('operaio');
-        expect(document.getElementById('field-mobile-status').textContent).toBe('Workspace mobile attivo.');
+        expect(document.getElementById('field-mobile-status').textContent).toBe('Vista da campo attiva.');
         expect(document.getElementById('inline-team-section').hidden).toBe(true);
         expect(document.querySelector('[data-slide-title="Valida ore"]').hidden).toBe(true);
     });
 
     it('caposquadra entra e vede squadra e valida ore', async () => {
         await avvia('caposquadra');
-        expect(document.getElementById('field-mobile-status').textContent).toBe('Workspace mobile attivo.');
+        expect(document.getElementById('field-mobile-status').textContent).toBe('Vista da campo attiva.');
         expect(document.getElementById('inline-team-section').hidden).toBe(false);
         expect(document.querySelector('[data-slide-title="Valida ore"]').hidden).toBe(false);
     });

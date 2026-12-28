@@ -208,7 +208,7 @@ async function loadStats() {
         
         // Aggiorna card statistiche
         document.getElementById('stat-produzione').textContent = statistiche.produzioneTotaleQli.toFixed(2);
-        document.getElementById('stat-resa').textContent = statistiche.resaMediaQliHa.toFixed(2);
+        document.getElementById('stat-resa').textContent = Number(statistiche.resaMediaQliHa).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         document.getElementById('stat-spese-vendemmia').textContent = statistiche.speseVendemmiaAnno.toFixed(2);
         const costoTotale = statistiche.costoTotaleAnno ?? 0;
         document.getElementById('stat-spese-totali').textContent = costoTotale > 0 ? costoTotale.toFixed(2) : '-';

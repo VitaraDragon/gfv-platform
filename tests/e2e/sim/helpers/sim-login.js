@@ -953,7 +953,7 @@ export async function waitForFieldWorkspaceLoaded(page) {
     const status = document.getElementById('field-mobile-status');
     if (!status) return false;
     const text = (status.textContent || '').trim();
-    if (!text || /Inizializzazione/i.test(text) || /Caricamento workspace/i.test(text)) {
+    if (!text || /Inizializzazione/i.test(text) || /Caricamento workspace/i.test(text) || /Caricamento vista da campo/i.test(text)) {
       return false;
     }
     return !/login/i.test(text);
@@ -1089,7 +1089,7 @@ export async function gotoMappaAziendale(page) {
 
 export async function waitForStatisticheCoreLoaded(page) {
   await page.waitForURL(/statistiche-standalone\.html/, { timeout: simE2eTimeout(60_000) });
-  await page.locator('h1').filter({ hasText: 'Statistiche e Dashboard' }).waitFor({ timeout: simE2eTimeout(60_000) });
+  await page.locator('h1').filter({ hasText: 'Statistiche' }).waitFor({ timeout: simE2eTimeout(60_000) });
   await page.waitForFunction(() => {
     const el = document.getElementById('metric-terreni');
     const t = el && (el.textContent || '').trim();

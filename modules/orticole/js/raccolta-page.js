@@ -207,7 +207,7 @@ function aggiornaResa() {
   const resa = resaQliHa(qliValue, ha);
   const box = document.getElementById('raccolta-resa-info');
   const label = document.getElementById('raccolta-resa');
-  if (label) label.textContent = resa == null ? '—' : `${resa.toFixed(2)} qli/ha`;
+  if (label) label.textContent = resa == null ? '—' : `${Number(resa).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} qli/ha`;
   if (box) box.style.display = resa == null ? 'none' : 'block';
 }
 

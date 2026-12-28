@@ -53,7 +53,7 @@ export function bindReportPeriodo(opts) {
   let suppressChange = false;
   /**
    * true solo se c’è un periodo da URL, da storage, o dopo un cambio utente.
-   * Default: i link (← Dashboard, dedicato, famiglia) restano senza parametri.
+   * Default: i link (← Home, dedicato, famiglia) restano senza parametri.
    */
   let sharePeriodo = false;
   /** Ultimo modo non-custom (per prefill Intervallo). */
@@ -249,7 +249,7 @@ export function bindReportPeriodo(opts) {
         allowStorage: true
       });
       if (resolved.source !== 'storage') {
-        // Default: niente storage, replaceState, né parametri su ← Dashboard
+        // Default: niente storage, replaceState, né parametri su ← Home
         updateDashboardLink(null);
         return false;
       }

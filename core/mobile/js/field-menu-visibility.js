@@ -47,7 +47,7 @@ export function ritornoValidazioneOre({ da, ruoli, ruoloSingolo } = {}) {
     if (!manager && (puro || dalWorkspace)) {
         return { etichetta: '← Campo', href: HREF_CAMPO };
     }
-    return { etichetta: '← Dashboard', href: HREF_VALIDAZIONE_DASHBOARD };
+    return { etichetta: '← Home', href: HREF_VALIDAZIONE_DASHBOARD };
 }
 
 /** true solo quando l'init del workspace ha finito ruoli, moduli e cambio azienda. */
