@@ -46,6 +46,7 @@
         .badge-attivo { background: #d4edda; color: #155724; }
         .badge-disattivo { background: #e2e3e5; color: #383d41; }
         .badge-da-completare { background: #e8f5e9; color: #2d6a4f; margin-right: 4px; }
+        .badge-da-riallineare { background: #fff3e0; color: #e65100; margin-right: 4px; }
         .prodotto-da-completare-banner {
             background: #fff8e1;
             border: 1px solid #ffe082;
@@ -91,6 +92,7 @@
             <div class="header-actions">
                 <button class="btn btn-primary" id="btn-nuovo-prodotto">➕ Nuovo Prodotto</button>
                 <button type="button" class="btn btn-primary" id="btn-ricalcola-prezzi-medi" title="Ricalcola media ponderata dalle entrate con prezzo nei movimenti">↻ Aggiorna prezzi medi</button>
+                <button type="button" class="btn btn-secondary" id="btn-riallinea-giacenze" title="Riallinea la giacenza in anagrafica alla somma dei movimenti">Riallinea giacenze da movimenti</button>
                 <a id="link-dashboard-sezione" href="magazzino-home-standalone.html" class="btn btn-secondary">← Dashboard</a>
                 <script src="../js/dashboard-sezione-link.js"></script>
             </div>
@@ -310,6 +312,9 @@ import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, doc, g
         import { htmlSemaforoLetturaScheda, htmlAttribuzioneOpenData, AVVISO_ETICHETTA_FA_FEDE } from '../../../shared/js/registro-trattamenti.js';
         import { formatQuantita } from '../../../shared/js/formato-quantita.js';
         import { isProdottoSottoScortaONegativo } from '../../../shared/js/prodotto-sotto-scorta.js';
+        import { calcolaGiacenzaDaMovimenti, rilevaScartoGiacenza } from '../services/giacenza-utils.js';
+        import { riconciliaGiacenzeDaMovimenti } from '../services/movimenti-service.js';
+        import { formattaQuantitaIt } from '../../../shared/js/formato-quantita.js';
         import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
         import { campiConcimePerSalvataggio } from '../services/concime-nutrienti.js';
         import {
@@ -362,6 +367,7 @@ import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, doc, g
         const db = getDb();
         let currentTenantId = null;
         let prodotti = [];
+        let movimentiMagazzino = [];
         /** @type {Set<string>} */
         const selectedProdottoIds = new Set();
 
@@ -386,6 +392,19 @@ import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, doc, g
                 document.getElementById('btn-nuovo-prodotto').onclick = openModal;
                 const btnPrezziMedi = document.getElementById('btn-ricalcola-prezzi-medi');
                 if (btnPrezziMedi) btnPrezziMedi.onclick = function () { ricalcolaPrezziMediDaMovimenti({ quiet: false }); };
+                const btnRiallinea = document.getElementById('btn-riallinea-giacenze');
+                if (btnRiallinea) btnRiallinea.onclick = async function () {
+                    btnRiallinea.disabled = true;
+                    try {
+                        const esito = await riconciliaGiacenzeDaMovimenti();
+                        showAlert('Giacenze riallineate: ' + (esito.aggiornati || 0) + ' prodotti aggiornati.', 'success');
+                        await loadProdotti({ autoPrezziMedi: false });
+                    } catch (err) {
+                        showAlert('Non riesco a riallineare le giacenze: ' + (err && err.message ? err.message : 'riprova'), 'error');
+                    } finally {
+                        btnRiallinea.disabled = false;
+                    }
+                };
                 document.getElementById('btn-elimina-selezionati').onclick = function () {
                     window.eliminaProdottiSelezionati();
                 };
@@ -513,6 +532,11 @@ import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, doc, g
                 const snapshot = await getDocs(q);
                 prodotti = [];
                 snapshot.forEach(d => prodotti.push({ id: d.id, ...d.data() }));
+                try {
+                    const movSnap = await getDocs(collection(db, 'tenants', currentTenantId, 'movimentiMagazzino'));
+                    movimentiMagazzino = [];
+                    movSnap.forEach((d) => movimentiMagazzino.push({ id: d.id, ...d.data() }));
+                } catch (_) { movimentiMagazzino = []; }
                 renderProdotti();
                 if (opts.autoPrezziMedi) {
                     const senzaPrezzo = prodotti.some((p) => p.prezzoUnitario == null || p.prezzoUnitario === '');
@@ -640,6 +664,9 @@ import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, doc, g
                         ${filtered.map(p => {
                             const sottoScorta = isProdottoSottoScortaONegativo(p);
                             const daCompletare = p.daCompletare === true;
+                            const daMovimenti = calcolaGiacenzaDaMovimenti(movimentiMagazzino, p.id);
+                            const scartoInfo = rilevaScartoGiacenza(p.giacenza, daMovimenti);
+                            const badgeRiallinea = scartoInfo.allineato ? '' : `<span class="badge badge-da-riallineare" title="In anagrafica ${formattaQuantitaIt(scartoInfo.anagrafica, 3)}; dai movimenti ${formattaQuantitaIt(scartoInfo.daMovimenti, 3)}">Da riallineare (${scartoInfo.scarto > 0 ? '+' : ''}${formattaQuantitaIt(scartoInfo.scarto, 3)})</span>`;
                             const checked = selectedProdottoIds.has(p.id) ? ' checked' : '';
                             return `<tr>
                                 <td class="col-check"><input type="checkbox" class="prod-row-check" data-id="${p.id}"${checked}></td>
@@ -649,7 +676,7 @@ import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, doc, g
                                 <td>${escapeHtml(p.unitaMisura || '-')}</td>
                                 <td>${formatNum(p.giacenza)}</td>
                                 <td>${formatNum(p.scortaMinima)}</td>
-                                <td>${daCompletare ? '<span class="badge badge-da-completare">Da completare</span>' : ''} ${sottoScorta ? '<span class="badge badge-sotto-scorta">Sotto scorta</span>' : ''} ${p.attivo === false ? '<span class="badge badge-disattivo">Disattivo</span>' : '<span class="badge badge-attivo">Attivo</span>'}</td>
+                                <td>${daCompletare ? '<span class="badge badge-da-completare">Da completare</span>' : ''} ${badgeRiallinea} ${sottoScorta ? '<span class="badge badge-sotto-scorta">Sotto scorta</span>' : ''} ${p.attivo === false ? '<span class="badge badge-disattivo">Disattivo</span>' : '<span class="badge badge-attivo">Attivo</span>'}</td>
                                 <td class="action-buttons">
                                     <button class="btn btn-primary btn-sm" data-action="edit" data-id="${p.id}">Modifica</button>
                                     ${p.attivo !== false

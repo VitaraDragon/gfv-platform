@@ -33,7 +33,8 @@ import { creaRecordFitosanitarioDaLavoroConsentito } from '../../../shared/js/mo
 import {
   allegaMovimentiLavoroAlleRighe,
   campiLavoroPerRigaRegistro,
-  caricaMovimentiUscitaRegistro
+  caricaMovimentiUscitaRegistro,
+  lavoroAmmessoInVistaEseguita
 } from '../../../shared/js/riga-registro-da-lavoro.js';
 import { macchinePrefillDaLavoro } from '../../../shared/js/trattamenti-form-supporto.js';
 
@@ -465,6 +466,7 @@ export async function getLavoriAttivitaTrattamentiPerFrutteto(fruttetoId, anno, 
       if (found && found.fruttetoId !== fruttetoId) continue;
       const dataInizio = lavoro.dataInizio instanceof Date ? lavoro.dataInizio : (lavoro.dataInizio?.toDate ? lavoro.dataInizio.toDate() : new Date(lavoro.dataInizio));
       const trattamento = found && found.fruttetoId === fruttetoId ? found.trattamento : null;
+      if (!lavoroAmmessoInVistaEseguita(lavoro, !!trattamento)) continue;
       rows.push({
         source: 'lavoro',
         lavoroId: lavoro.id,

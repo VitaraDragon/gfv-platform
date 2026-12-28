@@ -7,6 +7,8 @@
   const PREFISSO_CACHE = 'gfv-platform-';
   // HTML e file senza ?v=: oltre questo tempo si usa la copia in cache, se c'è.
   const TIMEOUT_RETE_MS = 3000;
+  // Moduli JS: un po' più di tempo prima di ripiegare sulla cache.
+  const TIMEOUT_RETE_JS_MS = 5000;
   // Senza copia in cache si aspetta la rete fino a qui, poi si annulla la richiesta
   // (un evento fetch aperto nel worker attivo blocca l'attivazione del nuovo).
   const ABORT_RETE_MS = 8000;
@@ -186,6 +188,7 @@
   const api = {
     PREFISSO_CACHE,
     TIMEOUT_RETE_MS,
+    TIMEOUT_RETE_JS_MS,
     ABORT_RETE_MS,
     isLocalDevHost,
     classificaRichiesta,

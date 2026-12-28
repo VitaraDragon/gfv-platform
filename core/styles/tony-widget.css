@@ -45,6 +45,10 @@
     pointer-events: none;
 }
 
+body.map-fullscreen .tony-widget-fab {
+    display: none !important;
+}
+
 .tony-widget-fab .tony-fab-icon {
     width: 54px;
     height: 54px;

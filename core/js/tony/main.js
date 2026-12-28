@@ -9515,7 +9515,7 @@ if (typeof window !== 'undefined') {
                 } else {
                     // SINCRONIZZAZIONE ANTI-NULL: Se il modal non appare, procedi comunque con il contesto globale
                     var maxMs = (maxAttempts || 10) * 100;
-                    console.warn('[Tony Widget Sync] Timeout attesa modal (' + maxMs + 'ms), procedo con contesto corrente o globale');
+                    console.debug('[Tony Widget Sync] Timeout attesa modal (' + maxMs + 'ms), procedo con contesto corrente o globale');
                     var formCtx = getCurrentFormContext();
                     // Se formCtx è null, passa un oggetto vuoto invece di null per evitare errori
                     callback(formCtx || { fields: [] });

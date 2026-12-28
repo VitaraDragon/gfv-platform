@@ -93,6 +93,7 @@
 
             let list = [];
             let guasti = [];
+            let lavoriInCorso = [];
             const TIPI_FLOTTA = ['automezzo', 'veicolo', 'furgone'];
             function tipoLabel(t) {
                 const v = (t || '').toLowerCase();
@@ -102,7 +103,7 @@
                 return escapeHtml(t || '-');
             }
             function statoMostrato(m) {
-                return statoMacchinaMostrato(m && m.stato, guasti, m && m.id);
+                return statoMacchinaMostrato(m && m.stato, guasti, m && m.id, lavoriInCorso);
             }
             function statoBadge(s) {
                 return htmlBadgeStatoMacchina(s, escapeHtml);
@@ -158,6 +159,10 @@
                         console.warn('Guasti non caricati:', errGuasti);
                         guasti = [];
                     }
+                    try {
+                        const lavoriRaw = (await getCollectionData('lavori', { tenantId: getCurrentTenantId() })) || [];
+                        lavoriInCorso = lavoriRaw.filter((l) => String((l && l.stato) || '').toLowerCase() === 'in_corso');
+                    } catch (_) { lavoriInCorso = []; }
                     renderTable();
                 } catch (err) {
                     console.error(err);

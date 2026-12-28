@@ -284,11 +284,9 @@ function avviaCalcoliAperturaLavoro(miscela, sessione) {
     segnaMiscelaLavoroNonPronta();
     scriviOAzzeraMiscelaApertura(miscela);
     Promise.resolve()
-        .then(() => {
+        .then(async () => {
             if (sessione !== lavoroModalSessione) return null;
-            return preparaMiscelaNelForm(miscela, sessione);
-        })
-        .then(() => {
+            await preparaMiscelaNelForm(miscela, sessione);
             if (sessione !== lavoroModalSessione) return null;
             return avvisiLavoroAllApertura(sessione);
         })

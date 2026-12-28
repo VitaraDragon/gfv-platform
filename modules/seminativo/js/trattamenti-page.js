@@ -4,6 +4,7 @@
  */
 
 import { resolvePath } from '../../../core/js/gfv-path.js';
+import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-it.js';
 import { resolveEffectiveModules } from '../../../core/utils/module-access-resolver.js';
 import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
 import { publishSeminativoTableData } from './seminativo-page-context.js';
@@ -243,10 +244,12 @@ function buildTableData(rows) {
 function applyFilters() {
   const terrenoId = document.getElementById('filter-terreno')?.value || '';
   const campagnaId = document.getElementById('filter-campagna')?.value || '';
+  const anno = document.getElementById('filter-anno')?.value || '';
   const ricerca = (document.getElementById('filter-ricerca')?.value || '').trim().toLowerCase();
   visible = righe.filter((row) => {
     if (terrenoId && row.terrenoId !== terrenoId) return false;
     if (campagnaId && row.campagnaId !== campagnaId) return false;
+    if (anno && String(row.data || '').slice(0, 4) !== anno) return false;
     if (ricerca) {
       const blob = [
         getTerrenoLabel(row.terrenoId),
@@ -305,7 +308,8 @@ async function renderTable() {
     const ref = row.source === 'lavoro'
       ? `<a class="btn btn-sm btn-secondary" href="${LAVORI_HREF}?lavoroId=${encodeURIComponent(row.lavoroId)}">🔗 Vedi Lavoro</a>`
       : `<a class="btn btn-sm btn-secondary" href="${DIARIO_HREF}?attivitaId=${encodeURIComponent(row.attivitaId || '')}">🔗 Vedi Attività</a>`;
-    const azioni = ridotto ? '' : htmlAzioniRegistro(
+    const solaLetturaSenzaCiclo = !row.campagnaId;
+    const azioni = (ridotto || solaLetturaSenzaCiclo) ? '' : htmlAzioniRegistro(
       isRegistroSolaLettura({
         registro: trattamento || row,
         terreno: terrenoRiga
@@ -324,7 +328,7 @@ async function renderTable() {
       : (valori.superficieHa != null ? formatSuperficieLista(valori.superficieHa) : '—');
     const costoCell = trattamento ? euro(trattamento.costoTotale) : euro(valori.costo);
     return `<tr class="${cella.rowClass}">
-      <td>${escapeHtml(row.data || '—')}</td>
+      <td>${escapeHtml(formatDateLikeToItalianLongLocal(row.data) || row.data || '—')}</td>
       <td>${escapeHtml(campagnaLabel(row) || '—')}</td>
       <td><strong>${escapeHtml(row.tipoLavoro || '—')}</strong></td>
       <td>${escapeHtml(getTerrenoLabel(row.terrenoId))}</td>
@@ -372,6 +376,17 @@ function populateFilters() {
     label: getTerrenoLabel(t.id)
   })), 'Tutti i terreni');
   fillSelect(document.getElementById('filter-campagna'), campagne, 'Tutte le campagne');
+  const anni = [];
+  const anniVisti = new Set();
+  righe.forEach((row) => {
+    const iso = String(row.data || '');
+    const anno = iso.slice(0, 4);
+    if (!/^\d{4}$/.test(anno) || anniVisti.has(anno)) return;
+    anniVisti.add(anno);
+    anni.push({ value: anno, label: anno });
+  });
+  anni.sort((a, b) => b.value.localeCompare(a.value));
+  fillSelect(document.getElementById('filter-anno'), anni, 'Tutti gli anni');
   applyDiarioVsLavoroCta(document, hasManodopera);
 }
 
@@ -1022,7 +1037,7 @@ async function loadRighe() {
 }
 
 function setupEventListeners() {
-  ['filter-terreno', 'filter-campagna'].forEach((id) => {
+  ['filter-terreno', 'filter-campagna', 'filter-anno'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.addEventListener('change', applyFilters);
   });
@@ -1038,7 +1053,7 @@ function setupEventListeners() {
   const resetBtn = document.getElementById('btn-reset-filtri');
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
-      ['filter-terreno', 'filter-campagna', 'filter-ricerca'].forEach((id) => {
+      ['filter-terreno', 'filter-campagna', 'filter-anno', 'filter-ricerca'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.value = '';
       });

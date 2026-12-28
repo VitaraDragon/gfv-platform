@@ -379,17 +379,23 @@ export function calcolaBloccoManodoperaAnnata(input) {
   });
 
   const topOperai = [...operaiLista]
-    .sort((a, b) => b.oreTotali - a.oreTotali)
+    .sort((a, b) => b.oreValidate - a.oreValidate)
     .slice(0, topN)
     .map((o) => ({
       operaioId: o.operaioId,
       nomeCompleto: `${o.nome || ''} ${o.cognome || ''}`.trim() || 'N/A',
       tipoDisplay: getTipoOperaioDisplay(o),
-      oreTotali: o.oreTotali,
-      oreValidate: o.oreValidate
+      oreTotali: o.oreValidate,
+      oreValidate: o.oreValidate,
+      oreDaValidare: o.oreDaValidare
     }));
 
-  const orePerTipo = aggregaOrePerTipoDisplay(operaiLista);
+  const orePerTipo = aggregaOrePerTipoDisplay(operaiLista, 'oreValidate').map((voce) => {
+    const daValidare = operaiLista
+      .filter((o) => getTipoOperaioDisplay(o) === voce.tipo)
+      .reduce((acc, o) => acc + (Number(o.oreDaValidare) || 0), 0);
+    return daValidare > 0 ? Object.assign({}, voce, { oreDaValidare: daValidare }) : voce;
+  });
   const lavoriStats = calcolaLavoriAnnata(lavori, anno);
   const mediaMese = periodo
     ? calcolaMediaOreGiornoPerPeriodo(oreValidateAziendali, periodo, oggi)

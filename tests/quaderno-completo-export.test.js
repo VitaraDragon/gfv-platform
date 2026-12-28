@@ -309,8 +309,8 @@ describe('quaderno completo — miscele e fertilizzazione', () => {
     const out = concimazioniDaFonti({
       recordVigneto: [{ impianto: { terrenoId: 't1', varieta: 'Sangiovese' }, trattamento: { id: 'r1', tipoTrattamento: 'fertilizzante', lavoroId: 'l1', data: '2026-03-01', prodotti: [{ prodotto: 'Urea' }] } }],
       lavori: [
-        { id: 'l1', tipoLavoro: 'Concimazione meccanica a pieno campo', terrenoId: 't1' },
-        { id: 'l2', tipoLavoro: 'Concimazione manuale sulla fila', terrenoId: 't2', dataInizio: '2026-04-01' }
+        { id: 'l1', tipoLavoro: 'Concimazione meccanica a pieno campo', terrenoId: 't1', stato: 'completato' },
+        { id: 'l2', tipoLavoro: 'Concimazione manuale sulla fila', terrenoId: 't2', dataInizio: '2026-04-01', stato: 'completato' }
       ],
       categoriaPerNomeTipo: {
         'concimazione meccanica a pieno campo': 'concimazione',
@@ -339,6 +339,7 @@ describe('quaderno completo — miscele e fertilizzazione', () => {
       dataInizio: '2026-04-02',
       superficieLavorata: 2,
       miscelaPrevista: miscela,
+      stato: 'completato',
       note: 'Trattamento creato da lavoro: Mais'
     };
     const daMiscela = concimazioniDaFonti({ ...fontiBase, lavori: [lavoro] });

@@ -255,14 +255,15 @@ export function resolvePeriodoMacchineAnnata(corePeriodo = {}, opts = {}) {
  * }[]|null|undefined} operai
  * @returns {{ tipo: string, ore: number }[]}
  */
-export function aggregaOrePerTipoDisplay(operai) {
+export function aggregaOrePerTipoDisplay(operai, campoOre = 'oreTotali') {
   /** @type {Record<string, number>} */
   const orePerTipo = {};
   const lista = Array.isArray(operai) ? operai : [];
+  const chiave = campoOre === 'oreValidate' ? 'oreValidate' : 'oreTotali';
   for (const operaio of lista) {
     if (!operaio || typeof operaio !== 'object') continue;
-    const ore = typeof operaio.oreTotali === 'number' && Number.isFinite(operaio.oreTotali)
-      ? operaio.oreTotali
+    const ore = typeof operaio[chiave] === 'number' && Number.isFinite(operaio[chiave])
+      ? operaio[chiave]
       : 0;
     if (ore <= 0) continue;
     const tipo = getTipoOperaioDisplay(operaio);

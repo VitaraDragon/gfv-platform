@@ -21,6 +21,7 @@ import {
     comunicazioneRiferisceLavoroInesistente
 } from '../services/lavoro-delete-cascade.js';
 import { nomeTerrenoPerStorico, isTerrenoArchiviato } from '../../shared/js/terreno-archivio.js';
+import { pulisciNoteDaIdTecnici } from '../../shared/js/note-agricole.js';
 import { isProdottoSottoScortaONegativo } from '../../shared/js/prodotto-sotto-scorta.js';
 import {
     fetchLavoriDocumentsForFieldUser,
@@ -50,7 +51,7 @@ import {
 // ============================================
 
 function htmlAnteprimaNotaLavoro(note, escapeHtml) {
-    const testo = String(note || '').trim();
+    const testo = pulisciNoteDaIdTecnici(note);
     if (!testo) return '';
     const corto = testo.length > 90 ? testo.slice(0, 87) + '…' : testo;
     return `<div class="recent-item-note" style="white-space: pre-line; font-size: 12px; color: #555; margin-top: 4px;"><strong>Note del lavoro:</strong> ${escapeHtml(corto)}</div>`;

@@ -247,6 +247,7 @@ describe('11. Quaderno Excel senza regressioni', () => {
       terrenoId: 't2',
       dataInizio: '2026-04-02',
       superficieLavorata: 2,
+      stato: 'completato',
       miscelaPrevista: MISCELA
     };
     const daMiscela = concimazioniDaFonti({

@@ -672,9 +672,7 @@ export async function completaLavoroSospesoOrigineDaRipresa(ripresaLavoro, optio
   }
 
   const ripresaId = ripresaLavoro.id ? String(ripresaLavoro.id) : '';
-  const noteExtra = ripresaId
-    ? `Chiuso automaticamente al completamento della ripresa (${ripresaId}).`
-    : 'Chiuso automaticamente al completamento della ripresa collegata.';
+  const noteExtra = 'Chiuso automaticamente al completamento della ripresa.';
   const note = [origineData.note, noteExtra].filter(Boolean).join(' ').trim();
 
   let superficieTotaleOrigine = numeroHa(origineData.superficie) || numeroHa(origineData.superficieHa) || 0;

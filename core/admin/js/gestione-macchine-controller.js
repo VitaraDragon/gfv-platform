@@ -351,9 +351,13 @@ export async function setupMacchineRealtime(tenantId, dependencies, state, updat
                 });
 
                 Promise.resolve()
-                    .then(() => getCollectionData('guasti', { tenantId }))
-                    .then((guasti) => {
-                        updateState({ macchine, guasti: guasti || [], macchineUnsubscribe: unsubscribe });
+                    .then(() => Promise.all([
+                        getCollectionData('guasti', { tenantId }),
+                        getCollectionData('lavori', { tenantId }).catch(() => [])
+                    ]))
+                    .then(([guasti, lavori]) => {
+                        const lavoriInCorso = (lavori || []).filter((l) => String((l && l.stato) || '').toLowerCase() === 'in_corso');
+                        updateState({ macchine, guasti: guasti || [], lavoriInCorso, macchineUnsubscribe: unsubscribe });
                         if (filterMacchineCallback) filterMacchineCallback();
                     })
                     .catch((errGuasti) => {
@@ -425,7 +429,7 @@ export function filterMacchine(state, renderMacchineCallback) {
         }
 
         // Filtro stato
-        const statoFiltro = statoMacchinaMostrato(macchina.stato, state.guasti || [], macchina.id);
+        const statoFiltro = statoMacchinaMostrato(macchina.stato, state.guasti || [], macchina.id, state.lavoriInCorso);
         if (filterStato !== 'tutti' && normalizzaStatoMacchina(statoFiltro) !== normalizzaStatoMacchina(filterStato)) {
             return false;
         }
@@ -634,7 +638,7 @@ export function renderMacchine(macchineList, state, maybeAutoStartMacchineTourCa
                 <td>${tipoIcon} ${escapeHtml(tipoLabel)}</td>
                 <td>${escapeHtml(marcaModello)}</td>
                 <td>${dettagliHTML}</td>
-                <td>${escapeHtml(etichettaStatoMacchina(statoMacchinaMostrato(macchina.stato, (state && state.guasti) || [], macchina.id), { icone: true }))}</td>
+                <td>${escapeHtml(etichettaStatoMacchina(statoMacchinaMostrato(macchina.stato, (state && state.guasti) || [], macchina.id, state && state.lavoriInCorso), { icone: true }))}</td>
                 <td>${contatoreHTML}</td>
                 <td>
                     ${macchina.prossimaManutenzione ? formattaData(macchina.prossimaManutenzione) : '-'}

@@ -22,6 +22,7 @@ import { formatOre, escapeHtml } from './statistiche-utils.js';
 let _cache = null;
 /** @type {string|null} */
 let _cacheTenantId = null;
+let _manodoperaSeq = 0;
 
 /**
  * @param {string} tenantId
@@ -82,6 +83,7 @@ export async function loadManodoperaBloccoBundle(tenantId, dependencies, options
  * }} [ui]
  */
 export async function renderManodoperaBlocco(tenantId, annoOPeriodo, dependencies, ui = {}) {
+  const seq = ++_manodoperaSeq;
   const section = document.getElementById('statistiche-manodopera-section');
   if (!section) return null;
 
@@ -91,10 +93,12 @@ export async function renderManodoperaBlocco(tenantId, annoOPeriodo, dependencie
 
   try {
     const data = await loadManodoperaBloccoBundle(tenantId, dependencies);
+    if (seq !== _manodoperaSeq) return null;
     const operaioIds = [...new Set(
       (data.oreRows || []).map((o) => o.operaioId).filter(Boolean).map(String)
     )];
     const usersById = await fetchUsersByIds(operaioIds, dependencies);
+    if (seq !== _manodoperaSeq) return null;
 
     const kpi = calcolaBloccoManodoperaAnnata({
       oreRows: data.oreRows,
@@ -129,6 +133,7 @@ export async function renderManodoperaBlocco(tenantId, annoOPeriodo, dependencie
       ? `${kpi.lavoriAnnullatiAnno} annullati (esclusi)`
       : '');
 
+    if (seq !== _manodoperaSeq) return null;
     renderOrePerTipo(kpi.orePerTipo);
     renderTopOperai(kpi.topOperai);
     renderCtaReport(!!ui.hasReportModule, ui.hrefReport);
@@ -144,7 +149,7 @@ export async function renderManodoperaBlocco(tenantId, annoOPeriodo, dependencie
 
     return kpi;
   } finally {
-    if (loadingEl) loadingEl.style.display = 'none';
+    if (seq === _manodoperaSeq && loadingEl) loadingEl.style.display = 'none';
   }
 }
 
@@ -165,7 +170,7 @@ function renderOrePerTipo(tipi) {
     const bg = colors[idx] || palette.altri;
     return `
       <div class="mano-tipo-chip" style="background:${bg};">
-        <div class="mano-tipo-ore">${escapeHtml(formatOre(t.ore))}</div>
+        <div class="mano-tipo-ore">${escapeHtml(formatOre(t.ore))}${t.oreDaValidare > 0 ? ' <small>+ ' + escapeHtml(formatOre(t.oreDaValidare)) + ' da confermare</small>' : ''}</div>
         <div class="mano-tipo-label">${escapeHtml(t.tipo)}</div>
       </div>`;
   }).join('');
@@ -187,7 +192,7 @@ function renderTopOperai(top) {
         <tr>
           <td>${escapeHtml(o.nomeCompleto)}</td>
           <td>${escapeHtml(o.tipoDisplay)}</td>
-          <td style="text-align:right;font-weight:600;">${escapeHtml(formatOre(o.oreTotali))}</td>
+          <td style="text-align:right;font-weight:600;">${escapeHtml(formatOre(o.oreValidate != null ? o.oreValidate : o.oreTotali))}${o.oreDaValidare > 0 ? '<br><small>+ ' + escapeHtml(formatOre(o.oreDaValidare)) + ' da confermare</small>' : ''}</td>
         </tr>`).join('');
     }
   }
@@ -200,7 +205,7 @@ function renderTopOperai(top) {
         <div class="mano-operaio-card">
           <div class="title">${escapeHtml(o.nomeCompleto)}</div>
           <div class="meta">${escapeHtml(o.tipoDisplay)}</div>
-          <div class="tot">${escapeHtml(formatOre(o.oreTotali))}</div>
+          <div class="tot">${escapeHtml(formatOre(o.oreValidate != null ? o.oreValidate : o.oreTotali))}${o.oreDaValidare > 0 ? '<br><small>+ ' + escapeHtml(formatOre(o.oreDaValidare)) + ' da confermare</small>' : ''}</div>
         </div>`).join('');
     }
   }

@@ -13,6 +13,9 @@ import {
 } from '../../../shared/js/riga-registro-da-lavoro.js';
 import { categoriaDaMappa, dataIsoRegistro, eRecordFertilizzante } from './registro-unico.js';
 import { creaLettriciPredefinite } from './registro-unico-lettura.js';
+import { isLavoroEseguitoPerRegistro } from '../../../shared/js/riga-registro-da-lavoro.js';
+import { pulisciNoteDaIdTecnici } from '../../../shared/js/note-agricole.js';
+import { colturaSchedaDaTerreno } from '../../../core/config/registro-trattamenti-specie.js';
 
 async function prova(nome, fn, vuoto) {
   try {
@@ -66,18 +69,28 @@ export function prodottiConcimazioneDaEntita(record, entity, superficieHa, movim
 }
 
 function noteConcimazioneQuaderno(note) {
-  const n = testo(note);
+  const n = pulisciNoteDaIdTecnici(testo(note));
   if (/^Trattamento creato da lavoro/i.test(n)) {
     return n.replace(/^Trattamento creato da lavoro/i, 'Concimazione registrata dal lavoro');
   }
   return n;
 }
 
+function colturaSenzaRecord(entity, campagneById, terreniById) {
+  const campagna = entity && entity.campagnaId ? campagneById.get(String(entity.campagnaId)) : null;
+  const terreno = entity && entity.terrenoId ? terreniById.get(String(entity.terrenoId)) : null;
+  const colturaDaCampagna = testo(campagna && (campagna.colturaNome || campagna.coltura || campagna.nome));
+  return testo(entity && entity.coltura)
+    || colturaDaCampagna
+    || testo(terreno && terreno.coltura)
+    || (terreno ? (colturaSchedaDaTerreno(terreno) || '') : '');
+}
+
 function indiceMovimentiPerLavoro(movimenti) {
   return indiceMovimentiUscitaPerLavoro(movimenti);
 }
 
-function colturaDi(fonte, impianto, record, campagneById) {
+function colturaDi(fonte, impianto, record, campagneById, terreniById, terrenoId) {
   const specie = testo(record && record.specieUsata);
   if (specie) return specie;
   if (fonte === 'vigneto') return testo(impianto && (impianto.varieta || impianto.nome)) || 'Vigneto';
@@ -88,6 +101,9 @@ function colturaDi(fonte, impianto, record, campagneById) {
   const campagna = record && record.campagnaId ? campagneById.get(String(record.campagnaId)) : null;
   const nome = testo(campagna && (campagna.colturaNome || campagna.coltura || campagna.nome));
   if (nome) return nome;
+  const terreno = terrenoId && terreniById ? terreniById.get(String(terrenoId)) : null;
+  const daTerreno = testo(terreno && terreno.coltura) || (terreno ? (colturaSchedaDaTerreno(terreno) || '') : '');
+  if (daTerreno) return daTerreno;
   return fonte === 'seminativo' ? 'Seminativo' : (fonte === 'orticole' ? 'Orticole' : '');
 }
 
@@ -103,6 +119,7 @@ export function concimazioniDaFonti(fonti = {}) {
   const lavoriById = indexById(f.lavori);
   const attivitaById = indexById(f.attivita);
   const campagneById = indexById([].concat(f.campagneSeminativo || [], f.campagneOrticole || []));
+  const terreniById = indexById(f.terreni);
   const cat = (nome) => categoriaDaMappa(f.categoriaPerNomeTipo, nome);
   const movimentiByLavoroId = indiceMovimentiPerLavoro(f.movimenti);
   const chiavi = new Set();
@@ -126,7 +143,14 @@ export function concimazioniDaFonti(fonti = {}) {
       data: dataIsoRegistro(record.data || record.dataTrattamento || (lavoro && lavoro.dataInizio) || (att && att.data)),
       terrenoId: testo((impianto && impianto.terrenoId) || record.terrenoId || (lavoro && lavoro.terrenoId) || (att && att.terrenoId)),
       terrenoNome: testo(record.terrenoNome || (att && att.terrenoNome)),
-      coltura: colturaDi(fonte, impianto, record, campagneById),
+      coltura: colturaDi(
+        fonte,
+        impianto,
+        record,
+        campagneById,
+        terreniById,
+        testo((impianto && impianto.terrenoId) || record.terrenoId || (lavoro && lavoro.terrenoId) || (att && att.terrenoId))
+      ),
       superficieHa,
       operatore: testo(record.operatore)
         || testo(lavoro && (lavoro.operaioId || lavoro.operatoreMacchinaId || lavoro.caposquadraId))
@@ -157,7 +181,7 @@ export function concimazioniDaFonti(fonti = {}) {
       data: dataIsoRegistro(entity.dataInizio || entity.data),
       terrenoId: testo(entity.terrenoId),
       terrenoNome: testo(entity.terrenoNome),
-      coltura: testo(entity.coltura),
+      coltura: colturaSenzaRecord(entity, campagneById, terreniById),
       superficieHa,
       operatore: testo(entity.operatore || entity.operaioId || entity.operatoreMacchinaId || entity.caposquadraId || entity.userId),
       note: noteConcimazioneQuaderno(entity.note),
@@ -166,7 +190,7 @@ export function concimazioniDaFonti(fonti = {}) {
     });
   };
   (f.lavori || []).forEach((lavoro) => {
-    if (!lavoro || lavoro.stato === 'annullato' || lavoro.clienteId) return;
+    if (!lavoro || !isLavoroEseguitoPerRegistro(lavoro) || lavoro.clienteId) return;
     if (cat(lavoro.tipoLavoro) === 'concimazione') senzaRecord('lavoro', lavoro);
   });
   (f.attivita || []).forEach((att) => {
@@ -276,7 +300,7 @@ export async function leggiDatiQuaderno(opzioni = {}) {
 
   const concimazioni = concimazioniDaFonti({
     recordVigneto, recordFrutteto, recordSeminativo, recordOrticole,
-    lavori, attivita, campagneSeminativo, campagneOrticole, categoriaPerNomeTipo, movimenti
+    lavori, attivita, campagneSeminativo, campagneOrticole, categoriaPerNomeTipo, movimenti, terreni
   });
 
   const daRisolvere = [];
@@ -304,6 +328,8 @@ export async function leggiDatiQuaderno(opzioni = {}) {
   return {
     azienda: aziendaQuaderno(o.tenant),
     terreni,
+    campagneSeminativo,
+    campagneOrticole,
     lavori,
     attivita,
     righeRegistro: o.righeRegistro || [],

@@ -68,3 +68,49 @@ export function lastWriteWinsGiacenza(start, deltas) {
   if (!Array.isArray(deltas) || !deltas.length) return s;
   return s + Number(deltas[deltas.length - 1]);
 }
+
+function giacenzaPulita(valore) {
+  const n = arrotondaQuantita(valore, 3);
+  return n == null ? 0 : n;
+}
+
+/**
+ * Giacenza ricostruita dai movimenti del prodotto: entrate meno uscite,
+ * stesso arrotondamento a 3 decimali di movimenti-service.
+ * @param {object[]} movimenti
+ * @param {string} prodottoId
+ * @returns {number}
+ */
+export function calcolaGiacenzaDaMovimenti(movimenti, prodottoId) {
+  const id = String(prodottoId == null ? '' : prodottoId);
+  let acc = 0;
+  (movimenti || []).forEach((m) => {
+    if (!m) return;
+    if (id && String(m.prodottoId || '') !== id) return;
+    const tipo = String(m.tipo || '').toLowerCase();
+    if (tipo !== 'entrata' && tipo !== 'uscita') return;
+    const q = arrotondaQuantita(m.quantita, 3);
+    if (q == null || !(q > 0)) return;
+    const delta = tipo === 'entrata' ? q : -q;
+    acc = giacenzaPulita(acc + parseGiacenzaDelta(delta));
+  });
+  return acc;
+}
+
+/**
+ * Scarto tra giacenza in anagrafica e somma dei movimenti.
+ * @param {*} giacenzaAnagrafica
+ * @param {*} giacenzaDaMovimenti
+ * @returns {{ anagrafica: number, daMovimenti: number, scarto: number, allineato: boolean }}
+ */
+export function rilevaScartoGiacenza(giacenzaAnagrafica, giacenzaDaMovimenti) {
+  const anagrafica = giacenzaPulita(giacenzaAnagrafica);
+  const daMovimenti = giacenzaPulita(giacenzaDaMovimenti);
+  const scarto = giacenzaPulita(anagrafica - daMovimenti);
+  return {
+    anagrafica,
+    daMovimenti,
+    scarto,
+    allineato: scarto === 0
+  };
+}
