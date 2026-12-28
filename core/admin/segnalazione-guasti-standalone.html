@@ -667,8 +667,8 @@
             idMezziCoinvolti,
             campiMezziPerCreazione,
             mezziDaRipristinare,
-            statoRipristinoMezzo,
-            altroGuastoAttivoSulMezzo,
+            statoRipristinoMezzoDaGuastiResidui,
+            mezzoImpegnatoDaLavoriInCorso,
             formatMezzoGuasto,
             ordinaGuastiPerSegnalazione
         } from '../services/guasto-ripristino.js';
@@ -2488,27 +2488,6 @@
             async function ripristinaDopoChiusura(guastoId, guastoData, nuovoStato) {
                 let fallita = false;
                 const tipoGuasto = (guastoData && guastoData.tipoGuasto) || 'macchina';
-                if (tipoGuasto !== 'generico') {
-                    const mezzi = mezziDaRipristinare(guastoData);
-                    for (let i = 0; i < mezzi.length; i += 1) {
-                        const mezzo = mezzi[i];
-                        try {
-                            const mezzoRef = doc(db, `tenants/${currentTenantId}/macchine`, mezzo.id);
-                            const mezzoSnap = await getDoc(mezzoRef);
-                            if (!mezzoSnap.exists()) continue;
-                            const decisione = statoRipristinoMezzo({
-                                statoAttuale: mezzoSnap.data().stato,
-                                statoPrima: mezzo.statoPrima,
-                                altroGuastoAttivoSulMezzo: altroGuastoAttivoSulMezzo(guastiTenant, mezzo.id, guastoId)
-                            });
-                            if (!decisione.scrivi) continue;
-                            await updateDoc(mezzoRef, { stato: decisione.stato, updatedAt: new Date() });
-                        } catch (err) {
-                            console.warn('[segnalazione-guasti] ripristino mezzo:', err);
-                            fallita = true;
-                        }
-                    }
-                }
                 if (guastoData && guastoData.lavoroId) {
                     try {
                         const lavoroRef = doc(db, `tenants/${currentTenantId}/lavori`, guastoData.lavoroId);
@@ -2535,6 +2514,41 @@
                         console.warn('[segnalazione-guasti] ripresa lavoro:', ripresaErr);
                         fallita = true;
                         showAlert(testoToastRipresa('', { fallita: true }), 'warning');
+                    }
+                }
+                let lavoriTenant = [];
+                try {
+                    const lavoriSnap = await getDocs(collection(db, `tenants/${currentTenantId}/lavori`));
+                    lavoriSnap.forEach((d) => lavoriTenant.push({ id: d.id, ...d.data() }));
+                } catch (lavErr) {
+                    console.warn('[segnalazione-guasti] lettura lavori per ripristino mezzo:', lavErr);
+                    lavoriTenant = Array.isArray(lavoriList) ? lavoriList : [];
+                }
+                if (tipoGuasto !== 'generico') {
+                    const mezzi = mezziDaRipristinare(guastoData);
+                    const guastiResidui = (Array.isArray(guastiTenant) ? guastiTenant : []).map((g) => (
+                        g.id === guastoId ? { ...g, stato: nuovoStato } : g
+                    ));
+                    for (let i = 0; i < mezzi.length; i += 1) {
+                        const mezzo = mezzi[i];
+                        try {
+                            const mezzoRef = doc(db, `tenants/${currentTenantId}/macchine`, mezzo.id);
+                            const mezzoSnap = await getDoc(mezzoRef);
+                            if (!mezzoSnap.exists()) continue;
+                            const decisione = statoRipristinoMezzoDaGuastiResidui({
+                                statoAttuale: mezzoSnap.data().stato,
+                                statoPrima: mezzo.statoPrima,
+                                guasti: guastiResidui,
+                                mezzoId: mezzo.id,
+                                guastoId,
+                                impegnato: mezzoImpegnatoDaLavoriInCorso(mezzo.id, lavoriTenant)
+                            });
+                            if (!decisione.scrivi) continue;
+                            await updateDoc(mezzoRef, { stato: decisione.stato, updatedAt: new Date() });
+                        } catch (err) {
+                            console.warn('[segnalazione-guasti] ripristino mezzo:', err);
+                            fallita = true;
+                        }
                     }
                 }
                 if (fallita) showAlert(t('guasto.secondaryWarn', linguaGuasto()), 'warning');

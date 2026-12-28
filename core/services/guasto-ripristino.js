@@ -10,6 +10,7 @@ import {
   statoMacchinaDopoSegnalazione,
   statoMacchinaBloccaLiberazione
 } from './macchina-stati.js';
+import { collectMacchineIdsDaLavoriInCorso } from './lavoro-macchine-lifecycle-utils.js';
 
 export { statoMacchinaDopoSegnalazione };
 
@@ -256,7 +257,21 @@ export function statoDaGuastiAttiviResidui(guasti, mezzoId, guastoIdEscluso) {
 }
 
 /**
+ * True se un lavoro in corso tiene ancora il mezzo (trattore, attrezzo o macchina singola).
+ * @param {string} mezzoId
+ * @param {Array<object>|null|undefined} lavoriList
+ * @returns {boolean}
+ */
+export function mezzoImpegnatoDaLavoriInCorso(mezzoId, lavoriList) {
+  const id = testo(mezzoId);
+  if (!id) return false;
+  const { macchine, attrezzi } = collectMacchineIdsDaLavoriInCorso(lavoriList);
+  return macchine.has(id) || attrezzi.has(id);
+}
+
+/**
  * Dopo aver chiuso un guasto: ricalcola lo stato dal peggior guasto rimasto.
+ * Lo stato reale `impegnato` (lavori in corso) vince su `statoPrima`.
  * @param {{ statoAttuale?: string, statoPrima?: string|null, guasti?: Array<object>, mezzoId?: string, guastoId?: string, impegnato?: boolean }} input
  * @returns {{ scrivi: boolean, stato: string|null, motivo: string }}
  */
@@ -274,9 +289,23 @@ export function statoRipristinoMezzoDaGuastiResidui({
     if (attuale === residuo) return { scrivi: false, stato: residuo, motivo: 'altro-guasto' };
     return { scrivi: true, stato: residuo, motivo: 'altro-guasto' };
   }
+  if (impegnato === true) {
+    return statoRipristinoMezzo({
+      statoAttuale,
+      statoPrima: 'in_uso',
+      altroGuastoAttivoSulMezzo: false
+    });
+  }
+  if (impegnato === false) {
+    return statoRipristinoMezzo({
+      statoAttuale,
+      statoPrima: 'disponibile',
+      altroGuastoAttivoSulMezzo: false
+    });
+  }
   return statoRipristinoMezzo({
     statoAttuale,
-    statoPrima: impegnato && !statoPrima ? 'in_uso' : statoPrima,
+    statoPrima,
     altroGuastoAttivoSulMezzo: false
   });
 }

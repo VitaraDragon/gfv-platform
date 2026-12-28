@@ -600,7 +600,7 @@ describe('righeTrattamentoDaMiscela', () => {
     }, 1);
     const riga = righe.prodotti[0];
     expect(riga.avversitaPianificata).toBe('Peronospora (Plasmopara viticola)');
-    expect(riga.avversita).toBeUndefined();
+    expect(riga.avversita).toBe('Peronospora (Plasmopara viticola)');
     expect(rigaHaConferma(riga)).toBe(false);
     const agganciata = righeTrattamentoDaMiscela({
       prodotti: [{

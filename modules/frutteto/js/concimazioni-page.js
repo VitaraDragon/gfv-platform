@@ -1055,14 +1055,16 @@ async function loadTrattamenti() {
                 ? `<span class="avviso-dosaggio" title="${(avviso.tooltip || '').replace(/"/g, '&quot;')}" aria-label="Avviso dosaggio">⚠️</span>`
                 : `<span class="alert-badge green" title="Dosaggi nel range consigliato" aria-label="Tutto ok"></span>`;
         const impiantoRiga = frutteti.find((f) => f.id === row.fruttetoId);
-        const azioni = htmlAzioniRegistro(
+        const azioni = row.solaLetturaSenzaAnagrafica ? '' : htmlAzioniRegistro(
             isRegistroSolaLettura({ registro: t || row, impianto: impiantoRiga }),
             hasTrattamento
                 ? `<button type="button" class="btn btn-secondary btn-sm" data-edit-row="${idx}">Modifica</button>
                <button type="button" class="btn btn-danger btn-sm" data-delete-row="${idx}">Elimina</button>`
                 : `<button type="button" class="btn btn-success btn-sm" data-completa-row="${idx}">${valori.etichettaAzione}</button>`
         );
-        const fruttetoLabel = row.fruttetoNome || (frutteti.find(f => f.id === row.fruttetoId) && (frutteti.find(f => f.id === row.fruttetoId).specie || frutteti.find(f => f.id === row.fruttetoId).varieta || frutteti.find(f => f.id === row.fruttetoId).nome)) || row.fruttetoId || '-';
+        const fruttetoLabel = row.solaLetturaSenzaAnagrafica
+            ? (row.notaAnagraficaMancante || 'Manca l\'anagrafica: puoi solo consultare.')
+            : (row.fruttetoNome || (frutteti.find(f => f.id === row.fruttetoId) && (frutteti.find(f => f.id === row.fruttetoId).specie || frutteti.find(f => f.id === row.fruttetoId).varieta || frutteti.find(f => f.id === row.fruttetoId).nome)) || row.fruttetoId || '-');
         return `<tr>
             <td>${formatDate(row.data)}</td>
             <td>${fruttetoLabel}</td>
@@ -1250,7 +1252,7 @@ async function openModalEditRow(idx) {
     if (row.lavoroId) {
         const { getLavoro } = await import(resolvePath('../../../core/services/lavori-service.js'));
         const lavEd = await getLavoro(row.lavoroId);
-        document.getElementById('trattamento-note').value = noteModaleDaLavoro(t.note, lavEd);
+        document.getElementById('trattamento-note').value = t.note || '';
         lavoroRipresaDaEd = lavEd && lavEd.ripresaDaLavoroId ? lavEd.ripresaDaLavoroId : null;
     }
     const prosegueEd = !!(t.prosegueDaTrattamentoId) || !!lavoroRipresaDaEd;

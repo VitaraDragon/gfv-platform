@@ -219,10 +219,44 @@ const PAROLE_TIPO_TRATTAMENTO = [
   'concia'
 ];
 
+const PAROLE_LAVORO_MECCANICO_FISICO = [
+  'meccanic',
+  'pirodiserbo',
+  'sarchiat',
+  'fresat',
+  'trinciat',
+  'sfalcio'
+];
+
+/**
+ * Lavoro meccanico o fisico (diserbo meccanico, sfalcio, sarchiatura…).
+ * Non è un trattamento con miscela, salvo prodotti già inseriti.
+ * @param {string} [nome]
+ * @param {object|string} [extra]
+ * @returns {boolean}
+ */
+export function tipoLavoroMeccanicoOFisico(nome, extra) {
+  const n = String(nome || '').toLowerCase();
+  const cat = testoCategoriaLavoro(extra);
+  const testo = (n + ' ' + cat).trim();
+  if (!testo) return false;
+  if (!PAROLE_LAVORO_MECCANICO_FISICO.some((p) => testo.includes(p))) return false;
+  // Trattamento fitosanitario con macchina (es. Anticrittogamico Meccanico) resta un trattamento.
+  const eTrattamentoFito = PAROLE_TIPO_TRATTAMENTO.some((p) => {
+    if (p === 'diserbo' || p === 'erbicida') return false;
+    return testo.includes(p);
+  });
+  if (eTrattamentoFito && !testo.includes('diserbo') && !testo.includes('erbicida') && !testo.includes('pirodiserbo')) {
+    return false;
+  }
+  return true;
+}
+
 /** Vera se il tipo di lavoro è un trattamento fitosanitario (anche senza la parola «trattamento»). */
 export function tipoLavoroETrattamento(nome) {
   const n = String(nome || '').toLowerCase();
   if (!n) return false;
+  if (tipoLavoroMeccanicoOFisico(n)) return false;
   return PAROLE_TIPO_TRATTAMENTO.some((p) => n.includes(p));
 }
 
@@ -281,6 +315,8 @@ function lavoroHaProdottiMiscela(extra) {
  * @returns {boolean}
  */
 export function tipoLavoroConMiscela(nome, extra) {
+  if (lavoroHaProdottiMiscela(extra) || lavoroHaProdottiMiscela(nome)) return true;
+  if (tipoLavoroMeccanicoOFisico(nome, extra)) return false;
   const n = String(nome || '').toLowerCase();
   if (n && PAROLE_TIPO_TRATTAMENTO.some((p) => n.includes(p))) return true;
   if (n && PAROLE_TIPO_CON_PRODOTTI.some((p) => n.includes(p))) return true;
@@ -292,7 +328,6 @@ export function tipoLavoroConMiscela(nome, extra) {
     if (PAROLE_TIPO_CON_PRODOTTI.some((p) => cat.includes(p))) return true;
     if (PAROLE_TIPO_TRATTAMENTO.some((p) => cat.includes(p))) return true;
   }
-  if (lavoroHaProdottiMiscela(extra) || lavoroHaProdottiMiscela(nome)) return true;
   return false;
 }
 
@@ -487,15 +522,18 @@ export async function caricaProdottiMiscelaNelForm({ getProdotti, specie } = {})
   }
 }
 
-function avversitaDalCampo(select, nodoFallback) {
-  const valore = select && select.value ? String(select.value).trim() : '';
+function avversitaDalCampo(campo, nodoFallback) {
+  const valore = campo && campo.value ? String(campo.value).trim() : '';
   if (valore) return valore;
-  const nodo = nodoFallback || select;
+  const nodo = nodoFallback || campo;
   const salvata = nodo && nodo.getAttribute ? String(nodo.getAttribute('data-avversita') || '').trim() : '';
-  if (!select) return salvata;
-  const opzioni = Array.from(select.options || []).filter((opt) => String(opt.value || '').trim());
-  if (!opzioni.length) return salvata;
-  return '';
+  if (!campo) return salvata;
+  if (campo.tagName === 'SELECT') {
+    const opzioni = Array.from(campo.options || []).filter((opt) => String(opt.value || '').trim());
+    if (!opzioni.length) return salvata;
+    return '';
+  }
+  return salvata;
 }
 
 function testoAvversitaProdotto(prodotto) {
@@ -919,11 +957,8 @@ function attributiLegameHtml(p) {
 function celleExtraMiscela(p) {
   const avversita = testoAvversitaProdotto(p);
   const nome = nomeVisibileProdotto(p);
-  const optAvversita = avversita
-    ? '<option value="' + esc(avversita) + '" selected>' + esc(avversita) + '</option>'
-    : '';
   return '<td>' + esc(nome) + ' <span class="lavoro-semaforo-pallino"></span><span class="lavoro-etichetta-meta-extra"></span></td>'
-    + '<td class="miscela-cella-avversita"><select class="miscela-avversita-extra" data-avversita="' + esc(avversita) + '"><option value="">— da scegliere —</option>' + optAvversita + '</select></td>'
+    + '<td class="miscela-cella-avversita"><input type="text" class="miscela-avversita-extra" data-avversita="' + esc(avversita) + '" value="' + esc(avversita) + '" placeholder="Avversità" autocomplete="off"></td>'
     + '<td class="miscela-cella-dose"><input type="number" class="miscela-dose-extra" min="0" step="0.001" value="' + esc(p.dosePerEttaro != null ? p.dosePerEttaro : '') + '"></td>'
     + '<td class="miscela-cella-etichetta"><span class="lavoro-dose-etichetta-extra"></span><span class="lavoro-dose-hl-extra"></span></td>'
     + '<td><button type="button" class="btn btn-sm btn-secondary btn-leggi-scheda">Leggi scheda</button> '
@@ -1587,14 +1622,19 @@ export function installaMiscelaLavoro(opts = {}) {
   bindCapacitaBotteLavoro();
   const nota = elMiscela('nota');
   if (nota) nota.textContent = NOTA_REGISTRO_PRIVATO;
-  form.addEventListener('change', (e) => {
-    const id = e.target && e.target.id;
+  const aggiornaAvversitaDalCampo = (e) => {
     const target = e.target;
     if (target && (target.id === idMiscela('avversita') || (target.classList && target.classList.contains('miscela-avversita-extra')))) {
       target.setAttribute('data-avversita', target.value || '');
       const tr = target.closest ? target.closest('tr') : null;
       if (tr) tr.setAttribute('data-avversita', target.value || '');
     }
+  };
+  form.addEventListener('input', aggiornaAvversitaDalCampo);
+  form.addEventListener('change', (e) => {
+    const id = e.target && e.target.id;
+    const target = e.target;
+    aggiornaAvversitaDalCampo(e);
     if (id === idMiscela('prodotto') && String(target && target.value || '').trim()) {
       scriviLegameSulNodo(elMiscela('nome'), null);
     }

@@ -1066,14 +1066,16 @@ async function loadTrattamenti() {
                 ? `<span class="avviso-dosaggio" title="${(avviso.tooltip || '').replace(/"/g, '&quot;')}" aria-label="Avviso dosaggio">⚠️</span>`
                 : `<span class="alert-badge green" title="Dosaggi nel range consigliato" aria-label="Tutto ok"></span>`;
         const impiantoRiga = vigneti.find((v) => v.id === row.vignetoId);
-        const azioni = htmlAzioniRegistro(
+        const azioni = row.solaLetturaSenzaAnagrafica ? '' : htmlAzioniRegistro(
             isRegistroSolaLettura({ registro: t || row, impianto: impiantoRiga }),
             hasTrattamento
                 ? `<button type="button" class="btn btn-secondary btn-sm" data-edit-row="${idx}">Modifica</button>
                <button type="button" class="btn btn-danger btn-sm" data-delete-row="${idx}">Elimina</button>`
                 : `<button type="button" class="btn btn-success btn-sm" data-completa-row="${idx}">${valori.etichettaAzione}</button>`
         );
-        const vignetoLabel = row.vignetoNome || (vigneti.find(v => v.id === row.vignetoId) && (vigneti.find(v => v.id === row.vignetoId).varieta || vigneti.find(v => v.id === row.vignetoId).nome)) || row.vignetoId || '-';
+        const vignetoLabel = row.solaLetturaSenzaAnagrafica
+            ? (row.notaAnagraficaMancante || 'Manca l\'anagrafica: puoi solo consultare.')
+            : (row.vignetoNome || (vigneti.find(v => v.id === row.vignetoId) && (vigneti.find(v => v.id === row.vignetoId).varieta || vigneti.find(v => v.id === row.vignetoId).nome)) || row.vignetoId || '-');
         return `<tr>
             <td>${formatDate(row.data)}</td>
             <td>${vignetoLabel}</td>
@@ -1267,7 +1269,7 @@ async function openModalEditRow(idx) {
         const { getLavoro } = await import(resolvePath('../../../core/services/lavori-service.js'));
         const lavEd = await getLavoro(row.lavoroId);
         lavoroRipresaDaEd = lavEd && lavEd.ripresaDaLavoroId ? lavEd.ripresaDaLavoroId : null;
-        document.getElementById('trattamento-note').value = noteModaleDaLavoro(t.note, lavEd);
+        document.getElementById('trattamento-note').value = t.note || '';
     }
     const prosegueEd = !!(t.prosegueDaTrattamentoId) || !!lavoroRipresaDaEd;
     document.getElementById('trattamento-prosegue-precedente').checked = prosegueEd;
