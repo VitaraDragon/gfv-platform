@@ -183,7 +183,7 @@ const COLTURE_TERRENO_GENERICHE = new Set([
  * Vitigni del catalogo (Trebbiano, Sangiovese, Pinot…): in etichetta valgono
  * come vite da vino. Vite / Vite da Vino / Vite da Tavola restano sulle mappe.
  */
-const VITIGNI_UVA_DA_VINO = new Set(
+export const VITIGNI_UVA_DA_VINO = new Set(
   (COLTURE_PREDEFINITE || [])
     .filter((voce) => voce && voce.categoriaCodice === 'vite' && /uva da vino/i.test(String(voce.descrizione || '')))
     .map((voce) => String(voce.nome || '').trim().toLowerCase())

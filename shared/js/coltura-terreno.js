@@ -4,8 +4,10 @@
  * @module shared/js/coltura-terreno
  */
 
+import { VITIGNI_UVA_DA_VINO } from '../../core/config/registro-trattamenti-specie.js';
+
 const COLTURE_FRUTTETO = [
-  'pesco', 'melo', 'pero', 'albicocche', 'prugne', 'ciliegio', 'susino', 'fico',
+  'pesco', 'pesche', 'melo', 'mele', 'pero', 'pere', 'albicocche', 'prugne', 'ciliegio', 'susino', 'fico',
   'nocciolo', 'mandorlo', 'castagno', 'cotogno', 'sorbo', 'nespolo', 'giuggiolo',
   'corbezzolo', 'gelso', 'mora', 'lampone', 'mirtillo', 'ribes', 'uva spina',
   'kiwi', 'melograno', 'fico d\'india', 'kaki', 'noce', 'pistacchio', 'frutteto'
@@ -30,17 +32,74 @@ export function isColturaFrutteto(coltura) {
 
 export function isColturaVigneto(coltura) {
   if (!coltura) return false;
-  const k = String(coltura).toLowerCase();
-  return k.includes('vite') || k.includes('vigneto');
+  const k = String(coltura).toLowerCase().trim();
+  if (!k) return false;
+  if (k.includes('vite') || k.includes('vigneto')) return true;
+  return VITIGNI_UVA_DA_VINO.has(k);
+}
+
+function idsCategoria(valore) {
+  if (!valore) return [];
+  if (valore instanceof Set) return Array.from(valore).map((id) => String(id));
+  if (Array.isArray(valore)) return valore.map((id) => String(id));
+  return [];
+}
+
+function famigliaDaIdCategoria(categoria, ctx) {
+  const id = String(categoria || '').trim();
+  if (!id || !ctx || !ctx.categoriaIds) return '';
+  const mappa = ctx.categoriaIds;
+  if (idsCategoria(mappa.vigneto).includes(id)) return 'vigneto';
+  if (idsCategoria(mappa.frutteto).includes(id)) return 'frutteto';
+  if (idsCategoria(mappa.orticole).includes(id)) return 'orticole';
+  if (idsCategoria(mappa.seminativo).includes(id)) return 'seminativo';
+  return '';
+}
+
+/**
+ * Mappa gli id categoria del tenant (anche copie omonime) sulla famiglia di coltura.
+ * @param {Array<{ id?: string, codice?: string, nome?: string, aliasIds?: string[] }>} categorie
+ * @returns {{ categoriaIds: { vigneto: Set<string>, frutteto: Set<string>, orticole: Set<string>, seminativo: Set<string> } }}
+ */
+export function contestoFamigliaDaCategorie(categorie) {
+  const categoriaIds = {
+    vigneto: new Set(),
+    frutteto: new Set(),
+    orticole: new Set(),
+    seminativo: new Set()
+  };
+  (Array.isArray(categorie) ? categorie : []).forEach((c) => {
+    if (!c) return;
+    const codice = String(c.codice || '').toLowerCase();
+    const nome = String(c.nome || '').toLowerCase();
+    const ids = (Array.isArray(c.aliasIds) && c.aliasIds.length ? c.aliasIds : [c.id])
+      .map((id) => String(id || '').trim())
+      .filter(Boolean);
+    let famiglia = '';
+    if (codice === 'vite' || codice.includes('vigneto') || nome.includes('vite') || nome.includes('vigneto')) {
+      famiglia = 'vigneto';
+    } else if (codice.includes('frutt') || nome.includes('frutt')) {
+      famiglia = 'frutteto';
+    } else if (codice.includes('ortiv') || codice.includes('orto') || nome.includes('ortiv') || nome.includes('orto')) {
+      famiglia = 'orticole';
+    } else if (codice.includes('semin') || nome.includes('semin')) {
+      famiglia = 'seminativo';
+    }
+    if (!famiglia) return;
+    ids.forEach((id) => categoriaIds[famiglia].add(id));
+  });
+  return { categoriaIds };
 }
 
 /**
  * @param {object|string|null|undefined} terrenoOColtura
+ * @param {{ categoriaIds?: { vigneto?: Set<string>|string[], frutteto?: Set<string>|string[], orticole?: Set<string>|string[], seminativo?: Set<string>|string[] } }} [ctx]
  * @returns {'vigneto'|'frutteto'|'orticole'|'seminativo'|'altro'|'nessuna'}
  */
-export function famigliaColtura(terrenoOColtura) {
+export function famigliaColtura(terrenoOColtura, ctx = {}) {
   const terreno = terrenoOColtura && typeof terrenoOColtura === 'object' ? terrenoOColtura : null;
-  const categoria = String((terreno && terreno.colturaCategoria) || '').toLowerCase();
+  const categoriaRaw = String((terreno && (terreno.colturaCategoria || terreno.categoriaColtura)) || '');
+  const categoria = categoriaRaw.toLowerCase();
   const nome = String(
     (terreno && (terreno.colturaSottocategoria || terreno.coltura))
     || (typeof terrenoOColtura === 'string' ? terrenoOColtura : '')
@@ -51,6 +110,9 @@ export function famigliaColtura(terrenoOColtura) {
   if (categoria.includes('frutt')) return 'frutteto';
   if (categoria.includes('ortiv') || categoria.includes('orto')) return 'orticole';
   if (categoria.includes('semin')) return 'seminativo';
+
+  const daId = famigliaDaIdCategoria(categoriaRaw, ctx);
+  if (daId) return daId;
 
   // Categoria vuota o non riconoscibile (es. id, «Uva da vino») → classifica per nome
   if (isColturaVigneto(nome)) return 'vigneto';
