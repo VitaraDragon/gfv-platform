@@ -13,6 +13,7 @@ import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standa
 import { tieniImpiantoNellaTendina } from '../../../shared/js/impianto-tendina.js';
 import { htmlAzioniRegistro, isRegistroSolaLettura } from '../../../shared/js/storico-sola-lettura.js';
 import { costoOreMacchinaAllaData, tariffaMacchinaAllaData } from '../../../core/services/tariffa-macchina.js';
+import { ensureGoogleMapsReady } from '../../../shared/js/google-maps-ready.js';
 
 try {
     await window.GFVStandaloneReady;
@@ -798,24 +799,12 @@ async function deletePotaturaConfirm(fruttetoId, potaturaId) {
 }
 
 function loadGoogleMapsPotaturaFrutteto() {
-    return new Promise((resolve) => {
-        if (typeof google !== 'undefined' && google.maps) { resolve(); return; }
-        if (document.querySelector('script[src*="maps.googleapis.com"]')) {
-            let n = 0;
-            const t = setInterval(() => {
-                if (typeof google !== 'undefined' && google.maps) { clearInterval(t); resolve(); }
-                else if (++n > 50) { clearInterval(t); resolve(); }
-            }, 100);
-            return;
-        }
-        const key = window.GOOGLE_MAPS_API_KEY || 'AIzaSyDno2cpcMHfs_FqhD4-hi_esj6pBixyJBk';
-        const s = document.createElement('script');
-        s.src = 'https://maps.googleapis.com/maps/api/js?key=' + key + '&libraries=geometry&loading=async';
-        s.async = true;
-        s.onload = () => resolve();
-        s.onerror = () => resolve();
-        document.head.appendChild(s);
-    });
+    const key = window.GOOGLE_MAPS_API_KEY || 'AIzaSyDno2cpcMHfs_FqhD4-hi_esj6pBixyJBk';
+    return ensureGoogleMapsReady({
+        libraries: ['maps', 'geometry'],
+        timeoutMs: 15000,
+        apiKey: key
+    }).catch(() => {});
 }
 
 async function initMappaPotaturaFrutteto(terreno) {
@@ -940,19 +929,12 @@ function caricaPoligonoEsistentePotaturaFrutteto(coords, soloConsultazione) {
 }
 
 window.apriMappaTracciamentoPotaturaFrutteto = async function apriMappaTracciamentoPotaturaFrutteto() {
-    if (typeof google === 'undefined' || !google.maps) {
-        // Aspetta che Google Maps sia caricato (max 5 secondi)
-        let attempts = 0;
-        const maxAttempts = 50;
-        while (attempts < maxAttempts && (typeof google === 'undefined' || !google.maps)) {
-            await new Promise(resolve => setTimeout(resolve, 100));
-            attempts++;
-        }
-        
-        if (typeof google === 'undefined' || !google.maps) {
-            alert('Google Maps non è ancora caricato. Attendi qualche secondo e riprova.');
-            return;
-        }
+    try {
+        await loadGoogleMapsPotaturaFrutteto();
+        await ensureGoogleMapsReady({ libraries: ['maps', 'geometry'], timeoutMs: 15000 });
+    } catch (e) {
+        alert('Google Maps non è ancora caricato. Attendi qualche secondo e riprova.');
+        return;
     }
     
     const lavoroId = document.getElementById('lavoro-id-hidden').value.trim();

@@ -7,6 +7,7 @@
 
 import { formatDateLikeToItalianLongLocal } from '../../core/js/date-format-it.js';
 import { escapeHtml, showAlert } from '../../core/js/gfv-page-utils.js';
+import { ensureGoogleMapsReady } from './google-maps-ready.js';
 
 /**
  * Contenuto della colonna prodotti in lista, già escaped per innerHTML.
@@ -930,16 +931,11 @@ window.apriMappaTracciamentoTrattamento = async function apriMappaTracciamentoTr
     if (cbAnagrafe && cbAnagrafe.checked && !cbAnagrafe.disabled) {
         return;
     }
-    if (typeof google === 'undefined' || !google.maps) {
-        let attempts = 0;
-        while (attempts < 50 && (typeof google === 'undefined' || !google.maps)) {
-            await new Promise(r => setTimeout(r, 100));
-            attempts++;
-        }
-        if (typeof google === 'undefined' || !google.maps) {
-            alert('Google Maps non è ancora caricato. Attendi e riprova.');
-            return;
-        }
+    try {
+        await ensureGoogleMapsReady({ libraries: ['maps', 'geometry'], timeoutMs: 15000 });
+    } catch (e) {
+        alert('Google Maps non è ancora caricato. Attendi e riprova.');
+        return;
     }
     const lavoroId = document.getElementById('trattamento-lavoro-id').value.trim();
     const soloConsultazione = lavoroId !== '' && !trattamentoFromAttivitaOnly;

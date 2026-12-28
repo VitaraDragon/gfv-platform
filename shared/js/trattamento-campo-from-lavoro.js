@@ -97,6 +97,15 @@ function dataLavoro(lavoro) {
   return Number.isNaN(d.getTime()) ? new Date() : d;
 }
 
+function campagnaLabelDaData(iso) {
+  const d = iso ? new Date(iso + 'T12:00:00') : new Date();
+  const quando = Number.isNaN(d.getTime()) ? new Date() : d;
+  const y = quando.getFullYear();
+  const month = quando.getMonth();
+  if (month >= 8) return `${y}/${y + 1}`;
+  return `${y - 1}/${y}`;
+}
+
 function dataIso(value) {
   if (!value) return '';
   if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}/.test(value)) return value.slice(0, 10);
@@ -220,9 +229,11 @@ export async function createTrattamentoCampoFromLavoro(opts) {
       const range = intervalloCampagna(c.campagna);
       return !!(range && iso && iso >= range.inizio && iso <= range.fine);
     });
+  const campagnaRisolta = campagna && campagna.id
+    ? campagna
+    : { id: null, campagna: campagnaLabelDaData(iso) };
   if (!campagna || !campagna.id) {
-    console.info(`[${logPrefix}] createFromLavoro: nessuna campagna per terreno/data`, lavoro.terrenoId, iso);
-    return null;
+    console.info(`[${logPrefix}] createFromLavoro: nessuna campagna per terreno/data, uso etichetta calcolata`, lavoro.terrenoId, iso);
   }
 
   const { getTerreno } = await import('../../core/services/terreni-service.js');
@@ -232,7 +243,7 @@ export async function createTrattamentoCampoFromLavoro(opts) {
   const operatore = operatoreDaLavoro(lavoro) || '';
 
   const trattamentoData = {
-    campagnaId: campagna.id,
+    campagnaId: campagnaRisolta.id,
     terrenoId: lavoro.terrenoId,
     lavoroId,
     data: iso || dataTrattamento,
@@ -243,7 +254,12 @@ export async function createTrattamentoCampoFromLavoro(opts) {
     superficieTrattata: superficieTrattata != null ? superficieTrattata : null,
     superficieDaAnagrafeTerreno: superficieTrattata != null,
     costoProdotto: 0,
-    note: noteTrattamentoConMiscelaLavoro(`Trattamento creato da lavoro: ${lavoro.nome || lavoroId}`, lavoro.note)
+    note: noteTrattamentoConMiscelaLavoro(
+      codice === 'concimazione'
+        ? `Concimazione registrata dal lavoro: ${lavoro.nome || lavoroId}`
+        : `Trattamento creato da lavoro: ${lavoro.nome || lavoroId}`,
+      lavoro.note
+    )
   };
   if (trattamentoData.superficieTrattata == null) delete trattamentoData.superficieTrattata;
 

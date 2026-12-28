@@ -498,7 +498,7 @@ export async function loadMappaAziendale(userData, hasManodopera = false, depend
         const map = new google.maps.Map(mapDiv, {
             center: bounds.getCenter(),
             zoom: 12,
-            mapTypeId: google.maps.MapTypeId.SATELLITE,
+            mapTypeId: google.maps.MapTypeId?.SATELLITE || 'satellite',
             mapTypeControl: true,
             mapTypeControlOptions: {
                 style: google.maps.MapTypeControlStyle.HORIZONTAL_BAR,
