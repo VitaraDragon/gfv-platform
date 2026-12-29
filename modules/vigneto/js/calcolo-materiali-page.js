@@ -6,6 +6,7 @@
  */
 
 import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-it.js';
+import { formatHaIt, formatDecimaleIt } from '../../../shared/js/formato-quantita.js';
 import { showAlert } from '../../../core/js/gfv-page-utils.js';
 import { resolvePath } from '../../../core/js/gfv-path.js';
 import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
@@ -293,7 +294,7 @@ function renderPianificazioni() {
                 <td>${statoBadge}</td>
                 <td>${p.numeroFile || 0}</td>
                 <td>${(p.numeroUnitaTotale || 0).toLocaleString('it-IT')}</td>
-                <td>${(p.superficieNettaImpianto || 0).toFixed(2)}</td>
+                <td>${formatHaIt(p.superficieNettaImpianto || 0)}</td>
                 <td>
                     <div style="display: flex; gap: 5px; flex-wrap: wrap;">
                         <button class="btn btn-success" onclick="selezionaPianificazione('${p.id}')" 
@@ -737,22 +738,22 @@ function renderMateriali(materiali) {
                 </div>
                 <div>
                     <strong>Lunghezza Filari:</strong><br>
-                    ${materiali.riepilogo.lunghezzaFilariTotale.toFixed(2)} m
+                    ${formatDecimaleIt(materiali.riepilogo.lunghezzaFilariTotale, 2)} m
                 </div>
                 <div>
                     <strong>Distanza Pali:</strong><br>
-                    ${materiali.riepilogo.distanzaPali} m
+                    ${formatDecimaleIt(materiali.riepilogo.distanzaPali, 2)} m
                 </div>
                 ${materiali.riepilogo.numeroFiliPortata > 0 ? `
                 <div>
                     <strong>Fili di Portata:</strong><br>
-                    ${materiali.riepilogo.numeroFiliPortata} fili (${materiali.riepilogo.diametroFiloPortata}mm)
+                    ${materiali.riepilogo.numeroFiliPortata} fili (${formatDecimaleIt(materiali.riepilogo.diametroFiloPortata, 1)} mm)
                 </div>
                 ` : '<div><strong>Fili di Portata:</strong><br>Nessuno (sistema senza fili)</div>'}
                 ${materiali.riepilogo.numeroFiliVegetazione > 0 ? `
                 <div>
                     <strong>Fili di Vegetazione:</strong><br>
-                    ${materiali.riepilogo.numeroFiliVegetazione} fili (${materiali.riepilogo.diametroFiloVegetazione}mm)
+                    ${materiali.riepilogo.numeroFiliVegetazione} fili (${formatDecimaleIt(materiali.riepilogo.diametroFiloVegetazione, 1)} mm)
                 </div>
                 ` : ''}
             </div>
@@ -820,13 +821,13 @@ window.esportaPDF = function() {
             String(materialiCalcolati.riepilogo.numeroUnitaTotale.toLocaleString('it-IT')) : '0';
         doc.text(`Unità Totali: ${unitaTotaliStr}`, margin, yPos);
         yPos += lineHeight;
-        const superficieStr = String((pianificazioneSelezionata.superficieNettaImpianto || 0).toFixed(2));
+        const superficieStr = formatHaIt(pianificazioneSelezionata.superficieNettaImpianto || 0);
         doc.text(`Superficie Netta: ${superficieStr} Ha`, margin, yPos);
         yPos += lineHeight;
-        const lunghezzaFilariStr = String(materialiCalcolati.riepilogo.lunghezzaFilariTotale.toFixed(2));
+        const lunghezzaFilariStr = formatDecimaleIt(materialiCalcolati.riepilogo.lunghezzaFilariTotale, 2);
         doc.text(`Lunghezza Filari Totale: ${lunghezzaFilariStr} m`, margin, yPos);
         yPos += lineHeight;
-        const distanzaPaliStr = String(materialiCalcolati.riepilogo.distanzaPali || '');
+        const distanzaPaliStr = formatDecimaleIt(materialiCalcolati.riepilogo.distanzaPali || 0, 2);
         doc.text(`Distanza Pali: ${distanzaPaliStr} m`, margin, yPos);
         yPos += lineHeight * 1.5;
 
@@ -965,13 +966,13 @@ window.esportaPDF = function() {
         doc.setFontSize(normalSize);
         doc.setFont(undefined, 'normal');
         const filiPortataText = materialiCalcolati.riepilogo.numeroFiliPortata > 0 ? 
-            `${String(materialiCalcolati.riepilogo.numeroFiliPortata)} fili (${String(materialiCalcolati.riepilogo.diametroFiloPortata)}mm)` : 
+            `${String(materialiCalcolati.riepilogo.numeroFiliPortata)} fili (${formatDecimaleIt(materialiCalcolati.riepilogo.diametroFiloPortata, 1)} mm)` : 
             'Nessuno';
         doc.text(`Fili di Portata: ${filiPortataText}`, margin, yPos);
         yPos += lineHeight;
         
         if (materialiCalcolati.riepilogo.numeroFiliVegetazione > 0) {
-            doc.text(`Fili di Vegetazione: ${String(materialiCalcolati.riepilogo.numeroFiliVegetazione)} fili (${String(materialiCalcolati.riepilogo.diametroFiloVegetazione)}mm)`, margin, yPos);
+            doc.text(`Fili di Vegetazione: ${String(materialiCalcolati.riepilogo.numeroFiliVegetazione)} fili (${formatDecimaleIt(materialiCalcolati.riepilogo.diametroFiloVegetazione, 1)} mm)`, margin, yPos);
             yPos += lineHeight;
         }
 
@@ -1127,7 +1128,7 @@ window.confermaPianificazioneConfirm = function(pianificazioneId) {
         `Terreno: ${terrenoNome}\n` +
         `File: ${pianificazione.numeroFile || 0}\n` +
         `Unità: ${(pianificazione.numeroUnitaTotale || 0).toLocaleString('it-IT')}\n` +
-        `Superficie: ${(pianificazione.superficieNettaImpianto || 0).toFixed(2)} Ha\n\n` +
+        `Superficie: ${formatHaIt(pianificazione.superficieNettaImpianto || 0)} ha\n\n` +
         `La pianificazione passerà da "BOZZA" a "CONFERMATO" e potrà essere utilizzata per creare lavori di impianto.`
     );
 

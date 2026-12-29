@@ -134,6 +134,9 @@ describe('2. decimali italiani nel testo mostrato', () => {
     expect(read('modules/seminativo/js/seminativo-hub-page.js')).toContain('formatHaIt(p.ettari)');
     expect(read('modules/vigneto/js/vigneto-dashboard-page.js')).toContain('formatEuroIt');
     expect(read('modules/frutteto/js/frutteto-dashboard-page.js')).toContain('formatEuroIt');
+    expect(read('modules/vigneto/js/calcolo-materiali-page.js')).toContain('formatHaIt(p.superficieNettaImpianto');
+    expect(read('modules/vigneto/js/calcolo-materiali-page.js')).not.toMatch(/superficieNettaImpianto \|\| 0\)\.toFixed/);
+    expect(read('modules/frutteto/services/lavori-frutteto-service.js')).toContain('formatEuroIt(importo)');
   });
 });
 

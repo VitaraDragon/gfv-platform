@@ -752,8 +752,8 @@ export function updateChartDistribuzioneTerreni(proprieta, affitto) {
                     callbacks: {
                         label: function(context) {
                             const total = context.dataset.data.reduce((a, b) => a + b, 0);
-                            const percentage = total > 0 ? ((context.parsed / total) * 100).toFixed(1) : 0;
-                            return `${context.label}: ${context.parsed} (${percentage}%)`;
+                            const percentage = total > 0 ? ((context.parsed / total) * 100) : 0;
+                            return `${context.label}: ${context.parsed} (${formattaQuantitaIt(percentage, 1) || '0'}%)`;
                         }
                     }
                 }

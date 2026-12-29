@@ -475,8 +475,8 @@
                                     label(ctx) {
                                         const total = dataT.reduce((a, b) => a + b, 0) || 1;
                                         const v = ctx.parsed || 0;
-                                        const pct = ((v / total) * 100).toFixed(1);
-                                        return `${ctx.label}: ${v} h (${pct}%)`;
+                                        const pct = ((v / total) * 100);
+                                        return `${ctx.label}: ${formatDecimaleIt(v, 2)} h (${formatDecimaleIt(pct, 1)}%)`;
                                     }
                                 }
                             }
@@ -525,8 +525,8 @@
                                     label(ctx) {
                                         const total = dataMz.reduce((a, b) => a + b, 0) || 1;
                                         const v = ctx.parsed || 0;
-                                        const pct = ((v / total) * 100).toFixed(1);
-                                        return `${ctx.label}: ${v} h (${pct}%)`;
+                                        const pct = ((v / total) * 100);
+                                        return `${ctx.label}: ${formatDecimaleIt(v, 2)} h (${formatDecimaleIt(pct, 1)}%)`;
                                     }
                                 }
                             }
