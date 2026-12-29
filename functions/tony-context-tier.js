@@ -62,6 +62,8 @@ function sliceContextAziendaToTier(azienda, tierMax) {
   if (max >= 3) {
     out.terreni = azienda.terreni;
     out.terreniClienti = azienda.terreniClienti;
+    if (azienda.terreniSenzaPerimetro != null) out.terreniSenzaPerimetro = azienda.terreniSenzaPerimetro;
+    if (azienda.trattamentiRiepilogo != null) out.trattamentiRiepilogo = azienda.trattamentiRiepilogo;
     out.macchine = azienda.macchine;
     out.trattori = azienda.trattori;
     out.attrezzi = azienda.attrezzi;

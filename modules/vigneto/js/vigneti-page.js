@@ -18,6 +18,7 @@ try {
 }
 import { getFormeAllevamentoList } from '../config/forme-allevamento.js';
 import { riempiSelectTipoPalo } from '../config/tipi-palo.js';
+import { formattaEttariIt } from '../../../shared/js/formato-quantita.js';
 
 // Import servizio ricalcolo spese
 let ricalcolaSpeseVignetoAnno = null;
@@ -397,11 +398,11 @@ function renderVigneti() {
             <tr>
                 <td><strong>${vigneto.varieta || '-'}</strong></td>
                 <td>${terreno ? (terreno.stato === 'archiviato' ? `${terreno.nome} (archiviato)` : terreno.nome) : '-'}</td>
-                <td>${vigneto.superficieEttari ? vigneto.superficieEttari.toFixed(2) : '-'}</td>
+                <td>${vigneto.superficieEttari ? formattaEttariIt(vigneto.superficieEttari) : '-'}</td>
                 <td>${vigneto.annataImpianto || '-'}</td>
-                <td>${vigneto.produzioneTotaleAnno ? vigneto.produzioneTotaleAnno.toFixed(2) : '0.00'}</td>
+                <td>${vigneto.produzioneTotaleAnno ? formattaEttariIt(vigneto.produzioneTotaleAnno) : '0,00'}</td>
                 <td>${vigneto.resaMediaQliHa ? Number(vigneto.resaMediaQliHa).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-'}</td>
-                <td>${vigneto.costoTotaleAnno ? vigneto.costoTotaleAnno.toFixed(2) : '0.00'}</td>
+                <td>${vigneto.costoTotaleAnno ? formattaEttariIt(vigneto.costoTotaleAnno) : '0,00'}</td>
                 <td>
                     <span class="badge ${getStatoBadgeClass(vigneto.statoImpianto)}">
                         ${getStatoLabel(vigneto.statoImpianto)}

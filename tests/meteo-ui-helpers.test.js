@@ -102,7 +102,7 @@ describe('maxRemainingHourlyPop', () => {
 
 describe('formatRainMmShort', () => {
   it('formatta mm positivi', () => {
-    expect(formatRainMmShort(12.56)).toBe('12.6 mm');
+    expect(formatRainMmShort(12.56)).toBe('12,6 mm');
     expect(formatRainMmShort(0)).toBe('');
   });
 });
@@ -150,7 +150,7 @@ describe('buildTodayForecastCopy', () => {
     const copy = buildTodayForecastCopy({
       today: { tempMin: 10, tempMax: 24, pop: 40, rainMm: 3.5 },
     });
-    expect(copy.main).toBe('Oggi 10–24°C · pioggia in giornata: 40% · 3.5 mm previsti');
+    expect(copy.main).toBe('Oggi 10–24°C · pioggia in giornata: 40% · 3,5 mm previsti');
     expect(copy.note).toBe('');
   });
 });

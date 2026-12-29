@@ -7,6 +7,7 @@
 
 import { aziendaDaTenant } from '../../../shared/js/registro-trattamenti.js';
 import { formatEttari } from '../../../shared/js/formato-importi.js';
+import { formattaQuantitaIt } from '../../../shared/js/formato-quantita.js';
 import { risolviNomeUtente, risolviNomiOperatoriExport } from '../../../shared/js/registro-operatore.js';
 import { pulisciNoteDaIdTecnici } from '../../../shared/js/note-agricole.js';
 import {
@@ -29,6 +30,81 @@ const EXCEL_COL_MIN = 10;
 
 function testo(value) {
   return String(value == null ? '' : value).trim();
+}
+
+const DATA_ISO_EXPORT = /^(\d{4})-(\d{2})-(\d{2})/;
+
+/** Formato numero Excel italiano: il codice resta con il punto, Excel in Italia mostra la virgola. */
+export const NUMFMT_EXCEL_EXPORT_IT = '#,##0.###';
+
+/**
+ * Data ISO → GG/MM/AAAA. Altri testi restano invariati.
+ * @param {*} value
+ * @returns {*}
+ */
+export function dataItalianaExportRegistro(value) {
+  if (typeof value !== 'string') return value;
+  const m = value.trim().match(DATA_ISO_EXPORT);
+  if (!m) return value;
+  return m[3] + '/' + m[2] + '/' + m[1];
+}
+
+/**
+ * Cella PDF degli export non-Quaderno: date italiane e decimali con la virgola.
+ * @param {*} value
+ * @returns {*}
+ */
+export function cellaPdfExportItaliano(value) {
+  if (typeof value === 'number' && Number.isFinite(value)) {
+    return formattaQuantitaIt(value, 3) || String(value);
+  }
+  if (typeof value === 'string' && DATA_ISO_EXPORT.test(value.trim()) && value.trim().length <= 10) {
+    return dataItalianaExportRegistro(value);
+  }
+  return value;
+}
+
+/**
+ * Cella Excel degli export non-Quaderno: date italiane, numeri restano numerici.
+ * @param {*} value
+ * @returns {*}
+ */
+export function cellaExcelExportItaliano(value) {
+  if (typeof value === 'string' && DATA_ISO_EXPORT.test(value.trim()) && value.trim().length <= 10) {
+    return dataItalianaExportRegistro(value);
+  }
+  return value;
+}
+
+/**
+ * Righe export non-Quaderno formattate per PDF o Excel.
+ * @param {Array<Array<*>>} righe
+ * @param {boolean} perPdf
+ * @returns {Array<Array<*>>}
+ */
+export function formattaRigheExportNonQuaderno(righe, perPdf) {
+  const fmt = perPdf ? cellaPdfExportItaliano : cellaExcelExportItaliano;
+  return (righe || []).map((riga) => (riga || []).map((cella) => fmt(cella)));
+}
+
+/**
+ * Applica il formato numerico italiano sulle celle numeriche dell'export non-Quaderno.
+ * @param {object} ws
+ * @param {number} headerRow
+ * @param {number} dataCount
+ * @param {number} colCount
+ */
+export function applicaNumFmtExportItaliano(ws, headerRow, dataCount, colCount) {
+  if (!ws) return;
+  for (let i = 0; i < dataCount; i += 1) {
+    const row = ws.getRow(headerRow + 1 + i);
+    for (let c = 1; c <= colCount; c += 1) {
+      const cell = row.getCell(c);
+      if (typeof cell.value === 'number' && Number.isFinite(cell.value)) {
+        cell.numFmt = NUMFMT_EXCEL_EXPORT_IT;
+      }
+    }
+  }
 }
 
 function hexToRgb(hex) {
@@ -211,7 +287,19 @@ function riempiFoglioExcel(ws, documento) {
 
 async function scriviExcel(documento) {
   const wb = await nuovoWorkbook();
-  riempiFoglioExcel(wb.addWorksheet(documento.foglio || 'Export'), documento);
+  const ws = wb.addWorksheet(documento.foglio || 'Export');
+  const docIt = Object.assign({}, documento, {
+    righe: formattaRigheExportNonQuaderno(documento.righe, false)
+  });
+  riempiFoglioExcel(ws, docIt);
+  const preambolo = (docIt.preambolo || []).length;
+  const headerRow = (preambolo ? preambolo + 1 : 0) + 1;
+  applicaNumFmtExportItaliano(
+    ws,
+    headerRow,
+    (docIt.righe || []).length,
+    Math.max(1, (docIt.intestazioni || []).length)
+  );
   await scaricaWorkbook(wb, documento.nomeFile);
 }
 
@@ -603,13 +691,14 @@ function creaDisegnoPdf(doc) {
 async function scriviPdf(documento) {
   const doc = await nuovoPdf();
   const disegno = creaDisegnoPdf(doc);
-  const layout = disegno.layoutTabella(documento.intestazioni, documento.righe, documento.colonne);
+  const righe = formattaRigheExportNonQuaderno(documento.righe, true);
+  const layout = disegno.layoutTabella(documento.intestazioni, righe, documento.colonne);
   // Intestazione aziendale in riquadro
   const preambolo = documento.preambolo || [];
   disegno.riquadro([documento.titolo || ''].concat(
     preambolo.map((coppia) => (Array.isArray(coppia) ? coppia[0] + ': ' + coppia[1] : String(coppia)))
   ));
-  disegno.tabella(layout, documento.righe);
+  disegno.tabella(layout, righe);
   disegno.avanza(3);
   // Nota SIAN e attribuzione Open Data: solo in chiusura sotto la tabella (niente piè di pagina).
   (documento.chiusura || []).forEach((riga) => disegno.scriviRighe(riga, 8, false));

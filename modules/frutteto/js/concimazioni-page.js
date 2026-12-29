@@ -11,7 +11,7 @@ import { resolvePath, getBasePath } from '../../../core/js/gfv-path.js';
 import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
 import { tieniImpiantoNellaTendina } from '../../../shared/js/impianto-tendina.js';
 import { htmlAzioniRegistro, isRegistroSolaLettura } from '../../../shared/js/storico-sola-lettura.js';
-import { formatQuantita, valoreQuantitaGrezzo } from '../../../shared/js/formato-quantita.js';
+import { formatQuantita, valoreQuantitaGrezzo, formattaEttariIt } from '../../../shared/js/formato-quantita.js';
 import { ensureGoogleMapsReady } from '../../../shared/js/google-maps-ready.js';
 import { htmlOpzioniProdottoRiga, nomeOpzioneProdotto } from '../../../shared/js/prodotto-select-riga.js';
 import { leggiOperatoreDalForm, mostraOperatoreNelForm } from '../../../shared/js/registro-operatore.js';
@@ -539,7 +539,7 @@ function aggiornaInfoPoligonoTrattamento() {
     if (poligonoCoordsTrattamento.length >= 3) {
         const areaMq = google.maps.geometry.spherical.computeArea(poligonoCoordsTrattamento);
         const areaHa = areaMq / 10000;
-        if (superficieDiv) superficieDiv.textContent = Number.isFinite(areaHa) ? (areaHa.toFixed(2) + ' ha') : '—';
+        if (superficieDiv) superficieDiv.textContent = Number.isFinite(areaHa) ? (formattaEttariIt(areaHa) + ' ha') : '—';
         if (puntiDiv) puntiDiv.textContent = poligonoCoordsTrattamento.length;
         if (infoDiv) infoDiv.style.display = 'block';
         if (btnClear) btnClear.style.display = 'inline-block';
