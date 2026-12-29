@@ -298,7 +298,7 @@ export function chiValidaOra(args) {
  * @returns {string}
  */
 export function messaggioOraSegnataConSuccesso(chi) {
-  const chiTesto = chi === 'manager' ? 'il manager' : 'il caposquadra';
+  const chiTesto = chi === 'manager' ? 'il titolare' : 'il caposquadra';
   return `Ora segnata con successo! In attesa — la valida ${chiTesto}.`;
 }
 
@@ -308,7 +308,7 @@ export function messaggioOraSegnataConSuccesso(chi) {
  * @returns {string}
  */
 export function testoAttesaValidazione(chi) {
-  const chiTesto = chi === 'manager' ? 'il manager' : 'il caposquadra';
+  const chiTesto = chi === 'manager' ? 'il titolare' : 'il caposquadra';
   return `In attesa — la valida ${chiTesto}`;
 }
 
@@ -611,7 +611,7 @@ export function isValidatoreOre(args) {
 
 function messaggioBloccoValidata(ora, lavoro) {
   if (isLavoroAutonomo(lavoro) || isOraDelCaposquadraSuLavoroSquadra(ora, lavoro)) {
-    return '🔒 Validata — per correggerla chiedi al manager';
+    return '🔒 Validata — per correggerla chiedi al titolare';
   }
   return '🔒 Validata — per correggerla chiedi al caposquadra';
 }
@@ -1134,7 +1134,7 @@ export function assicuraVoceRifiuto(storico, ora) {
 export function etichettaStatoAttualeOra(ora, chi) {
   if (!ora) return '';
   if (ora.stato === 'da_validare') {
-    const chiTesto = chi === 'manager' ? 'il manager' : 'il caposquadra';
+    const chiTesto = chi === 'manager' ? 'il titolare' : 'il caposquadra';
     return `Da validare — la valida ${chiTesto}`;
   }
   if (ora.stato === 'validate') return 'Validata';

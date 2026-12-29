@@ -4,7 +4,7 @@
  */
 
 export const MSG_ZONA_NON_PERMESSA =
-  'Su questo lavoro le zone le segna il caposquadra (o il manager).';
+  'Su questo lavoro le zone le segna il caposquadra (o il titolare).';
 
 /**
  * @param {*} value

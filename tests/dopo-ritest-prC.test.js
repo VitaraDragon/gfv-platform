@@ -266,4 +266,14 @@ describe('7. ritocchi', () => {
     expect(read('core/admin/js/gestione-lavori-assenze-ui.js')).toContain('formatIsoDateToItalianShort');
     expect(read('core/js/impegni-assenze-banner.js')).toContain('formatIsoDateToItalianShort');
   });
+
+  it('nelle scritte di campo dice Titolare al posto di Manager', () => {
+    expect(read('core/config/field-ui-i18n.js')).toContain('it: "Titolare"');
+    expect(read('core/config/field-ui-i18n.js')).toContain('Avvisa il titolare');
+    expect(read('core/admin/lavori-caposquadra-standalone.html')).toContain('I lavori assegnati dal titolare appariranno qui');
+    expect(read('core/admin/lavori-caposquadra-standalone.html')).not.toMatch(/dal manager|al manager|del manager|Il manager/);
+    expect(read('core/mobile/field-workspace-standalone.html')).toContain('Avvisa il titolare');
+    expect(read('core/services/ore-operai-logic.js')).toContain("chi === 'manager' ? 'il titolare'");
+    expect(read('core/services/zone-lavorate-permessi.js')).toContain('o il titolare');
+  });
 });

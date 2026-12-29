@@ -638,8 +638,8 @@ export function assembleManodoperaReport(input, filters = {}) {
     }, 0);
     const attesa = attesaDaLinee > 0 ? attesaDaLinee : (Number(input.oreInAttesaCapisquadra) || 0);
     const riparto = attesa > 0
-      ? `; totale aziendale (Manager + Capisquadra), di cui ${String(attesa).replace('.', ',')} in attesa dei capisquadra`
-      : '; totale aziendale (Manager + Capisquadra)';
+      ? `; totale aziendale (Titolare + Capisquadra), di cui ${String(attesa).replace('.', ',')} in attesa dei capisquadra`
+      : '; totale aziendale (Titolare + Capisquadra)';
     notes.push(`${nLabel} ore ancora da validare nel periodo (non incluse)${riparto}`);
   }
   if (byOperaio.some((r) => r.tariffaMissing) || byTerreno.some((r) => r.note)) {

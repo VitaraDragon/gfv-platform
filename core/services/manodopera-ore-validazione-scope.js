@@ -42,10 +42,10 @@ export function assertUtentePuoValidareOra({ oraData, lavoroData, userId, isCapo
         return;
     }
     if (isOraDelCaposquadraSuLavoroSquadra(oraData, lavoroData)) {
-        throw new Error('Le ore del caposquadra sono validate dal manager');
+        throw new Error('Le ore del caposquadra sono validate dal titolare');
     }
     if (isLavoroAutonomo(lavoroData)) {
-        throw new Error('Solo Manager può validare ore di lavori autonomi');
+        throw new Error('Solo il Titolare può validare ore di lavori autonomi');
     }
     if (isLavoroSquadra(lavoroData)) {
         throw new Error('Non sei il caposquadra assegnato a questo lavoro');

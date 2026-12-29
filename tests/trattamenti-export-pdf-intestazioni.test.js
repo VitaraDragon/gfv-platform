@@ -36,6 +36,6 @@ describe('hub trattamenti riservato a manager/admin', () => {
     expect(hubTrattamentiConsentitoRuolo(['amministratore'])).toBe(true);
     expect(hubTrattamentiConsentitoRuolo(['operaio'])).toBe(false);
     expect(hubTrattamentiConsentitoRuolo(['caposquadra'])).toBe(false);
-    expect(TESTO_HUB_TRATTAMENTI_RISERVATO).toMatch(/manager e amministratore/i);
+    expect(TESTO_HUB_TRATTAMENTI_RISERVATO).toMatch(/titolare e all'amministratore/i);
   });
 });

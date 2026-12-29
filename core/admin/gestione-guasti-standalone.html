@@ -1169,8 +1169,8 @@
                     if (guastoData.lavoroId) {
                         const lavoroRef = doc(db, `tenants/${currentTenantId}/lavori`, guastoData.lavoroId);
                         const motivoSospensione = tipoGuasto === 'macchina' 
-                            ? 'Guasto macchina - Sospeso dal Manager'
-                            : 'Segnalazione - Sospeso dal Manager';
+                            ? 'Guasto macchina - Sospeso dal Titolare'
+                            : 'Segnalazione - Sospeso dal Titolare';
                         await updateDoc(lavoroRef, {
                             stato: 'sospeso',
                             motivoSospensione

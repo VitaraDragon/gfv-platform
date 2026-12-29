@@ -150,7 +150,7 @@ export function isCompletamentoParzialeTracciato(percentuale, lavoro, options = 
  */
 export function getEtichettaSegnaCompletato(percentuale, lavoro, options = {}) {
   if (isCompletamentoParzialeTracciato(percentuale, lavoro, options)) {
-    return 'Invia chiusura parziale al manager';
+    return 'Invia chiusura parziale al titolare';
   }
   return 'Segna come Completato';
 }

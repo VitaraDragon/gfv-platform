@@ -2646,7 +2646,7 @@ if (typeof window !== 'undefined') {
             var ub = String(tonyBuildSegnaOraUserBlobLastNUserTurns(6, turnUserText || '') || '').trim();
             if (!tonyUserMessageSuggestsSegnaOre(ub)) return finalSpeech;
             var s = String(finalSpeech || '').trim();
-            if (!/non ho accesso|chiedi al manager|dal tuo account/i.test(s)) return finalSpeech;
+            if (!/non ho accesso|chiedi al manager|chiedi al titolare|dal tuo account/i.test(s)) return finalSpeech;
             if (tonyMatchSegnaOraTimeRangeFromBlob(ub)) return '';
             return 'Ok. A che ora hai iniziato e finito? (es. dalle 7 alle 18)';
         } catch (eR) {
@@ -6947,11 +6947,11 @@ if (typeof window !== 'undefined') {
         } catch (e) { /* ignore */ }
         var msg;
         if (kind === 'modal') {
-            msg = 'Dal tuo profilo campo non posso aprire questa scheda o il modulo richiesto. Per anagrafiche generali e magazzino serve un account manager.';
+            msg = 'Dal tuo profilo campo non posso aprire questa scheda o il modulo richiesto. Per anagrafiche generali e magazzino serve un account del titolare.';
         } else if (label) {
-            msg = 'Non posso aprire «' + label + '» con il tuo profilo. Ti aiuto con workspace campo, comunicazioni, ore, lavori assegnati o impostazioni account; per il resto chiedi a un manager.';
+            msg = 'Non posso aprire «' + label + '» con il tuo profilo. Ti aiuto con workspace campo, comunicazioni, ore, lavori assegnati o impostazioni account; per il resto chiedi al titolare.';
         } else {
-            msg = 'Non posso aprire questa pagina con il tuo profilo. Usa il workspace campo (comunicazioni, ore) e le sezioni manodopera, oppure chiedi a un manager.';
+            msg = 'Non posso aprire questa pagina con il tuo profilo. Usa il workspace campo (comunicazioni, ore) e le sezioni manodopera, oppure chiedi al titolare.';
         }
         try { if (typeof removeTyping === 'function') removeTyping(); } catch (e0) {}
         try {

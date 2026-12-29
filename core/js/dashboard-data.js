@@ -1534,7 +1534,7 @@ export async function loadLavoriOggiOperaio(userData, dependencies) {
         if (lavoriOggi.length === 0) {
             let message = 'Nessun lavoro assegnato per oggi';
             if (!caposquadraId && lavoriOggi.length === 0) {
-                message = 'Nessun lavoro assegnato. Contatta il manager per essere assegnato a una squadra o per ricevere lavori autonomi.';
+                message = 'Nessun lavoro assegnato. Contatta il titolare per essere assegnato a una squadra o per ricevere lavori autonomi.';
             }
             
             container.innerHTML = `
@@ -1577,7 +1577,7 @@ export async function loadLavoriOggiOperaio(userData, dependencies) {
                     </div>
                 `
                 : lavoro.stato === 'completato_da_approvare'
-                ? '<div style="margin-top: 8px; color: #ffc107; font-size: 12px;">⏳ In attesa approvazione Manager</div>'
+                ? '<div style="margin-top: 8px; color: #ffc107; font-size: 12px;">⏳ In attesa approvazione Titolare</div>'
                 : lavoro.stato === 'completato'
                 ? '<div style="margin-top: 8px; color: #4CAF50; font-size: 12px;">✅ Completato</div>'
                 : '';

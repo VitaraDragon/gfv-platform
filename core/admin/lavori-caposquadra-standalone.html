@@ -777,7 +777,7 @@
                 <button type="button" class="close-btn" onclick="closeSospendiCapoModal()">&times;</button>
             </div>
             <p style="margin-bottom: 12px; color: #555; font-size: 14px;">
-                Il lavoro si ferma. Il manager potrà creare il lavoro di ripresa.
+                Il lavoro si ferma. Il titolare potrà creare il lavoro di ripresa.
             </p>
             <input type="hidden" id="sospendi-capo-lavoro-id" value="" />
             <div class="form-group">
@@ -1321,7 +1321,7 @@
             if (bloccaSeTerrenoSenzaPerimetro()) return;
             const next = zonaDrawMode === 'slice' ? 'manual' : 'slice';
             if (next === 'slice' && !zonaDuePuntiEnabled()) {
-                showAlert('La zona a due punti è nella versione di prova. Il manager può accenderla dalla dashboard (Prova / Pubblicata).', 'info');
+                showAlert('La zona a due punti è nella versione di prova. Il titolare può accenderla dalla dashboard (Prova / Pubblicata).', 'info');
                 return;
             }
             if (next === 'slice' && !terrenoHasPolygon()) {
@@ -1753,7 +1753,7 @@
                     <div class="empty-state">
                         <div class="empty-state-icon">📋</div>
                         <p>Nessun lavoro assegnato</p>
-                        <p style="font-size: 14px; margin-top: 10px;">I lavori assegnati dal manager appariranno qui</p>
+                        <p style="font-size: 14px; margin-top: 10px;">I lavori assegnati dal titolare appariranno qui</p>
                     </div>
                 `;
                 syncTonyTableDataLavoriCaposquadra([]);
@@ -1943,13 +1943,13 @@
                             ${lavoro.stato === 'sospeso' ? `
                                 <div style="background: #eceff1; padding: 12px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #607d8b;">
                                     <strong>${String(lavoro.sospensioneCausa || '').trim().toLowerCase().startsWith('maltempo') ? '🌧️ Lavoro rinviato' : '⏸️ Lavoro sospeso'}</strong><br>
-                                    <small>${lavoro.sospensioneCausa ? escapeHtml(String(lavoro.sospensioneCausa)) : 'In attesa del lavoro di ripresa dal manager.'}</small>
+                                    <small>${lavoro.sospensioneCausa ? escapeHtml(String(lavoro.sospensioneCausa)) : 'In attesa del lavoro di ripresa dal titolare.'}</small>
                                 </div>
                             ` : ''}
                             ${lavoro.stato === 'in_standby' ? `
                                 <div style="background: #fff8e1; padding: 12px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #ff9800;">
                                     <strong>⏸️ Sospeso per assenza</strong><br>
-                                    <small>${lavoro.standbyNota ? escapeHtml(String(lavoro.standbyNota)) : 'In attesa di sostituto o ripristino dal manager.'}</small>
+                                    <small>${lavoro.standbyNota ? escapeHtml(String(lavoro.standbyNota)) : 'In attesa di sostituto o ripristino dal titolare.'}</small>
                                 </div>
                             ` : ''}
                             ${lavoro.stato !== 'completato_da_approvare' && lavoro.stato !== 'completato' && lavoro.stato !== 'sospeso' && lavoro.stato !== 'in_standby' && puoSegnareZona(lavoro, currentUserData) ? `
@@ -1966,7 +1966,7 @@
                             ${lavoro.stato === 'completato_da_approvare' ? `
                                 <div style="background: #fff3cd; padding: 15px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #ffc107;">
                                     <strong>⏳ In attesa di approvazione del Titolare</strong><br>
-                                    <small>Il lavoro è stato segnato come completato e attende l'approvazione del manager.</small>
+                                    <small>Il lavoro è stato segnato come completato e attende l'approvazione del titolare.</small>
                                 </div>
                             ` : ''}
                             
@@ -1974,7 +1974,7 @@
                                 <button class="btn btn-info" onclick="segnaCompletato('${lavoro.id}', ${parseFloat(percentuale).toFixed(1)})" style="background: ${parzialeVm ? '#ff9800' : '#ffc107'}; color: #000;">
                                     ✅ ${escapeHtml(etichettaSegnaCompletato)}
                                 </button>
-                                ${parzialeVm ? '<p style="font-size:12px;color:#666;margin:8px 0 0;">Vendemmia meccanica: puoi chiudere al manager anche sotto il 90% se non riesci a finire tutto il campo.</p>' : ''}
+                                ${parzialeVm ? '<p style="font-size:12px;color:#666;margin:8px 0 0;">Vendemmia meccanica: puoi chiudere al titolare anche sotto il 90% se non riesci a finire tutto il campo.</p>' : ''}
                             ` : ''}
                             
                             <a href="${(function(){try{var u=localStorage.getItem('gfv_ingresso_ultimo');var ruoli=(currentUserData&&currentUserData.ruoli)||[];var low=ruoli.map(function(r){return String(r).toLowerCase()});var manager=low.indexOf('manager')>=0||low.indexOf('amministratore')>=0;var campo=low.indexOf('operaio')>=0||low.indexOf('caposquadra')>=0;if(u==='workspace'||(!manager&&campo))return '../mobile/field-workspace-standalone.html';}catch(e){}return '../dashboard-standalone.html';})()}" class="btn btn-secondary lavori-ritorno">${(function(){try{var u=localStorage.getItem('gfv_ingresso_ultimo');var ruoli=(currentUserData&&currentUserData.ruoli)||[];var low=ruoli.map(function(r){return String(r).toLowerCase()});var manager=low.indexOf('manager')>=0||low.indexOf('amministratore')>=0;var campo=low.indexOf('operaio')>=0||low.indexOf('caposquadra')>=0;if(u==='workspace'||(!manager&&campo))return '← Campo';}catch(e){}return '← Home';})()}</a>
@@ -3853,7 +3853,7 @@
                         console.warn('[CAPOSQUADRA] Liberazione macchine dopo sospensione:', liberaErr);
                     }
                 }
-                showAlert('Lavoro sospeso. Il manager può creare il lavoro di ripresa da Gestione lavori.', 'success');
+                showAlert('Lavoro sospeso. Il titolare può creare il lavoro di ripresa da Gestione lavori.', 'success');
                 await loadLavori();
                 try { window.__gfvSuspendDebug = { reason: 'ok' }; } catch (eOk) { /* ignore */ }
                 return true;
@@ -3934,7 +3934,7 @@
                     ? ' Per la vendemmia meccanica puoi inviare una chiusura parziale dal 10% in su (con ore e zone tracciate).'
                     : '';
                 showAlert(
-                    `Per inviare il completamento al manager serve almeno il ${sogliaMinPerc}% di superficie tracciata su questo incarico (rispetto al terreno)` +
+                    `Per inviare il completamento al titolare serve almeno il ${sogliaMinPerc}% di superficie tracciata su questo incarico (rispetto al terreno)` +
                     (lavoro.ripresaDaLavoroId ? ' — soglia ridotta per i lavori di ripresa.' : `.${vmHint}`),
                     'error'
                 );
@@ -3962,9 +3962,9 @@
             // Conferma
             const conferma = confirm(
                 parziale
-                    ? `Inviare una CHIUSURA PARZIALE al manager?\n\n` +
+                    ? `Inviare una CHIUSURA PARZIALE al titolare?\n\n` +
                       `Superficie tracciata: ${percentuale}%\n\n` +
-                      `Il manager potrà approvare il lavoro fatto e, se serve, creare una ripresa per il resto del campo.`
+                      `Il titolare potrà approvare il lavoro fatto e, se serve, creare una ripresa per il resto del campo.`
                     : `Sei sicuro di voler segnare questo lavoro come completato?\n\n` +
                       `Superficie tracciata: ${percentuale}%\n\n` +
                       `Il lavoro sarà inviato al Titolare per l'approvazione finale.`
