@@ -169,6 +169,35 @@ const METEOALARM_REGION_IT = {
   'abruzzese apennines': 'Appennino abruzzese',
   romagna: 'Romagna',
   'emilia romagna': 'Emilia-Romagna',
+  plains: 'Pianura',
+  plain: 'Pianura',
+  hills: 'Colline',
+  hill: 'Collina',
+  mountains: 'Montagne',
+  mountain: 'Montagna',
+  coast: 'Costa',
+  coasts: 'Coste',
+  coastal: 'Costiera',
+  valley: 'Valle',
+  valleys: 'Valli',
+  lake: 'Lago',
+  lakes: 'Laghi',
+  island: 'Isola',
+  islands: 'Isole',
+  inland: 'Entroterra',
+  lowlands: 'Pianura',
+  highlands: 'Altopiano',
+  plateau: 'Altopiano',
+  foothills: 'Pedemontana',
+  north: 'Nord',
+  south: 'Sud',
+  east: 'Est',
+  west: 'Ovest',
+  northern: 'Settentrionale',
+  southern: 'Meridionale',
+  eastern: 'Orientale',
+  western: 'Occidentale',
+  central: 'Centrale',
 };
 
 const METEOALARM_COLOR_PREFIX = /^(yellow|orange|red|amber|green|level\s*[123])\s+/;
@@ -383,7 +412,11 @@ function translateRegionName(regionRaw) {
   if (METEOALARM_REGION_IT[key]) return METEOALARM_REGION_IT[key];
   return trimmed
     .split(/\s+/)
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .map((word) => {
+      const wordKey = normalizeAlertKey(word);
+      if (METEOALARM_REGION_IT[wordKey]) return METEOALARM_REGION_IT[wordKey];
+      return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+    })
     .join(' ');
 }
 
@@ -575,6 +608,7 @@ module.exports = {
   translateMeteoAlertEventFromTags,
   translateMeteoAlertSender,
   translateMeteoAlertDescription,
+  translateRegionName,
   localizeMeteoAlert,
   localizeMeteoAlerts,
   alertTextLooksEnglish,

@@ -65,16 +65,35 @@ function terrenoConHaPerimetro(terreno) {
   };
 }
 
-/**
- * @param {object[]} terreni
- * @returns {{ totale: number, nomi: string[] }}
- */
-function buildTerreniSenzaPerimetro(terreni) {
-  const nomi = (Array.isArray(terreni) ? terreni : [])
+function isTerrenoCliente(terreno) {
+  return !!(terreno && testo(terreno.clienteId));
+}
+
+function nomiSenzaPerimetro(terreni) {
+  return (Array.isArray(terreni) ? terreni : [])
     .filter((t) => t && t.haPerimetro === false)
     .map((t) => testo(t.nome) || testo(t.id))
     .filter(Boolean);
-  return { totale: nomi.length, nomi };
+}
+
+/**
+ * Terreni senza perimetro: totale/nomi solo aziendali; i campi clienti stanno in `clienti`.
+ * @param {object[]} terreni
+ * @param {object[]} [terreniClienti]
+ * @returns {{ totale: number, nomi: string[], clienti: { totale: number, nomi: string[] } }}
+ */
+function buildTerreniSenzaPerimetro(terreni, terreniClienti) {
+  const lista = Array.isArray(terreni) ? terreni : [];
+  const clientiEspliciti = Array.isArray(terreniClienti) ? terreniClienti : [];
+  const aziendali = lista.filter((t) => !isTerrenoCliente(t));
+  const clientiLista = clientiEspliciti.length ? clientiEspliciti : lista.filter((t) => isTerrenoCliente(t));
+  const nomi = nomiSenzaPerimetro(aziendali);
+  const nomiClienti = nomiSenzaPerimetro(clientiLista);
+  return {
+    totale: nomi.length,
+    nomi,
+    clienti: { totale: nomiClienti.length, nomi: nomiClienti },
+  };
 }
 
 function isLavoroEseguito(lavoro) {
@@ -182,7 +201,7 @@ function aggregaTrattamentiEseguiti(input = {}) {
   const attivita = Array.isArray(dati.attivita) ? dati.attivita : [];
   const lavoriById = indexById(lavori);
   const attivitaById = indexById(attivita);
-  const terreniById = indexById(dati.terreni);
+  const terreniById = indexById([].concat(dati.terreni || [], dati.terreniClienti || []));
   const categoriaPerNomeTipo =
     dati.categoriaPerNomeTipo || buildCategoriaPerNomeTipo(dati.tipiLavoro, dati.categorie);
   const cat = (nome) => categoriaDaMappa(categoriaPerNomeTipo, nome) || inferCategoriaDaNome(nome);
@@ -236,6 +255,7 @@ function aggregaTrattamentiEseguiti(input = {}) {
       ),
       data,
       prodotti,
+      cliente: isTerrenoCliente(terreniById.get(terrenoId)),
     });
   }
 
@@ -266,6 +286,7 @@ function aggregaTrattamentiEseguiti(input = {}) {
       terrenoNome: nomeTerreno(terrenoId, terreniById, lavoro.terrenoNome),
       data: dataIso(lavoro.dataInizio || lavoro.dataFine || lavoro.completatoIl),
       prodotti: prodottiDaMiscela(lavoro),
+      cliente: isTerrenoCliente(terreniById.get(terrenoId)),
     });
   });
 
@@ -281,6 +302,7 @@ function aggregaTrattamentiEseguiti(input = {}) {
       terrenoNome: nomeTerreno(terrenoId, terreniById, att.terrenoNome),
       data: dataIso(att.data),
       prodotti: prodottiDaMiscela(att),
+      cliente: isTerrenoCliente(terreniById.get(terrenoId)),
     });
   });
 
@@ -293,16 +315,10 @@ function prodottiPrincipali(conteggio) {
     .slice(0, 5);
 }
 
-/**
- * Aggrega per anno e terreno: nome, totale, ultimo trattamento, prodotti principali.
- * @param {object} input
- * @returns {{ totale: number, perAnno: object[] }}
- */
-function buildTrattamentiRiepilogo(input = {}) {
-  const righe = aggregaTrattamentiEseguiti(input);
+function aggregaTrattamentiPerAnno(righe) {
   const perAnnoMap = new Map();
 
-  righe.forEach((riga) => {
+  (Array.isArray(righe) ? righe : []).forEach((riga) => {
     const anno = annoDaData(riga.data) || "sconosciuto";
     if (!perAnnoMap.has(anno)) perAnnoMap.set(anno, new Map());
     const perTerreno = perAnnoMap.get(anno);
@@ -348,8 +364,26 @@ function buildTrattamentiRiepilogo(input = {}) {
     });
 
   return {
-    totale: righe.length,
+    totale: (Array.isArray(righe) ? righe : []).length,
     perAnno,
+  };
+}
+
+/**
+ * Aggrega per anno e terreno: nome, totale, ultimo trattamento, prodotti principali.
+ * I trattamenti sui campi dei clienti stanno in `clienti`.
+ * @param {object} input
+ * @returns {{ totale: number, perAnno: object[], clienti: { totale: number, perAnno: object[] } }}
+ */
+function buildTrattamentiRiepilogo(input = {}) {
+  const righe = aggregaTrattamentiEseguiti(input);
+  const aziendali = righe.filter((riga) => !riga.cliente);
+  const clienti = righe.filter((riga) => riga.cliente);
+  const riepilogo = aggregaTrattamentiPerAnno(aziendali);
+  return {
+    totale: riepilogo.totale,
+    perAnno: riepilogo.perAnno,
+    clienti: aggregaTrattamentiPerAnno(clienti),
   };
 }
 

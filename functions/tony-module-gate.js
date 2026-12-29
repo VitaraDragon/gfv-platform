@@ -3,6 +3,8 @@
  * Allineato a core/config/subscription-plans.js (AVAILABLE_MODULES.id).
  */
 
+const { buildTerreniSenzaPerimetro } = require("./tony-trattamenti-perimetri-context");
+
 const MODULE_LABELS = {
   magazzino: "Prodotti e Magazzino",
   contoTerzi: "Conto Terzi",
@@ -285,11 +287,11 @@ function filterAziendaByModuliAttivi(azienda, moduliAttivi, helpers) {
     out.tariffe = [];
     out.terreniClienti = [];
     if (out.terreniSenzaPerimetro && Array.isArray(out.terreni)) {
-      const nomi = out.terreni
-        .filter((t) => t && t.haPerimetro === false)
-        .map((t) => String((t && t.nome) || "").trim())
-        .filter(Boolean);
-      out.terreniSenzaPerimetro = { totale: nomi.length, nomi };
+      out.terreniSenzaPerimetro = buildTerreniSenzaPerimetro(out.terreni, []);
+    }
+    if (out.trattamentiRiepilogo && typeof out.trattamentiRiepilogo === "object") {
+      const { clienti: _clientiTrattamenti, ...riepilogoAzienda } = out.trattamentiRiepilogo;
+      out.trattamentiRiepilogo = riepilogoAzienda;
     }
   }
 
