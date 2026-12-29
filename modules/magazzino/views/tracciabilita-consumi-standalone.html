@@ -215,15 +215,7 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
 
         /** Note automatiche scarico: niente ID in vista */
         function sanitizeNote(note) {
-            if (!note || !String(note).trim()) return '';
-            let t = pulisciNoteDaIdTecnici(note);
-            if (/^Scarico da trattamento\s+\w+\s*\([^)]*\)\s*\.?$/i.test(t)) {
-                return 'Scarico da trattamento (registrato automaticamente)';
-            }
-            t = t.replace(/Scarico da trattamento\s+(\w+)\s*\([^)]*\)/gi, 'Scarico da trattamento ($1)');
-            t = t.replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, '');
-            t = t.replace(/\(\s*…\s*\)/g, '').replace(/\s+/g, ' ').trim();
-            return t || '';
+            return pulisciNoteDaIdTecnici(note);
         }
 
         function getInitialCategoriaFromUrl() {

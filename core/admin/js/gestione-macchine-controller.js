@@ -12,6 +12,7 @@ import { taraturaScaduta } from '../../../modules/parco-macchine/lib/macchina-ta
 import { etichettaStatoMacchina, normalizzaStatoMacchina } from '../../services/macchina-stati.js';
 import { statoMacchinaMostrato } from '../../services/guasto-ripristino.js';
 import { getCollectionData } from '../../services/firebase-service.js';
+import { formattaQuantitaIt } from '../../../shared/js/formato-quantita.js';
 
 // ============================================
 // FUNZIONI CARICAMENTO CATEGORIE
@@ -562,10 +563,10 @@ export function renderMacchine(macchineList, state, maybeAutoStartMacchineTourCa
                 : '-';
         } else {
             const oreUtilizzate = macchina.oreAttuali && macchina.oreIniziali 
-                ? (macchina.oreAttuali - macchina.oreIniziali).toFixed(1) 
+                ? (formattaQuantitaIt(macchina.oreAttuali - macchina.oreIniziali, 1) || '0')
                 : '-';
             const oreAttuali = macchina.oreAttuali !== null && macchina.oreAttuali !== undefined 
-                ? macchina.oreAttuali.toFixed(1) 
+                ? (formattaQuantitaIt(macchina.oreAttuali, 1) || '0')
                 : '-';
             contatoreHTML = oreAttuali !== '-'
                 ? `${oreAttuali} ore${oreUtilizzate !== '-' ? `<br><small style="color: #666;">(${oreUtilizzate} utilizzate)</small>` : ''}`

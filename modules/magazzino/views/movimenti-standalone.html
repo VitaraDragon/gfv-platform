@@ -287,6 +287,8 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
         let mezziPieno = [];
         let hasParcoMacchine = false;
         let editingMovimentoId = null;
+        let noteOriginaliModifica = '';
+        let noteMostrateModifica = '';
         let fuelFormOpened = false;
         /** @type {Set<string>} */
         const selectedMovimentoIds = new Set();
@@ -981,7 +983,9 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
             const pu = m.prezzoUnitario;
             document.getElementById('mov-prezzo').value =
                 pu !== undefined && pu !== null && pu !== '' && Number.isFinite(Number(pu)) ? String(pu) : '';
-            document.getElementById('mov-note').value = m.note || '';
+            noteOriginaliModifica = m.note || '';
+            noteMostrateModifica = pulisciNoteDaIdTecnici(m.note) || '';
+            document.getElementById('mov-note').value = noteMostrateModifica;
             document.getElementById('mov-lavoro').value = m.lavoroId || '';
             document.getElementById('mov-attivita').value = m.attivitaId || '';
             document.getElementById('mov-origine-carburante').value = m.origineCarburante || '';
@@ -1095,6 +1099,8 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
 
         function openModal() {
             editingMovimentoId = null;
+            noteOriginaliModifica = '';
+            noteMostrateModifica = '';
             const q = fuelQuery();
             const titolo = q.origineForm === 'pieno'
                 ? 'Pieno mezzo'
@@ -1129,7 +1135,10 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
             const quantita = parseFloat(document.getElementById('mov-quantita').value);
             const prezzoUnitario = document.getElementById('mov-prezzo').value ? parseFloat(document.getElementById('mov-prezzo').value) : null;
             const confezione = (document.getElementById('mov-confezione').value || '').trim();
-            const note = (document.getElementById('mov-note').value || '').trim();
+            const noteCampo = (document.getElementById('mov-note').value || '').trim();
+            const note = (editingMovimentoId && noteCampo === String(noteMostrateModifica || '').trim())
+                ? String(noteOriginaliModifica || '').trim()
+                : noteCampo;
             const lavoroId = (document.getElementById('mov-lavoro').value || '').trim() || null;
             const attivitaId = (document.getElementById('mov-attivita').value || '').trim() || null;
             const origineRaw = (document.getElementById('mov-origine-carburante').value || '').trim() || null;
@@ -1199,6 +1208,8 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
 
                 closeModal();
                 editingMovimentoId = null;
+                noteOriginaliModifica = '';
+                noteMostrateModifica = '';
                 await loadProdotti();
                 await loadMovimenti();
             } catch (err) {

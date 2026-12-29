@@ -911,8 +911,8 @@
                         </div>
                         <div id="map"></div>
                         <div class="map-info" id="map-info">
-                            <p><strong>Superficie calcolata:</strong> <span id="calculated-area">0.00</span> ettari</p>
-                            <p><strong>Superficie manuale:</strong> <span id="manual-area">0.00</span> ettari</p>
+                            <p><strong>Superficie calcolata:</strong> <span id="calculated-area">0,00</span> ettari</p>
+                            <p><strong>Superficie manuale:</strong> <span id="manual-area">0,00</span> ettari</p>
                         </div>
                     </div>
                     <small>Traccia i confini del terreno sulla mappa per calcolare automaticamente la superficie</small>
@@ -1007,6 +1007,7 @@
             getCategoriaFromColtura
         } from './js/terreni-controller.js';
 
+        import { formattaEttariIt } from '../shared/js/formato-quantita.js';
         import {
             showAlert as showAlertUtil,
             escapeHtml as escapeHtmlUtil,
@@ -2124,12 +2125,12 @@
             const area = google.maps.geometry.spherical.computeArea(currentPolygonCoords);
             const areaHectares = area / 10000;
             
-            document.getElementById('calculated-area').textContent = areaHectares.toFixed(2);
+            document.getElementById('calculated-area').textContent = formattaEttariIt(areaHectares);
             
             // Aggiorna SEMPRE il campo superficie con il valore calcolato dalla mappa
             if (areaHectares > 0) {
                 document.getElementById('terreno-superficie').value = areaHectares.toFixed(2);
-                document.getElementById('manual-area').textContent = areaHectares.toFixed(2);
+                document.getElementById('manual-area').textContent = formattaEttariIt(areaHectares);
             }
         }
 

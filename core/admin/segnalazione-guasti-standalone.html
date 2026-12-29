@@ -149,8 +149,16 @@
 
         .radio-group {
             display: flex;
+            flex-wrap: wrap;
             gap: 20px;
             margin-top: 10px;
+        }
+
+        @media (max-width: 480px) {
+            .radio-group {
+                flex-direction: column;
+                gap: 10px;
+            }
         }
 
         .radio-option {

@@ -169,6 +169,14 @@ export function tonyWantsDashboardArea(text) {
     return null;
   }
   if (tonyDomandaLavoriOrePeriodoNonOggi(m)) return null;
+  // Lavori aperti / assegnati / sospesi: il riepilogo locale di oggi non basta, va al backend.
+  if (
+    /\blavor/.test(m) &&
+    /\b(apert[oaie]?|in attesa|da fare|assegnat[oaie]?|sospes[oaie]?|rinviat[oaie]?|da approvare)\b/.test(m) &&
+    !/\boggi\b/.test(m)
+  ) {
+    return null;
+  }
   var words = m.split(' ').filter(Boolean);
   if (words.length > 12) return null;
   var looksLikeInfo =

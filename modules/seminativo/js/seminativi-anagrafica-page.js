@@ -27,6 +27,7 @@ import {
 import { spesePerCampagne } from '../services/seminativo-spese-service.js';
 import { terreniPerTendina } from '../../../shared/js/coltura-terreno.js';
 import { etichettaTerrenoStorico, terreniOperativi } from '../../../shared/js/terreno-archivio.js';
+import { formattaEttariIt } from '../../../shared/js/formato-quantita.js';
 
 const PAGE_TYPE = 'seminativi';
 
@@ -60,7 +61,7 @@ function getColturaById(id) {
 
 function formatHa(value) {
   if (value == null || value === '' || Number.isNaN(Number(value))) return '—';
-  return Number(value).toFixed(2);
+  return formattaEttariIt(value);
 }
 
 function formatDate(value) {
@@ -247,7 +248,7 @@ function resetFilters() {
 }
 
 function formatEuro(value) {
-  return (Number(value) || 0).toFixed(2);
+  return formattaEttariIt(Number(value) || 0);
 }
 
 function speseDi(row) {

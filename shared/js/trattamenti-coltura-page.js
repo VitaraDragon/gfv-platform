@@ -6,6 +6,7 @@
  */
 
 import { formatDateLikeToItalianLongLocal } from '../../core/js/date-format-it.js';
+import { formattaEttariIt } from './formato-quantita.js';
 import { escapeHtml, showAlert } from '../../core/js/gfv-page-utils.js';
 import { ensureGoogleMapsReady } from './google-maps-ready.js';
 import { valoriEffettiviRigaRegistro } from './riga-registro-da-lavoro.js';
@@ -880,7 +881,7 @@ function aggiornaInfoPoligonoTrattamento() {
     if (poligonoCoordsTrattamento.length >= 3) {
         const areaMq = google.maps.geometry.spherical.computeArea(poligonoCoordsTrattamento);
         const areaHa = areaMq / 10000;
-        if (superficieDiv) superficieDiv.textContent = Number.isFinite(areaHa) ? (areaHa.toFixed(2) + ' ha') : '—';
+        if (superficieDiv) superficieDiv.textContent = Number.isFinite(areaHa) ? (formattaEttariIt(areaHa) + ' ha') : '—';
         if (puntiDiv) puntiDiv.textContent = poligonoCoordsTrattamento.length;
         if (infoDiv) infoDiv.style.display = 'block';
         if (btnClear) btnClear.style.display = 'inline-block';

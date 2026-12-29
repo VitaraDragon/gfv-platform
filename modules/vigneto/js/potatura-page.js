@@ -13,6 +13,7 @@ import { htmlAzioniRegistro, isRegistroSolaLettura } from '../../../shared/js/st
 import { resolveEffectiveModules } from '../../../core/utils/module-access-resolver.js';
 import { costoOreMacchinaAllaData, tariffaMacchinaAllaData } from '../../../core/services/tariffa-macchina.js';
 import { ensureGoogleMapsReady } from '../../../shared/js/google-maps-ready.js';
+import { formattaEttariIt } from '../../../shared/js/formato-quantita.js';
 
 try {
     await window.GFVStandaloneReady;
@@ -875,7 +876,7 @@ function aggiornaInfoPoligonoPotatura() {
         const areaMq = google.maps.geometry.spherical.computeArea(poligonoCoords);
         const areaHa = areaMq / 10000; // Converti in ettari
         
-        superficieDiv.textContent = areaHa.toFixed(2) + ' ha';
+        superficieDiv.textContent = formattaEttariIt(areaHa) + ' ha';
         puntiDiv.textContent = poligonoCoords.length;
         
         infoDiv.style.display = 'block';
