@@ -258,6 +258,7 @@ describe('contesto Tony domanda mista', () => {
     expect(sliced.terreniSenzaPerimetro).toEqual({
       totale: 3,
       nomi: ['Campo Grano Nord', 'Orto Basso', 'Podere Senza Mappa'],
+      clienti: { totale: 0, nomi: [] },
     });
     expect(sliced.lavoriApertiRiepilogo).toEqual({ totaleAperti: 4 });
 

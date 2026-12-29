@@ -78,8 +78,8 @@ function tipoSospensioneLavoro(lav) {
   if (
     stato === "in_standby" ||
     stato === "sospeso_per_assenza" ||
-    stato.includes("assenza") ||
-    causa.includes("assenza")
+    stato === "sospeso_assenza" ||
+    stato.includes("assenza")
   ) {
     return "assenza";
   }
@@ -586,7 +586,6 @@ function contaLavoriGiorno(lavori, giornoIso, periodo) {
       sospesi += 1;
     } else if (tipoSosp === "rinviato") {
       rinviati += 1;
-      sospesi += 1;
     } else if (tipoSosp === "sospeso") {
       sospesiSemplici += 1;
       sospesi += 1;
@@ -600,9 +599,14 @@ function contaLavoriGiorno(lavori, giornoIso, periodo) {
     sospesiPerAssenza,
     rinviati,
     completati,
-    totale: attivi + sospesi + completati,
+    totale: attivi + sospesi + rinviati + completati,
     sospesiAperti,
   };
+}
+
+function conteggioSospesiLikeDelGiorno(conteggio) {
+  const c = conteggio || {};
+  return Number(c.sospesi || 0) + Number(c.rinviati || 0);
 }
 
 function oreNetteRiga(riga) {
@@ -762,7 +766,7 @@ function fraseLavori(conteggio) {
   const c = conteggio || { attivi: 0, sospesi: 0, completati: 0, totale: 0 };
   const tot = Number(c.totale || 0);
   const aperti = c.sospesiAperti || {};
-  const extraAperti = Math.max(0, Number(aperti.totale || 0) - Number(c.sospesi || 0));
+  const extraAperti = Math.max(0, Number(aperti.totale || 0) - conteggioSospesiLikeDelGiorno(c));
   if (tot <= 0 && extraAperti <= 0) return "0 lavori";
   const parti = [];
   if (c.attivi > 0) parti.push(c.attivi === 1 ? "1 attivo" : c.attivi + " attivi");
@@ -770,10 +774,12 @@ function fraseLavori(conteggio) {
   if (c.completati > 0) parti.push(c.completati === 1 ? "1 completato" : c.completati + " completati");
   const testa = tot <= 0 ? "0 lavori di oggi" : tot === 1 ? "1 lavoro" : tot + " lavori";
   let text;
-  if (tot > 0 && parti.length === 1 && tot === (c.attivi || c.sospesi || c.completati) && extraAperti <= 0) {
+  if (tot > 0 && parti.length === 1 && tot === (c.attivi || c.sospesi || c.rinviati || c.completati) && extraAperti <= 0) {
     if (c.attivi === tot) text = tot === 1 ? "1 lavoro attivo" : tot + " lavori attivi";
     else if (c.sospesi === tot && !c.sospesiPerAssenza && !c.rinviati) {
       text = tot === 1 ? "1 lavoro sospeso" : tot + " lavori sospesi";
+    } else if (c.rinviati === tot) {
+      text = tot === 1 ? "1 lavoro rinviato" : tot + " lavori rinviati";
     } else if (c.completati === tot) text = tot === 1 ? "1 lavoro completato" : tot + " lavori completati";
     else text = testa + " (" + joinPartiItaliane(parti) + ")";
   } else if (!parti.length) {
@@ -789,21 +795,24 @@ function fraseLavori(conteggio) {
 function fraseSospesiGiorniPrecedenti(conteggio) {
   const c = conteggio || {};
   const aperti = c.sospesiAperti || {};
-  const extraAperti = Math.max(0, Number(aperti.totale || 0) - Number(c.sospesi || 0));
+  const extraAperti = Math.max(0, Number(aperti.totale || 0) - conteggioSospesiLikeDelGiorno(c));
   if (extraAperti <= 0) return "";
-  const extraParti = [];
   const extraAssenza = Math.max(0, Number(aperti.assenza || 0) - Number(c.sospesiPerAssenza || 0));
   const extraSemplici = Math.max(0, Number(aperti.sospeso || 0) - Number(c.sospesiSemplici || 0));
   const extraRinviati = Math.max(0, Number(aperti.rinviato || 0) - Number(c.rinviati || 0));
+  const extraSospesi = extraSemplici + extraAssenza;
+  const testaParti = [];
+  if (extraSospesi > 0) testaParti.push(fraseConteggio(extraSospesi, "lavoro sospeso", "lavori sospesi"));
+  if (extraRinviati > 0) testaParti.push(fraseConteggio(extraRinviati, "lavoro rinviato", "lavori rinviati"));
+  if (!testaParti.length) testaParti.push(fraseConteggio(extraAperti, "lavoro sospeso", "lavori sospesi"));
+  const testaLista = joinPartiItaliane(testaParti);
+  const verbo = extraAperti === 1 ? "Resta aperto anche " : "Restano aperti anche ";
+  const extraParti = [];
   if (extraSemplici > 0) extraParti.push(fraseConteggio(extraSemplici, "sospeso", "sospesi"));
   if (extraAssenza > 0) extraParti.push(fraseConteggio(extraAssenza, "sospeso per assenza", "sospesi per assenza"));
   if (extraRinviati > 0) extraParti.push(fraseConteggio(extraRinviati, "rinviato", "rinviati"));
-  const extraTxt = extraParti.length ? joinPartiItaliane(extraParti) : fraseConteggio(extraAperti, "sospeso", "sospesi");
-  const testa =
-    extraAperti === 1
-      ? " Resta aperto anche 1 lavoro sospeso dei giorni precedenti ("
-      : " Restano aperti anche " + extraAperti + " lavori sospesi dei giorni precedenti (";
-  return testa + extraTxt + ").";
+  const extraTxt = extraParti.length ? joinPartiItaliane(extraParti) : testaLista;
+  return " " + verbo + testaLista + " dei giorni precedenti (" + extraTxt + ").";
 }
 
 function fraseOre(oreOggi, opts) {
@@ -1007,7 +1016,7 @@ function formatRiepilogoLavoriOreOggiReply(parsed, riepilogo) {
   const extraSospesi = periodoDiOggi
     ? Math.max(
         0,
-        Number((lavori.sospesiAperti && lavori.sospesiAperti.totale) || 0) - Number(lavori.sospesi || 0)
+        Number((lavori.sospesiAperti && lavori.sospesiAperti.totale) || 0) - conteggioSospesiLikeDelGiorno(lavori)
       )
     : 0;
   const extraFrase = wantsLavori && periodoDiOggi ? fraseSospesiGiorniPrecedenti(lavori) : "";
