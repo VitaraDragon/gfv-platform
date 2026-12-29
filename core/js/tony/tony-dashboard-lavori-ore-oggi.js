@@ -634,6 +634,11 @@ function fraseSospesiGiorniPrecedentiOggi(conteggio) {
   var apertiSosp = c.sospesiAperti || {};
   var extraSospesi = Math.max(0, Number(apertiSosp.sospeso || 0) + Number(apertiSosp.assenza || 0) - Number(c.sospesiSemplici || 0) - Number(c.sospesiPerAssenza || 0));
   var extraRinviati = Math.max(0, Number(apertiSosp.rinviato || 0) - Number(c.rinviati || 0));
+  var haDettaglio = apertiSosp.sospeso != null || apertiSosp.assenza != null || apertiSosp.rinviato != null;
+  if (!haDettaglio) {
+    extraSospesi = Math.max(0, Number(apertiSosp.totale || 0) - Number(c.sospesi || 0));
+    extraRinviati = 0;
+  }
   var parti = [];
   if (extraSospesi === 1) parti.push('1 lavoro sospeso dei giorni precedenti');
   else if (extraSospesi > 1) parti.push(extraSospesi + ' lavori sospesi dei giorni precedenti');
