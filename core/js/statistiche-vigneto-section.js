@@ -93,6 +93,10 @@ export async function renderVignetoBlocco(tenantId, annoOPeriodo, dependencies, 
   section.style.display = 'block';
   const loadingEl = document.getElementById('vigneto-blocco-loading');
   if (loadingEl) loadingEl.style.display = 'block';
+  ['kpi-vig-superficie', 'kpi-vig-produzione', 'kpi-vig-resa', 'kpi-vig-n-vigneti'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = 'Caricamento…';
+  });
 
   try {
     const data = await loadVignetoBloccoBundle(tenantId, dependencies);

@@ -188,7 +188,7 @@ export function applicaSottotitoloPaginaTrattamenti(root, moduloAttivo) {
 }
 
 export const TESTO_HUB_TRATTAMENTI_RISERVATO =
-  'Riservato a manager e amministratore';
+  'Riservato al titolare e all\'amministratore';
 
 /**
  * Hub registro: solo manager e amministratore (stessa regola di Gestisci utenti).

@@ -19,6 +19,7 @@ import {
   quotaStimataConferimenti,
   NOTA_RICAVI_RACCOLTA
 } from './report-ricavi-registro.js';
+import { formatEuroIt } from '../../../shared/js/formato-quantita.js';
 
 /** 1 quintale = 100 kg */
 export const KG_PER_Q = 100;
@@ -1046,7 +1047,7 @@ export function assembleFruttetoReport(input = {}, filters = {}) {
   const undatedHint = (input.undatedNotes || []).length > 0;
   if (kpi.costi != null && sumM != null && euro(sumM) !== euro(kpi.costi) && undatedHint) {
     notes.push(
-      `Somma costi mensili (${sumM} €) e KPI costi (${kpi.costi} €) differiscono per voci senza data (vedi note sopra).`
+      `Somma costi mensili (${formatEuroIt(sumM)} €) e KPI costi (${formatEuroIt(kpi.costi)} €) differiscono per voci senza data (vedi note sopra).`
     );
   }
 

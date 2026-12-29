@@ -93,6 +93,10 @@ export async function renderFruttetoBlocco(tenantId, annoOPeriodo, dependencies,
   section.style.display = 'block';
   const loadingEl = document.getElementById('frutteto-blocco-loading');
   if (loadingEl) loadingEl.style.display = 'block';
+  ['kpi-fru-superficie', 'kpi-fru-produzione', 'kpi-fru-resa', 'kpi-fru-n-frutteti'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = 'Caricamento…';
+  });
 
   try {
     const data = await loadFruttetoBloccoBundle(tenantId, dependencies);

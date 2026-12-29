@@ -4,6 +4,7 @@
  */
 
 import { resolvePath } from '../../../core/js/gfv-path.js';
+import { formatEuroIt, formatDecimaleIt } from '../../../shared/js/formato-quantita.js';
 import { resolveEffectiveModules } from '../../../core/utils/module-access-resolver.js';
 import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
 import { publishOrticoleTableData } from './orticole-page-context.js';
@@ -56,7 +57,7 @@ function campagnaLabel(row) {
 
 function euro(value, partial = false) {
   if (value == null) return '—';
-  const n = Number(value).toFixed(2);
+  const n = formatEuroIt(value);
   return partial ? `${n}*` : n;
 }
 
@@ -75,7 +76,7 @@ function renderMacchineIncomplete(voci) {
 }
 
 function qli(value) {
-  return value == null ? '—' : Number(value).toFixed(2);
+  return value == null ? '—' : formatDecimaleIt(value, 2);
 }
 
 function syncTonyModules(modules) {

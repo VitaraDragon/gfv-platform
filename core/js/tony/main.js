@@ -4,6 +4,7 @@
  */
 
 import { tonyDebugLog } from './debug.js';
+import { formatDecimaleIt } from '../../../shared/js/formato-quantita.js';
 import { injectWidget, formatTonyChatHtml } from './ui.js';
 import { initTonyVoice } from './voice.js';
 import { TONY_PAGE_MAP, TONY_LABEL_MAP, resolveTarget, getUrlForTarget, isTonyMainDashboardPath, isTonyMainDashboardNavRequest, isTonyMeteoModulePath, cleanTextFromJsonResidue, normalizeTonyTextWhitespace, applyItalianVoiceQuestionPunctuation, normalizeItalianSttTranscript, collapseDuplicateVoiceTranscript, scoreItalianSttLexicon, extractTonyResponseFromString, normalizeTonyCommand, resolveTonyUserVisibleText, dropStaleJobCarryover, matchSegnaOraTimeRangeFromBlob, matchSegnaOraSingleTimeFromBlob, matchSegnaOraExplicitEndTimeFromBlob, matchSegnaOraBareHourFromBlob, matchSegnaOraTimeRangeFromUserTexts, collectSegnaOraAlleTimesFromUserTexts, matchSegnaOraIncompleteDallePausaFromBlob, normalizeSegnaOraSttBlob, isSegnaOraUntrustedPartialStart, repairSegnaOraVoiceTranscript, isTonySegnaOreIntent, TONY_MANODOPERA_SEGNA_ORE_MANAGER_TEXT, rewriteDiarioNavSpeechForGestioneLavori, alignApriPaginaSpeechToTarget } from './engine.js';
@@ -2645,7 +2646,7 @@ if (typeof window !== 'undefined') {
             var ub = String(tonyBuildSegnaOraUserBlobLastNUserTurns(6, turnUserText || '') || '').trim();
             if (!tonyUserMessageSuggestsSegnaOre(ub)) return finalSpeech;
             var s = String(finalSpeech || '').trim();
-            if (!/non ho accesso|chiedi al manager|dal tuo account/i.test(s)) return finalSpeech;
+            if (!/non ho accesso|chiedi al manager|chiedi al titolare|dal tuo account/i.test(s)) return finalSpeech;
             if (tonyMatchSegnaOraTimeRangeFromBlob(ub)) return '';
             return 'Ok. A che ora hai iniziato e finito? (es. dalle 7 alle 18)';
         } catch (eR) {
@@ -6732,7 +6733,7 @@ if (typeof window !== 'undefined') {
                         setTimeout(function() {
                             var total = computeSumFromContext();
                             if (total == null) total = computeSumFromTable();
-                            var totalStr = (total != null && !isNaN(total)) ? total.toFixed(2).replace('.', ',') : '0,00';
+                            var totalStr = (total != null && !isNaN(total)) ? formatDecimaleIt(total, 2) : '0,00';
                             var msg = messageTemplate.replace(/__TOTAL__/g, totalStr);
                             if (typeof showMessageInChat === 'function') showMessageInChat(msg, 'tony');
                             if (window.Tony && typeof window.Tony.speak === 'function') window.Tony.speak(msg);
@@ -6946,11 +6947,11 @@ if (typeof window !== 'undefined') {
         } catch (e) { /* ignore */ }
         var msg;
         if (kind === 'modal') {
-            msg = 'Dal tuo profilo campo non posso aprire questa scheda o il modulo richiesto. Per anagrafiche generali e magazzino serve un account manager.';
+            msg = 'Dal tuo profilo campo non posso aprire questa scheda o il modulo richiesto. Per anagrafiche generali e magazzino serve un account del titolare.';
         } else if (label) {
-            msg = 'Non posso aprire «' + label + '» con il tuo profilo. Ti aiuto con workspace campo, comunicazioni, ore, lavori assegnati o impostazioni account; per il resto chiedi a un manager.';
+            msg = 'Non posso aprire «' + label + '» con il tuo profilo. Ti aiuto con workspace campo, comunicazioni, ore, lavori assegnati o impostazioni account; per il resto chiedi al titolare.';
         } else {
-            msg = 'Non posso aprire questa pagina con il tuo profilo. Usa il workspace campo (comunicazioni, ore) e le sezioni manodopera, oppure chiedi a un manager.';
+            msg = 'Non posso aprire questa pagina con il tuo profilo. Usa il workspace campo (comunicazioni, ore) e le sezioni manodopera, oppure chiedi al titolare.';
         }
         try { if (typeof removeTyping === 'function') removeTyping(); } catch (e0) {}
         try {

@@ -1036,15 +1036,26 @@
         }
 
         // Setup listener in tempo reale
+        let lavoriUnsubscribe = null;
+        function chiudiListenerLavori() {
+            if (lavoriUnsubscribe) {
+                lavoriUnsubscribe();
+                lavoriUnsubscribe = null;
+            }
+        }
         function setupRealtimeListener() {
             // Ascolta cambiamenti in tutti i lavori (filtriamo in loadOreDaValidare)
             const lavoriRef = collection(db, 'tenants', currentTenantId, 'lavori');
-            
-            onSnapshot(lavoriRef, async (lavoriSnapshot) => {
+            chiudiListenerLavori();
+            lavoriUnsubscribe = onSnapshot(lavoriRef, async (lavoriSnapshot) => {
                 // Ricarica ore quando cambiano i lavori
                 await loadOreDaValidare();
+            }, (error) => {
+                console.error('Errore listener lavori:', error);
+                showAlert('Non riesco ad aggiornare le ore. Riprova.', 'error');
             });
         }
+        window.addEventListener('pagehide', chiudiListenerLavori);
 
         // Renderizza lista ore
         function renderOre() {

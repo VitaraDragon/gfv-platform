@@ -155,7 +155,7 @@ describe('ripartisciOreDaValidare', () => {
       oreTotaliAziendali: 14.5,
       oreInAttesaCapisquadra: 8,
       oreCodaManager: 6.5
-    })).toMatch(/Totale aziendale \(Manager \+ Capisquadra\)/);
+    })).toMatch(/Totale aziendale \(Titolare \+ Capisquadra\)/);
   });
 
   it('esclude lavori in sola lettura', () => {
@@ -190,7 +190,7 @@ describe('riepilogo miscela e carico botte', () => {
       capacitaBotteHl: 4,
       prodotti: [{ nome: 'Rame', dosePerEttaro: 1, unita: 'kg', quantita: 1 }]
     });
-    expect(html).toContain('Dose scelta:');
+    expect(html).toContain('Dose per ettaro:');
     expect(html).toContain(' · Concentrazione:');
     expect(html).toContain('333,3 g/hl');
     expect(concentrazioneMiscela({ doseHa: 0.48, unita: 'L', acquaHlHa: 10 }).testo).toBe('48 ml/hl');

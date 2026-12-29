@@ -118,7 +118,7 @@ export function deveTentareSospensioneLavoroGuasto({ ruoli, ruoloSingolo, uid, l
 }
 
 export const AVVISO_SECONDARIA_GUASTO = 'Non ho potuto aggiornare lo stato della macchina/il lavoro: avvisa il tuo responsabile.';
-export const AVVISO_SOSPENSIONE_LAVORO = 'La segnalazione è salvata, ma non sono riuscito a sospendere il lavoro collegato. Avvisa il caposquadra o il manager.';
+export const AVVISO_SOSPENSIONE_LAVORO = 'La segnalazione è salvata, ma non sono riuscito a sospendere il lavoro collegato. Avvisa il caposquadra o il titolare.';
 
 /**
  * Esito dopo le scritture della segnalazione.
@@ -153,7 +153,7 @@ export function esitoSegnalazioneGuasto({ scritturaPrincipaleOk, secondarie } = 
     };
 }
 
-const TESTO_SOSPENSIONE_CAPO = 'Segnalazione inviata. Il lavoro lo sospende il caposquadra o il manager.';
+const TESTO_SOSPENSIONE_CAPO = 'Segnalazione inviata. Il lavoro lo sospende il caposquadra o il titolare.';
 
 /**
  * Testo del banner dopo un invio riuscito.

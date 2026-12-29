@@ -140,7 +140,7 @@ describe('riquadro Totale per il campo', () => {
     expect(html).toContain('2,188 kg');
     expect(html).toContain('Carico botte');
     expect(html).toContain('2 botti piene da 4 hl');
-    expect(html).toMatch(/Dose scelta:.* · Concentrazione:/);
+    expect(html).toMatch(/Dose per ettaro:.* · Concentrazione:/);
   });
 
   it('arrotonda g/hl e ml/hl a un decimale in visualizzazione', () => {

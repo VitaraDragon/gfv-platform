@@ -217,7 +217,7 @@ import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, query,
                     return rl.includes('manager') || rl.includes('amministratore');
                 });
                 if (!isManager) {
-                    showAlert('Solo Manager o Amministratore possono accedere a Prodotti e Magazzino.', 'error');
+                    showAlert('Solo Titolare o Amministratore possono accedere a Prodotti e Magazzino.', 'error');
                     setTimeout(() => { window.location.href = '../../../core/dashboard-standalone.html'; }, 2000);
                     return;
                 }

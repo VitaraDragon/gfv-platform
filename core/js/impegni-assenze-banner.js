@@ -4,6 +4,7 @@
  */
 
 import { MSG_STANDBY_NON_VERIFICATO } from '../services/assenze-banner-logic.js';
+import { formatIsoDateToItalianShort } from './date-format-it.js';
 
 /**
  * @param {{ rows: Object[], standbyVerificato: boolean }} result
@@ -28,7 +29,9 @@ export function htmlBannerAssenzeImpegni(result, opts) {
   const items = rows.map((a) => {
     const nome = esc(opts.nomeOperaio(a.operaioId));
     const tipo = esc(a.tipoLabel || a.tipo || '');
-    const giorno = a.dataInizioGiorno && a.dataInizioGiorno !== opts.giornoKey ? ` (${esc(a.dataInizioGiorno)})` : '';
+    const giornoIso = a.dataInizioGiorno || '';
+    const giornoIt = formatIsoDateToItalianShort(giornoIso) || giornoIso;
+    const giorno = giornoIso && giornoIso !== opts.giornoKey ? ` (${esc(giornoIt)})` : '';
     const nota = a.nota ? ` · ${esc(a.nota)}` : '';
     const lavori = a.lavoriInStandby || [];
     const azioni = lavori.length ? lavori.map((l) => link(a, l)).join(' · ') : link(a, null);

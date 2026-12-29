@@ -5,6 +5,7 @@
 
 import { resolvePath } from '../../../core/js/gfv-path.js';
 import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-it.js';
+import { formatEuroIt, formatHaIt } from '../../../shared/js/formato-quantita.js';
 import { resolveEffectiveModules } from '../../../core/utils/module-access-resolver.js';
 import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
 import { publishSeminativoTableData } from './seminativo-page-context.js';
@@ -209,7 +210,7 @@ function fillSelect(el, options, placeholder) {
 }
 
 function euro(value) {
-  return value == null || value === '' ? '—' : Number(value).toFixed(2);
+  return value == null || value === '' ? '—' : formatEuroIt(value);
 }
 
 function buildTableData(rows) {
@@ -445,7 +446,7 @@ function avvisoHtml(row, pacchetto) {
 
 function formatSuperficieLista(value) {
   const n = arrotonda(value, 2);
-  return n == null ? '—' : n.toFixed(2);
+  return n == null ? '—' : formatHaIt(n);
 }
 
 function superficieDefault(row) {
@@ -644,7 +645,7 @@ function ricalcolaQuantitaCostoProdotti() {
 function aggiornaTotaleCostoProdotti() {
   const totale = getProdottiRowsFromTable().reduce((sum, row) => sum + (Number(row.costo) || 0), 0);
   const el = document.getElementById('totale-costo-prodotti-trattamento');
-  if (el) el.textContent = 'Totale costo prodotti: ' + totale.toFixed(2) + ' €';
+  if (el) el.textContent = 'Totale costo prodotti: ' + formatEuroIt(totale) + ' €';
 }
 
 function aggiornaGiorniCarenzaDaProdotti() {

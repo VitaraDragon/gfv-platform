@@ -18,7 +18,7 @@ try {
 }
 import { getFormeAllevamentoList } from '../config/forme-allevamento.js';
 import { riempiSelectTipoPalo } from '../config/tipi-palo.js';
-import { formattaEttariIt } from '../../../shared/js/formato-quantita.js';
+import { formattaEttariIt, formatEuroIt, formatDecimaleIt } from '../../../shared/js/formato-quantita.js';
 
 // Import servizio ricalcolo spese
 let ricalcolaSpeseVignetoAnno = null;
@@ -974,7 +974,7 @@ async function renderDettaglioSpese(dettaglio) {
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px;">
             <div style="background: linear-gradient(135deg, #6A1B9A 0%, #4A148C 100%); color: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
                 <div style="font-size: 12px; opacity: 0.9; margin-bottom: 5px;">Totale Generale</div>
-                <div style="font-size: 28px; font-weight: bold;">€ ${dettaglio.totaleGenerale.toFixed(2)}${star}</div>
+                <div style="font-size: 28px; font-weight: bold;">€ ${formatEuroIt(dettaglio.totaleGenerale)}${star}</div>
             </div>
         </div>
         ${incompleteHtml}
@@ -985,7 +985,7 @@ async function renderDettaglioSpese(dettaglio) {
         <h4 style="color: #4A148C; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
             <span>👥</span>
             <span>Manodopera</span>
-            <span style="font-size: 14px; font-weight: normal; color: #666;">(Totale: € ${manodoperaTotale.toFixed(2)})</span>
+            <span style="font-size: 14px; font-weight: normal; color: #666;">(Totale: € ${formatEuroIt(manodoperaTotale)})</span>
         </h4>
         <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; border-left: 4px solid #28a745; margin-bottom: 15px;">
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">`;
@@ -1010,7 +1010,7 @@ async function renderDettaglioSpese(dettaglio) {
             const colori = coloriCategorie[categoria.nome] || { bordo: '#6c757d', testo: '#383d41' };
             html += `<div style="background: white; padding: 12px; border-radius: 6px; border-left: 3px solid ${colori.bordo};">
                 <div style="font-size: 11px; color: #666; margin-bottom: 3px;">${categoria.nome}</div>
-                <div style="font-size: 18px; font-weight: bold; color: ${colori.testo};">€ ${categoria.valore.toFixed(2)}</div>
+                <div style="font-size: 18px; font-weight: bold; color: ${colori.testo};">€ ${formatEuroIt(categoria.valore)}</div>
             </div>`;
         });
     } else {
@@ -1031,7 +1031,7 @@ async function renderDettaglioSpese(dettaglio) {
                 <span>Macchine</span>
             </h4>
             <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #6c757d;">
-                <div style="font-size: 20px; font-weight: bold; color: #383d41;">€ ${macchineTotale.toFixed(2)}${star}</div>
+                <div style="font-size: 20px; font-weight: bold; color: #383d41;">€ ${formatEuroIt(macchineTotale)}${star}</div>
             </div>
         </div>`;
     }
@@ -1063,9 +1063,9 @@ async function renderDettaglioSpese(dettaglio) {
                 <td style="padding: 10px;"><strong>${lavoro.nome}</strong></td>
                 <td style="padding: 10px;">${lavoro.tipoLavoro}</td>
                 <td style="padding: 10px;"><span style="background: #e9ecef; padding: 4px 8px; border-radius: 4px; font-size: 12px;">${categoriaNome}</span></td>
-                <td style="padding: 10px; text-align: right;">€ ${lavoro.costoManodopera.toFixed(2)}</td>
-                <td style="padding: 10px; text-align: right;">€ ${lavoro.costoMacchine.toFixed(2)}${rowStar}</td>
-                <td style="padding: 10px; text-align: right; font-weight: bold;">€ ${lavoro.costoTotale.toFixed(2)}${rowStar}</td>
+                <td style="padding: 10px; text-align: right;">€ ${formatEuroIt(lavoro.costoManodopera)}</td>
+                <td style="padding: 10px; text-align: right;">€ ${formatEuroIt(lavoro.costoMacchine)}${rowStar}</td>
+                <td style="padding: 10px; text-align: right; font-weight: bold;">€ ${formatEuroIt(lavoro.costoTotale)}${rowStar}</td>
             </tr>`;
         });
         
@@ -1100,10 +1100,10 @@ async function renderDettaglioSpese(dettaglio) {
                 <td style="padding: 10px;">${attivita.data}</td>
                 <td style="padding: 10px;">${attivita.tipoLavoro}</td>
                 <td style="padding: 10px;"><span style="background: #e9ecef; padding: 4px 8px; border-radius: 4px; font-size: 12px;">${categoriaNome}</span></td>
-                <td style="padding: 10px; text-align: right;">${attivita.oreNette.toFixed(2)} h</td>
-                <td style="padding: 10px; text-align: right;">€ ${attivita.costoManodopera.toFixed(2)}</td>
-                <td style="padding: 10px; text-align: right;">€ ${costoMacchine.toFixed(2)}${rowStar}</td>
-                <td style="padding: 10px; text-align: right; font-weight: bold;">€ ${totale.toFixed(2)}${rowStar}</td>
+                <td style="padding: 10px; text-align: right;">${formatDecimaleIt(attivita.oreNette, 2)} h</td>
+                <td style="padding: 10px; text-align: right;">€ ${formatEuroIt(attivita.costoManodopera)}</td>
+                <td style="padding: 10px; text-align: right;">€ ${formatEuroIt(costoMacchine)}${rowStar}</td>
+                <td style="padding: 10px; text-align: right; font-weight: bold;">€ ${formatEuroIt(totale)}${rowStar}</td>
             </tr>`;
         });
         
@@ -1123,13 +1123,13 @@ async function renderDettaglioSpese(dettaglio) {
                 ${(dettaglio.totaliPerCategoria.speseCantinaAnno || 0) > 0 ? `
                 <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #9c27b0;">
                     <div style="font-size: 12px; color: #666; margin-bottom: 5px;">Cantina</div>
-                    <div style="font-size: 20px; font-weight: bold;">€ ${dettaglio.totaliPerCategoria.speseCantinaAnno.toFixed(2)}</div>
+                    <div style="font-size: 20px; font-weight: bold;">€ ${formatEuroIt(dettaglio.totaliPerCategoria.speseCantinaAnno)}</div>
                 </div>
                 ` : ''}
                 ${(dettaglio.totaliPerCategoria.speseAltroAnno || 0) > 0 ? `
                 <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #6c757d;">
                     <div style="font-size: 12px; color: #666; margin-bottom: 5px;">Altro</div>
-                    <div style="font-size: 20px; font-weight: bold;">€ ${dettaglio.totaliPerCategoria.speseAltroAnno.toFixed(2)}</div>
+                    <div style="font-size: 20px; font-weight: bold;">€ ${formatEuroIt(dettaglio.totaliPerCategoria.speseAltroAnno)}</div>
                 </div>
                 ` : ''}
             </div>
@@ -1142,31 +1142,31 @@ async function renderDettaglioSpese(dettaglio) {
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
             <div style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
                 <div style="font-size: 12px; opacity: 0.9; margin-bottom: 5px;">👥 Manodopera</div>
-                <div style="font-size: 24px; font-weight: bold;">€ ${manodoperaTotale.toFixed(2)}</div>
+                <div style="font-size: 24px; font-weight: bold;">€ ${formatEuroIt(manodoperaTotale)}</div>
                 <div style="font-size: 11px; opacity: 0.8; margin-top: 5px; line-height: 1.6;">
-                    ${sottoCategorieManodopera.map(cat => `${cat.nome}: €${cat.valore.toFixed(2)}`).join(' • ')}
+                    ${sottoCategorieManodopera.map(cat => `${cat.nome}: €${formatEuroIt(cat.valore)}`).join(' • ')}
                 </div>
             </div>
             <div style="background: linear-gradient(135deg, #0056b3 0%, #007bff 100%); color: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
                 <div style="font-size: 12px; opacity: 0.9; margin-bottom: 5px;">🚜 Macchine</div>
-                <div style="font-size: 24px; font-weight: bold;">€ ${(dettaglio.totaliPerCategoria.speseMacchineAnno || 0).toFixed(2)}${star}</div>
+                <div style="font-size: 24px; font-weight: bold;">€ ${formatEuroIt(dettaglio.totaliPerCategoria.speseMacchineAnno || 0)}${star}</div>
             </div>
             ${(dettaglio.totaliPerCategoria.speseProdottiAnno || 0) > 0 ? `
             <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #17a2b8;">
                 <div style="font-size: 12px; color: #666; margin-bottom: 5px;">🧪 Prodotti</div>
-                <div style="font-size: 20px; font-weight: bold;">€ ${dettaglio.totaliPerCategoria.speseProdottiAnno.toFixed(2)}</div>
+                <div style="font-size: 20px; font-weight: bold;">€ ${formatEuroIt(dettaglio.totaliPerCategoria.speseProdottiAnno)}</div>
             </div>
             ` : ''}
             ${(dettaglio.totaliPerCategoria.speseCantinaAnno || 0) > 0 ? `
             <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #9c27b0;">
                 <div style="font-size: 12px; color: #666; margin-bottom: 5px;">🍷 Cantina</div>
-                <div style="font-size: 20px; font-weight: bold;">€ ${dettaglio.totaliPerCategoria.speseCantinaAnno.toFixed(2)}</div>
+                <div style="font-size: 20px; font-weight: bold;">€ ${formatEuroIt(dettaglio.totaliPerCategoria.speseCantinaAnno)}</div>
             </div>
             ` : ''}
             ${(dettaglio.totaliPerCategoria.speseAltroAnno || 0) > 0 ? `
             <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #6c757d;">
                 <div style="font-size: 12px; color: #666; margin-bottom: 5px;">📦 Altro</div>
-                <div style="font-size: 20px; font-weight: bold;">€ ${dettaglio.totaliPerCategoria.speseAltroAnno.toFixed(2)}</div>
+                <div style="font-size: 20px; font-weight: bold;">€ ${formatEuroIt(dettaglio.totaliPerCategoria.speseAltroAnno)}</div>
             </div>
             ` : ''}
         </div>

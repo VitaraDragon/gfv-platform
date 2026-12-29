@@ -11,7 +11,7 @@ import { resolvePath, getBasePath } from '../../../core/js/gfv-path.js';
 import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
 import { tieniImpiantoNellaTendina } from '../../../shared/js/impianto-tendina.js';
 import { htmlAzioniRegistro, isRegistroSolaLettura } from '../../../shared/js/storico-sola-lettura.js';
-import { formatQuantita, valoreQuantitaGrezzo, formattaEttariIt } from '../../../shared/js/formato-quantita.js';
+import { formatQuantita, valoreQuantitaGrezzo, formattaEttariIt, formatHaIt, formatEuroIt, formatDecimaleIt } from '../../../shared/js/formato-quantita.js';
 import { ensureGoogleMapsReady } from '../../../shared/js/google-maps-ready.js';
 import { htmlOpzioniProdottoRiga, nomeOpzioneProdotto } from '../../../shared/js/prodotto-select-riga.js';
 import { leggiOperatoreDalForm, mostraOperatoreNelForm } from '../../../shared/js/registro-operatore.js';
@@ -431,7 +431,7 @@ function aggiornaTotaleCostoProdotti() {
     const rows = getProdottiRowsFromTable();
     const totale = rows.reduce((s, r) => s + (Number(r.costo) || 0), 0);
     const el = document.getElementById('totale-costo-prodotti-trattamento');
-    if (el) el.textContent = 'Totale costo prodotti: ' + totale.toFixed(2) + ' €';
+    if (el) el.textContent = 'Totale costo prodotti: ' + formatEuroIt(totale) + ' €';
 }
 
 function aggiornaGiorniCarenzaDaProdotti() {
@@ -1051,8 +1051,8 @@ async function loadTrattamenti() {
     tbody.innerHTML = listRows.map((row, idx) => {
         const t = row.trattamento;
         const valori = valoriEffettiviRigaRegistro(row);
-        const costo = t && t.costoTotale != null ? t.costoTotale.toFixed(2) : (valori.costo != null ? Number(valori.costo).toFixed(2) : '-');
-        const sup = t && t.superficieTrattata != null ? t.superficieTrattata.toFixed(2) : (valori.superficieHa != null ? Number(valori.superficieHa).toFixed(2) : '-');
+        const costo = t && t.costoTotale != null ? formatEuroIt(t.costoTotale) : (valori.costo != null ? formatEuroIt(valori.costo) : '-');
+        const sup = t && t.superficieTrattata != null ? formatHaIt(t.superficieTrattata) : (valori.superficieHa != null ? formatHaIt(valori.superficieHa) : '-');
         let refCell = '-';
         if (row.lavoroId) {
             refCell = `<a href="${gestioneLavoriUrl}?lavoroId=${encodeURIComponent(row.lavoroId)}" target="_blank" class="link-lavoro">🔗 Vedi Lavoro</a>`;
@@ -1116,7 +1116,7 @@ function popolaTabellaMacchineTrattamento(macchineData) {
         return;
     }
     if (nessuna) nessuna.style.display = 'none';
-    tbody.innerHTML = macchineData.map(m => '<tr><td style="padding:6px 8px;">' + (m.tipo || '-') + '</td><td style="padding:6px 8px;">' + (m.nome || '-') + '</td><td style="padding:6px 8px;">' + (typeof m.ore === 'number' ? m.ore.toFixed(2) : (m.ore || '-')) + '</td></tr>').join('');
+    tbody.innerHTML = macchineData.map(m => '<tr><td style="padding:6px 8px;">' + (m.tipo || '-') + '</td><td style="padding:6px 8px;">' + (m.nome || '-') + '</td><td style="padding:6px 8px;">' + (typeof m.ore === 'number' ? formatDecimaleIt(m.ore, 2) : (m.ore || '-')) + '</td></tr>').join('');
 }
 
 function nascondiTabellaMacchineTrattamento() {

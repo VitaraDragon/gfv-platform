@@ -482,16 +482,14 @@ export function contaLavoriOggiDaBriefing(briefing) {
  */
 function tipoSospensioneLavoroClient(lav) {
   var stato = String((lav && lav.stato) || '').toLowerCase();
-  var causa = String((lav && (lav.sospensioneCausa || lav.standbyCausa)) || '').toLowerCase();
-  var sospesoLike = stato.indexOf('sospeso') === 0 || stato === 'in_standby' || stato === 'rinviato';
-  if (!sospesoLike) return null;
-  if (stato === 'in_standby' || stato === 'sospeso_per_assenza' || stato.indexOf('assenza') !== -1 || causa.indexOf('assenza') !== -1) {
-    return 'assenza';
+  if (stato === 'in_standby') return 'assenza';
+  if (stato === 'rinviato' || stato === 'sospeso_maltempo') return 'rinviato';
+  if (stato === 'sospeso' || stato.indexOf('sospeso') === 0) {
+    var causa = String((lav && lav.sospensioneCausa) || '').toLowerCase();
+    if (causa.indexOf('maltempo') === 0) return 'rinviato';
+    return 'sospeso';
   }
-  if (stato === 'rinviato' || stato === 'sospeso_maltempo' || causa.indexOf('maltempo') === 0) {
-    return 'rinviato';
-  }
-  return 'sospeso';
+  return null;
 }
 
 function isoInRangeClient(iso, from, to) {
@@ -634,11 +632,25 @@ function fraseLavoriOggi(conteggio) {
 function fraseSospesiGiorniPrecedentiOggi(conteggio) {
   var c = conteggio || {};
   var apertiSosp = c.sospesiAperti || {};
-  var extraAperti = Math.max(0, Number(apertiSosp.totale || 0) - Number(c.sospesi || 0));
-  if (extraAperti <= 0) return '';
-  return extraAperti === 1
-    ? ' Resta aperto anche 1 lavoro sospeso dei giorni precedenti.'
-    : ' Restano aperti anche ' + extraAperti + ' lavori sospesi dei giorni precedenti.';
+  var extraSospesi = Math.max(0, Number(apertiSosp.sospeso || 0) + Number(apertiSosp.assenza || 0) - Number(c.sospesiSemplici || 0) - Number(c.sospesiPerAssenza || 0));
+  var extraRinviati = Math.max(0, Number(apertiSosp.rinviato || 0) - Number(c.rinviati || 0));
+  var haDettaglio = apertiSosp.sospeso != null || apertiSosp.assenza != null || apertiSosp.rinviato != null;
+  if (!haDettaglio) {
+    extraSospesi = Math.max(0, Number(apertiSosp.totale || 0) - Number(c.sospesi || 0));
+    extraRinviati = 0;
+  }
+  var parti = [];
+  if (extraSospesi === 1) parti.push('1 lavoro sospeso dei giorni precedenti');
+  else if (extraSospesi > 1) parti.push(extraSospesi + ' lavori sospesi dei giorni precedenti');
+  if (extraRinviati === 1) parti.push('1 lavoro rinviato dei giorni precedenti');
+  else if (extraRinviati > 1) parti.push(extraRinviati + ' lavori rinviati dei giorni precedenti');
+  if (!parti.length) return '';
+  if (parti.length === 1) {
+    return extraSospesi + extraRinviati === 1
+      ? ' Resta aperto anche ' + parti[0] + '.'
+      : ' Restano aperti anche ' + parti[0] + '.';
+  }
+  return ' Restano aperti anche ' + parti[0] + ' e ' + parti[1] + '.';
 }
 
 function fraseOreOggi(ore, opts) {

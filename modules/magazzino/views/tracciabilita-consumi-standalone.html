@@ -1176,7 +1176,7 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
                 const ruoli = userData.ruoli || [];
                 const isManager = ruoli.some(r => ((r || '').toLowerCase()).includes('manager') || ((r || '').toLowerCase()).includes('amministratore'));
                 if (!isManager) {
-                    document.getElementById('tabella-container').innerHTML = '<div class="empty-state">Solo Manager o Amministratore.</div>';
+                    document.getElementById('tabella-container').innerHTML = '<div class="empty-state">Solo Titolare o Amministratore.</div>';
                     setTimeout(() => { window.location.href = '../../../core/dashboard-standalone.html'; }, 2000);
                     return;
                 }

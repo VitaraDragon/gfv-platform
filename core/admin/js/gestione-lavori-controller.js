@@ -30,7 +30,7 @@ import {
 import { filterAttrezziDropdownCompatibili } from '../../js/macchine-cv-compat.js';
 import { fraseConteggio } from '../../../shared/js/plurale-it.js';
 import { pulisciNoteDaIdTecnici } from '../../../shared/js/note-agricole.js';
-import { formattaQuantitaIt } from '../../../shared/js/formato-quantita.js';
+import { formattaQuantitaIt, formatHaIt } from '../../../shared/js/formato-quantita.js';
 import {
     calcolaProgressoSuperficieLavoro,
     mappaPadriConRipresa
@@ -590,13 +590,6 @@ export async function loadLavori(currentTenantId, db, lavoriList, hasParcoMacchi
                 }
             } catch (repairErr) {
                 console.warn('[GESTIONE-LAVORI] Repair catena ripresa (non critico):', repairErr);
-            }
-            try {
-                if (hasParcoMacchineModule && correggiMacchineLavoriCompletati) {
-                    await correggiMacchineLavoriCompletati();
-                }
-            } catch (corrErr) {
-                console.warn('[GESTIONE-LAVORI] Correggi macchine (non critico):', corrErr);
             }
         })();
     } catch (error) {
@@ -1533,7 +1526,7 @@ export function populateTerrenoDropdown(terreniList, selectedId = null, options 
         option.value = terreno.id;
         // Formatta superficie con 2 decimali e virgola (formato italiano)
         const superficieFormattata = terreno.superficie 
-            ? ` (${parseFloat(terreno.superficie).toFixed(2).replace('.', ',')} Ha)` 
+            ? ` (${formatHaIt(terreno.superficie)} Ha)` 
             : '';
         option.textContent = `${terreno.nome || '—'}${superficieFormattata}`;
         if (selectedId === terreno.id) {

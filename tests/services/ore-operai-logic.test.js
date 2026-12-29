@@ -211,7 +211,7 @@ describe('permessiOra', () => {
     });
     expect(proprieValidate.puoModificare).toBe(false);
     expect(proprieValidate.puoCorreggere).toBe(false);
-    expect(proprieValidate.motivoBlocco).toContain('manager');
+    expect(proprieValidate.motivoBlocco).toContain('titolare');
 
     const altroCapo = permessiOra({
       ora: { operaioId: 'op9', stato: 'validate' },
@@ -256,7 +256,7 @@ describe('permessiOra', () => {
       isCaposquadra: false,
       isManager: false
     });
-    expect(autonomoValidatoDalProprietario.motivoBlocco).toContain('manager');
+    expect(autonomoValidatoDalProprietario.motivoBlocco).toContain('titolare');
   });
 });
 
@@ -440,7 +440,7 @@ describe('chi valida l ora', () => {
 
   it('il messaggio di successo dice chi valida', () => {
     expect(messaggioOraSegnataConSuccesso('manager')).toMatch(/^Ora segnata con successo!/);
-    expect(messaggioOraSegnataConSuccesso('manager')).toMatch(/manager/);
+    expect(messaggioOraSegnataConSuccesso('manager')).toMatch(/titolare/);
     expect(testoAttesaValidazione('caposquadra')).toBe('In attesa — la valida il caposquadra');
   });
 });
@@ -619,7 +619,7 @@ describe('traccia della riga', () => {
     expect(etichettaStatoAttualeOra({ stato: 'da_validare' }, 'caposquadra'))
       .toBe('Da validare — la valida il caposquadra');
     expect(etichettaStatoAttualeOra({ stato: 'da_validare' }, 'manager'))
-      .toBe('Da validare — la valida il manager');
+      .toBe('Da validare — la valida il titolare');
     const voci = vociTracciaOra({
       stato: 'da_validare',
       storicoModifiche: [
@@ -640,7 +640,7 @@ describe('traccia della riga', () => {
     expect(etichettaStatoAttualeOra({ stato: 'da_validare', storicoModifiche: storia }, 'caposquadra'))
       .toBe('Da validare — la valida il caposquadra');
     expect(etichettaStatoAttualeOra({ stato: 'da_validare', storicoModifiche: storia }, 'manager'))
-      .toBe('Da validare — la valida il manager');
+      .toBe('Da validare — la valida il titolare');
     expect(etichettaStatoAttualeOra({ stato: 'rifiutate', storicoModifiche: storia })).toBe('Rifiutata');
   });
 

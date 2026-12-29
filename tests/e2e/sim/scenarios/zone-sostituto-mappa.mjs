@@ -9,7 +9,7 @@ import { loginAsOperaioFromDevPage } from '../helpers/sim-login.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
 const fakeMaps = path.join(path.dirname(fileURLToPath(import.meta.url)), '../helpers/fake-google-maps.js');
-const MSG = 'Su questo lavoro le zone le segna il caposquadra (o il manager).';
+const MSG = 'Su questo lavoro le zone le segna il caposquadra (o il titolare).';
 
 function emulatorConfig() {
   const cfg = JSON.parse(readFileSync(path.join(root, 'simulator/config/emulator.json'), 'utf8'));

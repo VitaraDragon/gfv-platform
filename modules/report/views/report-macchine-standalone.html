@@ -1101,7 +1101,7 @@
       const okReport = await hasReportModuleAccess();
       if (!okReport) { showGate('Il modulo Report non è attivo per questo account.'); return; }
       if (!canAccessStrategicReports(userData)) {
-        showGate('Questa area è riservata a Manager e Amministratore.');
+        showGate('Questa area è riservata al Titolare e all'Amministratore.');
         return;
       }
       const tenant = await getCurrentTenant();

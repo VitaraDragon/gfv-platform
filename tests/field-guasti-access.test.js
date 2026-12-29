@@ -157,7 +157,7 @@ describe('esitoSegnalazioneGuasto', () => {
         expect(esito.chiudi).toBe(true);
         expect(esito.successo).toBe(true);
         expect(esito.avvisi).toEqual([
-            'La segnalazione è salvata, ma non sono riuscito a sospendere il lavoro collegato. Avvisa il caposquadra o il manager.',
+            'La segnalazione è salvata, ma non sono riuscito a sospendere il lavoro collegato. Avvisa il caposquadra o il titolare.',
         ]);
     });
 
@@ -171,7 +171,7 @@ describe('esitoSegnalazioneGuasto', () => {
         expect(esito.avvisi).toEqual([]);
         expect(esito.info).toEqual(['sospensione-non-tentata']);
         const banner = testoConfermaSegnalazione({ dalCampo: true, haAvvisi: false, info: esito.info });
-        expect(banner.dettaglio).toBe('Segnalazione inviata. Il lavoro lo sospende il caposquadra o il manager.');
+        expect(banner.dettaglio).toBe('Segnalazione inviata. Il lavoro lo sospende il caposquadra o il titolare.');
         expect(banner.dettaglio).not.toMatch(/Non ho potuto aggiornare/);
         expect(banner.tornaAutomatico).toBe(false);
         expect(banner.mostraTornaWorkspace).toBe(false);

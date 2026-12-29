@@ -49,8 +49,9 @@
 import { initVmPageAuth } from '../js/vm-page-auth.js';
 import { getBilancioVmAnno, addSpesaVm, deleteSpesaVm } from '../services/bilancio-vm-service.js';
 import { getAnnoStagioneCorrente } from '../config/vm-constants.js';
+import { formatEuroIt } from '../../../shared/js/formato-quantita.js';
 
-function fmt(n) { return '€ ' + (Number(n) || 0).toFixed(2); }
+function fmt(n) { return '€ ' + formatEuroIt(n); }
 
 async function refresh() {
     const anno = Number(document.getElementById('filter-anno').value) || getAnnoStagioneCorrente();

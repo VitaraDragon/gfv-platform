@@ -80,7 +80,7 @@ function iniettaScriptMaps(libraries, apiKey) {
     const script = document.createElement('script');
     script.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(apiKey)
       + '&libraries=' + encodeURIComponent(librariesQuery(libraries))
-      + '&loading=async';
+      + '&loading=async&language=it&region=IT';
     script.async = true;
     script.defer = true;
     // onload scatta sullo stub: non basta, il chiamante continua il polling.
