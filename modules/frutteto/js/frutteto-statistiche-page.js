@@ -6,6 +6,7 @@
  */
 
 import { showAlert } from '../../../core/js/gfv-page-utils.js';
+import { formatEuroIt, formatDecimaleIt } from '../../../shared/js/formato-quantita.js';
 import { resolveEffectiveModules } from '../../../core/utils/module-access-resolver.js';
 import { richiediModulo } from '../../../core/js/module-page-guard.js';
 import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
@@ -365,7 +366,7 @@ function updateChartProduzioneTempo(data) {
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            scales: { y: { beginAtZero: true, ticks: { callback: v => v.toFixed(0) + ' kg' } } }
+            scales: { y: { beginAtZero: true, ticks: { callback: v => formatDecimaleIt(v, 0) + ' kg' } } }
         }
     });
 }
@@ -398,7 +399,7 @@ function updateChartResaSpecie(data) {
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            scales: { y: { beginAtZero: true, ticks: { callback: v => v.toFixed(1) + ' kg/ha' } } }
+            scales: { y: { beginAtZero: true, ticks: { callback: v => formatDecimaleIt(v, 1) + ' kg/ha' } } }
         }
     });
 }
@@ -551,7 +552,7 @@ function updateChartScartoTempo(data) {
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            scales: { y: { beginAtZero: true, ticks: { callback: v => v.toFixed(0) + ' kg' } } }
+            scales: { y: { beginAtZero: true, ticks: { callback: v => formatDecimaleIt(v, 0) + ' kg' } } }
         }
     });
 }
@@ -589,7 +590,7 @@ function updateChartScartoCategoria(scartoPerCategoria) {
                 borderWidth: 1
             }]
         },
-        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { callback: v => v.toFixed(0) + ' kg' } } } }
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { callback: v => formatDecimaleIt(v, 0) + ' kg' } } } }
     });
 }
 
@@ -622,7 +623,7 @@ function updateChartCostiTempo(data) {
             responsive: true,
             maintainAspectRatio: false,
             plugins: { legend: { display: true, position: 'top' } },
-            scales: { y: { beginAtZero: true, ticks: { callback: v => '€' + v.toFixed(0) } } }
+            scales: { y: { beginAtZero: true, ticks: { callback: v => '€' + formatDecimaleIt(v, 0) } } }
         }
     });
 }
@@ -663,7 +664,7 @@ function updateChartSpeseCategoria(stats) {
             maintainAspectRatio: false,
             plugins: {
                 legend: { display: true, position: 'bottom' },
-                tooltip: { callbacks: { label: ctx => ctx.label + ': €' + ctx.parsed.toFixed(2) } }
+                tooltip: { callbacks: { label: ctx => ctx.label + ': €' + formatEuroIt(ctx.parsed) } }
             }
         }
     });
@@ -700,7 +701,7 @@ function updateChartSpeseMensili(serie) {
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            scales: { y: { beginAtZero: true, ticks: { callback: v => '€' + v.toFixed(0) } } }
+            scales: { y: { beginAtZero: true, ticks: { callback: v => '€' + formatDecimaleIt(v, 0) } } }
         }
     });
 }

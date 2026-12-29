@@ -800,6 +800,7 @@
     <script type="module">
         import { richiediModulo } from '../../../core/js/module-page-guard.js';
         import { formatEuro, formatEttari } from '../../../shared/js/formato-importi.js';
+        import { formatDecimaleIt } from '../../../shared/js/formato-quantita.js';
 import { getAppInstance, getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, doc, getDoc, addDoc, updateDoc, deleteDoc, setDoc, query, where, orderBy, serverTimestamp } from '../../../core/services/firebase-service.js';
         import { escapeHtml, showAlert } from '../../../core/js/gfv-page-utils.js';
         import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
@@ -1603,7 +1604,7 @@ import { getAppInstance, getAuthInstance, getDb, onAuthStateChanged, collection,
                             <td>${escapeHtml(dataFormattata)}</td>
                             <td>${escapeHtml(a.tipoLavoro || '-')}</td>
                             <td>${escapeHtml(a.coltura || '-')}</td>
-                            <td>${ore.toFixed(2)}</td>
+                            <td>${formatDecimaleIt(ore, 2)}</td>
                             <td>${spesaStr}</td>
                             <td>${escapeHtml((a.note || '').slice(0, 50))}${(a.note || '').length > 50 ? '…' : ''}</td>
                         </tr>`);
@@ -2374,7 +2375,7 @@ import { getAppInstance, getAuthInstance, getDb, onAuthStateChanged, collection,
                     const script = document.createElement('script');
                     script.async = true;
                     script.defer = true;
-                    script.src = `https://maps.googleapis.com/maps/api/js?key=${window.GOOGLE_MAPS_API_KEY}&libraries=geometry&loading=async&callback=initGoogleMapsCallback`;
+                    script.src = `https://maps.googleapis.com/maps/api/js?key=${window.GOOGLE_MAPS_API_KEY}&libraries=geometry&loading=async&language=it&region=IT&callback=initGoogleMapsCallback`;
                     document.head.appendChild(script);
                     
                     window.initGoogleMapsCallback = function() {

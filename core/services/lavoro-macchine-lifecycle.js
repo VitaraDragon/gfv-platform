@@ -126,7 +126,7 @@ export async function correggiMacchineLavoriSospesiOStandby(tenantId, lavoriList
     let liberate = 0;
     for (const lavoro of lavoriList) {
         const stato = String(lavoro.stato || '').toLowerCase();
-        if (stato !== 'sospeso' && stato !== 'in_standby') continue;
+        if (stato !== 'sospeso' && stato !== 'in_standby' && stato !== 'rinviato') continue;
         if (lavoro.macchinaId && !macchine.has(String(lavoro.macchinaId))) {
             await liberaMacchinaIdSeNonRiservata(lavoro.macchinaId, tenantId, macchine);
             liberate += 1;

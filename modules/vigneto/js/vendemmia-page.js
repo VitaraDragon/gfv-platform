@@ -6,6 +6,7 @@
  */
 
 import { formatDateLikeToItalianLongLocal, dateLikeToLocalCalendarIso } from '../../../core/js/date-format-it.js';
+import { formatEuroIt, formatHaIt, formatDecimaleIt } from '../../../shared/js/formato-quantita.js';
 import { getCurrentPositionGeo, geolocationErrorMessage } from '../../../core/js/geo-capture.js';
 import { resolvePath } from '../../../core/js/gfv-path.js';
 import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
@@ -430,7 +431,7 @@ function renderVendemmie() {
                 <td>${getDestinazioneLabel(vendemmia.destinazione)}</td>
                 <td style="font-size:12px;line-height:1.35;">${posLabel || '-'}</td>
                 <td>${statoBadge}${linkLavoro}</td>
-                <td>${vendemmia.costoTotale ? vendemmia.costoTotale.toFixed(2) : '0.00'}</td>
+                <td>${vendemmia.costoTotale ? formatEuroIt(vendemmia.costoTotale) : '0,00'}</td>
                 <td class="actions-cell">
                     ${htmlAzioniRegistro(
                         isRegistroSolaLettura({
@@ -932,9 +933,9 @@ async function loadDatiLavoro(lavoroId) {
             html += '<table><thead><tr><th>Nome Operaio</th><th>Ore</th></tr></thead><tbody>';
             for (const operaioId of Object.keys(operaiMap)) {
                 const op = operaiMap[operaioId];
-                html += `<tr><td>${op.nome}</td><td>${op.oreTotali.toFixed(2)}h</td></tr>`;
+                html += `<tr><td>${op.nome}</td><td>${formatDecimaleIt(op.oreTotali, 2)}h</td></tr>`;
             }
-            html += `<tr style="font-weight: bold;"><td>Totale</td><td>${totaleOre.toFixed(2)}h</td></tr>`;
+            html += `<tr style="font-weight: bold;"><td>Totale</td><td>${formatDecimaleIt(totaleOre, 2)}h</td></tr>`;
             html += '</tbody></table>';
         }
         
@@ -943,7 +944,7 @@ async function loadDatiLavoro(lavoroId) {
             html += '<h4 style="margin-top: 15px; margin-bottom: 10px;">Macchine Utilizzate</h4>';
             html += '<table><thead><tr><th>Tipo</th><th>Nome</th><th>Ore</th></tr></thead><tbody>';
             macchineLavoro.forEach(m => {
-                const ore = m.oreTotali !== undefined ? m.oreTotali.toFixed(2) : '-';
+                const ore = m.oreTotali !== undefined ? formatDecimaleIt(m.oreTotali, 2) : '-';
                 html += `<tr><td>${m.tipo}</td><td>${m.nome}</td><td>${ore}h</td></tr>`;
             });
             // Non mostriamo il totale perché trattore+attrezzo lavorano insieme (stesse ore, non cumulabili)
@@ -1091,7 +1092,7 @@ window.aggiornaTotaleOreOperai = function() {
         }
     });
     
-    totaleElement.textContent = totale.toFixed(1);
+    totaleElement.textContent = formatDecimaleIt(totale, 1);
     
     // Mostra/nascondi footer in base alla presenza di righe
     if (footer) {
@@ -1222,7 +1223,7 @@ function popolaTabellaMacchine(macchineData) {
             tr.innerHTML = `
                 <td style="padding: 8px; border: 1px solid #ddd;">${tipo}</td>
                 <td style="padding: 8px; border: 1px solid #ddd;">${nome}</td>
-                <td style="padding: 8px; border: 1px solid #ddd;">${ore.toFixed(2)}h</td>
+                <td style="padding: 8px; border: 1px solid #ddd;">${formatDecimaleIt(ore, 2)}h</td>
             `;
             tbody.appendChild(tr);
         });
@@ -2176,7 +2177,7 @@ function aggiornaInfoPoligono() {
         const areaMq = google.maps.geometry.spherical.computeArea(poligonoCoords);
         const areaHa = areaMq / 10000; // Converti in ettari
         
-        superficieDiv.textContent = areaHa.toFixed(2) + ' ha';
+        superficieDiv.textContent = formatHaIt(areaHa) + ' ha';
         puntiDiv.textContent = poligonoCoords.length;
         
         infoDiv.style.display = 'block';

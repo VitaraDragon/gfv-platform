@@ -397,11 +397,20 @@ import { formatDateTimeItalianReadable } from '../../../core/js/date-format-it.j
                 return messaggioDaEsitoRipresa(esito);
             }
 
+            let guastiUnsubscribe = null;
+            function chiudiListenerGuasti() {
+                if (guastiUnsubscribe) {
+                    guastiUnsubscribe();
+                    guastiUnsubscribe = null;
+                }
+            }
+            window.addEventListener('pagehide', chiudiListenerGuasti);
             function setupGuastiListener(tenantId) {
                 const guastiRef = collection(db, 'tenants', tenantId, 'guasti');
                 let q;
                 try { q = query(guastiRef, orderBy('segnalatoIl', 'desc')); } catch (_) { q = guastiRef; }
-                return onSnapshot(q, (snap) => {
+                chiudiListenerGuasti();
+                guastiUnsubscribe = onSnapshot(q, (snap) => {
                     const grezzi = [];
                     snap.forEach(d => grezzi.push({
                         id: d.id,

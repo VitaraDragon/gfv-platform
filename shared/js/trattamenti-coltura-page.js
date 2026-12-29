@@ -6,7 +6,7 @@
  */
 
 import { formatDateLikeToItalianLongLocal } from '../../core/js/date-format-it.js';
-import { formattaEttariIt } from './formato-quantita.js';
+import { formattaEttariIt, formatHaIt, formatEuroIt, formatDecimaleIt } from './formato-quantita.js';
 import { escapeHtml, showAlert } from '../../core/js/gfv-page-utils.js';
 import { ensureGoogleMapsReady } from './google-maps-ready.js';
 import { valoriEffettiviRigaRegistro } from './riga-registro-da-lavoro.js';
@@ -759,7 +759,7 @@ function aggiornaTotaleCostoProdotti() {
     const rows = getProdottiRowsFromTable();
     const totale = rows.reduce((s, r) => s + (Number(r.costo) || 0), 0);
     const el = document.getElementById('totale-costo-prodotti-trattamento');
-    if (el) el.textContent = 'Totale costo prodotti: ' + totale.toFixed(2) + ' €';
+    if (el) el.textContent = 'Totale costo prodotti: ' + formatEuroIt(totale) + ' €';
 }
 
 function aggiornaGiorniCarenzaDaProdotti() {
@@ -1358,11 +1358,11 @@ async function loadTrattamenti() {
         const t = row.trattamento;
         const valori = valoriEffettiviRigaRegistro(row);
         const costo = t && t.costoTotale != null
-            ? t.costoTotale.toFixed(2)
-            : (valori.costo != null ? Number(valori.costo).toFixed(2) : '-');
+            ? formatEuroIt(t.costoTotale)
+            : (valori.costo != null ? formatEuroIt(valori.costo) : '-');
         const sup = t && Number.isFinite(Number(t.superficieTrattata))
-            ? Number(t.superficieTrattata).toFixed(2)
-            : (valori.superficieHa != null ? Number(valori.superficieHa).toFixed(2) : '-');
+            ? formatHaIt(t.superficieTrattata)
+            : (valori.superficieHa != null ? formatHaIt(valori.superficieHa) : '-');
         let refCell = '-';
         if (row.lavoroId) {
             refCell = `<a href="${gestioneLavoriUrl}?lavoroId=${encodeURIComponent(row.lavoroId)}" target="_blank" class="link-lavoro">🔗 Vedi Lavoro</a>`;
@@ -1498,7 +1498,7 @@ function popolaTabellaMacchineTrattamento(macchineData) {
         return;
     }
     if (nessuna) nessuna.style.display = 'none';
-    tbody.innerHTML = macchineData.map(m => '<tr><td style="padding:6px 8px;">' + (m.tipo || '-') + '</td><td style="padding:6px 8px;">' + (m.nome || '-') + '</td><td style="padding:6px 8px;">' + (typeof m.ore === 'number' ? m.ore.toFixed(2) : (m.ore || '-')) + '</td></tr>').join('');
+    tbody.innerHTML = macchineData.map(m => '<tr><td style="padding:6px 8px;">' + (m.tipo || '-') + '</td><td style="padding:6px 8px;">' + (m.nome || '-') + '</td><td style="padding:6px 8px;">' + (typeof m.ore === 'number' ? formatDecimaleIt(m.ore, 2) : (m.ore || '-')) + '</td></tr>').join('');
 }
 
 function nascondiTabellaMacchineTrattamento() {

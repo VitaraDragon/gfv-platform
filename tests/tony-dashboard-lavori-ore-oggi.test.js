@@ -305,7 +305,7 @@ describe('tony dashboard lavori e ore di oggi', () => {
         return [
           { stato: 'in_corso', dataInizio: '2026-12-25' },
           { stato: 'sospeso', dataInizio: '2026-12-25' },
-          { stato: 'sospeso_per_assenza', dataInizio: '2026-12-25' },
+          { stato: 'in_standby', dataInizio: '2026-12-25' },
           { stato: 'rinviato', dataInizio: '2026-12-25' },
           { stato: 'sospeso', dataInizio: '2026-12-20' },
         ];

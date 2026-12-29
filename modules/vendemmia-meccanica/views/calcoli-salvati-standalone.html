@@ -55,11 +55,12 @@ import { getAllCalcoliVm, deleteCalcoloVm } from '../services/calcoli-vm-service
 import { generaPdfCalcoloVm } from '../services/calcolo-vm-pdf-service.js';
 import { getAnnoStagioneCorrente } from '../config/vm-constants.js';
 import { buildPreventiviCtUrl, buildCalcolatoreVmUrl } from '../services/piano-stagione-utils.js';
+import { formatEuroIt } from '../../../shared/js/formato-quantita.js';
 
 let calcoliCache = [];
 let tenantAziendaNome = '';
 
-function fmtEuro(n) { return '€ ' + (Number(n) || 0).toFixed(2); }
+function fmtEuro(n) { return '€ ' + formatEuroIt(n); }
 
 function calcoloToBreakdown(c) {
     const quintali = Number(c.quintali) || 0;

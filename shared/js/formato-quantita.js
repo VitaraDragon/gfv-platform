@@ -77,6 +77,37 @@ export function formattaEttariIt(val) {
 }
 
 /**
+ * Numero in italiano: virgola decimale e punto delle migliaia.
+ * @param {*} val
+ * @param {number} [decimali=2]
+ * @returns {string}
+ */
+export function formatDecimaleIt(val, decimali = 2) {
+  const d = Number.isFinite(Number(decimali)) ? Math.max(0, Math.floor(Number(decimali))) : 2;
+  const n = arrotondaQuantita(val, d);
+  if (n == null) return '';
+  return n.toLocaleString('it-IT', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' });
+}
+
+/**
+ * Ettari in italiano (alias di formattaEttariIt).
+ * @param {*} val
+ * @returns {string}
+ */
+export function formatHaIt(val) {
+  return formattaEttariIt(val);
+}
+
+/**
+ * Importo in euro con 2 decimali e formato italiano, senza simbolo.
+ * @param {*} val
+ * @returns {string}
+ */
+export function formatEuroIt(val) {
+  return formatDecimaleIt(val == null || val === '' ? 0 : val, 2);
+}
+
+/**
  * Testo quantità. `useGrouping: 'always'` tiene il punto delle migliaia
  * anche quando ci sono i decimali (senza, 1234,567 esce senza raggruppamento).
  *

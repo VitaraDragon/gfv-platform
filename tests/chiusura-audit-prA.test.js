@@ -34,31 +34,27 @@ function bloccoCss(html, selettore) {
 describe('1. mappa mobile senza perimetro', () => {
   const html = read('core/admin/lavori-caposquadra-standalone.html');
 
-  it('posiziona i controlli dentro la mappa, sotto header e banner', () => {
+  it('mette controlli e stato nel flusso sopra la mappa, senza coprire legenda e banner', () => {
     expect(html).toMatch(/\.map-container\s*\{[^}]*position:\s*relative/s);
     const fullscreenMap = bloccoCss(html, 'body.embed-mobile.map-fullscreen #zona-modal .map-container');
     expect(fullscreenMap).toContain('position: relative');
+    expect(fullscreenMap).toContain('flex-direction: column');
     const controls = bloccoCss(html, 'body.embed-mobile.map-fullscreen #zona-modal .map-controls');
-    expect(controls).toContain('top: 8px');
-    expect(controls).not.toContain('top: 54px');
-    const mapGroup = bloccoCss(html, 'body.embed-mobile.map-fullscreen #zona-modal .form-group.map-group');
-    expect(mapGroup).toMatch(/padding-top:\s*48px/);
+    expect(controls).toContain('position: relative');
+    expect(controls).not.toContain('top: 8px');
     const slice = bloccoCss(html, 'body.embed-mobile.map-fullscreen #zona-modal #zona-slice-status.active');
-    expect(slice).toContain('top: 68px');
-    expect(slice).not.toContain('top: 114px');
+    expect(slice).toContain('position: relative');
+    expect(slice).not.toContain('top: 68px');
   });
 
-  it('header, banner e controlli non si sovrappongono: padding header, banner in flusso, controlli a 8px nella mappa', () => {
+  it('header e banner restano fuori dalla mappa, i controlli non sono più in overlay', () => {
     const header = bloccoCss(html, 'body.embed-mobile.map-fullscreen #zona-modal .modal-header');
     expect(header).toContain('position: absolute');
     const banner = bloccoCss(html, 'body.embed-mobile.map-fullscreen #zona-perimetro-banner.active');
     expect(banner).toContain('position: relative');
-    const mapGroup = bloccoCss(html, 'body.embed-mobile.map-fullscreen #zona-modal .form-group.map-group');
-    const pad = Number((mapGroup.match(/padding-top:\s*(\d+)px/) || [])[1]);
-    expect(pad).toBeGreaterThanOrEqual(44);
     const controls = bloccoCss(html, 'body.embed-mobile.map-fullscreen #zona-modal .map-controls');
-    const top = Number((controls.match(/top:\s*(\d+)px/) || [])[1]);
-    expect(top).toBe(8);
+    expect(controls).toContain('position: relative');
+    expect(controls).not.toMatch(/position:\s*absolute/);
   });
 });
 

@@ -6,6 +6,7 @@
  */
 
 import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-it.js';
+import { formatDecimaleIt, formatEuroIt } from '../../../shared/js/formato-quantita.js';
 import { showAlert } from '../../../core/js/gfv-page-utils.js';
 import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
 import { resolveEffectiveModules } from '../../../core/utils/module-access-resolver.js';
@@ -207,11 +208,11 @@ async function loadStats() {
         const statistiche = await getStatisticheVigneto(currentVignetoId, currentAnno);
         
         // Aggiorna card statistiche
-        document.getElementById('stat-produzione').textContent = statistiche.produzioneTotaleQli.toFixed(2);
+        document.getElementById('stat-produzione').textContent = formatDecimaleIt(statistiche.produzioneTotaleQli, 2);
         document.getElementById('stat-resa').textContent = Number(statistiche.resaMediaQliHa).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        document.getElementById('stat-spese-vendemmia').textContent = statistiche.speseVendemmiaAnno.toFixed(2);
+        document.getElementById('stat-spese-vendemmia').textContent = formatEuroIt(statistiche.speseVendemmiaAnno);
         const costoTotale = statistiche.costoTotaleAnno ?? 0;
-        document.getElementById('stat-spese-totali').textContent = costoTotale > 0 ? costoTotale.toFixed(2) : '-';
+        document.getElementById('stat-spese-totali').textContent = costoTotale > 0 ? formatEuroIt(costoTotale) : '-';
         document.getElementById('stat-numero-vigneti').textContent = statistiche.numeroVigneti;
         document.getElementById('stat-numero-vendemmie').textContent = statistiche.numeroVendemmie;
         
@@ -234,7 +235,7 @@ async function loadStats() {
             const mesi = Object.keys(statistiche.produzionePerMese).sort();
             const ultimoMese = mesi[mesi.length - 1];
             const produzioneUltimoMese = statistiche.produzionePerMese[ultimoMese];
-            document.getElementById('stat-produzione-subtitle').textContent = `Ultimo mese: ${produzioneUltimoMese.toFixed(2)} Qli`;
+            document.getElementById('stat-produzione-subtitle').textContent = `Ultimo mese: ${formatDecimaleIt(produzioneUltimoMese, 2)} Qli`;
         } else {
             document.getElementById('stat-produzione-subtitle').textContent = '';
         }
@@ -254,7 +255,7 @@ async function loadStats() {
             const mesi = Object.keys(statistiche.spesePerMese).sort();
             const ultimoMese = mesi[mesi.length - 1];
             const speseUltimoMese = statistiche.spesePerMese[ultimoMese];
-            document.getElementById('stat-spese-subtitle').textContent = `Ultimo mese: ${speseUltimoMese.toFixed(2)} €`;
+            document.getElementById('stat-spese-subtitle').textContent = `Ultimo mese: ${formatEuroIt(speseUltimoMese)} €`;
         } else {
             document.getElementById('stat-spese-subtitle').textContent = '';
         }
@@ -299,9 +300,9 @@ async function loadVendemmieRecenti() {
             row.innerHTML = `
                 <td>${dataFormattata}</td>
                 <td>${vendemmia.vignetoNome || vendemmia.varieta || 'Vigneto'}</td>
-                <td>${(vendemmia.quantitaQli || 0).toFixed(2)}</td>
-                <td>${(vendemmia.resaQliHa || 0).toFixed(2)}</td>
-                <td>${(vendemmia.costoTotale || 0).toFixed(2)}</td>
+                <td>${formatDecimaleIt(vendemmia.quantitaQli || 0, 2)}</td>
+                <td>${formatDecimaleIt(vendemmia.resaQliHa || 0, 2)}</td>
+                <td>${formatEuroIt(vendemmia.costoTotale || 0)}</td>
                 <td>
                     <a href="vendemmia-standalone.html?vignetoId=${vendemmia.vignetoId}&vendemmiaId=${vendemmia.id}" class="btn-link">Dettaglio</a>
                 </td>

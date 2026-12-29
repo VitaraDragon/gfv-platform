@@ -365,6 +365,7 @@
     <script type="module" src="../js/standalone-bootstrap.js" data-config-base="../"></script>
     <script type="module">
         import { resolveAuthUser, loginPageUrl } from '../js/simulator-standalone-page.js';
+        import { formatEuroIt } from '../../shared/js/formato-quantita.js';
 
         try {
             await window.GFVStandaloneReady;
@@ -908,7 +909,7 @@
                         <td>${nomeCompleto}</td>
                         <td>${tipoOperaioLabel}</td>
                         <td class="text-right">${formattaOre(c.oreTotali)}</td>
-                        <td class="text-right">${c.tariffa.toFixed(2)}</td>
+                        <td class="text-right">${formatEuroIt(c.tariffa)}</td>
                         <td class="text-right">${formattaEuro(c.compenso)}</td>
                         <td class="text-right" style="color: ${costoMacchina > 0 || rigaPartial ? '#dc3545' : '#999'};">${macCell}</td>
                         <td class="text-right" style="font-weight: 600; color: #2E8B57;">${formattaEuro(compensoTotaleRiga)}${starRiga}</td>

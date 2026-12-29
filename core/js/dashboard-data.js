@@ -6,6 +6,7 @@
 
 import { query, where, doc, getDoc } from '../services/firebase-service.js';
 import { resolveEffectiveModules } from '../utils/module-access-resolver.js';
+import { formattaEttariIt } from '../../shared/js/formato-quantita.js';
 import { isGuastoAttivo } from '../services/guasto-stati.js';
 import { isTipoFlotta } from '../../modules/parco-macchine/lib/macchine-tipo-utils.js';
 import {
@@ -734,7 +735,7 @@ export async function loadManagerManodoperaStats(dependencies) {
         if (statOre) statOre.textContent = oreFormatted;
         
         // Formatta superficie (in ettari, 2 decimali)
-        if (statSuperficie) statSuperficie.textContent = superficieLavorata.toFixed(2);
+        if (statSuperficie) statSuperficie.textContent = formattaEttariIt(superficieLavorata);
         if (statSquadre) statSquadre.textContent = squadreAttive;
         if (statOperai) statOperai.textContent = operaiOnline;
         

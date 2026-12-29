@@ -4,6 +4,7 @@
  */
 
 import { fetchMeteoTerreni } from '../../../core/services/meteo-service.js';
+import { formatHaIt } from '../../../shared/js/formato-quantita.js';
 import { loadMappaAziendale } from '../../../core/js/dashboard-maps.js';
 import {
   compactDailyExtendedForContext,
@@ -135,7 +136,7 @@ export function renderTerrenoDetailPanel(terreno, row) {
     <section class="meteo-detail-panel">
       <h2>${escapeHtml(title || 'Terreno')}</h2>
       ${terreno.coltura ? `<p class="meteo-detail-meta"><strong>Coltura:</strong> ${escapeHtml(terreno.coltura)}</p>` : ''}
-      ${terreno.superficie ? `<p class="meteo-detail-meta"><strong>Superficie:</strong> ${Number(terreno.superficie).toFixed(2)} ha</p>` : ''}
+      ${terreno.superficie ? `<p class="meteo-detail-meta"><strong>Superficie:</strong> ${formatHaIt(terreno.superficie)} ha</p>` : ''}
       ${renderAlertsBanner(m, { cssPrefix: 'meteo' })}
       ${renderMinutelyPrecipStrip(m, { cssPrefix: 'meteo' })}
       ${renderCurrentBlock(m)}

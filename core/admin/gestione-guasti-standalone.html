@@ -557,6 +557,7 @@
     <script type="module" src="../js/standalone-bootstrap.js" data-config-base="../"></script>
     <script type="module">
         import { formatDateTimeItalianReadable } from '../js/date-format-it.js';
+        import { formatEuroIt } from '../../shared/js/formato-quantita.js';
         import { showAlert } from '../js/gfv-page-utils.js';
         import { resolveAuthUser, loginPageUrl } from '../js/simulator-standalone-page.js';
 
@@ -1058,7 +1059,7 @@
                                     <div><strong>Risolto il:</strong> ${guasto.risoltoIl?.toDate ? formatDateTimeItalianReadable(guasto.risoltoIl) : '—'}</div>
                                     <div><strong>Risolto da:</strong> ${guasto.risoltoDa ? (usersMap.get(guasto.risoltoDa)?.nome || usersMap.get(guasto.risoltoDa)?.email || 'Sconosciuto') : 'Sconosciuto'}</div>
                                     <div><strong>Note risoluzione:</strong> ${guasto.noteRisoluzione || '-'}</div>
-                                    ${guasto.costoRiparazione ? `<div><strong>Costo riparazione:</strong> €${guasto.costoRiparazione.toFixed(2)}</div>` : ''}
+                                    ${guasto.costoRiparazione ? `<div><strong>Costo riparazione:</strong> €${formatEuroIt(guasto.costoRiparazione)}</div>` : ''}
                                 ` : ''}
                                 ${chiaveStato === 'approvato-continuazione' ? `
                                     <div style="color: #856404; font-weight: 600; margin-top: 10px;">
@@ -1376,6 +1377,13 @@
             });
 
         }
+
+        window.addEventListener('pagehide', function () {
+            if (guastiUnsubscribe) {
+                guastiUnsubscribe();
+                guastiUnsubscribe = null;
+            }
+        });
 
         initApp();
     </script>

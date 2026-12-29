@@ -217,27 +217,31 @@
             border-radius: 0;
             margin-top: 0;
             position: relative;
+            display: flex;
+            flex-direction: column;
         }
 
         body.embed-mobile.map-fullscreen #zona-modal #map {
             width: 100%;
-            height: 100%;
-            min-height: 100%;
+            flex: 1 1 auto;
+            height: auto;
+            min-height: 0;
         }
 
         body.embed-mobile.map-fullscreen #zona-modal .map-controls {
-            position: absolute;
-            top: 8px;
-            left: 8px;
-            right: 8px;
+            position: relative;
+            top: auto;
+            left: auto;
+            right: auto;
             z-index: 25;
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
             padding: 8px;
             background: rgba(255, 255, 255, 0.95);
-            border-radius: 10px;
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+            border-radius: 0;
+            box-shadow: none;
+            flex: 0 0 auto;
         }
 
         body.embed-mobile.map-fullscreen #zona-modal .map-controls input {
@@ -250,13 +254,14 @@
         }
 
         body.embed-mobile.map-fullscreen #zona-modal #zona-slice-status.active {
-            position: absolute;
-            top: 68px;
-            left: 8px;
-            right: 8px;
+            position: relative;
+            top: auto;
+            left: auto;
+            right: auto;
             z-index: 24;
             margin: 0;
             background: rgba(232, 245, 233, 0.96);
+            flex: 0 0 auto;
         }
 
         body.embed-mobile.map-fullscreen #zona-modal .map-info {
@@ -604,6 +609,8 @@
             border-radius: 6px;
             overflow: hidden;
             position: relative;
+            display: flex;
+            flex-direction: column;
         }
 
         .map-controls {
@@ -874,7 +881,7 @@
     <script type="module" src="../js/standalone-bootstrap.js" data-config-base="../"></script>
     <script type="module">
         import { formatDateLikeToItalianLongLocal, dateLikeToLocalCalendarIso } from '../js/date-format-it.js';
-        import { formattaQuantitaIt } from '../../shared/js/formato-quantita.js';
+        import { formattaQuantitaIt, formatHaIt } from '../../shared/js/formato-quantita.js';
         import { fraseConteggio } from '../../shared/js/plurale-it.js';
         import { escapeHtml, showAlert } from '../js/gfv-page-utils.js';
         import { getAppInstance, getAuthInstance, getDb } from '../services/firebase-service.js';
@@ -1000,6 +1007,8 @@
                 isDrawing = false;
                 setDrawingCursor(false);
             }
+            const footnoteBlocco = document.getElementById('zona-map-footnote');
+            if (footnoteBlocco) footnoteBlocco.style.display = senza ? 'none' : 'block';
             return senza;
         }
 
@@ -1082,14 +1091,23 @@
             if (mapLabel) {
                 mapLabel.textContent = isSlice ? 'Segna zona sulla mappa *' : 'Traccia segmento sulla mappa *';
             }
+            const senzaPerimetro = applicaBloccoTerrenoSenzaPerimetro();
             if (footnote) {
-                footnote.innerHTML = isSlice
-                    ? '💡 Tocca inizio e fine sul terreno già mappato. La zona segue i bordi del campo (non la diagonale tra i due punti). I punti vicini al confine si agganciano da soli (tieni premuto Maiusc per tracciare a mano libera).'
-                    : '💡 Clicca sulla mappa per tracciare il percorso. I punti vicini al confine si agganciano da soli (tieni premuto Maiusc per tracciare a mano libera).';
+                if (senzaPerimetro) {
+                    footnote.style.display = 'none';
+                    footnote.innerHTML = '';
+                } else {
+                    footnote.style.display = 'block';
+                    footnote.innerHTML = isSlice
+                        ? '💡 Tocca inizio e fine sul terreno già mappato. La zona segue i bordi del campo (non la diagonale tra i due punti). I punti vicini al confine si agganciano da soli (tieni premuto Maiusc per tracciare a mano libera).'
+                        : '💡 Clicca sulla mappa per tracciare il percorso. I punti vicini al confine si agganciano da soli (tieni premuto Maiusc per tracciare a mano libera).';
+                }
             }
-            applicaBloccoTerrenoSenzaPerimetro();
             if (btnDraw) {
-                if (isSlice) {
+                if (btnDraw.disabled) {
+                    btnDraw.style.background = '';
+                    btnDraw.style.color = '';
+                } else if (isSlice) {
                     btnDraw.textContent = isDrawing ? '⏸️ Annulla segni' : '📍 Segna inizio e fine';
                     btnDraw.style.background = isDrawing ? '#dc3545' : '#2E8B57';
                 } else if (isCurrentLavoroVm()) {
@@ -1314,11 +1332,6 @@
             zonaDrawMode = next;
             isDrawing = zonaDrawMode === 'slice';
             updateZonaModeUi();
-            if (zonaDrawMode === 'slice') {
-                showAlert('Tocca inizio e fine: la zona segue i bordi del terreno.', 'info');
-            } else {
-                showAlert('Disegno a mano: tocca i punti del percorso, poi Chiudi segmento se serve.', 'info');
-            }
         };
 
         const urlSearchParams = new URLSearchParams(typeof window !== 'undefined' ? (window.location.search || '') : '');
@@ -1763,7 +1776,7 @@
                     const superficieTotale = progressoCampo.superficieObiettivo;
                     const superficieLavorata = progressoCampo.superficieLavorata;
                     const percentuale = superficieTotale > 0
-                        ? Math.min(100, (superficieLavorata / superficieTotale) * 100).toFixed(1)
+                        ? Math.min(100, (superficieLavorata / superficieTotale) * 100)
                         : 0;
                     
                     // Ricalcola sempre alla data odierna, così badge e sottotitolo restano allineati.
@@ -1844,7 +1857,7 @@
                 const superficieTotale = lavoro.ripresaDaLavoroId
                     ? progressoCard.superficieObiettivo
                     : (lavoro.superficieTotale || 0);
-                const percentuale = superficieTotale > 0 ? Math.min((superficieLavorata / superficieTotale * 100), 100).toFixed(1) : 0;
+                const percentuale = superficieTotale > 0 ? Math.min((superficieLavorata / superficieTotale * 100), 100) : 0;
                 const sogliaSegnaCompletato = getSogliaMinimaSegnaCompletato(lavoro, {
                     hasVmModule: hasVendemmiaMeccanicaModule
                 });
@@ -1903,8 +1916,8 @@
                                 </div>
                             </div>
                             <div class="progress-info">
-                                <span>Lavorato: ${formattaQuantitaIt(superficieLavorata, 2) || '0'} ha</span>
-                                <span>Totale: ${formattaQuantitaIt(superficieTotale, 2) || '0'} ha</span>
+                                <span>Lavorato: ${formatHaIt(superficieLavorata) || '0,00'} ha</span>
+                                <span>Totale: ${formatHaIt(superficieTotale) || '0,00'} ha</span>
                             </div>
                             ${lavoro.durataPrevista && lavoro.dataInizio && lavoro.giorniEffettivi != null ? `
                                 <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
@@ -1945,14 +1958,14 @@
                                 </button>
                             ` : ''}
                             ${isLavoroStatoSospendibile(lavoro.stato) ? `
-                                <button type="button" class="btn btn-secondary" onclick="sospendiLavoroDaCaposquadra('${lavoro.id}')" title="Sospendi per meteo o altro; il Manager creerà il lavoro di ripresa">
+                                <button type="button" class="btn btn-secondary" onclick="sospendiLavoroDaCaposquadra('${lavoro.id}')" title="Sospendi per meteo o altro; il Titolare creerà il lavoro di ripresa">
                                     ⏸️ Sospendi lavoro
                                 </button>
                             ` : ''}
                             
                             ${lavoro.stato === 'completato_da_approvare' ? `
                                 <div style="background: #fff3cd; padding: 15px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #ffc107;">
-                                    <strong>⏳ In attesa di approvazione del Manager</strong><br>
+                                    <strong>⏳ In attesa di approvazione del Titolare</strong><br>
                                     <small>Il lavoro è stato segnato come completato e attende l'approvazione del manager.</small>
                                 </div>
                             ` : ''}
@@ -2117,9 +2130,6 @@
             // Reset pulsante / modo tracciamento
             updateZonaModeUi();
             applicaBloccoTerrenoSenzaPerimetro();
-            if (zonaDrawMode === 'slice' && terrenoHasPolygon()) {
-                showAlert('Tocca inizio e fine sul terreno: la zona segue i bordi del campo.', 'info');
-            }
             
             // Aggiungi listener per aggiornare superficie quando cambia larghezza
             const larghezzaInput = document.getElementById('zona-larghezza');
@@ -3758,7 +3768,7 @@
             if (m) m.classList.add('active');
         }
 
-        /** Sospensione segmento: il Manager crea poi il “lavoro di ripresa” da Gestione lavori. */
+        /** Sospensione segmento: il Titolare crea poi il “lavoro di ripresa” da Gestione lavori. */
         window.sospendiLavoroDaCaposquadra = async function(lavoroId, causaOpt, superficieOpt) {
             const fail = (reason, extra) => {
                 try {
@@ -3957,7 +3967,7 @@
                       `Il manager potrà approvare il lavoro fatto e, se serve, creare una ripresa per il resto del campo.`
                     : `Sei sicuro di voler segnare questo lavoro come completato?\n\n` +
                       `Superficie tracciata: ${percentuale}%\n\n` +
-                      `Il lavoro sarà inviato al Manager per l'approvazione finale.`
+                      `Il lavoro sarà inviato al Titolare per l'approvazione finale.`
             );
             
             if (!conferma) return;
@@ -3971,7 +3981,7 @@
                 if (noteMiscela != null) patch.note = noteMiscela;
                 await updateDoc(lavoroRef, patch);
 
-                showAlert('Lavoro segnato come completato! In attesa di approvazione del Manager.', 'success');
+                showAlert('Lavoro segnato come completato! In attesa di approvazione del Titolare.', 'success');
                 await loadLavori(); // Ricarica lavori
             } catch (error) {
                 console.error('Errore segnatura completato:', error);

@@ -510,6 +510,7 @@
     <script type="module">
         import { richiediModulo } from '../../../core/js/module-page-guard.js';
         import { formatEuro } from '../../../shared/js/formato-importi.js';
+        import { formatDecimaleIt } from '../../../shared/js/formato-quantita.js';
 import { getAppInstance, getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, doc, getDoc, addDoc, updateDoc, deleteDoc, query, where, orderBy, serverTimestamp } from '../../../core/services/firebase-service.js';
         import { escapeHtml, showAlert } from '../../../core/js/gfv-page-utils.js';
         import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
@@ -1332,7 +1333,7 @@ import { getAppInstance, getAuthInstance, getDb, onAuthStateChanged, collection,
                 html += `<td>${colturaDisplay}</td>`;
                 html += `<td>${tipoCampoFormattato}</td>`;
                 html += `<td>${formatEuro(tariffa.tariffaBase || 0)}</td>`;
-                html += `<td>${(tariffa.coefficiente || 1).toFixed(2)}x</td>`;
+                html += `<td>${formatDecimaleIt(tariffa.coefficiente || 1, 2)}x</td>`;
                 html += `<td><strong>${formatEuro(tariffaFinale)}</strong></td>`;
                 html += `<td><span class="badge ${tariffa.attiva ? 'badge-success' : 'badge-secondary'}">${tariffa.attiva ? 'Attiva' : 'Disattivata'}</span></td>`;
                 html += `<td><div class="action-buttons">

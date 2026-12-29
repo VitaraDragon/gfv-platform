@@ -255,7 +255,7 @@ export function testoOreInAttesaCapisquadraManager(riparto) {
 export function testoOreDaValidareAziendali(riparto) {
     const totale = Number(riparto && riparto.oreTotaliAziendali) || 0;
     const attesa = Number(riparto && riparto.oreInAttesaCapisquadra) || 0;
-    const base = 'Totale aziendale (Manager + Capisquadra)';
+    const base = 'Totale aziendale (Titolare + Capisquadra)';
     if (!(attesa > 0)) return base;
     const manager = Number(riparto && riparto.oreCodaManager);
     const parteManager = Number.isFinite(manager) ? manager : Math.max(0, totale - attesa);

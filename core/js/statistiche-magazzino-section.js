@@ -82,6 +82,10 @@ export async function renderMagazzinoBlocco(tenantId, annoOPeriodo, dependencies
   section.style.display = 'block';
   const loadingEl = document.getElementById('magazzino-blocco-loading');
   if (loadingEl) loadingEl.style.display = 'block';
+  ['kpi-mag-n-giacenze', 'kpi-mag-entrate', 'kpi-mag-uscite', 'kpi-mag-n-movimenti'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = 'Caricamento…';
+  });
 
   try {
     const data = await loadMagazzinoBloccoBundle(tenantId, dependencies);

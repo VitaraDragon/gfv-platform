@@ -70,7 +70,7 @@ describe('htmlMiscelaCampo', () => {
     expect(html).toContain('7,683 kg');
     expect(html).toContain('1,7 L/ha');
     expect(html).toContain('6,53 L');
-    expect(html).toContain('Dose scelta');
+    expect(html).toContain('Dose per ettaro');
     expect(html).toContain('Totale per il campo');
     expect(html).toContain('8');
     expect(html).toContain('30,72');

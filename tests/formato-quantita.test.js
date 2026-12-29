@@ -5,7 +5,7 @@ import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { formatQuantita, valoreQuantitaGrezzo, arrotondaQuantita, formattaQuantitaIt, formattaEttariIt } from '../shared/js/formato-quantita.js';
+import { formatQuantita, valoreQuantitaGrezzo, arrotondaQuantita, formattaQuantitaIt, formattaEttariIt, formatHaIt, formatEuroIt, formatDecimaleIt } from '../shared/js/formato-quantita.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -72,6 +72,13 @@ describe('arrotondaQuantita e formattaQuantitaIt', () => {
   it('gli ettari restano a 2 decimali fissi, anche lo zero', () => {
     expect(formattaEttariIt(0)).toBe('0,00');
     expect(formattaEttariIt(21.07)).toBe('21,07');
+    expect(formatHaIt(1.85)).toBe('1,85');
+  });
+
+  it('euro e decimali usano virgola e punto delle migliaia', () => {
+    expect(formatEuroIt(1234.5)).toBe('1.234,50');
+    expect(formatDecimaleIt(163.96, 2)).toBe('163,96');
+    expect(formatDecimaleIt(12, 0)).toBe('12');
   });
 
   it('legge anche la virgola decimale italiana, senza rompere il punto', () => {

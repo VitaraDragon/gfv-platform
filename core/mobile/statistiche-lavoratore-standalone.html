@@ -121,6 +121,7 @@
         import { getAuthInstance, getDb, onAuthStateChanged, getDoc, doc } from '../services/firebase-service.js';
         import { setCurrentTenantId, getCurrentTenantId, getUserRolesForTenant } from '../services/tenant-service.js';
         import { getOreOperaio } from '../services/ore-service.js';
+        import { formatDecimaleIt } from '../../shared/js/formato-quantita.js';
 
         const { normalizeRoles, hasAnyRole } = window.GFVDashboardUtils || {};
 
@@ -365,7 +366,7 @@
             const totOre = filtered.reduce((s, o) => s + (parseFloat(o.oreNette) || 0), 0);
             const avanzamento = document.getElementById('stat-avanzamento');
             if (avanzamento) avanzamento.style.display = 'none';
-            document.getElementById('m-ore').textContent = totOre.toFixed(2).replace('.', ',');
+            document.getElementById('m-ore').textContent = formatDecimaleIt(totOre, 2);
             document.getElementById('m-n').textContent = String(filtered.length);
             const emptyEl = document.getElementById('stat-empty');
             if (emptyEl) emptyEl.style.display = filtered.length ? 'none' : 'block';
@@ -378,7 +379,7 @@
             const distinctLavoriMezzo = new Set(oreConMezzo.map((o) => o.lavoroId)).size;
             const elOreM = document.getElementById('m-ore-mezzo');
             const elLavM = document.getElementById('m-lav-mezzo');
-            if (elOreM) elOreM.textContent = totOreMezzo.toFixed(2).replace('.', ',');
+            if (elOreM) elOreM.textContent = formatDecimaleIt(totOreMezzo, 2);
             if (elLavM) elLavM.textContent = String(distinctLavoriMezzo);
 
             const perMese = {};
@@ -559,24 +560,43 @@
             });
         }
 
+        function mostraErroreStats(msg) {
+            const testo = msg || 'Non riesco a caricare le tue ore. Riprova.';
+            const loading = document.getElementById('loading-el');
+            if (loading) loading.textContent = testo;
+            const body = document.getElementById('main-body');
+            if (body && !document.getElementById('loading-el')) {
+                body.innerHTML = '<div class="err">' + testo + '</div>';
+            }
+            avvisaStatsFallite();
+        }
+
         async function boot() {
+            let bootChiuso = false;
+            const timer = setTimeout(function () {
+                if (bootChiuso) return;
+                bootChiuso = true;
+                mostraErroreStats('Non riesco a caricare le tue ore. Riprova.');
+            }, 15000);
             try {
                 await window.GFVStandaloneReady;
             } catch (err) {
                 console.error('[statistiche-lavoratore] Bootstrap failed:', err);
-                const body = document.getElementById('main-body');
-                if (body) {
-                    body.innerHTML = '<div class="err">Non riesco a caricare le statistiche. Riprova.</div>';
-                }
-                avvisaStatsFallite();
+                clearTimeout(timer);
+                bootChiuso = true;
+                mostraErroreStats('Non riesco a caricare le statistiche. Riprova.');
                 return;
             }
+            try {
             const auth = getAuthInstance();
             const db = getDb();
 
             onAuthStateChanged(auth, async (user) => {
+                if (bootChiuso) return;
                 if (!user) user = await resolveAuthUser(auth);
                 if (!user) {
+                    clearTimeout(timer);
+                    bootChiuso = true;
                     window.location.href = await loginPageUrl('../auth/login-standalone.html');
                     return;
                 }
@@ -622,6 +642,9 @@
                         return;
                     }
 
+                    if (bootChiuso) return;
+                    clearTimeout(timer);
+                    bootChiuso = true;
                     document.getElementById('loading-el')?.remove();
                     const name = (userData.nome && userData.cognome)
                         ? `${userData.nome} ${userData.cognome}`.trim()
@@ -630,10 +653,17 @@
                     avvisaStatsPronte();
                 } catch (e) {
                     console.error(e);
-                    document.getElementById('main-body').innerHTML = `<div class="err">Non riesco a caricare le statistiche. Riprova.</div>`;
-                    avvisaStatsFallite();
+                    clearTimeout(timer);
+                    bootChiuso = true;
+                    mostraErroreStats('Non riesco a caricare le tue ore. Riprova.');
                 }
             });
+            } catch (e) {
+                console.error(e);
+                clearTimeout(timer);
+                bootChiuso = true;
+                mostraErroreStats('Non riesco a caricare le tue ore. Riprova.');
+            }
         }
 
         boot();

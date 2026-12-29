@@ -414,6 +414,22 @@ var getTonyAudioCallablePromise = null;
         return s;
     }
 
+    /**
+     * Decimali italiani seguiti da un'unità: «163,96 kg» → «163 virgola 96 kg».
+     * Non tocca date, orari e numeri di versione.
+     * @param {string} testo
+     * @returns {string}
+     */
+    function normalizeItalianDecimalsForTTS(testo) {
+        if (!testo || typeof testo !== 'string') return testo;
+        var unita = 'chilogrammi|chilogrammo|grammi|grammo|quintali|quintale|litri|litro|ettolitri|ettolitro|millilitri|millilitro|ettari|ettaro|millimetri|millimetro|chilometri|chilometro|metri|metro|ore|ora|kg|hl|ml|ha|mm|km|mq|m2|m3|mc|qli|ql|g|l|h|€|%';
+        var re = new RegExp('(\\d{1,3}(?:\\.\\d{3})+|\\d+),(\\d+)(\\s*(?:' + unita + ')\\b|\\s*€)', 'gi');
+        return testo.replace(re, function(_m, intero, decimali, coda) {
+            var n = String(intero).replace(/\./g, '');
+            return n + ' virgola ' + decimali + coda;
+        });
+    }
+
     function pulisciTestoPerVoce(testo) {
         if (!testo || typeof testo !== 'string') return '';
         var t = testo;
@@ -433,6 +449,7 @@ var getTonyAudioCallablePromise = null;
         t = normalizeItalianContractionsForTTS(t);
         t = normalizeTonyTextWhitespace(t);
         t = normalizeItalianCardinalOneForTTS(t);
+        t = normalizeItalianDecimalsForTTS(t);
         return t;
     }
 
@@ -759,4 +776,4 @@ export function initTonyVoice(options) {
     };
 }
 
-export { expandSpokenUnitsForItalianTTS, normalizeTemperaturesForItalianTTS, normalizeItalianContractionsForTTS, normalizeItalianCardinalOneForTTS, pulisciTestoPerVoce };
+export { expandSpokenUnitsForItalianTTS, normalizeTemperaturesForItalianTTS, normalizeItalianDecimalsForTTS, normalizeItalianContractionsForTTS, normalizeItalianCardinalOneForTTS, pulisciTestoPerVoce };

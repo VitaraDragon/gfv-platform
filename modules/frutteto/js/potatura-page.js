@@ -14,7 +14,7 @@ import { tieniImpiantoNellaTendina } from '../../../shared/js/impianto-tendina.j
 import { htmlAzioniRegistro, isRegistroSolaLettura } from '../../../shared/js/storico-sola-lettura.js';
 import { costoOreMacchinaAllaData, tariffaMacchinaAllaData } from '../../../core/services/tariffa-macchina.js';
 import { ensureGoogleMapsReady } from '../../../shared/js/google-maps-ready.js';
-import { formattaEttariIt } from '../../../shared/js/formato-quantita.js';
+import { formattaEttariIt, formatHaIt, formatEuroIt, formatDecimaleIt } from '../../../shared/js/formato-quantita.js';
 
 try {
     await window.GFVStandaloneReady;
@@ -243,13 +243,13 @@ async function loadDatiLavoroPotaturaFrutteto(lavoroId) {
     let html = '';
     if (Object.keys(operaiMap).length > 0) {
         html += '<h4 style="margin-top:15px;margin-bottom:10px;">Operai coinvolti</h4><table><thead><tr><th>Nome</th><th>Ore</th></tr></thead><tbody>';
-        Object.values(operaiMap).forEach(op => { html += '<tr><td>' + (op.nome || '') + '</td><td>' + (op.oreTotali || 0).toFixed(2) + 'h</td></tr>'; });
+        Object.values(operaiMap).forEach(op => { html += '<tr><td>' + (op.nome || '') + '</td><td>' + formatDecimaleIt(op.oreTotali || 0, 2) + 'h</td></tr>'; });
         html += '</tbody></table>';
     }
     const macchineList = Object.values(macchineMap);
     if (macchineList.length > 0) {
         html += '<h4 style="margin-top:15px;margin-bottom:10px;">Macchine utilizzate</h4><table><thead><tr><th>Tipo</th><th>Nome</th><th>Ore</th></tr></thead><tbody>';
-        macchineList.forEach(m => { html += '<tr><td>' + (m.tipo || '') + '</td><td>' + (m.nome || '') + '</td><td>' + (m.oreTotali || 0).toFixed(2) + 'h</td></tr>'; });
+        macchineList.forEach(m => { html += '<tr><td>' + (m.tipo || '') + '</td><td>' + (m.nome || '') + '</td><td>' + formatDecimaleIt(m.oreTotali || 0, 2) + 'h</td></tr>'; });
         html += '</tbody></table>';
     }
     const container = document.getElementById('dati-lavoro-tabelle');
@@ -287,7 +287,7 @@ function aggiornaTotaleOreOperaiPotatura() {
         if (inp) tot += parseFloat(inp.value) || 0;
     });
     const totEl = document.getElementById('totale-ore-operai-potatura');
-    if (totEl) totEl.textContent = tot.toFixed(1);
+    if (totEl) totEl.textContent = formatDecimaleIt(tot, 1);
     if (footer) footer.style.display = righe.length > 0 ? 'table-footer-group' : 'none';
 }
 
@@ -313,7 +313,7 @@ function popolaTabellaMacchinePotatura(macchineData) {
     tbody.innerHTML = '';
     (macchineData || []).forEach(m => {
         const tr = document.createElement('tr');
-        tr.innerHTML = '<td>' + (m.tipo || '-') + '</td><td>' + (m.nome || '-') + '</td><td>' + (m.ore !== undefined ? Number(m.ore).toFixed(2) : '-') + '</td>';
+        tr.innerHTML = '<td>' + (m.tipo || '-') + '</td><td>' + (m.nome || '-') + '</td><td>' + (m.ore !== undefined ? formatDecimaleIt(m.ore, 2) : '-') + '</td>';
         tbody.appendChild(tr);
     });
 }
@@ -474,7 +474,7 @@ async function loadPotature() {
             const fruttetoNome = frutteti.find(f => f.id === p.fruttetoId);
             const fruttetoLabel = fruttetoNome ? (fruttetoNome.specie || fruttetoNome.varieta || fruttetoNome.nome || p.fruttetoId) : p.fruttetoId || '-';
             const tipoLabel = tipoLabels[p.tipoDisplay] || p.tipoDisplay || '-';
-            const costo = (p.costoDisplay != null && p.costoDisplay !== '') ? Number(p.costoDisplay).toFixed(2) : '-';
+            const costo = (p.costoDisplay != null && p.costoDisplay !== '') ? formatEuroIt(p.costoDisplay) : '-';
             let lavoroCell = '-';
             if (p.lavoroId) {
                 lavoroCell = `<a href="${gestioneLavoriUrl}?lavoroId=${encodeURIComponent(p.lavoroId)}" target="_blank" class="link-lavoro">🔗 Vedi Lavoro</a>`;
@@ -1054,7 +1054,7 @@ function updatePianteFromSuperficieFrutteto() {
     if (densita != null && densita > 0) {
         const piante = Math.round(areaHa * densita);
         pianteInput.value = piante > 0 ? piante : '';
-        calcolateSpan.textContent = piante + ' (da superficie ' + areaHa.toFixed(2) + ' ha × ' + densita + ' piante/ha)';
+        calcolateSpan.textContent = piante + ' (da superficie ' + formatHaIt(areaHa) + ' ha × ' + densita + ' piante/ha)';
         infoBox.style.display = 'block';
     } else {
         calcolateSpan.textContent = '-';

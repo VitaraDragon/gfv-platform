@@ -297,6 +297,7 @@
         import { groupClientiVignetoPiano, buildVignetoDetectionContext } from '../services/piano-stagione-utils.js';
         import { getBilancioVmAnno } from '../services/bilancio-vm-service.js';
         import { getAnnoStagioneCorrente } from '../config/vm-constants.js';
+        import { formatHaIt } from '../../../shared/js/formato-quantita.js';
 
         function renderClientiVigneto(clienti, anno) {
             const list = document.getElementById('clienti-piano-list');
@@ -310,7 +311,7 @@
             list.innerHTML = clienti.map((c) => {
                 const href = 'piano-stagione-standalone.html?clienteId=' + encodeURIComponent(c.clienteId);
                 const badge = c.inPiano
-                    ? c.terreniInPiano + '/' + c.terreniVigneto + ' in piano · ' + c.ettariInPiano.toFixed(2) + ' ha'
+                    ? c.terreniInPiano + '/' + c.terreniVigneto + ' in piano · ' + formatHaIt(c.ettariInPiano) + ' ha'
                     : '0/' + c.terreniVigneto + ' in piano';
                 const badgeClass = c.inPiano ? 'cliente-piano-badge active' : 'cliente-piano-badge';
                 return '<a href="' + href + '" class="cliente-piano-row">' +
@@ -333,8 +334,8 @@
 
             document.getElementById('kpi-clienti-piano').textContent = String(k.clientiInPiano);
             document.getElementById('kpi-completamento').textContent = k.percentualeCompletata + '%';
-            document.getElementById('kpi-ha-residui').textContent = k.ettariResidui.toFixed(2);
-            document.getElementById('kpi-ha-vendemmiati').textContent = k.ettariVendemmiati.toFixed(2);
+            document.getElementById('kpi-ha-residui').textContent = formatHaIt(k.ettariResidui);
+            document.getElementById('kpi-ha-vendemmiati').textContent = formatHaIt(k.ettariVendemmiati);
             document.getElementById('kpi-ricavi').textContent = fmtEuro(bilancio.ricavi);
             renderClientiVigneto(clienti, anno);
         }

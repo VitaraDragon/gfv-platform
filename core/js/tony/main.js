@@ -4,6 +4,7 @@
  */
 
 import { tonyDebugLog } from './debug.js';
+import { formatDecimaleIt } from '../../../shared/js/formato-quantita.js';
 import { injectWidget, formatTonyChatHtml } from './ui.js';
 import { initTonyVoice } from './voice.js';
 import { TONY_PAGE_MAP, TONY_LABEL_MAP, resolveTarget, getUrlForTarget, isTonyMainDashboardPath, isTonyMainDashboardNavRequest, isTonyMeteoModulePath, cleanTextFromJsonResidue, normalizeTonyTextWhitespace, applyItalianVoiceQuestionPunctuation, normalizeItalianSttTranscript, collapseDuplicateVoiceTranscript, scoreItalianSttLexicon, extractTonyResponseFromString, normalizeTonyCommand, resolveTonyUserVisibleText, dropStaleJobCarryover, matchSegnaOraTimeRangeFromBlob, matchSegnaOraSingleTimeFromBlob, matchSegnaOraExplicitEndTimeFromBlob, matchSegnaOraBareHourFromBlob, matchSegnaOraTimeRangeFromUserTexts, collectSegnaOraAlleTimesFromUserTexts, matchSegnaOraIncompleteDallePausaFromBlob, normalizeSegnaOraSttBlob, isSegnaOraUntrustedPartialStart, repairSegnaOraVoiceTranscript, isTonySegnaOreIntent, TONY_MANODOPERA_SEGNA_ORE_MANAGER_TEXT, rewriteDiarioNavSpeechForGestioneLavori, alignApriPaginaSpeechToTarget } from './engine.js';
@@ -6732,7 +6733,7 @@ if (typeof window !== 'undefined') {
                         setTimeout(function() {
                             var total = computeSumFromContext();
                             if (total == null) total = computeSumFromTable();
-                            var totalStr = (total != null && !isNaN(total)) ? total.toFixed(2).replace('.', ',') : '0,00';
+                            var totalStr = (total != null && !isNaN(total)) ? formatDecimaleIt(total, 2) : '0,00';
                             var msg = messageTemplate.replace(/__TOTAL__/g, totalStr);
                             if (typeof showMessageInChat === 'function') showMessageInChat(msg, 'tony');
                             if (window.Tony && typeof window.Tony.speak === 'function') window.Tony.speak(msg);

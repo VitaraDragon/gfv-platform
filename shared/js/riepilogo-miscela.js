@@ -104,7 +104,7 @@ export function htmlRiepilogoMiscela(miscela, opzioni = {}) {
     const dose = p.doseHa != null ? testoIt(p.doseHa) + (p.unita ? ' ' + unitaDoseHa(p.unita) : '') : '';
     const tot = quantitaConUnita(p.quantita, p.unita);
     const metaParts = [];
-    if (dose) metaParts.push('Dose scelta: ' + esc(dose));
+    if (dose) metaParts.push('Dose per ettaro: ' + esc(dose));
     if (conc) metaParts.push('Concentrazione: ' + esc(conc.testo));
     return '<li class="gfv-totale-campo-riga">'
       + '<div class="gfv-totale-campo-nome">' + esc(p.nome) + '</div>'
