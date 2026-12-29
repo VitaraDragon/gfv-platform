@@ -450,7 +450,7 @@ import { getAuthInstance, getDb, onAuthStateChanged, getDoc, doc } from '../../.
                     return rl.includes('manager') || rl.includes('amministratore');
                 });
                 if (!isManager) {
-                    showAlert('Solo Manager o Amministratore possono accedere all\'archivio documenti.', 'error');
+                    showAlert('Solo Titolare o Amministratore possono accedere all\'archivio documenti.', 'error');
                     setTimeout(function () { window.location.href = '../../../core/dashboard-standalone.html'; }, 2000);
                     return;
                 }

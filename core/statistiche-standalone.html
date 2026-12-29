@@ -1151,7 +1151,7 @@
             formattaDataScadenza as formattaDataScadenzaUtil
         } from './js/statistiche-utils.js';
         import { formatIntervalloDateIt } from './js/date-format-it.js';
-        import { formattaEttariIt } from '../shared/js/formato-quantita.js';
+        import { formattaEttariIt, formatEuroIt, formattaQuantitaIt } from '../shared/js/formato-quantita.js';
 
         import {
             getTenantId as getTenantIdModule,
@@ -1658,6 +1658,7 @@
                 return;
             }
 
+            let initAppEarly = null;
             try {
                 // Carica dati utente e tenant
                 const userDoc = await getDoc(doc(db, 'users', user.uid));
@@ -1686,6 +1687,8 @@
                     } catch (error) {
                         console.warn('Impossibile impostare Firebase instances nel servizio:', error);
                     }
+
+                    initAppEarly = initAppWrapper();
                     
                     // Verifica modulo Parco Macchine
                     try {
@@ -1805,8 +1808,8 @@
                 document.getElementById('user-name').textContent = user.email || 'Utente';
             }
 
-            // Inizializza app
-            await initAppWrapper();
+            // Inizializza app in parallelo ai moduli
+            await Promise.allSettled([initAppEarly || initAppWrapper()]);
 
             const embedParam = new URLSearchParams(window.location.search || '').get('embed');
             if (embedParam === 'field') {
@@ -2335,8 +2338,8 @@
                 document.getElementById('stat-superficie-totale').textContent = formattaEttariIt(superficieTotale);
                 document.getElementById('stat-superficie-proprieta').textContent = formattaEttariIt(superficieProprieta);
                 document.getElementById('stat-superficie-affitto').textContent = formattaEttariIt(superficieAffitto);
-                document.getElementById('stat-canone-mensile').textContent = canoneMensileTotale > 0 ? `€${canoneMensileTotale.toFixed(2)}` : '-';
-                document.getElementById('stat-canone-annuo').textContent = canoneAnnuoTotale > 0 ? `€${canoneAnnuoTotale.toFixed(2)}` : '-';
+                document.getElementById('stat-canone-mensile').textContent = canoneMensileTotale > 0 ? `€${formatEuroIt(canoneMensileTotale)}` : '-';
+                document.getElementById('stat-canone-annuo').textContent = canoneAnnuoTotale > 0 ? `€${formatEuroIt(canoneAnnuoTotale)}` : '-';
                 
                 // Aggiorna grafici
                 updateChartDistribuzioneTerreniWrapper(terreniProprieta, terreniAffitto);
@@ -2379,7 +2382,7 @@
                                 </div>
                                 ${affitto.canoneAffitto ? `
                                     <div style="font-size: 12px; color: #666;">
-                                        <strong>Canone:</strong> €${affitto.canoneAffitto.toFixed(2)}/mese
+                                        <strong>Canone:</strong> €${formatEuroIt(affitto.canoneAffitto)}/mese
                                     </div>
                                 ` : ''}
                             </div>
@@ -2421,8 +2424,8 @@
                             callbacks: {
                                 label: function(context) {
                                     const total = context.dataset.data.reduce((a, b) => a + b, 0);
-                                    const percentage = total > 0 ? ((context.parsed / total) * 100).toFixed(1) : 0;
-                                    return `${context.label}: ${context.parsed} (${percentage}%)`;
+                                    const percentage = total > 0 ? ((context.parsed / total) * 100) : 0;
+                                    return `${context.label}: ${context.parsed} (${formattaQuantitaIt(percentage, 1) || '0'}%)`;
                                 }
                             }
                         }

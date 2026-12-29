@@ -1001,11 +1001,6 @@ export async function loadAttivita(
         filteredAttivita.length = 0;
         filteredAttivita.push(...attivita);
         
-        // Libera automaticamente macchine di attività del giorno precedente senza "ora fine"
-        if (hasParcoMacchineModule && liberaMacchineCallback) {
-            await liberaMacchineCallback(attivita, tenantId, db, hasParcoMacchineModule);
-        }
-        
         // NON chiamare renderAttivitaCallback qui - deve essere chiamata DOPO che loadMacchine() è completata
         // renderAttivitaCallback verrà chiamata dall'esterno dopo Promise.all()
     } catch (error) {

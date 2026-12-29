@@ -10,7 +10,7 @@ import {
     nomeTerrenoPerStorico
 } from '../../shared/js/terreno-archivio.js';
 import { formatIntervalloDateIt } from './date-format-it.js';
-import { formattaEttariIt } from '../../shared/js/formato-quantita.js';
+import { formattaEttariIt, formatEuroIt, formatDecimaleIt } from '../../shared/js/formato-quantita.js';
 import { fetchLavoriWithOreOperai } from '../services/manodopera-lavori-ore-loader.js';
 import {
     mergeDiarioEOreValidate,
@@ -207,7 +207,18 @@ function setMacchineKpiLoading() {
         });
 }
 
-function setPanoramicaKpiLoading() {
+function aggiornaSottotitoliPeriodoPanoramica(dataDa, dataA) {
+    const periodoText = formatPeriodoFiltroText(dataDa, dataA);
+    const metricOreSubtitle = document.getElementById('metric-ore-subtitle');
+    const metricAttivitaSubtitle = document.getElementById('metric-attivita-subtitle');
+    const metricOreMeseSubtitle = document.getElementById('metric-ore-mese-subtitle');
+    if (metricOreSubtitle) metricOreSubtitle.textContent = periodoText;
+    if (metricAttivitaSubtitle) metricAttivitaSubtitle.textContent = periodoText;
+    if (metricOreMeseSubtitle) metricOreMeseSubtitle.textContent = periodoText;
+}
+
+function setPanoramicaKpiLoading(dataDa, dataA) {
+    aggiornaSottotitoliPeriodoPanoramica(dataDa || '', dataA || '');
     ['metric-terreni', 'metric-ore', 'metric-attivita', 'metric-ore-mese']
         .forEach((id) => {
             const el = document.getElementById(id);
@@ -973,10 +984,10 @@ export async function loadStatistiche(currentTenantId, dependencies, callbacks, 
     const seq = ++_loadStatisticheSeq;
     try {
         resetStatisticheIndexWarning();
-        setPanoramicaKpiLoading();
+        const { dataDa = '', dataA = '' } = utils.getPeriodoIso?.() || {};
+        setPanoramicaKpiLoading(dataDa, dataA);
 
         // Ottieni filtri
-        const { dataDa = '', dataA = '' } = utils.getPeriodoIso?.() || {};
         const terrenoId = document.getElementById('filter-terreno')?.value || '';
         const tipoLavoro = document.getElementById('filter-tipo-lavoro')?.value || '';
 
@@ -1021,15 +1032,7 @@ export async function loadStatistiche(currentTenantId, dependencies, callbacks, 
         const mediaOreMese = orePerMese && orePerMese.length > 0 ? (totaleOre / orePerMese.length).toFixed(1) : 0;
         if (metricOreMese) metricOreMese.textContent = utils.formatOre(parseFloat(mediaOreMese));
 
-        // Aggiorna sottotitoli (gg/mm/aaaa; i filtri restano YYYY-MM-DD)
-        const periodoText = formatPeriodoFiltroText(dataDa, dataA);
-        const metricOreSubtitle = document.getElementById('metric-ore-subtitle');
-        const metricAttivitaSubtitle = document.getElementById('metric-attivita-subtitle');
-        const metricOreMeseSubtitle = document.getElementById('metric-ore-mese-subtitle');
-        
-        if (metricOreSubtitle) metricOreSubtitle.textContent = periodoText;
-        if (metricAttivitaSubtitle) metricAttivitaSubtitle.textContent = periodoText;
-        if (metricOreMeseSubtitle) metricOreMeseSubtitle.textContent = periodoText;
+        aggiornaSottotitoliPeriodoPanoramica(dataDa, dataA);
 
         // Aggiorna grafici (isolati: un fallimento non blocca il resto né le Macchine)
         safeUpdateChart(
@@ -1125,8 +1128,8 @@ export async function loadStatisticheTerreni(currentTenantId, dependencies, getA
         if (statSuperficieTotale) statSuperficieTotale.textContent = formattaEttariIt(superficieTotale);
         if (statSuperficieProprieta) statSuperficieProprieta.textContent = formattaEttariIt(superficieProprieta);
         if (statSuperficieAffitto) statSuperficieAffitto.textContent = formattaEttariIt(superficieAffitto);
-        if (statCanoneMensile) statCanoneMensile.textContent = canoneMensileTotale > 0 ? `€${canoneMensileTotale.toFixed(2)}` : '-';
-        if (statCanoneAnnuo) statCanoneAnnuo.textContent = canoneAnnuoTotale > 0 ? `€${canoneAnnuoTotale.toFixed(2)}` : '-';
+        if (statCanoneMensile) statCanoneMensile.textContent = canoneMensileTotale > 0 ? `€${formatEuroIt(canoneMensileTotale)}` : '-';
+        if (statCanoneAnnuo) statCanoneAnnuo.textContent = canoneAnnuoTotale > 0 ? `€${formatEuroIt(canoneAnnuoTotale)}` : '-';
         
         // Aggiorna grafici
         if (updateChartDistribuzioneTerreniCallback) {
@@ -1174,7 +1177,7 @@ export async function loadStatisticheTerreni(currentTenantId, dependencies, getA
                             </div>
                             ${affitto.canoneAffitto ? `
                                 <div style="font-size: 12px; color: #666;">
-                                    <strong>Canone:</strong> €${affitto.canoneAffitto.toFixed(2)}/mese
+                                    <strong>Canone:</strong> €${formatEuroIt(affitto.canoneAffitto)}/mese
                                 </div>
                             ` : ''}
                         </div>

@@ -11,6 +11,7 @@ import { resolveEffectiveModules } from '../../../core/utils/module-access-resol
 import { richiediModulo } from '../../../core/js/module-page-guard.js';
 import { createPianificazione, getPianificazione, updatePianificazione } from '../services/pianificazione-impianto-service.js';
 import { ensureGoogleMapsReady } from '../../../shared/js/google-maps-ready.js';
+import { formatHaIt, formatDecimaleIt } from '../../../shared/js/formato-quantita.js';
 
 try {
     await window.GFVStandaloneReady;
@@ -989,7 +990,7 @@ function disegnaCarraiePerimetrali(terrenoCoords, larghezzaA, larghezzaB, larghe
     quattroLatiLunghi.forEach((lato, idx) => {
         const labelEl = document.getElementById(labels[idx]);
         if (labelEl) {
-            labelEl.textContent = `Lato ${lato.index}: ${lato.lunghezza.toFixed(1)}m`;
+            labelEl.textContent = `Lato ${lato.index}: ${formatDecimaleIt(lato.lunghezza, 1)}m`;
         }
     });
     
@@ -1282,7 +1283,7 @@ function popolaListaCarraie(carraiePoligoni, tuttiLatiInfo) {
             ? '<span style="background: #FF9800; color: white; padding: 2px 6px; border-radius: 3px; font-size: 10px; font-weight: bold; margin-right: 6px;">PRINCIPALE</span>'
             : '<span style="background: #2196F3; color: white; padding: 2px 6px; border-radius: 3px; font-size: 10px; font-weight: bold; margin-right: 6px;">LATERALE</span>';
         
-        label.innerHTML = `${badge}${carraia.nome} - Lato ${carraia.index} (${lato.lunghezza.toFixed(1)}m) - Larghezza: ${larghezza.toFixed(1)}m`;
+        label.innerHTML = `${badge}${carraia.nome} - Lato ${carraia.index} (${formatDecimaleIt(lato.lunghezza, 1)}m) - Larghezza: ${formatDecimaleIt(larghezza, 1)}m`;
         
         div.appendChild(checkbox);
         div.appendChild(label);
@@ -1966,7 +1967,7 @@ function updateCalcoli() {
     
     // Superficie lorda (dal terreno)
     const superficieLorda = currentTerreno.superficie || 0;
-    document.getElementById('calcSuperficieLorda').textContent = `${superficieLorda.toFixed(2)} ha`;
+    document.getElementById('calcSuperficieLorda').textContent = `${formatHaIt(superficieLorda)} ha`;
     
     // Numero file (dal reticolato disegnato)
     const numeroFile = reticolatoLines.length;
@@ -2051,11 +2052,11 @@ function updateCalcoli() {
             superficieCarraie = (perimetroMetri * mediaLarghezza) / 10000;
         }
     }
-    document.getElementById('calcSuperficieCarraie').textContent = `${superficieCarraie.toFixed(2)} ha`;
+    document.getElementById('calcSuperficieCarraie').textContent = `${formatHaIt(superficieCarraie)} ha`;
     
     // Superficie netta = lorda - carraie
     const superficieNetta = Math.max(0, superficieLorda - superficieCarraie);
-    document.getElementById('calcSuperficieNetta').textContent = `${superficieNetta.toFixed(2)} ha`;
+    document.getElementById('calcSuperficieNetta').textContent = `${formatHaIt(superficieNetta)} ha`;
     
     // Calcola numero unità totali
     let numeroUnitaTotale = 0;
@@ -2073,7 +2074,7 @@ function updateCalcoli() {
     
     // Densità effettiva (unità/ha basata su superficie netta)
     const densitaEffettiva = superficieNetta > 0 ? (numeroUnitaTotale / superficieNetta) : 0;
-    document.getElementById('calcDensitaEffettiva').textContent = `${densitaEffettiva.toFixed(0)} unità/ha`;
+    document.getElementById('calcDensitaEffettiva').textContent = `${formatDecimaleIt(densitaEffettiva, 0)} unità/ha`;
 }
 
 // Handler salva pianificazione

@@ -20,6 +20,7 @@ import {
   testoAppezzamentoCopreTerreni,
   isAzioneAbbina
 } from '../services/pcg-import/index.js';
+import { formatDecimaleIt } from '../../shared/js/formato-quantita.js';
 
 let state = {
   proposte: [],
@@ -262,7 +263,7 @@ function renderRows(deps) {
             </div>
             <div class="pcg-row-meta">
               ${escapeHtml(testoColturaAnteprimaPcg(p))}
-              · ${(Number(p.superficieGrafica) || 0).toFixed(4)} ha
+              · ${formatDecimaleIt(Number(p.superficieGrafica) || 0, 4)} ha
               ${p.comuneCatastale ? ` · ${escapeHtml(String(p.comuneCatastale))}` : ''}
               ${p.foglio != null ? ` · fg. ${escapeHtml(formatCatasto(p.foglio))}` : ''}
               ${p.particella != null ? ` part. ${escapeHtml(formatCatasto(p.particella))}` : ''}

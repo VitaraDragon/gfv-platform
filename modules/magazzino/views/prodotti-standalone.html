@@ -391,7 +391,7 @@ import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, doc, g
                 const ruoli = userData.ruoli || [];
                 const isManager = ruoli.some(r => ((r || '').toLowerCase()).includes('manager') || ((r || '').toLowerCase()).includes('amministratore'));
                 if (!isManager) {
-                    showAlert('Solo Manager o Amministratore.', 'error');
+                    showAlert('Solo Titolare o Amministratore.', 'error');
                     setTimeout(() => { window.location.href = '../../../core/dashboard-standalone.html'; }, 2000);
                     return;
                 }

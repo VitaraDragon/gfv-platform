@@ -4,6 +4,7 @@
  */
 
 import { showAlert, escapeHtml } from './gestione-lavori-utils.js';
+import { formatIsoDateToItalianShort } from '../../js/date-format-it.js';
 import { ASSENZA_TIPI, toGiornoKey } from '../../config/manodopera-assenze-config.js';
 import {
   getAssenza,
@@ -113,7 +114,7 @@ export async function refreshAssenzeSegnalateBanner() {
       .map((a) => {
         const nome = escapeHtml(nomeOperaioFromList(a.operaioId));
         const tipo = escapeHtml(a.tipoLabel || a.tipo || '');
-        const giorno = escapeHtml(a.dataInizioGiorno || '');
+        const giorno = escapeHtml(formatIsoDateToItalianShort(a.dataInizioGiorno || '') || a.dataInizioGiorno || '');
         const nota = a.nota ? ` · ${escapeHtml(a.nota)}` : '';
         const inStandby = a.lavoriInStandby || [];
         let azione = '';

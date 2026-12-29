@@ -650,6 +650,7 @@
     <script type="module" src="../js/standalone-bootstrap.js" data-config-base="../"></script>
     <script type="module">
         import { formatDateTimeItalianReadable } from '../js/date-format-it.js';
+        import { formatEuroIt } from '../../shared/js/formato-quantita.js';
         import { getCurrentPositionGeo, geolocationErrorMessage } from '../js/geo-capture.js';
         import { showAlert, escapeHtml } from '../js/gfv-page-utils.js';
         import { resolveAuthUser, loginPageUrl } from '../js/simulator-standalone-page.js';
@@ -1720,7 +1721,7 @@
                         };
 
                         const script = document.createElement('script');
-                        script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=geometry&loading=async&callback=initProblemaMapCallback`;
+                        script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=geometry&loading=async&language=it&region=IT&callback=initProblemaMapCallback`;
                         script.async = true;
                         script.defer = true;
                         
@@ -2108,7 +2109,7 @@
                                 ${chiaveStato === 'risolto' ? `
                                     <div><strong>${t('guasto.resolvedLabel', linguaGuasto())}</strong> ${formatDateTimeItalianReadable(guasto.risoltoIl) || '—'}</div>
                                     <div><strong>${t('guasto.notesLabel', linguaGuasto())}</strong> ${guasto.noteRisoluzione || '-'}</div>
-                                    ${guasto.costoRiparazione ? `<div><strong>${t('guasto.costLabel', linguaGuasto())}</strong> €${Number(guasto.costoRiparazione).toFixed(2)}</div>` : ''}
+                                    ${guasto.costoRiparazione ? `<div><strong>${t('guasto.costLabel', linguaGuasto())}</strong> €${formatEuroIt(guasto.costoRiparazione)}</div>` : ''}
                                 ` : ''}
                                 ${chiaveStato === 'annullato' ? `
                                     <div><strong>${t('guasto.cancelledOn', linguaGuasto())}</strong> ${formatDateTimeItalianReadable(guasto.annullatoIl) || '—'}</div>
@@ -2698,6 +2699,13 @@
             };
 
         }
+
+        window.addEventListener('pagehide', function () {
+            if (guastiUnsubscribe) {
+                guastiUnsubscribe();
+                guastiUnsubscribe = null;
+            }
+        });
 
         initApp();
     </script>

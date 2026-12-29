@@ -4,6 +4,7 @@
  */
 
 import { formatIsoDateToItalianLong } from '../../../core/js/date-format-it.js';
+import { formatDecimaleIt, formatHaIt } from '../../../shared/js/formato-quantita.js';
 import { getAllAttivita } from '../../../core/services/attivita-service.js';
 import { getAllLavori } from '../../../core/services/lavori-service.js';
 import { SEMINATIVO_HUB_CARDS } from '../config/seminativo-hub.js';
@@ -53,7 +54,7 @@ function formatData(iso) {
 
 function formatNumero(value) {
   if (value == null || value === '' || Number.isNaN(Number(value))) return '—';
-  return Number(value).toFixed(2);
+  return formatDecimaleIt(value, 2);
 }
 
 function paintBody(tableId, colspan, rowsHtml, emptyText) {
@@ -106,7 +107,7 @@ export function paintSeminativoHub(panoramica, elenchi = {}) {
   };
   set('panoramica-title', 'Panoramica ' + p.campagna);
   set('stat-campagne', String(p.campagneAperte));
-  set('stat-ettari', Number(p.ettari).toFixed(2));
+  set('stat-ettari', formatHaIt(p.ettari));
   set('stat-semine', String(p.semine));
   set('stat-raccolte', String(p.raccolte));
   paintRaccolte(raccolte);

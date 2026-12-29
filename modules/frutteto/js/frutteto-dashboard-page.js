@@ -6,6 +6,7 @@
  */
 
 import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-it.js';
+import { formatDecimaleIt, formatEuroIt } from '../../../shared/js/formato-quantita.js';
 import { resolveEffectiveModules } from '../../../core/utils/module-access-resolver.js';
 import { richiediModulo } from '../../../core/js/module-page-guard.js';
 import { resolvePath } from '../../../core/js/gfv-path.js';
@@ -104,7 +105,7 @@ async function initDashboard() {
                 const mesi = Object.keys(statistiche.produzionePerMese).sort();
                 const ultimoMese = mesi[mesi.length - 1];
                 const produzioneUltimoMese = statistiche.produzionePerMese[ultimoMese];
-                statProduzioneSubEl.textContent = `Ultimo mese: ${produzioneUltimoMese.toFixed(0)} kg`;
+                statProduzioneSubEl.textContent = `Ultimo mese: ${formatDecimaleIt(produzioneUltimoMese, 0)} kg`;
             } else {
                 statProduzioneSubEl.textContent = currentAnno ? `Anno ${currentAnno}` : '';
             }
@@ -124,7 +125,7 @@ async function initDashboard() {
                 const mesi = Object.keys(statistiche.spesePerMese).sort();
                 const ultimoMese = mesi[mesi.length - 1];
                 const speseUltimoMese = statistiche.spesePerMese[ultimoMese];
-                statSpeseSubEl.textContent = `Ultimo mese: ${speseUltimoMese.toFixed(2)} €`;
+                statSpeseSubEl.textContent = `Ultimo mese: ${formatEuroIt(speseUltimoMese)} €`;
             } else {
                 statSpeseSubEl.textContent = '';
             }

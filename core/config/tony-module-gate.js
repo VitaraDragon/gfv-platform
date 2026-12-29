@@ -196,7 +196,7 @@ var TARGET_REQUIRES_MANAGER_OR_ADMIN = {
 };
 
 export var TESTO_HUB_TRATTAMENTI_TONY_RISERVATO =
-  'Il registro trattamenti è riservato a manager e amministratore.';
+  'Il registro trattamenti è riservato al titolare e all\'amministratore.';
 
 export function isHubTrattamentiApriPaginaTarget(rawTarget) {
   var t = normalizeTargetKey(rawTarget);

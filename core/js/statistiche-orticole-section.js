@@ -90,6 +90,10 @@ export async function renderOrticoleBlocco(tenantId, annoOPeriodo, dependencies,
   section.style.display = 'block';
   const loadingEl = document.getElementById('orticole-blocco-loading');
   if (loadingEl) loadingEl.style.display = 'block';
+  ['kpi-ort-produzione', 'kpi-ort-resa-effettiva', 'kpi-ort-resa-prevista', 'kpi-ort-acqua', 'kpi-ort-n-campagne'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = 'Caricamento…';
+  });
 
   try {
     const data = await loadOrticoleBloccoBundle(tenantId, dependencies);

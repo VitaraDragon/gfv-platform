@@ -4,7 +4,7 @@
  * @module core/services/lavoro-standby-assenza-service
  */
 
-import { serverTimestamp } from './firebase-service.js';
+import { serverTimestamp, deleteField } from './firebase-service.js';
 import { getLavoro, updateLavoro } from './lavori-service.js';
 import {
   LAVORO_STAND_BY_CAUSA_ASSENZA,
@@ -147,7 +147,7 @@ export async function riportaLavoroDaStandbyAssenza(lavoroId, managerId, tenantI
     {
       stato: restore,
       standbyStatoPrecedente: null,
-      standbyCausa: null,
+      standbyCausa: deleteField(),
       standbyAssenzaId: null,
       standbyOperaioId: null,
       standbyDaIl: null,

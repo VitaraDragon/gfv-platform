@@ -90,6 +90,16 @@ export async function renderManodoperaBlocco(tenantId, annoOPeriodo, dependencie
   section.style.display = 'block';
   const loadingEl = document.getElementById('manodopera-blocco-loading');
   if (loadingEl) loadingEl.style.display = 'block';
+  [
+    'kpi-mano-ore-validate',
+    'kpi-mano-ore-da-validare',
+    'kpi-mano-lavori-attivi',
+    'kpi-mano-lavori-completati',
+    'kpi-mano-media-giorno'
+  ].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = 'Caricamento…';
+  });
 
   try {
     const data = await loadManodoperaBloccoBundle(tenantId, dependencies);
@@ -118,7 +128,7 @@ export async function renderManodoperaBlocco(tenantId, annoOPeriodo, dependencie
 
     setText('kpi-mano-ore-validate', formatOre(kpi.oreValidateAnno));
     setText('kpi-mano-ore-da-validare', formatOre(kpi.oreDaValidare));
-    setText('kpi-mano-ore-da-validare-sub', kpi.testoOreDaValidare || 'Totale aziendale (Manager + Capisquadra)');
+    setText('kpi-mano-ore-da-validare-sub', kpi.testoOreDaValidare || 'Totale aziendale (Titolare + Capisquadra)');
     setText('kpi-mano-lavori-attivi', String(kpi.lavoriAttiviAnno));
     setText('kpi-mano-lavori-completati', String(kpi.lavoriCompletatiAnno));
     setText(

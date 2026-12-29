@@ -4,6 +4,7 @@
  */
 
 import { resolvePath } from '../../../core/js/gfv-path.js';
+import { formatEuroIt, formatDecimaleIt } from '../../../shared/js/formato-quantita.js';
 import { resolveEffectiveModules } from '../../../core/utils/module-access-resolver.js';
 import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
 import { publishOrticoleTableData } from './orticole-page-context.js';
@@ -73,11 +74,11 @@ function fillSelect(el, options, placeholder) {
 }
 
 function euro(value) {
-  return value == null || value === '' ? '—' : Number(value).toFixed(2);
+  return value == null || value === '' ? '—' : formatEuroIt(value);
 }
 
 function volume(value) {
-  return value == null || value === '' ? '—' : Number(value).toFixed(2);
+  return value == null || value === '' ? '—' : formatDecimaleIt(value, 2);
 }
 
 function buildTableData(rows) {

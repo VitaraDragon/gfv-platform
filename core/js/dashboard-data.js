@@ -6,6 +6,7 @@
 
 import { query, where, doc, getDoc } from '../services/firebase-service.js';
 import { resolveEffectiveModules } from '../utils/module-access-resolver.js';
+import { formattaEttariIt } from '../../shared/js/formato-quantita.js';
 import { isGuastoAttivo } from '../services/guasto-stati.js';
 import { isTipoFlotta } from '../../modules/parco-macchine/lib/macchine-tipo-utils.js';
 import {
@@ -734,7 +735,7 @@ export async function loadManagerManodoperaStats(dependencies) {
         if (statOre) statOre.textContent = oreFormatted;
         
         // Formatta superficie (in ettari, 2 decimali)
-        if (statSuperficie) statSuperficie.textContent = superficieLavorata.toFixed(2);
+        if (statSuperficie) statSuperficie.textContent = formattaEttariIt(superficieLavorata);
         if (statSquadre) statSquadre.textContent = squadreAttive;
         if (statOperai) statOperai.textContent = operaiOnline;
         
@@ -1533,7 +1534,7 @@ export async function loadLavoriOggiOperaio(userData, dependencies) {
         if (lavoriOggi.length === 0) {
             let message = 'Nessun lavoro assegnato per oggi';
             if (!caposquadraId && lavoriOggi.length === 0) {
-                message = 'Nessun lavoro assegnato. Contatta il manager per essere assegnato a una squadra o per ricevere lavori autonomi.';
+                message = 'Nessun lavoro assegnato. Contatta il titolare per essere assegnato a una squadra o per ricevere lavori autonomi.';
             }
             
             container.innerHTML = `
@@ -1576,7 +1577,7 @@ export async function loadLavoriOggiOperaio(userData, dependencies) {
                     </div>
                 `
                 : lavoro.stato === 'completato_da_approvare'
-                ? '<div style="margin-top: 8px; color: #ffc107; font-size: 12px;">⏳ In attesa approvazione Manager</div>'
+                ? '<div style="margin-top: 8px; color: #ffc107; font-size: 12px;">⏳ In attesa approvazione Titolare</div>'
                 : lavoro.stato === 'completato'
                 ? '<div style="margin-top: 8px; color: #4CAF50; font-size: 12px;">✅ Completato</div>'
                 : '';

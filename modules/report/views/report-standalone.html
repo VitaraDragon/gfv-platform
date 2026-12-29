@@ -324,6 +324,7 @@
     import { hasReportModuleAccess } from '../services/report-service.js';
     import { canAccessStrategicReports } from '../js/report-access.js';
     import { formatRangeIt } from '../js/report-time-range.js';
+    import { formatDecimaleIt } from '../../../shared/js/formato-quantita.js';
     import {
       periodoBounds,
       periodoSerie
@@ -452,7 +453,7 @@
       const d = Number(delta).toLocaleString('it-IT', { maximumFractionDigits: 2 });
       const sign = Number(delta) > 0 ? '+' : '';
       if (deltaPct == null) return sign + d;
-      return sign + d + ' (' + (Number(deltaPct) > 0 ? '+' : '') + Number(deltaPct).toFixed(1) + '%)';
+      return sign + d + ' (' + (Number(deltaPct) > 0 ? '+' : '') + formatDecimaleIt(deltaPct, 1) + '%)';
     }
 
     function destroyCharts() {
@@ -1071,7 +1072,7 @@
         return;
       }
       if (!canAccessStrategicReports(userData)) {
-        showGate('Questa area è riservata a Manager e Amministratore.');
+        showGate('Questa area è riservata al Titolare e all'Amministratore.');
         return;
       }
 

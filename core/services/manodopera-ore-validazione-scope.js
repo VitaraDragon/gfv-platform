@@ -42,10 +42,10 @@ export function assertUtentePuoValidareOra({ oraData, lavoroData, userId, isCapo
         return;
     }
     if (isOraDelCaposquadraSuLavoroSquadra(oraData, lavoroData)) {
-        throw new Error('Le ore del caposquadra sono validate dal manager');
+        throw new Error('Le ore del caposquadra sono validate dal titolare');
     }
     if (isLavoroAutonomo(lavoroData)) {
-        throw new Error('Solo Manager può validare ore di lavori autonomi');
+        throw new Error('Solo il Titolare può validare ore di lavori autonomi');
     }
     if (isLavoroSquadra(lavoroData)) {
         throw new Error('Non sei il caposquadra assegnato a questo lavoro');
@@ -255,7 +255,7 @@ export function testoOreInAttesaCapisquadraManager(riparto) {
 export function testoOreDaValidareAziendali(riparto) {
     const totale = Number(riparto && riparto.oreTotaliAziendali) || 0;
     const attesa = Number(riparto && riparto.oreInAttesaCapisquadra) || 0;
-    const base = 'Totale aziendale (Manager + Capisquadra)';
+    const base = 'Totale aziendale (Titolare + Capisquadra)';
     if (!(attesa > 0)) return base;
     const manager = Number(riparto && riparto.oreCodaManager);
     const parteManager = Number.isFinite(manager) ? manager : Math.max(0, totale - attesa);

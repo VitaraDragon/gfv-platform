@@ -2979,7 +2979,7 @@ export async function salvaLavoroCorpo(
                 }
             }
             
-            const statiCheLiberanoMacchine = ['completato', 'completato_da_approvare', 'annullato', 'in_standby'];
+            const statiCheLiberanoMacchine = ['completato', 'completato_da_approvare', 'annullato', 'in_standby', 'sospeso', 'rinviato'];
             const statiCheRiservanoMacchine = ['assegnato', 'in_corso', 'da_pianificare'];
             const lavoroRiservaMacchine = statiCheRiservanoMacchine.includes(nuovoStato);
 

@@ -55,7 +55,8 @@ describe('Tony voice — normalizzazione italiano TTS', () => {
   it('non tocca 11, 21, decimali, orari e date con barra', () => {
     expect(pulisciTestoPerVoce('Ci sono 11 trattori.')).toContain('11 trattori');
     expect(pulisciTestoPerVoce('Ci sono 21 ettari.')).toContain('21 ettari');
-    expect(pulisciTestoPerVoce('Sono 1,5 ettari.')).toContain('1,5 ettari');
+    expect(pulisciTestoPerVoce('Sono 1,5 ettari.')).toContain('1 virgola 5 ettari');
+    expect(pulisciTestoPerVoce('163,96 kg')).toMatch(/163 virgola 96 chilogrammi/);
     expect(pulisciTestoPerVoce('Dalle 1:30 alle 3.')).toContain('1:30');
     expect(pulisciTestoPerVoce('Il 1/10/2026.')).toContain('1/10/2026');
   });

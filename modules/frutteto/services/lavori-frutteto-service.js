@@ -21,6 +21,7 @@ import {
 } from '../../../core/services/firebase-service.js';
 import { costoOreMacchinaAllaData, normalizzaDataIso, tariffaMacchinaAllaData } from '../../../core/services/tariffa-macchina.js';
 import { costoOreMacchinaConVoce, resolveMezzoOreMacchina } from '../../report/services/report-macchine-shared.js';
+import { formatEuroIt } from '../../../shared/js/formato-quantita.js';
 
 /**
  * Normalizza tipo lavoro per mappatura (lowercase, rimuovi spazi)
@@ -255,7 +256,7 @@ async function aggregaSpeseFruttetoPeriodoImpl(fruttetoId, start, end, opts = {}
       if (!importo || !(Number(importo) > 0)) return;
       if (!giornoIso || !/^\d{4}-\d{2}-\d{2}$/.test(giornoIso)) {
         undatedNotes.push(
-          `Voce di costo € ${Number(importo).toFixed(2)} senza data (nel totale KPI, assente dal grafico mensile).`
+          `Voce di costo € ${formatEuroIt(importo)} senza data (nel totale KPI, assente dal grafico mensile).`
         );
         return;
       }

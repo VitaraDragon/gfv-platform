@@ -766,6 +766,7 @@
         // IMPORT MODULI (prima di tutto)
         // ============================================
         import { getNomeVisualizzato } from './js/nome-visualizzato.js';
+        import { formattaEttariIt } from '../shared/js/formato-quantita.js';
         import { 
             waitForConfig as waitForConfigModule,
             getTenantId as getTenantIdModule,
@@ -1423,7 +1424,7 @@
             const script = document.createElement('script');
             script.async = true;
             script.defer = true;
-            script.src = `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}&libraries=geometry&loading=async&callback=initGoogleMaps`;
+            script.src = `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}&libraries=geometry&loading=async&language=it&region=IT&callback=initGoogleMaps`;
             document.head.appendChild(script);
             
             window.initGoogleMaps = function() {
@@ -1829,12 +1830,12 @@
             const area = google.maps.geometry.spherical.computeArea(currentPolygonCoords);
             const areaHectares = area / 10000;
             
-            document.getElementById('calculated-area').textContent = areaHectares.toFixed(2);
+            document.getElementById('calculated-area').textContent = formattaEttariIt(areaHectares);
             
             // Aggiorna SEMPRE il campo superficie con il valore calcolato dalla mappa
             if (areaHectares > 0) {
                 document.getElementById('terreno-superficie').value = areaHectares.toFixed(2);
-                document.getElementById('manual-area').textContent = areaHectares.toFixed(2);
+                document.getElementById('manual-area').textContent = formattaEttariIt(areaHectares);
             }
         }
 

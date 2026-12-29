@@ -9,6 +9,7 @@
 // ============================================
 import { showAlert, escapeHtml } from './gestione-macchine-utils.js';
 import { formatDateTimeItalianReadable } from '../../js/date-format-it.js';
+import { formatEuroIt } from '../../../shared/js/formato-quantita.js';
 import { isTipoFlotta } from '../../../modules/parco-macchine/lib/macchine-tipo-utils.js';
 import { chiaveBadgeStatoGuasto } from '../../services/guasto-stati.js';
 import { ordinaGuastiPerSegnalazione, statoMacchinaMostrato, idMezziCoinvolti } from '../../services/guasto-ripristino.js';
@@ -1167,7 +1168,7 @@ export async function loadStoricoGuasti(macchinaId, tenantId, dependencies, stat
                             <div><strong>Risolto il:</strong> ${escapeHtml(dataRisoluzione || '-')}</div>
                             <div><strong>Risolto da:</strong> ${escapeHtml(risoltoDaNome || 'Sconosciuto')}</div>
                             <div><strong>Note risoluzione:</strong> ${escapeHtml(guasto.noteRisoluzione || '-')}</div>
-                            ${guasto.costoRiparazione ? `<div><strong>Costo riparazione:</strong> €${guasto.costoRiparazione.toFixed(2)}</div>` : ''}
+                            ${guasto.costoRiparazione ? `<div><strong>Costo riparazione:</strong> €${formatEuroIt(guasto.costoRiparazione)}</div>` : ''}
                         </div>
                     ` : ''}
                 </div>

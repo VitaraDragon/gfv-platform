@@ -166,7 +166,7 @@ describe('lavoroSelezionabilePerOre — completato e in attesa', () => {
         });
         expect(esito.ok).toBe(false);
         expect(esito.motivo).toBe(messaggioOreFuoriFinestra(chiuso8.completatoIl));
-        expect(esito.motivo).toBe('Il lavoro è stato completato il 03/10: le ore si possono segnare fino a 7 giorni dopo il completamento e per i giorni lavorati. Chiedi al caposquadra o al manager.');
+        expect(esito.motivo).toBe('Il lavoro è stato completato il 03/10: le ore si possono segnare fino a 7 giorni dopo il completamento e per i giorni lavorati. Chiedi al caposquadra o al titolare.');
     });
 
     it('completatoIl come Date, toDate() e stringa ISO', () => {
@@ -208,7 +208,7 @@ describe('lavoroSelezionabilePerOre — completato e in attesa', () => {
     it('chiusura senza completatoIl: aggiornatoIl di 2 giorni fa è in finestra, 10 giorni fa no', () => {
         const dueGiorniFa = new Date(2026, 9, 9);
         const dieciGiorniFa = new Date(2026, 9, 1);
-        const messaggioMancante = 'Manca la data di completamento: non si possono segnare ore. Chiedi al caposquadra o al manager.';
+        const messaggioMancante = 'Manca la data di completamento: non si possono segnare ore. Chiedi al caposquadra o al titolare.';
         for (const stato of ['completato', 'completato_da_approvare']) {
             const recente = {
                 stato,
