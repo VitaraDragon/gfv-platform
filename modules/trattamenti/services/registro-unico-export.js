@@ -295,7 +295,7 @@ function rigaRegistro(riga, prodotto, nomiOperatori) {
     operatore: etichettaOperatoreExport(riga.operatore, nomiOperatori),
     patentino: patentinoDi(riga),
     macchina: testo(riga.macchinaNome),
-    controlloFunzionale: testo(extra.dataControlloFunzionale),
+    controlloFunzionale: dataExportRegistro(extra.dataControlloFunzionale) || testo(extra.dataControlloFunzionale),
     giorniCarenza: conScheda
       ? carenzaValida(prodotto.giorniCarenzaConfermata != null ? prodotto.giorniCarenzaConfermata : riga.giorniCarenza)
       : '',

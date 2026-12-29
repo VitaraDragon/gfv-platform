@@ -14,6 +14,7 @@ import { tieniImpiantoNellaTendina } from '../../../shared/js/impianto-tendina.j
 import { htmlAzioniRegistro, isRegistroSolaLettura } from '../../../shared/js/storico-sola-lettura.js';
 import { costoOreMacchinaAllaData, tariffaMacchinaAllaData } from '../../../core/services/tariffa-macchina.js';
 import { ensureGoogleMapsReady } from '../../../shared/js/google-maps-ready.js';
+import { formattaEttariIt } from '../../../shared/js/formato-quantita.js';
 
 try {
     await window.GFVStandaloneReady;
@@ -856,7 +857,7 @@ function aggiornaInfoPoligonoPotaturaFrutteto() {
         if (puntiEl) puntiEl.textContent = String(poligonoCoords.length);
         if (poligonoPotaturaPolyFrutteto && google.maps.geometry) {
             const areaMq = google.maps.geometry.spherical.computeArea(poligonoPotaturaPolyFrutteto.getPath());
-            if (supEl) supEl.textContent = (areaMq / 10000).toFixed(2) + ' ha';
+            if (supEl) supEl.textContent = formattaEttariIt(areaMq / 10000) + ' ha';
         } else if (supEl) supEl.textContent = '-';
         if (btnClear) btnClear.style.display = 'inline-block';
         if (btnConferma) btnConferma.style.display = 'inline-block';

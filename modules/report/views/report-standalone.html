@@ -341,6 +341,7 @@
     } from '../services/report-vigneto-service.js';
     import { setReportExportEnabled } from '../js/report-export-gate.js';
     import { readReportChartColors, chartColorsForItems } from '../js/report-chart-colors.js';
+    import { bannerAvvisiTerreni } from '../js/banner-avvisi-terreni.js';
 
     const LOG = '[report-vigneto]';
     const COLORS = readReportChartColors();
@@ -791,11 +792,10 @@
 
     function renderTables(data) {
       const rows = sortRows(data.byVigneto || [], sortState.key, sortState.dir);
-      const avvisi = (data.byVigneto || []).filter((r) => r.avvisoSenzaVendite);
+      const bannerTesto = bannerAvvisiTerreni(data.byVigneto || [], { unitaPlurale: 'vigneti' });
       let banner = '';
-      if (avvisi.length) {
-        banner = `<div class="alert alert-warn" role="status">${escapeHtml(avvisi[0].avvisoSenzaVendite)}
-          ${avvisi.length > 1 ? ' (' + avvisi.length + ' vigneti)' : ''}</div>`;
+      if (bannerTesto) {
+        banner = `<div class="alert alert-warn" role="status">${escapeHtml(bannerTesto)}</div>`;
       }
       if (!rows.length) {
         tablesHost.innerHTML = banner + '<div class="alert alert-info">Nessun vigneto o dati nel periodo.</div>';

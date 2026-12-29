@@ -346,6 +346,7 @@
     } from '../services/report-terreni-service.js';
     import { setReportExportEnabled } from '../js/report-export-gate.js';
     import { readReportChartColors, chartColorsForItems } from '../js/report-chart-colors.js';
+    import { bannerAvvisiTerreni } from '../js/banner-avvisi-terreni.js';
 
     const LOG = '[report-terreni]';
     const COLORS = readReportChartColors();
@@ -861,12 +862,10 @@
 
     function renderTables(data) {
       const rows = sortRows(data.byTerreno || [], sortState.key, sortState.dir);
-      const avvisi = (data.byTerreno || []).filter((r) => r.avviso || r.avvisoSenzaVendite);
+      const bannerTesto = bannerAvvisiTerreni(data.byTerreno || [], { unitaPlurale: 'terreni' });
       let banner = '';
-      if (avvisi.length) {
-        const msg = avvisi[0].avvisoSenzaVendite || avvisi[0].avviso;
-        banner = `<div class="alert alert-warn" role="status">${escapeHtml(msg)}
-          ${avvisi.length > 1 ? ' (' + avvisi.length + ' terreni)' : ''}</div>`;
+      if (bannerTesto) {
+        banner = `<div class="alert alert-warn" role="status">${escapeHtml(bannerTesto)}</div>`;
       }
       if (!rows.length) {
         tablesHost.innerHTML = banner + '<div class="alert alert-info">Nessun terreno o dati nel periodo.</div>';

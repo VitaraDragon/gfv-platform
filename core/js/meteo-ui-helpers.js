@@ -215,7 +215,7 @@ export function formatRainMmShort(rainMm) {
   const v = rainMm != null ? Number(rainMm) : null;
   if (v == null || !Number.isFinite(v) || v <= 0) return '';
   const rounded = Math.round(v * 10) / 10;
-  return `${rounded} mm`;
+  return `${String(rounded).replace('.', ',')} mm`;
 }
 
 /**

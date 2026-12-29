@@ -7,6 +7,7 @@
 import { isTerrenoArchiviato } from '../../shared/js/terreno-archivio.js';
 import { famigliaColtura } from '../../shared/js/coltura-terreno.js';
 import { etichettaCategoriaColtura } from '../../shared/js/etichetta-categoria-coltura.js';
+import { formattaEttariIt } from '../../shared/js/formato-quantita.js';
 
 // ============================================
 // IMPORTS
@@ -697,7 +698,7 @@ export function renderTerreni(terreni, terreniFiltrati, maybeAutoStartTerreniTou
                 const escapedNome = escapeHtml(terreno.nome || 'Senza nome');
                 const escapedColtura = escapeHtml(terreno.coltura || '');
                 const escapedPodere = escapeHtml(terreno.podere || '');
-                const ettariValue = terreno.superficie ? terreno.superficie.toFixed(2) : '0.00';
+                const ettariValue = terreno.superficie ? formattaEttariIt(terreno.superficie) : '0,00';
                 const hasMappa = terreno.polygonCoords && Array.isArray(terreno.polygonCoords) && terreno.polygonCoords.length > 0;
                 const escapedNote = escapeHtml(terreno.note || '');
                 
