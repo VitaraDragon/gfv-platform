@@ -284,6 +284,13 @@ function filterAziendaByModuliAttivi(azienda, moduliAttivi, helpers) {
     out.preventivi = [];
     out.tariffe = [];
     out.terreniClienti = [];
+    if (out.terreniSenzaPerimetro && Array.isArray(out.terreni)) {
+      const nomi = out.terreni
+        .filter((t) => t && t.haPerimetro === false)
+        .map((t) => String((t && t.nome) || "").trim())
+        .filter(Boolean);
+      out.terreniSenzaPerimetro = { totale: nomi.length, nomi };
+    }
   }
 
   if (!hasActiveModule(moduliAttivi, "parcoMacchine")) {

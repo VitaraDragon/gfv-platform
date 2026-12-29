@@ -90,6 +90,12 @@ const {
   STATI_SOSPESI_NOTI,
 } = require("./tony-riepilogo-lavori-ore-giorno");
 const { buildSummarySottoScortaFromProdotti } = require("./tony-giacenze-prodotti");
+const {
+  terrenoConHaPerimetro,
+  buildTerreniSenzaPerimetro,
+  buildTrattamentiRiepilogo,
+  fetchFontiTrattamentiTony,
+} = require("./tony-trattamenti-perimetri-context");
 const { buildSummaryScadenze } = require("./tony-summary-scadenze");
 const { fraseConteggio } = require("./plurale-it");
 const {
@@ -363,6 +369,9 @@ const LAVORI_CAMPI_TONY = [
   "sospensioneCausa",
   "standbyCausa",
   "tipoLavoro",
+  "terrenoId",
+  "terrenoNome",
+  "miscelaPrevista",
 ];
 
 async function getLavoriSospesiAperti(tenantId) {
@@ -554,7 +563,9 @@ function assembleContextAziendaFromParts(parts) {
   }));
 
   const terreniOperativi = (terreniRaw || []).filter((t) => t.stato !== "archiviato");
-  const terreniClienti = terreniOperativi.filter((t) => t.clienteId && t.clienteId !== "");
+  const terreniClienti = terreniOperativi
+    .filter((t) => t.clienteId && t.clienteId !== "")
+    .map((t) => terrenoConHaPerimetro(t));
   const terreni = terreniOperativi
     .filter((t) => !t.clienteId || t.clienteId === "")
     .map(({ clienteId: _, ...rest }) => rest)
@@ -566,8 +577,9 @@ function assembleContextAziendaFromParts(parts) {
       const catId = colturaObj?.categoriaId || null;
       const catObj = (categorie || []).find((c) => c.id === catId);
       const coltura_categoria = catObj?.nome || null;
-      return { ...t, coltura_categoria };
+      return terrenoConHaPerimetro({ ...t, coltura_categoria });
     });
+  const terreniSenzaPerimetro = buildTerreniSenzaPerimetro([].concat(terreni, terreniClienti));
 
   let summaryScadenze = "";
   try {
@@ -587,6 +599,7 @@ function assembleContextAziendaFromParts(parts) {
   return {
     terreni,
     terreniClienti,
+    terreniSenzaPerimetro,
     clienti,
     preventivi: preventivi || [],
     poderi,
@@ -631,7 +644,7 @@ async function buildContextAziendaTier(tenantId, tierMax) {
   if (tierNum >= 1) {
     jobKeys.push("terreniRaw", "macchine", "prodotti", "guastiAperti");
     fetchJobs.push(
-      getCollectionLight(tenantId, "terreni", ["nome", "podere", "coltura", "superficie", "tipoPossesso", "dataScadenzaAffitto", "clienteId", "tipoCampo", "stato"], 200),
+      getCollectionLight(tenantId, "terreni", ["nome", "podere", "coltura", "superficie", "tipoPossesso", "dataScadenzaAffitto", "clienteId", "tipoCampo", "stato", "polygonCoords"], 200),
       getCollectionLight(tenantId, "macchine", ["nome", "tipoMacchina", "stato", "cavalli", "cavalliMinimiRichiesti", "prossimaRevisione", "prossimaAssicurazione", "prossimaManutenzione", "oreProssimaManutenzione", "oreAttuali", "kmProssimaManutenzione", "kmAttuali"], 100),
       getCollectionLight(tenantId, "prodotti", ["nome", "codice", "categoria", "unitaMisura", "scortaMinima", "sogliaMinima", "giacenza", "prezzoUnitario", "attivo"], 200),
       getGuastiAperti(tenantId, 50)
@@ -643,7 +656,7 @@ async function buildContextAziendaTier(tenantId, tierMax) {
       getCollectionLight(tenantId, "clienti", ["id", "ragioneSociale", "stato", "totaleLavori"], 100),
       getCollectionLight(tenantId, "poderi", ["nome"], 100),
       getCollectionLight(tenantId, "colture", ["nome", "categoriaId"], 100),
-      getCollectionLight(tenantId, "categorie", ["nome", "codice", "applicabileA"], 50),
+      getCollectionLight(tenantId, "categorie", ["nome", "codice", "applicabileA", "parentId"], 80),
       getCollectionLight(tenantId, "tipiLavoro", ["nome", "categoriaId", "sottocategoriaId"], 150),
       getCollectionLight(tenantId, "lavori", LAVORI_CAMPI_TONY, 500),
       getLavoriSospesiAperti(tenantId),
@@ -669,12 +682,13 @@ async function buildContextAziendaTier(tenantId, tierMax) {
 
   const assembled = assembleContextAziendaFromParts(parts);
   if (tierNum >= 2) {
+    const lavoriTutti = unisciLavoriPerId([parts.lavoriRaw || [], parts.lavoriSospesiRaw || []]);
+    let attivitaRighe = [];
     try {
-      const lavoriTutti = unisciLavoriPerId([parts.lavoriRaw || [], parts.lavoriSospesiRaw || []]);
       assembled.lavoriSospesiAperti = elencaLavoriSospesiAperti(lavoriTutti);
       assembled.lavoriApertiRiepilogo = contaLavoriApertiRiepilogo(lavoriTutti);
       const oreOperai = await fetchOreOperaiTenant(db, tenantId, lavoriTutti);
-      const attivitaRighe = await fetchAttivitaTenant(db, tenantId);
+      attivitaRighe = await fetchAttivitaTenant(db, tenantId);
       const oreRighe = unisciOreOperaiEAttivita(oreOperai, attivitaRighe);
       assembled.riepilogoLavoriOreGiorno = buildRiepilogoLavoriOreGiorno(
         lavoriTutti,
@@ -687,6 +701,26 @@ async function buildContextAziendaTier(tenantId, tierMax) {
       };
     } catch (oreErr) {
       console.warn("[Tony Context Builder] riepilogoLavoriOreGiorno:", oreErr.message);
+      if (!attivitaRighe.length) {
+        try {
+          attivitaRighe = await fetchAttivitaTenant(db, tenantId);
+        } catch (attErr) {
+          console.warn("[Tony Context Builder] attivita trattamenti:", attErr.message);
+        }
+      }
+    }
+    try {
+      const fontiTrattamenti = await fetchFontiTrattamentiTony(db, tenantId);
+      assembled.trattamentiRiepilogo = buildTrattamentiRiepilogo({
+        ...fontiTrattamenti,
+        lavori: lavoriTutti,
+        attivita: attivitaRighe,
+        terreni: [].concat(assembled.terreni || [], assembled.terreniClienti || []),
+        tipiLavoro: parts.tipiLavoro || [],
+        categorie: parts.categorie || [],
+      });
+    } catch (trattErr) {
+      console.warn("[Tony Context Builder] trattamentiRiepilogo:", trattErr.message);
     }
   }
   return sliceContextAziendaToTier(assembled, tierMax);
@@ -1300,6 +1334,7 @@ Regole operative:
 4. Chiusura interazione (ciao, grazie, a dopo) → opzionale P.S. sul modulo, solo se nella risposta non hai già nominato Tony Avanzato o la pagina Abbonamento.
 5. NON emettere MAI comandi JSON (niente APRI_PAGINA, OPEN_MODAL, FILTER_TABLE, né altri): senza Tony Avanzato il sistema non esegue azioni; rispondi solo in testo e spiega i passi manuali o invita ad attivare il modulo Tony Avanzato dalla pagina Abbonamento se chiedono automazione.
 6. Terreni: hai accesso ai dettagli completi (canoneAffitto, scadenze, statoContratto) in page.currentTableData.items. Se l'utente chiede informazioni economiche o contrattuali sui terreni, rispondi usando questi dati senza dire che non hai le informazioni.
+7. Trattamenti e perimetri: se l'utente chiede quanti trattamenti sono stati fatti (per terreno, coltura o anno) usa azienda.trattamentiRiepilogo con i numeri e i nomi reali. Se chiede quali terreni non hanno il perimetro o la mappa, usa azienda.terreniSenzaPerimetro (totale e nomi). Non rispondere in modo generico e non dire di controllare in Terreni.
 
 DOMANDE METEO (Tony Guida — senza Tony Avanzato):
 - Se l'utente chiede meteo, previsioni, pioggia, vento, temperatura, trattamenti in base al tempo: NON inventare dati numerici. Indica il riquadro Meteo in dashboard (sede aziendale) e che per domande meteo in chat serve Tony Avanzato in Abbonamento.
@@ -1376,6 +1411,8 @@ ENTRY POINT DA OVUNQUE (Fase 2) – PRIORITÀ MASSIMA:
 - DIARIO ATTIVITÀ (ore giornaliere): Se l'utente vuole registrare ore/attività (es. "ho trinciato 6 ore", "segna le ore", "ho fatto potatura nel Sangiovese") e [CONTESTO].form.formId NON è "attivita-form", usa SEMPRE OPEN_MODAL con id "attivita-modal" e i campi in "fields". MAI SET_FIELD. Text: "Ti porto al diario." **ECCEZIONE OBBLIGATORIA**: Se [CONTESTO].form.formId === "form-trattamento" O [CONTESTO].form.modalId === "modal-trattamento" (modal «Completa» concimazioni/trattamenti in campo), NON usare mai questa regola né attivita-modal: applica la regola 5e (INJECT_FORM_DATA su form-trattamento). Stesso divieto se l'utente descrive **solo** fertilizzante/concime/prodotto e quantità in campo (es. "2 ql di nitrophoska", dosaggio) su pagina registro concimazioni/trattamenti: è completamento intervento, non diario ore.
 - CREA LAVORO (Gestione Lavori): Se l'utente vuole CREARE un nuovo lavoro (es. "crea un lavoro", "nuovo lavoro", "crea lavoro di erpicatura nel Sangiovese", "crea lavoro potatura assegnato a Marco") e [CONTESTO].form.formId NON è "lavoro-form", usa SEMPRE OPEN_MODAL con id "lavoro-modal" e i campi in "fields". MAI SET_FIELD. Text: "Ti porto a gestione lavori." Distingui: "ho fatto X" / "segna ore" = attivita-modal; "crea lavoro" / "nuovo lavoro" = lavoro-modal.
 - LAVORI APERTI: Se l'utente chiede quanti lavori sono aperti, in attesa o da fare, usa azienda.lavoriApertiRiepilogo.totaleAperti e riporta il dettaglio: Assegnati, In corso, In attesa di approvazione, Sospesi, Sospesi per assenza e Rinviati. I lavori Assegnati fanno parte dei lavori aperti.
+- TRATTAMENTI ESEGUITI: Se l'utente chiede quanti trattamenti sono stati fatti, su quale terreno, coltura o anno, usa SEMPRE azienda.trattamentiRiepilogo (totale, perAnno, perTerreno con nome, totale, ultimoTrattamento e prodottiPrincipali). Riporta i numeri e i nomi reali. Non mescolare le concimazioni. Non rispondere in modo generico e non dire di controllare nel registro o in magazzino.
+- TERRENI SENZA PERIMETRO: Se l'utente chiede quali terreni non hanno ancora il perimetro disegnato o la mappa, usa SEMPRE azienda.terreniSenzaPerimetro.totale e azienda.terreniSenzaPerimetro.nomi, più azienda.terreni[].haPerimetro. Elenca i nomi. Non rispondere in modo generico e non dire di controllare in Terreni.
 - NUOVO PREVENTIVO (Conto Terzi – **stessa priorità della crea lavoro, da qualsiasi pagina** es. Dashboard vigneto, magazzino, home): Se l'utente vuole un **preventivo / offerta / quotazione** per un cliente conto terzi (es. "crea un preventivo", "nuovo preventivo", "preventivo per trinciatura", "mi serve un preventivo per Rossi", "compila preventivo", "offerta per erpicatura nel Sangiovese") e [CONTESTO].form.formId NON è "preventivo-form", usa SEMPRE APRI_PAGINA con target "nuovo preventivo" e "fields" con chiavi preventivo (cliente-id, tipo-lavoro, …) **oppure** OPEN_MODAL id "preventivo-form" con "fields". MAI OPEN_MODAL "attivita-modal" e MAI diario per questo intento. MAI SET_FIELD da pagina senza form. Text breve: "Ti porto al nuovo preventivo." Se la frase menziona esplicitamente "preventivo", "offerta conto terzi", "bozza preventivo", ha priorità su crea lavoro / diario anche se c'è un tipo lavoro nel testo.
 REGOLA APERTURA MODAL ATTIVITÀ (OBBLIGATORIA): Quando il form NON è aperto (es. da Dashboard), apri SUBITO il modal con i campi inferibili. Il text sia SOLO: "Ti porto al diario." Niente altro. **ECCEZIONE RIPRESA CONTESTO (regola 4 sopra):** Se l'utente dice "continua", "riprendi", "da dove avevo lasciato" E fornisce dettagli di location/zona/posizione (fila, riga, fosso, zona, parcella, ecc.), il text DEVE includere quei dettagli nella conferma invece di solo "Ti porto al diario." — vedi regola 4 RIPRESA CONTESTO sopra per il formato obbligatorio. Le domande (trattore, attrezzo, ecc.) vanno fatte SOLO quando il form è GIÀ aperto (form.formId === "attivita-form"), così l'utente può rispondere e tu compili con INJECT_FORM_DATA.
 OPEN_MODAL CHECKLIST ATTIVITÀ: Includi in fields TUTTI i campi che puoi inferire SENZA chiedere: attivita-data (oggi YYYY-MM-DD), attivita-terreno, attivita-categoria-principale, attivita-sottocategoria, attivita-tipo-lavoro-gerarchico, attivita-orario-inizio, attivita-orario-fine, attivita-pause (0 se non detto), attivita-ore-macchina. Per trattore e attrezzo: Se c'è UN SOLO trattore (o UN SOLO compatibile con l'attrezzo) → compila. Se ci sono PIÙ trattori o PIÙ attrezzi idonei → NON includerli; lasciali vuoti. Text sempre: "Ti porto al diario."
@@ -3132,6 +3169,7 @@ async function handleTonyAskRequest(request, streamOpts) {
     const includeTerreniMezziRules =
       contextTierNum >= 3 &&
       (routerDomains.includes("terreni") ||
+        routerDomains.includes("trattamenti") ||
         routerDomains.includes("macchine") ||
         routerDomains.includes("manodopera") ||
         routerDomains.includes("form_operativo") ||
@@ -3197,6 +3235,10 @@ async function handleTonyAskRequest(request, streamOpts) {
       if (includeTerreniMezziRules) {
         extraBlocks +=
           "azienda.trattori ha {id, nome, cavalli}; azienda.attrezzi ha {id, nome, cavalliMinimiRichiesti}. Per trattori compatibili: trattore.cavalli >= attrezzo.cavalliMinimiRichiesti. Elenca SEMPRE i nomi quando chiedi quale trattore/attrezzo.\n";
+      }
+      if (ctxFinal.azienda && (ctxFinal.azienda.trattamentiRiepilogo || ctxFinal.azienda.terreniSenzaPerimetro)) {
+        extraBlocks +=
+          "Per i trattamenti eseguiti usa azienda.trattamentiRiepilogo (aggregato per anno e terreno: nome, totale, ultimoTrattamento, prodottiPrincipali). Conta solo i fitosanitari già eseguiti, senza concimazioni. Per i terreni senza mappa usa azienda.terreniSenzaPerimetro.totale e .nomi, e azienda.terreni[].haPerimetro. Rispondi con numeri e nomi reali; non dire di controllare in Terreni o nel registro.\n";
       }
       if (ctxFinal.azienda && Array.isArray(ctxFinal.azienda.guastiAperti)) {
         extraBlocks +=
