@@ -13,7 +13,8 @@ const DOMAIN_SIGNALS = [
   { domain: "magazzino", tier: "T4", patterns: [/magazzin/i, /scort/i, /giacenz/i, /moviment/i, /prodott/i, /carich/i, /scarich/i] },
   { domain: "conto_terzi", tier: "T2", patterns: [/tariff/i, /client/i, /preventiv/i, /conto\s*terzi/i, /offerta/i, /quotazion/i] },
   { domain: "macchine", tier: "T3", patterns: [/trattor/i, /macchin/i, /mezzi/i, /guast/i, /attrezz/i, /flotta/i, /revision/i, /manutenzion/i] },
-  { domain: "terreni", tier: "T3", patterns: [/terren/i, /appezzament/i, /podere/i, /vignet/i, /fruttet/i] },
+  { domain: "terreni", tier: "T3", patterns: [/terren/i, /appezzament/i, /podere/i, /vignet/i, /fruttet/i, /perimetr/i] },
+  { domain: "trattamenti", tier: "T3", patterns: [/trattament/i, /concimazion/i, /fitosanit/i] },
   {
     domain: "manodopera",
     tier: "T3",
