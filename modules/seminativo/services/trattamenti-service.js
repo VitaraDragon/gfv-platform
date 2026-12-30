@@ -112,7 +112,8 @@ export async function listRigheTrattamento(options = {}) {
     trattamenti,
     attivita,
     lavori,
-    includeLavori
+    includeLavori,
+    categoria: options.categoria === 'concimazione' ? 'concimazione' : 'trattamenti'
   });
   return {
     terreni,

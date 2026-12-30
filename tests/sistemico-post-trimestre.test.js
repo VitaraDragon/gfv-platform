@@ -23,7 +23,9 @@ import {
 } from '../modules/parco-macchine/services/scadenze-macchine-utils.js';
 import {
   tipoLavoroConMiscela,
-  tipoLavoroETrattamento
+  tipoLavoroConSeme,
+  tipoLavoroETrattamento,
+  tipoLavoroMostraProdotti
 } from '../shared/js/registro-trattamenti-lavoro.js';
 import { MOTIVI_SENZA_AVVISO } from '../core/services/scarico-magazzino-avviso.js';
 import { righeExportRegistroUe } from '../modules/trattamenti/services/registro-unico-export.js';
@@ -143,9 +145,14 @@ describe('avanzamento-100-e-rinviato', () => {
 });
 
 describe('miscela-lavori-meccanici', () => {
-  it('Semina Meccanica / Diserbo Meccanico → tipoLavoroConMiscela === false', () => {
+  it('Semina Meccanica consente il seme facoltativo; Diserbo Meccanico resta senza prodotti', () => {
     expect(tipoLavoroConMiscela('Semina Meccanica')).toBe(false);
+    expect(tipoLavoroConSeme('Semina Meccanica')).toBe(true);
+    expect(tipoLavoroMostraProdotti('Semina Meccanica')).toBe(true);
+    expect(tipoLavoroETrattamento('Semina Meccanica')).toBe(false);
     expect(tipoLavoroConMiscela('Diserbo Meccanico')).toBe(false);
+    expect(tipoLavoroConSeme('Diserbo Meccanico')).toBe(false);
+    expect(tipoLavoroMostraProdotti('Diserbo Meccanico')).toBe(false);
     expect(tipoLavoroETrattamento('Diserbo Meccanico')).toBe(false);
     expect(tipoLavoroETrattamento('Anticrittogamico Meccanico')).toBe(true);
     expect(tipoLavoroConMiscela('Semina Meccanica', {

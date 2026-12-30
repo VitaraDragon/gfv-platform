@@ -19,6 +19,7 @@ import {
   sumNullable
 } from './report-economici-aggregate.js';
 import { noteOreSenzaTariffa } from './report-labour-tariffe-resolve.js';
+import { clienteIdEffettivo } from '../../../shared/js/lavoro-conto-terzi.js';
 
 export { resolveEttariDistintiTerreni } from '../../../shared/js/ettari-distinti-terreni.js';
 
@@ -423,9 +424,9 @@ export function resolveEttariLavorati(lavori) {
  */
 export function enrichLavoroCt(lavoro, ctx = {}) {
   if (!lavoro) return null;
-  const clienteId = lavoro.clienteId ? String(lavoro.clienteId) : null;
   const clientiById = ctx.clientiById || new Map();
   const terrenoById = ctx.terrenoById || new Map();
+  const clienteId = clienteIdEffettivo(lavoro, terrenoById);
   const cliente = clienteId ? clientiById.get(clienteId) : null;
   const terreno = lavoro.terrenoId ? terrenoById.get(String(lavoro.terrenoId)) : null;
   const prev = findPreventivoAccettatoForLavoro(ctx.preventivi || [], lavoro);

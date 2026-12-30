@@ -98,7 +98,7 @@ export function creaLettriciPredefinite() {
     },
     async terreni() {
       const { getAllTerreni } = await import('../../../core/services/terreni-service.js');
-      return getAllTerreni({ includiArchiviati: true });
+      return getAllTerreni({ includiArchiviati: true, includeTerreniClienti: true });
     },
     async macchine() {
       const { getAllMacchine } = await import('../../parco-macchine/services/macchine-service.js');
@@ -137,6 +137,10 @@ export function creaLettriciPredefinite() {
         return operatori || [];
       }
     },
+    async movimenti() {
+      const { getAllMovimenti } = await import('../../magazzino/services/movimenti-service.js');
+      return getAllMovimenti({ orderDirection: 'asc' });
+    },
     async categoriaPerNomeTipo(nomi) {
       const { getCodiceCategoriaModuloTrattamentiColtura } = await import('../../vigneto/services/trattamenti-vigneto-service.js');
       const cache = new Map();
@@ -167,7 +171,8 @@ export async function leggiRegistroUnico(opzioni = {}) {
     terreni,
     macchine,
     campagneSeminativo,
-    campagneOrticole
+    campagneOrticole,
+    movimenti
   ] = await Promise.all([
     prova('vigneto', () => lettrici.vigneto(), []),
     prova('frutteto', () => lettrici.frutteto(), []),
@@ -178,7 +183,8 @@ export async function leggiRegistroUnico(opzioni = {}) {
     prova('terreni', () => lettrici.terreni(), []),
     prova('macchine', () => lettrici.macchine(), []),
     prova('campagneSeminativo', () => lettrici.campagneSeminativo(), []),
-    prova('campagneOrticole', () => lettrici.campagneOrticole(), [])
+    prova('campagneOrticole', () => lettrici.campagneOrticole(), []),
+    typeof lettrici.movimenti === 'function' ? prova('movimenti', () => lettrici.movimenti(), []) : Promise.resolve([])
   ]);
 
   const fonti = {
@@ -191,7 +197,8 @@ export async function leggiRegistroUnico(opzioni = {}) {
     terreni,
     macchine,
     campagneSeminativo,
-    campagneOrticole
+    campagneOrticole,
+    movimenti
   };
   const nomi = nomiTipoPresenti(fonti);
   const [categoriaPerNomeTipo, profili, persone] = await Promise.all([

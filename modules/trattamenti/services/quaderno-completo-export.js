@@ -20,7 +20,9 @@ import { isTipoIrrigazione, volumeM3DaRecord } from '../../orticole/models/Ortic
 import { taraturaScaduta } from '../../parco-macchine/lib/macchina-taratura.js';
 import { etichettaOperatoreLista } from '../../../shared/js/registro-operatore.js';
 import { categoriaDaMappa, dataIsoRegistro, filtraRegistroUnico } from './registro-unico.js';
-import { isLavoroEseguitoPerRegistro } from '../../../shared/js/riga-registro-da-lavoro.js';
+import { isLavoroEseguitoPerRegistro, indiceMovimentiUscitaPerLavoro } from '../../../shared/js/riga-registro-da-lavoro.js';
+import { eLavoroContoTerzi } from '../../../shared/js/lavoro-conto-terzi.js';
+import { oreQuadernoPerLavoro } from '../../../shared/js/ore-quaderno.js';
 import { pulisciNoteDaIdTecnici } from '../../../shared/js/note-agricole.js';
 import { colturaSchedaDaTerreno } from '../../../core/config/registro-trattamenti-specie.js';
 import {
@@ -328,8 +330,11 @@ function chiaveData(a, b) {
 /** Lavori e attività del Diario non collegate, nel periodo, solo lavori eseguiti e senza conto terzi. */
 function interventiNelPeriodo(dati, ctx) {
   const out = [];
+  const movimentiByLavoroId = indiceMovimentiUscitaPerLavoro(dati.movimenti, dati.prodotti);
   (dati.lavori || []).forEach((lavoro) => {
-    if (!lavoro || !isLavoroEseguitoPerRegistro(lavoro) || lavoro.clienteId) return;
+    if (!lavoro || !isLavoroEseguitoPerRegistro(lavoro, {
+      movimenti: movimentiByLavoroId.get(String(lavoro.id)) || []
+    }) || eLavoroContoTerzi(lavoro, dati.terreni)) return;
     const dataIso = dataIsoRegistro(lavoro.dataInizio || lavoro.data);
     if (!nelPeriodo(dataIso, ctx.periodo)) return;
     out.push({
@@ -344,13 +349,13 @@ function interventiNelPeriodo(dati, ctx) {
       operatore: lavoro.operatore || lavoro.operaioId || lavoro.operatoreMacchinaId || lavoro.caposquadraId,
       macchinaId: lavoro.macchinaId,
       attrezzoId: lavoro.attrezzoId,
-      ore: numero(lavoro.oreTotali),
+      ore: oreQuadernoPerLavoro(lavoro, dati.oreValidatePerLavoroId),
       volumeM3: volumeM3DaRecord(lavoro),
       note: pulisciNoteDaIdTecnici(testo(lavoro.note))
     });
   });
   (dati.attivita || []).forEach((att) => {
-    if (!att || att.lavoroId || att.clienteId) return;
+    if (!att || att.lavoroId || eLavoroContoTerzi(att, dati.terreni)) return;
     const dataIso = dataIsoRegistro(att.data);
     if (!nelPeriodo(dataIso, ctx.periodo)) return;
     out.push({
@@ -477,6 +482,8 @@ function dividiRegistro(righeRegistro, ctx) {
   const nutrizione = [];
   righeRegistro.forEach((r) => {
     if (!r || isTipoIrrigazione(r.tipoLavoro)) return;
+    // Le concimazioni del Quaderno arrivano solo da dati.concimazioni.
+    if (testo(r.tipoRiga).toLowerCase() === 'concimazione') return;
     const prodotti = Array.isArray(r.prodotti) ? r.prodotti.filter(Boolean) : [];
     let difesa = prodotti;
     if (prodotti.length) {
@@ -555,6 +562,10 @@ function quantitaEUnita(prodotto, anagrafica, superficieHa) {
 /** Riga prodotto vuota (nessun prodotto scelto, nessun nome, nessuna quantità): non è una concimazione. */
 function eProdottoConcimazione(p) {
   if (!p || typeof p !== 'object') return false;
+  const cat = String(p.categoria || p.categoriaProdotto || '').toLowerCase();
+  if (cat === 'carburante' || cat === 'carburanti') return false;
+  const nome = testo(p.prodotto || p.nome).toLowerCase();
+  if (nome.includes('gasolio') || nome.includes('carburante')) return false;
   return testo(p.prodottoId) !== '' || testo(p.prodotto || p.nome) !== '' || numero(p.quantita) != null;
 }
 
@@ -571,6 +582,10 @@ const DECIMALI_ETTARI = 4;
 
 /** Superficie della concimazione; se manca o è 0, quella del terreno. Altrimenti nessun valore. */
 function superficieConcimazione(rec, ctx) {
+  if (rec && rec.completatoTramiteRipresaId) {
+    const prima = numero(rec.superficieEseguitaPrimaRipresa);
+    if (prima != null && prima > 0) return arrotonda(prima, DECIMALI_ETTARI);
+  }
   const propria = numero(rec.superficieHa);
   if (propria != null && propria > 0) return arrotonda(propria, DECIMALI_ETTARI);
   const terreno = ctx.terreniById.get(testo(rec.terrenoId));
@@ -589,8 +604,10 @@ function vociConcimazione(dati, nutrizioneMiscele, ctx) {
     (prodotti.length ? prodotti : [null]).forEach((p) => voci.push({ rec, dataIso, prodotto: p }));
   });
   nutrizioneMiscele.forEach(({ origine, prodotto }) => {
+    if (!origine || testo(origine.tipoRiga).toLowerCase() === 'concimazione') return;
     voci.push({
       rec: {
+        id: origine.id,
         terrenoId: origine.terrenoId,
         terrenoNome: origine.terrenoNome,
         coltura: origine.coltura,
@@ -603,7 +620,19 @@ function vociConcimazione(dati, nutrizioneMiscele, ctx) {
       prodotto
     });
   });
-  return voci.sort(chiaveData).map((v) => {
+  const viste = new Set();
+  const uniche = [];
+  voci.forEach((voce) => {
+    const id = testo(voce.rec && voce.rec.id);
+    if (id) {
+      const prodotto = voce.prodotto || {};
+      const chiave = id + '::' + testo(prodotto.prodottoId || prodotto.prodotto || prodotto.nome);
+      if (viste.has(chiave)) return;
+      viste.add(chiave);
+    }
+    uniche.push(voce);
+  });
+  return uniche.sort(chiaveData).map((v) => {
     const anagrafica = v.prodotto && v.prodotto.prodottoId != null
       ? ctx.prodottiById.get(String(v.prodotto.prodottoId)) || null
       : null;

@@ -497,7 +497,16 @@ export async function deleteLavoroCascade(lavoroId, options = {}) {
       idsGia.add(String(mid));
     }
   }
-  for (const mov of related.movimenti) {
+  const { isMovimentoCarburante } = await import('../../shared/js/riga-registro-da-lavoro.js');
+  for (let i = 0; i < related.movimenti.length; i += 1) {
+    let mov = related.movimenti[i];
+    if (mov && mov.id && mov.origineCarburante == null && mov.categoria == null && mov.prodottoId == null) {
+      try {
+        const doc = await getDocumentData('movimentiMagazzino', mov.id, tenantId);
+        if (doc) mov = { id: mov.id, ...doc };
+      } catch (_) { /* se non si legge, si valuta il documento parziale */ }
+    }
+    if (isMovimentoCarburante(mov)) continue;
     await deleteQuiet(`movimento ${mov.id}`, async () => {
       try {
         const { deleteMovimento } = await import('../../modules/magazzino/services/movimenti-service.js');

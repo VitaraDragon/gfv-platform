@@ -568,3 +568,83 @@ describe('buildVignetoAnnata — ore senza tariffa escluse', () => {
     expect(notesView.some((n) => /senza tariffa escluse/i.test(n))).toBe(false);
   });
 });
+
+describe('costi vigneto senza impianto in anagrafica', () => {
+  it('attribuisce il terreno senza vigneto e non duplica il terreno con impianto', () => {
+    const built = buildVignetoAnnata({
+      vigneti: [{ id: 'v1', varieta: 'Sangiovese', terrenoId: 't1', superficieEttari: 2 }],
+      terreni: [
+        { id: 't1', nome: 'Vigna impianto', famigliaColtura: 'vigneto' },
+        { id: 't-solo', nome: 'Vigna Est Trebbiano', coltura: 'Trebbiano', famigliaColtura: 'vigneto' }
+      ],
+      economiciRows: [
+        {
+          terrenoId: 't1',
+          statoAnagrafica: 'attribuito',
+          famigliaColtura: 'vigneto',
+          costoProdotti: 10,
+          costoManodopera: 0,
+          costoMacchine: 0,
+          costoCarburante: 0
+        },
+        {
+          terrenoId: 't-solo',
+          statoAnagrafica: 'senza_anagrafica',
+          famigliaColtura: 'vigneto',
+          costoProdotti: 124.7,
+          costoManodopera: 0,
+          costoMacchine: 0,
+          costoCarburante: 0
+        }
+      ],
+      startIso: '2026-01-01',
+      endIso: '2026-12-31',
+      vendemmie: [],
+      entrate: [],
+      consegne: []
+    });
+    const solo = built.byVigneto.find((r) => r.terrenoId === 't-solo');
+    const imp = built.byVigneto.find((r) => r.id === 'v1');
+    expect(solo.label).toBe('Vigna Est Trebbiano');
+    expect(solo.costi.totale).toBe(124.7);
+    expect(imp.costi.totale).toBe(10);
+    expect(built.totali.costi).toBe(134.7);
+  });
+
+  it('terreno cliente e terreno seminativo restano fuori dal report vigneto', () => {
+    const built = buildVignetoAnnata({
+      vigneti: [],
+      terreni: [
+        { id: 'tc', nome: 'Cliente', famigliaColtura: 'vigneto', clienteId: 'cli-1' },
+        { id: 'ts', nome: 'Grano', famigliaColtura: 'seminativo' }
+      ],
+      economiciRows: [
+        {
+          terrenoId: 'tc',
+          statoAnagrafica: 'senza_anagrafica',
+          famigliaColtura: 'vigneto',
+          costoProdotti: 40,
+          costoManodopera: 0,
+          costoMacchine: 0,
+          costoCarburante: 0
+        },
+        {
+          terrenoId: 'ts',
+          statoAnagrafica: 'attribuito',
+          famigliaColtura: 'seminativo',
+          costoProdotti: 15,
+          costoManodopera: 0,
+          costoMacchine: 0,
+          costoCarburante: 0
+        }
+      ],
+      startIso: '2026-01-01',
+      endIso: '2026-12-31',
+      vendemmie: [],
+      entrate: [],
+      consegne: []
+    });
+    expect(built.byVigneto).toHaveLength(0);
+    expect(built.totali.costi == null || built.totali.costi === 0).toBe(true);
+  });
+});

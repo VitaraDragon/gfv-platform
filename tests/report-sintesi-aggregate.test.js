@@ -268,8 +268,8 @@ describe('buildSintesiAnnata — ricavi / quota / margine', () => {
       endIso: '2026-11-10'
     });
     expect(built.meta.nNonAttribuite).toBe(2);
-    expect(built.aree.frutteto.costi.totale).toBe(100);
-    expect(built.aree.altri.costi.totale).toBe(75);
+    expect(built.aree.frutteto.costi.totale).toBe(150);
+    expect(built.aree.altri.costi.totale).toBe(25);
     expect(built.totali.costi).toBe(175);
     expect(built.meta.riconciliazioneCostiOk).toBe(true);
   });

@@ -17,6 +17,41 @@ function testo(value) {
   return String(value == null ? '' : value).trim();
 }
 
+function prodottoDaMappa(prodottiById, prodottoId) {
+  if (!prodottiById || prodottoId == null || prodottoId === '') return null;
+  const id = String(prodottoId);
+  if (prodottiById instanceof Map) return prodottiById.get(id) || null;
+  if (Array.isArray(prodottiById)) {
+    return prodottiById.find((p) => p && String(p.id) === id) || null;
+  }
+  if (typeof prodottiById === 'object') return prodottiById[id] || null;
+  return null;
+}
+
+/**
+ * Pieno, carico cisterna o prodotto di categoria carburante.
+ * @param {object|null|undefined} mov
+ * @param {Map<string, object>|object[]|Record<string, object>|null|undefined} [prodottiById]
+ * @returns {boolean}
+ */
+export function isMovimentoCarburante(mov, prodottiById) {
+  if (!mov || typeof mov !== 'object') return false;
+  const origine = String(mov.origineCarburante || '').toLowerCase().trim().replace(/[\s-]+/g, '_');
+  if (origine === 'pieno' || origine === 'pieno_mezzo' || origine === 'carico_cisterna'
+    || origine === 'carico' || origine === 'cisterna') {
+    return true;
+  }
+  const catMov = String(mov.categoria || mov.categoriaProdotto || '').toLowerCase();
+  if (catMov === 'carburante' || catMov === 'carburanti') return true;
+  const prodotto = prodottoDaMappa(prodottiById, mov.prodottoId);
+  const catProd = String((prodotto && (prodotto.categoria || prodotto.categoriaId)) || '').toLowerCase();
+  return catProd === 'carburante' || catProd === 'carburanti';
+}
+
+function movimentiSenzaCarburante(lista, prodottiById) {
+  return (Array.isArray(lista) ? lista : []).filter((m) => !isMovimentoCarburante(m, prodottiById));
+}
+
 function prodottiDaRecord(record) {
   if (record && Array.isArray(record.prodotti)) {
     const righe = record.prodotti.filter(Boolean);
@@ -31,10 +66,11 @@ function prodottiDaRecord(record) {
  * @param {object[]} movimenti
  * @returns {Map<string, object[]>}
  */
-export function indiceMovimentiUscitaPerLavoro(movimenti) {
+export function indiceMovimentiUscitaPerLavoro(movimenti, prodottiById) {
   const map = new Map();
   (movimenti || []).forEach((m) => {
     if (!m || !m.lavoroId) return;
+    if (isMovimentoCarburante(m, prodottiById)) return;
     const tipo = String(m.tipo || '').toLowerCase();
     if (tipo && tipo !== 'uscita' && tipo !== 'scarico') return;
     const id = String(m.lavoroId);
@@ -44,10 +80,11 @@ export function indiceMovimentiUscitaPerLavoro(movimenti) {
   return map;
 }
 
-function prodottiDaMovimenti(lavoroId, movimentiByLavoroId, movimentiLavoro) {
-  const lista = Array.isArray(movimentiLavoro) && movimentiLavoro.length
+function prodottiDaMovimenti(lavoroId, movimentiByLavoroId, movimentiLavoro, prodottiById) {
+  const grezza = Array.isArray(movimentiLavoro) && movimentiLavoro.length
     ? movimentiLavoro
     : (lavoroId && movimentiByLavoroId ? (movimentiByLavoroId.get(String(lavoroId)) || []) : []);
+  const lista = movimentiSenzaCarburante(grezza, prodottiById);
   return lista.map((m) => ({
     prodottoId: m.prodottoId || null,
     prodotto: testo(m.prodotto || m.nomeProdotto || m.nome),
@@ -69,7 +106,7 @@ function prodottiDaMovimenti(lavoroId, movimentiByLavoroId, movimentiLavoro) {
  * @param {object[]} [movimentiLavoro]
  * @returns {object[]}
  */
-export function prodottiRigaRegistro(record, entity, superficieHa, movimentiByLavoroId, movimentiLavoro) {
+export function prodottiRigaRegistro(record, entity, superficieHa, movimentiByLavoroId, movimentiLavoro, prodottiById) {
   const daRecord = prodottiDaRecord(record);
   if (daRecord.length) return daRecord;
   const miscela = (entity && entity.miscelaPrevista) || (record && record.miscelaPrevista) || null;
@@ -78,7 +115,7 @@ export function prodottiRigaRegistro(record, entity, superficieHa, movimentiByLa
     if (daMiscela.prodotti.length) return daMiscela.prodotti;
   }
   const lavoroId = (record && record.lavoroId) || (entity && (entity.lavoroId || entity.id));
-  return prodottiDaMovimenti(lavoroId, movimentiByLavoroId, movimentiLavoro);
+  return prodottiDaMovimenti(lavoroId, movimentiByLavoroId, movimentiLavoro, prodottiById);
 }
 
 /**
@@ -89,6 +126,11 @@ export function prodottiRigaRegistro(record, entity, superficieHa, movimentiByLa
  * @returns {number|null}
  */
 export function superficieRigaRegistro(record, row, terreno) {
+  const padre = row && typeof row === 'object' ? row : null;
+  if (padre && padre.completatoTramiteRipresaId) {
+    const prima = numeroFinito(padre.superficieEseguitaPrimaRipresa);
+    if (prima != null && prima > 0) return prima;
+  }
   const dalRecord = numeroFinito(record && record.superficieTrattata);
   if (dalRecord != null) return dalRecord;
   const ripresa = numeroFinito(row && row.superficieRipresaHa);
@@ -144,7 +186,7 @@ function costoDaAnagrafica(prodotti, anagrafica) {
 export function costoRigaRegistro(record, prodotti, movimenti, anagrafica) {
   const dalRecord = numeroFinito(record && record.costoTotale);
   if (dalRecord != null) return dalRecord;
-  const daMov = costoDaMovimenti(movimenti);
+  const daMov = costoDaMovimenti(movimentiSenzaCarburante(movimenti, anagrafica));
   if (daMov != null) return daMov;
   return costoDaAnagrafica(prodotti, anagrafica);
 }
@@ -160,9 +202,42 @@ export function lavoroRegistroCompletato(stato) {
  * @param {object|string|null|undefined} lavoro
  * @returns {boolean}
  */
-export function isLavoroEseguitoPerRegistro(lavoro) {
+function lavoroAnnullato(lavoro) {
   const stato = lavoro && typeof lavoro === 'object' ? lavoro.stato : lavoro;
-  return lavoroRegistroCompletato(stato);
+  return String(stato || '').trim().toLowerCase() === 'annullato';
+}
+
+function idsScaricoProdottoLavoro(lavoro) {
+  const daCampo = (campo) => (Array.isArray(campo) ? campo.filter(Boolean) : []);
+  return daCampo(lavoro && lavoro.magazzinoMovimentoIds)
+    .concat(daCampo(lavoro && lavoro.movimentiMagazzinoIds));
+}
+
+function haScaricoProdottoReale(lavoro, extra) {
+  const ctx = extra && typeof extra === 'object' ? extra : {};
+  if (ctx.haScaricoProdotto === true) return true;
+  if (idsScaricoProdottoLavoro(lavoro).length) return true;
+  const movimenti = Array.isArray(ctx.movimenti) ? ctx.movimenti : [];
+  return movimentiSenzaCarburante(movimenti, ctx.prodottiById).some((m) => m && (m.prodottoId || m.prodotto || m.nomeProdotto));
+}
+
+/**
+ * Padre chiuso dalla ripresa senza ettari lavorati e senza scarico di prodotto:
+ * resta in Gestione lavori, ma non entra nel Quaderno né nelle viste eseguite.
+ */
+export function isPadreChiusoSenzaLavoro(lavoro, extra) {
+  if (!lavoro || typeof lavoro !== 'object') return false;
+  if (!lavoro.completatoTramiteRipresaId) return false;
+  const prima = numeroFinito(lavoro.superficieEseguitaPrimaRipresa);
+  if (prima != null && prima > 0) return false;
+  return !haScaricoProdottoReale(lavoro, extra);
+}
+
+export function isLavoroEseguitoPerRegistro(lavoro, extra) {
+  const stato = lavoro && typeof lavoro === 'object' ? lavoro.stato : lavoro;
+  if (!lavoroRegistroCompletato(stato)) return false;
+  if (lavoro && typeof lavoro === 'object' && isPadreChiusoSenzaLavoro(lavoro, extra)) return false;
+  return true;
 }
 
 /**
@@ -171,9 +246,11 @@ export function isLavoroEseguitoPerRegistro(lavoro) {
  * @param {boolean} haRecord
  * @returns {boolean}
  */
-export function lavoroAmmessoInVistaEseguita(lavoro, haRecord) {
+export function lavoroAmmessoInVistaEseguita(lavoro, haRecord, extra) {
+  if (lavoroAnnullato(lavoro)) return false;
+  if (lavoro && typeof lavoro === 'object' && isPadreChiusoSenzaLavoro(lavoro, extra)) return false;
   if (haRecord) return true;
-  return isLavoroEseguitoPerRegistro(lavoro);
+  return isLavoroEseguitoPerRegistro(lavoro, extra);
 }
 
 export function testoProdottiRigaRegistro(prodotti) {
@@ -195,6 +272,8 @@ export function campiLavoroPerRigaRegistro(lavoro) {
     miscelaPrevista: l.miscelaPrevista || null,
     superficieRipresaHa: l.superficieRipresaHa != null ? l.superficieRipresaHa : null,
     superficieTotaleLavorata: l.superficieTotaleLavorata != null ? l.superficieTotaleLavorata : null,
+    superficieEseguitaPrimaRipresa: l.superficieEseguitaPrimaRipresa != null ? l.superficieEseguitaPrimaRipresa : null,
+    completatoTramiteRipresaId: l.completatoTramiteRipresaId || null,
     ripresaDaLavoroId: l.ripresaDaLavoroId || null
   };
 }
@@ -204,8 +283,8 @@ export function campiLavoroPerRigaRegistro(lavoro) {
  * @param {object[]} movimenti
  * @returns {object[]}
  */
-export function allegaMovimentiLavoroAlleRighe(righe, movimenti) {
-  const map = indiceMovimentiUscitaPerLavoro(movimenti);
+export function allegaMovimentiLavoroAlleRighe(righe, movimenti, prodottiById) {
+  const map = indiceMovimentiUscitaPerLavoro(movimenti, prodottiById);
   return (righe || []).map((row) => ({
     ...row,
     movimentiLavoro: row && row.lavoroId ? (map.get(String(row.lavoroId)) || []) : []
@@ -244,7 +323,8 @@ export function valoriEffettiviRigaRegistro(row, ctx = {}) {
     r,
     superficieHa,
     ctx.movimentiByLavoroId,
-    movimenti
+    movimenti,
+    ctx.prodottiById || ctx.anagrafica
   );
   const costo = costoRigaRegistro(trattamento, prodotti, movimenti, ctx.anagrafica);
   const prodottoTesto = testoProdottiRigaRegistro(prodotti)

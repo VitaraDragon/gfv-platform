@@ -35,7 +35,7 @@ export function metodoDaTipoLavoro(nome) {
 
 export function isTipoIrrigazione(nome) {
   const k = String(nome || '').toLowerCase();
-  return k.includes('irrigazione') && !k.includes('manutenzione');
+  return k.includes('irrigazione') && !k.includes('fertirrig') && !k.includes('manutenzione');
 }
 
 /**

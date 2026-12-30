@@ -45,6 +45,8 @@ import {
     tipoLavoroETrattamento,
     tipoLavoroEConcimazione,
     tipoLavoroConMiscela,
+    tipoLavoroConSeme,
+    tipoLavoroMostraProdotti,
     valoreTipoLavoroDaOpzioni
 } from '../../../shared/js/registro-trattamenti-lavoro.js';
 import {
@@ -416,17 +418,20 @@ export async function miscelaPrevistaPerSalvataggio(state, terrenoId, dataInizio
     const extraTipo = extraTipoLavoroDalForm();
     const eConcimazione = tipoLavoroEConcimazione(nomeTipo) || tipoLavoroEConcimazione(tipoLavoro);
     const eTrattamento = tipoLavoroETrattamento(nomeTipo) || tipoLavoroETrattamento(tipoLavoro);
-    const conMiscela = tipoLavoroConMiscela(nomeTipo, extraTipo)
-        || tipoLavoroConMiscela(tipoLavoro, extraTipo)
-        || tipoLavoroConMiscela(nomeTipo, extra.lavoroOriginale)
-        || tipoLavoroConMiscela(tipoLavoro, extra.lavoroOriginale);
+    const conMiscela = tipoLavoroMostraProdotti(nomeTipo, extraTipo)
+        || tipoLavoroMostraProdotti(tipoLavoro, extraTipo)
+        || tipoLavoroMostraProdotti(nomeTipo, extra.lavoroOriginale)
+        || tipoLavoroMostraProdotti(tipoLavoro, extra.lavoroOriginale)
+        || tipoLavoroConSeme(nomeTipo, extraTipo)
+        || tipoLavoroConSeme(tipoLavoro, extraTipo);
     if (devePreservareMiscelaOriginale(extra.lavoroOriginale)) {
         return { annullato: false, conserva: true, miscela: undefined, avvisi: [], conformita: null, confermatoIl: null };
     }
     const moduloTrattamentiAttivo = await isModuloTrattamentiAttivoAsync(extra);
     // Registro spento: i trattamenti restano sul testo già salvato. Concimazione, fertirrigazione,
     // semina e tipi con prodotti restano compilabili dalla sezione miscela.
-    const prodottiSenzaRegistro = eConcimazione || (conMiscela && !eTrattamento);
+    const eSemina = tipoLavoroConSeme(nomeTipo, extraTipo) || tipoLavoroConSeme(tipoLavoro, extraTipo);
+    const prodottiSenzaRegistro = eConcimazione || eSemina || (conMiscela && !eTrattamento);
     if (!moduloTrattamentiAttivo && !prodottiSenzaRegistro) {
         return { annullato: false, conserva: true, miscela: undefined, avvisi: [], conformita: null, confermatoIl: null };
     }
@@ -448,6 +453,9 @@ export async function miscelaPrevistaPerSalvataggio(state, terrenoId, dataInizio
     const anteprimaSubito = document.getElementById('lavoro-miscela-anteprima');
     if (anteprimaSubito) scriviAnteprimaMiscela(anteprimaSubito, miscela);
     if (!eTrattamento) {
+        return { annullato: false, miscela, avvisi: [], conformita: null, confermatoIl: null };
+    }
+    if (eSemina) {
         return { annullato: false, miscela, avvisi: [], conformita: null, confermatoIl: null };
     }
     const lavoroId = extra.lavoroId || document.getElementById('lavoro-id')?.value || '';
@@ -2911,6 +2919,18 @@ export async function salvaLavoroCorpo(
             aggiornatoIl: serverTimestamp(),
             pianificazioneId: pianificazioneId || null // Collegamento a pianificazione impianto
         };
+        const terrenoSalvataggio = trovaTerrenoPerId(state.terreniList, terrenoId);
+        const { clienteIdPerSalvataggioLavoro } = await import('../../../shared/js/lavoro-conto-terzi.js');
+        lavoroData.clienteId = clienteIdPerSalvataggioLavoro({
+            terreno: terrenoSalvataggio || null,
+            lavoroOriginale: lavoroOriginaleIniziale,
+            preventivoClienteId: lavoroOriginaleIniziale && lavoroOriginaleIniziale.preventivoId
+                ? (lavoroOriginaleIniziale.clienteId || null)
+                : null
+        });
+        if (lavoroOriginaleIniziale && lavoroOriginaleIniziale.preventivoId) {
+            lavoroData.preventivoId = lavoroOriginaleIniziale.preventivoId;
+        }
         if (nuovoStato === 'completato') {
             lavoroData.completamentoParziale = false;
             lavoroData.percentualeCompletamento = 100;

@@ -29,6 +29,7 @@ import {
   sumCostsFromRows,
   companyTotal
 } from './report-economici-aggregate.js';
+import { areaCostoSintesi } from '../../../shared/js/costi-coltura-senza-impianto.js';
 
 /** @typedef {'frutteto'|'vigneto'|'terreni'|'altri'} SintesiAreaId */
 
@@ -475,10 +476,7 @@ export function buildSintesiAnnata(input = {}) {
     costiCaricati = true;
     for (const r of rows) {
       if (!r) continue;
-      const attribuito = r.statoAnagrafica === 'attribuito';
-      const area = attribuito
-        ? areaIdFromFamiglia(r.famigliaColtura, areeAttive)
-        : 'altri';
+      const area = areaCostoSintesi(r, areeAttive, areaIdFromFamiglia);
       if (!rowsByArea[area]) rowsByArea[area] = [];
       rowsByArea[area].push(r);
     }

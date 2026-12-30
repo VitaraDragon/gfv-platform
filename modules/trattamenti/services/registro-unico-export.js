@@ -6,10 +6,9 @@
  * @module modules/trattamenti/services/registro-unico-export
  */
 
-import { dataExportRegistro, numeroExportRegistro } from '../../../shared/js/registro-trattamenti.js';
+import { dataExportRegistro, eRigaConcimazioneRegistro, numeroExportRegistro } from '../../../shared/js/registro-trattamenti.js';
 import { etichettaOperatoreExport } from '../../../shared/js/registro-operatore.js';
 import { testoAttribuzioneOpenData } from '../../../shared/js/registro-trattamenti-fonte.js';
-import { eRecordFertilizzante } from './registro-unico.js';
 import { pulisciNoteDaIdTecnici } from '../../../shared/js/note-agricole.js';
 
 export const NOTA_EXPORT_PRIVATO = 'Registro privato. GFV non invia nulla al SIAN.';
@@ -136,25 +135,12 @@ function superficieExport(value) {
 
 /**
  * Concimazione o fertilizzante: fuori da entrambi gli export.
+ * Stessa regola di `eRigaConcimazioneRegistro`: tipoRiga, fertilizzante, catalogo, tipoLavoro vero.
  * @param {object|null|undefined} riga
  * @returns {boolean}
  */
 export function eRigaConcimazioneExport(riga) {
-  if (!riga || typeof riga !== 'object') return true;
-  if (eRecordFertilizzante(riga)) return true;
-  const annidato = riga.trattamento;
-  if (annidato && eRecordFertilizzante(annidato)) return true;
-  const campi = [
-    riga.tipoTrattamento,
-    riga.categoria,
-    riga.tipoLavoro,
-    annidato && annidato.tipoTrattamento,
-    annidato && annidato.categoria
-  ];
-  return campi.some((value) => {
-    const t = testo(value).toLowerCase();
-    return t === 'concimazione' || t === 'fertilizzante';
-  });
+  return eRigaConcimazioneRegistro(riga);
 }
 
 function scheda(riga) {
