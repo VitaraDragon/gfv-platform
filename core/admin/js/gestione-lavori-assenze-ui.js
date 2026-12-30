@@ -204,10 +204,11 @@ export async function openStandbyAssenzaModal(lavoroId, options = {}) {
   if (assenzaId && !assenza) {
     assenza = await getAssenza(assenzaId);
   }
+  const giornoLavoro = toGiornoKey(lavoro.dataInizio) || '';
   if (!assenzaId && !assenza) {
-    assenza = await findAssenzaSegnalataPerLavoro(lavoroId);
+    assenza = await findAssenzaSegnalataPerLavoro(lavoroId, null, giornoLavoro);
     if (!assenza && lavoro.operaioId) {
-      assenza = await findAssenzaSegnalataPerOperaio(lavoro.operaioId);
+      assenza = await findAssenzaSegnalataPerOperaio(lavoro.operaioId, null, giornoLavoro);
     }
     if (assenza) assenzaId = assenza.id || '';
   }
@@ -255,7 +256,7 @@ export async function openStandbyAssenzaModal(lavoroId, options = {}) {
         }. Verifica i campi e conferma.`;
       }
     } else {
-      document.getElementById('assenza-giorno').value = toGiornoKey(new Date());
+      document.getElementById('assenza-giorno').value = giornoLavoro || toGiornoKey(new Date());
       document.getElementById('assenza-nota').value = '';
       populateOperaiSelect(lavoro.operaioId || lavoro.standbyOperaioId || '');
       if (info) {
@@ -328,7 +329,10 @@ export async function submitStandbyAssenzaModal() {
       await confermaSegnalazioneEStandby({
         assenzaId,
         lavoroId,
-        managerId
+        managerId,
+        giornoKey: giorno,
+        tipoAssenza: tipo,
+        nota
       });
     } else {
       await mettiLavoroInStandbyPerAssenza({

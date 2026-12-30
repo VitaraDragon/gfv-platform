@@ -7,6 +7,11 @@ import { hasModuleAccessFromTenant } from '../../utils/module-access-resolver.js
 import { getDoc, doc, getDocs, collection, getAppInstance } from '../../services/firebase-service.js';
 import { shouldUseFirebaseEmulator } from '../../js/firebase-emulator-dev.js';
 import { t, leggiLinguaCampo } from '../../services/field-ui-i18n.js';
+import {
+    applicaDataPredefinitaAlCampo,
+    oggiIsoRoma,
+    validaDataNonFutura
+} from '../../../shared/js/data-predefinita-lavoro.js';
 
 function linguaPieno() {
     try {
@@ -147,8 +152,14 @@ function bindForm(ctx) {
         }
         const prodottoId = (document.getElementById('pieno-prodotto') || {}).value || '';
         const quantita = Number((document.getElementById('pieno-litri') || {}).value);
+        const dataPieno = (document.getElementById('pieno-data') || {}).value || '';
         if (!prodottoId || !Number.isFinite(quantita) || quantita <= 0) {
             if (status) status.textContent = t('pieno.needFields', linguaPieno());
+            return;
+        }
+        const checkData = validaDataNonFutura(dataPieno);
+        if (!checkData.ok) {
+            if (status) status.textContent = t('pieno.needDate', linguaPieno());
             return;
         }
         if (status) status.textContent = t('pieno.saving', linguaPieno());
@@ -157,7 +168,8 @@ function bindForm(ctx) {
                 tenantId: ctx.tenantId,
                 lavoroId: work.id,
                 prodottoId,
-                quantita
+                quantita,
+                data: checkData.giorno
             });
             if (status) status.textContent = t('pieno.saved', linguaPieno());
             const litri = document.getElementById('pieno-litri');
@@ -195,6 +207,11 @@ export async function syncPienoCampoSection(ctx) {
     }
     section.hidden = false;
     bindForm(ctx);
+    const dataInput = document.getElementById('pieno-data');
+    if (dataInput) {
+        applicaDataPredefinitaAlCampo(dataInput, Object.assign({ id: ctx.selectedWork && ctx.selectedWork.id }, lavoro));
+        dataInput.max = oggiIsoRoma();
+    }
     const label = document.getElementById('pieno-mezzo-label');
     if (label) label.textContent = await mezzoLabel(ctx.db, ctx.tenantId, lavoro);
     await loadCarburanti(ctx.db, ctx.tenantId);

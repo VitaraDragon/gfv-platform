@@ -108,13 +108,15 @@ function refreshAvvisoMezzoInUsoAttivita(tipoMezzo, mezzoId, macchineList = [], 
     const selectId = tipoMezzo === 'attrezzo' ? 'attivita-attrezzo' : 'attivita-macchina';
     const select = typeof document !== 'undefined' ? document.getElementById(selectId) : null;
     const macchina = (macchineList || []).find((x) => String(x.id) === String(mezzoId || ''));
-    const silenzioso = !mezzoId || !isMezzoInUso(macchina)
-        || mezzoGiaDellEntitaInModifica(mezzoId, ctx);
-    const utilizzo = silenzioso ? null : trovaUtilizzoMezzo(mezzoId, ctx);
+    const lavoriInCorso = ctx.lavori || [];
+    const silenzioso = !mezzoId || mezzoGiaDellEntitaInModifica(mezzoId, ctx);
+    const inUso = !silenzioso && isMezzoInUso(macchina, lavoriInCorso);
+    const utilizzo = inUso ? trovaUtilizzoMezzo(mezzoId, ctx) : null;
     aggiornaAvvisoSottoTendina(select, macchina, {
         utilizzo,
         tipoMezzo,
-        silenzioso,
+        silenzioso: silenzioso || !inUso,
+        lavoriInCorso,
         avvisoId: `${selectId}-in-uso-avviso`
     });
 }
@@ -131,7 +133,11 @@ function confermaMezziInUsoAlSalvataggioAttivita({
         if (!id) return true;
         if (mezzoGiaDellEntitaInModifica(id, ctx)) return true;
         const macchina = list.find((x) => String(x.id) === String(id));
-        return confermaSalvataggioMezzoInUso(macchina, { tipoMezzo, confirmFn });
+        return confermaSalvataggioMezzoInUso(macchina, {
+            tipoMezzo,
+            confirmFn,
+            lavoriInCorso: ctx.lavori || []
+        });
     };
     if (!check(macchinaId, 'trattore')) return false;
     if (!check(attrezzoId, 'attrezzo')) return false;
@@ -364,6 +370,9 @@ export function closeAttivitaModal() {
         modal.classList.remove('active');
     }
     azzeraAvvisoCarenzaAttivita();
+    import('../../shared/js/registro-trattamenti-lavoro.js')
+        .then((m) => { if (m && m.azzeraAvvisoRegistroForm) m.azzeraAvvisoRegistroForm(); })
+        .catch(() => {});
 }
 
 /**
@@ -699,6 +708,10 @@ export async function openAttivitaModal(params) {
         
         form.reset();
         impostaLavoroCollegatoMiscela(null);
+        try {
+            const { azzeraAvvisoRegistroForm } = await import('../../shared/js/registro-trattamenti-lavoro.js');
+            azzeraAvvisoRegistroForm();
+        } catch (_) { /* avviso registro opzionale */ }
         
         // Reset esplicito dei dropdown categoria e coltura (ma NON categoria principale lavoro)
         const categoriaSelect = document.getElementById('attivita-coltura-categoria');
@@ -1811,6 +1824,27 @@ export async function salvaAttivitaRapida({
         const pauseMinuti = parseInt(document.getElementById(`rapido-pause-${lavoroId}`).value) || 0;
         const note = document.getElementById(`rapido-note-${lavoroId}`).value.trim();
         const lavoroTerminato = document.getElementById(`rapido-lavoro-terminato-${lavoroId}`).checked;
+
+        if (lavoroTerminato && lavoroIdValue) {
+            const lavoroOriginalePre = (lavoriList || []).find((l) => l.id === lavoroIdValue);
+            if (!lavoroOriginalePre || lavoroOriginalePre.stato !== 'completato') {
+                const { confermaChiusuraLavoriSenzaPerimetro } = await import('../../shared/js/chiusura-lavoro-perimetro.js');
+                const { getDoc } = await import('../services/firebase-service.js');
+                const okPerimetro = await confermaChiusuraLavoriSenzaPerimetro({
+                    lavori: [{
+                        ...(lavoroOriginalePre || {}),
+                        terrenoId: (lavoroOriginalePre && lavoroOriginalePre.terrenoId) || terrenoId,
+                        statoPrecedente: lavoroOriginalePre ? lavoroOriginalePre.stato : ''
+                    }],
+                    terreniList: terreni || [],
+                    leggiTerreno: async (id) => {
+                        const snap = await getDoc(doc(db, 'tenants', currentTenantId, 'terreni', id));
+                        return snap.exists() ? { id, ...snap.data() } : null;
+                    }
+                });
+                if (!okPerimetro) return;
+            }
+        }
         
         // Validazioni
         if (!data) {

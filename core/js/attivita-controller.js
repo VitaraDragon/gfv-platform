@@ -578,7 +578,7 @@ export function populateTrattoriDropdown(macchineList = [], selectedTrattoreId =
             giaAssegnataAlLavoro: !!isCurrent
         });
         // Mezzo in uso resta selezionabile (B6): etichetta «— in uso», non disabled.
-        option.textContent = etichettaOpzioneMezzo(`${nome}${cavalli}${suffissoMacchinaNonSelezionabile(sel)}`, trattore);
+        option.textContent = etichettaOpzioneMezzo(`${nome}${cavalli}${suffissoMacchinaNonSelezionabile(sel)}`, trattore, (typeof window !== 'undefined' && window.attivitaState && (window.attivitaState.lavoriList || window.attivitaState.lavori)) || null);
         option.disabled = !isCurrent && !sel.ok;
         if (isCurrent) {
             option.selected = true;
@@ -642,7 +642,7 @@ export function populateAttrezziDropdown(trattoreId, macchineList = [], selected
             contesto: 'nuovo-lavoro',
             giaAssegnataAlLavoro: !!isCurrent
         });
-        option.textContent = etichettaOpzioneMezzo(`${nome}${suffissoMacchinaNonSelezionabile(sel)}`, macchina);
+        option.textContent = etichettaOpzioneMezzo(`${nome}${suffissoMacchinaNonSelezionabile(sel)}`, macchina, (typeof window !== 'undefined' && window.attivitaState && (window.attivitaState.lavoriList || window.attivitaState.lavori)) || null);
         option.disabled = !isCurrent && !sel.ok;
         if (isCurrent) {
             option.selected = true;
@@ -662,13 +662,15 @@ export function refreshAvvisoMezzoInUsoAttivita(tipoMezzo, mezzoId, macchineList
     const selectId = tipoMezzo === 'attrezzo' ? 'attivita-attrezzo' : 'attivita-macchina';
     const select = typeof document !== 'undefined' ? document.getElementById(selectId) : null;
     const macchina = (macchineList || []).find((x) => String(x.id) === String(mezzoId || ''));
-    const silenzioso = !mezzoId || !isMezzoInUso(macchina)
-        || mezzoGiaDellEntitaInModifica(mezzoId, ctx);
-    const utilizzo = silenzioso ? null : trovaUtilizzoMezzo(mezzoId, ctx);
+    const lavoriInCorso = ctx.lavori || [];
+    const silenzioso = !mezzoId || mezzoGiaDellEntitaInModifica(mezzoId, ctx);
+    const inUso = !silenzioso && isMezzoInUso(macchina, lavoriInCorso);
+    const utilizzo = inUso ? trovaUtilizzoMezzo(mezzoId, ctx) : null;
     aggiornaAvvisoSottoTendina(select, macchina, {
         utilizzo,
         tipoMezzo,
-        silenzioso,
+        silenzioso: silenzioso || !inUso,
+        lavoriInCorso,
         avvisoId: `${selectId}-in-uso-avviso`
     });
 }
@@ -689,7 +691,11 @@ export function confermaMezziInUsoAlSalvataggioAttivita({
         if (!id) return true;
         if (mezzoGiaDellEntitaInModifica(id, ctx)) return true;
         const macchina = list.find((x) => String(x.id) === String(id));
-        return confermaSalvataggioMezzoInUso(macchina, { tipoMezzo, confirmFn });
+        return confermaSalvataggioMezzoInUso(macchina, {
+            tipoMezzo,
+            confirmFn,
+            lavoriInCorso: ctx.lavori || []
+        });
     };
     if (!check(macchinaId, 'trattore')) return false;
     if (!check(attrezzoId, 'attrezzo')) return false;

@@ -13,6 +13,7 @@ import {
   toGiornoKey
 } from '../config/manodopera-assenze-config.js';
 import { registraSostitutoSuAssenza } from './manodopera-assenze-service.js';
+import { operatoreMacchinaIdPerSalvataggio } from './ore-operai-logic.js';
 import {
   ensureRosterSlice,
   applySostituzioneToRoster,
@@ -217,6 +218,19 @@ export async function assegnaSostitutoDaStandby(options) {
   // Autonomo: sostituisce l'assegnatario
   if (lavoro.operaioId && (!assenteId || lavoro.operaioId === assenteId)) {
     patch.operaioId = sostitutoOperaioId;
+    patch.operatoreMacchinaId = operatoreMacchinaIdPerSalvataggio({
+      hasManodopera: true,
+      tipoAssegnazione: 'autonomo',
+      operaioId: sostitutoOperaioId,
+      operaioIdPrecedente: lavoro.operaioId,
+      operatoreMacchinaId: lavoro.operatoreMacchinaId || null,
+      operatoreMacchinaIdPrecedente: lavoro.operatoreMacchinaId || null,
+      operatoreToccato: false,
+      macchinaId: lavoro.macchinaId || null,
+      attrezzoId: lavoro.attrezzoId || null
+    });
+  } else if (!(lavoro.macchinaId || lavoro.attrezzoId)) {
+    patch.operatoreMacchinaId = null;
   }
 
   // Roster giornaliero (partecipazioni + delta audit) senza toccare Squadra.operai

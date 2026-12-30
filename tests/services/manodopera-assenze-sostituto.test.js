@@ -25,7 +25,9 @@ vi.mock('../../core/services/tenant-service.js', () => ({
 
 import {
   normalizeAssenza,
-  listAssenzeApertePerGiorno
+  listAssenzeApertePerGiorno,
+  findAssenzaSegnalataPerOperaio,
+  findAssenzaSegnalataPerLavoro
 } from '../../core/services/manodopera-assenze-service.js';
 
 const GIORNO = '2026-10-21';
@@ -66,5 +68,56 @@ describe('manodopera-assenze-service: sostituto sull\'assenza', () => {
     });
     const rows = await listAssenzeApertePerGiorno(GIORNO, 'tenant-test');
     expect(rows.map((a) => a.id)).toEqual(['A-aperta']);
+  });
+});
+
+describe('segnalazioni filtrate per giorno del lavoro', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.getCollectionData.mockResolvedValue([
+      {
+        id: 'A-set',
+        operaioId: 'giulia',
+        lavoroId: 'L16',
+        stato: 'segnalata',
+        dataInizioGiorno: '2026-09-16',
+        dataFineGiorno: '2026-09-16'
+      },
+      {
+        id: 'A-dic',
+        operaioId: 'giulia',
+        lavoroId: 'L25',
+        stato: 'segnalata',
+        dataInizioGiorno: '2026-12-25',
+        dataFineGiorno: '2026-12-25'
+      }
+    ]);
+  });
+
+  test('lavoro del 16/09 prende solo la segnalazione del 16/09', async () => {
+    const hit = await findAssenzaSegnalataPerOperaio('giulia', 'tenant-test', '2026-09-16');
+    expect(hit && hit.id).toBe('A-set');
+    const perLavoro = await findAssenzaSegnalataPerLavoro('L16', 'tenant-test', '2026-09-16');
+    expect(perLavoro && perLavoro.id).toBe('A-set');
+  });
+
+  test('solo assenza del 25/12: nessuna associazione al lavoro del 16/09', async () => {
+    mocks.getCollectionData.mockResolvedValue([
+      {
+        id: 'A-dic',
+        operaioId: 'giulia',
+        lavoroId: 'L16',
+        stato: 'segnalata',
+        dataInizioGiorno: '2026-12-25',
+        dataFineGiorno: '2026-12-25'
+      }
+    ]);
+    expect(await findAssenzaSegnalataPerOperaio('giulia', 'tenant-test', '2026-09-16')).toBeNull();
+    expect(await findAssenzaSegnalataPerLavoro('L16', 'tenant-test', '2026-09-16')).toBeNull();
+  });
+
+  test('chiamata con solo operaio e tenant resta valida', async () => {
+    const hit = await findAssenzaSegnalataPerOperaio('giulia', 'tenant-test');
+    expect(hit && hit.operaioId).toBe('giulia');
   });
 });   

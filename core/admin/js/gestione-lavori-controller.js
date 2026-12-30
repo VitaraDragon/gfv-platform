@@ -68,6 +68,7 @@ import {
     isMezzoInUso,
     mezzoGiaDellEntitaInModifica,
     trovaUtilizzoMezzo,
+    trovaLavoroPrevistoMezzo,
     aggiornaAvvisoSottoTendina,
     confermaSalvataggioMezzoInUso
 } from '../../js/mezzo-in-uso-avviso.js';
@@ -1806,7 +1807,7 @@ export function populateTrattoriDropdown(trattoriList, selectedMacchinaId) {
         });
         // B6 (decisione Pier): mezzo in_uso resta selezionabile — etichetta «— in uso», non disabled.
         const base = `${nome}${cavalli}${suffissoMacchinaNonSelezionabile(sel)}`;
-        option.textContent = etichettaOpzioneMezzo(base, trattore);
+        option.textContent = etichettaOpzioneMezzo(base, trattore, (typeof window !== 'undefined' && window.lavoriState && window.lavoriState.lavoriList) || null);
         option.disabled = !isCurrent && !sel.ok;
         select.appendChild(option);
     });
@@ -2785,7 +2786,8 @@ export function populateAttrezziDropdown(trattoreId, trattoriList, attrezziList,
         // B6: in uso selezionabile, etichetta «— in uso»
         option.textContent = etichettaOpzioneMezzo(
             `${nome} - ${categoriaNome}${cvMin}${suffissoMacchinaNonSelezionabile(selAttrezzo)}`,
-            attrezzo
+            attrezzo,
+            (typeof window !== 'undefined' && window.lavoriState && window.lavoriState.lavoriList) || null
         );
         option.disabled = !isCurrentAttrezzo && !selAttrezzo.ok;
         select.appendChild(option);
@@ -2804,13 +2806,22 @@ export function refreshAvvisoMezzoInUsoLavoro(tipoMezzo, mezzoId, macchineList =
     const selectId = tipoMezzo === 'attrezzo' ? 'lavoro-attrezzo' : 'lavoro-trattore';
     const select = typeof document !== 'undefined' ? document.getElementById(selectId) : null;
     const macchina = (macchineList || []).find((x) => String(x.id) === String(mezzoId || ''));
-    const silenzioso = !mezzoId || !isMezzoInUso(macchina)
-        || mezzoGiaDellEntitaInModifica(mezzoId, ctx);
-    const utilizzo = silenzioso ? null : trovaUtilizzoMezzo(mezzoId, ctx);
+    const lavoriInCorso = ctx.lavori || ((typeof window !== 'undefined' && window.lavoriState && window.lavoriState.lavoriList) || []);
+    const silenzioso = !mezzoId || mezzoGiaDellEntitaInModifica(mezzoId, ctx);
+    const inUso = !silenzioso && isMezzoInUso(macchina, lavoriInCorso);
+    const utilizzo = inUso ? trovaUtilizzoMezzo(mezzoId, ctx) : null;
+    const previsto = (!silenzioso && !inUso)
+        ? (typeof trovaLavoroPrevistoMezzo === 'function' ? trovaLavoroPrevistoMezzo(mezzoId, {
+            ...ctx,
+            giorno: ctx.giorno || (typeof document !== 'undefined' && document.getElementById('lavoro-data-inizio') && document.getElementById('lavoro-data-inizio').value) || ''
+        }) : null)
+        : null;
     aggiornaAvvisoSottoTendina(select, macchina, {
         utilizzo,
+        previsto,
         tipoMezzo,
-        silenzioso,
+        silenzioso: silenzioso || (!inUso && !previsto),
+        lavoriInCorso,
         avvisoId: `${selectId}-in-uso-avviso`
     });
 }
@@ -2831,7 +2842,11 @@ export function confermaMezziInUsoAlSalvataggioLavoro({
         if (!id) return true;
         if (mezzoGiaDellEntitaInModifica(id, ctx)) return true;
         const macchina = list.find((x) => String(x.id) === String(id));
-        return confermaSalvataggioMezzoInUso(macchina, { tipoMezzo, confirmFn });
+        return confermaSalvataggioMezzoInUso(macchina, {
+            tipoMezzo,
+            confirmFn,
+            lavoriInCorso: ctx.lavori || []
+        });
     };
     if (!check(macchinaId, 'trattore')) return false;
     if (!check(attrezzoId, 'attrezzo')) return false;

@@ -75,28 +75,52 @@ export async function listAssenzeSegnalate(tenantId = null) {
   );
 }
 
+function giornoFiltroAssenza(giornoOrOpts) {
+  if (!giornoOrOpts) return '';
+  if (typeof giornoOrOpts === 'string') return giornoOrOpts;
+  if (typeof giornoOrOpts === 'object') {
+    return String(giornoOrOpts.giornoKey || giornoOrOpts.giorno || '').trim();
+  }
+  return '';
+}
+
+function assenzaCopreGiornoSegnalata(assenza, giornoKey) {
+  if (!giornoKey) return true;
+  return giornoInIntervalloAssenza(
+    giornoKey,
+    assenza && assenza.dataInizioGiorno,
+    assenza && assenza.dataFineGiorno
+  );
+}
+
 /**
  * Prima segnalazione in attesa collegata a un lavoro (se il caposquadra l'ha indicata).
+ * Il terzo argomento (giorno o opzione) filtra per la data del lavoro, senza rompere i chiamanti con due argomenti.
  * @param {string} lavoroId
  * @param {string} [tenantId]
+ * @param {string|{giornoKey?: string, giorno?: string}|null} [giornoKey]
  * @returns {Promise<Object|null>}
  */
-export async function findAssenzaSegnalataPerLavoro(lavoroId, tenantId = null) {
+export async function findAssenzaSegnalataPerLavoro(lavoroId, tenantId = null, giornoKey = null) {
   if (!lavoroId) return null;
+  const giorno = giornoFiltroAssenza(giornoKey);
   const rows = await listAssenzeSegnalate(tenantId);
-  return rows.find((a) => a.lavoroId === lavoroId) || null;
+  return rows.find((a) => a.lavoroId === lavoroId && assenzaCopreGiornoSegnalata(a, giorno)) || null;
 }
 
 /**
  * Segnalazione in attesa per operaio (es. lavoro di squadra senza lavoroId in segnalazione).
+ * Il terzo argomento (giorno o opzione) filtra per la data del lavoro, senza rompere i chiamanti con due argomenti.
  * @param {string} operaioId
  * @param {string} [tenantId]
+ * @param {string|{giornoKey?: string, giorno?: string}|null} [giornoKey]
  * @returns {Promise<Object|null>}
  */
-export async function findAssenzaSegnalataPerOperaio(operaioId, tenantId = null) {
+export async function findAssenzaSegnalataPerOperaio(operaioId, tenantId = null, giornoKey = null) {
   if (!operaioId) return null;
+  const giorno = giornoFiltroAssenza(giornoKey);
   const rows = await listAssenzeSegnalate(tenantId);
-  return rows.find((a) => a.operaioId === operaioId) || null;
+  return rows.find((a) => a.operaioId === operaioId && assenzaCopreGiornoSegnalata(a, giorno)) || null;
 }
 
 /**
@@ -267,6 +291,31 @@ export async function confermaAssenza(assenzaId, confermatoDa, tenantId = null) 
     },
     tid
   );
+}
+
+/**
+ * Aggiorna giorno, tipo e nota di una segnalazione ancora aperta.
+ * Non tocca un'assenza di un'altra data.
+ * @param {string} assenzaId
+ * @param {{ tipo?: string, nota?: string, giornoKey?: string }} campi
+ * @param {string} [tenantId]
+ */
+export async function aggiornaSegnalazioneAssenza(assenzaId, campi = {}, tenantId = null) {
+  const tid = tenantId || getCurrentTenantId();
+  const row = await getDocumentData(COLLECTION_NAME, assenzaId, tid);
+  if (!row) throw new Error('Assenza non trovata');
+  if (row.stato !== ASSENZA_STATO_SEGNALATA) {
+    throw new Error('Assenza già gestita');
+  }
+  const patch = {};
+  if (campi.tipo && TIPI_VALIDI.has(campi.tipo)) patch.tipo = campi.tipo;
+  if (campi.nota != null) patch.nota = String(campi.nota).trim();
+  if (campi.giornoKey) {
+    patch.dataInizioGiorno = campi.giornoKey;
+    patch.dataFineGiorno = campi.giornoKey;
+  }
+  if (!Object.keys(patch).length) return;
+  await updateDocument(COLLECTION_NAME, assenzaId, patch, tid);
 }
 
 /**
