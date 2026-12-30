@@ -7,6 +7,7 @@
 import {
   aggiornaSezioneMiscelaLavoro,
   caricaProdottiMiscelaNelForm,
+  avvisiMiscelaLavoro,
   componiMiscelaDalForm,
   configuraMiscelaPerModuli,
   ID_FORM_MISCELA_ATTIVITA,
@@ -14,6 +15,8 @@ import {
   registraCaricamentoProdottiMiscela,
   scriviMiscelaNelForm,
   scriviAnteprimaMiscela,
+  azzeraAvvisoRegistroForm,
+  mostraAvvisoRegistroForm,
   tipoLavoroETrattamento,
   tipoLavoroEConcimazione,
   tipoLavoroConSeme,
@@ -138,6 +141,7 @@ export function portaSguardoSullaMiscela() {
 
 export async function ripristinaMiscelaDiario(attivita) {
   usaFormMiscela(idsDiario());
+  azzeraAvvisoRegistroForm();
   impostaLavoroCollegatoMiscela(attivita && attivita.lavoroId);
   installaMiscelaLavoro({ ids: idsDiario() });
   collegaSemaforoPianificazione(() => contestoSemaforoDiario());
@@ -157,7 +161,45 @@ export async function ripristinaMiscelaDiario(attivita) {
     if (anteprima) scriviAnteprimaMiscela(anteprima, miscela);
   }
   aggiornaMiscelaDiario();
+  if (attivita && Array.isArray(attivita.registroAvvisi) && attivita.registroAvvisi.length) {
+    mostraAvvisoRegistroForm(attivita.registroAvvisi);
+  }
   chiediSemaforoPianificazione({ subito: true });
+}
+
+async function ricalcolaAvvisoRegistroDiario() {
+  usaFormMiscela(idsDiario());
+  const sel = document.getElementById('attivita-tipo-lavoro-gerarchico');
+  const nomeTipo = sel && sel.selectedIndex >= 0 ? (sel.options[sel.selectedIndex].text || sel.value || '') : '';
+  if (!tipoLavoroETrattamento(nomeTipo)) {
+    azzeraAvvisoRegistroForm();
+    return;
+  }
+  const terrenoId = document.getElementById('attivita-terreno')?.value || '';
+  const data = document.getElementById('attivita-data')?.value || '';
+  const miscela = componiMiscelaDalForm(null, null);
+  let precedenti = [];
+  let specie = null;
+  try {
+    const { contestoRegistroTerreno, unisciPassaggiLavoriPianificati } = await import('../../shared/js/registro-trattamenti-passaggi.js');
+    const ctx = await contestoRegistroTerreno(terrenoId, { terreni: (window.attivitaState && window.attivitaState.terreniList) || [] });
+    precedenti = unisciPassaggiLavoriPianificati(ctx && ctx.passaggi, [], {
+      terrenoId,
+      lavoroIdEscluso: '',
+      includiLavoriSenzaScheda: true
+    });
+    specie = ctx && ctx.specie;
+  } catch (err) {
+    console.warn('[ATTIVITA] ricalcolo avviso registro', err);
+  }
+  mostraAvvisoRegistroForm(avvisiMiscelaLavoro({
+    miscela,
+    terrenoId,
+    data,
+    precedenti,
+    prodottiAnagrafica: [],
+    specie
+  }));
 }
 
 export function avviaMiscelaDiario(moduli = []) {
@@ -172,9 +214,14 @@ export function avviaMiscelaDiario(moduli = []) {
     form.addEventListener('change', (evento) => {
       const id = evento.target && evento.target.id;
       if (id === 'attivita-terreno' || id === 'attivita-tipo-lavoro-gerarchico'
-        || id === 'attivita-categoria-principale' || id === 'attivita-sottocategoria') {
+        || id === 'attivita-categoria-principale' || id === 'attivita-sottocategoria'
+        || id === 'attivita-miscela-prodotto' || id === 'attivita-miscela-nome') {
+        import('../../shared/js/registro-trattamenti-lavoro.js')
+          .then((m) => { if (m && m.azzeraAvvisoRegistroForm) m.azzeraAvvisoRegistroForm(); })
+          .catch(() => {});
         aggiornaMiscelaDiario();
         caricaProdottiMiscelaDiario();
+        ricalcolaAvvisoRegistroDiario();
       }
     });
   }

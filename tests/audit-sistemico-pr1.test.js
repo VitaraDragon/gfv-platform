@@ -299,6 +299,10 @@ describe('5. stati Parco Macchine', () => {
     expect(statoMacchinaMostrato('disponibile', guastoLieve, 'T1', [])).not.toBe('guasto-lavoro-in-corso');
     expect(statoMacchinaMostrato('in_uso', guastoLieve, 'T1', [{ id: 'l1', stato: 'in_corso', macchinaId: 'T1' }]))
       .toBe('guasto-lavoro-in-corso');
+    expect(statoMacchinaMostrato('disponibile', [], 'T1', [{ id: 'l1', stato: 'in_corso', macchinaId: 'T1' }]))
+      .toBe('in_uso');
+    expect(statoMacchinaMostrato('disponibile', [], 'T1', [{ id: 'l1', stato: 'assegnato', macchinaId: 'T1' }]))
+      .toBe('disponibile');
   });
 
   it('modale Modifica usa lo stato mostrato e blocca Disponibile con guasto aperto', () => {

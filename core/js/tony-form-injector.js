@@ -2663,7 +2663,8 @@
       const tipoAssegnazione = formData['tipo-assegnazione'];
       const operatoreMacchinaId = formData['lavoro-operatore-macchina'];
       const operaioId = formData['lavoro-operaio'];
-      if (tipoAssegnazione === 'autonomo' && !operatoreMacchinaId && operaioId) {
+      const haMezzo = !!(formData['lavoro-trattore'] || formData['lavoro-attrezzo']);
+      if (tipoAssegnazione === 'autonomo' && !operatoreMacchinaId && operaioId && haMezzo) {
         formData['lavoro-operatore-macchina'] = operaioId;
         log('applyBusinessRules: tipo-assegnazione=autonomo, operatoreMacchinaId vuoto → usa operaioId: ' + operaioId);
       }

@@ -1050,7 +1050,9 @@ export async function creaLavoroRipresa(lavoroSospesoId, options = {}) {
     pianificazioneId: prev.pianificazioneId,
     macchinaId: prev.macchinaId,
     attrezzoId: prev.attrezzoId,
-    operatoreMacchinaId: prev.operatoreMacchinaId,
+    operatoreMacchinaId: (prev.macchinaId || prev.attrezzoId)
+      ? (prev.operatoreMacchinaId || (isAutonomoRipresa ? prev.operaioId : null) || null)
+      : null,
     ripresaDaLavoroId: normalizeLavoroFirestoreId(lavoroSospesoId) || lavoroSospesoId,
     lavoroRadiceId: normalizeLavoroFirestoreId(radiceId) || radiceId,
     creatoDa: creatoDaId,

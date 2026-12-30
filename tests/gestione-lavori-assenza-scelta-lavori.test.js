@@ -339,7 +339,7 @@ describe('banner: lavori in standby come fonte, anche per assenze passate', () =
         await refreshAssenzeSegnalateBanner();
         const banner = document.getElementById('assenze-segnalate-banner');
         expect(banner.hidden).toBe(false);
-        expect(banner.innerHTML).toContain(IERI);
+        expect(banner.innerHTML).toContain('19/10/2026');
         expect(banner.innerHTML).toContain("openSostitutoAssenzaModal('L1')");
     });
 

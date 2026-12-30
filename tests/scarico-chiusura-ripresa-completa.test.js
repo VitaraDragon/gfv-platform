@@ -171,7 +171,15 @@ function seedScenario({ padrePerc = 46, padreHa = 0.3, ripresaHa = 0.35, senzaQu
   store.set(key('tenants', 't1'), { modules: ['magazzino', 'trattamenti', 'orticole'], moduleTrials: {} });
   store.set(key('prodotti', 'nitrato'), { nome: 'NITRATO', unitaMisura: 'kg', giacenza: 200, attivo: true });
   store.set(key('prodotti', 'urea'), { nome: 'UREA', unitaMisura: 'kg', giacenza: 150, attivo: true });
-  store.set(key('terreni', 'orto-zucchine'), { nome: 'Orto Nord Zucchine', superficie: 0.65 });
+  store.set(key('terreni', 'orto-zucchine'), {
+    nome: 'Orto Nord Zucchine',
+    superficie: 0.65,
+    polygonCoords: [
+      { lat: 44.10, lng: 11.10 },
+      { lat: 44.11, lng: 11.10 },
+      { lat: 44.11, lng: 11.11 }
+    ]
+  });
   store.set(key('lavori', 'padre'), {
     nome: tipoLavoro,
     tipoLavoro,
@@ -344,7 +352,16 @@ describe('approvaLavoro e chiusura unificata Modifica/Diario', () => {
       lavoroId: 'rip',
       currentTenantId: 't1',
       clientiList: [{ id: 'cli1', nome: 'Cliente' }],
-      terreni: [{ id: 'orto-zucchine', nome: 'Orto Nord Zucchine', superficie: 0.65 }],
+      terreni: [{
+        id: 'orto-zucchine',
+        nome: 'Orto Nord Zucchine',
+        superficie: 0.65,
+        polygonCoords: [
+          { lat: 44.10, lng: 11.10 },
+          { lat: 44.11, lng: 11.10 },
+          { lat: 44.11, lng: 11.11 }
+        ]
+      }],
       hasParcoMacchineModule: false,
       macchineList: [],
       lavoriList,

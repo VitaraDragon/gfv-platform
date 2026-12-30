@@ -150,6 +150,30 @@ export function idsFormMiscelaCorrenti() {
   return idsFormMiscela;
 }
 
+/** Svuota testo e stato visibile degli avvisi di registro del form corrente e del Diario. */
+export function azzeraAvvisoRegistroForm() {
+  const ids = [
+    'lavoro-registro-avviso',
+    'attivita-registro-avviso',
+    idsFormMiscela && idsFormMiscela.registroAvviso
+  ];
+  ids.forEach((id) => {
+    if (!id) return;
+    const el = typeof document !== 'undefined' ? document.getElementById(id) : null;
+    if (!el) return;
+    el.textContent = '';
+    el.hidden = false;
+  });
+}
+
+export function mostraAvvisoRegistroForm(avvisi) {
+  const elId = (idsFormMiscela && idsFormMiscela.registroAvviso) || 'lavoro-registro-avviso';
+  const el = typeof document !== 'undefined' ? document.getElementById(elId) : null;
+  if (!el) return;
+  const testi = Array.isArray(avvisi) ? avvisi.filter(Boolean) : [];
+  el.textContent = testi.join(' ');
+}
+
 export function idMiscela(chiave) {
   const valore = idsFormMiscela[chiave];
   return valore == null ? '' : String(valore);
@@ -1038,6 +1062,7 @@ export function scriviMiscelaNelForm(miscela) {
       bannerMappato.textContent = '';
       bannerMappato.innerHTML = '';
     }
+    azzeraAvvisoRegistroForm();
   }
   const tbody = elMiscela('tbody');
   if (!tbody) return;

@@ -206,9 +206,13 @@ function gravitaGuasto(guasto) {
 
 /**
  * Stato da mostrare in elenco: un guasto aperto non può lasciare il mezzo «Disponibile».
+ * Un lavoro in corso mostra «in uso» anche se lo stato salvato è ancora disponibile
+ * (avvio dal campo, senza scrittura sullo stato del mezzo).
+ * Guasto e dismesso restano prioritari. Un lavoro solo assegnato non mette il mezzo in uso.
  * @param {unknown} statoSalvato
  * @param {Array<object>|null|undefined} guasti
  * @param {string} mezzoId
+ * @param {Array<object>|null|undefined} [lavoriInCorso]
  * @returns {string}
  */
 export function statoMacchinaMostrato(statoSalvato, guasti, mezzoId, lavoriInCorso) {
@@ -221,6 +225,10 @@ export function statoMacchinaMostrato(statoSalvato, guasti, mezzoId, lavoriInCor
     if (attuale === 'guasto' || daGuasti === 'guasto') return 'guasto';
     if (lavoriForniti && !impegnato && daGuasti === 'guasto-lavoro-in-corso') return 'guasto';
     return daGuasti;
+  }
+  if (attuale === 'guasto' || attuale === 'guasto-lavoro-in-corso') return attuale;
+  if (lavoriForniti && impegnato && (attuale === 'disponibile' || attuale === 'in_uso' || !attuale)) {
+    return 'in_uso';
   }
   if (lavoriForniti && attuale === 'in_uso' && !impegnato) return 'disponibile';
   return attuale || String(statoSalvato == null ? '' : statoSalvato);
