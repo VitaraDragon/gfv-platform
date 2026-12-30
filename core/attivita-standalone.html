@@ -1316,6 +1316,7 @@
             refreshAvvisoMezzoInUsoAttivita as refreshAvvisoMezzoInUsoAttivitaModule,
             loadTerreni as loadTerreniModule,
             loadLavoriContoTerzi as loadLavoriContoTerziModule,
+            loadLavoriPerAvvisoMezzi as loadLavoriPerAvvisoMezziModule,
             loadClienti as loadClientiModule,
             loadAttivita as loadAttivitaModule,
             populateLavoriDropdown as populateLavoriDropdownModule,
@@ -1462,6 +1463,7 @@
             mod.installaAvvisoCarenzaAttivita({ contoTerzi: () => isContoTerziMode });
         }).catch(() => {});
         let lavoriList = []; // Lista lavori per filtrare in modalità Conto Terzi
+        let lavoriMezziList = []; // Lavori per stato mezzi (lettura, anche fuori Conto Terzi)
         let clientiList = []; // Lista clienti per dropdown
         
         // Variabili per struttura gerarchica (quando Macchine o Manodopera attivo)
@@ -1745,6 +1747,7 @@
             const loadPromises = [loadTerreni(), loadListe(), loadAttivita()];
             if (hasParcoMacchineModule) {
                 loadPromises.push(loadMacchine());
+                loadPromises.push(loadLavoriPerAvvisoMezzi());
             }
             
             // Carica sempre categorie lavori per popolare i filtri (anche se non ci sono tipi lavoro)
@@ -1771,6 +1774,12 @@
             window.attivitaState.tipiLavoroList = tipiLavoroList || [];
             window.attivitaState.categorieLavoriPrincipali = categorieLavoriPrincipali || [];
             if (hasParcoMacchineModule && macchineList) window.attivitaState.macchineList = macchineList;
+            if (hasParcoMacchineModule) {
+                window.attivitaState.lavoriList = lavoriMezziList;
+                populateTrattoriDropdown();
+                const trattoreSelezionato = document.getElementById('attivita-macchina')?.value || null;
+                if (trattoreSelezionato) populateAttrezziDropdown(trattoreSelezionato);
+            }
 
             // Nutre Tony con contesto attivita (moduli, terreni, tipi lavoro, colture)
             if (window.Tony && typeof window.Tony.setContext === 'function') {
@@ -2102,6 +2111,14 @@
             });
         }
         
+        async function loadLavoriPerAvvisoMezzi() {
+            await loadLavoriPerAvvisoMezziModule(currentTenantId, db, lavoriMezziList);
+        }
+
+        function lavoriPerAvvisoMezzo() {
+            return (lavoriMezziList && lavoriMezziList.length) ? lavoriMezziList : lavoriList;
+        }
+
         // Carica lavori conto terzi (solo se modalità Conto Terzi) - wrapper
         async function loadLavoriContoTerzi() {
             await loadLavoriContoTerziModule(
@@ -2731,6 +2748,7 @@
                 hasParcoMacchineModule,
                 macchineList,
                 lavoriList,
+                lavoriMezziList: lavoriPerAvvisoMezzo(),
                 hasContoTerziModule,
                 isContoTerziMode,
                 attivita,
@@ -2786,7 +2804,8 @@
                 updateOreMacchinaDisplay,
                 isContoTerziMode,
                 attivita,
-                lavoriList
+                lavoriList,
+                lavoriMezziList: lavoriPerAvvisoMezzo()
             });
         }
 
@@ -3070,7 +3089,7 @@
             const record = currentAttivitaId ? (attivita || []).find((a) => a.id === currentAttivitaId) : null;
             return {
                 attivita,
-                lavori: lavoriList,
+                lavori: lavoriPerAvvisoMezzo(),
                 escludiAttivitaId: currentAttivitaId,
                 macchinaIdCorrente: record?.macchinaId || null,
                 attrezzoIdCorrente: record?.attrezzoId || null
@@ -3155,6 +3174,7 @@
                 isContoTerziMode,
                 hasParcoMacchineModule,
                 lavoriList,
+                lavoriMezziList: lavoriPerAvvisoMezzo(),
                 clientiList,
                 terreni,
                 attivita,

@@ -1,7 +1,8 @@
 /**
  * Avviso «mezzo già in uso» per Diario e Gestione lavori.
  * Il mezzo resta selezionabile: solo etichetta, avviso sotto la tendina, conferma al salvataggio.
- * Lo stato «in uso» segue i lavori in corso, come in anagrafica.
+ * Lo stato «in uso» segue i lavori in corso, come in anagrafica:
+ * se un lavoro è in corso il mezzo risulta in uso anche quando è salvato disponibile.
  *
  * @module core/js/mezzo-in-uso-avviso
  */

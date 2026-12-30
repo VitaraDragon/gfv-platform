@@ -135,4 +135,32 @@ describe('mezzo-in-uso-avviso (B6)', () => {
     }).tipo).toBe('lavoro');
     expect(isMezzoInUso({ id: 't1', stato: 'guasto' }, [])).toBe(false);
   });
+
+  it('lavoro in corso con mezzo salvato disponibile: etichetta, avviso e conferma', () => {
+    const lavori = [{ id: 'l1', stato: 'in_corso', macchinaId: 't1', attrezzoId: 'a1' }];
+    expect(isMezzoInUso({ id: 't1', stato: 'disponibile' }, lavori)).toBe(true);
+    expect(isMezzoInUso({ id: 'a1', stato: 'disponibile' }, lavori)).toBe(true);
+    expect(etichettaOpzioneMezzo('T4', { id: 't1', stato: 'disponibile' }, lavori)).toBe('T4 — in uso');
+    expect(isMezzoInUso({ id: 't1', stato: 'disponibile' }, [
+      { id: 'l-ass', stato: 'assegnato', macchinaId: 't1' }
+    ])).toBe(false);
+
+    document.body.innerHTML = '<div class="form-group"><select id="lavoro-trattore"><option value="t1">T4</option></select></div>';
+    const select = document.getElementById('lavoro-trattore');
+    aggiornaAvvisoSottoTendina(select, { id: 't1', stato: 'disponibile', nome: 'T4' }, {
+      utilizzo: { tipo: 'lavoro', titolo: 'Potatura', data: '2026-12-26' },
+      tipoMezzo: 'trattore',
+      lavoriInCorso: lavori
+    });
+    const avviso = document.getElementById('lavoro-trattore-in-uso-avviso');
+    expect(avviso.style.display).toBe('block');
+    expect(avviso.textContent).toContain('Potatura');
+
+    const confirmFn = vi.fn(() => false);
+    expect(confermaSalvataggioMezzoInUso({ id: 't1', nome: 'T4', stato: 'disponibile' }, {
+      confirmFn,
+      lavoriInCorso: lavori
+    })).toBe(false);
+    expect(confirmFn).toHaveBeenCalled();
+  });
 });

@@ -824,6 +824,43 @@ export async function loadTerreni(
 }
 
 /**
+ * Carica i lavori per etichette, avvisi e conferme mezzo nel Diario.
+ * Solo lettura: non modifica lo stato salvato delle macchine.
+ * @param {string} currentTenantId
+ * @param {Object} db
+ * @param {Array} lavoriMezziList
+ */
+export async function loadLavoriPerAvvisoMezzi(currentTenantId, db, lavoriMezziList) {
+    try {
+        if (!currentTenantId || !db || !Array.isArray(lavoriMezziList)) return;
+        const { collection, getDocs } = await import('../services/firebase-service.js');
+        const snapshot = await getDocs(collection(db, 'tenants', currentTenantId, 'lavori'));
+        lavoriMezziList.length = 0;
+        snapshot.forEach((docSnap) => {
+            const data = docSnap.data() || {};
+            lavoriMezziList.push({
+                id: docSnap.id,
+                stato: data.stato || '',
+                macchinaId: data.macchinaId || null,
+                attrezzoId: data.attrezzoId || null,
+                nome: data.nome || data.tipoLavoro || '',
+                tipoLavoro: data.tipoLavoro || '',
+                dataInizio: data.dataInizio || data.data || null,
+                data: data.data || null,
+                orarioInizio: data.orarioInizio || null
+            });
+        });
+        if (typeof window !== 'undefined') {
+            if (!window.attivitaState) window.attivitaState = {};
+            window.attivitaState.lavoriList = lavoriMezziList;
+        }
+    } catch (error) {
+        console.error('Errore caricamento lavori per avviso mezzi:', error);
+        lavoriMezziList.length = 0;
+    }
+}
+
+/**
  * Carica lavori conto terzi (solo se modalità Conto Terzi)
  * @param {string} currentTenantId - ID tenant corrente
  * @param {Object} db - Istanza Firestore

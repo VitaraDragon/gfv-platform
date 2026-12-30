@@ -660,8 +660,10 @@ export async function openAttivitaModal(params) {
         updateOreMacchinaDisplay,
         isContoTerziMode = false,
         attivita: attivitaList = null,
-        lavoriList = []
+        lavoriList = [],
+        lavoriMezziList = null
     } = params;
+    const lavoriPerMezzi = Array.isArray(lavoriMezziList) ? lavoriMezziList : lavoriList;
 
     setCurrentAttivitaId(attivitaId);
     const modal = document.getElementById('attivita-modal');
@@ -955,7 +957,7 @@ export async function openAttivitaModal(params) {
                 populateAttrezziDropdown(macchinaId, attrezzoId);
                 const ctxMezzo = {
                     attivita: attivitaList || filteredAttivita || [],
-                    lavori: lavoriList || [],
+                    lavori: lavoriPerMezzi || [],
                     escludiAttivitaId: attivitaId,
                     macchinaIdCorrente: macchinaId,
                     attrezzoIdCorrente: attrezzoId
@@ -1088,6 +1090,7 @@ export async function handleSaveAttivita(params) {
         isContoTerziMode,
         hasParcoMacchineModule,
         lavoriList,
+        lavoriMezziList = null,
         clientiList,
         terreni,
         attivita,
@@ -1282,7 +1285,7 @@ export async function handleSaveAttivita(params) {
             macchineList,
             ctx: {
                 attivita,
-                lavori: lavoriList,
+                lavori: Array.isArray(lavoriMezziList) ? lavoriMezziList : lavoriList,
                 escludiAttivitaId: currentAttivitaId,
                 macchinaIdCorrente: recordCorrente?.macchinaId || null,
                 attrezzoIdCorrente: recordCorrente?.attrezzoId || null

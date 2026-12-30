@@ -35,7 +35,14 @@ import {
   operatoreMacchinaIdEffettivo
 } from '../core/services/ore-operai-logic.js';
 import { lavoroAssegnatoDirettamenteAFieldUser } from '../core/services/manodopera-lavori-scope.js';
-import { isMezzoInUso, trovaUtilizzoMezzo } from '../core/js/mezzo-in-uso-avviso.js';
+import {
+  isMezzoInUso,
+  trovaUtilizzoMezzo,
+  etichettaOpzioneMezzo,
+  confermaSalvataggioMezzoInUso,
+  mezzoGiaDellEntitaInModifica
+} from '../core/js/mezzo-in-uso-avviso.js';
+import { statoMacchinaMostrato } from '../core/services/guasto-ripristino.js';
 import { formatDateLikeToItalianShort } from '../core/js/date-format-it.js';
 import { FIELD_UI_STRINGS } from '../core/config/field-ui-i18n.js';
 
@@ -183,6 +190,77 @@ describe('punto 14 — stato mezzi', () => {
 
   it('formatDateLikeToItalianShort su ISO', () => {
     expect(formatDateLikeToItalianShort('2026-12-26')).toBe('26/12/2026');
+  });
+
+  it('avvio dal campo: mezzi salvati disponibile risultano in uso in Parco, Gestione lavori e Diario', () => {
+    const trattore = { id: 't1', nome: 'T4', stato: 'disponibile' };
+    const attrezzo = { id: 'a1', nome: 'Erpice', stato: 'disponibile' };
+    const assegnato = [{ id: 'l1', stato: 'assegnato', macchinaId: 't1', attrezzoId: 'a1' }];
+    expect(statoMacchinaMostrato(trattore.stato, [], trattore.id, assegnato)).toBe('disponibile');
+    expect(statoMacchinaMostrato(attrezzo.stato, [], attrezzo.id, assegnato)).toBe('disponibile');
+    expect(isMezzoInUso(trattore, assegnato)).toBe(false);
+    expect(isMezzoInUso(attrezzo, assegnato)).toBe(false);
+
+    const inCorso = [{ id: 'l1', stato: 'in_corso', macchinaId: 't1', attrezzoId: 'a1' }];
+    expect(statoMacchinaMostrato(trattore.stato, [], trattore.id, inCorso)).toBe('in_uso');
+    expect(statoMacchinaMostrato(attrezzo.stato, [], attrezzo.id, inCorso)).toBe('in_uso');
+    expect(isMezzoInUso(trattore, inCorso)).toBe(true);
+    expect(isMezzoInUso(attrezzo, inCorso)).toBe(true);
+    expect(etichettaOpzioneMezzo('T4', trattore, inCorso)).toBe('T4 — in uso');
+    expect(etichettaOpzioneMezzo('Erpice', attrezzo, inCorso)).toBe('Erpice — in uso');
+
+    const confirmFn = vi.fn(() => true);
+    expect(confermaSalvataggioMezzoInUso(trattore, {
+      tipoMezzo: 'trattore',
+      confirmFn,
+      lavoriInCorso: inCorso
+    })).toBe(true);
+    expect(confirmFn).toHaveBeenCalled();
+    expect(String(confirmFn.mock.calls[0][0])).toContain('già in uso');
+
+    expect(readFileSync(path.join(root, 'core/admin/lavori-caposquadra-standalone.html'), 'utf8'))
+      .toContain("nuovoStato = 'in_corso'");
+    expect(readFileSync(path.join(root, 'modules/macchine/views/trattori-list-standalone.html'), 'utf8'))
+      .toContain('statoMacchinaMostrato(m && m.stato, guasti, m && m.id, lavoriInCorso)');
+    expect(readFileSync(path.join(root, 'modules/macchine/views/attrezzi-list-standalone.html'), 'utf8'))
+      .toContain('statoMacchinaMostrato(m && m.stato, guasti, m && m.id, lavoriInCorso)');
+    expect(readFileSync(path.join(root, 'core/admin/js/gestione-macchine-controller.js'), 'utf8'))
+      .toContain('statoMacchinaMostrato(macchina.stato, state.guasti || [], macchina.id, state.lavoriInCorso)');
+    expect(readFileSync(path.join(root, 'core/admin/js/gestione-lavori-controller.js'), 'utf8'))
+      .toContain('etichettaOpzioneMezzo');
+    expect(readFileSync(path.join(root, 'core/js/attivita-controller.js'), 'utf8'))
+      .toContain('etichettaOpzioneMezzo');
+    expect(readFileSync(path.join(root, 'core/js/attivita-controller.js'), 'utf8'))
+      .toContain('loadLavoriPerAvvisoMezzi');
+    expect(readFileSync(path.join(root, 'core/attivita-standalone.html'), 'utf8'))
+      .toContain('loadLavoriPerAvvisoMezzi()');
+  });
+
+  it('casi invariati: assegnato, chiusura, due lavori in corso, guasto, dismesso, stesso lavoro', () => {
+    const trattore = { id: 't1', stato: 'disponibile' };
+    expect(isMezzoInUso(trattore, [{ id: 'l1', stato: 'assegnato', macchinaId: 't1' }])).toBe(false);
+    expect(isMezzoInUso(trattore, [{ id: 'l1', stato: 'da_pianificare', macchinaId: 't1' }])).toBe(false);
+    expect(statoMacchinaMostrato('disponibile', [], 't1', [])).toBe('disponibile');
+    expect(statoMacchinaMostrato('disponibile', [], 't1', [
+      { id: 'l2', stato: 'in_corso', macchinaId: 't1' }
+    ])).toBe('in_uso');
+    expect(statoMacchinaMostrato('guasto', [], 't1', [
+      { id: 'l1', stato: 'in_corso', macchinaId: 't1' }
+    ])).toBe('guasto');
+    expect(statoMacchinaMostrato('dismesso', [], 't1', [
+      { id: 'l1', stato: 'in_corso', macchinaId: 't1' }
+    ])).toBe('dismesso');
+    expect(statoMacchinaMostrato('disponibile', [{
+      id: 'g1',
+      macchinaId: 't1',
+      gravita: 'grave',
+      stato: 'in-attesa'
+    }], 't1', [{ id: 'l1', stato: 'in_corso', macchinaId: 't1' }])).toBe('guasto');
+    expect(mezzoGiaDellEntitaInModifica('t1', { macchinaIdCorrente: 't1' })).toBe(true);
+    expect(trovaUtilizzoMezzo('t1', {
+      lavori: [{ id: 'l-self', stato: 'in_corso', macchinaId: 't1' }],
+      escludiLavoroId: 'l-self'
+    })).toBeNull();
   });
 });
 
