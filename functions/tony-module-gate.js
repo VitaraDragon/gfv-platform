@@ -293,6 +293,10 @@ function filterAziendaByModuliAttivi(azienda, moduliAttivi, helpers) {
       const { clienti: _clientiTrattamenti, ...riepilogoAzienda } = out.trattamentiRiepilogo;
       out.trattamentiRiepilogo = riepilogoAzienda;
     }
+    if (out.concimazioniRiepilogo && typeof out.concimazioniRiepilogo === "object") {
+      const { clienti: _clientiConcimazioni, ...riepilogoConcimi } = out.concimazioniRiepilogo;
+      out.concimazioniRiepilogo = riepilogoConcimi;
+    }
   }
 
   if (!hasActiveModule(moduliAttivi, "parcoMacchine")) {

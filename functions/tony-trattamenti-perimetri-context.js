@@ -1,10 +1,29 @@
 /**
- * Contesto Tony: perimetri terreni e riepilogo trattamenti eseguiti.
+ * Contesto Tony: perimetri terreni e riepilogo trattamenti/concimazioni eseguiti.
  * Stessa regola del Registro unico: solo eseguiti, niente duplicati, concimazioni separate.
  */
 
 const STATI_ESEGUITI = Object.freeze(["completato", "completato_da_approvare"]);
 const CODICI_CATEGORIA_REGISTRO = Object.freeze(["trattamenti", "concimazione"]);
+const TZ_ROMA = "Europe/Rome";
+const MAX_MESI_CON_DETTAGLIO = 18;
+const MAX_TERRENI_MESE = 12;
+const MAX_PRODOTTI_MESE = 8;
+
+const MESI_IT = Object.freeze({
+  gennaio: "01",
+  febbraio: "02",
+  marzo: "03",
+  aprile: "04",
+  maggio: "05",
+  giugno: "06",
+  luglio: "07",
+  agosto: "08",
+  settembre: "09",
+  ottobre: "10",
+  novembre: "11",
+  dicembre: "12",
+});
 
 function testo(value) {
   return String(value == null ? "" : value).trim();
@@ -14,6 +33,16 @@ function chiaveNome(nome) {
   return testo(nome).toLowerCase();
 }
 
+function oggiIsoRoma(now) {
+  const d = now instanceof Date ? now : new Date();
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: TZ_ROMA,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(d);
+}
+
 function dataIso(value) {
   if (value == null || value === "") return "";
   if (typeof value === "string") {
@@ -21,8 +50,7 @@ function dataIso(value) {
     return match ? match[1] : "";
   }
   if (value instanceof Date && !Number.isNaN(value.getTime())) {
-    const p = (n) => String(n).padStart(2, "0");
-    return `${value.getFullYear()}-${p(value.getMonth() + 1)}-${p(value.getDate())}`;
+    return oggiIsoRoma(value);
   }
   if (typeof value === "object" && value && typeof value.toDate === "function") {
     try {
@@ -39,6 +67,11 @@ function dataIso(value) {
 
 function annoDaData(iso) {
   const m = String(iso || "").match(/^(\d{4})/);
+  return m ? m[1] : "";
+}
+
+function meseDaData(iso) {
+  const m = String(iso || "").match(/^(\d{4}-\d{2})/);
   return m ? m[1] : "";
 }
 
@@ -67,6 +100,22 @@ function terrenoConHaPerimetro(terreno) {
 
 function isTerrenoCliente(terreno) {
   return !!(terreno && testo(terreno.clienteId));
+}
+
+/**
+ * Cliente del lavoro: prima il lavoro, poi il terreno (lavori senza preventivo).
+ * @param {object|null} lavoro
+ * @param {Map<string, object>|Record<string, object>|null} terreniById
+ * @returns {string}
+ */
+function clienteIdDaLavoroETerreno(lavoro, terreniById) {
+  const diretto = testo(lavoro && lavoro.clienteId);
+  if (diretto) return diretto;
+  const terrenoId = testo(lavoro && lavoro.terrenoId);
+  if (!terrenoId || !terreniById) return "";
+  const terreno =
+    typeof terreniById.get === "function" ? terreniById.get(terrenoId) : terreniById[terrenoId];
+  return testo(terreno && terreno.clienteId);
 }
 
 function nomiSenzaPerimetro(terreni) {
@@ -190,12 +239,28 @@ function inferCategoriaDaNome(nome) {
   return null;
 }
 
+function isInterventoFuoriRegistro(nome) {
+  const n = chiaveNome(nome);
+  if (!n) return false;
+  if (/\bsemin/.test(n) || /\bsement/.test(n)) return true;
+  if (/\bgasolio\b/.test(n) || /\bcarburant/.test(n)) return true;
+  return false;
+}
+
+function interventoDiCliente(lavoro, att, record, terreno) {
+  if (testo(lavoro && lavoro.clienteId)) return true;
+  if (testo(att && att.clienteId)) return true;
+  if (testo(record && record.clienteId)) return true;
+  return isTerrenoCliente(terreno);
+}
+
 /**
- * Unisce le 4 fonti coltura + lavori/attività eseguiti, senza duplicati e senza concimazioni.
+ * Unisce le 4 fonti coltura + lavori/attività eseguiti, senza duplicati.
  * @param {object} input
+ * @param {"trattamenti"|"concimazione"} categoriaTarget
  * @returns {object[]}
  */
-function aggregaTrattamentiEseguiti(input = {}) {
+function aggregaInterventiEseguiti(input = {}, categoriaTarget = "trattamenti") {
   const dati = input || {};
   const lavori = Array.isArray(dati.lavori) ? dati.lavori : [];
   const attivita = Array.isArray(dati.attivita) ? dati.attivita : [];
@@ -205,6 +270,7 @@ function aggregaTrattamentiEseguiti(input = {}) {
   const categoriaPerNomeTipo =
     dati.categoriaPerNomeTipo || buildCategoriaPerNomeTipo(dati.tipiLavoro, dati.categorie);
   const cat = (nome) => categoriaDaMappa(categoriaPerNomeTipo, nome) || inferCategoriaDaNome(nome);
+  const vuoleConcime = categoriaTarget === "concimazione";
 
   const righe = [];
   const chiavi = new Set();
@@ -222,13 +288,22 @@ function aggregaTrattamentiEseguiti(input = {}) {
     return isLavoroEseguito(lavoro);
   }
 
+  function categoriaRecord(record, lavoro, att) {
+    const nome = nomeTipo(lavoro) || nomeTipo(att) || nomeTipo(record);
+    if (isInterventoFuoriRegistro(nome)) return null;
+    if (eRecordFertilizzante(record)) return "concimazione";
+    const inferred = cat(nome);
+    if (inferred) return inferred;
+    return vuoleConcime ? null : "trattamenti";
+  }
+
   function aggiungiRecord(fonte, record, impianto) {
-    if (!record || eRecordFertilizzante(record)) return;
+    if (!record) return;
     if (!lavoroCollegatoEseguito(record)) return;
     const lavoro = record.lavoroId ? lavoriById.get(String(record.lavoroId)) : null;
     const att = record.attivitaId ? attivitaById.get(String(record.attivitaId)) : null;
-    const nome = nomeTipo(lavoro) || nomeTipo(att) || nomeTipo(record);
-    if (nome && cat(nome) === "concimazione") return;
+    const categoria = categoriaRecord(record, lavoro, att);
+    if (categoria !== categoriaTarget) return;
 
     const chiave = record.lavoroId
       ? `lavoro:${record.lavoroId}`
@@ -240,6 +315,7 @@ function aggregaTrattamentiEseguiti(input = {}) {
     const terrenoId = testo(
       (impianto && impianto.terrenoId) || record.terrenoId || (lavoro && lavoro.terrenoId) || (att && att.terrenoId)
     );
+    const terreno = terreniById.get(terrenoId);
     const data = dataIso(record.data || record.dataTrattamento || (lavoro && lavoro.dataInizio) || (att && att.data));
     const prodotti = prodottiDi(record);
     if (!prodotti.length && lavoro) prodotti.push(...prodottiDaMiscela(lavoro));
@@ -255,7 +331,7 @@ function aggregaTrattamentiEseguiti(input = {}) {
       ),
       data,
       prodotti,
-      cliente: isTerrenoCliente(terreniById.get(terrenoId)),
+      cliente: interventoDiCliente(lavoro, att, record, terreno),
     });
   }
 
@@ -276,37 +352,56 @@ function aggregaTrattamentiEseguiti(input = {}) {
 
   lavori.forEach((lavoro) => {
     if (!lavoro || !isLavoroEseguito(lavoro)) return;
-    if (cat(nomeTipo(lavoro)) !== "trattamenti") return;
+    const nome = nomeTipo(lavoro);
+    if (isInterventoFuoriRegistro(nome)) return;
+    if (cat(nome) !== categoriaTarget) return;
     const chiave = `lavoro:${lavoro.id}`;
     if (!rivendica(chiave)) return;
     const terrenoId = testo(lavoro.terrenoId);
+    const terreno = terreniById.get(terrenoId);
     righe.push({
       fonte: "lavoro",
       terrenoId,
       terrenoNome: nomeTerreno(terrenoId, terreniById, lavoro.terrenoNome),
       data: dataIso(lavoro.dataInizio || lavoro.dataFine || lavoro.completatoIl),
       prodotti: prodottiDaMiscela(lavoro),
-      cliente: isTerrenoCliente(terreniById.get(terrenoId)),
+      cliente: interventoDiCliente(lavoro, null, null, terreno),
     });
   });
 
   attivita.forEach((att) => {
     if (!att || att.lavoroId) return;
-    if (cat(nomeTipo(att)) !== "trattamenti") return;
+    const nome = nomeTipo(att);
+    if (isInterventoFuoriRegistro(nome)) return;
+    if (cat(nome) !== categoriaTarget) return;
     const chiave = `attivita:${att.id}`;
     if (!rivendica(chiave)) return;
     const terrenoId = testo(att.terrenoId);
+    const terreno = terreniById.get(terrenoId);
     righe.push({
       fonte: "attivita",
       terrenoId,
       terrenoNome: nomeTerreno(terrenoId, terreniById, att.terrenoNome),
       data: dataIso(att.data),
       prodotti: prodottiDaMiscela(att),
-      cliente: isTerrenoCliente(terreniById.get(terrenoId)),
+      cliente: interventoDiCliente(null, att, null, terreno),
     });
   });
 
   return righe;
+}
+
+/**
+ * Unisce le 4 fonti coltura + lavori/attività eseguiti, senza duplicati e senza concimazioni.
+ * @param {object} input
+ * @returns {object[]}
+ */
+function aggregaTrattamentiEseguiti(input = {}) {
+  return aggregaInterventiEseguiti(input, "trattamenti");
+}
+
+function aggregaConcimazioniEseguite(input = {}) {
+  return aggregaInterventiEseguiti(input, "concimazione");
 }
 
 function prodottiPrincipali(conteggio) {
@@ -315,7 +410,7 @@ function prodottiPrincipali(conteggio) {
     .slice(0, 5);
 }
 
-function aggregaTrattamentiPerAnno(righe) {
+function aggregaPerAnno(righe) {
   const perAnnoMap = new Map();
 
   (Array.isArray(righe) ? righe : []).forEach((riga) => {
@@ -369,22 +464,250 @@ function aggregaTrattamentiPerAnno(righe) {
   };
 }
 
+function aggregaTrattamentiPerAnno(righe) {
+  return aggregaPerAnno(righe);
+}
+
+function aggregaPerMese(righe) {
+  const perMeseMap = new Map();
+  (Array.isArray(righe) ? righe : []).forEach((riga) => {
+    const mese = meseDaData(riga.data) || "sconosciuto";
+    if (!perMeseMap.has(mese)) {
+      perMeseMap.set(mese, { mese, totale: 0, terreniMap: new Map(), prodottiCount: {} });
+    }
+    const bucket = perMeseMap.get(mese);
+    bucket.totale += 1;
+    const key = testo(riga.terrenoId) || testo(riga.terrenoNome) || "sconosciuto";
+    if (!bucket.terreniMap.has(key)) {
+      bucket.terreniMap.set(key, {
+        terrenoId: testo(riga.terrenoId) || null,
+        nome: testo(riga.terrenoNome) || key,
+        totale: 0,
+      });
+    }
+    bucket.terreniMap.get(key).totale += 1;
+    (riga.prodotti || []).forEach((p) => {
+      const nome = testo(p);
+      if (!nome) return;
+      bucket.prodottiCount[nome] = (bucket.prodottiCount[nome] || 0) + 1;
+    });
+  });
+
+  return Array.from(perMeseMap.keys())
+    .sort((a, b) => String(b).localeCompare(String(a)))
+    .map((mese) => {
+      const bucket = perMeseMap.get(mese);
+      const terreni = Array.from(bucket.terreniMap.values()).sort((a, b) =>
+        String(a.nome).localeCompare(String(b.nome), "it")
+      );
+      return {
+        mese,
+        totale: bucket.totale,
+        terreni,
+        prodotti: prodottiPrincipali(bucket.prodottiCount),
+      };
+    });
+}
+
+function aggregaPerTerreno(righe) {
+  const map = new Map();
+  (Array.isArray(righe) ? righe : []).forEach((riga) => {
+    const key = testo(riga.terrenoId) || testo(riga.terrenoNome) || "sconosciuto";
+    if (!map.has(key)) {
+      map.set(key, {
+        terrenoId: testo(riga.terrenoId) || null,
+        nome: testo(riga.terrenoNome) || key,
+        totale: 0,
+        prodottiCount: {},
+      });
+    }
+    const bucket = map.get(key);
+    bucket.totale += 1;
+    (riga.prodotti || []).forEach((p) => {
+      const nome = testo(p);
+      if (!nome) return;
+      bucket.prodottiCount[nome] = (bucket.prodottiCount[nome] || 0) + 1;
+    });
+  });
+  return Array.from(map.values())
+    .map((bucket) => ({
+      terrenoId: bucket.terrenoId,
+      nome: bucket.nome,
+      totale: bucket.totale,
+      prodottiPrincipali: prodottiPrincipali(bucket.prodottiCount),
+    }))
+    .sort((a, b) => String(a.nome).localeCompare(String(b.nome), "it"));
+}
+
+function meseEstivo(mese) {
+  const mm = String(mese || "").slice(5, 7);
+  return mm === "06" || mm === "07" || mm === "08" || mm === "09";
+}
+
+/**
+ * Tiene i totali mensili e il dettaglio recente/estivo, senza gonfiare il contesto.
+ * @param {object[]} perMese
+ * @returns {object[]}
+ */
+function limitaPerMeseContesto(perMese) {
+  const lista = Array.isArray(perMese) ? perMese.slice() : [];
+  lista.sort((a, b) => String(b.mese).localeCompare(String(a.mese)));
+  const recenti = new Set(lista.slice(0, MAX_MESI_CON_DETTAGLIO).map((m) => m.mese));
+  return lista.map((voce) => {
+    const dettaglio = recenti.has(voce.mese) || meseEstivo(voce.mese);
+    if (!dettaglio) {
+      return { mese: voce.mese, totale: voce.totale };
+    }
+    return {
+      mese: voce.mese,
+      totale: voce.totale,
+      terreni: (voce.terreni || []).slice(0, MAX_TERRENI_MESE),
+      prodotti: (voce.prodotti || []).slice(0, MAX_PRODOTTI_MESE),
+    };
+  });
+}
+
+function costruisciRiepilogoDaRighe(righe, conPerTerreno) {
+  const anno = aggregaPerAnno(righe);
+  const out = {
+    totale: anno.totale,
+    perAnno: anno.perAnno,
+    perMese: limitaPerMeseContesto(aggregaPerMese(righe)),
+  };
+  if (conPerTerreno) out.perTerreno = aggregaPerTerreno(righe);
+  return out;
+}
+
 /**
  * Aggrega per anno e terreno: nome, totale, ultimo trattamento, prodotti principali.
  * I trattamenti sui campi dei clienti stanno in `clienti`.
  * @param {object} input
- * @returns {{ totale: number, perAnno: object[], clienti: { totale: number, perAnno: object[] } }}
+ * @returns {{ totale: number, perAnno: object[], perMese: object[], clienti: object }}
  */
 function buildTrattamentiRiepilogo(input = {}) {
   const righe = aggregaTrattamentiEseguiti(input);
   const aziendali = righe.filter((riga) => !riga.cliente);
   const clienti = righe.filter((riga) => riga.cliente);
-  const riepilogo = aggregaTrattamentiPerAnno(aziendali);
+  const riepilogo = costruisciRiepilogoDaRighe(aziendali, false);
   return {
     totale: riepilogo.totale,
     perAnno: riepilogo.perAnno,
-    clienti: aggregaTrattamentiPerAnno(clienti),
+    perMese: riepilogo.perMese,
+    clienti: costruisciRiepilogoDaRighe(clienti, false),
   };
+}
+
+/**
+ * Concimazioni eseguite delle 4 colture, separate dai trattamenti.
+ * @param {object} input
+ * @returns {{ totale: number, perAnno: object[], perMese: object[], perTerreno: object[], clienti: object }}
+ */
+function buildConcimazioniRiepilogo(input = {}) {
+  const righe = aggregaConcimazioniEseguite(input);
+  const aziendali = righe.filter((riga) => !riga.cliente);
+  const clienti = righe.filter((riga) => riga.cliente);
+  const riepilogo = costruisciRiepilogoDaRighe(aziendali, true);
+  return {
+    totale: riepilogo.totale,
+    perAnno: riepilogo.perAnno,
+    perMese: riepilogo.perMese,
+    perTerreno: riepilogo.perTerreno,
+    clienti: costruisciRiepilogoDaRighe(clienti, true),
+  };
+}
+
+function normalizzaDomanda(message) {
+  return String(message || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function mesiDaIntervallo(daNome, aNome, anno) {
+  const da = Number(MESI_IT[daNome]);
+  const a = Number(MESI_IT[aNome]);
+  if (!da || !a) return [];
+  const start = Math.min(da, a);
+  const end = Math.max(da, a);
+  const mesi = [];
+  for (let m = start; m <= end; m += 1) {
+    const mm = String(m).padStart(2, "0");
+    mesi.push(anno ? `${anno}-${mm}` : mm);
+  }
+  return mesi;
+}
+
+/**
+ * Mesi chiesti nella domanda: YYYY-MM se c'è l'anno, altrimenti MM.
+ * @param {string} message
+ * @returns {string[]}
+ */
+function mesiChiestiDaDomanda(message) {
+  const m = normalizzaDomanda(message);
+  if (!m) return [];
+  const annoMatch = m.match(/\b(20\d{2})\b/);
+  const anno = annoMatch ? annoMatch[1] : "";
+  const mesi = new Set();
+
+  const range = m.match(
+    /\b(?:da\s+)?(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\s*(?:[-–/]|a|e)\s*(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\b/
+  );
+  if (range) {
+    mesiDaIntervallo(range[1], range[2], anno).forEach((voce) => mesi.add(voce));
+  }
+
+  if (/\b(estate|estiv\w*)\b/.test(m)) {
+    ["06", "07", "08", "09"].forEach((mm) => mesi.add(anno ? `${anno}-${mm}` : mm));
+  }
+
+  Object.keys(MESI_IT).forEach((nome) => {
+    if (new RegExp("\\b" + nome + "\\b").test(m)) {
+      mesi.add(anno ? `${anno}-${MESI_IT[nome]}` : MESI_IT[nome]);
+    }
+  });
+
+  return Array.from(mesi);
+}
+
+function meseCorrisponde(meseChiave, richiesti) {
+  const key = String(meseChiave || "");
+  return richiesti.some((req) => {
+    if (/^\d{4}-\d{2}$/.test(req)) return key === req;
+    return key.slice(5, 7) === req || key === req;
+  });
+}
+
+function filtraRiepilogoPerMesi(riepilogo, richiesti) {
+  if (!riepilogo || typeof riepilogo !== "object") return riepilogo;
+  const perMese = (Array.isArray(riepilogo.perMese) ? riepilogo.perMese : []).filter((voce) =>
+    meseCorrisponde(voce && voce.mese, richiesti)
+  );
+  const out = Object.assign({}, riepilogo, { perMese });
+  if (riepilogo.clienti && typeof riepilogo.clienti === "object") {
+    out.clienti = filtraRiepilogoPerMesi(riepilogo.clienti, richiesti);
+  }
+  return out;
+}
+
+/**
+ * Per domande su mese, estate o intervallo restringe perMese; i totali annuali restano.
+ * Copia il contesto: non muta la cache.
+ * @param {object|null|undefined} azienda
+ * @param {string} message
+ * @returns {object|null|undefined}
+ */
+function applicaMesiInterventiAlContesto(azienda, message) {
+  if (!azienda || typeof azienda !== "object") return azienda;
+  const richiesti = mesiChiestiDaDomanda(message);
+  if (!richiesti.length) return azienda;
+  const parlaInterventi = /\b(trattament|concimaz|fitosanit|concime|fertilizz)/.test(normalizzaDomanda(message));
+  if (!parlaInterventi) return azienda;
+  const out = Object.assign({}, azienda);
+  if (out.trattamentiRiepilogo) out.trattamentiRiepilogo = filtraRiepilogoPerMesi(out.trattamentiRiepilogo, richiesti);
+  if (out.concimazioniRiepilogo) out.concimazioniRiepilogo = filtraRiepilogoPerMesi(out.concimazioniRiepilogo, richiesti);
+  return out;
 }
 
 async function fetchSubcollectionTrattamenti(db, tenantId, impiantiColl) {
@@ -448,7 +771,12 @@ module.exports = {
   buildTerreniSenzaPerimetro,
   isLavoroEseguito,
   buildCategoriaPerNomeTipo,
+  clienteIdDaLavoroETerreno,
   aggregaTrattamentiEseguiti,
+  aggregaConcimazioniEseguite,
   buildTrattamentiRiepilogo,
+  buildConcimazioniRiepilogo,
+  mesiChiestiDaDomanda,
+  applicaMesiInterventiAlContesto,
   fetchFontiTrattamentiTony,
 };

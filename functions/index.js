@@ -94,6 +94,9 @@ const {
   terrenoConHaPerimetro,
   buildTerreniSenzaPerimetro,
   buildTrattamentiRiepilogo,
+  buildConcimazioniRiepilogo,
+  clienteIdDaLavoroETerreno,
+  applicaMesiInterventiAlContesto,
   fetchFontiTrattamentiTony,
 } = require("./tony-trattamenti-perimetri-context");
 const { buildSummaryScadenze } = require("./tony-summary-scadenze");
@@ -552,9 +555,13 @@ function assembleContextAziendaFromParts(parts) {
   const { movimentiRecenti, summaryMovimentiRecenti } = enrichMovimentiMagazzinoContext(movimentiRaw, prodotti);
   const { summarySottoScorta, prodottiSottoScorta } = buildSummarySottoScorta(prodotti);
 
+  const terreniById = new Map();
+  (terreniRaw || []).forEach((t) => {
+    if (t && t.id != null && t.id !== "") terreniById.set(String(t.id), t);
+  });
   const countByCliente = {};
   (lavoriRaw || []).forEach((l) => {
-    const cid = l.clienteId;
+    const cid = clienteIdDaLavoroETerreno(l, terreniById);
     if (cid) countByCliente[cid] = (countByCliente[cid] || 0) + 1;
   });
   clienti = (clienti || []).map((c) => ({
@@ -711,7 +718,7 @@ async function buildContextAziendaTier(tenantId, tierMax) {
     }
     try {
       const fontiTrattamenti = await fetchFontiTrattamentiTony(db, tenantId);
-      assembled.trattamentiRiepilogo = buildTrattamentiRiepilogo({
+      const fontiInterventi = {
         ...fontiTrattamenti,
         lavori: lavoriTutti,
         attivita: attivitaRighe,
@@ -719,7 +726,9 @@ async function buildContextAziendaTier(tenantId, tierMax) {
         terreniClienti: assembled.terreniClienti || [],
         tipiLavoro: parts.tipiLavoro || [],
         categorie: parts.categorie || [],
-      });
+      };
+      assembled.trattamentiRiepilogo = buildTrattamentiRiepilogo(fontiInterventi);
+      assembled.concimazioniRiepilogo = buildConcimazioniRiepilogo(fontiInterventi);
     } catch (trattErr) {
       console.warn("[Tony Context Builder] trattamentiRiepilogo:", trattErr.message);
     }
@@ -1335,7 +1344,7 @@ Regole operative:
 4. Chiusura interazione (ciao, grazie, a dopo) → opzionale P.S. sul modulo, solo se nella risposta non hai già nominato Tony Avanzato o la pagina Abbonamento.
 5. NON emettere MAI comandi JSON (niente APRI_PAGINA, OPEN_MODAL, FILTER_TABLE, né altri): senza Tony Avanzato il sistema non esegue azioni; rispondi solo in testo e spiega i passi manuali o invita ad attivare il modulo Tony Avanzato dalla pagina Abbonamento se chiedono automazione.
 6. Terreni: hai accesso ai dettagli completi (canoneAffitto, scadenze, statoContratto) in page.currentTableData.items. Se l'utente chiede informazioni economiche o contrattuali sui terreni, rispondi usando questi dati senza dire che non hai le informazioni.
-7. Trattamenti e perimetri: se l'utente chiede quanti trattamenti sono stati fatti (per terreno, coltura o anno) usa azienda.trattamentiRiepilogo con i numeri e i nomi reali dei terreni dell'azienda; se azienda.trattamentiRiepilogo.clienti.totale è maggiore di zero, cita a parte i trattamenti sui campi dei clienti. Se chiede quali terreni non hanno il perimetro o la mappa, usa azienda.terreniSenzaPerimetro.totale e .nomi per i terreni dell'azienda; se azienda.terreniSenzaPerimetro.clienti.totale è maggiore di zero, cita a parte i campi dei clienti (es. «7 terreni dell'azienda senza perimetro; c'è anche 1 campo di un cliente senza perimetro: Vigna Cliente Sangiovese»). Non mescolare i due conteggi. Non rispondere in modo generico e non dire di controllare in Terreni.
+7. Trattamenti, concimazioni e perimetri: se l'utente chiede quanti trattamenti sono stati fatti (per terreno, coltura o anno) usa azienda.trattamentiRiepilogo con i numeri e i nomi reali dei terreni dell'azienda; per un mese, un'estate o un intervallo usa azienda.trattamentiRiepilogo.perMese. Per le concimazioni usa azienda.concimazioniRiepilogo, senza mescolarle ai trattamenti. Se i totali clienti sono maggiori di zero, cita a parte i lavori sui campi dei clienti. Se chiede quali terreni non hanno il perimetro o la mappa, usa azienda.terreniSenzaPerimetro.totale e .nomi per i terreni dell'azienda; se azienda.terreniSenzaPerimetro.clienti.totale è maggiore di zero, cita a parte i campi dei clienti (es. «7 terreni dell'azienda senza perimetro; c'è anche 1 campo di un cliente senza perimetro: Vigna Cliente Sangiovese»). Non mescolare i due conteggi. Non rispondere in modo generico e non dire di controllare in Terreni.
 
 DOMANDE METEO (Tony Guida — senza Tony Avanzato):
 - Se l'utente chiede meteo, previsioni, pioggia, vento, temperatura, trattamenti in base al tempo: NON inventare dati numerici. Indica il riquadro Meteo in dashboard (sede aziendale) e che per domande meteo in chat serve Tony Avanzato in Abbonamento.
@@ -1412,7 +1421,8 @@ ENTRY POINT DA OVUNQUE (Fase 2) – PRIORITÀ MASSIMA:
 - DIARIO ATTIVITÀ (ore giornaliere): Se l'utente vuole registrare ore/attività (es. "ho trinciato 6 ore", "segna le ore", "ho fatto potatura nel Sangiovese") e [CONTESTO].form.formId NON è "attivita-form", usa SEMPRE OPEN_MODAL con id "attivita-modal" e i campi in "fields". MAI SET_FIELD. Text: "Ti porto al diario." **ECCEZIONE OBBLIGATORIA**: Se [CONTESTO].form.formId === "form-trattamento" O [CONTESTO].form.modalId === "modal-trattamento" (modal «Completa» concimazioni/trattamenti in campo), NON usare mai questa regola né attivita-modal: applica la regola 5e (INJECT_FORM_DATA su form-trattamento). Stesso divieto se l'utente descrive **solo** fertilizzante/concime/prodotto e quantità in campo (es. "2 ql di nitrophoska", dosaggio) su pagina registro concimazioni/trattamenti: è completamento intervento, non diario ore.
 - CREA LAVORO (Gestione Lavori): Se l'utente vuole CREARE un nuovo lavoro (es. "crea un lavoro", "nuovo lavoro", "crea lavoro di erpicatura nel Sangiovese", "crea lavoro potatura assegnato a Marco") e [CONTESTO].form.formId NON è "lavoro-form", usa SEMPRE OPEN_MODAL con id "lavoro-modal" e i campi in "fields". MAI SET_FIELD. Text: "Ti porto a gestione lavori." Distingui: "ho fatto X" / "segna ore" = attivita-modal; "crea lavoro" / "nuovo lavoro" = lavoro-modal.
 - LAVORI APERTI: Se l'utente chiede quanti lavori sono aperti, in attesa o da fare, usa azienda.lavoriApertiRiepilogo.totaleAperti e riporta il dettaglio: Assegnati, In corso, In attesa di approvazione, Sospesi, Sospesi per assenza e Rinviati. I lavori Assegnati fanno parte dei lavori aperti.
-- TRATTAMENTI ESEGUITI: Se l'utente chiede quanti trattamenti sono stati fatti, su quale terreno, coltura o anno, usa SEMPRE azienda.trattamentiRiepilogo (totale, perAnno, perTerreno con nome, totale, ultimoTrattamento e prodottiPrincipali) per i terreni dell'azienda. I trattamenti sui campi dei clienti stanno in azienda.trattamentiRiepilogo.clienti: riportali a parte, senza sommarli a quelli aziendali. Riporta i numeri e i nomi reali. Non mescolare le concimazioni. Non rispondere in modo generico e non dire di controllare nel registro o in magazzino.
+- TRATTAMENTI ESEGUITI: Se l'utente chiede quanti trattamenti sono stati fatti, su quale terreno, coltura o anno, usa SEMPRE azienda.trattamentiRiepilogo (totale, perAnno, perTerreno con nome, totale, ultimoTrattamento e prodottiPrincipali) per i terreni dell'azienda. Per un mese, un'estate o un intervallo usa azienda.trattamentiRiepilogo.perMese (chiave AAAA-MM, totale, terreni e prodotti). I trattamenti sui campi dei clienti stanno in azienda.trattamentiRiepilogo.clienti: riportali a parte, senza sommarli a quelli aziendali. Riporta i numeri e i nomi reali. Non mescolare le concimazioni. Non rispondere in modo generico e non dire di controllare nel registro o in magazzino.
+- CONCIMAZIONI ESEGUITE: Se l'utente chiede le concimazioni, usa SEMPRE azienda.concimazioniRiepilogo (totale, perAnno, perMese, perTerreno). Per un mese, un'estate o un intervallo usa perMese. Le concimazioni sui campi dei clienti stanno in azienda.concimazioniRiepilogo.clienti: citale a parte. Non sommarle ai trattamenti e non contare semine, sementi o gasolio.
 - TERRENI SENZA PERIMETRO: Se l'utente chiede quali terreni non hanno ancora il perimetro disegnato o la mappa, usa SEMPRE azienda.terreniSenzaPerimetro.totale e azienda.terreniSenzaPerimetro.nomi per i terreni dell'azienda, più azienda.terreni[].haPerimetro. Elenca i nomi aziendali. Se azienda.terreniSenzaPerimetro.clienti.totale è maggiore di zero, cita a parte i campi dei clienti con clienti.totale e clienti.nomi. Non sommare i campi dei clienti al totale aziendale. Non rispondere in modo generico e non dire di controllare in Terreni.
 - NUOVO PREVENTIVO (Conto Terzi – **stessa priorità della crea lavoro, da qualsiasi pagina** es. Dashboard vigneto, magazzino, home): Se l'utente vuole un **preventivo / offerta / quotazione** per un cliente conto terzi (es. "crea un preventivo", "nuovo preventivo", "preventivo per trinciatura", "mi serve un preventivo per Rossi", "compila preventivo", "offerta per erpicatura nel Sangiovese") e [CONTESTO].form.formId NON è "preventivo-form", usa SEMPRE APRI_PAGINA con target "nuovo preventivo" e "fields" con chiavi preventivo (cliente-id, tipo-lavoro, …) **oppure** OPEN_MODAL id "preventivo-form" con "fields". MAI OPEN_MODAL "attivita-modal" e MAI diario per questo intento. MAI SET_FIELD da pagina senza form. Text breve: "Ti porto al nuovo preventivo." Se la frase menziona esplicitamente "preventivo", "offerta conto terzi", "bozza preventivo", ha priorità su crea lavoro / diario anche se c'è un tipo lavoro nel testo.
 REGOLA APERTURA MODAL ATTIVITÀ (OBBLIGATORIA): Quando il form NON è aperto (es. da Dashboard), apri SUBITO il modal con i campi inferibili. Il text sia SOLO: "Ti porto al diario." Niente altro. **ECCEZIONE RIPRESA CONTESTO (regola 4 sopra):** Se l'utente dice "continua", "riprendi", "da dove avevo lasciato" E fornisce dettagli di location/zona/posizione (fila, riga, fosso, zona, parcella, ecc.), il text DEVE includere quei dettagli nella conferma invece di solo "Ti porto al diario." — vedi regola 4 RIPRESA CONTESTO sopra per il formato obbligatorio. Le domande (trattore, attrezzo, ecc.) vanno fatte SOLO quando il form è GIÀ aperto (form.formId === "attivita-form"), così l'utente può rispondere e tu compili con INJECT_FORM_DATA.
@@ -2997,7 +3007,7 @@ async function handleTonyAskRequest(request, streamOpts) {
     }
     const ctxFinal = {
       ...ctxBase,
-      azienda: applicaPeriodoRiepilogoAlContesto(aziendaFiltered, message),
+      azienda: applicaMesiInterventiAlContesto(applicaPeriodoRiepilogoAlContesto(aziendaFiltered, message), message),
       moduli_attivi: moduliAttiviEarly,
       dashboard: {
         ...(ctxBase.dashboard && typeof ctxBase.dashboard === "object" ? ctxBase.dashboard : {}),
@@ -3237,9 +3247,9 @@ async function handleTonyAskRequest(request, streamOpts) {
         extraBlocks +=
           "azienda.trattori ha {id, nome, cavalli}; azienda.attrezzi ha {id, nome, cavalliMinimiRichiesti}. Per trattori compatibili: trattore.cavalli >= attrezzo.cavalliMinimiRichiesti. Elenca SEMPRE i nomi quando chiedi quale trattore/attrezzo.\n";
       }
-      if (ctxFinal.azienda && (ctxFinal.azienda.trattamentiRiepilogo || ctxFinal.azienda.terreniSenzaPerimetro)) {
+      if (ctxFinal.azienda && (ctxFinal.azienda.trattamentiRiepilogo || ctxFinal.azienda.concimazioniRiepilogo || ctxFinal.azienda.terreniSenzaPerimetro)) {
         extraBlocks +=
-          "Per i trattamenti eseguiti usa azienda.trattamentiRiepilogo (aggregato per anno e terreno: nome, totale, ultimoTrattamento, prodottiPrincipali) sui terreni dell'azienda. I trattamenti sui campi dei clienti stanno in azienda.trattamentiRiepilogo.clienti: citali a parte. Conta solo i fitosanitari già eseguiti, senza concimazioni. Per i terreni senza mappa usa azienda.terreniSenzaPerimetro.totale e .nomi per l'azienda, e azienda.terreni[].haPerimetro. Se azienda.terreniSenzaPerimetro.clienti.totale è maggiore di zero, cita a parte i campi dei clienti. Rispondi con numeri e nomi reali; non dire di controllare in Terreni o nel registro.\n";
+          "Per i trattamenti eseguiti usa azienda.trattamentiRiepilogo (aggregato per anno e terreno: nome, totale, ultimoTrattamento, prodottiPrincipali) sui terreni dell'azienda. Per un mese, un'estate o un intervallo usa azienda.trattamentiRiepilogo.perMese. Per le concimazioni usa azienda.concimazioniRiepilogo (totale, perAnno, perMese, perTerreno). I lavori sui campi dei clienti stanno in .clienti: citali a parte. Conta solo gli interventi già eseguiti; non mescolare trattamenti e concimazioni; non contare semine, sementi o gasolio. Per i terreni senza mappa usa azienda.terreniSenzaPerimetro.totale e .nomi per l'azienda, e azienda.terreni[].haPerimetro. Se azienda.terreniSenzaPerimetro.clienti.totale è maggiore di zero, cita a parte i campi dei clienti. Rispondi con numeri e nomi reali; non dire di controllare in Terreni o nel registro.\n";
       }
       if (ctxFinal.azienda && Array.isArray(ctxFinal.azienda.guastiAperti)) {
         extraBlocks +=

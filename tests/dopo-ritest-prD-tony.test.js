@@ -12,6 +12,7 @@ const {
   terrenoConHaPerimetro,
   buildTerreniSenzaPerimetro,
   buildTrattamentiRiepilogo,
+  buildConcimazioniRiepilogo,
 } = require('../functions/tony-trattamenti-perimetri-context.js');
 const {
   tipoSospensioneLavoro,
@@ -100,6 +101,43 @@ describe('terreni dei clienti tenuti separati', () => {
     expect(indexSrc).toContain('azienda.trattamentiRiepilogo.clienti');
   });
 
+  it('un lavoro senza clienteId sul terreno cliente resta tra i clienti', () => {
+    const riepilogo = buildTrattamentiRiepilogo({
+      tipiLavoro: [{ id: 'tl-trat', nome: 'Trattamento Anticrittogamico Meccanico', categoriaId: 'cat-trat' }],
+      categorie: [{ id: 'cat-trat', nome: 'Trattamenti', codice: 'trattamenti' }],
+      terreni: terreniAzienda,
+      terreniClienti,
+      lavori: [
+        {
+          id: 'lav-cli-terreno',
+          stato: 'completato',
+          tipoLavoro: 'Trattamento Anticrittogamico Meccanico',
+          terrenoId: 'tc1',
+          dataInizio: '2026-07-18',
+        },
+      ],
+    });
+    expect(riepilogo.totale).toBe(0);
+    expect(riepilogo.clienti.totale).toBe(1);
+    const conc = buildConcimazioniRiepilogo({
+      tipiLavoro: [{ id: 'tl-conc', nome: 'Concimazione minerale', categoriaId: 'cat-conc' }],
+      categorie: [{ id: 'cat-conc', nome: 'Concimazione', codice: 'concimazione' }],
+      terreni: terreniAzienda,
+      terreniClienti,
+      lavori: [
+        {
+          id: 'lav-conc-cli',
+          stato: 'completato',
+          tipoLavoro: 'Concimazione minerale',
+          terrenoId: 'tc1',
+          dataInizio: '2026-08-02',
+        },
+      ],
+    });
+    expect(conc.totale).toBe(0);
+    expect(conc.clienti.totale).toBe(1);
+  });
+
   it('senza modulo conto terzi il gate toglie i campi clienti dai riepiloghi', () => {
     const out = filterAziendaByModuliAttivi(
       {
@@ -109,7 +147,15 @@ describe('terreni dei clienti tenuti separati', () => {
         trattamentiRiepilogo: {
           totale: 1,
           perAnno: [],
-          clienti: { totale: 1, perAnno: [] },
+          perMese: [],
+          clienti: { totale: 1, perAnno: [], perMese: [] },
+        },
+        concimazioniRiepilogo: {
+          totale: 2,
+          perAnno: [],
+          perMese: [],
+          perTerreno: [],
+          clienti: { totale: 1, perAnno: [], perMese: [], perTerreno: [] },
         },
       },
       ['tony', 'vigneto']
@@ -122,6 +168,8 @@ describe('terreni dei clienti tenuti separati', () => {
     });
     expect(out.trattamentiRiepilogo.clienti).toBeUndefined();
     expect(out.trattamentiRiepilogo.totale).toBe(1);
+    expect(out.concimazioniRiepilogo.clienti).toBeUndefined();
+    expect(out.concimazioniRiepilogo.totale).toBe(2);
   });
 });
 
