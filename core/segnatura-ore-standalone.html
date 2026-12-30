@@ -578,8 +578,10 @@
             modificaOraPropria,
             eliminaOraPropria,
             caricaOreUtenteGiorno,
-            testoIntestazioneOreDelGiorno
+            testoIntestazioneOreDelGiorno,
+            LETTURE_ORE_IN_GRUPPO
         } from './services/ore-service.js';
+        import { eseguiConLimite } from './services/esegui-con-limite.js';
         import { dataCompletamentoLavoro, FINESTRA_ORE_IN_RITARDO_GIORNI, lavoroSelezionabilePerOre } from './services/ore-lavoro-selezionabile.js';
         import { getAllTerreni } from './services/terreni-service.js';
         import { isLavoroSolaLettura, MESSAGGIO_ORE_SOLA_LETTURA } from '../shared/js/storico-sola-lettura.js';
@@ -1091,11 +1093,11 @@
                     isOperaio: !!isOperaioOre
                 }, currentUserData || null);
 
-                const snaps = await Promise.all(lavoriVisibili.map(async (lav) => {
+                const snaps = await eseguiConLimite(lavoriVisibili, LETTURE_ORE_IN_GRUPPO, async (lav) => {
                     const oreRef = collection(db, 'tenants', currentTenantId, 'lavori', lav.id, 'oreOperai');
                     const oreSnapshot = await getDocs(query(oreRef, where('operaioId', '==', userId)));
                     return { lav, oreSnapshot };
-                }));
+                });
 
                 const raccolte = [];
                 snaps.forEach(({ lav, oreSnapshot }) => {

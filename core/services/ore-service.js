@@ -13,6 +13,7 @@ import { isOraDelCaposquadraSuLavoroSquadra, assertUtentePuoValidareOra } from '
 import { lavoroSelezionabilePerOre, esitoGiornoOreRispettoInizio } from './ore-lavoro-selezionabile.js';
 import { isLavoroSolaLettura, MESSAGGIO_ORE_SOLA_LETTURA } from '../../shared/js/storico-sola-lettura.js';
 import { assertOraLavoroModificabile } from './ore-sola-lettura.js';
+import { eseguiConLimite } from './esegui-con-limite.js';
 import {
   calcolaOreNette as calcolaOreNettePura,
   formattaOreMinuti,
@@ -152,14 +153,15 @@ export async function getOreDaValidare(caposquadraId) {
     
     const oreDaValidare = [];
     
-    // Per ogni lavoro, ottieni le ore da validare
-    for (const lavoroDoc of lavoriSnapshot.docs) {
+    // Per ogni lavoro, ottieni le ore da validare (letture indipendenti, a gruppi)
+    const blocchiOre = await eseguiConLimite(lavoriSnapshot.docs, LETTURE_ORE_IN_GRUPPO, async (lavoroDoc) => {
       const lavoroId = lavoroDoc.id;
       const oreRef = collection(db, 'tenants', tenantId, 'lavori', lavoroId, 'oreOperai');
       const oreQuery = query(oreRef, where('stato', '==', 'da_validare'));
       const oreSnapshot = await getDocs(oreQuery);
-      
+
       const lavoroData = lavoroDoc.data();
+      const delLavoro = [];
       oreSnapshot.forEach(oraDoc => {
         const data = oraDoc.data();
         if (isOraDelCaposquadraSuLavoroSquadra(data, lavoroData)) {
@@ -171,13 +173,17 @@ export async function getOreDaValidare(caposquadraId) {
         if (data.creatoIl && data.creatoIl.toDate) {
           data.creatoIl = data.creatoIl.toDate();
         }
-        oreDaValidare.push({
+        delLavoro.push({
           id: oraDoc.id,
           lavoroId: lavoroId,
           lavoroNome: lavoroData.nome || 'N/A',
           ...data
         });
       });
+      return delLavoro;
+    });
+    for (const delLavoro of blocchiOre) {
+      oreDaValidare.push(...delLavoro);
     }
     
     // Ordina per data creazione (più vecchie prima, per validare in ordine)
@@ -579,6 +585,9 @@ function etichettaPassoLetturaOre(error, passo) {
   return error;
 }
 
+/** Letture oreOperai indipendenti: stesso tetto del resto dell'app, ordine originale. */
+export const LETTURE_ORE_IN_GRUPPO = 8;
+
 export async function caricaOreUtente(db, tenantId, userId, userData) {
   if (!db || !tenantId || !userId) return [];
   const { collection, getDocs, query, where } = await firebaseOre();
@@ -594,19 +603,27 @@ export async function caricaOreUtente(db, tenantId, userId, userData) {
   let passo = 'lavori';
   try {
     const lavori = await fetchLavoriDocumentsForFieldUser(db, tenantId, userId, roleFlags, userData || null);
-    const ore = [];
-    for (const lav of lavori) {
-      passo = `oreOperai:${lav.id}`;
-      const oreRef = collection(db, 'tenants', tenantId, 'lavori', lav.id, 'oreOperai');
-      const snap = await getDocs(query(oreRef, where('operaioId', '==', userId)));
-      snap.forEach((oraDoc) => {
-        ore.push({
-          id: oraDoc.id,
-          lavoroId: lav.id,
-          lavoroNome: lav.nome || 'N/A',
-          ...oraDoc.data()
+    const blocchiOre = await eseguiConLimite(lavori, LETTURE_ORE_IN_GRUPPO, async (lav) => {
+      try {
+        const oreRef = collection(db, 'tenants', tenantId, 'lavori', lav.id, 'oreOperai');
+        const snap = await getDocs(query(oreRef, where('operaioId', '==', userId)));
+        const delLavoro = [];
+        snap.forEach((oraDoc) => {
+          delLavoro.push({
+            id: oraDoc.id,
+            lavoroId: lav.id,
+            lavoroNome: lav.nome || 'N/A',
+            ...oraDoc.data()
+          });
         });
-      });
+        return delLavoro;
+      } catch (error) {
+        throw etichettaPassoLetturaOre(error, `oreOperai:${lav.id}`);
+      }
+    });
+    const ore = [];
+    for (const delLavoro of blocchiOre) {
+      ore.push(...delLavoro);
     }
     return ore;
   } catch (error) {

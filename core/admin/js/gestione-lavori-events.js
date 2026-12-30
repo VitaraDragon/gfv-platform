@@ -2178,43 +2178,53 @@ export async function approvaLavoro(
                 await updateMacchinaStatoCallback(lavoro.attrezzoId, 'disponibile');
             }
             
-            // Ricarica trattori e attrezzi per aggiornare dropdown
-            if (loadTrattoriCallback) await loadTrattoriCallback();
-            if (loadAttrezziCallback) await loadAttrezziCallback();
-        }
-        
-        // Aggiorna vigneti se modulo Vigneto attivo
-        try {
-            const { hasModuleAccess } = await import('../../../core/services/tenant-service.js');
-            const hasVignetoModule = await hasModuleAccess('vigneto');
-            
-            if (hasVignetoModule && lavoro.terrenoId) {
-                const { aggiornaVignetiDaTerreno } = await import('../../../modules/vigneto/services/lavori-vigneto-service.js');
-                const annoLavoro = lavoro.dataInizio?.toDate ? lavoro.dataInizio.toDate().getFullYear() : new Date().getFullYear();
-                await aggiornaVignetiDaTerreno(lavoro.terrenoId, annoLavoro);
-            }
-        } catch (error) {
-            console.warn('[GESTIONE-LAVORI] Errore aggiornamento vigneti:', error);
+            // Ricarica trattori e attrezzi dopo che i rispettivi stati sono aggiornati
+            const ricaricheMezzi = [];
+            if (loadTrattoriCallback) ricaricheMezzi.push(loadTrattoriCallback());
+            if (loadAttrezziCallback) ricaricheMezzi.push(loadAttrezziCallback());
+            if (ricaricheMezzi.length) await Promise.all(ricaricheMezzi);
         }
 
-        // Piano stagione VM: vendemmiato + zone tracciate dal lavoro
+        // Vigneti e piano stagione sono indipendenti tra loro: stesso esito, avvisi non bloccanti
+        let hasModuleAccess = null;
         try {
-            const { hasModuleAccess } = await import('../../../core/services/tenant-service.js');
-            const hasVmModule = await hasModuleAccess('vendemmiaMeccanica');
-            if (hasVmModule) {
-                const { syncLavoroCompletatoToPianoStagione } = await import('../../../modules/vendemmia-meccanica/services/lavoro-piano-sync-service.js');
-                const lavoroAggiornato = { ...lavoro, ...lavoroCompletatoData, id: lavoroId };
-                const syncResult = await syncLavoroCompletatoToPianoStagione(lavoroAggiornato, {
-                    hasVmModule: true,
-                    tenantId: currentTenantId
-                });
-                if (syncResult.synced) {
-                    console.log('[GESTIONE-LAVORI] Piano stagione VM aggiornato:', syncResult);
-                }
-            }
+            ({ hasModuleAccess } = await import('../../../core/services/tenant-service.js'));
         } catch (error) {
-            console.warn('[GESTIONE-LAVORI] Sync piano stagione VM (non critico):', error);
+            console.warn('[GESTIONE-LAVORI] Moduli per chiusura lavoro:', error);
         }
+        await Promise.all([
+            (async () => {
+                try {
+                    const hasVignetoModule = hasModuleAccess ? await hasModuleAccess('vigneto') : false;
+
+                    if (hasVignetoModule && lavoro.terrenoId) {
+                        const { aggiornaVignetiDaTerreno } = await import('../../../modules/vigneto/services/lavori-vigneto-service.js');
+                        const annoLavoro = lavoro.dataInizio?.toDate ? lavoro.dataInizio.toDate().getFullYear() : new Date().getFullYear();
+                        await aggiornaVignetiDaTerreno(lavoro.terrenoId, annoLavoro);
+                    }
+                } catch (error) {
+                    console.warn('[GESTIONE-LAVORI] Errore aggiornamento vigneti:', error);
+                }
+            })(),
+            (async () => {
+                try {
+                    const hasVmModule = hasModuleAccess ? await hasModuleAccess('vendemmiaMeccanica') : false;
+                    if (hasVmModule) {
+                        const { syncLavoroCompletatoToPianoStagione } = await import('../../../modules/vendemmia-meccanica/services/lavoro-piano-sync-service.js');
+                        const lavoroAggiornato = { ...lavoro, ...lavoroCompletatoData, id: lavoroId };
+                        const syncResult = await syncLavoroCompletatoToPianoStagione(lavoroAggiornato, {
+                            hasVmModule: true,
+                            tenantId: currentTenantId
+                        });
+                        if (syncResult.synced) {
+                            console.log('[GESTIONE-LAVORI] Piano stagione VM aggiornato:', syncResult);
+                        }
+                    }
+                } catch (error) {
+                    console.warn('[GESTIONE-LAVORI] Sync piano stagione VM (non critico):', error);
+                }
+            })()
+        ]);
         
         if (!scaricoAvvisato) showAlert('Lavoro approvato con successo!', 'success');
         if (loadLavoriCallback) await loadLavoriCallback(); // Ricarica lavori

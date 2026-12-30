@@ -44,8 +44,10 @@ import {
     eliminaOraPropria,
     caricaOreUtenteGiorno,
     validaOraContesto,
-    rifiutaOraContesto
+    rifiutaOraContesto,
+    LETTURE_ORE_IN_GRUPPO
 } from '../../services/ore-service.js';
+import { eseguiConLimite } from '../../services/esegui-con-limite.js';
 import {
     permessiOra,
     formattaOreMinuti,
@@ -1602,9 +1604,12 @@ async function loadAllPendingHoursForCapo() {
         const rows = [];
         const compagne = [];
         const userNameCache = new Map();
-        for (const lav of works) {
+        const lettureOre = await eseguiConLimite(works, LETTURE_ORE_IN_GRUPPO, async (lav) => {
             const oreRef = collection(getDb(), `tenants/${currentTenantId}/lavori/${lav.id}/oreOperai`);
             const snap = await getDocs(query(oreRef, where('stato', '==', 'da_validare')));
+            return { lav, oreRef, snap };
+        });
+        for (const { lav, oreRef, snap } of lettureOre) {
             const lavoroData = {
                 caposquadraId: lav.caposquadraId || lav.raw?.caposquadraId || userId,
                 operaioId: lav.operaioId || lav.raw?.operaioId || null
