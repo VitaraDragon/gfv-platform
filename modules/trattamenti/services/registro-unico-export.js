@@ -6,10 +6,9 @@
  * @module modules/trattamenti/services/registro-unico-export
  */
 
-import { dataExportRegistro, numeroExportRegistro } from '../../../shared/js/registro-trattamenti.js';
+import { dataExportRegistro, eRigaConcimazioneRegistro, numeroExportRegistro } from '../../../shared/js/registro-trattamenti.js';
 import { etichettaOperatoreExport } from '../../../shared/js/registro-operatore.js';
 import { testoAttribuzioneOpenData } from '../../../shared/js/registro-trattamenti-fonte.js';
-import { eRecordFertilizzante } from './registro-unico.js';
 import { pulisciNoteDaIdTecnici } from '../../../shared/js/note-agricole.js';
 
 export const NOTA_EXPORT_PRIVATO = 'Registro privato. GFV non invia nulla al SIAN.';
@@ -134,46 +133,14 @@ function superficieExport(value) {
   return numeroExportRegistro(n);
 }
 
-function tipoRigaConcimazione(riga) {
-  return testo(riga && riga.tipoRiga).toLowerCase() === 'concimazione';
-}
-
-function nomeSembraConcimazione(value) {
-  const n = testo(value).toLowerCase();
-  if (!n) return false;
-  return n.includes('concim')
-    || n.includes('fertirrig')
-    || n.includes('letam')
-    || n.includes('liquam');
-}
-
 /**
  * Concimazione o fertilizzante: fuori da entrambi gli export.
- * Vale `tipoRiga === 'concimazione'` e ogni tipo della categoria, non solo il nome esatto.
+ * Stessa regola di `eRigaConcimazioneRegistro`: tipoRiga, fertilizzante, catalogo, tipoLavoro vero.
  * @param {object|null|undefined} riga
  * @returns {boolean}
  */
 export function eRigaConcimazioneExport(riga) {
-  if (!riga || typeof riga !== 'object') return true;
-  if (tipoRigaConcimazione(riga)) return true;
-  if (eRecordFertilizzante(riga)) return true;
-  const annidato = riga.trattamento;
-  if (annidato && tipoRigaConcimazione(annidato)) return true;
-  if (annidato && eRecordFertilizzante(annidato)) return true;
-  const campi = [
-    riga.tipoTrattamento,
-    riga.categoria,
-    riga.tipoLavoro,
-    riga.lavoroLabel,
-    riga.lavoroNome,
-    annidato && annidato.tipoTrattamento,
-    annidato && annidato.categoria,
-    annidato && annidato.tipoLavoro
-  ];
-  return campi.some((value) => {
-    const t = testo(value).toLowerCase();
-    return t === 'concimazione' || t === 'fertilizzante' || nomeSembraConcimazione(value);
-  });
+  return eRigaConcimazioneRegistro(riga);
 }
 
 function scheda(riga) {

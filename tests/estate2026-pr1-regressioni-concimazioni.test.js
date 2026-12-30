@@ -15,7 +15,7 @@ import {
 import { costruisciQuadernoCompleto } from '../modules/trattamenti/services/quaderno-completo-export.js';
 import { concimazioniDaFonti } from '../modules/trattamenti/services/quaderno-completo-lettura.js';
 import { righeRegistroDaListaColtura } from '../modules/trattamenti/js/registro-export-file.js';
-import { righeExportRegistro } from '../shared/js/registro-trattamenti.js';
+import { registroToCsv, registroToXml, righeExportRegistro } from '../shared/js/registro-trattamenti.js';
 import {
   esitoHubTrattamenti,
   esitoHubTrattamentiAsync,
@@ -259,6 +259,365 @@ describe('export UE: concimazioni fuori da Excel e PDF, 4 colture', () => {
       { tipoRiga: 'concimazione', prodotti: [{ prodotto: 'TIPO-CSV' }] }
     ]);
     expect(csv.map((r) => r.prodotto)).toEqual(['RAME-CSV']);
+  });
+});
+
+const CATEGORIE_FALSI_POSITIVI = {
+  ...CATEGORIE,
+  'trattamento con fertirrigazione fogliare': 'trattamenti'
+};
+
+const PRODOTTI_TENUTI = {
+  nomeLibero: ['NOME-VITE', 'NOME-MELO', 'NOME-GRANO', 'NOME-POMO'],
+  diario: ['DIARIO-VITE', 'DIARIO-MELO', 'DIARIO-GRANO', 'DIARIO-POMO'],
+  catalogo: ['CAT-VITE', 'CAT-MELO', 'CAT-GRANO', 'CAT-POMO']
+};
+
+function fontiFalsiPositiviQuattroColture() {
+  const base = fontiQuattroColture();
+  return {
+    ...base,
+    categoriaPerNomeTipo: CATEGORIE_FALSI_POSITIVI,
+    lavori: base.lavori.concat([
+      { id: 'lv-nome', tipoLavoro: 'Trattamento', nome: 'Trattamento + concime fogliare', terrenoId: 'tv', dataInizio: '2026-05-12', stato: 'completato' },
+      { id: 'lv-cat', tipoLavoro: 'Trattamento con fertirrigazione fogliare', terrenoId: 'tv', dataInizio: '2026-05-13', stato: 'completato' },
+      { id: 'lf-nome', tipoLavoro: 'Trattamento', nome: 'Trattamento + concime fogliare', terrenoId: 'tf', dataInizio: '2026-05-12', stato: 'completato' },
+      { id: 'lf-cat', tipoLavoro: 'Trattamento con fertirrigazione fogliare', terrenoId: 'tf', dataInizio: '2026-05-13', stato: 'completato' },
+      { id: 'ls-nome', tipoLavoro: 'Trattamento', nome: 'Trattamento + concime fogliare', terrenoId: 'ts', dataInizio: '2026-05-12', stato: 'completato' },
+      { id: 'ls-cat', tipoLavoro: 'Trattamento con fertirrigazione fogliare', terrenoId: 'ts', dataInizio: '2026-05-13', stato: 'completato' },
+      { id: 'lo-nome', tipoLavoro: 'Trattamento', nome: 'Trattamento + concime fogliare', terrenoId: 'to', dataInizio: '2026-05-12', stato: 'completato' },
+      { id: 'lo-cat', tipoLavoro: 'Trattamento con fertirrigazione fogliare', terrenoId: 'to', dataInizio: '2026-05-13', stato: 'completato' }
+    ]),
+    attivita: [
+      { id: 'av-d', tipoLavoro: 'Trattamento', note: 'fatto prima della concimazione', terrenoId: 'tv', data: '2026-05-14' },
+      { id: 'af-d', tipoLavoro: 'Trattamento', note: 'fatto prima della concimazione', terrenoId: 'tf', data: '2026-05-14' },
+      { id: 'as-d', tipoLavoro: 'Trattamento', note: 'fatto prima della concimazione', terrenoId: 'ts', data: '2026-05-14' },
+      { id: 'ao-d', tipoLavoro: 'Trattamento', note: 'fatto prima della concimazione', terrenoId: 'to', data: '2026-05-14' }
+    ],
+    recordVigneto: base.recordVigneto.concat([
+      {
+        impianto: { id: 'v1', varieta: 'Sangiovese', terrenoId: 'tv' },
+        trattamento: {
+          id: 'rv-nome', lavoroId: 'lv-nome', data: '2026-05-12', tipoTrattamento: 'antifungino',
+          prodotti: [{ prodotto: 'NOME-VITE', quantita: 1, unita: 'kg' }]
+        }
+      },
+      {
+        impianto: { id: 'v1', varieta: 'Sangiovese', terrenoId: 'tv' },
+        trattamento: {
+          id: 'rv-cat', lavoroId: 'lv-cat', data: '2026-05-13', tipoTrattamento: 'antifungino',
+          prodotti: [{ prodotto: 'CAT-VITE', quantita: 1, unita: 'kg' }]
+        }
+      },
+      {
+        impianto: { id: 'v1', varieta: 'Sangiovese', terrenoId: 'tv' },
+        trattamento: {
+          id: 'rv-diario', attivitaId: 'av-d', data: '2026-05-14', tipoTrattamento: 'antifungino',
+          prodotti: [{ prodotto: 'DIARIO-VITE', quantita: 1, unita: 'kg' }]
+        }
+      }
+    ]),
+    recordFrutteto: base.recordFrutteto.concat([
+      {
+        impianto: { id: 'f1', specie: 'Melo', varieta: 'Golden', terrenoId: 'tf' },
+        trattamento: {
+          id: 'rf-nome', lavoroId: 'lf-nome', data: '2026-05-12',
+          prodotti: [{ prodotto: 'NOME-MELO', quantita: 1, unita: 'kg' }]
+        }
+      },
+      {
+        impianto: { id: 'f1', specie: 'Melo', varieta: 'Golden', terrenoId: 'tf' },
+        trattamento: {
+          id: 'rf-cat', lavoroId: 'lf-cat', data: '2026-05-13',
+          prodotti: [{ prodotto: 'CAT-MELO', quantita: 1, unita: 'kg' }]
+        }
+      },
+      {
+        impianto: { id: 'f1', specie: 'Melo', varieta: 'Golden', terrenoId: 'tf' },
+        trattamento: {
+          id: 'rf-diario', attivitaId: 'af-d', data: '2026-05-14',
+          prodotti: [{ prodotto: 'DIARIO-MELO', quantita: 1, unita: 'kg' }]
+        }
+      }
+    ]),
+    recordSeminativo: base.recordSeminativo.concat([
+      {
+        id: 'rs-nome', lavoroId: 'ls-nome', terrenoId: 'ts', campagnaId: 'cs', tipoLavoro: 'Trattamento',
+        data: '2026-05-12', prodotti: [{ prodotto: 'NOME-GRANO', quantita: 1, unita: 'L' }]
+      },
+      {
+        id: 'rs-cat', lavoroId: 'ls-cat', terrenoId: 'ts', campagnaId: 'cs',
+        tipoLavoro: 'Trattamento con fertirrigazione fogliare',
+        data: '2026-05-13', prodotti: [{ prodotto: 'CAT-GRANO', quantita: 1, unita: 'L' }]
+      },
+      {
+        id: 'rs-diario', attivitaId: 'as-d', terrenoId: 'ts', campagnaId: 'cs', tipoLavoro: 'Trattamento',
+        data: '2026-05-14', prodotti: [{ prodotto: 'DIARIO-GRANO', quantita: 1, unita: 'L' }]
+      }
+    ]),
+    recordOrticole: base.recordOrticole.concat([
+      {
+        id: 'ro-nome', lavoroId: 'lo-nome', terrenoId: 'to', campagnaId: 'co', tipoLavoro: 'Trattamento',
+        data: '2026-05-12', prodotti: [{ prodotto: 'NOME-POMO', quantita: 1, unita: 'kg' }]
+      },
+      {
+        id: 'ro-cat', lavoroId: 'lo-cat', terrenoId: 'to', campagnaId: 'co',
+        tipoLavoro: 'Trattamento con fertirrigazione fogliare',
+        data: '2026-05-13', prodotti: [{ prodotto: 'CAT-POMO', quantita: 1, unita: 'kg' }]
+      },
+      {
+        id: 'ro-diario', attivitaId: 'ao-d', terrenoId: 'to', campagnaId: 'co', tipoLavoro: 'Trattamento',
+        data: '2026-05-14', prodotti: [{ prodotto: 'DIARIO-POMO', quantita: 1, unita: 'kg' }]
+      }
+    ])
+  };
+}
+
+function listeExportQuattroColture() {
+  return [
+    {
+      coltura: 'vigneto',
+      row: {
+        lavoroLabel: 'Trattamento + concime fogliare',
+        tipoLavoro: 'Trattamento',
+        categoria: 'trattamenti',
+        trattamento: {
+          id: 'lv-lista', tipoTrattamento: 'antifungino', tipoLavoro: 'Trattamento',
+          prodotti: [{ prodotto: 'NOME-VITE' }]
+        }
+      }
+    },
+    {
+      coltura: 'frutteto',
+      row: {
+        lavoroLabel: 'Trattamento + concime fogliare',
+        tipoLavoro: 'Trattamento',
+        categoria: 'trattamenti',
+        trattamento: {
+          id: 'lf-lista', tipoLavoro: 'Trattamento',
+          prodotti: [{ prodotto: 'NOME-MELO' }]
+        }
+      }
+    },
+    {
+      coltura: 'seminativo',
+      row: {
+        tipoLavoro: 'Trattamento',
+        categoria: 'trattamenti',
+        note: 'Trattamento + concime fogliare',
+        trattamento: {
+          id: 'ls-lista', tipoLavoro: 'Trattamento',
+          prodotti: [{ prodotto: 'NOME-GRANO' }]
+        }
+      }
+    },
+    {
+      coltura: 'orticole',
+      row: {
+        tipoLavoro: 'Trattamento',
+        categoria: 'trattamenti',
+        note: 'Trattamento + concime fogliare',
+        trattamento: {
+          id: 'lo-lista', tipoLavoro: 'Trattamento',
+          prodotti: [{ prodotto: 'NOME-POMO' }]
+        }
+      }
+    },
+    {
+      coltura: 'vigneto-diario',
+      row: {
+        lavoroLabel: 'fatto prima della concimazione',
+        tipoLavoro: 'Trattamento',
+        categoria: 'trattamenti',
+        note: 'fatto prima della concimazione',
+        trattamento: {
+          id: 'av-lista', tipoLavoro: 'Trattamento',
+          prodotti: [{ prodotto: 'DIARIO-VITE' }]
+        }
+      }
+    },
+    {
+      coltura: 'frutteto-diario',
+      row: {
+        lavoroLabel: 'fatto prima della concimazione',
+        tipoLavoro: 'Trattamento',
+        categoria: 'trattamenti',
+        note: 'fatto prima della concimazione',
+        trattamento: {
+          id: 'af-lista', tipoLavoro: 'Trattamento',
+          prodotti: [{ prodotto: 'DIARIO-MELO' }]
+        }
+      }
+    },
+    {
+      coltura: 'seminativo-diario',
+      row: {
+        tipoLavoro: 'Trattamento',
+        categoria: 'trattamenti',
+        note: 'fatto prima della concimazione',
+        trattamento: {
+          id: 'as-lista', tipoLavoro: 'Trattamento',
+          prodotti: [{ prodotto: 'DIARIO-GRANO' }]
+        }
+      }
+    },
+    {
+      coltura: 'orticole-diario',
+      row: {
+        tipoLavoro: 'Trattamento',
+        categoria: 'trattamenti',
+        note: 'fatto prima della concimazione',
+        trattamento: {
+          id: 'ao-lista', tipoLavoro: 'Trattamento',
+          prodotti: [{ prodotto: 'DIARIO-POMO' }]
+        }
+      }
+    },
+    {
+      coltura: 'vigneto-catalogo',
+      row: {
+        lavoroLabel: 'Trattamento con fertirrigazione fogliare',
+        tipoLavoro: 'Trattamento con fertirrigazione fogliare',
+        categoria: 'trattamenti',
+        trattamento: {
+          id: 'cv-lista', tipoLavoro: 'Trattamento con fertirrigazione fogliare',
+          prodotti: [{ prodotto: 'CAT-VITE' }]
+        }
+      }
+    },
+    {
+      coltura: 'frutteto-catalogo',
+      row: {
+        lavoroLabel: 'Trattamento con fertirrigazione fogliare',
+        tipoLavoro: 'Trattamento con fertirrigazione fogliare',
+        categoria: 'trattamenti',
+        trattamento: {
+          id: 'cf-lista', tipoLavoro: 'Trattamento con fertirrigazione fogliare',
+          prodotti: [{ prodotto: 'CAT-MELO' }]
+        }
+      }
+    },
+    {
+      coltura: 'seminativo-catalogo',
+      row: {
+        tipoLavoro: 'Trattamento con fertirrigazione fogliare',
+        categoria: 'trattamenti',
+        trattamento: {
+          id: 'cs-lista', tipoLavoro: 'Trattamento con fertirrigazione fogliare',
+          prodotti: [{ prodotto: 'CAT-GRANO' }]
+        }
+      }
+    },
+    {
+      coltura: 'orticole-catalogo',
+      row: {
+        tipoLavoro: 'Trattamento con fertirrigazione fogliare',
+        categoria: 'trattamenti',
+        trattamento: {
+          id: 'co-lista', tipoLavoro: 'Trattamento con fertirrigazione fogliare',
+          prodotti: [{ prodotto: 'CAT-POMO' }]
+        }
+      }
+    }
+  ];
+}
+
+describe('export: nomi liberi e note non tolgono un trattamento, 4 colture', () => {
+  it('nome lavoro, nota Diario e tipo catalogo trattamenti restano in UE, base, Quaderno e CSV/XML', () => {
+    const fonti = fontiFalsiPositiviQuattroColture();
+    const tutte = aggregaRegistroUnico(fonti);
+    const tenuti = PRODOTTI_TENUTI.nomeLibero
+      .concat(PRODOTTI_TENUTI.diario, PRODOTTI_TENUTI.catalogo);
+
+    tenuti.forEach((nome) => {
+      const riga = tutte.find((item) => (item.prodotti || []).some((p) => p.prodotto === nome));
+      expect(riga, nome).toBeTruthy();
+      expect(riga.tipoRiga, nome).toBe('trattamento');
+      expect(eRigaConcimazioneExport(riga), nome).toBe(false);
+    });
+    expect(tutte.find((r) => r.lavoroNome === 'Trattamento + concime fogliare')).toBeTruthy();
+
+    const oggettiUe = righeExportRegistroUe(tutte);
+    const oggettiBase = righeExportBase(tutte);
+    const excel = preparaDocumentoExport('registro', oggettiUe);
+    const lavori = preparaDocumentoExport('base', oggettiBase);
+    const testoUeBase = testoExport(excel) + testoExport(lavori);
+    tenuti.forEach((nome) => {
+      expect(oggettiUe.map((r) => r.prodotto), nome).toContain(nome);
+      expect(testoUeBase, nome).toContain(nome);
+    });
+    PRODOTTI_CONCIME.forEach((nome) => {
+      expect(testoUeBase, nome).not.toContain(nome);
+    });
+
+    const q = costruisciQuadernoCompleto({
+      terreni: fonti.terreni,
+      righeRegistro: tutte,
+      concimazioni: concimazioniDaFonti(fonti),
+      categoriaPerNomeTipo: CATEGORIE_FALSI_POSITIVI,
+      fase3Visibile: false,
+      magazzinoAttivo: true
+    }, META_QUADERNO);
+    const difesa = JSON.stringify(foglio(q, 'trattamentiColture') || {});
+    tenuti.forEach((nome) => {
+      expect(difesa, nome).toContain(nome);
+    });
+    PRODOTTI_CONCIME.forEach((nome) => {
+      expect(difesa, nome).not.toContain(nome);
+    });
+
+    const liste = listeExportQuattroColture();
+    const daLista = righeExportRegistroUe(righeRegistroDaListaColtura(liste.map((item) => item.row)));
+    tenuti.forEach((nome) => {
+      expect(daLista.map((r) => r.prodotto), nome).toContain(nome);
+    });
+    liste.forEach((item) => {
+      if (item.row.lavoroLabel) {
+        expect(item.row.lavoroLabel === 'Trattamento + concime fogliare'
+          || item.row.lavoroLabel === 'fatto prima della concimazione'
+          || item.row.lavoroLabel === 'Trattamento con fertirrigazione fogliare').toBe(true);
+      }
+    });
+
+    const interventi = liste.map((item) => ({
+      tipoLavoro: item.row.tipoLavoro,
+      categoria: item.row.categoria,
+      lavoroLabel: item.row.lavoroLabel || '',
+      note: item.row.note || '',
+      prodotti: item.row.trattamento.prodotti
+    }));
+    const csvRighe = righeExportRegistro(interventi);
+    const csv = registroToCsv(csvRighe);
+    const xml = registroToXml(csvRighe);
+    tenuti.forEach((nome) => {
+      expect(csvRighe.map((r) => r.prodotto), nome).toContain(nome);
+      expect(csv, nome).toContain(nome);
+      expect(xml, nome).toContain(nome);
+    });
+    expect(csvRighe.map((r) => r.prodotto)).not.toContain('CONCIME-VITE');
+  });
+
+  it('restano esclusi concimazione meccanica, fertirrigazione e record fertilizzante', () => {
+    const tutte = aggregaRegistroUnico(fontiFalsiPositiviQuattroColture());
+    PRODOTTI_CONCIME.forEach((nome) => {
+      const riga = tutte.find((item) => (item.prodotti || []).some((p) => p.prodotto === nome));
+      expect(riga, nome).toBeTruthy();
+      expect(riga.tipoRiga, nome).toBe('concimazione');
+      expect(eRigaConcimazioneExport(riga), nome).toBe(true);
+    });
+    const csv = righeExportRegistro([
+      { tipoLavoro: 'Concimazione meccanica a pieno campo', prodotti: [{ prodotto: 'CONCIME-CSV-2' }] },
+      { tipoLavoro: 'Fertirrigazione', prodotti: [{ prodotto: 'FERTIRR-CSV-2' }] },
+      { tipoTrattamento: 'fertilizzante', prodotti: [{ prodotto: 'FERT-CSV-2' }] },
+      {
+        tipoLavoro: 'Trattamento',
+        categoria: 'trattamenti',
+        lavoroLabel: 'fatto prima della concimazione',
+        lavoroNome: 'Trattamento + concime fogliare',
+        prodotti: [{ prodotto: 'TIENE-CSV-2' }]
+      }
+    ]);
+    expect(csv.map((r) => r.prodotto)).toEqual(['TIENE-CSV-2']);
   });
 });
 

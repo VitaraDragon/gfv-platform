@@ -953,16 +953,78 @@ export function etichettaMacchinaExport(intervento = {}) {
   return String(intervento.macchinaId || '').trim();
 }
 
+function testoClassificazioneConcime(value) {
+  return String(value == null ? '' : value).trim();
+}
+
+function tipoRigaClassificazione(riga) {
+  return testoClassificazioneConcime(riga && riga.tipoRiga).toLowerCase();
+}
+
+function categoriaCatalogoClassificazione(riga) {
+  const diretta = testoClassificazioneConcime(riga && riga.categoria).toLowerCase();
+  if (diretta === 'trattamenti' || diretta === 'concimazione') return diretta;
+  const nested = riga && riga.trattamento;
+  const daNested = testoClassificazioneConcime(nested && nested.categoria).toLowerCase();
+  if (daNested === 'trattamenti' || daNested === 'concimazione') return daNested;
+  return '';
+}
+
+function tipoLavoroVeroClassificazione(riga) {
+  const diretto = testoClassificazioneConcime(riga && riga.tipoLavoro);
+  if (diretto) return diretto;
+  const nested = riga && riga.trattamento;
+  return testoClassificazioneConcime(nested && nested.tipoLavoro);
+}
+
+function eTipoTrattamentoFertilizzante(riga) {
+  if (!riga || typeof riga !== 'object') return false;
+  if (testoClassificazioneConcime(riga.tipoTrattamento).toLowerCase() === 'fertilizzante') return true;
+  const nested = riga.trattamento;
+  return !!(nested && testoClassificazioneConcime(nested.tipoTrattamento).toLowerCase() === 'fertilizzante');
+}
+
+/**
+ * Parole di concimazione sul solo tipo lavoro di catalogo.
+ * Non legge nomi liberi, note o etichette.
+ * @param {*} value
+ * @returns {boolean}
+ */
+export function tipoLavoroSembraConcimazione(value) {
+  const n = testoClassificazioneConcime(value).toLowerCase();
+  if (!n) return false;
+  return n.includes('concim')
+    || n.includes('fertirrig')
+    || n.includes('letam')
+    || n.includes('liquam');
+}
+
+/**
+ * Concimazione fuori dagli export fitosanitari.
+ * Non usa lavoroNome, nome, note o lavoroLabel.
+ * Se tipoRiga è presente vale quello; poi fertilizzante; poi categoria di catalogo.
+ * Le parole valgono solo sul tipoLavoro vero quando la categoria è sconosciuta.
+ * Nel dubbio la riga resta un trattamento.
+ * @param {object|null|undefined} riga
+ * @returns {boolean}
+ */
+export function eRigaConcimazioneRegistro(riga) {
+  if (!riga || typeof riga !== 'object') return true;
+  const tipoRiga = tipoRigaClassificazione(riga);
+  if (tipoRiga === 'concimazione') return true;
+  if (tipoRiga) return false;
+  const nestedTipo = tipoRigaClassificazione(riga.trattamento);
+  if (nestedTipo === 'concimazione') return true;
+  if (nestedTipo) return false;
+  if (eTipoTrattamentoFertilizzante(riga)) return true;
+  const categoria = categoriaCatalogoClassificazione(riga);
+  if (categoria === 'concimazione') return true;
+  if (categoria === 'trattamenti') return false;
+  return tipoLavoroSembraConcimazione(tipoLavoroVeroClassificazione(riga));
+}
+
 function eInterventoConcimazioneExport(intervento) {
-  if (!intervento || typeof intervento !== 'object') return true;
-  if (String(intervento.tipoRiga || '').trim().toLowerCase() === 'concimazione') return true;
-  const tipo = String(intervento.tipoTrattamento || intervento.categoria || '').trim().toLowerCase();
-  if (tipo === 'fertilizzante' || tipo === 'concimazione') return true;
-  const nome = String(intervento.tipoLavoro || intervento.lavoroLabel || intervento.lavoroNome || '').toLowerCase();
-  return nome.includes('concim')
-    || nome.includes('fertirrig')
-    || nome.includes('letam')
-    || nome.includes('liquam');
+  return eRigaConcimazioneRegistro(intervento);
 }
 
 /**

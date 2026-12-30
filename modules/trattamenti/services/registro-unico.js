@@ -9,7 +9,7 @@ import { PAROLA_DA_COMPILARE, valutaConformitaRecord } from '../../../shared/js/
 import { etichettaTerrenoStorico } from '../../../shared/js/terreno-archivio.js';
 import { righePerColtura } from '../../../shared/js/registro-trattamenti-etichetta.js';
 import { colturaSchedaDaTerreno, colturaSchedaRegistro } from '../../../core/config/registro-trattamenti-specie.js';
-import { righeTrattamentoDaMiscela } from '../../../shared/js/registro-trattamenti.js';
+import { righeTrattamentoDaMiscela, tipoLavoroSembraConcimazione } from '../../../shared/js/registro-trattamenti.js';
 import { isLavoroEseguitoPerRegistro, isPadreChiusoSenzaLavoro, indiceMovimentiUscitaPerLavoro } from '../../../shared/js/riga-registro-da-lavoro.js';
 import { pulisciNoteDaIdTecnici } from '../../../shared/js/note-agricole.js';
 import { eLavoroContoTerzi } from '../../../shared/js/lavoro-conto-terzi.js';
@@ -415,11 +415,10 @@ export function aggregaRegistroUnico(input = {}) {
   }
 
   function tipoRigaDa(record, nome, categoria) {
-    if (eRecordFertilizzante(record) || categoria === 'concimazione') return 'concimazione';
-    const n = String(nome || '').toLowerCase();
-    if (n.includes('concim') || n.includes('fertirrig') || n.includes('letam') || n.includes('liquam')) {
-      return 'concimazione';
-    }
+    if (eRecordFertilizzante(record)) return 'concimazione';
+    if (categoria === 'concimazione') return 'concimazione';
+    if (categoria === 'trattamenti') return 'trattamento';
+    if (tipoLavoroSembraConcimazione(nome)) return 'concimazione';
     return 'trattamento';
   }
 
