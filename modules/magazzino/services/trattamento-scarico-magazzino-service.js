@@ -15,6 +15,7 @@ import { hasModuleAccessFromTenant } from '../../../core/utils/module-access-res
 import { isModuloTrattamentiAttivoAsync } from '../../../shared/js/modulo-trattamenti-gate.js';
 import { getProdotto } from './prodotti-service.js';
 import { setMovimentoConId, deleteMovimento } from './movimenti-service.js';
+import { isMovimentoCarburante } from '../../../shared/js/riga-registro-da-lavoro.js';
 import { arrotondaQuantita } from '../../../shared/js/formato-quantita.js';
 
 /** Stesso valore di `MOVIMENTO_NON_TROVATO` in movimenti-service (non importato: resta mockabile nei test). */
@@ -141,8 +142,15 @@ function isMovimentoNonTrovato(e) {
  */
 export async function rimuoviMovimentiTrattamento(movimentoIds) {
   const ids = [...new Set(Array.isArray(movimentoIds) ? movimentoIds.filter(Boolean) : [])];
+  const tenantId = getCurrentTenantId();
   for (const id of ids) {
     try {
+      if (tenantId) {
+        try {
+          const doc = await getDocumentData('movimentiMagazzino', id, tenantId);
+          if (doc && isMovimentoCarburante(doc)) continue;
+        } catch (_) { /* se non si legge, deleteMovimento gestisce il mancante */ }
+      }
       await deleteMovimento(id);
     } catch (e) {
       if (isMovimentoNonTrovato(e)) continue;
@@ -186,6 +194,7 @@ async function usciteMagazzinoGiaPresentiPerLavoro(lavoroId) {
     });
     return (Array.isArray(docs) ? docs : []).filter((doc) => {
       if (!doc || !doc.id) return false;
+      if (isMovimentoCarburante(doc)) return false;
       const tipo = String(doc.tipo || '').toLowerCase();
       return tipo === 'uscita' || tipo === 'scarico';
     });
@@ -208,7 +217,20 @@ export async function syncScarichiMagazzinoTrattamento(params) {
     previousMovimentoIds
   } = params;
 
-  const prev = Array.isArray(previousMovimentoIds) ? previousMovimentoIds.filter(Boolean) : [];
+  const prevGrezzi = Array.isArray(previousMovimentoIds) ? previousMovimentoIds.filter(Boolean) : [];
+  const prev = [];
+  const tenantPrev = getCurrentTenantId();
+  for (const id of prevGrezzi) {
+    if (!tenantPrev) {
+      prev.push(id);
+      continue;
+    }
+    try {
+      const doc = await getDocumentData('movimentiMagazzino', id, tenantPrev);
+      if (doc && isMovimentoCarburante(doc)) continue;
+    } catch (_) { /* ID già assente: resta nella lista da allineare */ }
+    prev.push(id);
+  }
   const idsScaricoLavoro = prev.filter((id) => String(id).startsWith('trattamento_lavoro_'));
   // Solo Modifica della scheda coltura: la chiusura lavoro (modulo 'lavoro') deve poter
   // completare uno scarico parziale senza cancellare gli ID già scritti.

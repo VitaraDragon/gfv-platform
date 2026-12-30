@@ -57,6 +57,34 @@ export function formatIsoDateToItalianShort(isoDateStr) {
 }
 
 /**
+ * Date, Timestamp Firestore, ISO o gg/mm/aaaa → "26/12/2026".
+ * Il giorno è quello di calendario in Europe/Rome.
+ * @param {*} val
+ * @returns {string}
+ */
+export function formatDateLikeToItalianShort(val) {
+  if (val == null || val === '') return '';
+  if (typeof val === 'string') {
+    const testo = val.trim();
+    const iso = testo.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (iso) return `${iso[3]}/${iso[2]}/${iso[1]}`;
+    const italiana = testo.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if (italiana) {
+      return `${String(italiana[1]).padStart(2, '0')}/${String(italiana[2]).padStart(2, '0')}/${italiana[3]}`;
+    }
+  }
+  const d = dateLikeToDate(val);
+  if (!d) return '';
+  const iso = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Rome',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(d);
+  return formatIsoDateToItalianShort(iso);
+}
+
+/**
  * Qualsiasi data valida → YYYY-MM-DD di calendario locale.
  * Accetta ISO, gg/mm/aaaa, Date e Timestamp. Valore non valido → ''.
  * @param {*} val

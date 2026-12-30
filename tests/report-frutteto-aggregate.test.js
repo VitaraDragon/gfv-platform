@@ -604,4 +604,46 @@ describe('Report Frutteto — aggregazione', () => {
     expect(noConsegne.kpi.quotaStimata).toBeNull();
     expect(noConsegne.notes.some((n) => /Consegne non disponibili/i.test(n))).toBe(true);
   });
+
+  it('terreno a frutta senza impianto riceve i costi una sola volta', () => {
+    const report = assembleFruttetoReport({
+      frutteti: [{ id: 'f1', nome: 'Melo Nord', specie: 'Melo', varieta: 'Golden', terrenoId: 't-imp', superficieEttari: 2 }],
+      raccolte: [],
+      speseByFruttetoId: new Map([['f1', { costoTotale: 10, speseManodopera: 10, speseMacchine: 0, speseProdotti: 0 }]]),
+      economiciRows: [
+        {
+          terrenoId: 'tf',
+          terrenoNome: 'Frutteto Ovest Pesche',
+          famigliaColtura: 'frutteto',
+          costoProdotti: 2.88,
+          costoManodopera: 0,
+          costoMacchine: 0,
+          costoCarburante: 0
+        }
+      ],
+      terreni: [
+        { id: 't-imp', nome: 'Melo Nord', famigliaColtura: 'frutteto' },
+        { id: 'tf', nome: 'Frutteto Ovest Pesche', coltura: 'Pesche', famigliaColtura: 'frutteto' }
+      ],
+      startIso: '2026-01-01',
+      endIso: '2026-12-31'
+    });
+    const solo = report.byFrutteto.find((r) => r.fruttetoNome === 'Frutteto Ovest Pesche');
+    const imp = report.byFrutteto.find((r) => r.fruttetoId === 'f1');
+    expect(solo.costi).toBe(2.88);
+    expect(imp.costi).toBe(10);
+    expect(report.kpi.costi).toBe(12.88);
+  });
+
+  it('frutteto con impianto resta invariato se non ci sono terreni senza anagrafica', () => {
+    const report = assembleFruttetoReport({
+      frutteti,
+      raccolte: [],
+      speseByFruttetoId: {
+        f1: { costoTotale: 100, speseManodopera: 100, speseMacchine: 0, speseProdotti: 0 }
+      },
+      ...periodo
+    });
+    expect(report.byFrutteto.find((r) => r.fruttetoId === 'f1').costi).toBe(100);
+  });
 });

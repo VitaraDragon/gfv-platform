@@ -12,6 +12,14 @@ const CACHE_DOC_ID = "latest";
 const memoryLru = new Map();
 const MEMORY_LRU_MAX = 32;
 
+function cacheContestoIncompleto(payload) {
+  if (!payload || typeof payload !== "object") return false;
+  const tratt = payload.trattamentiRiepilogo;
+  if (tratt && typeof tratt === "object" && !Array.isArray(tratt.perMese)) return true;
+  if (tratt && payload.concimazioniRiepilogo == null) return true;
+  return false;
+}
+
 function memoryGet(tenantId) {
   const entry = memoryLru.get(tenantId);
   if (!entry) return null;
@@ -68,7 +76,7 @@ async function getCachedContextAzienda(db, tenantId, buildFn, opts = {}) {
   const tid = tenantId.trim();
 
   const memHit = memoryGet(tid);
-  if (memHit && typeof memHit === "object") {
+  if (memHit && typeof memHit === "object" && !cacheContestoIncompleto(memHit)) {
     return {
       azienda: sliceContextAziendaToTier(memHit, tierMax),
       cacheHit: true,
@@ -82,7 +90,12 @@ async function getCachedContextAzienda(db, tenantId, buildFn, opts = {}) {
     if (snap.exists) {
       const data = snap.data() || {};
       const expiresAtMs = firestoreExpiresAtToMs(data.expiresAt);
-      if (expiresAtMs > Date.now() && data.payload && typeof data.payload === "object") {
+      if (
+        expiresAtMs > Date.now() &&
+        data.payload &&
+        typeof data.payload === "object" &&
+        !cacheContestoIncompleto(data.payload)
+      ) {
         memorySet(tid, data.payload, expiresAtMs);
         return {
           azienda: sliceContextAziendaToTier(data.payload, tierMax),

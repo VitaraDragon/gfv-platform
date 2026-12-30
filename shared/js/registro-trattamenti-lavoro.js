@@ -150,6 +150,30 @@ export function idsFormMiscelaCorrenti() {
   return idsFormMiscela;
 }
 
+/** Svuota testo e stato visibile degli avvisi di registro del form corrente e del Diario. */
+export function azzeraAvvisoRegistroForm() {
+  const ids = [
+    'lavoro-registro-avviso',
+    'attivita-registro-avviso',
+    idsFormMiscela && idsFormMiscela.registroAvviso
+  ];
+  ids.forEach((id) => {
+    if (!id) return;
+    const el = typeof document !== 'undefined' ? document.getElementById(id) : null;
+    if (!el) return;
+    el.textContent = '';
+    el.hidden = false;
+  });
+}
+
+export function mostraAvvisoRegistroForm(avvisi) {
+  const elId = (idsFormMiscela && idsFormMiscela.registroAvviso) || 'lavoro-registro-avviso';
+  const el = typeof document !== 'undefined' ? document.getElementById(elId) : null;
+  if (!el) return;
+  const testi = Array.isArray(avvisi) ? avvisi.filter(Boolean) : [];
+  el.textContent = testi.join(' ');
+}
+
 export function idMiscela(chiave) {
   const valore = idsFormMiscela[chiave];
   return valore == null ? '' : String(valore);
@@ -228,9 +252,57 @@ const PAROLE_LAVORO_MECCANICO_FISICO = [
   'sfalcio'
 ];
 
+function testoNomeECategoria(nome, extra) {
+  const n = String(nome || '').toLowerCase();
+  const cat = testoCategoriaLavoro(extra);
+  return (n + ' ' + cat).trim();
+}
+
+/** Concimazione, fertirrigazione, spandimento: anche se il nome dice «meccanica». */
+export function tipoLavoroHaProdottiConcime(nome, extra) {
+  const testo = testoNomeECategoria(nome, extra);
+  if (!testo) return false;
+  return testo.includes('concim')
+    || testo.includes('fertirrig')
+    || testo.includes('letam')
+    || testo.includes('liquam')
+    || (testo.includes('spand') && (testo.includes('letam') || testo.includes('liquam') || testo.includes('concim') || testo.includes('organ')));
+}
+
+/**
+ * Semina o trapianto (anche meccanici). Non usa la sottostringa «semin»,
+ * così «Seminativo» non diventa una semina.
+ * @param {string} [nome]
+ * @param {object|string} [extra]
+ * @returns {boolean}
+ */
+export function tipoLavoroESeminaOTrapianto(nome, extra) {
+  const n = String(nome || '').toLowerCase();
+  if (/\b(semina|semine|trapianto|trapianti)\b/.test(n)) return true;
+  const extraObj = extra && typeof extra === 'object' ? extra : null;
+  const codici = [
+    extraObj && extraObj.categoria,
+    extraObj && extraObj.categoriaId,
+    extraObj && extraObj.sottocategoria,
+    typeof extra === 'string' ? extra : ''
+  ].map((v) => String(v || '').toLowerCase());
+  return codici.some((c) => c === 'semina' || c === 'semina_piantagione' || c.startsWith('semina_piantagione'));
+}
+
+/** Seme facoltativo: stesso flusso semplice per semine e trapianti, anche meccanici. */
+export function tipoLavoroConSeme(nome, extra) {
+  return tipoLavoroESeminaOTrapianto(nome, extra);
+}
+
+/** Sezione prodotti: miscela di trattamento/concime oppure seme facoltativo. */
+export function tipoLavoroMostraProdotti(nome, extra) {
+  return tipoLavoroConMiscela(nome, extra) || tipoLavoroConSeme(nome, extra);
+}
+
 /**
  * Lavoro meccanico o fisico (diserbo meccanico, sfalcio, sarchiatura…).
  * Non è un trattamento con miscela, salvo prodotti già inseriti.
+ * Concimazioni e semine meccaniche non sono lavori meccanici «puri».
  * @param {string} [nome]
  * @param {object|string} [extra]
  * @returns {boolean}
@@ -240,6 +312,8 @@ export function tipoLavoroMeccanicoOFisico(nome, extra) {
   const cat = testoCategoriaLavoro(extra);
   const testo = (n + ' ' + cat).trim();
   if (!testo) return false;
+  if (tipoLavoroHaProdottiConcime(nome, extra)) return false;
+  if (tipoLavoroESeminaOTrapianto(nome, extra)) return false;
   if (!PAROLE_LAVORO_MECCANICO_FISICO.some((p) => testo.includes(p))) return false;
   // Trattamento fitosanitario con macchina (es. Anticrittogamico Meccanico) resta un trattamento.
   const eTrattamentoFito = PAROLE_TIPO_TRATTAMENTO.some((p) => {
@@ -272,18 +346,13 @@ const PAROLE_TIPO_CON_PRODOTTI = [
   'fertirrig',
   'spand',
   'letam',
-  'liquam',
-  'semin',
-  'trapiant'
+  'liquam'
 ];
 
 const CATEGORIE_CON_PRODOTTI = new Set([
   'trattamenti',
   'concimazione',
-  'diserbo',
-  'semina_piantagione',
-  'semina',
-  'piantagione'
+  'diserbo'
 ]);
 
 function testoCategoriaLavoro(extra) {
@@ -322,8 +391,9 @@ export function tipoLavoroConMiscela(nome, extra) {
   if (n && PAROLE_TIPO_CON_PRODOTTI.some((p) => n.includes(p))) return true;
   const cat = testoCategoriaLavoro(extra);
   if (cat) {
+    const tokens = cat.split(/[^a-z0-9_]+/).filter(Boolean);
     for (const chiave of CATEGORIE_CON_PRODOTTI) {
-      if (cat.includes(chiave)) return true;
+      if (tokens.includes(chiave) || cat.split(/\s+/).includes(chiave)) return true;
     }
     if (PAROLE_TIPO_CON_PRODOTTI.some((p) => cat.includes(p))) return true;
     if (PAROLE_TIPO_TRATTAMENTO.some((p) => cat.includes(p))) return true;
@@ -399,6 +469,7 @@ export function aggiornaSezioneMiscelaLavoro(options = {}) {
   // Miscela (modulo acceso): riconoscimento allargato. «Prodotti usati» a modulo spento: solo «trattament».
   const eTrattamentoMiscela = tipoLavoroETrattamento(nome);
   const eConcimazioneMiscela = tipoLavoroEConcimazione(nome);
+  const eSemina = tipoLavoroConSeme(nome);
   const eTrattamentoProdottiUsati = attivo
     ? eTrattamentoMiscela
     : String(nome || '').toLowerCase().includes('trattament');
@@ -407,11 +478,12 @@ export function aggiornaSezioneMiscelaLavoro(options = {}) {
     ? !!options.lavoroId
     : !!(formMiscela && formMiscela.dataset.lavoroCollegato);
   // Concimazione e altri lavori con prodotti: miscela anche a modulo Trattamenti spento.
-  const eLavoroConProdotti = tipoLavoroConMiscela(nome) && !eTrattamentoMiscela;
+  const eLavoroConProdotti = (tipoLavoroConMiscela(nome) || eSemina) && !eTrattamentoMiscela;
   const visibile = !!(section && !lavoroCollegato && (
-    (attivo && (eTrattamentoMiscela || tipoLavoroConMiscela(nome))) || eConcimazioneMiscela || eLavoroConProdotti
+    (attivo && (eTrattamentoMiscela || tipoLavoroConMiscela(nome) || eSemina)) || eConcimazioneMiscela || eLavoroConProdotti
   ));
   if (section) section.style.display = visibile ? 'block' : 'none';
+  adattaSezioneProdottiPerSemina(section, eSemina && !eTrattamentoMiscela);
   const btnScheda = elMiscela('btnLeggiScheda');
   // Stesso stato già risolto sopra (tenant nelle opzioni, oppure cache della lettura async).
   // Una seconda chiamata senza tenant, a interruttore acceso, nasconderebbe il pulsante.
@@ -459,6 +531,48 @@ export function aggiornaSezioneMiscelaLavoro(options = {}) {
   }
 
   return { visibile, prodottiUsatiVisibile, prodottiUsatiSolaLettura };
+}
+
+/** Semina: solo seme e quantità, senza campi da trattamento. */
+function adattaSezioneProdottiPerSemina(section, eSemina) {
+  if (!section) return;
+  const titolo = section.querySelector('label');
+  if (titolo && !titolo.dataset.etichettaOriginale) {
+    titolo.dataset.etichettaOriginale = titolo.textContent || '';
+  }
+  if (titolo) {
+    titolo.textContent = eSemina
+      ? 'Seme da scaricare (facoltativo)'
+      : (titolo.dataset.etichettaOriginale || titolo.textContent);
+  }
+  const nascondi = (el) => {
+    if (!el) return;
+    el.hidden = !!eSemina;
+    if (el.style) el.style.display = eSemina ? 'none' : '';
+  };
+  section.querySelectorAll('.miscela-campo-avversita, #lavoro-miscela-avversita, #attivita-miscela-avversita').forEach(nascondi);
+  ['acqua-hl-ha', 'acqua-hl-tot', 'capacita-botte-hl'].forEach((suffisso) => {
+    const lavoro = document.getElementById('lavoro-' + suffisso);
+    const diario = document.getElementById('attivita-' + suffisso);
+    [lavoro, diario].forEach((input) => {
+      if (!input) return;
+      const gruppo = input.closest('.form-group') || input.closest('.form-row');
+      nascondi(gruppo);
+    });
+  });
+  const doseLabel = section.querySelector('.miscela-campo-dose label');
+  if (doseLabel) {
+    if (!doseLabel.dataset.etichettaOriginale) doseLabel.dataset.etichettaOriginale = doseLabel.textContent || '';
+    doseLabel.textContent = eSemina ? 'Quantità' : doseLabel.dataset.etichettaOriginale;
+  }
+  const nota = section.querySelector('[id$="miscela-nota"]');
+  if (nota) {
+    nota.textContent = eSemina
+      ? 'Puoi indicare il seme e la quantità, oppure salvare senza seme.'
+      : (nota.dataset.testoOriginale || nota.textContent);
+    if (!eSemina && nota.dataset.testoOriginale) nota.textContent = nota.dataset.testoOriginale;
+    if (!nota.dataset.testoOriginale && !eSemina) nota.dataset.testoOriginale = nota.textContent || '';
+  }
 }
 
 /** La tendina si riempie solo a sezione visibile e select abilitata (modulo Magazzino). */
@@ -948,6 +1062,7 @@ export function scriviMiscelaNelForm(miscela) {
       bannerMappato.textContent = '';
       bannerMappato.innerHTML = '';
     }
+    azzeraAvvisoRegistroForm();
   }
   const tbody = elMiscela('tbody');
   if (!tbody) return;
@@ -1015,7 +1130,7 @@ export function aggiornaAnteprimaMiscelaDalForm() {
   const nome = sel && sel.options && sel.selectedIndex >= 0
     ? (sel.options[sel.selectedIndex].text || sel.value)
     : '';
-  if (!tipoLavoroConMiscela(nome)) {
+  if (!tipoLavoroMostraProdotti(nome)) {
     anteprima.textContent = '';
     return '';
   }

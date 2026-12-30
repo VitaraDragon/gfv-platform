@@ -42,9 +42,13 @@ import {
     registraCaricamentoProdottiMiscela,
     scriviMiscelaNelForm,
     scriviAnteprimaMiscela,
+    azzeraAvvisoRegistroForm,
+    mostraAvvisoRegistroForm,
     tipoLavoroETrattamento,
     tipoLavoroEConcimazione,
     tipoLavoroConMiscela,
+    tipoLavoroConSeme,
+    tipoLavoroMostraProdotti,
     valoreTipoLavoroDaOpzioni
 } from '../../../shared/js/registro-trattamenti-lavoro.js';
 import {
@@ -259,6 +263,91 @@ function azzeraAvvisiAperturaLavoro() {
         box.hidden = true;
         box.textContent = '';
     }
+    azzeraAvvisoRegistroForm();
+    const assenzaBox = document.getElementById('lavoro-avviso-assenza');
+    if (assenzaBox) {
+        assenzaBox.hidden = true;
+        assenzaBox.textContent = '';
+    }
+}
+
+async function leggiTerrenoPerChiusura(terrenoId, tenantId, db, terreniList) {
+    const id = String(terrenoId || '').trim();
+    if (!id) return null;
+    const locale = (terreniList || []).find((t) => t && String(t.id) === id);
+    if (locale) return locale;
+    if (!db || !tenantId) return null;
+    const { doc, getDoc } = await import('../../services/firebase-service.js');
+    const snap = await getDoc(doc(db, 'tenants', tenantId, 'terreni', id));
+    if (!snap.exists()) return null;
+    return { id, ...snap.data() };
+}
+
+async function chiediConfermaChiusuraSenzaPerimetro(lavori, { tenantId, db, terreniList } = {}) {
+    const { confermaChiusuraLavoriSenzaPerimetro } = await import('../../../shared/js/chiusura-lavoro-perimetro.js');
+    return confermaChiusuraLavoriSenzaPerimetro({
+        lavori,
+        terreniList: terreniList || [],
+        leggiTerreno: (terrenoId) => leggiTerrenoPerChiusura(terrenoId, tenantId, db, terreniList)
+    });
+}
+
+let avvisoAssenzaTicket = 0;
+
+async function aggiornaAvvisoAssenzaFormLavoro() {
+    const box = document.getElementById('lavoro-avviso-assenza');
+    if (!box) return;
+    const ticket = ++avvisoAssenzaTicket;
+    const data = document.getElementById('lavoro-data-inizio')?.value || '';
+    const tipo = document.querySelector('input[name="tipo-assegnazione"]:checked')?.value;
+    const operaioId = document.getElementById('lavoro-operaio')?.value || '';
+    const capoId = document.getElementById('lavoro-caposquadra')?.value || '';
+    const ids = [];
+    if (tipo === 'autonomo' && operaioId) ids.push(operaioId);
+    if (tipo === 'squadra' && capoId) ids.push(capoId);
+    if (tipo === 'squadra' && capoId) {
+        const squadre = (typeof window !== 'undefined' && window.lavoriState && window.lavoriState.squadreList) || [];
+        const squadra = squadre.find((s) => String(s.caposquadraId) === String(capoId));
+        const membri = squadra && Array.isArray(squadra.operai) ? squadra.operai : [];
+        membri.forEach((op) => {
+            const id = typeof op === 'string' ? op : (op && (op.id || op.uid || op.operaioId || op.userId));
+            if (id && !ids.includes(String(id))) ids.push(String(id));
+        });
+    }
+    if (!data || !ids.length) {
+        if (ticket === avvisoAssenzaTicket) {
+            box.hidden = true;
+            box.textContent = '';
+        }
+        return;
+    }
+    try {
+        const { getAssenzaConfermataPerOperaioGiorno } = await import('../../services/manodopera-assenze-service.js');
+        const { getAssenzaTipoLabel } = await import('../../config/manodopera-assenze-config.js');
+        const { formatIsoDateToItalianShort } = await import('../../js/date-format-it.js');
+        const operai = (typeof window !== 'undefined' && window.lavoriState && (window.lavoriState.operaiList || window.lavoriState.caposquadraList)) || [];
+        const testi = [];
+        for (const id of ids) {
+            const assenza = await getAssenzaConfermataPerOperaioGiorno(id, data);
+            if (ticket !== avvisoAssenzaTicket) return;
+            if (!assenza) continue;
+            const persona = operai.find((p) => String(p.id || p.uid) === String(id));
+            const nome = (persona && (persona.nome || persona.displayName || persona.name)) || 'Questa persona';
+            const tipoLabel = (assenza.tipoLabel || getAssenzaTipoLabel(assenza.tipo) || assenza.tipo || 'assenza').toLowerCase();
+            testi.push(`${nome} è assente il ${formatIsoDateToItalianShort(data)} (${tipoLabel}).`);
+        }
+        if (ticket !== avvisoAssenzaTicket) return;
+        if (!testi.length) {
+            box.hidden = true;
+            box.textContent = '';
+            return;
+        }
+        box.hidden = false;
+        box.textContent = testi.join(' ');
+    } catch (err) {
+        if (ticket !== avvisoAssenzaTicket) return;
+        console.warn('[GESTIONE-LAVORI] avviso assenza', err);
+    }
 }
 
 async function avvisiLavoroAllApertura(sessione) {
@@ -276,18 +365,24 @@ function scriviOAzzeraMiscelaApertura(miscela) {
 }
 
 /** Miscela, semaforo e carenza partono a modale già aperto. Un errore non lo chiude. */
-function avviaCalcoliAperturaLavoro(miscela, sessione) {
+function avviaCalcoliAperturaLavoro(miscela, sessione, registroAvvisi) {
     installaCampoVolumeIrrigazione(CAMPO_VOLUME_IRRIGAZIONE_LAVORO);
     // Prima i valori salvati (prodotto/dose/avversità): non dipendono da magazzino/etichetta.
     installaMiscelaLavoro();
     installaToccoMiscelaLavoro();
     segnaMiscelaLavoroNonPronta();
     scriviOAzzeraMiscelaApertura(miscela);
+    if (Array.isArray(registroAvvisi) && registroAvvisi.length) {
+        mostraAvvisoRegistroForm(registroAvvisi);
+    }
     Promise.resolve()
         .then(async () => {
             if (sessione !== lavoroModalSessione) return null;
             await preparaMiscelaNelForm(miscela, sessione);
             if (sessione !== lavoroModalSessione) return null;
+            if (Array.isArray(registroAvvisi) && registroAvvisi.length) {
+                mostraAvvisoRegistroForm(registroAvvisi);
+            }
             return avvisiLavoroAllApertura(sessione);
         })
         .catch((err) => {
@@ -305,6 +400,60 @@ async function preparaMiscelaNelForm(miscela, sessione) {
     if (sessione == null || sessione === lavoroModalSessione) segnaMiscelaLavoroPronta();
 }
 
+async function ricalcolaAvvisoRegistroLavoroCorrente() {
+    const terrenoId = document.getElementById('lavoro-terreno')?.value || '';
+    const dataInizio = document.getElementById('lavoro-data-inizio')?.value || '';
+    const tipoLavoro = document.getElementById('lavoro-tipo-lavoro')?.value || '';
+    const sel = document.getElementById('lavoro-tipo-lavoro');
+    const nomeTipo = sel && sel.selectedIndex >= 0 ? (sel.options[sel.selectedIndex].text || '') : '';
+    if (!tipoLavoroETrattamento(nomeTipo) && !tipoLavoroETrattamento(tipoLavoro)) {
+        azzeraAvvisoRegistroForm();
+        return;
+    }
+    try {
+        const { componiMiscelaDalForm, avvisiMiscelaLavoro } = await import('../../../shared/js/registro-trattamenti-lavoro.js');
+        const { avvisiSenzaConteggioDoppione, valutaTrattamentoPianificato } = await import('../../../shared/js/semaforo-etichetta-pianificazione.js');
+        const miscela = componiMiscelaDalForm(null, null);
+        let precedenti = [];
+        let specie = null;
+        try {
+            const { contestoRegistroTerreno, unisciPassaggiLavoriPianificati } = await import('../../../shared/js/registro-trattamenti-passaggi.js');
+            const ctx = await contestoRegistroTerreno(terrenoId, { terreni: (window.lavoriState && window.lavoriState.terreniList) || [] });
+            precedenti = unisciPassaggiLavoriPianificati(ctx && ctx.passaggi, (window.lavoriState && window.lavoriState.lavoriList) || [], {
+                terrenoId,
+                lavoroIdEscluso: document.getElementById('lavoro-id')?.value || '',
+                includiLavoriSenzaScheda: true
+            });
+            specie = ctx && ctx.specie;
+        } catch (err) {
+            console.warn('[GESTIONE-LAVORI] ricalcolo avviso registro', err);
+        }
+        const avvisiVecchi = avvisiMiscelaLavoro({
+            miscela,
+            terrenoId,
+            data: dataInizio,
+            precedenti,
+            prodottiAnagrafica: [],
+            specie
+        });
+        let conformita = { colore: 'grigio', motivi: [], perRiga: [], testiDaConfermare: [] };
+        try {
+            conformita = valutaTrattamentoPianificato({
+                miscela,
+                data: dataInizio,
+                terrenoId,
+                specie,
+                lavoroId: document.getElementById('lavoro-id')?.value || '',
+                precedenti,
+                oggi: new Date()
+            });
+        } catch (_) { /* semaforo opzionale nel ricalcolo */ }
+        mostraAvvisoRegistroForm(avvisiSenzaConteggioDoppione(avvisiVecchi, conformita));
+    } catch (err) {
+        console.warn('[GESTIONE-LAVORI] ricalcolo avviso registro', err);
+    }
+}
+
 function installaMiscelaSulFormLavoro() {
     const form = document.getElementById('lavoro-form');
     installaMiscelaLavoro();
@@ -315,11 +464,23 @@ function installaMiscelaSulFormLavoro() {
     form.addEventListener('change', (e) => {
         const id = e.target && e.target.id;
         if (id === 'lavoro-terreno') {
+            azzeraAvvisoRegistroForm();
             caricaProdottiMiscela();
             aggiornaAvvisoCarenzaLavoro(null);
+            ricalcolaAvvisoRegistroLavoroCorrente();
         }
         if (id === 'lavoro-data-inizio' || id === 'lavoro-tipo-lavoro') {
+            if (id === 'lavoro-tipo-lavoro') azzeraAvvisoRegistroForm();
             aggiornaAvvisoCarenzaLavoro(null);
+            ricalcolaAvvisoRegistroLavoroCorrente();
+        }
+        if (id === 'lavoro-data-inizio' || id === 'lavoro-operaio' || id === 'lavoro-caposquadra'
+            || (e.target && e.target.name === 'tipo-assegnazione')) {
+            aggiornaAvvisoAssenzaFormLavoro();
+        }
+        if (id === 'lavoro-miscela-prodotto' || id === 'lavoro-miscela-nome') {
+            azzeraAvvisoRegistroForm();
+            ricalcolaAvvisoRegistroLavoroCorrente();
         }
     });
 }
@@ -416,17 +577,20 @@ export async function miscelaPrevistaPerSalvataggio(state, terrenoId, dataInizio
     const extraTipo = extraTipoLavoroDalForm();
     const eConcimazione = tipoLavoroEConcimazione(nomeTipo) || tipoLavoroEConcimazione(tipoLavoro);
     const eTrattamento = tipoLavoroETrattamento(nomeTipo) || tipoLavoroETrattamento(tipoLavoro);
-    const conMiscela = tipoLavoroConMiscela(nomeTipo, extraTipo)
-        || tipoLavoroConMiscela(tipoLavoro, extraTipo)
-        || tipoLavoroConMiscela(nomeTipo, extra.lavoroOriginale)
-        || tipoLavoroConMiscela(tipoLavoro, extra.lavoroOriginale);
+    const conMiscela = tipoLavoroMostraProdotti(nomeTipo, extraTipo)
+        || tipoLavoroMostraProdotti(tipoLavoro, extraTipo)
+        || tipoLavoroMostraProdotti(nomeTipo, extra.lavoroOriginale)
+        || tipoLavoroMostraProdotti(tipoLavoro, extra.lavoroOriginale)
+        || tipoLavoroConSeme(nomeTipo, extraTipo)
+        || tipoLavoroConSeme(tipoLavoro, extraTipo);
     if (devePreservareMiscelaOriginale(extra.lavoroOriginale)) {
         return { annullato: false, conserva: true, miscela: undefined, avvisi: [], conformita: null, confermatoIl: null };
     }
     const moduloTrattamentiAttivo = await isModuloTrattamentiAttivoAsync(extra);
     // Registro spento: i trattamenti restano sul testo già salvato. Concimazione, fertirrigazione,
     // semina e tipi con prodotti restano compilabili dalla sezione miscela.
-    const prodottiSenzaRegistro = eConcimazione || (conMiscela && !eTrattamento);
+    const eSemina = tipoLavoroConSeme(nomeTipo, extraTipo) || tipoLavoroConSeme(tipoLavoro, extraTipo);
+    const prodottiSenzaRegistro = eConcimazione || eSemina || (conMiscela && !eTrattamento);
     if (!moduloTrattamentiAttivo && !prodottiSenzaRegistro) {
         return { annullato: false, conserva: true, miscela: undefined, avvisi: [], conformita: null, confermatoIl: null };
     }
@@ -448,6 +612,9 @@ export async function miscelaPrevistaPerSalvataggio(state, terrenoId, dataInizio
     const anteprimaSubito = document.getElementById('lavoro-miscela-anteprima');
     if (anteprimaSubito) scriviAnteprimaMiscela(anteprimaSubito, miscela);
     if (!eTrattamento) {
+        return { annullato: false, miscela, avvisi: [], conformita: null, confermatoIl: null };
+    }
+    if (eSemina) {
         return { annullato: false, miscela, avvisi: [], conformita: null, confermatoIl: null };
     }
     const lavoroId = extra.lavoroId || document.getElementById('lavoro-id')?.value || '';
@@ -1367,7 +1534,8 @@ export async function openCreaModal(
     if (sessioneApertura === lavoroModalSessione) {
         syncRequiredConVisibilita(lavoroForm);
     }
-    avviaCalcoliAperturaLavoro(null, sessioneApertura);
+    avviaCalcoliAperturaLavoro(null, sessioneApertura, []);
+    aggiornaAvvisoAssenzaFormLavoro();
 }
 
 /**
@@ -1660,7 +1828,12 @@ export async function openModificaModal(
     if (sessioneApertura === lavoroModalSessione) {
         syncRequiredConVisibilita(document.getElementById('lavoro-form'));
     }
-    avviaCalcoliAperturaLavoro(lavoro && lavoro.miscelaPrevista, sessioneApertura);
+    avviaCalcoliAperturaLavoro(
+        lavoro && lavoro.miscelaPrevista,
+        sessioneApertura,
+        lavoro && lavoro.registroAvvisi
+    );
+    aggiornaAvvisoAssenzaFormLavoro();
     try {
         const { aggiornaSezioneMiscelaLavoro } = await import('../../../shared/js/registro-trattamenti-lavoro.js');
         aggiornaSezioneMiscelaLavoro({ prodottiUsatiTesto: lavoro.prodottiUsatiTesto || '' });
@@ -1908,6 +2081,12 @@ export async function approvaLavoro(
     );
     
     if (!conferma) return;
+
+    const okPerimetro = await chiediConfermaChiusuraSenzaPerimetro(
+        [{ ...lavoro, statoPrecedente: lavoro.stato }],
+        { tenantId: currentTenantId, db }
+    );
+    if (!okPerimetro) return;
 
     return conAttesaChiusuraLavoro(async () => {
     try {
@@ -2911,9 +3090,32 @@ export async function salvaLavoroCorpo(
             aggiornatoIl: serverTimestamp(),
             pianificazioneId: pianificazioneId || null // Collegamento a pianificazione impianto
         };
+        const terrenoSalvataggio = trovaTerrenoPerId(state.terreniList, terrenoId);
+        const { clienteIdPerSalvataggioLavoro } = await import('../../../shared/js/lavoro-conto-terzi.js');
+        lavoroData.clienteId = clienteIdPerSalvataggioLavoro({
+            terreno: terrenoSalvataggio || null,
+            lavoroOriginale: lavoroOriginaleIniziale,
+            preventivoClienteId: lavoroOriginaleIniziale && lavoroOriginaleIniziale.preventivoId
+                ? (lavoroOriginaleIniziale.clienteId || null)
+                : null
+        });
+        if (lavoroOriginaleIniziale && lavoroOriginaleIniziale.preventivoId) {
+            lavoroData.preventivoId = lavoroOriginaleIniziale.preventivoId;
+        }
         if (nuovoStato === 'completato') {
             lavoroData.completamentoParziale = false;
             lavoroData.percentualeCompletamento = 100;
+            const okPerimetro = await chiediConfermaChiusuraSenzaPerimetro(
+                [{
+                    ...(lavoroOriginaleIniziale || {}),
+                    terrenoId,
+                    stato: 'completato',
+                    statoPrecedente: lavoroOriginaleIniziale ? lavoroOriginaleIniziale.stato : '',
+                    terrenoIdPrecedente: lavoroOriginaleIniziale ? lavoroOriginaleIniziale.terrenoId : terrenoId
+                }],
+                { tenantId: currentTenantId, db, terreniList: state.terreniList }
+            );
+            if (!okPerimetro) return;
         }
         Object.assign(lavoroData, campiVolumeIrrigazione({
             tipoLavoro,
@@ -2956,8 +3158,12 @@ export async function salvaLavoroCorpo(
                 hasManodopera: state.hasManodoperaModule,
                 tipoAssegnazione,
                 operaioId,
+                operaioIdPrecedente: lavoroOriginaleIniziale?.operaioId || null,
                 operatoreMacchinaId: macchineScelte.operatoreMacchinaId,
-                operatoreToccato: macchineScelte.operatoreToccato
+                operatoreMacchinaIdPrecedente: lavoroOriginaleIniziale?.operatoreMacchinaId || null,
+                operatoreToccato: macchineScelte.operatoreToccato,
+                macchinaId,
+                attrezzoId
             });
             
             lavoroData.macchinaId = macchinaId || null;
@@ -2980,15 +3186,26 @@ export async function salvaLavoroCorpo(
             }
             
             const statiCheLiberanoMacchine = ['completato', 'completato_da_approvare', 'annullato', 'in_standby', 'sospeso', 'rinviato'];
-            const statiCheRiservanoMacchine = ['assegnato', 'in_corso', 'da_pianificare'];
-            const lavoroRiservaMacchine = statiCheRiservanoMacchine.includes(nuovoStato);
+            const lavoroMetteMezzoInUso = nuovoStato === 'in_corso';
 
-            if (macchinaId && lavoroRiservaMacchine) {
+            if (macchinaId && lavoroMetteMezzoInUso) {
                 if (updateMacchinaStatoCallback) await updateMacchinaStatoCallback(macchinaId, 'in_uso');
             }
 
-            if (attrezzoId && lavoroRiservaMacchine) {
+            if (attrezzoId && lavoroMetteMezzoInUso) {
                 if (updateMacchinaStatoCallback) await updateMacchinaStatoCallback(attrezzoId, 'in_uso');
+            }
+
+            if (!lavoroMetteMezzoInUso && !statiCheLiberanoMacchine.includes(nuovoStato)) {
+                try {
+                    const { liberaMacchineDaLavoro } = await import('../../services/lavoro-macchine-lifecycle.js');
+                    await liberaMacchineDaLavoro(
+                        { id: lavoroIdSalvataggio || null, macchinaId, attrezzoId },
+                        { tenantId: currentTenantId, lavoriList: state.lavoriList }
+                    );
+                } catch (liberaErr) {
+                    console.warn('[GESTIONE-LAVORI] Liberazione macchine se il lavoro non è in corso:', liberaErr);
+                }
             }
 
             // Libera macchine se lavoro chiuso o in standby assenza
@@ -3051,7 +3268,7 @@ export async function salvaLavoroCorpo(
             chiudiModaleLavoroSeSessione(sessioneSalvataggio, closeLavoroModalCallback);
             return;
         }
-        
+
         let nuovoLavoroId = lavoroIdSalvataggio;
         let lavoroEraCompletato = false;
         
@@ -3471,6 +3688,11 @@ export async function completaLavoroRapido(
     }
     const conferma = confirm(`Segnare come completato il lavoro «${lavoro.nome || ''}»?`);
     if (!conferma) return;
+    const okPerimetro = await chiediConfermaChiusuraSenzaPerimetro(
+        [{ ...lavoro, statoPrecedente: lavoro.stato }],
+        { tenantId: currentTenantId, db }
+    );
+    if (!okPerimetro) return;
     return conAttesaChiusuraLavoro(async () => {
     try {
         const { doc, getDoc, updateDoc, serverTimestamp } = await import('../../services/firebase-service.js');

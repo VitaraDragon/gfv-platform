@@ -28,6 +28,8 @@ const {
   isDomandaGiacenze,
   isDomandaSottoScorta,
   formatGiacenzaNumero,
+  formatGiacenzeProdottiReply,
+  estraiCandidatiProdottiDaDomanda,
   buildSummarySottoScortaFromProdotti,
 } = require('../functions/tony-giacenze-prodotti.js');
 
@@ -162,6 +164,27 @@ describe('tony-quick-replies giacenze e sotto scorta', () => {
     expect(hit.id).toBe('query_giacenze_prodotti');
     expect(hit.text).toMatch(/Zolfo Bagnabile 80: 12 kg/);
     expect(hit.text).toMatch(/Folpan Gold non è in magazzino/);
+  });
+
+  it('Quali sono le giacenze di KARATE, DECIS, UREA e GASOLIO riporta tutti e 4', () => {
+    const prodottiKarate = [
+      { id: 'k1', nome: 'KARATE', giacenza: 4, unitaMisura: 'L', attivo: true },
+      { id: 'd1', nome: 'DECIS', giacenza: 2, unitaMisura: 'L', attivo: true },
+      { id: 'u1', nome: 'UREA', giacenza: 40, unitaMisura: 'kg', attivo: true },
+      { id: 'g1', nome: 'GASOLIO', giacenza: 120, unitaMisura: 'L', attivo: true },
+    ];
+    const message = 'Quali sono le giacenze di KARATE, DECIS, UREA e GASOLIO?';
+    expect(estraiCandidatiProdottiDaDomanda(message).map((s) => s.toUpperCase())).toEqual([
+      'KARATE',
+      'DECIS',
+      'UREA',
+      'GASOLIO',
+    ]);
+    const text = formatGiacenzeProdottiReply(message, prodottiKarate, { prodotti: prodottiKarate });
+    expect(text).toMatch(/KARATE: 4 L/);
+    expect(text).toMatch(/DECIS: 2 L/);
+    expect(text).toMatch(/UREA: 40 kg/);
+    expect(text).toMatch(/GASOLIO: 120 L/);
   });
 
   it('giacenze generali elencano i prodotti', () => {

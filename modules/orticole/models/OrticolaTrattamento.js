@@ -237,6 +237,9 @@ export function selezionaRigheTrattamento(input = {}) {
     if (nomi.has(n)) return true;
     return listaConcimazione && (n.includes('concim') || n.includes('fertirrig'));
   };
+  const categoriaRiga = input.categoria === 'concimazione'
+    ? 'concimazione'
+    : (input.categoria === 'trattamenti' ? 'trattamenti' : '');
   const righe = [];
   const chiaviLavoro = new Set();
 
@@ -259,6 +262,7 @@ export function selezionaRigheTrattamento(input = {}) {
         attivitaId: null,
         data,
         tipoLavoro: tipo,
+        categoria: categoriaRiga,
         terrenoId,
         terrenoNome: nomeTerrenoRiga(terreniById, terrenoId),
         ...campiCampagnaRiga(campagna),
@@ -293,6 +297,7 @@ export function selezionaRigheTrattamento(input = {}) {
       attivitaId: att.id,
       data,
       tipoLavoro: tipo,
+      categoria: categoriaRiga,
       terrenoId,
       terrenoNome: nomeTerrenoRiga(terreniById, terrenoId),
       ...campiCampagnaRiga(campagna),

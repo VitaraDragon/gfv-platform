@@ -19,6 +19,7 @@ import {
   idMiscela,
   tipoLavoroETrattamento,
   tipoLavoroConMiscela,
+  tipoLavoroMostraProdotti,
   aggiornaAnteprimaMiscelaDalForm
 } from './registro-trattamenti-lavoro.js';
 import { testoDoseDaEtichetta, valutaTrattamentoPianificato } from './semaforo-etichetta-pianificazione.js';
@@ -477,7 +478,7 @@ export function collegaSemaforoPianificazione(leggiContesto, opzioni = {}) {
   const suEvento = (evento) => {
     const id = evento && evento.target && evento.target.id;
     if (campiCheNonRicalcolano().has(id)) return;
-    if (tipoLavoroConMiscela(nomeTipoLavoro())) aggiornaAnteprimaMiscelaDalForm();
+    if (tipoLavoroMostraProdotti(nomeTipoLavoro())) aggiornaAnteprimaMiscelaDalForm();
     else {
       const anteprima = elMiscela('anteprima');
       if (anteprima) anteprima.textContent = '';

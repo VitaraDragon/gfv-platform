@@ -169,8 +169,10 @@ async function documentiUscitaPerCampo(campo, valore) {
       tenantId,
       where: [[campo, '==', id]]
     });
+    const { isMovimentoCarburante } = await import('../../shared/js/riga-registro-da-lavoro.js');
     return (Array.isArray(docs) ? docs : [])
       .filter((doc) => doc && String(doc.tipo || '').toLowerCase() === 'uscita')
+      .filter((doc) => !isMovimentoCarburante(doc))
       .map((doc) => ({ id: doc.id, ...doc }))
       .filter((doc) => doc.id);
   } catch (err) {
@@ -700,8 +702,12 @@ async function categoriaScaricoDaLavoro(lavoro, found) {
 
 async function lavoroRichiedeScaricoMagazzino(lavoro, found) {
   const tipo = tipoLavoroNome(lavoro);
-  const { tipoLavoroConMiscela } = await import('../../shared/js/registro-trattamenti-lavoro.js');
+  const { tipoLavoroConMiscela, tipoLavoroConSeme } = await import('../../shared/js/registro-trattamenti-lavoro.js');
   if (tipoLavoroConMiscela(tipo, lavoro)) return true;
+  if (tipoLavoroConSeme(tipo, lavoro)) {
+    const prodotti = lavoro && lavoro.miscelaPrevista && lavoro.miscelaPrevista.prodotti;
+    return Array.isArray(prodotti) && prodotti.length > 0;
+  }
   if (await lavoroEUnaConcimazione(lavoro, found)) return true;
   const prodotti = lavoro && lavoro.miscelaPrevista && lavoro.miscelaPrevista.prodotti;
   return Array.isArray(prodotti) && prodotti.length > 0;

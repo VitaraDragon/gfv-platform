@@ -305,6 +305,10 @@ describe('resolveFieldUserIdVariants / lavoroAssegnatoDirettamenteAFieldUser', (
     it('accetta uid e doc id', () => {
         expect(resolveFieldUserIdVariants('uid-1')).toEqual(expect.arrayContaining(['uid-1']));
         expect(lavoroAssegnatoDirettamenteAFieldUser({ operaioId: 'doc-1' }, 'doc-1')).toBe(true);
-        expect(lavoroAssegnatoDirettamenteAFieldUser({ operatoreMacchinaId: 'uid-1' }, 'uid-1')).toBe(true);
+        expect(lavoroAssegnatoDirettamenteAFieldUser({
+            operatoreMacchinaId: 'uid-1',
+            macchinaId: 'tr1'
+        }, 'uid-1')).toBe(true);
+        expect(lavoroAssegnatoDirettamenteAFieldUser({ operatoreMacchinaId: 'uid-1' }, 'uid-1')).toBe(false);
     });
 });

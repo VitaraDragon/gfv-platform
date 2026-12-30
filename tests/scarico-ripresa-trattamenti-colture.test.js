@@ -181,7 +181,12 @@ function seedBase(colturaKey, categoriaKey, opts = {}) {
   store.set(key('terreni', coltura.terrenoId), {
     nome: 'Campo prova',
     superficie,
-    coltura: coltura.coltura
+    coltura: coltura.coltura,
+    polygonCoords: [
+      { lat: 44.10, lng: 11.10 },
+      { lat: 44.11, lng: 11.10 },
+      { lat: 44.11, lng: 11.11 }
+    ]
   });
   if (coltura.impiantoColl) {
     store.set(key(coltura.impiantoColl, coltura.impiantoId), {

@@ -31,7 +31,9 @@ import {
   formattaDataOraTraccia,
   calcolaContatoriOreValidazione,
   formattaDataItaliana,
-  formattaDataItalianaConGiorno
+  formattaDataItalianaConGiorno,
+  operatoreMacchinaIdPerSalvataggio,
+  operatoreMacchinaIdEffettivo
 } from '../../core/services/ore-operai-logic.js';
 
 const lavoroSquadra = { caposquadraId: 'capo1', operaioId: null };
@@ -743,5 +745,55 @@ describe('refresh stelline', () => {
   it('il caposquadra non lo chiede, il manager sì', () => {
     expect(deveRichiedereRefreshSkill(false)).toBe(false);
     expect(deveRichiedereRefreshSkill(true)).toBe(true);
+  });
+});
+
+describe('operatore macchina in salvataggio e lettura', () => {
+  it('lavoro a mano: operatore nullo anche se autonomo', () => {
+    expect(operatoreMacchinaIdPerSalvataggio({
+      hasManodopera: true,
+      tipoAssegnazione: 'autonomo',
+      operaioId: 'matteo'
+    })).toBeNull();
+  });
+
+  it('riassegnazione Giulia→Matteo con macchina riallinea l\'operatore', () => {
+    expect(operatoreMacchinaIdPerSalvataggio({
+      hasManodopera: true,
+      tipoAssegnazione: 'autonomo',
+      operaioId: 'matteo',
+      operaioIdPrecedente: 'giulia',
+      operatoreMacchinaId: 'giulia',
+      operatoreMacchinaIdPrecedente: 'giulia',
+      operatoreToccato: false,
+      macchinaId: 'tr1'
+    })).toBe('matteo');
+  });
+
+  it('operatore diverso scelto esplicitamente resta', () => {
+    expect(operatoreMacchinaIdPerSalvataggio({
+      hasManodopera: true,
+      tipoAssegnazione: 'autonomo',
+      operaioId: 'matteo',
+      operaioIdPrecedente: 'giulia',
+      operatoreMacchinaId: 'luca',
+      operatoreMacchinaIdPrecedente: 'luca',
+      operatoreToccato: true,
+      macchinaId: 'tr1'
+    })).toBe('luca');
+  });
+
+  it('solo attrezzo: autonomo prende l\'operaio', () => {
+    expect(operatoreMacchinaIdPerSalvataggio({
+      hasManodopera: true,
+      tipoAssegnazione: 'autonomo',
+      operaioId: 'giulia',
+      attrezzoId: 'at1'
+    })).toBe('giulia');
+  });
+
+  it('in lettura l\'operatore residuo senza mezzo non conta', () => {
+    expect(operatoreMacchinaIdEffettivo({ operatoreMacchinaId: 'giulia' })).toBeNull();
+    expect(operatoreMacchinaIdEffettivo({ operatoreMacchinaId: 'giulia', macchinaId: 'tr1' })).toBe('giulia');
   });
 });

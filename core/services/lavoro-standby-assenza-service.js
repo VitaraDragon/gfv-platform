@@ -12,12 +12,16 @@ import {
   toGiornoKey
 } from '../config/manodopera-assenze-config.js';
 import {
+  aggiornaSegnalazioneAssenza,
   confermaAssenza,
   collegaAssenzaALavoroStandby,
   creaAssenzaConfermata,
+  findAssenzaSegnalataPerOperaio,
   getAssenza,
+  getAssenzaConfermataPerOperaioGiorno,
   segnalaAssenza
 } from './manodopera-assenze-service.js';
+import { giornoInIntervalloAssenza } from '../config/manodopera-assenze-config.js';
 
 /**
  * @param {Object} lavoro
@@ -195,17 +199,93 @@ export async function confermaAssenzaConStandbyLavori(options) {
 }
 
 export async function confermaSegnalazioneEStandby(options) {
-  const { assenzaId, lavoroId, managerId, tenantId } = options;
+  const {
+    assenzaId,
+    lavoroId,
+    managerId,
+    tenantId,
+    giornoKey,
+    tipoAssenza,
+    nota
+  } = options;
   const assenza = await getAssenza(assenzaId, tenantId);
   if (!assenza) throw new Error('Segnalazione assenza non trovata');
+
+  const giornoForm = giornoKey || assenza.dataInizioGiorno;
+  const tipoForm = tipoAssenza || assenza.tipo;
+  const notaForm = nota != null ? String(nota) : (assenza.nota || '');
+  const stessaData = giornoInIntervalloAssenza(
+    giornoForm,
+    assenza.dataInizioGiorno,
+    assenza.dataFineGiorno
+  );
+
+  if (stessaData) {
+    const tipoCambiato = tipoForm && tipoForm !== assenza.tipo;
+    const notaCambiata = String(notaForm || '') !== String(assenza.nota || '');
+    const giornoCambiato = giornoForm && giornoForm !== assenza.dataInizioGiorno;
+    if (tipoCambiato || notaCambiata || giornoCambiato) {
+      await aggiornaSegnalazioneAssenza(assenzaId, {
+        tipo: tipoForm,
+        nota: notaForm,
+        giornoKey: giornoForm
+      }, tenantId);
+    }
+    return mettiLavoroInStandbyPerAssenza({
+      lavoroId,
+      operaioId: assenza.operaioId,
+      tipoAssenza: tipoForm,
+      nota: notaForm,
+      managerId,
+      assenzaId,
+      giornoKey: giornoForm,
+      tenantId
+    });
+  }
+
+  const segnalataStessoGiorno = await findAssenzaSegnalataPerOperaio(
+    assenza.operaioId,
+    tenantId,
+    giornoForm
+  );
+  if (segnalataStessoGiorno && segnalataStessoGiorno.id && segnalataStessoGiorno.id !== assenzaId) {
+    return confermaSegnalazioneEStandby({
+      assenzaId: segnalataStessoGiorno.id,
+      lavoroId,
+      managerId,
+      tenantId,
+      giornoKey: giornoForm,
+      tipoAssenza: tipoForm,
+      nota: notaForm
+    });
+  }
+
+  const confermata = await getAssenzaConfermataPerOperaioGiorno(
+    assenza.operaioId,
+    giornoForm,
+    tenantId
+  );
+  if (confermata && confermata.id) {
+    return mettiLavoroInStandbyPerAssenza({
+      lavoroId,
+      operaioId: confermata.operaioId,
+      tipoAssenza: tipoForm || confermata.tipo,
+      nota: notaForm,
+      managerId,
+      assenzaId: confermata.id,
+      giornoKey: giornoForm,
+      tenantId,
+      assenzaGiaConfermata: true
+    });
+  }
+
   return mettiLavoroInStandbyPerAssenza({
     lavoroId,
     operaioId: assenza.operaioId,
-    tipoAssenza: assenza.tipo,
-    nota: assenza.nota,
+    tipoAssenza: tipoForm,
+    nota: notaForm,
     managerId,
-    assenzaId,
-    giornoKey: assenza.dataInizioGiorno,
+    giornoKey: giornoForm,
     tenantId
   });
 }

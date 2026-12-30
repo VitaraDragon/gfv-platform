@@ -13,6 +13,7 @@ const {
   terrenoConHaPerimetro,
   buildTerreniSenzaPerimetro,
   buildTrattamentiRiepilogo,
+  buildConcimazioniRiepilogo,
 } = require('../functions/tony-trattamenti-perimetri-context.js');
 const { sliceContextAziendaToTier } = require('../functions/tony-context-tier.js');
 const { classifyTonyIntentShadow } = require('../functions/tony-intent-router.js');
@@ -242,6 +243,39 @@ describe('trattamentiRiepilogo sulle 4 colture', () => {
     const anno2025 = riepilogo.perAnno.find((a) => a.anno === '2025');
     expect(anno2025.perTerreno.find((t) => t.nome === 'Vigna Collina Albana').totale).toBe(1);
   });
+
+  it('espone perMese e tiene le concimazioni separate dai trattamenti', () => {
+    const tratt = riepilogoFixture();
+    expect(Array.isArray(tratt.perMese)).toBe(true);
+    expect(tratt.perMese.some((m) => m.mese === '2026-08')).toBe(true);
+    const conc = buildConcimazioniRiepilogo({
+      tipiLavoro,
+      categorie,
+      terreni,
+      recordVigneto: [
+        {
+          impianto: { id: 'v1', terrenoId: 't-albana' },
+          trattamento: {
+            id: 'tv-conc',
+            data: '2026-04-01',
+            tipoTrattamento: 'fertilizzante',
+            prodotti: [{ prodotto: 'Nitrato ammonico' }],
+          },
+        },
+      ],
+      lavori: [
+        {
+          id: 'lav-s-conc',
+          stato: 'completato',
+          tipoLavoro: 'Concimazione minerale',
+          terrenoId: 't-grano',
+          dataInizio: '2026-03-10',
+        },
+      ],
+    });
+    expect(conc.totale).toBe(2);
+    expect(tratt.perAnno.find((a) => a.anno === '2026').perTerreno.some((t) => (t.prodottiPrincipali || []).includes('Nitrato ammonico'))).toBe(false);
+  });
 });
 
 describe('contesto Tony domanda mista', () => {
@@ -255,6 +289,7 @@ describe('contesto Tony domanda mista', () => {
     };
     const sliced = sliceContextAziendaToTier(azienda, 'T3');
     expect(sliced.trattamentiRiepilogo).toBeTruthy();
+    expect(sliced.concimazioniRiepilogo).toBeUndefined();
     expect(sliced.terreniSenzaPerimetro).toEqual({
       totale: 3,
       nomi: ['Campo Grano Nord', 'Orto Basso', 'Podere Senza Mappa'],
@@ -278,6 +313,8 @@ describe('contesto Tony domanda mista', () => {
 
   it('le istruzioni di sistema citano i campi reali e vietano risposte generiche', () => {
     expect(indexSrc).toContain('azienda.trattamentiRiepilogo');
+    expect(indexSrc).toContain('azienda.trattamentiRiepilogo.perMese');
+    expect(indexSrc).toContain('azienda.concimazioniRiepilogo');
     expect(indexSrc).toContain('azienda.terreniSenzaPerimetro');
     expect(indexSrc).toMatch(/Non rispondere in modo generico/);
     expect(indexSrc).toContain('polygonCoords');

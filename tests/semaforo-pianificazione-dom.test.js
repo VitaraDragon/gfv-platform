@@ -828,3 +828,24 @@ describe('conteggio al cambio data e avviso compatto', () => {
     expect(box.textContent).toContain('e altri 2 trattamenti ancora in carenza');
   });
 });
+
+describe('avviso registro KARATE non resta nei moduli successivi', () => {
+  it('scriviMiscelaNelForm(null) e azzeraAvvisoRegistroForm svuotano l\'avviso precedente', async () => {
+    const { scriviMiscelaNelForm, azzeraAvvisoRegistroForm, mostraAvvisoRegistroForm } = await import('../shared/js/registro-trattamenti-lavoro.js');
+    const avviso = document.getElementById('lavoro-registro-avviso');
+    mostraAvvisoRegistroForm(['KARATE']);
+    expect(avviso.textContent).toContain('KARATE');
+    scriviMiscelaNelForm(null);
+    expect(avviso.textContent).toBe('');
+    mostraAvvisoRegistroForm(['KARATE']);
+    azzeraAvvisoRegistroForm();
+    expect(avviso.textContent).toBe('');
+  });
+
+  it('un avviso valido del lavoro corrente resta finché non si cambia modulo', async () => {
+    const { mostraAvvisoRegistroForm, scriviMiscelaNelForm } = await import('../shared/js/registro-trattamenti-lavoro.js');
+    mostraAvvisoRegistroForm(['KARATE ZEON resta in carenza']);
+    scriviMiscelaNelForm({ prodotti: [{ prodotto: 'KARATE ZEON' }] });
+    expect(document.getElementById('lavoro-registro-avviso').textContent).toContain('KARATE ZEON');
+  });
+});

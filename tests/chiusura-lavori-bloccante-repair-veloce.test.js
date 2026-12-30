@@ -194,7 +194,12 @@ function seedBase(colturaKey, categoriaKey, opts = {}) {
   store.set(key('terreni', coltura.terrenoId), {
     nome: 'Campo prova',
     superficie,
-    coltura: coltura.coltura
+    coltura: coltura.coltura,
+    polygonCoords: [
+      { lat: 44.10, lng: 11.10 },
+      { lat: 44.11, lng: 11.10 },
+      { lat: 44.11, lng: 11.11 }
+    ]
   });
   if (coltura.impiantoColl) {
     store.set(key(coltura.impiantoColl, coltura.impiantoId), {
@@ -414,7 +419,17 @@ describe('Approva, Modifica e Diario bloccanti', () => {
       lavoroId: 'rip',
       currentTenantId: 't1',
       clientiList: [],
-      terreni: [{ id: 'vigneto-1', nome: 'Campo prova', superficie: 1.85, coltura: 'vite' }],
+      terreni: [{
+        id: 'vigneto-1',
+        nome: 'Campo prova',
+        superficie: 1.85,
+        coltura: 'vite',
+        polygonCoords: [
+          { lat: 44.10, lng: 11.10 },
+          { lat: 44.11, lng: 11.10 },
+          { lat: 44.11, lng: 11.11 }
+        ]
+      }],
       hasParcoMacchineModule: false,
       macchineList: [],
       lavoriList,
@@ -483,7 +498,16 @@ describe('Approva, Modifica e Diario bloccanti', () => {
       lavoriList,
       hasManodoperaModule: true,
       hasParcoMacchineModule: false,
-      terreniList: [{ id: 'vigneto-1', superficie: 1.85, coltura: 'vite' }]
+      terreniList: [{
+        id: 'vigneto-1',
+        superficie: 1.85,
+        coltura: 'vite',
+        polygonCoords: [
+          { lat: 44.10, lng: 11.10 },
+          { lat: 44.11, lng: 11.10 },
+          { lat: 44.11, lng: 11.11 }
+        ]
+      }]
     };
     const pending = salvaLavoroCorpo(
       state,

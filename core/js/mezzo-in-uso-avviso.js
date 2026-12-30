@@ -1,17 +1,51 @@
 /**
  * Avviso «mezzo già in uso» per Diario e Gestione lavori.
  * Il mezzo resta selezionabile: solo etichetta, avviso sotto la tendina, conferma al salvataggio.
+ * Lo stato «in uso» segue i lavori in corso, come in anagrafica:
+ * se un lavoro è in corso il mezzo risulta in uso anche quando è salvato disponibile.
  *
  * @module core/js/mezzo-in-uso-avviso
  */
 
+import { statoMacchinaMostrato } from '../services/guasto-ripristino.js';
+import { formatDateLikeToItalianShort, dateLikeToLocalCalendarIso } from './date-format-it.js';
+
+function lavoriInCorsoDaContesto(lavoriInCorso) {
+  if (Array.isArray(lavoriInCorso)) {
+    return lavoriInCorso.filter((l) => String((l && l.stato) || '').toLowerCase() === 'in_corso');
+  }
+  if (typeof window === 'undefined') return null;
+  const liste = [
+    window.lavoriState && window.lavoriState.lavoriList,
+    window.attivitaState && (window.attivitaState.lavoriList || window.attivitaState.lavori),
+    window.__tonyLavoriListaCompleta
+  ];
+  for (const lista of liste) {
+    if (Array.isArray(lista)) {
+      return lista.filter((l) => String((l && l.stato) || '').toLowerCase() === 'in_corso');
+    }
+  }
+  return null;
+}
+
 /**
  * @param {object|null|undefined} macchina
+ * @param {Array<object>|null|undefined} [lavoriInCorso]
  * @returns {boolean}
  */
-export function isMezzoInUso(macchina) {
+export function isMezzoInUso(macchina, lavoriInCorso) {
   if (!macchina) return false;
-  const stato = String(macchina.stato || '').toLowerCase().trim().replace(/_/g, '-');
+  const lavori = lavoriInCorsoDaContesto(lavoriInCorso);
+  if (Array.isArray(lavori)) {
+    const mostrato = statoMacchinaMostrato(
+      macchina.stato,
+      macchina.guasti || [],
+      macchina.id,
+      lavori
+    );
+    return String(mostrato || '').toLowerCase().trim().replace(/_/g, '-') === 'in-uso';
+  }
+  const stato = String(macchina.statoMostrato || macchina.stato || '').toLowerCase().trim().replace(/_/g, '-');
   return stato === 'in-uso';
 }
 
@@ -19,12 +53,30 @@ export function isMezzoInUso(macchina) {
  * Etichetta opzione tendina: «Nome — in uso» se in uso, altrimenti testo base.
  * @param {string} etichettaBase
  * @param {object|null|undefined} macchina
+ * @param {Array<object>|null|undefined} [lavoriInCorso]
  * @returns {string}
  */
-export function etichettaOpzioneMezzo(etichettaBase, macchina) {
+export function etichettaOpzioneMezzo(etichettaBase, macchina, lavoriInCorso) {
   const base = String(etichettaBase || '').trim() || 'Mezzo';
-  if (!isMezzoInUso(macchina)) return base;
+  if (!isMezzoInUso(macchina, lavoriInCorso)) return base;
   return `${base} — in uso`;
+}
+
+function giornoLavoro(val) {
+  return dateLikeToLocalCalendarIso(val) || '';
+}
+
+function lavoroSovrapponeGiorno(lavoro, giorno) {
+  if (!giorno) return true;
+  const inizio = giornoLavoro(lavoro.dataInizio || lavoro.data);
+  if (!inizio) return true;
+  const durata = Number(lavoro.durataPrevista);
+  if (!Number.isFinite(durata) || durata <= 1) return inizio === giorno;
+  const start = new Date(`${inizio}T12:00:00`);
+  const end = new Date(start.getTime());
+  end.setDate(end.getDate() + Math.max(0, Math.round(durata) - 1));
+  const fine = dateLikeToLocalCalendarIso(end);
+  return giorno >= inizio && giorno <= fine;
 }
 
 /**
@@ -44,7 +96,6 @@ export function trovaUtilizzoMezzo(mezzoId, opts = {}) {
     if (!a || (escludiAtt && String(a.id) === escludiAtt)) continue;
     const stessoMezzo = String(a.macchinaId || '') === id || String(a.attrezzoId || '') === id;
     if (!stessoMezzo) continue;
-    // In corso: senza orario fine
     if (a.orarioFine) continue;
     const tipoLavoro = a.tipoLavoro || a.nome || 'Attività';
     const terreno = a.terrenoNome ? ` – ${a.terrenoNome}` : '';
@@ -63,7 +114,7 @@ export function trovaUtilizzoMezzo(mezzoId, opts = {}) {
     const stessoMezzo = String(l.macchinaId || '') === id || String(l.attrezzoId || '') === id;
     if (!stessoMezzo) continue;
     const stato = String(l.stato || '').toLowerCase();
-    if (stato === 'completato' || stato === 'annullato' || stato === 'cancellato') continue;
+    if (stato !== 'in_corso') continue;
     return {
       tipo: 'lavoro',
       id: String(l.id || ''),
@@ -75,12 +126,33 @@ export function trovaUtilizzoMezzo(mezzoId, opts = {}) {
   return null;
 }
 
-function formatDataIt(data) {
-  if (!data) return null;
-  const s = String(data);
-  const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-  if (m) return `${m[3]}/${m[2]}/${m[1]}`;
-  return s;
+/**
+ * Altro lavoro che prevede lo stesso mezzo in una data sovrapposta, senza essere in corso.
+ * Lo stesso lavoro non segnala sé stesso.
+ */
+export function trovaLavoroPrevistoMezzo(mezzoId, opts = {}) {
+  const id = String(mezzoId || '').trim();
+  if (!id) return null;
+  const escludiLav = opts.escludiLavoroId ? String(opts.escludiLavoroId) : null;
+  const giorno = opts.giorno ? String(opts.giorno) : '';
+  const lavori = Array.isArray(opts.lavori) ? opts.lavori : [];
+  for (const l of lavori) {
+    if (!l || (escludiLav && String(l.id) === escludiLav)) continue;
+    const stessoMezzo = String(l.macchinaId || '') === id || String(l.attrezzoId || '') === id;
+    if (!stessoMezzo) continue;
+    const stato = String(l.stato || '').toLowerCase();
+    if (stato === 'completato' || stato === 'annullato' || stato === 'cancellato' || stato === 'in_corso') continue;
+    if (stato === 'sospeso' || stato === 'in_standby' || stato === 'rinviato') continue;
+    if (!lavoroSovrapponeGiorno(l, giorno)) continue;
+    return {
+      tipo: 'lavoro',
+      id: String(l.id || ''),
+      titolo: l.nome || l.tipoLavoro || 'Lavoro',
+      data: l.dataInizio || l.data || null,
+      orario: l.orarioInizio || null
+    };
+  }
+  return null;
 }
 
 /**
@@ -95,7 +167,7 @@ export function messaggioAvvisoMezzoInUso(utilizzo, tipoMezzo = 'trattore') {
   }
   const dove = utilizzo.tipo === 'lavoro' ? 'nel lavoro' : "nell'attività";
   let msg = `Questo ${label} è già in uso ${dove} "${utilizzo.titolo}"`;
-  const dataIt = formatDataIt(utilizzo.data);
+  const dataIt = formatDateLikeToItalianShort(utilizzo.data);
   if (dataIt && utilizzo.orario) {
     msg += ` (dal ${dataIt} alle ${utilizzo.orario})`;
   } else if (dataIt) {
@@ -103,8 +175,17 @@ export function messaggioAvvisoMezzoInUso(utilizzo, tipoMezzo = 'trattore') {
   } else if (utilizzo.orario) {
     msg += ` (dalle ${utilizzo.orario})`;
   }
-  msg += `. Se è un errore, chiudi quell'${utilizzo.tipo === 'lavoro' ? 'lavoro' : 'attività'} mettendo l'ora di fine.`;
+  const chiusura = utilizzo.tipo === 'lavoro' ? 'quel lavoro' : "quell'attività";
+  msg += `. Se è un errore, chiudi ${chiusura} mettendo l'ora di fine.`;
   return msg;
+}
+
+export function messaggioAvvisoMezzoPrevisto(utilizzo, tipoMezzo = 'trattore') {
+  const label = tipoMezzo === 'attrezzo' ? 'attrezzo' : 'trattore';
+  if (!utilizzo) return '';
+  const dataIt = formatDateLikeToItalianShort(utilizzo.data);
+  const giorno = dataIt ? ` il ${dataIt}` : '';
+  return `Questo ${label} è previsto per il lavoro "${utilizzo.titolo}"${giorno}.`;
 }
 
 /**
@@ -154,28 +235,33 @@ export function ensureAvvisoElement(selectEl, avvisoId) {
  * Aggiorna l'avviso sotto la tendina in base alla selezione.
  * @param {HTMLSelectElement|null} selectEl
  * @param {object|null} macchina
- * @param {{ utilizzo?: object|null, tipoMezzo?: 'trattore'|'attrezzo', silenzioso?: boolean, avvisoId?: string }} [opts]
+ * @param {{ utilizzo?: object|null, previsto?: object|null, tipoMezzo?: 'trattore'|'attrezzo', silenzioso?: boolean, avvisoId?: string, lavoriInCorso?: Array }} [opts]
  */
 export function aggiornaAvvisoSottoTendina(selectEl, macchina, opts = {}) {
   const el = ensureAvvisoElement(selectEl, opts.avvisoId);
   if (!el) return;
-  if (opts.silenzioso || !isMezzoInUso(macchina)) {
+  const inUso = isMezzoInUso(macchina, opts.lavoriInCorso);
+  if (opts.silenzioso || (!inUso && !opts.previsto)) {
     el.style.display = 'none';
     el.textContent = '';
     return;
   }
-  el.textContent = messaggioAvvisoMezzoInUso(opts.utilizzo || null, opts.tipoMezzo || 'trattore');
+  if (inUso) {
+    el.textContent = messaggioAvvisoMezzoInUso(opts.utilizzo || null, opts.tipoMezzo || 'trattore');
+  } else {
+    el.textContent = messaggioAvvisoMezzoPrevisto(opts.previsto, opts.tipoMezzo || 'trattore');
+  }
   el.style.display = 'block';
 }
 
 /**
  * Se il mezzo scelto è in uso altrove, chiede conferma. OK → true (salva), Annulla → false.
  * @param {object|null|undefined} macchina
- * @param {{ utilizzo?: object|null, tipoMezzo?: 'trattore'|'attrezzo', silenzioso?: boolean, confirmFn?: Function }} [opts]
+ * @param {{ utilizzo?: object|null, tipoMezzo?: 'trattore'|'attrezzo', silenzioso?: boolean, confirmFn?: Function, lavoriInCorso?: Array }} [opts]
  * @returns {boolean}
  */
 export function confermaSalvataggioMezzoInUso(macchina, opts = {}) {
-  if (!macchina || opts.silenzioso || !isMezzoInUso(macchina)) return true;
+  if (!macchina || opts.silenzioso || !isMezzoInUso(macchina, opts.lavoriInCorso)) return true;
   const msg = messaggioConfermaMezzoInUso(macchina.nome || '', opts.tipoMezzo || 'trattore');
   const confirmFn = typeof opts.confirmFn === 'function' ? opts.confirmFn : (typeof confirm === 'function' ? confirm : () => true);
   return !!confirmFn(msg);

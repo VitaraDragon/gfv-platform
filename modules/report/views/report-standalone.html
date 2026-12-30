@@ -920,7 +920,13 @@
           economiciCorrente,
           economiciPrecedente: null,
           hasParco: ctx.hasParco,
-          vignetoFilterId: selVigneto.value || null
+          vignetoFilterId: selVigneto.value || null,
+          terreni: (economiciCorrente.rows || []).map((r) => ({
+            id: r.terrenoId,
+            nome: r.terrenoNome,
+            coltura: r.coltura,
+            famigliaColtura: r.famigliaColtura
+          })).filter((t) => t.id)
         }));
         render(report);
 
@@ -943,7 +949,13 @@
             economiciCorrente,
             economiciPrecedente,
             hasParco: ctx.hasParco,
-            vignetoFilterId: selVigneto.value || null
+            vignetoFilterId: selVigneto.value || null,
+            terreni: ((economiciPrecedente && economiciPrecedente.rows) || economiciCorrente.rows || []).map((r) => ({
+              id: r.terrenoId,
+              nome: r.terrenoNome,
+              coltura: r.coltura,
+              famigliaColtura: r.famigliaColtura
+            })).filter((t) => t.id)
           }));
           render(report);
           prevLoading.classList.add('hidden');

@@ -881,6 +881,7 @@
     <script type="module" src="../js/standalone-bootstrap.js" data-config-base="../"></script>
     <script type="module">
         import { formatDateLikeToItalianLongLocal, dateLikeToLocalCalendarIso } from '../js/date-format-it.js';
+        import { applicaDataPredefinitaAlCampo, oggiIsoRoma, validaDataNonFutura } from '../../shared/js/data-predefinita-lavoro.js';
         import { formattaQuantitaIt, formatHaIt } from '../../shared/js/formato-quantita.js';
         import { fraseConteggio } from '../../shared/js/plurale-it.js';
         import { escapeHtml, showAlert } from '../js/gfv-page-utils.js';
@@ -1372,7 +1373,8 @@
                 return;
             }
             const dateInput = document.getElementById('zona-data');
-            const dateKey = dateInput && dateInput.value ? dateInput.value : null;
+            const checkDataZona = validaDataNonFutura(dateInput && dateInput.value);
+            const dateKey = checkDataZona.ok ? checkDataZona.giorno : null;
             if (!dateKey) {
                 el.style.display = 'none';
                 return;
@@ -2101,10 +2103,9 @@
             document.getElementById('zona-lavoro-id').value = lavoroId;
             document.getElementById('zona-form').reset();
             
-            // Imposta data di oggi come default
-            const today = dateLikeToLocalCalendarIso(new Date());
-            document.getElementById('zona-data').value = today;
-            document.getElementById('zona-data').setAttribute('max', today);
+            const zonaDataInput = document.getElementById('zona-data');
+            applicaDataPredefinitaAlCampo(zonaDataInput, Object.assign({ id: lavoroId }, lavoro));
+            zonaDataInput.setAttribute('max', oggiIsoRoma());
             
             // Reset mappa
             currentSegmentCoords = [];
@@ -3075,8 +3076,9 @@
             const larghezza = parseFloat(document.getElementById('zona-larghezza').value);
             const note = document.getElementById('zona-note').value.trim();
             
-            if (!data) {
-                showAlert('Seleziona una data', 'error');
+            const checkDataZona = validaDataNonFutura(data);
+            if (!checkDataZona.ok) {
+                showAlert(checkDataZona.error, 'error');
                 return;
             }
             
@@ -3211,7 +3213,7 @@
                 
                 const segmentoData = {
                     tipo: isChiuso ? 'poligono' : 'segmento',
-                    data: Timestamp.fromDate(new Date(data)),
+                    data: checkDataZona.giorno,
                     coordinate: coordinate,
                     lunghezzaMetri: lunghezzaTotale,
                     larghezzaMetri: (isChiuso || !larghezzaValue || larghezzaValue <= 0) ? null : larghezzaValue,

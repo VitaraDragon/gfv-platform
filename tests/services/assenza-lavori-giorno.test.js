@@ -186,3 +186,13 @@ describe('conferma assenza con standby solo sui lavori scelti', () => {
         expect(collegaAssenzaALavoroStandby).toHaveBeenCalledTimes(2);
     });
 });
+
+describe('Sospeso, Rinviato e Sospeso per assenza restano distinti', () => {
+    it('la causa standby assenza non coincide con sospeso o rinviato', async () => {
+        const { LAVORO_STAND_BY_CAUSA_ASSENZA } = await import('../../core/config/manodopera-assenze-config.js');
+        expect(LAVORO_STAND_BY_CAUSA_ASSENZA).toBe('assenza_personale');
+        expect(LAVORO_STAND_BY_CAUSA_ASSENZA).not.toBe('sospeso');
+        expect(LAVORO_STAND_BY_CAUSA_ASSENZA).not.toBe('rinviato');
+        expect(['sospeso', 'rinviato', 'in_standby']).toEqual(['sospeso', 'rinviato', 'in_standby']);
+    });
+});

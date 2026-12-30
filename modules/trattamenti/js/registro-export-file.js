@@ -778,6 +778,8 @@ export function righeRegistroDaListaColtura(listRows, opzioni = {}) {
     const coltura = typeof opts.colturaDi === 'function'
       ? testo(opts.colturaDi(row))
       : testo(row.coltura || row.vignetoNome || row.fruttetoNome || row.campagnaNome);
+    const tipoLavoro = testo(row.tipoLavoro || t.tipoLavoro);
+    const tipoTrattamento = testo(t.tipoTrattamento || row.tipoTrattamento);
     out.push({
       id: testo(t.id) || ('coltura:' + idx),
       haRecord: true,
@@ -792,6 +794,12 @@ export function righeRegistroDaListaColtura(listRows, opzioni = {}) {
       superficieTrattata: t.superficieTrattata != null ? t.superficieTrattata : null,
       note: pulisciNoteDaIdTecnici(testo(t.note)),
       giorniCarenza: t.giorniCarenza != null ? t.giorniCarenza : null,
+      tipoLavoro,
+      lavoroLabel: testo(row.lavoroLabel),
+      categoria: testo(row.categoria || t.categoria),
+      tipoTrattamento,
+      tipoRiga: testo(row.tipoRiga || t.tipoRiga),
+      trattamento: t,
       fase3
     });
   });

@@ -447,18 +447,57 @@ export function isLavoroSquadraSenzaOperatoreMacchina(lavoro) {
 
 /**
  * Operatore macchina da salvare sul lavoro.
- * Autonomo: se manca, l'operaio. Squadra: resta facoltativo (null).
- * @param {{ hasManodopera?: boolean, tipoAssegnazione?: string, operaioId?: string|null, operatoreMacchinaId?: string|null, operatoreToccato?: boolean }} input
+ * Senza macchina né attrezzo: sempre null.
+ * Autonomo con mezzo: se manca, l'operaio. Squadra: resta facoltativo (null).
+ * In riassegnazione, se l'operatore era vuoto o uguale all'operaio precedente
+ * e l'utente non ha scelto un'altra persona, passa al nuovo operaio.
+ * Un operatore diverso scelto esplicitamente resta.
+ * @param {{ hasManodopera?: boolean, tipoAssegnazione?: string, operaioId?: string|null, operaioIdPrecedente?: string|null, operatoreMacchinaId?: string|null, operatoreMacchinaIdPrecedente?: string|null, operatoreToccato?: boolean, macchinaId?: string|null, attrezzoId?: string|null }} input
  * @returns {string|null}
  */
 export function operatoreMacchinaIdPerSalvataggio(input = {}) {
   if (!input.hasManodopera) return null;
+  const haMezzo = !!(input.macchinaId || input.attrezzoId);
+  if (!haMezzo) return null;
   const scelto = input.operatoreMacchinaId ? String(input.operatoreMacchinaId) : '';
-  if (scelto) return scelto;
-  if (!input.operatoreToccato && input.tipoAssegnazione === 'autonomo' && input.operaioId) {
-    return String(input.operaioId);
+  const precedenteOperaio = input.operaioIdPrecedente ? String(input.operaioIdPrecedente) : '';
+  const precedenteOperatore = input.operatoreMacchinaIdPrecedente
+    ? String(input.operatoreMacchinaIdPrecedente)
+    : '';
+  const nuovoOperaio = input.operaioId ? String(input.operaioId) : '';
+  const riassegnato = !!(precedenteOperaio && nuovoOperaio && precedenteOperaio !== nuovoOperaio);
+  if (scelto) {
+    const sceltoEsplicitoDiverso = input.operatoreToccato
+      && scelto !== precedenteOperaio
+      && scelto !== precedenteOperatore;
+    if (sceltoEsplicitoDiverso) return scelto;
+    if (
+      riassegnato
+      && input.tipoAssegnazione === 'autonomo'
+      && (!input.operatoreToccato)
+      && (!precedenteOperatore || precedenteOperatore === precedenteOperaio || scelto === precedenteOperaio)
+    ) {
+      return nuovoOperaio;
+    }
+    return scelto;
+  }
+  if (!input.operatoreToccato && input.tipoAssegnazione === 'autonomo' && nuovoOperaio) {
+    return nuovoOperaio;
   }
   return null;
+}
+
+/**
+ * In lettura: l'operatore macchina conta solo se il lavoro ha un mezzo.
+ * Così i dati già salvati su lavori a mano non restano visibili all'operaio precedente.
+ * @param {object|null|undefined} lavoro
+ * @returns {string|null}
+ */
+export function operatoreMacchinaIdEffettivo(lavoro) {
+  if (!lavoro) return null;
+  if (!(lavoro.macchinaId || lavoro.attrezzoId)) return null;
+  const id = lavoro.operatoreMacchinaId;
+  return id ? String(id) : null;
 }
 
 function confrontaRigheSessioneOreMacchina(a, b) {
