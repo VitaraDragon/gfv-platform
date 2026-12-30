@@ -98,6 +98,7 @@ const {
   clienteIdDaLavoroETerreno,
   applicaMesiInterventiAlContesto,
   fetchFontiTrattamentiTony,
+  fetchScarichiPerPadriChiusi,
 } = require("./tony-trattamenti-perimetri-context");
 const { buildSummaryScadenze } = require("./tony-summary-scadenze");
 const { fraseConteggio } = require("./plurale-it");
@@ -375,6 +376,10 @@ const LAVORI_CAMPI_TONY = [
   "terrenoId",
   "terrenoNome",
   "miscelaPrevista",
+  "completatoTramiteRipresaId",
+  "superficieEseguitaPrimaRipresa",
+  "magazzinoMovimentoIds",
+  "movimentiMagazzinoIds",
 ];
 
 async function getLavoriSospesiAperti(tenantId) {
@@ -718,6 +723,15 @@ async function buildContextAziendaTier(tenantId, tierMax) {
     }
     try {
       const fontiTrattamenti = await fetchFontiTrattamentiTony(db, tenantId);
+      let movimentiPadri = [];
+      let movimentiCaricati = false;
+      try {
+        movimentiPadri = await fetchScarichiPerPadriChiusi(db, tenantId, lavoriTutti);
+        movimentiCaricati = true;
+      } catch (scaricoErr) {
+        console.warn("[Tony Context Builder] scarichi padri ripresa:", scaricoErr && scaricoErr.message);
+        movimentiPadri = [];
+      }
       const fontiInterventi = {
         ...fontiTrattamenti,
         lavori: lavoriTutti,
@@ -726,6 +740,9 @@ async function buildContextAziendaTier(tenantId, tierMax) {
         terreniClienti: assembled.terreniClienti || [],
         tipiLavoro: parts.tipiLavoro || [],
         categorie: parts.categorie || [],
+        prodotti: assembled.prodotti || parts.prodotti || [],
+        movimenti: movimentiPadri,
+        movimentiCaricati,
       };
       assembled.trattamentiRiepilogo = buildTrattamentiRiepilogo(fontiInterventi);
       assembled.concimazioniRiepilogo = buildConcimazioniRiepilogo(fontiInterventi);

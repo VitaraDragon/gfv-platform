@@ -5,6 +5,7 @@
 
 const STATI_ESEGUITI = Object.freeze(["completato", "completato_da_approvare"]);
 const CODICI_CATEGORIA_REGISTRO = Object.freeze(["trattamenti", "concimazione"]);
+const CODICI_CATEGORIA_SEMINA = Object.freeze(["semina", "semina_piantagione"]);
 const TZ_ROMA = "Europe/Rome";
 const MAX_MESI_CON_DETTAGLIO = 18;
 const MAX_TERRENI_MESE = 12;
@@ -151,6 +152,144 @@ function isLavoroEseguito(lavoro) {
   return STATI_ESEGUITI.includes(s);
 }
 
+function numeroHa(value) {
+  if (value == null || value === "") return null;
+  const n = typeof value === "number" ? value : Number(String(value).trim().replace(",", "."));
+  return Number.isFinite(n) ? n : null;
+}
+
+function idsScaricoLavoro(lavoro) {
+  const daCampo = (campo) => (Array.isArray(campo) ? campo.map((id) => testo(id)).filter(Boolean) : []);
+  return daCampo(lavoro && lavoro.magazzinoMovimentoIds).concat(daCampo(lavoro && lavoro.movimentiMagazzinoIds));
+}
+
+function prodottiByIdDaLista(prodotti) {
+  if (prodotti instanceof Map) return prodotti;
+  const map = new Map();
+  (Array.isArray(prodotti) ? prodotti : []).forEach((p) => {
+    if (p && p.id != null && p.id !== "") map.set(String(p.id), p);
+  });
+  return map;
+}
+
+function categoriaProdotto(prodotto) {
+  return testo(prodotto && (prodotto.categoria || prodotto.categoriaId)).toLowerCase();
+}
+
+function isNomeCarburante(nome) {
+  const n = chiaveNome(nome);
+  if (!n) return false;
+  return /\bgasolio\b/.test(n) || /\bcarburant/.test(n) || /\bdiesel\b/.test(n) || /\bbenzina\b/.test(n);
+}
+
+function isNomeSemente(nome) {
+  const n = chiaveNome(nome);
+  if (!n) return false;
+  return /\bsementi\b/.test(n) || /\bsemente\b/.test(n) || /\bseme\b/.test(n);
+}
+
+function isCategoriaCarburante(cat) {
+  return cat === "carburante" || cat === "carburanti";
+}
+
+function isCategoriaSemente(cat) {
+  return cat === "sementi" || cat === "semente" || cat === "seme";
+}
+
+function isMovimentoCarburante(mov, prodottiById) {
+  if (!mov || typeof mov !== "object") return false;
+  const origine = testo(mov.origineCarburante).toLowerCase().replace(/[\s-]+/g, "_");
+  if (
+    origine === "pieno" ||
+    origine === "pieno_mezzo" ||
+    origine === "carico_cisterna" ||
+    origine === "carico" ||
+    origine === "cisterna"
+  ) {
+    return true;
+  }
+  const catMov = testo(mov.categoria || mov.categoriaProdotto).toLowerCase();
+  if (isCategoriaCarburante(catMov)) return true;
+  const prodotto = mov.prodottoId && prodottiById ? prodottiById.get(String(mov.prodottoId)) : null;
+  if (isCategoriaCarburante(categoriaProdotto(prodotto))) return true;
+  return isNomeCarburante(mov.prodotto || mov.nomeProdotto || mov.nome || (prodotto && prodotto.nome));
+}
+
+function isMovimentoSemente(mov, prodottiById) {
+  if (!mov || typeof mov !== "object") return false;
+  const catMov = testo(mov.categoria || mov.categoriaProdotto).toLowerCase();
+  if (isCategoriaSemente(catMov)) return true;
+  const prodotto = mov.prodottoId && prodottiById ? prodottiById.get(String(mov.prodottoId)) : null;
+  if (isCategoriaSemente(categoriaProdotto(prodotto))) return true;
+  return isNomeSemente(mov.prodotto || mov.nomeProdotto || mov.nome || (prodotto && prodotto.nome));
+}
+
+function isProdottoFuoriElenco(nome, riga, prodottiById) {
+  if (isNomeCarburante(nome) || isNomeSemente(nome)) return true;
+  const catRiga = testo(riga && (riga.categoria || riga.categoriaProdotto)).toLowerCase();
+  if (isCategoriaCarburante(catRiga) || isCategoriaSemente(catRiga)) return true;
+  const id = riga && riga.prodottoId;
+  const prodotto = id && prodottiById ? prodottiById.get(String(id)) : null;
+  const cat = categoriaProdotto(prodotto);
+  if (isCategoriaCarburante(cat) || isCategoriaSemente(cat)) return true;
+  if (prodotto && (isNomeCarburante(prodotto.nome) || isNomeSemente(prodotto.nome))) return true;
+  return false;
+}
+
+function movimentiDelLavoro(lavoro, movimenti) {
+  const ids = new Set(idsScaricoLavoro(lavoro));
+  const lavoroId = testo(lavoro && lavoro.id);
+  return (Array.isArray(movimenti) ? movimenti : []).filter((m) => {
+    if (!m) return false;
+    if (lavoroId && testo(m.lavoroId) === lavoroId) return true;
+    return m.id != null && ids.has(String(m.id));
+  });
+}
+
+function haScaricoProdottoReale(lavoro, extra) {
+  const ctx = extra && typeof extra === "object" ? extra : {};
+  if (ctx.haScaricoProdotto === true) return true;
+  const prodottiById = ctx.prodottiById || prodottiByIdDaLista(ctx.prodotti);
+  const delLavoro = movimentiDelLavoro(lavoro, ctx.movimenti);
+  if (delLavoro.length) {
+    return delLavoro.some((m) => {
+      const tipo = testo(m.tipo).toLowerCase();
+      if (tipo && tipo !== "uscita" && tipo !== "scarico") return false;
+      if (isMovimentoCarburante(m, prodottiById) || isMovimentoSemente(m, prodottiById)) return false;
+      return !!(m.prodottoId || testo(m.prodotto || m.nomeProdotto || m.nome));
+    });
+  }
+  if (ctx.movimentiCaricati === true) return false;
+  return idsScaricoLavoro(lavoro).length > 0;
+}
+
+/**
+ * Padre chiuso dalla ripresa senza ettari lavorati e senza scarico di prodotto.
+ * Resta fuori da trattamenti e concimazioni; la ripresa completata resta.
+ * @param {object|null} lavoro
+ * @param {object} [extra]
+ * @returns {boolean}
+ */
+function isPadreChiusoSenzaLavoro(lavoro, extra) {
+  if (!lavoro || typeof lavoro !== "object") return false;
+  if (!lavoro.completatoTramiteRipresaId) return false;
+  const prima = numeroHa(lavoro.superficieEseguitaPrimaRipresa);
+  if (prima != null && prima > 0) return false;
+  return !haScaricoProdottoReale(lavoro, extra);
+}
+
+function isCandidatoPadreSenzaEttari(lavoro) {
+  if (!lavoro || typeof lavoro !== "object") return false;
+  if (!lavoro.completatoTramiteRipresaId) return false;
+  const prima = numeroHa(lavoro.superficieEseguitaPrimaRipresa);
+  return !(prima != null && prima > 0);
+}
+
+function lavoroContaComeEseguito(lavoro, extra) {
+  if (!isLavoroEseguito(lavoro)) return false;
+  return !isPadreChiusoSenzaLavoro(lavoro, extra);
+}
+
 function eRecordFertilizzante(record) {
   return testo(record && record.tipoTrattamento).toLowerCase() === "fertilizzante";
 }
@@ -169,25 +308,32 @@ function nomeTipo(entity) {
   return testo(entity.tipoLavoro || entity.tipo);
 }
 
-function prodottiDi(record) {
-  if (!record) return [];
-  if (Array.isArray(record.prodotti) && record.prodotti.length) {
-    return record.prodotti
-      .filter(Boolean)
-      .map((riga) => testo(riga.prodotto || riga.nome))
-      .filter(Boolean);
-  }
-  const nome = testo(record.prodotto);
-  return nome ? [nome] : [];
+function filtraNomiProdotto(righe, extra) {
+  const prodottiById = extra && extra.prodottiById ? extra.prodottiById : prodottiByIdDaLista(extra && extra.prodotti);
+  return (Array.isArray(righe) ? righe : [])
+    .filter(Boolean)
+    .filter((riga) => {
+      const nome = testo(typeof riga === "string" ? riga : riga.prodotto || riga.nome);
+      return nome && !isProdottoFuoriElenco(nome, typeof riga === "string" ? null : riga, prodottiById);
+    })
+    .map((riga) => testo(typeof riga === "string" ? riga : riga.prodotto || riga.nome))
+    .filter(Boolean);
 }
 
-function prodottiDaMiscela(entity) {
+function prodottiDi(record, extra) {
+  if (!record) return [];
+  if (Array.isArray(record.prodotti) && record.prodotti.length) {
+    return filtraNomiProdotto(record.prodotti, extra);
+  }
+  const nome = testo(record.prodotto);
+  if (!nome || isProdottoFuoriElenco(nome, record, extra && extra.prodottiById)) return [];
+  return [nome];
+}
+
+function prodottiDaMiscela(entity, extra) {
   const miscela = entity && entity.miscelaPrevista;
   const righe = miscela && Array.isArray(miscela.prodotti) ? miscela.prodotti : [];
-  return righe
-    .filter(Boolean)
-    .map((riga) => testo(riga.prodotto || riga.nome))
-    .filter(Boolean);
+  return filtraNomiProdotto(righe, extra);
 }
 
 function indexById(lista) {
@@ -222,6 +368,33 @@ function buildCategoriaPerNomeTipo(tipiLavoro, categorie) {
   return mappa;
 }
 
+/**
+ * Nome tipo → codice categoria catalogo (anche semina), con risalita al parent.
+ * @param {object[]} tipiLavoro
+ * @param {object[]} categorie
+ * @returns {Record<string, string>}
+ */
+function buildCodiceCategoriaPerNomeTipo(tipiLavoro, categorie) {
+  const catById = indexById(categorie);
+  const mappa = {};
+  (tipiLavoro || []).forEach((tipo) => {
+    if (!tipo) return;
+    const nome = chiaveNome(tipo.nome);
+    if (!nome) return;
+    let cat = tipo.categoriaId ? catById.get(String(tipo.categoriaId)) : null;
+    if (cat && cat.parentId) {
+      const parent = catById.get(String(cat.parentId));
+      if (parent) cat = parent;
+    }
+    const sotto = tipo.sottocategoriaId ? catById.get(String(tipo.sottocategoriaId)) : null;
+    const sottoCod = testo(sotto && sotto.codice).toLowerCase();
+    const cod = testo(cat && cat.codice).toLowerCase();
+    if (sottoCod) mappa[nome] = sottoCod;
+    else if (cod) mappa[nome] = cod;
+  });
+  return mappa;
+}
+
 function nomeTerreno(terrenoId, terreniById, fallback) {
   const id = testo(terrenoId);
   const terreno = id ? terreniById.get(id) : null;
@@ -239,11 +412,29 @@ function inferCategoriaDaNome(nome) {
   return null;
 }
 
-function isInterventoFuoriRegistro(nome) {
+function isCodiceCategoriaSemina(codice) {
+  const cat = testo(codice).toLowerCase();
+  if (!cat) return false;
+  return CODICI_CATEGORIA_SEMINA.includes(cat) || cat.startsWith("semina_piantagione");
+}
+
+function nomeIndicaSeminaOTrapianto(nome) {
   const n = chiaveNome(nome);
   if (!n) return false;
-  if (/\bsemin/.test(n) || /\bsement/.test(n)) return true;
+  return /\b(semina|semine|seminare|sementi|semente|trapianto|trapianti|trapiantare)\b/.test(n);
+}
+
+function isInterventoFuoriRegistro(nome, codiceCategoria, categoriaRegistro) {
+  const n = chiaveNome(nome);
+  if (!n && !codiceCategoria) return false;
   if (/\bgasolio\b/.test(n) || /\bcarburant/.test(n)) return true;
+  const registro = testo(categoriaRegistro).toLowerCase();
+  if (registro === "trattamenti" || registro === "concimazione") return false;
+  const inferred = inferCategoriaDaNome(nome);
+  if (inferred === "trattamenti" || inferred === "concimazione") return false;
+  if (isCodiceCategoriaSemina(codiceCategoria) && (nomeIndicaSeminaOTrapianto(nome) || !n)) return true;
+  if (isCodiceCategoriaSemina(codiceCategoria) && !inferred) return true;
+  if (nomeIndicaSeminaOTrapianto(nome)) return true;
   return false;
 }
 
@@ -269,7 +460,20 @@ function aggregaInterventiEseguiti(input = {}, categoriaTarget = "trattamenti") 
   const terreniById = indexById([].concat(dati.terreni || [], dati.terreniClienti || []));
   const categoriaPerNomeTipo =
     dati.categoriaPerNomeTipo || buildCategoriaPerNomeTipo(dati.tipiLavoro, dati.categorie);
+  const codicePerNomeTipo =
+    dati.codicePerNomeTipo || buildCodiceCategoriaPerNomeTipo(dati.tipiLavoro, dati.categorie);
   const cat = (nome) => categoriaDaMappa(categoriaPerNomeTipo, nome) || inferCategoriaDaNome(nome);
+  const codiceCat = (nome) => {
+    const key = chiaveNome(nome);
+    if (!key) return "";
+    return testo(codicePerNomeTipo instanceof Map ? codicePerNomeTipo.get(key) : codicePerNomeTipo[key]);
+  };
+  const extraScarico = {
+    movimenti: Array.isArray(dati.movimenti) ? dati.movimenti : [],
+    prodotti: dati.prodotti,
+    prodottiById: prodottiByIdDaLista(dati.prodotti),
+    movimentiCaricati: dati.movimentiCaricati === true,
+  };
   const vuoleConcime = categoriaTarget === "concimazione";
 
   const righe = [];
@@ -285,12 +489,14 @@ function aggregaInterventiEseguiti(input = {}, categoriaTarget = "trattamenti") 
     if (!record || !record.lavoroId) return true;
     const lavoro = lavoriById.get(String(record.lavoroId));
     if (!lavoro) return true;
+    if (testo(lavoro.stato).toLowerCase() === "annullato") return false;
+    if (isPadreChiusoSenzaLavoro(lavoro, extraScarico)) return false;
     return isLavoroEseguito(lavoro);
   }
 
   function categoriaRecord(record, lavoro, att) {
     const nome = nomeTipo(lavoro) || nomeTipo(att) || nomeTipo(record);
-    if (isInterventoFuoriRegistro(nome)) return null;
+    if (isInterventoFuoriRegistro(nome, codiceCat(nome), categoriaDaMappa(categoriaPerNomeTipo, nome))) return null;
     if (eRecordFertilizzante(record)) return "concimazione";
     const inferred = cat(nome);
     if (inferred) return inferred;
@@ -317,9 +523,9 @@ function aggregaInterventiEseguiti(input = {}, categoriaTarget = "trattamenti") 
     );
     const terreno = terreniById.get(terrenoId);
     const data = dataIso(record.data || record.dataTrattamento || (lavoro && lavoro.dataInizio) || (att && att.data));
-    const prodotti = prodottiDi(record);
-    if (!prodotti.length && lavoro) prodotti.push(...prodottiDaMiscela(lavoro));
-    if (!prodotti.length && att) prodotti.push(...prodottiDaMiscela(att));
+    const prodotti = prodottiDi(record, extraScarico);
+    if (!prodotti.length && lavoro) prodotti.push(...prodottiDaMiscela(lavoro, extraScarico));
+    if (!prodotti.length && att) prodotti.push(...prodottiDaMiscela(att, extraScarico));
 
     righe.push({
       fonte,
@@ -351,9 +557,9 @@ function aggregaInterventiEseguiti(input = {}, categoriaTarget = "trattamenti") 
   (dati.recordOrticole || []).forEach((record) => aggiungiRecord("orticole", record, null));
 
   lavori.forEach((lavoro) => {
-    if (!lavoro || !isLavoroEseguito(lavoro)) return;
+    if (!lavoro || !lavoroContaComeEseguito(lavoro, extraScarico)) return;
     const nome = nomeTipo(lavoro);
-    if (isInterventoFuoriRegistro(nome)) return;
+    if (isInterventoFuoriRegistro(nome, codiceCat(nome), categoriaDaMappa(categoriaPerNomeTipo, nome))) return;
     if (cat(nome) !== categoriaTarget) return;
     const chiave = `lavoro:${lavoro.id}`;
     if (!rivendica(chiave)) return;
@@ -364,7 +570,7 @@ function aggregaInterventiEseguiti(input = {}, categoriaTarget = "trattamenti") 
       terrenoId,
       terrenoNome: nomeTerreno(terrenoId, terreniById, lavoro.terrenoNome),
       data: dataIso(lavoro.dataInizio || lavoro.dataFine || lavoro.completatoIl),
-      prodotti: prodottiDaMiscela(lavoro),
+      prodotti: prodottiDaMiscela(lavoro, extraScarico),
       cliente: interventoDiCliente(lavoro, null, null, terreno),
     });
   });
@@ -372,7 +578,7 @@ function aggregaInterventiEseguiti(input = {}, categoriaTarget = "trattamenti") 
   attivita.forEach((att) => {
     if (!att || att.lavoroId) return;
     const nome = nomeTipo(att);
-    if (isInterventoFuoriRegistro(nome)) return;
+    if (isInterventoFuoriRegistro(nome, codiceCat(nome), categoriaDaMappa(categoriaPerNomeTipo, nome))) return;
     if (cat(nome) !== categoriaTarget) return;
     const chiave = `attivita:${att.id}`;
     if (!rivendica(chiave)) return;
@@ -383,7 +589,7 @@ function aggregaInterventiEseguiti(input = {}, categoriaTarget = "trattamenti") 
       terrenoId,
       terrenoNome: nomeTerreno(terrenoId, terreniById, att.terrenoNome),
       data: dataIso(att.data),
-      prodotti: prodottiDaMiscela(att),
+      prodotti: prodottiDaMiscela(att, extraScarico),
       cliente: interventoDiCliente(null, att, null, terreno),
     });
   });
@@ -738,6 +944,56 @@ async function fetchCollectionDocs(db, tenantId, collectionName, limit = 500) {
 }
 
 /**
+ * Scarichi magazzino solo per padri chiusi dalla ripresa con 0 ha o superficie assente.
+ * Lettura limitata al tenant e a quei lavori.
+ * @param {FirebaseFirestore.Firestore} db
+ * @param {string} tenantId
+ * @param {object[]} lavori
+ * @returns {Promise<object[]>}
+ */
+async function fetchScarichiPerPadriChiusi(db, tenantId, lavori) {
+  if (!db || !tenantId) return [];
+  const candidati = (Array.isArray(lavori) ? lavori : []).filter(isCandidatoPadreSenzaEttari);
+  if (!candidati.length) return [];
+  const coll = db.collection("tenants").doc(String(tenantId)).collection("movimentiMagazzino");
+  const ids = new Set();
+  candidati.forEach((lavoro) => idsScaricoLavoro(lavoro).forEach((id) => ids.add(id)));
+  const byId = await Promise.all(
+    Array.from(ids).map(async (id) => {
+      try {
+        const snap = await coll.doc(id).get();
+        if (!snap || !snap.exists) return null;
+        return Object.assign({ id: snap.id }, snap.data() || {});
+      } catch (err) {
+        console.warn("[Tony Context Builder] scarico padre", id, err && err.message);
+        return null;
+      }
+    })
+  );
+  const byLavoro = await Promise.all(
+    candidati.map(async (lavoro) => {
+      const lavoroId = testo(lavoro && lavoro.id);
+      if (!lavoroId) return [];
+      try {
+        const snap = await coll.where("lavoroId", "==", lavoroId).get();
+        return (snap.docs || []).map((d) => Object.assign({ id: d.id }, d.data() || {}));
+      } catch (err) {
+        console.warn("[Tony Context Builder] scarichi lavoro", lavoroId, err && err.message);
+        return [];
+      }
+    })
+  );
+  const visti = new Set();
+  const out = [];
+  byId.concat(byLavoro.flat()).forEach((mov) => {
+    if (!mov || mov.id == null || visti.has(String(mov.id))) return;
+    visti.add(String(mov.id));
+    out.push(mov);
+  });
+  return out;
+}
+
+/**
  * @param {FirebaseFirestore.Firestore} db
  * @param {string} tenantId
  * @returns {Promise<{ recordVigneto: object[], recordFrutteto: object[], recordSeminativo: object[], recordOrticole: object[] }>}
@@ -770,6 +1026,8 @@ module.exports = {
   terrenoConHaPerimetro,
   buildTerreniSenzaPerimetro,
   isLavoroEseguito,
+  isPadreChiusoSenzaLavoro,
+  isCandidatoPadreSenzaEttari,
   buildCategoriaPerNomeTipo,
   clienteIdDaLavoroETerreno,
   aggregaTrattamentiEseguiti,
@@ -779,4 +1037,5 @@ module.exports = {
   mesiChiestiDaDomanda,
   applicaMesiInterventiAlContesto,
   fetchFontiTrattamentiTony,
+  fetchScarichiPerPadriChiusi,
 };
