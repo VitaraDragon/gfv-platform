@@ -238,7 +238,7 @@ export function selectVignetiPerAnnata(vignetiAll, opts = {}) {
   /** @type {Set<string>} terrenoIds con costi vigneto */
   const terreniConCosti = new Set();
   for (const r of rows) {
-    if (!r || r.statoAnagrafica !== 'attribuito') continue;
+    if (!r) continue;
     if (String(r.famigliaColtura || '').toLowerCase() !== 'vigneto') continue;
     if (r.terrenoId != null) terreniConCosti.add(String(r.terrenoId));
   }
@@ -318,7 +318,8 @@ export function assembleVignetoReport(input = {}) {
       hasParco,
       startIso: ann.startIso,
       endIso: ann.endIso,
-      vendemmieDisponibili
+      vendemmieDisponibili,
+      terreni: input.terreni || []
     });
 
     serieAnnate.push({

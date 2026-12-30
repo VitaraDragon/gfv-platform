@@ -285,6 +285,7 @@ export function htmlRiga(riga) {
     + '<td>' + esc(testoOTrattino(riga.terrenoNome)) + htmlNomeLavoroSotto(riga) + '</td>'
     + '<td>' + esc(testoOTrattino(riga.operatore)) + '</td>'
     + '<td>' + esc(testoOTrattino(riga.macchinaNome)) + '</td>'
+    + '<td>' + esc(riga.tipoRiga === 'concimazione' ? 'Concimazione' : 'Trattamento') + '</td>'
     + '<td>' + esc(etichettaFonte(riga.fonte)) + '</td>'
     + '<td>' + (cella && cella.html ? cella.html : '') + '</td>'
     + '<td>' + htmlAzioniRiga(riga) + '</td>'
@@ -296,7 +297,7 @@ export function htmlScheda(riga) {
   return '<article class="registro-scheda">'
     + '<header><strong>' + esc(dataVisibile(riga.data)) + '</strong> · ' + esc(testoOTrattino(riga.coltura)) + '</header>'
     + '<p>' + esc(testoOTrattino(riga.terrenoNome)) + htmlNomeLavoroSotto(riga) + '</p>'
-    + '<p>' + esc(etichettaFonte(riga.fonte)) + (riga.operatore ? ' · ' + esc(riga.operatore) : '') + '</p>'
+    + '<p>' + esc(riga.tipoRiga === 'concimazione' ? 'Concimazione' : 'Trattamento') + ' · ' + esc(etichettaFonte(riga.fonte)) + (riga.operatore ? ' · ' + esc(riga.operatore) : '') + '</p>'
     + '<p>' + (cella && cella.html ? cella.html : '') + '</p>'
     + htmlAzioniRiga(riga)
     + '</article>';
@@ -349,7 +350,8 @@ function valoreSelect(id) {
 function righeMostrate() {
   return filtraRegistroUnico(righeNelPeriodo(), {
     coltura: valoreSelect('filtro-coltura'),
-    terrenoId: valoreSelect('filtro-terreno')
+    terrenoId: valoreSelect('filtro-terreno'),
+    tipoRiga: valoreSelect('filtro-tipo')
   });
 }
 
@@ -571,9 +573,19 @@ export async function avviaHubTrattamenti() {
       mostraRiservato();
       return;
     }
-    if (esito !== 'visibile') {
+    const soloConcimazioni = esito === 'senza-modulo';
+    if (esito !== 'visibile' && !soloConcimazioni) {
       mostraModuloDisattivo('trattamenti');
       return;
+    }
+    if (soloConcimazioni) {
+      const filtroTipo = document.getElementById('filtro-tipo');
+      if (filtroTipo) {
+        filtroTipo.value = 'concimazioni';
+        filtroTipo.disabled = true;
+      }
+      const titolo = document.querySelector('.header h1');
+      if (titolo) titolo.textContent = 'Registro concimazioni';
     }
 
     const nome = document.getElementById('user-name');
@@ -608,7 +620,7 @@ export async function avviaHubTrattamenti() {
           disegna();
         }
       });
-      ['filtro-coltura', 'filtro-terreno'].forEach((id) => {
+      ['filtro-coltura', 'filtro-terreno', 'filtro-tipo'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('change', disegna);
       });

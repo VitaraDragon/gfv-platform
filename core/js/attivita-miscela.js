@@ -16,7 +16,8 @@ import {
   scriviAnteprimaMiscela,
   tipoLavoroETrattamento,
   tipoLavoroEConcimazione,
-  tipoLavoroConMiscela,
+  tipoLavoroConSeme,
+  tipoLavoroMostraProdotti,
   usaFormMiscela
 } from '../../shared/js/registro-trattamenti-lavoro.js';
 import {
@@ -201,8 +202,9 @@ export async function miscelaAttivitaPerSalvataggio({
   const nomeTipo = sel && sel.selectedIndex >= 0 ? (sel.options[sel.selectedIndex].text || sel.value || '') : '';
   const eConcimazione = tipoLavoroEConcimazione(nomeTipo) || tipoLavoroEConcimazione(tipoLavoro);
   const eTrattamento = tipoLavoroETrattamento(nomeTipo) || tipoLavoroETrattamento(tipoLavoro);
-  const conMiscela = tipoLavoroConMiscela(nomeTipo) || tipoLavoroConMiscela(tipoLavoro);
-  const prodottiSenzaRegistro = eConcimazione || (conMiscela && !eTrattamento);
+  const eSemina = tipoLavoroConSeme(nomeTipo) || tipoLavoroConSeme(tipoLavoro);
+  const conMiscela = tipoLavoroMostraProdotti(nomeTipo) || tipoLavoroMostraProdotti(tipoLavoro);
+  const prodottiSenzaRegistro = eConcimazione || eSemina || (conMiscela && !eTrattamento);
   if (!(await isModuloTrattamentiAttivoAsync()) && !prodottiSenzaRegistro) {
     return { annullato: false, conserva: true, miscela: undefined, avvisi: [], conformita: null, confermatoIl: null, sezioneAttiva: false };
   }

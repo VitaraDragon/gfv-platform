@@ -14,6 +14,11 @@ import {
 import { categoriaDaMappa, dataIsoRegistro, eRecordFertilizzante } from './registro-unico.js';
 import { creaLettriciPredefinite } from './registro-unico-lettura.js';
 import { isLavoroEseguitoPerRegistro } from '../../../shared/js/riga-registro-da-lavoro.js';
+import { eLavoroContoTerzi } from '../../../shared/js/lavoro-conto-terzi.js';
+import {
+  aggregaOreValidatePerLavoroId,
+  unisciOreSenzaDuplicati
+} from '../../../shared/js/ore-quaderno.js';
 import { pulisciNoteDaIdTecnici } from '../../../shared/js/note-agricole.js';
 import { colturaSchedaDaTerreno } from '../../../core/config/registro-trattamenti-specie.js';
 
@@ -86,8 +91,23 @@ function colturaSenzaRecord(entity, campagneById, terreniById) {
     || (terreno ? (colturaSchedaDaTerreno(terreno) || '') : '');
 }
 
-function indiceMovimentiPerLavoro(movimenti) {
-  return indiceMovimentiUscitaPerLavoro(movimenti);
+function indiceMovimentiPerLavoro(movimenti, prodotti) {
+  return indiceMovimentiUscitaPerLavoro(movimenti, prodotti);
+}
+
+function lavoroAnnullato(lavoro) {
+  return String((lavoro && lavoro.stato) || '').trim().toLowerCase() === 'annullato';
+}
+
+function esclusoQuadernoAziendale(entity, lavoro, terreni) {
+  if (lavoro && lavoroAnnullato(lavoro)) return true;
+  if (eLavoroContoTerzi(lavoro || entity, terreni)) return true;
+  const terreno = entity && entity.terrenoId
+    ? (Array.isArray(terreni) ? terreni.find((t) => t && String(t.id) === String(entity.terrenoId)) : null)
+    : null;
+  if (terreno && terreno.clienteId && String(terreno.clienteId).trim()) return true;
+  if (entity && entity.clienteId && String(entity.clienteId).trim()) return true;
+  return false;
 }
 
 function colturaDi(fonte, impianto, record, campagneById, terreniById, terrenoId) {
@@ -121,7 +141,7 @@ export function concimazioniDaFonti(fonti = {}) {
   const campagneById = indexById([].concat(f.campagneSeminativo || [], f.campagneOrticole || []));
   const terreniById = indexById(f.terreni);
   const cat = (nome) => categoriaDaMappa(f.categoriaPerNomeTipo, nome);
-  const movimentiByLavoroId = indiceMovimentiPerLavoro(f.movimenti);
+  const movimentiByLavoroId = indiceMovimentiPerLavoro(f.movimenti, f.prodotti);
   const chiavi = new Set();
   const out = [];
 
@@ -129,6 +149,10 @@ export function concimazioniDaFonti(fonti = {}) {
     if (!record) return;
     const lavoro = record.lavoroId ? lavoriById.get(String(record.lavoroId)) : null;
     const att = record.attivitaId ? attivitaById.get(String(record.attivitaId)) : null;
+    if (esclusoQuadernoAziendale(record, lavoro || att, f.terreni)) return;
+    if (lavoro && !isLavoroEseguitoPerRegistro(lavoro, {
+      movimenti: movimentiByLavoroId.get(String(lavoro.id)) || []
+    })) return;
     const nome = testo((lavoro && lavoro.tipoLavoro) || (att && att.tipoLavoro) || record.tipoLavoro);
     if (!eRecordFertilizzante(record) && cat(nome) !== 'concimazione') return;
     const chiave = record.lavoroId
@@ -157,7 +181,11 @@ export function concimazioniDaFonti(fonti = {}) {
         || testo(att && (att.operaioId || att.userId)),
       note: noteConcimazioneQuaderno(record.note),
       tipoLavoro: nome,
-      prodotti: prodottiConcimazioneDaEntita(record, lavoro || att, superficieHa, movimentiByLavoroId)
+      prodotti: prodottiConcimazioneDaEntita(record, lavoro || att, superficieHa, movimentiByLavoroId),
+      completatoTramiteRipresaId: (lavoro && lavoro.completatoTramiteRipresaId) || null,
+      superficieEseguitaPrimaRipresa: lavoro && lavoro.superficieEseguitaPrimaRipresa != null
+        ? lavoro.superficieEseguitaPrimaRipresa
+        : null
     });
   }
 
@@ -186,15 +214,21 @@ export function concimazioniDaFonti(fonti = {}) {
       operatore: testo(entity.operatore || entity.operaioId || entity.operatoreMacchinaId || entity.caposquadraId || entity.userId),
       note: noteConcimazioneQuaderno(entity.note),
       tipoLavoro: testo(entity.tipoLavoro),
-      prodotti: prodottiConcimazioneDaEntita(null, entity, superficieHa, movimentiByLavoroId)
+      prodotti: prodottiConcimazioneDaEntita(null, entity, superficieHa, movimentiByLavoroId),
+      completatoTramiteRipresaId: entity.completatoTramiteRipresaId || null,
+      superficieEseguitaPrimaRipresa: entity.superficieEseguitaPrimaRipresa != null
+        ? entity.superficieEseguitaPrimaRipresa
+        : null
     });
   };
   (f.lavori || []).forEach((lavoro) => {
-    if (!lavoro || !isLavoroEseguitoPerRegistro(lavoro) || lavoro.clienteId) return;
+    if (!lavoro || !isLavoroEseguitoPerRegistro(lavoro, { movimenti: movimentiByLavoroId.get(String(lavoro.id)) || [] })) return;
+    if (esclusoQuadernoAziendale(lavoro, lavoro, f.terreni)) return;
     if (cat(lavoro.tipoLavoro) === 'concimazione') senzaRecord('lavoro', lavoro);
   });
   (f.attivita || []).forEach((att) => {
-    if (!att || att.lavoroId || att.clienteId) return;
+    if (!att || att.lavoroId) return;
+    if (esclusoQuadernoAziendale(att, null, f.terreni)) return;
     if (cat(att.tipoLavoro) === 'concimazione') senzaRecord('attivita', att);
   });
   return out;
@@ -252,6 +286,27 @@ export function creaLettriciQuaderno() {
       const { getAllIrrigazioniOrticole } = await import('../../orticole/services/irrigazione-service.js');
       return getAllIrrigazioniOrticole();
     },
+    async ore(lavori) {
+      const { getCollectionData } = await import('../../../core/services/firebase-service.js');
+      const { getCurrentTenantId } = await import('../../../core/services/tenant-service.js');
+      const tenantId = getCurrentTenantId();
+      if (!tenantId) return [];
+      let daCollezione = [];
+      try {
+        daCollezione = await getCollectionData('ore', { tenantId }) || [];
+      } catch (_) {
+        daCollezione = [];
+      }
+      const daOperai = [];
+      for (const lavoro of lavori || []) {
+        if (!lavoro || !lavoro.id) continue;
+        try {
+          const righe = await getCollectionData(`lavori/${lavoro.id}/oreOperai`, { tenantId }) || [];
+          righe.forEach((ora) => daOperai.push({ ...ora, lavoroId: ora.lavoroId || lavoro.id }));
+        } catch (_) { /* sotto-collezione assente */ }
+      }
+      return unisciOreSenzaDuplicati(daCollezione, daOperai);
+    },
     async nomiOperatori(valori) {
       const { risolviNomeUtente, risolviNomiOperatoriExport } = await import('../../../shared/js/registro-operatore.js');
       return risolviNomiOperatoriExport(valori, risolviNomeUtente);
@@ -292,6 +347,10 @@ export async function leggiDatiQuaderno(opzioni = {}) {
     magazzino ? leggi('movimenti') : Promise.resolve([]),
     leggi('irrigazioni')
   ]);
+  const oreLette = typeof lettrici.ore === 'function'
+    ? await prova('ore', () => lettrici.ore(lavori), [])
+    : [];
+  const oreValidatePerLavoroId = aggregaOreValidatePerLavoroId(oreLette);
 
   const nomi = nomiTipo(lavori, attivita, recordVigneto, recordFrutteto, recordSeminativo, recordOrticole);
   const categoriaPerNomeTipo = typeof lettrici.categoriaPerNomeTipo === 'function'
@@ -300,7 +359,7 @@ export async function leggiDatiQuaderno(opzioni = {}) {
 
   const concimazioni = concimazioniDaFonti({
     recordVigneto, recordFrutteto, recordSeminativo, recordOrticole,
-    lavori, attivita, campagneSeminativo, campagneOrticole, categoriaPerNomeTipo, movimenti, terreni
+    lavori, attivita, campagneSeminativo, campagneOrticole, categoriaPerNomeTipo, movimenti, terreni, prodotti
   });
 
   const daRisolvere = [];
@@ -339,6 +398,7 @@ export async function leggiDatiQuaderno(opzioni = {}) {
     macchine,
     operai,
     irrigazioni,
+    oreValidatePerLavoroId,
     categoriaPerNomeTipo,
     nomiPerId,
     varietaPerTerreno: varietaPerTerreno(vigneti, frutteti),

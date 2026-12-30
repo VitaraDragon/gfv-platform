@@ -51,8 +51,10 @@ vi.mock('../modules/orticole/services/trattamenti-service.js', () => ({
 
 import {
   tipoLavoroConMiscela,
+  tipoLavoroConSeme,
   tipoLavoroETrattamento,
-  tipoLavoroEConcimazione
+  tipoLavoroEConcimazione,
+  tipoLavoroMostraProdotti
 } from '../shared/js/registro-trattamenti-lavoro.js';
 import { calcolaMiscela } from '../shared/js/registro-trattamenti.js';
 import { stornaScaricoMagazzinoSeLavoroRiaperto } from '../core/services/lavoro-trattamento-scarico-chiusura.js';
@@ -85,9 +87,14 @@ describe('tipoLavoroConMiscela', () => {
     expect(tipoLavoroConMiscela('Potatura')).toBe(false);
     expect(tipoLavoroConMiscela('Fertirrigazione')).toBe(true);
     expect(tipoLavoroConMiscela('Spandimento letame')).toBe(true);
-    expect(tipoLavoroConMiscela('Semina mais')).toBe(true);
-    expect(tipoLavoroConMiscela('Trapianto pomodoro')).toBe(true);
-    expect(tipoLavoroConMiscela('Lavorazione speciale', { categoria: 'semina_piantagione' })).toBe(true);
+    expect(tipoLavoroConMiscela('Semina mais')).toBe(false);
+    expect(tipoLavoroConSeme('Semina mais')).toBe(true);
+    expect(tipoLavoroMostraProdotti('Semina mais')).toBe(true);
+    expect(tipoLavoroConMiscela('Trapianto pomodoro')).toBe(false);
+    expect(tipoLavoroConSeme('Trapianto pomodoro')).toBe(true);
+    expect(tipoLavoroConMiscela('Lavorazione speciale', { categoria: 'semina_piantagione' })).toBe(false);
+    expect(tipoLavoroConSeme('Lavorazione speciale', { categoria: 'semina_piantagione' })).toBe(true);
+    expect(tipoLavoroConSeme('Fresatura seminativo')).toBe(false);
     expect(tipoLavoroConMiscela('Tipo creato in azienda', {
       miscelaPrevista: { prodotti: [{ prodottoId: 'p1', nome: 'Urea' }] }
     })).toBe(true);
@@ -96,10 +103,10 @@ describe('tipoLavoroConMiscela', () => {
   it('Gestione lavori e Diario salvano la miscela anche a modulo Trattamenti spento', () => {
     const lavori = leggi('core/admin/js/gestione-lavori-events.js');
     const diario = leggi('core/js/attivita-miscela.js');
-    expect(lavori).toContain('tipoLavoroConMiscela');
+    expect(lavori).toContain('tipoLavoroMostraProdotti');
     expect(lavori).toContain('prodottiSenzaRegistro');
     expect(lavori).toContain('!moduloTrattamentiAttivo && !prodottiSenzaRegistro');
-    expect(diario).toContain('tipoLavoroConMiscela');
+    expect(diario).toContain('tipoLavoroMostraProdotti');
     expect(diario).toContain('prodottiSenzaRegistro');
     const campo = leggi('shared/js/registro-trattamenti-campo.js');
     expect(campo).toContain('tipoLavoroEConcimazione');

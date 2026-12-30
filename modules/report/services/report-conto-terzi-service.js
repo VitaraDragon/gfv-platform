@@ -281,7 +281,8 @@ export async function loadContoTerziPeriodBundle(start, end, opts = {}) {
   }
   // Lavori CT nel periodo (invertito rispetto a Economici): con clienteId, non annullati
   // (prima dei preventivi: servono gli id per includere preventivi collegati fuori range)
-  const lavoriCt = (lavoriRaw || []).filter((l) => {
+  const { lavoroConClienteEffettivo } = await import('../../../shared/js/lavoro-conto-terzi.js');
+  const lavoriCt = (lavoriRaw || []).map((l) => lavoroConClienteEffettivo(l, terreniRaw || [])).filter((l) => {
     if (!l || !l.clienteId || !String(l.clienteId).trim()) return false;
     if (l.stato === 'annullato') return false;
     return inRange(l.dataInizio || l.data, start, end);

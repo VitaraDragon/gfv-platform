@@ -288,6 +288,12 @@ export async function createLavoro(lavoroData) {
     if (!terreno) {
       throw new Error('Terreno non trovato');
     }
+    const { clienteIdPerSalvataggioLavoro } = await import('../../shared/js/lavoro-conto-terzi.js');
+    lavoro.clienteId = clienteIdPerSalvataggioLavoro({
+      terreno,
+      lavoroOriginale: lavoroData,
+      preventivoClienteId: lavoroData.clienteId
+    });
     
     // Verifica assegnazione: O caposquadra O operaio (non entrambi)
     if (lavoroData.caposquadraId && lavoroData.operaioId) {
@@ -1039,7 +1045,7 @@ export async function creaLavoroRipresa(lavoroSospesoId, options = {}) {
     durataPrevista: prev.durataPrevista != null ? prev.durataPrevista : 1,
     stato: 'assegnato',
     note: noteRipresa,
-    clienteId: prev.clienteId,
+    clienteId: prev.clienteId || (terreno && terreno.clienteId) || null,
     preventivoId: prev.preventivoId,
     pianificazioneId: prev.pianificazioneId,
     macchinaId: prev.macchinaId,

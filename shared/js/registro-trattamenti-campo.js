@@ -4,7 +4,7 @@
  */
 
 import { isModuloTrattamentiAttivoAsync } from './modulo-trattamenti-gate.js';
-import { tipoLavoroEConcimazione } from './registro-trattamenti-lavoro.js';
+import { tipoLavoroEConcimazione, tipoLavoroConSeme } from './registro-trattamenti-lavoro.js';
 import { htmlRiepilogoMiscela } from './riepilogo-miscela.js';
 
 function esc(value) {
@@ -44,7 +44,8 @@ export async function mostraMiscelaCampo(host, miscela, traduci, options = {}) {
   const tipo = (options && (options.tipoLavoro || options.tipo)) || '';
   const haProdotti = !!(miscela && Array.isArray(miscela.prodotti) && miscela.prodotti.length > 0);
   const concimazione = tipoLavoroEConcimazione(tipo);
-  if (!attivo && !concimazione && !haProdotti) {
+  const semina = tipoLavoroConSeme(tipo);
+  if (!attivo && !concimazione && !semina && !haProdotti) {
     host.innerHTML = '';
     host.hidden = true;
     return { visibile: false };

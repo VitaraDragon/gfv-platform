@@ -302,10 +302,28 @@ export async function loadFruttetoPeriodBundle(start, end, opts = {}) {
   }
   timePhase(timings, 'entrateConsegne', now() - t0);
 
+  let economiciRows = [];
+  let terreni = [];
+  try {
+    const { loadEconomiciPeriodBundle, assembleEconomiciFromBundle } = await import('./report-economici-service.js');
+    const eco = assembleEconomiciFromBundle(await loadEconomiciPeriodBundle(start, end, {}), {});
+    economiciRows = eco.rows || [];
+  } catch (e) {
+    console.warn('[report-frutteto] economici', e && e.message);
+  }
+  try {
+    const { getAllTerreni } = await import('../../../core/services/terreni-service.js');
+    terreni = await getAllTerreni({ includiArchiviati: true }) || [];
+  } catch (_) {
+    terreni = [];
+  }
+
   const data = {
     frutteti,
     raccolte,
     speseByFruttetoId,
+    economiciRows,
+    terreni,
     costiMensili,
     undatedNotes,
     entrate,
@@ -356,6 +374,8 @@ export function assembleFruttetoFromBundle(bundle, filters = {}) {
     frutteti: bundle.frutteti || [],
     raccolte: bundle.raccolte || [],
     speseByFruttetoId: bundle.speseByFruttetoId || new Map(),
+    economiciRows: bundle.economiciRows || [],
+    terreni: bundle.terreni || [],
     costiMensili: bundle.costiMensili || [],
     undatedNotes: bundle.undatedNotes || [],
     entrate: bundle.entrate || [],

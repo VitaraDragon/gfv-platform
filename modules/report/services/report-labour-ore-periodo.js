@@ -17,6 +17,7 @@ import {
   attribuisciOreMacchinaRigheLavoro,
   oreMacchinaEffettive
 } from '../../../core/services/ore-operai-logic.js';
+import { eLavoroContoTerzi } from '../../../shared/js/lavoro-conto-terzi.js';
 
 /**
  * @param {Date|string|*} start
@@ -40,7 +41,7 @@ export function isoBoundsFromPeriod(start, end) {
  */
 export function isLavoroAziendalePerOreReport(lavoro, terrenoById) {
   if (!lavoro) return false;
-  if (lavoro.clienteId && String(lavoro.clienteId).trim()) return false;
+  if (eLavoroContoTerzi(lavoro, terrenoById)) return false;
   const tid = lavoro.terrenoId != null ? String(lavoro.terrenoId) : '';
   if (!tid) return false;
   if (terrenoById) {

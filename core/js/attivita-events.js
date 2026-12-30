@@ -1367,11 +1367,19 @@ export async function handleSaveAttivita(params) {
     if (isContoTerziMode) {
         attivitaData.clienteId = clienteId;
         attivitaData.lavoroId = lavoroId;
-        // Trova nome cliente
         const cliente = clientiList.find(c => c.id === clienteId);
         if (cliente) {
             attivitaData.clienteNome = cliente.ragioneSociale || cliente.nome || 'Cliente senza nome';
         }
+    } else {
+        const terrenoAtt = (terreni || []).find((t) => t && String(t.id) === String(terrenoId));
+        const { clienteIdPerSalvataggioLavoro } = await import('../../shared/js/lavoro-conto-terzi.js');
+        const clienteDaTerreno = clienteIdPerSalvataggioLavoro({
+            terreno: terrenoAtt || null,
+            lavoroOriginale: recordAttivita,
+            preventivoClienteId: recordAttivita && recordAttivita.clienteId
+        });
+        if (clienteDaTerreno) attivitaData.clienteId = clienteDaTerreno;
     }
     
     // Aggiungi campi macchina solo se modulo attivo e se presenti
