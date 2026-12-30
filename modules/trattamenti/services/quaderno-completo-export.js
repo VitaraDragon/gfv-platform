@@ -482,6 +482,8 @@ function dividiRegistro(righeRegistro, ctx) {
   const nutrizione = [];
   righeRegistro.forEach((r) => {
     if (!r || isTipoIrrigazione(r.tipoLavoro)) return;
+    // Le concimazioni del Quaderno arrivano solo da dati.concimazioni.
+    if (testo(r.tipoRiga).toLowerCase() === 'concimazione') return;
     const prodotti = Array.isArray(r.prodotti) ? r.prodotti.filter(Boolean) : [];
     let difesa = prodotti;
     if (prodotti.length) {
@@ -602,8 +604,10 @@ function vociConcimazione(dati, nutrizioneMiscele, ctx) {
     (prodotti.length ? prodotti : [null]).forEach((p) => voci.push({ rec, dataIso, prodotto: p }));
   });
   nutrizioneMiscele.forEach(({ origine, prodotto }) => {
+    if (!origine || testo(origine.tipoRiga).toLowerCase() === 'concimazione') return;
     voci.push({
       rec: {
+        id: origine.id,
         terrenoId: origine.terrenoId,
         terrenoNome: origine.terrenoNome,
         coltura: origine.coltura,
@@ -616,7 +620,19 @@ function vociConcimazione(dati, nutrizioneMiscele, ctx) {
       prodotto
     });
   });
-  return voci.sort(chiaveData).map((v) => {
+  const viste = new Set();
+  const uniche = [];
+  voci.forEach((voce) => {
+    const id = testo(voce.rec && voce.rec.id);
+    if (id) {
+      const prodotto = voce.prodotto || {};
+      const chiave = id + '::' + testo(prodotto.prodottoId || prodotto.prodotto || prodotto.nome);
+      if (viste.has(chiave)) return;
+      viste.add(chiave);
+    }
+    uniche.push(voce);
+  });
+  return uniche.sort(chiaveData).map((v) => {
     const anagrafica = v.prodotto && v.prodotto.prodottoId != null
       ? ctx.prodottiById.get(String(v.prodotto.prodottoId)) || null
       : null;

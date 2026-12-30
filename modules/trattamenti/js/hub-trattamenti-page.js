@@ -57,6 +57,24 @@ const ETICHETTE_FASE3 = [
 let tutteLeRighe = [];
 let binder = null;
 let moduloExport = null;
+let vistaSoloConcimazioni = false;
+
+/**
+ * In modalità solo concimazioni restano solo quelle righe, anche se il menu Tipo è aggirato.
+ * @param {object[]} righe
+ * @param {boolean} soloConcimazioni
+ * @returns {object[]}
+ */
+export function righeDisponibiliHub(righe, soloConcimazioni) {
+  const lista = Array.isArray(righe) ? righe.filter(Boolean) : [];
+  if (!soloConcimazioni) return lista;
+  return lista.filter((riga) => String(riga.tipoRiga || '').trim() === 'concimazione');
+}
+
+/** Imposta la vista hub (test e avvio pagina). */
+export function impostaVistaSoloConcimazioni(valore) {
+  vistaSoloConcimazioni = valore === true;
+}
 
 /**
  * Attesa della lettura del registro: si risolve sempre, con l'esito (`true` se letto).
@@ -133,12 +151,12 @@ export async function risolviOperatoriHub(righe) {
  */
 export function htmlDettaglioRiga(riga) {
   if (!riga) return '';
-  const fase3 = riga.fase3 || {};
+  const fase3 = vistaSoloConcimazioni ? {} : (riga.fase3 || {});
   const campi = ETICHETTE_FASE3
     .filter(([chiave]) => String(fase3[chiave] || '').trim())
     .map(([chiave, etichetta]) => '<dt>' + esc(etichetta) + '</dt><dd>' + esc(fase3[chiave]) + '</dd>')
     .join('');
-  const cella = htmlCellaConformitaRiga(riga);
+  const cella = vistaSoloConcimazioni ? null : htmlCellaConformitaRiga(riga);
   const nomeLavoro = String(riga.lavoroNome || '').trim();
   const collegamento = riga.lavoroId
     ? '<p>Collegato al lavoro: ' + esc(nomeLavoro || riga.tipoLavoro || 'un lavoro') + '</p>'
@@ -154,7 +172,7 @@ export function htmlDettaglioRiga(riga) {
   if (acquaHa) fatti.push('<dt>Acqua per ettaro</dt><dd>' + esc(acquaHa) + ' hl/ha</dd>');
   if (acquaTot) fatti.push('<dt>Acqua totale</dt><dd>' + esc(acquaTot) + ' hl</dd>');
   if (superficie) fatti.push('<dt>Superficie trattata</dt><dd>' + esc(superficie) + ' ha</dd>');
-  if (riga.giorniCarenza != null && riga.giorniCarenza !== '') {
+  if (!vistaSoloConcimazioni && riga.giorniCarenza != null && riga.giorniCarenza !== '') {
     const giorni = numeroItaliano(riga.giorniCarenza, 0);
     if (giorni) {
       const fino = riga.fineCarenza ? dataVisibile(riga.fineCarenza) : '';
@@ -164,7 +182,7 @@ export function htmlDettaglioRiga(riga) {
   const note = String(riga.note || '').trim();
   if (note) fatti.push('<dt>Note</dt><dd>' + esc(note) + '</dd>');
   return '<h3>' + esc(titolo) + '</h3>'
-    + '<p>' + (cella && cella.html ? cella.html : '') + '</p>'
+    + (vistaSoloConcimazioni ? '' : ('<p>' + (cella && cella.html ? cella.html : '') + '</p>'))
     + '<dl class="registro-dettaglio-fatti">'
     + '<dt>Data</dt><dd>' + esc(dataVisibile(riga.data)) + '</dd>'
     + '<dt>Registrato in</dt><dd>' + esc(etichettaFonte(riga.fonte)) + (riga.haRecord ? '' : ' · da compilare') + '</dd>'
@@ -243,6 +261,7 @@ export function hrefCompilaRiga(riga) {
   if (riga.fonte === 'lavoro' && riga.lavoroId) {
     return '../../../core/admin/gestione-lavori-standalone.html?modificaLavoro=' + encodeURIComponent(riga.lavoroId);
   }
+  if (vistaSoloConcimazioni) return '';
   return hrefModificaColtura(riga);
 }
 
@@ -277,7 +296,7 @@ function htmlCellaConformitaRiga(riga) {
 }
 
 export function htmlRiga(riga) {
-  const cella = htmlCellaConformitaRiga(riga);
+  const cella = vistaSoloConcimazioni ? null : htmlCellaConformitaRiga(riga);
   const classe = cella && cella.rowClass ? ' class="' + esc(cella.rowClass) + '"' : '';
   return '<tr' + classe + '>'
     + '<td>' + esc(dataVisibile(riga.data)) + '</td>'
@@ -287,18 +306,18 @@ export function htmlRiga(riga) {
     + '<td>' + esc(testoOTrattino(riga.macchinaNome)) + '</td>'
     + '<td>' + esc(riga.tipoRiga === 'concimazione' ? 'Concimazione' : 'Trattamento') + '</td>'
     + '<td>' + esc(etichettaFonte(riga.fonte)) + '</td>'
-    + '<td>' + (cella && cella.html ? cella.html : '') + '</td>'
+    + (vistaSoloConcimazioni ? '' : ('<td>' + (cella && cella.html ? cella.html : '') + '</td>'))
     + '<td>' + htmlAzioniRiga(riga) + '</td>'
     + '</tr>';
 }
 
 export function htmlScheda(riga) {
-  const cella = htmlCellaConformitaRiga(riga);
+  const cella = vistaSoloConcimazioni ? null : htmlCellaConformitaRiga(riga);
   return '<article class="registro-scheda">'
     + '<header><strong>' + esc(dataVisibile(riga.data)) + '</strong> · ' + esc(testoOTrattino(riga.coltura)) + '</header>'
     + '<p>' + esc(testoOTrattino(riga.terrenoNome)) + htmlNomeLavoroSotto(riga) + '</p>'
     + '<p>' + esc(riga.tipoRiga === 'concimazione' ? 'Concimazione' : 'Trattamento') + ' · ' + esc(etichettaFonte(riga.fonte)) + (riga.operatore ? ' · ' + esc(riga.operatore) : '') + '</p>'
-    + '<p>' + (cella && cella.html ? cella.html : '') + '</p>'
+    + (vistaSoloConcimazioni ? '' : ('<p>' + (cella && cella.html ? cella.html : '') + '</p>'))
     + htmlAzioniRiga(riga)
     + '</article>';
 }
@@ -351,7 +370,7 @@ function righeMostrate() {
   return filtraRegistroUnico(righeNelPeriodo(), {
     coltura: valoreSelect('filtro-coltura'),
     terrenoId: valoreSelect('filtro-terreno'),
-    tipoRiga: valoreSelect('filtro-tipo')
+    tipoRiga: vistaSoloConcimazioni ? 'concimazioni' : valoreSelect('filtro-tipo')
   });
 }
 
@@ -396,7 +415,9 @@ function disegna() {
   if (vuoto) vuoto.hidden = righe.length > 0;
   pubblicaTabella(
     righe,
-    righe.length ? (righe.length + ' trattamenti nel registro') : 'Nessun trattamento nel periodo'
+    righe.length
+      ? (righe.length + (vistaSoloConcimazioni ? ' concimazioni nel registro' : ' trattamenti nel registro'))
+      : (vistaSoloConcimazioni ? 'Nessuna concimazione nel periodo' : 'Nessun trattamento nel periodo')
   );
 }
 
@@ -519,6 +540,43 @@ function mostraRiservato() {
   mostraNonDisponibile(TESTO_HUB_TRATTAMENTI_RISERVATO);
 }
 
+function nascondiFunzioniModuloTrattamenti() {
+  const exportBox = document.querySelector('.hub-export');
+  if (exportBox) exportBox.hidden = true;
+  ['btn-export-registro-ue-excel', 'btn-export-registro-ue-pdf', 'btn-export-quaderno-excel', 'btn-export-quaderno-pdf'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.hidden = true;
+    el.style.display = 'none';
+  });
+  const kpiHelp = document.querySelector('.hub-kpi-help');
+  if (kpiHelp) kpiHelp.hidden = true;
+  const tabella = document.querySelector('.registro-tabella');
+  if (tabella) {
+    tabella.querySelectorAll('th').forEach((th) => {
+      if (String(th.textContent || '').trim() === 'Conformità') th.hidden = true;
+    });
+  }
+  const schede = document.getElementById('schede-etichetta');
+  if (schede) schede.hidden = true;
+}
+
+function applicaVistaSoloConcimazioni() {
+  impostaVistaSoloConcimazioni(true);
+  const filtroTipo = document.getElementById('filtro-tipo');
+  if (filtroTipo) {
+    filtroTipo.value = 'concimazioni';
+    filtroTipo.disabled = true;
+  }
+  const titolo = document.querySelector('.header h1');
+  if (titolo) titolo.textContent = 'Registro concimazioni';
+  const sottotitolo = document.querySelector('.header p');
+  if (sottotitolo) sottotitolo.textContent = 'Elenco delle concimazioni aziendali.';
+  const vuoto = document.getElementById('registro-vuoto');
+  if (vuoto) vuoto.textContent = 'Nessuna concimazione nel periodo selezionato.';
+  nascondiFunzioniModuloTrattamenti();
+}
+
 /**
  * Avvio pagina. L'interruttore spento esce prima di qualsiasi lettura del registro.
  */
@@ -578,15 +636,8 @@ export async function avviaHubTrattamenti() {
       mostraModuloDisattivo('trattamenti');
       return;
     }
-    if (soloConcimazioni) {
-      const filtroTipo = document.getElementById('filtro-tipo');
-      if (filtroTipo) {
-        filtroTipo.value = 'concimazioni';
-        filtroTipo.disabled = true;
-      }
-      const titolo = document.querySelector('.header h1');
-      if (titolo) titolo.textContent = 'Registro concimazioni';
-    }
+    impostaVistaSoloConcimazioni(soloConcimazioni);
+    if (soloConcimazioni) applicaVistaSoloConcimazioni();
 
     const nome = document.getElementById('user-name');
     if (nome) nome.textContent = user.email || user.uid;
@@ -596,10 +647,12 @@ export async function avviaHubTrattamenti() {
     collegaDettaglio();
     const lettura = leggiRegistroUnico();
     lettura.catch(() => {});
-    const montaggi = Promise.all([
-      collegaExportSeVisibile(tenant),
-      collegaSchedeSeVisibili(tenant)
-    ]).catch((err) => console.error('[trattamenti-hub] export e schede', err));
+    const montaggi = soloConcimazioni
+      ? Promise.resolve()
+      : Promise.all([
+        collegaExportSeVisibile(tenant),
+        collegaSchedeSeVisibili(tenant)
+      ]).catch((err) => console.error('[trattamenti-hub] export e schede', err));
 
     if (!binder) {
       binder = bindReportPeriodo({
@@ -632,11 +685,13 @@ export async function avviaHubTrattamenti() {
         lettura.then((righe) => risolviOperatoriHub(righe)),
         montaggi
       ]);
-      tutteLeRighe = righeLette;
-      try {
-        tutteLeRighe = await conformitaConSchede(tutteLeRighe);
-      } catch (errSchede) {
-        console.error('[trattamenti-hub] schede etichetta del registro', errSchede);
+      tutteLeRighe = righeDisponibiliHub(righeLette, soloConcimazioni);
+      if (!soloConcimazioni) {
+        try {
+          tutteLeRighe = await conformitaConSchede(tutteLeRighe);
+        } catch (errSchede) {
+          console.error('[trattamenti-hub] schede etichetta del registro', errSchede);
+        }
       }
       letto = true;
     } catch (err) {

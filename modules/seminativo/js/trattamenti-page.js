@@ -710,6 +710,9 @@ async function esportaRegistroSeminativo(formato) {
       acquaEttolitriPerEttaro: t.acquaEttolitriPerEttaro,
       giorniCarenza: t.giorniCarenza,
       specie: t.specieUsata || specie || '',
+      tipoLavoro: row.tipoLavoro || t.tipoLavoro || '',
+      tipoTrattamento: t.tipoTrattamento || '',
+      tipoRiga: row.tipoRiga || t.tipoRiga || '',
       prodotti: t.prodotti || []
     };
   });

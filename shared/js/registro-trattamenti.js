@@ -953,6 +953,18 @@ export function etichettaMacchinaExport(intervento = {}) {
   return String(intervento.macchinaId || '').trim();
 }
 
+function eInterventoConcimazioneExport(intervento) {
+  if (!intervento || typeof intervento !== 'object') return true;
+  if (String(intervento.tipoRiga || '').trim().toLowerCase() === 'concimazione') return true;
+  const tipo = String(intervento.tipoTrattamento || intervento.categoria || '').trim().toLowerCase();
+  if (tipo === 'fertilizzante' || tipo === 'concimazione') return true;
+  const nome = String(intervento.tipoLavoro || intervento.lavoroLabel || intervento.lavoroNome || '').toLowerCase();
+  return nome.includes('concim')
+    || nome.includes('fertirrig')
+    || nome.includes('letam')
+    || nome.includes('liquam');
+}
+
 /**
  * @param {object[]} [interventi]
  * @param {{ nomiOperatori?: Map|Object }} [opzioni]
@@ -961,6 +973,7 @@ export function righeExportRegistro(interventi = [], opzioni = {}) {
   const nomiOperatori = (opzioni && opzioni.nomiOperatori) || {};
   const out = [];
   (interventi || []).forEach((intervento) => {
+    if (eInterventoConcimazioneExport(intervento)) return;
     const prodotti = Array.isArray(intervento.prodotti) && intervento.prodotti.length
       ? intervento.prodotti
       : [{ prodotto: intervento.prodotto || '' }];

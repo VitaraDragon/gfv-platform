@@ -134,26 +134,45 @@ function superficieExport(value) {
   return numeroExportRegistro(n);
 }
 
+function tipoRigaConcimazione(riga) {
+  return testo(riga && riga.tipoRiga).toLowerCase() === 'concimazione';
+}
+
+function nomeSembraConcimazione(value) {
+  const n = testo(value).toLowerCase();
+  if (!n) return false;
+  return n.includes('concim')
+    || n.includes('fertirrig')
+    || n.includes('letam')
+    || n.includes('liquam');
+}
+
 /**
  * Concimazione o fertilizzante: fuori da entrambi gli export.
+ * Vale `tipoRiga === 'concimazione'` e ogni tipo della categoria, non solo il nome esatto.
  * @param {object|null|undefined} riga
  * @returns {boolean}
  */
 export function eRigaConcimazioneExport(riga) {
   if (!riga || typeof riga !== 'object') return true;
+  if (tipoRigaConcimazione(riga)) return true;
   if (eRecordFertilizzante(riga)) return true;
   const annidato = riga.trattamento;
+  if (annidato && tipoRigaConcimazione(annidato)) return true;
   if (annidato && eRecordFertilizzante(annidato)) return true;
   const campi = [
     riga.tipoTrattamento,
     riga.categoria,
     riga.tipoLavoro,
+    riga.lavoroLabel,
+    riga.lavoroNome,
     annidato && annidato.tipoTrattamento,
-    annidato && annidato.categoria
+    annidato && annidato.categoria,
+    annidato && annidato.tipoLavoro
   ];
   return campi.some((value) => {
     const t = testo(value).toLowerCase();
-    return t === 'concimazione' || t === 'fertilizzante';
+    return t === 'concimazione' || t === 'fertilizzante' || nomeSembraConcimazione(value);
   });
 }
 

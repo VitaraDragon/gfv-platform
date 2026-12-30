@@ -638,6 +638,10 @@ async function esportaRegistro(formato) {
             acquaEttolitriPerEttaro: t.acquaEttolitriPerEttaro,
             giorniCarenza: t.giorniCarenza,
             specie: t.specieUsata || specieSchedaDaRecord(record) || '',
+            tipoLavoro: row.lavoroLabel || row.tipoLavoro || t.tipoLavoro || '',
+            lavoroLabel: row.lavoroLabel || '',
+            tipoTrattamento: t.tipoTrattamento || '',
+            tipoRiga: row.tipoRiga || t.tipoRiga || '',
             prodotti: t.prodotti || []
         };
     });
