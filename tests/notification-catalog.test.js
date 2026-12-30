@@ -351,6 +351,12 @@ describe('notification prefs form', () => {
             pushWindowStart: '05:00',
             pushWindowEnd: '21:00',
         }).ok).toBe(true);
+        expect(validateNotificationPrefsForm({
+            whatsappEnabled: true,
+            telefono: '',
+            pushWindowStart: '05:00',
+            pushWindowEnd: '21:00',
+        }).error).toBe('Per attivare WhatsApp inserisci un telefono valido nella sezione Account.');
     });
 
     it('normalizza orari e non cancella i token FCM esistenti', () => {

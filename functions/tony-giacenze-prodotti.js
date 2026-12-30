@@ -247,6 +247,10 @@ function estraiCandidatiProdottiDaDomanda(testo) {
 
   const prefixes = [
     /^(?:mi\s+dici|dimmi|sai)\s+/i,
+    /^(?:dammi|mostrami|fammi\s+vedere|elencami)\s+(?:le\s+|la\s+)?giacenz\w*\s+(?:di|del|della|dei|degli|delle|per)?\s*/i,
+    /^(?:quali|quale)\s+sono\s+(?:le\s+|la\s+)?giacenz\w*\s+(?:di|del|della|dei|degli|delle|per)?\s*/i,
+    /^(?:qual(?:e|')?\s*(?:e|è)|qual\s+e)\s+(?:la\s+)?giacenz\w*\s+(?:di|del|della|dei|degli|delle|per)?\s*/i,
+    /^(?:quanto)\s+mi\s+resta(?:no)?\s+(?:di|del|della|dei|degli|delle)?\s*/i,
     /^(?:quanti|quante|quanto)\s+(?:chili|chilo|kg|litri|litro|l)?\s*(?:di|del|della|dei|degli|delle)?\s*/i,
     /^(?:quanto)\s+(?:ne\s+)?(?:ho|abbiamo|resta|rimane|restano|rimangono)?\s*(?:di|del|della|dei|degli|delle)?\s*/i,
     /^(?:che|quale|quali)\s+giacenz\w*\s+(?:ho|abbiamo|ci\s+sono)?\s*(?:di|del|della|dei|degli|delle|per)?\s*/i,
@@ -256,6 +260,11 @@ function estraiCandidatiProdottiDaDomanda(testo) {
   prefixes.forEach((re) => {
     m = m.replace(re, "").trim();
   });
+
+  const dopoPreposizione = m.match(
+    /^(?:quali\s+sono\s+|qual(?:e|')?\s*(?:e|è)\s+|dammi\s+|mostrami\s+|quanto\s+mi\s+resta(?:no)?\s+)?(?:le\s+|la\s+)?(?:giacenz\w*|scorte)\s+(?:di|del|della|dei|degli|delle|per)\s+(.+)$/i
+  );
+  if (dopoPreposizione && dopoPreposizione[1]) m = dopoPreposizione[1].trim();
 
   const tailRe =
     /\s+(?:mi\s+restano|mi\s+rimangono|mi\s+avanzano|restano|rimangono|avanzano|ci\s+sono|abbiamo|ho\s+ancora|ho\s+in\s+magazzino|in\s+magazzino|in\s+scorta|disponibili)\b.*$/i;
@@ -344,6 +353,13 @@ function trovaProdottiNominati(message, prodotti) {
       resto = resto.split(item.key).join(" ");
     }
   }
+
+  const msgParole = " " + msg.replace(/[?!.,;:]+/g, " ").replace(/\s+/g, " ").trim() + " ";
+  indexed.forEach((item) => {
+    const tokens = item.key.split(/\s+/).filter((tok) => tok.length >= 4 && !/^\d/.test(tok));
+    if (!tokens.length) return;
+    if (tokens.some((tok) => msgParole.indexOf(" " + tok + " ") >= 0)) addHit(item.p);
+  });
 
   const mancanti = [];
   const msgPulito = msg.replace(/[?!.,;:]+/g, " ").replace(/\s+/g, " ").trim();
