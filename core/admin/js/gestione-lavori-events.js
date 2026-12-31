@@ -606,7 +606,12 @@ export async function miscelaPrevistaPerSalvataggio(state, terrenoId, dataInizio
         return { annullato: false, miscela: null, avvisi: [], conformita: null, confermatoIl: null };
     }
     const terreno = (state.terreniList || []).find((t) => t.id === terrenoId);
-    const ettari = terreno && terreno.superficie != null ? Number(terreno.superficie) : null;
+    const { superficieComeScarico } = await import('../../../shared/js/quantita-come-scarico.js');
+    const lavoroPerSuperficie = extra.lavoroOriginale || (extra.lavoroId
+      ? (state.lavoriList || []).find((l) => l && String(l.id) === String(extra.lavoroId))
+      : null);
+    const ettariCalc = superficieComeScarico(lavoroPerSuperficie, terreno);
+    const ettari = ettariCalc != null ? ettariCalc : (terreno && terreno.superficie != null ? Number(terreno.superficie) : null);
     const attrezzo = (state.attrezziList || []).find((a) => a.id === attrezzoId) || null;
     const miscela = componiMiscelaDalForm(Number.isFinite(ettari) ? ettari : null, attrezzo);
     const anteprimaSubito = document.getElementById('lavoro-miscela-anteprima');

@@ -586,11 +586,14 @@
         partialBanner.textContent = '';
       }
 
+      const mostraCt = !!(data.mostraOreContoTerzi || kpi.mostraOreContoTerzi);
       kpiHost.innerHTML = `
         <div class="kpi">
-          <div class="label">Ore totali</div>
-          <div class="value">${escapeHtml(fmtNum(kpi.oreTotali, 1))}</div>
+          <div class="label">${mostraCt ? 'Ore aziendali' : 'Ore totali'}</div>
+          <div class="value">${escapeHtml(fmtNum(mostraCt ? kpi.oreAziendali : kpi.oreTotali, 1))}</div>
         </div>
+        ${mostraCt ? `<div class="kpi"><div class="label">Ore conto terzi</div><div class="value">${escapeHtml(fmtNum(kpi.oreContoTerzi, 1))}</div></div>
+        <div class="kpi"><div class="label">Totale ore</div><div class="value">${escapeHtml(fmtNum(kpi.oreTotali, 1))}</div></div>` : ''}
         <div class="kpi${partial ? ' warn' : ''}">
           <div class="label">Costo manodopera</div>
           <div class="value">${escapeHtml(fmtEuro(kpi.costoTotale, partial))} €</div>
@@ -743,7 +746,9 @@
         + byOp.map((r) => `
         <div class="m-card${selectedOperaioId === r.operaioId ? ' selected' : ''}" data-operaio-id="${escapeHtml(r.operaioId)}">
           <div class="title">${escapeHtml(r.nome)}${warnBadge(r)}</div>
-          <div class="meta">${escapeHtml(labelTipoOperaio(r))} · ${escapeHtml(fmtNum(r.ore, 1))} h · lavori ${escapeHtml(fmtLavoriCell(r))} · terreni ${r.nTerreni}</div>
+          <div class="meta">${escapeHtml(labelTipoOperaio(r))} · ${cached && cached.mostraOreContoTerzi
+            ? `${escapeHtml(fmtNum(r.oreAziendali != null ? r.oreAziendali : r.ore, 1))} aziendali + ${escapeHtml(fmtNum(r.oreContoTerzi || 0, 1))} conto terzi = ${escapeHtml(fmtNum(r.oreTotali != null ? r.oreTotali : r.ore, 1))} h`
+            : `${escapeHtml(fmtNum(r.ore, 1))} h`} · lavori ${escapeHtml(fmtLavoriCell(r))} · terreni ${r.nTerreni}</div>
           <div class="tot${(r.partialCosto || r.tariffaMissing) ? ' warn-text' : ''}">${escapeHtml(fmtEuro(r.costo, r.partialCosto || r.tariffaMissing))} €</div>
           <div class="amounts">
             <div><span>Tariffa</span><br>${escapeHtml(r.tariffaMissing ? '—' : fmtEuro(r.tariffa, false))} €/h</div>
@@ -869,7 +874,14 @@
       html += '<div class="table-wrap desktop-only"><table class="data" id="tbl-operaio"><thead><tr>';
       html += thSort('operaio', 'nome', 'Nome', false);
       html += thSort('operaio', 'tipo', 'Tipo', false);
-      html += thSort('operaio', 'ore', 'Ore validate', true);
+      const mostraCtTab = !!(data.mostraOreContoTerzi || (data.kpi && data.kpi.mostraOreContoTerzi));
+      if (mostraCtTab) {
+        html += thSort('operaio', 'oreAziendali', 'Ore aziendali', true);
+        html += thSort('operaio', 'oreContoTerzi', 'Ore conto terzi', true);
+        html += thSort('operaio', 'oreTotali', 'Totale ore', true);
+      } else {
+        html += thSort('operaio', 'ore', 'Ore validate', true);
+      }
       html += thSort('operaio', 'tariffa', 'Tariffa €/h', true);
       html += thSort('operaio', 'costo', 'Costo €', true);
       html += thSort('operaio', 'nLavori', 'N. lavori', true);
@@ -880,14 +892,30 @@
         html += `<tr class="row-click${sel}" data-operaio-id="${escapeHtml(r.operaioId)}">
           <td>${escapeHtml(r.nome)}</td>
           <td>${escapeHtml(labelTipoOperaio(r))}</td>
-          <td class="num">${escapeHtml(fmtNum(r.ore, 1))}</td>
+          ${mostraCtTab
+            ? `<td class="num">${escapeHtml(fmtNum(r.oreAziendali != null ? r.oreAziendali : r.ore, 1))}</td>
+          <td class="num">${escapeHtml(fmtNum(r.oreContoTerzi || 0, 1))}</td>
+          <td class="num">${escapeHtml(fmtNum(r.oreTotali != null ? r.oreTotali : r.ore, 1))}</td>`
+            : `<td class="num">${escapeHtml(fmtNum(r.ore, 1))}</td>`}
           <td class="num${r.tariffaMissing ? ' warn-text' : ''}">${escapeHtml(r.tariffaMissing ? '—' : fmtEuro(r.tariffa, false))}</td>
           ${costoCell(r)}
           <td class="num">${escapeHtml(fmtLavoriCell(r))}</td>
           <td class="num">${r.nTerreni}</td>
         </tr>`;
       }
-      html += '</tbody></table></div>';
+      html += '</tbody>';
+      if (mostraCtTab && byOp.length) {
+        const totAz = byOp.reduce((s, r) => s + (Number(r.oreAziendali != null ? r.oreAziendali : r.ore) || 0), 0);
+        const totCt = byOp.reduce((s, r) => s + (Number(r.oreContoTerzi) || 0), 0);
+        html += `<tfoot><tr>
+          <td colspan="2"><strong>Totale</strong></td>
+          <td class="num"><strong>${escapeHtml(fmtNum(totAz, 1))}</strong></td>
+          <td class="num"><strong>${escapeHtml(fmtNum(totCt, 1))}</strong></td>
+          <td class="num"><strong>${escapeHtml(fmtNum(totAz + totCt, 1))}</strong></td>
+          <td colspan="4"></td>
+        </tr></tfoot>`;
+      }
+      html += '</table></div>';
 
       if (byCapo.length) {
         html += '<h2 class="section desktop-only">Per squadra / caposquadra</h2>';
@@ -1114,7 +1142,13 @@
 
       const wsKpi = wb.addWorksheet('Indicatori');
       addMeta(wsKpi);
-      wsKpi.addRow(['Ore totali', exportData.kpi.oreTotali]);
+      if (exportData.mostraOreContoTerzi || (exportData.kpi && exportData.kpi.mostraOreContoTerzi)) {
+        wsKpi.addRow(['Ore aziendali', exportData.kpi.oreAziendali]);
+        wsKpi.addRow(['Ore conto terzi', exportData.kpi.oreContoTerzi]);
+        wsKpi.addRow(['Totale ore', exportData.kpi.oreTotali]);
+      } else {
+        wsKpi.addRow(['Ore totali', exportData.kpi.oreTotali]);
+      }
       wsKpi.addRow(['Costo manodopera €', exportData.kpi.costoTotale]);
       wsKpi.addRow(['N. operai', exportData.kpi.nOperai]);
       wsKpi.addRow(['€/ora medio', exportData.kpi.euroOraMedio]);
@@ -1122,9 +1156,19 @@
 
       const wsOp = wb.addWorksheet('Per operaio');
       addMeta(wsOp);
-      wsOp.addRow(['Nome', 'Tipo', 'Ore', 'Tariffa €/h', 'Costo €', 'N. lavori', 'Terreni', 'Note']);
-      for (const r of exportData.perOperaio) {
-        wsOp.addRow([r.nome, r.tipo, r.ore, r.tariffa, r.costo, r.nLavori, r.nTerreni, r.noteParziale || '']);
+      if (exportData.mostraOreContoTerzi) {
+        wsOp.addRow(['Nome', 'Tipo', 'Ore aziendali', 'Ore conto terzi', 'Totale ore', 'Tariffa €/h', 'Costo €', 'N. lavori', 'Terreni', 'Note']);
+        for (const r of exportData.perOperaio) {
+          wsOp.addRow([r.nome, r.tipo, r.oreAziendali, r.oreContoTerzi, r.oreTotali, r.tariffa, r.costo, r.nLavori, r.nTerreni, r.noteParziale || '']);
+        }
+        const totAz = (exportData.perOperaio || []).reduce((s, r) => s + (Number(r.oreAziendali) || 0), 0);
+        const totCt = (exportData.perOperaio || []).reduce((s, r) => s + (Number(r.oreContoTerzi) || 0), 0);
+        wsOp.addRow(['Totale', '', totAz, totCt, totAz + totCt, '', '', '', '', '']);
+      } else {
+        wsOp.addRow(['Nome', 'Tipo', 'Ore', 'Tariffa €/h', 'Costo €', 'N. lavori', 'Terreni', 'Note']);
+        for (const r of exportData.perOperaio) {
+          wsOp.addRow([r.nome, r.tipo, r.ore, r.tariffa, r.costo, r.nLavori, r.nTerreni, r.noteParziale || '']);
+        }
       }
       wsOp.columns = [
         { width: 28 }, { width: 14 }, { width: 10 }, { width: 12 },

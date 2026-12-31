@@ -1237,7 +1237,11 @@ function syncMiscelaCampo() {
     const raw = selectedWork && selectedWork.raw ? selectedWork.raw : null;
     const miscela = raw ? raw.miscelaPrevista : null;
     const tipoLavoro = raw ? (raw.tipoLavoro || raw.tipo || raw.tipoLavoroNome || '') : '';
-    void mostraMiscelaCampo(host, miscela, (key, params) => t(key, linguaCorrente(), params), { tipoLavoro });
+    void mostraMiscelaCampo(host, miscela, (key, params) => t(key, linguaCorrente(), params), {
+        tipoLavoro,
+        lavoro: raw,
+        terreno: raw && raw.terreno ? raw.terreno : null
+    });
 }
 
 let lastEmbedWorkId = '';

@@ -74,6 +74,7 @@ import {
   costiFromOreBundle,
   oreValidateTotaliSuLavoro
 } from './report-economici-labour-costs.js';
+import { costiPieniAziendaliPerEconomici } from './report-economici-carburante.js';
 
 export {
   costiFromOreBundle,
@@ -134,6 +135,9 @@ async function loadMacchineMap(hasParco) {
         id,
         costoOra: m.costoOra != null ? Number(m.costoOra) : 0,
         storicoCostoOra: Array.isArray(m.storicoCostoOra) ? m.storicoCostoOra : null,
+        costoOraComprendeCarburante: m.costoOraComprendeCarburante === true
+          ? true
+          : (m.costoOraComprendeCarburante === false ? false : null),
         stato: m.stato || null,
         tipoMacchina: m.tipoMacchina || m.tipo || null
       });
@@ -443,6 +447,7 @@ export async function loadEconomiciPeriodBundle(start, end, opts = {}) {
 
   const terreni = (terreniRaw || []).filter((t) => !t.clienteId || String(t.clienteId).trim() === '');
   const terrenoById = new Map(terreni.map((t) => [String(t.id), t]));
+  const terreniTuttiById = new Map((terreniRaw || []).map((t) => [String(t.id), t]));
   const macchineById = macchinePack.map;
   const macchineNomiById = macchinePack.nomi;
   const { isoFrom, isoTo } = isoBoundsFromPeriod(start, end);
@@ -789,6 +794,37 @@ export async function loadEconomiciPeriodBundle(start, end, opts = {}) {
     } catch (e) {
       console.warn('[report-economici] magazzino merge', e && e.message);
     }
+
+    try {
+      const oreMacchinaNelPeriodo = new Set();
+      for (const lav of lavoriCosti || []) {
+        for (const v of (lav && lav.voci) || []) {
+          if (v && v.categoria === 'macchine' && v.macchinaId) oreMacchinaNelPeriodo.add(String(v.macchinaId));
+        }
+      }
+      for (const att of attivitaCosti || []) {
+        for (const v of (att && att.voci) || []) {
+          if (v && v.categoria === 'macchine' && v.macchinaId) oreMacchinaNelPeriodo.add(String(v.macchinaId));
+        }
+      }
+      const pieni = costiPieniAziendaliPerEconomici({
+        movimenti: (magRaw.movimenti || []).filter((m) => m && dataIsoInRange(m.data, start, end)),
+        prodottiById,
+        macchineById,
+        lavoriById: new Map((lavoriRaw || []).map((l) => [String(l.id), l])),
+        attivitaById: new Map((attivitaDocs || []).map((a) => [String(a.id), a])),
+        terreniById: terrenoById,
+        terreniTuttiById,
+        oreMacchinaNelPeriodo
+      });
+      for (const c of pieni.costi || []) prodottiCosti.push(c);
+      for (const c of pieni.dettaglioInformativo || []) prodottiCosti.push(c);
+      if (pieni.notes && pieni.notes.length) {
+        labourBundle.notesCarburante = pieni.notes;
+      }
+    } catch (ePieni) {
+      console.warn('[report-economici] pieni carburante', ePieni && ePieni.message);
+    }
   }
 
   timePhase(timings, 'totale', (typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now()) - tAll);
@@ -881,7 +917,7 @@ export function assembleEconomiciFromBundle(bundle, filters = {}) {
     rows,
     classificazioneTerreni: classificazione,
     riconciliazioneAnagrafica: riconciliazione,
-    notes: [...(assembled.notes || []), ...notesRiconciliazione],
+    notes: [...(assembled.notes || []), ...notesRiconciliazione, ...(bundle.notesCarburante || [])],
     meta: {
       start: bundle.start,
       end: bundle.end,

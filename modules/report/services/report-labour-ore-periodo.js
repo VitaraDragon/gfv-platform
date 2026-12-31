@@ -56,6 +56,24 @@ export function isLavoroAziendalePerOreReport(lavoro, terrenoById) {
 }
 
 /**
+ * Lavoro conto terzi idoneo a caricare ore (stesse regole di periodo, niente costi).
+ * Riconosce il cliente dal lavoro o dal terreno.
+ *
+ * @param {object|null|undefined} lavoro
+ * @param {Map<string, object>|null|undefined} terrenoById
+ * @returns {boolean}
+ */
+export function isLavoroContoTerziPerOreReport(lavoro, terrenoById) {
+  if (!lavoro) return false;
+  if (!eLavoroContoTerzi(lavoro, terrenoById)) return false;
+  const tid = lavoro.terrenoId != null ? String(lavoro.terrenoId) : '';
+  if (!tid) return false;
+  const stato = String(lavoro.stato || '').toLowerCase();
+  if (stato === 'annullato') return false;
+  return true;
+}
+
+/**
  * @param {*} oraDoc
  * @returns {object|null}
  */

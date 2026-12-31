@@ -6,6 +6,7 @@
 import { isModuloTrattamentiAttivoAsync } from './modulo-trattamenti-gate.js';
 import { tipoLavoroEConcimazione, tipoLavoroConSeme } from './registro-trattamenti-lavoro.js';
 import { htmlRiepilogoMiscela } from './riepilogo-miscela.js';
+import { miscelaConQuantitaComeScarico } from './quantita-come-scarico.js';
 
 function esc(value) {
   return String(value == null ? '' : value)
@@ -20,10 +21,11 @@ function esc(value) {
  * @param {object|null} miscela
  * @param {(key: string, params?: object) => string} traduci
  */
-export function htmlMiscelaCampo(miscela, traduci) {
+export function htmlMiscelaCampo(miscela, traduci, ctx = {}) {
   const t = typeof traduci === 'function' ? traduci : (key) => key;
-  if (!miscela || !Array.isArray(miscela.prodotti) || !miscela.prodotti.length) return '';
-  const corpo = htmlRiepilogoMiscela(miscela);
+  const allineata = miscelaConQuantitaComeScarico(miscela, ctx);
+  if (!allineata || !Array.isArray(allineata.prodotti) || !allineata.prodotti.length) return '';
+  const corpo = htmlRiepilogoMiscela(allineata);
   if (!corpo) return '';
   return '<section class="work-select-card gfv-card-inner" id="miscela-lavoro-corpo">'
     + '<h3 class="inline-team-title">' + esc(t('miscela.title')) + '</h3>'
@@ -50,7 +52,11 @@ export async function mostraMiscelaCampo(host, miscela, traduci, options = {}) {
     host.hidden = true;
     return { visibile: false };
   }
-  const html = htmlMiscelaCampo(miscela, traduci);
+  const html = htmlMiscelaCampo(miscela, traduci, {
+    lavoro: options.lavoro || null,
+    terreno: options.terreno || null,
+    movimenti: options.movimenti || []
+  });
   host.innerHTML = html;
   host.hidden = !html;
   return { visibile: !!html };

@@ -13,9 +13,9 @@ import {
   arrotonda,
   righeSenzaCampiVuoti,
   righeTrattamentoDaMiscela,
-  superficieRealeLavoro,
   trattamentoHaSoloRigaVuota
 } from './registro-trattamenti.js';
+import { superficieComeScarico } from './quantita-come-scarico.js';
 import { noteTrattamentoConMiscelaLavoro } from './miscela-conferma-operaio.js';
 import { operatoreDaLavoro } from './registro-operatore.js';
 import { creaRecordFitosanitarioDaLavoroConsentito } from './modulo-trattamenti-gate.js';
@@ -266,7 +266,7 @@ export async function createTrattamentoCampoFromLavoro(opts) {
 
   const { getTerreno } = await import('../../core/services/terreni-service.js');
   const terreno = await getTerreno(lavoro.terrenoId);
-  const superficiePiena = superficieRealeLavoro(lavoro, terreno);
+  const superficiePiena = superficieComeScarico(lavoro, terreno);
   const superficieTrattata = arrotonda(superficiePiena, 2);
   const operatore = operatoreDaLavoro(lavoro) || '';
 
@@ -346,7 +346,7 @@ export async function syncTrattamentoCampoFromLavoro(opts) {
 
   const { getTerreno } = await import('../../core/services/terreni-service.js');
   const terreno = lavoro.terrenoId ? await getTerreno(lavoro.terrenoId) : null;
-  const superficiePiena = superficieRealeLavoro(lavoro, terreno);
+  const superficiePiena = superficieComeScarico(lavoro, terreno);
   const superficieTrattata = arrotonda(superficiePiena, 2);
   const noteAggiornate = noteTrattamentoConMiscelaLavoro(found.trattamento.note, lavoro.note);
   if (noteAggiornate !== String(found.trattamento.note || '')) updates.note = noteAggiornate;
@@ -454,7 +454,7 @@ export async function createTrattamentoCampoFromAttivita(opts) {
 
   const { getTerreno } = await import('../../core/services/terreni-service.js');
   const terreno = await getTerreno(attivita.terrenoId);
-  const superficiePiena = superficieRealeLavoro(attivita, terreno);
+  const superficiePiena = superficieComeScarico(attivita, terreno);
   const superficieTrattata = arrotonda(superficiePiena, 2);
 
   const trattamentoData = {

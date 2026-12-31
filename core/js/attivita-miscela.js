@@ -269,7 +269,9 @@ export async function miscelaAttivitaPerSalvataggio({
   } = await import('../../shared/js/semaforo-etichetta-pianificazione.js');
   const { chiediSalvaComunque } = await import('../../shared/js/registro-trattamenti-conformita.js');
   const terreno = (terreni || []).find((t) => t && t.id === terrenoId);
-  const ettari = terreno && terreno.superficie != null ? Number(terreno.superficie) : null;
+  const { superficieComeScarico } = await import('../../shared/js/quantita-come-scarico.js');
+  const ettariCalc = superficieComeScarico(null, terreno);
+  const ettari = ettariCalc != null ? ettariCalc : (terreno && terreno.superficie != null ? Number(terreno.superficie) : null);
   const macchine = (window.attivitaState && window.attivitaState.macchineList) || [];
   const attrezzo = macchine.find((a) => a && a.id === attrezzoId) || null;
   const miscela = componiMiscelaDalForm(Number.isFinite(ettari) ? ettari : null, attrezzo);

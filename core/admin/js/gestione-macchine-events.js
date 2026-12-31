@@ -84,6 +84,8 @@ function oggiIsoLocale() {
 let costoOraOriginale = null;
 /** Ultima stima calcolata nel pannello. */
 let ultimaStimaCostoOra = null;
+/** True se l'ultima stima includeva il gasolio. */
+let ultimaStimaIncludeGasolio = false;
 
 function syncCostoOraValidoDalVisibility() {
     const gruppo = document.getElementById('gruppo-costo-ora-valido-dal');
@@ -168,6 +170,10 @@ export function setupCostoOraAiuto() {
                 return;
             }
             ultimaStimaCostoOra = r.stima;
+            const litriOra = document.getElementById('stima-litri-ora')?.value;
+            const prezzoLitro = document.getElementById('stima-prezzo-litro')?.value;
+            ultimaStimaIncludeGasolio = (litriOra != null && String(litriOra).trim() !== '')
+                || (prezzoLitro != null && String(prezzoLitro).trim() !== '');
             if (errEl) errEl.style.display = 'none';
             if (risEl) {
                 risEl.style.display = 'inline';
@@ -182,6 +188,8 @@ export function setupCostoOraAiuto() {
         btnUsa.addEventListener('click', () => {
             if (ultimaStimaCostoOra == null || !costoInput) return;
             costoInput.value = String(ultimaStimaCostoOra);
+            const selCarb = document.getElementById('macchina-costo-ora-carburante');
+            if (selCarb) selCarb.value = ultimaStimaIncludeGasolio ? 'si' : 'no';
             syncCostoOraValidoDalVisibility();
         });
     }
@@ -511,6 +519,12 @@ export async function openMacchinaModal(macchinaId, state, populateSottocategori
         costoOraOriginale = macchina.costoOra != null && macchina.costoOra !== ''
             ? Number(macchina.costoOra)
             : null;
+        const selCarbEdit = document.getElementById('macchina-costo-ora-carburante');
+        if (selCarbEdit) {
+            selCarbEdit.value = macchina.costoOraComprendeCarburante === true
+                ? 'si'
+                : (macchina.costoOraComprendeCarburante === false ? 'no' : '');
+        }
         if (costoOraOriginale != null && Number.isNaN(costoOraOriginale)) costoOraOriginale = null;
         
         if (prossimaManutenzioneInput) {
@@ -535,6 +549,8 @@ export async function openMacchinaModal(macchinaId, state, populateSottocategori
         
         if (oreInizialiInput) oreInizialiInput.value = 0;
         if (costoOraInput) costoOraInput.value = '';
+        const selCarbNew = document.getElementById('macchina-costo-ora-carburante');
+        if (selCarbNew) selCarbNew.value = '';
         if (storicoSection) storicoSection.style.display = 'none';
         costoOraOriginale = null;
     }
@@ -750,6 +766,12 @@ export async function handleSalvaMacchina(e, tenantId, userId, dependencies, sho
             prossimaAssicurazione: includeScadenzeAmmin && prossimaAssicurazione
                 ? Timestamp.fromDate(new Date(prossimaAssicurazione)) : null,
             costoOra,
+            costoOraComprendeCarburante: (() => {
+                const v = document.getElementById('macchina-costo-ora-carburante')?.value || '';
+                if (v === 'si') return true;
+                if (v === 'no') return false;
+                return null;
+            })(),
             note,
             creatoDa: userId
         };
@@ -764,8 +786,33 @@ export async function handleSalvaMacchina(e, tenantId, userId, dependencies, sho
             };
             const validoDal = document.getElementById('macchina-costo-ora-valido-dal')?.value || oggiIsoLocale();
             const storico = buildStoricoCostoOraOnChange(macchinaBefore, costoOra, validoDal);
+            const flagCarb = macchinaData.costoOraComprendeCarburante;
             if (storico) {
-                macchinaData.storicoCostoOra = storico;
+                const prevStorico = Array.isArray(macchinaBefore.storicoCostoOra)
+                    ? macchinaBefore.storicoCostoOra
+                    : [];
+                macchinaData.storicoCostoOra = storico.map((e) => {
+                    const stessoGiorno = String((e && e.validoDal) || '') === String(validoDal || '');
+                    if (stessoGiorno) {
+                        return Object.assign({}, e, { costoOraComprendeCarburante: flagCarb });
+                    }
+                    const prev = prevStorico.find((p) => p && String(p.validoDal || '') === String((e && e.validoDal) || ''));
+                    const flagPrev = prev && (prev.costoOraComprendeCarburante === true || prev.costoOraComprendeCarburante === false)
+                        ? prev.costoOraComprendeCarburante
+                        : (macchinaBefore.costoOraComprendeCarburante === true || macchinaBefore.costoOraComprendeCarburante === false
+                            ? macchinaBefore.costoOraComprendeCarburante
+                            : null);
+                    return Object.assign({}, e, { costoOraComprendeCarburante: flagPrev });
+                });
+            } else if (flagCarb === true || flagCarb === false) {
+                const prevFlag = macchinaBefore.costoOraComprendeCarburante;
+                if (prevFlag !== flagCarb) {
+                    const base = Array.isArray(macchinaBefore.storicoCostoOra) && macchinaBefore.storicoCostoOra.length
+                        ? macchinaBefore.storicoCostoOra.map((e) => Object.assign({}, e))
+                        : [{ costoOra: costoOraOriginale, validoDal: null, costoOraComprendeCarburante: prevFlag === true || prevFlag === false ? prevFlag : null }];
+                    base.push({ costoOra, validoDal, costoOraComprendeCarburante: flagCarb });
+                    macchinaData.storicoCostoOra = base;
+                }
             }
         }
         

@@ -41,11 +41,15 @@ export async function loadManodoperaBloccoBundle(tenantId, dependencies, options
   const terreniSnap = await getDocs(collection(db, 'tenants', tenantId, 'terreni'));
   /** @type {Map<string, object>} */
   const terreniById = new Map();
+  /** @type {Map<string, object>} */
+  const terreniTuttiById = new Map();
   (terreniSnap.docs || []).forEach((tDoc) => {
     const data = tDoc.data() || {};
+    const row = Object.assign({ id: tDoc.id }, data);
+    terreniTuttiById.set(tDoc.id, row);
     // Stesso perimetro Report: solo terreni aziendali (niente CT).
     if (data.clienteId && String(data.clienteId).trim()) return;
-    terreniById.set(tDoc.id, Object.assign({ id: tDoc.id }, data));
+    terreniById.set(tDoc.id, row);
   });
 
   const lavori = (bundle.lavoriDocs || []).map((lavoroDoc) =>
@@ -65,7 +69,7 @@ export async function loadManodoperaBloccoBundle(tenantId, dependencies, options
     });
   });
 
-  _cache = { bundle, terreniById, lavori, oreRows };
+  _cache = { bundle, terreniById, terreniTuttiById, lavori, oreRows };
   _cacheTenantId = tenantId;
   return _cache;
 }
@@ -114,6 +118,8 @@ export async function renderManodoperaBlocco(tenantId, annoOPeriodo, dependencie
       oreRows: data.oreRows,
       lavori: data.lavori,
       terreniById: data.terreniById,
+      terreniTuttiById: data.terreniTuttiById,
+      mostraOreContoTerzi: !!ui.mostraOreContoTerzi,
       usersById,
       ...campiPeriodoInput(annoOPeriodo),
       oggi: ui.oggi instanceof Date ? ui.oggi : new Date(),
@@ -192,18 +198,41 @@ function renderOrePerTipo(tipi) {
 function renderTopOperai(top) {
   const tableBody = document.getElementById('manodopera-top-operai-body');
   const cardsHost = document.getElementById('manodopera-top-operai-cards');
+  const tableHead = document.querySelector('#manodopera-top-operai-table-wrap thead tr');
   const list = Array.isArray(top) ? top : [];
+  const mostraCt = list.some((o) => o && o.mostraOreContoTerzi);
+
+  if (tableHead) {
+    tableHead.innerHTML = mostraCt
+      ? '<th style="padding:10px;">Operaio</th><th style="padding:10px;">Tipo</th><th style="padding:10px; text-align:right;">Ore aziendali</th><th style="padding:10px; text-align:right;">Ore conto terzi</th><th style="padding:10px; text-align:right;">Totale ore</th>'
+      : '<th style="padding:10px;">Operaio</th><th style="padding:10px;">Tipo</th><th style="padding:10px; text-align:right;">Ore</th>';
+  }
 
   if (tableBody) {
     if (!list.length) {
-      tableBody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#999;padding:16px;">Nessun operaio nel periodo</td></tr>';
+      tableBody.innerHTML = `<tr><td colspan="${mostraCt ? 5 : 3}" style="text-align:center;color:#999;padding:16px;">Nessun operaio nel periodo</td></tr>`;
     } else {
-      tableBody.innerHTML = list.map((o) => `
+      const rows = list.map((o) => mostraCt
+        ? `
+        <tr>
+          <td>${escapeHtml(o.nomeCompleto)}</td>
+          <td>${escapeHtml(o.tipoDisplay)}</td>
+          <td style="text-align:right;font-weight:600;">${escapeHtml(formatOre(o.oreAziendali || 0))}${o.oreDaValidare > 0 ? '<br><small>+ ' + escapeHtml(formatOre(o.oreDaValidare)) + ' da confermare</small>' : ''}</td>
+          <td style="text-align:right;font-weight:600;">${escapeHtml(formatOre(o.oreContoTerzi || 0))}</td>
+          <td style="text-align:right;font-weight:600;">${escapeHtml(formatOre(o.oreTotali || 0))}</td>
+        </tr>`
+        : `
         <tr>
           <td>${escapeHtml(o.nomeCompleto)}</td>
           <td>${escapeHtml(o.tipoDisplay)}</td>
           <td style="text-align:right;font-weight:600;">${escapeHtml(formatOre(o.oreValidate != null ? o.oreValidate : o.oreTotali))}${o.oreDaValidare > 0 ? '<br><small>+ ' + escapeHtml(formatOre(o.oreDaValidare)) + ' da confermare</small>' : ''}</td>
         </tr>`).join('');
+      const totAz = list.reduce((s, o) => s + (Number(o.oreAziendali != null ? o.oreAziendali : o.oreValidate) || 0), 0);
+      const totCt = list.reduce((s, o) => s + (Number(o.oreContoTerzi) || 0), 0);
+      const tot = totAz + totCt;
+      tableBody.innerHTML = rows + (mostraCt
+        ? `<tr><td colspan="2"><strong>Totale</strong></td><td style="text-align:right;"><strong>${escapeHtml(formatOre(totAz))}</strong></td><td style="text-align:right;"><strong>${escapeHtml(formatOre(totCt))}</strong></td><td style="text-align:right;"><strong>${escapeHtml(formatOre(tot))}</strong></td></tr>`
+        : '');
     }
   }
 
@@ -215,7 +244,9 @@ function renderTopOperai(top) {
         <div class="mano-operaio-card">
           <div class="title">${escapeHtml(o.nomeCompleto)}</div>
           <div class="meta">${escapeHtml(o.tipoDisplay)}</div>
-          <div class="tot">${escapeHtml(formatOre(o.oreValidate != null ? o.oreValidate : o.oreTotali))}${o.oreDaValidare > 0 ? '<br><small>+ ' + escapeHtml(formatOre(o.oreDaValidare)) + ' da confermare</small>' : ''}</div>
+          <div class="tot">${mostraCt
+            ? `${escapeHtml(formatOre(o.oreAziendali || 0))} aziendali · ${escapeHtml(formatOre(o.oreContoTerzi || 0))} conto terzi · ${escapeHtml(formatOre(o.oreTotali || 0))}`
+            : escapeHtml(formatOre(o.oreValidate != null ? o.oreValidate : o.oreTotali))}${o.oreDaValidare > 0 ? '<br><small>+ ' + escapeHtml(formatOre(o.oreDaValidare)) + ' da confermare</small>' : ''}</div>
         </div>`).join('');
     }
   }

@@ -821,7 +821,11 @@ async function compilaModuloTrattamento(row) {
     lavoroScheda,
     trattamento,
     superficieDefault(row),
-    listProdottiAnagrafica
+    listProdottiAnagrafica,
+    {
+      terreno: terreni.find((item) => item.id === row.terrenoId) || null,
+      movimenti: row.movimentiLavoro || []
+    }
   );
   scriviAcquaNelForm({
     acquaEttolitriPerEttaro: scheda.acquaEttolitriPerEttaro,

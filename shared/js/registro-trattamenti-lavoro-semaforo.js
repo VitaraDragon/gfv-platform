@@ -297,7 +297,8 @@ export async function aggiornaSemaforoPianificazione(ctx = {}) {
   }
   scriviNotaDaContesto(ctx);
   const terreno = (ctx.terreni || []).find((t) => t && t.id === (elMiscela('terreno')?.value || ctx.terrenoId));
-  const ettari = terreno && terreno.superficie != null ? Number(terreno.superficie) : null;
+  const { superficieComeScarico } = await import('./quantita-come-scarico.js');
+  const ettari = superficieComeScarico(ctx.lavoro || null, terreno);
   const miscela = componiMiscelaDalForm(Number.isFinite(ettari) ? ettari : null, ctx.attrezzo || null);
   const anagrafica = Array.isArray(ctx.prodotti) ? ctx.prodotti : [];
   const anagraficaDi = (riga) => anagrafica.find((prodotto) => prodotto && riga && prodotto.id === riga.prodottoId) || null;

@@ -10,6 +10,7 @@ import { etichettaTerrenoStorico } from '../../../shared/js/terreno-archivio.js'
 import { righePerColtura } from '../../../shared/js/registro-trattamenti-etichetta.js';
 import { colturaSchedaDaTerreno, colturaSchedaRegistro } from '../../../core/config/registro-trattamenti-specie.js';
 import { righeTrattamentoDaMiscela, tipoLavoroSembraConcimazione } from '../../../shared/js/registro-trattamenti.js';
+import { allineaQuantitaProdottiLettura } from '../../../shared/js/quantita-come-scarico.js';
 import { isLavoroEseguitoPerRegistro, isPadreChiusoSenzaLavoro, indiceMovimentiUscitaPerLavoro } from '../../../shared/js/riga-registro-da-lavoro.js';
 import { pulisciNoteDaIdTecnici } from '../../../shared/js/note-agricole.js';
 import { eLavoroContoTerzi } from '../../../shared/js/lavoro-conto-terzi.js';
@@ -484,7 +485,14 @@ export function aggregaRegistroUnico(input = {}) {
       tipoLavoro: nome,
       tipoRiga,
       lavoroNome: nomeLavoroDa(lavoro, att, fonte, record),
-      prodotti: prodottiDi(record),
+      prodotti: allineaQuantitaProdottiLettura(prodottiDi(record), {
+        lavoro: lavoro || att,
+        terreno,
+        movimenti: (lavoro && movimentiByLavoroId.get(String(lavoro.id)))
+          || (att && movimentiByLavoroId.get(String(att.id)))
+          || [],
+        superficieHa: superficiePerMiscela(lavoro || att || record, terreno)
+      }),
       colturaScheda: risolviColturaSchedaRiga(fonte, impianto, record, terreno, campagna),
       ...campiOperativi(record, lavoro || att),
       fase3: campiFase3(record, {
@@ -518,7 +526,7 @@ export function aggregaRegistroUnico(input = {}) {
     if (categoria !== 'trattamenti' && categoria !== 'concimazione') return;
     const chiave = `lavoro:${lavoro.id}`;
     if (!rivendica(chiave)) return;
-    const riga = rigaSenzaRecord('lavoro', lavoro, { terreniById, macchineById, personeById, patentini, campagneById, legami });
+    const riga = rigaSenzaRecord('lavoro', lavoro, { terreniById, macchineById, personeById, patentini, campagneById, legami, movimentiByLavoroId });
     riga.tipoRiga = categoria === 'concimazione' ? 'concimazione' : 'trattamento';
     righe.push(riga);
   });
@@ -530,7 +538,7 @@ export function aggregaRegistroUnico(input = {}) {
     if (categoria !== 'trattamenti' && categoria !== 'concimazione') return;
     const chiave = `attivita:${att.id}`;
     if (!rivendica(chiave)) return;
-    const riga = rigaSenzaRecord('attivita', att, { terreniById, macchineById, personeById, patentini, campagneById, legami });
+    const riga = rigaSenzaRecord('attivita', att, { terreniById, macchineById, personeById, patentini, campagneById, legami, movimentiByLavoroId });
     riga.tipoRiga = categoria === 'concimazione' ? 'concimazione' : 'trattamento';
     righe.push(riga);
   });
@@ -616,7 +624,14 @@ function rigaSenzaRecord(fonte, entity, ctx) {
     attivitaId: fonte === 'attivita' && entity.id ? String(entity.id) : null,
     tipoLavoro: nomeTipo(entity),
     lavoroNome: nomeLavoroDa(fonte === 'lavoro' ? entity : null, fonte === 'attivita' ? entity : null, fonte, entity),
-    prodotti: daMiscela.prodotti,
+    prodotti: allineaQuantitaProdottiLettura(daMiscela.prodotti, {
+      lavoro: entity,
+      terreno,
+      movimenti: ctx.movimentiByLavoroId && entity.id
+        ? (ctx.movimentiByLavoroId.get(String(entity.id)) || [])
+        : [],
+      superficieHa: superficiePerMiscela(entity, terreno)
+    }),
     colturaScheda,
     specieUsata: testo(entity.specieUsata) || colturaScheda,
     ...operativi,
