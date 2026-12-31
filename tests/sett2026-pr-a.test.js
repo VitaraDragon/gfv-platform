@@ -742,6 +742,332 @@ describe('punto 2 elenco trattamenti e concimazioni', () => {
   });
 });
 
+describe('correzione intervalli tra mesi diversi', () => {
+  const OGGI_31 = '2026-12-31';
+
+  it('dal 28 novembre al 3 dicembre tiene i giorni detti, anche di sabato e domenica', () => {
+    const frase = 'Quali trattamenti abbiamo fatto dal 28 novembre al 3 dicembre 2026?';
+    expect(parsePeriodoRiepilogo(frase, OGGI_31)).toMatchObject({
+      tipo: 'intervallo',
+      from: '2026-11-28',
+      to: '2026-12-03',
+    });
+    expect(periodoInterventiDaDomanda(frase, OGGI_31)).toEqual({
+      from: '2026-11-28',
+      to: '2026-12-03',
+    });
+    expect(periodoInterventiDaDomanda('Quali concimazioni abbiamo fatto dal 28 novembre al 3 dicembre 2026?', OGGI_31)).toEqual({
+      from: '2026-11-28',
+      to: '2026-12-03',
+    });
+  });
+
+  it('dal 28 dicembre al 3 gennaio passa all anno nuovo e tiene la domenica 3 gennaio', () => {
+    const frase = 'Quali trattamenti abbiamo fatto dal 28 dicembre al 3 gennaio?';
+    expect(parsePeriodoRiepilogo(frase, OGGI_31)).toMatchObject({
+      from: '2026-12-28',
+      to: '2027-01-03',
+    });
+    expect(periodoInterventiDaDomanda(frase, OGGI_31)).toEqual({
+      from: '2026-12-28',
+      to: '2027-01-03',
+    });
+    expect(periodoInterventiDaDomanda('Quali concimazioni abbiamo fatto dal 28 dicembre al 3 gennaio?', OGGI_31)).toEqual({
+      from: '2026-12-28',
+      to: '2027-01-03',
+    });
+  });
+
+  it('dal 28 novembre 2026 al 3 gennaio 2027 tiene entrambe le date', () => {
+    expect(periodoInterventiDaDomanda('dal 28 novembre 2026 al 3 gennaio 2027', OGGI_31)).toEqual({
+      from: '2026-11-28',
+      to: '2027-01-03',
+    });
+    expect(parsePeriodoRiepilogo('dal 28 novembre 2026 al 3 gennaio 2027', OGGI_31)).toMatchObject({
+      from: '2026-11-28',
+      to: '2027-01-03',
+    });
+  });
+
+  it('il contesto e la risposta rapida usano lo stesso intervallo, anche nel percorso tonyAsk/tonyAskStream', () => {
+    const fonti = fontiAzienda();
+    fonti.recordVigneto.push({
+      impianto: { id: 'v-albana', terrenoId: 't-albana' },
+      trattamento: {
+        id: 'sch-vigna-sabato',
+        lavoroId: 'lav-vigna-sabato',
+        data: '2026-11-28',
+        prodotti: [{ prodotto: 'ZOLFO BAGNABILE 80' }],
+      },
+    });
+    fonti.recordFrutteto.push({
+      impianto: { id: 'f-pesche', terrenoId: 't-pesche' },
+      trattamento: {
+        id: 'sch-pesche-dic2',
+        lavoroId: 'lav-pesche-dic2',
+        data: '2026-12-02',
+        prodotti: [{ prodotto: 'POLTIGLIA BORDOLESE' }],
+      },
+    });
+    fonti.recordSeminativo.push({
+      id: 'sch-conc-domenica',
+      lavoroId: 'lav-conc-domenica',
+      terrenoId: 't-grano',
+      data: '2027-01-03',
+      tipoTrattamento: 'fertilizzante',
+      prodotti: [{ prodotto: 'UREA 46%' }],
+    });
+    fonti.lavori.push(
+      {
+        id: 'lav-vigna-sabato',
+        stato: 'completato',
+        tipoLavoro: 'Trattamento Anticrittogamico Meccanico',
+        terrenoId: 't-albana',
+        dataInizio: '2026-11-28',
+      },
+      {
+        id: 'lav-pesche-dic2',
+        stato: 'completato',
+        tipoLavoro: 'Trattamento Anticrittogamico Meccanico',
+        terrenoId: 't-pesche',
+        dataInizio: '2026-12-02',
+      },
+      {
+        id: 'lav-conc-domenica',
+        stato: 'completato',
+        tipoLavoro: 'Concimazione minerale',
+        terrenoId: 't-grano',
+        dataInizio: '2027-01-03',
+      }
+    );
+    const fraseNov = 'Quali trattamenti abbiamo fatto dal 28 novembre al 3 dicembre 2026?';
+    const ctxNov = applicaMesiInterventiAlContesto(
+      {
+        trattamentiRiepilogo: buildTrattamentiRiepilogo(fonti),
+        concimazioniRiepilogo: buildConcimazioniRiepilogo(fonti),
+      },
+      fraseNov
+    );
+    expect(ctxNov.trattamentiRiepilogo.elenco.every((v) => v.data >= '2026-11-28' && v.data <= '2026-12-03')).toBe(true);
+    expect(ctxNov.trattamentiRiepilogo.elenco.some((v) => v.data === '2026-11-28')).toBe(true);
+    expect(ctxNov.trattamentiRiepilogo.elenco.some((v) => v.data === '2026-12-02')).toBe(true);
+    expect(ctxNov.trattamentiRiepilogo.elenco.some((v) => v.data === '2026-12-20')).toBe(false);
+    const hitNov = qr(fraseNov, ctxNov);
+    expect(hitNov.id).toBe('query_interventi_periodo');
+    expect(hitNov.text).toMatch(/28\/11\/2026/);
+    expect(hitNov.text).toMatch(/02\/12\/2026/);
+    expect(hitNov.text).toMatch(/Vigna Collina Albana/);
+    expect(hitNov.text).not.toMatch(/20\/12\/2026/);
+    expect(indexSrc).toContain('applicaMesiInterventiAlContesto');
+    expect(streamSrc).toContain('handleTonyAskRequest');
+
+    const fraseCapodanno = 'Quali concimazioni abbiamo fatto dal 28 dicembre al 3 gennaio?';
+    const ctxCapodanno = applicaMesiInterventiAlContesto(
+      {
+        trattamentiRiepilogo: buildTrattamentiRiepilogo(fonti),
+        concimazioniRiepilogo: buildConcimazioniRiepilogo(fonti),
+      },
+      fraseCapodanno
+    );
+    expect(ctxCapodanno.concimazioniRiepilogo.elenco.some((v) => v.data === '2027-01-03')).toBe(true);
+    expect(ctxCapodanno.concimazioniRiepilogo.elenco.every((v) => v.data >= '2026-12-28' && v.data <= '2027-01-03')).toBe(true);
+    const hitCapodanno = formatRispostaInterventiPeriodo(fraseCapodanno, ctxCapodanno);
+    expect(hitCapodanno).toMatch(/03\/01\/2027/);
+    expect(hitCapodanno).toMatch(/Campo Grande Grano/);
+    expect(hitCapodanno).not.toMatch(/trattament/i);
+  });
+
+  it('i periodi gia corretti restano: stesso mese, giorno singolo, date numeriche, mese intero, estate', () => {
+    expect(periodoInterventiDaDomanda('dal 28 al 31 dicembre 2026', OGGI_31)).toEqual({
+      from: '2026-12-28',
+      to: '2026-12-31',
+    });
+    expect(periodoInterventiDaDomanda('il 29 dicembre 2026', OGGI_31)).toEqual({
+      from: '2026-12-29',
+      to: '2026-12-29',
+    });
+    expect(periodoInterventiDaDomanda('dal 28/12 al 31/12/2026', OGGI_31)).toEqual({
+      from: '2026-12-28',
+      to: '2026-12-31',
+    });
+    expect(periodoInterventiDaDomanda('dicembre 2026', OGGI_31)).toEqual({
+      from: '2026-12-01',
+      to: '2026-12-31',
+    });
+    expect(periodoInterventiDaDomanda('tra luglio e settembre 2026', OGGI_31)).toEqual({
+      from: '2026-07-01',
+      to: '2026-09-30',
+    });
+    expect(periodoInterventiDaDomanda('Quali trattamenti abbiamo fatto dal 26 al 28 dicembre 2026?', OGGI_31)).toEqual({
+      from: '2026-12-26',
+      to: '2026-12-28',
+    });
+  });
+});
+
+describe('correzione filtri risposta rapida interventi', () => {
+  function aziendaFiltri() {
+    const fonti = fontiAzienda();
+    fonti.terreni = [
+      { id: 't-albana', nome: 'Vigna Collina Albana', coltura: 'Albana', coltura_categoria: 'Vite' },
+      { id: 't-orto-sud', nome: 'Orto Sud Pomodori', coltura: 'Pomodoro', coltura_categoria: 'Orticole' },
+      { id: 't-pesche', nome: 'Frutteto Ovest Pesche', coltura: 'Pesche', coltura_categoria: 'Frutteto' },
+      { id: 't-grano', nome: 'Campo Grande Grano', coltura: 'Grano', coltura_categoria: 'Seminativo' },
+      { id: 't-vigna-est', nome: 'Vigna Est Trebbiano', coltura: 'Trebbiano', coltura_categoria: 'Vite' },
+      { id: 't-orto-nord', nome: 'Orto Nord Zucchine', coltura: 'Zucchine', coltura_categoria: 'Orticole' },
+      { id: 't-mais', nome: 'Campo Sud Mais', coltura: 'Mais', coltura_categoria: 'Seminativo' },
+    ];
+    fonti.terreniClienti = [{ id: 'tc-pot', nome: 'Vigna Cliente', clienteId: 'cli-1', coltura: 'Sangiovese' }];
+    fonti.recordVigneto.push({
+      impianto: { id: 'v-cli', terrenoId: 'tc-pot' },
+      trattamento: {
+        id: 'sch-cli-dic',
+        lavoroId: 'lav-cli-dic',
+        data: '2026-12-27',
+        prodotti: [{ prodotto: 'ZOLFO BAGNABILE 80' }],
+      },
+    });
+    fonti.recordSeminativo.push({
+      id: 'sch-conc-cli-dic',
+      lavoroId: 'lav-conc-cli-dic',
+      terrenoId: 'tc-pot',
+      data: '2026-12-27',
+      tipoTrattamento: 'fertilizzante',
+      prodotti: [{ prodotto: 'NITRATO AMMONICO 27%' }],
+    });
+    fonti.lavori.push(
+      {
+        id: 'lav-cli-dic',
+        stato: 'completato',
+        tipoLavoro: 'Trattamento Anticrittogamico Meccanico',
+        terrenoId: 'tc-pot',
+        clienteId: 'cli-1',
+        dataInizio: '2026-12-27',
+      },
+      {
+        id: 'lav-conc-cli-dic',
+        stato: 'completato',
+        tipoLavoro: 'Concimazione minerale',
+        terrenoId: 'tc-pot',
+        clienteId: 'cli-1',
+        dataInizio: '2026-12-27',
+      }
+    );
+    return {
+      terreni: fonti.terreni,
+      terreniClienti: fonti.terreniClienti,
+      colture: [
+        { id: 'c-albana', nome: 'Albana' },
+        { id: 'c-pesche', nome: 'Pesche' },
+        { id: 'c-grano', nome: 'Grano' },
+        { id: 'c-pomo', nome: 'Pomodoro' },
+      ],
+      trattamentiRiepilogo: buildTrattamentiRiepilogo(fonti),
+      concimazioniRiepilogo: buildConcimazioniRiepilogo(fonti),
+    };
+  }
+
+  it('sulla Vigna Collina Albana elenca solo quel campo, non le pesche ne i clienti', () => {
+    const azienda = aziendaFiltri();
+    const frase = 'Quali trattamenti abbiamo fatto sulla Vigna Collina Albana in dicembre 2026?';
+    const ctx = applicaMesiInterventiAlContesto(azienda, frase);
+    const hit = qr(frase, ctx);
+    expect(hit.id).toBe('query_interventi_periodo');
+    expect(hit.text).toMatch(/Vigna Collina Albana/);
+    expect(hit.text).not.toMatch(/Frutteto Ovest Pesche/);
+    expect(hit.text).not.toMatch(/Orto Sud Pomodori/);
+    expect(hit.text).not.toMatch(/Vigna Cliente/);
+    expect(hit.text).not.toMatch(/campi dei clienti/);
+  });
+
+  it('sui campi dei clienti risponde solo con le concimazioni dei clienti', () => {
+    const azienda = aziendaFiltri();
+    const frase = 'Quali concimazioni abbiamo fatto in dicembre 2026 sui campi dei clienti?';
+    const ctx = applicaMesiInterventiAlContesto(azienda, frase);
+    const hit = qr(frase, ctx);
+    expect(hit.id).toBe('query_interventi_periodo');
+    expect(hit.text).toMatch(/Vigna Cliente/);
+    expect(hit.text).toMatch(/NITRATO AMMONICO/);
+    expect(hit.text).not.toMatch(/Campo Grande Grano/);
+    expect(hit.text).not.toMatch(/UREA 46%/);
+    expect(hit.text).not.toMatch(/KARATE|POLTIGLIA|ZOLFO/);
+  });
+
+  it('coltura, prodotto e campo cliente restano filtrati su tutte le colture', () => {
+    const azienda = aziendaFiltri();
+    const pesche = qr(
+      'Quali trattamenti abbiamo fatto sulle pesche in dicembre 2026?',
+      applicaMesiInterventiAlContesto(azienda, 'Quali trattamenti abbiamo fatto sulle pesche in dicembre 2026?')
+    );
+    expect(pesche.text).toMatch(/Frutteto Ovest Pesche/);
+    expect(pesche.text).not.toMatch(/Vigna Collina Albana/);
+
+    const grano = qr(
+      'Quali concimazioni abbiamo fatto sul grano in dicembre 2026?',
+      applicaMesiInterventiAlContesto(azienda, 'Quali concimazioni abbiamo fatto sul grano in dicembre 2026?')
+    );
+    expect(grano.text).toMatch(/Campo Grande Grano/);
+    expect(grano.text).not.toMatch(/Vigna Cliente/);
+
+    const pomodori = qr(
+      'Quali trattamenti abbiamo fatto sui pomodori in dicembre 2026?',
+      applicaMesiInterventiAlContesto(azienda, 'Quali trattamenti abbiamo fatto sui pomodori in dicembre 2026?')
+    );
+    expect(pomodori.text).toMatch(/Orto Sud Pomodori/);
+    expect(pomodori.text).not.toMatch(/Frutteto Ovest Pesche/);
+
+    const karate = qr(
+      'Quali trattamenti abbiamo fatto con il KARATE in dicembre 2026?',
+      applicaMesiInterventiAlContesto(azienda, 'Quali trattamenti abbiamo fatto con il KARATE in dicembre 2026?')
+    );
+    expect(karate.text).toMatch(/KARATE ZEON/);
+    expect(karate.text).not.toMatch(/POLTIGLIA BORDOLESE/);
+    expect(karate.text).not.toMatch(/ZOLFO BAGNABILE/);
+
+    const cliente = qr(
+      'Quali trattamenti abbiamo fatto sulla Vigna Cliente in dicembre 2026?',
+      applicaMesiInterventiAlContesto(azienda, 'Quali trattamenti abbiamo fatto sulla Vigna Cliente in dicembre 2026?')
+    );
+    expect(cliente.text).toMatch(/Vigna Cliente/);
+    expect(cliente.text).not.toMatch(/Vigna Collina Albana/);
+  });
+
+  it('domande composte, operaio o campo sconosciuto tornano al percorso normale', () => {
+    const azienda = aziendaFiltri();
+    const ctx = applicaMesiInterventiAlContesto(azienda, 'Quali trattamenti abbiamo fatto in dicembre 2026?');
+    expect(formatRispostaInterventiPeriodo('Quali trattamenti abbiamo fatto in dicembre 2026 e che tempo fara?', ctx)).toBe(null);
+    expect(qr('Quali trattamenti abbiamo fatto in dicembre 2026 e che tempo fara?', ctx)?.id).not.toBe(
+      'query_interventi_periodo'
+    );
+    expect(formatRispostaInterventiPeriodo('Quali trattamenti ha fatto l operaio in dicembre 2026?', ctx)).toBe(null);
+    expect(formatRispostaInterventiPeriodo('Quali trattamenti abbiamo fatto sul Podere Fantasma in dicembre 2026?', ctx)).toBe(null);
+  });
+
+  it('le domande generali sul periodo restano complete e vicine invariate', () => {
+    const ctx = contestoDomanda('Quali trattamenti abbiamo fatto in dicembre 2026?');
+    const hit = qr('Quali trattamenti abbiamo fatto in dicembre 2026?', ctx);
+    expect(hit.id).toBe('query_interventi_periodo');
+    expect(hit.text).toMatch(/Vigna Collina Albana/);
+    expect(hit.text).toMatch(/Frutteto Ovest Pesche/);
+    expect(hit.text).toMatch(/Orto Sud Pomodori/);
+    expect(hit.text).not.toMatch(/concimazion/i);
+
+    const generale = qr(DOMANDA_DIC, contestoDomanda(DOMANDA_DIC));
+    expect(generale.text).toMatch(/4 trattamenti/);
+    expect(generale.text).toMatch(/2 concimazioni/);
+
+    const senzaModuloTratt = ['tony', 'vigneto', 'seminativo'];
+    const conc = qr(
+      'Quali concimazioni abbiamo fatto dal 28 al 31 dicembre 2026?',
+      contestoDomanda('Quali concimazioni abbiamo fatto dal 28 al 31 dicembre 2026?', senzaModuloTratt),
+      senzaModuloTratt
+    );
+    expect(conc.id).toBe('query_interventi_periodo');
+    expect(conc.text).toMatch(/2 concimazioni/);
+    expect(conc.text).not.toMatch(/KARATE|POLTIGLIA|ZOLFO/);
+  });
+});
+
 describe('punto 3 giacenze quanta urea e gasolio', () => {
   const prodotti = [
     { id: 'u1', nome: 'UREA 46%', giacenza: 158.699, unitaMisura: 'kg', attivo: true },
