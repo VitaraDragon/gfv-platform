@@ -1238,7 +1238,21 @@ function syncMiscelaCampo() {
     void mostraMiscelaCampo(host, miscela, (key, params) => t(key, linguaCorrente(), params), { tipoLavoro });
 }
 
+let lastEmbedWorkId = '';
+
 function syncLavoroOperativoEmbeds() {
+    const workId = selectedWork && selectedWork.id ? String(selectedWork.id) : '';
+    if (workId !== lastEmbedWorkId) {
+        nascondiSovrapposizioneOre();
+        const pienoStatusEl = document.getElementById('pieno-status');
+        if (pienoStatusEl) pienoStatusEl.textContent = '';
+        const mezziBoxEl = document.getElementById('mezzi-lavoro-campo');
+        if (mezziBoxEl) {
+            mezziBoxEl.hidden = true;
+            mezziBoxEl.innerHTML = '';
+        }
+        lastEmbedWorkId = workId;
+    }
     syncLavoroNoteBanner();
     syncMiscelaCampo();
     syncMezziLavoroCampo({

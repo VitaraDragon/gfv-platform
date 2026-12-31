@@ -63,6 +63,53 @@ export function applyRegistroLavoriLinks(root, hasManodopera) {
 }
 
 /**
+ * Clic sui link registro prima che i moduli siano noti: aspetta la stessa lettura
+ * e poi apre la destinazione già scritta da applyRegistroLavoriLinks.
+ * Dopo il caricamento il clic resta quello nativo del link.
+ * @param {ParentNode|Document|null|undefined} root
+ * @param {Promise<boolean>|boolean} moduliPromise
+ * @returns {Promise<boolean>}
+ */
+export function collegaClickRegistroLavoriInAttesa(root, moduliPromise) {
+  let pronto = false;
+  const pending = Promise.resolve(moduliPromise).then((hasManodopera) => {
+    applyRegistroLavoriLinks(root, !!hasManodopera);
+    pronto = true;
+    return !!hasManodopera;
+  }).catch(() => {
+    applyRegistroLavoriLinks(root, false);
+    pronto = true;
+    return false;
+  });
+
+  if (!root || typeof root.addEventListener !== 'function') {
+    return pending;
+  }
+
+  root.addEventListener('click', (event) => {
+    if (pronto) return;
+    const target = event.target;
+    const el = target && typeof target.closest === 'function'
+      ? target.closest('[data-gfv-registro]')
+      : null;
+    if (!el) return;
+    if (typeof root.contains === 'function' && !root.contains(el) && root !== el) {
+      return;
+    }
+    event.preventDefault();
+    pending.then(() => {
+      if (el.hidden) return;
+      const href = el.getAttribute('href');
+      if (!href) return;
+      const view = root.defaultView || (typeof window !== 'undefined' ? window : null);
+      if (view && view.location) view.location.href = href;
+    });
+  });
+
+  return pending;
+}
+
+/**
  * «Registra nel diario» vs «Nuovo lavoro» (seminativo e pagine simili).
  * @param {ParentNode|null|undefined} root
  * @param {boolean} hasManodopera
