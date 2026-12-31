@@ -23,6 +23,7 @@ const {
   tonyWantsElencoLavoriSospesi,
   formatElencoLavoriSospesiReply,
 } = require("./tony-riepilogo-lavori-ore-giorno");
+const { formatRispostaInterventiPeriodo } = require("./tony-trattamenti-perimetri-context");
 
 function normalizeItTony(s) {
   return String(s || "")
@@ -424,6 +425,18 @@ const QUICK_REPLY_MAP = [
       if (isDomandaSottoScorta(message) && !isDomandaGiacenze(message, prodotti)) return null;
       if (!isDomandaGiacenze(message, prodotti)) return null;
       return formatGiacenzeProdottiReply(message, prodotti, a);
+    },
+  },
+  {
+    id: "query_interventi_periodo",
+    keywords: [
+      /\b(che|quali|quanti|quante|elenco|elenca)\b.{0,90}\b(trattament|concimaz)/i,
+      /\b(trattament|concimaz)\w*.{0,90}\b(fatto|fatti|fatta|fatte|abbiamo)/i,
+    ],
+    tierRequired: "T3",
+    domains: ["trattamenti"],
+    execute(ctx, message) {
+      return formatRispostaInterventiPeriodo(message, (ctx && ctx.azienda) || {});
     },
   },
   {

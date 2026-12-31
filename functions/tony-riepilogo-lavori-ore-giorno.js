@@ -229,8 +229,26 @@ function chiudiPassaggioAnno(from, to, annoFineEsplicito) {
   return String(Number(String(to).slice(0, 4)) + 1) + String(to).slice(4);
 }
 
+const MESI_NOME_RE = "gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre";
+const RE_INTERVALLO_STESSO_MESE = new RegExp(
+  "\\b(?:dal|da|tra(?:\\s+il)?|fra(?:\\s+il)?)\\s+(\\d{1,2})\\s+(?:al|a|e(?:\\s+il)?)\\s+(\\d{1,2})\\s+(" +
+    MESI_NOME_RE +
+    ")(?:\\s+(\\d{4}))?\\b"
+);
+
+function intervalloStessoMeseDaMatch(match, oggi) {
+  const yy = match[4] || String(oggi || "").slice(0, 4);
+  const mm = MESI_IT[match[3]];
+  if (!yy || !mm) return null;
+  const from = isoGiornoMese(match[1], mm, yy);
+  const to = isoGiornoMese(match[2], mm, yy);
+  return periodoConEtichetta("intervallo", from, to, "Nel periodo");
+}
+
 function parseIntervalloPeriodo(m, oggi) {
-  const mesi = "gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre";
+  m = normalizeIntentMsg(m);
+  oggi = String(oggi || oggiIsoRoma());
+  const mesi = MESI_NOME_RE;
   const dalAl = m.match(/\bdal\s+(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\s+al\s+(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/);
   if (dalAl) {
     const y1 = annoIntervallo(dalAl[3], oggi.slice(0, 4));
@@ -239,6 +257,8 @@ function parseIntervalloPeriodo(m, oggi) {
     const to = chiudiPassaggioAnno(from, isoGiornoMese(dalAl[4], dalAl[5], y2), !!dalAl[6]);
     return periodoConEtichetta("intervallo", from, to, "Nel periodo");
   }
+  const stessoMese = m.match(RE_INTERVALLO_STESSO_MESE);
+  if (stessoMese) return intervalloStessoMeseDaMatch(stessoMese, oggi);
   const named = m.match(
     new RegExp(
       "\\b(?:dal|tra(?:\\s+il)?)\\s+(\\d{1,2})\\s+(" +
@@ -410,6 +430,7 @@ function parsePeriodiRiepilogo(msg, oggiIso) {
     ),
     (match) => intervalloDaMatchNominato(match, oggi)
   );
+  take(RE_INTERVALLO_STESSO_MESE, (match) => intervalloStessoMeseDaMatch(match, oggi));
   take(
     new RegExp(
       "\\b(?:da(?:l)?(?:\\s+mese\\s+di)?|dal\\s+mese\\s+di)\\s+(" +
@@ -1153,6 +1174,7 @@ module.exports = {
   unisciOreOperaiEAttivita,
   parsePeriodoRiepilogo,
   parsePeriodiRiepilogo,
+  parseIntervalloPeriodo,
   applicaPeriodoRiepilogoAlContesto,
 };
 
