@@ -26,9 +26,9 @@ import {
   righeSenzaCampiVuoti,
   trattamentoHaSoloRigaVuota,
   rigaDelFiltroImpianto,
-  superficieRealeLavoro,
   arrotonda
 } from '../../../shared/js/registro-trattamenti.js';
+import { superficieComeScarico } from '../../../shared/js/quantita-come-scarico.js';
 import { noteTrattamentoConMiscelaLavoro } from '../../../shared/js/miscela-conferma-operaio.js';
 import { creaRecordFitosanitarioDaLavoroConsentito } from '../../../shared/js/modulo-trattamenti-gate.js';
 import { macchinePrefillDaLavoro } from '../../../shared/js/trattamenti-form-supporto.js';
@@ -953,7 +953,7 @@ export async function createTrattamentoFromLavoro(lavoroId, options = {}) {
     if (esistente) return esistente.id;
     const dataTrattamento = lavoro.dataInizio instanceof Date ? lavoro.dataInizio : (lavoro.dataInizio?.toDate ? lavoro.dataInizio.toDate() : new Date());
     const operatore = lavoro.caposquadraId || lavoro.operaioId || null;
-    const superficiePiena = superficieRealeLavoro(lavoro, terreno);
+    const superficiePiena = superficieComeScarico(lavoro, terreno);
     const superficieTrattata = arrotonda(superficiePiena, 2);
     const trattamentoData = {
       vignetoId: vigneto.id,
@@ -1057,7 +1057,7 @@ export async function syncTrattamentoFromLavoro(lavoroId) {
     const operatore = lavoro.caposquadraId || lavoro.operaioId || null;
     const { getTerreno } = await import('../../../core/services/terreni-service.js');
     const terreno = await getTerreno(lavoro.terrenoId);
-    const superficiePiena = superficieRealeLavoro(lavoro, terreno);
+    const superficiePiena = superficieComeScarico(lavoro, terreno);
     const superficieTrattata = arrotonda(superficiePiena, 2);
     const dataTrattamento = lavoro.dataInizio instanceof Date ? lavoro.dataInizio : (lavoro.dataInizio?.toDate ? lavoro.dataInizio.toDate() : new Date());
     const updates = { data: dataTrattamento, operatore };

@@ -20,6 +20,7 @@ import {
     notificaSezioneMiscelaSeVisibile
 } from '../../../shared/js/registro-trattamenti-lavoro.js';
 import { htmlRiepilogoMiscela } from '../../../shared/js/riepilogo-miscela.js';
+import { miscelaConQuantitaComeScarico } from '../../../shared/js/quantita-come-scarico.js';
 
 import {
     dateLikeToIsoDateString,
@@ -2978,9 +2979,13 @@ let isLoadingOverview = false;
  * @param {Function} escapeHtml
  * @returns {string}
  */
-export function htmlMiscelaPrevistaDettaglio(lavoro, escapeHtml) {
+export function htmlMiscelaPrevistaDettaglio(lavoro, escapeHtml, terreno) {
     const miscela = lavoro && lavoro.miscelaPrevista;
-    const html = htmlRiepilogoMiscela(miscela);
+    const html = htmlRiepilogoMiscela(miscelaConQuantitaComeScarico(miscela, {
+        lavoro,
+        terreno: terreno || (lavoro && lavoro.terreno) || null,
+        movimenti: (lavoro && lavoro.movimentiLavoro) || []
+    }));
     if (!html) return '';
     return `<div style="margin-top: 20px;"><strong>Miscela prevista</strong>${html}</div>`;
 }
@@ -3167,7 +3172,7 @@ export async function loadDettaglioOverview(
             </div>
             
             ${pulisciNoteDaIdTecnici(lavoro.note) ? `<div style="margin-top: 20px; white-space: pre-line;"><strong>Note:</strong><br>${escapeHtml(pulisciNoteDaIdTecnici(lavoro.note))}</div>` : ''}
-            ${htmlMiscelaPrevistaDettaglio(lavoro, escapeHtml)}
+            ${htmlMiscelaPrevistaDettaglio(lavoro, escapeHtml, terreno)}
             ${lavoro.prodottiUsatiTesto ? `<div style="margin-top: 20px;"><strong>Prodotti usati:</strong><br>${escapeHtml(lavoro.prodottiUsatiTesto)}</div>` : ''}
             ${calcolatoreVmHtml}
             

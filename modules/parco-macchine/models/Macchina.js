@@ -134,6 +134,9 @@ export class Macchina extends Base {
     this.costoOra = data.costoOra !== undefined ? parseFloat(data.costoOra) : null;
     // Storico tariffe: [{ costoOra, validoDal }] — validoDal null = da sempre
     this.storicoCostoOra = Array.isArray(data.storicoCostoOra) ? data.storicoCostoOra : null;
+    this.costoOraComprendeCarburante = data.costoOraComprendeCarburante === true
+      ? true
+      : (data.costoOraComprendeCarburante === false ? false : null);
     
     // Campi specifici TRATTORE
     this.cavalli = data.cavalli !== undefined ? parseFloat(data.cavalli) : null;

@@ -1596,7 +1596,8 @@
                 hasReportModule: moduliAttivi.report,
                 hrefReport: (href) => hrefWithPeriodo(href, periodoBinder.statoPerLink()),
                 chartState: statisticheState,
-                updateChartState: updateState
+                updateChartState: updateState,
+                mostraOreContoTerzi: !!moduliAttivi.contoTerzi
             };
             const jobs = [];
             if (moduliAttivi.manodopera) {

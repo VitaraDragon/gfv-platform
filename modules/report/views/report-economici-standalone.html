@@ -946,7 +946,7 @@
       detailTitle.textContent = `${row.terrenoNome} · ${row.coltura}`;
       detailSub.textContent = titleBit;
 
-      const sum = sumVociImporti(voci);
+      const sum = sumVociImporti((voci || []).filter((v) => !v || !v.informativo));
       let expected = null;
       if (categoria === 'manodopera') expected = row.costoManodopera;
       else if (categoria === 'macchine') expected = row.costoMacchine;
