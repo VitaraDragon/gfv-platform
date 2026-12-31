@@ -1,4 +1,19 @@
-import { describe, test, expect } from 'vitest';
+import { describe, test, expect, vi } from 'vitest';
+
+vi.mock('../../core/services/firebase-service.js', () => ({
+  getCollectionData: vi.fn(),
+  getDocumentData: vi.fn(),
+  updateDocument: vi.fn()
+}));
+
+vi.mock('../../core/services/tenant-service.js', () => ({
+  getCurrentTenantId: vi.fn(() => 'tenant-1')
+}));
+
+vi.mock('../../core/services/terreni-service.js', () => ({
+  getTerreno: vi.fn()
+}));
+
 import {
   zoneLavorateToVendemmiate,
   deriveAnnoStagioneFromLavoro,

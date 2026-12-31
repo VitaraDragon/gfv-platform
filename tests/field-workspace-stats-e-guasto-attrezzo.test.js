@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 const workspace = readFileSync('core/mobile/js/field-workspace-controller.js', 'utf8');
 const segnalazione = readFileSync('core/admin/segnalazione-guasti-standalone.html', 'utf8');
 const gestione = readFileSync('core/admin/gestione-guasti-standalone.html', 'utf8');
+const mezzoGuasto = readFileSync('core/services/guasto-ripristino.js', 'utf8');
 
 describe('workspace Statistiche e guasto solo attrezzo', () => {
   it('osserva la slide Statistiche e ricarica il riquadro dopo il riordino', () => {
@@ -25,7 +26,9 @@ describe('workspace Statistiche e guasto solo attrezzo', () => {
   });
 
   it('in elenco, senza macchina, mostra il nome dell\'attrezzo', () => {
-    expect(gestione).toContain('guasto.attrezzoId');
-    expect(gestione).toContain('Attrezzo non trovato');
+    expect(gestione).toContain('formatMezzoGuasto');
+    expect(gestione).toContain("componente === 'attrezzo'");
+    expect(mezzoGuasto).toContain('guasto.attrezzoId');
+    expect(mezzoGuasto).toContain("if (comp === 'attrezzo') return nomeAttrezzo || '—'");
   });
 });

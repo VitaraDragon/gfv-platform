@@ -1,4 +1,14 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
+
+vi.mock('../core/services/firebase-service.js', () => ({
+  getCollectionData: vi.fn()
+}));
+
+vi.mock('../core/services/tenant-service.js', () => ({
+  getCurrentTenantId: vi.fn(() => 'tenant-1'),
+  getCurrentTenant: vi.fn()
+}));
+
 import {
   normalizeSubscriptionPlanId,
   getPlanOperationalLimits

@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  */
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
     updateDoc: vi.fn(async () => {}),
@@ -198,6 +198,11 @@ describe('gestione lavori — modale, trattore, Salva', () => {
         mocks.updateDoc.mockClear();
         mocks.addDoc.mockClear();
         mocks.showStandaloneAlert.mockClear();
+    });
+
+    afterEach(async () => {
+        closeLavoroModal({ currentLavoroId: null }, () => {});
+        await new Promise((resolve) => setTimeout(resolve, 400));
     });
 
     it('openCreaModal: i required visibili non sono disabled, quelli nascosti sì', async () => {

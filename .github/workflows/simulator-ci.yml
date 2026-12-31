@@ -21,37 +21,18 @@ on:
       - 'scripts/**'
       - 'playwright.config.js'
       - 'vitest.config.js'
+      - 'vitest.emulator.config.js'
       - 'firebase.json'
       - '.firebaserc'
+      - 'firestore.rules'
+      - 'storage.rules'
+      - 'firestore.indexes.json'
       - 'package.json'
       - 'package-lock.json'
       - 'eslint.config.js'
       - '.github/workflows/simulator-ci.yml'
   pull_request:
-    paths:
-      # Controlli veloci sul codice servito al browser.
-      # Gli E2E non girano qui: 84 spec Playwright e il mock Tony stanno in npm run test:promote.
-      # (prima i job citavano «71 spec» e «16 scenari», numeri superati)
-      - 'core/**'
-      - 'modules/**'
-      - 'shared/**'
-      - 'index.html'
-      - 'service-worker.js'
-      - 'sw-strategy.js'
-      - 'manifest.json'
-      - 'functions/**'
-      - 'landing/**'
-      - 'simulator/**'
-      - 'tests/**'
-      - 'scripts/**'
-      - 'playwright.config.js'
-      - 'vitest.config.js'
-      - 'firebase.json'
-      - '.firebaserc'
-      - 'package.json'
-      - 'package-lock.json'
-      - 'eslint.config.js'
-      - '.github/workflows/simulator-ci.yml'
+    branches: [main, develop]
   workflow_dispatch:
   # schedule spento: riattivare quando il seed lab-trimestre-full sarà sistemato
   # schedule:
@@ -96,6 +77,34 @@ jobs:
 
       - name: Import relativi (core/, modules/, shared/) + handler functions/index.js
         run: npx vitest run tests/relative-imports-resolve.test.js tests/functions-index-handlers-defined.test.js tests/auth-form-query-guard.test.js tests/sede-map-init-order.test.js tests/versioned-imports-consistency.test.js tests/app-update.test.js tests/gestione-lavori-statistiche-card.test.js tests/published-no-node-modules.test.js tests/moduli-identificatori-definiti.test.js tests/registro-trattamenti.test.js tests/registro-trattamenti-csv.test.js tests/registro-trattamenti-etichetta.test.js tests/registro-trattamenti-conformita.test.js tests/registro-trattamenti-semaforo-form.test.js tests/semaforo-pianificazione.test.js tests/semaforo-pianificazione-dom.test.js tests/nessun-sian-in-produzione.test.js tests/script-sintassi-pagine.test.js
+
+  vitest-suite:
+    name: vitest suite (senza emulatori)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install functions dependencies
+        run: npm ci
+        working-directory: functions
+
+      - name: Generate Tony config JSON
+        run: node functions/scripts/generate-tony-configs.js
+
+      - name: Suite Vitest senza emulatori
+        run: npm run test:run
 
   pwa-cache-id-guard:
     name: SW_CACHE_BUILD_ID se la PR cambia il sito

@@ -43,7 +43,7 @@ describe('Hub Seminativo — panoramica di campagna', () => {
     expect(p.ettari).toBe(3.04);
     expect(p.semine).toBe(2);
     expect(p.raccolte).toBe(1);
-    expect(testoPanoramicaHub(p)).toContain('1 campagna aperta, 3.04 ha, 2 semine, 1 raccolta');
+    expect(testoPanoramicaHub(p)).toContain('1 campagna aperta, 3,04 ha, 2 semine, 1 raccolta');
     expect(testoPanoramicaHub(p)).toContain('piano colturale');
   });
 

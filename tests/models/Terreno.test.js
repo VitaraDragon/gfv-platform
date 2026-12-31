@@ -3,7 +3,26 @@
  * Verifica validazione, conversione Firestore, metodi helper
  */
 
-import { describe, test, expect } from 'vitest';
+import { describe, test, expect, vi } from 'vitest';
+
+vi.mock('../../core/services/firebase-service.js', () => ({
+  timestampToDate: (timestamp) => {
+    if (!timestamp) return null;
+    if (timestamp.toDate) return timestamp.toDate();
+    if (timestamp.seconds) return new Date(timestamp.seconds * 1000);
+    return new Date(timestamp);
+  },
+  dateToTimestamp: (date) => {
+    if (!date) return null;
+    const d = date instanceof Date ? date : new Date(date);
+    return {
+      seconds: Math.floor(d.getTime() / 1000),
+      nanoseconds: 0,
+      toDate: () => d
+    };
+  }
+}));
+
 import { Terreno } from '../../core/models/Terreno.js';
 
 describe('Terreno Model', () => {
