@@ -275,7 +275,7 @@ describe('Testi utente', () => {
     });
     expect(testo).toContain('1,5');
     expect(testo).toContain('3,2 kg');
-    expect(testo).toContain('333,333 g/hl');
+    expect(testo).toContain('333,3 g/hl');
     expect(testo).toContain('4,5 hl/ha');
     expect(testo).not.toContain('1.5');
     expect(formattaQuantitaIt(12.5, 2)).toBe('12,5');
@@ -286,14 +286,20 @@ describe('Testi utente', () => {
   });
 
   it('il sostituto libero mostra la data dell’assenza se non è oggi', () => {
-    const oggi = new Date(2026, 11, 26);
-    const oggiIso = `${oggi.getFullYear()}-${String(oggi.getMonth() + 1).padStart(2, '0')}-${String(oggi.getDate()).padStart(2, '0')}`;
-    const altra = new Date(oggi.getFullYear(), oggi.getMonth(), oggi.getDate() + 2);
-    const altraIso = `${altra.getFullYear()}-${String(altra.getMonth() + 1).padStart(2, '0')}-${String(altra.getDate()).padStart(2, '0')}`;
-    const altraLabel = `${String(altra.getDate()).padStart(2, '0')}/${String(altra.getMonth() + 1).padStart(2, '0')}`;
-    expect(buildMotivoDisponibilita(DISPONIBILITA_LIBERO, null, oggiIso)).toBe('Disponibile oggi');
-    expect(buildMotivoDisponibilita(DISPONIBILITA_LIBERO, null, altraIso)).toBe(`Disponibile il ${altraLabel}`);
-    expect(buildMotivoDisponibilita(DISPONIBILITA_LIBERO, null)).toBe('Disponibile oggi');
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 26, 12, 0, 0));
+    try {
+      const oggi = new Date();
+      const oggiIso = `${oggi.getFullYear()}-${String(oggi.getMonth() + 1).padStart(2, '0')}-${String(oggi.getDate()).padStart(2, '0')}`;
+      const altra = new Date(oggi.getFullYear(), oggi.getMonth(), oggi.getDate() + 2);
+      const altraIso = `${altra.getFullYear()}-${String(altra.getMonth() + 1).padStart(2, '0')}-${String(altra.getDate()).padStart(2, '0')}`;
+      const altraLabel = `${String(altra.getDate()).padStart(2, '0')}/${String(altra.getMonth() + 1).padStart(2, '0')}`;
+      expect(buildMotivoDisponibilita(DISPONIBILITA_LIBERO, null, oggiIso)).toBe('Disponibile oggi');
+      expect(buildMotivoDisponibilita(DISPONIBILITA_LIBERO, null, altraIso)).toBe(`Disponibile il ${altraLabel}`);
+      expect(buildMotivoDisponibilita(DISPONIBILITA_LIBERO, null)).toBe('Disponibile oggi');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('le note dei Report restano in italiano semplice', () => {

@@ -107,7 +107,7 @@ describe('assenze-banner-logic', () => {
     });
 
     it('il messaggio d\'errore è quello deciso', () => {
-        expect(MSG_STANDBY_NON_VERIFICATO).toBe('Non riesco a controllare i lavori in standby, riprova.');
+        expect(MSG_STANDBY_NON_VERIFICATO).toBe('Non riesco a controllare i lavori sospesi per assenza, riprova.');
     });
 });
 

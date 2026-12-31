@@ -5037,9 +5037,11 @@ const {
 } = require("./notification-dispatch");
 
 const { handleRegistraPienoCampo } = require("./registra-pieno-campo");
+// Gestore avvolto: onCall v2 chiama handler(request, response); il secondo argomento
+// NON è deps (handleRegistraPienoCampo(request, deps) lo userebbe al posto del fallback).
 exports.registraPienoCampo = onCall(
   { region: "europe-west1" },
-  handleRegistraPienoCampo
+  (request) => handleRegistraPienoCampo(request)
 );
 
 const { handleLeggiSchedaRegistroTrattamento } = require("./registro-trattamenti-scheda");

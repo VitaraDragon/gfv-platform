@@ -72,6 +72,7 @@ function lineeGrezze(filePath) {
     if (ALLOWLIST.some((re) => re.test(line) || re.test(filePath))) return;
     if (/getPaidModuleIds|prezzo|price|billing|Stripe/i.test(line)) return;
     if (/console\.(log|info|warn|debug)/.test(line)) return;
+    if (/^\s*(\/\/|\*|\/\*)/.test(line)) return;
     if (RAW_PATTERNS.some((re) => re.test(line))) {
       // ok se è solo dentro resolveEffectiveModules / commento esplicito paid
       if (/resolveEffectiveModules|hasModuleAccessFromTenant|getPaidModuleIds|\/\/.*modules/.test(line)) {

@@ -17,7 +17,8 @@ describe('B2 — collegamenti terreni clienti solo al clic', () => {
   });
 
   it('il pulsante è neutro e il clic esegue una sola verifica', () => {
-    expect(source).toContain('🗑️ Elimina / Archivia');
+    expect(source).toContain('🗑️ Elimina');
+    expect(source).toContain('Elimina, oppure archivia se ci sono dati collegati');
     const click = source.slice(
       source.lastIndexOf('window.deleteTerrenoConfirm = async function'),
       source.lastIndexOf('window.ripristinaTerrenoCliente')
