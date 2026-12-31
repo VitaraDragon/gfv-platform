@@ -11,7 +11,10 @@ import {
   isoInPeriodo,
   mesiDelPeriodo
 } from './statistiche-periodo.js';
-import { isLavoroAziendalePerOreReport } from '../../modules/report/services/report-labour-ore-periodo.js';
+import {
+  isLavoroAziendalePerOreReport,
+  isLavoroContoTerziPerOreReport
+} from '../../modules/report/services/report-labour-ore-periodo.js';
 import {
   aggregaOrePerTipoDisplay,
   aggregaOreReport,
@@ -313,6 +316,12 @@ export function calcolaBloccoManodoperaAnnata(input) {
   const terrenoById = input.terreniById instanceof Map
     ? input.terreniById
     : new Map(Object.entries((input && input.terreniById) || {}));
+  const terreniTuttiById = input.terreniTuttiById instanceof Map
+    ? input.terreniTuttiById
+    : terrenoById;
+  const mostraOreContoTerzi = !!input.mostraOreContoTerzi;
+  /** @type {Map<string, number>} */
+  const oreCtPerOperaio = new Map();
 
   const resolveTerreno = (terrenoId) => {
     if (!terrenoId) return null;
@@ -341,7 +350,17 @@ export function calcolaBloccoManodoperaAnnata(input) {
     const lav = ora.lavoroId ? lavoriById.get(String(ora.lavoroId)) : null;
     // Stesso perimetro Report: CT / senza terreno aziendale / annullato fuori.
     // Senza lavoroId (riga orfana) resta inclusa — come prima sui test media/KPI.
-    if (ora.lavoroId && !isLavoroAziendalePerOreReport(lav, terrenoById)) continue;
+    if (ora.lavoroId && !isLavoroAziendalePerOreReport(lav, terrenoById)) {
+      if (mostraOreContoTerzi && String(ora.stato || '') === 'validate'
+        && isLavoroContoTerziPerOreReport(lav, terreniTuttiById)) {
+        const oid = ora.operaioId ? String(ora.operaioId) : '';
+        const oreNetteCt = typeof ora.oreNette === 'number' && Number.isFinite(ora.oreNette) ? ora.oreNette : 0;
+        if (oid && oreNetteCt > 0) {
+          oreCtPerOperaio.set(oid, (oreCtPerOperaio.get(oid) || 0) + oreNetteCt);
+        }
+      }
+      continue;
+    }
     const stato = String(ora.stato || '');
     if (stato === 'validate') {
       oreAnnoPerOperai.push(ora);
@@ -377,18 +396,50 @@ export function calcolaBloccoManodoperaAnnata(input) {
       giorniLavorati: base.giorniLavorati.size
     };
   });
+  if (mostraOreContoTerzi) {
+    for (const [oid] of oreCtPerOperaio) {
+      if (operaiLista.some((o) => String(o.operaioId) === String(oid))) continue;
+      const user = resolveUser(oid) || {};
+      operaiLista.push({
+        operaioId: oid,
+        nome: user.nome || '',
+        cognome: user.cognome || '',
+        tipoOperaio: user.tipoOperaio || '',
+        ruoli: Array.isArray(user.ruoli) ? user.ruoli : [],
+        oreTotali: 0,
+        oreValidate: 0,
+        oreDaValidare: 0,
+        giorniLavorati: 0
+      });
+    }
+  }
 
   const topOperai = [...operaiLista]
-    .sort((a, b) => b.oreValidate - a.oreValidate)
+    .sort((a, b) => {
+      const oreA = mostraOreContoTerzi
+        ? (Number(a.oreValidate) || 0) + (oreCtPerOperaio.get(String(a.operaioId)) || 0)
+        : (Number(a.oreValidate) || 0);
+      const oreB = mostraOreContoTerzi
+        ? (Number(b.oreValidate) || 0) + (oreCtPerOperaio.get(String(b.operaioId)) || 0)
+        : (Number(b.oreValidate) || 0);
+      return oreB - oreA;
+    })
     .slice(0, topN)
-    .map((o) => ({
-      operaioId: o.operaioId,
-      nomeCompleto: `${o.nome || ''} ${o.cognome || ''}`.trim() || 'N/A',
-      tipoDisplay: getTipoOperaioDisplay(o),
-      oreTotali: o.oreValidate,
-      oreValidate: o.oreValidate,
-      oreDaValidare: o.oreDaValidare
-    }));
+    .map((o) => {
+      const oreAz = Number(o.oreValidate) || 0;
+      const oreCt = mostraOreContoTerzi ? (oreCtPerOperaio.get(String(o.operaioId)) || 0) : 0;
+      return {
+        operaioId: o.operaioId,
+        nomeCompleto: `${o.nome || ''} ${o.cognome || ''}`.trim() || 'N/A',
+        tipoDisplay: getTipoOperaioDisplay(o),
+        oreTotali: mostraOreContoTerzi ? oreAz + oreCt : o.oreValidate,
+        oreValidate: o.oreValidate,
+        oreDaValidare: o.oreDaValidare,
+        oreAziendali: mostraOreContoTerzi ? oreAz : undefined,
+        oreContoTerzi: mostraOreContoTerzi ? oreCt : undefined,
+        mostraOreContoTerzi
+      };
+    });
 
   const orePerTipo = aggregaOrePerTipoDisplay(operaiLista, 'oreValidate').map((voce) => {
     const daValidare = operaiLista
@@ -423,6 +474,10 @@ export function calcolaBloccoManodoperaAnnata(input) {
     oreValidateMeseCorrente: mediaMese.oreValidateMese,
     orePerMese,
     topOperai,
-    orePerTipo
+    orePerTipo,
+    mostraOreContoTerzi,
+    oreContoTerziAnno: mostraOreContoTerzi
+      ? [...oreCtPerOperaio.values()].reduce((s, n) => s + n, 0)
+      : 0
   };
 }

@@ -10,6 +10,7 @@ import { formattaEttariIt, formatHaIt, formatEuroIt, formatDecimaleIt } from './
 import { escapeHtml, showAlert } from '../../core/js/gfv-page-utils.js';
 import { ensureGoogleMapsReady } from './google-maps-ready.js';
 import { valoriEffettiviRigaRegistro } from './riga-registro-da-lavoro.js';
+import { allineaQuantitaProdottiLettura } from './quantita-come-scarico.js';
 
 /**
  * Contenuto della colonna prodotti in lista, già escaped per innerHTML.
@@ -486,8 +487,13 @@ function rigaProdottoVuota() {
 }
 
 /** Righe del form: commerciali + conferma. I trattamenti vecchi a prodotto singolo passano dallo stesso helper. */
-function righeFormDaTrattamento(t) {
-    if (t && Array.isArray(t.prodotti) && t.prodotti.length) return righeProdottiPerForm(t.prodotti);
+function righeFormDaTrattamento(t, ctxAllinea) {
+    if (t && Array.isArray(t.prodotti) && t.prodotti.length) {
+        const prodotti = ctxAllinea
+            ? allineaQuantitaProdottiLettura(t.prodotti, ctxAllinea)
+            : t.prodotti;
+        return righeProdottiPerForm(prodotti);
+    }
     return righeProdottiPerForm([{
         prodottoId: null,
         prodotto: (t && t.prodotto) || '',
@@ -1592,7 +1598,27 @@ async function openModalCompleta(idx) {
         if (lavoroRipresaDa && parentTrattamentoIdRipresa) {
             await applicaDatiDaTrattamentoPrecedente(row[cfg.idKey], parentTrattamentoIdRipresa);
         } else {
-            let rowsProdotti = righeFormDaTrattamento(t);
+            let lavoroAllinea = null;
+            if (row.lavoroId) {
+                try {
+                    const { getLavoro } = await import(resolvePath('../../../core/services/lavori-service.js'));
+                    lavoroAllinea = await getLavoro(row.lavoroId);
+                } catch (eLav) { lavoroAllinea = null; }
+            }
+            let terrenoAllinea = null;
+            try {
+                const recCol = colture.find((v) => v.id === row[cfg.idKey]);
+                if (recCol && recCol.terrenoId) {
+                    const { getTerreno } = await import(resolvePath('../../../core/services/terreni-service.js'));
+                    terrenoAllinea = await getTerreno(recCol.terrenoId);
+                }
+            } catch (eTer) { terrenoAllinea = null; }
+            let rowsProdotti = righeFormDaTrattamento(t, {
+                lavoro: lavoroAllinea,
+                terreno: terrenoAllinea,
+                movimenti: row.movimentiLavoro || [],
+                superficieHa: t.superficieTrattata
+            });
             if (!rowsProdotti.length) rowsProdotti = [rigaProdottoVuota()];
             renderProdottiTrattamento(rowsProdotti);
         }
@@ -1730,7 +1756,27 @@ async function apriModificaTrattamento(idx) {
     if (lavoroRipresaDaEd && parentIdEdit && !hasProdotti) {
         await applicaDatiDaTrattamentoPrecedente(colturaId, parentIdEdit);
     } else {
-        let rowsProdotti = righeFormDaTrattamento(t);
+        let lavoroAllineaEd = null;
+        if (row.lavoroId) {
+            try {
+                const { getLavoro } = await import(resolvePath('../../../core/services/lavori-service.js'));
+                lavoroAllineaEd = await getLavoro(row.lavoroId);
+            } catch (eLavEd) { lavoroAllineaEd = null; }
+        }
+        let terrenoAllineaEd = null;
+        try {
+            const recColEd = colture.find((v) => v.id === colturaId);
+            if (recColEd && recColEd.terrenoId) {
+                const { getTerreno } = await import(resolvePath('../../../core/services/terreni-service.js'));
+                terrenoAllineaEd = await getTerreno(recColEd.terrenoId);
+            }
+        } catch (eTerEd) { terrenoAllineaEd = null; }
+        let rowsProdotti = righeFormDaTrattamento(t, {
+            lavoro: lavoroAllineaEd,
+            terreno: terrenoAllineaEd,
+            movimenti: row.movimentiLavoro || [],
+            superficieHa: t.superficieTrattata
+        });
         if (!rowsProdotti.length) rowsProdotti = [rigaProdottoVuota()];
         renderProdottiTrattamento(rowsProdotti);
     }

@@ -12,6 +12,7 @@ import {
   numeroFinito,
   righeTrattamentoDaMiscela
 } from './registro-trattamenti.js';
+import { allineaQuantitaProdottiLettura, superficieComeScarico } from './quantita-come-scarico.js';
 
 function testo(value) {
   return String(value == null ? '' : value).trim();
@@ -107,14 +108,24 @@ function prodottiDaMovimenti(lavoroId, movimentiByLavoroId, movimentiLavoro, pro
  * @returns {object[]}
  */
 export function prodottiRigaRegistro(record, entity, superficieHa, movimentiByLavoroId, movimentiLavoro, prodottiById) {
+  const lavoroId = (record && record.lavoroId) || (entity && (entity.lavoroId || entity.id));
+  const movimenti = Array.isArray(movimentiLavoro) && movimentiLavoro.length
+    ? movimentiLavoro
+    : (lavoroId && movimentiByLavoroId ? (movimentiByLavoroId.get(String(lavoroId)) || []) : []);
+  const ctxQ = {
+    lavoro: entity,
+    terreno: (entity && entity.terreno) || null,
+    movimenti,
+    superficieHa
+  };
   const daRecord = prodottiDaRecord(record);
-  if (daRecord.length) return daRecord;
+  if (daRecord.length) return allineaQuantitaProdottiLettura(daRecord, ctxQ);
   const miscela = (entity && entity.miscelaPrevista) || (record && record.miscelaPrevista) || null;
   if (miscela) {
-    const daMiscela = righeTrattamentoDaMiscela(miscela, superficieHa);
-    if (daMiscela.prodotti.length) return daMiscela.prodotti;
+    const superficie = superficieHa != null ? superficieHa : superficieComeScarico(entity, null);
+    const daMiscela = righeTrattamentoDaMiscela(miscela, superficie);
+    if (daMiscela.prodotti.length) return allineaQuantitaProdottiLettura(daMiscela.prodotti, ctxQ);
   }
-  const lavoroId = (record && record.lavoroId) || (entity && (entity.lavoroId || entity.id));
   return prodottiDaMovimenti(lavoroId, movimentiByLavoroId, movimentiLavoro, prodottiById);
 }
 

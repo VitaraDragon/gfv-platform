@@ -773,12 +773,29 @@ function limitaPerMeseContesto(perMese) {
   });
 }
 
-function costruisciRiepilogoDaRighe(righe, conPerTerreno) {
+function prodottiElenco(prodotti) {
+  const nomi = (Array.isArray(prodotti) ? prodotti : []).map((p) => testo(p)).filter(Boolean);
+  return nomi.length ? nomi : ["prodotto non indicato"];
+}
+
+function elencoCompattoDaRighe(righe, categoria) {
+  return (Array.isArray(righe) ? righe : [])
+    .map((riga) => ({
+      data: testo(riga && riga.data),
+      categoria,
+      terreno: testo(riga && riga.terrenoNome) || testo(riga && riga.terrenoId),
+      prodotti: prodottiElenco(riga && riga.prodotti),
+    }))
+    .sort((a, b) => String(a.data).localeCompare(String(b.data)) || String(a.terreno).localeCompare(String(b.terreno), "it"));
+}
+
+function costruisciRiepilogoDaRighe(righe, conPerTerreno, categoria) {
   const anno = aggregaPerAnno(righe);
   const out = {
     totale: anno.totale,
     perAnno: anno.perAnno,
     perMese: limitaPerMeseContesto(aggregaPerMese(righe)),
+    elenco: elencoCompattoDaRighe(righe, categoria),
   };
   if (conPerTerreno) out.perTerreno = aggregaPerTerreno(righe);
   return out;
@@ -794,12 +811,13 @@ function buildTrattamentiRiepilogo(input = {}) {
   const righe = aggregaTrattamentiEseguiti(input);
   const aziendali = righe.filter((riga) => !riga.cliente);
   const clienti = righe.filter((riga) => riga.cliente);
-  const riepilogo = costruisciRiepilogoDaRighe(aziendali, false);
+  const riepilogo = costruisciRiepilogoDaRighe(aziendali, false, "trattamento");
   return {
     totale: riepilogo.totale,
     perAnno: riepilogo.perAnno,
     perMese: riepilogo.perMese,
-    clienti: costruisciRiepilogoDaRighe(clienti, false),
+    elenco: riepilogo.elenco,
+    clienti: costruisciRiepilogoDaRighe(clienti, false, "trattamento"),
   };
 }
 
@@ -812,13 +830,14 @@ function buildConcimazioniRiepilogo(input = {}) {
   const righe = aggregaConcimazioniEseguite(input);
   const aziendali = righe.filter((riga) => !riga.cliente);
   const clienti = righe.filter((riga) => riga.cliente);
-  const riepilogo = costruisciRiepilogoDaRighe(aziendali, true);
+  const riepilogo = costruisciRiepilogoDaRighe(aziendali, true, "concimazione");
   return {
     totale: riepilogo.totale,
     perAnno: riepilogo.perAnno,
     perMese: riepilogo.perMese,
     perTerreno: riepilogo.perTerreno,
-    clienti: costruisciRiepilogoDaRighe(clienti, true),
+    elenco: riepilogo.elenco,
+    clienti: costruisciRiepilogoDaRighe(clienti, true, "concimazione"),
   };
 }
 
@@ -897,6 +916,400 @@ function filtraRiepilogoPerMesi(riepilogo, richiesti) {
   return out;
 }
 
+function ultimoGiornoMeseIso(yyyyMm) {
+  const y = Number(String(yyyyMm || "").slice(0, 4));
+  const m = Number(String(yyyyMm || "").slice(5, 7));
+  if (!y || !m) return "";
+  const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  return String(yyyyMm) + "-" + String(last).padStart(2, "0");
+}
+
+function mesiAnnoDaDomanda(message, oggiIso) {
+  const oggi = String(oggiIso || oggiIsoRoma());
+  const annoOggi = oggi.slice(0, 4);
+  return mesiChiestiDaDomanda(message)
+    .map((voce) => {
+      if (/^\d{4}-\d{2}$/.test(voce)) return voce;
+      if (/^\d{2}$/.test(voce)) return annoOggi + "-" + voce;
+      return "";
+    })
+    .filter(Boolean)
+    .sort();
+}
+
+/**
+ * Periodo giorno-per-giorno della domanda: intervallo, giorno singolo, mese o più mesi.
+ * @param {string} message
+ * @param {string} [oggiIso]
+ * @returns {{ from: string, to: string }|null}
+ */
+function periodoInterventiDaDomanda(message, oggiIso) {
+  const oggi = String(oggiIso || oggiIsoRoma());
+  const { parsePeriodoRiepilogo, parseIntervalloPeriodo } = require("./tony-riepilogo-lavori-ore-giorno");
+  const intervalloGiorni = parseIntervalloPeriodo(message, oggi);
+  if (intervalloGiorni && intervalloGiorni.from && intervalloGiorni.to) {
+    return { from: intervalloGiorni.from, to: intervalloGiorni.to };
+  }
+  const mesiAnno = mesiAnnoDaDomanda(message, oggi);
+  if (mesiAnno.length >= 2) {
+    return { from: mesiAnno[0] + "-01", to: ultimoGiornoMeseIso(mesiAnno[mesiAnno.length - 1]) };
+  }
+  const periodo = parsePeriodoRiepilogo(message, oggi);
+  if (periodo && periodo.from && periodo.to && periodo.tipo !== "oggi") {
+    return { from: periodo.from, to: periodo.to };
+  }
+  if (mesiAnno.length === 1) {
+    return { from: mesiAnno[0] + "-01", to: ultimoGiornoMeseIso(mesiAnno[0]) };
+  }
+  const m = normalizzaDomanda(message);
+  if (/\boggi\b/.test(m) && periodo && periodo.from && periodo.to) {
+    return { from: periodo.from, to: periodo.to };
+  }
+  return null;
+}
+
+function filtraElencoPerPeriodo(elenco, periodo) {
+  const lista = Array.isArray(elenco) ? elenco : [];
+  if (!periodo || !periodo.from || !periodo.to) return lista.slice();
+  return lista.filter((voce) => {
+    const data = testo(voce && voce.data);
+    return data && data >= periodo.from && data <= periodo.to;
+  });
+}
+
+function filtraRiepilogoPerPeriodo(riepilogo, periodo) {
+  if (!riepilogo || typeof riepilogo !== "object") return riepilogo;
+  const out = Object.assign({}, riepilogo, { elenco: filtraElencoPerPeriodo(riepilogo.elenco, periodo) });
+  if (riepilogo.clienti && typeof riepilogo.clienti === "object") {
+    out.clienti = filtraRiepilogoPerPeriodo(riepilogo.clienti, periodo);
+  }
+  return out;
+}
+
+function dataItaliana(iso) {
+  const p = String(iso || "").split("-");
+  if (p.length !== 3) return String(iso || "");
+  return p[2] + "/" + p[1] + "/" + p[0];
+}
+
+function rigaElencoTesto(voce) {
+  const prodotti = prodottiElenco(voce && voce.prodotti).join(", ");
+  return dataItaliana(voce && voce.data) + " — " + (testo(voce && voce.terreno) || "terreno") + ": " + prodotti;
+}
+
+function domandaHaSecondaRichiestaInterventi(m) {
+  return /\b(meteo|pioggia|prevision\w*|vento|umidit\w*|giacenz\w*|scaden\w*|guast\w*|magazzino|sotto\s+scorta)\b/.test(m) ||
+    /\b(che\s+tempo|tempo\s+che\s+fa|ore\s+(lavorat|degli|dei)|quante\s+ore)\b/.test(m);
+}
+
+function domandaChiedeOperaioInterventi(m, azienda) {
+  if (/\b(operaio|operai|caposquadra|trattorista)\b/.test(m)) return true;
+  const giorno = azienda && azienda.manodoperaGiorno;
+  const liste = [];
+  if (giorno && typeof giorno === "object") {
+    ["operai", "presenti", "liberi", "squadra"].forEach((chiave) => {
+      if (Array.isArray(giorno[chiave])) liste.push(giorno[chiave]);
+    });
+  }
+  if (Array.isArray(azienda && azienda.operai)) liste.push(azienda.operai);
+  return liste.some((lista) =>
+    lista.some((voce) => {
+      const nome = normalizzaDomanda((voce && (voce.nome || voce.nomeCompleto || voce.label)) || voce);
+      return nome.length >= 3 && new RegExp("\\b" + nome.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(m);
+    })
+  );
+}
+
+function nomiTerreniDaAzienda(azienda) {
+  const a = azienda && typeof azienda === "object" ? azienda : {};
+  const nomi = [];
+  const visti = new Set();
+  function aggiungi(nome) {
+    const n = testo(nome);
+    const key = normalizzaDomanda(n);
+    if (!n || !key || visti.has(key)) return;
+    visti.add(key);
+    nomi.push(n);
+  }
+  (Array.isArray(a.terreni) ? a.terreni : []).forEach((t) => aggiungi(t && t.nome));
+  (Array.isArray(a.terreniClienti) ? a.terreniClienti : []).forEach((t) => aggiungi(t && t.nome));
+  function daElenco(elenco) {
+    (Array.isArray(elenco) ? elenco : []).forEach((voce) => aggiungi(voce && voce.terreno));
+  }
+  daElenco(a.trattamentiRiepilogo && a.trattamentiRiepilogo.elenco);
+  daElenco(a.concimazioniRiepilogo && a.concimazioniRiepilogo.elenco);
+  daElenco(a.trattamentiRiepilogo && a.trattamentiRiepilogo.clienti && a.trattamentiRiepilogo.clienti.elenco);
+  daElenco(a.concimazioniRiepilogo && a.concimazioniRiepilogo.clienti && a.concimazioniRiepilogo.clienti.elenco);
+  return nomi.sort((x, y) => y.length - x.length);
+}
+
+function terrenoCitatoDaDomanda(m, azienda) {
+  const nomi = nomiTerreniDaAzienda(azienda);
+  for (let i = 0; i < nomi.length; i += 1) {
+    const key = normalizzaDomanda(nomi[i]);
+    if (key.length >= 3 && m.includes(key)) return nomi[i];
+  }
+  return "";
+}
+
+function catalogoTerreniColtura(azienda) {
+  const a = azienda && typeof azienda === "object" ? azienda : {};
+  return []
+    .concat(Array.isArray(a.terreni) ? a.terreni : [])
+    .concat(Array.isArray(a.terreniClienti) ? a.terreniClienti : []);
+}
+
+function colturaCitataDaDomanda(m, azienda) {
+  const a = azienda && typeof azienda === "object" ? azienda : {};
+  const candidati = [];
+  (Array.isArray(a.colture) ? a.colture : []).forEach((c) => {
+    const nome = testo(c && (c.nome || c));
+    if (nome) candidati.push(nome);
+  });
+  catalogoTerreniColtura(a).forEach((t) => {
+    if (t && t.coltura) candidati.push(testo(t.coltura));
+    if (t && t.coltura_categoria) candidati.push(testo(t.coltura_categoria));
+  });
+  ["vigneto", "vigneti", "vigna", "vigne", "vite", "frutteto", "frutteti", "seminativo", "seminativi", "orticole", "pesche", "grano", "mais", "pomodori", "zucchine"].forEach(
+    (voce) => candidati.push(voce)
+  );
+  const unici = [];
+  const visti = new Set();
+  candidati
+    .map((voce) => normalizzaDomanda(voce))
+    .filter(Boolean)
+    .sort((x, y) => y.length - x.length)
+    .forEach((voce) => {
+      if (visti.has(voce) || voce.length < 3) return;
+      visti.add(voce);
+      unici.push(voce);
+    });
+  for (let i = 0; i < unici.length; i += 1) {
+    if (new RegExp("\\b" + unici[i].replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(m)) return unici[i];
+  }
+  return "";
+}
+
+function terrenoCorrispondeColtura(nomeTerreno, coltura, azienda) {
+  const nome = normalizzaDomanda(nomeTerreno);
+  const chiesta = normalizzaDomanda(coltura);
+  if (!nome || !chiesta) return false;
+  if (nome.includes(chiesta)) return true;
+  const alias = {
+    vigneto: ["vigna", "vite"],
+    vigneti: ["vigna", "vite"],
+    vigna: ["vigneto", "vite"],
+    vigne: ["vigna", "vite"],
+    vite: ["vigna", "vigneto"],
+    frutteti: ["frutteto"],
+    seminativi: ["seminativo"],
+  };
+  const extra = alias[chiesta] || [];
+  if (extra.some((voce) => nome.includes(voce))) return true;
+  return catalogoTerreniColtura(azienda).some((t) => {
+    if (normalizzaDomanda(t && t.nome) !== nome) return false;
+    const campi = [t.coltura, t.coltura_categoria, t.nome].map((v) => normalizzaDomanda(v));
+    return campi.some((campo) => campo && (campo.includes(chiesta) || extra.some((voce) => campo.includes(voce))));
+  });
+}
+
+function prodottiNotiDaAzienda(azienda) {
+  const a = azienda && typeof azienda === "object" ? azienda : {};
+  const nomi = [];
+  const visti = new Set();
+  function aggiungi(nome) {
+    const n = testo(nome);
+    const key = normalizzaDomanda(n);
+    if (!n || !key || key === "prodotto non indicato" || visti.has(key)) return;
+    visti.add(key);
+    nomi.push(n);
+  }
+  (Array.isArray(a.prodotti) ? a.prodotti : []).forEach((p) => aggiungi(p && (p.nome || p)));
+  function daElenco(elenco) {
+    (Array.isArray(elenco) ? elenco : []).forEach((voce) => {
+      (Array.isArray(voce && voce.prodotti) ? voce.prodotti : []).forEach(aggiungi);
+    });
+  }
+  daElenco(a.trattamentiRiepilogo && a.trattamentiRiepilogo.elenco);
+  daElenco(a.concimazioniRiepilogo && a.concimazioniRiepilogo.elenco);
+  daElenco(a.trattamentiRiepilogo && a.trattamentiRiepilogo.clienti && a.trattamentiRiepilogo.clienti.elenco);
+  daElenco(a.concimazioniRiepilogo && a.concimazioniRiepilogo.clienti && a.concimazioniRiepilogo.clienti.elenco);
+  return nomi;
+}
+
+function prodottoCitatoDaDomanda(m, azienda) {
+  const prodotti = prodottiNotiDaAzienda(azienda);
+  let migliore = "";
+  prodotti.forEach((nome) => {
+    const key = normalizzaDomanda(nome);
+    if (key.length >= 4 && m.includes(key) && key.length > migliore.length) migliore = nome;
+    key.split(" ").forEach((token) => {
+      if (token.length >= 4 && new RegExp("\\b" + token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(m)) {
+        if (token.length > normalizzaDomanda(migliore).length) migliore = nome;
+      }
+    });
+  });
+  return migliore;
+}
+
+function voceHaProdotto(voce, prodotto) {
+  const chiesto = normalizzaDomanda(prodotto);
+  if (!chiesto) return true;
+  return (Array.isArray(voce && voce.prodotti) ? voce.prodotti : []).some((p) => {
+    const nome = normalizzaDomanda(p);
+    return nome && (nome.includes(chiesto) || chiesto.includes(nome) || nome.split(" ").some((tok) => tok.length >= 4 && chiesto.includes(tok)));
+  });
+}
+
+function filtraElencoPerDomanda(elenco, filtri, azienda) {
+  return (Array.isArray(elenco) ? elenco : []).filter((voce) => {
+    if (filtri.terreno && normalizzaDomanda(voce && voce.terreno) !== normalizzaDomanda(filtri.terreno)) return false;
+    if (filtri.coltura && !terrenoCorrispondeColtura(voce && voce.terreno, filtri.coltura, azienda)) return false;
+    if (filtri.prodotto && !voceHaProdotto(voce, filtri.prodotto)) return false;
+    return true;
+  });
+}
+
+function domandaClientiInterventi(m) {
+  return /\b(campi dei clienti|terreni dei clienti|campo del cliente|terreno del cliente|dei clienti|del cliente|conto terzi)\b/.test(m);
+}
+
+function terrenoECampoCliente(nomeTerreno, azienda) {
+  const nome = normalizzaDomanda(nomeTerreno);
+  if (!nome) return false;
+  const a = azienda && typeof azienda === "object" ? azienda : {};
+  if ((Array.isArray(a.terreniClienti) ? a.terreniClienti : []).some((t) => normalizzaDomanda(t && t.nome) === nome)) {
+    return true;
+  }
+  const elenchi = [
+    a.trattamentiRiepilogo && a.trattamentiRiepilogo.clienti && a.trattamentiRiepilogo.clienti.elenco,
+    a.concimazioniRiepilogo && a.concimazioniRiepilogo.clienti && a.concimazioniRiepilogo.clienti.elenco,
+  ];
+  return elenchi.some((elenco) =>
+    (Array.isArray(elenco) ? elenco : []).some((voce) => normalizzaDomanda(voce && voce.terreno) === nome)
+  );
+}
+
+function luogoSpecificoNonRisolto(m, filtri) {
+  if (filtri.terreno || filtri.coltura || filtri.soloClienti) return false;
+  return /\b(sulla|sul|sullo|sui|sugli|sulle|nella|nel|nello|nei|negli|nelle)\b/.test(m);
+}
+
+/**
+ * Risposta deterministica: elenca tutti gli interventi del periodo, trattamenti e concimazioni separati.
+ * @param {string} message
+ * @param {object} azienda
+ * @returns {string|null}
+ */
+function formatRispostaInterventiPeriodo(message, azienda) {
+  const m = normalizzaDomanda(message);
+  if (!/\b(trattament|concimaz|fitosanit|concime|fertilizz)/.test(m)) return null;
+  if (/\b(apri|portami|vai|mostra(?:mi)? la pagina|registra|segna|crea|nuovo)\b/.test(m)) return null;
+  const a = azienda && typeof azienda === "object" ? azienda : {};
+  if (domandaHaSecondaRichiestaInterventi(m) || domandaChiedeOperaioInterventi(m, a)) return null;
+  const periodo = periodoInterventiDaDomanda(message);
+  if (!periodo) return null;
+  const filtri = {
+    terreno: terrenoCitatoDaDomanda(m, a),
+    coltura: "",
+    prodotto: prodottoCitatoDaDomanda(m, a),
+    soloClienti: domandaClientiInterventi(m),
+  };
+  if (!filtri.terreno) filtri.coltura = colturaCitataDaDomanda(m, a);
+  if (luogoSpecificoNonRisolto(m, filtri)) return null;
+  const vuoleTratt = /\b(trattament|fitosanit)/.test(m);
+  const vuoleConc = /\b(concimaz|concime|fertilizz)/.test(m);
+  const soloTratt = vuoleTratt && !vuoleConc;
+  const soloConc = vuoleConc && !vuoleTratt;
+  const tratt = filtraElencoPerDomanda(
+    filtraElencoPerPeriodo(a.trattamentiRiepilogo && a.trattamentiRiepilogo.elenco, periodo),
+    filtri,
+    a
+  );
+  const conc = filtraElencoPerDomanda(
+    filtraElencoPerPeriodo(a.concimazioniRiepilogo && a.concimazioniRiepilogo.elenco, periodo),
+    filtri,
+    a
+  );
+  const trattCli = filtraElencoPerDomanda(
+    filtraElencoPerPeriodo(
+      a.trattamentiRiepilogo && a.trattamentiRiepilogo.clienti && a.trattamentiRiepilogo.clienti.elenco,
+      periodo
+    ),
+    filtri,
+    a
+  );
+  const concCli = filtraElencoPerDomanda(
+    filtraElencoPerPeriodo(
+      a.concimazioniRiepilogo && a.concimazioniRiepilogo.clienti && a.concimazioniRiepilogo.clienti.elenco,
+      periodo
+    ),
+    filtri,
+    a
+  );
+  const parti = [];
+  const da = dataItaliana(periodo.from);
+  const al = dataItaliana(periodo.to);
+  const intestazione = periodo.from === periodo.to ? "Il " + da : "Dal " + da + " al " + al;
+  const terrenoCliente = !!(filtri.terreno && terrenoECampoCliente(filtri.terreno, a));
+  const mostraAzienda = !filtri.soloClienti && !terrenoCliente;
+  const mostraClienti = filtri.soloClienti || terrenoCliente || !filtri.terreno;
+  if (!soloConc) {
+    if (mostraAzienda) {
+      if (tratt.length) {
+        parti.push(
+          intestazione +
+            " abbiamo fatto " +
+            tratt.length +
+            (tratt.length === 1 ? " trattamento" : " trattamenti") +
+            ": " +
+            tratt.map(rigaElencoTesto).join("; ") +
+            "."
+        );
+      } else {
+        parti.push(intestazione + " non risultano trattamenti.");
+      }
+    }
+    if (mostraClienti && trattCli.length) {
+      parti.push(
+        (filtri.soloClienti ? intestazione + " s" : "S") +
+          "ui campi dei clienti: " +
+          trattCli.map(rigaElencoTesto).join("; ") +
+          "."
+      );
+    } else if (filtri.soloClienti && !soloConc) {
+      parti.push(intestazione + " non risultano trattamenti sui campi dei clienti.");
+    }
+  }
+  if (!soloTratt) {
+    if (mostraAzienda) {
+      if (conc.length) {
+        parti.push(
+          (soloConc ? intestazione + " abbiamo fatto " : "Abbiamo fatto ") +
+            conc.length +
+            (conc.length === 1 ? " concimazione" : " concimazioni") +
+            ": " +
+            conc.map(rigaElencoTesto).join("; ") +
+            "."
+        );
+      } else {
+        parti.push(soloConc ? intestazione + " non risultano concimazioni." : "Nessuna concimazione in quel periodo.");
+      }
+    }
+    if (mostraClienti && concCli.length) {
+      parti.push(
+        (filtri.soloClienti && soloConc ? intestazione + " c" : "C") +
+          "oncimazioni sui campi dei clienti: " +
+          concCli.map(rigaElencoTesto).join("; ") +
+          "."
+      );
+    } else if (filtri.soloClienti && soloConc) {
+      parti.push(intestazione + " non risultano concimazioni sui campi dei clienti.");
+    }
+  }
+  return parti.join(" ").trim() || null;
+}
+
 /**
  * Per domande su mese, estate o intervallo restringe perMese; i totali annuali restano.
  * Copia il contesto: non muta la cache.
@@ -906,13 +1319,24 @@ function filtraRiepilogoPerMesi(riepilogo, richiesti) {
  */
 function applicaMesiInterventiAlContesto(azienda, message) {
   if (!azienda || typeof azienda !== "object") return azienda;
-  const richiesti = mesiChiestiDaDomanda(message);
-  if (!richiesti.length) return azienda;
   const parlaInterventi = /\b(trattament|concimaz|fitosanit|concime|fertilizz)/.test(normalizzaDomanda(message));
   if (!parlaInterventi) return azienda;
+  const richiesti = mesiChiestiDaDomanda(message);
+  const periodo = periodoInterventiDaDomanda(message);
+  if (!richiesti.length && !periodo) return azienda;
   const out = Object.assign({}, azienda);
-  if (out.trattamentiRiepilogo) out.trattamentiRiepilogo = filtraRiepilogoPerMesi(out.trattamentiRiepilogo, richiesti);
-  if (out.concimazioniRiepilogo) out.concimazioniRiepilogo = filtraRiepilogoPerMesi(out.concimazioniRiepilogo, richiesti);
+  if (out.trattamentiRiepilogo) {
+    let tratt = out.trattamentiRiepilogo;
+    if (richiesti.length) tratt = filtraRiepilogoPerMesi(tratt, richiesti);
+    if (periodo) tratt = filtraRiepilogoPerPeriodo(tratt, periodo);
+    out.trattamentiRiepilogo = tratt;
+  }
+  if (out.concimazioniRiepilogo) {
+    let conc = out.concimazioniRiepilogo;
+    if (richiesti.length) conc = filtraRiepilogoPerMesi(conc, richiesti);
+    if (periodo) conc = filtraRiepilogoPerPeriodo(conc, periodo);
+    out.concimazioniRiepilogo = conc;
+  }
   return out;
 }
 
@@ -1035,6 +1459,8 @@ module.exports = {
   buildTrattamentiRiepilogo,
   buildConcimazioniRiepilogo,
   mesiChiestiDaDomanda,
+  periodoInterventiDaDomanda,
+  formatRispostaInterventiPeriodo,
   applicaMesiInterventiAlContesto,
   fetchFontiTrattamentiTony,
   fetchScarichiPerPadriChiusi,

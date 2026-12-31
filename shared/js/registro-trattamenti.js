@@ -16,6 +16,7 @@ import {
   htmlAttribuzioneOpenData
 } from './registro-trattamenti-fonte.js';
 import { intervalloDoseHa } from './registro-trattamenti-etichetta.js';
+import { allineaQuantitaProdottiLettura, superficieComeScarico } from './quantita-come-scarico.js';
 import { etichettaOperatoreExport } from './registro-operatore.js';
 
 export {
@@ -673,16 +674,24 @@ export function righeSenzaCampiVuoti(prodotti) {
  * Senza prodotti in miscela non inventa righe.
  * @returns {{ daMiscela: boolean, prodotti: Array, acquaEttolitriPerEttaro: number|null, acquaEttolitriTotali: number|null }}
  */
-export function prodottiSchedaDaMiscelaLavoro(lavoro, trattamento, superficieHa, anagrafica) {
+export function prodottiSchedaDaMiscelaLavoro(lavoro, trattamento, superficieHa, anagrafica, extra = {}) {
   const acquaDi = (src) => ({
     acquaEttolitriPerEttaro: numeroFinito(src && src.acquaEttolitriPerEttaro),
     acquaEttolitriTotali: numeroFinito(src && src.acquaEttolitriTotali)
   });
   const compilato = !!(trattamento && !trattamentoHaSoloRigaVuota(trattamento));
+  const superficie = superficieComeScarico(lavoro, extra.terreno || null)
+    || superficieHa;
+  const ctxQ = {
+    lavoro,
+    terreno: extra.terreno || null,
+    movimenti: extra.movimenti || [],
+    superficieHa: superficie
+  };
   if (compilato) {
     const salvati = Array.isArray(trattamento.prodotti) ? trattamento.prodotti : [];
     const prodotti = salvati.length
-      ? salvati
+      ? allineaQuantitaProdottiLettura(salvati, ctxQ)
       : [{
         prodottoId: null,
         prodotto: trattamento.prodotto || '',
@@ -691,7 +700,7 @@ export function prodottiSchedaDaMiscelaLavoro(lavoro, trattamento, superficieHa,
       }];
     return { daMiscela: false, prodotti, ...acquaDi(trattamento) };
   }
-  const da = righeTrattamentoDaMiscela(lavoro && lavoro.miscelaPrevista, superficieHa);
+  const da = righeTrattamentoDaMiscela(lavoro && lavoro.miscelaPrevista, superficie);
   if (!da.prodotti.length) {
     return {
       daMiscela: false,
@@ -699,7 +708,7 @@ export function prodottiSchedaDaMiscelaLavoro(lavoro, trattamento, superficieHa,
       ...acquaDi(trattamento)
     };
   }
-  const conCosti = applicaCostiDaAnagrafica(da.prodotti, anagrafica);
+  const conCosti = applicaCostiDaAnagrafica(allineaQuantitaProdottiLettura(da.prodotti, ctxQ), anagrafica);
   return {
     daMiscela: true,
     prodotti: conCosti.prodotti,

@@ -15,7 +15,8 @@ import {
   query,
   where
 } from '../../../core/services/firebase-service.js';
-import { getCurrentTenantId } from '../../../core/services/tenant-service.js';
+import { getCurrentTenantId, getCurrentTenant } from '../../../core/services/tenant-service.js';
+import { resolveEffectiveModules } from '../../../core/utils/module-access-resolver.js';
 import { fetchOreOperaiForLavori, fetchUsersByIds } from '../../../core/services/manodopera-lavori-ore-loader.js';
 import {
   dataIsoFromAny,
@@ -34,6 +35,7 @@ import {
   buildChiaviDiarioDaOreValidate,
   dataIsoFromOra,
   isLavoroAziendalePerOreReport,
+  isLavoroContoTerziPerOreReport,
   isoBoundsFromPeriod,
   normalizeOraDoc,
   oraInPeriodoReport
@@ -294,10 +296,19 @@ export async function loadManodoperaPeriodBundle(start, end, opts = {}) {
 
   const terreni = (terreniRaw || []).filter((t) => !t.clienteId || String(t.clienteId).trim() === '');
   const terrenoById = new Map(terreni.map((t) => [String(t.id), t]));
+  const terreniTuttiById = new Map((terreniRaw || []).map((t) => [String(t.id), t]));
   const { isoFrom, isoTo } = isoBoundsFromPeriod(start, end);
+
+  const tenant = await getCurrentTenant().catch(() => null);
+  const mods = resolveEffectiveModules(tenant || {});
+  const mostraOreContoTerzi = (mods || []).map((m) => String(m).toLowerCase()).includes('contoterzi')
+    || (mods || []).includes('contoTerzi');
 
   // Ore validate/da_validare: lavori aziendali (anche in corso / iniziati prima del periodo).
   const lavoriForOre = (lavoriRaw || []).filter((l) => isLavoroAziendalePerOreReport(l, terrenoById));
+  const lavoriCtForOre = mostraOreContoTerzi
+    ? (lavoriRaw || []).filter((l) => isLavoroContoTerziPerOreReport(l, terreniTuttiById))
+    : [];
 
   // Diario / anti-doppio Economici: solo completati con dataInizio nel range (regola costi lavoro).
   const lavoriCompletatiInRange = lavoriForOre.filter((l) => {
@@ -310,13 +321,17 @@ export async function loadManodoperaPeriodBundle(start, end, opts = {}) {
     id: l.id,
     data: () => l
   }));
+  const lavoriDocsOreCt = lavoriCtForOre.map((l) => ({
+    id: l.id,
+    data: () => l
+  }));
 
   // Senza statoFilter: validate → costi; da_validare → nota.
   t0 = now();
   const oreByLavoroId = db
     ? await fetchOreOperaiForLavori(
       tenantId,
-      lavoriDocsOre,
+      lavoriDocsOre.concat(lavoriDocsOreCt),
       { db, collection, getDocs, query, where },
       { statoFilter: null }
     )
@@ -330,7 +345,7 @@ export async function loadManodoperaPeriodBundle(start, end, opts = {}) {
       if (ora && ora.operaioId) userIds.push(String(ora.operaioId));
     }
   });
-  for (const lav of lavoriForOre) {
+  for (const lav of lavoriForOre.concat(lavoriCtForOre)) {
     if (lav.caposquadraId) userIds.push(String(lav.caposquadraId));
     if (lav.operaioId) userIds.push(String(lav.operaioId));
   }
@@ -348,6 +363,15 @@ export async function loadManodoperaPeriodBundle(start, end, opts = {}) {
     isoFrom,
     isoTo
   });
+  const linesContoTerzi = mostraOreContoTerzi
+    ? buildLinesFromOre(lavoriCtForOre, oreByLavoroId, {
+      usersById,
+      tariffeOperai: tariffe.tariffeOperai,
+      terrenoById: terreniTuttiById,
+      isoFrom,
+      isoTo
+    }).map((l) => Object.assign({}, l, { contoTerzi: true, costo: null, tariffa: null, tariffaMissing: false }))
+    : [];
   const daValidare = buildLinesDaValidare(lavoriDocsOre, oreByLavoroId, {
     usersById,
     terrenoById,
@@ -382,7 +406,7 @@ export async function loadManodoperaPeriodBundle(start, end, opts = {}) {
   /** Opzioni filtro UI derivate dal periodo */
   const operaiOptsMap = new Map();
   const capiOptsMap = new Map();
-  for (const l of lines) {
+  for (const l of lines.concat(linesContoTerzi)) {
     if (!l) continue;
     if (l.isProprietario) {
       operaiOptsMap.set(PROPRIETARIO_ID, { id: PROPRIETARIO_ID, nome: PROPRIETARIO_NOME });
@@ -404,6 +428,8 @@ export async function loadManodoperaPeriodBundle(start, end, opts = {}) {
     oreInAttesaCapisquadra,
     hasCaposquadraData,
     costoManodoperaTotale,
+    linesContoTerzi,
+    mostraOreContoTerzi,
     terreni: terreni.map((t) => ({
       id: t.id,
       nome: t.nome || t.podere || t.id
@@ -447,12 +473,15 @@ export function assembleManodoperaFromBundle(bundle, filters = {}) {
       oreDaValidare: 0,
       hasCaposquadraData: false,
       empty: true,
-      ready: false
+      ready: false,
+      mostraOreContoTerzi: false
     };
   }
   return assembleManodoperaReport({
     lines: bundle.lines,
     linesDaValidare: bundle.linesDaValidare || [],
+    linesContoTerzi: bundle.linesContoTerzi || [],
+    mostraOreContoTerzi: !!bundle.mostraOreContoTerzi,
     oreDaValidare: bundle.oreDaValidare,
     oreInAttesaCapisquadra: bundle.oreInAttesaCapisquadra,
     hasCaposquadraData: bundle.hasCaposquadraData

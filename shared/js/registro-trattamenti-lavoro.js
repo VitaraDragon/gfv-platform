@@ -38,6 +38,7 @@ import {
 import { categoriaColturaPerRicercaProdotti } from './coltura-terreno.js';
 import { moduloTrattamentiAttivoNota } from './modulo-trattamenti-gate.js';
 import { formattaQuantitaIt } from './formato-quantita.js';
+import { superficieComeScarico } from './quantita-come-scarico.js';
 import { capacitaBotteHlDaFonte, concentrazioneMiscela } from './carico-botte.js';
 import { htmlRiepilogoMiscela, scriviRiepilogoMiscelaNelNodo, testoRiepilogoMiscela } from './riepilogo-miscela.js';
 
@@ -879,8 +880,14 @@ export function ettariTerrenoLavoroDalForm(state) {
   if (!terrenoId) return null;
   const sorgente = statoFormMiscela(state);
   const terreno = (sorgente.terreniList || []).find((t) => t && t.id === terrenoId);
-  const ha = terreno && terreno.superficie != null ? Number(terreno.superficie) : null;
-  return Number.isFinite(ha) && ha > 0 ? ha : null;
+  const lavoroId = (typeof document !== 'undefined' && document.getElementById('lavoro-id')?.value) || '';
+  const lavoro = lavoroId
+    ? (sorgente.lavoriList || []).find((l) => l && String(l.id) === String(lavoroId))
+    : null;
+  const ha = superficieComeScarico(lavoro, terreno);
+  if (ha != null && ha > 0) return ha;
+  const fallback = terreno && terreno.superficie != null ? Number(terreno.superficie) : null;
+  return Number.isFinite(fallback) && fallback > 0 ? fallback : null;
 }
 
 export function colturaTerrenoLavoroDalForm(state) {
@@ -1109,7 +1116,11 @@ function ettariEAttrezzoDalFormMiscela() {
   const diario = (typeof window !== 'undefined' && window.attivitaState) || {};
   const terreni = lavori.terreniList || diario.terreniList || [];
   const terreno = (terreni || []).find((t) => t && t.id === terrenoId);
-  const ettari = terreno && terreno.superficie != null ? Number(terreno.superficie) : null;
+  const lavoroId = (typeof document !== 'undefined' && document.getElementById('lavoro-id')?.value) || '';
+  const lavoro = lavoroId
+    ? ((lavori.lavoriList || []).find((l) => l && String(l.id) === String(lavoroId)) || null)
+    : null;
+  const ettari = superficieComeScarico(lavoro, terreno);
   const attrezzoId = (typeof document !== 'undefined' && (
     document.getElementById('lavoro-attrezzo')?.value
     || document.getElementById('attivita-attrezzo')?.value

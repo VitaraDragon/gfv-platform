@@ -622,6 +622,15 @@
                     <label for="macchina-costo-ora">Costo Orario (€/h)</label>
                     <input type="number" id="macchina-costo-ora" step="0.01" min="0" placeholder="es. 25.50">
                     <small id="macchina-costo-ora-aiuto">Non sai che numero mettere? Metti quanto ti chiederebbe un contoterzista per un'ora con questa macchina, oppure usa “Calcola una stima”.</small>
+                    <div class="form-group" id="gruppo-costo-ora-carburante" style="margin-top: 10px;">
+                        <label for="macchina-costo-ora-carburante">Il costo orario comprende il carburante?</label>
+                        <select id="macchina-costo-ora-carburante">
+                            <option value="">Non indicato</option>
+                            <option value="si">Sì</option>
+                            <option value="no">No</option>
+                        </select>
+                        <small>Facoltativo. Serve a non contare due volte il gasolio nei costi.</small>
+                    </div>
                     <div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
                         <button type="button" class="btn btn-secondary btn-sm" id="btn-stima-costo-ora">Calcola una stima</button>
                         <span id="stima-costo-ora-risultato" style="display: none; font-weight: 600;"></span>

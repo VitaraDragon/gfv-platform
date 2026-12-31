@@ -66,3 +66,16 @@ export function giornoInIntervalloAssenza(giornoKey, dataInizioGiorno, dataFineG
   if (!giornoKey || !dataInizioGiorno || !dataFineGiorno) return false;
   return giornoKey >= dataInizioGiorno && giornoKey <= dataFineGiorno;
 }
+
+/**
+ * Due intervalli a giornata intera si toccano anche su un solo giorno (sabato e domenica compresi).
+ * @param {string} inizioA YYYY-MM-DD
+ * @param {string} fineA YYYY-MM-DD
+ * @param {string} inizioB YYYY-MM-DD
+ * @param {string} fineB YYYY-MM-DD
+ * @returns {boolean}
+ */
+export function intervalliGiornoSiSovrappongono(inizioA, fineA, inizioB, fineB) {
+  if (!inizioA || !fineA || !inizioB || !fineB) return false;
+  return inizioA <= fineB && inizioB <= fineA;
+}

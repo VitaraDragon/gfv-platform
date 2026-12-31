@@ -23,6 +23,7 @@ import {
   ASSENZA_TIPI,
   toGiornoKey,
   giornoInIntervalloAssenza,
+  intervalliGiornoSiSovrappongono,
   getAssenzaTipoLabel
 } from '../config/manodopera-assenze-config.js';
 
@@ -141,6 +142,42 @@ export async function getAssenzaConfermataPerOperaioGiorno(operaioId, giornoKey,
   });
   const hit = (rows || []).find((r) =>
     giornoInIntervalloAssenza(giornoKey, r.dataInizioGiorno, r.dataFineGiorno)
+  );
+  return hit ? normalizeAssenza(hit) : null;
+}
+
+/**
+ * Prima assenza confermata dello stesso operaio che copre almeno un giorno dell'intervallo.
+ * @param {string} operaioId
+ * @param {string} dataInizioGiorno YYYY-MM-DD
+ * @param {string} [dataFineGiorno] YYYY-MM-DD (uguale all'inizio se manca)
+ * @param {string} [tenantId]
+ * @returns {Promise<Object|null>}
+ */
+export async function findAssenzaConfermataSovrapposta(
+  operaioId,
+  dataInizioGiorno,
+  dataFineGiorno = null,
+  tenantId = null
+) {
+  const tid = tenantId || getCurrentTenantId();
+  const inizio = dataInizioGiorno || '';
+  const fine = dataFineGiorno || inizio;
+  if (!tid || !operaioId || !inizio || !fine) return null;
+  const rows = await getCollectionData(COLLECTION_NAME, {
+    tenantId: tid,
+    where: [
+      ['operaioId', '==', operaioId],
+      ['stato', '==', ASSENZA_STATO_CONFERMATA]
+    ]
+  });
+  const hit = (rows || []).find((r) =>
+    intervalliGiornoSiSovrappongono(
+      inizio,
+      fine,
+      r.dataInizioGiorno,
+      r.dataFineGiorno || r.dataInizioGiorno
+    )
   );
   return hit ? normalizeAssenza(hit) : null;
 }

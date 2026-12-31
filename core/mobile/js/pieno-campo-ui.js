@@ -68,6 +68,17 @@ async function loadCarburanti(db, tenantId) {
 }
 
 const nomiMezzi = new Map();
+let lastMezziWorkId = '';
+let lastPienoWorkId = '';
+
+function idLavoroCampo(work) {
+    return work && work.id ? String(work.id) : '';
+}
+
+function idLavoroCampoAttuale(ctx, fallback) {
+    const attuale = ctx && ctx.getSelectedWork ? ctx.getSelectedWork() : fallback;
+    return idLavoroCampo(attuale);
+}
 
 /** Nome di trattore o attrezzo (stessa raccolta «macchine»). Se non si legge resta l'id. */
 export async function nomeMezzoDaId(db, tenantId, id) {
@@ -103,20 +114,21 @@ export async function syncMezziLavoroCampo(ctx) {
     const box = document.getElementById('mezzi-lavoro-campo');
     if (!box) return;
     const work = ctx.selectedWork;
+    const workId = idLavoroCampo(work);
+    box.hidden = true;
+    box.innerHTML = '';
+    lastMezziWorkId = workId;
     const lavoro = work && work.raw;
     const macchinaId = lavoro ? String(lavoro.macchinaId || '').trim() : '';
     const attrezzoId = lavoro ? String(lavoro.attrezzoId || '').trim() : '';
     if (!macchinaId && !attrezzoId) {
-        box.hidden = true;
-        box.innerHTML = '';
         return;
     }
     const [trattore, attrezzo] = await Promise.all([
         lavoro.macchinaNome || lavoro.trattoreNome || nomeMezzoDaId(ctx.db, ctx.tenantId, macchinaId),
         lavoro.attrezzoNome || nomeMezzoDaId(ctx.db, ctx.tenantId, attrezzoId)
     ]);
-    const attuale = ctx.getSelectedWork ? ctx.getSelectedWork() : work;
-    if (attuale !== work) return;
+    if (idLavoroCampoAttuale(ctx, work) !== workId || lastMezziWorkId !== workId) return;
     const righe = [];
     if (trattore) righe.push(t('lavoro.tractorLine', linguaPieno(), { name: trattore }));
     if (attrezzo) righe.push(t('lavoro.toolLine', linguaPieno(), { name: attrezzo }));
@@ -191,16 +203,25 @@ function bindForm(ctx) {
 export async function syncPienoCampoSection(ctx) {
     const section = document.getElementById('inline-pieno-section');
     if (!section) return;
-    const lavoro = ctx.selectedWork && ctx.selectedWork.raw;
+    const work = ctx.selectedWork;
+    const workId = idLavoroCampo(work);
+    if (workId !== lastPienoWorkId) {
+        const status = document.getElementById('pieno-status');
+        if (status) status.textContent = '';
+        lastPienoWorkId = workId;
+    }
+    const lavoro = work && work.raw;
     if (!ctx.tenantId || !ctx.db || !lavoroRichiedeRifornimento(lavoro)) {
         section.hidden = true;
         return;
     }
     if (tenantCacheId !== ctx.tenantId) {
         const snap = await getDoc(doc(ctx.db, 'tenants', ctx.tenantId));
+        if (idLavoroCampoAttuale(ctx, work) !== workId || lastPienoWorkId !== workId) return;
         tenantCacheId = ctx.tenantId;
         tenantData = snap.exists() ? snap.data() : {};
     }
+    if (idLavoroCampoAttuale(ctx, work) !== workId || lastPienoWorkId !== workId) return;
     if (!hasModuleAccessFromTenant(tenantData, 'magazzino')) {
         section.hidden = true;
         return;
@@ -209,10 +230,14 @@ export async function syncPienoCampoSection(ctx) {
     bindForm(ctx);
     const dataInput = document.getElementById('pieno-data');
     if (dataInput) {
-        applicaDataPredefinitaAlCampo(dataInput, Object.assign({ id: ctx.selectedWork && ctx.selectedWork.id }, lavoro));
+        applicaDataPredefinitaAlCampo(dataInput, Object.assign({ id: work && work.id }, lavoro));
         dataInput.max = oggiIsoRoma();
     }
     const label = document.getElementById('pieno-mezzo-label');
-    if (label) label.textContent = await mezzoLabel(ctx.db, ctx.tenantId, lavoro);
+    if (label) {
+        const testoMezzo = await mezzoLabel(ctx.db, ctx.tenantId, lavoro);
+        if (idLavoroCampoAttuale(ctx, work) !== workId || lastPienoWorkId !== workId) return;
+        label.textContent = testoMezzo;
+    }
     await loadCarburanti(ctx.db, ctx.tenantId);
 }

@@ -127,8 +127,14 @@ describe('pagine trattamenti/concimazioni — gate trial', () => {
   it.each(SCARICO_PAGES)('%s usa hasModuleAccess, non solo tenant.modules', (rel) => {
     const src = readFileSync(path.join(root, rel), 'utf8');
     expect(src).toContain("hasModuleAccess('magazzino')");
-    expect(src).toContain("hasModuleAccess('manodopera')");
+    expect(src).toContain('leggiManodoperaAttiva');
     expect(src).toContain('getAvailableModules()');
     expect(src).not.toMatch(/modules\.includes\(['"]magazzino['"]\)/);
+  });
+
+  it('leggiManodoperaAttiva usa hasModuleAccess, non tenant.modules grezzo', () => {
+    const src = readFileSync(path.join(root, 'shared/js/trattamenti-form-supporto.js'), 'utf8');
+    expect(src).toContain("hasModuleAccess('manodopera')");
+    expect(src).not.toMatch(/modules\.includes\(['"]manodopera['"]\)/);
   });
 });
