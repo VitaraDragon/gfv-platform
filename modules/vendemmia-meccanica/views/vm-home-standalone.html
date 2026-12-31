@@ -290,7 +290,7 @@
     <script type="module" src="../../../core/js/standalone-bootstrap.js" data-config-base="../../../core"></script>
     <script type="module">
         import { escapeHtml } from '../../../core/js/gfv-page-utils.js';
-        import { applyRegistroLavoriLinks, tenantHasManodopera } from '../../../core/config/manodopera-diario-gate.js';
+        import { applyRegistroLavoriLinks, tenantHasManodopera, collegaClickRegistroLavoriInAttesa } from '../../../core/config/manodopera-diario-gate.js';
         import { initVmPageAuth, showVmAlert, showVmModuleAccessDenied } from '../js/vm-page-auth.js';
         import { getPianoStagioneRows } from '../services/piano-stagione-service.js';
         import { summarizePianoStagione } from '../services/piano-stagione-kpi.js';
@@ -298,6 +298,12 @@
         import { getBilancioVmAnno } from '../services/bilancio-vm-service.js';
         import { getAnnoStagioneCorrente } from '../config/vm-constants.js';
         import { formatHaIt } from '../../../shared/js/formato-quantita.js';
+
+        let risolviRegistroModuli = () => {};
+        const registroModuliPronti = new Promise((resolve) => {
+            risolviRegistroModuli = resolve;
+        });
+        collegaClickRegistroLavoriInAttesa(document, registroModuliPronti);
 
         function renderClientiVigneto(clienti, anno) {
             const list = document.getElementById('clienti-piano-list');
@@ -344,11 +350,13 @@
             const auth = await initVmPageAuth();
             const hasManodopera = tenantHasManodopera(auth && auth.modules);
             applyRegistroLavoriLinks(document, hasManodopera);
+            risolviRegistroModuli(hasManodopera);
             document.body.dataset.gfvRegistro = hasManodopera ? 'lavori' : 'diario';
             const anno = getAnnoStagioneCorrente();
             document.getElementById('anno-stagione-label').textContent = '(' + anno + ')';
             await loadHubKpi(anno);
         } catch (e) {
+            risolviRegistroModuli(false);
             console.error(e);
             const msg = e.message || 'Errore caricamento hub';
             if (/Abbonamento|Conto Terzi|Vendemmia Meccanica|serve:/i.test(msg)) {
