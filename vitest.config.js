@@ -22,6 +22,15 @@ export const EMULATOR_TEST_FILES = [
   'tests/firestore-zone-lavorate-rules.test.js'
 ];
 
+/** `npm run sim:test:vitest` e i file rules restano lanciabili col config predefinito. */
+function richiestaEsplicitaGruppoEmulatori(argv = process.argv) {
+  return argv.some((arg) => {
+    const n = String(arg).replace(/\\/g, '/');
+    return n.includes('tests/simulator')
+      || /tests\/(?:entrate-rules(?:-extra)?|storage-membership-rules|firestore-[\w-]+-rules)\.test\.js$/.test(n);
+  });
+}
+
 export default defineConfig({
   plugins: [vue()],
   test: {
@@ -31,8 +40,11 @@ export default defineConfig({
     // Glob pattern per file di test
     include: ['tests/**/*.test.js'],
 
-    // Gruppo senza emulatori: esclusioni predefinite Vitest + file emulatore/simulatore
-    exclude: [...configDefaults.exclude, ...EMULATOR_TEST_FILES],
+    // Gruppo senza emulatori: esclusioni predefinite Vitest + file emulatore/simulatore.
+    // Se il comando punta già a quei file, non escluderli (sim:test:vitest).
+    exclude: richiestaEsplicitaGruppoEmulatori()
+      ? [...configDefaults.exclude]
+      : [...configDefaults.exclude, ...EMULATOR_TEST_FILES],
     
     // Coverage
     coverage: {
