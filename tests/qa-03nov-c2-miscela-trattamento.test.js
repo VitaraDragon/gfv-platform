@@ -147,11 +147,13 @@ describe('righeTrattamentoDaMiscela', () => {
     });
   });
 
-  it('senza superficie la quantità resta vuota, non NaN', () => {
+  it('senza superficie la quantità resta quella già scritta, non NaN', () => {
     [null, undefined, 0, 'abc'].forEach((sup) => {
       const r = righeTrattamentoDaMiscela(MISCELA, sup);
-      expect(r.prodotti[0].quantita).toBeNull();
+      expect(r.prodotti[0].quantita).toBe(5);
       expect(r.prodotti[0].dosaggio).toBe(2.5);
+      expect(Number.isNaN(r.prodotti[0].quantita)).toBe(false);
+      expect(r.prodotti[1].quantita).toBeNull();
     });
   });
 });
@@ -229,14 +231,16 @@ describe('createTrattamentoFromLavoro con miscela', () => {
     expect(Number.isNaN(doc.superficieTrattata)).toBe(false);
   });
 
-  it('vigneto: terreno senza superficie → niente NaN e quantità vuota', async () => {
+  it('vigneto: terreno senza superficie → niente NaN e quantità già scritta', async () => {
     impostaScenario(MISCELA);
     mocks.terreno = { id: 'ter1', coltura: 'Vite' };
     const id = await vigneto.createTrattamentoFromLavoro('lav1');
     const doc = store.docs.get('vigneti/v1/trattamenti/' + id);
     expect(doc.superficieTrattata).toBeNull();
-    expect(doc.prodotti[0].quantita).toBeNull();
+    expect(doc.prodotti[0].quantita).toBe(5);
+    expect(Number.isNaN(doc.prodotti[0].quantita)).toBe(false);
     expect(doc.prodotti[0].dosaggio).toBe(2.5);
+    expect(doc.prodotti[1].quantita).toBeNull();
   });
 
   it('frutteto: stessa mappatura', async () => {

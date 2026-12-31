@@ -37,10 +37,40 @@ function scegli(works) {
     return sandbox.risultato;
 }
 
+function frameGuasto(extra = {}) {
+    const frame = {
+        dataset: {},
+        src: '',
+        contentWindow: {},
+        getAttribute(name) {
+            if (name === 'src') return this.src || '';
+            return null;
+        },
+        ...extra
+    };
+    if (!frame.getAttribute) {
+        frame.getAttribute = function getAttribute(name) {
+            if (name === 'src') return this.src || '';
+            return null;
+        };
+    }
+    return frame;
+}
+
 function contestoGuasto() {
     const sandbox = {
         guastoEmbedFrameEl: null,
+        guastoEmbedTimer: null,
         lavoroScelto: '',
+        document: {
+            getElementById() {
+                return null;
+            }
+        },
+        setTimeout() {
+            return 1;
+        },
+        clearTimeout() {},
         idLavoroSelezionatoOSalvato() {
             return sandbox.lavoroScelto;
         }
@@ -48,6 +78,8 @@ function contestoGuasto() {
     const codice = `
         ${estraiFunzione(SRC, 'function urlSchedaGuastoCampo(lavoroId)')}
         ${estraiFunzione(SRC, 'function bozzaGuastoAperta(frame)')}
+        ${estraiFunzione(SRC, 'function mostraFallbackGuasto()')}
+        ${estraiFunzione(SRC, 'function nascondiFallbackGuasto()')}
         ${estraiFunzione(SRC, 'function ensureGuastoEmbedLoaded()')}
     `;
     runInContext(codice, createContext(sandbox));
@@ -119,7 +151,7 @@ describe('lavoro predefinito del campo e bozza guasto', () => {
     it('al primo passaggio carica la scheda guasto', () => {
         const sandbox = contestoGuasto();
         sandbox.lavoroScelto = 'L1';
-        sandbox.guastoEmbedFrameEl = { dataset: {}, src: '', contentWindow: {} };
+        sandbox.guastoEmbedFrameEl = frameGuasto();
         sandbox.ensureGuastoEmbedLoaded();
         expect(sandbox.guastoEmbedFrameEl.dataset.loaded).toBe('1');
         expect(sandbox.guastoEmbedFrameEl.dataset.lavoroId).toBe('L1');
@@ -129,11 +161,11 @@ describe('lavoro predefinito del campo e bozza guasto', () => {
     it('con una bozza aperta non ricarica se cambia il lavoro', () => {
         const sandbox = contestoGuasto();
         sandbox.lavoroScelto = 'L2';
-        sandbox.guastoEmbedFrameEl = {
+        sandbox.guastoEmbedFrameEl = frameGuasto({
             dataset: { loaded: '1', lavoroId: 'L1' },
             src: 'vecchio',
             contentWindow: { __gfvFormSporco: true }
-        };
+        });
         sandbox.ensureGuastoEmbedLoaded();
         expect(sandbox.guastoEmbedFrameEl.src).toBe('vecchio');
         expect(sandbox.guastoEmbedFrameEl.dataset.lavoroId).toBe('L1');
@@ -142,11 +174,11 @@ describe('lavoro predefinito del campo e bozza guasto', () => {
     it('senza bozza la scheda segue il lavoro nuovo', () => {
         const sandbox = contestoGuasto();
         sandbox.lavoroScelto = 'L2';
-        sandbox.guastoEmbedFrameEl = {
+        sandbox.guastoEmbedFrameEl = frameGuasto({
             dataset: { loaded: '1', lavoroId: 'L1' },
             src: 'vecchio',
             contentWindow: { __gfvFormSporco: false }
-        };
+        });
         sandbox.ensureGuastoEmbedLoaded();
         expect(sandbox.guastoEmbedFrameEl.dataset.lavoroId).toBe('L2');
         expect(sandbox.guastoEmbedFrameEl.src).toContain('lavoroId=L2');
@@ -155,10 +187,10 @@ describe('lavoro predefinito del campo e bozza guasto', () => {
     it('se l\'iframe non è leggibile ricarica come prima', () => {
         const sandbox = contestoGuasto();
         sandbox.lavoroScelto = 'L2';
-        const frame = {
+        const frame = frameGuasto({
             dataset: { loaded: '1', lavoroId: 'L1' },
             src: 'vecchio'
-        };
+        });
         Object.defineProperty(frame, 'contentWindow', {
             get() {
                 throw new Error('origine diversa');

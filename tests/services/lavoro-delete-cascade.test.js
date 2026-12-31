@@ -172,7 +172,7 @@ describe('lavoro-delete-cascade-utils', () => {
         expect(plan.confirmMessage).toContain('Potatura nord');
         expect(plan.confirmMessage).toContain('2 ore operai');
         expect(plan.confirmMessage).toContain('preventivo collegato');
-        expect(plan.confirmMessage).toContain('assenza in standby');
+        expect(plan.confirmMessage).toContain('lavoro sospeso per assenza');
         expect(relatedDeletableTotal(plan.counts)).toBe(2 + 1 + 1 + 1 + 1 + 2 + 1);
     });
 

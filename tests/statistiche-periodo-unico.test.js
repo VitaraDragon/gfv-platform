@@ -434,7 +434,7 @@ describe('guard sorgente statistiche', () => {
     expect(html).toMatch(/\.hidden\s*\{[^}]*display\s*:\s*none\s*!important/);
     expect(html).toContain("bindReportPeriodo({ pageId: 'statistiche'");
     const iApply = html.indexOf('applyStorageAfterAuth()');
-    const iInit = html.indexOf('await initAppWrapper()');
+    const iInit = html.indexOf('initAppEarly = initAppWrapper()');
     expect(iApply).toBeGreaterThan(-1);
     expect(iInit).toBeGreaterThan(iApply);
     expect(html).not.toContain('(annata)');

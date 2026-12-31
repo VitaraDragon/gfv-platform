@@ -261,11 +261,11 @@ describe('seminativo createTrattamentoFromLavoro', () => {
     expect(deleteDocument).toHaveBeenCalledWith('trattamentiSeminativo', id, 't1');
   });
 
-  it('senza campagna non crea nulla', async () => {
+  it('senza campagna crea comunque, con campagnaId nullo', async () => {
     mocks.campagneSeminativo = [];
     const id = await seminativo.createTrattamentoFromLavoro('lav-grano');
-    expect(id).toBeNull();
-    expect(createDocument).not.toHaveBeenCalled();
+    expect(id).toBe('trat-1');
+    expect(store.docs.get('trattamentiSeminativo/trat-1').campagnaId).toBeNull();
   });
 });
 
@@ -345,11 +345,11 @@ describe('orticole createTrattamentoFromLavoro — solo 1 ciclo attivo', () => {
     getCategoria.mockResolvedValue({ codice: 'trattamenti' });
   });
 
-  it('2 cicli attivi → non crea', async () => {
+  it('2 cicli attivi → crea senza scegliere un ciclo', async () => {
     mocks.campagneOrticole = [CICLO1, CICLO2];
     const id = await orticole.createTrattamentoFromLavoro('lav-orto');
-    expect(id).toBeNull();
-    expect(createDocument).not.toHaveBeenCalled();
+    expect(id).toBe('trat-1');
+    expect(store.docs.get('trattamentiOrticole/trat-1').campagnaId).toBeNull();
   });
 
   it('1 ciclo attivo → crea con quel ciclo', async () => {
@@ -361,18 +361,18 @@ describe('orticole createTrattamentoFromLavoro — solo 1 ciclo attivo', () => {
     expect(doc.terrenoId).toBe('ter-orto');
   });
 
-  it('0 cicli (lista vuota) → non crea', async () => {
+  it('0 cicli (lista vuota) → crea con campagnaId nullo', async () => {
     mocks.campagneOrticole = [];
     const id = await orticole.createTrattamentoFromLavoro('lav-orto');
-    expect(id).toBeNull();
-    expect(createDocument).not.toHaveBeenCalled();
+    expect(id).toBe('trat-1');
+    expect(store.docs.get('trattamentiOrticole/trat-1').campagnaId).toBeNull();
   });
 
-  it('solo cicli chiusi → non crea', async () => {
+  it('solo cicli chiusi → crea con campagnaId nullo', async () => {
     mocks.campagneOrticole = [CICLO_CHIUSO];
     const id = await orticole.createTrattamentoFromLavoro('lav-orto');
-    expect(id).toBeNull();
-    expect(createDocument).not.toHaveBeenCalled();
+    expect(id).toBe('trat-1');
+    expect(store.docs.get('trattamentiOrticole/trat-1').campagnaId).toBeNull();
   });
 
   it('1 attivo + 1 chiuso (anche nome precedente) → usa l’attivo', async () => {
@@ -382,7 +382,7 @@ describe('orticole createTrattamentoFromLavoro — solo 1 ciclo attivo', () => {
     expect(store.docs.get('trattamentiOrticole/trat-1').campagnaId).toBe('orto-c1');
   });
 
-  it('concimazione: 2 cicli attivi → non crea', async () => {
+  it('concimazione: 2 cicli attivi → crea senza scegliere un ciclo', async () => {
     getCategoria.mockResolvedValue({ codice: 'concimazione' });
     mocks.campagneOrticole = [CICLO1, CICLO2];
     mocks.lavoro = lavoroOrto({
@@ -391,8 +391,8 @@ describe('orticole createTrattamentoFromLavoro — solo 1 ciclo attivo', () => {
       tipoLavoro: 'Concimazione meccanica a pieno campo'
     });
     const id = await orticole.createTrattamentoFromLavoro('lav-conc');
-    expect(id).toBeNull();
-    expect(createDocument).not.toHaveBeenCalled();
+    expect(id).toBe('trat-1');
+    expect(store.docs.get('trattamentiOrticole/trat-1').campagnaId).toBeNull();
   });
 
   it('concimazione: 1 ciclo attivo → crea con quel ciclo', async () => {
@@ -407,17 +407,19 @@ describe('orticole createTrattamentoFromLavoro — solo 1 ciclo attivo', () => {
     expect(store.docs.get('trattamentiOrticole/trat-1').campagnaId).toBe('orto-c1');
   });
 
-  it('concimazione: 0 cicli / solo chiusi → non crea', async () => {
+  it('concimazione: 0 cicli / solo chiusi → crea con campagnaId nullo', async () => {
     getCategoria.mockResolvedValue({ codice: 'concimazione' });
     mocks.lavoro = lavoroOrto({
       id: 'lav-conc',
       tipoLavoro: 'Concimazione meccanica a pieno campo'
     });
     mocks.campagneOrticole = [];
-    expect(await orticole.createTrattamentoFromLavoro('lav-conc')).toBeNull();
+    expect(await orticole.createTrattamentoFromLavoro('lav-conc')).toBe('trat-1');
+    expect(store.docs.get('trattamentiOrticole/trat-1').campagnaId).toBeNull();
+    resetStore();
     mocks.campagneOrticole = [CICLO_CHIUSO];
-    expect(await orticole.createTrattamentoFromLavoro('lav-conc')).toBeNull();
-    expect(createDocument).not.toHaveBeenCalled();
+    expect(await orticole.createTrattamentoFromLavoro('lav-conc')).toBe('trat-1');
+    expect(store.docs.get('trattamentiOrticole/trat-1').campagnaId).toBeNull();
   });
 
   it('concimazione: 1 attivo + 1 chiuso → usa l’attivo', async () => {

@@ -26,11 +26,27 @@ npm test
 ```
 Esegue i test e li ri-esegue automaticamente quando modifichi i file.
 
+#### Gruppo senza emulatori (suite principale, anche in CI)
+Prima genera i JSON Tony (file ignorati da git) e installa le dipendenze di `functions/`:
+```bash
+npm ci --prefix functions
+node functions/scripts/generate-tony-configs.js
+npm run test:run
+```
+Esegue tutti i test Vitest che non avviano emulatori né il simulatore.
+
+#### Gruppo emulatori / simulatore
+Restano nel repository e si lanciano sul PC, non nella suite CI senza emulatori:
+```bash
+npx vitest run --config vitest.emulator.config.js
+```
+I test del simulatore restano anche su `npm run sim:test:vitest` (richiede `npm run sim:emulators`). Il job CI `simulator-emulator` esegue `npm run sim:test:ci`.
+
 #### Eseguire tutti i test una volta
 ```bash
 npm run test:run
 ```
-Esegue tutti i test una volta e mostra i risultati.
+Esegue il gruppo senza emulatori una volta e mostra i risultati.
 
 #### Eseguire test con interfaccia grafica
 ```bash
@@ -139,6 +155,13 @@ describe('TerreniService', () => {
 ```bash
 npm test
 ```
+
+## Regole per non tornare indietro
+
+- Si unisce solo con i controlli verdi.
+- Ogni correzione di un bug include un test che fallisce prima della correzione e passa dopo, su tutte le colture e schermate interessate.
+- Ogni funzione verificata riceve un test con un caso quotidiano reale di un agricoltore.
+- I test non si cancellano, non si saltano e non si indeboliscono per far tornare il verde senza l'ok di Pier.
 
 ## 💡 Best Practices
 

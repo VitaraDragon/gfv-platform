@@ -129,6 +129,7 @@ describe('handleCancelStripeAddon cascata CT → VM', () => {
           'vendemmiaMeccanica',
           'vigneto',
           'frutteto',
+          'seminativo',
           'magazzino',
           'tony',
           'report',
