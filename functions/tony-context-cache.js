@@ -17,6 +17,9 @@ function cacheContestoIncompleto(payload) {
   const tratt = payload.trattamentiRiepilogo;
   if (tratt && typeof tratt === "object" && !Array.isArray(tratt.perMese)) return true;
   if (tratt && payload.concimazioniRiepilogo == null) return true;
+  if (tratt && typeof tratt === "object" && !Array.isArray(tratt.elenco)) return true;
+  const conc = payload.concimazioniRiepilogo;
+  if (conc && typeof conc === "object" && !Array.isArray(conc.elenco)) return true;
   return false;
 }
 

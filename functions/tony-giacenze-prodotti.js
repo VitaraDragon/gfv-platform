@@ -251,7 +251,7 @@ function estraiCandidatiProdottiDaDomanda(testo) {
     /^(?:quali|quale)\s+sono\s+(?:le\s+|la\s+)?giacenz\w*\s+(?:di|del|della|dei|degli|delle|per)?\s*/i,
     /^(?:qual(?:e|')?\s*(?:e|è)|qual\s+e)\s+(?:la\s+)?giacenz\w*\s+(?:di|del|della|dei|degli|delle|per)?\s*/i,
     /^(?:quanto)\s+mi\s+resta(?:no)?\s+(?:di|del|della|dei|degli|delle)?\s*/i,
-    /^(?:quanti|quante|quanto)\s+(?:chili|chilo|kg|litri|litro|l)?\s*(?:di|del|della|dei|degli|delle)?\s*/i,
+    /^(?:quanti|quante|quanta|quanto)\s+(?:chili|chilo|kg|litri|litro|l)?\s*(?:di|del|della|dei|degli|delle)?\s*/i,
     /^(?:quanto)\s+(?:ne\s+)?(?:ho|abbiamo|resta|rimane|restano|rimangono)?\s*(?:di|del|della|dei|degli|delle)?\s*/i,
     /^(?:che|quale|quali)\s+giacenz\w*\s+(?:ho|abbiamo|ci\s+sono)?\s*(?:di|del|della|dei|degli|delle|per)?\s*/i,
     /^giacenz\w*\s+(?:di|del|della|dei|degli|delle|per)?\s*/i,
@@ -282,6 +282,8 @@ function estraiCandidatiProdottiDaDomanda(testo) {
   return m
     .split(/\s*(?:,|;|\be\b|\bed\b|\bo\b|\boppure\b|\+|&)\s*/i)
     .map((s) => s.replace(/[?!.]+$/g, "").trim())
+    .map((s) => s.replace(/^(?:quanto|quanta|quanti|quante)\b\s*/i, "").trim())
+    .map((s) => s.replace(/^(?:chili|chilo|kg|litri|litro|l)\b\s*/i, "").trim())
     .map((s) => s.replace(/^(?:di|del|della|dei|degli|delle|il|la|lo|i|gli|le|un|una)\s+/i, "").trim())
     .filter((s) => {
       const key = normalizeItTony(s);

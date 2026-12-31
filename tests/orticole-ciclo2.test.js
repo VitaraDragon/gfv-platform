@@ -1,5 +1,14 @@
 /** @vitest-environment jsdom */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+const tenantCorrente = vi.hoisted(() => ({
+  value: { modules: ['trattamenti'], moduleTrials: {} }
+}));
+
+vi.mock('../core/services/tenant-service.js', () => ({
+  getCurrentTenant: async () => tenantCorrente.value,
+  getCurrentTenantId: () => 't1'
+}));
 import { applicaAvvisoTerreniOrtive } from '../modules/orticole/js/avviso-terreni-ortive.js';
 import {
   leggiOperatoreDalForm,
@@ -12,13 +21,12 @@ import {
   nomeProdottoPerRicercaScheda,
   richiestaLetturaScheda
 } from '../shared/js/registro-trattamenti-form.js';
-import {
-  caricaProdottiMiscelaNelForm,
-  installaMiscelaLavoro,
-  MESSAGGIO_ERRORE_PRODOTTI_MISCELA,
-  notificaSezioneMiscelaSeVisibile,
-  registraCaricamentoProdottiMiscela
-} from '../shared/js/registro-trattamenti-lavoro.js';
+let caricaProdottiMiscelaNelForm;
+let installaMiscelaLavoro;
+let MESSAGGIO_ERRORE_PRODOTTI_MISCELA;
+let notificaSezioneMiscelaSeVisibile;
+let registraCaricamentoProdottiMiscela;
+let isModuloTrattamentiAttivoAsync;
 
 const PERSONE = [
   { id: 'capo-1', nome: 'Mario', cognome: 'Rossi' },
@@ -46,7 +54,18 @@ function domLavoro({ tipo = '', sezione = 'none', disabled = false } = {}) {
 
 let caricamentoPrecedente = null;
 
-beforeEach(() => {
+beforeEach(async () => {
+  vi.resetModules();
+  tenantCorrente.value = { modules: ['trattamenti'], moduleTrials: {} };
+  ({
+    caricaProdottiMiscelaNelForm,
+    installaMiscelaLavoro,
+    MESSAGGIO_ERRORE_PRODOTTI_MISCELA,
+    notificaSezioneMiscelaSeVisibile,
+    registraCaricamentoProdottiMiscela
+  } = await import('../shared/js/registro-trattamenti-lavoro.js'));
+  ({ isModuloTrattamentiAttivoAsync } = await import('../shared/js/modulo-trattamenti-gate.js'));
+  await isModuloTrattamentiAttivoAsync();
   caricamentoPrecedente = registraCaricamentoProdottiMiscela(null);
 });
 
@@ -110,6 +129,20 @@ describe('ciclo 2 — tendina prodotti miscela', () => {
     const avviso = document.getElementById('lavoro-miscela-prodotti-errore');
     expect(avviso.textContent).toBe(MESSAGGIO_ERRORE_PRODOTTI_MISCELA);
     expect(avviso.style.display).toBe('block');
+  });
+
+  it('a modulo Trattamenti spento la sezione trattamento resta nascosta', async () => {
+    tenantCorrente.value = { modules: ['orticole'], moduleTrials: {} };
+    vi.resetModules();
+    ({
+      notificaSezioneMiscelaSeVisibile,
+      registraCaricamentoProdottiMiscela
+    } = await import('../shared/js/registro-trattamenti-lavoro.js'));
+    ({ isModuloTrattamentiAttivoAsync } = await import('../shared/js/modulo-trattamenti-gate.js'));
+    await isModuloTrattamentiAttivoAsync();
+    domLavoro({ tipo: 'Trattamento fogliare' });
+    notificaSezioneMiscelaSeVisibile();
+    expect(document.getElementById('lavoro-miscela-section').style.display).toBe('none');
   });
 });
 

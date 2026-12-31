@@ -262,8 +262,8 @@ export function buildImpegnoOperaioRow(options = {}) {
     };
   }
 
-  // Impegno: preferisci lavori del giorno, fallback a tutti (coerente shortlist)
-  const pool = lavoriGiorno.length ? lavoriGiorno : lavori;
+  // Vista Impegni del giorno: solo i lavori che coprono la data scelta.
+  const pool = lavoriGiorno;
   const impegno = findImpegnoLavoroOperaio(operaioId, pool, squadreMap, null);
   if (impegno) {
     // Se risulta solo per squadra ma è in assenti del giorno sul lavoro → già gestito sopra

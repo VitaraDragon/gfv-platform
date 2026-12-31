@@ -30,19 +30,11 @@ function formatPeriodoFiltroText(dataDa, dataA) {
     return formatIntervalloDateIt(dataDa, dataA, 'Tutti i periodi');
 }
 
-/** Cache snapshot Macchine: tenant + filtri. Dedup in-flight per evitare stampede in Promise.all. */
-let _macchineSnapshotCache = {
-    key: null,
-    data: null,
-    promise: null
-};
+/** Cache snapshot Macchine: una voce per tenant + filtri. Dedup in-flight per evitare stampede. */
+const _macchineSnapshotCacheByKey = new Map();
 
-/** Cache ore validate per Panoramica (stesso periodo). */
-let _panoramicaOreCache = {
-    key: null,
-    data: null,
-    promise: null
-};
+/** Cache ore validate per Panoramica: una voce per tenant + periodo. */
+const _panoramicaOreCacheByKey = new Map();
 
 /** Evita alert/banner ripetuti quando getAllAttivita è chiamata in parallelo nello stesso carico. */
 let _indexWarningShownForLoad = false;
@@ -51,8 +43,8 @@ let _indexWarningShownForLoad = false;
  * Invalida la cache snapshot Statistiche Macchine (es. dopo cambio dati).
  */
 export function invalidateStatisticheMacchineCache() {
-    _macchineSnapshotCache = { key: null, data: null, promise: null };
-    _panoramicaOreCache = { key: null, data: null, promise: null };
+    _macchineSnapshotCacheByKey.clear();
+    _panoramicaOreCacheByKey.clear();
 }
 
 /**
@@ -121,18 +113,19 @@ export async function loadStatisticheMacchineSnapshot(periodo, hasParcoMacchineM
     }
 
     const key = `${currentTenantId || ''}|${periodoCacheKey(periodo || {})}`;
-    if (_macchineSnapshotCache.key === key && _macchineSnapshotCache.data) {
+    const cached = _macchineSnapshotCacheByKey.get(key);
+    if (cached && cached.data) {
         return {
-            ..._macchineSnapshotCache.data,
-            fetchStats: { ...(_macchineSnapshotCache.data.fetchStats || {}), fromCache: true }
+            ...cached.data,
+            fetchStats: { ...(cached.data.fetchStats || {}), fromCache: true }
         };
     }
-    if (_macchineSnapshotCache.key === key && _macchineSnapshotCache.promise) {
-        return _macchineSnapshotCache.promise;
+    if (cached && cached.promise) {
+        return cached.promise;
     }
 
-    _macchineSnapshotCache.key = key;
-    _macchineSnapshotCache.promise = (async () => {
+    const entry = { data: null, promise: null };
+    entry.promise = (async () => {
         const fetchStats = { lavoriReads: 0, oreOperaiReads: 0, tenantReads: 0, terreniReads: 0, fromCache: false };
         const attivita = getAllAttivitaCallback ? await getAllAttivitaCallback(periodo || {}) : [];
         let oreRows = [];
@@ -171,16 +164,15 @@ export async function loadStatisticheMacchineSnapshot(periodo, hasParcoMacchineM
         }
 
         const data = { attivita, oreRows, terreniMap, hasManodopera, fetchStats };
-        _macchineSnapshotCache.data = data;
+        entry.data = data;
         return data;
     })();
+    _macchineSnapshotCacheByKey.set(key, entry);
 
     try {
-        return await _macchineSnapshotCache.promise;
+        return await entry.promise;
     } finally {
-        if (_macchineSnapshotCache.key === key) {
-            _macchineSnapshotCache.promise = null;
-        }
+        entry.promise = null;
     }
 }
 
@@ -215,6 +207,16 @@ function aggiornaSottotitoliPeriodoPanoramica(dataDa, dataA) {
     if (metricOreSubtitle) metricOreSubtitle.textContent = periodoText;
     if (metricAttivitaSubtitle) metricAttivitaSubtitle.textContent = periodoText;
     if (metricOreMeseSubtitle) metricOreMeseSubtitle.textContent = periodoText;
+}
+
+function aggiornaFonteRiquadriPanoramica(hasManodopera) {
+    const testo = hasManodopera
+        ? 'Diario attività + ore validate'
+        : 'Dati dal Diario attività';
+    const metricOreFonte = document.getElementById('metric-ore-fonte');
+    const metricAttivitaFonte = document.getElementById('metric-attivita-fonte');
+    if (metricOreFonte) metricOreFonte.textContent = testo;
+    if (metricAttivitaFonte) metricAttivitaFonte.textContent = testo;
 }
 
 function setPanoramicaKpiLoading(dataDa, dataA) {
@@ -609,17 +611,18 @@ export async function loadRighePanoramica(periodo, getAllAttivitaCallback, curre
  * @returns {Promise<{ oreRows: object[], terrenoNomeById: Record<string, string> }>}
  */
 async function loadOreValidatePanoramica(periodo, currentTenantId, dependencies) {
-    const empty = { oreRows: [], terrenoNomeById: {} };
+    const empty = { oreRows: [], terrenoNomeById: {}, hasManodopera: false };
     if (!currentTenantId || !dependencies?.db) return empty;
     const key = `${currentTenantId}|${periodoCacheKey(periodo || {})}`;
-    if (_panoramicaOreCache.key === key && _panoramicaOreCache.data) {
-        return _panoramicaOreCache.data;
+    const cached = _panoramicaOreCacheByKey.get(key);
+    if (cached && cached.data) {
+        return cached.data;
     }
-    if (_panoramicaOreCache.key === key && _panoramicaOreCache.promise) {
-        return _panoramicaOreCache.promise;
+    if (cached && cached.promise) {
+        return cached.promise;
     }
-    _panoramicaOreCache.key = key;
-    _panoramicaOreCache.promise = (async () => {
+    const entry = { data: null, promise: null };
+    entry.promise = (async () => {
         try {
             const { getDoc, doc, collection, getDocs } = dependencies;
             const tenantDoc = await getDoc(doc(dependencies.db, 'tenants', currentTenantId));
@@ -627,7 +630,7 @@ async function loadOreValidatePanoramica(periodo, currentTenantId, dependencies)
                 && resolveEffectiveModules(tenantDoc.data()).includes('manodopera');
             if (!hasManodopera) {
                 const data = empty;
-                _panoramicaOreCache.data = data;
+                entry.data = data;
                 return data;
             }
             const bundle = await fetchLavoriWithOreOperai(currentTenantId, dependencies, {
@@ -643,19 +646,20 @@ async function loadOreValidatePanoramica(periodo, currentTenantId, dependencies)
                 terrenoNomeById[tDoc.id] = data.nome || data.nomeTerreno || '';
             });
             const oreRows = collectOreValidateFiltrate(bundle, periodo || {}, terreniMap);
-            const data = { oreRows, terrenoNomeById };
-            _panoramicaOreCache.data = data;
+            const data = { oreRows, terrenoNomeById, hasManodopera: true };
+            entry.data = data;
             return data;
         } catch (error) {
             console.warn('Errore caricamento ore validate per Panoramica:', error);
-            _panoramicaOreCache.data = empty;
+            entry.data = empty;
             return empty;
         }
     })();
+    _panoramicaOreCacheByKey.set(key, entry);
     try {
-        return await _panoramicaOreCache.promise;
+        return await entry.promise;
     } finally {
-        _panoramicaOreCache.promise = null;
+        entry.promise = null;
     }
 }
 
@@ -1004,6 +1008,13 @@ export async function loadStatistiche(currentTenantId, dependencies, callbacks, 
             dependencies
         );
         if (seq !== _loadStatisticheSeq) return;
+        const packOrePanoramica = await loadOreValidatePanoramica(
+            periodo,
+            currentTenantId,
+            dependencies
+        );
+        if (seq !== _loadStatisticheSeq) return;
+        aggiornaFonteRiquadriPanoramica(!!packOrePanoramica.hasManodopera);
         const daPanoramica = async () => righePanoramica;
 
         // Calcola statistiche (Diario + ore validate Gestione Lavori)

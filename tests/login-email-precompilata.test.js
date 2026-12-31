@@ -70,7 +70,7 @@ describe('urlDashboardDopoRegistrazione', () => {
   it('registered=true e email nel frammento #', () => {
     const url = urlDashboardDopoRegistrazione('mario@esempio.it');
     expect(url).toBe(
-      'https://vitaradragon.github.io/gfv-platform/core/auth/login-standalone.html?registered=true#email=mario%40esempio.it'
+      'https://gfv-platform-app.web.app/core/auth/login-standalone.html?registered=true#email=mario%40esempio.it'
     );
     expect(url).not.toMatch(/password/i);
     expect(url).not.toMatch(/[?&]email=/i);
