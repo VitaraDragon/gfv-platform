@@ -15,7 +15,7 @@ import {
   testoAttribuzioneOpenData,
   htmlAttribuzioneOpenData
 } from './registro-trattamenti-fonte.js';
-import { intervalloDoseHa } from './registro-trattamenti-etichetta.js';
+import { intervalloDoseHa, righePerColtura } from './registro-trattamenti-etichetta.js';
 import { allineaQuantitaProdottiLettura, superficieComeScarico } from './quantita-come-scarico.js';
 import { etichettaOperatoreExport } from './registro-operatore.js';
 
@@ -100,15 +100,37 @@ export function superficieRealeLavoro(lavoro, terreno) {
 }
 
 /**
- * Unità della dose in forma breve: kg, g, ml, L. Vuoto se non riconosciuta.
- * Accetta maiuscole, punti, spazi, lt, litro/litri, grammi, chili, millilitri e i suffissi /ha /hl.
+ * Unità della dose, unica fonte per scheda, modulo, lavori, conformità, pianificazione, avvisi ed export.
+ * Peso e volume: kg, g, L, ml. A pezzi: trappole, erogatori. Niente conversioni tra pezzi e peso/volume.
+ */
+export const UNITA_DOSE = Object.freeze([
+  { breve: 'kg', fam: 'massa', fattore: 1000, pezzi: false, visibile: 'kg', perEttaro: 'kg/ha' },
+  { breve: 'g', fam: 'massa', fattore: 1, pezzi: false, visibile: 'g', perEttaro: 'g/ha' },
+  { breve: 'L', fam: 'volume', fattore: 1000, pezzi: false, visibile: 'L', perEttaro: 'L/ha' },
+  { breve: 'ml', fam: 'volume', fattore: 1, pezzi: false, visibile: 'ml', perEttaro: 'ml/ha' },
+  { breve: 'trappole', fam: 'trappole', fattore: 1, pezzi: true, visibile: 'trappole', perEttaro: 'trappole per ettaro' },
+  { breve: 'erogatori', fam: 'erogatori', fattore: 1, pezzi: true, visibile: 'diffusori', perEttaro: 'diffusori per ettaro' }
+]);
+
+function voceUnitaDose(breve) {
+  return UNITA_DOSE.find((voce) => voce.breve === breve) || null;
+}
+
+/**
+ * Unità della dose in forma breve: kg, g, ml, L, trappole, erogatori. Vuoto se non riconosciuta.
+ * Accetta maiuscole, punti, spazi, lt, litro/litri, grammi, chili, millilitri, trappole, diffusori
+ * e i suffissi /ha /hl o «per ettaro».
  */
 export function unitaBreveDose(unita) {
   let u = String(unita || '').trim().toLowerCase();
   if (!u) return '';
   u = u.replace(/\./g, '').replace(/\s+/g, '');
   u = u.replace(/\/(ha|hl)$/i, '');
+  u = u.replace(/per(ha|ettaro|hl|ettolitro)$/i, '');
   if (!u) return '';
+  if (u === 'trappole' || u === 'trappola' || u.startsWith('trappol')) return 'trappole';
+  if (u === 'erogatori' || u === 'erogatore' || u.startsWith('erogator')
+    || u === 'diffusori' || u === 'diffusore' || u.startsWith('diffusor')) return 'erogatori';
   if (u === 'kg' || u.startsWith('kg') || u.startsWith('chil') || u === 'chili' || u === 'chilo') return 'kg';
   if (u === 'ml' || u.startsWith('ml') || u.startsWith('millil')) return 'ml';
   if (u === 'g' || u === 'gr' || u.startsWith('gramm')) return 'g';
@@ -116,9 +138,57 @@ export function unitaBreveDose(unita) {
   return '';
 }
 
+/** Specifica di famiglia, fattore e «per ha/hl». Null se l'unità non è nell'elenco. */
+export function specUnita(unita) {
+  const grezzo = String(unita || '').trim().toLowerCase().replace(/\./g, '').replace(/\s+/g, '');
+  const perMatch = grezzo.match(/\/(ha|hl)$/);
+  let per = perMatch ? perMatch[1] : null;
+  if (!per && /per(ha|ettaro)$/.test(grezzo)) per = 'ha';
+  if (!per && /per(hl|ettolitro)$/.test(grezzo)) per = 'hl';
+  const breve = unitaBreveDose(unita);
+  const voce = voceUnitaDose(breve);
+  if (!voce) return null;
+  return { fam: voce.fam, fattore: voce.fattore, per, pezzi: voce.pezzi === true, breve: voce.breve };
+}
+
+/** Trappole o erogatori: unità a pezzi, senza dose per ettolitro. */
+export function eUnitaAPezzi(unita) {
+  const spec = specUnita(unita);
+  return !!(spec && spec.pezzi);
+}
+
+/** Scritta per ettaro: invariata per kg/L; «trappole per ettaro» / «diffusori per ettaro» per i pezzi. */
+export function testoUnitaDosePerEttaro(unita) {
+  const voce = voceUnitaDose(unitaBreveDose(unita));
+  if (voce && voce.pezzi) return voce.perEttaro;
+  return String(unita == null ? '' : unita).trim();
+}
+
 /** Unità da mostrare: breve se riconosciuta, altrimenti quella scritta. */
 export function unitaVisibile(unita) {
-  return unitaBreveDose(unita) || String(unita == null ? '' : unita).trim();
+  const voce = voceUnitaDose(unitaBreveDose(unita));
+  if (voce) return voce.visibile;
+  return String(unita == null ? '' : unita).trim();
+}
+
+/**
+ * Unità della dose per ettaro letta dalla scheda.
+ * Prima le righe della coltura, poi tutta la scheda. Unità diverse tra loro → vuoto.
+ */
+export function unitaDoseDaScheda(scheda, coltura, vocabolario) {
+  if (!scheda || !Array.isArray(scheda.righe)) return '';
+  const raccogli = (righe) => {
+    const unita = new Set();
+    (righe || []).forEach((riga) => {
+      (riga && riga.dose_ha || []).forEach((voce) => {
+        const u = unitaBreveDose(voce && voce.unita);
+        if (u) unita.add(u);
+      });
+    });
+    return unita.size === 1 ? Array.from(unita)[0] : '';
+  };
+  const perColtura = coltura ? righePerColtura(scheda, coltura, vocabolario || null) : [];
+  return (perColtura.length ? raccogli(perColtura) : '') || raccogli(scheda.righe);
 }
 
 /** Numero all'italiana (virgola), al massimo `decimali` decimali, senza zeri finali. Vuoto se manca. */
@@ -383,12 +453,19 @@ export function messaggioDoseFuoriRiga(riga, anagrafica, scheda) {
     }
   }
   if (fonte === 'etichetta') {
+    const specRiga = specUnita(riga.unitaDosaggio);
+    const specEtichetta = specUnita(unita);
+    if (specRiga && specEtichetta && specRiga.fam !== specEtichetta.fam) {
+      const attesa = testoUnitaDosePerEttaro(unita) || unita;
+      return nome + ': unità della dose diversa da quella dell\'etichetta (' + attesa + ').';
+    }
     const fuoriAlto = max != null && dose > max;
     const fuoriBasso = min != null && dose < min;
     if (!fuoriAlto && !fuoriBasso) return null;
     const unitaTesto = unita || String(riga.unitaDosaggio || '').trim();
-    const doseTesto = fmtDoseIt(dose) + (unitaTesto ? ' ' + unitaTesto : '');
-    const intervallo = testoIntervalloDose(min, max, unitaTesto);
+    const unitaMostrata = eUnitaAPezzi(unitaTesto) ? testoUnitaDosePerEttaro(unitaTesto) : unitaTesto;
+    const doseTesto = fmtDoseIt(dose) + (unitaMostrata ? ' ' + unitaMostrata : '');
+    const intervallo = testoIntervalloDose(min, max, unitaMostrata);
     return nome + ': dose ' + doseTesto + " fuori dall'intervallo d'etichetta (" + intervallo + ').';
   }
   if (!riga.prodottoId || !anagrafica) return null;
@@ -475,8 +552,12 @@ export function calcolaMiscela(input = {}) {
   const prodottiIn = Array.isArray(input.prodotti) ? input.prodotti : [];
   const prodotti = prodottiIn.map((row) => {
     const dosePerEttaro = numeroFinito(row.dosePerEttaro != null ? row.dosePerEttaro : row.dosaggio);
-    let dosePerEttolitro = numeroFinito(row.dosePerEttolitro != null ? row.dosePerEttolitro : row.dosePerEttolitroScheda);
-    if (dosePerEttolitro == null && dosePerEttaro != null && acqua.ettolitriPerEttaro != null && acqua.ettolitriPerEttaro > 0) {
+    const unitaRiga = row.unita || row.unitaDosaggio || null;
+    const pezzi = eUnitaAPezzi(unitaRiga);
+    let dosePerEttolitro = pezzi
+      ? null
+      : numeroFinito(row.dosePerEttolitro != null ? row.dosePerEttolitro : row.dosePerEttolitroScheda);
+    if (!pezzi && dosePerEttolitro == null && dosePerEttaro != null && acqua.ettolitriPerEttaro != null && acqua.ettolitriPerEttaro > 0) {
       dosePerEttolitro = arrotonda(dosePerEttaro / acqua.ettolitriPerEttaro, 4);
     }
     const quantita = dosePerEttaro != null && ettari != null && ettari > 0
@@ -485,17 +566,19 @@ export function calcolaMiscela(input = {}) {
     const prodotto = {
       prodottoId: row.prodottoId || null,
       nome: row.nome || row.prodotto || '',
-      unita: row.unita || row.unitaDosaggio || null,
+      unita: unitaRiga,
       dosePerEttaro,
       quantita,
       dosePerEttolitro,
-      doseBottePiena: haBotte
-        ? (dosePerEttolitro != null
-          ? doseBottePiena(dosePerEttolitro, quintali)
-          : (quantita != null && acqua.ettolitriTotali != null && acqua.ettolitriTotali > 0
-            ? arrotonda(quantita * (quintali / acqua.ettolitriTotali), 4)
-            : null))
-        : null
+      doseBottePiena: pezzi
+        ? null
+        : (haBotte
+          ? (dosePerEttolitro != null
+            ? doseBottePiena(dosePerEttolitro, quintali)
+            : (quantita != null && acqua.ettolitriTotali != null && acqua.ettolitriTotali > 0
+              ? arrotonda(quantita * (quintali / acqua.ettolitriTotali), 4)
+              : null))
+          : null)
     };
     const unitaHl = String(row.unitaDosePerEttolitro || '').trim();
     if (unitaHl) prodotto.unitaDosePerEttolitro = unitaHl;
@@ -609,7 +692,9 @@ export function righeTrattamentoDaMiscela(miscela, superficieHa) {
       quantita: quantitaCalcolata != null
         ? quantitaCalcolata
         : (quantitaSalvata != null && quantitaSalvata > 0 ? quantitaSalvata : null),
-      dosePerEttolitroScheda: numeroFinito(p.dosePerEttolitro != null ? p.dosePerEttolitro : p.dosePerEttolitroScheda)
+      dosePerEttolitroScheda: eUnitaAPezzi(p.unita || p.unitaDosaggio)
+        ? null
+        : numeroFinito(p.dosePerEttolitro != null ? p.dosePerEttolitro : p.dosePerEttolitroScheda)
     };
     const pianificata = String(p.avversitaPianificata || p.avversita || '').trim();
     if (pianificata) riga.avversitaPianificata = pianificata;
@@ -1072,7 +1157,9 @@ export function righeExportRegistro(interventi = [], opzioni = {}) {
         quantita: numeroExportRegistro(row.quantita),
         unita: row.unita || row.unitaDosaggio || '',
         dosePerEttaro: numeroExportRegistro(dosePerEttaro),
-        dosePerEttolitro: numeroExportRegistro(row.dosePerEttolitroScheda),
+        dosePerEttolitro: eUnitaAPezzi(row.unita || row.unitaDosaggio)
+          ? ''
+          : numeroExportRegistro(row.dosePerEttolitroScheda),
         acquaEttolitriTotali: numeroExportRegistro(intervento.acquaEttolitriTotali),
         acquaEttolitriPerEttaro: numeroExportRegistro(intervento.acquaEttolitriPerEttaro),
         numeroRegistrazione,

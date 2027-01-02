@@ -4,7 +4,7 @@
  * @module shared/js/trattamenti-form-supporto
  */
 
-import { unitaBreveDose, unitaVisibile } from './registro-trattamenti.js';
+import { eUnitaAPezzi, unitaBreveDose, unitaVisibile } from './registro-trattamenti.js';
 
 function testo(value) {
   return String(value == null ? '' : value).trim();
@@ -99,14 +99,39 @@ export function htmlCellaUnitaDose(idx, unitaRiga) {
   const breve = unitaBreveDose(unitaRiga);
   const visibile = unitaVisibile(unitaRiga) || '—';
   const sel = (valore) => (breve === valore ? ' selected' : '');
-  return '<span class="prodotto-unita" data-idx="' + idx + '">' + visibile.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>'
+  const attrPezzi = eUnitaAPezzi(unitaRiga) && breve
+    ? ' data-unita-etichetta="' + breve.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '"'
+    : '';
+  return '<span class="prodotto-unita" data-idx="' + idx + '"' + attrPezzi + '>' + visibile.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>'
     + '<select class="prodotto-unita-scelta" data-idx="' + idx + '" hidden aria-label="Unità della dose">'
     + '<option value="">Unità</option>'
     + '<option value="kg"' + sel('kg') + '>kg</option>'
     + '<option value="L"' + sel('L') + '>L</option>'
     + '<option value="g"' + sel('g') + '>g</option>'
     + '<option value="ml"' + sel('ml') + '>ml</option>'
+    + '<option value="trappole"' + sel('trappole') + '>trappole per ettaro</option>'
+    + '<option value="erogatori"' + sel('erogatori') + '>diffusori per ettaro</option>'
     + '</select>';
+}
+
+/**
+ * In ricalcolo tiene l'unità a pezzi presa dall'etichetta; altrimenti quella di magazzino.
+ * @param {Element|null} span
+ * @param {unknown} unitaMagazzino
+ * @param {string} [vuoto]
+ */
+export function aggiornaTestoUnitaCella(span, unitaMagazzino, vuoto = '-') {
+  if (!span) return;
+  const etichetta = span.getAttribute('data-unita-etichetta') || '';
+  if (eUnitaAPezzi(etichetta) || eUnitaAPezzi(span.textContent)) {
+    const breve = unitaBreveDose(etichetta) || unitaBreveDose(span.textContent);
+    span.textContent = unitaVisibile(breve) || span.textContent;
+    if (breve) span.setAttribute('data-unita-etichetta', breve);
+    return;
+  }
+  span.removeAttribute('data-unita-etichetta');
+  const magazzino = String(unitaMagazzino == null ? '' : unitaMagazzino).trim();
+  span.textContent = magazzino || vuoto;
 }
 
 /**

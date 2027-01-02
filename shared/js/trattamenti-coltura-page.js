@@ -119,6 +119,7 @@ import {
 import {
     applicaVisibilitaOperatoreForm,
     htmlCellaUnitaDose,
+    aggiornaTestoUnitaCella,
     leggiManodoperaAttiva,
     operatoreDaSalvareTrattamento,
     selezionaImpiantoNelForm
@@ -392,7 +393,10 @@ function renderProdottiTrattamento(rows, prodottiAnagrafica) {
                     dosaggioInput.value = valoreInputNumerico(v);
                 }
                 const unitaSpan = tbody.querySelector(`.prodotto-unita[data-idx="${idx}"]`);
-                if (unitaSpan) unitaSpan.textContent = opt.unitaMisura || '-';
+                if (unitaSpan) {
+                    unitaSpan.removeAttribute('data-unita-etichetta');
+                    aggiornaTestoUnitaCella(unitaSpan, opt.unitaMisura, '-');
+                }
             }
             ricalcolaQuantitaCostoProdotti();
         });
@@ -750,7 +754,7 @@ function ricalcolaQuantitaCostoProdotti() {
         const unitaSpan = tr.querySelector('.prodotto-unita');
         const quantitaSpan = tr.querySelector('.prodotto-quantita');
         const costoInp = tr.querySelector('.prodotto-costo');
-        if (unitaSpan) unitaSpan.textContent = prodAnag?.unitaMisura || '-';
+        if (unitaSpan) aggiornaTestoUnitaCella(unitaSpan, prodAnag?.unitaMisura, '-');
         if (quantitaSpan) {
             quantitaSpan.textContent = formattaQuantita(qta);
             const grezzo = valoreQuantitaGrezzo(qta);
