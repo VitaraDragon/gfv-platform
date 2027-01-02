@@ -598,7 +598,9 @@ export function initTonyDocumentCapture(opts) {
       } else if (/internal/i.test(code) && !msg) {
         msg = 'Errore server durante l\'estrazione. Verifica che tonyExtractDocument sia deployata su Firebase.';
       }
-      if (/permission-denied|non attivo|manager/i.test(msg)) {
+      if (/Per oggi Tony ha raggiunto/i.test(msg)) {
+        showMessageInChat(msg, 'tony');
+      } else if (/permission-denied|non attivo|manager/i.test(msg)) {
         showMessageInChat(msg, 'tony');
       } else {
         showMessageInChat('Non sono riuscito a leggere il documento. ' + msg, 'error');
