@@ -4,6 +4,7 @@ const Stripe = require("stripe");
 const {
   syncAddonFromStripeSubscription,
   handleStripeInvoicePaymentFailed,
+  handleStripeInvoicePaid,
   handleStripeCheckoutSessionCompleted,
 } = require("./stripe-billing");
 
@@ -67,18 +68,27 @@ async function handleStripeWebhookRequest(db, stripeApiKey, webhookSecret, req, 
 
   try {
     switch (event.type) {
-      case "checkout.session.completed": {
+      case "checkout.session.completed":
+      case "checkout.session.async_payment_succeeded": {
         // Fulfillment server-side: il ritorno del client (fulfillStripeCheckout) può non avvenire
         // (web app iOS installata → Stripe nel browser in-app, sessione app non condivisa).
         const outcome = await handleStripeCheckoutSessionCompleted(db, stripe, event.data.object);
-        console.log("[stripeWebhook] checkout.session.completed", outcome);
+        console.log("[stripeWebhook]", event.type, outcome);
         break;
       }
+      case "checkout.session.async_payment_failed":
+        // Pagamento differito non riuscito: nulla era stato attivato, nulla da attivare.
+        console.log("[stripeWebhook]", event.type, event.data.object.id);
+        break;
       case "customer.subscription.updated":
         await syncAddonFromStripeSubscription(db, event.data.object, event.type);
         break;
       case "customer.subscription.deleted":
         await syncAddonFromStripeSubscription(db, event.data.object, event.type);
+        break;
+      case "invoice.paid":
+      case "invoice.payment_succeeded":
+        await handleStripeInvoicePaid(db, stripe, event.data.object);
         break;
       case "invoice.payment_failed":
         await handleStripeInvoicePaymentFailed(db, event.data.object);

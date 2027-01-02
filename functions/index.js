@@ -101,6 +101,7 @@ const {
   fetchScarichiPerPadriChiusi,
 } = require("./tony-trattamenti-perimetri-context");
 const { buildSummaryScadenze } = require("./tony-summary-scadenze");
+const { istruzioneDataOggi } = require("./tony-anno-date");
 const { fraseConteggio } = require("./plurale-it");
 const {
   filterAziendaByModuliAttivi,
@@ -3617,7 +3618,7 @@ async function handleTonyAskRequest(request, streamOpts) {
 
     const body = {
       contents: [{ parts: [{ text: fullPrompt }] }],
-      systemInstruction: { parts: [{ text: systemInstructionToUse }] },
+      systemInstruction: { parts: [{ text: systemInstructionToUse + istruzioneDataOggi(oggiIsoRoma()) }] },
       generationConfig,
     };
 

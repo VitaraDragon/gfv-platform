@@ -114,7 +114,48 @@ function resolveCheckoutRequest(data) {
 }
 
 /**
- * Applica abbonamento piano Base al tenant Firestore.
+ * Regola unica sugli stati dell'abbonamento Stripe, per piano, moduli e bundle:
+ * - "full": in regola, accesso normale;
+ * - "none": nessun accesso (modulo/bundle tolto, piano scaduto);
+ * - "unchanged": past_due, incomplete e stati non previsti. Non si attiva e non si toglie nulla.
+ * @param {string} status
+ * @returns {"full"|"none"|"unchanged"}
+ */
+function subscriptionAccess(status) {
+  if (status === "active" || status === "trialing") return "full";
+  if (status === "unpaid" || status === "canceled" || status === "incomplete_expired") return "none";
+  return "unchanged";
+}
+
+/**
+ * L'abbonamento senza accesso è quello collegato al piano/addon? Un vecchio tentativo di acquisto
+ * che scade (incomplete_expired) non deve togliere ciò che è pagato con un altro abbonamento.
+ */
+function isLinkedSubscription(linkedId, subscriptionId, status) {
+  if (linkedId) return String(linkedId) === String(subscriptionId);
+  return status !== "incomplete_expired";
+}
+
+const PAYMENT_PENDING_MESSAGE = "Il pagamento non risulta ancora completato.";
+
+/** Blocca l'attivazione se l'abbonamento letto da Stripe non è in regola. */
+function assertSubscriptionInGoodStanding(status) {
+  if (subscriptionAccess(status) === "full") return;
+  const closed = status === "canceled" || status === "incomplete_expired";
+  throw new HttpsError(
+    "failed-precondition",
+    closed ? "L'abbonamento collegato a questo pagamento non è più attivo." : PAYMENT_PENDING_MESSAGE,
+    { reason: "subscription_not_active", subscriptionStatus: status }
+  );
+}
+
+function isCheckoutSessionPaid(session) {
+  return session.payment_status === "paid" || session.payment_status === "no_payment_required";
+}
+
+/**
+ * Applica abbonamento piano Base al tenant Firestore, secondo lo stato dell'abbonamento.
+ * @returns {Promise<"sync"|"expired"|"unchanged">}
  */
 async function applyPlanToTenant(db, tenantId, planId, stripeInfo = {}) {
   const tenantRef = db.collection("tenants").doc(tenantId);
@@ -123,6 +164,17 @@ async function applyPlanToTenant(db, tenantId, planId, stripeInfo = {}) {
     throw new HttpsError("not-found", "Tenant non trovato.");
   }
   const existing = tenantSnap.data() || {};
+  const { subscriptionId, subscriptionStatus } = stripeInfo;
+  const access = subscriptionStatus ? subscriptionAccess(subscriptionStatus) : "full";
+  if (access === "none" && isLinkedSubscription(existing.stripeSubscriptionId, subscriptionId, subscriptionStatus)) {
+    await tenantRef.update({
+      status: "expired",
+      updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+    });
+    return "expired";
+  }
+  if (access !== "full") return "unchanged";
+
   const updates = {
     plan: planId,
     status: "active",
@@ -133,15 +185,11 @@ async function applyPlanToTenant(db, tenantId, planId, stripeInfo = {}) {
   if (stripeInfo.currentPeriodEnd) {
     updates.expiryDate = admin.firestore.Timestamp.fromMillis(stripeInfo.currentPeriodEnd * 1000);
   }
-  if (stripeInfo.subscriptionStatus === "active" || stripeInfo.subscriptionStatus === "trialing") {
-    updates.status = "active";
-  } else if (stripeInfo.subscriptionStatus === "canceled" || stripeInfo.subscriptionStatus === "unpaid") {
-    updates.status = "expired";
-  }
   if (!existing.startDate) {
     updates.startDate = admin.firestore.FieldValue.serverTimestamp();
   }
   await tenantRef.update(updates);
+  return "sync";
 }
 
 async function applyModulePurchaseToTenant(db, tenantId, moduleId, stripeInfo = {}) {
@@ -394,8 +442,8 @@ async function applyCheckoutSessionToTenant(db, stripe, session, tenantId) {
   if (session.client_reference_id && session.client_reference_id !== tenantId) {
     throw new HttpsError("permission-denied", "Sessione non valida per questo tenant.");
   }
-  if (session.payment_status !== "paid" && session.status !== "complete") {
-    throw new HttpsError("failed-precondition", "Pagamento non ancora completato.");
+  if (!isCheckoutSessionPaid(session)) {
+    throw new HttpsError("failed-precondition", PAYMENT_PENDING_MESSAGE);
   }
 
   const meta = session.metadata || {};
@@ -411,6 +459,7 @@ async function applyCheckoutSessionToTenant(db, stripe, session, tenantId) {
     const period = await fetchSubscriptionPeriodEnd(stripe, subscriptionId);
     currentPeriodEnd = period.currentPeriodEnd;
     subscriptionStatus = period.subscriptionStatus;
+    assertSubscriptionInGoodStanding(subscriptionStatus);
   }
 
   const customerId = typeof session.customer === "string" ? session.customer : session.customer?.id;
@@ -452,8 +501,8 @@ async function handleFulfillStripeCheckout(db, stripeApiKey, request) {
 }
 
 /**
- * Webhook `checkout.session.completed`: fulfillment server-side, indipendente dal ritorno
- * del client alla pagina Abbonamento.
+ * Webhook `checkout.session.completed` e `checkout.session.async_payment_succeeded`: fulfillment
+ * server-side, indipendente dal ritorno del client alla pagina Abbonamento.
  * @param {object} db Firestore
  * @param {object} stripe client Stripe
  * @param {object} session payload evento
@@ -467,11 +516,19 @@ async function handleStripeCheckoutSessionCompleted(db, stripe, session) {
     console.warn("[stripe-webhook] checkout.session.completed senza tenantId", session.id);
     return { ok: false, reason: "tenant_not_found" };
   }
-  if (session.payment_status !== "paid" && session.status !== "complete") {
+  if (!isCheckoutSessionPaid(session)) {
     return { ok: false, reason: "not_paid", tenantId };
   }
-  const result = await applyCheckoutSessionToTenant(db, stripe, session, tenantId);
-  return Object.assign({ tenantId, sessionId: session.id || null }, result);
+  try {
+    const result = await applyCheckoutSessionToTenant(db, stripe, session, tenantId);
+    return Object.assign({ tenantId, sessionId: session.id || null }, result);
+  } catch (err) {
+    // Non è un guasto: rispondere con errore farebbe solo ripetere l'evento a Stripe.
+    if (err.details && err.details.reason === "subscription_not_active") {
+      return Object.assign({ ok: false, tenantId }, err.details);
+    }
+    throw err;
+  }
 }
 
 async function handleSyncStripeSubscription(db, stripeApiKey, request) {
@@ -648,7 +705,7 @@ async function markAddonPendingDeactivation(db, tenantId, addonId, addonType, de
   };
 }
 
-async function clearAddonPendingDeactivation(db, tenantId, addonId, addonType, periodEndUnix) {
+async function clearAddonPendingDeactivation(db, tenantId, addonId, addonType, periodEndUnix, subscriptionId) {
   const tenantRef = db.collection("tenants").doc(tenantId);
   const tenantSnap = await tenantRef.get();
   if (!tenantSnap.exists) {
@@ -665,6 +722,8 @@ async function clearAddonPendingDeactivation(db, tenantId, addonId, addonType, p
     periodEnd: periodEndUnix || prev.periodEnd || null,
     updatedAt: Date.now(),
   });
+  // Dopo unpaid il record non c'è più: senza abbonamento collegato una disdetta non arriverebbe a Stripe.
+  if (!prev.subscriptionId && subscriptionId) stripeAddons[addonId].subscriptionId = subscriptionId;
 
   const { modules, activeBundles } = computeAccessAfterRestoreAddon(existing, addonId, addonType);
 
@@ -1016,6 +1075,8 @@ async function handleReactivateStripeAddon(db, stripeApiKey, request) {
 
   if (subscriptionId) {
     const stripe = getStripeClient(stripeApiKey);
+    const { subscriptionStatus } = await fetchSubscriptionPeriodEnd(stripe, subscriptionId);
+    assertSubscriptionInGoodStanding(subscriptionStatus);
     try {
       const sub = await stripe.subscriptions.update(subscriptionId, { cancel_at_period_end: false });
       periodEndUnix = sub.current_period_end || periodEndUnix;
@@ -1060,7 +1121,8 @@ async function syncAddonFromStripeSubscription(db, subscription, eventType) {
 
   const checkoutType = meta.checkoutType || "plan";
   const catalogId = meta.catalogId || meta.planId || meta.moduleId || meta.bundleId || null;
-  const status = subscription.status || "";
+  const status = eventType === "customer.subscription.deleted" ? "canceled" : subscription.status || "";
+  const access = subscriptionAccess(status);
   const cancelAtPeriodEnd = !!subscription.cancel_at_period_end;
   let periodEnd = subscription.current_period_end || null;
   if (!periodEnd && subscription.items && subscription.items.data && subscription.items.data[0]) {
@@ -1072,21 +1134,14 @@ async function syncAddonFromStripeSubscription(db, subscription, eventType) {
   const isBaseSubscription = String(tenant.stripeSubscriptionId || "") === String(subscription.id);
 
   if (isBaseSubscription || checkoutType === "plan") {
-    if (status === "canceled" || status === "unpaid" || eventType === "customer.subscription.deleted") {
-      await db.collection("tenants").doc(tenantId).update({
-        status: "expired",
-        updatedAt: admin.firestore.FieldValue.serverTimestamp(),
-      });
-      return { ok: true, tenantId, scope: "plan", action: "expired" };
-    }
     // Subscription del piano attiva ⇒ Base: non propagare mai il `piano: 'free'` scritto alla registrazione.
-    await applyPlanToTenant(db, tenantId, "base", {
+    const action = await applyPlanToTenant(db, tenantId, "base", {
       customerId: typeof subscription.customer === "string" ? subscription.customer : subscription.customer?.id,
       subscriptionId: subscription.id,
       currentPeriodEnd: periodEnd,
       subscriptionStatus: status,
     });
-    return { ok: true, tenantId, scope: "plan", action: "sync" };
+    return { ok: true, tenantId, scope: "plan", action };
   }
 
   let addonId = catalogId;
@@ -1104,23 +1159,61 @@ async function syncAddonFromStripeSubscription(db, subscription, eventType) {
     return { ok: false, reason: "missing_catalog_id" };
   }
 
-  if (status === "canceled" || eventType === "customer.subscription.deleted") {
+  const unchanged = { ok: true, tenantId, addonId, action: "unchanged" };
+  if (access === "none") {
+    const linkedId = ((tenant.stripeAddons || {})[addonId] || {}).subscriptionId;
+    if (!isLinkedSubscription(linkedId, subscription.id, status)) return unchanged;
     await finalizeAddonDeactivation(db, tenantId, addonId, addonType);
     return { ok: true, tenantId, addonId, action: "finalized" };
   }
 
-  if (cancelAtPeriodEnd) {
+  if (cancelAtPeriodEnd && status !== "incomplete") {
     await markAddonPendingDeactivation(db, tenantId, addonId, addonType, periodEnd);
     return { ok: true, tenantId, addonId, action: "pending_deactivation" };
   }
 
-  await clearAddonPendingDeactivation(db, tenantId, addonId, addonType, periodEnd);
+  if (access !== "full") return unchanged;
+  await clearAddonPendingDeactivation(db, tenantId, addonId, addonType, periodEnd, subscription.id);
   return { ok: true, tenantId, addonId, action: "reactivated" };
 }
 
+/**
+ * Abbonamento di una fattura: `invoice.subscription` fino alle API 2025-02, poi
+ * `invoice.parent.subscription_details.subscription` (da 2025-03-31.basil, usata da stripe 18).
+ */
+function subscriptionIdFromInvoice(invoice) {
+  const sub = invoice.subscription || invoice.parent?.subscription_details?.subscription;
+  return (typeof sub === "string" ? sub : sub?.id) || null;
+}
+
+/**
+ * Webhook `invoice.paid` / `invoice.payment_succeeded`: toglie l'avviso di pagamento fallito e
+ * riallinea l'accesso allo stato attuale dell'abbonamento.
+ */
+async function handleStripeInvoicePaid(db, stripe, invoice) {
+  const subscriptionId = subscriptionIdFromInvoice(invoice);
+  if (!subscriptionId) return { ok: false, reason: "no_subscription" };
+
+  const subscription = await stripe.subscriptions.retrieve(subscriptionId);
+  // Un addon unpaid non è più in stripeAddons: in quel caso l'azienda si legge dall'abbonamento.
+  const tenantId =
+    (await findTenantIdBySubscriptionId(db, subscriptionId)) || subscription.metadata?.tenantId || null;
+  if (!tenantId) return { ok: false, reason: "tenant_not_found" };
+
+  const tenantRef = db.collection("tenants").doc(tenantId);
+  const tenantSnap = await tenantRef.get();
+  if (!tenantSnap.exists) return { ok: false, reason: "tenant_not_found" };
+  if ((tenantSnap.data() || {}).billingPaymentFailedAt) {
+    await tenantRef.update({
+      billingPaymentFailedAt: admin.firestore.FieldValue.delete(),
+      updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+    });
+  }
+  return syncAddonFromStripeSubscription(db, subscription, "invoice.paid");
+}
+
 async function handleStripeInvoicePaymentFailed(db, invoice) {
-  const subscriptionId =
-    typeof invoice.subscription === "string" ? invoice.subscription : invoice.subscription?.id;
+  const subscriptionId = subscriptionIdFromInvoice(invoice);
   if (!subscriptionId) return { ok: false, reason: "no_subscription" };
 
   const tenantId = await findTenantIdBySubscriptionId(db, subscriptionId);
@@ -1146,6 +1239,7 @@ module.exports = {
   syncTenantFromStripeSubscription,
   syncAddonFromStripeSubscription,
   handleStripeInvoicePaymentFailed,
+  handleStripeInvoicePaid,
   finalizeAddonDeactivation,
   computeAccessAfterRevokeAddon,
   computeAccessAfterRestoreAddon,

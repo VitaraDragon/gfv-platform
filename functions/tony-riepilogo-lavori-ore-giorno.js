@@ -3,6 +3,19 @@
  * Sabato e domenica restano giorni di lavoro.
  */
 
+const {
+  MESI_NUM,
+  MESI_RE,
+  annoIntero,
+  annoGiorno,
+  annoMese,
+  componiIso,
+  giorniNelMese,
+  intervalloGiorni,
+  intervalloMesi,
+  normalizzaDateFrase,
+} = require("./tony-anno-date");
+
 const TZ_ROMA = "Europe/Rome";
 
 const STATI_SOSPESI_NOTI = Object.freeze([
@@ -133,21 +146,6 @@ function lunediSettimanaIso(iso) {
   return addDaysIso(iso, delta);
 }
 
-const MESI_IT = Object.freeze({
-  gennaio: "01",
-  febbraio: "02",
-  marzo: "03",
-  aprile: "04",
-  maggio: "05",
-  giugno: "06",
-  luglio: "07",
-  agosto: "08",
-  settembre: "09",
-  ottobre: "10",
-  novembre: "11",
-  dicembre: "12",
-});
-
 const GIORNI_SETTIMANA = Object.freeze({
   lunedi: 1,
   martedi: 2,
@@ -157,33 +155,6 @@ const GIORNI_SETTIMANA = Object.freeze({
   sabato: 6,
   domenica: 0,
 });
-
-function parseDataNominata(msg, oggiIso) {
-  const named = String(msg || "").match(
-    /\b(\d{1,2})\s+(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)(?:\s+(\d{4}))?\b/
-  );
-  if (!named) return "";
-  const yy = named[3] ? String(named[3]) : String(oggiIso || "").slice(0, 4);
-  const mm = MESI_IT[named[2]];
-  const dd = String(named[1]).padStart(2, "0");
-  if (!yy || !mm) return "";
-  return yy + "-" + mm + "-" + dd;
-}
-
-function parseDataSingola(msg, oggiIso) {
-  const m = String(msg || "");
-  const iso = m.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
-  if (iso) return iso[1] + "-" + iso[2] + "-" + iso[3];
-  const named = parseDataNominata(m, oggiIso);
-  if (named) return named;
-  const it = m.match(/\b(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/);
-  if (!it) return "";
-  const dd = String(it[1]).padStart(2, "0");
-  const mm = String(it[2]).padStart(2, "0");
-  let yy = it[3] ? String(it[3]) : String(oggiIso || "").slice(0, 4);
-  if (yy.length === 2) yy = "20" + yy;
-  return yy + "-" + mm + "-" + dd;
-}
 
 function isoGiornoSettimana(oggi, targetWd, scorso) {
   const wd = weekdayUtcIso(oggi);
@@ -214,66 +185,48 @@ function isAltroIeriMsg(m) {
   return /\b(?:(?:dell|all|l)?altro ieri|l altro ieri|ieri laltro|ieri l altro|avantieri)\b/.test(m);
 }
 
-function annoIntervallo(token, fallback) {
-  if (!token) return fallback;
-  const yy = String(token);
-  return yy.length === 2 ? "20" + yy : yy;
-}
-
-function isoGiornoMese(dd, mm, yy) {
-  return String(yy) + "-" + String(mm).padStart(2, "0") + "-" + String(dd).padStart(2, "0");
-}
-
-function chiudiPassaggioAnno(from, to, annoFineEsplicito) {
-  if (annoFineEsplicito || !from || !to || to >= from) return to;
-  return String(Number(String(to).slice(0, 4)) + 1) + String(to).slice(4);
-}
-
-const MESI_NOME_RE = "gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre";
-const RE_INTERVALLO_STESSO_MESE = new RegExp(
-  "\\b(?:dal|da|tra(?:\\s+il)?|fra(?:\\s+il)?)\\s+(\\d{1,2})\\s+(?:al|a|e(?:\\s+il)?)\\s+(\\d{1,2})\\s+(" +
-    MESI_NOME_RE +
+const DA_INTERVALLO_RE = "\\b(?:dal|da|tra(?:\\s+il)?|fra(?:\\s+il)?)\\s+";
+const A_INTERVALLO_RE = "\\s+(?:al|a|e(?:\\s+il)?)\\s+";
+const GIORNO_NUMERICO_RE = "(\\d{1,2})[\\/\\-](\\d{1,2})(?:[\\/\\-](\\d{2,4}))?";
+const GIORNO_NOMINATO_RE = "(\\d{1,2})\\s+(" + MESI_RE + ")(?:\\s+(\\d{4}))?";
+const RE_INTERVALLO_NUMERICO = new RegExp(DA_INTERVALLO_RE + GIORNO_NUMERICO_RE + A_INTERVALLO_RE + GIORNO_NUMERICO_RE + "\\b");
+const RE_INTERVALLO_NOMINATO = new RegExp(DA_INTERVALLO_RE + GIORNO_NOMINATO_RE + A_INTERVALLO_RE + GIORNO_NOMINATO_RE + "\\b");
+const RE_INTERVALLO_STESSO_MESE = new RegExp(DA_INTERVALLO_RE + "(\\d{1,2})" + A_INTERVALLO_RE + GIORNO_NOMINATO_RE + "\\b");
+const RE_INTERVALLO_MESI = new RegExp(
+  "\\b(?:da(?:l)?(?:\\s+mese\\s+di)?|tra|fra)\\s+(" +
+    MESI_RE +
+    ")(?:\\s+(\\d{4}))?\\s+(?:a(?:l)?(?:\\s+mese\\s+di)?|e)\\s+(" +
+    MESI_RE +
     ")(?:\\s+(\\d{4}))?\\b"
 );
 
-function intervalloStessoMeseDaMatch(match, oggi) {
-  const yy = match[4] || String(oggi || "").slice(0, 4);
-  const mm = MESI_IT[match[3]];
-  if (!yy || !mm) return null;
-  const from = isoGiornoMese(match[1], mm, yy);
-  const to = isoGiornoMese(match[2], mm, yy);
-  return periodoConEtichetta("intervallo", from, to, "Nel periodo");
+function periodoIntervallo(estremi) {
+  return estremi ? periodoConEtichetta("intervallo", estremi.from, estremi.to, "Nel periodo") : null;
 }
 
-function parseIntervalloPeriodo(m, oggi) {
-  m = normalizeIntentMsg(m);
-  oggi = String(oggi || oggiIsoRoma());
-  const mesi = MESI_NOME_RE;
-  const dalAl = m.match(/\bdal\s+(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\s+al\s+(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/);
-  if (dalAl) {
-    const y1 = annoIntervallo(dalAl[3], oggi.slice(0, 4));
-    const y2 = annoIntervallo(dalAl[6], y1);
-    const from = isoGiornoMese(dalAl[1], dalAl[2], y1);
-    const to = chiudiPassaggioAnno(from, isoGiornoMese(dalAl[4], dalAl[5], y2), !!dalAl[6]);
-    return periodoConEtichetta("intervallo", from, to, "Nel periodo");
-  }
-  const stessoMese = m.match(RE_INTERVALLO_STESSO_MESE);
-  if (stessoMese) return intervalloStessoMeseDaMatch(stessoMese, oggi);
-  const named = m.match(
-    new RegExp(
-      "\\b(?:dal|tra(?:\\s+il)?)\\s+(\\d{1,2})\\s+(" +
-        mesi +
-        ")(?:\\s+(\\d{4}))?\\s+(?:al|e(?:\\s+il)?)\\s+(\\d{1,2})\\s+(" +
-        mesi +
-        ")(?:\\s+(\\d{4}))?\\b"
-    )
+function intervalloDaMatchNumerico(x, oggi) {
+  return periodoIntervallo(intervalloGiorni({ g1: x[1], m1: x[2], a1: x[3], g2: x[4], m2: x[5], a2: x[6] }, oggi));
+}
+
+function intervalloDaMatchNominato(x, oggi) {
+  return periodoIntervallo(
+    intervalloGiorni({ g1: x[1], m1: MESI_NUM[x[2]], a1: x[3], g2: x[4], m2: MESI_NUM[x[5]], a2: x[6] }, oggi)
   );
-  if (!named) return null;
-  const y1n = named[3] || oggi.slice(0, 4);
-  const y2n = named[6] || y1n;
-  const fromNamed = isoGiornoMese(named[1], MESI_IT[named[2]], y1n);
-  const toNamed = chiudiPassaggioAnno(fromNamed, isoGiornoMese(named[4], MESI_IT[named[5]], y2n), !!named[6]);
-  return periodoConEtichetta("intervallo", fromNamed, toNamed, "Nel periodo");
+}
+
+function intervalloDaMatchStessoMese(x, oggi) {
+  return periodoIntervallo(intervalloGiorni({ g1: x[1], g2: x[2], m2: MESI_NUM[x[3]], a2: x[4] }, oggi));
+}
+
+function parseIntervalloPeriodo(msg, oggiIso) {
+  const oggi = String(oggiIso || oggiIsoRoma());
+  const m = normalizzaDateFrase(normalizeIntentMsg(msg), oggi);
+  const numerico = m.match(RE_INTERVALLO_NUMERICO);
+  if (numerico) return intervalloDaMatchNumerico(numerico, oggi);
+  const stessoMese = m.match(RE_INTERVALLO_STESSO_MESE);
+  if (stessoMese) return intervalloDaMatchStessoMese(stessoMese, oggi);
+  const nominato = m.match(RE_INTERVALLO_NOMINATO);
+  return nominato ? intervalloDaMatchNominato(nominato, oggi) : null;
 }
 
 function periodoIncludeOggi(periodo, oggi) {
@@ -329,56 +282,24 @@ function periodoDaGiornoIso(iso, oggi) {
   return periodoConEtichetta(iso === oggi ? "oggi" : "giorno", iso, iso, etichettaGiornoIso(iso, oggi));
 }
 
-function intervalloDaMatchDalAl(match, oggi) {
-  const y1 = annoIntervallo(match[3], oggi.slice(0, 4));
-  const y2 = annoIntervallo(match[6], y1);
-  const from = isoGiornoMese(match[1], match[2], y1);
-  const to = chiudiPassaggioAnno(from, isoGiornoMese(match[4], match[5], y2), !!match[6]);
-  return periodoConEtichetta("intervallo", from, to, "Nel periodo");
-}
-
-function intervalloDaMatchNominato(match, oggi) {
-  const y1n = match[3] || oggi.slice(0, 4);
-  const y2n = match[6] || y1n;
-  const fromNamed = isoGiornoMese(match[1], MESI_IT[match[2]], y1n);
-  const toNamed = chiudiPassaggioAnno(fromNamed, isoGiornoMese(match[4], MESI_IT[match[5]], y2n), !!match[6]);
-  return periodoConEtichetta("intervallo", fromNamed, toNamed, "Nel periodo");
-}
-
-function annoPerMeseNominato(mm, oggi, annoEsplicito) {
-  if (annoEsplicito) return String(annoEsplicito);
-  const y = Number(String(oggi || "").slice(0, 4));
-  const meseOggi = Number(String(oggi || "").slice(5, 7));
-  if (Number(mm) <= meseOggi) return String(y);
-  return String(y - 1);
-}
-
-function ultimoGiornoMeseIso(yy, mm) {
-  const last = new Date(Date.UTC(Number(yy), Number(mm), 0)).getUTCDate();
-  return String(yy) + "-" + String(mm).padStart(2, "0") + "-" + String(last).padStart(2, "0");
+/** Giorno detto per mese e numero; senza anno è l'ultimo già passato. */
+function periodoGiornoDetto(giorno, mese, anno, oggi) {
+  const g = Number(giorno);
+  const m = Number(mese);
+  if (g < 1 || g > 31 || m < 1 || m > 12) return null;
+  return periodoDaGiornoIso(componiIso(annoIntero(anno) || annoGiorno(g, m, oggi), m, g), oggi);
 }
 
 function periodoMeseNominato(nomeMese, annoEsplicito, oggi) {
-  const mm = MESI_IT[nomeMese];
-  if (!mm) return null;
-  const yy = annoPerMeseNominato(mm, oggi, annoEsplicito);
-  const from = yy + "-" + mm + "-01";
-  const to = ultimoGiornoMeseIso(yy, mm);
-  const prefisso =
-    String(yy) === String(oggi || "").slice(0, 4) ? "A " + nomeMese : "A " + nomeMese + " " + yy;
-  return periodoConEtichetta("mese_nominato", from, to, prefisso);
-}
-
-function periodoIntervalloMesiNominati(mese1, anno1, mese2, anno2, oggi) {
-  const mm1 = MESI_IT[mese1];
-  const mm2 = MESI_IT[mese2];
-  if (!mm1 || !mm2) return null;
-  const y1 = annoPerMeseNominato(mm1, oggi, anno1);
-  let y2 = anno2 ? String(anno2) : y1;
-  if (!anno2 && Number(mm2) < Number(mm1)) y2 = String(Number(y1) + 1);
-  const from = y1 + "-" + mm1 + "-01";
-  const to = ultimoGiornoMeseIso(y2, mm2);
-  return periodoConEtichetta("intervallo", from, to, "Nel periodo");
+  const mese = MESI_NUM[nomeMese];
+  const anno = annoIntero(annoEsplicito) || annoMese(mese, oggi);
+  const prefisso = String(anno) === oggi.slice(0, 4) ? "A " + nomeMese : "A " + nomeMese + " " + anno;
+  return periodoConEtichetta(
+    "mese_nominato",
+    componiIso(anno, mese, 1),
+    componiIso(anno, mese, giorniNelMese(anno, mese)),
+    prefisso
+  );
 }
 
 /**
@@ -388,7 +309,7 @@ function periodoIntervalloMesiNominati(mese1, anno1, mese2, anno2, oggi) {
  */
 function parsePeriodiRiepilogo(msg, oggiIso) {
   const oggi = String(oggiIso || oggiIsoRoma());
-  const m = normalizeIntentMsg(msg);
+  const m = normalizzaDateFrase(normalizeIntentMsg(msg), oggi);
   if (!m) return [];
   const hits = [];
   const used = [];
@@ -415,31 +336,13 @@ function parsePeriodiRiepilogo(msg, oggiIso) {
     }
   }
 
-  const mesi = "gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre";
-  take(
-    /\bdal\s+(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\s+al\s+(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/,
-    (match) => intervalloDaMatchDalAl(match, oggi)
-  );
-  take(
-    new RegExp(
-      "\\b(?:dal|tra(?:\\s+il)?)\\s+(\\d{1,2})\\s+(" +
-        mesi +
-        ")(?:\\s+(\\d{4}))?\\s+(?:al|e(?:\\s+il)?)\\s+(\\d{1,2})\\s+(" +
-        mesi +
-        ")(?:\\s+(\\d{4}))?\\b"
-    ),
-    (match) => intervalloDaMatchNominato(match, oggi)
-  );
-  take(RE_INTERVALLO_STESSO_MESE, (match) => intervalloStessoMeseDaMatch(match, oggi));
-  take(
-    new RegExp(
-      "\\b(?:da(?:l)?(?:\\s+mese\\s+di)?|dal\\s+mese\\s+di)\\s+(" +
-        mesi +
-        ")(?:\\s+(\\d{4}))?\\s+a(?:l)?(?:\\s+mese\\s+di)?\\s+(" +
-        mesi +
-        ")(?:\\s+(\\d{4}))?\\b"
-    ),
-    (match) => periodoIntervalloMesiNominati(match[1], match[2], match[3], match[4], oggi)
+  take(RE_INTERVALLO_NUMERICO, (match) => intervalloDaMatchNumerico(match, oggi));
+  take(RE_INTERVALLO_NOMINATO, (match) => intervalloDaMatchNominato(match, oggi));
+  take(RE_INTERVALLO_STESSO_MESE, (match) => intervalloDaMatchStessoMese(match, oggi));
+  take(RE_INTERVALLO_MESI, (match) =>
+    periodoIntervallo(
+      intervalloMesi({ m1: MESI_NUM[match[1]], a1: match[2], m2: MESI_NUM[match[3]], a2: match[4] }, oggi)
+    )
   );
   take(/\bultimi\s+(\d{1,3})\s+giorni\b/, (match) => {
     const nGiorni = Number(match[1]);
@@ -469,23 +372,15 @@ function parsePeriodiRiepilogo(msg, oggiIso) {
     return periodoDaGiornoIso(giornoWd, oggi);
   });
   take(/\b(\d{4})-(\d{2})-(\d{2})\b/, (match) => periodoDaGiornoIso(match[1] + "-" + match[2] + "-" + match[3], oggi));
-  take(new RegExp("\\b(\\d{1,2})\\s+(" + mesi + ")(?:\\s+(\\d{4}))?\\b"), (match) => {
-    const yy = match[3] ? String(match[3]) : oggi.slice(0, 4);
-    const mm = MESI_IT[match[2]];
-    const dd = String(match[1]).padStart(2, "0");
-    if (!yy || !mm) return null;
-    return periodoDaGiornoIso(yy + "-" + mm + "-" + dd, oggi);
-  });
-  take(/\b(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/, (match) => {
-    const dd = String(match[1]).padStart(2, "0");
-    const mm = String(match[2]).padStart(2, "0");
-    let yy = match[3] ? String(match[3]) : oggi.slice(0, 4);
-    if (yy.length === 2) yy = "20" + yy;
-    return periodoDaGiornoIso(yy + "-" + mm + "-" + dd, oggi);
-  });
+  take(new RegExp("\\b" + GIORNO_NOMINATO_RE + "\\b"), (match) =>
+    periodoGiornoDetto(match[1], MESI_NUM[match[2]], match[3], oggi)
+  );
+  take(new RegExp("\\b" + GIORNO_NUMERICO_RE + "\\b"), (match) =>
+    periodoGiornoDetto(match[1], match[2], match[3], oggi)
+  );
   take(
     new RegExp(
-      "\\b(?:(?:a|di|del|nel|nello)\\s+)?(?:mese\\s+di\\s+)?(" + mesi + ")(?:\\s+(\\d{4}))?\\b"
+      "\\b(?:(?:a|di|del|nel|nello)\\s+)?(?:mese\\s+di\\s+)?(" + MESI_RE + ")(?:\\s+(\\d{4}))?\\b"
     ),
     (match) => periodoMeseNominato(match[1], match[2], oggi)
   );
@@ -891,19 +786,17 @@ function normalizeIntentMsg(text) {
   );
 }
 
+/** true se il giorno detto è oggi, false se è un altro, null se non c'è. */
 function parseDataEsplicitaOggi(msg, giornoIso) {
-  const giorno = String(giornoIso || "");
-  const iso = msg.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
-  if (iso) return iso[1] + "-" + iso[2] + "-" + iso[3] === giorno;
-  const named = parseDataNominata(msg, giorno);
-  if (named) return named === giorno;
-  const it = msg.match(/\b(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/);
-  if (!it) return null;
-  const dd = String(it[1]).padStart(2, "0");
-  const mm = String(it[2]).padStart(2, "0");
-  let yy = it[3] ? String(it[3]) : giorno.slice(0, 4);
-  if (yy.length === 2) yy = "20" + yy;
-  return yy + "-" + mm + "-" + dd === giorno;
+  const oggi = String(giornoIso || "");
+  const m = normalizzaDateFrase(msg, oggi);
+  const iso = m.match(/\b\d{4}-\d{2}-\d{2}\b/);
+  if (iso) return iso[0] === oggi;
+  const nominato = m.match(new RegExp("\\b" + GIORNO_NOMINATO_RE + "\\b"));
+  const x = nominato || m.match(new RegExp("\\b" + GIORNO_NUMERICO_RE + "\\b"));
+  if (!x) return null;
+  const periodo = periodoGiornoDetto(x[1], nominato ? MESI_NUM[x[2]] : x[2], x[3], oggi);
+  return !!periodo && periodo.from === oggi;
 }
 
 function isRichiestaConteggioLavoriOre(m, wantsValidate, wantsDaValidare, parlaDiPeriodo) {
