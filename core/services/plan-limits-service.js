@@ -3,7 +3,8 @@
  * @module core/services/plan-limits-service
  */
 
-import { getPlanOperationalLimits } from '../config/subscription-plans.js';
+import { getPlanOperationalLimits, isAbbonamentoScaduto } from '../config/subscription-plans.js';
+import { MESSAGGIO_ABBONAMENTO_SCADUTO } from './abbonamento-sola-lettura.js';
 import { getCollectionData } from './firebase-service.js';
 import { getCurrentTenantId, getCurrentTenant } from './tenant-service.js';
 
@@ -89,6 +90,9 @@ export async function assertCanCreateTerreno(tenantId = null, tenantData = null)
     return { ok: false, message: 'Nessun tenant corrente disponibile.' };
   }
   const tenant = tenantData || (await getCurrentTenant());
+  if (isAbbonamentoScaduto(tenant)) {
+    return { ok: false, message: MESSAGGIO_ABBONAMENTO_SCADUTO };
+  }
   const { maxTerreni } = getLimitsForTenantData(tenant);
   if (maxTerreni == null) return { ok: true };
 
@@ -114,6 +118,9 @@ export async function assertCanCreateAttivita(activityDate, tenantId = null, ten
     return { ok: false, message: 'Nessun tenant corrente disponibile.' };
   }
   const tenant = tenantData || (await getCurrentTenant());
+  if (isAbbonamentoScaduto(tenant)) {
+    return { ok: false, message: MESSAGGIO_ABBONAMENTO_SCADUTO };
+  }
   const { maxAttivitaMese } = getLimitsForTenantData(tenant);
   if (maxAttivitaMese == null) return { ok: true };
 

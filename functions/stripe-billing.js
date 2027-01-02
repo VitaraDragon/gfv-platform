@@ -17,7 +17,7 @@ const {
   isTrialRecordActive,
   getActiveTrialModuleIds,
 } = require("./module-trial");
-const { resolveTenantPlanId } = require("./tenant-plan");
+const { resolveTenantPlanId, isAbbonamentoScaduto } = require("./tenant-plan");
 const STRIPE_ENV = process.env.STRIPE_ENV || "test";
 
 /**
@@ -214,7 +214,6 @@ async function applyModulePurchaseToTenant(db, tenantId, moduleId, stripeInfo = 
     modules,
     stripeAddons,
     moduleTrials: markModuleTrialConverted(existing.moduleTrials, moduleId),
-    status: "active",
     updatedAt: admin.firestore.FieldValue.serverTimestamp(),
   };
   if (stripeInfo.customerId && !existing.stripeCustomerId) {
@@ -254,7 +253,6 @@ async function applyBundlePurchaseToTenant(db, tenantId, bundleId, stripeInfo = 
     activeBundles,
     stripeAddons,
     moduleTrials: markBundleTrialsConverted(existing.moduleTrials, bundle.modules),
-    status: "active",
     updatedAt: admin.firestore.FieldValue.serverTimestamp(),
   };
   if (stripeInfo.customerId && !existing.stripeCustomerId) {
@@ -350,6 +348,8 @@ async function handleCreateStripeCheckoutSession(db, stripeApiKey, request) {
       "failed-precondition",
       "Attiva prima il piano Base prima di acquistare moduli o bundle."
     );
+  } else if (isAbbonamentoScaduto(tenantSnap.data() || {})) {
+    throw new HttpsError("failed-precondition", "Rinnova prima l'abbonamento Base.");
   }
 
   const priceId = getPriceIdForCatalog(catalogId);
@@ -1090,37 +1090,227 @@ async function handleReactivateStripeAddon(db, stripeApiKey, request) {
   return { ok: true, addonId: billingKey, periodEnd: periodEndUnix };
 }
 
-async function findTenantIdBySubscriptionId(db, subscriptionId) {
-  if (!subscriptionId) return null;
-  const sid = String(subscriptionId);
-  const byBase = await db.collection("tenants").where("stripeSubscriptionId", "==", sid).limit(1).get();
-  if (!byBase.empty) return byBase.docs[0].id;
+function idStripe(valore) {
+  if (!valore) return null;
+  if (typeof valore === "string") return valore;
+  return valore.id || null;
+}
 
-  const tenantsSnap = await db.collection("tenants").get();
-  for (const docSnap of tenantsSnap.docs) {
-    const addons = docSnap.data()?.stripeAddons || {};
-    for (const entry of Object.values(addons)) {
-      if (entry && String(entry.subscriptionId) === sid) {
-        return docSnap.id;
+function addonCollegato(tenant, subscriptionId) {
+  if (!subscriptionId) return false;
+  const sid = String(subscriptionId);
+  const addons = (tenant && tenant.stripeAddons) || {};
+  return Object.values(addons).some((entry) => entry && String(entry.subscriptionId) === sid);
+}
+
+/**
+ * L'azienda trovata deve esistere e appartenere a quell'abbonamento o cliente.
+ * La prima fattura può arrivare prima che l'acquisto sia registrato: in quel caso
+ * si accetta l'azienda indicata dal checkout, se il cliente non è di un'altra azienda.
+ */
+async function aziendaAppartiene(db, tenantId, tenant, { subscriptionId, customerId, metadata }) {
+  if (!tenant) return false;
+  if (subscriptionId && String(tenant.stripeSubscriptionId || "") === String(subscriptionId)) return true;
+  if (addonCollegato(tenant, subscriptionId)) return true;
+  if (customerId && String(tenant.stripeCustomerId || "") === String(customerId)) return true;
+  const meta = metadata || {};
+  const daCheckout = meta.tenantId && String(meta.tenantId) === String(tenantId) && meta.checkoutType;
+  if (!daCheckout) return false;
+  if (!customerId) return true;
+  const altre = await db.collection("tenants").where("stripeCustomerId", "==", String(customerId)).limit(5).get();
+  return altre.docs.every((docSnap) => docSnap.id === tenantId);
+}
+
+async function trovaAziendaPerAbbonamento(db, { subscriptionId, metadata, customerId }) {
+  const sid = subscriptionId ? String(subscriptionId) : "";
+  if (sid) {
+    const byBase = await db.collection("tenants").where("stripeSubscriptionId", "==", sid).limit(1).get();
+    if (!byBase.empty) return byBase.docs[0].id;
+  }
+
+  const meta = metadata || {};
+  if (meta.tenantId) {
+    const snap = await db.collection("tenants").doc(String(meta.tenantId)).get();
+    if (snap.exists) {
+      const data = snap.data() || {};
+      const ok = await aziendaAppartiene(db, snap.id, data, {
+        subscriptionId: sid,
+        customerId,
+        metadata: meta,
+      });
+      if (ok) return snap.id;
+    }
+  }
+
+  if (customerId) {
+    const byCustomer = await db.collection("tenants").where("stripeCustomerId", "==", String(customerId)).limit(5).get();
+    const candidati = [];
+    for (const docSnap of byCustomer.docs) {
+      const data = docSnap.data() || {};
+      if (!sid || addonCollegato(data, sid) || String(data.stripeSubscriptionId || "") === sid) {
+        candidati.push(docSnap.id);
       }
     }
+    if (candidati.length === 1) return candidati[0];
+    if (byCustomer.docs.length === 1 && !sid) return byCustomer.docs[0].id;
+  }
+
+  console.error("[stripe] azienda non trovata per abbonamento", sid || "(senza id)");
+  return null;
+}
+
+/** Ricerca diretta: prima l'abbonamento Base, poi il cliente. Mai la lettura di tutte le aziende. */
+async function findTenantIdBySubscriptionId(db, subscriptionId, extra) {
+  const info = extra || {};
+  return trovaAziendaPerAbbonamento(db, {
+    subscriptionId,
+    metadata: info.metadata,
+    customerId: info.customerId,
+  });
+}
+
+const NOMI_MODULO = {
+  manodopera: "Manodopera",
+  parcoMacchine: "Parco Macchine",
+  contoTerzi: "Conto Terzi",
+  vendemmiaMeccanica: "Vendemmia Meccanica",
+  vigneto: "Vigneto",
+  frutteto: "Frutteto",
+  seminativo: "Seminativo",
+  orticole: "Orticole",
+  magazzino: "Prodotti e Magazzino",
+  tony: "Tony",
+  report: "Report",
+  meteo: "Meteo",
+  trattamenti: "Trattamenti",
+};
+
+function nomeAbbonamento(tipo, catalogId) {
+  if (tipo === "plan") return "piano Base";
+  if (tipo === "bundle") {
+    const bundle = BUNDLES_CATALOG[catalogId];
+    return bundle && bundle.label ? "bundle " + bundle.label : "bundle";
+  }
+  if (tipo === "module") return "modulo " + (NOMI_MODULO[catalogId] || catalogId || "");
+  return "abbonamento";
+}
+
+function catalogoDaPrezzo(subscription) {
+  const priceId =
+    subscription &&
+    subscription.items &&
+    subscription.items.data &&
+    subscription.items.data[0] &&
+    (subscription.items.data[0].price?.id || subscription.items.data[0].price);
+  if (!priceId || typeof priceId !== "string") return null;
+  const prezzi = STRIPE_PRICE_IDS[STRIPE_ENV] || {};
+  for (const [catalogId, id] of Object.entries(prezzi)) {
+    if (id === priceId) return catalogId;
   }
   return null;
 }
 
+function riconosciTipoAbbonamento(tenant, subscription) {
+  const sid = String(subscription.id || "");
+  if (tenant.stripeSubscriptionId && String(tenant.stripeSubscriptionId) === sid) {
+    return { checkoutType: "plan", catalogId: "base" };
+  }
+  const meta = subscription.metadata || {};
+  if (meta.checkoutType === "plan" || meta.checkoutType === "module" || meta.checkoutType === "bundle") {
+    return {
+      checkoutType: meta.checkoutType,
+      catalogId: meta.catalogId || meta.planId || meta.moduleId || meta.bundleId || null,
+    };
+  }
+  for (const [id, entry] of Object.entries(tenant.stripeAddons || {})) {
+    if (entry && String(entry.subscriptionId) === sid) {
+      return { checkoutType: entry.type === "bundle" ? "bundle" : "module", catalogId: id };
+    }
+  }
+  const daPrezzo = catalogoDaPrezzo(subscription);
+  if (daPrezzo === "base") return { checkoutType: "plan", catalogId: "base" };
+  if (daPrezzo && BUNDLES_CATALOG[daPrezzo]) return { checkoutType: "bundle", catalogId: daPrezzo };
+  if (daPrezzo) return { checkoutType: "module", catalogId: daPrezzo };
+  return null;
+}
+
+function avvisiDi(tenant) {
+  const stato = tenant && tenant.subscriptionStatus;
+  if (!stato || typeof stato !== "object" || Array.isArray(stato)) return {};
+  const mappa = stato.avvisiPagamento;
+  if (!mappa || typeof mappa !== "object" || Array.isArray(mappa)) return {};
+  return Object.assign({}, mappa);
+}
+
+function statoConAvvisi(tenant, avvisi) {
+  const precedente = tenant && tenant.subscriptionStatus;
+  if (precedente && (typeof precedente !== "object" || Array.isArray(precedente))) {
+    return precedente;
+  }
+  const base = precedente && typeof precedente === "object" ? Object.assign({}, precedente) : {};
+  base.avvisiPagamento = avvisi;
+  return base;
+}
+
+async function scriviAvvisi(tenantRef, tenant, avvisi) {
+  const patch = {
+    subscriptionStatus: statoConAvvisi(tenant, avvisi),
+    updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+  };
+  if (Object.keys(avvisi).length > 0) {
+    if (!tenant.billingPaymentFailedAt) {
+      patch.billingPaymentFailedAt = admin.firestore.FieldValue.serverTimestamp();
+    }
+  } else if (tenant.billingPaymentFailedAt) {
+    patch.billingPaymentFailedAt = admin.firestore.FieldValue.delete();
+  }
+  await tenantRef.update(patch);
+}
+
+const STATI_PAGAMENTO_IN_SOSPESO = new Set(["past_due", "unpaid", "incomplete"]);
+
+async function nessunPagamentoInSospeso(stripe, customerId) {
+  if (!stripe || !customerId || !stripe.subscriptions || typeof stripe.subscriptions.search !== "function") {
+    return false;
+  }
+  try {
+    const esito = await stripe.subscriptions.search({
+      query: `customer:"${customerId}"`,
+      limit: 100,
+    });
+    const lista = (esito && esito.data) || [];
+    return lista.every((sub) => !STATI_PAGAMENTO_IN_SOSPESO.has(String(sub.status || "")));
+  } catch (err) {
+    console.error("[stripe] controllo pagamenti in sospeso:", err.message || err);
+    return false;
+  }
+}
+
 async function syncAddonFromStripeSubscription(db, subscription, eventType) {
   const meta = subscription.metadata || {};
-  let tenantId = meta.tenantId || null;
+  const customerId = idStripe(subscription.customer);
+  const tenantId = await trovaAziendaPerAbbonamento(db, {
+    subscriptionId: subscription.id,
+    metadata: meta,
+    customerId,
+  });
   if (!tenantId) {
-    tenantId = await findTenantIdBySubscriptionId(db, subscription.id);
-  }
-  if (!tenantId) {
-    console.warn("[stripe-webhook] tenant non trovato per subscription", subscription.id);
+    console.error("[stripe-webhook] tenant non trovato per subscription", subscription.id);
     return { ok: false, reason: "tenant_not_found" };
   }
 
-  const checkoutType = meta.checkoutType || "plan";
-  const catalogId = meta.catalogId || meta.planId || meta.moduleId || meta.bundleId || null;
+  const tenantSnapPre = await db.collection("tenants").doc(tenantId).get();
+  if (!tenantSnapPre.exists) {
+    console.error("[stripe-webhook] tenant non trovato per subscription", subscription.id);
+    return { ok: false, reason: "tenant_not_found" };
+  }
+  const riconosciuto = riconosciTipoAbbonamento(tenantSnapPre.data() || {}, subscription);
+  if (!riconosciuto) {
+    console.error("[stripe-webhook] tipo abbonamento non riconosciuto", subscription.id);
+    return { ok: false, reason: "tipo_sconosciuto" };
+  }
+  const checkoutType = riconosciuto.checkoutType;
+  const catalogId = riconosciuto.catalogId;
   const status = eventType === "customer.subscription.deleted" ? "canceled" : subscription.status || "";
   const access = subscriptionAccess(status);
   const cancelAtPeriodEnd = !!subscription.cancel_at_period_end;
@@ -1190,40 +1380,118 @@ function subscriptionIdFromInvoice(invoice) {
  * Webhook `invoice.paid` / `invoice.payment_succeeded`: toglie l'avviso di pagamento fallito e
  * riallinea l'accesso allo stato attuale dell'abbonamento.
  */
+function metadataFattura(invoice, subscription) {
+  const daFattura = invoice && invoice.parent && invoice.parent.subscription_details
+    ? invoice.parent.subscription_details.metadata
+    : null;
+  if (daFattura && daFattura.tenantId) return daFattura;
+  if (subscription && subscription.metadata) return subscription.metadata;
+  return daFattura || {};
+}
+
 async function handleStripeInvoicePaid(db, stripe, invoice) {
   const subscriptionId = subscriptionIdFromInvoice(invoice);
   if (!subscriptionId) return { ok: false, reason: "no_subscription" };
 
   const subscription = await stripe.subscriptions.retrieve(subscriptionId);
-  // Un addon unpaid non è più in stripeAddons: in quel caso l'azienda si legge dall'abbonamento.
-  const tenantId =
-    (await findTenantIdBySubscriptionId(db, subscriptionId)) || subscription.metadata?.tenantId || null;
+  const tenantId = await trovaAziendaPerAbbonamento(db, {
+    subscriptionId,
+    metadata: metadataFattura(invoice, subscription),
+    customerId: idStripe(subscription && subscription.customer) || idStripe(invoice.customer),
+  });
   if (!tenantId) return { ok: false, reason: "tenant_not_found" };
 
   const tenantRef = db.collection("tenants").doc(tenantId);
   const tenantSnap = await tenantRef.get();
   if (!tenantSnap.exists) return { ok: false, reason: "tenant_not_found" };
-  if ((tenantSnap.data() || {}).billingPaymentFailedAt) {
-    await tenantRef.update({
-      billingPaymentFailedAt: admin.firestore.FieldValue.delete(),
-      updatedAt: admin.firestore.FieldValue.serverTimestamp(),
-    });
+  const tenant = tenantSnap.data() || {};
+  const riconosciuto = riconosciTipoAbbonamento(tenant, subscription || { id: subscriptionId, metadata: {} });
+  const avvisi = avvisiDi(tenant);
+  const avevaGenerico = !!tenant.billingPaymentFailedAt && Object.keys(avvisi).length === 0;
+  if (avevaGenerico) {
+    avvisi.generico = { tipo: "generico", id: "generico", nome: "abbonamento", quando: tenant.billingPaymentFailedAt };
+  }
+
+  for (const [chiave, avviso] of Object.entries(avvisi)) {
+    if (!avviso) continue;
+    if (chiave === subscriptionId) delete avvisi[chiave];
+    else if (
+      riconosciuto &&
+      avviso.tipo === riconosciuto.checkoutType &&
+      avviso.id === riconosciuto.catalogId
+    ) {
+      delete avvisi[chiave];
+    }
+  }
+
+  const pagatoIlPiano = riconosciuto && riconosciuto.checkoutType === "plan";
+  if (pagatoIlPiano) delete avvisi.generico;
+  else if (avvisi.generico) {
+    const pulito = await nessunPagamentoInSospeso(stripe, idStripe(subscription && subscription.customer) || tenant.stripeCustomerId);
+    if (pulito) delete avvisi.generico;
+  }
+
+  if (tenant.billingPaymentFailedAt || Object.keys(avvisiDi(tenant)).length > 0 || avevaGenerico) {
+    await scriviAvvisi(tenantRef, tenant, avvisi);
   }
   return syncAddonFromStripeSubscription(db, subscription, "invoice.paid");
 }
 
-async function handleStripeInvoicePaymentFailed(db, invoice) {
+async function handleStripeInvoicePaymentFailed(db, stripe, invoice) {
   const subscriptionId = subscriptionIdFromInvoice(invoice);
   if (!subscriptionId) return { ok: false, reason: "no_subscription" };
 
-  const tenantId = await findTenantIdBySubscriptionId(db, subscriptionId);
+  let subscription = null;
+  const metaFattura = metadataFattura(invoice, null);
+  if ((!metaFattura || !metaFattura.tenantId) && stripe && stripe.subscriptions) {
+    try {
+      subscription = await stripe.subscriptions.retrieve(subscriptionId);
+    } catch (err) {
+      console.error("[stripe] abbonamento non letto per fattura non pagata", subscriptionId, err.message || err);
+    }
+  }
+
+  const tenantId = await trovaAziendaPerAbbonamento(db, {
+    subscriptionId,
+    metadata: metadataFattura(invoice, subscription),
+    customerId: idStripe(subscription && subscription.customer) || idStripe(invoice.customer),
+  });
   if (!tenantId) return { ok: false, reason: "tenant_not_found" };
 
-  await db.collection("tenants").doc(tenantId).update({
-    billingPaymentFailedAt: admin.firestore.FieldValue.serverTimestamp(),
-    updatedAt: admin.firestore.FieldValue.serverTimestamp(),
-  });
+  if (!subscription && stripe && stripe.subscriptions) {
+    try {
+      subscription = await stripe.subscriptions.retrieve(subscriptionId);
+    } catch (err) {
+      console.error("[stripe] abbonamento non letto per avviso", subscriptionId, err.message || err);
+    }
+  }
 
+  const tenantRef = db.collection("tenants").doc(tenantId);
+  const tenantSnap = await tenantRef.get();
+  if (!tenantSnap.exists) return { ok: false, reason: "tenant_not_found" };
+  const tenant = tenantSnap.data() || {};
+  const avvisi = avvisiDi(tenant);
+  if (tenant.billingPaymentFailedAt && Object.keys(avvisi).length === 0) {
+    avvisi.generico = {
+      tipo: "generico",
+      id: "generico",
+      nome: "abbonamento",
+      quando: tenant.billingPaymentFailedAt,
+    };
+  }
+  const riconosciuto = subscription
+    ? riconosciTipoAbbonamento(tenant, subscription)
+    : riconosciTipoAbbonamento(tenant, { id: subscriptionId, metadata: metadataFattura(invoice, null) });
+  const tipo = riconosciuto ? riconosciuto.checkoutType : "sconosciuto";
+  const catalogId = riconosciuto ? riconosciuto.catalogId : null;
+  avvisi[subscriptionId] = {
+    tipo,
+    id: catalogId,
+    nome: riconosciuto ? nomeAbbonamento(tipo, catalogId) : "abbonamento",
+    quando: Date.now(),
+    subscriptionId,
+  };
+  await scriviAvvisi(tenantRef, tenant, avvisi);
   return { ok: true, tenantId };
 }
 

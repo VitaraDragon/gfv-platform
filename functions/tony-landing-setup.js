@@ -21,7 +21,7 @@ const {
   payloadTerreno: payloadTerrenoCore
 } = require("./lib/tony-landing-setup-core");
 const { rolesForTenant } = require("./lib/tenant-membership-access");
-const { resolveTenantPlanId } = require("./tenant-plan");
+const { resolveTenantPlanId, isAbbonamentoScaduto } = require("./tenant-plan");
 
 const LIMITE_TERRENI_FREE = 5;
 const LIMITE_CHIAMATE_ORA = 5;
@@ -325,6 +325,12 @@ async function eseguiTransazioneSetup(db, uid, tenantId, richiesta) {
     }
 
     const daScrivere = risoluzione.daScrivere;
+    if (isAbbonamentoScaduto(tenantData)) {
+      throw new HttpsError(
+        "failed-precondition",
+        "Il tuo abbonamento è scaduto. I tuoi dati sono al sicuro: puoi consultarli e scaricarli. Per tornare a registrare i lavori rinnova l'abbonamento."
+      );
+    }
     const piano = resolveTenantPlanId(tenantData);
     if (piano === "free") {
       const esistenti = contaTerreniAziendali(terreniSnap.docs || []);

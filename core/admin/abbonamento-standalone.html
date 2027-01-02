@@ -564,6 +564,10 @@
                     <div style="margin-top: 10px;">
                         <strong>Stato:</strong> <span id="current-plan-status">Caricamento...</span>
                     </div>
+                    <div id="rinnova-piano-box" style="margin-top: 16px; display: none;">
+                        <button type="button" class="btn btn-primary" id="btn-rinnova-piano">Rinnova</button>
+                    </div>
+                    <div id="avvisi-pagamento-pagina" style="margin-top: 12px;"></div>
                 </div>
 
                 <!-- Riepilogo Abbonamento -->
@@ -718,8 +722,10 @@
             monthlyToAnnual,
             formatBillingDisplay,
             planRequiresStripePayment,
-            resolveTenantPlanId
+            resolveTenantPlanId,
+            isAbbonamentoScaduto
         } from '../config/subscription-plans.js';
+        import { elencoAvvisiPagamento } from '../services/abbonamento-sola-lettura.js';
         import {
             MODULE_TRIAL_DAYS,
             resolveEffectiveModules,
@@ -1191,6 +1197,7 @@
         }
 
         function allineaManodoperaUi() {
+            if (currentTenantData && isAbbonamentoScaduto(currentTenantData)) return Promise.resolve();
             if (allineaManodoperaUiInCorso) return allineaManodoperaUiInCorso;
             allineaManodoperaUiInCorso = eseguiAllineaManodoperaUi().finally(function() {
                 allineaManodoperaUiInCorso = null;
@@ -1458,9 +1465,11 @@
                 document.getElementById('current-plan-expiry').textContent = 'Non impostata';
             }
             
-            // Stato (calcolato anche in base a scadenza; Stripe ha priorità se pagamento attivo)
+            // Stato: stessa regola condivisa. Il piano mostrato resta quello da rinnovare.
             let status = tenantData.status || 'active';
-            if (tenantData.stripeSubscriptionId && status === 'active') {
+            if (isAbbonamentoScaduto(tenantData)) {
+                status = 'expired';
+            } else if (tenantData.stripeSubscriptionId && status === 'active') {
                 // Con abbonamento Stripe attivo, non marcare scaduto finché Stripe non lo segnala
             } else if (expiryDate) {
                 const date = expiryDate.toDate ? expiryDate.toDate() : new Date(expiryDate);
@@ -1474,6 +1483,13 @@
                         status = 'expiring';
                     }
                 }
+            }
+            const rinnovaBox = document.getElementById('rinnova-piano-box');
+            if (rinnovaBox) rinnovaBox.style.display = isAbbonamentoScaduto(tenantData) ? 'block' : 'none';
+            const avvisiBox = document.getElementById('avvisi-pagamento-pagina');
+            if (avvisiBox) {
+                const avvisi = elencoAvvisiPagamento(tenantData);
+                avvisiBox.textContent = avvisi.join(' ');
             }
             
             const statusText = {
@@ -1598,7 +1614,14 @@
         
         // Verifica stato scadenza e mostra alert se necessario
         function checkExpiryStatus() {
-            if (!currentTenantData || !currentTenantData.expiryDate) {
+            if (!currentTenantData) {
+                return;
+            }
+            if (isAbbonamentoScaduto(currentTenantData)) {
+                showAlert('Il tuo abbonamento è scaduto. I tuoi dati sono al sicuro: puoi consultarli e scaricarli. Per tornare a registrare i lavori rinnova l\'abbonamento.', 'error');
+                return;
+            }
+            if (!currentTenantData.expiryDate) {
                 return;
             }
             
@@ -1608,9 +1631,9 @@
             const now = new Date();
             const daysUntilExpiry = Math.ceil((expiryDate - now) / (1000 * 60 * 60 * 24));
             
-            if (daysUntilExpiry < 0) {
+            if (isAbbonamentoScaduto(currentTenantData) || daysUntilExpiry < 0) {
                 // Scaduto
-                showAlert('⚠️ Il tuo abbonamento è scaduto. Rinnova per continuare a utilizzare tutte le funzionalità.', 'error');
+                showAlert('Il tuo abbonamento è scaduto. I tuoi dati sono al sicuro: puoi consultarli e scaricarli. Per tornare a registrare i lavori rinnova l\'abbonamento.', 'error');
             } else if (daysUntilExpiry <= 7) {
                 // In scadenza (entro 7 giorni)
                 showAlert(`⚠️ Il tuo abbonamento scade tra ${daysUntilExpiry} ${daysUntilExpiry === 1 ? 'giorno' : 'giorni'}. Rinnova per evitare interruzioni.`, 'info');
@@ -2100,6 +2123,10 @@
                     '<p>Dopo la riattivazione il bundle e i moduli inclusi tornano utilizzabili in app.</p>'
             });
             if (!confirmed) return;
+            if (isAbbonamentoScaduto(currentTenantData)) {
+                showAlert('Rinnova prima l\'abbonamento Base.', 'error');
+                return;
+            }
             try {
                 const reactivateFn = getHttpsCallable('reactivateStripeAddon');
                 await reactivateFn({
@@ -2130,6 +2157,10 @@
             if (['starter', 'professional', 'enterprise'].includes(planId)) planId = 'base';
             if (planId === 'free') {
                 showAlert('Attiva prima il piano Base prima di acquistare un bundle.', 'error');
+                return;
+            }
+            if (isAbbonamentoScaduto(currentTenantData)) {
+                showAlert('Rinnova prima l\'abbonamento Base.', 'error');
                 return;
             }
 
@@ -2455,6 +2486,10 @@
                     '<p>Dopo la riattivazione il modulo torna utilizzabile in app.</p>'
             });
             if (!confirmed) return;
+            if (isAbbonamentoScaduto(currentTenantData)) {
+                showAlert('Rinnova prima l\'abbonamento Base.', 'error');
+                return;
+            }
             try {
                 const reactivateFn = getHttpsCallable('reactivateStripeAddon');
                 await reactivateFn({
@@ -2574,6 +2609,17 @@
             if (/^https:\/\//i.test(origin)) return origin + path;
             if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)) return origin + path;
             return 'https://gfv-platform-app.web.app/core/admin/abbonamento-standalone.html';
+        }
+
+        const btnRinnovaPiano = document.getElementById('btn-rinnova-piano');
+        if (btnRinnovaPiano) {
+            btnRinnovaPiano.addEventListener('click', async function() {
+                try {
+                    await startStripeCheckout('plan', 'base');
+                } catch (error) {
+                    showAlert('Impossibile avviare il pagamento: ' + (error.message || error), 'error');
+                }
+            });
         }
 
         async function startStripeCheckout(checkoutType, catalogId) {

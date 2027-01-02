@@ -6,7 +6,8 @@
 const { HttpsError } = require("firebase-functions/v2/https");
 const admin = require("firebase-admin");
 const { assertManagerOrAdminForTenant } = require("./email-resend");
-const { resolveTenantPlanId } = require("./tenant-plan");
+const { resolveTenantPlanId, isAbbonamentoScaduto } = require("./tenant-plan");
+const { MESSAGGIO_ABBONAMENTO_SCADUTO } = require("./abbonamento-scaduto");
 const BUNDLES_CATALOG = require("./config/bundles-catalog.json");
 
 /** Motivo shared con client (module-access-resolver) quando il piano non è Base. */
@@ -114,6 +115,9 @@ function canStartModuleTrial(tenant, moduleId, now = new Date()) {
   // Decisione prodotto 24/10/2026: prova moduli solo con piano Base (annulla 22/06).
   if (resolveTenantPlanId(tenant) !== "base") {
     return { canStart: false, reason: MODULE_TRIAL_REQUIRES_BASE_REASON };
+  }
+  if (isAbbonamentoScaduto(tenant, now)) {
+    return { canStart: false, reason: MESSAGGIO_ABBONAMENTO_SCADUTO };
   }
 
   const missingRequired = getMissingRequiredModules(tenant, moduleId, now);

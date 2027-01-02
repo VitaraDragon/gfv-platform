@@ -13,6 +13,7 @@ const {
   oggiIsoRoma,
 } = require("./lib/registra-pieno-campo-core");
 const { resolveEffectiveModules } = require("./module-trial");
+const { assertAbbonamentoNonScaduto } = require("./abbonamento-scaduto");
 
 function normId(value) {
   if (value == null) return "";
@@ -87,6 +88,7 @@ async function handleRegistraPienoCampo(request, deps) {
 
   const tenantSnap = await db.collection("tenants").doc(tenantId).get();
   const tenant = tenantSnap.exists ? tenantSnap.data() : {};
+  assertAbbonamentoNonScaduto(tenant);
   const lavoroSnap = await db.collection("tenants").doc(tenantId).collection("lavori").doc(lavoroId).get();
   const lavoro = lavoroSnap.exists ? Object.assign({ id: lavoroSnap.id }, lavoroSnap.data()) : null;
   const userIds = [request.auth.uid, userData.id, userData.uid].map(normId).filter(Boolean);

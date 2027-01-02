@@ -125,6 +125,8 @@ export async function uploadDocumentoPage(storagePath, blob, meta = {}) {
     'https://www.gstatic.com/firebasejs/11.0.0/firebase-storage.js'
   );
   const storage = getStorage(app);
+  const { controllaArchivioScrittura } = await import('../../../core/services/abbonamento-sola-lettura.js');
+  await controllaArchivioScrittura();
   const storageRef = ref(storage, storagePath);
   await uploadBytes(storageRef, blob, {
     contentType: meta.contentType || blob.type || 'application/octet-stream',
@@ -166,6 +168,8 @@ export async function deleteDocumentoAcquisito(sessionId, docSnap = null) {
   let storageDeleted = 0;
 
   if (pagine.length) {
+    const { controllaArchivioScrittura } = await import('../../../core/services/abbonamento-sola-lettura.js');
+    await controllaArchivioScrittura();
     const app = await requireFirebaseApp();
     const { getStorage, ref, deleteObject } = await import(
       'https://www.gstatic.com/firebasejs/11.0.0/firebase-storage.js'
