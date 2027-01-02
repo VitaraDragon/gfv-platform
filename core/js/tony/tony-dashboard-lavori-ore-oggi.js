@@ -17,7 +17,9 @@ import {
   componiIso,
   giorniNelMese,
   intervalloGiorni,
+  intervalloGiorniSenzaMese,
   intervalloMesi,
+  giornoSenzaMese,
   normalizzaDateFrase,
 } from './tony-anno-date.js';
 
@@ -292,6 +294,9 @@ export function parsePeriodiRiepilogoClient(msg, oggiIso) {
   take(RE_INTERVALLO_MESI, function (x) {
     return periodoIntervalloClient(intervalloMesi({ m1: MESI_NUM[x[1]], a1: x[2], m2: MESI_NUM[x[3]], a2: x[4] }, oggi));
   });
+  take(/\b(?:dal|da|tra(?:\s+il)?|fra(?:\s+il)?)\s+(\d{1,2})\s+(?:al|a|e(?:\s+il)?)\s+(\d{1,2})\b(?!\s*(?:\/|[.\-]|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre))/, function (match) {
+    return periodoIntervalloClient(intervalloGiorniSenzaMese(match[1], match[2], oggi, 'passato'));
+  });
   take(/\bultimi\s+(\d{1,3})\s+giorni\b/, function (match) {
     var nGiorni = Number(match[1]);
     if (!(nGiorni > 0)) return null;
@@ -353,6 +358,10 @@ export function parsePeriodiRiepilogoClient(msg, oggiIso) {
   });
   take(new RegExp('\\b' + GIORNO_NUMERICO_RE + '\\b'), function (match) {
     return periodoGiornoDettoClient(match[1], match[2], match[3], oggi);
+  });
+  take(/\b(?:il|del)\s+(\d{1,2})\b(?!\s*(?:\/|[.\-]|\d|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|giorn|ore|ora)\b)/, function (match) {
+    var iso = giornoSenzaMese(match[1], oggi, 'passato');
+    return iso ? periodoDaGiornoIsoClient(iso, oggi) : null;
   });
   take(new RegExp(
     '\\b(?:(?:a|di|del|nel|nello)\\s+)?(?:mese\\s+di\\s+)?(' + MESI_RE + ')(?:\\s+(\\d{4}))?\\b'

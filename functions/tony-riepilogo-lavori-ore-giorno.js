@@ -12,7 +12,9 @@ const {
   componiIso,
   giorniNelMese,
   intervalloGiorni,
+  intervalloGiorniSenzaMese,
   intervalloMesi,
+  giornoSenzaMese,
   normalizzaDateFrase,
 } = require("./tony-anno-date");
 
@@ -226,7 +228,10 @@ function parseIntervalloPeriodo(msg, oggiIso) {
   const stessoMese = m.match(RE_INTERVALLO_STESSO_MESE);
   if (stessoMese) return intervalloDaMatchStessoMese(stessoMese, oggi);
   const nominato = m.match(RE_INTERVALLO_NOMINATO);
-  return nominato ? intervalloDaMatchNominato(nominato, oggi) : null;
+  if (nominato) return intervalloDaMatchNominato(nominato, oggi);
+  const soloGiorni = m.match(/\b(?:dal|da|tra(?:\s+il)?|fra(?:\s+il)?)\s+(\d{1,2})\s+(?:al|a|e(?:\s+il)?)\s+(\d{1,2})\b(?!\s*(?:\/|[.\-]|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre))/);
+  if (!soloGiorni) return null;
+  return periodoIntervallo(intervalloGiorniSenzaMese(soloGiorni[1], soloGiorni[2], oggi, "passato"));
 }
 
 function periodoIncludeOggi(periodo, oggi) {
@@ -344,6 +349,9 @@ function parsePeriodiRiepilogo(msg, oggiIso) {
       intervalloMesi({ m1: MESI_NUM[match[1]], a1: match[2], m2: MESI_NUM[match[3]], a2: match[4] }, oggi)
     )
   );
+  take(/\b(?:dal|da|tra(?:\s+il)?|fra(?:\s+il)?)\s+(\d{1,2})\s+(?:al|a|e(?:\s+il)?)\s+(\d{1,2})\b(?!\s*(?:\/|[.\-]|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre))/, (match) =>
+    periodoIntervallo(intervalloGiorniSenzaMese(match[1], match[2], oggi, "passato"))
+  );
   take(/\bultimi\s+(\d{1,3})\s+giorni\b/, (match) => {
     const nGiorni = Number(match[1]);
     if (!(nGiorni > 0)) return null;
@@ -378,6 +386,10 @@ function parsePeriodiRiepilogo(msg, oggiIso) {
   take(new RegExp("\\b" + GIORNO_NUMERICO_RE + "\\b"), (match) =>
     periodoGiornoDetto(match[1], match[2], match[3], oggi)
   );
+  take(/\b(?:il|del)\s+(\d{1,2})\b(?!\s*(?:\/|[.\-]|\d|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|giorn|ore|ora)\b)/, (match) => {
+    const iso = giornoSenzaMese(match[1], oggi, "passato");
+    return iso ? periodoDaGiornoIso(iso, oggi) : null;
+  });
   take(
     new RegExp(
       "\\b(?:(?:a|di|del|nel|nello)\\s+)?(?:mese\\s+di\\s+)?(" + MESI_RE + ")(?:\\s+(\\d{4}))?\\b"
