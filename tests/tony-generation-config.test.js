@@ -194,8 +194,8 @@ describe('nomi reali app (Vite / navigazione)', () => {
     expect(inter).toMatch(/Apri o chiudi i moduli/);
 
     const guidaApp = readRepo('core/services/tony-guida-app.js');
-    expect(guidaApp).toMatch(/In alto a SINISTRA: pulsante moduli/);
-    expect(guidaApp).toMatch(/icona graffetta/);
+    expect(guidaApp).toMatch(/In alto a SINISTRA: menu dei moduli/);
+    expect(guidaApp).toMatch(/pulsante in alto a sinistra/);
     expect(guidaApp).not.toMatch(/card cliccabili per le varie sezioni/);
   });
 

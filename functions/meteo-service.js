@@ -20,6 +20,7 @@ const {
 } = require("./tony-meteo-rules");
 const {
   isTonyOperationalCreationIntent,
+  isTonyRegistrazioneCampoIntent,
   isTonyPreventivoFormFieldCorrection,
   isTonySegnaOreIntent,
 } = require("./tony-quick-replies");
@@ -916,6 +917,7 @@ function mentionsTerrenoInMessage(message, terreniNames) {
 
 function isTonyMeteoOperationalQuestion(message, ctx) {
   if (isTonyOperationalCreationIntent(message)) return false;
+  if (isTonyRegistrazioneCampoIntent(message)) return false;
   if (isTonySegnaOreIntent(message)) return false;
   try {
     const { isTonyPreventivoFormFieldCorrection } = require("./tony-quick-replies");
@@ -2505,6 +2507,7 @@ function actOperativoAl(activityKind) {
 
 function isTonyMeteoQuestion(message) {
   if (isTonyOperationalCreationIntent(message)) return false;
+  if (isTonyRegistrazioneCampoIntent(message)) return false;
   if (isTonySegnaOreIntent(message)) return false;
   if (isTonyMeteoOperationalQuestion(message)) return true;
   if (isTonyMeteoConsigliaDataQuestion(message)) return true;

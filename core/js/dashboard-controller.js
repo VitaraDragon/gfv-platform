@@ -6,6 +6,7 @@
 
 import { dashboardPerfAsync } from './dashboard-perf.js';
 import { applicaVoceDashboardTrattamenti } from '../../modules/trattamenti/js/voce-dashboard-trattamenti.js';
+import { deveMostrareRiquadroMeteoHome } from './dashboard-meteo-riquadro.js';
 
 // ============================================
 // IMPORTS
@@ -118,7 +119,10 @@ export async function renderDashboard(userData, availableModules = [], callbacks
             const main = document.createElement('div');
             main.className = 'dashboard-panorama-main';
             main.appendChild(moduleMenu);
-            if (createDashboardMeteoSection) {
+            if (createDashboardMeteoSection && deveMostrareRiquadroMeteoHome({
+                planId: (typeof window !== 'undefined' && window.__gfvSubscriptionPlanId) || 'base',
+                hasMeteoModule: Array.isArray(availableModules) && availableModules.includes('meteo')
+            })) {
                 main.appendChild(createDashboardMeteoSection());
             }
             main.appendChild(createDashboardPanoramaHubSection());
@@ -153,7 +157,10 @@ export async function renderDashboard(userData, availableModules = [], callbacks
         const main = document.createElement('div');
         main.className = 'dashboard-panorama-main';
         main.appendChild(moduleMenu);
-        if (createDashboardMeteoSection) {
+        if (createDashboardMeteoSection && deveMostrareRiquadroMeteoHome({
+            planId: (typeof window !== 'undefined' && window.__gfvSubscriptionPlanId) || 'base',
+            hasMeteoModule: Array.isArray(availableModules) && availableModules.includes('meteo')
+        })) {
             main.appendChild(createDashboardMeteoSection());
         }
         main.appendChild(createDashboardPanoramaHubSection());

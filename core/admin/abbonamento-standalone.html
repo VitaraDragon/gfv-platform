@@ -751,6 +751,7 @@
             formatToastMigrazione,
             SOGLIA_SPINNER_MIGRAZIONE
         } from '../services/manodopera-migrazione-logic.js';
+        import { dettaglioPrezziAbbonamento } from '../js/abbonamento-dettaglio-prezzi.js';
         import {
             servePropostaRinnovo,
             scegliRinnovo,
@@ -1565,6 +1566,29 @@
                 `;
             }
             
+            const moduliSingoliDettaglio = singleModules.map(function(modId) {
+                const mod = getModuleConfig(modId);
+                return {
+                    id: modId,
+                    nome: (mod && mod.name) ? mod.name : modId,
+                    prezzo: (mod && mod.available) ? mod.price : 0
+                };
+            });
+            const dettaglioPrezzi = dettaglioPrezziAbbonamento({
+                planId: planConfig.id,
+                planPrice: basePrice,
+                moduliSingoli: moduliSingoliDettaglio,
+                totale: totalPrice
+            });
+            if (dettaglioPrezzi.pezzi.length > 0) {
+                html += `
+                    <div style="background: white; padding: 10px; border-radius: 6px; margin-bottom: 10px; border-left: 3px solid #2E8B57;">
+                        <div style="font-size: 12px; font-weight: bold; color: #2E8B57; margin-bottom: 5px;">Dettaglio</div>
+                        <div style="font-size: 14px; color: #333;">${dettaglioPrezzi.testo}</div>
+                    </div>
+                `;
+            }
+
             // Moduli singoli attivi (solo pagati: il prezzo non include le prove)
             if (singleModules.length > 0) {
                 html += `

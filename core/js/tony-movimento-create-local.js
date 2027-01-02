@@ -5,6 +5,7 @@
  */
 
 import { isTonySaveConfirmText, isTonySaveDenyText } from './tony-form-save-local.js';
+import { decidiNavigazioneTonyLocale, moduliAttiviPerTonyLocale, tonyPersistiTurnoLocale } from './tony-nav-moduli.js';
 import { carburanteMovimentoSearchFromDraft } from '../../modules/magazzino/lib/carburante-movimento.js';
 import { MESI_RE, giornoDaFrase, giornoDettoDaFrase, oggiIsoRoma } from './tony/tony-anno-date.js';
 
@@ -577,6 +578,18 @@ export function tryInterceptMovimentoCreateBeforeCf(text, handlers) {
   if (!isOnMovimentiPage()) {
     if ((creationIntent && openable) || (dateOnly && openable)) {
       if (typeof handlers.clearEarlyTyping === 'function') handlers.clearEarlyTyping();
+      var navMov = decidiNavigazioneTonyLocale({
+        tonyAvanzato: handlers.tonyAvanzato,
+        moduliAttivi: Array.isArray(handlers.moduliAttivi) ? handlers.moduliAttivi : moduliAttiviPerTonyLocale(),
+        target: 'movimenti',
+        messaggioUtente: t
+      });
+      if (!navMov.naviga) {
+        if (typeof handlers.appendMessage === 'function') handlers.appendMessage(navMov.testo, 'tony');
+        tonyPersistiTurnoLocale(t, navMov.testo);
+        if (typeof handlers.saveState === 'function') handlers.saveState();
+        return { handled: true, opened: false, navigating: false };
+      }
       if (typeof handlers.appendMessage === 'function') {
         handlers.appendMessage(messageAperturaMovimento(draft, true), 'tony');
       }

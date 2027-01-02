@@ -111,6 +111,8 @@ describe('tryInterceptProdottoCreateBeforeCf', () => {
       {
         appendMessage: () => {},
         getUrlForTarget: () => '/modules/magazzino/views/prodotti-standalone.html',
+        tonyAvanzato: true,
+        moduliAttivi: ['tony', 'magazzino'],
         clearEarlyTyping: () => {},
       }
     );

@@ -7,6 +7,7 @@ import { resolvePath } from '../../../core/js/gfv-path.js';
 import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-it.js';
 import { formatEuroIt, formatHaIt } from '../../../shared/js/formato-quantita.js';
 import { resolveEffectiveModules } from '../../../core/utils/module-access-resolver.js';
+import { richiediModulo } from '../../../core/js/module-page-guard.js';
 import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
 import { publishOrticoleTableData } from './orticole-page-context.js';
 import {
@@ -1181,6 +1182,7 @@ async function bootRegistro() {
     const tenantId = getCurrentTenantId();
     if (!tenantId) return;
     const tenant = await getCurrentTenant().catch(() => null);
+    if (!richiediModulo(tenant, 'orticole')) return;
     const modules = resolveEffectiveModules(tenant);
     hasManodopera = modules.some((item) => String(item || '').toLowerCase() === 'manodopera');
     if (!hasManodopera) {
@@ -1211,8 +1213,6 @@ async function bootRegistro() {
         else await mod.collegaExportRegistroSuPulsantiBase(document, exportApi);
       }
     }
-    if (!modules.some((item) => String(item || '').toLowerCase() === 'orticole')) modules.push('orticole');
-    if (!modules.some((item) => String(item || '').toLowerCase() === 'tony')) modules.push('tony');
     syncTonyModules(modules);
     await loadRighe();
     await apriModificaTrattamentoDaUrl();

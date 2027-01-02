@@ -43,6 +43,12 @@ import {
     miscelaAttivitaPerSalvataggio,
     ripristinaMiscelaDiario
 } from './attivita-miscela.js';
+import {
+    attivitaDiarioRichiedeOperatore,
+    aggiornaVisibilitaOperatoreDiario,
+    campiOperatoreDiarioPerSalvataggio,
+    preparaCampoOperatoreDiario
+} from './attivita-operatore-diario.js';
 
 async function avvisaScaricoDiario(esito, scaricoErr, showAlertFn) {
     const {
@@ -564,6 +570,10 @@ export function setupCategoriaLavoroHandler(populateSottocategorieLavoroCallback
         const load = form.__attivitaCascadeLoad;
         if (typeof populate !== 'function' || typeof load !== 'function') return;
 
+        if (target.id === 'attivita-tipo-lavoro-gerarchico' || target.id === 'attivita-tipo-lavoro'
+            || target.id === 'attivita-categoria-principale' || target.id === 'attivita-sottocategoria') {
+            aggiornaVisibilitaOperatoreDiario();
+        }
         if (target.id === 'attivita-categoria-principale') {
             const categoriaPrincipaleId = listedSelectValue(target);
             if (categoriaPrincipaleId) {
@@ -863,6 +873,7 @@ export async function openAttivitaModal(params) {
             document.getElementById('attivita-pause').value = attivita.pauseMinuti || 0;
             document.getElementById('attivita-note').value = attivita.note || '';
             scriviVolumeIrrigazioneNelForm('attivita-volume-irrigazione', attivita);
+            preparaCampoOperatoreDiario(attivita, attivita.operatoreId || attivita.creatoDa).catch(() => {});
             
             // Popola categoria e coltura gerarchica se presenti
             if (attivita.coltura) {
@@ -1017,6 +1028,7 @@ export async function openAttivitaModal(params) {
         
         updateOreNette();
         updateOreMacchinaDisplay();
+        preparaCampoOperatoreDiario(null, (typeof window !== 'undefined' && window.currentUserData && window.currentUserData.id) || '').catch(() => {});
     }
     
     // Se c'è un terreno già selezionato, trigghera l'evento change per popolare categoria e coltura
@@ -1048,6 +1060,7 @@ export async function openAttivitaModal(params) {
         console.warn('[ATTIVITA] miscela', err);
         aggiornaMiscelaDiario();
     });
+    aggiornaVisibilitaOperatoreDiario();
 }
 
 // ============================================
@@ -1351,6 +1364,39 @@ export async function handleSaveAttivita(params) {
         updatedAt: serverTimestamp(),
         ...volumeIrrigazione.campi
     };
+
+    const tipoNomeOperatore = (() => {
+        const tipoGer = document.getElementById('attivita-tipo-lavoro-gerarchico');
+        if (tipoGer && tipoGer.selectedIndex >= 0) {
+            return String(tipoGer.options[tipoGer.selectedIndex].textContent || tipoLavoro || '');
+        }
+        return String(tipoLavoro || '');
+    })();
+    if (attivitaDiarioRichiedeOperatore(tipoLavoro) || attivitaDiarioRichiedeOperatore(tipoNomeOperatore)) {
+        const selOp = document.getElementById('attivita-operatore');
+        if (!selOp || !selOp.value) {
+            showAlert('Scegli chi ha fatto il trattamento o la concimazione.', 'error');
+            return;
+        }
+    }
+    const uidCorrente = (params.auth && params.auth.currentUser && params.auth.currentUser.uid)
+        || (params.currentUserData && params.currentUserData.id)
+        || '';
+    const selOperatore = document.getElementById('attivita-operatore');
+    const operatoreIdScelto = selOperatore ? String(selOperatore.value || '') : '';
+    const operatoreNomeScelto = selOperatore && selOperatore.selectedIndex >= 0
+        ? String(selOperatore.options[selOperatore.selectedIndex].textContent || '').trim()
+        : '';
+    const campiOp = campiOperatoreDiarioPerSalvataggio({
+        tipoLavoro: attivitaDiarioRichiedeOperatore(tipoLavoro) ? tipoLavoro : tipoNomeOperatore,
+        operatoreId: operatoreIdScelto,
+        operatoreNome: operatoreNomeScelto && !operatoreNomeScelto.startsWith('--') ? operatoreNomeScelto : '',
+        utenteCorrenteId: uidCorrente
+    });
+    if (currentAttivitaId && recordAttivita && recordAttivita.creatoDa) {
+        campiOp.creatoDa = recordAttivita.creatoDa;
+    }
+    Object.assign(attivitaData, campiOp);
 
     const miscelaSalvata = await miscelaAttivitaPerSalvataggio({
         terreni,

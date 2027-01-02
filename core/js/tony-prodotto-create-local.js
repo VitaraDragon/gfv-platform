@@ -4,6 +4,7 @@
  */
 
 import { isTonySaveConfirmText, isTonySaveDenyText } from './tony-form-save-local.js';
+import { decidiNavigazioneTonyLocale, moduliAttiviPerTonyLocale, tonyPersistiTurnoLocale } from './tony-nav-moduli.js';
 import {
   getProdottoDosaggioCarenzaMissingFromDraft,
 } from './prodotto-form-required.js';
@@ -323,6 +324,18 @@ export function tryInterceptProdottoCreateBeforeCf(text, handlers) {
   if (!isOnProdottiPage()) {
     if (creationIntent && complete) {
       if (typeof handlers.clearEarlyTyping === 'function') handlers.clearEarlyTyping();
+      var navProd = decidiNavigazioneTonyLocale({
+        tonyAvanzato: handlers.tonyAvanzato,
+        moduliAttivi: Array.isArray(handlers.moduliAttivi) ? handlers.moduliAttivi : moduliAttiviPerTonyLocale(),
+        target: 'prodotti',
+        messaggioUtente: t
+      });
+      if (!navProd.naviga) {
+        if (typeof handlers.appendMessage === 'function') handlers.appendMessage(navProd.testo, 'tony');
+        tonyPersistiTurnoLocale(t, navProd.testo);
+        if (typeof handlers.saveState === 'function') handlers.saveState();
+        return { handled: true, opened: false, navigating: false };
+      }
       if (typeof handlers.appendMessage === 'function') {
         handlers.appendMessage('Ti porto all\'anagrafica prodotti.', 'tony');
       }

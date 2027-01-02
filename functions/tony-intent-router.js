@@ -3,7 +3,7 @@
  */
 
 const crypto = require("crypto");
-const { normalizeItTony, shouldSkipQuickReply, QUICK_REPLY_MAP, isTonyOperationalCreationIntent, isTonySegnaOreIntent } = require("./tony-quick-replies");
+const { normalizeItTony, shouldSkipQuickReply, QUICK_REPLY_MAP, isTonyOperationalCreationIntent, isTonyRegistrazioneCampoIntent, isTonySegnaOreIntent } = require("./tony-quick-replies");
 const { getModuliAttiviFromCtx, isQuickReplyAllowed } = require("./tony-module-gate");
 const { maxTier, getQuickReplyTierRequired } = require("./tony-context-tier");
 
@@ -105,6 +105,7 @@ function detectDomains(message) {
 
 function isTonyMeteoOperationalQuestionLocal(message) {
   if (isTonyOperationalCreationIntent(message)) return false;
+  if (typeof isTonyRegistrazioneCampoIntent === "function" && isTonyRegistrazioneCampoIntent(message)) return false;
   if (isTonySegnaOreIntent(message)) return false;
   const msg = normalizeItTony(message);
   if (!msg) return false;

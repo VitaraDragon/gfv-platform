@@ -478,7 +478,7 @@ function interventiNelPeriodo(dati, ctx) {
       campagnaId: testo(att.campagnaId),
       coltura: testo(att.coltura),
       tipoLavoro: testo(att.tipoLavoro),
-      operatore: att.operatore || att.operaioId || att.userId,
+      operatore: att.operatore || att.operatoreId || att.operaioId || att.userId || att.creatoDa,
       macchinaId: att.macchinaId,
       attrezzoId: att.attrezzoId,
       ore: numero(att.oreNette) || null,
