@@ -5,6 +5,7 @@
  */
 
 import { chiaveGiornoOra, formattaGiornoBreve } from '../../services/ore-operai-logic.js';
+import { MESI_RE, giornoDaFrase, normalizzaDateFrase } from './tony-anno-date.js';
 
 /**
  * Parole che non identificano un lavoro.
@@ -436,16 +437,6 @@ function pad2Data(n) {
   return String(n).padStart(2, '0');
 }
 
-function isoDaParti(anno, mese, giorno) {
-  const y = Number(anno);
-  const m = Number(mese);
-  const d = Number(giorno);
-  if (!y || m < 1 || m > 12 || d < 1 || d > 31) return '';
-  const dt = new Date(Date.UTC(y, m - 1, d));
-  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return '';
-  return `${y}-${pad2Data(m)}-${pad2Data(d)}`;
-}
-
 function isoPiuGiorni(iso, giorni) {
   const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (!m) return '';
@@ -461,14 +452,15 @@ function tokenDataInIso(token, oggiIso) {
   if (t === 'oggi') return oggi;
   if (t === 'ieri') return isoPiuGiorni(oggi, -1);
   if (/altro\s+ieri/.test(t)) return isoPiuGiorni(oggi, -2);
-  const iso = t.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  if (iso) return isoDaParti(iso[1], iso[2], iso[3]);
-  const piena = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-  if (piena) return isoDaParti(piena[3], piena[2], piena[1]);
-  const breve = t.match(/^(\d{1,2})\/(\d{1,2})$/);
-  if (breve) return isoDaParti(oggi.slice(0, 4), breve[2], breve[1]);
-  return '';
+  // La più vicina a oggi: «31/12» il 2 gennaio è appena passato, «15/10» il 9 ottobre è ancora da venire.
+  return giornoDaFrase(t, oggi, 'vicino');
 }
+
+const RE_TOKEN_DATA = new RegExp(
+  "\\baltro\\s+ieri\\b|\\bieri\\b|\\boggi\\b|\\b\\d{4}-\\d{2}-\\d{2}\\b|\\b\\d{1,2}\\/\\d{1,2}(?:\\/(?:\\d{4}|\\d{2}))?\\b|" +
+    "\\b\\d{1,2}\\s+(?:" + MESI_RE + ")(?:\\s+\\d{4})?\\b",
+  'g'
+);
 
 /**
  * Ultima data detta nel testo, mai nel futuro rispetto a oggi.
@@ -477,15 +469,14 @@ function tokenDataInIso(token, oggiIso) {
  * @returns {string}
  */
 export function ultimaDataEsplicitaNelTesto(testo, oggiIso) {
-  const s = String(testo || '');
   const oggi = String(oggiIso || '');
-  const re = /l['’]?\s*altro\s+ieri|\baltro\s+ieri\b|\bieri\b|\boggi\b|\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}\/\d{1,2}\/\d{4}\b|\b\d{1,2}\/\d{1,2}\b/gi;
+  if (!oggi) return '';
+  const s = normalizzaDateFrase(String(testo || '').toLowerCase(), oggi);
   let ultima = '';
-  let m;
-  while ((m = re.exec(s))) {
+  for (const m of s.matchAll(RE_TOKEN_DATA)) {
     const iso = tokenDataInIso(m[0], oggi);
     if (!iso) continue;
-    if (oggi && iso > oggi) continue;
+    if (iso > oggi) continue;
     ultima = iso;
   }
   return ultima;

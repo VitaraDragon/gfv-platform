@@ -11,20 +11,15 @@ const MAX_MESI_CON_DETTAGLIO = 18;
 const MAX_TERRENI_MESE = 12;
 const MAX_PRODOTTI_MESE = 8;
 
-const MESI_IT = Object.freeze({
-  gennaio: "01",
-  febbraio: "02",
-  marzo: "03",
-  aprile: "04",
-  maggio: "05",
-  giugno: "06",
-  luglio: "07",
-  agosto: "08",
-  settembre: "09",
-  ottobre: "10",
-  novembre: "11",
-  dicembre: "12",
-});
+const {
+  MESI_NUM,
+  MESI_RE,
+  annoGiorno,
+  annoMese,
+  componiIso,
+  intervalloMesi,
+  normalizzaDateFrase,
+} = require("./tony-anno-date");
 
 function testo(value) {
   return String(value == null ? "" : value).trim();
@@ -850,58 +845,82 @@ function normalizzaDomanda(message) {
     .trim();
 }
 
-function mesiDaIntervallo(daNome, aNome, anno) {
-  const da = Number(MESI_IT[daNome]);
-  const a = Number(MESI_IT[aNome]);
-  if (!da || !a) return [];
-  const start = Math.min(da, a);
-  const end = Math.max(da, a);
+/** Elenco YYYY-MM dal mese di `from` a quello di `to`, anche a cavallo d'anno. */
+function mesiTra(from, to) {
   const mesi = [];
-  for (let m = start; m <= end; m += 1) {
-    const mm = String(m).padStart(2, "0");
-    mesi.push(anno ? `${anno}-${mm}` : mm);
+  let anno = Number(from.slice(0, 4));
+  let mese = Number(from.slice(5, 7));
+  while (mesi.length < 120) {
+    const voce = componiIso(anno, mese, 1).slice(0, 7);
+    if (voce > to.slice(0, 7)) break;
+    mesi.push(voce);
+    mese += 1;
+    if (mese > 12) {
+      mese = 1;
+      anno += 1;
+    }
   }
   return mesi;
 }
 
 /**
- * Mesi chiesti nella domanda: YYYY-MM se c'è l'anno, altrimenti MM.
+ * Mesi chiesti nella domanda, sempre YYYY-MM e in ordine. Senza anno vale il passato più vicino.
  * @param {string} message
+ * @param {string} [oggiIso]
  * @returns {string[]}
  */
-function mesiChiestiDaDomanda(message) {
-  const m = normalizzaDomanda(message);
-  if (!m) return [];
-  const annoMatch = m.match(/\b(20\d{2})\b/);
-  const anno = annoMatch ? annoMatch[1] : "";
+function mesiChiestiDaDomanda(message, oggiIso) {
+  const oggi = String(oggiIso || oggiIsoRoma());
+  let m = normalizzaDateFrase(normalizzaDomanda(message).replace(/[?!.,;:]+/g, " ").replace(/\s+/g, " ").replace(/\bmese di /g, ""), oggi);
+  const estate = /\b(estate|estiv\w*)\b/.test(m);
+  if (!estate && !new RegExp("\\b(" + MESI_RE + ")\\b").test(m)) return [];
+
+  const { parseIntervalloPeriodo } = require("./tony-riepilogo-lavori-ore-giorno");
+  const giorni = parseIntervalloPeriodo(message, oggi);
+  if (giorni) return mesiTra(giorni.from, giorni.to);
+
   const mesi = new Set();
+  if (estate) {
+    const annoScritto = m.match(/\b(20\d{2})\b/);
+    const anno = annoScritto ? Number(annoScritto[1]) : annoMese(6, oggi);
+    mesiTra(componiIso(anno, 6, 1), componiIso(anno, 9, 30)).forEach((voce) => mesi.add(voce));
+  }
 
   const range = m.match(
-    /\b(?:da\s+)?(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\s*(?:[-–/]|a|e)\s*(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\b/
+    new RegExp(
+      "\\b(?:(da|dal|tra|fra)\\s+)?(" +
+        MESI_RE +
+        ")(?:\\s+(20\\d{2}))?\\s*([-–/]|\\bal?\\b|\\be\\b)\\s*(" +
+        MESI_RE +
+        ")(?:\\s+(20\\d{2}))?\\b"
+    )
   );
   if (range) {
-    mesiDaIntervallo(range[1], range[2], anno).forEach((voce) => mesi.add(voce));
-  }
-
-  if (/\b(estate|estiv\w*)\b/.test(m)) {
-    ["06", "07", "08", "09"].forEach((mm) => mesi.add(anno ? `${anno}-${mm}` : mm));
-  }
-
-  Object.keys(MESI_IT).forEach((nome) => {
-    if (new RegExp("\\b" + nome + "\\b").test(m)) {
-      mesi.add(anno ? `${anno}-${MESI_IT[nome]}` : MESI_IT[nome]);
+    let primo = { mese: MESI_NUM[range[2]], anno: range[3] };
+    let secondo = { mese: MESI_NUM[range[5]], anno: range[6] };
+    // «dicembre e novembre» è un elenco alla rovescia, «dicembre e gennaio» passa l'anno.
+    const indietro = primo.mese - secondo.mese;
+    if (range[4] === "e" && !range[1] && !(primo.anno && secondo.anno) && indietro > 0 && indietro < 6) {
+      [primo, secondo] = [secondo, primo];
+      primo.anno = secondo.anno = primo.anno || secondo.anno;
     }
-  });
+    const estremi = intervalloMesi({ m1: primo.mese, a1: primo.anno, m2: secondo.mese, a2: secondo.anno }, oggi);
+    mesiTra(estremi.from, estremi.to).forEach((voce) => mesi.add(voce));
+    m = m.replace(range[0], " ");
+  }
 
-  return Array.from(mesi);
+  const reMese = new RegExp("(?:\\b(\\d{1,2})\\s+)?\\b(" + MESI_RE + ")(?:\\s+(20\\d{2}))?\\b", "g");
+  for (const voce of m.matchAll(reMese)) {
+    const mese = MESI_NUM[voce[2]];
+    const anno = Number(voce[3]) || (voce[1] ? annoGiorno(voce[1], mese, oggi) : annoMese(mese, oggi));
+    mesi.add(componiIso(anno, mese, 1).slice(0, 7));
+  }
+  return Array.from(mesi).sort();
 }
 
 function meseCorrisponde(meseChiave, richiesti) {
   const key = String(meseChiave || "");
-  return richiesti.some((req) => {
-    if (/^\d{4}-\d{2}$/.test(req)) return key === req;
-    return key.slice(5, 7) === req || key === req;
-  });
+  return richiesti.includes(key);
 }
 
 function filtraRiepilogoPerMesi(riepilogo, richiesti) {
@@ -924,19 +943,6 @@ function ultimoGiornoMeseIso(yyyyMm) {
   return String(yyyyMm) + "-" + String(last).padStart(2, "0");
 }
 
-function mesiAnnoDaDomanda(message, oggiIso) {
-  const oggi = String(oggiIso || oggiIsoRoma());
-  const annoOggi = oggi.slice(0, 4);
-  return mesiChiestiDaDomanda(message)
-    .map((voce) => {
-      if (/^\d{4}-\d{2}$/.test(voce)) return voce;
-      if (/^\d{2}$/.test(voce)) return annoOggi + "-" + voce;
-      return "";
-    })
-    .filter(Boolean)
-    .sort();
-}
-
 /**
  * Periodo giorno-per-giorno della domanda: intervallo, giorno singolo, mese o più mesi.
  * @param {string} message
@@ -950,7 +956,7 @@ function periodoInterventiDaDomanda(message, oggiIso) {
   if (intervalloGiorni && intervalloGiorni.from && intervalloGiorni.to) {
     return { from: intervalloGiorni.from, to: intervalloGiorni.to };
   }
-  const mesiAnno = mesiAnnoDaDomanda(message, oggi);
+  const mesiAnno = mesiChiestiDaDomanda(message, oggi);
   if (mesiAnno.length >= 2) {
     return { from: mesiAnno[0] + "-01", to: ultimoGiornoMeseIso(mesiAnno[mesiAnno.length - 1]) };
   }
