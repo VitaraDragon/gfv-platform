@@ -1,6 +1,16 @@
 # 📋 Cosa Abbiamo Fatto - Riepilogo Core
 
-**Ultimo aggiornamento documentazione: 2026-12-22 — Tony Guida: chiusi tre buchi residui su meteo, «martedì prossimo» e «Ok grazie».**
+**Ultimo aggiornamento documentazione: 2027-01-02 — Tony: l'anno giusto nelle date dette a cavallo di Capodanno.**
+
+## 2027-01-02 — Tony: l'anno giusto nelle date dette a cavallo di Capodanno
+
+Su `fix/tony-anno-intervalli-date` da `origin/develop` @ `5cd29e77`. PR verso develop. Nessun merge, nessun deploy.
+
+- **Regola unica** in `functions/tony-anno-date.js`, copia client `core/js/tony/tony-anno-date.js` (parità verificata dai test): l'anno scritto vale sempre e in un intervallo vale anche per l'altra data; senza anno si usa la data passata più vicina; un intervallo non finisce mai prima di iniziare. Riconosce anche «dicembre del 2026», «nel 2026 a dicembre», «novembre e dicembre 2025», «dicembre dell'anno scorso», «dall'8 all'11», «dal primo».
+- **Usata da**: ore e lavori (server e client), trattamenti e concimazioni (mesi e periodo ora coincidono, anche a cavallo d'anno), manodopera del giorno, diario attività, Segna ore, movimenti di magazzino.
+- **Scostamenti voluti**: manodopera e Segna ore usano la data più vicina a oggi, prima o dopo (si chiede anche chi è libero; una data di ore ancora da venire resta scartata). Un intervallo lungo senza anno appena iniziato («da gennaio a dicembre» il 2 gennaio) è quello dell'anno prima.
+- **Gemini** riceve in ogni richiesta la data di oggi (Europe/Rome) e la stessa regola.
+- Test: nuovo `tests/tony-anno-date.test.js` con oggi finto al 31 dicembre, 1 e 2 gennaio. Nessun test esistente modificato.
 
 ## 2026-12-22 — Tony Guida: tre buchi residui su meteo, «martedì prossimo» e «Ok grazie»
 

@@ -8,6 +8,18 @@ import {
   isDashboardMeteoQuestion,
   tonyWantsDashboardRiassunto,
 } from './meteo-dashboard-quick-reply-utils.js';
+import {
+  MESI_NUM,
+  MESI_RE,
+  annoIntero,
+  annoGiorno,
+  annoMese,
+  componiIso,
+  giorniNelMese,
+  intervalloGiorni,
+  intervalloMesi,
+  normalizzaDateFrase,
+} from './tony-anno-date.js';
 
 function normalizzaTrattiniTraParole(text) {
   return String(text || '').replace(/([a-z])-([a-z])/g, '$1 $2');
@@ -52,55 +64,33 @@ function dataLavoroIso(val) {
   return oggiIsoLocale(d);
 }
 
-function parseDataEsplicitaOggi(msg, giornoIso) {
-  var giorno = String(giornoIso || '');
-  var iso = msg.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
-  if (iso) return iso[1] + '-' + iso[2] + '-' + iso[3] === giorno;
-  var named = parseDataNominataClient(msg, giorno);
-  if (named) return named === giorno;
-  var it = msg.match(/\b(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/);
-  if (!it) return null;
-  var dd = String(it[1]).padStart(2, '0');
-  var mm = String(it[2]).padStart(2, '0');
-  var yy = it[3] ? String(it[3]) : giorno.slice(0, 4);
-  if (yy.length === 2) yy = '20' + yy;
-  return yy + '-' + mm + '-' + dd === giorno;
-}
+var DA_INTERVALLO_RE = '\\b(?:dal|da|tra(?:\\s+il)?|fra(?:\\s+il)?)\\s+';
+var A_INTERVALLO_RE = '\\s+(?:al|a|e(?:\\s+il)?)\\s+';
+var GIORNO_NUMERICO_RE = '(\\d{1,2})[\\/\\-](\\d{1,2})(?:[\\/\\-](\\d{2,4}))?';
+var GIORNO_NOMINATO_RE = '(\\d{1,2})\\s+(' + MESI_RE + ')(?:\\s+(\\d{4}))?';
+var RE_INTERVALLO_NUMERICO = new RegExp(DA_INTERVALLO_RE + GIORNO_NUMERICO_RE + A_INTERVALLO_RE + GIORNO_NUMERICO_RE + '\\b');
+var RE_INTERVALLO_NOMINATO = new RegExp(DA_INTERVALLO_RE + GIORNO_NOMINATO_RE + A_INTERVALLO_RE + GIORNO_NOMINATO_RE + '\\b');
+var RE_INTERVALLO_STESSO_MESE = new RegExp(DA_INTERVALLO_RE + '(\\d{1,2})' + A_INTERVALLO_RE + GIORNO_NOMINATO_RE + '\\b');
+var RE_INTERVALLO_MESI = new RegExp(
+  '\\b(?:da(?:l)?(?:\\s+mese\\s+di)?|tra|fra)\\s+(' + MESI_RE + ')(?:\\s+(\\d{4}))?\\s+(?:a(?:l)?(?:\\s+mese\\s+di)?|e)\\s+(' + MESI_RE + ')(?:\\s+(\\d{4}))?\\b'
+);
 
-var MESI_IT_CLIENT = {
-  gennaio: '01', febbraio: '02', marzo: '03', aprile: '04',
-  maggio: '05', giugno: '06', luglio: '07', agosto: '08',
-  settembre: '09', ottobre: '10', novembre: '11', dicembre: '12'
-};
+/** true se il giorno detto è oggi, false se è un altro, null se non c'è. */
+function parseDataEsplicitaOggi(msg, giornoIso) {
+  var oggi = String(giornoIso || '');
+  var m = normalizzaDateFrase(msg, oggi);
+  var iso = m.match(/\b\d{4}-\d{2}-\d{2}\b/);
+  if (iso) return iso[0] === oggi;
+  var nominato = m.match(new RegExp('\\b' + GIORNO_NOMINATO_RE + '\\b'));
+  var x = nominato || m.match(new RegExp('\\b' + GIORNO_NUMERICO_RE + '\\b'));
+  if (!x) return null;
+  var periodo = periodoGiornoDettoClient(x[1], nominato ? MESI_NUM[x[2]] : x[2], x[3], oggi);
+  return !!periodo && periodo.from === oggi;
+}
 
 var GIORNI_SETTIMANA_CLIENT = {
   lunedi: 1, martedi: 2, mercoledi: 3, giovedi: 4, venerdi: 5, sabato: 6, domenica: 0
 };
-
-function parseDataNominataClient(msg, oggiIso) {
-  var named = String(msg || '').match(/\b(\d{1,2})\s+(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)(?:\s+(\d{4}))?\b/);
-  if (!named) return '';
-  var yy = named[3] ? String(named[3]) : String(oggiIso || '').slice(0, 4);
-  var mm = MESI_IT_CLIENT[named[2]];
-  var dd = String(named[1]).padStart(2, '0');
-  if (!yy || !mm) return '';
-  return yy + '-' + mm + '-' + dd;
-}
-
-function parseDataSingolaClient(msg, oggiIso) {
-  var m = String(msg || '');
-  var iso = m.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
-  if (iso) return iso[1] + '-' + iso[2] + '-' + iso[3];
-  var named = parseDataNominataClient(m, oggiIso);
-  if (named) return named;
-  var it = m.match(/\b(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/);
-  if (!it) return '';
-  var dd = String(it[1]).padStart(2, '0');
-  var mm = String(it[2]).padStart(2, '0');
-  var yy = it[3] ? String(it[3]) : String(oggiIso || '').slice(0, 4);
-  if (yy.length === 2) yy = '20' + yy;
-  return yy + '-' + mm + '-' + dd;
-}
 
 function isoGiornoSettimanaClient(oggi, targetWd, scorso) {
   var parts = String(oggi || '').split('-');
@@ -134,76 +124,27 @@ function periodoIncludeOggiClient(periodo, oggi) {
   return periodo.from <= oggi && oggi <= periodo.to;
 }
 
-function annoIntervalloClient(token, fallback) {
-  if (!token) return fallback;
-  var yy = String(token);
-  if (yy.length === 2) yy = '20' + yy;
-  return yy;
+function periodoIntervalloClient(estremi) {
+  return estremi ? { tipo: 'intervallo', from: estremi.from, to: estremi.to, prefisso: 'Nel periodo' } : null;
 }
 
-function isoGiornoMeseClient(dd, mm, yy) {
-  return String(yy) + '-' + String(mm).padStart(2, '0') + '-' + String(dd).padStart(2, '0');
-}
-
-function chiudiPassaggioAnnoClient(from, to, annoFineEsplicito) {
-  if (annoFineEsplicito || !from || !to || to >= from) return to;
-  return String(Number(String(to).slice(0, 4)) + 1) + String(to).slice(4);
-}
-
-function annoPerMeseNominatoClient(mm, oggi, annoEsplicito) {
-  if (annoEsplicito) return String(annoEsplicito);
-  var y = Number(String(oggi || '').slice(0, 4));
-  var meseOggi = Number(String(oggi || '').slice(5, 7));
-  if (Number(mm) <= meseOggi) return String(y);
-  return String(y - 1);
-}
-
-function ultimoGiornoMeseIsoClient(yy, mm) {
-  var last = new Date(Number(yy), Number(mm), 0).getDate();
-  return String(yy) + '-' + String(mm).padStart(2, '0') + '-' + String(last).padStart(2, '0');
+/** Giorno detto per mese e numero; senza anno è l'ultimo già passato. */
+function periodoGiornoDettoClient(giorno, mese, anno, oggi) {
+  var g = Number(giorno);
+  var m = Number(mese);
+  if (g < 1 || g > 31 || m < 1 || m > 12) return null;
+  return periodoDaGiornoIsoClient(componiIso(annoIntero(anno) || annoGiorno(g, m, oggi), m, g), oggi);
 }
 
 function periodoMeseNominatoClient(nomeMese, annoEsplicito, oggi) {
-  var mm = MESI_IT_CLIENT[nomeMese];
-  if (!mm) return null;
-  var yy = annoPerMeseNominatoClient(mm, oggi, annoEsplicito);
-  var from = yy + '-' + mm + '-01';
-  var to = ultimoGiornoMeseIsoClient(yy, mm);
-  var prefisso = String(yy) === String(oggi || '').slice(0, 4) ? ('A ' + nomeMese) : ('A ' + nomeMese + ' ' + yy);
-  return { tipo: 'mese_nominato', from: from, to: to, prefisso: prefisso };
-}
-
-function periodoIntervalloMesiNominatiClient(mese1, anno1, mese2, anno2, oggi) {
-  var mm1 = MESI_IT_CLIENT[mese1];
-  var mm2 = MESI_IT_CLIENT[mese2];
-  if (!mm1 || !mm2) return null;
-  var y1 = annoPerMeseNominatoClient(mm1, oggi, anno1);
-  var y2 = anno2 ? String(anno2) : y1;
-  if (!anno2 && Number(mm2) < Number(mm1)) y2 = String(Number(y1) + 1);
-  var from = y1 + '-' + mm1 + '-01';
-  var to = ultimoGiornoMeseIsoClient(y2, mm2);
-  return { tipo: 'intervallo', from: from, to: to, prefisso: 'Nel periodo' };
-}
-
-function parseIntervalloPeriodoClient(m, oggi) {
-  var mesi = 'gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre';
-  var dalAl = m.match(/\bdal\s+(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\s+al\s+(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/);
-  if (dalAl) {
-    var y1 = annoIntervalloClient(dalAl[3], oggi.slice(0, 4));
-    var y2 = annoIntervalloClient(dalAl[6], y1);
-    var fromNum = isoGiornoMeseClient(dalAl[1], dalAl[2], y1);
-    var toNum = chiudiPassaggioAnnoClient(fromNum, isoGiornoMeseClient(dalAl[4], dalAl[5], y2), !!dalAl[6]);
-    return { tipo: 'intervallo', from: fromNum, to: toNum, prefisso: 'Nel periodo' };
-  }
-  var named = m.match(new RegExp(
-    '\\b(?:dal|tra(?:\\s+il)?)\\s+(\\d{1,2})\\s+(' + mesi + ')(?:\\s+(\\d{4}))?\\s+(?:al|e(?:\\s+il)?)\\s+(\\d{1,2})\\s+(' + mesi + ')(?:\\s+(\\d{4}))?\\b'
-  ));
-  if (!named) return null;
-  var y1n = named[3] || oggi.slice(0, 4);
-  var y2n = named[6] || y1n;
-  var fromNamed = isoGiornoMeseClient(named[1], MESI_IT_CLIENT[named[2]], y1n);
-  var toNamed = chiudiPassaggioAnnoClient(fromNamed, isoGiornoMeseClient(named[4], MESI_IT_CLIENT[named[5]], y2n), !!named[6]);
-  return { tipo: 'intervallo', from: fromNamed, to: toNamed, prefisso: 'Nel periodo' };
+  var mese = MESI_NUM[nomeMese];
+  var anno = annoIntero(annoEsplicito) || annoMese(mese, oggi);
+  return {
+    tipo: 'mese_nominato',
+    from: componiIso(anno, mese, 1),
+    to: componiIso(anno, mese, giorniNelMese(anno, mese)),
+    prefisso: String(anno) === oggi.slice(0, 4) ? ('A ' + nomeMese) : ('A ' + nomeMese + ' ' + anno)
+  };
 }
 
 function isRichiestaConteggioLavoriOreClient(m, wantsValidate, wantsDaValidare, parlaDiPeriodo) {
@@ -309,7 +250,7 @@ function periodoDaGiornoIsoClient(iso, oggi) {
  */
 export function parsePeriodiRiepilogoClient(msg, oggiIso) {
   var oggi = String(oggiIso || oggiIsoLocale());
-  var m = normalizeIntentMsg(msg);
+  var m = normalizzaDateFrase(normalizeIntentMsg(msg), oggi);
   if (!m) return [];
   var hits = [];
   var used = [];
@@ -337,27 +278,19 @@ export function parsePeriodiRiepilogoClient(msg, oggiIso) {
     }
   }
 
-  var mesi = 'gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre';
-  take(/\bdal\s+(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\s+al\s+(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/, function (match) {
-    var y1 = annoIntervalloClient(match[3], oggi.slice(0, 4));
-    var y2 = annoIntervalloClient(match[6], y1);
-    var fromNum = isoGiornoMeseClient(match[1], match[2], y1);
-    var toNum = chiudiPassaggioAnnoClient(fromNum, isoGiornoMeseClient(match[4], match[5], y2), !!match[6]);
-    return { tipo: 'intervallo', from: fromNum, to: toNum, prefisso: 'Nel periodo' };
+  take(RE_INTERVALLO_NUMERICO, function (x) {
+    return periodoIntervalloClient(intervalloGiorni({ g1: x[1], m1: x[2], a1: x[3], g2: x[4], m2: x[5], a2: x[6] }, oggi));
   });
-  take(new RegExp(
-    '\\b(?:dal|tra(?:\\s+il)?)\\s+(\\d{1,2})\\s+(' + mesi + ')(?:\\s+(\\d{4}))?\\s+(?:al|e(?:\\s+il)?)\\s+(\\d{1,2})\\s+(' + mesi + ')(?:\\s+(\\d{4}))?\\b'
-  ), function (match) {
-    var y1n = match[3] || oggi.slice(0, 4);
-    var y2n = match[6] || y1n;
-    var fromNamed = isoGiornoMeseClient(match[1], MESI_IT_CLIENT[match[2]], y1n);
-    var toNamed = chiudiPassaggioAnnoClient(fromNamed, isoGiornoMeseClient(match[4], MESI_IT_CLIENT[match[5]], y2n), !!match[6]);
-    return { tipo: 'intervallo', from: fromNamed, to: toNamed, prefisso: 'Nel periodo' };
+  take(RE_INTERVALLO_NOMINATO, function (x) {
+    return periodoIntervalloClient(
+      intervalloGiorni({ g1: x[1], m1: MESI_NUM[x[2]], a1: x[3], g2: x[4], m2: MESI_NUM[x[5]], a2: x[6] }, oggi)
+    );
   });
-  take(new RegExp(
-    '\\b(?:da(?:l)?(?:\\s+mese\\s+di)?|dal\\s+mese\\s+di)\\s+(' + mesi + ')(?:\\s+(\\d{4}))?\\s+a(?:l)?(?:\\s+mese\\s+di)?\\s+(' + mesi + ')(?:\\s+(\\d{4}))?\\b'
-  ), function (match) {
-    return periodoIntervalloMesiNominatiClient(match[1], match[2], match[3], match[4], oggi);
+  take(RE_INTERVALLO_STESSO_MESE, function (x) {
+    return periodoIntervalloClient(intervalloGiorni({ g1: x[1], g2: x[2], m2: MESI_NUM[x[3]], a2: x[4] }, oggi));
+  });
+  take(RE_INTERVALLO_MESI, function (x) {
+    return periodoIntervalloClient(intervalloMesi({ m1: MESI_NUM[x[1]], a1: x[2], m2: MESI_NUM[x[3]], a2: x[4] }, oggi));
   });
   take(/\bultimi\s+(\d{1,3})\s+giorni\b/, function (match) {
     var nGiorni = Number(match[1]);
@@ -415,22 +348,14 @@ export function parsePeriodiRiepilogoClient(msg, oggiIso) {
   take(/\b(\d{4})-(\d{2})-(\d{2})\b/, function (match) {
     return periodoDaGiornoIsoClient(match[1] + '-' + match[2] + '-' + match[3], oggi);
   });
-  take(new RegExp('\\b(\\d{1,2})\\s+(' + mesi + ')(?:\\s+(\\d{4}))?\\b'), function (match) {
-    var yy = match[3] ? String(match[3]) : oggi.slice(0, 4);
-    var mm = MESI_IT_CLIENT[match[2]];
-    var dd = String(match[1]).padStart(2, '0');
-    if (!yy || !mm) return null;
-    return periodoDaGiornoIsoClient(yy + '-' + mm + '-' + dd, oggi);
+  take(new RegExp('\\b' + GIORNO_NOMINATO_RE + '\\b'), function (match) {
+    return periodoGiornoDettoClient(match[1], MESI_NUM[match[2]], match[3], oggi);
   });
-  take(/\b(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?\b/, function (match) {
-    var dd = String(match[1]).padStart(2, '0');
-    var mm = String(match[2]).padStart(2, '0');
-    var yy = match[3] ? String(match[3]) : oggi.slice(0, 4);
-    if (yy.length === 2) yy = '20' + yy;
-    return periodoDaGiornoIsoClient(yy + '-' + mm + '-' + dd, oggi);
+  take(new RegExp('\\b' + GIORNO_NUMERICO_RE + '\\b'), function (match) {
+    return periodoGiornoDettoClient(match[1], match[2], match[3], oggi);
   });
   take(new RegExp(
-    '\\b(?:(?:a|di|del|nel|nello)\\s+)?(?:mese\\s+di\\s+)?(' + mesi + ')(?:\\s+(\\d{4}))?\\b'
+    '\\b(?:(?:a|di|del|nel|nello)\\s+)?(?:mese\\s+di\\s+)?(' + MESI_RE + ')(?:\\s+(\\d{4}))?\\b'
   ), function (match) {
     return periodoMeseNominatoClient(match[1], match[2], oggi);
   });
