@@ -226,6 +226,8 @@ async function handleSendTransactionalEmail(db, apiKey, request, authAdmin = nul
   const tenantId = data.tenantId;
 
   await assertManagerOrAdminForTenant(db, request.auth.uid, tenantId);
+  const { assertAziendaNonScaduta } = require("./abbonamento-scaduto");
+  await assertAziendaNonScaduta(db, tenantId);
 
   if (type === "preventivo") {
     const to = typeof data.to === "string" ? data.to.trim() : "";

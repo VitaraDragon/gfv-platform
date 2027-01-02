@@ -769,6 +769,52 @@ export function resolveTenantPlanId(tenantData, opts) {
   return planId;
 }
 
+const STATI_ABBONAMENTO_SCADUTO = new Set(['expired', 'unpaid', 'canceled']);
+const STATI_STRIPE_IN_CORSO = new Set(['active', 'trialing', 'expiring', 'past_due']);
+
+function dataInMillis(valore) {
+  if (valore == null || valore === '') return null;
+  if (typeof valore.toDate === 'function') {
+    const d = valore.toDate();
+    const ms = d instanceof Date ? d.getTime() : NaN;
+    return Number.isFinite(ms) ? ms : null;
+  }
+  if (valore instanceof Date) {
+    const ms = valore.getTime();
+    return Number.isFinite(ms) ? ms : null;
+  }
+  if (typeof valore === 'number' && Number.isFinite(valore)) {
+    return valore > 1e12 ? valore : valore * 1000;
+  }
+  if (typeof valore === 'string') {
+    const ms = Date.parse(valore);
+    return Number.isFinite(ms) ? ms : null;
+  }
+  if (typeof valore === 'object') {
+    const sec = valore.seconds != null ? valore.seconds : valore._seconds;
+    if (typeof sec === 'number' && Number.isFinite(sec)) return sec * 1000;
+  }
+  return null;
+}
+
+/**
+ * Piano a pagamento scaduto. Stessa regola di functions/tenant-plan.js.
+ * Non cambia il piano mostrato: la pagina Abbonamento continua a mostrare il piano da rinnovare.
+ * @param {object|null|undefined} tenantData
+ * @param {Date} [now]
+ * @returns {boolean}
+ */
+export function isAbbonamentoScaduto(tenantData, now = new Date()) {
+  const td = tenantData || {};
+  if (resolveTenantPlanId(td) === 'free') return false;
+  const status = td.status ? String(td.status).trim().toLowerCase() : 'active';
+  if (STATI_ABBONAMENTO_SCADUTO.has(status)) return true;
+  if (status === 'paused') return false;
+  if (td.stripeSubscriptionId && STATI_STRIPE_IN_CORSO.has(status)) return false;
+  const scadenza = dataInMillis(td.expiryDate);
+  return scadenza != null && scadenza < now.getTime();
+}
+
 /**
  * Limiti operativi del piano (null = illimitato).
  * @param {string|null|undefined} rawPlan
@@ -811,5 +857,6 @@ export default {
   rawPlanFromTenant,
   hasActiveStripeBaseSubscription,
   resolveTenantPlanId,
+  isAbbonamentoScaduto,
   getPlanOperationalLimits
 };

@@ -88,7 +88,11 @@ export async function getListe() {
       }
       
       const liste = new ListePersonalizzate(data);
-      await setDocument(COLLECTION_NAME, DOCUMENT_ID, liste.toFirestore(), tenantId);
+      try {
+        await setDocument(COLLECTION_NAME, DOCUMENT_ID, liste.toFirestore(), tenantId);
+      } catch (erroreSalvataggio) {
+        if (!erroreSalvataggio || erroreSalvataggio.code !== 'abbonamento-scaduto') throw erroreSalvataggio;
+      }
       return liste;
     }
     
@@ -99,7 +103,11 @@ export async function getListe() {
     
     // Se non esistono, crea con predefiniti
     const liste = new ListePersonalizzate({ id: DOCUMENT_ID });
-    await setDocument(COLLECTION_NAME, DOCUMENT_ID, liste.toFirestore(), tenantId);
+    try {
+      await setDocument(COLLECTION_NAME, DOCUMENT_ID, liste.toFirestore(), tenantId);
+    } catch (erroreSalvataggio) {
+      if (!erroreSalvataggio || erroreSalvataggio.code !== 'abbonamento-scaduto') throw erroreSalvataggio;
+    }
     
     return liste;
   } catch (error) {

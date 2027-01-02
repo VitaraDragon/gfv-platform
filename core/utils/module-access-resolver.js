@@ -3,7 +3,7 @@
  * @module core/utils/module-access-resolver
  */
 
-import { BUNDLES, getModuleConfig, resolveTenantPlanId } from '../config/subscription-plans.js';
+import { BUNDLES, getModuleConfig, resolveTenantPlanId, isAbbonamentoScaduto } from '../config/subscription-plans.js';
 
 export const MODULE_TRIAL_DAYS = 30;
 
@@ -198,6 +198,14 @@ export function resolveModuleToggleIntent(tenant, moduleId, options = {}, now = 
 
   if (effective.includes(moduleId)) {
     return { action: 'already_active', reason: '', planId };
+  }
+
+  if (isAbbonamentoScaduto(tenant, now)) {
+    return {
+      action: 'require_base',
+      reason: 'Rinnova prima l\'abbonamento Base.',
+      planId
+    };
   }
 
   // Free prima della prova: nessun dialog e nessuna callable startModuleTrial.

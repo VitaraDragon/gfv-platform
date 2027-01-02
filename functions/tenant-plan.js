@@ -63,9 +63,64 @@ function resolveTenantPlanId(tenantData, opts) {
   return planId;
 }
 
+/** Stati che chiudono l'abbonamento. `past_due` non c'è: Stripe sta ancora riprovando. */
+const STATI_ABBONAMENTO_SCADUTO = new Set(["expired", "unpaid", "canceled"]);
+/** Con questi stati un abbonamento Stripe ancora collegato non scade solo perché passa la data. */
+const STATI_STRIPE_IN_CORSO = new Set(["active", "trialing", "expiring", "past_due"]);
+
+/**
+ * Data in millisecondi. Accetta Timestamp, Date, numero (ms o secondi), stringa,
+ * `{ seconds }` / `{ _seconds }`. Null se manca o non è leggibile.
+ */
+function dataInMillis(valore) {
+  if (valore == null || valore === "") return null;
+  if (typeof valore.toDate === "function") {
+    const d = valore.toDate();
+    const ms = d instanceof Date ? d.getTime() : NaN;
+    return Number.isFinite(ms) ? ms : null;
+  }
+  if (valore instanceof Date) {
+    const ms = valore.getTime();
+    return Number.isFinite(ms) ? ms : null;
+  }
+  if (typeof valore === "number" && Number.isFinite(valore)) {
+    return valore > 1e12 ? valore : valore * 1000;
+  }
+  if (typeof valore === "string") {
+    const ms = Date.parse(valore);
+    return Number.isFinite(ms) ? ms : null;
+  }
+  if (typeof valore === "object") {
+    const sec = valore.seconds != null ? valore.seconds : valore._seconds;
+    if (typeof sec === "number" && Number.isFinite(sec)) return sec * 1000;
+  }
+  return null;
+}
+
+/**
+ * Piano a pagamento scaduto: l'app resta in sola lettura, i dati non si toccano.
+ * Il piano Free non scade. Un abbonamento Stripe ancora in corso non scade solo
+ * perché è passata la data, mentre Stripe rinnova. Un piano senza Stripe scade
+ * se la data è passata. Stessa regola di core/config/subscription-plans.js.
+ * @param {object|null|undefined} tenantData
+ * @param {Date} [now]
+ * @returns {boolean}
+ */
+function isAbbonamentoScaduto(tenantData, now = new Date()) {
+  const td = tenantData || {};
+  if (resolveTenantPlanId(td) === "free") return false;
+  const status = td.status ? String(td.status).trim().toLowerCase() : "active";
+  if (STATI_ABBONAMENTO_SCADUTO.has(status)) return true;
+  if (status === "paused") return false;
+  if (td.stripeSubscriptionId && STATI_STRIPE_IN_CORSO.has(status)) return false;
+  const scadenza = dataInMillis(td.expiryDate);
+  return scadenza != null && scadenza < now.getTime();
+}
+
 module.exports = {
   normalizeSubscriptionPlanId,
   rawPlanFromTenant,
   hasActiveStripeBaseSubscription,
   resolveTenantPlanId,
+  isAbbonamentoScaduto,
 };

@@ -32,6 +32,7 @@ const MAX_TERRENI_METEO = 30;
 const OW_ONE_CALL_URL = "https://api.openweathermap.org/data/3.0/onecall";
 
 const { resolveTenantPlanId } = require("./tenant-plan");
+const { assertAbbonamentoNonScaduto } = require("./abbonamento-scaduto");
 
 function normalizeCoordinate(raw) {
   if (!raw || typeof raw !== "object") return null;
@@ -384,6 +385,7 @@ async function handleGetMeteoSede(db, apiKey, request) {
   await assertBelongsToTenant(db, request.auth.uid, tenantId);
   const { tenantData, plan } = await loadTenantContext(db, tenantId);
   assertBasePlanOrThrow(plan);
+  assertAbbonamentoNonScaduto(tenantData);
 
   const coord = normalizeCoordinate(tenantData.sedeCoordinate);
   if (!coord) {
@@ -442,6 +444,7 @@ async function handleGetMeteoSedeAvanzato(db, apiKey, request) {
   await assertBelongsToTenant(db, request.auth.uid, tenantId);
   const { tenantData, plan } = await loadTenantContext(db, tenantId);
   assertBasePlanOrThrow(plan);
+  assertAbbonamentoNonScaduto(tenantData);
   assertMeteoModuleOrThrow(tenantData);
 
   const coord = normalizeCoordinate(tenantData.sedeCoordinate);
@@ -575,6 +578,7 @@ async function handleGetMeteoTerreni(db, apiKey, request) {
   await assertBelongsToTenant(db, request.auth.uid, tenantId);
   const { tenantData, plan } = await loadTenantContext(db, tenantId);
   assertBasePlanOrThrow(plan);
+  assertAbbonamentoNonScaduto(tenantData);
   assertMeteoModuleOrThrow(tenantData);
 
   const nowMs = Date.now();

@@ -6887,6 +6887,7 @@ if (typeof window !== 'undefined') {
      * @param {string|null} plan
      */
     function isTonyBlockedForPlan(plan) {
+        if (window.__gfvAbbonamentoScaduto === true) return true;
         if (plan !== 'free') return false;
         return !getTonyGuidaOnboardingFromWindow().active;
     }
@@ -11602,6 +11603,9 @@ window.addEventListener('tony-module-updated', function(e) {
                             checkTonyModuleStatus(true);
                             logProntoIfNeeded();
                         }
+                    });
+                    window.addEventListener('gfv-abbonamento-stato', function() {
+                        try { applyTonyFreemiumGate(); } catch (eAbb) {}
                     });
                     window.addEventListener('gfv-subscription-plan', function(ev) {
                         try {

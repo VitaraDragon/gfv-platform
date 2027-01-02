@@ -32,6 +32,7 @@ const {
 } = require("./tony-tenant-auth");
 const { resolveEffectiveModules } = require("./module-trial");
 const { resolveTenantPlanId } = require("./tenant-plan");
+const { assertAziendaNonScaduta } = require("./abbonamento-scaduto");
 
 async function assertManagerOrAdminForTenant(db, uid, tenantId) {
   if (!tenantId || typeof tenantId !== "string") {
@@ -277,6 +278,7 @@ async function handleTonyExtractDocument(db, request) {
       "Tony non è disponibile sul piano Free. Passa al piano Base per usare l'acquisizione documenti."
     );
   }
+  await assertAziendaNonScaduta(db, tenantId);
 
   await assertManagerOrAdminForTenant(db, request.auth.uid, tenantId);
 

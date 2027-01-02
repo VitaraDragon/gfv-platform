@@ -275,6 +275,9 @@ async function handleGestisciMembershipUtente(db, request) {
     );
   }
 
+  const { assertAziendaNonScaduta } = require("./abbonamento-scaduto");
+  await assertAziendaNonScaduta(db, tenantId);
+
   if ((azione === "disattiva" || azione === "rimuovi") && targetUid === callerUid) {
     throw new HttpsError(
       "failed-precondition",

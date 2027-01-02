@@ -1509,6 +1509,8 @@
                                 const pathPart = urlParts[1].split('?')[0];
                                 const decodedPath = decodeURIComponent(pathPart);
                                 const logoRef = ref(storage, decodedPath);
+                                const { controllaArchivioScrittura } = await import('../services/abbonamento-sola-lettura.js');
+                                await controllaArchivioScrittura();
                                 await deleteObject(logoRef);
 
                             }
@@ -1600,6 +1602,8 @@
                                         const pathPart = urlParts[1].split('?')[0];
                                         const decodedPath = decodeURIComponent(pathPart);
                                         const oldLogoRef = ref(storage, decodedPath);
+                                        const { controllaArchivioScrittura } = await import('../services/abbonamento-sola-lettura.js');
+                                        await controllaArchivioScrittura();
                                         await deleteObject(oldLogoRef);
 
                                     }
@@ -1620,6 +1624,8 @@
                             }
                         };
                         
+                        const { controllaArchivioScrittura } = await import('../services/abbonamento-sola-lettura.js');
+                        await controllaArchivioScrittura();
                         await uploadBytes(logoStorageRef, logoFileToUpload, metadata);
                         logoUrl = await getDownloadURL(logoStorageRef);
 

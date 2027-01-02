@@ -180,6 +180,7 @@ const TONY_TTS_SPEAKING_RATE = Number(process.env.TONY_TTS_SPEAKING_RATE || "1.0
  * Tony Guida onboarding dei nuovi tenant Free (tony-guida-onboarding.js).
  */
 const { resolveTenantPlanId } = require("./tenant-plan");
+const { assertAbbonamentoNonScaduto, assertAziendaNonScaduta } = require("./abbonamento-scaduto");
 const {
   resolveTonyGuidaOnboarding,
   tonyFreeDeniedMessage,
@@ -232,6 +233,7 @@ async function resolveTenantSubscription(dashboard, ctx, tenantIdHint) {
  * @param {Awaited<ReturnType<typeof resolveTenantSubscription>>} sub
  */
 function assertTonyAllowedForPlan(sub) {
+  assertAbbonamentoNonScaduto(sub && sub.tenantData);
   if (sub.planId !== "free") return;
   if (sub.tonyGuidaOnboardingActive) return;
   throw new HttpsError("permission-denied", tonyFreeDeniedMessage(sub.tenantData));
@@ -4838,6 +4840,17 @@ exports.aggiornaStatoPreventivoPubblico = onCall(
       }
       if (!["bozza", "inviato"].includes(stato)) {
         throw new HttpsError("failed-precondition", "Stato preventivo non consente questa operazione.");
+      }
+      const tenantIdPreventivo = d.tenantId || (found.ref.parent && found.ref.parent.parent && found.ref.parent.parent.id);
+      if (tenantIdPreventivo) {
+        const tenantSnapPreventivo = await transaction.get(db.collection("tenants").doc(String(tenantIdPreventivo)));
+        if (tenantSnapPreventivo.exists) {
+          try {
+            assertAbbonamentoNonScaduto(tenantSnapPreventivo.data() || {});
+          } catch (_scaduto) {
+            throw new HttpsError("failed-precondition", "Stato preventivo non consente questa operazione.");
+          }
+        }
       }
 
       if (azione === "accetta") {
