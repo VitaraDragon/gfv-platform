@@ -3,6 +3,7 @@
 const { onRequest, HttpsError } = require("firebase-functions/v2/https");
 const { defineSecret } = require("firebase-functions/params");
 const admin = require("firebase-admin");
+const { TONY_LIMITI_DEFAULT } = require("./tony-limiti-uso");
 
 const sentryDsn = defineSecret("SENTRY_DSN");
 const openWeatherApiKey = defineSecret("OPENWEATHER_API_KEY");
@@ -20,10 +21,28 @@ function writeSse(res, event, data) {
   if (typeof res.flush === "function") res.flush();
 }
 
+function payloadTooLargeError() {
+  const err = new Error("La richiesta è troppo grande. Riprova con meno dati.");
+  err.code = "payload-too-large";
+  return err;
+}
+
+function assertBodyWithinLimit(byteLength, maxBytes) {
+  if (byteLength > maxBytes) throw payloadTooLargeError();
+}
+
 /** Body JSON per onRequest (Buffer / string / oggetto già parsato). */
-async function readJsonBody(req) {
+async function readJsonBody(req, maxBytes) {
+  const limit = Number.isFinite(Number(maxBytes)) && Number(maxBytes) > 0
+    ? Number(maxBytes)
+    : TONY_LIMITI_DEFAULT.streamMaxBytes;
+  const contentLength = Number(req && req.headers && (req.headers["content-length"] || req.headers["Content-Length"]));
+  if (Number.isFinite(contentLength) && contentLength > limit) {
+    throw payloadTooLargeError();
+  }
   let body = req.body;
   if (Buffer.isBuffer(body)) {
+    assertBodyWithinLimit(body.length, limit);
     try {
       return JSON.parse(body.toString("utf8"));
     } catch (_) {
@@ -31,6 +50,7 @@ async function readJsonBody(req) {
     }
   }
   if (typeof body === "string") {
+    assertBodyWithinLimit(Buffer.byteLength(body, "utf8"), limit);
     try {
       return JSON.parse(body);
     } catch (_) {
@@ -38,11 +58,25 @@ async function readJsonBody(req) {
     }
   }
   if (body && typeof body === "object") {
+    try {
+      assertBodyWithinLimit(Buffer.byteLength(JSON.stringify(body), "utf8"), limit);
+    } catch (e) {
+      if (e && e.code === "payload-too-large") throw e;
+    }
     return body;
   }
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     const chunks = [];
-    req.on("data", (c) => chunks.push(c));
+    let total = 0;
+    req.on("data", (c) => {
+      const buf = Buffer.isBuffer(c) ? c : Buffer.from(c);
+      total += buf.length;
+      if (total > limit) {
+        reject(payloadTooLargeError());
+        return;
+      }
+      chunks.push(buf);
+    });
     req.on("end", () => {
       if (!chunks.length) {
         resolve({});
@@ -124,8 +158,12 @@ exports.tonyAskStream = onRequest(
 
     let reqData;
     try {
-      reqData = await readJsonBody(req);
-    } catch (_) {
+      reqData = await readJsonBody(req, TONY_LIMITI_DEFAULT.streamMaxBytes);
+    } catch (bodyErr) {
+      if (bodyErr && bodyErr.code === "payload-too-large") {
+        res.status(413).json({ error: bodyErr.message, code: "invalid-argument" });
+        return;
+      }
       res.status(400).json({ error: "Invalid JSON body" });
       return;
     }

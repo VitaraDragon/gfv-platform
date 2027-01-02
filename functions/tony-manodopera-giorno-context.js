@@ -30,20 +30,7 @@ const CACHE_TTL_MS = 60 * 1000;
 /** @type {Map<string, { payload: object, expiresAt: number }>} */
 const manodoperaGiornoCache = new Map();
 
-const MESI_IT = Object.freeze({
-  gennaio: 1,
-  febbraio: 2,
-  marzo: 3,
-  aprile: 4,
-  maggio: 5,
-  giugno: 6,
-  luglio: 7,
-  agosto: 8,
-  settembre: 9,
-  ottobre: 10,
-  novembre: 11,
-  dicembre: 12,
-});
+const { MESI_NUM, MESI_RE, annoIntero, annoGiorno, normalizzaDateFrase } = require("./tony-anno-date");
 
 const WEEKDAY_IT = Object.freeze({
   domenica: 0,
@@ -158,6 +145,7 @@ function isValidYmd(y, mo, d) {
 /**
  * Data chiesta nel messaggio. Default oggi, fuso Europe/Rome.
  * Giorni della settimana = prossima occorrenza, oggi incluso (si lavora anche sabato e domenica).
+ * Una data senza anno è quella più vicina a oggi: qui si chiede sia chi lavorava sia chi è libero.
  *
  * @param {string} message
  * @param {Date} [now]
@@ -165,44 +153,23 @@ function isValidYmd(y, mo, d) {
  */
 function parseGiornoRichiesto(message, now = new Date()) {
   const oggi = toGiornoKeyLocal(now instanceof Date ? now : new Date());
-  const msg = normalizeMsg(message);
+  const msg = normalizzaDateFrase(normalizeMsg(message), oggi);
   if (!msg) return oggi;
 
-  const named = msg.match(
-    /\b(\d{1,2})\s+(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)(?:\s+(\d{4}))?\b/
-  );
-  if (named) {
-    const day = Number(named[1]);
-    const mo = MESI_IT[named[2]];
-    let y = named[3] ? Number(named[3]) : Number(oggi.slice(0, 4));
-    if (isValidYmd(y, mo, day)) {
-      let key = giornoKeyFromUtcParts(y, mo, day);
-      if (!named[3] && key < oggi) {
-        y += 1;
-        key = giornoKeyFromUtcParts(y, mo, day);
-      }
-      return key;
-    }
-  }
-
-  const slash = msg.match(/\b(\d{1,2})[\/.\-](\d{1,2})(?:[\/.\-](\d{2,4}))?\b/);
-  if (slash) {
-    const day = Number(slash[1]);
-    const mo = Number(slash[2]);
-    let y = slash[3] ? Number(slash[3]) : Number(oggi.slice(0, 4));
-    if (y < 100) y += 2000;
-    if (isValidYmd(y, mo, day)) {
-      let key = giornoKeyFromUtcParts(y, mo, day);
-      if (!slash[3] && key < oggi) {
-        y += 1;
-        key = giornoKeyFromUtcParts(y, mo, day);
-      }
-      return key;
-    }
+  const nominato = msg.match(new RegExp("\\b(\\d{1,2})\\s+(" + MESI_RE + ")(?:\\s+(\\d{4}))?\\b"));
+  const numerico = msg.match(/\b(\d{1,2})[\/.\-](\d{1,2})(?:[\/.\-](\d{2,4}))?\b/);
+  for (const x of [nominato, numerico]) {
+    if (!x) continue;
+    const giorno = Number(x[1]);
+    const mese = x === nominato ? MESI_NUM[x[2]] : Number(x[2]);
+    if (mese < 1 || mese > 12) continue;
+    const anno = annoIntero(x[3]) || annoGiorno(giorno, mese, oggi, "vicino");
+    if (isValidYmd(anno, mese, giorno)) return giornoKeyFromUtcParts(anno, mese, giorno);
   }
 
   if (/\bdopodomani\b/.test(msg)) return addDaysGiornoKey(oggi, 2);
   if (/\bdomani\b/.test(msg)) return addDaysGiornoKey(oggi, 1);
+  if (/altro\s*ieri\b|\bieri\s+l\s*['’]?\s*altro\b|\bavantieri\b/.test(msg)) return addDaysGiornoKey(oggi, -2);
   if (/\bieri\b/.test(msg)) return addDaysGiornoKey(oggi, -1);
   if (/\boggi\b/.test(msg)) return oggi;
 

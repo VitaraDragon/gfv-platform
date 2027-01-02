@@ -133,7 +133,7 @@ import { initTonyDocumentCapture } from './document-capture.js';
 import { chooseSttEngine, createRecorderSpeechRecognition, isIosLikeDevice, isStandaloneDisplayMode } from './voice-recorder-stt.js';
 
     /** Bump con tony-widget-standalone.js TONY_LOADER_BUILD — verifica in console: [Tony] Client build */
-    export const TONY_CLIENT_BUILD = '2026-12-27a';
+    export const TONY_CLIENT_BUILD = '2027-01-02a';
     /** Kill switch: false = come prima, il messaggio prima del pronto viene scartato. */
     var TONY_QUEUE_ENABLED = true;
 if (typeof window !== 'undefined') {
@@ -7976,6 +7976,12 @@ if (typeof window !== 'undefined') {
             onPlayStart: function() {
                 if (autoModeTimeout) { clearTimeout(autoModeTimeout); autoModeTimeout = null; }
                 if (typeof stopListeningRef === 'function') stopListeningRef();
+            },
+            onTtsError: function(err) {
+                var ttsMsg = err && err.message ? String(err.message) : '';
+                if (/Per oggi Tony ha raggiunto/i.test(ttsMsg)) {
+                    appendMessage(ttsMsg, 'error');
+                }
             }
         });
         function getTonyPendingQueueTexts() {
@@ -10374,6 +10380,9 @@ if (typeof window !== 'undefined') {
                 if (/periodo di prova di Tony Guida|piano Free/i.test(msg)) {
                     return msg;
                 }
+                if (/Per oggi Tony ha raggiunto/i.test(msg)) {
+                    return msg;
+                }
                 if (code.indexOf('resource-exhausted') >= 0 ||
                     /429|RESOURCE_EXHAUSTED|limite di richieste|sovraccarico|Troppe richieste/i.test(msg)) {
                     return 'Servizio AI al momento sovraccarico (limite richieste). Attendi 30–60 secondi e riprova.';
@@ -11040,7 +11049,12 @@ if (typeof window !== 'undefined') {
                     }
                     return;
                 }
-                appendMessage('Microfono: ' + (e && e.message ? e.message : code), 'error');
+                var voiceErrMsg = e && e.message ? String(e.message) : '';
+                if (/Per oggi Tony ha raggiunto/i.test(voiceErrMsg)) {
+                    appendMessage(voiceErrMsg, 'error');
+                } else {
+                    appendMessage('Microfono: ' + (voiceErrMsg || code), 'error');
+                }
             };
             recognition.onaudioend = function() {
                 if (tonySttEngine === 'recorder' && isAutoMode) micBtn.classList.add('tony-mic-transcribing');

@@ -11,6 +11,7 @@
 
 const { HttpsError } = require("firebase-functions/v2/https");
 const { callGeminiWithRetry } = require("./tony-gemini-api");
+const { enforceTonyLimiteOrThrow } = require("./tony-limiti-uso");
 
 const TONY_TRANSCRIBE_GEMINI_MODEL =
   process.env.GEMINI_TRANSCRIBE_MODEL || process.env.GEMINI_MODEL || "gemini-2.5-flash";
@@ -218,6 +219,12 @@ async function handleTonyTranscribeAudio(db, request, deps) {
   if (!apiKey) {
     throw new HttpsError("failed-precondition", "Chiave Gemini non configurata (GEMINI_API_KEY).");
   }
+
+  await enforceTonyLimiteOrThrow(db, {
+    tenantId,
+    uid: request.auth.uid,
+    kind: "trascrizioni",
+  });
 
   const started = Date.now();
   const stats = {};

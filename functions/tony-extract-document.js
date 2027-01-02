@@ -17,6 +17,7 @@ const {
   mergeSafetySecondPass,
 } = require("./config/tony-document-safety");
 const { tryExtractFatturaPaFromPages, isXmlMime } = require("./config/tony-fatturapa");
+const { enforceTonyLimiteOrThrow } = require("./tony-limiti-uso");
 
 const TONY_GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 const TONY_DOCUMENT_GEMINI_MODEL =
@@ -333,6 +334,12 @@ async function handleTonyExtractDocument(db, request) {
       "Chiave Gemini non configurata (GEMINI_API_KEY)."
     );
   }
+
+  await enforceTonyLimiteOrThrow(db, {
+    tenantId,
+    uid: request.auth.uid,
+    kind: "documenti",
+  });
 
   const geminiStats = {};
   let estrazione;
