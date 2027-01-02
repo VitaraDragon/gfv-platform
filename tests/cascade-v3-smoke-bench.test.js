@@ -1,6 +1,7 @@
 /**
- * Smoke + benchmark v3: filtri cascata, semafori dashboard, CV attrezzi.
- * Dataset dimensioni demo-max plausibili; misura tempi e coerenza X→Y.
+ * Smoke v3: filtri cascata, semafori dashboard, CV attrezzi.
+ * Dataset dimensioni demo-max plausibili; verifica risultati e lavoro svolto.
+ * I tempi restano in benchmarks/cascade-v3.bench.js (npm run bench:cascade).
  */
 import { describe, it, expect, vi } from 'vitest';
 import {
@@ -137,34 +138,109 @@ function buildDemoDataset() {
   return { categorie, sottoMap, tipi, terreni, trattori, attrezzi, flotta, kmBase };
 }
 
-function benchMs(fn, iterations = 2000) {
-  const t0 = performance.now();
-  let last;
-  for (let i = 0; i < iterations; i++) {
-    last = fn(i);
-  }
-  const elapsed = performance.now() - t0;
-  return { elapsed, perCallUs: (elapsed / iterations) * 1000, last };
-}
-
-/** In CI il tempo si misura e si stampa; la soglia resta bloccante in locale. */
-function expectTempo(valore, soglia) {
-  if (process.env.CI) return;
-  expect(valore).toBeLessThan(soglia);
-}
-
 function makeMockDeps(collections) {
-  return {
+  const stato = { getDocs: 0, percorsi: [], righeLette: 0 };
+  const deps = {
     db: {},
     collection: (_db, path) => ({ path }),
-    getDocs: async (ref) => ({
-      forEach: (fn) => {
-        (collections[ref.path] || []).forEach((row) => {
-          fn({ id: row.id, data: () => row.data });
-        });
-      },
-    }),
+    getDocs: async (ref) => {
+      stato.getDocs += 1;
+      stato.percorsi.push(ref.path);
+      return {
+        forEach: (fn) => {
+          (collections[ref.path] || []).forEach((row) => {
+            fn({
+              id: row.id,
+              data: () => {
+                stato.righeLette += 1;
+                return row.data;
+              },
+            });
+          });
+        },
+      };
+    },
+    stato,
   };
+  return deps;
+}
+
+function avvolgiElenco(elenco) {
+  const stato = { letture: 0 };
+  const wrapped = new Proxy(elenco, {
+    get(target, prop, receiver) {
+      if (typeof prop === 'string' && /^[0-9]+$/.test(prop)) stato.letture += 1;
+      return Reflect.get(target, prop, receiver);
+    },
+  });
+  return { wrapped, stato };
+}
+
+function avvolgiMappa(mappa) {
+  const stato = { letture: 0 };
+  const wrapped = new Proxy(mappa, {
+    get(target, prop, receiver) {
+      if (prop === 'get') {
+        return (chiave) => {
+          stato.letture += 1;
+          return target.get(chiave);
+        };
+      }
+      if (prop === 'entries' || prop === Symbol.iterator) {
+        return () => {
+          stato.letture += target.size;
+          return prop === 'entries' ? target.entries() : target[Symbol.iterator]();
+        };
+      }
+      return Reflect.get(target, prop, receiver);
+    },
+  });
+  return { wrapped, stato };
+}
+
+function tipiLavoroDemo(quanti) {
+  const tipi = [];
+  for (let i = 0; i < quanti; i++) {
+    const subKeys = ['sub-gen', 'sub-file', 'sub-rman', 'sub-rmec', 'sub-fit'];
+    const subId = subKeys[i % subKeys.length];
+    const isVendemmia = (subId === 'sub-rman' || subId === 'sub-rmec') && i % 3 === 0;
+    tipi.push({
+      id: `tipo-${i}`,
+      nome: isVendemmia
+        ? `Vendemmia ${subId === 'sub-rman' ? 'Manuale' : 'Meccanica'}`
+        : `Lavoro demo ${i}`,
+      categoriaId: subId,
+      sottocategoriaId: subId,
+    });
+  }
+  return tipi;
+}
+
+function attrezziDemo(quanti) {
+  return Array.from({ length: quanti }, (_, i) => ({
+    id: `at-${i}`,
+    nome: `Attrezzo ${i}`,
+    cavalliMinimiRichiesti: 30 + (i % 5) * 15,
+    stato: i % 11 === 0 ? 'dismesso' : 'disponibile',
+  }));
+}
+
+function terreniDemo(quanti) {
+  return Array.from({ length: quanti }, (_, i) => ({
+    id: `t-${i}`,
+    nome: `Campo ${i}`,
+    coltura: COLTURE[i % COLTURE.length],
+    tipoPossesso: i % 7 === 0 ? 'affitto' : 'proprieta',
+    dataScadenzaAffitto: i % 7 === 0 ? addDaysFromToday((i % 4) * 60 - 10) : null,
+  }));
+}
+
+function expectCrescitaProporzionale(base, doppio, quadruplo, etichetta) {
+  expect(base, etichetta).toBeGreaterThan(0);
+  expect(doppio, `${etichetta}: con dati doppi il lavoro deve restare proporzionale`).toBeGreaterThan(base);
+  expect(quadruplo, `${etichetta}: con dati quadrupli il lavoro deve restare proporzionale`).toBeGreaterThan(doppio);
+  expect(doppio, `${etichetta}: scansione ripetuta sui dati doppi`).toBeLessThan(base * 3);
+  expect(quadruplo, `${etichetta}: scansione ripetuta sui dati quadrupli`).toBeLessThan(base * 6);
 }
 
 describe('cascade v3 smoke — catena integrata demo-max', () => {
@@ -266,100 +342,172 @@ describe('cascade v3 smoke — catena integrata demo-max', () => {
   });
 });
 
-describe('cascade v3 bench — tempi filtri (soglie demo ERP)', () => {
+describe('cascade v3 — lavoro dei filtri e della dashboard', () => {
   const ds = buildDemoDataset();
-  const ITER = 3000;
 
-  it('filterTipiLavoroByCategoria — < 0.05 ms/chiamata media', () => {
-    const { elapsed, perCallUs, last } = benchMs(
-      () => filterTipiLavoroByCategoria('cat-rac', ds.tipi, ds.categorie, ds.sottoMap),
-      ITER
-    );
-    expect(last.length).toBeGreaterThan(0);
-    console.log(`[bench] filterTipiLavoroByCategoria: ${elapsed.toFixed(2)}ms / ${ITER} = ${perCallUs.toFixed(3)}µs`);
-    // Soglia motivata: in isolamento ~115 ms; con la suite intera su questo PC 293–343 ms.
-    expectTempo(elapsed, 500);
-    expectTempo(perCallUs, 150);
+  it('l’agricoltore sceglie la raccolta: il filtro dei tipi legge i lavori in modo proporzionale', () => {
+    const misura = (quanti) => {
+      const { wrapped, stato } = avvolgiElenco(tipiLavoroDemo(quanti));
+      const last = filterTipiLavoroByCategoria('cat-rac', wrapped, ds.categorie, ds.sottoMap);
+      return { last, letture: stato.letture };
+    };
+    const base = misura(120);
+    const doppio = misura(240);
+    const quadruplo = misura(480);
+    expect(base.last.length).toBeGreaterThan(0);
+    expectCrescitaProporzionale(base.letture, doppio.letture, quadruplo.letture, 'tipi di lavoro per la vendemmia');
   });
 
-  it('filterAttrezziDropdownCompatibili — < 0.05 ms/chiamata media', () => {
+  it('scelta dell’attrezzo per la vendemmia: il filtro CV legge gli attrezzi in modo proporzionale', () => {
     const tr = ds.trattori[3];
-    const { elapsed, perCallUs, last } = benchMs(
-      () => filterAttrezziDropdownCompatibili(tr, ds.attrezzi),
-      ITER
-    );
-    expect(last.length).toBeGreaterThan(0);
-    console.log(`[bench] filterAttrezziDropdownCompatibili: ${elapsed.toFixed(2)}ms / ${ITER} = ${perCallUs.toFixed(3)}µs`);
-    expectTempo(elapsed, 100);
-    expectTempo(perCallUs, 50);
+    const misura = (quanti) => {
+      const { wrapped, stato } = avvolgiElenco(attrezziDemo(quanti));
+      const last = filterAttrezziDropdownCompatibili(tr, wrapped);
+      return { last, letture: stato.letture };
+    };
+    const base = misura(35);
+    const doppio = misura(70);
+    const quadruplo = misura(140);
+    expect(base.last.length).toBeGreaterThan(0);
+    expect(base.last.every((a) => a.stato !== 'dismesso')).toBe(true);
+    expectCrescitaProporzionale(base.letture, doppio.letture, quadruplo.letture, 'attrezzi compatibili');
   });
 
-  it('extractColtureUnicheFromTerreni — < 0.1 ms/chiamata (48 terreni)', () => {
-    const { elapsed, perCallUs, last } = benchMs(
-      () => extractColtureUnicheFromTerreni(ds.terreni),
-      ITER
-    );
-    expect(last.length).toBe(COLTURE.length);
-    console.log(`[bench] extractColtureUnicheFromTerreni: ${elapsed.toFixed(2)}ms / ${ITER} = ${perCallUs.toFixed(3)}µs`);
-    expectTempo(elapsed, 200);
-    expectTempo(perCallUs, 100);
+  it('colture dai campi: ogni terreno viene letto una volta, anche raddoppiando i campi', () => {
+    const misura = (quanti) => {
+      const { wrapped, stato } = avvolgiElenco(terreniDemo(quanti));
+      const last = extractColtureUnicheFromTerreni(wrapped);
+      return { last, letture: stato.letture };
+    };
+    const base = misura(48);
+    const doppio = misura(96);
+    const quadruplo = misura(192);
+    expect(base.last.length).toBe(COLTURE.length);
+    expectCrescitaProporzionale(base.letture, doppio.letture, quadruplo.letture, 'colture dai terreni');
   });
 
-  it('getSottocategorieForParent — < 0.02 ms/chiamata', () => {
-    const { elapsed, perCallUs, last } = benchMs(
-      () => getSottocategorieForParent('cat-lav', ds.sottoMap),
-      ITER
-    );
-    expect(last.length).toBe(2);
-    console.log(`[bench] getSottocategorieForParent: ${elapsed.toFixed(2)}ms / ${ITER} = ${perCallUs.toFixed(3)}µs`);
-    expectTempo(elapsed, 80);
-    expectTempo(perCallUs, 30);
+  it('sottocategorie della lavorazione: la lettura resta fissa anche con più categorie', () => {
+    const misura = (extra) => {
+      const mappa = new Map(ds.sottoMap);
+      for (let i = 0; i < extra; i += 1) {
+        mappa.set(`cat-extra-${i}`, [{ id: `sub-extra-${i}`, nome: `Altra ${i}`, parentId: `cat-extra-${i}` }]);
+      }
+      const { wrapped, stato } = avvolgiMappa(mappa);
+      const last = getSottocategorieForParent('cat-lav', wrapped);
+      return { last, letture: stato.letture };
+    };
+    const base = misura(0);
+    const doppio = misura(ds.sottoMap.size);
+    const quadruplo = misura(ds.sottoMap.size * 3);
+    expect(base.last.length).toBe(2);
+    expect(doppio.last.length).toBe(2);
+    expect(quadruplo.last.length).toBe(2);
+    expect(base.letture).toBeGreaterThan(0);
+    expect(doppio.letture).toBe(base.letture);
+    expect(quadruplo.letture).toBe(base.letture);
   });
 
-  it('fetchInArrivoItems + fetchScadenzeAmministrazioneItems — < 15ms per ciclo', async () => {
-    const affitti = ds.terreni.filter((t) => t.tipoPossesso === 'affitto');
-    const deps = makeMockDeps({
-      'tenants/sim_smoke/terreni': affitti.map((t) => ({ id: t.id, data: t })),
-      'tenants/sim_smoke/macchine': [...ds.trattori, ...ds.flotta].map((m) => ({
-        id: m.id,
-        data: m,
-      })),
-    });
-    const cycles = 200;
-    const t0 = performance.now();
-    for (let i = 0; i < cycles; i++) {
-      await fetchInArrivoItems(
+  it('scadenze della dashboard: letture fisse per ciclo e dati restituiti', async () => {
+    const ciclo = async (fattore) => {
+      const terreni = terreniDemo(48 * fattore);
+      const affitti = terreni.filter((t) => t.tipoPossesso === 'affitto');
+      const macchine = [
+        ...Array.from({ length: 8 * fattore }, (_, i) => ({
+          id: `tr-${i}`,
+          nome: `Trattore ${50 + (i % 8) * 10}`,
+          cavalli: 50 + (i % 8) * 10,
+          tipoMacchina: 'trattore',
+          oreAttuali: 1200 + i * 20,
+          oreProssimaManutenzione: 1230 + i * 15,
+          prossimaManutenzione: addDaysFromToday(10 + (i % 8) * 5),
+        })),
+        ...Array.from({ length: 6 * fattore }, (_, i) => ({
+          id: `fl-${i}`,
+          nome: `Furgone ${i}`,
+          tipoMacchina: 'furgone',
+          kmAttuali: 45000 + i * 2000,
+          kmProssimaManutenzione: 45000 + i * 2000 + (i % 6 === 1 ? -500 : 800),
+          prossimaManutenzione: addDaysFromToday(i % 6 === 2 ? -2 : 20 + (i % 6)),
+          prossimaRevisione: addDaysFromToday(i % 6 === 0 ? -5 : 30 + (i % 6) * 10),
+          prossimaAssicurazione: addDaysFromToday(i % 6 === 3 ? 5 : 90 + (i % 6) * 20),
+        })),
+      ];
+      const deps = makeMockDeps({
+        'tenants/sim_smoke/terreni': affitti.map((t) => ({ id: t.id, data: t })),
+        'tenants/sim_smoke/macchine': macchine.map((m) => ({ id: m.id, data: m })),
+      });
+      const inArrivo = await fetchInArrivoItems(
         'sim_smoke',
         { hasManodopera: false, hasContoTerzi: false, availableModules: ['parcoMacchine'] },
         deps
       );
-      await fetchScadenzeAmministrazioneItems('sim_smoke', ['parcoMacchine'], deps);
-    }
-    const elapsed = performance.now() - t0;
-    const perCycle = elapsed / cycles;
-    console.log(`[bench] dashboard fetch x${cycles}: ${elapsed.toFixed(2)}ms tot, ${perCycle.toFixed(3)}ms/ciclo`);
-    expectTempo(elapsed, 3000);
-    expectTempo(perCycle, 15);
+      const dopoInArrivo = deps.stato.getDocs;
+      const scadenze = await fetchScadenzeAmministrazioneItems('sim_smoke', ['parcoMacchine'], deps);
+      return {
+        inArrivo,
+        scadenze,
+        affitti,
+        getDocs: deps.stato.getDocs,
+        getDocsDopoInArrivo: dopoInArrivo,
+        righeLette: deps.stato.righeLette,
+        percorsi: deps.stato.percorsi.slice(),
+      };
+    };
+
+    const base = await ciclo(1);
+    const secondo = await ciclo(1);
+    const doppio = await ciclo(2);
+    const quadruplo = await ciclo(4);
+
+    expect(base.getDocs).toBe(2);
+    expect(base.getDocsDopoInArrivo).toBe(1);
+    expect(secondo.getDocs).toBe(base.getDocs);
+    expect(doppio.getDocs).toBe(base.getDocs);
+    expect(quadruplo.getDocs).toBe(base.getDocs);
+    expect(base.percorsi).toEqual([
+      'tenants/sim_smoke/macchine',
+      'tenants/sim_smoke/terreni',
+    ]);
+
+    expect(base.inArrivo.length).toBeGreaterThan(0);
+    expect(base.scadenze.length).toBeGreaterThan(0);
+    expect(base.inArrivo.every((it) => it.titolo && it.tipoLabel && it.colore)).toBe(true);
+    expect(base.scadenze.every((it) => it.titolo && it.tipoLabel && it.colore)).toBe(true);
+    const affittoItems = base.scadenze.filter((it) => it.tipoLabel === 'Affitto');
+    expect(affittoItems.length).toBe(base.affitti.length);
+    expect(new Set(affittoItems.map((it) => it.colore)).size).toBeGreaterThan(1);
+    expect(base.inArrivo.some((it) => it.tipoLabel === 'Manutenzione' || it.tipoLabel === 'Manutenzione ore' || it.tipoLabel === 'Tagliando km')).toBe(true);
+
+    expectCrescitaProporzionale(base.righeLette, doppio.righeLette, quadruplo.righeLette, 'righe lette dalla dashboard');
   });
 
-  it('catena cascata completa (5 step) — < 1 ms per interazione utente simulata', () => {
-    const terreno = ds.terreni.find((t) => t.coltura.includes('Vite'));
-    const trattore = ds.trattori[4];
-    const I = 1000;
-    const t0 = performance.now();
-    for (let n = 0; n < I; n++) {
+  it('catena vendemmia: sottocategoria, tipo lavoro e attrezzo restano proporzionali ai dati', () => {
+    const misura = (fattore) => {
+      const tipi = avvolgiElenco(tipiLavoroDemo(120 * fattore));
+      const attrezzi = avvolgiElenco(attrezziDemo(35 * fattore));
+      const terreni = terreniDemo(48 * fattore);
+      const terreno = terreni.find((t) => t.coltura.includes('Vite'));
+      const trattore = ds.trattori[4];
       getSottocategorieForParent('cat-rac', ds.sottoMap);
-      const tipi = filterTipiLavoroByCategoria('cat-rac', ds.tipi, ds.categorie, ds.sottoMap);
-      filterTipiLavoroVendemmia(tipi, {
+      const tipiRaccolta = filterTipiLavoroByCategoria('cat-rac', tipi.wrapped, ds.categorie, ds.sottoMap);
+      const vendemmia = filterTipiLavoroVendemmia(tipiRaccolta, {
         isRaccolta: true,
         isTerrenoVite: terrenoHaColturaVite(terreno),
       });
-      filterAttrezziDropdownCompatibili(trattore, ds.attrezzi);
-      attrezziCompatibiliConTrattoreCv(trattore, ds.attrezzi);
-    }
-    const elapsed = performance.now() - t0;
-    const perInteraction = elapsed / I;
-    console.log(`[bench] catena 5-step x${I}: ${elapsed.toFixed(2)}ms, ${perInteraction.toFixed(3)}ms/interazione`);
-    expectTempo(perInteraction, 1);
+      const compat = filterAttrezziDropdownCompatibili(trattore, attrezzi.wrapped);
+      attrezziCompatibiliConTrattoreCv(trattore, attrezzi.wrapped);
+      return {
+        vendemmia,
+        compat,
+        lavoro: tipi.stato.letture + attrezzi.stato.letture,
+      };
+    };
+    const base = misura(1);
+    const doppio = misura(2);
+    const quadruplo = misura(4);
+    expect(base.vendemmia.length).toBeGreaterThan(0);
+    expect(base.vendemmia.every((t) => /vendemmia/i.test(t.nome))).toBe(true);
+    expect(base.compat.length).toBeGreaterThan(0);
+    expectCrescitaProporzionale(base.lavoro, doppio.lavoro, quadruplo.lavoro, 'catena vendemmia');
   });
 });
