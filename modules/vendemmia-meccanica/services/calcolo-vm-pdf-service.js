@@ -4,6 +4,7 @@
  */
 
 import { DESTINAZIONI_TRASPORTO_PRESET } from '../config/vm-constants.js';
+import { formatHaIt, formatDecimaleIt } from '../../../shared/js/formato-quantita.js';
 
 const MORF_LABELS = {
   pianura: 'Pianura',
@@ -135,8 +136,8 @@ export function generaPdfCalcoloVm(breakdown, options = {}) {
     doc.text(nome, colX.nome, y);
     doc.text(getMorfologiaLabel(r.morfologia).slice(0, 8), colX.morf, y);
     doc.text(String(r.tipoPalo || '—').slice(0, 10), colX.palo, y);
-    doc.text((Number(r.ettariEffettivi) || 0).toFixed(2), colX.haEff, y);
-    doc.text((Number(r.ettariTotali) || 0).toFixed(2), colX.haTot, y);
+    doc.text(formatHaIt(r.ettariEffettivi || 0), colX.haEff, y);
+    doc.text(formatHaIt(r.ettariTotali || 0), colX.haTot, y);
     doc.text(formatEuroPdf(r.tariffaPerEttaro).replace('EUR ', ''), colX.tariffa, y);
     doc.text(formatEuroPdf(r.importoVendemmia).replace('EUR ', ''), colX.importo, y);
     if (r.zoneEsclusePresenti) {
@@ -154,7 +155,7 @@ export function generaPdfCalcoloVm(breakdown, options = {}) {
   writeLine('Totale vendemmia: ' + formatEuroPdf(breakdown.totaleVendemmia), { bold: true });
   writeLine(
     'Trasporto: ' + formatEuroPdf(breakdown.totaleTrasporto) +
-    ' (' + (Number(breakdown.quintali) || 0).toFixed(2) + ' qli x ' +
+    ' (' + formatDecimaleIt(breakdown.quintali || 0, 2) + ' qli x ' +
     formatEuroPdf(breakdown.tariffaTrasportoQli) + '/qli)'
   );
 

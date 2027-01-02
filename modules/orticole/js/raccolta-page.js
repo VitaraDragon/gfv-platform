@@ -4,6 +4,7 @@
  */
 
 import { resolvePath } from '../../../core/js/gfv-path.js';
+import { formatEuroIt, formatDecimaleIt } from '../../../shared/js/formato-quantita.js';
 import { resolveEffectiveModules } from '../../../core/utils/module-access-resolver.js';
 import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
 import { publishOrticoleTableData } from './orticole-page-context.js';
@@ -72,11 +73,11 @@ function fillSelect(el, options, placeholder) {
 }
 
 function euro(value) {
-  return value == null || value === '' ? '—' : Number(value).toFixed(2);
+  return value == null || value === '' ? '—' : formatEuroIt(value);
 }
 
 function qli(value) {
-  return value == null || value === '' ? '—' : Number(value).toFixed(2);
+  return value == null || value === '' ? '—' : formatDecimaleIt(value, 2);
 }
 
 function buildTableData(rows) {
@@ -207,7 +208,7 @@ function aggiornaResa() {
   const resa = resaQliHa(qliValue, ha);
   const box = document.getElementById('raccolta-resa-info');
   const label = document.getElementById('raccolta-resa');
-  if (label) label.textContent = resa == null ? '—' : `${resa.toFixed(2)} qli/ha`;
+  if (label) label.textContent = resa == null ? '—' : `${Number(resa).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} qli/ha`;
   if (box) box.style.display = resa == null ? 'none' : 'block';
 }
 

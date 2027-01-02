@@ -419,15 +419,15 @@ export async function openTonyDocumentReviewForm(opts) {
     }).join('');
 
     var tableHead = isFattura
-      ? '<th>Descrizione</th><th>Qty</th><th>Unità</th><th>Prezzo (€)</th><th>Prodotto GFV</th><th>Movimento bolla</th>'
-      : '<th>Descrizione</th><th>Qty</th><th>Unità</th><th>Prezzo (€)</th><th>Prodotto GFV</th>';
+      ? '<th>Descrizione</th><th>Q.tà</th><th>Unità</th><th>Prezzo (€)</th><th>Prodotto GFV</th><th>Movimento bolla</th>'
+      : '<th>Descrizione</th><th>Q.tà</th><th>Unità</th><th>Prezzo (€)</th><th>Prodotto GFV</th>';
     var hint = isScontrino
-      ? 'Scontrino: inserisci prezzi e prodotti — verrà creata una nuova entrata in magazzino (qty + prezzo).'
+      ? 'Scontrino: inserisci prezzi e prodotti — verrà creata una nuova entrata in magazzino (quantità + prezzo).'
       : isFattura
-        ? 'Fattura: «Movimento bolla» collega la riga a un\'entrata già registrata dalla bolla (prezzo in attesa). Il badge DDT sotto la descrizione è solo il riferimento letto dalla fattura, non il collegamento. Lascia vuoto per una nuova entrata (fattura diretta).'
-        : 'Righe evidenziate: revisione consigliata (bassa confidence). Su bolla il prezzo può restare vuoto (prezzo in attesa). Prodotti non trovati verranno creati in anagrafica al momento della registrazione.';
+        ? 'Fattura: «Movimento bolla» collega la riga a un\'entrata già registrata dalla bolla (prezzo in attesa). L\'etichetta DDT sotto la descrizione è solo il riferimento letto dalla fattura, non il collegamento. Lascia vuoto per una nuova entrata (fattura diretta).'
+        : 'Righe evidenziate: revisione consigliata (lettura poco sicura). Su bolla il prezzo può restare vuoto (prezzo in attesa). Prodotti non trovati verranno creati in anagrafica al momento della registrazione.';
     if (isFattura && !movimentiPrezzoInAttesa.length) {
-      hint += ' Nessuna entrata bolla in attesa di prezzo in magazzino: registra prima le bolle (con qty, prezzo vuoto), poi ripeti la fattura.';
+      hint += ' Nessuna entrata bolla in attesa di prezzo in magazzino: registra prima le bolle (con quantità, prezzo vuoto), poi ripeti la fattura.';
     } else if (isFattura && autoBollaMatch.multiSession && !bollaSessionUserOverride) {
       hint += ' Fattura multi-DDT: collegamento per riga (badge DDT). Filtro bolla lasciato su tutte le bolle in attesa.';
     } else if (isFattura && autoBollaMatch.sessionId && bollaSessionFilter === autoBollaMatch.sessionId && !bollaSessionUserOverride) {

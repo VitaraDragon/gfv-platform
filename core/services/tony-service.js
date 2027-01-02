@@ -6,11 +6,11 @@
  */
 
 import { GUIDA_APP_PER_TONY } from './tony-guida-app.js';
-import { normalizeTonyCommand, resolveTonyUserVisibleText } from '../js/tony/engine.js?v=2026-12-19c';
+import { normalizeTonyCommand, resolveTonyUserVisibleText } from '../js/tony/engine.js';
 import { isTonySaveConfirmText, isTonyQuickHoursCfFakeSaveText } from '../js/tony-form-save-local.js';
 import { tryTonyTerrenoEntityParse } from '../js/tony-terreno-entity-parser.js';
 import { formatFieldWorkspaceJobStatoLabel } from '../js/tony/tony-lavoro-stato-label.js';
-import { sliceChatHistoryForTonyAsk } from '../js/tony/tony-segna-ora-local-engine.js?v=2026-12-19c';
+import { sliceChatHistoryForTonyAsk } from '../js/tony/tony-segna-ora-local-engine.js';
 
 /** Blocca QUICK_SAVE CF su workspace Segna ore senza conferma utente («sì»/«salva»). */
 function _blockFieldWorkspaceQuickHoursSaveCommand(command, historyUserText, context) {
@@ -85,7 +85,7 @@ const GUIDA_LOAD_ENTRIES = [
 function guidaFetchCacheBust() {
   const v =
     (typeof window !== 'undefined' && window.__TONY_CLIENT_BUILD) ||
-    '2026-12-19c';
+    '2027-01-02a';
   return encodeURIComponent(String(v));
 }
 
@@ -1120,6 +1120,8 @@ class TonyService {
     const statusNum = typeof status === 'number' ? status : Number(status);
     if (Number.isFinite(statusNum) && statusNum >= 400 && statusNum < 500) return true;
     const msg = String((err && err.message) || '');
+    const code = String((err && err.code) || '');
+    if (/resource-exhausted/i.test(code) || /Per oggi Tony ha raggiunto/i.test(msg)) return true;
     if (/Errore chiamata Gemini: 4\d{2}/.test(msg)) return true;
     if (/tonyAskStream HTTP 4\d{2}/.test(msg)) return true;
     return false;

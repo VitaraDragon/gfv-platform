@@ -28,7 +28,7 @@
 <div class="container">
     <div class="header">
         <div><h1>📊 Bilancio servizio</h1><p>Ricavi da calcoli − spese operative</p></div>
-        <a href="vm-home-standalone.html" class="btn btn-secondary">← Dashboard</a>
+        <a href="vm-home-standalone.html" class="btn btn-secondary">← Home</a>
     </div>
     <div class="content">
         <label>Anno <input type="number" id="filter-anno" min="2020" max="2100" style="margin-left:8px;padding:6px;"></label>
@@ -49,8 +49,9 @@
 import { initVmPageAuth } from '../js/vm-page-auth.js';
 import { getBilancioVmAnno, addSpesaVm, deleteSpesaVm } from '../services/bilancio-vm-service.js';
 import { getAnnoStagioneCorrente } from '../config/vm-constants.js';
+import { formatEuroIt } from '../../../shared/js/formato-quantita.js';
 
-function fmt(n) { return '€ ' + (Number(n) || 0).toFixed(2); }
+function fmt(n) { return '€ ' + formatEuroIt(n); }
 
 async function refresh() {
     const anno = Number(document.getElementById('filter-anno').value) || getAnnoStagioneCorrente();
@@ -100,7 +101,7 @@ try {
 </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

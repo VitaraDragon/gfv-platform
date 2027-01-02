@@ -117,7 +117,7 @@ async function parallelCreateUscite(page, prodottoId, qtyList) {
           quantita: q,
           data: new Date(),
           note,
-        })
+        }).then((esito) => (esito && esito.movimentoId) ? esito.movimentoId : esito)
       )
     );
     return ids;
@@ -128,7 +128,7 @@ async function parallelRenameAndUscita(page, prodottoId, newName, qty) {
   return page.evaluate(async ({ prodottoId: pid, newName: nome, qty: q, note }) => {
     const { updateProdotto } = await import('/modules/magazzino/services/prodotti-service.js');
     const { createMovimento } = await import('/modules/magazzino/services/movimenti-service.js');
-    const [movId] = await Promise.all([
+    const [movEsito] = await Promise.all([
       createMovimento({
         prodottoId: pid,
         tipo: 'uscita',
@@ -138,7 +138,7 @@ async function parallelRenameAndUscita(page, prodottoId, newName, qty) {
       }),
       updateProdotto(pid, { nome }),
     ]);
-    return movId;
+    return (movEsito && movEsito.movimentoId) ? movEsito.movimentoId : movEsito;
   }, { prodottoId, newName, qty, note: `${MARKER}_ANAG` });
 }
 

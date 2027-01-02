@@ -10,6 +10,9 @@
 import { formattaData, isManutenzioneInScadenza, isManutenzioneScaduta, escapeHtml } from './gestione-macchine-utils.js';
 import { taraturaScaduta } from '../../../modules/parco-macchine/lib/macchina-taratura.js';
 import { etichettaStatoMacchina, normalizzaStatoMacchina } from '../../services/macchina-stati.js';
+import { statoMacchinaMostrato } from '../../services/guasto-ripristino.js';
+import { getCollectionData } from '../../services/firebase-service.js';
+import { formattaQuantitaIt } from '../../../shared/js/formato-quantita.js';
 
 // ============================================
 // FUNZIONI CARICAMENTO CATEGORIE
@@ -348,13 +351,23 @@ export async function setupMacchineRealtime(tenantId, dependencies, state, updat
                     });
                 });
 
-                // Aggiorna state
-                updateState({ macchine, macchineUnsubscribe: unsubscribe });
+                Promise.resolve()
+                    .then(() => Promise.all([
+                        getCollectionData('guasti', { tenantId }),
+                        getCollectionData('lavori', { tenantId }).catch(() => [])
+                    ]))
+                    .then(([guasti, lavori]) => {
+                        const lavoriInCorso = (lavori || []).filter((l) => String((l && l.stato) || '').toLowerCase() === 'in_corso');
+                        updateState({ macchine, guasti: guasti || [], lavoriInCorso, macchineUnsubscribe: unsubscribe });
+                        if (filterMacchineCallback) filterMacchineCallback();
+                    })
+                    .catch((errGuasti) => {
+                        console.warn('Guasti non caricati per riconciliazione stato:', errGuasti);
+                        updateState({ macchine, macchineUnsubscribe: unsubscribe });
+                        if (filterMacchineCallback) filterMacchineCallback();
+                    });
+                return;
 
-                // Aggiorna visualizzazione automaticamente
-                if (filterMacchineCallback) {
-                    filterMacchineCallback();
-                }
             },
             (error) => {
                 console.error('Errore listener macchine:', error);
@@ -417,7 +430,8 @@ export function filterMacchine(state, renderMacchineCallback) {
         }
 
         // Filtro stato
-        if (filterStato !== 'tutti' && normalizzaStatoMacchina(macchina.stato) !== normalizzaStatoMacchina(filterStato)) {
+        const statoFiltro = statoMacchinaMostrato(macchina.stato, state.guasti || [], macchina.id, state.lavoriInCorso);
+        if (filterStato !== 'tutti' && normalizzaStatoMacchina(statoFiltro) !== normalizzaStatoMacchina(filterStato)) {
             return false;
         }
 
@@ -549,10 +563,10 @@ export function renderMacchine(macchineList, state, maybeAutoStartMacchineTourCa
                 : '-';
         } else {
             const oreUtilizzate = macchina.oreAttuali && macchina.oreIniziali 
-                ? (macchina.oreAttuali - macchina.oreIniziali).toFixed(1) 
+                ? (formattaQuantitaIt(macchina.oreAttuali - macchina.oreIniziali, 1) || '0')
                 : '-';
             const oreAttuali = macchina.oreAttuali !== null && macchina.oreAttuali !== undefined 
-                ? macchina.oreAttuali.toFixed(1) 
+                ? (formattaQuantitaIt(macchina.oreAttuali, 1) || '0')
                 : '-';
             contatoreHTML = oreAttuali !== '-'
                 ? `${oreAttuali} ore${oreUtilizzate !== '-' ? `<br><small style="color: #666;">(${oreUtilizzate} utilizzate)</small>` : ''}`
@@ -583,9 +597,9 @@ export function renderMacchine(macchineList, state, maybeAutoStartMacchineTourCa
             dettagliHTML = `
                 <div><strong>Categoria:</strong> ${escapeHtml(categoriaNome)}</div>
                 <div><strong>CV min:</strong> ${macchina.cavalliMinimiRichiesti || '-'}</div>
-                <div><strong>Botte (q):</strong> ${macchina.capacitaBotteQuintali != null ? macchina.capacitaBotteQuintali : '—'}</div>
+                <div><strong>Botte (hl):</strong> ${(macchina.capacitaBotteHl != null ? macchina.capacitaBotteHl : macchina.capacitaBotteQuintali) != null ? (macchina.capacitaBotteHl != null ? macchina.capacitaBotteHl : macchina.capacitaBotteQuintali) : '—'}</div>
                 ${trattoriCompatibili.length > 0 
-                    ? `<div><small style="color: #28a745;">✅ ${trattoriCompatibili.length} trattore/i compatibile/i</small></div>`
+                    ? `<div><small style="color: #28a745;">✅ ${trattoriCompatibili.length} ${trattoriCompatibili.length === 1 ? 'trattore compatibile' : 'trattori compatibili'}</small></div>`
                     : `<div><small style="color: #dc3545;">⚠️ Nessun trattore compatibile</small></div>`
                 }
             `;
@@ -625,7 +639,7 @@ export function renderMacchine(macchineList, state, maybeAutoStartMacchineTourCa
                 <td>${tipoIcon} ${escapeHtml(tipoLabel)}</td>
                 <td>${escapeHtml(marcaModello)}</td>
                 <td>${dettagliHTML}</td>
-                <td>${statoNames[macchina.stato] || escapeHtml(etichettaStatoMacchina(macchina.stato, { icone: true }))}</td>
+                <td>${escapeHtml(etichettaStatoMacchina(statoMacchinaMostrato(macchina.stato, (state && state.guasti) || [], macchina.id, state && state.lavoriInCorso), { icone: true }))}</td>
                 <td>${contatoreHTML}</td>
                 <td>
                     ${macchina.prossimaManutenzione ? formattaData(macchina.prossimaManutenzione) : '-'}

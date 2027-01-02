@@ -6,6 +6,7 @@
 
 import { dataInAnnoOPeriodo, isPeriodoIso } from './statistiche-periodo.js';
 import { resolveEttariDistintiTerreni } from '../../shared/js/ettari-distinti-terreni.js';
+import { clienteIdEffettivo } from '../../shared/js/lavoro-conto-terzi.js';
 
 export { resolveEttariDistintiTerreni } from '../../shared/js/ettari-distinti-terreni.js';
 
@@ -160,11 +161,12 @@ export function calcolaBloccoContoTerziAnnata(input) {
   let nLavori = 0;
 
   for (const lav of lavori) {
-    if (!lav || !hasClienteId(lav) || !rowInAnnata(lav, anno)) continue;
+    const clienteId = clienteIdEffettivo(lav, input && input.terreniById);
+    if (!lav || !clienteId || !rowInAnnata(lav, anno)) continue;
     if (isLavoroCtAnnullato(lav)) continue;
     nLavori += 1;
     lavoriAnnata.push(lav);
-    bumpCliente(lav.clienteId);
+    bumpCliente(clienteId);
   }
 
   // Diario CT senza lavoroId: solo conteggio / riparto, non ettari

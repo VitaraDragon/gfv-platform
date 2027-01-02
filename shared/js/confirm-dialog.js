@@ -5,6 +5,8 @@
  * @module shared/js/confirm-dialog
  */
 
+import { nascondiConFocusSicuro, mostraConFocusSicuro } from './focus-sicuro.js';
+
 const OVERLAY_ID = 'gfv-confirm-overlay';
 
 function escapeHtml(value) {
@@ -38,6 +40,7 @@ function ensureOverlay() {
   overlay = document.createElement('div');
   overlay.id = OVERLAY_ID;
   overlay.setAttribute('aria-hidden', 'true');
+  overlay.inert = true;
   overlay.setAttribute('role', 'presentation');
   overlay.style.cssText = [
     'display:none',
@@ -120,11 +123,12 @@ export function showConfirmDialog(options = {}) {
 
   return new Promise((resolve) => {
     let done = false;
+    const previousFocus = document.activeElement;
     const finish = (result) => {
       if (done) return;
       done = true;
       overlay.style.display = 'none';
-      overlay.setAttribute('aria-hidden', 'true');
+      nascondiConFocusSicuro(overlay, previousFocus);
       document.body.style.overflow = previousOverflow;
       confirmBtn.removeEventListener('click', onOk);
       cancelBtn.removeEventListener('click', onCancel);
@@ -166,7 +170,7 @@ export function showConfirmDialog(options = {}) {
     applyConfirmEnabled(confirmBtn, options.confirmDisabled !== true);
 
     overlay.style.display = 'flex';
-    overlay.setAttribute('aria-hidden', 'false');
+    mostraConFocusSicuro(overlay);
     document.body.style.overflow = 'hidden';
 
     confirmBtn.addEventListener('click', onOk);

@@ -29,7 +29,7 @@
             </div>
             <div class="header-actions">
                 <a href="../../../core/admin/segnalazione-guasti-standalone.html" class="btn btn-primary">➕ Segnala guasto</a>
-                <a href="macchine-dashboard-standalone.html" class="btn btn-secondary">← Dashboard</a>
+                <a href="macchine-dashboard-standalone.html" class="btn btn-secondary">← Home</a>
             </div>
         </div>
         <div class="content">
@@ -106,15 +106,31 @@ import { formatDateTimeItalianReadable } from '../../../core/js/date-format-it.j
             const {
                 mezziDaRipristinare,
                 statoRipristinoMezzoDaGuastiResidui,
+                mezzoImpegnatoDaLavoriInCorso,
                 formatMezzoGuasto,
                 ordinaGuastiPerSegnalazione
             } = await import('../../../core/services/guasto-ripristino.js');
+            const { getCollectionData } = await import('../../../core/services/firebase-service.js');
             const auth = getAuthInstance();
             const db = getDb();
 
             let guastiList = [];
             let macchineList = [];
+            let lavoriList = [];
             const lavoriById = new Map();
+            async function ricaricaLavoriTenant() {
+                const tenantId = getCurrentTenantId();
+                if (!tenantId) return lavoriList;
+                try {
+                    lavoriList = await getCollectionData('lavori', { tenantId }) || [];
+                    lavoriList.forEach((lav) => {
+                        if (lav && lav.id) lavoriById.set(lav.id, lav);
+                    });
+                } catch (err) {
+                    console.warn('[guasti] lettura lavori:', err);
+                }
+                return lavoriList;
+            }
             function formatDate(val) {
                 return formatDateTimeItalianReadable(val);
             }
@@ -185,7 +201,7 @@ import { formatDateTimeItalianReadable } from '../../../core/js/date-format-it.j
                     const titolo = getMacchinaNome(g);
                     const attivo = isGuastoAttivo(g.stato);
                     const lavoroNota = g.lavoroId ? lavoriById.get(g.lavoroId) : null;
-                    const btnRiprendi = mostraRiprendiLavoro(g, lavoroNota)
+                    const btnRiprendi = mostraRiprendiLavoro(g, lavoroNota, lavoriList)
                         ? '<button type="button" class="btn btn-primary btn-riprendi" id="btn-riprendi-lavoro-' + escapeHtml(g.id) + '" data-id="' + escapeHtml(g.id) + '">Riprendi lavoro</button>'
                         : '';
                     const btnRisolvi = attivo
@@ -275,9 +291,11 @@ import { formatDateTimeItalianReadable } from '../../../core/js/date-format-it.j
                         if (ids.indexOf(g.lavoroId) < 0) ids.push(g.lavoroId);
                     }
                 });
-                if (!ids.length) return;
                 const token = ++ripresaFetchToken;
+                await ricaricaLavoriTenant();
+                if (token !== ripresaFetchToken) return;
                 for (let i = 0; i < ids.length; i += 1) {
+                    if (lavoriById.has(ids[i])) continue;
                     try {
                         const snap = await getDoc(doc(db, 'tenants', tenantId, 'lavori', ids[i]));
                         if (token !== ripresaFetchToken) return;
@@ -299,6 +317,7 @@ import { formatDateTimeItalianReadable } from '../../../core/js/date-format-it.j
                 try {
                     const esito = await esitoRipresaGuasto(guastoId, { ...guasto, stato: 'risolto' });
                     showAlert(messaggioDaEsitoRipresa(esito), esito.tipo === 'fallita' ? 'warning' : 'success');
+                    await ricaricaLavoriTenant();
                     renderTable();
                 } catch (err) {
                     console.warn('[guasti] Riprendi lavoro:', err);
@@ -339,6 +358,16 @@ import { formatDateTimeItalianReadable } from '../../../core/js/date-format-it.j
                 if (esitoChiusura !== 'ok' || !guastoData) {
                     throw new Error('Questo guasto è già stato chiuso.');
                 }
+                let esito = { tipo: 'nessuno' };
+                if (guastoData.lavoroId) {
+                    try {
+                        esito = await esitoRipresaGuasto(guastoId, guastoData);
+                    } catch (err) {
+                        console.warn('[guasti] ripresa dopo risoluzione:', err);
+                        esito = { tipo: 'fallita', lavoro: { nome: '' } };
+                    }
+                }
+                await ricaricaLavoriTenant();
                 let mezzoFallito = false;
                 const mezzi = mezziDaRipristinare(guastoData);
                 for (let i = 0; i < mezzi.length; i += 1) {
@@ -352,7 +381,8 @@ import { formatDateTimeItalianReadable } from '../../../core/js/date-format-it.j
                             statoPrima: mezzo.statoPrima,
                             guasti: guastiPerDecisione(guastoId),
                             mezzoId: mezzo.id,
-                            guastoId
+                            guastoId,
+                            impegnato: mezzoImpegnatoDaLavoriInCorso(mezzo.id, lavoriList)
                         });
                         if (!decisione.scrivi) continue;
                         await updateDoc(mezzoRef, { stato: decisione.stato, updatedAt: new Date() });
@@ -364,23 +394,23 @@ import { formatDateTimeItalianReadable } from '../../../core/js/date-format-it.j
                 if (mezzoFallito) {
                     showAlert('Guasto risolto, ma non ho potuto aggiornare lo stato del mezzo: controllalo in Parco macchine.', 'warning');
                 }
-                let esito = { tipo: 'nessuno' };
-                if (guastoData.lavoroId) {
-                    try {
-                        esito = await esitoRipresaGuasto(guastoId, guastoData);
-                    } catch (err) {
-                        console.warn('[guasti] ripresa dopo risoluzione:', err);
-                        esito = { tipo: 'fallita', lavoro: { nome: '' } };
-                    }
-                }
                 return messaggioDaEsitoRipresa(esito);
             }
 
+            let guastiUnsubscribe = null;
+            function chiudiListenerGuasti() {
+                if (guastiUnsubscribe) {
+                    guastiUnsubscribe();
+                    guastiUnsubscribe = null;
+                }
+            }
+            window.addEventListener('pagehide', chiudiListenerGuasti);
             function setupGuastiListener(tenantId) {
                 const guastiRef = collection(db, 'tenants', tenantId, 'guasti');
                 let q;
                 try { q = query(guastiRef, orderBy('segnalatoIl', 'desc')); } catch (_) { q = guastiRef; }
-                return onSnapshot(q, (snap) => {
+                chiudiListenerGuasti();
+                guastiUnsubscribe = onSnapshot(q, (snap) => {
                     const grezzi = [];
                     snap.forEach(d => grezzi.push({
                         id: d.id,
@@ -439,7 +469,7 @@ import { formatDateTimeItalianReadable } from '../../../core/js/date-format-it.j
     </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

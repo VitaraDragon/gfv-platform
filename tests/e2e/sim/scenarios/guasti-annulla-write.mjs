@@ -310,7 +310,7 @@ export async function runGuastiAnnullaWriteAssertions(page, expect) {
   await page.locator('#gravita-grave').check();
   await page.locator('#guasto-dettagli').fill(markerSquadra);
   await page.locator('#segnala-guasto-form button[type="submit"]').click();
-  await expect(page.locator('#banner-segnalazione')).toContainText('Il lavoro lo sospende il caposquadra o il manager');
+  await expect(page.locator('#banner-segnalazione')).toContainText('Il lavoro lo sospende il caposquadra o il titolare');
   await expect(page.locator('#banner-segnalazione')).not.toContainText('Non ho potuto aggiornare');
   await expect(page.locator('#alert-container')).not.toContainText('Non ho potuto aggiornare');
   await cardGuasto(page, markerSquadra).waitFor({ state: 'visible', timeout: 90_000 });

@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import polygonClipping from 'polygon-clipping';
 import { computeWorkedAreaHa } from '../core/services/zone-lavorate-area.js';
+import { formattaQuantitaIt } from '../shared/js/formato-quantita.js';
 
 function cardStato() {
     if (!globalThis.__gfvCardStat) {
@@ -141,7 +142,8 @@ describe('card statistiche gestione lavori', () => {
     });
 
     it('all\'avvio ore, superficie e scostamento sono «-», occupati, con una pulsazione leggera', () => {
-        expect(htmlPagina).toContain('gestione-lavori-controller.js?v=2026-12-25b');
+        expect(htmlPagina).toContain('gestione-lavori-controller.js');
+        expect(htmlPagina).not.toContain('gestione-lavori-controller.js?v=');
         expect(htmlPagina).toContain('id="stat-totale-lavori">-</div>');
         expect(htmlPagina).toContain('id="stat-lavori-corso">-</div>');
         for (const id of [
@@ -217,7 +219,7 @@ describe('card statistiche gestione lavori', () => {
         }]);
 
         expect(testo('stat-ore-validate')).toBe('1h 30min');
-        expect(testo('stat-superficie-lavorata')).toBe('0.00 ha');
+        expect(testo('stat-superficie-lavorata')).toBe('0 ha');
         expect(testo('stat-lavori-ritardo')).toBe('1');
         expect(testo('stat-totale-lavori')).toBe('1');
         expect(testo('stat-lavori-corso')).toBe('1');
@@ -250,7 +252,7 @@ describe('card statistiche gestione lavori', () => {
         expect(testo('stat-totale-lavori')).toBe('57');
         expect(testo('stat-lavori-corso')).toBe('10');
         expect(testo('stat-ore-validate')).toBe('57h');
-        expect(testo('stat-superficie-lavorata')).toBe('0.00 ha');
+        expect(testo('stat-superficie-lavorata')).toBe('0 ha');
     });
 
     it('un lavoro non letto lascia l\'asterisco e non azzera gli altri', async () => {
@@ -266,8 +268,8 @@ describe('card statistiche gestione lavori', () => {
 
         const ore = document.getElementById('stat-ore-validate');
         expect(ore.textContent).toBe('5h*');
-        expect(ore.title).toBe('Dato parziale: 1 lavori non letti');
-        expect(document.getElementById('stat-superficie-lavorata').title).toBe('Dato parziale: 1 lavori non letti');
+        expect(ore.title).toBe('Dato parziale: 1 lavoro non letto');
+        expect(document.getElementById('stat-superficie-lavorata').title).toBe('Dato parziale: 1 lavoro non letto');
         expect(document.getElementById('stat-lavori-ritardo').textContent).toBe('0*');
         expect(testo('stat-totale-lavori')).toBe('3');
         expect(testo('stat-lavori-corso')).toBe('1');
@@ -367,8 +369,8 @@ describe('card statistiche gestione lavori', () => {
             { id: 'solo', stato: 'assegnato', terrenoId: 't-condiviso' }
         ]);
 
-        expect(testo('stat-superficie-lavorata')).toBe(`${(unione + solo).toFixed(2)} ha`);
-        expect(testo('stat-superficie-lavorata')).not.toBe('150.00 ha');
+        expect(testo('stat-superficie-lavorata')).toBe(`${formattaQuantitaIt(unione + solo, 2)} ha`);
+        expect(testo('stat-superficie-lavorata')).not.toBe('150 ha');
         expect(cardStato().getDocCalls).toBe(1);
     });
 });

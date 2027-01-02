@@ -98,7 +98,7 @@ function formDiario() {
         <select id="attivita-miscela-avversita"><option value="">—</option></select>
         <input id="attivita-acqua-hl-ha">
         <input id="attivita-acqua-hl-tot">
-        <tbody id="tbody-miscela-attivita"></tbody>
+        <table><tbody id="tbody-miscela-attivita"></tbody></table>
       </div>
     </form>
   `;
@@ -236,8 +236,10 @@ describe('miscela salvata sull’attività', () => {
     formDiario();
     usaFormMiscela(ID_FORM_MISCELA_ATTIVITA);
     scriviMiscelaNelForm(MISCELA);
-    expect(document.getElementById('attivita-miscela-nome').value).toBe('FOLPAN 80 WDG');
-    expect(document.getElementById('attivita-miscela-dose-ha').value).toBe('1.5');
+    expect(document.getElementById('attivita-miscela-nome').value).toBe('');
+    expect(document.getElementById('attivita-miscela-dose-ha').value).toBe('');
+    expect(document.querySelector('#tbody-miscela-attivita tr[data-extra]').getAttribute('data-nome')).toBe('FOLPAN 80 WDG');
+    expect(document.querySelector('#tbody-miscela-attivita .miscela-dose-extra').value).toBe('1.5');
     expect(document.getElementById('attivita-acqua-hl-ha').value).toBe('4');
     usaFormMiscela();
   });
@@ -265,7 +267,7 @@ describe('Hub: stessa miscela da Diario e da lavoro', () => {
       tipoLavoro: 'Trattamento Anticrittogamico Meccanico',
       terrenoId: 't1',
       dataInizio: '2026-05-02',
-      stato: 'assegnato',
+      stato: 'completato',
       miscelaPrevista: MISCELA
     };
     const rigaA = aggregaRegistroUnico({ ...datiBase, attivita: [attivita], lavori: [] })[0];
@@ -284,7 +286,7 @@ describe('Hub: stessa miscela da Diario e da lavoro', () => {
     const righe = aggregaRegistroUnico({
       ...datiBase,
       attivita: [{ id: 'a2', tipoLavoro: 'Trattamento Anticrittogamico Meccanico', terrenoId: 't1', data: '2026-05-03' }],
-      lavori: [{ id: 'l2', tipoLavoro: 'Trattamento Anticrittogamico Meccanico', terrenoId: 't2', dataInizio: '2026-05-03', stato: 'assegnato' }]
+      lavori: [{ id: 'l2', tipoLavoro: 'Trattamento Anticrittogamico Meccanico', terrenoId: 't2', dataInizio: '2026-05-03', stato: 'completato' }]
     });
     expect(righe).toHaveLength(2);
     righe.forEach((riga) => {

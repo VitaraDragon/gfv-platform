@@ -109,7 +109,7 @@ describe('Sivanto Prime su fagiolino', () => {
     expect(html).toContain('ml/hl');
     expect(html).toContain('l/ha');
     expect(html).toContain('da etichetta, pag. 3');
-    expect(html).toContain('mostra frase');
+    expect(html).toContain('ⓘ frase');
     expect(html).toContain(TESTO_VALORI_ETICHETTA);
     expect(html).toContain(testoConsultaEtichetta('016273'));
     expect(html).toContain(sivanto.fonte);
@@ -219,21 +219,17 @@ describe('clic sulla voce, Sivanto su fagiolino', () => {
     const box = pannello();
     const pulsanti = [...box.querySelectorAll('[data-mostra-frase]')];
     expect(pulsanti.length).toBeGreaterThan(0);
+    expect(box.querySelector('.btn[data-mostra-frase]')).toBeNull();
     pulsanti.forEach((btn) => {
-      const blocco = btn.closest('.registro-blocco-fonte');
-      const frase = blocco.querySelector('.registro-citazione');
-      expect(btn.parentElement.contains(frase)).toBe(false);
-      expect(frase.hidden).toBe(true);
-      expect(btn.textContent).toBe('mostra frase');
-      btn.click();
-      expect(frase.hidden).toBe(false);
-      expect(frase.style.display).toBe('block');
-      expect(frase.style.fontStyle).toBe('italic');
+      const details = btn.closest('details.registro-frase-etichetta');
+      const frase = details.querySelector('.registro-citazione');
+      expect(details).toBeTruthy();
+      expect(details.open).toBe(false);
       expect(frase.textContent.startsWith('«')).toBe(true);
-      expect(btn.textContent).toBe('nascondi frase');
-      btn.click();
-      expect(frase.hidden).toBe(true);
-      expect(btn.textContent).toBe('mostra frase');
+      details.open = true;
+      expect(details.open).toBe(true);
+      details.open = false;
+      expect(details.open).toBe(false);
     });
   });
 });
@@ -689,7 +685,7 @@ describe('carenza a fase della pianta', () => {
     expect(html).toContain('In etichetta: fine fioritura (BBCH 69)');
     expect(html).not.toMatch(/registro-voce-etichetta"[^>]*data-campo="carenza"/);
     expect(html).toContain('da etichetta, pag. 3');
-    expect(html).toContain('mostra frase');
+    expect(html).toContain('ⓘ frase');
     expect(html).toContain('Non applicare oltre la fine della fioritura (BBCH 69).');
 
     document.body.innerHTML = '<div id="box">' + html + '</div>';

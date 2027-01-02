@@ -17,9 +17,10 @@ import {
 } from '../../config/trattamenti-lavoro-defaults.js';
 import {
     chiaveNomeTipoLavoro,
-    notificaSezioneMiscelaSeVisibile,
-    testoAnteprimaMiscela
+    notificaSezioneMiscelaSeVisibile
 } from '../../../shared/js/registro-trattamenti-lavoro.js';
+import { htmlRiepilogoMiscela } from '../../../shared/js/riepilogo-miscela.js';
+import { miscelaConQuantitaComeScarico } from '../../../shared/js/quantita-come-scarico.js';
 
 import {
     dateLikeToIsoDateString,
@@ -28,20 +29,55 @@ import {
 } from '../../js/date-format-it.js';
 
 import { filterAttrezziDropdownCompatibili } from '../../js/macchine-cv-compat.js';
+import { fraseConteggio } from '../../../shared/js/plurale-it.js';
+import { pulisciNoteDaIdTecnici } from '../../../shared/js/note-agricole.js';
+import { formattaQuantitaIt, formatHaIt } from '../../../shared/js/formato-quantita.js';
+import {
+    calcolaProgressoSuperficieLavoro,
+    mappaPadriConRipresa
+} from '../../services/lavoro-ripresa-criteri.js';
+import { messaggioCatenaRipresaIncompleta } from '../../services/scarico-magazzino-avviso.js';
+
+function testoEttariNumeroIt(valore) {
+    return formattaQuantitaIt(valore, 2) || '0';
+}
+
+function testoEttariIt(valore) {
+    return `${testoEttariNumeroIt(valore)} ha`;
+}
+
+/** Ettari lavorati da mostrare in lista: sulla ripresa la quota è l'obiettivo, non il già fatto. */
+export function ettariLavoratiListaLavoro(lavoro, superficieTotaleTerreno) {
+    return calcolaProgressoSuperficieLavoro(lavoro, superficieTotaleTerreno).superficieLavorata;
+}
+
+export function testoProgressoEttariLista(lavoro, superficieTotaleTerreno) {
+    const progresso = calcolaProgressoSuperficieLavoro(lavoro, superficieTotaleTerreno);
+    if (progresso.superficieObiettivo > 0) {
+        return `${testoEttariNumeroIt(progresso.superficieLavorata)} / ${testoEttariIt(progresso.superficieObiettivo)}`;
+    }
+    if (progresso.superficieLavorata > 0) return `Superficie lavorata: ${testoEttariIt(progresso.superficieLavorata)}`;
+    return '';
+}
+
+function testoPercentualeIt(valore) {
+    return `${formattaQuantitaIt(valore, 1) || '0'}%`;
+}
 import { macchinaSelezionabile, suffissoMacchinaNonSelezionabile } from '../../js/macchina-selezionabile.js';
 import {
     etichettaOpzioneMezzo,
     isMezzoInUso,
     mezzoGiaDellEntitaInModifica,
     trovaUtilizzoMezzo,
+    trovaLavoroPrevistoMezzo,
     aggiornaAvvisoSottoTendina,
     confermaSalvataggioMezzoInUso
 } from '../../js/mezzo-in-uso-avviso.js';
-import { computeWorkedAreaHaAsync } from '../../services/zone-lavorate-area.js?v=2026-10-20a';
+import { computeWorkedAreaHaAsync } from '../../services/zone-lavorate-area.js';
 import {
     ETICHETTA_COMPLETATO_SENZA_ZONE,
     lavoroCompletatoSenzaZone
-} from '../../js/lavoro-progresso-display.js?v=2026-10-20a';
+} from '../../js/lavoro-progresso-display.js';
 import {
     allCategorieFlat,
     applyFiltriTipiPerColtura,
@@ -51,7 +87,7 @@ import {
     resolvePreserveCascadeSelection,
 } from '../../js/lavoro-cascade-filters.js';
 import { resolveRequiredSkillsForLavoro } from '../../config/manodopera-skills-config.js';
-import { calcolaGiorniEffettiviLavoro, testoGiorniPrevistiLavoro } from './lavoro-giorni-effettivi.js';
+import { calcolaGiorniEffettiviLavoro, testoGiorniPrevistiLavoro, statoProgressoCoerenteConCalendario } from './lavoro-giorni-effettivi.js';
 import {
     evaluateEquipaggioMinimo,
     resolvePrevistiOperaioIds
@@ -62,7 +98,7 @@ import {
     resolveLavoroManodoperaSeverita,
     renderSemaforoHtml
 } from '../../services/manodopera-problema-severita-logic.js';
-import { syncRequiredConVisibilita } from './gestione-lavori-utils.js';
+import { syncRequiredConVisibilita, calcolaStatoProgresso } from './gestione-lavori-utils.js';
 import { formattaOreMinuti } from '../../services/ore-operai-logic.js';
 
 // ============================================
@@ -289,6 +325,9 @@ export async function loadTerreni(currentTenantId, db, app, auth, terreniList, p
 
         if (populateTerrenoFilter) populateTerrenoFilter();
         if (populateTerrenoDropdown) populateTerrenoDropdown();
+        if (typeof window !== 'undefined' && typeof window.applyFilters === 'function') {
+            window.applyFilters();
+        }
     } catch (error) {
         console.error('Errore caricamento terreni:', error);
         terreniList.length = 0;
@@ -501,15 +540,18 @@ export async function loadLavori(currentTenantId, db, lavoriList, hasParcoMacchi
         });
 
         if (typeof window !== 'undefined' && lavoriList.length > 0) {
-            const items = lavoriList.slice(0, 80).map((lav) => ({
+            window.__tonyLavoriListaCompleta = lavoriList;
+            const items = lavoriList.map((lav) => ({
                 id: lav.id,
                 nome: lav.nome || '-',
                 stato: lav.stato || '-',
-                tipoLavoro: lav.tipoLavoro || lav.tipoLavoroNome || '-'
+                tipoLavoro: lav.tipoLavoro || lav.tipoLavoroNome || '-',
+                sospensioneCausa: lav.sospensioneCausa || lav.standbyCausa || null,
+                standbyCausa: lav.standbyCausa || null
             }));
             window.currentTableData = Object.assign({}, window.currentTableData || {}, {
                 pageType: 'lavori',
-                summary: 'Ci sono ' + lavoriList.length + ' lavori in elenco.',
+                summary: (lavoriList.length === 1 ? 'C\'è ' : 'Ci sono ') + fraseConteggio(lavoriList.length, 'lavoro', 'lavori') + ' in elenco.',
                 items: items
             });
             try {
@@ -527,21 +569,29 @@ export async function loadLavori(currentTenantId, db, lavoriList, hasParcoMacchi
 
         void (async () => {
             try {
+                const { chiusuraORepairInCorso } = await import('../../services/chiusura-lavoro-lock.js');
+                const chiusuraInCorso = chiusuraORepairInCorso(currentTenantId)
+                    || (typeof window !== 'undefined' && window.__gfvChiusuraLavoroInCorso);
+                if (!chiusuraInCorso) {
                 const { repairSospesiConRipresaGiaCompletata } = await import('../../services/lavori-service.js');
-                const repairedIds = await repairSospesiConRipresaGiaCompletata(lavoriList, currentTenantId, db);
+                const esitoRepair = await repairSospesiConRipresaGiaCompletata(lavoriList, currentTenantId, db);
+                const repairedIds = Array.isArray(esitoRepair)
+                    ? esitoRepair
+                    : ((esitoRepair && esitoRepair.repairedIds) || []);
+                const aggiornati = Array.isArray(esitoRepair)
+                    ? repairedIds.length > 0
+                    : !!(esitoRepair && esitoRepair.aggiornati);
                 if (repairedIds.length > 0) {
                     console.log('[GESTIONE-LAVORI] Allineati lavori sospesi con ripresa già completata:', repairedIds);
-                    if (applyFilters) applyFilters();
+                }
+                if (aggiornati && applyFilters) applyFilters();
+                const incoerenze = esitoRepair && Array.isArray(esitoRepair.incoerenze) ? esitoRepair.incoerenze : [];
+                if (incoerenze.length && showAlert) {
+                    showAlert(messaggioCatenaRipresaIncompleta(incoerenze), 'warning');
+                }
                 }
             } catch (repairErr) {
                 console.warn('[GESTIONE-LAVORI] Repair catena ripresa (non critico):', repairErr);
-            }
-            try {
-                if (hasParcoMacchineModule && correggiMacchineLavoriCompletati) {
-                    await correggiMacchineLavoriCompletati();
-                }
-            } catch (corrErr) {
-                console.warn('[GESTIONE-LAVORI] Correggi macchine (non critico):', corrErr);
             }
         })();
     } catch (error) {
@@ -833,7 +883,7 @@ function scriviValoreStat(id, testo, mancanti) {
     if (!el) return;
     const parziale = mancanti > 0;
     el.textContent = parziale ? `${testo}*` : String(testo);
-    if (parziale) el.title = `Dato parziale: ${mancanti} lavori non letti`;
+    if (parziale) el.title = `Dato parziale: ${fraseConteggio(mancanti, 'lavoro non letto', 'lavori non letti')}`;
     else el.removeAttribute('title');
     el.removeAttribute('aria-busy');
 }
@@ -863,9 +913,14 @@ function classificaProgresso(lavoro, superficieLavorataLavoro, superficieTotale)
     const percentualeCompletamento = superficieTotale > 0 ? (superficieLavorataLavoro / superficieTotale * 100) : 0;
     const percentualeTempo = ((giorniEffettivi - 1) / lavoro.durataPrevista) * 100;
     const tolleranza = 10;
-    if (percentualeCompletamento > percentualeTempo + tolleranza) return 'anticipo';
-    if (percentualeCompletamento < percentualeTempo - tolleranza) return 'ritardo';
-    return 'tempo';
+    let stato;
+    if (percentualeCompletamento > percentualeTempo + tolleranza) stato = 'anticipo';
+    else if (percentualeCompletamento < percentualeTempo - tolleranza) stato = 'ritardo';
+    else stato = 'tempo';
+    if (statoProgressoCoerenteConCalendario('in_' + stato, giorniEffettivi, lavoro.durataPrevista) === 'in_ritardo') {
+        return 'ritardo';
+    }
+    return stato;
 }
 
 async function leggiTerrenoConCache(db, getDoc, doc, currentTenantId, terrenoId, cache) {
@@ -979,7 +1034,7 @@ export async function loadStatistics(currentTenantId, db, lavoriList) {
 
         aggiornaCardDaLista(lista);
         scriviValoreStat('stat-ore-validate', formattaOreMinuti(totaleOreValidate), mancanti);
-        scriviValoreStat('stat-superficie-lavorata', `${totaleSuperficieLavorata.toFixed(2)} ha`, mancanti);
+        scriviValoreStat('stat-superficie-lavorata', testoEttariIt(totaleSuperficieLavorata), mancanti);
         scriviValoreStat('stat-lavori-ritardo', lavoriInRitardo, mancanti);
         scriviValoreStat('stat-lavori-tempo', lavoriInTempo, mancanti);
         scriviValoreStat('stat-lavori-anticipo', lavoriInAnticipo, mancanti);
@@ -1083,6 +1138,20 @@ export async function updateMacchinaStato(macchinaId, nuovoStato, currentTenantI
             return;
         }
         
+        if (nuovoStato === 'disponibile') {
+            const { macchinaBloccataDaGuastoOStato } = await import('../../services/guasto-ripristino.js');
+            const { getCollectionData } = await import('../../services/firebase-service.js');
+            let guasti = [];
+            try {
+                guasti = (await getCollectionData('guasti', { tenantId: currentTenantId })) || [];
+            } catch (errGuasti) {
+                console.warn('Guasti non letti in updateMacchinaStato:', errGuasti);
+            }
+            if (macchinaBloccataDaGuastoOStato(macchinaDoc.data()?.stato, guasti, macchinaId)) {
+                return;
+            }
+        }
+
         await updateDoc(macchinaRef, {
             stato: nuovoStato,
             updatedAt: serverTimestamp()
@@ -1178,10 +1247,20 @@ export async function correggiMacchineLavoriCompletati(currentTenantId, db, lavo
                         const attrezzoData = attrezzoDoc.data();
 
                         if (attrezzoData.stato === 'in_uso') {
-                            await updateDoc(doc(db, 'tenants', currentTenantId, 'macchine', lavoro.attrezzoId), {
-                                stato: 'disponibile',
-                                updatedAt: serverTimestamp()
-                            });
+                            const { macchinaBloccataDaGuastoOStato } = await import('../../services/guasto-ripristino.js');
+                            const { getCollectionData } = await import('../../services/firebase-service.js');
+                            let guasti = [];
+                            try {
+                                guasti = (await getCollectionData('guasti', { tenantId: currentTenantId })) || [];
+                            } catch (errGuasti) {
+                                console.warn('Guasti non letti in correzione attrezzo:', errGuasti);
+                            }
+                            if (!macchinaBloccataDaGuastoOStato(attrezzoData.stato, guasti, lavoro.attrezzoId)) {
+                                await updateDoc(doc(db, 'tenants', currentTenantId, 'macchine', lavoro.attrezzoId), {
+                                    stato: 'disponibile',
+                                    updatedAt: serverTimestamp()
+                                });
+                            }
                         }
                     }
                 } catch (error) {
@@ -1449,7 +1528,7 @@ export function populateTerrenoDropdown(terreniList, selectedId = null, options 
         option.value = terreno.id;
         // Formatta superficie con 2 decimali e virgola (formato italiano)
         const superficieFormattata = terreno.superficie 
-            ? ` (${parseFloat(terreno.superficie).toFixed(2).replace('.', ',')} Ha)` 
+            ? ` (${formatHaIt(terreno.superficie)} Ha)` 
             : '';
         option.textContent = `${terreno.nome || '—'}${superficieFormattata}`;
         if (selectedId === terreno.id) {
@@ -1729,7 +1808,7 @@ export function populateTrattoriDropdown(trattoriList, selectedMacchinaId) {
         });
         // B6 (decisione Pier): mezzo in_uso resta selezionabile — etichetta «— in uso», non disabled.
         const base = `${nome}${cavalli}${suffissoMacchinaNonSelezionabile(sel)}`;
-        option.textContent = etichettaOpzioneMezzo(base, trattore);
+        option.textContent = etichettaOpzioneMezzo(base, trattore, (typeof window !== 'undefined' && window.lavoriState && window.lavoriState.lavoriList) || null);
         option.disabled = !isCurrent && !sel.ok;
         select.appendChild(option);
     });
@@ -2204,15 +2283,46 @@ export async function renderLavori(
             dataInizioItaliana: diIso ? formatIsoDateToItalianLong(diIso) : '-',
             caposquadra: caposquadra ? `${(caposquadra.nome || '').trim()} ${(caposquadra.cognome || '').trim()}`.trim() || '-' : '-',
             operaio: operaio ? `${(operaio.nome || '').trim()} ${(operaio.cognome || '').trim()}`.trim() || '-' : '-',
+            sospensioneCausa: lav.sospensioneCausa || lav.standbyCausa || null,
+            standbyCausa: lav.standbyCausa || null,
             severitaManodopera: sev.severita || null,
             problemaManodopera: sev.motivo || null
         };
+    });
+    const idsTony = new Set(itemsForTony.map((i) => i.id));
+    const listaCompletaTony = (typeof window !== 'undefined' && Array.isArray(window.__tonyLavoriListaCompleta))
+        ? window.__tonyLavoriListaCompleta
+        : [];
+    listaCompletaTony.forEach((lav) => {
+        if (!lav || idsTony.has(lav.id)) return;
+        const stato = String(lav.stato || '').toLowerCase();
+        const sospesoLike = stato.indexOf('sospeso') === 0 || stato === 'in_standby' || stato === 'rinviato';
+        if (!sospesoLike) return;
+        const terreno = trovaTerrenoPerId(terreniListToUse, lav.terrenoId);
+        const diIso = dateLikeToIsoDateString(lav.dataInizio);
+        itemsForTony.push({
+            id: lav.id,
+            nome: lav.nome || '-',
+            terreno: nomeTerrenoPerStorico(terreno, '-'),
+            stato: lav.stato || '-',
+            tipo: lav.clienteId ? 'conto_terzi' : 'interno',
+            tipoLavoro: lav.tipoLavoro || lav.tipoLavoroNome || lav.categoriaLavoroNome || '-',
+            dataInizio: diIso || '-',
+            dataInizioItaliana: diIso ? formatIsoDateToItalianLong(diIso) : '-',
+            caposquadra: '-',
+            operaio: '-',
+            sospensioneCausa: lav.sospensioneCausa || lav.standbyCausa || null,
+            standbyCausa: lav.standbyCausa || null,
+            severitaManodopera: null,
+            problemaManodopera: null
+        });
+        idsTony.add(lav.id);
     });
     const summaryParts = [];
     if (filteredLavoriList.length === 0) {
         summaryParts.push('Nessun lavoro in elenco.');
     } else {
-        summaryParts.push('Ci sono ' + filteredLavoriList.length + ' lavori in elenco.');
+        summaryParts.push((filteredLavoriList.length === 1 ? 'C\'è ' : 'Ci sono ') + fraseConteggio(filteredLavoriList.length, 'lavoro', 'lavori') + ' in elenco.');
         if (hasManodoperaModule) {
             const nRossi = itemsForTony.filter((i) => i.severitaManodopera === 'rosso').length;
             const nGialli = itemsForTony.filter((i) => i.severitaManodopera === 'giallo').length;
@@ -2254,6 +2364,10 @@ export async function renderLavori(
     const squadreListToUse = squadreList || [];
     const trattoriListToUse = trattoriList || [];
     const attrezziListToUse = attrezziList || [];
+    const listaCompletaPerRipresa = (typeof window !== 'undefined' && Array.isArray(window.__tonyLavoriListaCompleta))
+        ? window.__tonyLavoriListaCompleta
+        : filteredLavoriList;
+    const padriConRipresa = mappaPadriConRipresa(listaCompletaPerRipresa);
     // operaiListToUse già dichiarato sopra per currentTableData
 
     // Debug: verifica che i terreni siano caricati
@@ -2281,30 +2395,18 @@ export async function renderLavori(
                 superficieLavorata: lavoro.superficieTotaleLavorata || lavoro.superficieLavorata || 0
             };
             
-            // Calcola stato progresso se non presente o se necessario ricalcolarlo
+            // Ricalcola sempre alla data odierna: il valore salvato può essere rimasto «in tempo».
             if (lavoroConProgressi.dataInizio && lavoroConProgressi.durataPrevista) {
                 const giorniEffettivi = calcolaGiorniEffettiviLavoro(lavoroConProgressi);
                 const giorniRimanenti = giorniEffettivi != null
                     ? Math.max(0, lavoroConProgressi.durataPrevista - giorniEffettivi)
                     : null;
-                
-                // Calcola stato progresso se non presente
-                if (!lavoroConProgressi.statoProgresso && giorniEffettivi != null && giorniEffettivi > 0) {
-                    const superficieTotale = lavoroConProgressi.terreno?.superficie || 0;
-                    const superficieLavorata = lavoroConProgressi.superficieTotaleLavorata || lavoroConProgressi.superficieLavorata || 0;
-                    const percentualeCompletamento = superficieTotale > 0 ? (superficieLavorata / superficieTotale * 100) : 0;
-                    const percentualeTempo = ((giorniEffettivi - 1) / lavoroConProgressi.durataPrevista) * 100;
-                    const tolleranza = 10; // Tolleranza del 10%
-                    
-                    if (percentualeCompletamento > percentualeTempo + tolleranza) {
-                        lavoroConProgressi.statoProgresso = 'in_anticipo';
-                    } else if (percentualeCompletamento < percentualeTempo - tolleranza) {
-                        lavoroConProgressi.statoProgresso = 'in_ritardo';
-                    } else {
-                        lavoroConProgressi.statoProgresso = 'in_tempo';
-                    }
-                }
-                
+
+                lavoroConProgressi.statoProgresso = calcolaStatoProgresso(
+                    lavoroConProgressi,
+                    lavoroConProgressi.terreno
+                );
+
                 if (giorniEffettivi != null) {
                     lavoroConProgressi.giorniEffettivi = giorniEffettivi;
                     lavoroConProgressi.giorniRimanenti = giorniRimanenti;
@@ -2365,11 +2467,10 @@ export async function renderLavori(
                 responsabileHtml = `👤 ${escapeHtml(operaioNome)}`;
             }
             
-            const superficieTotale = lavoro.terreno?.superficie || 0;
-            // Usa superficieTotaleLavorata dal documento lavoro
-            const superficieLavorata = lavoro.superficieTotaleLavorata || 0;
-            const percentualeTracciata = lavoro.percentualeCompletamentoTracciata || 
-                (superficieTotale > 0 ? Math.round((superficieLavorata / superficieTotale) * 100) : 0);
+            const progressoListaAttesa = calcolaProgressoSuperficieLavoro(lavoro, lavoro.terreno?.superficie || 0);
+            const superficieTotale = progressoListaAttesa.superficieObiettivo;
+            const superficieLavorata = progressoListaAttesa.superficieLavorata;
+            const percentualeTracciata = lavoro.percentualeCompletamentoTracciata || progressoListaAttesa.percentuale;
             
             // Applica stile conto terzi se presente clienteId
             const isContoTerzi = !!lavoro.clienteId;
@@ -2384,10 +2485,10 @@ export async function renderLavori(
                     <td>
                         <div class="progress-bar-inline">
                             <div class="progress-fill-inline" style="width: ${Math.min(percentualeTracciata, 100)}%; background: #ffc107;">
-                                ${percentualeTracciata}%
+                                ${testoPercentualeIt(percentualeTracciata)}
                             </div>
                         </div>
-                        <div class="progress-text">Superficie tracciata: ${percentualeTracciata}%</div>
+                        <div class="progress-text">Superficie tracciata: ${testoPercentualeIt(percentualeTracciata)}</div>
                     </td>
                     <td>
                         <div class="action-buttons">
@@ -2451,36 +2552,45 @@ export async function renderLavori(
         const dataInizioFormatted = lavoro.dataInizio
             ? formatDateLikeToItalianLongLocal(lavoro.dataInizio)
             : CELLA_VUOTA;
-        const durata = lavoro.durataPrevista ? `${lavoro.durataPrevista} giorni` : CELLA_VUOTA;
+        const durata = lavoro.durataPrevista ? fraseConteggio(lavoro.durataPrevista, 'giorno', 'giorni') : CELLA_VUOTA;
         const semaforo = renderManodoperaSemaforo(lavoro);
         const statoBadge = `${semaforo.html}<span class="badge badge-${lavoro.stato || 'assegnato'}">${getStatoFormattato(lavoro.stato, lavoro.sospensioneCausa)}</span>${renderEquipaggioMinimoHint(lavoro)}`;
         
         // Calcola progressi
-        const superficieTotale = lavoro.terreno?.superficie || 0;
-        const superficieLavorata = lavoro.superficieTotaleLavorata || lavoro.superficieLavorata || 0;
+        const progressoLista = calcolaProgressoSuperficieLavoro(lavoro, lavoro.terreno?.superficie || 0);
+        const superficieTotale = progressoLista.superficieObiettivo;
+        const superficieLavorata = progressoLista.superficieLavorata;
         const senzaZone = lavoroCompletatoSenzaZone(lavoro);
-        let percentuale = lavoro.percentualeCompletamento || 0;
+        let percentuale = lavoro.ripresaDaLavoroId
+            ? progressoLista.percentuale
+            : (lavoro.percentualeCompletamento || 0);
         
-        if (!senzaZone && (lavoro.stato === 'completato' || lavoro.stato === 'completato_da_approvare') && (!percentuale || percentuale === 0)) {
+        if (!lavoro.ripresaDaLavoroId && !senzaZone && (lavoro.stato === 'completato' || lavoro.stato === 'completato_da_approvare') && (!percentuale || percentuale === 0)) {
             percentuale = 100;
-        } else if (!percentuale && superficieTotale > 0) {
+        } else if (!lavoro.ripresaDaLavoroId && !percentuale && superficieTotale > 0) {
             // Calcola percentuale da superficie lavorata / superficie totale
             percentuale = Math.round((superficieLavorata / superficieTotale) * 100);
-        } else if (!percentuale && superficieLavorata > 0) {
+        } else if (!lavoro.ripresaDaLavoroId && !percentuale && superficieLavorata > 0) {
             // Se abbiamo superficie lavorata ma non superficie totale, mostra almeno la superficie lavorata
             percentuale = 0; // Non possiamo calcolare la percentuale senza superficie totale
         }
         
         // Mostra barra di progresso se abbiamo dati, altrimenti mostra messaggio
+        const testoEttariRiga = testoProgressoEttariLista(lavoro, lavoro.terreno?.superficie || 0);
         const progressBar = senzaZone ? `
             <div class="progress-text">${ETICHETTA_COMPLETATO_SENZA_ZONE}</div>
+        ` : lavoro.ripresaDaLavoroId && testoEttariRiga ? `
+            <div class="progress-bar-inline">
+                <div class="progress-fill-inline" style="width: ${Math.min(percentuale, 100)}%">${testoPercentualeIt(percentuale)}</div>
+            </div>
+            <div class="progress-text">${testoEttariRiga}</div>
         ` : superficieTotale > 0 ? `
             <div class="progress-bar-inline">
-                <div class="progress-fill-inline" style="width: ${Math.min(percentuale, 100)}%">${percentuale}%</div>
+                <div class="progress-fill-inline" style="width: ${Math.min(percentuale, 100)}%">${testoPercentualeIt(percentuale)}</div>
             </div>
-            <div class="progress-text">${superficieLavorata.toFixed(2)} / ${superficieTotale.toFixed(2)} ha</div>
+            <div class="progress-text">${testoEttariNumeroIt(superficieLavorata)} / ${testoEttariIt(superficieTotale)}</div>
         ` : superficieLavorata > 0 ? `
-            <div class="progress-text" style="color: #666;">Superficie lavorata: ${superficieLavorata.toFixed(2)} ha</div>
+            <div class="progress-text" style="color: #666;">Superficie lavorata: ${testoEttariIt(superficieLavorata)}</div>
         ` : '<div class="progress-text" style="color: #999;">Nessun progresso</div>';
 
         // Badge stato progresso
@@ -2547,7 +2657,7 @@ export async function renderLavori(
                         ${isLavoroStatoSospendibile(lavoro.stato) ? `<button type="button" class="btn btn-secondary btn-sm" onclick="openSospendiRinviaModal('${lavoro.id}', 'sospendi')" title="Ferma il lavoro per guasto o altro motivo. Non è un'assenza del personale.">⏳ Sospendi</button><button type="button" class="btn btn-secondary btn-sm" onclick="openSospendiRinviaModal('${lavoro.id}', 'rinvia')" title="Rimanda il lavoro a un altro giorno, per esempio per la pioggia.">🌧️ Rinvia</button>` : ''}
                         ${hasManodoperaModule && lavoro.stato === 'in_standby' ? `<button type="button" class="btn btn-success btn-sm" onclick="openSostitutoAssenzaModal('${lavoro.id}')" title="Scegli sostituto dalla shortlist">👤 Assegna sostituto</button><button type="button" class="btn btn-primary btn-sm" onclick="openStandbyAssenzaModal('${lavoro.id}')" title="Ripristina senza sostituto">▶️ Ripristina</button>` : ''}
                         ${hasManodoperaModule && lavoro.stato !== 'completato' && lavoro.stato !== 'annullato' && lavoro.stato !== 'sospeso' && lavoro.stato !== 'in_standby' ? `<button type="button" class="btn btn-warning btn-sm" onclick="openStandbyAssenzaModal('${lavoro.id}')" title="Assenza operaio: sospendi il lavoro per assenza">⏸️ Sospendi per assenza</button>` : ''}
-                        ${lavoro.stato === 'sospeso' ? `<button type="button" class="btn btn-primary btn-sm" onclick="creaLavoroRipresa('${lavoro.id}')" title="Nuovo lavoro collegato per completare dopo la sospensione">🔁 Crea ripresa</button>` : ''}
+                        ${lavoro.stato === 'sospeso' && !padriConRipresa.has(String(lavoro.id)) ? `<button type="button" class="btn btn-primary btn-sm" onclick="creaLavoroRipresa('${lavoro.id}')" title="Nuovo lavoro collegato per completare dopo la sospensione">🔁 Crea ripresa</button>` : ''}
                         <button class="btn btn-danger btn-sm" onclick="openEliminaModal('${lavoro.id}')">🗑️ Elimina</button>`;
                         })()}
                     </div>
@@ -2641,13 +2751,6 @@ export function populateAttrezziDropdown(trattoreId, trattoriList, attrezziList,
     }
     
     let attrezziCompatibili = filterAttrezziDropdownCompatibili(trattore, attrezziList);
-    attrezziCompatibili = attrezziCompatibili.filter((attrezzo) => {
-        const isCurrent = selectedAttrezzoId && String(attrezzo.id) === String(selectedAttrezzoId);
-        return macchinaSelezionabile(attrezzo, {
-            contesto: 'nuovo-lavoro',
-            giaAssegnataAlLavoro: !!isCurrent
-        }).ok;
-    });
     if (selectedAttrezzoId) {
         const assigned = attrezziList.find((a) => String(a.id) === String(selectedAttrezzoId));
         if (assigned && !attrezziCompatibili.some((a) => String(a.id) === String(selectedAttrezzoId))) {
@@ -2676,9 +2779,18 @@ export function populateAttrezziDropdown(trattoreId, trattoriList, attrezziList,
         const categoriaRef = attrezzo.categoriaId || attrezzo.categoriaFunzione;
         const categoriaNome = getNomeCategoria ? getNomeCategoria(categoriaRef) : 'Senza categoria';
         const cvMin = attrezzo.cavalliMinimiRichiesti ? ` (min ${attrezzo.cavalliMinimiRichiesti} CV)` : '';
+        const isCurrentAttrezzo = selectedAttrezzoId && String(attrezzo.id) === String(selectedAttrezzoId);
+        const selAttrezzo = macchinaSelezionabile(attrezzo, {
+            contesto: 'nuovo-lavoro',
+            giaAssegnataAlLavoro: !!isCurrentAttrezzo
+        });
         // B6: in uso selezionabile, etichetta «— in uso»
-        option.textContent = etichettaOpzioneMezzo(`${nome} - ${categoriaNome}${cvMin}`, attrezzo);
-        option.disabled = false;
+        option.textContent = etichettaOpzioneMezzo(
+            `${nome} - ${categoriaNome}${cvMin}${suffissoMacchinaNonSelezionabile(selAttrezzo)}`,
+            attrezzo,
+            (typeof window !== 'undefined' && window.lavoriState && window.lavoriState.lavoriList) || null
+        );
+        option.disabled = !isCurrentAttrezzo && !selAttrezzo.ok;
         select.appendChild(option);
     });
 
@@ -2695,13 +2807,22 @@ export function refreshAvvisoMezzoInUsoLavoro(tipoMezzo, mezzoId, macchineList =
     const selectId = tipoMezzo === 'attrezzo' ? 'lavoro-attrezzo' : 'lavoro-trattore';
     const select = typeof document !== 'undefined' ? document.getElementById(selectId) : null;
     const macchina = (macchineList || []).find((x) => String(x.id) === String(mezzoId || ''));
-    const silenzioso = !mezzoId || !isMezzoInUso(macchina)
-        || mezzoGiaDellEntitaInModifica(mezzoId, ctx);
-    const utilizzo = silenzioso ? null : trovaUtilizzoMezzo(mezzoId, ctx);
+    const lavoriInCorso = ctx.lavori || ((typeof window !== 'undefined' && window.lavoriState && window.lavoriState.lavoriList) || []);
+    const silenzioso = !mezzoId || mezzoGiaDellEntitaInModifica(mezzoId, ctx);
+    const inUso = !silenzioso && isMezzoInUso(macchina, lavoriInCorso);
+    const utilizzo = inUso ? trovaUtilizzoMezzo(mezzoId, ctx) : null;
+    const previsto = (!silenzioso && !inUso)
+        ? (typeof trovaLavoroPrevistoMezzo === 'function' ? trovaLavoroPrevistoMezzo(mezzoId, {
+            ...ctx,
+            giorno: ctx.giorno || (typeof document !== 'undefined' && document.getElementById('lavoro-data-inizio') && document.getElementById('lavoro-data-inizio').value) || ''
+        }) : null)
+        : null;
     aggiornaAvvisoSottoTendina(select, macchina, {
         utilizzo,
+        previsto,
         tipoMezzo,
-        silenzioso,
+        silenzioso: silenzioso || (!inUso && !previsto),
+        lavoriInCorso,
         avvisoId: `${selectId}-in-uso-avviso`
     });
 }
@@ -2722,7 +2843,11 @@ export function confermaMezziInUsoAlSalvataggioLavoro({
         if (!id) return true;
         if (mezzoGiaDellEntitaInModifica(id, ctx)) return true;
         const macchina = list.find((x) => String(x.id) === String(id));
-        return confermaSalvataggioMezzoInUso(macchina, { tipoMezzo, confirmFn });
+        return confermaSalvataggioMezzoInUso(macchina, {
+            tipoMezzo,
+            confirmFn,
+            lavoriInCorso: ctx.lavori || []
+        });
     };
     if (!check(macchinaId, 'trattore')) return false;
     if (!check(attrezzoId, 'attrezzo')) return false;
@@ -2854,11 +2979,15 @@ let isLoadingOverview = false;
  * @param {Function} escapeHtml
  * @returns {string}
  */
-export function htmlMiscelaPrevistaDettaglio(lavoro, escapeHtml) {
-    const anteprima = testoAnteprimaMiscela(lavoro && lavoro.miscelaPrevista);
-    if (!anteprima) return '';
-    const escape = typeof escapeHtml === 'function' ? escapeHtml : (s) => String(s == null ? '' : s);
-    return `<div style="margin-top: 20px; white-space: pre-line;"><strong>Miscela prevista:</strong><br>${escape(anteprima)}</div>`;
+export function htmlMiscelaPrevistaDettaglio(lavoro, escapeHtml, terreno) {
+    const miscela = lavoro && lavoro.miscelaPrevista;
+    const html = htmlRiepilogoMiscela(miscelaConQuantitaComeScarico(miscela, {
+        lavoro,
+        terreno: terreno || (lavoro && lavoro.terreno) || null,
+        movimenti: (lavoro && lavoro.movimentiLavoro) || []
+    }));
+    if (!html) return '';
+    return `<div style="margin-top: 20px;"><strong>Miscela prevista</strong>${html}</div>`;
 }
 
 /**
@@ -2971,9 +3100,13 @@ export async function loadDettaglioOverview(
             }
         }
 
-        const superficieTotale = terreno?.superficie || 0;
-        const superficieLavorata = progressi.superficieLavorata || 0;
-        const percentuale = superficieTotale > 0 ? Math.round((superficieLavorata / superficieTotale) * 100) : 0;
+        const progressoDettaglio = calcolaProgressoSuperficieLavoro(
+            { ...lavoro, superficieTotaleLavorata: progressi.superficieLavorata || lavoro.superficieTotaleLavorata || 0 },
+            terreno?.superficie || 0
+        );
+        const superficieTotale = progressoDettaglio.superficieObiettivo;
+        const superficieLavorata = progressoDettaglio.superficieLavorata;
+        const percentuale = progressoDettaglio.percentuale;
 
         let calcolatoreVmHtml = '';
         if (hasVendemmiaMeccanicaModule) {
@@ -2996,11 +3129,11 @@ export async function loadDettaglioOverview(
         container.innerHTML = `
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 20px;">
                 <div class="ore-stat-card">
-                    <div class="ore-stat-value">${superficieLavorata.toFixed(2)} / ${superficieTotale.toFixed(2)} ha</div>
+                    <div class="ore-stat-value">${testoEttariNumeroIt(superficieLavorata)} / ${testoEttariIt(superficieTotale)}</div>
                     <div class="ore-stat-label">Superficie Lavorata</div>
                 </div>
                 <div class="ore-stat-card">
-                    <div class="ore-stat-value">${percentuale}%</div>
+                    <div class="ore-stat-value">${testoPercentualeIt(percentuale)}</div>
                     <div class="ore-stat-label">Percentuale Completamento</div>
                 </div>
                 <div class="ore-stat-card">
@@ -3016,7 +3149,7 @@ export async function loadDettaglioOverview(
             <div style="margin-bottom: 20px;">
                 <h4 style="margin-bottom: 10px;">Progressi</h4>
                 <div class="progress-bar-inline" style="height: 30px;">
-                    <div class="progress-fill-inline" style="width: ${Math.min(percentuale, 100)}%; height: 30px; font-size: 14px;">${percentuale}%</div>
+                    <div class="progress-fill-inline" style="width: ${Math.min(percentuale, 100)}%; height: 30px; font-size: 14px;">${testoPercentualeIt(percentuale)}</div>
                 </div>
             </div>
             
@@ -3031,15 +3164,15 @@ export async function loadDettaglioOverview(
                     <strong>Data Inizio:</strong> ${lavoro.dataInizio ? formatDateLikeToItalianLongLocal(lavoro.dataInizio) : CELLA_VUOTA}
                 </div>
                 <div>
-                    <strong>Durata Prevista:</strong> ${lavoro.durataPrevista || 0} giorni
+                    <strong>Durata Prevista:</strong> ${fraseConteggio(lavoro.durataPrevista || 0, 'giorno', 'giorni')}
                 </div>
                 <div>
                     <strong>Stato:</strong> <span class="badge badge-${lavoro.stato || 'assegnato'}">${getStatoFormattato(lavoro.stato, lavoro.sospensioneCausa)}</span>
                 </div>
             </div>
             
-            ${lavoro.note ? `<div style="margin-top: 20px; white-space: pre-line;"><strong>Note:</strong><br>${escapeHtml(lavoro.note)}</div>` : ''}
-            ${htmlMiscelaPrevistaDettaglio(lavoro, escapeHtml)}
+            ${pulisciNoteDaIdTecnici(lavoro.note) ? `<div style="margin-top: 20px; white-space: pre-line;"><strong>Note:</strong><br>${escapeHtml(pulisciNoteDaIdTecnici(lavoro.note))}</div>` : ''}
+            ${htmlMiscelaPrevistaDettaglio(lavoro, escapeHtml, terreno)}
             ${lavoro.prodottiUsatiTesto ? `<div style="margin-top: 20px;"><strong>Prodotti usati:</strong><br>${escapeHtml(lavoro.prodottiUsatiTesto)}</div>` : ''}
             ${calcolatoreVmHtml}
             

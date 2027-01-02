@@ -4,7 +4,7 @@
  */
 
 import { fetchMeteoSedeWithLocalCache, getMeteoSedeCachedPayload } from '../services/meteo-service.js';
-import { loadDashboardOperativitaOggiCounts } from './dashboard-data.js?v=2026-10-20a';
+import { loadDashboardOperativitaOggiCounts } from './dashboard-data.js';
 import { getDashboardCountsSnapshot, ORE_READY_EVENT } from './dashboard-counts-snapshot.js';
 import {
   buildTodayForecastCopy,
@@ -80,7 +80,7 @@ function collectUpcomingForecastDays(meteo, maxDays = 3) {
 
 function renderAttribution() {
   return `<p class="dashboard-meteo__attribution">
-      Dati meteo by <a href="https://openweathermap.org" target="_blank" rel="noopener noreferrer">OpenWeather</a>
+      Dati meteo da <a href="https://openweathermap.org" target="_blank" rel="noopener noreferrer">OpenWeather</a>
     </p>`;
 }
 
@@ -130,14 +130,24 @@ function renderKpiCard(label, value, href, tone) {
   </a>`;
 }
 
+function opsSnapshotPerKpi(snapshot, pending) {
+  const s = snapshot || { programmatiOggi: 0, inCorso: 0, oreDaValidare: 0 };
+  if (pending) {
+    return { ...s, oreDaValidare: '…' };
+  }
+  return s;
+}
+
 function renderSideOperativita(snapshot) {
   const s = snapshot || { programmatiOggi: 0, inCorso: 0, oreDaValidare: 0 };
+  const oreVal = s.oreDaValidare;
+  const oreNum = Number(oreVal);
   return `<section class="dashboard-meteo-side-block dashboard-meteo-side-block--ops">
     <h3 class="dashboard-meteo-side-block__title">Operatività oggi</h3>
     <div class="dashboard-meteo-kpi-grid">
       ${renderKpiCard('Lavori programmati oggi', s.programmatiOggi, `${GESTIONE_LAVORI_HREF}`, s.programmatiOggi > 0 ? 'info' : '')}
       ${renderKpiCard('Lavori in corso', s.inCorso, `${GESTIONE_LAVORI_HREF}?stato=in_corso`, s.inCorso > 0 ? 'active' : '')}
-      ${renderKpiCard('Ore da validare', s.oreDaValidare, VALIDAZIONE_ORE_HREF, s.oreDaValidare > 0 ? 'warn' : '')}
+      ${renderKpiCard('Ore da validare', oreVal, VALIDAZIONE_ORE_HREF, oreNum > 0 ? 'warn' : '')}
     </div>
   </section>`;
 }
@@ -154,7 +164,7 @@ function renderMeteoContent(meteo, cached, { expanded = false } = {}) {
   const iconUrl = c.icon ? `${OW_ICON_BASE}${c.icon}@2x.png` : '';
   const label = (meteo.location && meteo.location.label) || 'Sede aziendale';
   const updated = formatUpdatedAt(meteo.updatedAt);
-  const cacheNote = cached ? ' · dati in cache' : '';
+  const cacheNote = cached ? ' · dati salvati sul dispositivo' : '';
 
   const todayCopy = buildTodayForecastCopy(meteo);
 
@@ -285,7 +295,27 @@ export async function initDashboardMeteo(options = {}) {
   if (side) side.innerHTML = '<div class="dashboard-meteo-side__inner"><p class="dashboard-meteo__message">Caricamento…</p></div>';
 
   const opsFromSnapshot =
-    countsSnapshot && countsSnapshot.operativitaOggi ? countsSnapshot.operativitaOggi : null;
+    countsSnapshot && countsSnapshot.operativitaOggi
+      ? opsSnapshotPerKpi(countsSnapshot.operativitaOggi, !!countsSnapshot.oreDaValidarePending)
+      : null;
+
+  function aggiornaKpiOreDaSnapshot() {
+    if (!hasManodopera || !side) return;
+    const snap = getDashboardCountsSnapshot();
+    if (!snap || !snap.operativitaOggi) return;
+    const inner = side.querySelector('.dashboard-meteo-side__inner');
+    if (!inner) return;
+    const html = renderSideOperativita(
+      opsSnapshotPerKpi(snap.operativitaOggi, !!snap.oreDaValidarePending)
+    );
+    const existing = inner.querySelector('.dashboard-meteo-side-block--ops');
+    if (existing) existing.outerHTML = html;
+    else inner.insertAdjacentHTML('beforeend', html);
+  }
+
+  if (hasManodopera) {
+    window.addEventListener(ORE_READY_EVENT, aggiornaKpiOreDaSnapshot);
+  }
 
   function applyMeteoResult(result, opsSnapshot) {
     if (!result.ok && result.code === 'SEDE_NOT_SET') {
@@ -352,16 +382,15 @@ export async function initDashboardMeteo(options = {}) {
       applyMeteoResult(resultOrTimeout, opsSnapshot && opsSnapshot.timedOut ? opsVuoti : opsSnapshot);
 
       if (hasManodopera) {
-        window.addEventListener(ORE_READY_EVENT, () => {
-          const snap = getDashboardCountsSnapshot();
-          if (!snap || !snap.operativitaOggi || !side) return;
-          const inner = side.querySelector('.dashboard-meteo-side__inner');
-          if (!inner) return;
-          const html = renderSideOperativita(snap.operativitaOggi);
-          const existing = inner.querySelector('.dashboard-meteo-side-block--ops');
-          if (existing) existing.outerHTML = html;
-          else inner.insertAdjacentHTML('beforeend', html);
-        });
+        const snapNow = getDashboardCountsSnapshot() || countsSnapshot;
+        if (snapNow && snapNow.oreRefreshPromise) {
+          try {
+            await snapNow.oreRefreshPromise;
+          } catch (_) {
+            /* il KPI resta aggiornabile dall'evento */
+          }
+        }
+        aggiornaKpiOreDaSnapshot();
       }
     });
   } catch (err) {

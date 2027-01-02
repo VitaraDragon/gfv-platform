@@ -5,7 +5,7 @@ import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { formatQuantita, valoreQuantitaGrezzo } from '../shared/js/formato-quantita.js';
+import { formatQuantita, valoreQuantitaGrezzo, arrotondaQuantita, formattaQuantitaIt, formattaEttariIt, formatHaIt, formatEuroIt, formatDecimaleIt } from '../shared/js/formato-quantita.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -55,6 +55,38 @@ describe('formatQuantita', () => {
     expect(valoreQuantitaGrezzo(-0)).toBe('0');
     expect(valoreQuantitaGrezzo(null)).toBe('');
     expect(valoreQuantitaGrezzo(Number.NaN)).toBe('');
+  });
+});
+
+describe('arrotondaQuantita e formattaQuantitaIt', () => {
+  it('toglie i residui IEEE-754 e usa la virgola italiana', () => {
+    expect(arrotondaQuantita(-3.699999999999997)).toBe(-3.7);
+    expect(formattaQuantitaIt(-3.699999999999997)).toBe('-3,7');
+    expect(arrotondaQuantita(-0)).toBe(0);
+    expect(formattaQuantitaIt(-0)).toBe('0');
+    expect(formattaQuantitaIt(12)).toBe('12');
+    expect(formattaQuantitaIt(1.2344)).toBe('1,234');
+    expect(formattaQuantitaIt(1.230)).toBe('1,23');
+  });
+
+  it('gli ettari restano a 2 decimali fissi, anche lo zero', () => {
+    expect(formattaEttariIt(0)).toBe('0,00');
+    expect(formattaEttariIt(21.07)).toBe('21,07');
+    expect(formatHaIt(1.85)).toBe('1,85');
+  });
+
+  it('euro e decimali usano virgola e punto delle migliaia', () => {
+    expect(formatEuroIt(1234.5)).toBe('1.234,50');
+    expect(formatDecimaleIt(163.96, 2)).toBe('163,96');
+    expect(formatDecimaleIt(12, 0)).toBe('12');
+  });
+
+  it('legge anche la virgola decimale italiana, senza rompere il punto', () => {
+    expect(arrotondaQuantita('3,00')).toBe(3);
+    expect(arrotondaQuantita('2,55')).toBe(2.55);
+    expect(arrotondaQuantita('3.00')).toBe(3);
+    expect(arrotondaQuantita('1.234,5')).toBe(1234.5);
+    expect(formattaQuantitaIt('3,00')).toBe('3');
   });
 });
 

@@ -45,7 +45,7 @@ describe('htmlBannerAssenzeImpegni', () => {
                 { id: 'S1', operaioId: 'ana', stato: 'segnalata', tipoLabel: 'Malattia', dataInizioGiorno: OGGI, lavoriInStandby: [] }
             ]
         }, opts);
-        expect(html).toContain('Ferie (2026-10-20)');
+        expect(html).toContain('Ferie (20/10/2026)');
         expect(html).toContain('assenzaId=A-ieri&sostitutoLavoroId=L1&data=2026-10-21">Scegli sostituto</a>');
         expect(html).toContain('assenzaId=S1&data=2026-10-21">Scegli sostituto</a>');
     });

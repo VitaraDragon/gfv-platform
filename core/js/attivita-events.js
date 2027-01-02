@@ -11,6 +11,7 @@
 // Questo modulo assume che db, auth, currentTenantId siano disponibili globalmente
 
 import { Timestamp, deleteField } from '../services/firebase-service.js';
+import { conAttesaChiusuraLavoro } from '../../shared/js/chiusura-lavoro-attesa.js';
 import {
     campiVolumeIrrigazione,
     installaCampoVolumeIrrigazione,
@@ -42,6 +43,59 @@ import {
     miscelaAttivitaPerSalvataggio,
     ripristinaMiscelaDiario
 } from './attivita-miscela.js';
+
+async function avvisaScaricoDiario(esito, scaricoErr, showAlertFn) {
+    const {
+        scaricoMagazzinoDaAvvisare,
+        messaggioScaricoMagazzinoNonRiuscito,
+        messaggioGiacenzaDopoScaricoAutomatico
+    } = await import('../services/scarico-magazzino-avviso.js');
+    if (typeof showAlertFn !== 'function') return false;
+    if (scaricoErr || scaricoMagazzinoDaAvvisare(esito)) {
+        showAlertFn(messaggioScaricoMagazzinoNonRiuscito(esito, scaricoErr), 'warning');
+        return true;
+    }
+    const testoGiacenza = messaggioGiacenzaDopoScaricoAutomatico(esito && esito.prodottiSottoSoglia);
+    if (testoGiacenza) {
+        showAlertFn(testoGiacenza, 'warning');
+        return true;
+    }
+    return false;
+}
+
+function prodottiMiscelaAttivita(attivitaData) {
+    const prodotti = attivitaData && attivitaData.miscelaPrevista && attivitaData.miscelaPrevista.prodotti;
+    return Array.isArray(prodotti) ? prodotti : [];
+}
+
+async function scaricoOStornoAttivitaStandalone({
+    attivitaId,
+    attivitaData,
+    attivitaOriginale,
+    lavoroId,
+    showAlert: showAlertFn
+}) {
+    const collegataALavoro = !!(lavoroId || (attivitaOriginale && attivitaOriginale.lavoroId) || (attivitaData && attivitaData.lavoroId));
+    if (collegataALavoro || !attivitaId) return false;
+    const prodottiOra = prodottiMiscelaAttivita(attivitaData);
+    const prodottiPrima = prodottiMiscelaAttivita(attivitaOriginale);
+    try {
+        const chiusura = await import('../services/lavoro-trattamento-scarico-chiusura.js');
+        if (!prodottiOra.length && (prodottiPrima.length || (attivitaOriginale && (attivitaOriginale.magazzinoMovimentoIds || []).length))) {
+            await chiusura.stornaScaricoMagazzinoSeAttivitaStandalone(attivitaId, attivitaOriginale);
+            return false;
+        }
+        if (!prodottiOra.length) return false;
+        const esito = await chiusura.scaricaMagazzinoSeAttivitaStandalone(
+            { ...(attivitaOriginale || {}), ...attivitaData, id: attivitaId },
+            { attivitaId }
+        );
+        return avvisaScaricoDiario(esito, null, showAlertFn);
+    } catch (err) {
+        console.warn('[ATTIVITA-EVENTS] Scarico magazzino attività:', err);
+        return avvisaScaricoDiario(null, err, showAlertFn);
+    }
+}
 import {
     confermaSalvataggioMezzoInUso,
     mezzoGiaDellEntitaInModifica,
@@ -54,13 +108,15 @@ function refreshAvvisoMezzoInUsoAttivita(tipoMezzo, mezzoId, macchineList = [], 
     const selectId = tipoMezzo === 'attrezzo' ? 'attivita-attrezzo' : 'attivita-macchina';
     const select = typeof document !== 'undefined' ? document.getElementById(selectId) : null;
     const macchina = (macchineList || []).find((x) => String(x.id) === String(mezzoId || ''));
-    const silenzioso = !mezzoId || !isMezzoInUso(macchina)
-        || mezzoGiaDellEntitaInModifica(mezzoId, ctx);
-    const utilizzo = silenzioso ? null : trovaUtilizzoMezzo(mezzoId, ctx);
+    const lavoriInCorso = ctx.lavori || [];
+    const silenzioso = !mezzoId || mezzoGiaDellEntitaInModifica(mezzoId, ctx);
+    const inUso = !silenzioso && isMezzoInUso(macchina, lavoriInCorso);
+    const utilizzo = inUso ? trovaUtilizzoMezzo(mezzoId, ctx) : null;
     aggiornaAvvisoSottoTendina(select, macchina, {
         utilizzo,
         tipoMezzo,
-        silenzioso,
+        silenzioso: silenzioso || !inUso,
+        lavoriInCorso,
         avvisoId: `${selectId}-in-uso-avviso`
     });
 }
@@ -77,7 +133,11 @@ function confermaMezziInUsoAlSalvataggioAttivita({
         if (!id) return true;
         if (mezzoGiaDellEntitaInModifica(id, ctx)) return true;
         const macchina = list.find((x) => String(x.id) === String(id));
-        return confermaSalvataggioMezzoInUso(macchina, { tipoMezzo, confirmFn });
+        return confermaSalvataggioMezzoInUso(macchina, {
+            tipoMezzo,
+            confirmFn,
+            lavoriInCorso: ctx.lavori || []
+        });
     };
     if (!check(macchinaId, 'trattore')) return false;
     if (!check(attrezzoId, 'attrezzo')) return false;
@@ -310,6 +370,9 @@ export function closeAttivitaModal() {
         modal.classList.remove('active');
     }
     azzeraAvvisoCarenzaAttivita();
+    import('../../shared/js/registro-trattamenti-lavoro.js')
+        .then((m) => { if (m && m.azzeraAvvisoRegistroForm) m.azzeraAvvisoRegistroForm(); })
+        .catch(() => {});
 }
 
 /**
@@ -356,6 +419,17 @@ export async function confirmDeleteAttivita(
         const esistente = await getAttivita(attivitaId);
         if (esistente) await assertAttivitaModificabile(esistente);
         
+        try {
+            const { getAttivita } = await import('../services/attivita-service.js');
+            const esistenteScarico = esistente || await getAttivita(attivitaId);
+            if (esistenteScarico && !esistenteScarico.lavoroId) {
+                const { stornaScaricoMagazzinoSeAttivitaStandalone } = await import('../services/lavoro-trattamento-scarico-chiusura.js');
+                await stornaScaricoMagazzinoSeAttivitaStandalone(attivitaId, esistenteScarico);
+            }
+        } catch (stornoErr) {
+            console.warn('[ATTIVITA-EVENTS] Storno magazzino attività:', stornoErr);
+        }
+
         // Gestione vendemmia collegata (se modulo vigneto attivo)
         try {
             const { hasModuleAccess } = await import('../../core/services/tenant-service.js');
@@ -586,8 +660,10 @@ export async function openAttivitaModal(params) {
         updateOreMacchinaDisplay,
         isContoTerziMode = false,
         attivita: attivitaList = null,
-        lavoriList = []
+        lavoriList = [],
+        lavoriMezziList = null
     } = params;
+    const lavoriPerMezzi = Array.isArray(lavoriMezziList) ? lavoriMezziList : lavoriList;
 
     setCurrentAttivitaId(attivitaId);
     const modal = document.getElementById('attivita-modal');
@@ -634,6 +710,10 @@ export async function openAttivitaModal(params) {
         
         form.reset();
         impostaLavoroCollegatoMiscela(null);
+        try {
+            const { azzeraAvvisoRegistroForm } = await import('../../shared/js/registro-trattamenti-lavoro.js');
+            azzeraAvvisoRegistroForm();
+        } catch (_) { /* avviso registro opzionale */ }
         
         // Reset esplicito dei dropdown categoria e coltura (ma NON categoria principale lavoro)
         const categoriaSelect = document.getElementById('attivita-coltura-categoria');
@@ -877,7 +957,7 @@ export async function openAttivitaModal(params) {
                 populateAttrezziDropdown(macchinaId, attrezzoId);
                 const ctxMezzo = {
                     attivita: attivitaList || filteredAttivita || [],
-                    lavori: lavoriList || [],
+                    lavori: lavoriPerMezzi || [],
                     escludiAttivitaId: attivitaId,
                     macchinaIdCorrente: macchinaId,
                     attrezzoIdCorrente: attrezzoId
@@ -1010,6 +1090,7 @@ export async function handleSaveAttivita(params) {
         isContoTerziMode,
         hasParcoMacchineModule,
         lavoriList,
+        lavoriMezziList = null,
         clientiList,
         terreni,
         attivita,
@@ -1204,7 +1285,7 @@ export async function handleSaveAttivita(params) {
             macchineList,
             ctx: {
                 attivita,
-                lavori: lavoriList,
+                lavori: Array.isArray(lavoriMezziList) ? lavoriMezziList : lavoriList,
                 escludiAttivitaId: currentAttivitaId,
                 macchinaIdCorrente: recordCorrente?.macchinaId || null,
                 attrezzoIdCorrente: recordCorrente?.attrezzoId || null
@@ -1302,11 +1383,19 @@ export async function handleSaveAttivita(params) {
     if (isContoTerziMode) {
         attivitaData.clienteId = clienteId;
         attivitaData.lavoroId = lavoroId;
-        // Trova nome cliente
         const cliente = clientiList.find(c => c.id === clienteId);
         if (cliente) {
             attivitaData.clienteNome = cliente.ragioneSociale || cliente.nome || 'Cliente senza nome';
         }
+    } else {
+        const terrenoAtt = (terreni || []).find((t) => t && String(t.id) === String(terrenoId));
+        const { clienteIdPerSalvataggioLavoro } = await import('../../shared/js/lavoro-conto-terzi.js');
+        const clienteDaTerreno = clienteIdPerSalvataggioLavoro({
+            terreno: terrenoAtt || null,
+            lavoroOriginale: recordAttivita,
+            preventivoClienteId: recordAttivita && recordAttivita.clienteId
+        });
+        if (clienteDaTerreno) attivitaData.clienteId = clienteDaTerreno;
     }
     
     // Aggiungi campi macchina solo se modulo attivo e se presenti
@@ -1386,7 +1475,14 @@ export async function handleSaveAttivita(params) {
             
             const attivitaRef = doc(attivitaCollection, currentAttivitaId);
             await updateDoc(attivitaRef, attivitaData);
-            showAlert('Attività aggiornata con successo!', 'success');
+            const scaricoAvvisatoAggiorna = await scaricoOStornoAttivitaStandalone({
+                attivitaId: currentAttivitaId,
+                attivitaData,
+                attivitaOriginale: recordAttivita,
+                lavoroId: (recordAttivita && recordAttivita.lavoroId) || lavoroId,
+                showAlert
+            });
+            if (!scaricoAvvisatoAggiorna) showAlert('Attività aggiornata con successo!', 'success');
             segnaAttivitaSalvata();
         } else {
             const { assertCanCreateAttivita } = await import('../services/plan-limits-service.js');
@@ -1416,7 +1512,14 @@ export async function handleSaveAttivita(params) {
                 }
             }
 
-            showAlert('Attività creata con successo!', 'success');
+            const scaricoAvvisatoCrea = await scaricoOStornoAttivitaStandalone({
+                attivitaId,
+                attivitaData,
+                attivitaOriginale: null,
+                lavoroId,
+                showAlert
+            });
+            if (!scaricoAvvisatoCrea) showAlert('Attività creata con successo!', 'success');
             segnaAttivitaSalvata();
             closeAttivitaModal();
             
@@ -1536,6 +1639,14 @@ export async function handleSaveAttivita(params) {
                         const { createPotaturaFromAttivita } = await import('../../modules/frutteto/services/potatura-frutteto-service.js');
                         const { createTrattamentoFromAttivita } = await import('../../modules/frutteto/services/trattamenti-frutteto-service.js');
                         await createPotaturaFromAttivita(attivitaId);
+                        await createTrattamentoFromAttivita(attivitaId);
+                    }
+                    if (await hasModuleAccess('seminativo')) {
+                        const { createTrattamentoFromAttivita } = await import('../../modules/seminativo/services/trattamenti-service.js');
+                        await createTrattamentoFromAttivita(attivitaId);
+                    }
+                    if (await hasModuleAccess('orticole')) {
+                        const { createTrattamentoFromAttivita } = await import('../../modules/orticole/services/trattamenti-service.js');
                         await createTrattamentoFromAttivita(attivitaId);
                     }
                 } catch (error) {
@@ -1716,6 +1827,27 @@ export async function salvaAttivitaRapida({
         const pauseMinuti = parseInt(document.getElementById(`rapido-pause-${lavoroId}`).value) || 0;
         const note = document.getElementById(`rapido-note-${lavoroId}`).value.trim();
         const lavoroTerminato = document.getElementById(`rapido-lavoro-terminato-${lavoroId}`).checked;
+
+        if (lavoroTerminato && lavoroIdValue) {
+            const lavoroOriginalePre = (lavoriList || []).find((l) => l.id === lavoroIdValue);
+            if (!lavoroOriginalePre || lavoroOriginalePre.stato !== 'completato') {
+                const { confermaChiusuraLavoriSenzaPerimetro } = await import('../../shared/js/chiusura-lavoro-perimetro.js');
+                const { getDoc } = await import('../services/firebase-service.js');
+                const okPerimetro = await confermaChiusuraLavoriSenzaPerimetro({
+                    lavori: [{
+                        ...(lavoroOriginalePre || {}),
+                        terrenoId: (lavoroOriginalePre && lavoroOriginalePre.terrenoId) || terrenoId,
+                        statoPrecedente: lavoroOriginalePre ? lavoroOriginalePre.stato : ''
+                    }],
+                    terreniList: terreni || [],
+                    leggiTerreno: async (id) => {
+                        const snap = await getDoc(doc(db, 'tenants', currentTenantId, 'terreni', id));
+                        return snap.exists() ? { id, ...snap.data() } : null;
+                    }
+                });
+                if (!okPerimetro) return;
+            }
+        }
         
         // Validazioni
         if (!data) {
@@ -1941,6 +2073,14 @@ export async function salvaAttivitaRapida({
                     await createPotaturaFromAttivita(attivitaId);
                     await createTrattamentoFromAttivita(attivitaId);
                 }
+                if (await hasModuleAccess('seminativo')) {
+                    const { createTrattamentoFromAttivita } = await import('../../modules/seminativo/services/trattamenti-service.js');
+                    await createTrattamentoFromAttivita(attivitaId);
+                }
+                if (await hasModuleAccess('orticole')) {
+                    const { createTrattamentoFromAttivita } = await import('../../modules/orticole/services/trattamenti-service.js');
+                    await createTrattamentoFromAttivita(attivitaId);
+                }
             } catch (error) {
                 console.warn('[ATTIVITA-EVENTS] Errore rilevamento potatura/trattamenti:', error);
             }
@@ -1948,6 +2088,7 @@ export async function salvaAttivitaRapida({
         
         // Se checkbox "lavoro terminato" è selezionato, aggiorna stato lavoro
         if (lavoroTerminato) {
+            await conAttesaChiusuraLavoro(async () => {
             try {
                 const lavoroRef = doc(db, 'tenants', currentTenantId, 'lavori', lavoroIdValue);
                 const lavoroOriginale = lavoriList.find(l => l.id === lavoroIdValue);
@@ -1955,29 +2096,46 @@ export async function salvaAttivitaRapida({
                 
                 const lavoroData = {
                     stato: 'completato',
+                    percentualeCompletamento: 100,
+                    completamentoParziale: false,
+                    chiusuraMagazzino: 'in_corso',
                     aggiornatoIl: serverTimestamp()
                 };
                 await updateDoc(lavoroRef, lavoroData);
 
+                let scaricoAvvisatoRapido = false;
                 try {
-                    const { scaricaMagazzinoSeTrattamentoChiuso } = await import('../services/lavoro-trattamento-scarico-chiusura.js');
-                    const {
-                        scaricoMagazzinoDaAvvisare,
-                        messaggioScaricoMagazzinoNonRiuscito
-                    } = await import('../services/scarico-magazzino-avviso.js');
-                    const esitoScarico = await scaricaMagazzinoSeTrattamentoChiuso(
-                        { ...(lavoroOriginale || {}), ...lavoroData, id: lavoroIdValue, stato: 'completato' },
-                        { lavoroId: lavoroIdValue }
-                    );
-                    if (scaricoMagazzinoDaAvvisare(esitoScarico) && typeof showAlert === 'function') {
-                        showAlert(messaggioScaricoMagazzinoNonRiuscito(esitoScarico), 'warning');
+                    const { chiudiLavoroEScaricaMagazzino } = await import('../services/lavoro-trattamento-scarico-chiusura.js');
+                    const chiusura = await chiudiLavoroEScaricaMagazzino(lavoroIdValue, {
+                        origine: 'diario-lavoro-terminato',
+                        tenantId: currentTenantId,
+                        db,
+                        isParziale: false,
+                        lavoroSnapshot: { ...(lavoroOriginale || {}), ...lavoroData, id: lavoroIdValue, stato: 'completato' }
+                    });
+                    scaricoAvvisatoRapido = await avvisaScaricoDiario(chiusura && chiusura.esitoScarico, null, showAlert);
+                    if (chiusura && chiusura.chiusuraOrigine && chiusura.chiusuraOrigine.updated) {
+                        const { applicaChiusuraPadreInLista } = await import('../services/lavori-service.js');
+                        const origine = (lavoriList || []).find((l) => l.id === chiusura.chiusuraOrigine.origineId);
+                        if (origine) {
+                            applicaChiusuraPadreInLista(origine, chiusura.chiusuraOrigine.origineAggiornata);
+                        }
+                        if (typeof window !== 'undefined' && typeof window.applyFilters === 'function') {
+                            window.applyFilters();
+                        }
+                        if (await avvisaScaricoDiario(chiusura.chiusuraOrigine.scaricoMagazzino, null, showAlert)) {
+                            scaricoAvvisatoRapido = true;
+                        }
+                    } else if (chiusura && chiusura.chiusuraOrigine && !chiusura.chiusuraOrigine.updated
+                        && chiusura.chiusuraOrigine.reason
+                        && chiusura.chiusuraOrigine.reason !== 'origine_non_eligible') {
+                        const { messaggioChiusuraPadreRipresaNonRiuscita } = await import('../services/scarico-magazzino-avviso.js');
+                        showAlert(messaggioChiusuraPadreRipresaNonRiuscita(chiusura.chiusuraOrigine), 'warning');
+                        scaricoAvvisatoRapido = true;
                     }
                 } catch (scaricoErr) {
                     console.warn('[ATTIVITA-EVENTS] Scarico magazzino trattamento:', scaricoErr);
-                    if (typeof showAlert === 'function') {
-                        const { messaggioScaricoMagazzinoNonRiuscito } = await import('../services/scarico-magazzino-avviso.js');
-                        showAlert(messaggioScaricoMagazzinoNonRiuscito(null, scaricoErr), 'warning');
-                    }
+                    scaricoAvvisatoRapido = await avvisaScaricoDiario(null, scaricoErr, showAlert);
                 }
                 
                 // Genera voce diario automatica se lavoro conto terzi completato
@@ -2026,7 +2184,7 @@ export async function salvaAttivitaRapida({
                     // Non blocchiamo l'operazione principale
                 }
                 
-                showAlert('Attività creata e lavoro segnato come completato!', 'success');
+                if (!scaricoAvvisatoRapido) showAlert('Attività creata e lavoro segnato come completato!', 'success');
                 
                 // Ricarica lavori per aggiornare lista
                 await loadLavoriContoTerzi();
@@ -2034,6 +2192,7 @@ export async function salvaAttivitaRapida({
                 console.error('Errore aggiornamento stato lavoro:', error);
                 showAlert('Attività creata, ma errore nell\'aggiornamento stato lavoro', 'warning');
             }
+            });
         } else {
             showAlert('Attività creata con successo!', 'success');
         }

@@ -377,7 +377,8 @@
                 </a>
                 <button class="btn btn-primary" id="macchine-tour-button" type="button" style="display: none;" hidden>🧭 Tour</button>
                 <button class="btn btn-primary" id="nuova-macchina-button" onclick="openMacchinaModal()">➕ Nuova Macchina</button>
-                <a href="../dashboard-standalone.html" class="btn btn-secondary">← Dashboard</a>
+                <button class="btn btn-secondary" id="btn-libera-macchine-lavori-fermi" type="button">Libera le macchine dei lavori fermi</button>
+                <a href="../dashboard-standalone.html" class="btn btn-secondary">← Home</a>
             </div>
         </div>
 
@@ -529,9 +530,9 @@
                     <small>Potenza minima del trattore necessaria per utilizzare questo attrezzo</small>
                 </div>
                 <div class="form-group" id="campo-capacita-botte-group" style="display: none;">
-                    <label for="macchina-capacita-botte">Capacità botte (quintali)</label>
+                    <label for="macchina-capacita-botte">Capacità botte / serbatoio (hl)</label>
                     <input type="number" id="macchina-capacita-botte" step="0.01" min="0.01" placeholder="es. 4">
-                    <small>Solo se l'attrezzo ha un serbatoio usato nei trattamenti o nel diserbo (nebulizzatore, atomizzatore, barra o botte). 1 quintale = 100 litri. Lascia vuoto su un aratro.</small>
+                    <small>Es. 4 hl = 400 litri = 4 quintali — facoltativo, utile per atomizzatori e irroratrici. Lascia vuoto su un aratro.</small>
                 </div>
 
                 <div class="form-row">
@@ -621,6 +622,15 @@
                     <label for="macchina-costo-ora">Costo Orario (€/h)</label>
                     <input type="number" id="macchina-costo-ora" step="0.01" min="0" placeholder="es. 25.50">
                     <small id="macchina-costo-ora-aiuto">Non sai che numero mettere? Metti quanto ti chiederebbe un contoterzista per un'ora con questa macchina, oppure usa “Calcola una stima”.</small>
+                    <div class="form-group" id="gruppo-costo-ora-carburante" style="margin-top: 10px;">
+                        <label for="macchina-costo-ora-carburante">Il costo orario comprende il carburante?</label>
+                        <select id="macchina-costo-ora-carburante">
+                            <option value="">Non indicato</option>
+                            <option value="si">Sì</option>
+                            <option value="no">No</option>
+                        </select>
+                        <small>Facoltativo. Serve a non contare due volte il gasolio nei costi.</small>
+                    </div>
                     <div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
                         <button type="button" class="btn btn-secondary btn-sm" id="btn-stima-costo-ora">Calcola una stima</button>
                         <span id="stima-costo-ora-risultato" style="display: none; font-weight: 600;"></span>
@@ -799,7 +809,8 @@
         // IMPORTS MODULI
         // ============================================
         import { showAlert, formattaData, isManutenzioneInScadenza, isManutenzioneScaduta, escapeHtml } from './js/gestione-macchine-utils.js';
-        import { 
+        import { correggiMacchineLavoriCompletati as correggiMacchineLavoriCompletatiModule } from './js/gestione-lavori-controller.js';
+        import {
             migraCategorieAttrezziEsistenti as migraCategorieAttrezziEsistentiModule,
             initializeCategorie as initializeCategorieModule,
             loadCategorie as loadCategorieModule,
@@ -854,6 +865,8 @@
             sottocategorieMap: new Map(), // parentId -> Array<sottocategorie>
             macchineUnsubscribe: null, // Per gestire il listener real-time
             usersMap: new Map(), // Mappa utenti per storico guasti
+            guasti: [],
+            lavoriInCorso: [],
             macchineTourAutoRequested: false,
             /** @type {Set<string>|null} filtro opzionale da ?ids= / link Report Economici */
             filterIds: null
@@ -1207,17 +1220,43 @@
         // - closeCategoriaModal -> gestione-macchine-events.js
         // - handleSalvaCategoria -> gestione-macchine-events.js
 
-        // Pulizia listener quando si chiude la pagina
-        window.addEventListener('beforeunload', () => {
+        async function liberaMacchineLavoriFermi() {
+            const btn = document.getElementById('btn-libera-macchine-lavori-fermi');
+            if (btn) btn.disabled = true;
+            try {
+                if (!currentTenantId) {
+                    showAlert('Azienda non disponibile. Riprova.', 'error');
+                    return;
+                }
+                const lavoriRef = collection(db, 'tenants', currentTenantId, 'lavori');
+                const snap = await getDocs(lavoriRef);
+                const lavoriList = [];
+                snap.forEach((d) => lavoriList.push({ id: d.id, ...d.data() }));
+                await correggiMacchineLavoriCompletatiModule(currentTenantId, db, lavoriList, null);
+                showAlert('Ho liberato le macchine dei lavori fermi.', 'success');
+            } catch (err) {
+                console.error('Libera macchine lavori fermi:', err);
+                showAlert('Non riesco a liberare le macchine. Riprova.', 'error');
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+        window.liberaMacchineLavoriFermi = liberaMacchineLavoriFermi;
+        const btnLibera = document.getElementById('btn-libera-macchine-lavori-fermi');
+        if (btnLibera) btnLibera.addEventListener('click', liberaMacchineLavoriFermi);
+
+        function chiudiListenerMacchine() {
             if (macchineState.macchineUnsubscribe) {
                 macchineState.macchineUnsubscribe();
                 updateState({ macchineUnsubscribe: null });
             }
-        });
+        }
+        window.addEventListener('pagehide', chiudiListenerMacchine);
+        window.addEventListener('beforeunload', chiudiListenerMacchine);
     </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../service-worker.js';

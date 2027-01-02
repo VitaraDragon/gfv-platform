@@ -17,7 +17,10 @@ import {
   componiMiscelaDalForm,
   elMiscela,
   idMiscela,
-  tipoLavoroETrattamento
+  tipoLavoroETrattamento,
+  tipoLavoroConMiscela,
+  tipoLavoroMostraProdotti,
+  aggiornaAnteprimaMiscelaDalForm
 } from './registro-trattamenti-lavoro.js';
 import { testoDoseDaEtichetta, valutaTrattamentoPianificato } from './semaforo-etichetta-pianificazione.js';
 import { NOTA_PASSAGGIO_NON_REGISTRATO } from './registro-trattamenti.js';
@@ -183,8 +186,30 @@ function voceAvversitaCorrisponde(lista, richiesta) {
  * Riempie la tendina e ripristina la scelta già salvata (`value` o `data-avversita`
  * da miscelaPrevista), così in Modifica non serve riscegliere l'avversità.
  */
-function riempiTendinaAvversita(select, scheda, coltura, vocabolario) {
-  if (!select) return;
+function datalistPerCampoAvversita(campo) {
+  if (!campo) return null;
+  const listId = campo.getAttribute('list');
+  if (listId) {
+    let dl = document.getElementById(listId);
+    if (!dl && campo.parentNode) {
+      dl = document.createElement('datalist');
+      dl.id = listId;
+      campo.parentNode.appendChild(dl);
+    }
+    return dl;
+  }
+  let dl = campo.nextElementSibling;
+  if (dl && dl.tagName === 'DATALIST') return dl;
+  dl = document.createElement('datalist');
+  const id = (campo.id || 'avversita') + '-list';
+  dl.id = id;
+  campo.setAttribute('list', id);
+  if (campo.parentNode) campo.parentNode.appendChild(dl);
+  return dl;
+}
+
+export function riempiTendinaAvversita(campo, scheda, coltura, vocabolario) {
+  if (!campo) return;
   const vista = preparaEtichetta({
     scheda,
     coltura: coltura || '',
@@ -192,30 +217,41 @@ function riempiTendinaAvversita(select, scheda, coltura, vocabolario) {
   });
   const lista = (vista && vista.avversita) || [];
   const chiave = (coltura || '') + '|' + lista.map((voce) => voce.chiave).join('|');
-  const gia = String(select.value || '').trim()
-    || String(select.getAttribute('data-avversita') || '').trim();
-  if (select.dataset.chiave !== chiave) {
-    let html = '<option value="">— da scegliere —</option>' + lista.map((voce) => (
-      '<option value="' + esc(voce.testo) + '">' + esc(voce.testo) + '</option>'
-    )).join('');
-    // Se l'etichetta non è ancora pronta (o non elenca la voce), tieni la salvata visibile.
-    if (gia && !voceAvversitaCorrisponde(lista, gia)) {
-      html += '<option value="' + esc(gia) + '">' + esc(gia) + '</option>';
+  const gia = String(campo.value || '').trim()
+    || String(campo.getAttribute('data-avversita') || '').trim();
+  if (campo.tagName === 'SELECT') {
+    if (campo.dataset.chiave !== chiave) {
+      let html = '<option value="">— da scegliere —</option>' + lista.map((voce) => (
+        '<option value="' + esc(voce.testo) + '">' + esc(voce.testo) + '</option>'
+      )).join('');
+      if (gia && !voceAvversitaCorrisponde(lista, gia)) {
+        html += '<option value="' + esc(gia) + '">' + esc(gia) + '</option>';
+      }
+      campo.innerHTML = html;
+      campo.dataset.chiave = chiave;
     }
-    select.innerHTML = html;
-    select.dataset.chiave = chiave;
+  } else {
+    const dl = datalistPerCampoAvversita(campo);
+    if (dl && campo.dataset.chiave !== chiave) {
+      dl.innerHTML = lista.map((voce) => (
+        '<option value="' + esc(voce.testo) + '"></option>'
+      )).join('');
+      campo.dataset.chiave = chiave;
+    }
+    campo.readOnly = false;
+    campo.disabled = false;
   }
-  if (!String(select.value || '').trim()) {
+  if (!String(campo.value || '').trim()) {
     const corrisponde = voceAvversitaCorrisponde(lista, gia);
-    if (corrisponde) select.value = corrisponde.testo;
-    else if (gia) select.value = gia;
-    else if (lista.length === 1) select.value = lista[0].testo;
-    else select.value = '';
+    if (corrisponde) campo.value = corrisponde.testo;
+    else if (gia) campo.value = gia;
+    else if (lista.length === 1) campo.value = lista[0].testo;
+    else campo.value = '';
   }
-  if (String(select.value || '').trim()) {
-    select.setAttribute('data-avversita', select.value);
+  if (String(campo.value || '').trim()) {
+    campo.setAttribute('data-avversita', campo.value);
   }
-  scriviSuggerimentoAvversita(select, lista);
+  scriviSuggerimentoAvversita(campo, lista);
 }
 
 /** Con la dose vuota mostra «In etichetta: …» dalla riga trovata dal controllo. */
@@ -261,7 +297,8 @@ export async function aggiornaSemaforoPianificazione(ctx = {}) {
   }
   scriviNotaDaContesto(ctx);
   const terreno = (ctx.terreni || []).find((t) => t && t.id === (elMiscela('terreno')?.value || ctx.terrenoId));
-  const ettari = terreno && terreno.superficie != null ? Number(terreno.superficie) : null;
+  const { superficieComeScarico } = await import('./quantita-come-scarico.js');
+  const ettari = superficieComeScarico(ctx.lavoro || null, terreno);
   const miscela = componiMiscelaDalForm(Number.isFinite(ettari) ? ettari : null, ctx.attrezzo || null);
   const anagrafica = Array.isArray(ctx.prodotti) ? ctx.prodotti : [];
   const anagraficaDi = (riga) => anagrafica.find((prodotto) => prodotto && riga && prodotto.id === riga.prodottoId) || null;
@@ -442,6 +479,11 @@ export function collegaSemaforoPianificazione(leggiContesto, opzioni = {}) {
   const suEvento = (evento) => {
     const id = evento && evento.target && evento.target.id;
     if (campiCheNonRicalcolano().has(id)) return;
+    if (tipoLavoroMostraProdotti(nomeTipoLavoro())) aggiornaAnteprimaMiscelaDalForm();
+    else {
+      const anteprima = elMiscela('anteprima');
+      if (anteprima) anteprima.textContent = '';
+    }
     programmaSemaforo(false);
   };
   form.addEventListener('input', suEvento);
@@ -451,4 +493,5 @@ export function collegaSemaforoPianificazione(leggiContesto, opzioni = {}) {
     if (!nodo || !nodo.closest) return;
     if (nodo.closest('#' + idMiscela('btnAggiungi') + ', .miscela-togli')) programmaSemaforo(false);
   });
+  aggiornaAnteprimaMiscelaDalForm();
 }

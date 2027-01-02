@@ -51,15 +51,23 @@ vi.mock('../modules/orticole/services/trattamenti-service.js', () => ({
   createTrattamentoFromLavoro: async () => null
 }));
 
+const rimuoviMovimentiTrattamento = vi.fn();
+
 vi.mock('../modules/magazzino/services/trattamento-scarico-magazzino-service.js', () => ({
-  syncScarichiMagazzinoTrattamento: (...args) => syncScarichiMagazzinoTrattamento(...args)
+  syncScarichiMagazzinoTrattamento: (...args) => syncScarichiMagazzinoTrattamento(...args),
+  rimuoviMovimentiTrattamento: (...args) => rimuoviMovimentiTrattamento(...args)
 }));
 
 vi.mock('../modules/magazzino/services/prodotti-service.js', () => ({
   getAllProdotti: (...args) => getAllProdotti(...args)
 }));
 
-import { scaricaMagazzinoSeTrattamentoChiuso } from '../core/services/lavoro-trattamento-scarico-chiusura.js';
+import {
+  scaricaMagazzinoSeTrattamentoChiuso,
+  scaricaMagazzinoSeAttivitaStandalone,
+  stornaScaricoMagazzinoSeAttivitaStandalone,
+  stornaScaricoMagazzinoSeLavoroRiaperto
+} from '../core/services/lavoro-trattamento-scarico-chiusura.js';
 
 const MISCELA = {
   prodotti: [{ prodottoId: 'p1', nome: 'Rame', dosePerEttaro: 2, unita: 'kg' }]
@@ -89,6 +97,8 @@ describe('scaricaMagazzinoSeTrattamentoChiuso', () => {
     vi.clearAllMocks();
     movimentiEsistenti.clear();
     movimentiEsistenti.add('mov-1');
+    movimentiEsistenti.add('mov-2');
+    movimentiEsistenti.add('mov-scheda');
     lavoroRiletto = null;
     hasModuleAccess.mockResolvedValue(true);
     updateDocument.mockResolvedValue(undefined);
@@ -100,7 +110,12 @@ describe('scaricaMagazzinoSeTrattamentoChiuso', () => {
       if (collection === 'lavori') return lavoroRiletto;
       return null;
     });
-    syncScarichiMagazzinoTrattamento.mockResolvedValue({ movimentoIds: ['mov-1'] });
+    syncScarichiMagazzinoTrattamento.mockImplementation(async (params) => {
+      const prodotti = Array.isArray(params && params.prodotti) ? params.prodotti : [];
+      const movimentoIds = prodotti.length > 1 ? ['mov-1', 'mov-2'] : ['mov-1'];
+      movimentoIds.forEach((id) => movimentiEsistenti.add(id));
+      return { movimentoIds };
+    });
     createVigneto.mockResolvedValue(null);
     getTerreno.mockResolvedValue(null);
     findVigneto.mockResolvedValue(null);
@@ -114,7 +129,13 @@ describe('scaricaMagazzinoSeTrattamentoChiuso', () => {
     expect(primo.skipped).toBe(false);
     expect(primo.eseguito).toBe(true);
     expect(syncScarichiMagazzinoTrattamento).toHaveBeenCalledTimes(1);
-    expect(updateDocument).toHaveBeenCalledTimes(1);
+    expect(updateDocument).toHaveBeenCalledTimes(2);
+    expect(updateDocument).toHaveBeenCalledWith(
+      'lavori',
+      'lav-1',
+      expect.objectContaining({ magazzinoMovimentoIds: ['mov-1'] }),
+      'tenant-faenza'
+    );
 
     findVigneto.mockResolvedValue(trattamentoVigneto([{ prodottoId: 'p1', quantita: 2 }], ['mov-1']));
     const secondo = await scaricaMagazzinoSeTrattamentoChiuso({ id: 'lav-1' });
@@ -189,7 +210,7 @@ describe('scaricaMagazzinoSeTrattamentoChiuso', () => {
     });
     expect(esito.eseguito).toBe(false);
     expect(esito.skipped).toBe(true);
-    expect(esito.motivo).toBeTruthy();
+    expect(esito.motivo).toBe('nessun-prodotto-previsto');
     expect(syncScarichiMagazzinoTrattamento).not.toHaveBeenCalled();
   });
 
@@ -447,7 +468,7 @@ describe('scaricaMagazzinoSeTrattamentoChiuso', () => {
     });
     syncScarichiMagazzinoTrattamento
       .mockResolvedValueOnce({ movimentoIds: ['mov-scheda'] })
-      .mockResolvedValueOnce({ movimentoIds: ['mov-1'] });
+      .mockResolvedValueOnce({ movimentoIds: ['mov-1', 'mov-2'] });
 
     const lavoro = {
       id: 'lav-16',
@@ -461,15 +482,17 @@ describe('scaricaMagazzinoSeTrattamentoChiuso', () => {
     expect(primo.eseguito).toBe(true);
     expect(primo.skipped).toBe(false);
     expect(syncScarichiMagazzinoTrattamento).toHaveBeenCalledTimes(2);
-    expect(syncScarichiMagazzinoTrattamento.mock.calls[1][0].modulo).toBe('lavoro');
+    expect(syncScarichiMagazzinoTrattamento.mock.calls[0][0].modulo).toBe('vigneto');
+    expect(syncScarichiMagazzinoTrattamento.mock.calls[1][0].modulo).toBe('vigneto');
     expect(updateDocument).toHaveBeenCalledWith(
       'lavori',
       'lav-16',
-      { magazzinoMovimentoIds: ['mov-1'] },
+      { magazzinoMovimentoIds: ['mov-1', 'mov-2'] },
       'tenant-faenza'
     );
 
-    lavoroRiletto = { id: 'lav-16', magazzinoMovimentoIds: ['mov-1'] };
+    movimentiEsistenti.add('mov-2');
+    lavoroRiletto = { id: 'lav-16', magazzinoMovimentoIds: ['mov-1', 'mov-2'] };
     const secondo = await scaricaMagazzinoSeTrattamentoChiuso(lavoro);
     expect(secondo.skipped).toBe(true);
     expect(secondo.motivo).toBe('gia-scaricato');
@@ -500,9 +523,15 @@ describe('scaricaMagazzinoSeTrattamentoChiuso', () => {
       }
     });
 
-    expect(esito.skipped).toBe(true);
-    expect(esito.motivo).toBe('gia-scaricato');
+    expect(esito.eseguito).toBe(true);
+    expect(esito.skipped).toBe(false);
     expect(syncScarichiMagazzinoTrattamento).toHaveBeenCalledTimes(1);
+    expect(updateDocument).toHaveBeenCalledWith(
+      'lavori',
+      'lav-17',
+      { magazzinoMovimentoIds: ['mov-scheda'] },
+      'tenant-faenza'
+    );
   });
 
   it('ID movimento orfani sul lavoro non bloccano con un falso già scaricato', async () => {
@@ -545,5 +574,129 @@ describe('scaricaMagazzinoSeTrattamentoChiuso', () => {
     expect(esito.eseguito).toBe(true);
     expect(esito.skipped).toBe(false);
     expect(syncScarichiMagazzinoTrattamento).toHaveBeenCalledTimes(1);
+  });
+
+  it('fertirrigazione, semina e tipo creato in azienda con prodotti scaricano il magazzino', async () => {
+    const casi = [
+      { id: 'lav-fert', tipoLavoro: 'Fertirrigazione' },
+      { id: 'lav-sem', tipoLavoro: 'Semina mais' },
+      { id: 'lav-custom', tipoLavoro: 'Passaggio speciale azienda' }
+    ];
+    for (const caso of casi) {
+      vi.clearAllMocks();
+      hasModuleAccess.mockResolvedValue(true);
+      updateDocument.mockResolvedValue(undefined);
+      getCollectionData.mockResolvedValue([]);
+      getDocumentData.mockImplementation(async (collection, id) => {
+        if (collection === 'movimentiMagazzino') {
+          return movimentiEsistenti.has(id) ? { id, tipo: 'uscita' } : null;
+        }
+        return null;
+      });
+      syncScarichiMagazzinoTrattamento.mockResolvedValue({ movimentoIds: ['mov-1'] });
+      createVigneto.mockResolvedValue(null);
+      getTerreno.mockResolvedValue(null);
+      findVigneto.mockResolvedValue(null);
+      getAllProdotti.mockResolvedValue([]);
+
+      const esito = await scaricaMagazzinoSeTrattamentoChiuso({
+        id: caso.id,
+        tipoLavoro: caso.tipoLavoro,
+        terrenoId: 't-faenza',
+        superficieTotaleLavorata: 1.63,
+        miscelaPrevista: MISCELA
+      });
+      expect(esito.eseguito).toBe(true);
+      expect(syncScarichiMagazzinoTrattamento).toHaveBeenCalledTimes(1);
+    }
+  });
+});
+
+describe('scarico e storno attività standalone del Diario', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    movimentiEsistenti.clear();
+    movimentiEsistenti.add('mov-att-1');
+    lavoroRiletto = null;
+    hasModuleAccess.mockResolvedValue(true);
+    updateDocument.mockResolvedValue(undefined);
+    getCollectionData.mockResolvedValue([]);
+    getDocumentData.mockImplementation(async (collection, id) => {
+      if (collection === 'movimentiMagazzino') {
+        return movimentiEsistenti.has(id) ? { id, tipo: 'uscita' } : null;
+      }
+      if (collection === 'attivita') return lavoroRiletto;
+      return null;
+    });
+    movimentiEsistenti.add('mov-att-1');
+    syncScarichiMagazzinoTrattamento.mockResolvedValue({ movimentoIds: ['mov-att-1'] });
+    rimuoviMovimentiTrattamento.mockResolvedValue(undefined);
+    getAllProdotti.mockResolvedValue([]);
+  });
+
+  it('scarica una sola volta un’attività senza lavoro collegato con prodotti in miscela', async () => {
+    const attivita = {
+      id: 'att-1',
+      tipoLavoro: 'Concimazione minerale',
+      terrenoId: 't1',
+      superficie: 2,
+      miscelaPrevista: MISCELA
+    };
+    const primo = await scaricaMagazzinoSeAttivitaStandalone(attivita, { attivitaId: 'att-1' });
+    expect(primo.eseguito).toBe(true);
+    expect(syncScarichiMagazzinoTrattamento).toHaveBeenCalledTimes(1);
+    expect(syncScarichiMagazzinoTrattamento.mock.calls[0][0].modulo).toBe('attivita');
+    expect(updateDocument).toHaveBeenCalledWith(
+      'attivita',
+      'att-1',
+      expect.objectContaining({ magazzinoMovimentoIds: ['mov-att-1'] }),
+      'tenant-faenza'
+    );
+
+    lavoroRiletto = { ...attivita, magazzinoMovimentoIds: ['mov-att-1'] };
+    const secondo = await scaricaMagazzinoSeAttivitaStandalone(attivita, { attivitaId: 'att-1' });
+    expect(secondo.skipped).toBe(true);
+    expect(secondo.motivo).toBe('gia-scaricato');
+    expect(syncScarichiMagazzinoTrattamento).toHaveBeenCalledTimes(1);
+  });
+
+  it('non scarica un’attività collegata a un lavoro', async () => {
+    const esito = await scaricaMagazzinoSeAttivitaStandalone({
+      id: 'att-2',
+      lavoroId: 'lav-1',
+      miscelaPrevista: MISCELA
+    }, { attivitaId: 'att-2' });
+    expect(esito.skipped).toBe(true);
+    expect(syncScarichiMagazzinoTrattamento).not.toHaveBeenCalled();
+  });
+
+  it('storna i movimenti dell’attività standalone e azzera i riferimenti', async () => {
+    lavoroRiletto = {
+      id: 'att-3',
+      magazzinoMovimentoIds: ['mov-att-1']
+    };
+    const esito = await stornaScaricoMagazzinoSeAttivitaStandalone('att-3', lavoroRiletto);
+    expect(esito.stornati).toBe(1);
+    expect(updateDocument).toHaveBeenCalledWith(
+      'attivita',
+      'att-3',
+      expect.objectContaining({ magazzinoMovimentoIds: [] }),
+      'tenant-faenza'
+    );
+  });
+
+  it('alla riapertura del lavoro storna anche i movimenti scritti sul documento lavoro', async () => {
+    getDocumentData.mockImplementation(async (collection, id) => {
+      if (collection === 'lavori') {
+        return { id, magazzinoMovimentoIds: ['mov-1'] };
+      }
+      if (collection === 'movimentiMagazzino') return { id, tipo: 'uscita' };
+      return null;
+    });
+    const esito = await stornaScaricoMagazzinoSeLavoroRiaperto('lav-1', {
+      id: 'lav-1',
+      magazzinoMovimentoIds: ['mov-1']
+    });
+    expect(esito.stornati).toBeGreaterThan(0);
   });
 });

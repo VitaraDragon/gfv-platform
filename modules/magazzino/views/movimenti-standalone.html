@@ -112,7 +112,7 @@
             </div>
             <div class="header-actions">
                 <button class="btn btn-primary" id="btn-nuovo-movimento">➕ Nuovo Movimento</button>
-                <a id="link-dashboard-sezione" href="magazzino-home-standalone.html" class="btn btn-secondary">← Dashboard</a>
+                <a id="link-dashboard-sezione" href="magazzino-home-standalone.html" class="btn btn-secondary">← Home</a>
                 <script src="../js/dashboard-sezione-link.js"></script>
             </div>
         </div>
@@ -249,10 +249,14 @@
         import { richiediModulo } from '../../../core/js/module-page-guard.js';
 import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-it.js';
         import { suggestMovPrezzoInDom } from '../../../core/js/movimento-prezzo-catalogo.js';
-        import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, getDoc, doc, addDoc, updateDoc, deleteDoc, query, orderBy, where, serverTimestamp, Timestamp, increment } from '../../../core/services/firebase-service.js';
+        import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, getDoc, doc, query, orderBy, where } from '../../../core/services/firebase-service.js';
         import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
         import { escapeHtml, showAlert } from '../../../core/js/gfv-page-utils.js';
-        import { formatQuantita } from '../../../shared/js/formato-quantita.js';
+        import { formatQuantita, formattaQuantitaIt } from '../../../shared/js/formato-quantita.js';
+        import { createMovimento, setMovimentoConId, deleteMovimento } from '../services/movimenti-service.js';
+        import { pulisciNoteDaIdTecnici } from '../../../shared/js/note-agricole.js';
+        import { getAllMacchine } from '../../parco-macchine/services/macchine-service.js';
+        import { macchinaSelezionabile, suffissoMacchinaNonSelezionabile } from '../../../core/js/macchina-selezionabile.js';
         import { hasModuleAccessFromTenant } from '../../../core/utils/module-access-resolver.js';
         import { MovimentoMagazzino } from '../models/MovimentoMagazzino.js';
         import { getCurrentTenantId, setCurrentTenantId } from '../../../core/services/tenant-service.js';
@@ -260,6 +264,7 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
         import * as CarburanteMovimento from '../lib/carburante-movimento.js';
         import { etichettaAttivitaMovimento, etichettaLavoroMovimento } from '../../../shared/js/magazzino-etichette.js';
         import { isMovimentoPrezzoInAttesa } from '../../../core/js/tony/document-register.js';
+        import { formatPrezzoCell, formatPrezzoTotaleCell } from '../lib/movimento-prezzo-celle.js';
 
         window.GFVCarburanteMovimento = CarburanteMovimento;
 
@@ -282,6 +287,8 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
         let mezziPieno = [];
         let hasParcoMacchine = false;
         let editingMovimentoId = null;
+        let noteOriginaliModifica = '';
+        let noteMostrateModifica = '';
         let fuelFormOpened = false;
         /** @type {Set<string>} */
         const selectedMovimentoIds = new Set();
@@ -292,17 +299,8 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
             return s || '-';
         }
 
-        function formatPrezzoCell(prezzo) {
-            if (prezzo === undefined || prezzo === null || prezzo === '') return '-';
-            const n = Number(prezzo);
-            return Number.isFinite(n) ? n.toFixed(2) : '-';
-        }
-
-        function formatPrezzoTotaleCell(prezzo, quantita) {
-            const pu = Number(prezzo);
-            const q = Number(quantita);
-            if (!Number.isFinite(pu) || !Number.isFinite(q)) return '-';
-            return (pu * q).toFixed(2);
+        function prodottoAnagMovimento(prodottoId) {
+            return prodotti.find(function (p) { return p.id === prodottoId; }) || null;
         }
 
         onAuthStateChanged(auth, async (user) => {
@@ -316,7 +314,7 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
                 const ruoli = userData.ruoli || [];
                 const isManager = ruoli.some(r => ((r || '').toLowerCase()).includes('manager') || ((r || '').toLowerCase()).includes('amministratore'));
                 if (!isManager) {
-                    showAlert('Solo Manager o Amministratore.', 'error');
+                    showAlert('Solo Titolare o Amministratore.', 'error');
                     setTimeout(() => { window.location.href = '../../../core/dashboard-standalone.html'; }, 2000);
                     return;
                 }
@@ -471,7 +469,13 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
             const opts = mezziPieno.map(function (m) {
                 const tipo = String(m.tipoMacchina || m.tipo || '').toLowerCase();
                 const extra = tipo && tipo !== 'trattore' ? ' (' + tipo + ')' : '';
-                return `<option value="${m.id}">${escapeHtml(m.nome || m.id)}${extra}</option>`;
+                const isCurrent = prev && String(m.id) === String(prev);
+                const sel = macchinaSelezionabile(m, {
+                    contesto: 'nuovo-lavoro',
+                    giaAssegnataAlLavoro: !!isCurrent
+                });
+                const disabled = !isCurrent && !sel.ok ? ' disabled' : '';
+                return `<option value="${m.id}"${disabled}>${escapeHtml(m.nome || m.id)}${extra}${suffissoMacchinaNonSelezionabile(sel)}</option>`;
             }).join('');
             sel.innerHTML = '<option value="">Seleziona mezzo</option>' + opts;
             const prefer = prev || fromQuery;
@@ -492,10 +496,9 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
                 return;
             }
             try {
-                const snapshot = await getDocs(collection(db, 'tenants', currentTenantId, 'macchine'));
+                const lista = await getAllMacchine({ orderBy: 'nome', orderDirection: 'asc' });
                 mezziPieno = [];
-                snapshot.forEach(function (d) {
-                    const row = Object.assign({ id: d.id }, d.data());
+                (lista || []).forEach(function (row) {
                     if (isMezzoRifornibile(row)) mezziPieno.push(row);
                 });
                 mezziPieno.sort(function (a, b) {
@@ -884,11 +887,11 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
                                 <td>${escapeHtml(formatQuantita(m.quantita, getProdottoUnita(m.prodottoId) || '', '-'))}</td>
                                 ${showMezzo ? `<td>${escapeHtml(getMacchinaNome(m.macchinaId))}</td>` : ''}
                                 <td>${escapeHtml((m.confezione || '').substring(0, 25))}${(m.confezione || '').length > 25 ? '...' : ''}</td>
-                                <td>${formatPrezzoCell(m.prezzoUnitario)}</td>
-                                <td>${formatPrezzoTotaleCell(m.prezzoUnitario, m.quantita)}</td>
+                                <td>${formatPrezzoCell(m.prezzoUnitario, prodottoAnagMovimento(m.prodottoId))}</td>
+                                <td>${formatPrezzoTotaleCell(m.prezzoUnitario, m.quantita, prodottoAnagMovimento(m.prodottoId))}</td>
                                 <td>${escapeHtml(getLavoroNome(m.lavoroId))}</td>
                                 <td>${escapeHtml(getAttivitaLabel(m.attivitaId))}</td>
-                                <td>${escapeHtml((m.note || '').substring(0, 30))}${(m.note || '').length > 30 ? '...' : ''}</td>
+                                <td>${escapeHtml((pulisciNoteDaIdTecnici(m.note) || '').substring(0, 30))}${(pulisciNoteDaIdTecnici(m.note) || '').length > 30 ? '...' : ''}</td>
                                 <td class="action-buttons">
                                     ${(m.documentoAcquisitoId || m.documentoFatturaId)
                                         ? `<a class="btn btn-secondary btn-sm" href="documenti-acquisiti-standalone.html?id=${encodeURIComponent(m.documentoAcquisitoId || m.documentoFatturaId)}" title="Apri originale in Archivio documenti">Documento</a>`
@@ -980,7 +983,9 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
             const pu = m.prezzoUnitario;
             document.getElementById('mov-prezzo').value =
                 pu !== undefined && pu !== null && pu !== '' && Number.isFinite(Number(pu)) ? String(pu) : '';
-            document.getElementById('mov-note').value = m.note || '';
+            noteOriginaliModifica = m.note || '';
+            noteMostrateModifica = pulisciNoteDaIdTecnici(m.note) || '';
+            document.getElementById('mov-note').value = noteMostrateModifica;
             document.getElementById('mov-lavoro').value = m.lavoroId || '';
             document.getElementById('mov-attivita').value = m.attivitaId || '';
             document.getElementById('mov-origine-carburante').value = m.origineCarburante || '';
@@ -993,16 +998,6 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
             document.getElementById('movimento-modal').classList.add('active');
         };
 
-        async function applyGiacenzaDelta(prodottoId, delta) {
-            if (!prodottoId) return;
-            const n = Number(delta);
-            if (!Number.isFinite(n) || n === 0) return;
-            const prodRef = doc(db, 'tenants', currentTenantId, 'prodotti', prodottoId);
-            const prodSnap = await getDoc(prodRef);
-            if (!prodSnap.exists()) return;
-            await updateDoc(prodRef, { giacenza: increment(n), updatedAt: serverTimestamp() });
-        }
-
         /**
          * @param {string} movimentoId
          * @returns {Promise<{ ok: boolean, reason?: string }>}
@@ -1010,12 +1005,12 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
         async function tryDeleteMovimentoById(movimentoId) {
             const mov = movimenti.find(m => m.id === movimentoId);
             if (!mov) return { ok: false, reason: 'non trovato' };
+            if (getCurrentTenantId() !== currentTenantId) setCurrentTenantId(currentTenantId);
             if (mov.prodottoId) {
                 // Servizio condiviso: ripristina la giacenza e, per uno scarico da trattamento, aggiorna il trattamento.
-                if (getCurrentTenantId() !== currentTenantId) setCurrentTenantId(currentTenantId);
                 await eliminaMovimentoConStornoTrattamento(mov);
             } else {
-                await deleteDoc(doc(db, 'tenants', currentTenantId, 'movimentiMagazzino', movimentoId));
+                await deleteMovimento(movimentoId);
             }
             selectedMovimentoIds.delete(movimentoId);
             return { ok: true };
@@ -1104,6 +1099,8 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
 
         function openModal() {
             editingMovimentoId = null;
+            noteOriginaliModifica = '';
+            noteMostrateModifica = '';
             const q = fuelQuery();
             const titolo = q.origineForm === 'pieno'
                 ? 'Pieno mezzo'
@@ -1138,7 +1135,10 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
             const quantita = parseFloat(document.getElementById('mov-quantita').value);
             const prezzoUnitario = document.getElementById('mov-prezzo').value ? parseFloat(document.getElementById('mov-prezzo').value) : null;
             const confezione = (document.getElementById('mov-confezione').value || '').trim();
-            const note = (document.getElementById('mov-note').value || '').trim();
+            const noteCampo = (document.getElementById('mov-note').value || '').trim();
+            const note = (editingMovimentoId && noteCampo === String(noteMostrateModifica || '').trim())
+                ? String(noteOriginaliModifica || '').trim()
+                : noteCampo;
             const lavoroId = (document.getElementById('mov-lavoro').value || '').trim() || null;
             const attivitaId = (document.getElementById('mov-attivita').value || '').trim() || null;
             const origineRaw = (document.getElementById('mov-origine-carburante').value || '').trim() || null;
@@ -1173,9 +1173,10 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
                 return;
             }
             try {
-                const movimentoData = {
+                if (getCurrentTenantId() !== currentTenantId) setCurrentTenantId(currentTenantId);
+                const payloadServizio = {
                     prodottoId,
-                    data: Timestamp.fromDate(new Date(dataVal)),
+                    data: new Date(dataVal),
                     tipo,
                     quantita,
                     prezzoUnitario: tipo === 'entrata' ? prezzoUnitario : null,
@@ -1185,29 +1186,30 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
                     attivitaId,
                     macchinaId: modello.macchinaId,
                     origineCarburante: modello.origineCarburante,
-                    userId: auth.currentUser?.uid || null,
-                    updatedAt: serverTimestamp()
+                    userId: auth.currentUser?.uid || null
                 };
-
+                let esitoMovimento;
                 if (editingMovimentoId) {
-                    const movRef = doc(db, 'tenants', currentTenantId, 'movimentiMagazzino', editingMovimentoId);
-                    const movOld = movimenti.find(x => x.id === editingMovimentoId);
-                    const deltaOld = movOld.tipo === 'entrata' ? -movOld.quantita : movOld.quantita;
-                    const deltaNew = tipo === 'entrata' ? quantita : -quantita;
-
-                    await applyGiacenzaDelta(movOld.prodottoId, deltaOld);
-                    await applyGiacenzaDelta(prodottoId, deltaNew);
-                    await updateDoc(movRef, movimentoData);
-                    showAlert('Movimento aggiornato.', 'success');
+                    esitoMovimento = await setMovimentoConId(editingMovimentoId, payloadServizio);
                 } else {
-                    movimentoData.createdAt = serverTimestamp();
-                    await addDoc(collection(db, 'tenants', currentTenantId, 'movimentiMagazzino'), movimentoData);
-                    await applyGiacenzaDelta(prodottoId, tipo === 'entrata' ? quantita : -quantita);
-                    showAlert('Movimento registrato.', 'success');
+                    esitoMovimento = await createMovimento(payloadServizio);
+                }
+                const giacenzaDopo = esitoMovimento && esitoMovimento.giacenza;
+                if (giacenzaDopo != null && Number(giacenzaDopo) < 0) {
+                    const qta = formattaQuantitaIt(giacenzaDopo);
+                    showAlert(
+                        (editingMovimentoId ? 'Movimento aggiornato.' : 'Movimento registrato.')
+                            + ' Attenzione: in magazzino restano ' + qta + '. La giacenza è sotto zero.',
+                        'warning'
+                    );
+                } else {
+                    showAlert(editingMovimentoId ? 'Movimento aggiornato.' : 'Movimento registrato.', 'success');
                 }
 
                 closeModal();
                 editingMovimentoId = null;
+                noteOriginaliModifica = '';
+                noteMostrateModifica = '';
                 await loadProdotti();
                 await loadMovimenti();
             } catch (err) {
@@ -1217,7 +1219,7 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
     </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

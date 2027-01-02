@@ -6,7 +6,8 @@
 
 import { formatDateLikeToItalianLongWeekday, dateLikeToLocalCalendarIso } from '../../js/date-format-it.js';
 import { withDemoPrivacyMapOptions } from '../../js/demo-map-privacy.js';
-import { computeWorkedAreaHa } from '../../services/zone-lavorate-area.js?v=2026-10-20a';
+import { computeWorkedAreaHa } from '../../services/zone-lavorate-area.js';
+import { ensureGoogleMapsReady } from '../../../shared/js/google-maps-ready.js';
 
 let terrenoCoordsUnione = null;
 
@@ -23,7 +24,7 @@ function superficieUnioneHa(zone, terrenoCoords) {
 
 function formatEttari(value) {
     if (value == null || Number.isNaN(Number(value))) return '—';
-    return Number(value).toFixed(2);
+    return Number(value).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 // ============================================
@@ -55,42 +56,13 @@ export function ensureGoogleMapsLoaded() {
         && window.ensureGoogleMapsLoaded !== ensureGoogleMapsLoaded) {
         return window.ensureGoogleMapsLoaded();
     }
-    if (typeof google !== 'undefined' && google.maps) {
-        return Promise.resolve();
-    }
     if (mapsLoadPromise) return mapsLoadPromise;
-
-    mapsLoadPromise = new Promise(function (resolve, reject) {
-        const existing = typeof document !== 'undefined'
-            ? document.querySelector('script[src*="maps.googleapis.com"]')
-            : null;
-        if (existing) {
-            const started = Date.now();
-            const timer = setInterval(function () {
-                if (typeof google !== 'undefined' && google.maps) {
-                    clearInterval(timer);
-                    resolve();
-                } else if (Date.now() - started > 15000) {
-                    clearInterval(timer);
-                    reject(new Error('Google Maps timeout'));
-                }
-            }, 50);
-            return;
-        }
-
-        if (typeof window !== 'undefined') {
-            window.initGoogleMaps = function () { resolve(); };
-        }
-        const apiKey = (typeof window !== 'undefined' && window.GOOGLE_MAPS_API_KEY)
-            || 'AIzaSyDno2cpcMHfs_FqhD4-hi_esj6pBixyJBk';
-        const script = document.createElement('script');
-        script.src = 'https://maps.googleapis.com/maps/api/js?key=' + apiKey + '&libraries=geometry&callback=initGoogleMaps';
-        script.async = true;
-        script.defer = true;
-        script.onerror = function () {
-            reject(new Error('Google Maps load failed'));
-        };
-        document.head.appendChild(script);
+    const apiKey = (typeof window !== 'undefined' && window.GOOGLE_MAPS_API_KEY)
+        || 'AIzaSyDno2cpcMHfs_FqhD4-hi_esj6pBixyJBk';
+    mapsLoadPromise = ensureGoogleMapsReady({
+        libraries: ['maps', 'geometry'],
+        timeoutMs: 15000,
+        apiKey
     });
     return mapsLoadPromise;
 }
@@ -411,7 +383,7 @@ export function aggiornaListaZone(zone, state) {
                     return `
                         <div class="zone-item" style="margin-left: 10px; margin-bottom: 5px;">
                             <div class="zone-info">
-                                <div class="zone-surface" style="font-weight: 500;">${(zona.superficieHa || 0).toFixed(2)} ha</div>
+                                <div class="zone-surface" style="font-weight: 500;">${Number(zona.superficieHa || 0).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ha</div>
                             </div>
                         </div>
                     `;

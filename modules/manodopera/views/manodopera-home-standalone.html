@@ -139,7 +139,7 @@
                 <p>Lavori, squadre e ore</p>
             </div>
             <div class="header-actions">
-                <a href="../../../core/dashboard-standalone.html" class="btn btn-secondary">← Dashboard Principale</a>
+                <a href="../../../core/dashboard-standalone.html" class="btn btn-secondary">← Home</a>
             </div>
         </div>
 
@@ -323,7 +323,7 @@
                     (userData.tenantMemberships && Object.keys(userData.tenantMemberships || {})[0]);
 
                 if (!isManagerOrAdmin(userData.ruoli)) {
-                    showAlert('Solo Manager o Amministratore possono accedere a Manodopera.', 'error');
+                    showAlert('Solo Titolare o Amministratore possono accedere a Manodopera.', 'error');
                     setTimeout(() => { window.location.href = '../../../core/dashboard-standalone.html'; }, 2000);
                     return;
                 }
@@ -410,7 +410,7 @@
     </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

@@ -11,6 +11,7 @@
  */
 
 import { isGuastoAttivo, isGuastoChiuso } from './guasto-stati.js';
+import { mappaPadriConRipresa } from './lavoro-ripresa-criteri.js';
 
 /** Marcatore testabile: la pagina lo sostituisce con deleteField(). */
 export const AZZERA_CAMPO = Object.freeze({ __delete: true });
@@ -189,11 +190,21 @@ export function testoToastRipresa(nomeLavoro, esito = {}) {
 
 /**
  * Pulsante di sicurezza sul guasto già risolto, finché il lavoro è sospeso da guasto.
+ * Sparisce se il lavoro non è più sospeso o se ha già una ripresa collegata.
+ * @param {object|null|undefined} guasto
+ * @param {object|null|undefined} lavoro
+ * @param {Array<object>|null|undefined} [allLavoriList]
  */
-export function mostraRiprendiLavoro(guasto, lavoro) {
+export function mostraRiprendiLavoro(guasto, lavoro, allLavoriList) {
   if (!guasto || !testo(guasto.lavoroId)) return false;
   if (!isGuastoChiuso(guasto.stato)) return false;
-  return lavoroSospesoDaGuasto(lavoro);
+  if (!lavoroSospesoDaGuasto(lavoro)) return false;
+  const lavoroId = testo(lavoro && (lavoro.id || lavoro.lavoroId) || guasto.lavoroId);
+  if (lavoroId && Array.isArray(allLavoriList) && mappaPadriConRipresa(allLavoriList).has(lavoroId)) {
+    return false;
+  }
+  if (lavoro && (lavoro.ripresaLavoroId || lavoro.haRipresaCollegata === true)) return false;
+  return true;
 }
 
 /**

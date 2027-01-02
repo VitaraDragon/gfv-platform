@@ -6,6 +6,7 @@
 
 import { query, where, doc, getDoc } from '../services/firebase-service.js';
 import { resolveEffectiveModules } from '../utils/module-access-resolver.js';
+import { formattaEttariIt } from '../../shared/js/formato-quantita.js';
 import { isGuastoAttivo } from '../services/guasto-stati.js';
 import { isTipoFlotta } from '../../modules/parco-macchine/lib/macchine-tipo-utils.js';
 import {
@@ -21,13 +22,15 @@ import {
     comunicazioneRiferisceLavoroInesistente
 } from '../services/lavoro-delete-cascade.js';
 import { nomeTerrenoPerStorico, isTerrenoArchiviato } from '../../shared/js/terreno-archivio.js';
+import { pulisciNoteDaIdTecnici } from '../../shared/js/note-agricole.js';
+import { isProdottoSottoScortaONegativo } from '../../shared/js/prodotto-sotto-scorta.js';
 import {
     fetchLavoriDocumentsForFieldUser,
     isLavoroVisibileOperaioCampo,
     parseLavoroDataInizio,
     resolveCaposquadraIdsForOperaio,
     resolveSegnaturaOreRoleFlags
-} from '../services/manodopera-lavori-scope.js?v=2026-10-17b';
+} from '../services/manodopera-lavori-scope.js';
 import {
     formatDateLikeToItalianLongLocal,
     formatDateLikeToItalianLongWeekday
@@ -35,8 +38,9 @@ import {
 import {
     ETICHETTA_COMPLETATO_SENZA_ZONE,
     lavoroCompletatoSenzaZone
-} from './lavoro-progresso-display.js?v=2026-10-20a';
+} from './lavoro-progresso-display.js';
 import { contaOreManagerDaValidareSuLavoro, isOraDelCaposquadraSuLavoroSquadra } from '../services/manodopera-ore-validazione-scope.js';
+import { formattaQuantitaIt } from '../../shared/js/formato-quantita.js';
 import {
     formatTracciaOra,
     chiValidaOra,
@@ -46,6 +50,13 @@ import {
 // ============================================
 // UTILITY FUNCTIONS
 // ============================================
+
+function htmlAnteprimaNotaLavoro(note, escapeHtml) {
+    const testo = pulisciNoteDaIdTecnici(note);
+    if (!testo) return '';
+    const corto = testo.length > 90 ? testo.slice(0, 87) + '…' : testo;
+    return `<div class="recent-item-note" style="white-space: pre-line; font-size: 12px; color: #555; margin-top: 4px;"><strong>Note del lavoro:</strong> ${escapeHtml(corto)}</div>`;
+}
 
 /**
  * Calcola alert scadenza affitto
@@ -724,7 +735,7 @@ export async function loadManagerManodoperaStats(dependencies) {
         if (statOre) statOre.textContent = oreFormatted;
         
         // Formatta superficie (in ettari, 2 decimali)
-        if (statSuperficie) statSuperficie.textContent = superficieLavorata.toFixed(2);
+        if (statSuperficie) statSuperficie.textContent = formattaEttariIt(superficieLavorata);
         if (statSquadre) statSquadre.textContent = squadreAttive;
         if (statOperai) statOperai.textContent = operaiOnline;
         
@@ -767,7 +778,7 @@ export async function countOreDaValidareFromLavoriDocs(tenantId, lavoriDocs, dep
 
     const counts = await Promise.all(
         docs.map(async (lavoroDoc) => {
-            const lavoroData = lavoroDoc.data();
+            const lavoroData = typeof lavoroDoc.data === 'function' ? lavoroDoc.data() : lavoroDoc;
             const lavoroId = lavoroDoc.id;
             try {
                 const oreRef = collection(db, `tenants/${tenantId}/lavori/${lavoroId}/oreOperai`);
@@ -907,7 +918,7 @@ export async function loadRecentLavoriManagerManodopera(dependencies) {
                 <div style="margin-top: 8px;">
                     <div style="background: #e0e0e0; border-radius: 4px; height: 20px; overflow: hidden; position: relative;">
                         <div style="background: ${stato === 'completato' ? '#4CAF50' : '#2E8B57'}; height: 100%; width: ${Math.min(percentuale, 100)}%; display: flex; align-items: center; justify-content: center; color: white; font-size: 11px; font-weight: 600; transition: width 0.3s;">
-                            ${percentuale}%
+                            ${formattaQuantitaIt(percentuale, 1) || '0'}%
                         </div>
                     </div>
                 </div>
@@ -1119,7 +1130,7 @@ export async function loadRecentLavori(dependencies) {
                 <div style="margin-top: 8px;">
                     <div style="background: #e0e0e0; border-radius: 4px; height: 20px; overflow: hidden; position: relative;">
                         <div style="background: ${stato === 'completato' ? '#4CAF50' : '#2E8B57'}; height: 100%; width: ${Math.min(percentuale, 100)}%; display: flex; align-items: center; justify-content: center; color: white; font-size: 11px; font-weight: 600; transition: width 0.3s;">
-                            ${percentuale}%
+                            ${formattaQuantitaIt(percentuale, 1) || '0'}%
                         </div>
                     </div>
                 </div>
@@ -1279,7 +1290,8 @@ export async function loadRecentLavoriCaposquadra(userData, dependencies) {
                 id: doc.id,
                 nome: lavoro.nome || 'Senza nome',
                 stato: lavoro.stato || 'assegnato',
-                createdAt: lavoro.createdAt || lavoro.creatoIl
+                createdAt: lavoro.createdAt || lavoro.creatoIl,
+                note: lavoro.note || ''
             });
         });
         
@@ -1321,6 +1333,7 @@ export async function loadRecentLavoriCaposquadra(userData, dependencies) {
                     <div>
                         <div class="recent-item-title">${escapeHtml(lavoro.nome)}</div>
                         <div class="recent-item-meta">${statoLabel}</div>
+                        ${htmlAnteprimaNotaLavoro(lavoro.note, escapeHtml)}
                     </div>
                 </li>
             `;
@@ -1521,7 +1534,7 @@ export async function loadLavoriOggiOperaio(userData, dependencies) {
         if (lavoriOggi.length === 0) {
             let message = 'Nessun lavoro assegnato per oggi';
             if (!caposquadraId && lavoriOggi.length === 0) {
-                message = 'Nessun lavoro assegnato. Contatta il manager per essere assegnato a una squadra o per ricevere lavori autonomi.';
+                message = 'Nessun lavoro assegnato. Contatta il titolare per essere assegnato a una squadra o per ricevere lavori autonomi.';
             }
             
             container.innerHTML = `
@@ -1564,7 +1577,7 @@ export async function loadLavoriOggiOperaio(userData, dependencies) {
                     </div>
                 `
                 : lavoro.stato === 'completato_da_approvare'
-                ? '<div style="margin-top: 8px; color: #ffc107; font-size: 12px;">⏳ In attesa approvazione Manager</div>'
+                ? '<div style="margin-top: 8px; color: #ffc107; font-size: 12px;">⏳ In attesa approvazione Titolare</div>'
                 : lavoro.stato === 'completato'
                 ? '<div style="margin-top: 8px; color: #4CAF50; font-size: 12px;">✅ Completato</div>'
                 : '';
@@ -1579,6 +1592,7 @@ export async function loadLavoriOggiOperaio(userData, dependencies) {
                         <div class="recent-item-description">
                             ${escapeHtml(lavoro.terreno || 'Terreno non specificato')} • ${dataFormatted} • ${statoLabel}
                         </div>
+                        ${htmlAnteprimaNotaLavoro(lavoro.note, escapeHtml)}
                         ${checkboxCompletato}
                     </div>
                 </li>
@@ -2134,10 +2148,7 @@ export async function loadMagazzinoSottoScortaCount(dependencies, tenantIdOverri
         snapshot.forEach((d) => {
             const data = d.data();
             if (data.attivo === false) return;
-            const scortaMinima = data.scortaMinima != null ? parseFloat(data.scortaMinima) : 0;
-            if (scortaMinima <= 0) return;
-            const giacenza = data.giacenza != null ? parseFloat(data.giacenza) : 0;
-            if (giacenza < scortaMinima) count++;
+            if (isProdottoSottoScortaONegativo(data)) count++;
         });
         return count;
     } catch (err) {

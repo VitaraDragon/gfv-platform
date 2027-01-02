@@ -9,6 +9,7 @@ import {
   MESSAGGIO_CONFERMA_DIVIDI
 } from '../services/terreno-dividi.js';
 import { dividiTerreno } from '../services/terreni-service.js';
+import { formatDecimaleIt } from '../../shared/js/formato-quantita.js';
 
 let deps = {
   getState: () => ({}),
@@ -240,7 +241,7 @@ function renderConfirmForm(terreno, parti) {
 
   setInfo(`
     <p style="margin:0 0 8px;"><strong>Due parti:</strong>
-      ${grande.superficieHa.toFixed(4)} ha e ${nuova.superficieHa.toFixed(4)} ha
+      ${formatDecimaleIt(grande.superficieHa, 4)} ha e ${formatDecimaleIt(nuova.superficieHa, 4)} ha
     </p>
     <div class="pcg-row-controls" style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:8px;">
       <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;">Parte che resta (la più grande)

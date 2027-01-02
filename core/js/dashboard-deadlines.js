@@ -8,7 +8,7 @@ import {
     formattaDataScadenza,
     loadLavoriDaPianificareCount,
     countOreDaValidareManager
-} from './dashboard-data.js?v=2026-10-20a';
+} from './dashboard-data.js';
 import { getDashboardCountsSnapshot, ORE_READY_EVENT } from './dashboard-counts-snapshot.js';
 import { leggiCollezioneTenantCondivisa } from './dashboard-letture-condivise.js';
 import { dashboardPerfAsync } from './dashboard-perf.js';

@@ -3,6 +3,8 @@ import { describe, it, expect } from 'vitest';
 
 const require = createRequire(import.meta.url);
 const { tryTonyMultiBlockQuickReply } = require('../functions/tony-multi-block-quick-reply.js');
+const { tryTonyQuickReplies } = require('../functions/tony-quick-replies.js');
+const { buildSummaryScadenze } = require('../functions/tony-summary-scadenze.js');
 
 const ctxMulti = {
   moduli_attivi: ['tony', 'magazzino', 'meteo', 'parcoMacchine'],
@@ -58,6 +60,27 @@ describe('tryTonyMultiBlockQuickReply', () => {
     expect(hit.text).toMatch(/scort|Concime/i);
   });
 
+  it('giacenze e sotto scorta non attivano il blocco meteo', async () => {
+    const hit = await tryTonyMultiBlockQuickReply({
+      message: 'Che giacenza ho per Gasolio Agricolo e quali prodotti sono sotto scorta?',
+      ctx: {
+        ...ctxMulti,
+        azienda: {
+          ...ctxMulti.azienda,
+          meteo: { disponibile: false, moduloMeteoAttivo: false },
+          prodotti: [{ id: 'p1', nome: 'Gasolio Agricolo', giacenza: 40, unitaMisura: 'L', attivo: true }],
+        },
+      },
+      meteoFns: {},
+    });
+    if (hit) {
+      expect(hit.text).not.toMatch(/modulo Meteo/i);
+      expect(hit.text).toMatch(/Gasolio Agricolo|giacenz|scorta/i);
+    } else {
+      expect(hit).toBeNull();
+    }
+  });
+
   it('singolo dominio → null', async () => {
     const hit = await tryTonyMultiBlockQuickReply({
       message: 'quanto costa trinciatura?',
@@ -65,5 +88,49 @@ describe('tryTonyMultiBlockQuickReply', () => {
       meteoFns: {},
     });
     expect(hit).toBeNull();
+  });
+
+  it('buildSummaryScadenze include prossimaManutenzione e oreProssimaManutenzione', () => {
+    const oggi = new Date();
+    oggi.setHours(0, 0, 0, 0);
+    const traDieci = new Date(oggi.getTime() + 10 * 24 * 60 * 60 * 1000);
+    const summary = buildSummaryScadenze(
+      [],
+      [
+        {
+          nome: 'Same Dorado 90',
+          prossimaManutenzione: traDieci.toISOString().slice(0, 10),
+          oreAttuali: 980,
+          oreProssimaManutenzione: 1000,
+        },
+      ]
+    );
+    expect(summary).toMatch(/Same Dorado 90/);
+    expect(summary).toMatch(/manutenzione/);
+    expect(summary).toMatch(/1000 h/);
+  });
+
+  it('guasti aperti e manutenzioni in scadenza rispondono su entrambi', async () => {
+    const ctx = {
+      moduli_attivi: ['tony', 'parcoMacchine'],
+      dashboard: { moduli_attivi: ['tony', 'parcoMacchine'] },
+      azienda: {
+        summaryScadenze: '1 mezzo con scadenze imminenti o da monitorare: Same Dorado 90 (manutenzione 28 dicembre 2026)',
+        guastiAperti: [{ mezzoLabel: 'Fiat 880', gravita: 'alta', stato: 'in-attesa', macchinaNome: 'Fiat 880' }],
+      },
+    };
+    const message = 'Quali guasti sono aperti e quali manutenzioni scadono a breve?';
+    const early = tryTonyQuickReplies({ message, ctx });
+    expect(early).toBeNull();
+
+    const hit = await tryTonyMultiBlockQuickReply({
+      message,
+      ctx,
+      meteoFns: {},
+    });
+    expect(hit).not.toBeNull();
+    expect(hit.id).toBe('multi_block');
+    expect(hit.text).toMatch(/Fiat 880|guast/i);
+    expect(hit.text).toMatch(/Same Dorado 90|manutenzione/i);
   });
 });

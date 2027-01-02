@@ -7,7 +7,9 @@
 
 import { aziendaDaTenant } from '../../../shared/js/registro-trattamenti.js';
 import { formatEttari } from '../../../shared/js/formato-importi.js';
+import { formattaQuantitaIt } from '../../../shared/js/formato-quantita.js';
 import { risolviNomeUtente, risolviNomiOperatoriExport } from '../../../shared/js/registro-operatore.js';
+import { pulisciNoteDaIdTecnici } from '../../../shared/js/note-agricole.js';
 import {
   dataLetturaRighe,
   operatoriGrezziExport,
@@ -28,6 +30,81 @@ const EXCEL_COL_MIN = 10;
 
 function testo(value) {
   return String(value == null ? '' : value).trim();
+}
+
+const DATA_ISO_EXPORT = /^(\d{4})-(\d{2})-(\d{2})/;
+
+/** Formato numero Excel italiano: il codice resta con il punto, Excel in Italia mostra la virgola. */
+export const NUMFMT_EXCEL_EXPORT_IT = '#,##0.###';
+
+/**
+ * Data ISO → GG/MM/AAAA. Altri testi restano invariati.
+ * @param {*} value
+ * @returns {*}
+ */
+export function dataItalianaExportRegistro(value) {
+  if (typeof value !== 'string') return value;
+  const m = value.trim().match(DATA_ISO_EXPORT);
+  if (!m) return value;
+  return m[3] + '/' + m[2] + '/' + m[1];
+}
+
+/**
+ * Cella PDF degli export non-Quaderno: date italiane e decimali con la virgola.
+ * @param {*} value
+ * @returns {*}
+ */
+export function cellaPdfExportItaliano(value) {
+  if (typeof value === 'number' && Number.isFinite(value)) {
+    return formattaQuantitaIt(value, 3) || String(value);
+  }
+  if (typeof value === 'string' && DATA_ISO_EXPORT.test(value.trim()) && value.trim().length <= 10) {
+    return dataItalianaExportRegistro(value);
+  }
+  return value;
+}
+
+/**
+ * Cella Excel degli export non-Quaderno: date italiane, numeri restano numerici.
+ * @param {*} value
+ * @returns {*}
+ */
+export function cellaExcelExportItaliano(value) {
+  if (typeof value === 'string' && DATA_ISO_EXPORT.test(value.trim()) && value.trim().length <= 10) {
+    return dataItalianaExportRegistro(value);
+  }
+  return value;
+}
+
+/**
+ * Righe export non-Quaderno formattate per PDF o Excel.
+ * @param {Array<Array<*>>} righe
+ * @param {boolean} perPdf
+ * @returns {Array<Array<*>>}
+ */
+export function formattaRigheExportNonQuaderno(righe, perPdf) {
+  const fmt = perPdf ? cellaPdfExportItaliano : cellaExcelExportItaliano;
+  return (righe || []).map((riga) => (riga || []).map((cella) => fmt(cella)));
+}
+
+/**
+ * Applica il formato numerico italiano sulle celle numeriche dell'export non-Quaderno.
+ * @param {object} ws
+ * @param {number} headerRow
+ * @param {number} dataCount
+ * @param {number} colCount
+ */
+export function applicaNumFmtExportItaliano(ws, headerRow, dataCount, colCount) {
+  if (!ws) return;
+  for (let i = 0; i < dataCount; i += 1) {
+    const row = ws.getRow(headerRow + 1 + i);
+    for (let c = 1; c <= colCount; c += 1) {
+      const cell = row.getCell(c);
+      if (typeof cell.value === 'number' && Number.isFinite(cell.value)) {
+        cell.numFmt = NUMFMT_EXCEL_EXPORT_IT;
+      }
+    }
+  }
 }
 
 function hexToRgb(hex) {
@@ -210,7 +287,19 @@ function riempiFoglioExcel(ws, documento) {
 
 async function scriviExcel(documento) {
   const wb = await nuovoWorkbook();
-  riempiFoglioExcel(wb.addWorksheet(documento.foglio || 'Export'), documento);
+  const ws = wb.addWorksheet(documento.foglio || 'Export');
+  const docIt = Object.assign({}, documento, {
+    righe: formattaRigheExportNonQuaderno(documento.righe, false)
+  });
+  riempiFoglioExcel(ws, docIt);
+  const preambolo = (docIt.preambolo || []).length;
+  const headerRow = (preambolo ? preambolo + 1 : 0) + 1;
+  applicaNumFmtExportItaliano(
+    ws,
+    headerRow,
+    (docIt.righe || []).length,
+    Math.max(1, (docIt.intestazioni || []).length)
+  );
   await scaricaWorkbook(wb, documento.nomeFile);
 }
 
@@ -602,13 +691,14 @@ function creaDisegnoPdf(doc) {
 async function scriviPdf(documento) {
   const doc = await nuovoPdf();
   const disegno = creaDisegnoPdf(doc);
-  const layout = disegno.layoutTabella(documento.intestazioni, documento.righe, documento.colonne);
+  const righe = formattaRigheExportNonQuaderno(documento.righe, true);
+  const layout = disegno.layoutTabella(documento.intestazioni, righe, documento.colonne);
   // Intestazione aziendale in riquadro
   const preambolo = documento.preambolo || [];
   disegno.riquadro([documento.titolo || ''].concat(
     preambolo.map((coppia) => (Array.isArray(coppia) ? coppia[0] + ': ' + coppia[1] : String(coppia)))
   ));
-  disegno.tabella(layout, documento.righe);
+  disegno.tabella(layout, righe);
   disegno.avanza(3);
   // Nota SIAN e attribuzione Open Data: solo in chiusura sotto la tabella (niente piè di pagina).
   (documento.chiusura || []).forEach((riga) => disegno.scriviRighe(riga, 8, false));
@@ -688,6 +778,8 @@ export function righeRegistroDaListaColtura(listRows, opzioni = {}) {
     const coltura = typeof opts.colturaDi === 'function'
       ? testo(opts.colturaDi(row))
       : testo(row.coltura || row.vignetoNome || row.fruttetoNome || row.campagnaNome);
+    const tipoLavoro = testo(row.tipoLavoro || t.tipoLavoro);
+    const tipoTrattamento = testo(t.tipoTrattamento || row.tipoTrattamento);
     out.push({
       id: testo(t.id) || ('coltura:' + idx),
       haRecord: true,
@@ -700,8 +792,14 @@ export function righeRegistroDaListaColtura(listRows, opzioni = {}) {
       macchinaNome: testo(t.macchinaNome),
       prodotti,
       superficieTrattata: t.superficieTrattata != null ? t.superficieTrattata : null,
-      note: testo(t.note),
+      note: pulisciNoteDaIdTecnici(testo(t.note)),
       giorniCarenza: t.giorniCarenza != null ? t.giorniCarenza : null,
+      tipoLavoro,
+      lavoroLabel: testo(row.lavoroLabel),
+      categoria: testo(row.categoria || t.categoria),
+      tipoTrattamento,
+      tipoRiga: testo(row.tipoRiga || t.tipoRiga),
+      trattamento: t,
       fase3
     });
   });
@@ -899,6 +997,8 @@ export async function scaricaQuadernoCompletoExcel(quaderno, meta) {
       righe: foglio.righe,
       chiusura: []
     });
+    const headerRowExcel = (preambolo.length ? preambolo.length + 1 : 0) + 1;
+    applicaNumFmtQuadernoExcel(ws, foglio.colonne, headerRowExcel, (foglio.righe || []).length);
     (foglio.tabelleExtra || []).forEach((extra) => {
       ws.addRow([extra.titolo]).font = { bold: true, size: 11 };
       if (extra.nota) ws.addRow([extra.nota]);
@@ -918,21 +1018,62 @@ export async function scaricaQuadernoCompletoExcel(quaderno, meta) {
   await scaricaWorkbook(wb, (meta && meta.nomeFile) || 'quaderno-di-campagna');
 }
 
-/** Colonne in ettari: nel PDF del quaderno con la virgola («3,841»), in Excel restano numeri. */
-const COLONNE_PDF_ETTARI = Object.freeze(['superficieHa']);
+/** Colonne numeriche del quaderno: PDF e testi in italiano, Excel con formato numero. */
+const COLONNE_PDF_NUMERICHE = Object.freeze([
+  'superficieHa', 'quantita', 'quantitaTotale', 'doseHa', 'volume', 'ore',
+  'titoloN', 'titoloP2O5', 'titoloK2O', 'kgN', 'kgNHa', 'kgP2O5Ha', 'kgK2OHa',
+  'iniziale', 'carichi', 'scarichi', 'finale'
+]);
+
+const formatoNumeroQuadernoIt = new Intl.NumberFormat('it-IT', {
+  maximumFractionDigits: 4
+});
+
+function testoNumeroQuaderno(value, colonnaId) {
+  if (colonnaId === 'superficieHa') return formatEttari(value);
+  return formatoNumeroQuadernoIt.format(value);
+}
 
 /**
- * Righe per il PDF del quaderno: le superfici numeriche diventano testo italiano.
+ * Righe per il PDF del quaderno: quantità, superfici e dosi diventano testo italiano.
  * @param {Array<{ id: string }>} colonne
  * @param {Array<Array<*>>} righe
  * @returns {Array<Array<*>>}
  */
 export function righePdfQuaderno(colonne, righe) {
-  const ettari = (colonne || []).map((c) => COLONNE_PDF_ETTARI.includes(c && c.id));
-  if (!ettari.some(Boolean)) return righe || [];
+  const numeriche = (colonne || []).map((c) => COLONNE_PDF_NUMERICHE.includes(c && c.id));
+  if (!numeriche.some(Boolean)) {
+    return (righe || []).map((riga) => (riga || []).map((cella) => (
+      typeof cella === 'number' && Number.isFinite(cella) ? formatoNumeroQuadernoIt.format(cella) : cella
+    )));
+  }
   return (righe || []).map((riga) => (riga || []).map((cella, i) => (
-    ettari[i] && typeof cella === 'number' && Number.isFinite(cella) ? formatEttari(cella) : cella
+    typeof cella === 'number' && Number.isFinite(cella)
+      ? (numeriche[i] || true ? testoNumeroQuaderno(cella, (colonne[i] && colonne[i].id) || '') : cella)
+      : cella
   )));
+}
+
+export const NUMFMT_EXCEL_QUADERNO = '#,##0.00##';
+
+/**
+ * Formato numerico Excel sulle colonne quantità/superficie/dose, lasciando il valore numerico.
+ * @param {object} ws
+ * @param {Array<{ id: string }>} colonne
+ * @param {number} headerRow
+ * @param {number} dataCount
+ */
+export function applicaNumFmtQuadernoExcel(ws, colonne, headerRow, dataCount) {
+  if (!ws || !Array.isArray(colonne)) return;
+  colonne.forEach((colonna, idx) => {
+    if (!colonna || !COLONNE_PDF_NUMERICHE.includes(colonna.id)) return;
+    for (let i = 0; i < dataCount; i += 1) {
+      const cell = ws.getRow(headerRow + 1 + i).getCell(idx + 1);
+      if (typeof cell.value === 'number' && Number.isFinite(cell.value)) {
+        cell.numFmt = NUMFMT_EXCEL_QUADERNO;
+      }
+    }
+  });
 }
 
 /**
@@ -959,7 +1100,8 @@ export async function scaricaQuadernoCompletoPdf(quaderno, meta) {
       disegno.scriviRighe(extra.titolo, 10, true);
       if (extra.nota) disegno.scriviRighe(extra.nota, 9, false);
       disegno.avanza(1);
-      disegno.tabella(disegno.layoutTabella(extra.intestazioni, extra.righe, extra.colonne, true), extra.righe);
+      const extraRighe = righePdfQuaderno(extra.colonne, extra.righe);
+      disegno.tabella(disegno.layoutTabella(extra.intestazioni, extraRighe, extra.colonne, true), extraRighe);
     });
     if ((foglio.chiusura || []).length) {
       disegno.avanza(3);

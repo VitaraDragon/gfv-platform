@@ -6,7 +6,11 @@
  */
 
 import { formatDateLikeToItalianLongLocal } from '../../core/js/date-format-it.js';
+import { formattaEttariIt, formatHaIt, formatEuroIt, formatDecimaleIt } from './formato-quantita.js';
 import { escapeHtml, showAlert } from '../../core/js/gfv-page-utils.js';
+import { ensureGoogleMapsReady } from './google-maps-ready.js';
+import { valoriEffettiviRigaRegistro } from './riga-registro-da-lavoro.js';
+import { allineaQuantitaProdottiLettura } from './quantita-come-scarico.js';
 
 /**
  * Contenuto della colonna prodotti in lista, già escaped per innerHTML.
@@ -17,13 +21,14 @@ import { escapeHtml, showAlert } from '../../core/js/gfv-page-utils.js';
  */
 export function htmlCellaProdottiLista(row, ridotto) {
     const t = row && row.trattamento;
+    const valori = !ridotto && !t ? valoriEffettiviRigaRegistro(row) : null;
     const grezzo = ridotto
         ? (String((row && row.prodottiUsatiTesto) || '').trim() || '—')
         : (t
             ? (t.prodotti && t.prodotti.length
                 ? t.prodotti.map((p) => (p.prodotto || '-').trim()).filter(Boolean).join(', ') || '-'
                 : (t.prodotto || '-'))
-            : '-');
+            : ((valori && valori.prodottoTesto) || '-'));
     return escapeHtml(grezzo);
 }
 import { resolvePath, getBasePath } from '../../core/js/gfv-path.js';
@@ -79,6 +84,14 @@ import {
 } from './registro-trattamenti-form.js';
 import { leggiSchedaRegistroTrattamento } from './registro-trattamenti-scheda-client.js';
 import { noteTrattamentoConMiscelaLavoro } from './miscela-conferma-operaio.js';
+import { titoloModaleRegistro, noteModaleDaLavoro } from './integra-modale-registro.js';
+import {
+    collegaRiepilogoFormTrattamento,
+    aggiornaRiepilogoFormTrattamento,
+    capacitaBotteHlDalFormTrattamento,
+    scriviCapacitaBotteNelFormTrattamento,
+    capacitaBotteHlPerAperturaTrattamento
+} from './riepilogo-miscela.js';
 import { htmlOpzioniProdottoRiga, nomeOpzioneProdotto } from './prodotto-select-riga.js';
 import { quantitaRigaProdotto, formattaQuantita } from './quantita-dose.js';
 import { valoreQuantitaGrezzo } from './formato-quantita.js';
@@ -358,7 +371,7 @@ function renderProdottiTrattamento(rows, prodottiAnagrafica) {
                 <input type="text" class="prodotto-nome-altro" data-idx="${idx}" placeholder="Nome se Altro" value="${isAltro ? (r.prodotto || '').replace(/"/g, '&quot;') : ''}" style="margin-top: 4px; width: 100%; max-width: 180px; display: ${isAltro ? 'block' : 'none'};">
                 ${htmlMetaRegistro(r, { moduloAttivo: moduloTrattamentiAttivo })}
             </td>
-            <td style="padding: 6px 8px;"><input type="number" class="prodotto-dosaggio" data-idx="${idx}" min="0" step="0.001" value="${(r.dosaggio != null && Number.isFinite(Number(r.dosaggio))) ? r.dosaggio : ''}" style="width: 65px; max-width: 75px; box-sizing: border-box;"><span class="registro-pallino-riga" data-idx="${idx}"></span></td>
+            <td style="padding: 6px 8px;"><input type="number" class="prodotto-dosaggio" data-idx="${idx}" min="0" step="0.001" value="${(r.dosaggio != null && Number.isFinite(Number(r.dosaggio))) ? r.dosaggio : ''}" style="min-width: 5.75rem; width: 6.25rem; box-sizing: border-box; padding: 6px 8px;"><span class="registro-pallino-riga" data-idx="${idx}"></span></td>
             <td style="padding: 6px 8px;">${htmlCellaUnitaDose(idx, unita)}</td>
             <td style="padding: 6px 8px;"><span class="prodotto-quantita" data-idx="${idx}"${grezzo !== '' ? ` data-valore="${grezzo}"` : ''}>${formattaQuantita(qta)}</span></td>
             <td style="padding: 6px 8px;"><input type="number" class="prodotto-costo" data-idx="${idx}" min="0" step="0.01" value="${(Number(costo) || 0).toFixed(2)}" style="width: 100px; min-width: 100px; box-sizing: border-box;" ${r.prodottoId && prezzoUnit ? 'readonly' : ''} title="${r.prodottoId ? 'Calcolato da anagrafica' : 'Inserisci manuale'}"></td>
@@ -474,8 +487,13 @@ function rigaProdottoVuota() {
 }
 
 /** Righe del form: commerciali + conferma. I trattamenti vecchi a prodotto singolo passano dallo stesso helper. */
-function righeFormDaTrattamento(t) {
-    if (t && Array.isArray(t.prodotti) && t.prodotti.length) return righeProdottiPerForm(t.prodotti);
+function righeFormDaTrattamento(t, ctxAllinea) {
+    if (t && Array.isArray(t.prodotti) && t.prodotti.length) {
+        const prodotti = ctxAllinea
+            ? allineaQuantitaProdottiLettura(t.prodotti, ctxAllinea)
+            : t.prodotti;
+        return righeProdottiPerForm(prodotti);
+    }
     return righeProdottiPerForm([{
         prodottoId: null,
         prodotto: (t && t.prodotto) || '',
@@ -626,6 +644,11 @@ async function esportaRegistro(formato) {
             acquaEttolitriPerEttaro: t.acquaEttolitriPerEttaro,
             giorniCarenza: t.giorniCarenza,
             specie: t.specieUsata || specieSchedaDaRecord(record) || '',
+            tipoLavoro: row.tipoLavoro || t.tipoLavoro || '',
+            lavoroLabel: row.lavoroLabel || '',
+            categoria: row.categoria || t.categoria || '',
+            tipoTrattamento: t.tipoTrattamento || '',
+            tipoRiga: row.tipoRiga || t.tipoRiga || '',
             prodotti: t.prodotti || []
         };
     });
@@ -747,7 +770,7 @@ function aggiornaTotaleCostoProdotti() {
     const rows = getProdottiRowsFromTable();
     const totale = rows.reduce((s, r) => s + (Number(r.costo) || 0), 0);
     const el = document.getElementById('totale-costo-prodotti-trattamento');
-    if (el) el.textContent = 'Totale costo prodotti: ' + totale.toFixed(2) + ' €';
+    if (el) el.textContent = 'Totale costo prodotti: ' + formatEuroIt(totale) + ' €';
 }
 
 function aggiornaGiorniCarenzaDaProdotti() {
@@ -869,7 +892,7 @@ function aggiornaInfoPoligonoTrattamento() {
     if (poligonoCoordsTrattamento.length >= 3) {
         const areaMq = google.maps.geometry.spherical.computeArea(poligonoCoordsTrattamento);
         const areaHa = areaMq / 10000;
-        if (superficieDiv) superficieDiv.textContent = Number.isFinite(areaHa) ? (areaHa.toFixed(2) + ' ha') : '—';
+        if (superficieDiv) superficieDiv.textContent = Number.isFinite(areaHa) ? (formattaEttariIt(areaHa) + ' ha') : '—';
         if (puntiDiv) puntiDiv.textContent = poligonoCoordsTrattamento.length;
         if (infoDiv) infoDiv.style.display = 'block';
         if (btnClear) btnClear.style.display = 'inline-block';
@@ -930,16 +953,11 @@ window.apriMappaTracciamentoTrattamento = async function apriMappaTracciamentoTr
     if (cbAnagrafe && cbAnagrafe.checked && !cbAnagrafe.disabled) {
         return;
     }
-    if (typeof google === 'undefined' || !google.maps) {
-        let attempts = 0;
-        while (attempts < 50 && (typeof google === 'undefined' || !google.maps)) {
-            await new Promise(r => setTimeout(r, 100));
-            attempts++;
-        }
-        if (typeof google === 'undefined' || !google.maps) {
-            alert('Google Maps non è ancora caricato. Attendi e riprova.');
-            return;
-        }
+    try {
+        await ensureGoogleMapsReady({ libraries: ['maps', 'geometry'], timeoutMs: 15000 });
+    } catch (e) {
+        alert('Google Maps non è ancora caricato. Attendi e riprova.');
+        return;
     }
     const lavoroId = document.getElementById('trattamento-lavoro-id').value.trim();
     const soloConsultazione = lavoroId !== '' && !trattamentoFromAttivitaOnly;
@@ -1349,8 +1367,13 @@ async function loadTrattamenti() {
     const attivitaUrl = `${rootPrefix}/core/attivita-standalone.html`;
     tbody.innerHTML = listRows.map((row, idx) => {
         const t = row.trattamento;
-        const costo = t && t.costoTotale != null ? t.costoTotale.toFixed(2) : '-';
-        const sup = t && Number.isFinite(Number(t.superficieTrattata)) ? Number(t.superficieTrattata).toFixed(2) : '-';
+        const valori = valoriEffettiviRigaRegistro(row);
+        const costo = t && t.costoTotale != null
+            ? formatEuroIt(t.costoTotale)
+            : (valori.costo != null ? formatEuroIt(valori.costo) : '-');
+        const sup = t && Number.isFinite(Number(t.superficieTrattata))
+            ? formatHaIt(t.superficieTrattata)
+            : (valori.superficieHa != null ? formatHaIt(valori.superficieHa) : '-');
         let refCell = '-';
         if (row.lavoroId) {
             refCell = `<a href="${gestioneLavoriUrl}?lavoroId=${encodeURIComponent(row.lavoroId)}" target="_blank" class="link-lavoro">🔗 Vedi Lavoro</a>`;
@@ -1378,7 +1401,7 @@ async function loadTrattamenti() {
         }
         const avvisiCell = cellaConformita.html;
         const foundColtura = colture.find(v => v.id === row[cfg.idKey]);
-        const azioni = ridotto ? '' : htmlAzioniRegistro(
+        const azioni = (ridotto || row.solaLetturaSenzaAnagrafica) ? '' : htmlAzioniRegistro(
             isRegistroSolaLettura({
                 registro: t || row,
                 terreno: row.terrenoStato ? { stato: row.terrenoStato } : null,
@@ -1387,9 +1410,11 @@ async function loadTrattamenti() {
             hasTrattamento
                 ? `<button type="button" class="btn btn-secondary btn-sm" data-edit-row="${idx}">Modifica</button>
                <button type="button" class="btn btn-danger btn-sm" data-delete-row="${idx}">Elimina</button>`
-                : `<button type="button" class="btn btn-success btn-sm" data-completa-row="${idx}">Completa</button>`
+                : `<button type="button" class="btn btn-success btn-sm" data-completa-row="${idx}">${escapeHtml(valori.etichettaAzione)}</button>`
         );
-        const colturaLabel = row[cfg.nomeKey] || (foundColtura ? cfg.optionLabel(foundColtura) : '') || row[cfg.idKey] || '-';
+        const colturaLabel = row.solaLetturaSenzaAnagrafica
+            ? (row.notaAnagraficaMancante || 'Manca l\'anagrafica: puoi solo consultare.')
+            : (row[cfg.nomeKey] || (foundColtura ? cfg.optionLabel(foundColtura) : '') || row[cfg.idKey] || '-');
         return `<tr class="${cellaConformita.rowClass}">
             <td>${formatDate(row.data)}</td>
             <td>${colturaLabel}</td>
@@ -1484,7 +1509,7 @@ function popolaTabellaMacchineTrattamento(macchineData) {
         return;
     }
     if (nessuna) nessuna.style.display = 'none';
-    tbody.innerHTML = macchineData.map(m => '<tr><td style="padding:6px 8px;">' + (m.tipo || '-') + '</td><td style="padding:6px 8px;">' + (m.nome || '-') + '</td><td style="padding:6px 8px;">' + (typeof m.ore === 'number' ? m.ore.toFixed(2) : (m.ore || '-')) + '</td></tr>').join('');
+    tbody.innerHTML = macchineData.map(m => '<tr><td style="padding:6px 8px;">' + (m.tipo || '-') + '</td><td style="padding:6px 8px;">' + (m.nome || '-') + '</td><td style="padding:6px 8px;">' + (typeof m.ore === 'number' ? formatDecimaleIt(m.ore, 2) : (m.ore || '-')) + '</td></tr>').join('');
 }
 
 function nascondiTabellaMacchineTrattamento() {
@@ -1497,6 +1522,7 @@ async function openModalCompleta(idx) {
     const row = listRows[idx];
     if (!row) return;
     if (row.trattamento) { openModalEditRow(idx); return; }
+    const azioneApertura = valoriEffettiviRigaRegistro(row).azione;
     try {
         const svc = await import(resolvePath(cfg.servicePath));
         if (row.lavoroId) {
@@ -1507,7 +1533,10 @@ async function openModalCompleta(idx) {
         const found = row.lavoroId ? await svc.findTrattamentoByLavoroId(row.lavoroId) : await svc.findTrattamentoByAttivitaId(row.attivitaId);
         if (!found || found[cfg.idKey] !== row[cfg.idKey]) { showAlert(cfg.alertNotFound, 'error'); await loadTrattamenti(); return; }
         row.trattamento = found.trattamento;
-        document.getElementById('modal-title').textContent = 'Completa dati trattamento';
+        document.getElementById('modal-title').textContent = titoloModaleRegistro({
+            azione: azioneApertura,
+            categoria: 'trattamenti'
+        });
         setDatiBaseReadOnly(row.data, row.terrenoLabel, row.lavoroLabel);
         document.getElementById('trattamento-id').value = found.trattamentoId;
         document.getElementById(cfg.hiddenId).value = row[cfg.idKey];
@@ -1535,8 +1564,16 @@ async function openModalCompleta(idx) {
             const { getLavoro } = await import(resolvePath('../../../core/services/lavori-service.js'));
             const lav = await getLavoro(row.lavoroId);
             lavoroRipresaDa = lav && lav.ripresaDaLavoroId ? lav.ripresaDaLavoroId : null;
-            scriviNotaMiscelaDalLavoro(t.note, lav);
+            const campoNote = document.getElementById('trattamento-note');
+            if (campoNote) campoNote.value = noteModaleDaLavoro(t.note, lav);
+            scriviCapacitaBotteNelFormTrattamento(
+                await capacitaBotteHlPerAperturaTrattamento(t, lav)
+            );
+        } else {
+            scriviCapacitaBotteNelFormTrattamento(await capacitaBotteHlPerAperturaTrattamento(t, null));
         }
+        collegaRiepilogoFormTrattamento();
+        aggiornaRiepilogoFormTrattamento();
         const prosegueP = !!(t.prosegueDaTrattamentoId) || !!lavoroRipresaDa;
         document.getElementById('trattamento-prosegue-precedente').checked = prosegueP;
         document.getElementById('trattamento-precedente-wrap').style.display = prosegueP ? 'block' : 'none';
@@ -1561,7 +1598,27 @@ async function openModalCompleta(idx) {
         if (lavoroRipresaDa && parentTrattamentoIdRipresa) {
             await applicaDatiDaTrattamentoPrecedente(row[cfg.idKey], parentTrattamentoIdRipresa);
         } else {
-            let rowsProdotti = righeFormDaTrattamento(t);
+            let lavoroAllinea = null;
+            if (row.lavoroId) {
+                try {
+                    const { getLavoro } = await import(resolvePath('../../../core/services/lavori-service.js'));
+                    lavoroAllinea = await getLavoro(row.lavoroId);
+                } catch (eLav) { lavoroAllinea = null; }
+            }
+            let terrenoAllinea = null;
+            try {
+                const recCol = colture.find((v) => v.id === row[cfg.idKey]);
+                if (recCol && recCol.terrenoId) {
+                    const { getTerreno } = await import(resolvePath('../../../core/services/terreni-service.js'));
+                    terrenoAllinea = await getTerreno(recCol.terrenoId);
+                }
+            } catch (eTer) { terrenoAllinea = null; }
+            let rowsProdotti = righeFormDaTrattamento(t, {
+                lavoro: lavoroAllinea,
+                terreno: terrenoAllinea,
+                movimenti: row.movimentiLavoro || [],
+                superficieHa: t.superficieTrattata
+            });
             if (!rowsProdotti.length) rowsProdotti = [rigaProdottoVuota()];
             renderProdottiTrattamento(rowsProdotti);
         }
@@ -1593,7 +1650,7 @@ async function openModalCompleta(idx) {
         }
         const poligonoInfo = document.getElementById('poligono-info-trattamento');
         if (poligonoInfo) poligonoInfo.style.display = (!t.superficieDaAnagrafeTerreno && poligonoCoordsTrattamento.length >= 3) ? 'block' : 'none';
-        await applyScaricoMagazzinoUi(t);
+        await applyScaricoMagazzinoUi({ ...t, lavoroId: row.lavoroId || t.lavoroId });
         document.getElementById('modal-trattamento').classList.add('active');
         suggestTrattamentoMeteoIfAvailable();
     } catch (err) {
@@ -1629,7 +1686,11 @@ async function apriModificaTrattamento(idx) {
     const t = row.trattamento;
     const colturaId = row[cfg.idKey];
     const trattamentoId = t.id;
-    document.getElementById('modal-title').textContent = 'Modifica dati trattamento';
+    document.getElementById('modal-title').textContent = titoloModaleRegistro({
+        azione: 'modifica',
+        categoria: 'trattamenti',
+        modifica: true
+    });
     setDatiBaseReadOnly(row.data, row.terrenoLabel, row.lavoroLabel);
     document.getElementById('trattamento-id').value = trattamentoId;
     document.getElementById(cfg.hiddenId).value = colturaId;
@@ -1656,8 +1717,16 @@ async function apriModificaTrattamento(idx) {
         const { getLavoro } = await import(resolvePath('../../../core/services/lavori-service.js'));
         const lavEd = await getLavoro(row.lavoroId);
         lavoroRipresaDaEd = lavEd && lavEd.ripresaDaLavoroId ? lavEd.ripresaDaLavoroId : null;
-        scriviNotaMiscelaDalLavoro(t.note, lavEd);
+        const campoNoteEd = document.getElementById('trattamento-note');
+        if (campoNoteEd) campoNoteEd.value = t.note || '';
+        scriviCapacitaBotteNelFormTrattamento(
+            await capacitaBotteHlPerAperturaTrattamento(t, lavEd)
+        );
+    } else {
+        scriviCapacitaBotteNelFormTrattamento(await capacitaBotteHlPerAperturaTrattamento(t, null));
     }
+    collegaRiepilogoFormTrattamento();
+    aggiornaRiepilogoFormTrattamento();
     const prosegueEd = !!(t.prosegueDaTrattamentoId) || !!lavoroRipresaDaEd;
     document.getElementById('trattamento-prosegue-precedente').checked = prosegueEd;
     document.getElementById('trattamento-precedente-wrap').style.display = prosegueEd ? 'block' : 'none';
@@ -1687,7 +1756,27 @@ async function apriModificaTrattamento(idx) {
     if (lavoroRipresaDaEd && parentIdEdit && !hasProdotti) {
         await applicaDatiDaTrattamentoPrecedente(colturaId, parentIdEdit);
     } else {
-        let rowsProdotti = righeFormDaTrattamento(t);
+        let lavoroAllineaEd = null;
+        if (row.lavoroId) {
+            try {
+                const { getLavoro } = await import(resolvePath('../../../core/services/lavori-service.js'));
+                lavoroAllineaEd = await getLavoro(row.lavoroId);
+            } catch (eLavEd) { lavoroAllineaEd = null; }
+        }
+        let terrenoAllineaEd = null;
+        try {
+            const recColEd = colture.find((v) => v.id === colturaId);
+            if (recColEd && recColEd.terrenoId) {
+                const { getTerreno } = await import(resolvePath('../../../core/services/terreni-service.js'));
+                terrenoAllineaEd = await getTerreno(recColEd.terrenoId);
+            }
+        } catch (eTerEd) { terrenoAllineaEd = null; }
+        let rowsProdotti = righeFormDaTrattamento(t, {
+            lavoro: lavoroAllineaEd,
+            terreno: terrenoAllineaEd,
+            movimenti: row.movimentiLavoro || [],
+            superficieHa: t.superficieTrattata
+        });
         if (!rowsProdotti.length) rowsProdotti = [rigaProdottoVuota()];
         renderProdottiTrattamento(rowsProdotti);
     }
@@ -1721,7 +1810,7 @@ async function apriModificaTrattamento(idx) {
     }
     const poligonoInfo = document.getElementById('poligono-info-trattamento');
     if (poligonoInfo) poligonoInfo.style.display = (!t.superficieDaAnagrafeTerreno && poligonoCoordsTrattamento.length >= 3) ? 'block' : 'none';
-    await applyScaricoMagazzinoUi(t);
+    await applyScaricoMagazzinoUi({ ...t, lavoroId: row.lavoroId || t.lavoroId });
     document.getElementById('modal-trattamento').classList.add('active');
     suggestTrattamentoMeteoIfAvailable();
 }
@@ -1908,6 +1997,7 @@ async function saveTrattamento(e) {
         giorniCarenza: giorniCarenzaVal ? parseInt(giorniCarenzaVal, 10) : null,
         acquaEttolitriPerEttaro: acquaUsata.ettolitriPerEttaro,
         acquaEttolitriTotali: acquaUsata.ettolitriTotali,
+        capacitaBotteHl: capacitaBotteHlDalFormTrattamento(),
         specieUsata: specieSchedaCorrente(),
         note: document.getElementById('trattamento-note').value.trim() || null,
         condizioniMeteo: readCondizioniMeteoFromForm()
@@ -1959,6 +2049,7 @@ async function saveTrattamento(e) {
             ? { registraScaricoMagazzino: !!document.getElementById('trattamento-registra-scarico-magazzino')?.checked }
             : {};
         scaricoOpts.categoriaRegistro = 'trattamenti';
+        if (lavoroIdVal) scaricoOpts.lavoroId = lavoroIdVal;
         await updateTrattamento(colturaId, id, data, scaricoOpts);
         showAlert('Trattamento aggiornato.', 'success');
         closeModal();
@@ -2083,6 +2174,7 @@ async function init() {
         document.getElementById('close-modal').addEventListener('click', closeModal);
         document.getElementById('cancel-btn').addEventListener('click', closeModal);
         document.getElementById('form-trattamento').addEventListener('submit', saveTrattamento);
+        collegaRiepilogoFormTrattamento();
         const cbProsegue = document.getElementById('trattamento-prosegue-precedente');
         if (cbProsegue) {
             cbProsegue.addEventListener('change', function() {

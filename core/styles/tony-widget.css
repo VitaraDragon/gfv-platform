@@ -1,5 +1,9 @@
 /* Tony Widget - Assistente IA (Fase 5 UI) */
 
+:root {
+    --gfv-mobile-bottom-offset: 0px;
+}
+
 .tony-widget-fab,
 .tony-widget-panel,
 .tony-widget-panel *,
@@ -12,7 +16,7 @@
 
 .tony-widget-fab {
     position: fixed;
-    bottom: 24px;
+    bottom: calc(24px + var(--gfv-mobile-bottom-offset, 0px));
     right: 24px;
     z-index: 9998;
     width: 64px;
@@ -41,6 +45,10 @@
     pointer-events: none;
 }
 
+body.map-fullscreen .tony-widget-fab {
+    display: none !important;
+}
+
 .tony-widget-fab .tony-fab-icon {
     width: 54px;
     height: 54px;
@@ -59,7 +67,7 @@
 
 .tony-widget-panel {
     position: fixed;
-    bottom: calc(92px + var(--tony-keyboard-inset, 0px));
+    bottom: calc(92px + var(--tony-keyboard-inset, 0px) + var(--gfv-mobile-bottom-offset, 0px));
     right: 24px;
     left: auto;
     z-index: 9999;
@@ -951,7 +959,7 @@ body.tony-doc-review-modal-open {
     }
 
     .tony-widget-fab {
-        bottom: max(16px, env(safe-area-inset-bottom, 16px));
+        bottom: calc(max(16px, env(safe-area-inset-bottom, 16px)) + var(--gfv-mobile-bottom-offset, 0px));
         right: max(16px, env(safe-area-inset-right, 16px));
     }
 
@@ -969,6 +977,18 @@ body.tony-doc-review-modal-open {
     .tony-widget-messages {
         min-height: 120px;
         max-height: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .tony-widget-fab {
+        width: 52px;
+        height: 52px;
+    }
+
+    .tony-widget-fab .tony-fab-icon {
+        width: 44px;
+        height: 44px;
     }
 }
 

@@ -1,3 +1,8 @@
+:root,
+body.field-mobile-shell {
+    --gfv-mobile-bottom-offset: 64px;
+}
+
 .field-mobile-shell {
     min-height: 100vh;
     background: linear-gradient(180deg, #e8f5e9 0%, #f4f7f6 28%, #f4f7f6 100%);
@@ -194,6 +199,22 @@ button.field-options-link {
     color: #fff;
 }
 
+.field-mobile-btn.primary:disabled,
+.field-mobile-main .field-mobile-btn.primary:disabled {
+    background: #9ca3af;
+    border-color: #9ca3af;
+    color: #f3f4f6;
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.field-mobile-btn.primary:disabled:hover,
+.field-mobile-main .field-mobile-btn.primary:disabled:hover {
+    background: #9ca3af;
+    border-color: #9ca3af;
+    color: #f3f4f6;
+}
+
 .field-mobile-main .field-mobile-btn:not(.primary) {
     background: #fff;
     color: #111827;
@@ -269,6 +290,14 @@ button.field-options-link {
     color: #4b5563;
 }
 
+.slide-head.slide-head-brand h2 {
+    color: #ffffff;
+}
+
+.slide-head.slide-head-brand p {
+    color: rgba(255, 255, 255, 0.92);
+}
+
 .slide-body {
     background: #fff;
     border: 1px solid #e5e7eb;
@@ -278,7 +307,7 @@ button.field-options-link {
     -webkit-overflow-scrolling: touch;
     max-height: calc(100dvh - 180px);
     padding: 10px;
-    padding-bottom: 72px; /* spazio sopra nav/Tony così lista comunicazioni non resta tagliata */
+    padding-bottom: calc(136px + env(safe-area-inset-bottom, 0px)); /* nav + FAB Tony: l'ultimo contenuto a destra resta sopra il pallino */
 }
 
 .slide-body-brand {
@@ -384,6 +413,18 @@ button.field-options-link {
     font-size: 13px;
     color: #1b5e20;
     line-height: 1.45;
+}
+
+.inline-note-banner {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    font-size: 13px;
+    color: #5d4037;
+    line-height: 1.45;
+    white-space: pre-line;
 }
 
 .inline-team-section {
@@ -797,4 +838,35 @@ button.field-options-link {
     .field-mobile-title { font-size: 16px; }
     .field-mobile-btn,
     .field-link-btn { font-size: 12px; }
+    .field-mobile-header {
+        padding: calc(6px + env(safe-area-inset-top, 0px)) 8px 4px;
+    }
+    .field-mobile-note {
+        margin: 2px 0 0;
+    }
+    .field-mobile-main {
+        padding: 6px 0 72px;
+    }
+    .slide-head {
+        padding: 8px 10px;
+        margin-bottom: 6px;
+    }
+    .slide-body {
+        padding: 8px;
+        padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px));
+        max-height: calc(100dvh - 156px);
+    }
+    .inline-team-section {
+        margin-top: 10px;
+        padding-top: 8px;
+    }
+    .quick-comm-form {
+        gap: 6px;
+    }
+}
+
+@media (min-width: 769px) {
+    .field-mobile-note[data-ready="1"] {
+        display: none;
+    }
 }

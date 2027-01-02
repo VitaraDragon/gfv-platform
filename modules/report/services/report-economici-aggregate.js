@@ -970,7 +970,9 @@ export function filterUsciteMagazzinoPerEconomici(movimenti, excludedMovimentoId
   return (movimenti || []).filter((m) => {
     if (!m || m.tipo !== 'uscita') return false;
     if (m.origineCarburante) return false;
-    if (m.origineTrattamentoId) return false;
+    // Scarico da scheda trattamento coltura: il costo è già nel trattamento.
+    // Scarico diretto da lavoro (concimazione / terreno senza scheda) resta nei costi prodotti.
+    if (m.origineTrattamentoId && m.origineTrattamentoModulo !== 'lavoro') return false;
     if (excluded.has(String(m.id || ''))) return false;
     return true;
   });
@@ -1181,7 +1183,8 @@ export function buildEconomiciVoci(input = {}) {
       // Necessari a listMacchineSenzaTariffaIds / countEconomiciIncompleteByCategory
       // (filtro ore > 0 e esclusione dismesse sulla riga «N mezzi senza tariffa»).
       ore: base.ore != null ? Number(base.ore) || 0 : undefined,
-      dismessa: base.dismessa != null ? !!base.dismessa : undefined
+      dismessa: base.dismessa != null ? !!base.dismessa : undefined,
+      informativo: !!base.informativo
     });
   };
 
@@ -1358,7 +1361,8 @@ export function buildEconomiciVoci(input = {}) {
           descrizione: d.descrizione || (cat === 'carburante' ? 'Uscita carburante' : 'Uscita magazzino'),
           importo: d.importo,
           prezzoMancante: !!d.prezzoMancante,
-          sourceId: prod.id || null
+          sourceId: prod.id || null,
+          informativo: !!d.informativo || !!prod.informativo
         });
       }
       continue;
@@ -1382,7 +1386,8 @@ export function buildEconomiciVoci(input = {}) {
         descrizione: d.descrizione || (cat === 'carburante' ? 'Carburante' : 'Prodotto'),
         importo: d.importo,
         prezzoMancante: !!d.prezzoMancante,
-        sourceId: prod.id || null
+        sourceId: prod.id || null,
+        informativo: !!d.informativo || !!prod.informativo
       });
     }
   }
@@ -1407,7 +1412,7 @@ export function aggregateMonthlyFromVoci(voci) {
   const map = new Map();
   const empty = () => ({ manodopera: 0, macchine: 0, prodotti: 0, carburante: 0 });
   for (const v of voci || []) {
-    if (!v || v.prezzoMancante || v.importo == null || Number.isNaN(Number(v.importo))) continue;
+    if (!v || v.informativo || v.prezzoMancante || v.importo == null || Number.isNaN(Number(v.importo))) continue;
     const iso = String(v.dataIso || '').slice(0, 7);
     if (!/^\d{4}-\d{2}$/.test(iso)) continue;
     let bucket = map.get(iso);

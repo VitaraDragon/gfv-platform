@@ -190,7 +190,7 @@
                 <p>Servizio vendemmia meccanizzata a conto terzi — piano stagione, calcolo e bilancio</p>
             </div>
             <div class="header-actions">
-                <a href="../../../core/dashboard-standalone.html" class="btn btn-secondary">← Dashboard Principale</a>
+                <a href="../../../core/dashboard-standalone.html" class="btn btn-secondary">← Home</a>
             </div>
         </div>
 
@@ -290,13 +290,20 @@
     <script type="module" src="../../../core/js/standalone-bootstrap.js" data-config-base="../../../core"></script>
     <script type="module">
         import { escapeHtml } from '../../../core/js/gfv-page-utils.js';
-        import { applyRegistroLavoriLinks, tenantHasManodopera } from '../../../core/config/manodopera-diario-gate.js';
+        import { applyRegistroLavoriLinks, tenantHasManodopera, collegaClickRegistroLavoriInAttesa } from '../../../core/config/manodopera-diario-gate.js';
         import { initVmPageAuth, showVmAlert, showVmModuleAccessDenied } from '../js/vm-page-auth.js';
         import { getPianoStagioneRows } from '../services/piano-stagione-service.js';
         import { summarizePianoStagione } from '../services/piano-stagione-kpi.js';
         import { groupClientiVignetoPiano, buildVignetoDetectionContext } from '../services/piano-stagione-utils.js';
         import { getBilancioVmAnno } from '../services/bilancio-vm-service.js';
         import { getAnnoStagioneCorrente } from '../config/vm-constants.js';
+        import { formatHaIt } from '../../../shared/js/formato-quantita.js';
+
+        let risolviRegistroModuli = () => {};
+        const registroModuliPronti = new Promise((resolve) => {
+            risolviRegistroModuli = resolve;
+        });
+        collegaClickRegistroLavoriInAttesa(document, registroModuliPronti);
 
         function renderClientiVigneto(clienti, anno) {
             const list = document.getElementById('clienti-piano-list');
@@ -310,7 +317,7 @@
             list.innerHTML = clienti.map((c) => {
                 const href = 'piano-stagione-standalone.html?clienteId=' + encodeURIComponent(c.clienteId);
                 const badge = c.inPiano
-                    ? c.terreniInPiano + '/' + c.terreniVigneto + ' in piano · ' + c.ettariInPiano.toFixed(2) + ' ha'
+                    ? c.terreniInPiano + '/' + c.terreniVigneto + ' in piano · ' + formatHaIt(c.ettariInPiano) + ' ha'
                     : '0/' + c.terreniVigneto + ' in piano';
                 const badgeClass = c.inPiano ? 'cliente-piano-badge active' : 'cliente-piano-badge';
                 return '<a href="' + href + '" class="cliente-piano-row">' +
@@ -333,8 +340,8 @@
 
             document.getElementById('kpi-clienti-piano').textContent = String(k.clientiInPiano);
             document.getElementById('kpi-completamento').textContent = k.percentualeCompletata + '%';
-            document.getElementById('kpi-ha-residui').textContent = k.ettariResidui.toFixed(2);
-            document.getElementById('kpi-ha-vendemmiati').textContent = k.ettariVendemmiati.toFixed(2);
+            document.getElementById('kpi-ha-residui').textContent = formatHaIt(k.ettariResidui);
+            document.getElementById('kpi-ha-vendemmiati').textContent = formatHaIt(k.ettariVendemmiati);
             document.getElementById('kpi-ricavi').textContent = fmtEuro(bilancio.ricavi);
             renderClientiVigneto(clienti, anno);
         }
@@ -343,11 +350,13 @@
             const auth = await initVmPageAuth();
             const hasManodopera = tenantHasManodopera(auth && auth.modules);
             applyRegistroLavoriLinks(document, hasManodopera);
+            risolviRegistroModuli(hasManodopera);
             document.body.dataset.gfvRegistro = hasManodopera ? 'lavori' : 'diario';
             const anno = getAnnoStagioneCorrente();
             document.getElementById('anno-stagione-label').textContent = '(' + anno + ')';
             await loadHubKpi(anno);
         } catch (e) {
+            risolviRegistroModuli(false);
             console.error(e);
             const msg = e.message || 'Errore caricamento hub';
             if (/Abbonamento|Conto Terzi|Vendemmia Meccanica|serve:/i.test(msg)) {
@@ -359,7 +368,7 @@
     </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

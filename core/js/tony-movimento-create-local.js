@@ -6,6 +6,7 @@
 
 import { isTonySaveConfirmText, isTonySaveDenyText } from './tony-form-save-local.js';
 import { carburanteMovimentoSearchFromDraft } from '../../modules/magazzino/lib/carburante-movimento.js';
+import { MESI_RE, giornoDaFrase } from './tony/tony-anno-date.js';
 
 var FUEL_WORD_RE = /\b(gasolio|diesel|benzina|ad\s*blue|adblue|carburante)\b/i;
 
@@ -37,28 +38,39 @@ export function todayIsoDateLocal() {
   return y + '-' + m + '-' + day;
 }
 
+function isoGiorniFaLocal(giorni) {
+  var d = new Date();
+  d.setDate(d.getDate() - giorni);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+var DATA_DETTA_RE = '\\d{1,2}\\/\\d{1,2}(?:\\/\\d{2,4})?|(?:\\d{1,2}|primo)\\s+(?:' + MESI_RE + ')(?:\\s+(?:del\\s+)?\\d{4})?';
+/** «il 30/12», «del 30 dicembre»: con la preposizione, così «1/2 sacco» non è una data. */
+var RE_DATA_CON_PREPOSIZIONE = new RegExp("\\b(?:il|del|dal|in\\s+data|dell['’]|l['’])\\s*(" + DATA_DETTA_RE + ')(?!\\d)');
+var RE_SOLO_DATA = new RegExp("^(?:(?:per|data|del|il|di)\\s+|dell['’]|l['’])*(" + DATA_DETTA_RE + ')\\s*[.!]?$');
+
 /**
+ * Data del movimento. «oggi», «ieri» a inizio frase e le date complete valgono sempre;
+ * le altre forme solo se la frase crea un movimento o è soltanto una data.
  * @param {string} text
  * @returns {string|null}
  */
 export function parseMovimentoDateFromText(text) {
   var t = String(text || '').trim().toLowerCase();
   if (!t) return null;
-  if (/^(oggi|per\s+oggi|data\s+(di\s+)?oggi)\b/i.test(t) || /\boggi\b/i.test(t)) {
-    return todayIsoDateLocal();
-  }
-  if (/^(ieri|per\s+ieri)\b/i.test(t)) {
-    var d = new Date();
-    d.setDate(d.getDate() - 1);
-    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  }
+  if (/\boggi\b/.test(t)) return todayIsoDateLocal();
+  var creazione = isMovimentoCreationIntent(t);
+  var altroIeri = /^(?:(?:per|di)\s+)?(?:l\s*['’]?\s*)?altro\s*ieri\b/.test(t);
+  if (altroIeri || (creazione && /\baltro\s*ieri\b/.test(t))) return isoGiorniFaLocal(2);
+  if (/^(?:per\s+)?ieri\b/.test(t) || (creazione && /\bieri\b/.test(t))) return isoGiorniFaLocal(1);
   var iso = t.match(/\b(20\d{2}-\d{2}-\d{2})\b/);
   if (iso) return iso[1];
   var it = t.match(/\b(\d{1,2})[\/\-](\d{1,2})[\/\-](20\d{2})\b/);
   if (it) {
     return it[3] + '-' + String(it[2]).padStart(2, '0') + '-' + String(it[1]).padStart(2, '0');
   }
-  return null;
+  var detta = t.match(RE_SOLO_DATA) || (creazione ? t.match(RE_DATA_CON_PREPOSIZIONE) : null);
+  return detta ? giornoDaFrase(detta[1], todayIsoDateLocal()) || null : null;
 }
 
 /**

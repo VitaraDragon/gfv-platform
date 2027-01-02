@@ -31,7 +31,7 @@
                 <h1>📅 Scadenze</h1>
                 <p style="opacity: 0.9; margin-top: 4px; font-size: 14px;">Manutenzioni, tagliandi km, revisioni e assicurazioni</p>
             </div>
-            <a href="macchine-dashboard-standalone.html" class="btn btn-secondary">← Dashboard</a>
+            <a href="macchine-dashboard-standalone.html" class="btn btn-secondary">← Home</a>
         </div>
         <div class="content">
             <div id="alert-container"></div>
@@ -104,6 +104,7 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
             const { resolveAuthUser, loginPageUrl } = await import('../../../core/js/simulator-standalone-page.js');
             const { getCurrentTenantId, setCurrentTenantId } = await import('../../../core/services/tenant-service.js');
             const { getAllMacchine, patchMacchinaScadenzaFields } = await import('../../parco-macchine/services/macchine-service.js');
+            const { buildScadenze, scadenzeEntro30Giorni, testoConteggioScadenzeEntro30 } = await import('../../parco-macchine/services/scadenze-macchine-utils.js');
             const { escapeHtml, showAlert } = await import('../../../core/js/gfv-page-utils.js');
             const auth = firebaseService.getAuthInstance();
             const db = getDb();
@@ -167,90 +168,6 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
                 return { dot: 'green', rowScaduto: false, statoTesto: '—' };
             }
 
-            function buildScadenze(macchine) {
-                const out = [];
-                const list = Array.isArray(macchine) ? macchine : [];
-                for (const m of list) {
-                    const nome = m.nome || m.id || '—';
-                    const id = m.id;
-                    const tipoMacchina = (m.tipoMacchina || m.tipo || '').toLowerCase();
-                    const flotta = isTipoFlotta(tipoMacchina);
-                    if (m.prossimaManutenzione != null) {
-                        const stato = calcolaStatoScadenza('data', m.prossimaManutenzione, null, null);
-                        out.push({
-                            macchinaId: id,
-                            mezzo: nome,
-                            tipoScadenza: 'Manutenzione',
-                            valoreLimite: toDate(m.prossimaManutenzione),
-                            tipoValore: 'data',
-                            campo: 'prossimaManutenzione',
-                            dot: stato.dot,
-                            rowScaduto: stato.rowScaduto,
-                            statoTesto: stato.statoTesto
-                        });
-                    }
-                    if (flotta && m.kmProssimaManutenzione != null) {
-                        const kmAttuali = m.kmAttuali != null ? m.kmAttuali : m.kmIniziali;
-                        const stato = calcolaStatoScadenza('km', null, kmAttuali, m.kmProssimaManutenzione);
-                        out.push({
-                            macchinaId: id,
-                            mezzo: nome,
-                            tipoScadenza: 'Tagliando (km)',
-                            valoreLimite: m.kmProssimaManutenzione,
-                            tipoValore: 'km',
-                            campo: 'kmProssimaManutenzione',
-                            contatoreAttuale: kmAttuali,
-                            dot: stato.dot,
-                            rowScaduto: stato.rowScaduto,
-                            statoTesto: stato.statoTesto
-                        });
-                    } else if (!flotta && Number.isFinite(m.oreProssimaManutenzione)) {
-                        const stato = calcolaStatoScadenza('ore', null, m.oreAttuali, m.oreProssimaManutenzione);
-                        out.push({
-                            macchinaId: id,
-                            mezzo: nome,
-                            tipoScadenza: 'Manutenzione (ore)',
-                            valoreLimite: m.oreProssimaManutenzione,
-                            tipoValore: 'ore',
-                            campo: 'oreProssimaManutenzione',
-                            contatoreAttuale: m.oreAttuali,
-                            dot: stato.dot,
-                            rowScaduto: stato.rowScaduto,
-                            statoTesto: stato.statoTesto
-                        });
-                    }
-                    if (m.prossimaRevisione != null) {
-                        const stato = calcolaStatoScadenza('data', m.prossimaRevisione, null, null);
-                        out.push({
-                            macchinaId: id,
-                            mezzo: nome,
-                            tipoScadenza: 'Revisione',
-                            valoreLimite: toDate(m.prossimaRevisione),
-                            tipoValore: 'data',
-                            campo: 'prossimaRevisione',
-                            dot: stato.dot,
-                            rowScaduto: stato.rowScaduto,
-                            statoTesto: stato.statoTesto
-                        });
-                    }
-                    if (m.prossimaAssicurazione != null) {
-                        const stato = calcolaStatoScadenza('data', m.prossimaAssicurazione, null, null);
-                        out.push({
-                            macchinaId: id,
-                            mezzo: nome,
-                            tipoScadenza: 'Assicurazione',
-                            valoreLimite: toDate(m.prossimaAssicurazione),
-                            tipoValore: 'data',
-                            campo: 'prossimaAssicurazione',
-                            dot: stato.dot,
-                            rowScaduto: stato.rowScaduto,
-                            statoTesto: stato.statoTesto
-                        });
-                    }
-                }
-                return out;
-            }
-
             function formatValore(s, tipoValore) {
                 if (s == null || (typeof s === 'number' && !Number.isFinite(s))) return '—';
                 if (tipoValore === 'km') {
@@ -272,7 +189,10 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
 
             function renderTable() {
                 const filtered = filterList();
-                document.getElementById('count-label').textContent = filtered.length + ' scadenze';
+                const entro30 = filtered.filter(function(s) {
+                    return s.rowScaduto || s.dot === 'red' || s.dot === 'yellow' || s.dot === 'black';
+                }).length;
+                document.getElementById('count-label').textContent = testoConteggioScadenzeEntro30(entro30);
                 const container = document.getElementById('table-container');
                 const nero = filtered.filter(s => s.dot === 'black').length;
                 const rosso = filtered.filter(s => s.dot === 'red').length;
@@ -433,7 +353,7 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
     </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

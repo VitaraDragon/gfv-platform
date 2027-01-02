@@ -298,7 +298,7 @@ export function chiValidaOra(args) {
  * @returns {string}
  */
 export function messaggioOraSegnataConSuccesso(chi) {
-  const chiTesto = chi === 'manager' ? 'il manager' : 'il caposquadra';
+  const chiTesto = chi === 'manager' ? 'il titolare' : 'il caposquadra';
   return `Ora segnata con successo! In attesa — la valida ${chiTesto}.`;
 }
 
@@ -308,7 +308,7 @@ export function messaggioOraSegnataConSuccesso(chi) {
  * @returns {string}
  */
 export function testoAttesaValidazione(chi) {
-  const chiTesto = chi === 'manager' ? 'il manager' : 'il caposquadra';
+  const chiTesto = chi === 'manager' ? 'il titolare' : 'il caposquadra';
   return `In attesa — la valida ${chiTesto}`;
 }
 
@@ -365,14 +365,28 @@ export function oreMacchinaDaSalvare(oraData, oreNette) {
  * @param {{ lavoro?: object, operaioId?: string, moduli?: string[] }} input
  * @returns {{ macchinaId: string|null, attrezzoId: string|null, oreMacchina: null }|null}
  */
+/**
+ * Chi può ereditare trattore/attrezzo dal lavoro sulla riga ore.
+ * Operatore macchina indicato; se manca, l'operaio autonomo o il caposquadra del lavoro.
+ * @param {string|null|undefined} operaioId
+ * @param {object|null|undefined} lavoro
+ * @returns {boolean}
+ */
+export function operaioEreditaMezzoDelLavoro(operaioId, lavoro) {
+  if (!lavoro || !operaioId) return false;
+  const uid = String(operaioId);
+  const operatore = String(lavoro.operatoreMacchinaId || '');
+  if (operatore) return operatore === uid;
+  const isAutonomoSuo = String(lavoro.operaioId || '') === uid && !lavoro.caposquadraId;
+  const isCapoSuo = String(lavoro.caposquadraId || '') === uid && !lavoro.operaioId;
+  return isAutonomoSuo || isCapoSuo;
+}
+
 export function mezzoDaLavoroPerSegnaturaOre({ lavoro, operaioId, moduli } = {}) {
   const list = Array.isArray(moduli) ? moduli : [];
   if (!list.includes('parcoMacchine')) return null;
   if (!lavoro || !operaioId) return null;
-  const uid = String(operaioId);
-  const isOperatore = String(lavoro.operatoreMacchinaId || '') === uid;
-  const isAutonomoSuo = String(lavoro.operaioId || '') === uid && !lavoro.caposquadraId;
-  if (!isOperatore && !isAutonomoSuo) return null;
+  if (!operaioEreditaMezzoDelLavoro(operaioId, lavoro)) return null;
   const macchinaId = lavoro.macchinaId ? String(lavoro.macchinaId) : null;
   const attrezzoId = lavoro.attrezzoId ? String(lavoro.attrezzoId) : null;
   if (!macchinaId && !attrezzoId) return null;
@@ -391,13 +405,228 @@ export function mezzoDaLavoroInValidazione(ora, lavoro) {
   const attrezzoId = ora && ora.attrezzoId ? String(ora.attrezzoId) : null;
   if (macchinaId || attrezzoId) return { macchinaId, attrezzoId };
   if (!lavoro || !ora) return { macchinaId: null, attrezzoId: null };
-  if (String(ora.operaioId || '') !== String(lavoro.operatoreMacchinaId || '')) {
+  if (!operaioEreditaMezzoDelLavoro(ora.operaioId, lavoro)) {
     return { macchinaId: null, attrezzoId: null };
   }
   return {
     macchinaId: lavoro.macchinaId ? String(lavoro.macchinaId) : null,
     attrezzoId: lavoro.attrezzoId ? String(lavoro.attrezzoId) : null
   };
+}
+
+/**
+ * Ore macchina da usare in report/statistiche.
+ * Con mezzo assegnato, valore mancante o 0 (non distinto) → ore nette.
+ * @param {object|null|undefined} ora
+ * @param {object|null|undefined} [lavoro]
+ * @returns {number}
+ */
+export function oreMacchinaEffettive(ora, lavoro) {
+  if (!ora) return 0;
+  const mezzo = mezzoDaLavoroInValidazione(ora, lavoro);
+  const haMezzo = !!(mezzo.macchinaId || mezzo.attrezzoId || ora.macchinaId || ora.attrezzoId);
+  const raw = ora.oreMacchina;
+  const n = (raw != null && raw !== '') ? Number(raw) : NaN;
+  if (Number.isFinite(n) && n > 0) return n;
+  if (!haMezzo) return Number.isFinite(n) ? n : 0;
+  const nette = Number(ora.oreNette);
+  return Number.isFinite(nette) && nette > 0 ? nette : 0;
+}
+
+/**
+ * Lavoro di squadra con mezzo e senza operatore macchina indicato.
+ * @param {object|null|undefined} lavoro
+ * @returns {boolean}
+ */
+export function isLavoroSquadraSenzaOperatoreMacchina(lavoro) {
+  if (!lavoro) return false;
+  if (!(lavoro.macchinaId || lavoro.attrezzoId)) return false;
+  if (lavoro.operatoreMacchinaId) return false;
+  return isLavoroSquadra(lavoro);
+}
+
+/**
+ * Operatore macchina da salvare sul lavoro.
+ * Senza macchina né attrezzo: sempre null.
+ * Autonomo con mezzo: se manca, l'operaio. Squadra: resta facoltativo (null).
+ * In riassegnazione, se l'operatore era vuoto o uguale all'operaio precedente
+ * e l'utente non ha scelto un'altra persona, passa al nuovo operaio.
+ * Un operatore diverso scelto esplicitamente resta.
+ * @param {{ hasManodopera?: boolean, tipoAssegnazione?: string, operaioId?: string|null, operaioIdPrecedente?: string|null, operatoreMacchinaId?: string|null, operatoreMacchinaIdPrecedente?: string|null, operatoreToccato?: boolean, macchinaId?: string|null, attrezzoId?: string|null }} input
+ * @returns {string|null}
+ */
+export function operatoreMacchinaIdPerSalvataggio(input = {}) {
+  if (!input.hasManodopera) return null;
+  const haMezzo = !!(input.macchinaId || input.attrezzoId);
+  if (!haMezzo) return null;
+  const scelto = input.operatoreMacchinaId ? String(input.operatoreMacchinaId) : '';
+  const precedenteOperaio = input.operaioIdPrecedente ? String(input.operaioIdPrecedente) : '';
+  const precedenteOperatore = input.operatoreMacchinaIdPrecedente
+    ? String(input.operatoreMacchinaIdPrecedente)
+    : '';
+  const nuovoOperaio = input.operaioId ? String(input.operaioId) : '';
+  const riassegnato = !!(precedenteOperaio && nuovoOperaio && precedenteOperaio !== nuovoOperaio);
+  if (scelto) {
+    const sceltoEsplicitoDiverso = input.operatoreToccato
+      && scelto !== precedenteOperaio
+      && scelto !== precedenteOperatore;
+    if (sceltoEsplicitoDiverso) return scelto;
+    if (
+      riassegnato
+      && input.tipoAssegnazione === 'autonomo'
+      && (!input.operatoreToccato)
+      && (!precedenteOperatore || precedenteOperatore === precedenteOperaio || scelto === precedenteOperaio)
+    ) {
+      return nuovoOperaio;
+    }
+    return scelto;
+  }
+  if (!input.operatoreToccato && input.tipoAssegnazione === 'autonomo' && nuovoOperaio) {
+    return nuovoOperaio;
+  }
+  return null;
+}
+
+/**
+ * In lettura: l'operatore macchina conta solo se il lavoro ha un mezzo.
+ * Così i dati già salvati su lavori a mano non restano visibili all'operaio precedente.
+ * @param {object|null|undefined} lavoro
+ * @returns {string|null}
+ */
+export function operatoreMacchinaIdEffettivo(lavoro) {
+  if (!lavoro) return null;
+  if (!(lavoro.macchinaId || lavoro.attrezzoId)) return null;
+  const id = lavoro.operatoreMacchinaId;
+  return id ? String(id) : null;
+}
+
+function confrontaRigheSessioneOreMacchina(a, b) {
+  const na = Number(a && a.oreNette) || 0;
+  const nb = Number(b && b.oreNette) || 0;
+  if (nb !== na) return nb - na;
+  const ida = String((a && a.id) || '');
+  const idb = String((b && b.id) || '');
+  if (ida !== idb) return ida.localeCompare(idb);
+  return String((a && a.operaioId) || '').localeCompare(String((b && b.operaioId) || ''));
+}
+
+/**
+ * Una sola riga per (lavoro, data): caposquadra se ha segnato, altrimenti più ore nette.
+ * @param {object[]} oreDelGiorno
+ * @param {object|null|undefined} lavoro
+ * @returns {object|null}
+ */
+export function scegliRigaSessioneOreMacchina(oreDelGiorno, lavoro) {
+  const rows = (oreDelGiorno || []).filter(Boolean);
+  if (!rows.length) return null;
+  const capoId = lavoro && lavoro.caposquadraId ? String(lavoro.caposquadraId) : '';
+  const capoRows = capoId ? rows.filter((r) => String(r.operaioId || '') === capoId) : [];
+  const pool = capoRows.length ? capoRows : rows;
+  return [...pool].sort(confrontaRigheSessioneOreMacchina)[0] || null;
+}
+
+function rigaOreMacchinaEsclusa(ora) {
+  return {
+    ...ora,
+    macchinaId: null,
+    attrezzoId: null,
+    oreMacchina: 0,
+    oreMacchinaAttribuzioneRisolta: true,
+    oreMacchinaSessioneEsclusa: true
+  };
+}
+
+function rigaOreMacchinaInclusa(ora, lavoro) {
+  const macchinaId = (ora && ora.macchinaId) || (lavoro && lavoro.macchinaId) || null;
+  const attrezzoId = (ora && ora.attrezzoId) || (lavoro && lavoro.attrezzoId) || null;
+  const conMezzo = {
+    ...ora,
+    macchinaId: macchinaId ? String(macchinaId) : null,
+    attrezzoId: attrezzoId ? String(attrezzoId) : null
+  };
+  return {
+    ...conMezzo,
+    oreMacchina: oreMacchinaEffettive(conMezzo, lavoro),
+    oreMacchinaAttribuzioneRisolta: true,
+    oreMacchinaSessioneEsclusa: false
+  };
+}
+
+function rigaCopiaMezzoLavoro(ora, lavoro) {
+  if (!ora) return ora;
+  if (ora.oreMacchinaAttribuzioneRisolta) return ora;
+  const operatore = lavoro && lavoro.operatoreMacchinaId ? String(lavoro.operatoreMacchinaId) : '';
+  if (operatore && String(ora.operaioId || '') !== operatore) {
+    const stessoTrattore = ora.macchinaId && lavoro.macchinaId
+      && String(ora.macchinaId) === String(lavoro.macchinaId);
+    const stessoAttrezzo = ora.attrezzoId && lavoro.attrezzoId
+      && String(ora.attrezzoId) === String(lavoro.attrezzoId);
+    if (stessoTrattore || stessoAttrezzo || !(ora.macchinaId || ora.attrezzoId)) {
+      return rigaOreMacchinaEsclusa(ora);
+    }
+  }
+  const mezzo = mezzoDaLavoroInValidazione(ora, lavoro);
+  if (!(mezzo.macchinaId || mezzo.attrezzoId)) {
+    return {
+      ...ora,
+      oreMacchina: oreMacchinaEffettive(ora, lavoro),
+      oreMacchinaAttribuzioneRisolta: true,
+      oreMacchinaSessioneEsclusa: false
+    };
+  }
+  return rigaOreMacchinaInclusa({
+    ...ora,
+    macchinaId: mezzo.macchinaId,
+    attrezzoId: mezzo.attrezzoId
+  }, lavoro);
+}
+
+/**
+ * Attribuisce le ore macchina sulle righe di un lavoro.
+ * Squadra senza operatore: una sola sessione per giorno, senza moltiplicare per N operai.
+ * @param {object[]} oreList
+ * @param {object|null|undefined} lavoro
+ * @returns {object[]}
+ */
+export function attribuisciOreMacchinaRigheLavoro(oreList, lavoro) {
+  const list = Array.isArray(oreList) ? oreList : [];
+  if (!isLavoroSquadraSenzaOperatoreMacchina(lavoro)) {
+    return list.map((ora) => rigaCopiaMezzoLavoro(ora, lavoro));
+  }
+  /** @type {Map<string, number[]>} */
+  const byDay = new Map();
+  list.forEach((ora, idx) => {
+    const day = chiaveGiornoOra(ora && ora.data) || `__nodata_${idx}`;
+    if (!byDay.has(day)) byDay.set(day, []);
+    byDay.get(day).push(idx);
+  });
+  const scelti = new Set();
+  byDay.forEach((indices) => {
+    const rows = indices.map((i) => list[i]);
+    const chosen = scegliRigaSessioneOreMacchina(rows, lavoro);
+    if (!chosen) return;
+    const pos = rows.indexOf(chosen);
+    if (pos >= 0) scelti.add(indices[pos]);
+  });
+  return list.map((ora, idx) => (
+    scelti.has(idx) ? rigaOreMacchinaInclusa(ora, lavoro) : rigaOreMacchinaEsclusa(ora)
+  ));
+}
+
+/**
+ * Ore macchina Diario: con mezzo, se manca o è 0 si usano le ore nette.
+ * @param {object|null|undefined} att
+ * @returns {number}
+ */
+export function oreMacchinaEffettiveDiario(att) {
+  if (!att) return 0;
+  const haMezzo = !!(att.macchinaId || att.attrezzoId);
+  const raw = att.oreMacchina;
+  const n = (raw != null && raw !== '') ? Number(raw) : NaN;
+  if (Number.isFinite(n) && n > 0) return n;
+  if (!haMezzo) return 0;
+  const nette = Number(att.oreNette);
+  return Number.isFinite(nette) && nette > 0 ? nette : 0;
 }
 
 /**
@@ -421,7 +650,7 @@ export function isValidatoreOre(args) {
 
 function messaggioBloccoValidata(ora, lavoro) {
   if (isLavoroAutonomo(lavoro) || isOraDelCaposquadraSuLavoroSquadra(ora, lavoro)) {
-    return '🔒 Validata — per correggerla chiedi al manager';
+    return '🔒 Validata — per correggerla chiedi al titolare';
   }
   return '🔒 Validata — per correggerla chiedi al caposquadra';
 }
@@ -944,7 +1173,7 @@ export function assicuraVoceRifiuto(storico, ora) {
 export function etichettaStatoAttualeOra(ora, chi) {
   if (!ora) return '';
   if (ora.stato === 'da_validare') {
-    const chiTesto = chi === 'manager' ? 'il manager' : 'il caposquadra';
+    const chiTesto = chi === 'manager' ? 'il titolare' : 'il caposquadra';
     return `Da validare — la valida ${chiTesto}`;
   }
   if (ora.stato === 'validate') return 'Validata';

@@ -12,6 +12,7 @@
     <meta name="theme-color" content="#2E8B57">
     <link rel="stylesheet" href="../styles/responsive-standalone.css">
     <link rel="stylesheet" href="./css/field-workspace.css">
+    <link rel="stylesheet" href="../styles/manodopera-semaforo.css">
 </head>
 <body class="field-mobile-shell">
     <script>
@@ -27,7 +28,7 @@
                 <button class="field-icon-toggle" id="btn-open-options" type="button" aria-label="Opzioni" title="Opzioni" data-i18n-aria="menu.options" data-i18n-title="menu.options">⚙️</button>
                 <div class="field-options-menu" id="field-options-menu" hidden data-pronto="0">
                     <button type="button" id="field-lang-open" class="field-options-link" data-i18n="menu.lingua" style="pointer-events:auto;opacity:1;">Lingua</button>
-                    <p id="field-options-preparing" class="field-options-note" data-i18n="menu.preparing">Sto preparando il workspace…</p>
+                    <p id="field-options-preparing" class="field-options-note" data-i18n="menu.preparing">Sto preparando la vista da campo…</p>
                     <a id="field-documentation-guide-link" href="../../documentazione-utente/guida-manodopera-utente.html?soloRuolo=1" class="field-options-link" target="_blank" rel="opener" aria-disabled="true" data-i18n="menu.guide">Guida Manodopera</a>
                     <a href="../admin/impostazioni-standalone.html" class="field-options-link" aria-disabled="true" data-i18n="menu.account">Impostazioni account</a>
                     <button type="button" id="field-switch-tenant-button" class="field-options-link" hidden aria-disabled="true" data-i18n="menu.switchTenant">Cambia azienda</button>
@@ -65,6 +66,7 @@
                         <small id="gps-suggestion" class="hint-text"></small>
                         <p id="mezzi-lavoro-campo" class="hint-text" hidden></p>
                         <div id="lavoro-sostituto-banner" class="inline-sostituto-banner" hidden></div>
+                        <div id="lavoro-note-banner" class="inline-note-banner" hidden></div>
                     </div>
                     <div id="miscela-lavoro-campo" hidden></div>
                     <section id="inline-pieno-section" class="inline-team-section" hidden>
@@ -78,6 +80,8 @@
                             </select>
                             <label for="pieno-litri" class="label-inline" data-i18n="pieno.liters">Litri</label>
                             <input id="pieno-litri" class="field-input" type="number" min="0.1" step="0.1" inputmode="decimal" required>
+                            <label for="pieno-data" class="label-inline" data-i18n="pieno.date">Data del pieno</label>
+                            <input id="pieno-data" class="field-input" type="date" required>
                             <button type="submit" class="field-mobile-btn primary" data-i18n="pieno.submit">Registra pieno</button>
                             <small id="pieno-status" class="hint-text"></small>
                         </form>
@@ -98,7 +102,7 @@
                     </section>
                     <section id="inline-segnala-assenza-section" class="inline-team-section" hidden>
                         <h3 class="inline-team-title" data-i18n="assenza.title">🚫 Segnala assenza</h3>
-                        <p class="inline-team-subtitle" data-i18n="assenza.sub">Avvisa il manager: il lavoro passa in sospeso per assenza dopo la conferma.</p>
+                        <p class="inline-team-subtitle" data-i18n="assenza.sub">Avvisa il titolare: il lavoro passa in sospeso per assenza dopo la conferma.</p>
                         <form id="segnala-assenza-form" class="gfv-card-inner">
                             <label for="assenza-segnala-operaio" class="label-inline" data-i18n="assenza.worker">Operaio</label>
                             <select id="assenza-segnala-operaio" class="field-input" required></select>
@@ -218,7 +222,7 @@
                         <input id="ora-break" class="field-input" type="number" min="0" step="1" value="0">
                         <div class="hours-highlight">
                             <span data-i18n="ore.net">Ore nette calcolate</span>
-                            <strong id="ora-net-hours">0.00</strong>
+                            <strong id="ora-net-hours">0,00</strong>
                         </div>
                         <label for="ora-note" class="label-inline" data-i18n="ore.note">Note (opzionale)</label>
                         <textarea id="ora-note" class="field-input" rows="3" placeholder="Note turno" data-i18n-placeholder="ore.notePlaceholder"></textarea>
@@ -230,7 +234,7 @@
                     <div id="ore-sovrapposizione-msg" hidden style="margin-top:8px;padding:10px;background:#fff3cd;border-radius:8px;"></div>
                     <section class="inline-team-section">
                         <h3 class="inline-team-title" data-i18n="ore.detailTitle">📌 Dettaglio lavoro operativo</h3>
-                        <p class="inline-team-subtitle" data-i18n="ore.detailSub">Ordini manager, stato tabella di marcia, traccia zone e sospensione lavoro.</p>
+                        <p class="inline-team-subtitle" data-i18n="ore.detailSub">Incarichi del titolare, stato tabella di marcia, traccia zone e sospensione lavoro.</p>
                         <div id="field-lavori-detail-wrap" class="field-lavori-detail-wrap">
                             <iframe id="lavori-detail-frame" class="slide-frame frame-lavori-detail" title="Dettaglio lavoro" loading="lazy"></iframe>
                             <div class="work-actions">
@@ -261,7 +265,7 @@
                 <div class="slide-head slide-head-brand">
                     <div class="slide-head-text">
                         <h2 data-i18n="slide.stats.title">📊 Statistiche</h2>
-                        <p data-i18n="slide.stats.sub">Le tue ore e la ripartizione sui tipi di lavoro (solo account manodopera).</p>
+                        <p data-i18n="slide.stats.sub">Le tue ore e la ripartizione sui tipi di lavoro (solo per gli operai).</p>
                     </div>
                 </div>
                 <div class="slide-body slide-body-brand slide-body-iframe-tall">
@@ -339,7 +343,25 @@
             }
         }
         if (!bloccato) {
-            await import('./js/field-workspace-controller.js?v=2026-12-24a');
+            try {
+                await import('./js/field-workspace-controller.js');
+            } catch (errController) {
+                console.error('[field-workspace] caricamento controller:', errController);
+                const status = document.getElementById('field-mobile-status');
+                if (status) {
+                    status.textContent = 'Aggiornamento in corso o connessione instabile. Ricarica la pagina.';
+                }
+                if (!document.getElementById('field-workspace-reload')) {
+                    const btn = document.createElement('button');
+                    btn.id = 'field-workspace-reload';
+                    btn.type = 'button';
+                    btn.textContent = 'Ricarica';
+                    btn.style.cssText = 'margin:12px 16px;padding:12px 16px;background:#2E8B57;color:#fff;border:0;border-radius:8px;font:16px/1.4 system-ui,sans-serif;';
+                    btn.addEventListener('click', function () { window.location.reload(); });
+                    const host = (status && status.parentNode) || document.body;
+                    host.appendChild(btn);
+                }
+            }
         }
     </script>
 </body>

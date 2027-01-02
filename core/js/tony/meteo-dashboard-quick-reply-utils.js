@@ -1,6 +1,11 @@
 /** Pure helpers — testabili senza Firebase. */
 
-import { isTonyMainDashboardPath } from './engine.js?v=2026-12-19c';
+import { isTonyMainDashboardPath } from './engine.js';
+import {
+  filtroStatoGuastiDaMessaggio,
+  tonyDashboardPuoRispondereGuastiInLocale,
+} from '../../../shared/js/filtro-guasti-tony.js';
+import { formatDashboardGuastiReply } from '../dashboard-tony-briefing-text.js';
 
 export function normalizeMeteoMsg(text) {
   return String(text || '')
@@ -84,8 +89,38 @@ function normalizeDashboardIntentMsg(text) {
   return normalizeMeteoMsg(text)
     .replace(/[''`´’]/g, '')
     .replace(/[?!.,;:]+/g, ' ')
+    .replace(/([a-z])-([a-z])/g, '$1 $2')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function tonyDomandaScorteMagazzino(normalized) {
+  var m = String(normalized || '');
+  if (!m) return false;
+  return /\b(sotto scorta|sotto zero|giacenz\w* negativ\w*|scort\w* negativ\w*|esaurit\w*)\b/.test(m);
+}
+
+function tonyDomandaLavoriOrePeriodoNonOggi(normalized) {
+  var m = String(normalized || '');
+  if (!m) return false;
+  if (!/\blavor/.test(m) && !/\bore\b/.test(m)) return false;
+  return /\b(ieri|altro ieri|avantieri|settimana|settimanale|mese scorso|mese passato|questo mese|ultimi|dal|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\b/.test(m);
+}
+
+/**
+ * Domande di magazzino su un prodotto, una categoria o una scorta specifica.
+ * Restano fuori dal riepilogo locale: vanno al backend / giacenze.
+ * @param {string} normalized
+ * @returns {boolean}
+ */
+export function tonyDomandaMagazzinoSpecifica(normalized) {
+  var m = String(normalized || '');
+  if (!m) return false;
+  if (/\bquant[oaie]\b/.test(m)) return true;
+  if (/\b(giacenz|scort|sotto\s*scorta|sotto\s*zero|negativ|esaurit|finit|rimast|riman|resta|rimasto)\b/.test(m)) return true;
+  if (/\b(carburant|gasolio|benzina|diesel|concim|fertilizz|fitofarmac|sement|ricamb)\b/.test(m)) return true;
+  if (/\bprodott/.test(m) && !/\b(come siamo|situazione|panoramica|riepilogo)\b/.test(m)) return true;
+  return false;
 }
 
 function tonyIsDashboardRiassuntoConfirm(normalized) {
@@ -133,6 +168,15 @@ export function tonyWantsDashboardArea(text) {
   if (/\blavor/.test(m) && /\b(oggi|domani|dopodomani|ieri|lunedi|martedi|mercoledi|giovedi|venerdi|sabato|domenica|\d{1,2})\b/.test(m)) {
     return null;
   }
+  if (tonyDomandaLavoriOrePeriodoNonOggi(m)) return null;
+  // Lavori aperti / assegnati / sospesi: il riepilogo locale di oggi non basta, va al backend.
+  if (
+    /\blavor/.test(m) &&
+    /\b(apert[oaie]?|in attesa|da fare|assegnat[oaie]?|sospes[oaie]?|rinviat[oaie]?|da approvare)\b/.test(m) &&
+    !/\boggi\b/.test(m)
+  ) {
+    return null;
+  }
   var words = m.split(' ').filter(Boolean);
   if (words.length > 12) return null;
   var looksLikeInfo =
@@ -142,19 +186,25 @@ export function tonyWantsDashboardArea(text) {
   if (!looksLikeInfo) return null;
 
   var hits = [];
-  if (/\bmagazzin/.test(m)) hits.push('magazzino');
+  if (/\bmagazzin/.test(m) && !tonyDomandaMagazzinoSpecifica(m)) hits.push('magazzino');
+  else if (tonyDomandaScorteMagazzino(m)) hits.push('magazzino');
   if (/\b(ore da validare|validazione ore|le ore|delle ore)\b/.test(m) || /^(e )?le ore$/.test(m) || /\bore\b/.test(m) && /\b(valid|da fare|come|dimmi|cosa)\b/.test(m)) {
     hits.push('ore');
   }
   if (/\blavor/.test(m) && !/\bore\b/.test(m)) hits.push('lavori');
   if (/\bscaden/.test(m)) hits.push('scadenze');
-  if (/\bguast/.test(m)) hits.push('guasti');
+  if (/\bguast/.test(m)) {
+    var statoGuasti = filtroStatoGuastiDaMessaggio(raw);
+    if (statoGuasti === 'risolti' || statoGuasti === 'tutti') return null;
+    hits.push('guasti');
+  }
   if (/\baffitt/.test(m)) hits.push('affitti');
   if (/\bmeteo\b/.test(m) && !/\b(apri|portami)\b/.test(m)) hits.push('meteo');
   if (/\bassenz/.test(m)) hits.push('assenze');
   if (/\bvignet/.test(m)) hits.push('vigneto');
   if (/\bfruttet/.test(m)) hits.push('frutteto');
-  if (hits.length !== 1) return hits.length ? hits[0] : null;
+  if (hits.length !== 1) return null;
+  if (hits[0] === 'magazzino' && tonyDomandaMagazzinoSpecifica(m)) return null;
   return hits[0];
 }
 
@@ -169,6 +219,9 @@ export function tonyResolveDashboardAreaReply(area, opts) {
   if (!area) return null;
   var o = opts || {};
   if (area === 'meteo' && o.tonyAdvancedActive !== true) return null;
+  if (area === 'guasti' && o.message && !tonyDashboardPuoRispondereGuastiInLocale(o.message, o.briefing)) {
+    return null;
+  }
   return area;
 }
 
@@ -277,9 +330,10 @@ export function buildDashboardRiassuntoBreve(briefing, opts) {
  * Dettaglio di una sola area del briefing.
  * @param {object|null|undefined} briefing
  * @param {string} area
+ * @param {string} [message]
  * @returns {string}
  */
-export function buildDashboardAreaText(briefing, area) {
+export function buildDashboardAreaText(briefing, area, message) {
   var data = briefing || {};
   var a = String(area || '');
   if (a === 'magazzino') {
@@ -342,10 +396,8 @@ export function buildDashboardAreaText(briefing, area) {
     return sc || (scN === 1 ? 'C\'è 1 scadenza dei mezzi da controllare.' : 'Ci sono ' + scN + ' scadenze dei mezzi da controllare.');
   }
   if (a === 'guasti') {
-    var gN = briefingHasParco(data) ? Number(data.guastiAperti || 0) : 0;
-    if (gN <= 0) return 'Sui guasti oggi è tutto a posto.';
-    var gu = data.summaryGuasti ? String(data.summaryGuasti).trim() : '';
-    return gu || (gN === 1 ? 'C\'è 1 guasto da risolvere.' : 'Ci sono ' + gN + ' guasti da risolvere.');
+    if (!briefingHasParco(data)) return 'Sui guasti oggi è tutto a posto.';
+    return formatDashboardGuastiReply(data, message);
   }
   if (a === 'affitti') {
     var af = Number(data.affittiUrgenti || 0);
@@ -519,7 +571,9 @@ export function formatDashboardOpsBriefingText(data) {
     var gu = data.summaryGuasti ? String(data.summaryGuasti).trim() : '';
     parts.push(
       gu ||
-        ('C\'è qualche guasto di troppo da sistemare' + (z > 1 ? ' (' + z + ')' : ''))
+        (z === 1
+          ? 'C\'è 1 guasto aperto nel parco macchine'
+          : 'Ci sono ' + z + ' guasti aperti nel parco macchine')
     );
   }
 

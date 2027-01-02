@@ -418,7 +418,7 @@
                 <p>Gestisci tutti i guasti segnalati e le risoluzioni</p>
             </div>
             <div class="header-actions">
-                <a href="../dashboard-standalone.html" class="btn btn-primary">← Dashboard</a>
+                <a href="../dashboard-standalone.html" class="btn btn-primary">← Home</a>
             </div>
         </div>
 
@@ -557,6 +557,7 @@
     <script type="module" src="../js/standalone-bootstrap.js" data-config-base="../"></script>
     <script type="module">
         import { formatDateTimeItalianReadable } from '../js/date-format-it.js';
+        import { formatEuroIt } from '../../shared/js/formato-quantita.js';
         import { showAlert } from '../js/gfv-page-utils.js';
         import { resolveAuthUser, loginPageUrl } from '../js/simulator-standalone-page.js';
 
@@ -568,15 +569,22 @@
         }
 
         import { getAppInstance, getAuthInstance, getDb } from '../services/firebase-service.js';
-        import { collection, getDocs, doc, getDoc, updateDoc, query, where, orderBy, serverTimestamp, onSnapshot } from '../services/firebase-service.js';
+        import { collection, getDocs, doc, getDoc, updateDoc, query, where, orderBy, serverTimestamp, onSnapshot, deleteField } from '../services/firebase-service.js';
         import { onAuthStateChanged } from '../services/firebase-service.js';
         import { isGuastoAttivo, isGuastoNonDeciso, chiaveBadgeStatoGuasto } from '../services/guasto-stati.js';
         import {
             mezziDaRipristinare,
             statoRipristinoMezzoDaGuastiResidui,
+            mezzoImpegnatoDaLavoriInCorso,
             formatMezzoGuasto,
             ordinaGuastiPerSegnalazione
         } from '../services/guasto-ripristino.js';
+        import {
+            esitoRipresaDopoGuasto,
+            buildRiprendiLavoroPatch,
+            patchRipresaPerFirestore,
+            testoToastRipresa
+        } from '../services/lavoro-ripresa-guasto.js';
         import { statoMacchinaDopoSegnalazione } from '../services/macchina-stati.js';
 
         async function initApp() {
@@ -752,7 +760,8 @@
                                 cavalli: m.cavalli,
                                 cavalliMinimiRichiesti: m.cavalliMinimiRichiesti,
                                 categoriaFunzione: m.categoriaFunzione,
-                                ...(m.toFirestore ? m.toFirestore() : m)
+                                ...(m.toFirestore ? m.toFirestore() : m),
+                                haGuastoAperto: Boolean(m.haGuastoAperto)
                             }));
                             
                             // Popola dropdown
@@ -1050,7 +1059,7 @@
                                     <div><strong>Risolto il:</strong> ${guasto.risoltoIl?.toDate ? formatDateTimeItalianReadable(guasto.risoltoIl) : '—'}</div>
                                     <div><strong>Risolto da:</strong> ${guasto.risoltoDa ? (usersMap.get(guasto.risoltoDa)?.nome || usersMap.get(guasto.risoltoDa)?.email || 'Sconosciuto') : 'Sconosciuto'}</div>
                                     <div><strong>Note risoluzione:</strong> ${guasto.noteRisoluzione || '-'}</div>
-                                    ${guasto.costoRiparazione ? `<div><strong>Costo riparazione:</strong> €${guasto.costoRiparazione.toFixed(2)}</div>` : ''}
+                                    ${guasto.costoRiparazione ? `<div><strong>Costo riparazione:</strong> €${formatEuroIt(guasto.costoRiparazione)}</div>` : ''}
                                 ` : ''}
                                 ${chiaveStato === 'approvato-continuazione' ? `
                                     <div style="color: #856404; font-weight: 600; margin-top: 10px;">
@@ -1160,8 +1169,8 @@
                     if (guastoData.lavoroId) {
                         const lavoroRef = doc(db, `tenants/${currentTenantId}/lavori`, guastoData.lavoroId);
                         const motivoSospensione = tipoGuasto === 'macchina' 
-                            ? 'Guasto macchina - Sospeso dal Manager'
-                            : 'Segnalazione - Sospeso dal Manager';
+                            ? 'Guasto macchina - Sospeso dal Titolare'
+                            : 'Segnalazione - Sospeso dal Titolare';
                         await updateDoc(lavoroRef, {
                             stato: 'sospeso',
                             motivoSospensione
@@ -1224,7 +1233,31 @@
 
                     await updateDoc(guastoRef, updateData);
 
-                    // Ripristina stato dei mezzi coinvolti, ricalcolando dal peggior guasto ancora aperto
+                    // Se c'era un lavoro sospeso da guasto, riprendilo con lo helper condiviso
+                    if (guastoData.lavoroId) {
+                        const lavoroRef = doc(db, `tenants/${currentTenantId}/lavori`, guastoData.lavoroId);
+                        const lavoroDoc = await getDoc(lavoroRef);
+                        if (lavoroDoc.exists()) {
+                            const lavoro = { id: lavoroDoc.id, ...lavoroDoc.data() };
+                            const guastiAggiornati = guastiList.map((g) => (g.id === guastoId ? { ...g, stato: 'risolto' } : g));
+                            const esitoRipresa = esitoRipresaDopoGuasto({
+                                lavoro,
+                                guasti: guastiAggiornati,
+                                guastoId
+                            });
+                            if (esitoRipresa.riprendi) {
+                                const patch = buildRiprendiLavoroPatch(lavoro, new Date());
+                                await updateDoc(lavoroRef, patchRipresaPerFirestore(patch, deleteField));
+                            } else if (esitoRipresa.motivo === 'altro-guasto') {
+                                showAlert(testoToastRipresa(lavoro.nome, { altroGuasto: true }), 'warning');
+                            }
+                        }
+                    }
+
+                    await loadLavori();
+                    const lavoriInCorso = Array.from(lavoriMap.entries()).map(([id, data]) => ({ id, ...data }));
+
+                    // Ripristina stato dei mezzi coinvolti dopo la ripresa, con lo stato reale dei lavori in corso
                     if (tipoGuasto === 'macchina') {
                         const mezzi = mezziDaRipristinare({ id: guastoId, ...guastoData });
                         const guastiResidui = guastiList.map((g) => (g.id === guastoId ? { ...g, stato: 'risolto' } : g));
@@ -1238,31 +1271,14 @@
                                 statoPrima: mezzo.statoPrima,
                                 guasti: guastiResidui,
                                 mezzoId: mezzo.id,
-                                guastoId
+                                guastoId,
+                                impegnato: mezzoImpegnatoDaLavoriInCorso(mezzo.id, lavoriInCorso)
                             });
                             if (!decisione.scrivi) continue;
                             await updateDoc(macchinaRef, {
                                 stato: decisione.stato,
                                 updatedAt: serverTimestamp()
                             });
-                        }
-                    }
-
-                    // Se c'era un lavoro sospeso, riattivalo
-                    if (guastoData.lavoroId) {
-                        const lavoroRef = doc(db, `tenants/${currentTenantId}/lavori`, guastoData.lavoroId);
-                        const lavoroDoc = await getDoc(lavoroRef);
-                        if (lavoroDoc.exists()) {
-                            const lavoroData = lavoroDoc.data();
-                            const motivoSospensione = tipoGuasto === 'macchina' 
-                                ? 'Guasto macchina'
-                                : 'Segnalazione';
-                            if (lavoroData.stato === 'sospeso' && lavoroData.motivoSospensione?.includes(motivoSospensione)) {
-                                await updateDoc(lavoroRef, {
-                                    stato: 'attivo',
-                                    motivoSospensione: null
-                                });
-                            }
                         }
                     }
 
@@ -1362,11 +1378,18 @@
 
         }
 
+        window.addEventListener('pagehide', function () {
+            if (guastiUnsubscribe) {
+                guastiUnsubscribe();
+                guastiUnsubscribe = null;
+            }
+        });
+
         initApp();
     </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../service-worker.js';

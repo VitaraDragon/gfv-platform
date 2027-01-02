@@ -782,7 +782,7 @@
                 <button class="btn btn-primary" id="lavori-tour-button" type="button" style="display: none;" hidden>🧭 Tour</button>
                 <button class="btn btn-primary" id="crea-lavoro-button" onclick="openCreaModal()">➕ Crea Nuovo Lavoro</button>
                 <a href="../../modules/manodopera/views/impegni-giornalieri-standalone.html" class="btn btn-secondary" id="impegni-giorno-link" title="Vista impegni del giorno">📅 Impegni giorno</a>
-                <a href="../../modules/manodopera/views/manodopera-home-standalone.html" id="dashboard-link" class="btn btn-secondary">← Dashboard</a>
+                <a href="../../modules/manodopera/views/manodopera-home-standalone.html" id="dashboard-link" class="btn btn-secondary">← Home</a>
             </div>
         </div>
 
@@ -1287,6 +1287,8 @@
                     </small>
                 </div>
 
+                <div id="lavoro-avviso-assenza" hidden style="margin:0 0 12px;padding:8px 10px;background:#fff8e6;border:1px solid #e6c35c;border-radius:6px;color:#6b5200;font-size:13px;"></div>
+
                 <div class="form-row">
                     <div class="form-group">
                         <label for="lavoro-data-inizio">Data Inizio *</label>
@@ -1391,7 +1393,7 @@
                     </div>
                     <div id="lavoro-semaforo-banner" hidden></div>
                     <p id="lavoro-nota-passaggio" hidden></p>
-                    <div class="form-row">
+                    <div class="form-row miscela-riga-inserimento">
                         <div class="form-group" id="lavoro-miscela-prodotto-group">
                             <label for="lavoro-miscela-prodotto">Prodotto</label>
                             <select id="lavoro-miscela-prodotto">
@@ -1404,14 +1406,13 @@
                             <div id="lavoro-miscela-nome-suggerimenti" role="listbox" style="display:none;margin-top:6px;border:1px solid #ccc;border-radius:6px;background:#fff;max-height:220px;overflow:auto;"></div>
                             <button type="button" class="btn btn-sm btn-secondary btn-leggi-scheda" id="btn-leggi-scheda-miscela">Leggi scheda</button>
                         </div>
-                        <div class="form-group">
+                        <div class="form-group miscela-campo-avversita">
                             <label for="lavoro-miscela-avversita">Avversità</label>
-                            <select id="lavoro-miscela-avversita">
-                                <option value="">— da scegliere —</option>
-                            </select>
+                            <input type="text" id="lavoro-miscela-avversita" list="lavoro-miscela-avversita-list" placeholder="Scrivi o scegli l'avversità" autocomplete="off">
+                            <datalist id="lavoro-miscela-avversita-list"></datalist>
                         </div>
-                        <div class="form-group">
-                            <label for="lavoro-miscela-dose-ha">Dose scelta (per ettaro)</label>
+                        <div class="form-group miscela-campo-dose">
+                            <label for="lavoro-miscela-dose-ha">Dose per ettaro</label>
                             <input type="number" id="lavoro-miscela-dose-ha" min="0" step="0.01" placeholder="kg o L per ha">
                             <span id="lavoro-semaforo-riga"></span>
                             <p id="lavoro-dose-etichetta" style="color:#555;font-size:13px;margin:4px 0 0;"></p>
@@ -1419,10 +1420,24 @@
                     </div>
                     <button type="button" class="btn btn-secondary" id="btn-miscela-aggiungi">Aggiungi prodotto</button>
                     <div id="lavoro-scheda-esito"></div>
-                    <table style="width:100%;margin-top:8px;">
+                    <div class="form-group" style="margin-top:10px;">
+                        <label for="lavoro-capacita-botte-hl">Capacità botte (hl)</label>
+                        <input type="number" id="lavoro-capacita-botte-hl" min="0.01" step="0.01" placeholder="Es. 4">
+                        <small style="color:#666;font-size:12px;display:block;margin-top:4px;">Facoltativo. Es. 4 hl = 400 litri. Si riempie dall'attrezzo se c'è in anagrafica.</small>
+                    </div>
+                    <table class="miscela-tabella" style="width:100%;margin-top:8px;">
+                        <thead>
+                            <tr>
+                                <th>Prodotto</th>
+                                <th>Avversità</th>
+                                <th>Dose</th>
+                                <th>Da etichetta</th>
+                                <th></th>
+                            </tr>
+                        </thead>
                         <tbody id="tbody-miscela-lavoro"></tbody>
                     </table>
-                    <p id="lavoro-miscela-anteprima" style="white-space:pre-wrap;font-size:13px;"></p>
+                    <div id="lavoro-miscela-anteprima" class="gfv-miscela-anteprima"></div>
                     <p id="lavoro-registro-avviso" style="color:#8a5a00;font-size:13px;"></p>
                 </div>
 
@@ -1486,6 +1501,13 @@
             <div class="form-group">
                 <label for="sospendi-rinvia-note">Note motivo</label>
                 <textarea id="sospendi-rinvia-note" placeholder="Facoltative per guasto e maltempo. Obbligatorie se il motivo è Altro."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="sospendi-rinvia-superficie">Superficie già svolta (ha)</label>
+                <input type="number" id="sospendi-rinvia-superficie" min="0" step="0.01" placeholder="Facoltativa" />
+                <small style="color: #666; font-size: 12px; margin-top: 5px; display: block;">
+                    Facoltativa. Se una parte del campo è già stata lavorata, indicala qui: la ripresa continuerà solo sul resto.
+                </small>
             </div>
             <div class="form-group">
                 <label for="sospendi-rinvia-data">Data di ripresa (facoltativa)</label>
@@ -1684,37 +1706,18 @@
         window.initGoogleMaps = function () {};
 
         window.ensureGoogleMapsLoaded = function ensureGoogleMapsLoaded() {
-            if (typeof google !== 'undefined' && google.maps) {
+            if (typeof google !== 'undefined' && google.maps && google.maps.Map && google.maps.MapTypeId) {
                 return Promise.resolve();
             }
             if (gfvLavoriMapsLoadPromise) return gfvLavoriMapsLoadPromise;
 
-            gfvLavoriMapsLoadPromise = new Promise(function (resolve, reject) {
-                const existing = document.querySelector('script[src*="maps.googleapis.com"]');
-                if (existing) {
-                    const started = Date.now();
-                    const timer = setInterval(function () {
-                        if (typeof google !== 'undefined' && google.maps) {
-                            clearInterval(timer);
-                            resolve();
-                        } else if (Date.now() - started > 15000) {
-                            clearInterval(timer);
-                            reject(new Error('Google Maps timeout'));
-                        }
-                    }, 50);
-                    return;
-                }
-
-                window.initGoogleMaps = function () { resolve(); };
+            gfvLavoriMapsLoadPromise = import('../../shared/js/google-maps-ready.js').then(function (mod) {
                 const apiKey = window.GOOGLE_MAPS_API_KEY || 'AIzaSyDno2cpcMHfs_FqhD4-hi_esj6pBixyJBk';
-                const script = document.createElement('script');
-                script.src = 'https://maps.googleapis.com/maps/api/js?key=' + apiKey + '&libraries=geometry&callback=initGoogleMaps';
-                script.async = true;
-                script.defer = true;
-                script.onerror = function () {
-                    reject(new Error('Google Maps load failed'));
-                };
-                document.head.appendChild(script);
+                return mod.ensureGoogleMapsReady({
+                    libraries: ['maps', 'geometry'],
+                    timeoutMs: 15000,
+                    apiKey: apiKey
+                });
             });
             return gfvLavoriMapsLoadPromise;
         };
@@ -1765,7 +1768,7 @@
             applyAssegnazioneToLavoroForm as applyAssegnazioneToLavoroFormModule,
             loadDettaglioOverview as loadDettaglioOverviewModule,
             loadDettaglioOre as loadDettaglioOreModule
-        } from './js/gestione-lavori-controller.js?v=2026-12-25b';
+        } from './js/gestione-lavori-controller.js';
 
         import { resolveLavoroCascadeParents } from '../js/lavoro-cascade-filters.js';
 
@@ -1787,7 +1790,7 @@
             aggiornaListaZone as aggiornaListaZoneModule,
             aggiornaInfoZone as aggiornaInfoZoneModule,
             mostraTutteLeZone as mostraTutteLeZoneModule
-        } from './js/gestione-lavori-maps.js?v=2026-10-20a';
+        } from './js/gestione-lavori-maps.js';
 
         import {
             setupTipoAssegnazioneHandlers as setupTipoAssegnazioneHandlersModule,
@@ -1815,7 +1818,7 @@
             handleSalvaTipoLavoro as handleSalvaTipoLavoroModule,
             syncLavoroSospensioneFields as syncLavoroSospensioneFieldsModule,
             completaLavoroRapido as completaLavoroRapidoModule
-        } from './js/gestione-lavori-events.js?v=2026-12-25c';
+        } from './js/gestione-lavori-events.js';
 
         import {
             initGestioneLavoriAssenzeUi,
@@ -3174,6 +3177,14 @@
         }
 
         function openRipresaLavoroModal(lavoroId) {
+            const lista = (typeof window !== 'undefined' && Array.isArray(window.__tonyLavoriListaCompleta))
+                ? window.__tonyLavoriListaCompleta
+                : (lavoriState.lavoriList || []);
+            const giaRipresa = lista.some((lav) => lav && String(lav.ripresaDaLavoroId || '') === String(lavoroId) && lav.stato !== 'annullato');
+            if (giaRipresa) {
+                showAlertUtil('Esiste già un lavoro di ripresa collegato a questo lavoro.', 'info');
+                return;
+            }
             ripresaLavoroPendingId = lavoroId;
             const input = document.getElementById('ripresa-data-inizio');
             if (input) {
@@ -3311,8 +3322,18 @@
             const motivo = document.getElementById('sospendi-rinvia-motivo');
             const note = document.getElementById('sospendi-rinvia-note');
             const data = document.getElementById('sospendi-rinvia-data');
+            const superficieEl = document.getElementById('sospendi-rinvia-superficie');
             if (motivo) motivo.value = '';
             if (note) note.value = '';
+            if (superficieEl) {
+                const lavoro = (lavoriState.lavoriList || []).find((l) => l.id === lavoroId);
+                const gia = Number(lavoro && (lavoro.superficieTotaleLavorata || lavoro.superficieLavorata));
+                superficieEl.value = Number.isFinite(gia) && gia > 0 ? String(gia) : '';
+                const terreno = lavoro && (lavoriState.terreniList || []).find((t) => t && t.id === lavoro.terrenoId);
+                const tot = Number((terreno && terreno.superficie) || (lavoro && (lavoro.superficie || lavoro.superficieHa)) || 0);
+                if (tot > 0) superficieEl.max = String(tot);
+                else superficieEl.removeAttribute('max');
+            }
             if (data) {
                 const today = new Date();
                 const minD = new Date(today);
@@ -3335,7 +3356,8 @@
             const motivo = document.getElementById('sospendi-rinvia-motivo')?.value || '';
             const note = document.getElementById('sospendi-rinvia-note')?.value || '';
             const dataVal = (document.getElementById('sospendi-rinvia-data')?.value || '').trim();
-            const { validateSospensioneInput } = await import('../services/lavoro-sospensione.js');
+            const superficieVal = (document.getElementById('sospendi-rinvia-superficie')?.value || '').trim();
+            const { validateSospensioneInput, validateSuperficieGiaSvolta } = await import('../services/lavoro-sospensione.js');
             const check = validateSospensioneInput(motivo, note);
             if (!lavoroId) {
                 showAlertUtil('Lavoro non selezionato.', 'error');
@@ -3343,6 +3365,14 @@
             }
             if (!check.ok) {
                 showAlertUtil(check.error, 'error');
+                return;
+            }
+            const lavoroCorrente = (lavoriState.lavoriList || []).find((l) => l.id === lavoroId);
+            const terrenoCorrente = lavoroCorrente && (lavoriState.terreniList || []).find((t) => t && t.id === lavoroCorrente.terrenoId);
+            const superficieLavoroHa = Number((terrenoCorrente && terrenoCorrente.superficie) || (lavoroCorrente && (lavoroCorrente.superficie || lavoroCorrente.superficieHa)) || 0);
+            const checkSup = validateSuperficieGiaSvolta(superficieVal, superficieLavoroHa);
+            if (!checkSup.ok) {
+                showAlertUtil(checkSup.error, 'error');
                 return;
             }
             const btn = document.getElementById('sospendi-rinvia-conferma-btn');
@@ -3363,7 +3393,9 @@
                 await sospendiLavoro(lavoroId, check.causa, {
                     tenantId: tid,
                     userData: udata,
-                    lavoriList: lavoriState.lavoriList
+                    lavoriList: lavoriState.lavoriList,
+                    superficieGiaSvoltaHa: checkSup.vuoto ? '' : checkSup.ettari,
+                    superficieLavoroHa
                 });
                 suspended = true;
                 let nuovoId = null;
@@ -3965,6 +3997,7 @@
                     await Promise.all([statsPromise, macchinePromise, categoriePromise]);
 
                     applyFiltersWrapper();
+                    lavoriVistaProntaAlRitorno = true;
                     
                     // Tony inject: non bloccare la tabella se il context fallisce
                     try {
@@ -4005,6 +4038,26 @@
                 console.error('Errore:', error);
                 showAlert('Errore caricamento dati', 'error');
             }
+        });
+
+        let lavoriVistaProntaAlRitorno = false;
+        async function ricaricaLavoriAlRitorno() {
+            if (!lavoriVistaProntaAlRitorno) return;
+            if (document.visibilityState && document.visibilityState !== 'visible') return;
+            if (window.__gfvChiusuraLavoroInCorso) return;
+            try {
+                await loadLavoriWrapper();
+                try { sessionStorage.removeItem('gfv_lavori_da_ricaricare'); } catch (eFlag) { /* ignore */ }
+            } catch (eReload) {
+                console.warn('[Gestione Lavori] ricarica al ritorno:', eReload);
+            }
+        }
+        window.addEventListener('pageshow', function () { ricaricaLavoriAlRitorno(); });
+        document.addEventListener('visibilitychange', function () { ricaricaLavoriAlRitorno(); });
+        window.addEventListener('message', function (event) {
+            if (event.origin !== window.location.origin) return;
+            if (!event.data || event.data.type !== 'gfv-lavoro-stato-aggiornato') return;
+            ricaricaLavoriAlRitorno();
         });
 
         // Funzione loadSquadre è stata estratta nel modulo gestione-lavori-controller.js
@@ -4316,7 +4369,7 @@
     </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../service-worker.js';

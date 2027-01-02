@@ -3,7 +3,7 @@
  * Le pagine impostano solo hidden / href: la scelta sta qui.
  */
 
-import { normalizzaRuoliGuasti, ritornoWorkspaceCampoDaGuasti } from '../../js/field-guasti-access.js?v=2026-10-19a';
+import { normalizzaRuoliGuasti, ritornoWorkspaceCampoDaGuasti } from '../../js/field-guasti-access.js';
 
 const HREF_CAMPO = '../mobile/field-workspace-standalone.html';
 const HREF_VALIDAZIONE_DASHBOARD = '../dashboard-standalone.html';
@@ -47,7 +47,7 @@ export function ritornoValidazioneOre({ da, ruoli, ruoloSingolo } = {}) {
     if (!manager && (puro || dalWorkspace)) {
         return { etichetta: '← Campo', href: HREF_CAMPO };
     }
-    return { etichetta: '← Dashboard', href: HREF_VALIDAZIONE_DASHBOARD };
+    return { etichetta: '← Home', href: HREF_VALIDAZIONE_DASHBOARD };
 }
 
 /** true solo quando l'init del workspace ha finito ruoli, moduli e cambio azienda. */

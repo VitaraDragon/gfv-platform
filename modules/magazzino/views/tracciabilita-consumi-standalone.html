@@ -80,7 +80,7 @@
                 <p>Consultazione in sola lettura delle uscite da magazzino, filtrabili per categoria prodotto. In vista raggruppata, interventi nello <strong>stesso giorno</strong> con stessa miscela e stessi dati operativi possono essere mostrati insieme se riguardano <strong>appezzamenti diversi</strong>. Interventi in <strong>giorni diversi</strong> (es. ripetizione dopo 15 giorni) restano in blocchi separati. Il flag &quot;prosegue precedente&quot; indica solo un collegamento tra registri, non unifica due trattamenti in un unico documento.</p>
             </div>
             <div>
-                <a id="link-dashboard-sezione" href="magazzino-home-standalone.html" class="btn btn-secondary">← Dashboard</a>
+                <a id="link-dashboard-sezione" href="magazzino-home-standalone.html" class="btn btn-secondary">← Home</a>
                 <script src="../js/dashboard-sezione-link.js"></script>
             </div>
         </div>
@@ -156,6 +156,7 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
         import { escapeHtml } from '../../../core/js/gfv-page-utils.js';
         import { nomeAppezzamentoConsumo, terreniPerFiltro } from '../../../shared/js/filtri-storico.js';
         import { formatQuantita } from '../../../shared/js/formato-quantita.js';
+        import { pulisciNoteDaIdTecnici } from '../../../shared/js/note-agricole.js';
         import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
         import { CATEGORIE_PRODOTTO } from '../config/categorie-prodotto.js';
 
@@ -214,15 +215,7 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
 
         /** Note automatiche scarico: niente ID in vista */
         function sanitizeNote(note) {
-            if (!note || !String(note).trim()) return '';
-            let t = String(note).trim();
-            if (/^Scarico da trattamento\s+\w+\s*\([^)]*\)\s*\.?$/i.test(t)) {
-                return 'Scarico da trattamento (registrato automaticamente)';
-            }
-            t = t.replace(/Scarico da trattamento\s+(\w+)\s*\([^)]*\)/gi, 'Scarico da trattamento ($1)');
-            t = t.replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, '');
-            t = t.replace(/\(\s*…\s*\)/g, '').replace(/\s+/g, ' ').trim();
-            return t || '';
+            return pulisciNoteDaIdTecnici(note);
         }
 
         function getInitialCategoriaFromUrl() {
@@ -1183,7 +1176,7 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
                 const ruoli = userData.ruoli || [];
                 const isManager = ruoli.some(r => ((r || '').toLowerCase()).includes('manager') || ((r || '').toLowerCase()).includes('amministratore'));
                 if (!isManager) {
-                    document.getElementById('tabella-container').innerHTML = '<div class="empty-state">Solo Manager o Amministratore.</div>';
+                    document.getElementById('tabella-container').innerHTML = '<div class="empty-state">Solo Titolare o Amministratore.</div>';
                     setTimeout(() => { window.location.href = '../../../core/dashboard-standalone.html'; }, 2000);
                     return;
                 }
@@ -1237,7 +1230,7 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
     </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

@@ -132,7 +132,7 @@
                     <span>🏢</span>
                     <span id="switch-tenant-text">Cambia Azienda</span>
                 </button>
-                <button class="logout-button" id="logout-button">Logout</button>
+                <button class="logout-button" id="logout-button">Esci</button>
             </div>
         </div>
 
@@ -165,7 +165,7 @@
       alertScript.src = (base ? base + sep : '') + 'js/standalone-alert-global.js';
       document.head.appendChild(alertScript);
       var tonyLoader = document.createElement('script');
-      tonyLoader.src = (base ? base + sep : '') + 'js/gfv-tony-loader.js?v=2026-12-19c';
+      tonyLoader.src = (base ? base + sep : '') + 'js/gfv-tony-loader.js?v=2027-01-02a';
       document.head.appendChild(tonyLoader);
     })();
     </script>
@@ -177,7 +177,7 @@
         import { formatDateTimeItalianReadable } from './js/date-format-it.js';
         import { resolveAuthUser, loginPageUrl } from './js/simulator-standalone-page.js';
         import { getNomeVisualizzato } from './js/nome-visualizzato.js';
-        import { spiegaIngressoDopoLogin, scriviIndizioIngresso, pulisciIndizioIngresso, CHIAVE_RIMBALZI_INGRESSO } from './js/tony/tony-ingresso-login.js?v=2026-11-03b';
+        import { spiegaIngressoDopoLogin, scriviIndizioIngresso, pulisciIndizioIngresso, CHIAVE_RIMBALZI_INGRESSO } from './js/tony/tony-ingresso-login.js';
         const { 
             roleNames, 
             normalizeRole, 
@@ -268,7 +268,9 @@
             loadDashboardCountsSnapshot,
             applyDashboardCountsToDom,
             getDashboardCountsSnapshot,
-            awaitDashboardCountsSnapshot
+            awaitDashboardCountsSnapshot,
+            invalidateDashboardCountsSnapshot,
+            clearDashboardCountsPrefetch
         } from './js/dashboard-counts-snapshot.js';
         import { 
             loadAmministrazioneStats as loadAmministrazioneStatsModule,
@@ -291,7 +293,7 @@
             calcolaAlertAffitto as calcolaAlertAffittoModule,
             formattaDataScadenza as formattaDataScadenzaModule,
             formattaOre as formattaOreModule
-        } from './js/dashboard-data.js?v=2026-10-20a';
+        } from './js/dashboard-data.js';
         import {
             handleLogout as handleLogoutModule,
             confermaComunicazione as confermaComunicazioneModule,
@@ -938,6 +940,7 @@
                     guastiAperti: guastiAperti,
                     summarySottoScorta: snapReady && snapReady.summarySottoScorta ? snapReady.summarySottoScorta : '',
                     summaryGuasti: snapReady && snapReady.summaryGuasti ? snapReady.summaryGuasti : '',
+                    guastiApertiElenco: snapReady && Array.isArray(snapReady.guastiApertiElenco) ? snapReady.guastiApertiElenco : [],
                     summaryScadenze: snapReady && snapReady.summaryScadenze ? snapReady.summaryScadenze : '',
                     meteo: meteoBriefing,
                     meteoConsigliCount: meteoBriefing && meteoBriefing.consigliCount ? meteoBriefing.consigliCount : 0,
@@ -1042,8 +1045,13 @@
             }
         }
 
+        let ultimoUserDataDashboard = null;
+        let ultimiModuliDashboard = [];
+
         // Renderizza dashboard in base ai ruoli e moduli (usa modulo)
         async function renderDashboard(userData, availableModules = []) {
+            ultimoUserDataDashboard = userData;
+            ultimiModuliDashboard = Array.isArray(availableModules) ? availableModules : [];
             const tid = (userData && userData.tenantId) || null;
             const mods = Array.isArray(availableModules) ? availableModules : [];
             const hasManodopera = hasManodoperaModule(mods);
@@ -1161,6 +1169,14 @@
                 console.warn('init dashboard widgets:', e);
             }
         }
+
+        window.addEventListener('pageshow', function () {
+            invalidateDashboardCountsSnapshot();
+            clearDashboardCountsPrefetch();
+            if (ultimoUserDataDashboard) {
+                renderDashboard(ultimoUserDataDashboard, ultimiModuliDashboard);
+            }
+        });
 
         function renderPreviewSwitchState(previewOn) {
             const bar = document.getElementById('gfv-preview-switch-bar');
@@ -1839,7 +1855,7 @@
     
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from './js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from './js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../service-worker.js';

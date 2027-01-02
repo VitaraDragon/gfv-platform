@@ -82,7 +82,7 @@
                 <p>Originali acquisiti con Tony (foto/PDF). Una sola lista filtrabile — bolla, fattura e scontrino insieme. I dati gestionali restano in Movimenti.</p>
             </div>
             <div>
-                <a href="magazzino-home-standalone.html" class="btn btn-secondary">← Dashboard</a>
+                <a href="magazzino-home-standalone.html" class="btn btn-secondary">← Home</a>
             </div>
         </div>
 
@@ -450,7 +450,7 @@ import { getAuthInstance, getDb, onAuthStateChanged, getDoc, doc } from '../../.
                     return rl.includes('manager') || rl.includes('amministratore');
                 });
                 if (!isManager) {
-                    showAlert('Solo Manager o Amministratore possono accedere all\'archivio documenti.', 'error');
+                    showAlert('Solo Titolare o Amministratore possono accedere all\'archivio documenti.', 'error');
                     setTimeout(function () { window.location.href = '../../../core/dashboard-standalone.html'; }, 2000);
                     return;
                 }
@@ -483,7 +483,7 @@ import { getAuthInstance, getDb, onAuthStateChanged, getDoc, doc } from '../../.
     </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

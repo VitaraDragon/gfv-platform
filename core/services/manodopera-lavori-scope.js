@@ -11,8 +11,9 @@ import { resolveManodoperaUserIds } from './comunicazioni-squadra-utils.js';
 import {
     lavoroSelezionabilePerOre,
     impostaDelegaDropdownSegnaOre
-} from './ore-lavoro-selezionabile.js?v=2026-10-16a';
+} from './ore-lavoro-selezionabile.js';
 import { isLavoroSolaLettura } from '../../shared/js/storico-sola-lettura.js';
+import { operatoreMacchinaIdEffettivo } from './ore-operai-logic.js';
 
 /**
  * @param {import('firebase/firestore').Firestore} db
@@ -211,11 +212,10 @@ export function resolveFieldUserIdVariants(userId, userData = null) {
 export function lavoroAssegnatoDirettamenteAFieldUser(lavoro, userId) {
     if (!lavoro || !userId) return false;
     const mine = new Set(resolveFieldUserIdVariants(userId));
-    const keys = ['operaioId', 'operatoreMacchinaId', 'assenzaSostitutoOperaioId'];
-    return keys.some((k) => {
-        const v = lavoro[k];
-        return v != null && mine.has(String(v));
-    });
+    if (lavoro.operaioId != null && mine.has(String(lavoro.operaioId))) return true;
+    if (lavoro.assenzaSostitutoOperaioId != null && mine.has(String(lavoro.assenzaSostitutoOperaioId))) return true;
+    const operatore = operatoreMacchinaIdEffettivo(lavoro);
+    return !!(operatore && mine.has(operatore));
 }
 
 /**
@@ -290,7 +290,7 @@ export async function fetchLavoriDocumentsForFieldUser(db, tenantId, userId, rol
             'operatoreMacchinaId',
             userId,
             byId,
-            () => true,
+            (data) => !!operatoreMacchinaIdEffettivo(data),
             userData
         );
 

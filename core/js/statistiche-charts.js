@@ -10,6 +10,7 @@ import {
     readReportChartColors,
     seriesColorAt
 } from '../../modules/report/js/report-chart-colors.js';
+import { formattaQuantitaIt } from '../../shared/js/formato-quantita.js';
 
 function palette() {
     return readReportChartColors();
@@ -751,8 +752,8 @@ export function updateChartDistribuzioneTerreni(proprieta, affitto) {
                     callbacks: {
                         label: function(context) {
                             const total = context.dataset.data.reduce((a, b) => a + b, 0);
-                            const percentage = total > 0 ? ((context.parsed / total) * 100).toFixed(1) : 0;
-                            return `${context.label}: ${context.parsed} (${percentage}%)`;
+                            const percentage = total > 0 ? ((context.parsed / total) * 100) : 0;
+                            return `${context.label}: ${context.parsed} (${formattaQuantitaIt(percentage, 1) || '0'}%)`;
                         }
                     }
                 }
@@ -796,8 +797,8 @@ export function updateChartDistribuzioneSuperficie(proprieta, affitto) {
                     callbacks: {
                         label: function(context) {
                             const total = context.dataset.data.reduce((a, b) => a + b, 0);
-                            const percentage = total > 0 ? ((context.parsed / total) * 100).toFixed(1) : 0;
-                            return `${context.label}: ${context.parsed.toFixed(2)} ha (${percentage}%)`;
+                            const percentage = total > 0 ? ((context.parsed / total) * 100) : 0;
+                            return `${context.label}: ${formattaQuantitaIt(context.parsed, 2) || '0'} ha (${formattaQuantitaIt(percentage, 1) || '0'}%)`;
                         }
                     }
                 }

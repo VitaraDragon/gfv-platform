@@ -217,7 +217,7 @@
       </div>
       <div class="nav-row">
         <a class="btn" id="link-dashboard" href="./report-dashboard-standalone.html">← Tutti i report</a>
-        <a class="btn" href="../../../core/dashboard-standalone.html">Dashboard principale</a>
+        <a class="btn" href="../../../core/dashboard-standalone.html">Home</a>
         <button type="button" class="btn btn-accent" id="btn-export">Esporta Excel</button>
       </div>
     </div>
@@ -927,11 +927,11 @@
 
       const notes = data.notes || [];
       if (notes.length) {
-        notesBox.innerHTML = `<strong>Note:</strong> * su totale = parziale (manca almeno un costo). * sul nome terreno = senza anagrafica coltura (iii). ? = coltura senza modulo dedicato o non riconosciuta (non è «modulo non attivo»; una sola voce in somma). «—» = nessun valore noto. Tocca una riga per il dettaglio voci.<ul>${
+        notesBox.innerHTML = `<strong>Note:</strong> * su totale = parziale (manca almeno un costo). * sul nome terreno = coltura non ancora indicata. ? = coltura senza modulo dedicato o non riconosciuta (non è «modulo non attivo»; una sola voce in somma). «—» = nessun valore noto. Tocca una riga per il dettaglio voci.<ul>${
           notes.map((n) => `<li>${escapeHtml(n)}</li>`).join('')
         }</ul>`;
       } else {
-        notesBox.innerHTML = '<span class="muted">* su totale = parziale; * sul nome = senza anagrafica (iii); ? = coltura senza modulo dedicato o non riconosciuta. «—» solo se non c’è alcun valore noto. Tocca una riga (o una colonna di costo) per il dettaglio.</span>';
+        notesBox.innerHTML = '<span class="muted">* su totale = parziale; * sul nome = coltura non ancora indicata; ? = coltura senza modulo dedicato o non riconosciuta. «—» solo se non c’è alcun valore noto. Tocca una riga (o una colonna di costo) per il dettaglio.</span>';
       }
       // Solo a DOM aggiornato (niente export mentre resta «Caricamento…»).
       setReportExportEnabled(btnExport, true);
@@ -946,7 +946,7 @@
       detailTitle.textContent = `${row.terrenoNome} · ${row.coltura}`;
       detailSub.textContent = titleBit;
 
-      const sum = sumVociImporti(voci);
+      const sum = sumVociImporti((voci || []).filter((v) => !v || !v.informativo));
       let expected = null;
       if (categoria === 'manodopera') expected = row.costoManodopera;
       else if (categoria === 'macchine') expected = row.costoMacchine;
@@ -1303,7 +1303,7 @@
         return;
       }
       if (!canAccessStrategicReports(userData)) {
-        showGate('Area riservata a Manager e Amministratore.');
+        showGate('Area riservata al Titolare e all’Amministratore.');
         return;
       }
       mainContent.classList.remove('hidden');
@@ -1312,7 +1312,7 @@
     });
   </script>
   <script type="module">
-      import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+      import { registraServiceWorker } from '../../../core/js/app-update.js';
       const swPath = window.location.pathname.includes('/gfv-platform/')
           ? '/gfv-platform/service-worker.js'
           : '../../../service-worker.js';

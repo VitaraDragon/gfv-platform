@@ -7,6 +7,7 @@
 
 import { normalizeCategoriaProdottoId } from '../config/categorie-prodotto.js';
 import { formatQuantita } from '../../../shared/js/formato-quantita.js';
+import { isProdottoSottoScortaONegativo } from '../../../shared/js/prodotto-sotto-scorta.js';
 
 export const ORIGINE_CARICO_CISTERNA = 'carico_cisterna';
 export const ORIGINE_PIENO = 'pieno';
@@ -221,9 +222,9 @@ export function matchMezzoByName(list, hint) {
 
 /** Destinazione del pulsante in testata sulle sottopagine Magazzino. */
 export var DASHBOARD_MAGAZZINO_HREF = 'magazzino-home-standalone.html';
-export var DASHBOARD_MAGAZZINO_LABEL = '← Dashboard';
+export var DASHBOARD_MAGAZZINO_LABEL = '← Home';
 export var DASHBOARD_CARBURANTE_HREF = 'carburante-home-standalone.html';
-export var DASHBOARD_CARBURANTE_LABEL = '← Dashboard carburante';
+export var DASHBOARD_CARBURANTE_LABEL = '← Carburante';
 
 /**
  * Il pieno in campo serve solo se il lavoro ha un mezzo (il trattore si rifornisce).
@@ -271,7 +272,7 @@ export function righeScortaCarburante(prodotti) {
       var sm = p.scortaMinima != null ? Number(p.scortaMinima) : NaN;
       var giacenza = Number.isFinite(g) ? g : 0;
       var soglia = Number.isFinite(sm) && sm > 0;
-      var sotto = soglia && (p.giacenza == null || !Number.isFinite(Number(p.giacenza)) || Number(p.giacenza) < sm);
+      var sotto = isProdottoSottoScortaONegativo(p);
       return {
         id: p.id || '',
         nome: p.nome || p.codice || p.id || 'Carburante',

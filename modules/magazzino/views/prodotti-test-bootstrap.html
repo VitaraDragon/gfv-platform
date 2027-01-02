@@ -65,7 +65,7 @@
             </div>
             <div class="header-actions">
                 <button class="btn btn-primary" id="btn-nuovo-prodotto">➕ Nuovo Prodotto</button>
-                <a href="magazzino-home-standalone.html" class="btn btn-secondary">← Dashboard</a>
+                <a href="magazzino-home-standalone.html" class="btn btn-secondary">← Home</a>
             </div>
         </div>
 
@@ -174,7 +174,7 @@
                     <div class="form-group">
                         <label for="prodotto-dosaggio-max">Dosaggio max (per ha)</label>
                         <input type="number" id="prodotto-dosaggio-max" min="0" step="0.01" placeholder="Es. 1">
-                        <span class="form-hint">Range per ettaro nella stessa unità (es. 0,5–1 L/ha oppure 2–5 kg/ha).</span>
+                        <span class="form-hint">Dose per ettaro nella stessa unità (es. 0,5–1 L/ha oppure 2–5 kg/ha).</span>
                     </div>
                 </div>
                 <div class="form-row">
@@ -270,7 +270,7 @@
                 const ruoli = userData.ruoli || [];
                 const isManager = ruoli.some(r => ((r || '').toLowerCase()).includes('manager') || ((r || '').toLowerCase()).includes('amministratore'));
                 if (!isManager) {
-                    showAlert('Solo Manager o Amministratore.', 'error');
+                    showAlert('Solo Titolare o Amministratore.', 'error');
                     setTimeout(() => { window.location.href = '../../../core/dashboard-standalone.html'; }, 2000);
                     return;
                 }

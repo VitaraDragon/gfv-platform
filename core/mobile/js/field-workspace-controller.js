@@ -22,29 +22,32 @@ import {
     menuCampoAbilitato,
 } from './field-menu-visibility.js';
 import { urlDettaglioLavoroIncorporato } from './field-lavori-embed.js';
+import { pulisciNoteDaIdTecnici } from '../../../shared/js/note-agricole.js';
 import {
     creaSegnalatoreRiquadroOre,
     esitoRiquadroOreSuErrore,
     giornoRiquadroOre,
     testoRiquadroOreNonDisponibile,
     vistaOreGiornoInAttesa
-} from './field-ore-riquadro.js?v=2026-10-18a';
-import { scegliSuggerimentoRapido } from '../../js/field-suggerimento-lavoro.js?v=2026-10-18a';
-import { eLavoroSospeso } from '../../js/tony/tony-ora-lavoro-match.js?v=2026-12-19c';
-import { CHIAVE_RIMBALZI_INGRESSO, scriviIndizioIngresso, pulisciIndizioIngresso, decidiGuardiaWorkspace } from '../../js/tony/tony-ingresso-login.js?v=2026-11-03b';
-import { conTimeout, prossimaAttesaRiprova } from '../../js/tony/tony-attesa-riprova.js?v=2026-12-19c';
+} from './field-ore-riquadro.js';
+import { scegliSuggerimentoRapido } from '../../js/field-suggerimento-lavoro.js';
+import { eLavoroSospeso } from '../../js/tony/tony-ora-lavoro-match.js';
+import { CHIAVE_RIMBALZI_INGRESSO, scriviIndizioIngresso, pulisciIndizioIngresso, decidiGuardiaWorkspace } from '../../js/tony/tony-ingresso-login.js';
+import { conTimeout, prossimaAttesaRiprova } from '../../js/tony/tony-attesa-riprova.js';
 import {
     righeGiornoDopoEliminazione,
     righeGiornoDopoSalvataggio
-} from '../../js/tony/tony-riepilogo-giorno.js?v=2026-12-19c';
+} from '../../js/tony/tony-riepilogo-giorno.js';
 import {
     salvaNuovaOra,
     modificaOraPropria,
     eliminaOraPropria,
     caricaOreUtenteGiorno,
     validaOraContesto,
-    rifiutaOraContesto
+    rifiutaOraContesto,
+    LETTURE_ORE_IN_GRUPPO
 } from '../../services/ore-service.js';
+import { eseguiConLimite } from '../../services/esegui-con-limite.js';
 import {
     permessiOra,
     formattaOreMinuti,
@@ -64,8 +67,8 @@ import {
     oreMacchinaDaSalvare
 } from '../../services/ore-operai-logic.js';
 
-import { registraServiceWorker } from '../../js/app-update.js?v=2026-10-21a';
-import { scegliLavoroPredefinitoGuasto } from '../../js/field-guasti-access.js?v=2026-10-19a';
+import { registraServiceWorker } from '../../js/app-update.js';
+import { scegliLavoroPredefinitoGuasto } from '../../js/field-guasti-access.js';
 import {
     fetchLavoriDocumentsForFieldUser,
     resolveCaposquadraIdsForOperaio,
@@ -74,11 +77,11 @@ import {
     resolveSegnaturaOreRoleFlags,
     resolveFieldWorkspaceLavoriRoleFlags,
     sliceOperaioLavoriWindow,
-} from '../../services/manodopera-lavori-scope.js?v=2026-10-17b';
+} from '../../services/manodopera-lavori-scope.js';
 import {
     lavoroSelezionabilePerOre,
     componiEtichettaLavoroOre
-} from '../../services/ore-lavoro-selezionabile.js?v=2026-10-16a';
+} from '../../services/ore-lavoro-selezionabile.js';
 import { fetchOperaioIdsForCaposquadraSquadre } from '../../services/comunicazioni-squadra-service.js';
 import { segnalaAssenza } from '../../services/manodopera-assenze-service.js';
 import { lavoriCandidatiAssenza } from '../../services/assenza-lavori-giorno-logic.js';
@@ -109,6 +112,7 @@ import {
 import { isOraDelCaposquadraSuLavoroSquadra } from '../../services/manodopera-ore-validazione-scope.js';
 import { syncMezziLavoroCampo, syncPienoCampoSection, testoSegnapostoPieno } from './pieno-campo-ui.js';
 import { mostraMiscelaCampo } from '../../../shared/js/registro-trattamenti-campo.js';
+import { fraseConteggio } from '../../../shared/js/plurale-it.js';
 import { isLavoroSolaLettura, MESSAGGIO_ORE_SOLA_LETTURA } from '../../../shared/js/storico-sola-lettura.js';
 import { applicaLingua } from './field-ui-i18n-dom.js';
 import {
@@ -165,6 +169,7 @@ const assenzaSegnalaOperaioEl = document.getElementById('assenza-segnala-operaio
 const assenzaSegnalaGiornoEl = document.getElementById('assenza-segnala-giorno');
 const assenzaSegnalaStatusEl = document.getElementById('assenza-segnala-status');
 const lavoroSostitutoBannerEl = document.getElementById('lavoro-sostituto-banner');
+const lavoroNoteBannerEl = document.getElementById('lavoro-note-banner');
 const pendingHoursListEl = document.getElementById('pending-hours-list');
 const pendingHoursAllListEl = document.getElementById('pending-hours-all-list');
 const btnRefreshPendingHoursEl = document.getElementById('btn-refresh-pending-hours');
@@ -268,6 +273,13 @@ function setStatus(text, isError = false) {
     if (!statusEl) return;
     statusEl.textContent = text;
     statusEl.style.color = isError ? '#fecaca' : 'rgba(255, 255, 255, 0.92)';
+    const readyText = t('status.ready', linguaCorrente());
+    const isReady = !isError && String(text || '') === readyText;
+    statusEl.dataset.ready = isReady ? '1' : '0';
+    const desktop = typeof window !== 'undefined'
+        && window.matchMedia
+        && window.matchMedia('(min-width: 769px)').matches;
+    statusEl.hidden = !!(isReady && desktop);
 }
 
 /** Link guida: solo capitolo Operaio o Caposquadra (nessun tab Manager / intro condivisa). */
@@ -912,7 +924,7 @@ function syncTonyFieldWorkspaceTableData() {
                 ripresaDaLavoroId: raw.ripresaDaLavoroId || ''
             };
         });
-        var summary = 'Workspace mobile campo: ' + items.length + ' lavori in elenco. Ruolo: ' + ruolo + '.';
+        var summary = 'Workspace mobile campo: ' + fraseConteggio(items.length, 'lavoro', 'lavori') + ' in elenco. Ruolo: ' + ruolo + '.';
         if (!window.currentTableData) window.currentTableData = { pageType: 'field_workspace', summary: '', items: [] };
         window.currentTableData.pageType = 'field_workspace';
         window.currentTableData.summary = summary;
@@ -1206,14 +1218,48 @@ async function refreshSquadraConSostituto() {
     renderSquadList(label, members);
 }
 
+function syncLavoroNoteBanner() {
+    if (!lavoroNoteBannerEl) return;
+    const note = pulisciNoteDaIdTecnici(selectedWork && selectedWork.raw ? selectedWork.raw.note : '');
+    if (!note) {
+        lavoroNoteBannerEl.hidden = true;
+        lavoroNoteBannerEl.innerHTML = '';
+        return;
+    }
+    lavoroNoteBannerEl.hidden = false;
+    lavoroNoteBannerEl.innerHTML = '<strong>Note del lavoro</strong><div style="white-space: pre-line; margin-top: 4px;">'
+        + escapeHtmlUnsafe(note) + '</div>';
+}
+
 function syncMiscelaCampo() {
     const host = document.getElementById('miscela-lavoro-campo');
     if (!host) return;
-    const miscela = selectedWork && selectedWork.raw ? selectedWork.raw.miscelaPrevista : null;
-    void mostraMiscelaCampo(host, miscela, (key, params) => t(key, linguaCorrente(), params));
+    const raw = selectedWork && selectedWork.raw ? selectedWork.raw : null;
+    const miscela = raw ? raw.miscelaPrevista : null;
+    const tipoLavoro = raw ? (raw.tipoLavoro || raw.tipo || raw.tipoLavoroNome || '') : '';
+    void mostraMiscelaCampo(host, miscela, (key, params) => t(key, linguaCorrente(), params), {
+        tipoLavoro,
+        lavoro: raw,
+        terreno: raw && raw.terreno ? raw.terreno : null
+    });
 }
 
+let lastEmbedWorkId = '';
+
 function syncLavoroOperativoEmbeds() {
+    const workId = selectedWork && selectedWork.id ? String(selectedWork.id) : '';
+    if (workId !== lastEmbedWorkId) {
+        nascondiSovrapposizioneOre();
+        const pienoStatusEl = document.getElementById('pieno-status');
+        if (pienoStatusEl) pienoStatusEl.textContent = '';
+        const mezziBoxEl = document.getElementById('mezzi-lavoro-campo');
+        if (mezziBoxEl) {
+            mezziBoxEl.hidden = true;
+            mezziBoxEl.innerHTML = '';
+        }
+        lastEmbedWorkId = workId;
+    }
+    syncLavoroNoteBanner();
     syncMiscelaCampo();
     syncMezziLavoroCampo({
         db: getDb(),
@@ -1492,7 +1538,7 @@ function renderPendingHours() {
 
 function renderPendingHourRowHtml(row, showLavoro) {
     const who = escapeHtmlUnsafe(row.operaioNome || row.operaioId || t('ruolo.operaio', linguaCorrente()));
-    const ore = Number(row.oreNette || 0).toFixed(2);
+    const ore = Number(row.oreNette || 0).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const time = `${escapeHtmlUnsafe(row.orarioInizio || '--:--')} - ${escapeHtmlUnsafe(row.orarioFine || '--:--')}`;
     const pausa = escapeHtmlUnsafe(t('valida.pauseMin', linguaCorrente(), { n: Number(row.pauseMinuti) || 0 }));
     const notaRaw = String(row.note || '').replace(/\s+/g, ' ').trim();
@@ -1576,9 +1622,12 @@ async function loadAllPendingHoursForCapo() {
         const rows = [];
         const compagne = [];
         const userNameCache = new Map();
-        for (const lav of works) {
+        const lettureOre = await eseguiConLimite(works, LETTURE_ORE_IN_GRUPPO, async (lav) => {
             const oreRef = collection(getDb(), `tenants/${currentTenantId}/lavori/${lav.id}/oreOperai`);
             const snap = await getDocs(query(oreRef, where('stato', '==', 'da_validare')));
+            return { lav, oreRef, snap };
+        });
+        for (const { lav, oreRef, snap } of lettureOre) {
             const lavoroData = {
                 caposquadraId: lav.caposquadraId || lav.raw?.caposquadraId || userId,
                 operaioId: lav.operaioId || lav.raw?.operaioId || null
@@ -2300,8 +2349,6 @@ function esitoFinestraOreCompletate(lavoro, giorno) {
     if (isLavoroSolaLettura(lavoro, lavoro.terreno)) {
         return { ok: false, motivo: MESSAGGIO_ORE_SOLA_LETTURA };
     }
-    const stato = lavoro.stato;
-    if (stato !== 'completato' && stato !== 'completato_da_approvare') return { ok: true, motivo: '' };
     return lavoroSelezionabilePerOre({
         lavoro,
         ruolo: ruoloCampoPerOre(),
@@ -3352,6 +3399,20 @@ async function initFieldWorkspace() {
     }
 }
 
+window.addEventListener('resize', function onRidimensionaBannerCampo() {
+    if (!statusEl || statusEl.dataset.ready !== '1') return;
+    const desktop = window.matchMedia && window.matchMedia('(min-width: 769px)').matches;
+    statusEl.hidden = !!desktop;
+});
 window.addEventListener('message', onMessaggioStatistiche);
+window.addEventListener('message', function onMessaggioStatoLavoro(event) {
+    if (event.origin !== window.location.origin) return;
+    if (!event.data || event.data.type !== 'gfv-lavoro-stato-aggiornato') return;
+    refreshWorkspaceData().catch(function () { /* elenco lavori si ricarica al prossimo giro */ });
+    if (lavoriDetailFrameEl) {
+        lavoriDetailFrameEl.removeAttribute('data-embed-loaded');
+        updateLavoriDetailEmbed(true);
+    }
+});
 
 initFieldWorkspace();

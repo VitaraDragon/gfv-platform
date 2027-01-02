@@ -571,14 +571,14 @@
     <div class="container">
         <div class="header">
             <div>
-                <h1>📊 Statistiche e Dashboard</h1>
+                <h1>📊 Statistiche</h1>
                 <p>Analisi delle attività e metriche aziendali</p>
                 <div class="user-info">
                     <span id="user-name">Caricamento...</span>
                 </div>
             </div>
             <div class="header-actions">
-                <button class="btn btn-primary" onclick="window.location.href='dashboard-standalone.html'">← Dashboard</button>
+                <button class="btn btn-primary" onclick="window.location.href='dashboard-standalone.html'">← Home</button>
             </div>
         </div>
 
@@ -622,7 +622,7 @@
                     <button class="btn btn-secondary" onclick="applyFilters()">Applica Filtri</button>
                 </div>
                 <div class="filter-group">
-                    <button class="btn btn-secondary" onclick="resetFilters()">Reset</button>
+                    <button class="btn btn-secondary" onclick="resetFilters()">Azzera</button>
                 </div>
             </div>
             <div class="period-hint" id="period-label"></div>
@@ -674,7 +674,7 @@
                     </div>
                 </div>
                 <div class="chart-card">
-                    <h3>Top 5 Tipi Lavoro</h3>
+                    <h3>Primi 5 tipi di lavoro</h3>
                     <div class="chart-container" data-chart-id="chart-top-lavori">
                         <canvas id="chart-top-lavori"></canvas>
                     </div>
@@ -760,6 +760,7 @@
                     <div class="metric-card" style="background: var(--report-chart-da-validare, #c2410c); color: white;">
                         <div class="metric-value" id="kpi-mano-ore-da-validare" style="color:white;">-</div>
                         <div class="metric-label" style="color:rgba(255,255,255,0.9);">Ore da validare</div>
+                        <div class="metric-subtitle" id="kpi-mano-ore-da-validare-sub" style="color:rgba(255,255,255,0.85);"></div>
                     </div>
                     <div class="metric-card" style="background: var(--report-chart-1); color: white;">
                         <div class="metric-value" id="kpi-mano-lavori-attivi" style="color:white;">-</div>
@@ -1149,7 +1150,8 @@
             calcolaAlertAffitto as calcolaAlertAffittoUtil,
             formattaDataScadenza as formattaDataScadenzaUtil
         } from './js/statistiche-utils.js';
-        import { formatIsoDateToItalianShort } from './js/date-format-it.js';
+        import { formatIntervalloDateIt } from './js/date-format-it.js';
+        import { formattaEttariIt, formatEuroIt, formattaQuantitaIt } from '../shared/js/formato-quantita.js';
 
         import {
             getTenantId as getTenantIdModule,
@@ -1594,7 +1596,8 @@
                 hasReportModule: moduliAttivi.report,
                 hrefReport: (href) => hrefWithPeriodo(href, periodoBinder.statoPerLink()),
                 chartState: statisticheState,
-                updateChartState: updateState
+                updateChartState: updateState,
+                mostraOreContoTerzi: !!moduliAttivi.contoTerzi
             };
             const jobs = [];
             if (moduliAttivi.manodopera) {
@@ -1633,7 +1636,7 @@
         }, getAuthIds: () => ({ tenantId: currentTenantId, uid: authUid }), onPeriodChange: () => {
             loadStatisticheWrapper();
             reloadBlocchiModuli();
-        }, formatLabel: (b) => b.label });
+        }, formatLabel: (b) => formatIntervalloDateIt(b && b.start, b && b.end, 'Tutti i periodi') });
 
         utils.getPeriodoIso = () => {
             const iso = periodoIsoDaStato(periodoBinder.readStato());
@@ -1656,6 +1659,7 @@
                 return;
             }
 
+            let initAppEarly = null;
             try {
                 // Carica dati utente e tenant
                 const userDoc = await getDoc(doc(db, 'users', user.uid));
@@ -1684,6 +1688,8 @@
                     } catch (error) {
                         console.warn('Impossibile impostare Firebase instances nel servizio:', error);
                     }
+
+                    initAppEarly = initAppWrapper();
                     
                     // Verifica modulo Parco Macchine
                     try {
@@ -1803,8 +1809,8 @@
                 document.getElementById('user-name').textContent = user.email || 'Utente';
             }
 
-            // Inizializza app
-            await initAppWrapper();
+            // Inizializza app in parallelo ai moduli
+            await Promise.allSettled([initAppEarly || initAppWrapper()]);
 
             const embedParam = new URLSearchParams(window.location.search || '').get('embed');
             if (embedParam === 'field') {
@@ -2028,455 +2034,7 @@
         // Funzione loadStatistiche rimossa - ora in statistiche-controller.js
         // Usa loadStatisticheWrapper() definito sopra
 
-        // Funzioni statistiche macchine
-        async function getOreMacchineTotali(periodo = {}) {
-            if (!hasParcoMacchineModule) return 0;
-            
-            try {
-                const attivita = await getAllAttivitaWrapper(periodo);
-                let totaleOre = 0;
-                
-                // Somma ore macchina da attività Core Base
-                attivita.forEach(att => {
-                    if (att.oreMacchina && att.oreMacchina > 0) {
-                        totaleOre += att.oreMacchina;
-                    }
-                });
-                
-                // Se modulo Manodopera attivo, aggiungi anche ore da lavori
-                try {
-                    const tenantDoc = await getDoc(doc(db, 'tenants', currentTenantId));
-                    if (tenantDoc.exists()) {
-                        const tenantData = tenantDoc.data();
-                        const { resolveEffectiveModules: resolveEffStat } = await import('./utils/module-access-resolver.js');
-                        const hasManodoperaModule = resolveEffStat(tenantData).includes('manodopera');
-                        
-                        if (hasManodoperaModule) {
-                            const lavoriRef = collection(db, 'tenants', currentTenantId, 'lavori');
-                            const lavoriSnapshot = await getDocs(lavoriRef);
-                            
-                            for (const lavoroDoc of lavoriSnapshot.docs) {
-                                const lavoro = lavoroDoc.data();
-                                const lavoroId = lavoroDoc.id;
-                                
-                                // Filtra per periodo se necessario
-                                if (periodo.dataDa || periodo.dataA) {
-                                    const dataInizio = lavoro.dataInizio?.toDate ? lavoro.dataInizio.toDate() : new Date(lavoro.dataInizio);
-                                    const dataInizioString = dataInizio.toISOString().split('T')[0];
-                                    
-                                    if (periodo.dataDa && dataInizioString < periodo.dataDa) continue;
-                                    if (periodo.dataA && dataInizioString > periodo.dataA) continue;
-                                }
-                                
-                                // Carica ore validate per questo lavoro
-                                const oreRef = collection(db, 'tenants', currentTenantId, 'lavori', lavoroId, 'oreOperai');
-                                const oreQuery = query(oreRef, where('stato', '==', 'validate'));
-                                const oreSnapshot = await getDocs(oreQuery);
-                                
-                                oreSnapshot.forEach(oraDoc => {
-                                    const ora = oraDoc.data();
-                                    if (ora.oreMacchina && ora.oreMacchina > 0) {
-                                        totaleOre += ora.oreMacchina;
-                                    }
-                                });
-                            }
-                        }
-                    }
-                } catch (error) {
-                    console.warn('Errore caricamento ore macchine da Manodopera:', error);
-                }
-                
-                return parseFloat(totaleOre.toFixed(2));
-            } catch (error) {
-                console.error('Errore calcolo ore macchine totali:', error);
-                return 0;
-            }
-        }
 
-        async function getMacchinePiuUtilizzate(periodo = {}, limit = 5) {
-            if (!hasParcoMacchineModule) return [];
-            
-            try {
-                const attivita = await getAllAttivitaWrapper(periodo);
-                const orePerMacchina = {};
-                
-                // Conta ore per macchina da attività Core Base
-                attivita.forEach(att => {
-                    if (att.macchinaId && att.oreMacchina && att.oreMacchina > 0) {
-                        if (!orePerMacchina[att.macchinaId]) {
-                            orePerMacchina[att.macchinaId] = 0;
-                        }
-                        orePerMacchina[att.macchinaId] += att.oreMacchina;
-                    }
-                    if (att.attrezzoId && att.oreMacchina && att.oreMacchina > 0) {
-                        if (!orePerMacchina[att.attrezzoId]) {
-                            orePerMacchina[att.attrezzoId] = 0;
-                        }
-                        orePerMacchina[att.attrezzoId] += att.oreMacchina;
-                    }
-                });
-                
-                // Se modulo Manodopera attivo, aggiungi anche ore da lavori
-                try {
-                    const tenantDoc = await getDoc(doc(db, 'tenants', currentTenantId));
-                    if (tenantDoc.exists()) {
-                        const tenantData = tenantDoc.data();
-                        const { resolveEffectiveModules: resolveEffStat } = await import('./utils/module-access-resolver.js');
-                        const hasManodoperaModule = resolveEffStat(tenantData).includes('manodopera');
-                        
-                        if (hasManodoperaModule) {
-                            const lavoriRef = collection(db, 'tenants', currentTenantId, 'lavori');
-                            const lavoriSnapshot = await getDocs(lavoriRef);
-                            
-                            for (const lavoroDoc of lavoriSnapshot.docs) {
-                                const lavoro = lavoroDoc.data();
-                                const lavoroId = lavoroDoc.id;
-                                
-                                // Filtra per periodo se necessario
-                                if (periodo.dataDa || periodo.dataA) {
-                                    const dataInizio = lavoro.dataInizio?.toDate ? lavoro.dataInizio.toDate() : new Date(lavoro.dataInizio);
-                                    const dataInizioString = dataInizio.toISOString().split('T')[0];
-                                    
-                                    if (periodo.dataDa && dataInizioString < periodo.dataDa) continue;
-                                    if (periodo.dataA && dataInizioString > periodo.dataA) continue;
-                                }
-                                
-                                // Carica ore validate per questo lavoro
-                                const oreRef = collection(db, 'tenants', currentTenantId, 'lavori', lavoroId, 'oreOperai');
-                                const oreQuery = query(oreRef, where('stato', '==', 'validate'));
-                                const oreSnapshot = await getDocs(oreQuery);
-                                
-                                oreSnapshot.forEach(oraDoc => {
-                                    const ora = oraDoc.data();
-                                    if (ora.macchinaId && ora.oreMacchina && ora.oreMacchina > 0) {
-                                        if (!orePerMacchina[ora.macchinaId]) {
-                                            orePerMacchina[ora.macchinaId] = 0;
-                                        }
-                                        orePerMacchina[ora.macchinaId] += ora.oreMacchina;
-                                    }
-                                    if (ora.attrezzoId && ora.oreMacchina && ora.oreMacchina > 0) {
-                                        if (!orePerMacchina[ora.attrezzoId]) {
-                                            orePerMacchina[ora.attrezzoId] = 0;
-                                        }
-                                        orePerMacchina[ora.attrezzoId] += ora.oreMacchina;
-                                    }
-                                });
-                            }
-                        }
-                    }
-                } catch (error) {
-                    console.warn('Errore caricamento ore macchine da Manodopera:', error);
-                }
-                
-                // Assicurati che le macchine siano caricate
-                if (macchineList.length === 0) {
-                    await loadMacchine();
-                }
-                
-                // Crea mappa macchine
-                const macchineMap = {};
-                macchineList.forEach(m => {
-                    macchineMap[m.id] = m;
-                });
-
-                
-                return Object.entries(orePerMacchina)
-                    .map(([macchinaId, ore]) => {
-                        const macchina = macchineMap[macchinaId];
-                        if (!macchina) {
-                            console.warn(`⚠️ Macchina ID "${macchinaId}" non trovata nella lista`);
-                            console.warn(`  - ID cercato: "${macchinaId}"`);
-                            console.warn(`  - ID disponibili:`, macchineList.map(m => `"${m.id}"`));
-                        } else {
-
-                        }
-                        return {
-                            macchinaId,
-                            nome: macchina?.nome || `Macchina ${macchinaId.substring(0, 8)}...`,
-                            tipo: macchina?.tipoMacchina || macchina?.tipo || 'macchina',
-                            ore: parseFloat(ore.toFixed(2))
-                        };
-                    })
-                    .sort((a, b) => b.ore - a.ore)
-                    .slice(0, limit);
-            } catch (error) {
-                console.error('Errore calcolo macchine più utilizzate:', error);
-                return [];
-            }
-        }
-
-        async function getManutenzioniInScadenza() {
-            if (!hasParcoMacchineModule) return 0;
-            
-            try {
-                const oggi = new Date();
-                oggi.setHours(0, 0, 0, 0);
-                const tra30Giorni = new Date(oggi);
-                tra30Giorni.setDate(tra30Giorni.getDate() + 30);
-                
-                let count = 0;
-                
-                macchineList.forEach(macchina => {
-                    if (macchina.stato === 'dismesso') return;
-                    const flotta = ['furgone', 'automezzo', 'veicolo'].includes((macchina.tipoMacchina || macchina.tipo || '').toLowerCase());
-
-                    if (flotta && macchina.kmProssimaManutenzione != null && macchina.kmAttuali != null) {
-                        const kmRimanenti = macchina.kmProssimaManutenzione - macchina.kmAttuali;
-                        if (kmRimanenti <= 2000 && kmRimanenti > 0) {
-                            count++;
-                        }
-                    } else if (!flotta && macchina.oreProssimaManutenzione && macchina.oreAttuali) {
-                        const oreRimanenti = macchina.oreProssimaManutenzione - macchina.oreAttuali;
-                        if (oreRimanenti <= 50 && oreRimanenti > 0) {
-                            count++;
-                        }
-                    }
-                    
-                    // Verifica per data
-                    if (macchina.prossimaManutenzione) {
-                        const scadenza = macchina.prossimaManutenzione.toDate 
-                            ? macchina.prossimaManutenzione.toDate() 
-                            : new Date(macchina.prossimaManutenzione);
-                        scadenza.setHours(0, 0, 0, 0);
-                        
-                        if (scadenza >= oggi && scadenza <= tra30Giorni) {
-                            count++;
-                        }
-                    }
-                });
-                
-                return count;
-            } catch (error) {
-                console.error('Errore calcolo manutenzioni in scadenza:', error);
-                return 0;
-            }
-        }
-
-        async function getOreMacchinaPerTerreno(periodo = {}) {
-            if (!hasParcoMacchineModule) return [];
-            
-            try {
-                const attivita = await getAllAttivitaWrapper(periodo);
-                const orePerTerreno = {};
-                
-                attivita.forEach(att => {
-                    if (att.terrenoNome && att.oreMacchina && att.oreMacchina > 0) {
-                        if (!orePerTerreno[att.terrenoNome]) {
-                            orePerTerreno[att.terrenoNome] = 0;
-                        }
-                        orePerTerreno[att.terrenoNome] += att.oreMacchina;
-                    }
-                });
-                
-                // Se modulo Manodopera attivo, aggiungi anche ore da lavori
-                try {
-                    const tenantDoc = await getDoc(doc(db, 'tenants', currentTenantId));
-                    if (tenantDoc.exists()) {
-                        const tenantData = tenantDoc.data();
-                        const { resolveEffectiveModules: resolveEffStat } = await import('./utils/module-access-resolver.js');
-                        const hasManodoperaModule = resolveEffStat(tenantData).includes('manodopera');
-                        
-                        if (hasManodoperaModule) {
-                            const lavoriRef = collection(db, 'tenants', currentTenantId, 'lavori');
-                            const lavoriSnapshot = await getDocs(lavoriRef);
-                            
-                            for (const lavoroDoc of lavoriSnapshot.docs) {
-                                const lavoro = lavoroDoc.data();
-                                const lavoroId = lavoroDoc.id;
-                                
-                                // Filtra per periodo se necessario
-                                if (periodo.dataDa || periodo.dataA) {
-                                    const dataInizio = lavoro.dataInizio?.toDate ? lavoro.dataInizio.toDate() : new Date(lavoro.dataInizio);
-                                    const dataInizioString = dataInizio.toISOString().split('T')[0];
-                                    
-                                    if (periodo.dataDa && dataInizioString < periodo.dataDa) continue;
-                                    if (periodo.dataA && dataInizioString > periodo.dataA) continue;
-                                }
-                                
-                                // Carica terreno
-                                const terrenoId = lavoro.terrenoId;
-                                if (!terrenoId) continue;
-                                
-                                const terrenoDoc = await getDoc(doc(db, 'tenants', currentTenantId, 'terreni', terrenoId));
-                                const terrenoNome = terrenoDoc.exists() ? terrenoDoc.data().nome : 'Terreno sconosciuto';
-                                
-                                // Carica ore validate per questo lavoro
-                                const oreRef = collection(db, 'tenants', currentTenantId, 'lavori', lavoroId, 'oreOperai');
-                                const oreQuery = query(oreRef, where('stato', '==', 'validate'));
-                                const oreSnapshot = await getDocs(oreQuery);
-                                
-                                oreSnapshot.forEach(oraDoc => {
-                                    const ora = oraDoc.data();
-                                    if (ora.oreMacchina && ora.oreMacchina > 0) {
-                                        if (!orePerTerreno[terrenoNome]) {
-                                            orePerTerreno[terrenoNome] = 0;
-                                        }
-                                        orePerTerreno[terrenoNome] += ora.oreMacchina;
-                                    }
-                                });
-                            }
-                        }
-                    }
-                } catch (error) {
-                    console.warn('Errore caricamento ore macchine da Manodopera:', error);
-                }
-                
-                return Object.entries(orePerTerreno)
-                    .map(([terrenoNome, ore]) => ({
-                        terrenoNome,
-                        ore: parseFloat(ore.toFixed(2))
-                    }))
-                    .sort((a, b) => b.ore - a.ore);
-            } catch (error) {
-                console.error('Errore calcolo ore macchina per terreno:', error);
-                return [];
-            }
-        }
-
-        async function getOreMacchinaVsLavoratore(periodo = {}) {
-            if (!hasParcoMacchineModule) return { oreLavoratore: 0, oreMacchina: 0 };
-            
-            try {
-                const attivita = await getAllAttivitaWrapper(periodo);
-                let oreLavoratore = 0;
-                let oreMacchina = 0;
-                
-                attivita.forEach(att => {
-                    if (att.oreNette) oreLavoratore += att.oreNette;
-                    if (att.oreMacchina) oreMacchina += att.oreMacchina;
-                });
-                
-                return {
-                    oreLavoratore: parseFloat(oreLavoratore.toFixed(2)),
-                    oreMacchina: parseFloat(oreMacchina.toFixed(2))
-                };
-            } catch (error) {
-                console.error('Errore calcolo ore macchina vs lavoratore:', error);
-                return { oreLavoratore: 0, oreMacchina: 0 };
-            }
-        }
-
-        async function getOreMacchinePerMese(periodo = {}) {
-            if (!hasParcoMacchineModule) return [];
-            
-            try {
-                const attivita = await getAllAttivitaWrapper(periodo);
-                const orePerMese = {};
-                
-                attivita.forEach(att => {
-                    if (!att.data || !att.oreMacchina) return;
-                    const mese = att.data.substring(0, 7);
-                    if (!orePerMese[mese]) {
-                        orePerMese[mese] = 0;
-                    }
-                    orePerMese[mese] += att.oreMacchina;
-                });
-                
-                // Se modulo Manodopera attivo, aggiungi anche ore da lavori
-                try {
-                    const tenantDoc = await getDoc(doc(db, 'tenants', currentTenantId));
-                    if (tenantDoc.exists()) {
-                        const tenantData = tenantDoc.data();
-                        const { resolveEffectiveModules: resolveEffStat } = await import('./utils/module-access-resolver.js');
-                        const hasManodoperaModule = resolveEffStat(tenantData).includes('manodopera');
-                        
-                        if (hasManodoperaModule) {
-                            const lavoriRef = collection(db, 'tenants', currentTenantId, 'lavori');
-                            const lavoriSnapshot = await getDocs(lavoriRef);
-                            
-                            for (const lavoroDoc of lavoriSnapshot.docs) {
-                                const lavoro = lavoroDoc.data();
-                                const lavoroId = lavoroDoc.id;
-                                
-                                // Carica ore validate per questo lavoro
-                                const oreRef = collection(db, 'tenants', currentTenantId, 'lavori', lavoroId, 'oreOperai');
-                                const oreQuery = query(oreRef, where('stato', '==', 'validate'));
-                                const oreSnapshot = await getDocs(oreQuery);
-                                
-                                oreSnapshot.forEach(oraDoc => {
-                                    const ora = oraDoc.data();
-                                    if (ora.data && ora.oreMacchina && ora.oreMacchina > 0) {
-                                        const dataOra = ora.data.toDate ? ora.data.toDate() : new Date(ora.data);
-                                        const mese = dataOra.toISOString().substring(0, 7);
-                                        
-                                        // Filtra per periodo se necessario
-                                        if (periodo.dataDa && mese < periodo.dataDa.substring(0, 7)) return;
-                                        if (periodo.dataA && mese > periodo.dataA.substring(0, 7)) return;
-                                        
-                                        if (!orePerMese[mese]) {
-                                            orePerMese[mese] = 0;
-                                        }
-                                        orePerMese[mese] += ora.oreMacchina;
-                                    }
-                                });
-                            }
-                        }
-                    }
-                } catch (error) {
-                    console.warn('Errore caricamento ore macchine da Manodopera:', error);
-                }
-                
-                return Object.entries(orePerMese)
-                    .map(([mese, ore]) => ({
-                        mese,
-                        ore: parseFloat(ore.toFixed(2))
-                    }))
-                    .sort((a, b) => a.mese.localeCompare(b.mese));
-            } catch (error) {
-                console.error('Errore calcolo ore macchine per mese:', error);
-                return [];
-            }
-        }
-
-        // Carica e aggiorna statistiche macchine
-        async function loadStatisticheMacchine(periodo = {}) {
-            try {
-                // Assicurati che le macchine siano caricate
-                if (macchineList.length === 0) {
-                    await loadMacchine();
-                }
-                
-                const [
-                    oreMacchineTotali,
-                    macchinePiuUtilizzate,
-                    manutenzioniScadenza,
-                    oreMacchinaPerTerreno,
-                    oreMacchinaVsLavoratore,
-                    oreMacchinePerMese
-                ] = await Promise.all([
-                    getOreMacchineTotali(periodo),
-                    getMacchinePiuUtilizzate(periodo, 5),
-                    getManutenzioniInScadenza(),
-                    getOreMacchinaPerTerreno(periodo),
-                    getOreMacchinaVsLavoratore(periodo),
-                    getOreMacchinePerMese(periodo)
-                ]);
-
-                // Aggiorna metriche
-                document.getElementById('metric-ore-macchine-totali').textContent = formatOre(oreMacchineTotali);
-                document.getElementById('metric-macchine-utilizzate').textContent = macchinePiuUtilizzate.length;
-                
-                const macchineTotali = macchineList.filter(m => m.stato !== 'dismesso').length;
-                const utilizzoMedio = macchineTotali > 0 ? (oreMacchineTotali / macchineTotali).toFixed(1) : 0;
-                document.getElementById('metric-utilizzo-medio').textContent = formatOre(parseFloat(utilizzoMedio));
-                document.getElementById('metric-manutenzioni-scadenza').textContent = manutenzioniScadenza;
-
-                // Aggiorna sottotitoli (gg/mm/aaaa; i filtri restano YYYY-MM-DD)
-                const periodoText = periodo.dataDa && periodo.dataA
-                    ? `${formatIsoDateToItalianShort(periodo.dataDa)} - ${formatIsoDateToItalianShort(periodo.dataA)}`
-                    : 'Tutti i periodi';
-                document.getElementById('metric-ore-macchine-subtitle').textContent = periodoText;
-                document.getElementById('metric-macchine-utilizzate-subtitle').textContent = periodoText;
-
-                // Aggiorna grafici
-                updateChartTopMacchine(macchinePiuUtilizzate);
-                updateChartOreMacchinaTerreno(oreMacchinaPerTerreno);
-                updateChartOreMacchinaVsLavoratore(oreMacchinaVsLavoratore);
-                updateChartOreMacchineMese(oreMacchinePerMese);
-            } catch (error) {
-                console.error('Errore caricamento statistiche macchine:', error);
-            }
-        }
 
         // Funzioni aggiornamento grafici macchine
         function updateChartTopMacchine(data) {
@@ -2778,11 +2336,11 @@
                 document.getElementById('stat-terreni-totali').textContent = totaleTerreni;
                 document.getElementById('stat-terreni-proprieta').textContent = terreniProprieta;
                 document.getElementById('stat-terreni-affitto').textContent = terreniAffitto;
-                document.getElementById('stat-superficie-totale').textContent = superficieTotale.toFixed(2);
-                document.getElementById('stat-superficie-proprieta').textContent = superficieProprieta.toFixed(2);
-                document.getElementById('stat-superficie-affitto').textContent = superficieAffitto.toFixed(2);
-                document.getElementById('stat-canone-mensile').textContent = canoneMensileTotale > 0 ? `€${canoneMensileTotale.toFixed(2)}` : '-';
-                document.getElementById('stat-canone-annuo').textContent = canoneAnnuoTotale > 0 ? `€${canoneAnnuoTotale.toFixed(2)}` : '-';
+                document.getElementById('stat-superficie-totale').textContent = formattaEttariIt(superficieTotale);
+                document.getElementById('stat-superficie-proprieta').textContent = formattaEttariIt(superficieProprieta);
+                document.getElementById('stat-superficie-affitto').textContent = formattaEttariIt(superficieAffitto);
+                document.getElementById('stat-canone-mensile').textContent = canoneMensileTotale > 0 ? `€${formatEuroIt(canoneMensileTotale)}` : '-';
+                document.getElementById('stat-canone-annuo').textContent = canoneAnnuoTotale > 0 ? `€${formatEuroIt(canoneAnnuoTotale)}` : '-';
                 
                 // Aggiorna grafici
                 updateChartDistribuzioneTerreniWrapper(terreniProprieta, terreniAffitto);
@@ -2825,7 +2383,7 @@
                                 </div>
                                 ${affitto.canoneAffitto ? `
                                     <div style="font-size: 12px; color: #666;">
-                                        <strong>Canone:</strong> €${affitto.canoneAffitto.toFixed(2)}/mese
+                                        <strong>Canone:</strong> €${formatEuroIt(affitto.canoneAffitto)}/mese
                                     </div>
                                 ` : ''}
                             </div>
@@ -2867,8 +2425,8 @@
                             callbacks: {
                                 label: function(context) {
                                     const total = context.dataset.data.reduce((a, b) => a + b, 0);
-                                    const percentage = total > 0 ? ((context.parsed / total) * 100).toFixed(1) : 0;
-                                    return `${context.label}: ${context.parsed} (${percentage}%)`;
+                                    const percentage = total > 0 ? ((context.parsed / total) * 100) : 0;
+                                    return `${context.label}: ${context.parsed} (${formattaQuantitaIt(percentage, 1) || '0'}%)`;
                                 }
                             }
                         }
@@ -2906,8 +2464,8 @@
                             callbacks: {
                                 label: function(context) {
                                     const total = context.dataset.data.reduce((a, b) => a + b, 0);
-                                    const percentage = total > 0 ? ((context.parsed / total) * 100).toFixed(1) : 0;
-                                    return `${context.label}: ${context.parsed.toFixed(2)} ha (${percentage}%)`;
+                                    const percentage = total > 0 ? ((context.parsed / total) * 100) : 0;
+                                    return `${context.label}: ${formattaQuantitaIt(context.parsed, 2) || '0'} ha (${formattaQuantitaIt(percentage, 1) || '0'}%)`;
                                 }
                             }
                         }
@@ -3028,7 +2586,7 @@
     
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from './js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from './js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../service-worker.js';

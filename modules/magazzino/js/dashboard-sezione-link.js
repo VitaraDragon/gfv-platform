@@ -4,9 +4,9 @@
  */
 (function () {
   var HUB_HREF = 'carburante-home-standalone.html';
-  var HUB_LABEL = '← Dashboard carburante';
+  var HUB_LABEL = '← Carburante';
   var MAG_HREF = 'magazzino-home-standalone.html';
-  var MAG_LABEL = '← Dashboard';
+  var MAG_LABEL = '← Home';
 
   function sync(categoria) {
     var a = document.getElementById('link-dashboard-sezione');

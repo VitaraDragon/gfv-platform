@@ -11,18 +11,24 @@ import { assegnaCampiUeAgea, assegnaParcellaOpzionale, omettiUndefined } from '.
 import { messaggiDoseFuoriProdotti } from '../../../shared/js/registro-trattamenti-conformita.js';
 import { etichettaTerrenoStorico } from '../../../shared/js/terreno-archivio.js';
 import { dataIsoLavorazione, isLavorazioneDiFilare } from './OrticolaLavorazione.js';
-import { cicliAttiviPerTerrenoData } from './OrticolaCampagna.js';
+import { cicliAttiviPerTerrenoData, defaultCampagnaLabel } from './OrticolaCampagna.js';
 import { intervalloCampagna } from './OrticolaSpese.js';
 import { TIPI_LAVORO_PREDEFINITI } from '../../../core/config/app-catalog-seed-data.js';
+import { campiLavoroPerRigaRegistro, lavoroAmmessoInVistaEseguita } from '../../../shared/js/riga-registro-da-lavoro.js';
 
 export const TRATTAMENTO_UNITA = ['kg/ha', 'l/ha', 'kg', 'l'];
 
 export function nomiSeedCategoriaCampo(codice) {
   const root = String(codice || '').toLowerCase();
+  const escludiFilare = root !== 'concimazione' && root !== 'trattamenti';
   return TIPI_LAVORO_PREDEFINITI
-    .filter((tipo) => String(tipo.sottocategoriaCodice || '').startsWith(root))
+    .filter((tipo) => {
+      const sotto = String(tipo.sottocategoriaCodice || '').toLowerCase();
+      const cat = String(tipo.categoriaCodice || '').toLowerCase();
+      return sotto === root || sotto.startsWith(root) || cat === root;
+    })
     .map((tipo) => String(tipo.nome || '').trim())
-    .filter((nome) => nome && !isLavorazioneDiFilare(nome))
+    .filter((nome) => nome && (!escludiFilare || !isLavorazioneDiFilare(nome)))
     .map((nome) => nome.toLowerCase());
 }
 
@@ -71,6 +77,7 @@ export class OrticolaTrattamento {
       : null;
     this.acquaEttolitriPerEttaro = numeroFinito(data.acquaEttolitriPerEttaro);
     this.acquaEttolitriTotali = numeroFinito(data.acquaEttolitriTotali);
+    this.capacitaBotteHl = numeroFinito(data.capacitaBotteHl != null ? data.capacitaBotteHl : data.capacitaBotteQuintali);
     this.specieUsata = data.specieUsata || null;
     this.costoProdotto = this.prodotti.reduce((sum, row) => sum + (Number(row.costo) || 0), 0);
     this.costoManodopera = Number(data.costoManodopera) || 0;
@@ -95,7 +102,7 @@ export class OrticolaTrattamento {
 
   validate() {
     const errors = [];
-    if (!this.campagnaId) errors.push('Campagna obbligatoria');
+    if (!this.campagnaId && !this.lavoroId && !this.attivitaId) errors.push('Campagna obbligatoria');
     if (!this.lavoroId && !this.attivitaId) errors.push('Serve un lavoro o un\'attività di diario');
     if (!this.data) errors.push('Data obbligatoria');
     const conNome = (this.prodotti || []).filter((row) => String(row.prodotto || '').trim());
@@ -122,6 +129,7 @@ export class OrticolaTrattamento {
       giorniCarenza: this.giorniCarenza,
       acquaEttolitriPerEttaro: this.acquaEttolitriPerEttaro,
       acquaEttolitriTotali: this.acquaEttolitriTotali,
+      capacitaBotteHl: this.capacitaBotteHl,
       specieUsata: this.specieUsata,
       costoProdotto: this.costoProdotto,
       costoManodopera: this.costoManodopera,
@@ -169,6 +177,18 @@ function campagnaPerRiga(terrenoId, dataIso, campagne, record) {
   return null;
 }
 
+function campagnaDaDataLavoro(dataIso) {
+  const quando = dataIso ? new Date(dataIso + 'T12:00:00') : new Date();
+  return {
+    id: null,
+    campagna: defaultCampagnaLabel(quando),
+    colturaNome: '',
+    ciclo: null,
+    dataImpiantoPrevista: null,
+    superficieEttari: null
+  };
+}
+
 function campiCampagnaRiga(campagna) {
   if (!campagna) {
     return {
@@ -211,21 +231,30 @@ export function selezionaRigheTrattamento(input = {}) {
     if (trattamento && trattamento.attivitaId) byAttivita.set(String(trattamento.attivitaId), trattamento);
   });
 
-  const tipoOk = (nome) => nomi.has(String(nome || '').trim().toLowerCase());
+  const listaConcimazione = Array.from(nomi).some((n) => n.includes('concim') || n.includes('fertirrig'));
+  const tipoOk = (nome) => {
+    const n = String(nome || '').trim().toLowerCase();
+    if (nomi.has(n)) return true;
+    return listaConcimazione && (n.includes('concim') || n.includes('fertirrig'));
+  };
+  const categoriaRiga = input.categoria === 'concimazione'
+    ? 'concimazione'
+    : (input.categoria === 'trattamenti' ? 'trattamenti' : '');
   const righe = [];
   const chiaviLavoro = new Set();
 
   if (includeLavori) {
     (input.lavori || []).forEach((lavoro) => {
-      if (!lavoro || lavoro.stato === 'annullato') return;
+      if (!lavoro) return;
+      const trattamento = byLavoro.get(String(lavoro.id)) || null;
+      if (!lavoroAmmessoInVistaEseguita(lavoro, !!trattamento)) return;
       const terrenoId = String(lavoro.terrenoId || '');
       if (!terrenoIds.has(terrenoId)) return;
       const tipo = String(lavoro.tipoLavoro || '').trim();
       if (!tipoOk(tipo)) return;
       const data = dataIsoLavorazione(lavoro.dataInizio || lavoro.data);
       if (!data) return;
-      const trattamento = byLavoro.get(String(lavoro.id)) || null;
-      const campagna = campagnaPerRiga(terrenoId, data, campagne, trattamento);
+      const campagna = campagnaPerRiga(terrenoId, data, campagne, trattamento) || campagnaDaDataLavoro(data);
       chiaviLavoro.add(`${terrenoId}|${data}|${tipo.toLowerCase()}`);
       righe.push({
         source: 'lavoro',
@@ -233,10 +262,11 @@ export function selezionaRigheTrattamento(input = {}) {
         attivitaId: null,
         data,
         tipoLavoro: tipo,
+        categoria: categoriaRiga,
         terrenoId,
         terrenoNome: nomeTerrenoRiga(terreniById, terrenoId),
         ...campiCampagnaRiga(campagna),
-        stato: lavoro.stato || '',
+        ...campiLavoroPerRigaRegistro(lavoro),
         completatoIl: lavoro.completatoIl || null,
         approvatoIl: lavoro.approvatoIl || null,
         note: lavoro.note || '',
@@ -260,19 +290,23 @@ export function selezionaRigheTrattamento(input = {}) {
     if (!data) return;
     if (chiaviLavoro.has(`${terrenoId}|${data}|${tipo.toLowerCase()}`)) return;
     const trattamento = byAttivita.get(String(att.id)) || null;
-    const campagna = campagnaPerRiga(terrenoId, data, campagne, trattamento);
+    const campagna = campagnaPerRiga(terrenoId, data, campagne, trattamento) || campagnaDaDataLavoro(data);
     righe.push({
       source: 'diario',
       lavoroId: null,
       attivitaId: att.id,
       data,
       tipoLavoro: tipo,
+      categoria: categoriaRiga,
       terrenoId,
       terrenoNome: nomeTerrenoRiga(terreniById, terrenoId),
       ...campiCampagnaRiga(campagna),
       note: att.note || '',
       operatore: att.operatore || att.userId || '',
       superficieLavorata: att.superficieTotaleLavorata != null ? att.superficieTotaleLavorata : (att.superficieLavorata != null ? att.superficieLavorata : null),
+      miscelaPrevista: att.miscelaPrevista || null,
+      superficieRipresaHa: att.superficieRipresaHa != null ? att.superficieRipresaHa : null,
+      superficieTotaleLavorata: att.superficieTotaleLavorata != null ? att.superficieTotaleLavorata : null,
       macchinaId: att.macchinaId || '',
       macchinaNome: att.macchinaNome || '',
       trattamento

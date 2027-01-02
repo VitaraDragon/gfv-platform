@@ -6,22 +6,107 @@
  */
 
 import {
-  createDocument,
   getDocumentData,
   getCollectionData,
   updateDocument,
-  deleteDocument,
-  setDocument
+  getDocument,
+  runFirestoreTransaction,
+  serverTimestamp
 } from '../../../core/services/firebase-service.js';
 import { getCurrentTenantId } from '../../../core/services/tenant-service.js';
 import { MovimentoMagazzino } from '../models/MovimentoMagazzino.js';
-import { getProdotto, aggiornaGiacenzaProdotto, getAllProdotti } from './prodotti-service.js';
-import { movimentoGiacenzaDelta } from './giacenza-utils.js';
+import { getAllProdotti } from './prodotti-service.js';
+import {
+  movimentoGiacenzaDelta,
+  parseGiacenzaDelta,
+  calcolaGiacenzaDaMovimenti,
+  rilevaScartoGiacenza
+} from './giacenza-utils.js';
+import { arrotondaQuantita } from '../../../shared/js/formato-quantita.js';
+import { isProdottoSottoScortaONegativo } from '../../../shared/js/prodotto-sotto-scorta.js';
 
 const COLLECTION_NAME = 'movimentiMagazzino';
+const PRODOTTI_COLLECTION = 'prodotti';
 
 /** `error.code` di deleteMovimento quando il documento non esiste più (già eliminato). */
 export const MOVIMENTO_NON_TROVATO = 'MOVIMENTO_NON_TROVATO';
+
+function snapEsiste(snap) {
+  if (!snap) return false;
+  if (typeof snap.exists === 'function') return snap.exists();
+  return snap.exists === true;
+}
+
+function snapDati(snap) {
+  if (!snap) return null;
+  if (typeof snap.data === 'function') return snap.data() || null;
+  return null;
+}
+
+function giacenzaPulita(valore) {
+  const n = arrotondaQuantita(valore, 3);
+  return n == null ? 0 : n;
+}
+
+function giacenzaDopoDelta(attuale, delta) {
+  return giacenzaPulita(giacenzaPulita(attuale) + parseGiacenzaDelta(delta));
+}
+
+function quantitaPulita(quantita) {
+  const n = arrotondaQuantita(quantita, 3);
+  return n == null ? quantita : n;
+}
+
+function nuovoIdMovimento() {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  return `mov-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+function payloadMovimento(movimento, { created }) {
+  const payload = movimento.toFirestore();
+  delete payload.createdAt;
+  delete payload.updatedAt;
+  payload.quantita = quantitaPulita(movimento.quantita);
+  payload.giacenzaApplicata = true;
+  payload.updatedAt = serverTimestamp();
+  if (created) payload.createdAt = serverTimestamp();
+  return payload;
+}
+
+function erroreMovimentoNonTrovato() {
+  const nonTrovato = new Error('Movimento non trovato');
+  nonTrovato.code = MOVIMENTO_NON_TROVATO;
+  return nonTrovato;
+}
+
+/**
+ * Id movimento da stringa o dall'esito di createMovimento / setMovimentoConId.
+ * @param {*} esito
+ * @returns {string}
+ */
+export function idMovimentoDaEsito(esito) {
+  if (esito == null) return '';
+  if (typeof esito === 'string' || typeof esito === 'number') return String(esito);
+  if (typeof esito === 'object') return String(esito.movimentoId || esito.id || '');
+  return '';
+}
+
+/**
+ * Giacenza e avvisi dopo un movimento.
+ * @param {object|null|undefined} prodotto
+ * @param {number} giacenza
+ * @returns {{ giacenza: number, sottoZero: boolean, sottoScorta: boolean }}
+ */
+export function esitoGiacenzaDopoMovimento(prodotto, giacenza) {
+  const g = giacenzaPulita(giacenza);
+  return {
+    giacenza: g,
+    sottoZero: g < 0,
+    sottoScorta: isProdottoSottoScortaONegativo({ ...(prodotto || {}), giacenza: g })
+  };
+}
 
 /**
  * Ottieni tutti i movimenti del tenant
@@ -100,7 +185,7 @@ export async function getMovimento(movimentoId) {
  * Crea un nuovo movimento e aggiorna la giacenza del prodotto
  * Scarico oltre giacenza è permesso (la giacenza può diventare negativa; alert in UI).
  * @param {Object} movimentoData - Dati movimento (prodottoId, data, tipo, quantita, prezzoUnitario?, lavoroId?, attivitaId?, note?, userId?)
- * @returns {Promise<string>} ID movimento creato
+ * @returns {Promise<{ movimentoId: string, giacenza: number, sottoZero: boolean, sottoScorta: boolean }>}
  */
 export async function createMovimento(movimentoData) {
   try {
@@ -110,20 +195,33 @@ export async function createMovimento(movimentoData) {
     }
 
     const movimento = new MovimentoMagazzino(movimentoData);
+    movimento.quantita = quantitaPulita(movimento.quantita);
     const validation = movimento.validate();
     if (!validation.valid) {
       throw new Error(`Validazione fallita: ${validation.errors.join(', ')}`);
     }
 
-    const movimentoId = await createDocument(COLLECTION_NAME, movimento.toFirestore(), tenantId);
+    const movimentoId = nuovoIdMovimento();
+    const movimentoRef = getDocument(COLLECTION_NAME, movimentoId, tenantId);
+    const prodottoRef = getDocument(PRODOTTI_COLLECTION, movimento.prodottoId, tenantId);
+    const delta = movimentoGiacenzaDelta(movimento.tipo, movimento.quantita);
 
-    // Giacenza atomica: entrata +quantita, uscita -quantita (permesso negativo)
-    await aggiornaGiacenzaProdotto(
-      movimento.prodottoId,
-      movimentoGiacenzaDelta(movimento.tipo, movimento.quantita)
-    );
+    const esito = await runFirestoreTransaction(async (transaction) => {
+      const prodSnap = await transaction.get(prodottoRef);
+      if (!snapEsiste(prodSnap)) {
+        throw new Error('Prodotto non trovato');
+      }
+      const prodotto = snapDati(prodSnap) || {};
+      const giacenza = giacenzaDopoDelta(prodotto.giacenza, delta);
+      transaction.set(movimentoRef, payloadMovimento(movimento, { created: true }));
+      transaction.update(prodottoRef, {
+        giacenza,
+        updatedAt: serverTimestamp()
+      });
+      return esitoGiacenzaDopoMovimento(prodotto, giacenza);
+    });
 
-    return movimentoId;
+    return { movimentoId, ...esito };
   } catch (error) {
     console.error('Errore creazione movimento:', error);
     throw new Error(`Errore creazione movimento: ${error.message}`);
@@ -135,7 +233,7 @@ export async function createMovimento(movimentoData) {
  * Consentito solo per campi che non alterano quantità, tipo o prodotto.
  * @param {string} movimentoId - ID movimento
  * @param {Object} updates - Campi da aggiornare (prezzoUnitario, prezzoInAttesa, note, documentoFatturaId, …)
- * @returns {Promise<void>}
+ * @returns {Promise<{ movimentoId: string, giacenza: number, sottoZero: boolean, sottoScorta: boolean }>}
  */
 export async function updateMovimento(movimentoId, updates = {}) {
   try {
@@ -170,6 +268,11 @@ export async function updateMovimento(movimentoId, updates = {}) {
     }
 
     await updateDocument(COLLECTION_NAME, movimentoId, movimento.toFirestore(), tenantId);
+    const prodotto = await getDocumentData(PRODOTTI_COLLECTION, movimento.prodottoId, tenantId);
+    return {
+      movimentoId,
+      ...esitoGiacenzaDopoMovimento(prodotto || {}, prodotto && prodotto.giacenza)
+    };
   } catch (error) {
     console.error('Errore aggiornamento movimento:', error);
     throw new Error(`Errore aggiornamento movimento: ${error.message}`);
@@ -191,20 +294,35 @@ export async function deleteMovimento(movimentoId) {
       throw new Error('ID movimento obbligatorio');
     }
 
-    const movimento = await getMovimento(movimentoId);
-    if (!movimento) {
-      const nonTrovato = new Error('Movimento non trovato');
-      nonTrovato.code = MOVIMENTO_NON_TROVATO;
-      throw nonTrovato;
-    }
+    const movimentoRef = getDocument(COLLECTION_NAME, movimentoId, tenantId);
 
-    // Ripristina giacenza: inverti il delta atomico (entrata -quantita, uscita +quantita)
-    await aggiornaGiacenzaProdotto(
-      movimento.prodottoId,
-      -movimentoGiacenzaDelta(movimento.tipo, movimento.quantita)
-    );
-
-    await deleteDocument(COLLECTION_NAME, movimentoId, tenantId);
+    await runFirestoreTransaction(async (transaction) => {
+      const movSnap = await transaction.get(movimentoRef);
+      if (!snapEsiste(movSnap)) {
+        throw erroreMovimentoNonTrovato();
+      }
+      const movimento = snapDati(movSnap) || {};
+      const prodottoId = movimento.prodottoId;
+      const applicaRipristino = movimento.giacenzaApplicata !== false && prodottoId;
+      let prodottoRef = null;
+      let prodotto = null;
+      if (applicaRipristino) {
+        prodottoRef = getDocument(PRODOTTI_COLLECTION, prodottoId, tenantId);
+        const prodSnap = await transaction.get(prodottoRef);
+        if (!snapEsiste(prodSnap)) {
+          throw new Error('Prodotto non trovato');
+        }
+        prodotto = snapDati(prodSnap) || {};
+      }
+      if (applicaRipristino && prodottoRef) {
+        const deltaRipristino = -movimentoGiacenzaDelta(movimento.tipo, movimento.quantita);
+        transaction.update(prodottoRef, {
+          giacenza: giacenzaDopoDelta(prodotto.giacenza, deltaRipristino),
+          updatedAt: serverTimestamp()
+        });
+      }
+      transaction.delete(movimentoRef);
+    });
   } catch (error) {
     if (!error || error.code !== MOVIMENTO_NON_TROVATO) {
       console.error('Errore eliminazione movimento:', error);
@@ -221,7 +339,7 @@ export async function deleteMovimento(movimentoId) {
  * (stesso ID + stessa quantità = nessuna variazione, quindi salvataggi ripetuti non scaricano due volte).
  * @param {string} movimentoId - ID deterministico
  * @param {Object} movimentoData - Stessi campi di createMovimento
- * @returns {Promise<{ movimentoId: string, created: boolean, delta: number }>}
+ * @returns {Promise<{ movimentoId: string, created: boolean, delta: number, giacenza: number, sottoZero: boolean, sottoScorta: boolean }>}
  */
 export async function setMovimentoConId(movimentoId, movimentoData) {
   try {
@@ -234,43 +352,139 @@ export async function setMovimentoConId(movimentoId, movimentoData) {
     }
 
     const movimento = new MovimentoMagazzino(movimentoData);
+    movimento.quantita = quantitaPulita(movimento.quantita);
     const validation = movimento.validate();
     if (!validation.valid) {
       throw new Error(`Validazione fallita: ${validation.errors.join(', ')}`);
     }
 
-    const existing = await getMovimento(movimentoId);
-    const nuovoEffetto = movimentoGiacenzaDelta(movimento.tipo, movimento.quantita);
-    let delta = nuovoEffetto;
-    /** @type {{ prodottoId: string, delta: number }|null} */
-    let ripristinoVecchioProdotto = null;
-    if (existing) {
-      const vecchioEffetto = movimentoGiacenzaDelta(existing.tipo, existing.quantita);
-      if (existing.prodottoId === movimento.prodottoId) {
-        delta = nuovoEffetto - vecchioEffetto;
-      } else {
-        ripristinoVecchioProdotto = { prodottoId: existing.prodottoId, delta: -vecchioEffetto };
+    const movimentoRef = getDocument(COLLECTION_NAME, movimentoId, tenantId);
+    const prodottoNuovoRef = getDocument(PRODOTTI_COLLECTION, movimento.prodottoId, tenantId);
+
+    const esito = await runFirestoreTransaction(async (transaction) => {
+      const movSnap = await transaction.get(movimentoRef);
+      const existing = snapEsiste(movSnap) ? (snapDati(movSnap) || {}) : null;
+      const nuovoEffetto = movimentoGiacenzaDelta(movimento.tipo, movimento.quantita);
+      let delta = nuovoEffetto;
+      /** @type {{ prodottoId: string, delta: number }|null} */
+      let ripristinoVecchioProdotto = null;
+
+      if (existing) {
+        if (existing.giacenzaApplicata === false) {
+          delta = nuovoEffetto;
+        } else {
+          const vecchioEffetto = movimentoGiacenzaDelta(existing.tipo, existing.quantita);
+          if (existing.prodottoId === movimento.prodottoId) {
+            delta = parseGiacenzaDelta(nuovoEffetto - vecchioEffetto);
+          } else {
+            ripristinoVecchioProdotto = {
+              prodottoId: existing.prodottoId,
+              delta: parseGiacenzaDelta(-vecchioEffetto)
+            };
+          }
+        }
       }
-    }
 
-    // createdAt/updatedAt li gestisce setDocument: un null qui sovrascriverebbe createdAt esistente.
-    const payload = movimento.toFirestore();
-    delete payload.createdAt;
-    delete payload.updatedAt;
-    await setDocument(COLLECTION_NAME, movimentoId, payload, tenantId);
+      const prodNuovoSnap = await transaction.get(prodottoNuovoRef);
+      if (!snapEsiste(prodNuovoSnap)) {
+        throw new Error('Prodotto non trovato');
+      }
+      const prodottoNuovo = snapDati(prodNuovoSnap) || {};
 
-    if (ripristinoVecchioProdotto) {
-      await aggiornaGiacenzaProdotto(ripristinoVecchioProdotto.prodottoId, ripristinoVecchioProdotto.delta);
-    }
-    if (delta !== 0) {
-      await aggiornaGiacenzaProdotto(movimento.prodottoId, delta);
-    }
+      let prodottoVecchio = null;
+      let prodottoVecchioRef = null;
+      if (ripristinoVecchioProdotto) {
+        prodottoVecchioRef = getDocument(PRODOTTI_COLLECTION, ripristinoVecchioProdotto.prodottoId, tenantId);
+        const prodVecchioSnap = await transaction.get(prodottoVecchioRef);
+        if (!snapEsiste(prodVecchioSnap)) {
+          throw new Error('Prodotto non trovato');
+        }
+        prodottoVecchio = snapDati(prodVecchioSnap) || {};
+      }
 
-    return { movimentoId, created: !existing, delta };
+      transaction.set(movimentoRef, payloadMovimento(movimento, { created: !existing }), { merge: true });
+
+      if (ripristinoVecchioProdotto && prodottoVecchioRef) {
+        transaction.update(prodottoVecchioRef, {
+          giacenza: giacenzaDopoDelta(prodottoVecchio.giacenza, ripristinoVecchioProdotto.delta),
+          updatedAt: serverTimestamp()
+        });
+      }
+      const giacenza = delta !== 0
+        ? giacenzaDopoDelta(prodottoNuovo.giacenza, delta)
+        : giacenzaPulita(prodottoNuovo.giacenza);
+      if (delta !== 0) {
+        transaction.update(prodottoNuovoRef, {
+          giacenza,
+          updatedAt: serverTimestamp()
+        });
+      }
+
+      return {
+        movimentoId,
+        created: !existing,
+        delta,
+        ...esitoGiacenzaDopoMovimento(prodottoNuovo, giacenza)
+      };
+    });
+
+    return esito;
   } catch (error) {
     console.error('Errore scrittura movimento con ID:', error);
     throw new Error(`Errore scrittura movimento: ${error.message}`);
   }
+}
+
+/**
+ * Riallinea la giacenza in anagrafica alla somma dei movimenti del prodotto.
+ * @param {string} prodottoId
+ * @returns {Promise<{ prodottoId: string, aggiornato: boolean, giacenza: number, scarto: number }>}
+ */
+export async function riconciliaGiacenzaProdotto(prodottoId) {
+  const tenantId = getCurrentTenantId();
+  if (!tenantId) throw new Error('Nessun tenant corrente disponibile');
+  if (!prodottoId) throw new Error('ID prodotto obbligatorio');
+
+  const movimenti = await getAllMovimenti({ prodottoId });
+  const daMovimenti = calcolaGiacenzaDaMovimenti(movimenti, prodottoId);
+  const prodottoRef = getDocument(PRODOTTI_COLLECTION, prodottoId, tenantId);
+
+  return runFirestoreTransaction(async (transaction) => {
+    const prodSnap = await transaction.get(prodottoRef);
+    if (!snapEsiste(prodSnap)) throw new Error('Prodotto non trovato');
+    const prodotto = snapDati(prodSnap) || {};
+    const rilevato = rilevaScartoGiacenza(prodotto.giacenza, daMovimenti);
+    if (rilevato.allineato) {
+      return { prodottoId, aggiornato: false, giacenza: rilevato.daMovimenti, scarto: 0 };
+    }
+    transaction.update(prodottoRef, {
+      giacenza: rilevato.daMovimenti,
+      updatedAt: serverTimestamp()
+    });
+    return {
+      prodottoId,
+      aggiornato: true,
+      giacenza: rilevato.daMovimenti,
+      scarto: rilevato.scarto
+    };
+  });
+}
+
+/**
+ * Riallinea tutte le giacenze prodotto alla somma dei rispettivi movimenti.
+ * @returns {Promise<{ aggiornati: number, giaAllineati: number }>}
+ */
+export async function riconciliaGiacenzeDaMovimenti() {
+  const prodotti = await getAllProdotti({ soloAttivi: false });
+  let aggiornati = 0;
+  let giaAllineati = 0;
+  for (const prodotto of prodotti || []) {
+    if (!prodotto || !prodotto.id) continue;
+    const esito = await riconciliaGiacenzaProdotto(prodotto.id);
+    if (esito.aggiornato) aggiornati += 1;
+    else giaAllineati += 1;
+  }
+  return { aggiornati, giaAllineati };
 }
 
 /**

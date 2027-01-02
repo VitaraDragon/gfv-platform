@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>I Miei Lavori - GFV</title>
     <link rel="icon" type="image/png" sizes="32x32" href="../images/icon-32x32.png">
+    <script>(function(){try{var embed=false;try{embed=window.self!==window.top}catch(e){embed=true}if(!embed)embed=/(?:^|[?&])embed=/.test(location.search);if(!embed)return;var s=document.createElement("style");s.setAttribute("data-gfv-no-view-transition","1");s.textContent="@view-transition{navigation:none}";(document.head||document.documentElement).appendChild(s)}catch(e){}})();</script>
     <link rel="stylesheet" href="../styles/responsive-standalone.css">
     <style>
         * {
@@ -104,15 +105,19 @@
 
         body.embed-mobile #zona-modal {
             padding: 0;
+            height: 100%;
+            max-height: 100dvh;
         }
 
         body.embed-mobile #zona-modal .modal-content {
-            width: 100vw;
-            max-width: 100vw;
-            height: 100vh;
-            max-height: 100vh;
+            width: 100%;
+            max-width: 100%;
+            height: 100%;
+            max-height: 100dvh;
             border-radius: 0;
             padding: 12px 10px calc(16px + env(safe-area-inset-bottom, 0px));
+            display: flex;
+            flex-direction: column;
         }
 
         body.embed-mobile #zona-modal .modal-header {
@@ -143,14 +148,16 @@
         }
 
         body.embed-mobile.map-fullscreen #zona-modal .modal-content {
-            width: 100vw;
-            max-width: 100vw;
-            height: 100vh;
-            max-height: 100vh;
+            width: 100%;
+            max-width: 100%;
+            height: 100%;
+            max-height: 100dvh;
             border-radius: 0;
             padding: 0;
             background: #000;
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
         }
 
         body.embed-mobile.map-fullscreen #zona-modal .modal-header {
@@ -191,9 +198,11 @@
         }
 
         body.embed-mobile.map-fullscreen #zona-modal .form-group.map-group {
-            display: block;
+            display: flex;
+            flex-direction: column;
             height: 100%;
             margin: 0;
+            padding-top: 48px;
         }
 
         body.embed-mobile.map-fullscreen #zona-modal .form-group.map-group > label,
@@ -202,29 +211,37 @@
         }
 
         body.embed-mobile.map-fullscreen #zona-modal .map-container {
-            height: 100%;
+            flex: 1 1 auto;
+            height: auto;
+            min-height: 0;
             border-radius: 0;
+            margin-top: 0;
+            position: relative;
+            display: flex;
+            flex-direction: column;
         }
 
         body.embed-mobile.map-fullscreen #zona-modal #map {
-            width: 100vw;
-            height: 100vh;
-            min-height: 100vh;
+            width: 100%;
+            flex: 1 1 auto;
+            height: auto;
+            min-height: 0;
         }
 
         body.embed-mobile.map-fullscreen #zona-modal .map-controls {
-            position: absolute;
-            top: 54px;
-            left: 8px;
-            right: 8px;
+            position: relative;
+            top: auto;
+            left: auto;
+            right: auto;
             z-index: 25;
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
             padding: 8px;
             background: rgba(255, 255, 255, 0.95);
-            border-radius: 10px;
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+            border-radius: 0;
+            box-shadow: none;
+            flex: 0 0 auto;
         }
 
         body.embed-mobile.map-fullscreen #zona-modal .map-controls input {
@@ -237,13 +254,14 @@
         }
 
         body.embed-mobile.map-fullscreen #zona-modal #zona-slice-status.active {
-            position: absolute;
-            top: 114px;
-            left: 8px;
-            right: 8px;
+            position: relative;
+            top: auto;
+            left: auto;
+            right: auto;
             z-index: 24;
             margin: 0;
             background: rgba(232, 245, 233, 0.96);
+            flex: 0 0 auto;
         }
 
         body.embed-mobile.map-fullscreen #zona-modal .map-info {
@@ -261,11 +279,42 @@
             position: absolute;
             left: 8px;
             right: 8px;
-            bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+            bottom: 0;
             z-index: 26;
             margin: 0 !important;
             display: flex !important;
             gap: 8px;
+            padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        }
+
+        body.embed-mobile #zona-modal .form-actions {
+            margin-top: auto;
+            padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        }
+
+        #zona-perimetro-banner {
+            display: none;
+            margin: 8px 0;
+            padding: 10px 12px;
+            background: #fff3e0;
+            border-left: 4px solid #e65100;
+            color: #bf360c;
+            font-size: 14px;
+            line-height: 1.4;
+            border-radius: 6px;
+        }
+
+        #zona-perimetro-banner.active {
+            display: block;
+        }
+
+        body.embed-mobile.map-fullscreen #zona-perimetro-banner.active {
+            position: relative;
+            top: auto;
+            left: auto;
+            right: auto;
+            z-index: 27;
+            margin: 8px;
         }
 
         body.embed-mobile.map-fullscreen #zona-modal .form-actions .btn {
@@ -559,6 +608,9 @@
             border: 1px solid #ced4da;
             border-radius: 6px;
             overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
         }
 
         .map-controls {
@@ -717,6 +769,35 @@
         </div>
     </div>
 
+    <!-- Modal sospensione: motivo e superficie già svolta -->
+    <div id="sospendi-capo-modal" class="modal">
+        <div class="modal-content" style="max-width: 480px;">
+            <div class="modal-header">
+                <h3>Sospendi lavoro</h3>
+                <button type="button" class="close-btn" onclick="closeSospendiCapoModal()">&times;</button>
+            </div>
+            <p style="margin-bottom: 12px; color: #555; font-size: 14px;">
+                Il lavoro si ferma. Il titolare potrà creare il lavoro di ripresa.
+            </p>
+            <input type="hidden" id="sospendi-capo-lavoro-id" value="" />
+            <div class="form-group">
+                <label for="sospendi-capo-motivo">Motivo *</label>
+                <input type="text" id="sospendi-capo-motivo" placeholder="es. meteo, pioggia, guasto" />
+            </div>
+            <div class="form-group">
+                <label for="sospendi-capo-superficie">Superficie già svolta (ha)</label>
+                <input type="number" id="sospendi-capo-superficie" min="0" step="0.01" placeholder="Facoltativa" />
+                <small style="color: #666; font-size: 12px; margin-top: 5px; display: block;">
+                    Facoltativa. Se una parte del campo è già stata lavorata, indicala qui.
+                </small>
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button type="button" class="btn btn-primary" style="flex: 1;" id="sospendi-capo-conferma-btn" onclick="confermaSospendiCapo()">Sospendi</button>
+                <button type="button" class="btn btn-secondary" onclick="closeSospendiCapoModal()">Annulla</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal Traccia Zona Lavorata -->
     <div id="zona-modal" class="modal">
         <div class="modal-content">
@@ -746,6 +827,7 @@
 
                 <div class="form-group map-group">
                     <label id="zona-map-label">Segna zona sulla mappa *</label>
+                    <p id="zona-perimetro-banner" role="status"></p>
                     <div class="map-container">
                         <div class="map-controls">
                             <input type="text" id="map-search" placeholder="Cerca indirizzo...">
@@ -771,12 +853,12 @@
                         </p>
                         <div id="map"></div>
                         <div class="map-info" id="map-info">
-                            <p><strong id="zona-length-label">Distanza inizio–fine:</strong> <span id="calculated-length">0.00</span> metri</p>
-                            <p><strong>Superficie lavorata:</strong> <span id="calculated-area">0.00</span> ettari</p>
+                            <p><strong id="zona-length-label">Distanza inizio–fine:</strong> <span id="calculated-length">0,00</span> metri</p>
+                            <p><strong>Superficie lavorata:</strong> <span id="calculated-area">0,00</span> ettari</p>
                         </div>
                     </div>
                     <small id="zona-map-footnote" style="color: #666; font-size: 12px; margin-top: 5px; display: block;">
-                        💡 Tocca inizio e fine sul terreno già mappato. La zona segue i bordi del campo (non la diagonale tra i due punti). I punti vicini al confine si agganciano da soli (tieni Shift per posizionare a mano).
+                        💡 Tocca inizio e fine sul terreno già mappato. La zona segue i bordi del campo (non la diagonale tra i due punti). I punti vicini al confine si agganciano da soli (tieni premuto Maiusc per tracciare a mano libera).
                     </small>
                 </div>
 
@@ -799,17 +881,22 @@
     <script type="module" src="../js/standalone-bootstrap.js" data-config-base="../"></script>
     <script type="module">
         import { formatDateLikeToItalianLongLocal, dateLikeToLocalCalendarIso } from '../js/date-format-it.js';
+        import { applicaDataPredefinitaAlCampo, oggiIsoRoma, validaDataNonFutura } from '../../shared/js/data-predefinita-lavoro.js';
+        import { formattaQuantitaIt, formatHaIt } from '../../shared/js/formato-quantita.js';
+        import { fraseConteggio } from '../../shared/js/plurale-it.js';
         import { escapeHtml, showAlert } from '../js/gfv-page-utils.js';
         import { getAppInstance, getAuthInstance, getDb } from '../services/firebase-service.js';
         import { collection, getDocs, doc, getDoc, addDoc, updateDoc, deleteDoc, query, where, orderBy, serverTimestamp, Timestamp, deleteField } from '../services/firebase-service.js';
         import { onAuthStateChanged } from '../services/firebase-service.js';
         import { resolveAuthUser, loginPageUrl } from '../js/simulator-standalone-page.js';
         import { shouldUseFirebaseEmulator } from '../js/firebase-emulator-dev.js';
-        import { fetchLavoriDocumentsForFieldUser, sliceOperaioLavoriWindow } from '../services/manodopera-lavori-scope.js?v=2026-10-17b';
-        import { puoSegnareZona, MSG_ZONA_NON_PERMESSA } from '../services/zone-lavorate-permessi.js?v=2026-10-20a';
-        import { computeWorkedAreaHaAsync } from '../services/zone-lavorate-area.js?v=2026-10-20a';
+        import { fetchLavoriDocumentsForFieldUser, sliceOperaioLavoriWindow } from '../services/manodopera-lavori-scope.js';
+        import { puoSegnareZona, MSG_ZONA_NON_PERMESSA } from '../services/zone-lavorate-permessi.js';
+        import { computeWorkedAreaHaAsync } from '../services/zone-lavorate-area.js';
         import { hrefElencoLavoriCampo } from '../mobile/js/field-lavori-embed.js';
         import { chiediConfermaMiscela, lavoroHaMiscelaPrevista, noteConMiscela, testoNotaMiscela } from '../../shared/js/miscela-conferma-operaio.js';
+        import { pulisciNoteDaIdTecnici } from '../../shared/js/note-agricole.js';
+        import { ensureGoogleMapsReady } from '../../shared/js/google-maps-ready.js';
         import { t as tCampo, leggiLinguaCampo } from '../services/field-ui-i18n.js';
         import {
             isLavoroVendemmiaMeccanica,
@@ -831,8 +918,17 @@
         } from '../config/feature-flags.js';
         import {
             calcolaGiorniEffettiviLavoro,
-            testoGiorniPrevistiLavoro
+            testoGiorniPrevistiLavoro,
+            statoProgressoCoerenteConCalendario
         } from './js/lavoro-giorni-effettivi.js';
+        import { macchinaBloccataDaGuastoOStato } from '../services/guasto-ripristino.js';
+        import {
+            progressoDaSuperficieSvolta,
+            validateSuperficieGiaSvolta
+        } from '../services/lavoro-sospensione.js';
+        import { calcolaProgressoSuperficieLavoro, lavoroRaggiungeCentoPerCentoUi, percentualeArrotondataComeUi } from '../services/lavoro-ripresa-criteri.js';
+
+        const MSG_TERRENO_SENZA_PERIMETRO_CAMPO = 'Per segnare la zona lavorata serve prima il perimetro del terreno sulla mappa. Chiedi al responsabile di disegnarlo in Terreni.';
 
         try {
             await window.GFVStandaloneReady;
@@ -895,6 +991,31 @@
 
         function terrenoHasPolygon() {
             return hasUsableTerrenoPolygon(terrenoPolygonCoords(currentTerreno));
+        }
+
+        function applicaBloccoTerrenoSenzaPerimetro() {
+            const senza = !terrenoHasPolygon();
+            const banner = document.getElementById('zona-perimetro-banner');
+            if (banner) {
+                banner.textContent = MSG_TERRENO_SENZA_PERIMETRO_CAMPO;
+                banner.classList.toggle('active', senza);
+            }
+            ['btn-draw', 'btn-zona-toggle-mode', 'btn-close-segment', 'btn-save-zona', 'btn-save-zona-another', 'btn-save-zona-close'].forEach(function(id) {
+                const btn = document.getElementById(id);
+                if (btn) btn.disabled = senza;
+            });
+            if (senza) {
+                isDrawing = false;
+                setDrawingCursor(false);
+            }
+            const footnoteBlocco = document.getElementById('zona-map-footnote');
+            if (footnoteBlocco) footnoteBlocco.style.display = senza ? 'none' : 'block';
+            return senza;
+        }
+
+        function bloccaSeTerrenoSenzaPerimetro() {
+            if (!applicaBloccoTerrenoSenzaPerimetro()) return false;
+            return true;
         }
 
         function zonaDuePuntiEnabled() {
@@ -971,13 +1092,23 @@
             if (mapLabel) {
                 mapLabel.textContent = isSlice ? 'Segna zona sulla mappa *' : 'Traccia segmento sulla mappa *';
             }
+            const senzaPerimetro = applicaBloccoTerrenoSenzaPerimetro();
             if (footnote) {
-                footnote.innerHTML = isSlice
-                    ? '💡 Tocca inizio e fine sul terreno già mappato. La zona segue i bordi del campo (non la diagonale tra i due punti). I punti vicini al confine si agganciano da soli (tieni Shift per posizionare a mano).'
-                    : '💡 Clicca sulla mappa per tracciare il percorso. I punti vicini al confine si agganciano da soli (tieni Shift per disattivare lo snap).';
+                if (senzaPerimetro) {
+                    footnote.style.display = 'none';
+                    footnote.innerHTML = '';
+                } else {
+                    footnote.style.display = 'block';
+                    footnote.innerHTML = isSlice
+                        ? '💡 Tocca inizio e fine sul terreno già mappato. La zona segue i bordi del campo (non la diagonale tra i due punti). I punti vicini al confine si agganciano da soli (tieni premuto Maiusc per tracciare a mano libera).'
+                        : '💡 Clicca sulla mappa per tracciare il percorso. I punti vicini al confine si agganciano da soli (tieni premuto Maiusc per tracciare a mano libera).';
+                }
             }
             if (btnDraw) {
-                if (isSlice) {
+                if (btnDraw.disabled) {
+                    btnDraw.style.background = '';
+                    btnDraw.style.color = '';
+                } else if (isSlice) {
                     btnDraw.textContent = isDrawing ? '⏸️ Annulla segni' : '📍 Segna inizio e fine';
                     btnDraw.style.background = isDrawing ? '#dc3545' : '#2E8B57';
                 } else if (isCurrentLavoroVm()) {
@@ -1048,8 +1179,8 @@
             const areaEl = document.getElementById('calculated-area');
             const info = document.getElementById('map-info');
             if (info) info.classList.add('active');
-            if (lengthEl) lengthEl.textContent = (result.lengthMeters || 0).toFixed(2);
-            if (areaEl) areaEl.textContent = (result.areaHa || 0).toFixed(4);
+            if (lengthEl) lengthEl.textContent = Number(result.lengthMeters || 0).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            if (areaEl) areaEl.textContent = Number(result.areaHa || 0).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
         }
 
         function applySlicePreview() {
@@ -1069,7 +1200,7 @@
                 const messages = {
                     punti_troppo_vicini: 'Inizio e fine sono troppo vicini. Allontana il secondo tocco.',
                     zona_vuota: 'I due punti non tagliano il terreno. Tocca due punti sul campo, più distanti lungo il lavoro.',
-                    terreno_senza_perimetro: 'Manca il perimetro del terreno. Traccialo in Terreni oppure usa il disegno a mano.',
+                    terreno_senza_perimetro: MSG_TERRENO_SENZA_PERIMETRO_CAMPO,
                     punti_non_validi: 'Punti non validi.'
                 };
                 showAlert(messages[result.error] || 'Impossibile calcolare la zona.', 'error');
@@ -1100,10 +1231,7 @@
 
         function handleSliceMapClick(event) {
             if (!isDrawing) return;
-            if (!terrenoHasPolygon()) {
-                showAlert('Per i due punti serve il perimetro del terreno già tracciato.', 'error');
-                return;
-            }
+            if (bloccaSeTerrenoSenzaPerimetro()) return;
             const snappedPoint = snapAndValidateMapPoint(event, { maxOutsideMeters: SLICE_MAX_OUTSIDE_METERS });
             if (!snappedPoint) return;
 
@@ -1191,24 +1319,20 @@
         }
 
         window.toggleZonaDrawMode = function() {
+            if (bloccaSeTerrenoSenzaPerimetro()) return;
             const next = zonaDrawMode === 'slice' ? 'manual' : 'slice';
             if (next === 'slice' && !zonaDuePuntiEnabled()) {
-                showAlert('La zona a due punti è nella versione di prova. Il manager può accenderla dalla dashboard (Prova / Pubblicata).', 'info');
+                showAlert('La zona a due punti è nella versione di prova. Il titolare può accenderla dalla dashboard (Prova / Pubblicata).', 'info');
                 return;
             }
             if (next === 'slice' && !terrenoHasPolygon()) {
-                showAlert('Per i due punti serve il perimetro del terreno già tracciato in Terreni.', 'error');
+                showAlert(MSG_TERRENO_SENZA_PERIMETRO_CAMPO, 'error');
                 return;
             }
             window.clearSegment();
             zonaDrawMode = next;
             isDrawing = zonaDrawMode === 'slice';
             updateZonaModeUi();
-            if (zonaDrawMode === 'slice') {
-                showAlert('Tocca inizio e fine: la zona segue i bordi del terreno.', 'info');
-            } else {
-                showAlert('Disegno a mano: tocca i punti del percorso, poi Chiudi segmento se serve.', 'info');
-            }
         };
 
         const urlSearchParams = new URLSearchParams(typeof window !== 'undefined' ? (window.location.search || '') : '');
@@ -1249,7 +1373,8 @@
                 return;
             }
             const dateInput = document.getElementById('zona-data');
-            const dateKey = dateInput && dateInput.value ? dateInput.value : null;
+            const checkDataZona = validaDataNonFutura(dateInput && dateInput.value);
+            const dateKey = checkDataZona.ok ? checkDataZona.giorno : null;
             if (!dateKey) {
                 el.style.display = 'none';
                 return;
@@ -1282,6 +1407,7 @@
             if (modalTitle && lavoro && isCurrentLavoroVm()) {
                 modalTitle.textContent = 'Traccia zona vendemmiata — ' + (lavoro.nome || '');
             }
+            applicaBloccoTerrenoSenzaPerimetro();
             updateZonaModeUi();
         }
 
@@ -1496,6 +1622,7 @@
                     // Carica dati iniziali
                     await loadTerreni();
                     await loadLavori();
+                    lavoriVistaProntaAlRitorno = true;
                 } else {
                     window.location.href = await loginPageUrl('../auth/login-standalone.html');
                 }
@@ -1503,6 +1630,25 @@
                 console.error('Errore:', error);
                 showAlert('Errore caricamento dati', 'error');
             }
+        });
+
+        let lavoriVistaProntaAlRitorno = false;
+        async function ricaricaLavoriAlRitorno() {
+            if (!lavoriVistaProntaAlRitorno || !currentTenantId) return;
+            if (document.visibilityState && document.visibilityState !== 'visible') return;
+            try {
+                await loadLavori();
+                try { sessionStorage.removeItem('gfv_lavori_da_ricaricare'); } catch (eFlag) { /* ignore */ }
+            } catch (eReload) {
+                console.warn('[Lavori Caposquadra] ricarica al ritorno:', eReload);
+            }
+        }
+        window.addEventListener('pageshow', function () { ricaricaLavoriAlRitorno(); });
+        document.addEventListener('visibilitychange', function () { ricaricaLavoriAlRitorno(); });
+        window.addEventListener('message', function (event) {
+            if (event.origin !== window.location.origin) return;
+            if (!event.data || event.data.type !== 'gfv-lavoro-stato-aggiornato') return;
+            ricaricaLavoriAlRitorno();
         });
 
         // Carica terreni per riferimento
@@ -1609,7 +1755,7 @@
                     <div class="empty-state">
                         <div class="empty-state-icon">📋</div>
                         <p>Nessun lavoro assegnato</p>
-                        <p style="font-size: 14px; margin-top: 10px;">I lavori assegnati dal manager appariranno qui</p>
+                        <p style="font-size: 14px; margin-top: 10px;">I lavori assegnati dal titolare appariranno qui</p>
                     </div>
                 `;
                 syncTonyTableDataLavoriCaposquadra([]);
@@ -1623,26 +1769,31 @@
                     const zone = await loadZoneLavorate(lavoro.id);
                     
                     // Calcola progressi usando unione geometrica invece di somma semplice
-                    const superficieTotale = terreno?.superficie || 0;
                     const unione = await calcolaSuperficieLavorata(zone, terreno);
-                    const superficieLavorata = unione != null ? unione : (Number(lavoro.superficieTotaleLavorata) || 0);
+                    const superficieDaZone = unione != null ? unione : (Number(lavoro.superficieTotaleLavorata) || 0);
+                    const progressoCampo = calcolaProgressoSuperficieLavoro(
+                        { ...lavoro, superficieTotaleLavorata: superficieDaZone },
+                        terreno?.superficie || 0
+                    );
+                    const superficieTotale = progressoCampo.superficieObiettivo;
+                    const superficieLavorata = progressoCampo.superficieLavorata;
                     const percentuale = superficieTotale > 0
-                        ? Math.min(100, (superficieLavorata / superficieTotale) * 100).toFixed(1)
+                        ? Math.min(100, (superficieLavorata / superficieTotale) * 100)
                         : 0;
                     
-                    // Calcola stato progresso se non presente o se necessario ricalcolarlo
-                    let statoProgresso = lavoro.statoProgresso;
+                    // Ricalcola sempre alla data odierna, così badge e sottotitolo restano allineati.
+                    let statoProgresso = null;
                     let giorniEffettivi = null;
                     let giorniRimanenti = null;
                     
-                    if (lavoro.dataInizio && lavoro.durataPrevista) {
+                    const statiSenzaTabellaMarcia = ['sospeso', 'sospeso_assenza', 'in_standby', 'completato', 'annullato'];
+                    if (!statiSenzaTabellaMarcia.includes(lavoro.stato) && lavoro.dataInizio && lavoro.durataPrevista) {
                         giorniEffettivi = calcolaGiorniEffettiviLavoro(lavoro);
                         giorniRimanenti = giorniEffettivi != null
                             ? Math.max(0, lavoro.durataPrevista - giorniEffettivi)
                             : null;
 
-                        // Calcola stato progresso se non presente o se giorni sono cambiati
-                        if (giorniEffettivi != null && (!statoProgresso || giorniEffettivi !== (lavoro.giorniEffettivi || 0))) {
+                        if (giorniEffettivi != null) {
                             const percentualeTempo = ((giorniEffettivi - 1) / lavoro.durataPrevista) * 100;
                             const percentualeCompletamentoNum = parseFloat(percentuale);
                             const tolleranza = 10; // Tolleranza del 10%
@@ -1654,6 +1805,11 @@
                             } else {
                                 statoProgresso = 'in_tempo';
                             }
+                            statoProgresso = statoProgressoCoerenteConCalendario(
+                                statoProgresso,
+                                giorniEffettivi,
+                                lavoro.durataPrevista
+                            );
                         }
                     }
                     
@@ -1692,13 +1848,18 @@
                 const dataInizioFormatted = lavoro.dataInizio 
                     ? (formatDateLikeToItalianLongLocal(lavoro.dataInizio) || 'N/A')
                     : 'N/A';
-                const durata = lavoro.durataPrevista ? `${lavoro.durataPrevista} giorni` : 'N/A';
+                const durata = lavoro.durataPrevista ? fraseConteggio(lavoro.durataPrevista, 'giorno', 'giorni') : 'N/A';
                 const statoBadge = `<span class="badge badge-${lavoro.stato || 'assegnato'}">${getStatoFormattato(lavoro.stato, lavoro.sospensioneCausa)}</span>`;
                 
                 // Calcola percentuale completamento
-                const superficieLavorata = lavoro.superficieLavorata || lavoro.superficieTotaleLavorata || 0;
-                const superficieTotale = lavoro.superficieTotale || 0;
-                const percentuale = superficieTotale > 0 ? Math.min((superficieLavorata / superficieTotale * 100), 100).toFixed(1) : 0;
+                const progressoCard = calcolaProgressoSuperficieLavoro(lavoro, lavoro.superficieTotale || 0);
+                const superficieLavorata = lavoro.ripresaDaLavoroId
+                    ? progressoCard.superficieLavorata
+                    : (lavoro.superficieLavorata || lavoro.superficieTotaleLavorata || 0);
+                const superficieTotale = lavoro.ripresaDaLavoroId
+                    ? progressoCard.superficieObiettivo
+                    : (lavoro.superficieTotale || 0);
+                const percentuale = superficieTotale > 0 ? Math.min((superficieLavorata / superficieTotale * 100), 100) : 0;
                 const sogliaSegnaCompletato = getSogliaMinimaSegnaCompletato(lavoro, {
                     hasVmModule: hasVendemmiaMeccanicaModule
                 });
@@ -1724,6 +1885,12 @@
                                 <small>Il sostituto segna ore da Segna ore; in workspace mobile le approvi in «Valida ore».</small>
                             </div>
                         ` : ''}
+                        ${String(lavoro.note || '').trim() ? `
+                            <div class="lavoro-note-manager" style="background:#fff8e1;border-left:4px solid #f9a825;padding:10px 12px;margin:10px 0;border-radius:6px;font-size:13px;">
+                                <strong>Note del lavoro</strong>
+                                <div style="white-space: pre-line; margin-top: 4px;">${escapeHtml(pulisciNoteDaIdTecnici(lavoro.note))}</div>
+                            </div>
+                        ` : ''}
                         <div class="lavoro-info">
                             <div class="info-item">
                                 <span class="info-label">Terreno</span>
@@ -1739,7 +1906,7 @@
                             </div>
                             <div class="info-item">
                                 <span class="info-label">Segmenti Lavorati</span>
-                                <span class="info-value">${lavoro.zone.length} segmenti</span>
+                                <span class="info-value">${fraseConteggio(lavoro.zone.length, 'segmento', 'segmenti')}</span>
                             </div>
                         </div>
 
@@ -1747,12 +1914,12 @@
                         <div class="progress-section">
                             <div class="progress-bar">
                                 <div class="progress-fill" style="width: ${percentuale}%">
-                                    ${percentuale}%
+                                    ${formattaQuantitaIt(percentuale, 1) || '0'}%
                                 </div>
                             </div>
                             <div class="progress-info">
-                                <span>Lavorato: ${parseFloat(superficieLavorata).toFixed(2)} ha</span>
-                                <span>Totale: ${parseFloat(superficieTotale).toFixed(2)} ha</span>
+                                <span>Lavorato: ${formatHaIt(superficieLavorata) || '0,00'} ha</span>
+                                <span>Totale: ${formatHaIt(superficieTotale) || '0,00'} ha</span>
                             </div>
                             ${lavoro.durataPrevista && lavoro.dataInizio && lavoro.giorniEffettivi != null ? `
                                 <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
@@ -1778,13 +1945,13 @@
                             ${lavoro.stato === 'sospeso' ? `
                                 <div style="background: #eceff1; padding: 12px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #607d8b;">
                                     <strong>${String(lavoro.sospensioneCausa || '').trim().toLowerCase().startsWith('maltempo') ? '🌧️ Lavoro rinviato' : '⏸️ Lavoro sospeso'}</strong><br>
-                                    <small>${lavoro.sospensioneCausa ? escapeHtml(String(lavoro.sospensioneCausa)) : 'In attesa del lavoro di ripresa dal manager.'}</small>
+                                    <small>${lavoro.sospensioneCausa ? escapeHtml(String(lavoro.sospensioneCausa)) : 'In attesa del lavoro di ripresa dal titolare.'}</small>
                                 </div>
                             ` : ''}
                             ${lavoro.stato === 'in_standby' ? `
                                 <div style="background: #fff8e1; padding: 12px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #ff9800;">
                                     <strong>⏸️ Sospeso per assenza</strong><br>
-                                    <small>${lavoro.standbyNota ? escapeHtml(String(lavoro.standbyNota)) : 'In attesa di sostituto o ripristino dal manager.'}</small>
+                                    <small>${lavoro.standbyNota ? escapeHtml(String(lavoro.standbyNota)) : 'In attesa di sostituto o ripristino dal titolare.'}</small>
                                 </div>
                             ` : ''}
                             ${lavoro.stato !== 'completato_da_approvare' && lavoro.stato !== 'completato' && lavoro.stato !== 'sospeso' && lavoro.stato !== 'in_standby' && puoSegnareZona(lavoro, currentUserData) ? `
@@ -1793,15 +1960,15 @@
                                 </button>
                             ` : ''}
                             ${isLavoroStatoSospendibile(lavoro.stato) ? `
-                                <button type="button" class="btn btn-secondary" onclick="sospendiLavoroDaCaposquadra('${lavoro.id}')" title="Sospendi per meteo o altro; il Manager creerà il lavoro di ripresa">
+                                <button type="button" class="btn btn-secondary" onclick="sospendiLavoroDaCaposquadra('${lavoro.id}')" title="Sospendi per meteo o altro; il Titolare creerà il lavoro di ripresa">
                                     ⏸️ Sospendi lavoro
                                 </button>
                             ` : ''}
                             
                             ${lavoro.stato === 'completato_da_approvare' ? `
                                 <div style="background: #fff3cd; padding: 15px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #ffc107;">
-                                    <strong>⏳ In attesa di approvazione del Manager</strong><br>
-                                    <small>Il lavoro è stato segnato come completato e attende l'approvazione del manager.</small>
+                                    <strong>⏳ In attesa di approvazione del Titolare</strong><br>
+                                    <small>Il lavoro è stato segnato come completato e attende l'approvazione del titolare.</small>
                                 </div>
                             ` : ''}
                             
@@ -1809,10 +1976,10 @@
                                 <button class="btn btn-info" onclick="segnaCompletato('${lavoro.id}', ${parseFloat(percentuale).toFixed(1)})" style="background: ${parzialeVm ? '#ff9800' : '#ffc107'}; color: #000;">
                                     ✅ ${escapeHtml(etichettaSegnaCompletato)}
                                 </button>
-                                ${parzialeVm ? '<p style="font-size:12px;color:#666;margin:8px 0 0;">Vendemmia meccanica: puoi chiudere al manager anche sotto il 90% se non riesci a finire tutto il campo.</p>' : ''}
+                                ${parzialeVm ? '<p style="font-size:12px;color:#666;margin:8px 0 0;">Vendemmia meccanica: puoi chiudere al titolare anche sotto il 90% se non riesci a finire tutto il campo.</p>' : ''}
                             ` : ''}
                             
-                            <a href="${(function(){try{var u=localStorage.getItem('gfv_ingresso_ultimo');var ruoli=(currentUserData&&currentUserData.ruoli)||[];var low=ruoli.map(function(r){return String(r).toLowerCase()});var manager=low.indexOf('manager')>=0||low.indexOf('amministratore')>=0;var campo=low.indexOf('operaio')>=0||low.indexOf('caposquadra')>=0;if(u==='workspace'||(!manager&&campo))return '../mobile/field-workspace-standalone.html';}catch(e){}return '../dashboard-standalone.html';})()}" class="btn btn-secondary lavori-ritorno">${(function(){try{var u=localStorage.getItem('gfv_ingresso_ultimo');var ruoli=(currentUserData&&currentUserData.ruoli)||[];var low=ruoli.map(function(r){return String(r).toLowerCase()});var manager=low.indexOf('manager')>=0||low.indexOf('amministratore')>=0;var campo=low.indexOf('operaio')>=0||low.indexOf('caposquadra')>=0;if(u==='workspace'||(!manager&&campo))return '← Campo';}catch(e){}return '← Dashboard';})()}</a>
+                            <a href="${(function(){try{var u=localStorage.getItem('gfv_ingresso_ultimo');var ruoli=(currentUserData&&currentUserData.ruoli)||[];var low=ruoli.map(function(r){return String(r).toLowerCase()});var manager=low.indexOf('manager')>=0||low.indexOf('amministratore')>=0;var campo=low.indexOf('operaio')>=0||low.indexOf('caposquadra')>=0;if(u==='workspace'||(!manager&&campo))return '../mobile/field-workspace-standalone.html';}catch(e){}return '../dashboard-standalone.html';})()}" class="btn btn-secondary lavori-ritorno">${(function(){try{var u=localStorage.getItem('gfv_ingresso_ultimo');var ruoli=(currentUserData&&currentUserData.ruoli)||[];var low=ruoli.map(function(r){return String(r).toLowerCase()});var manager=low.indexOf('manager')>=0||low.indexOf('amministratore')>=0;var campo=low.indexOf('operaio')>=0||low.indexOf('caposquadra')>=0;if(u==='workspace'||(!manager&&campo))return '← Campo';}catch(e){}return '← Home';})()}</a>
                         </div>
                     </div>
                 `;
@@ -1936,10 +2103,9 @@
             document.getElementById('zona-lavoro-id').value = lavoroId;
             document.getElementById('zona-form').reset();
             
-            // Imposta data di oggi come default
-            const today = dateLikeToLocalCalendarIso(new Date());
-            document.getElementById('zona-data').value = today;
-            document.getElementById('zona-data').setAttribute('max', today);
+            const zonaDataInput = document.getElementById('zona-data');
+            applicaDataPredefinitaAlCampo(zonaDataInput, Object.assign({ id: lavoroId }, lavoro));
+            zonaDataInput.setAttribute('max', oggiIsoRoma());
             
             // Reset mappa
             currentSegmentCoords = [];
@@ -1964,11 +2130,7 @@
             }
             // Reset pulsante / modo tracciamento
             updateZonaModeUi();
-            if (zonaDrawMode === 'slice') {
-                showAlert('Tocca inizio e fine sul terreno: la zona segue i bordi del campo.', 'info');
-            } else if (!terrenoHasPolygon()) {
-                showAlert('Questo terreno non ha il perimetro sulla mappa. Usa il tracciamento a mano, oppure traccia i confini in Terreni.', 'info');
-            }
+            applicaBloccoTerrenoSenzaPerimetro();
             
             // Aggiungi listener per aggiornare superficie quando cambia larghezza
             const larghezzaInput = document.getElementById('zona-larghezza');
@@ -2131,10 +2293,8 @@
                 });
             }
 
-            // Attendi caricamento script Google Maps
-            if (typeof google === 'undefined' || typeof google.maps === 'undefined') {
-                await loadGoogleMaps();
-            }
+            // Attendi Map e MapTypeId: con loading=async google.maps da solo non basta.
+            await loadGoogleMaps();
 
             if (map) {
                 syncTerrenoOverlay();
@@ -2147,7 +2307,7 @@
                 map = new google.maps.Map(document.getElementById('map'), {
                     zoom: 15,
                     center: center,
-                    mapTypeId: google.maps.MapTypeId.SATELLITE
+                    mapTypeId: google.maps.MapTypeId?.SATELLITE || 'satellite'
                 });
 
                 syncTerrenoOverlay();
@@ -2156,6 +2316,7 @@
                 // Click listener per tracciamento (due punti o segmento)
                 let clickTimeout = null;
                 map.addListener('click', function(event) {
+                    if (bloccaSeTerrenoSenzaPerimetro()) return;
                     if (zonaDrawMode === 'slice') {
                         handleSliceMapClick(event);
                         return;
@@ -2560,32 +2721,22 @@
             return { lat: 44.4949, lng: 11.3426 }; // Default: Bologna
         }
 
-        // Carica Google Maps API
+        // Carica Google Maps API e attende Map + MapTypeId (loading=async).
         function loadGoogleMaps() {
-            return new Promise((resolve, reject) => {
-                if (typeof google !== 'undefined' && typeof google.maps !== 'undefined') {
-                    resolve();
-                    return;
-                }
-
-                const apiKey = window.GOOGLE_MAPS_API_KEY || 'YOUR_GOOGLE_MAPS_API_KEY_HERE';
-                if (apiKey === 'YOUR_GOOGLE_MAPS_API_KEY_HERE') {
-                    reject(new Error('Google Maps API key not configured'));
-                    return;
-                }
-
-                const script = document.createElement('script');
-                script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=geometry,places`;
-                script.async = true;
-                script.defer = true;
-                script.onload = resolve;
-                script.onerror = reject;
-                document.head.appendChild(script);
+            const apiKey = window.GOOGLE_MAPS_API_KEY || 'YOUR_GOOGLE_MAPS_API_KEY_HERE';
+            if (apiKey === 'YOUR_GOOGLE_MAPS_API_KEY_HERE') {
+                return Promise.reject(new Error('Google Maps API key not configured'));
+            }
+            return ensureGoogleMapsReady({
+                libraries: ['maps', 'geometry', 'places'],
+                timeoutMs: 15000,
+                apiKey
             });
         }
 
         // Toggle drawing mode
         window.toggleDrawing = function() {
+            if (bloccaSeTerrenoSenzaPerimetro()) return;
             if (zonaDrawMode === 'slice') {
                 if (isDrawing) {
                     clearSliceGraphics();
@@ -2881,9 +3032,9 @@
                 // Aggiorna UI
                 const lengthEl = document.getElementById('calculated-length');
                 const areaEl = document.getElementById('calculated-area');
-                if (lengthEl) lengthEl.textContent = lunghezzaTotale.toFixed(2);
+                if (lengthEl) lengthEl.textContent = Number(lunghezzaTotale).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
                 if (areaEl) {
-                    areaEl.textContent = superficie.toFixed(4);
+                    areaEl.textContent = Number(superficie).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
                     // Mostra indicazione se è stata applicata tolleranza
                     if (coordsForCalculation !== currentSegmentCoords) {
                         areaEl.title = 'Superficie calcolata estendendo fino al confine (tolleranza applicata)';
@@ -2914,6 +3065,7 @@
                 showAlert(MSG_ZONA_NON_PERMESSA, 'error');
                 return;
             }
+            if (bloccaSeTerrenoSenzaPerimetro()) return;
             gfvMapTraceLog('handleSalvaZona start', {
                 currentLavoroId,
                 punti: currentSegmentCoords ? currentSegmentCoords.length : 0,
@@ -2924,8 +3076,9 @@
             const larghezza = parseFloat(document.getElementById('zona-larghezza').value);
             const note = document.getElementById('zona-note').value.trim();
             
-            if (!data) {
-                showAlert('Seleziona una data', 'error');
+            const checkDataZona = validaDataNonFutura(data);
+            if (!checkDataZona.ok) {
+                showAlert(checkDataZona.error, 'error');
                 return;
             }
             
@@ -3060,7 +3213,7 @@
                 
                 const segmentoData = {
                     tipo: isChiuso ? 'poligono' : 'segmento',
-                    data: Timestamp.fromDate(new Date(data)),
+                    data: checkDataZona.giorno,
                     coordinate: coordinate,
                     lunghezzaMetri: lunghezzaTotale,
                     larghezzaMetri: (isChiuso || !larghezzaValue || larghezzaValue <= 0) ? null : larghezzaValue,
@@ -3126,18 +3279,21 @@
         };
 
         window.handleSalvaZonaClick = function(event) {
+            if (bloccaSeTerrenoSenzaPerimetro()) return;
             gfvMapTraceLog('click salva zona');
             zonaSaveCloseAfter = !isCurrentLavoroVm();
             window.handleSalvaZona(event || { preventDefault: function() {} });
         };
 
         window.handleSalvaZonaAnotherClick = function(event) {
+            if (bloccaSeTerrenoSenzaPerimetro()) return;
             gfvMapTraceLog('click salva e aggiungi altra zona VM');
             zonaSaveCloseAfter = false;
             window.handleSalvaZona(event || { preventDefault: function() {} });
         };
 
         window.handleSalvaZonaCloseClick = function(event) {
+            if (bloccaSeTerrenoSenzaPerimetro()) return;
             gfvMapTraceLog('click salva e chiudi VM');
             zonaSaveCloseAfter = true;
             window.handleSalvaZona(event || { preventDefault: function() {} });
@@ -3227,11 +3383,16 @@
                 if (!terrenoDoc.exists()) return;
                 
                 const terreno = terrenoDoc.data();
-                const superficieTotaleTerreno = terreno.superficie || 0;
                 const superficieTotaleLavorata = await calcolaSuperficieLavorata(zone, terreno);
                 if (superficieTotaleLavorata == null) return;
+
+                const progressoCampo = calcolaProgressoSuperficieLavoro(
+                    { ...lavoro, id: lavoroId, superficieTotaleLavorata },
+                    terreno.superficie || 0
+                );
+                const superficieTotaleTerreno = progressoCampo.superficieObiettivo || 0;
                 
-                // Calcola progressi
+                // Calcola progressi sulla quota obiettivo (anche per le riprese)
                 const superficieRimanente = Math.max(0, superficieTotaleTerreno - superficieTotaleLavorata);
                 const percentualeCompletamento = superficieTotaleTerreno > 0 
                     ? (superficieTotaleLavorata / superficieTotaleTerreno * 100) 
@@ -3255,10 +3416,10 @@
                     }
                 }
                 
-                // Aggiorna stato lavoro se completato
+                // Aggiorna stato lavoro se completato (stesso arrotondamento della UI)
                 let nuovoStato = lavoro.stato;
-                const lavoroCompletato = percentualeCompletamento >= 100 && lavoro.stato !== 'completato';
-                const percentualeArrotondata = Math.round(percentualeCompletamento * 10) / 10;
+                const percentualeArrotondata = percentualeArrotondataComeUi(percentualeCompletamento);
+                const lavoroCompletato = lavoroRaggiungeCentoPerCentoUi(percentualeCompletamento, lavoro.stato);
                 const passaInAttesa = lavoroCompletato && !statoChiusuraGiaRegistrata(lavoro.stato);
                 if (passaInAttesa) {
                     nuovoStato = 'completato_da_approvare';
@@ -3310,20 +3471,27 @@
                             const hasParcoMacchineModule = _effLav.includes('parcoMacchine');
                             
                             if (hasParcoMacchineModule) {
-                                // Libera trattore
-                                if (lavoro.macchinaId) {
-                                    await updateDoc(doc(db, 'tenants', currentTenantId, 'macchine', lavoro.macchinaId), {
+                                let guastiAperti = [];
+                                try {
+                                    const guastiSnap = await getDocs(collection(db, 'tenants', currentTenantId, 'guasti'));
+                                    guastiAperti = guastiSnap.docs.map((g) => ({ id: g.id, ...g.data() }));
+                                } catch (errGuasti) {
+                                    console.warn('Guasti non letti in liberazione capo:', errGuasti);
+                                }
+                                const liberaSeConsentito = async (mezzoId) => {
+                                    if (!mezzoId) return;
+                                    const mezzoRef = doc(db, 'tenants', currentTenantId, 'macchine', mezzoId);
+                                    const mezzoSnap = await getDoc(mezzoRef);
+                                    if (!mezzoSnap.exists()) return;
+                                    const statoAttuale = mezzoSnap.data() && mezzoSnap.data().stato;
+                                    if (macchinaBloccataDaGuastoOStato(statoAttuale, guastiAperti, mezzoId)) return;
+                                    await updateDoc(mezzoRef, {
                                         stato: 'disponibile',
                                         updatedAt: serverTimestamp()
                                     });
-                                }
-                                // Libera attrezzo
-                                if (lavoro.attrezzoId) {
-                                    await updateDoc(doc(db, 'tenants', currentTenantId, 'macchine', lavoro.attrezzoId), {
-                                        stato: 'disponibile',
-                                        updatedAt: serverTimestamp()
-                                    });
-                                }
+                                };
+                                await liberaSeConsentito(lavoro.macchinaId);
+                                await liberaSeConsentito(lavoro.attrezzoId);
                             }
                         }
                     } catch (error) {
@@ -3557,8 +3725,53 @@
             }
         }
 
-        /** Sospensione segmento: il Manager crea poi il “lavoro di ripresa” da Gestione lavori. */
-        window.sospendiLavoroDaCaposquadra = async function(lavoroId, causaOpt) {
+        window.closeSospendiCapoModal = function() {
+            const m = document.getElementById('sospendi-capo-modal');
+            if (m) m.classList.remove('active');
+        };
+
+        window.confermaSospendiCapo = async function() {
+            const lavoroId = document.getElementById('sospendi-capo-lavoro-id')?.value || '';
+            const causa = String(document.getElementById('sospendi-capo-motivo')?.value || '').trim();
+            const superficieVal = (document.getElementById('sospendi-capo-superficie')?.value || '').trim();
+            if (!causa) {
+                showAlert('Scrivi il motivo della sospensione.', 'error');
+                return;
+            }
+            window.closeSospendiCapoModal();
+            await window.sospendiLavoroDaCaposquadra(lavoroId, causa, superficieVal);
+        };
+
+        async function apriSospendiCapoModal(lavoroId) {
+            const lavoro = lavoriList.find((l) => l.id === lavoroId);
+            const idEl = document.getElementById('sospendi-capo-lavoro-id');
+            const motivoEl = document.getElementById('sospendi-capo-motivo');
+            const superficieEl = document.getElementById('sospendi-capo-superficie');
+            if (idEl) idEl.value = lavoroId || '';
+            if (motivoEl) motivoEl.value = '';
+            let gia = Number(lavoro && (lavoro.superficieTotaleLavorata || lavoro.superficieLavorata));
+            const terreno = lavoro ? terreniMap.get(lavoro.terrenoId) : null;
+            if (!(gia > 0) && lavoro) {
+                try {
+                    const zone = await loadZoneLavorate(lavoro.id);
+                    const daZone = await calcolaSuperficieLavorata(zone, terreno);
+                    if (daZone != null && Number(daZone) > 0) gia = Number(daZone);
+                } catch (zoneErr) {
+                    console.warn('[CAPOSQUADRA] Superficie zone per sospensione:', zoneErr);
+                }
+            }
+            if (superficieEl) {
+                superficieEl.value = Number.isFinite(gia) && gia > 0 ? String(Math.round(gia * 100) / 100) : '';
+                const tot = Number((terreno && terreno.superficie) || (lavoro && (lavoro.superficie || lavoro.superficieHa)) || 0);
+                if (tot > 0) superficieEl.max = String(tot);
+                else superficieEl.removeAttribute('max');
+            }
+            const m = document.getElementById('sospendi-capo-modal');
+            if (m) m.classList.add('active');
+        }
+
+        /** Sospensione segmento: il Titolare crea poi il “lavoro di ripresa” da Gestione lavori. */
+        window.sospendiLavoroDaCaposquadra = async function(lavoroId, causaOpt, superficieOpt) {
             const fail = (reason, extra) => {
                 try {
                     window.__gfvSuspendDebug = Object.assign({ reason }, extra || {});
@@ -3568,8 +3781,8 @@
 
             let causa = causaOpt;
             if (causa === undefined) {
-                causa = window.prompt('Motivo della sospensione (es. meteo, pioggia):', '');
-                if (causa === null) return fail('prompt_cancelled');
+                await apriSospendiCapoModal(lavoroId);
+                return fail('modal_aperto');
             }
             causa = String(causa || '').trim();
 
@@ -3613,12 +3826,24 @@
                 return fail('bad_stato', { stato: lavoro.stato || null });
             }
             try {
-                await updateDoc(doc(db, 'tenants', tenantId, 'lavori', lavoroId), {
+                const terrenoSosp = terreniMap.get(lavoro.terrenoId);
+                const superficieLavoroHa = Number((terrenoSosp && terrenoSosp.superficie) || lavoro.superficie || lavoro.superficieHa || 0);
+                const checkSup = validateSuperficieGiaSvolta(superficieOpt, superficieLavoroHa);
+                if (!checkSup.ok) {
+                    showAlert(checkSup.error, 'error');
+                    return fail('superficie_non_valida', { error: checkSup.error });
+                }
+                const patchSosp = {
                     stato: 'sospeso',
                     sospensioneCausa: causa,
                     sospensioneIl: serverTimestamp(),
                     aggiornatoIl: serverTimestamp()
-                });
+                };
+                if (!checkSup.vuoto && checkSup.ettari > 0) {
+                    const progresso = progressoDaSuperficieSvolta(checkSup.ettari, superficieLavoroHa);
+                    if (progresso) Object.assign(patchSosp, progresso);
+                }
+                await updateDoc(doc(db, 'tenants', tenantId, 'lavori', lavoroId), patchSosp);
                 if (lavoro.macchinaId || lavoro.attrezzoId) {
                     try {
                         const { liberaMacchineDaLavoro } = await import('../services/lavoro-macchine-lifecycle.js');
@@ -3630,7 +3855,7 @@
                         console.warn('[CAPOSQUADRA] Liberazione macchine dopo sospensione:', liberaErr);
                     }
                 }
-                showAlert('Lavoro sospeso. Il manager può creare il lavoro di ripresa da Gestione lavori.', 'success');
+                showAlert('Lavoro sospeso. Il titolare può creare il lavoro di ripresa da Gestione lavori.', 'success');
                 await loadLavori();
                 try { window.__gfvSuspendDebug = { reason: 'ok' }; } catch (eOk) { /* ignore */ }
                 return true;
@@ -3711,7 +3936,7 @@
                     ? ' Per la vendemmia meccanica puoi inviare una chiusura parziale dal 10% in su (con ore e zone tracciate).'
                     : '';
                 showAlert(
-                    `Per inviare il completamento al manager serve almeno il ${sogliaMinPerc}% di superficie tracciata su questo incarico (rispetto al terreno)` +
+                    `Per inviare il completamento al titolare serve almeno il ${sogliaMinPerc}% di superficie tracciata su questo incarico (rispetto al terreno)` +
                     (lavoro.ripresaDaLavoroId ? ' — soglia ridotta per i lavori di ripresa.' : `.${vmHint}`),
                     'error'
                 );
@@ -3739,12 +3964,12 @@
             // Conferma
             const conferma = confirm(
                 parziale
-                    ? `Inviare una CHIUSURA PARZIALE al manager?\n\n` +
+                    ? `Inviare una CHIUSURA PARZIALE al titolare?\n\n` +
                       `Superficie tracciata: ${percentuale}%\n\n` +
-                      `Il manager potrà approvare il lavoro fatto e, se serve, creare una ripresa per il resto del campo.`
+                      `Il titolare potrà approvare il lavoro fatto e, se serve, creare una ripresa per il resto del campo.`
                     : `Sei sicuro di voler segnare questo lavoro come completato?\n\n` +
                       `Superficie tracciata: ${percentuale}%\n\n` +
-                      `Il lavoro sarà inviato al Manager per l'approvazione finale.`
+                      `Il lavoro sarà inviato al Titolare per l'approvazione finale.`
             );
             
             if (!conferma) return;
@@ -3758,7 +3983,7 @@
                 if (noteMiscela != null) patch.note = noteMiscela;
                 await updateDoc(lavoroRef, patch);
 
-                showAlert('Lavoro segnato come completato! In attesa di approvazione del Manager.', 'success');
+                showAlert('Lavoro segnato come completato! In attesa di approvazione del Titolare.', 'success');
                 await loadLavori(); // Ricarica lavori
             } catch (error) {
                 console.error('Errore segnatura completato:', error);
@@ -3769,7 +3994,7 @@
     </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../service-worker.js';

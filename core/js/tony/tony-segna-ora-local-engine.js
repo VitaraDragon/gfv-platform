@@ -4,7 +4,7 @@
  * @module core/js/tony/tony-segna-ora-local-engine
  */
 
-import { etichettaDataRiepilogoOre, riepilogoSegnaOreAmmesso } from './tony-ora-lavoro-match.js?v=2026-12-19c';
+import { etichettaDataRiepilogoOre, riepilogoSegnaOreAmmesso } from './tony-ora-lavoro-match.js';
 
 /** Messaggio di fallback quando mancano più campi obbligatori. */
 export const SEGNA_ORE_ASK_FALLBACK =
@@ -616,7 +616,7 @@ export function interpretaEsitoSalvataggioOra(input) {
         esito: 'ok_in_attesa',
         messaggio: '',
         codice: '',
-        chiValida: /il manager/i.test(t) ? 'manager' : 'caposquadra'
+        chiValida: /il (manager|titolare)/i.test(t) ? 'manager' : 'caposquadra'
       };
     }
   }
@@ -649,7 +649,7 @@ export function messaggioConfermaSalvataggioOra(input) {
   if (inizio && fine) frase += ', dalle ' + inizio + ' alle ' + fine;
   frase += '.';
   if (input.esito === 'ok_in_attesa') {
-    var chi = input.chiValida === 'manager' ? 'il manager' : 'il caposquadra';
+    var chi = input.chiValida === 'manager' ? 'il titolare' : 'il caposquadra';
     frase += ' Ora la valida ' + chi + '.';
   }
   return frase;

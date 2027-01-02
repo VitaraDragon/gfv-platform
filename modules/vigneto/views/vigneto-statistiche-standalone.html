@@ -313,7 +313,7 @@
                 <p>Analisi dettagliate e grafici produzione, qualità e costi</p>
             </div>
             <div class="header-actions">
-                <a href="vigneto-dashboard-standalone.html" class="btn btn-secondary">← Dashboard</a>
+                <a href="vigneto-dashboard-standalone.html" class="btn btn-secondary">← Home</a>
             </div>
         </div>
 
@@ -432,7 +432,7 @@
     <script type="module" src="../js/vigneto-statistiche-page.js"></script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

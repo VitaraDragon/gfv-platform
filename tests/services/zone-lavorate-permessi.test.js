@@ -7,7 +7,7 @@ import {
   puoSegnareZona,
 } from '../../core/services/zone-lavorate-permessi.js';
 
-const MSG = 'Su questo lavoro le zone le segna il caposquadra (o il manager).';
+const MSG = 'Su questo lavoro le zone le segna il caposquadra (o il titolare).';
 
 function user(ruoli, uid, id) {
   const u = { ruoli, uid };

@@ -18,10 +18,11 @@
         <h1>🌦️ Meteo</h1>
         <p>Scegli un campo sulla mappa satellitare (stessa vista della Mappa aziendale) per le previsioni su quel appezzamento.</p>
       </span>
-      <a class="meteo-btn-back" href="../../../core/dashboard-standalone.html">← Dashboard Principale</a>
+      <a class="meteo-btn-back" href="../../../core/dashboard-standalone.html">← Home</a>
     </header>
 
-    <p id="meteo-status" class="meteo-status" aria-live="polite"></p>
+    <p id="meteo-status" class="meteo-status" aria-live="polite">Carico il meteo…</p>
+    <button type="button" id="meteo-retry" hidden>Riprova</button>
 
     <div id="gate-blocked" class="meteo-gate hidden"></div>
 
@@ -41,7 +42,7 @@
       </div>
 
       <p class="meteo-attribution">
-        Dati meteo by <a href="https://openweathermap.org" target="_blank" rel="noopener noreferrer">OpenWeather</a>
+        Dati meteo da <a href="https://openweathermap.org" target="_blank" rel="noopener noreferrer">OpenWeather</a>
       </p>
     </div>
   </div>
@@ -79,7 +80,28 @@
     const gateBlocked = document.getElementById('gate-blocked');
     const meteoMain = document.getElementById('meteo-main');
     const statusEl = document.getElementById('meteo-status');
+    const meteoRetry = document.getElementById('meteo-retry');
     const detailRoot = document.getElementById('meteo-detail-root');
+    let meteoPronto = false;
+    const METEO_LOAD_TIMEOUT_MS = 9000;
+
+    function showMeteoLoadError(msg) {
+      meteoPronto = true;
+      if (statusEl) statusEl.textContent = msg;
+      if (meteoRetry) meteoRetry.hidden = false;
+      if (gateBlocked) gateBlocked.classList.add('hidden');
+      if (meteoMain) meteoMain.classList.add('hidden');
+    }
+
+    if (meteoRetry) {
+      meteoRetry.addEventListener('click', function () { window.location.reload(); });
+    }
+
+    const meteoTimeout = setTimeout(function () {
+      if (!meteoPronto) {
+        showMeteoLoadError('Non riesco a caricare il meteo. Controlla la connessione e riprova.');
+      }
+    }, METEO_LOAD_TIMEOUT_MS);
 
     if (detailRoot) {
       detailRoot.innerHTML = renderMapPlaceholder();
@@ -103,79 +125,93 @@
     };
 
     onAuthStateChanged(auth, async (user) => {
-      if (!user) user = await resolveAuthUser(auth);
-      if (!user) {
-        window.location.href = await loginPageUrl('../../../core/auth/login-standalone.html');
-        return;
-      }
-
-      let userData = null;
       try {
-        userData = await getDocumentData('users', user.uid);
-      } catch (e) {
-        console.warn(e);
-      }
-
-      const tenantId = userData && userData.tenantId;
-      if (tenantId) setCurrentTenantId(tenantId);
-
-      let tenant = null;
-      if (tenantId) {
-        try {
-          tenant = await getDocumentData('tenants', tenantId);
-        } catch (e) {
-          tenant = await getCurrentTenant();
+        if (!user) user = await resolveAuthUser(auth);
+        if (!user) {
+          window.location.href = await loginPageUrl('../../../core/auth/login-standalone.html');
+          return;
         }
+
+        let userData = null;
+        try {
+          userData = await getDocumentData('users', user.uid);
+        } catch (e) {
+          console.warn(e);
+        }
+
+        const tenantId = userData && userData.tenantId;
+        if (tenantId) setCurrentTenantId(tenantId);
+
+        let tenant = null;
+        if (tenantId) {
+          try {
+            tenant = await getDocumentData('tenants', tenantId);
+          } catch (e) {
+            tenant = await getCurrentTenant();
+          }
+        }
+
+        const plan = normalizePlan(tenant && (tenant.plan || tenant.piano));
+        if (plan === 'free') {
+          meteoPronto = true;
+          clearTimeout(meteoTimeout);
+          if (statusEl) statusEl.textContent = '';
+          gateBlocked.textContent = 'Il meteo non è disponibile sul piano Free. Passa al piano Base per il meteo sede e attiva il modulo Meteo per le previsioni per terreno.';
+          gateBlocked.classList.remove('hidden');
+          meteoMain.classList.add('hidden');
+          return;
+        }
+
+        const hasModule = await hasMeteoModuleAccess();
+        if (!hasModule) {
+          meteoPronto = true;
+          clearTimeout(meteoTimeout);
+          if (statusEl) statusEl.textContent = '';
+          gateBlocked.innerHTML =
+            'Il modulo <strong>Meteo</strong> non è attivo. Attivalo da <a href="../../../core/admin/abbonamento-standalone.html">Abbonamento</a> (circa €1/mese). Con il piano Base hai già il meteo compatto sulla dashboard.';
+          gateBlocked.classList.remove('hidden');
+          meteoMain.classList.add('hidden');
+          return;
+        }
+
+        gateBlocked.classList.add('hidden');
+        meteoMain.classList.remove('hidden');
+
+        const { resolveEffectiveModules } = await import('../../../core/utils/module-access-resolver.js');
+        const modules = resolveEffectiveModules(tenant);
+        if (typeof window.syncTonyModules === 'function') {
+          window.syncTonyModules(modules);
+        }
+
+        window.googleMapsReady = false;
+        try {
+          await window.GFVConfigLoader.loadGoogleMapsAPI();
+          window.googleMapsReady = true;
+        } catch (e) {
+          console.warn('Google Maps:', e);
+        }
+
+        await loadMeteoDashboard(tenantId, {
+          sedeRoot: document.getElementById('meteo-sede-root'),
+          detailRoot,
+          summaryEl: document.getElementById('meteo-summary'),
+          statusEl,
+          userData: { ...userData, tenantId },
+          mapDependencies,
+          initialTerrenoId: new URLSearchParams(window.location.search).get('terrenoId'),
+        });
+        meteoPronto = true;
+        clearTimeout(meteoTimeout);
+      } catch (err) {
+        console.error('[meteo] caricamento:', err);
+        clearTimeout(meteoTimeout);
+        showMeteoLoadError('Non riesco a caricare il meteo. Controlla la connessione e riprova.');
       }
-
-      const plan = normalizePlan(tenant && (tenant.plan || tenant.piano));
-      if (plan === 'free') {
-        gateBlocked.textContent = 'Il meteo non è disponibile sul piano Free. Passa al piano Base per il meteo sede e attiva il modulo Meteo per le previsioni per terreno.';
-        gateBlocked.classList.remove('hidden');
-        meteoMain.classList.add('hidden');
-        return;
-      }
-
-      const hasModule = await hasMeteoModuleAccess();
-      if (!hasModule) {
-        gateBlocked.innerHTML =
-          'Il modulo <strong>Meteo</strong> non è attivo. Attivalo da <a href="../../../core/admin/abbonamento-standalone.html">Abbonamento</a> (circa €1/mese). Con il piano Base hai già il meteo compatto sulla dashboard.';
-        gateBlocked.classList.remove('hidden');
-        meteoMain.classList.add('hidden');
-        return;
-      }
-
-      gateBlocked.classList.add('hidden');
-      meteoMain.classList.remove('hidden');
-
-      const { resolveEffectiveModules } = await import('../../../core/utils/module-access-resolver.js');
-      const modules = resolveEffectiveModules(tenant);
-      if (typeof window.syncTonyModules === 'function') {
-        window.syncTonyModules(modules);
-      }
-
-      window.googleMapsReady = false;
-      try {
-        await window.GFVConfigLoader.loadGoogleMapsAPI();
-        window.googleMapsReady = true;
-      } catch (e) {
-        console.warn('Google Maps:', e);
-      }
-
-      await loadMeteoDashboard(tenantId, {
-        sedeRoot: document.getElementById('meteo-sede-root'),
-        detailRoot,
-        summaryEl: document.getElementById('meteo-summary'),
-        statusEl,
-        userData: { ...userData, tenantId },
-        mapDependencies,
-        initialTerrenoId: new URLSearchParams(window.location.search).get('terrenoId'),
-      });
     });
   </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

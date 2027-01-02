@@ -5,7 +5,12 @@
  */
 
 import { isGuastoAttivo } from './guasto-stati.js';
-import { normalizzaStatoMacchina, statoMacchinaDopoSegnalazione } from './macchina-stati.js';
+import {
+  normalizzaStatoMacchina,
+  statoMacchinaDopoSegnalazione,
+  statoMacchinaBloccaLiberazione
+} from './macchina-stati.js';
+import { collectMacchineIdsDaLavoriInCorso } from './lavoro-macchine-lifecycle-utils.js';
 
 export { statoMacchinaDopoSegnalazione };
 
@@ -200,6 +205,48 @@ function gravitaGuasto(guasto) {
 }
 
 /**
+ * Stato da mostrare in elenco: un guasto aperto non può lasciare il mezzo «Disponibile».
+ * Un lavoro in corso mostra «in uso» anche se lo stato salvato è ancora disponibile
+ * (avvio dal campo, senza scrittura sullo stato del mezzo).
+ * Guasto e dismesso restano prioritari. Un lavoro solo assegnato non mette il mezzo in uso.
+ * @param {unknown} statoSalvato
+ * @param {Array<object>|null|undefined} guasti
+ * @param {string} mezzoId
+ * @param {Array<object>|null|undefined} [lavoriInCorso]
+ * @returns {string}
+ */
+export function statoMacchinaMostrato(statoSalvato, guasti, mezzoId, lavoriInCorso) {
+  const attuale = normalizzaStatoMacchina(statoSalvato);
+  if (attuale === 'dismesso') return 'dismesso';
+  const lavoriForniti = Array.isArray(lavoriInCorso);
+  const impegnato = lavoriForniti ? mezzoImpegnatoDaLavoriInCorso(mezzoId, lavoriInCorso) : null;
+  const daGuasti = statoDaGuastiAttiviResidui(guasti, mezzoId);
+  if (daGuasti) {
+    if (attuale === 'guasto' || daGuasti === 'guasto') return 'guasto';
+    if (lavoriForniti && !impegnato && daGuasti === 'guasto-lavoro-in-corso') return 'guasto';
+    return daGuasti;
+  }
+  if (attuale === 'guasto' || attuale === 'guasto-lavoro-in-corso') return attuale;
+  if (lavoriForniti && impegnato && (attuale === 'disponibile' || attuale === 'in_uso' || !attuale)) {
+    return 'in_uso';
+  }
+  if (lavoriForniti && attuale === 'in_uso' && !impegnato) return 'disponibile';
+  return attuale || String(statoSalvato == null ? '' : statoSalvato);
+}
+
+/**
+ * True se chiudere un lavoro o liberare il mezzo non deve rimetterlo disponibile.
+ * @param {unknown} stato
+ * @param {Array<object>|null|undefined} guasti
+ * @param {string} mezzoId
+ * @returns {boolean}
+ */
+export function macchinaBloccataDaGuastoOStato(stato, guasti, mezzoId) {
+  if (statoMacchinaBloccaLiberazione(stato)) return true;
+  return !!statoDaGuastiAttiviResidui(guasti, mezzoId);
+}
+
+/**
  * Stato del mezzo in base ai guasti ancora aperti: il peggiore vince.
  * @param {Array<object>|null|undefined} guasti
  * @param {string} mezzoId
@@ -222,7 +269,21 @@ export function statoDaGuastiAttiviResidui(guasti, mezzoId, guastoIdEscluso) {
 }
 
 /**
+ * True se un lavoro in corso tiene ancora il mezzo (trattore, attrezzo o macchina singola).
+ * @param {string} mezzoId
+ * @param {Array<object>|null|undefined} lavoriList
+ * @returns {boolean}
+ */
+export function mezzoImpegnatoDaLavoriInCorso(mezzoId, lavoriList) {
+  const id = testo(mezzoId);
+  if (!id) return false;
+  const { macchine, attrezzi } = collectMacchineIdsDaLavoriInCorso(lavoriList);
+  return macchine.has(id) || attrezzi.has(id);
+}
+
+/**
  * Dopo aver chiuso un guasto: ricalcola lo stato dal peggior guasto rimasto.
+ * Lo stato reale `impegnato` (lavori in corso) vince su `statoPrima`.
  * @param {{ statoAttuale?: string, statoPrima?: string|null, guasti?: Array<object>, mezzoId?: string, guastoId?: string, impegnato?: boolean }} input
  * @returns {{ scrivi: boolean, stato: string|null, motivo: string }}
  */
@@ -240,9 +301,23 @@ export function statoRipristinoMezzoDaGuastiResidui({
     if (attuale === residuo) return { scrivi: false, stato: residuo, motivo: 'altro-guasto' };
     return { scrivi: true, stato: residuo, motivo: 'altro-guasto' };
   }
+  if (impegnato === true) {
+    return statoRipristinoMezzo({
+      statoAttuale,
+      statoPrima: 'in_uso',
+      altroGuastoAttivoSulMezzo: false
+    });
+  }
+  if (impegnato === false) {
+    return statoRipristinoMezzo({
+      statoAttuale,
+      statoPrima: 'disponibile',
+      altroGuastoAttivoSulMezzo: false
+    });
+  }
   return statoRipristinoMezzo({
     statoAttuale,
-    statoPrima: impegnato && !statoPrima ? 'in_uso' : statoPrima,
+    statoPrima,
     altroGuastoAttivoSulMezzo: false
   });
 }

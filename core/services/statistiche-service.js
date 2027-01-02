@@ -9,6 +9,24 @@ import { getCollectionData } from './firebase-service.js';
 import { getCurrentTenantId } from './tenant-service.js';
 import { getAllTerreni } from './terreni-service.js';
 import { getAllAttivita } from './attivita-service.js';
+import {
+  mergeDiarioEOreValidate,
+  totaleOrePanoramica
+} from '../js/statistiche-panoramica-ore.js';
+
+/**
+ * Righe Panoramica: Diario + ore validate (se passate in periodo.oreRows).
+ * @param {Object} periodo
+ * @returns {Promise<object[]>}
+ */
+export async function getRighePanoramica(periodo = {}) {
+  const attivita = await getAllAttivita({
+    ...periodo,
+    orderBy: 'data',
+    orderDirection: 'desc'
+  });
+  return mergeDiarioEOreValidate(attivita, periodo.oreRows || [], periodo);
+}
 
 /**
  * Ottieni totale terreni
@@ -35,14 +53,8 @@ export async function getTotaleTerreni() {
  */
 export async function getTotaleOre(periodo = {}) {
   try {
-    const attivita = await getAllAttivita({
-      ...periodo,
-      orderBy: 'data',
-      orderDirection: 'desc'
-    });
-    
-    const totaleOre = attivita.reduce((sum, att) => sum + (att.oreNette || 0), 0);
-    return parseFloat(totaleOre.toFixed(2));
+    const righe = await getRighePanoramica(periodo);
+    return totaleOrePanoramica(righe);
   } catch (error) {
     console.error('Errore calcolo totale ore:', error);
     return 0;
@@ -60,11 +72,7 @@ export async function getTotaleOre(periodo = {}) {
  */
 export async function getTotaleAttivita(periodo = {}) {
   try {
-    const attivita = await getAllAttivita({
-      ...periodo,
-      orderBy: 'data',
-      orderDirection: 'desc'
-    });
+    const attivita = await getRighePanoramica(periodo);
     
     return attivita.length;
   } catch (error) {
@@ -82,11 +90,7 @@ export async function getTotaleAttivita(periodo = {}) {
  */
 export async function getOrePerTipoLavoro(periodo = {}) {
   try {
-    const attivita = await getAllAttivita({
-      ...periodo,
-      orderBy: 'data',
-      orderDirection: 'desc'
-    });
+    const attivita = await getRighePanoramica(periodo);
     
     const orePerTipo = {};
     
@@ -120,11 +124,7 @@ export async function getOrePerTipoLavoro(periodo = {}) {
  */
 export async function getAttivitaPerTerreno(periodo = {}) {
   try {
-    const attivita = await getAllAttivita({
-      ...periodo,
-      orderBy: 'data',
-      orderDirection: 'desc'
-    });
+    const attivita = await getRighePanoramica(periodo);
     
     const attivitaPerTerreno = {};
     
@@ -163,7 +163,7 @@ export async function getAttivitaPerTerreno(periodo = {}) {
  */
 export async function getOrePerMese(periodo = {}) {
   try {
-    const attivita = await getAllAttivita({
+    const attivita = await getRighePanoramica({
       ...periodo,
       orderBy: 'data',
       orderDirection: 'asc'
@@ -206,11 +206,7 @@ export async function getOrePerMese(periodo = {}) {
  */
 export async function getTipiLavoroPiuFrequenti(periodo = {}, limit = 5) {
   try {
-    const attivita = await getAllAttivita({
-      ...periodo,
-      orderBy: 'data',
-      orderDirection: 'desc'
-    });
+    const attivita = await getRighePanoramica(periodo);
     
     const frequenza = {};
     

@@ -4,6 +4,7 @@
 <script>(function(){try{if(!/field-workspace|login-standalone|registrazione|reset-password|simulator-dev|prodotti-test|terreni-test|\/dev\//.test(location.pathname)){var gfvUltimoPelle="";try{gfvUltimoPelle=localStorage.getItem("gfv_ingresso_ultimo")||""}catch(gfvEp){}if(gfvUltimoPelle!=="workspace")document.documentElement.setAttribute("data-pelle","proposta")}}catch(e){}try{var p=location.pathname||"";if(/dashboard-standalone|field-workspace|login-standalone|registrazione|reset-password|impostazioni-standalone|segnatura-ore-standalone|lavori-caposquadra|validazione-ore-standalone|statistiche-lavoratore|segnalazione-guasti|guida-manodopera|simulator-dev|\/dev\//.test(p))return;var ultimo="";try{ultimo=localStorage.getItem("gfv_ingresso_ultimo")||""}catch(e1){}if(ultimo==="dashboard")return;var campo=ultimo==="workspace";if(!campo){try{var raw=sessionStorage.getItem("gfv_tony_utente_ruoli");var ruoli=raw?JSON.parse(raw):[];var low=(Array.isArray(ruoli)?ruoli:[]).map(function(r){return String(r||"").toLowerCase()});if(low.indexOf("manager")<0&&low.indexOf("amministratore")<0&&(low.indexOf("operaio")>=0||low.indexOf("caposquadra")>=0))campo=true;}catch(e2){}}if(!campo)return;var n=0;try{n=Number(sessionStorage.getItem("gfv_workspace_rimbalzi")||"0")||0}catch(e3){}if(n>=2)return;document.documentElement.setAttribute("data-ingresso","attesa");var st=document.createElement("style");st.id="gfv-ingresso-attesa-style";st.textContent="html[data-ingresso=attesa] body{visibility:hidden!important}html[data-ingresso=attesa]::before{content:\"Apro il tuo lavoro…\";visibility:visible;display:block;padding:24px;font:16px/1.4 system-ui,sans-serif;color:#1a1a1a}";document.head.appendChild(st);}catch(e4){}})();</script>
 
     <script>try{if(new URLSearchParams(location.search).get("embed")==="1")document.documentElement.setAttribute("data-guasto-embed","1")}catch(e){}</script>
+    <script>(function(){try{var embed=false;try{embed=window.self!==window.top}catch(e){embed=true}if(!embed)embed=/(?:^|[?&])embed=1(?:&|$)/.test(location.search);if(!embed)return;var s=document.createElement("style");s.setAttribute("data-gfv-no-view-transition","1");s.textContent="@view-transition{navigation:none}";(document.head||document.documentElement).appendChild(s)}catch(e){}})();</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Segnalazione Guasti - GFV</title>
@@ -148,8 +149,16 @@
 
         .radio-group {
             display: flex;
+            flex-wrap: wrap;
             gap: 20px;
             margin-top: 10px;
+        }
+
+        @media (max-width: 480px) {
+            .radio-group {
+                flex-direction: column;
+                gap: 10px;
+            }
         }
 
         .radio-option {
@@ -399,7 +408,7 @@
                 <p data-i18n="guasto.pageSub">Segnala guasti alle macchine e gestisci le risoluzioni</p>
             </div>
             <div class="header-actions">
-                <a id="guasti-back-link" href="../dashboard-standalone.html" class="btn btn-primary">← Dashboard</a>
+                <a id="guasti-back-link" href="../dashboard-standalone.html" class="btn btn-primary">← Home</a>
             </div>
         </div>
         <script>
@@ -641,6 +650,7 @@
     <script type="module" src="../js/standalone-bootstrap.js" data-config-base="../"></script>
     <script type="module">
         import { formatDateTimeItalianReadable } from '../js/date-format-it.js';
+        import { formatEuroIt } from '../../shared/js/formato-quantita.js';
         import { getCurrentPositionGeo, geolocationErrorMessage } from '../js/geo-capture.js';
         import { showAlert, escapeHtml } from '../js/gfv-page-utils.js';
         import { resolveAuthUser, loginPageUrl } from '../js/simulator-standalone-page.js';
@@ -666,8 +676,8 @@
             idMezziCoinvolti,
             campiMezziPerCreazione,
             mezziDaRipristinare,
-            statoRipristinoMezzo,
-            altroGuastoAttivoSulMezzo,
+            statoRipristinoMezzoDaGuastiResidui,
+            mezzoImpegnatoDaLavoriInCorso,
             formatMezzoGuasto,
             ordinaGuastiPerSegnalazione
         } from '../services/guasto-ripristino.js';
@@ -680,13 +690,16 @@
             deveTentareSospensioneLavoroGuasto,
             esitoSegnalazioneGuasto,
             testoConfermaSegnalazione,
+            AVVISO_SECONDARIA_GUASTO,
+            AVVISO_SOSPENSIONE_LAVORO,
             ritornoWorkspaceCampoDaGuasti,
             vistaSegnalazionePerModuli,
             scegliLavoroPredefinitoGuasto,
             mezziDaLavoroGuasto,
             macchinePerSegnalazioneGuasto
-        } from '../js/field-guasti-access.js?v=2026-10-19a';
+        } from '../js/field-guasti-access.js';
         import { buildSospendiLavoroPatch } from '../services/lavoro-sospensione.js';
+        import { isLavoroCorrenteSegnalazioneGuasto } from '../js/lavoro-corrente-guasto.js';
         import {
             esitoRipresaDopoGuasto,
             buildRiprendiLavoroPatch,
@@ -695,7 +708,7 @@
         } from '../services/lavoro-ripresa-guasto.js';
         import { macchinaSelezionabile, suffissoMacchinaNonSelezionabile, aggiornaOpzioniDaGuasti } from '../js/macchina-selezionabile.js';
         import { t, leggiLinguaCampo } from '../services/field-ui-i18n.js';
-        import '../js/app-update.js?v=2026-10-21a';
+        import '../js/app-update.js';
         import { applicaLingua } from '../mobile/js/field-ui-i18n-dom.js';
 
         let mostraMacchinaSegnalazione = true;
@@ -974,6 +987,35 @@
             });
 
             // Carica macchine
+            function aggiornaSelectMobile(select) {
+                if (!select) return;
+                select.selectedIndex = 0;
+                const prima = select.style.display;
+                select.style.display = 'none';
+                void select.offsetHeight;
+                select.style.display = prima;
+            }
+
+            function mostraErroreCaricoMacchine() {
+                const msg = t('guasto.loadMachinesRetry', linguaGuasto());
+                ['guasto-macchina', 'guasto-attrezzo'].forEach((id) => {
+                    const select = document.getElementById(id);
+                    if (!select) return;
+                    select.innerHTML = '<option value="">' + msg + '</option>';
+                    aggiornaSelectMobile(select);
+                });
+            }
+
+            function conTimeoutCarico(promessa, ms) {
+                return new Promise((resolve, reject) => {
+                    const timer = setTimeout(() => reject(new Error('timeout-macchine')), ms);
+                    Promise.resolve(promessa).then(
+                        (val) => { clearTimeout(timer); resolve(val); },
+                        (err) => { clearTimeout(timer); reject(err); }
+                    );
+                });
+            }
+
             function aggiornaTestoSelectTrattore(select) {
                 if (!select) return;
                 let n = 0;
@@ -1040,8 +1082,11 @@
             }
 
             function guastoApertoSuMacchina(macchinaId) {
-                if (!macchinaId || !Array.isArray(guastiMiei)) return false;
-                return guastiMiei.some((g) => {
+                if (!macchinaId) return false;
+                const macchina = (Array.isArray(macchineList) ? macchineList : []).find((m) => m && m.id === macchinaId);
+                if (macchina && macchina.haGuastoAperto) return true;
+                const lista = Array.isArray(guastiTenant) ? guastiTenant : [];
+                return lista.some((g) => {
                     if (!g) return false;
                     if (!isGuastoAttivo(g.stato)) return false;
                     return idMezziCoinvolti(g).includes(macchinaId);
@@ -1074,7 +1119,10 @@
 
             async function loadMacchine() {
                 try {
-                    if (!currentTenantId) return;
+                    if (!currentTenantId) {
+                        mostraErroreCaricoMacchine();
+                        return;
+                    }
 
                     const isFileProtocol = window.location.protocol === 'file:';
                     const macchinaSelect = document.getElementById('guasto-macchina');
@@ -1097,7 +1145,7 @@
                     if (isFileProtocol) {
                         // Fallback per ambiente file://
                         const macchineRef = collection(db, `tenants/${currentTenantId}/macchine`);
-                        const snapshot = await getDocs(macchineRef);
+                        const snapshot = await conTimeoutCarico(getDocs(macchineRef), 12000);
                         const grezze = [];
                         snapshot.forEach(docSnap => {
                             grezze.push({ id: docSnap.id, ...docSnap.data() });
@@ -1119,12 +1167,12 @@
                             // Usa servizio centralizzato
                             const { getAllMacchine } = await import('../../modules/parco-macchine/services/macchine-service.js');
                             const tGetMacchine = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
-                            const macchine = await getAllMacchine({
+                            const macchine = await conTimeoutCarico(getAllMacchine({
                                 // Non usiamo soloAttive per evitare problemi con indice Firestore
                                 // Filtriamo lato client invece
                                 orderBy: 'nome',
                                 orderDirection: 'asc'
-                            });
+                            }), 12000);
                             console.info('[segnalazione-guasti] getAllMacchine ms', Math.round(((typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now()) - tGetMacchine));
                             
                             // Tutti i mezzi non dismessi del tenant (anche per manager/admin)
@@ -1137,13 +1185,14 @@
                                 cavalli: m.cavalli,
                                 cavalliMinimiRichiesti: m.cavalliMinimiRichiesti,
                                 categoriaFunzione: m.categoriaFunzione,
-                                ...(m.toFirestore ? m.toFirestore() : m)
+                                ...(m.toFirestore ? m.toFirestore() : m),
+                                haGuastoAperto: Boolean(m.haGuastoAperto)
                             })));
                         } catch (error) {
                             console.error('Errore caricamento macchine dal servizio:', error);
                             // Fallback: carica direttamente da Firestore
                             const macchineRef = collection(db, `tenants/${currentTenantId}/macchine`);
-                            const snapshot = await getDocs(macchineRef);
+                            const snapshot = await conTimeoutCarico(getDocs(macchineRef), 12000);
                             const grezze = [];
                             snapshot.forEach(docSnap => {
                                 grezze.push({ id: docSnap.id, ...docSnap.data() });
@@ -1154,10 +1203,12 @@
                     aggiornaTestoSelectTrattore(macchinaSelect);
                     aggiornaTestoSelectAttrezzo(attrezzoSelect);
                     applicaMenuMezziDaGuasti();
+                    aggiornaSelectMobile(macchinaSelect);
+                    aggiornaSelectMobile(attrezzoSelect);
                 } catch (error) {
                     console.error('Errore caricamento macchine:', error);
-                    aggiornaTestoSelectAttrezzo();
-                    showAlert(t('guasto.loadMachinesError', linguaGuasto()), 'error');
+                    mostraErroreCaricoMacchine();
+                    showAlert(t('guasto.loadMachinesRetry', linguaGuasto()), 'error');
                 }
             }
 
@@ -1254,8 +1305,8 @@
                         const lavoro = doc.data();
                         const stato = lavoro.stato || 'assegnato';
                         
-                        // Considera attivi tutti i lavori che non sono completati/annullati
-                        const isLavoroAttivo = stato !== 'completato' && stato !== 'annullato' && stato !== 'completato_da_approvare';
+                        // Nel menu «Lavoro corrente» restano solo assegnato, in corso e attivo.
+                        const isLavoroAttivo = isLavoroCorrenteSegnalazioneGuasto(stato);
                         
                         // Cerca lavori assegnati direttamente all'operaio
                         const isAssegnatoDirettamente = lavoro.operaioId === currentUser.uid && !lavoro.caposquadraId;
@@ -1654,20 +1705,23 @@
 
                         // Crea callback globale per inizializzazione
                         window.initProblemaMapCallback = function() {
-                            // Piccolo delay per assicurarsi che tutto sia pronto
-                            setTimeout(() => {
+                            import('../../shared/js/google-maps-ready.js').then(function(mod) {
+                                return mod.ensureGoogleMapsReady({ libraries: ['maps', 'geometry'], timeoutMs: 15000 });
+                            }).then(function() {
+                                initProblemaMapImplementation();
+                                resolve();
+                            }).catch(function() {
                                 if (typeof google !== 'undefined' && google.maps && google.maps.Map && google.maps.MapTypeId) {
                                     initProblemaMapImplementation();
-                                    resolve();
                                 } else {
                                     mapContainer.replaceChildren(boxMappa('guasto.mapInitError', '#d32f2f'));
-                                    resolve();
                                 }
-                            }, 200);
+                                resolve();
+                            });
                         };
 
                         const script = document.createElement('script');
-                        script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=geometry&callback=initProblemaMapCallback`;
+                        script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=geometry&loading=async&language=it&region=IT&callback=initProblemaMapCallback`;
                         script.async = true;
                         script.defer = true;
                         
@@ -1750,7 +1804,7 @@
                 problemaMap = new google.maps.Map(mapContainer, {
                     zoom: zoom,
                     center: center,
-                    mapTypeId: google.maps.MapTypeId.SATELLITE,
+                    mapTypeId: google.maps.MapTypeId?.SATELLITE || 'satellite',
                     disableDefaultUI: false,
                     clickableIcons: false // Disabilita click su POI (punti di interesse)
                 });
@@ -2055,7 +2109,7 @@
                                 ${chiaveStato === 'risolto' ? `
                                     <div><strong>${t('guasto.resolvedLabel', linguaGuasto())}</strong> ${formatDateTimeItalianReadable(guasto.risoltoIl) || '—'}</div>
                                     <div><strong>${t('guasto.notesLabel', linguaGuasto())}</strong> ${guasto.noteRisoluzione || '-'}</div>
-                                    ${guasto.costoRiparazione ? `<div><strong>${t('guasto.costLabel', linguaGuasto())}</strong> €${Number(guasto.costoRiparazione).toFixed(2)}</div>` : ''}
+                                    ${guasto.costoRiparazione ? `<div><strong>${t('guasto.costLabel', linguaGuasto())}</strong> €${formatEuroIt(guasto.costoRiparazione)}</div>` : ''}
                                 ` : ''}
                                 ${chiaveStato === 'annullato' ? `
                                     <div><strong>${t('guasto.cancelledOn', linguaGuasto())}</strong> ${formatDateTimeItalianReadable(guasto.annullatoIl) || '—'}</div>
@@ -2127,6 +2181,20 @@
                     }
                     if (componenteGuasto === 'entrambi' && (!macchinaId || !attrezzoId)) {
                         showAlert(t('guasto.needBoth', linguaGuasto()), 'error');
+                        return;
+                    }
+                    if ((macchinaId && guastoApertoSuMacchina(macchinaId)) || (attrezzoId && guastoApertoSuMacchina(attrezzoId))) {
+                        showAlert(t('guasto.alreadyOpen', linguaGuasto()), 'error');
+                        return;
+                    }
+                    const trattoreSel = (Array.isArray(macchineList) ? macchineList : []).find((m) => m && m.id === macchinaId);
+                    const attrezzoSel = (Array.isArray(macchineList) ? macchineList : []).find((m) => m && m.id === attrezzoId);
+                    if (trattoreSel && !macchinaSelezionabile(trattoreSel, { contesto: 'nuovo-guasto', guastoAperto: guastoApertoSuMacchina(macchinaId) }).ok) {
+                        showAlert(t('guasto.alreadyOpen', linguaGuasto()), 'error');
+                        return;
+                    }
+                    if (attrezzoSel && !macchinaSelezionabile(attrezzoSel, { contesto: 'nuovo-guasto', guastoAperto: guastoApertoSuMacchina(attrezzoId) }).ok) {
+                        showAlert(t('guasto.alreadyOpen', linguaGuasto()), 'error');
                         return;
                     }
                 }
@@ -2254,6 +2322,12 @@
                                         }),
                                         updatedAt: serverTimestamp()
                                     });
+                                } else {
+                                    secondarie.push({
+                                        nome: 'macchina',
+                                        ok: false,
+                                        errore: 'Mezzo non trovato: ' + mezzoId
+                                    });
                                 }
                             } catch (error) {
                                 console.warn('[segnalazione-guasti] stato mezzo:', error);
@@ -2331,11 +2405,18 @@
                         });
                     }
                     esito.avvisi.forEach((avviso) => {
-                        const testo = avviso === 'Non ho potuto aggiornare lo stato della macchina/il lavoro: avvisa il tuo responsabile.'
-                            ? t('guasto.secondaryWarn', linguaGuasto())
-                            : avviso;
+                        let testo = avviso;
+                        if (avviso === AVVISO_SOSPENSIONE_LAVORO) testo = t('guasto.jobSuspendWarn', linguaGuasto());
+                        else if (avviso === AVVISO_SECONDARIA_GUASTO) testo = t('guasto.secondaryWarn', linguaGuasto());
                         showAlert(testo, 'warning');
                     });
+                    try {
+                        sessionStorage.setItem('gfv_lavori_da_ricaricare', '1');
+                        if (window.parent && window.parent !== window) {
+                            window.parent.postMessage({ type: 'gfv-lavoro-stato-aggiornato' }, window.location.origin);
+                        }
+                    } catch (eReload) { /* storage o parent non disponibili */ }
+                    try { await loadLavori(); } catch (eLoadLav) { /* elenco lavori della scheda */ }
                     if (esito.chiudi) {
                         document.getElementById('segnala-guasto-form').reset();
                         if (mostraMacchinaSegnalazione) {
@@ -2416,27 +2497,6 @@
             async function ripristinaDopoChiusura(guastoId, guastoData, nuovoStato) {
                 let fallita = false;
                 const tipoGuasto = (guastoData && guastoData.tipoGuasto) || 'macchina';
-                if (tipoGuasto !== 'generico') {
-                    const mezzi = mezziDaRipristinare(guastoData);
-                    for (let i = 0; i < mezzi.length; i += 1) {
-                        const mezzo = mezzi[i];
-                        try {
-                            const mezzoRef = doc(db, `tenants/${currentTenantId}/macchine`, mezzo.id);
-                            const mezzoSnap = await getDoc(mezzoRef);
-                            if (!mezzoSnap.exists()) continue;
-                            const decisione = statoRipristinoMezzo({
-                                statoAttuale: mezzoSnap.data().stato,
-                                statoPrima: mezzo.statoPrima,
-                                altroGuastoAttivoSulMezzo: altroGuastoAttivoSulMezzo(guastiTenant, mezzo.id, guastoId)
-                            });
-                            if (!decisione.scrivi) continue;
-                            await updateDoc(mezzoRef, { stato: decisione.stato, updatedAt: new Date() });
-                        } catch (err) {
-                            console.warn('[segnalazione-guasti] ripristino mezzo:', err);
-                            fallita = true;
-                        }
-                    }
-                }
                 if (guastoData && guastoData.lavoroId) {
                     try {
                         const lavoroRef = doc(db, `tenants/${currentTenantId}/lavori`, guastoData.lavoroId);
@@ -2463,6 +2523,41 @@
                         console.warn('[segnalazione-guasti] ripresa lavoro:', ripresaErr);
                         fallita = true;
                         showAlert(testoToastRipresa('', { fallita: true }), 'warning');
+                    }
+                }
+                let lavoriTenant = [];
+                try {
+                    const lavoriSnap = await getDocs(collection(db, `tenants/${currentTenantId}/lavori`));
+                    lavoriSnap.forEach((d) => lavoriTenant.push({ id: d.id, ...d.data() }));
+                } catch (lavErr) {
+                    console.warn('[segnalazione-guasti] lettura lavori per ripristino mezzo:', lavErr);
+                    lavoriTenant = Array.isArray(lavoriList) ? lavoriList : [];
+                }
+                if (tipoGuasto !== 'generico') {
+                    const mezzi = mezziDaRipristinare(guastoData);
+                    const guastiResidui = (Array.isArray(guastiTenant) ? guastiTenant : []).map((g) => (
+                        g.id === guastoId ? { ...g, stato: nuovoStato } : g
+                    ));
+                    for (let i = 0; i < mezzi.length; i += 1) {
+                        const mezzo = mezzi[i];
+                        try {
+                            const mezzoRef = doc(db, `tenants/${currentTenantId}/macchine`, mezzo.id);
+                            const mezzoSnap = await getDoc(mezzoRef);
+                            if (!mezzoSnap.exists()) continue;
+                            const decisione = statoRipristinoMezzoDaGuastiResidui({
+                                statoAttuale: mezzoSnap.data().stato,
+                                statoPrima: mezzo.statoPrima,
+                                guasti: guastiResidui,
+                                mezzoId: mezzo.id,
+                                guastoId,
+                                impegnato: mezzoImpegnatoDaLavoriInCorso(mezzo.id, lavoriTenant)
+                            });
+                            if (!decisione.scrivi) continue;
+                            await updateDoc(mezzoRef, { stato: decisione.stato, updatedAt: new Date() });
+                        } catch (err) {
+                            console.warn('[segnalazione-guasti] ripristino mezzo:', err);
+                            fallita = true;
+                        }
                     }
                 }
                 if (fallita) showAlert(t('guasto.secondaryWarn', linguaGuasto()), 'warning');
@@ -2604,6 +2699,13 @@
             };
 
         }
+
+        window.addEventListener('pagehide', function () {
+            if (guastiUnsubscribe) {
+                guastiUnsubscribe();
+                guastiUnsubscribe = null;
+            }
+        });
 
         initApp();
     </script>

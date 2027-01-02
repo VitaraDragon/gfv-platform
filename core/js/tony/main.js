@@ -4,13 +4,14 @@
  */
 
 import { tonyDebugLog } from './debug.js';
+import { formatDecimaleIt } from '../../../shared/js/formato-quantita.js';
 import { injectWidget, formatTonyChatHtml } from './ui.js';
 import { initTonyVoice } from './voice.js';
-import { TONY_PAGE_MAP, TONY_LABEL_MAP, resolveTarget, getUrlForTarget, isTonyMainDashboardPath, isTonyMainDashboardNavRequest, isTonyMeteoModulePath, cleanTextFromJsonResidue, normalizeTonyTextWhitespace, applyItalianVoiceQuestionPunctuation, normalizeItalianSttTranscript, collapseDuplicateVoiceTranscript, scoreItalianSttLexicon, extractTonyResponseFromString, normalizeTonyCommand, resolveTonyUserVisibleText, dropStaleJobCarryover, matchSegnaOraTimeRangeFromBlob, matchSegnaOraSingleTimeFromBlob, matchSegnaOraExplicitEndTimeFromBlob, matchSegnaOraBareHourFromBlob, matchSegnaOraTimeRangeFromUserTexts, collectSegnaOraAlleTimesFromUserTexts, matchSegnaOraIncompleteDallePausaFromBlob, normalizeSegnaOraSttBlob, isSegnaOraUntrustedPartialStart, repairSegnaOraVoiceTranscript, isTonySegnaOreIntent, TONY_MANODOPERA_SEGNA_ORE_MANAGER_TEXT, rewriteDiarioNavSpeechForGestioneLavori, alignApriPaginaSpeechToTarget } from './engine.js?v=2026-12-19c';
+import { TONY_PAGE_MAP, TONY_LABEL_MAP, resolveTarget, getUrlForTarget, isTonyMainDashboardPath, isTonyMainDashboardNavRequest, isTonyMeteoModulePath, cleanTextFromJsonResidue, normalizeTonyTextWhitespace, applyItalianVoiceQuestionPunctuation, normalizeItalianSttTranscript, collapseDuplicateVoiceTranscript, scoreItalianSttLexicon, extractTonyResponseFromString, normalizeTonyCommand, resolveTonyUserVisibleText, dropStaleJobCarryover, matchSegnaOraTimeRangeFromBlob, matchSegnaOraSingleTimeFromBlob, matchSegnaOraExplicitEndTimeFromBlob, matchSegnaOraBareHourFromBlob, matchSegnaOraTimeRangeFromUserTexts, collectSegnaOraAlleTimesFromUserTexts, matchSegnaOraIncompleteDallePausaFromBlob, normalizeSegnaOraSttBlob, isSegnaOraUntrustedPartialStart, repairSegnaOraVoiceTranscript, isTonySegnaOreIntent, TONY_MANODOPERA_SEGNA_ORE_MANAGER_TEXT, rewriteDiarioNavSpeechForGestioneLavori, alignApriPaginaSpeechToTarget } from './engine.js';
 import { resolveLavoroFattoNav, mapDiarioFieldsToLavoro, alignLavoroFattoSpeech } from './tony-lavoro-fatto-nav.js';
 import { hasActiveModule, getModuliAttiviFromTonyContext, isApriPaginaTargetAllowed, isApriPaginaTargetRoleAllowed, getTonyUtenteRuoliForGate, tonyNotifyModuleInactive, tonyNotifyHubTrattamentiRoleBlocked } from '../../config/tony-module-gate.js';
 import { getTonyGuidaOnboardingFromWindow, tonyGuidaOnboardingWelcomeMessage } from '../../config/tony-guida-onboarding.js';
-import { decidiSalutoLanding, costruisciMessaggioSaluto, leggiStatoPercorsoLocale, salvaStatoPercorsoLocale, messaggioRiprendi, haPinSede, attendiPinSedeAutoPin, costruisciMessaggioPinTardivo } from './tony-landing-saluto.js?v=2026-12-19c';
+import { decidiSalutoLanding, costruisciMessaggioSaluto, leggiStatoPercorsoLocale, salvaStatoPercorsoLocale, messaggioRiprendi, haPinSede, attendiPinSedeAutoPin, costruisciMessaggioPinTardivo } from './tony-landing-saluto.js';
 import {
     getTonyFieldProfileFromContext,
     isRawTonyApriPaginaAllowed,
@@ -40,7 +41,7 @@ import {
     findLastUserMessageIndex,
     getSegnaOraUserTurnTextsFromHistory,
     sliceChatHistoryForTonyAsk,
-} from './tony-segna-ora-local-engine.js?v=2026-12-19c';
+} from './tony-segna-ora-local-engine.js';
 import { formattaDataItaliana } from '../../services/ore-operai-logic.js';
 import {
     isAccontoUtterance,
@@ -64,14 +65,14 @@ import {
     etichettaDataRiepilogoOre,
     inserisciDataNelRiepilogo,
     eRichiestaOreNuova,
-} from './tony-ora-lavoro-match.js?v=2026-12-19c';
+} from './tony-ora-lavoro-match.js';
 import {
     accodaInvio,
     prossimoDaInviare,
     testoDaRimettereNelCampo,
     unisciChatRipristinata,
     LIMITE_ATTESA_MS,
-} from './tony-invio-coda.js?v=2026-12-19c';
+} from './tony-invio-coda.js';
 import {
     formReadyForTonySave,
     magazzinoFormReadyForTonySave,
@@ -121,11 +122,18 @@ import {
     buildHubProactiveRiassuntoReply,
     getProactiveHub,
 } from '../../config/tony-proactive-signals.js';
+import {
+    marcaChatHistoryProattivi,
+    marcaMessaggioProattivo,
+    filtraProattiviAltrePagine,
+    chatHistoryHaRispostaReale,
+    isPaginaNonHubModulo,
+} from './tony-session-page-context.js';
 import { initTonyDocumentCapture } from './document-capture.js';
 import { chooseSttEngine, createRecorderSpeechRecognition, isIosLikeDevice, isStandaloneDisplayMode } from './voice-recorder-stt.js';
 
     /** Bump con tony-widget-standalone.js TONY_LOADER_BUILD — verifica in console: [Tony] Client build */
-    export const TONY_CLIENT_BUILD = '2026-12-19c';
+    export const TONY_CLIENT_BUILD = '2027-01-02a';
     /** Kill switch: false = come prima, il messaggio prima del pronto viene scartato. */
     var TONY_QUEUE_ENABLED = true;
 if (typeof window !== 'undefined') {
@@ -2638,7 +2646,7 @@ if (typeof window !== 'undefined') {
             var ub = String(tonyBuildSegnaOraUserBlobLastNUserTurns(6, turnUserText || '') || '').trim();
             if (!tonyUserMessageSuggestsSegnaOre(ub)) return finalSpeech;
             var s = String(finalSpeech || '').trim();
-            if (!/non ho accesso|chiedi al manager|dal tuo account/i.test(s)) return finalSpeech;
+            if (!/non ho accesso|chiedi al manager|chiedi al titolare|dal tuo account/i.test(s)) return finalSpeech;
             if (tonyMatchSegnaOraTimeRangeFromBlob(ub)) return '';
             return 'Ok. A che ora hai iniziato e finito? (es. dalle 7 alle 18)';
         } catch (eR) {
@@ -6725,7 +6733,7 @@ if (typeof window !== 'undefined') {
                         setTimeout(function() {
                             var total = computeSumFromContext();
                             if (total == null) total = computeSumFromTable();
-                            var totalStr = (total != null && !isNaN(total)) ? total.toFixed(2).replace('.', ',') : '0,00';
+                            var totalStr = (total != null && !isNaN(total)) ? formatDecimaleIt(total, 2) : '0,00';
                             var msg = messageTemplate.replace(/__TOTAL__/g, totalStr);
                             if (typeof showMessageInChat === 'function') showMessageInChat(msg, 'tony');
                             if (window.Tony && typeof window.Tony.speak === 'function') window.Tony.speak(msg);
@@ -6939,11 +6947,11 @@ if (typeof window !== 'undefined') {
         } catch (e) { /* ignore */ }
         var msg;
         if (kind === 'modal') {
-            msg = 'Dal tuo profilo campo non posso aprire questa scheda o il modulo richiesto. Per anagrafiche generali e magazzino serve un account manager.';
+            msg = 'Dal tuo profilo campo non posso aprire questa scheda o il modulo richiesto. Per anagrafiche generali e magazzino serve un account del titolare.';
         } else if (label) {
-            msg = 'Non posso aprire «' + label + '» con il tuo profilo. Ti aiuto con workspace campo, comunicazioni, ore, lavori assegnati o impostazioni account; per il resto chiedi a un manager.';
+            msg = 'Non posso aprire «' + label + '» con il tuo profilo. Ti aiuto con workspace campo, comunicazioni, ore, lavori assegnati o impostazioni account; per il resto chiedi al titolare.';
         } else {
-            msg = 'Non posso aprire questa pagina con il tuo profilo. Usa il workspace campo (comunicazioni, ore) e le sezioni manodopera, oppure chiedi a un manager.';
+            msg = 'Non posso aprire questa pagina con il tuo profilo. Usa il workspace campo (comunicazioni, ore) e le sezioni manodopera, oppure chiedi al titolare.';
         }
         try { if (typeof removeTyping === 'function') removeTyping(); } catch (e0) {}
         try {
@@ -7780,8 +7788,11 @@ if (typeof window !== 'undefined') {
 
         function saveTonyState() {
             try {
-                var chatHistory = togliConfermeSalvataggioVecchie(
-                    (window.Tony && window.Tony.chatHistory) ? window.Tony.chatHistory : []
+                var chatHistory = marcaChatHistoryProattivi(
+                    togliConfermeSalvataggioVecchie(
+                        (window.Tony && window.Tony.chatHistory) ? window.Tony.chatHistory : []
+                    ),
+                    window.location.pathname
                 );
                 var state = {
                     uid: tonySessionOwnerUid(),
@@ -7809,6 +7820,9 @@ if (typeof window !== 'undefined') {
                         }
                     } catch (e) {}
                 }
+                if (isPaginaNonHubModulo(window.location.pathname) && window.Tony && typeof window.Tony.setContext === 'function') {
+                    try { window.Tony.setContext('hubStatus', null); } catch (eHubClr0) { /* ignore */ }
+                }
                 var saved = sessionStorage.getItem(TONY_SESSION_STATE_KEY);
                 if (!saved) return;
                 var state = JSON.parse(saved);
@@ -7824,9 +7838,14 @@ if (typeof window !== 'undefined') {
 
                 if (state.chatHistory && state.chatHistory.length && window.Tony) {
                     // Collapse user turns duplicati consecutivi (regressione ensure+CF _pushChatTurn).
+                    var filtrata = filtraProattiviAltrePagine(
+                        state.chatHistory,
+                        state.lastPath,
+                        window.location.pathname
+                    );
                     var deduped = [];
-                    for (var di = 0; di < state.chatHistory.length; di++) {
-                        var dm = state.chatHistory[di];
+                    for (var di = 0; di < filtrata.length; di++) {
+                        var dm = filtrata[di];
                         if (!dm) continue;
                         var dTxt = (dm.parts && dm.parts[0]) ? String(dm.parts[0].text || '').trim() : '';
                         var prev = deduped.length ? deduped[deduped.length - 1] : null;
@@ -7866,12 +7885,7 @@ if (typeof window !== 'undefined') {
         function tonyHasAlreadyRespondedInSession() {
             try {
                 var hist = (window.Tony && window.Tony.chatHistory) ? window.Tony.chatHistory : [];
-                for (var hi = 0; hi < hist.length; hi++) {
-                    var entry = hist[hi];
-                    if (!entry) continue;
-                    var role = entry.role;
-                    if (role === 'model' || role === 'assistant' || role === 'tony') return true;
-                }
+                return chatHistoryHaRispostaReale(hist, window.location.pathname);
             } catch (eHist) { /* ignore */ }
             return false;
         }
@@ -7962,6 +7976,12 @@ if (typeof window !== 'undefined') {
             onPlayStart: function() {
                 if (autoModeTimeout) { clearTimeout(autoModeTimeout); autoModeTimeout = null; }
                 if (typeof stopListeningRef === 'function') stopListeningRef();
+            },
+            onTtsError: function(err) {
+                var ttsMsg = err && err.message ? String(err.message) : '';
+                if (/Per oggi Tony ha raggiunto/i.test(ttsMsg)) {
+                    appendMessage(ttsMsg, 'error');
+                }
             }
         });
         function getTonyPendingQueueTexts() {
@@ -8310,7 +8330,10 @@ if (typeof window !== 'undefined') {
             if (opts.proactive && opts._displayOnly) {
                 appendMessage(text, 'tony');
                 if (window.Tony && Array.isArray(window.Tony.chatHistory)) {
-                    window.Tony.chatHistory.push({ role: 'model', parts: [{ text: text }] });
+                    window.Tony.chatHistory.push(marcaMessaggioProattivo(
+                        { role: 'model', parts: [{ text: text }] },
+                        window.location.pathname
+                    ));
                 }
                 var shouldOpenPanel = opts.openPanel === true ||
                     (opts.openPanel !== false && tonyIsCoarsePointerOrMobile() && opts.speak === false);
@@ -9321,14 +9344,18 @@ if (typeof window !== 'undefined') {
                 ? tonyWantsDashboardLavoriOreOggi(text)
                 : null;
             var areaChiesta = (!opts.proactive && onDashboardPage && onDashboardBriefing && !lavoriOreOggiChiesta)
-                ? tonyResolveDashboardAreaReply(tonyWantsDashboardArea(text), { tonyAdvancedActive: isTonyAdvancedActive })
+                ? tonyResolveDashboardAreaReply(tonyWantsDashboardArea(text), {
+                    tonyAdvancedActive: isTonyAdvancedActive,
+                    message: text,
+                    briefing: window.tonyGlobalBriefing
+                })
                 : null;
             if (areaChiesta) {
                 if (!window.tonyGlobalBriefing) {
                     tonyDeliverDashboardRiassunto('Sto ancora caricando il riepilogo dashboard. Riprova tra qualche secondo.', { fromVoice: opts.fromVoice });
                     return;
                 }
-                tonyDeliverDashboardRiassunto(buildDashboardAreaText(window.tonyGlobalBriefing, areaChiesta), { fromVoice: opts.fromVoice });
+                tonyDeliverDashboardRiassunto(buildDashboardAreaText(window.tonyGlobalBriefing, areaChiesta, text), { fromVoice: opts.fromVoice });
                 return;
             }
             var confirmRoute = (!opts.proactive) ? tonyResolveConfirmTurn(text, tonyConfirmRoutingOpts()) : { kind: 'none' };
@@ -9495,7 +9522,7 @@ if (typeof window !== 'undefined') {
                 } else {
                     // SINCRONIZZAZIONE ANTI-NULL: Se il modal non appare, procedi comunque con il contesto globale
                     var maxMs = (maxAttempts || 10) * 100;
-                    console.warn('[Tony Widget Sync] Timeout attesa modal (' + maxMs + 'ms), procedo con contesto corrente o globale');
+                    console.debug('[Tony Widget Sync] Timeout attesa modal (' + maxMs + 'ms), procedo con contesto corrente o globale');
                     var formCtx = getCurrentFormContext();
                     // Se formCtx è null, passa un oggetto vuoto invece di null per evitare errori
                     callback(formCtx || { fields: [] });
@@ -10353,6 +10380,9 @@ if (typeof window !== 'undefined') {
                 if (/periodo di prova di Tony Guida|piano Free/i.test(msg)) {
                     return msg;
                 }
+                if (/Per oggi Tony ha raggiunto/i.test(msg)) {
+                    return msg;
+                }
                 if (code.indexOf('resource-exhausted') >= 0 ||
                     /429|RESOURCE_EXHAUSTED|limite di richieste|sovraccarico|Troppe richieste/i.test(msg)) {
                     return 'Servizio AI al momento sovraccarico (limite richieste). Attendi 30–60 secondi e riprova.';
@@ -11019,7 +11049,12 @@ if (typeof window !== 'undefined') {
                     }
                     return;
                 }
-                appendMessage('Microfono: ' + (e && e.message ? e.message : code), 'error');
+                var voiceErrMsg = e && e.message ? String(e.message) : '';
+                if (/Per oggi Tony ha raggiunto/i.test(voiceErrMsg)) {
+                    appendMessage(voiceErrMsg, 'error');
+                } else {
+                    appendMessage('Microfono: ' + (voiceErrMsg || code), 'error');
+                }
             };
             recognition.onaudioend = function() {
                 if (tonySttEngine === 'recorder' && isAutoMode) micBtn.classList.add('tony-mic-transcribing');

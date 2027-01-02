@@ -31,6 +31,7 @@ import { aggiornaGiacenzaProdotto, updateProdotto } from '../../modules/magazzin
 describe('giacenza-utils', () => {
   it('parseGiacenzaDelta rifiuta NaN', () => {
     expect(parseGiacenzaDelta(-3.5)).toBe(-3.5);
+    expect(parseGiacenzaDelta(-3.699999999999997)).toBe(-3.7);
     expect(() => parseGiacenzaDelta('x')).toThrow(/Delta giacenza non valido/);
   });
 

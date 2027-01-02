@@ -44,6 +44,7 @@ function sliceContextAziendaToTier(azienda, tierMax) {
     out.summarySottoScorta = azienda.summarySottoScorta;
     out.prodottiSottoScorta = azienda.prodottiSottoScorta;
     out.guastiAperti = azienda.guastiAperti;
+    if (azienda.guastiTutti != null) out.guastiTutti = azienda.guastiTutti;
   }
   if (max >= 2) {
     out.clienti = azienda.clienti;
@@ -54,10 +55,16 @@ function sliceContextAziendaToTier(azienda, tierMax) {
     out.colture = azienda.colture;
     out.poderi = azienda.poderi;
     if (azienda.riepilogoLavoriOreGiorno != null) out.riepilogoLavoriOreGiorno = azienda.riepilogoLavoriOreGiorno;
+    if (azienda.riepilogoLavoriOreFonte != null) out.riepilogoLavoriOreFonte = azienda.riepilogoLavoriOreFonte;
+    if (azienda.lavoriSospesiAperti != null) out.lavoriSospesiAperti = azienda.lavoriSospesiAperti;
+    if (azienda.lavoriApertiRiepilogo != null) out.lavoriApertiRiepilogo = azienda.lavoriApertiRiepilogo;
   }
   if (max >= 3) {
     out.terreni = azienda.terreni;
     out.terreniClienti = azienda.terreniClienti;
+    if (azienda.terreniSenzaPerimetro != null) out.terreniSenzaPerimetro = azienda.terreniSenzaPerimetro;
+    if (azienda.trattamentiRiepilogo != null) out.trattamentiRiepilogo = azienda.trattamentiRiepilogo;
+    if (azienda.concimazioniRiepilogo != null) out.concimazioniRiepilogo = azienda.concimazioniRiepilogo;
     out.macchine = azienda.macchine;
     out.trattori = azienda.trattori;
     out.attrezzi = azienda.attrezzi;

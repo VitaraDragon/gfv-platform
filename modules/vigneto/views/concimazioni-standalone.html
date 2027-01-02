@@ -82,7 +82,7 @@
                 <p>Le concimazioni di campo provengono da lavori o attività con categoria <strong>Concimazione</strong>. Completa qui i dati aggiuntivi (prodotto, dosaggio, costi). Dati base in sola lettura.</p>
             </div>
             <div class="header-actions">
-                <a href="vigneto-dashboard-standalone.html" class="btn btn-primary">← Dashboard</a>
+                <a href="vigneto-dashboard-standalone.html" class="btn btn-primary">← Home</a>
             </div>
         </header>
 
@@ -291,7 +291,7 @@
                     <button type="button" class="btn btn-success btn-sm" id="btn-save-polygon-trattamento" style="display: none;">💾 Salva Area</button>
                 </div>
                 <div class="mappa-info" id="mappa-info-trattamento" style="display: none;">
-                    <div class="mappa-info-item"><span class="mappa-info-label">Superficie tracciata:</span><span class="mappa-info-value" id="superficie-calcolata-trattamento">0.00 ha</span></div>
+                    <div class="mappa-info-item"><span class="mappa-info-label">Superficie tracciata:</span><span class="mappa-info-value" id="superficie-calcolata-trattamento">0,00 ha</span></div>
                     <div class="mappa-info-item"><span class="mappa-info-label">Punti tracciati:</span><span class="mappa-info-value" id="punti-tracciati-trattamento">0</span></div>
                 </div>
                 <div id="mappa-trattamento-container"></div>
@@ -320,28 +320,18 @@
     <script>
         let googleMapsReadyTrattamento = false;
         function loadGoogleMapsAPITrattamento() {
-            if (typeof google !== 'undefined' && google.maps) {
-                googleMapsReadyTrattamento = true;
-                return;
-            }
-            if (document.querySelector('script[src*="maps.googleapis.com"]')) {
-                const checkInterval = setInterval(function() {
-                    if (typeof google !== 'undefined' && google.maps) {
-                        clearInterval(checkInterval);
-                        googleMapsReadyTrattamento = true;
-                    }
-                }, 100);
-                setTimeout(function() { clearInterval(checkInterval); }, 5000);
-                return;
-            }
             const apiKey = window.GOOGLE_MAPS_API_KEY || 'AIzaSyDno2cpcMHfs_FqhD4-hi_esj6pBixyJBk';
-            const script = document.createElement('script');
-            script.src = 'https://maps.googleapis.com/maps/api/js?key=' + apiKey + '&libraries=geometry&loading=async';
-            script.async = true;
-            script.defer = true;
-            script.onload = function() { googleMapsReadyTrattamento = true; };
-            script.onerror = function() { console.warn('Google Maps API non disponibile'); };
-            document.head.appendChild(script);
+            import('../../../shared/js/google-maps-ready.js').then(function(mod) {
+                return mod.ensureGoogleMapsReady({
+                    libraries: ['maps', 'geometry'],
+                    timeoutMs: 15000,
+                    apiKey: apiKey
+                });
+            }).then(function() {
+                googleMapsReadyTrattamento = true;
+            }).catch(function() {
+                console.warn('Google Maps API non disponibile');
+            });
         }
         setTimeout(loadGoogleMapsAPITrattamento, 500);
     </script>
@@ -350,7 +340,7 @@
     <script type="module" src="../js/concimazioni-page.js"></script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

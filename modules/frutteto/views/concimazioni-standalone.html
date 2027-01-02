@@ -79,7 +79,7 @@
                 <p>Le concimazioni di campo provengono da lavori o attività con categoria <strong>Concimazione</strong>. Completa qui i dati aggiuntivi (prodotto, dosaggio, costi). Dati base in sola lettura.</p>
             </div>
             <div class="header-actions">
-                <a href="frutteto-dashboard-standalone.html" class="btn btn-primary">← Dashboard</a>
+                <a href="frutteto-dashboard-standalone.html" class="btn btn-primary">← Home</a>
             </div>
         </header>
 
@@ -288,7 +288,7 @@
                     <button type="button" class="btn btn-success btn-sm" id="btn-conferma-polygon-trattamento" style="display: none;">✓ Conferma e Applica</button>
                 </div>
                 <div class="mappa-info" id="mappa-info-trattamento" style="display: none;">
-                    <div class="mappa-info-item"><span class="mappa-info-label">Superficie:</span><span class="mappa-info-value" id="superficie-calcolata-trattamento">0.00 ha</span></div>
+                    <div class="mappa-info-item"><span class="mappa-info-label">Superficie:</span><span class="mappa-info-value" id="superficie-calcolata-trattamento">0,00 ha</span></div>
                     <div class="mappa-info-item"><span class="mappa-info-label">Punti:</span><span class="mappa-info-value" id="punti-tracciati-trattamento">0</span></div>
                 </div>
                 <div id="mappa-trattamento-container"></div>
@@ -301,13 +301,14 @@
 
     <script>
         (function() {
-            if (typeof google !== 'undefined' && google.maps) return;
-            if (document.querySelector('script[src*="maps.googleapis.com"]')) return;
             var apiKey = window.GOOGLE_MAPS_API_KEY || 'AIzaSyDno2cpcMHfs_FqhD4-hi_esj6pBixyJBk';
-            var s = document.createElement('script');
-            s.src = 'https://maps.googleapis.com/maps/api/js?key=' + apiKey + '&libraries=geometry&loading=async';
-            s.async = true;
-            document.head.appendChild(s);
+            import('../../../shared/js/google-maps-ready.js').then(function(mod) {
+                return mod.ensureGoogleMapsReady({
+                    libraries: ['maps', 'geometry'],
+                    timeoutMs: 15000,
+                    apiKey: apiKey
+                });
+            }).catch(function() { /* la pagina riprova all'apertura mappa */ });
         })();
     </script>
     <script>window.currentTableData = window.currentTableData || { pageType: 'concimazioni_frutteto', summary: 'Caricamento dati in corso...', items: [] };</script>
@@ -315,7 +316,7 @@
     <script type="module" src="../js/concimazioni-page.js"></script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

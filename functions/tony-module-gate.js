@@ -3,6 +3,8 @@
  * Allineato a core/config/subscription-plans.js (AVAILABLE_MODULES.id).
  */
 
+const { buildTerreniSenzaPerimetro } = require("./tony-trattamenti-perimetri-context");
+
 const MODULE_LABELS = {
   magazzino: "Prodotti e Magazzino",
   contoTerzi: "Conto Terzi",
@@ -175,6 +177,8 @@ const QUICK_REPLY_REQUIRES_MODULES = {
   query_movimenti_recenti: ["magazzino"],
   query_guasti_aperti: ["parcoMacchine"],
   query_manodopera_giorno: ["manodopera"],
+  query_lavori_ore_oggi: ["manodopera"],
+  query_lavori_sospesi: ["manodopera"],
 };
 
 function normalizeTargetKey(raw) {
@@ -282,6 +286,17 @@ function filterAziendaByModuliAttivi(azienda, moduliAttivi, helpers) {
     out.preventivi = [];
     out.tariffe = [];
     out.terreniClienti = [];
+    if (out.terreniSenzaPerimetro && Array.isArray(out.terreni)) {
+      out.terreniSenzaPerimetro = buildTerreniSenzaPerimetro(out.terreni, []);
+    }
+    if (out.trattamentiRiepilogo && typeof out.trattamentiRiepilogo === "object") {
+      const { clienti: _clientiTrattamenti, ...riepilogoAzienda } = out.trattamentiRiepilogo;
+      out.trattamentiRiepilogo = riepilogoAzienda;
+    }
+    if (out.concimazioniRiepilogo && typeof out.concimazioniRiepilogo === "object") {
+      const { clienti: _clientiConcimazioni, ...riepilogoConcimi } = out.concimazioniRiepilogo;
+      out.concimazioniRiepilogo = riepilogoConcimi;
+    }
   }
 
   if (!hasActiveModule(moduliAttivi, "parcoMacchine")) {
@@ -289,6 +304,7 @@ function filterAziendaByModuliAttivi(azienda, moduliAttivi, helpers) {
     out.trattori = [];
     out.attrezzi = [];
     out.guastiAperti = [];
+    out.guastiTutti = [];
     if (buildScadenze && Array.isArray(out.terreni)) {
       out.summaryScadenze = buildScadenze(out.terreni, []);
     } else if (typeof out.summaryScadenze === "string" && /mezzi|revisione|assicurazione|trattor/i.test(out.summaryScadenze)) {
@@ -298,6 +314,10 @@ function filterAziendaByModuliAttivi(azienda, moduliAttivi, helpers) {
 
   if (!hasActiveModule(moduliAttivi, "manodopera")) {
     delete out.manodoperaGiorno;
+    delete out.riepilogoLavoriOreGiorno;
+    delete out.riepilogoLavoriOreFonte;
+    delete out.lavoriSospesiAperti;
+    delete out.lavoriApertiRiepilogo;
   }
 
   return out;
@@ -312,7 +332,7 @@ function filterScadenzeQuickReplyText(summary, moduliAttivi) {
   const hasMacchine = hasActiveModule(moduliAttivi, "parcoMacchine");
   if (hasMacchine) return text;
   if (/affitt/i.test(text)) return text;
-  if (/mezzi|revisione|assicurazione|trattor/i.test(text)) {
+  if (/mezzi|revisione|assicurazione|trattor|manutenzion/i.test(text)) {
     return "Nessuna scadenza imminente sui terreni.";
   }
   return text;

@@ -38,6 +38,34 @@ vi.mock('../core/services/firebase-service.js', () => ({
   }),
   getCollectionData: vi.fn(async () => []),
   getDb: vi.fn(() => ({})),
+  getDocument: vi.fn((coll, id) => ({ coll, id })),
+  serverTimestamp: vi.fn(() => 'ts'),
+  runFirestoreTransaction: vi.fn(async (fn) => {
+    const tx = {
+      get: async (ref) => {
+        const k = key(ref.coll, ref.id);
+        if (failRead.has(k)) throw new Error('boom lettura');
+        const data = store.get(k);
+        return {
+          exists: () => !!data,
+          data: () => (data ? { ...data } : undefined),
+          id: ref.id
+        };
+      },
+      set: (ref, data) => {
+        const k = key(ref.coll, ref.id);
+        store.set(k, { ...(store.get(k) || {}), ...data });
+      },
+      update: (ref, data) => {
+        const k = key(ref.coll, ref.id);
+        store.set(k, { ...(store.get(k) || {}), ...data });
+      },
+      delete: (ref) => {
+        store.delete(key(ref.coll, ref.id));
+      }
+    };
+    return fn(tx);
+  }),
   timestampToDate: (t) => (t && t.toDate ? t.toDate() : t),
   dateToTimestamp: (d) => d,
 }));
@@ -272,6 +300,53 @@ describe('applyScaricoMagazzinoUi — checkbox derivato dai movimenti', () => {
     const doc = fakeDoc();
     await applyScaricoMagazzinoUi({ magazzinoMovimentoIds: ['x'] }, { hasMagazzinoModule: false, doc });
     expect(doc.els['trattamento-scarico-magazzino-group'].style.display).toBe('none');
+  });
+
+  it('record da lavoro già scaricato: checkbox selezionata e disabilitata', async () => {
+    await sync();
+    const doc = fakeDoc();
+    doc.els['trattamento-registra-scarico-magazzino'].disabled = false;
+    await applyScaricoMagazzinoUi(
+      { magazzinoMovimentoIds: [idMov('p1')], lavoroId: 'lav-1' },
+      { hasMagazzinoModule: true, doc }
+    );
+    expect(doc.els['trattamento-registra-scarico-magazzino'].checked).toBe(true);
+    expect(doc.els['trattamento-registra-scarico-magazzino'].disabled).toBe(true);
+    expect(doc.els['trattamento-scarico-magazzino-nota'].textContent).toMatch(/Scarico già registrato alla chiusura del lavoro/);
+  });
+
+  it('scarico da lavoro stornato: nota di storno e checkbox sbloccata', async () => {
+    const doc = fakeDoc();
+    doc.els['trattamento-registra-scarico-magazzino'].disabled = true;
+    await applyScaricoMagazzinoUi(
+      { magazzinoMovimentoIds: ['sparito'], lavoroId: 'lav-1' },
+      { hasMagazzinoModule: true, doc }
+    );
+    expect(doc.els['trattamento-registra-scarico-magazzino'].checked).toBe(false);
+    expect(doc.els['trattamento-registra-scarico-magazzino'].disabled).toBe(false);
+    expect(doc.els['trattamento-scarico-magazzino-nota'].textContent).toBe('Scarico stornato da Movimenti');
+  });
+});
+
+describe('Modifica scheda con scarico già fatto alla chiusura lavoro', () => {
+  it('conserva gli ID trattamento_lavoro_ senza doppio scarico né cancellazione', async () => {
+    const idLavoro = 'trattamento_lavoro_t1_lav-1_p1';
+    store.set(`movimentiMagazzino/${idLavoro}`, {
+      tipo: 'uscita',
+      prodottoId: 'p1',
+      quantita: 2,
+      lavoroId: 'lav-1',
+      giacenzaApplicata: true
+    });
+    store.set('prodotti/p1', { nome: 'Rame', unitaMisura: 'kg', giacenza: 98 });
+    const out = await sync({
+      lavoroId: 'lav-1',
+      previousMovimentoIds: [idLavoro]
+    });
+    expect(out.movimentoIds).toEqual([idLavoro]);
+    expect(store.has(`movimentiMagazzino/${idLavoro}`)).toBe(true);
+    expect(store.has(`movimentiMagazzino/${idMov('p1')}`)).toBe(false);
+    expect(giacenza('p1')).toBe(98);
   });
 });
 

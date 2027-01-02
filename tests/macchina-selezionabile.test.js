@@ -39,6 +39,22 @@ describe('macchinaSelezionabile', () => {
     expect(esito.ok).toBe(false);
     expect(suffissoMacchinaNonSelezionabile(esito)).toBe(' (già in guasto)');
   });
+
+  it('haGuastoAperto blocca trattore e attrezzo anche se lo stato non è ancora guasto', () => {
+    const trattore = { id: 't1', nome: 'T4', stato: 'disponibile', tipoMacchina: 'trattore', haGuastoAperto: true };
+    const attrezzo = { id: 'a1', nome: 'Botte', stato: 'in_uso', tipoMacchina: 'attrezzo', haGuastoAperto: true };
+    expect(macchinaSelezionabile(trattore, { contesto: 'nuovo-lavoro' }).ok).toBe(false);
+    expect(macchinaSelezionabile(attrezzo, { contesto: 'nuove-ore' }).ok).toBe(false);
+    expect(suffissoMacchinaNonSelezionabile(macchinaSelezionabile(trattore, { contesto: 'nuovo-lavoro' }))).toBe(' (già in guasto)');
+  });
+
+  it('in modifica il mezzo già assegnato resta selezionabile anche con haGuastoAperto', () => {
+    const trattore = { id: 't1', nome: 'T4', stato: 'disponibile', tipoMacchina: 'trattore', haGuastoAperto: true };
+    expect(macchinaSelezionabile(trattore, {
+      contesto: 'nuovo-lavoro',
+      giaAssegnataAlLavoro: true
+    }).ok).toBe(true);
+  });
 });
 
 describe('aggiornaOpzioniDaGuasti', () => {
@@ -78,5 +94,22 @@ describe('aggiornaOpzioniDaGuasti', () => {
     expect(out[0].disabled).toBe(true);
     expect(out[0].suffisso).toBe(' (già in guasto)');
     expect(out[0].giaGuasto).toBe('1');
+  });
+
+  it('marca già in guasto un mezzo ancora selezionabile se un altro utente ha un guasto aperto', () => {
+    const opzioneLibera = {
+      value: 't1',
+      disabled: false,
+      textContent: '🚜 Same Dorado 90',
+      dataset: { etichettaBase: '🚜 Same Dorado 90', suffisso: '', giaGuasto: '' }
+    };
+    const out = aggiornaOpzioniDaGuasti(
+      [opzioneLibera],
+      [{ stato: 'in-attesa', componenteGuasto: 'entrambi', macchinaId: 't1', attrezzoId: 'a1', segnalatoDa: 'altro' }],
+      { t1: { id: 't1', nome: 'Same Dorado 90', stato: 'disponibile', tipoMacchina: 'trattore' } }
+    );
+    expect(out[0].cambiata).toBe(true);
+    expect(out[0].disabled).toBe(true);
+    expect(out[0].suffisso).toBe(' (già in guasto)');
   });
 });

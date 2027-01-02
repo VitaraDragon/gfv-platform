@@ -4,7 +4,7 @@
  * @module core/services/field-ui-i18n
  */
 
-import { FIELD_UI_LANGS, FIELD_UI_LANG_OPTIONS, FIELD_UI_STRINGS } from '../config/field-ui-i18n.js?v=2026-10-21a';
+import { FIELD_UI_LANGS, FIELD_UI_LANG_OPTIONS, FIELD_UI_STRINGS } from '../config/field-ui-i18n.js';
 
 export { FIELD_UI_LANG_OPTIONS };
 
@@ -40,7 +40,8 @@ function applicaParametri(text, params) {
  */
 export function t(key, lang, params) {
     const id = String(key == null ? '' : key);
-    const entry = FIELD_UI_STRINGS[id];
+    const singolare = params && Number(params.n) === 1 ? FIELD_UI_STRINGS[`${id}.one`] : null;
+    const entry = singolare || FIELD_UI_STRINGS[id];
     if (!entry || typeof entry !== 'object') return id;
     const lingua = normalizzaLingua(lang);
     let text = entry[lingua];

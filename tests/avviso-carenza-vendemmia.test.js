@@ -29,6 +29,9 @@ const trattamento = {
 };
 
 const getTrattamenti = vi.fn(async () => [trattamento]);
+const tenantCorrente = vi.hoisted(() => ({
+  value: { modules: ['trattamenti'], moduleTrials: {} }
+}));
 
 vi.mock('../modules/vigneto/services/trattamenti-vigneto-service.js', () => ({
   getTrattamenti: (...args) => getTrattamenti(...args)
@@ -36,6 +39,10 @@ vi.mock('../modules/vigneto/services/trattamenti-vigneto-service.js', () => ({
 
 vi.mock('../core/services/lavori-service.js', () => ({
   getLavoriByTerreno: async () => []
+}));
+
+vi.mock('../core/services/tenant-service.js', () => ({
+  getCurrentTenant: async () => tenantCorrente.value
 }));
 
 function fetchMock(url) {
@@ -50,9 +57,11 @@ function fetchMock(url) {
 
 describe('carenza in creazione vendemmia', () => {
   beforeEach(() => {
+    vi.resetModules();
     vi.stubGlobal('fetch', fetchMock);
     getTrattamenti.mockReset();
     getTrattamenti.mockResolvedValue([trattamento]);
+    tenantCorrente.value = { modules: ['trattamenti'], moduleTrials: {} };
     document.body.innerHTML = `
       <form id="vendemmia-form">
         <select id="vignetoId"><option value="">—</option><option value="v1">Sangiovese</option></select>
@@ -104,5 +113,21 @@ describe('carenza in creazione vendemmia', () => {
     await Promise.resolve();
     await Promise.resolve();
     expect(box.textContent).toContain('Non si può vendemmiare');
+  });
+
+  it('a modulo Trattamenti spento non mostra l\'avviso', async () => {
+    tenantCorrente.value = { modules: ['vigneto'], moduleTrials: {} };
+    const { installaAvvisoCarenzaVendemmia } = await import('../shared/js/avviso-carenza-raccolta.js');
+    document.getElementById('vignetoId').value = 'v1';
+    document.getElementById('data').value = '2026-09-01';
+    installaAvvisoCarenzaVendemmia({
+      vigneti: () => [{ id: 'v1', destinazioneUva: 'vino', terrenoId: 't1' }]
+    });
+    document.getElementById('data').dispatchEvent(new Event('input', { bubbles: true }));
+    await Promise.resolve();
+    await Promise.resolve();
+    const box = document.getElementById('avviso-carenza-raccolta');
+    expect(box.textContent).toBe('');
+    expect(box.hidden).toBe(true);
   });
 });

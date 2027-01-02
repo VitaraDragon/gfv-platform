@@ -309,8 +309,8 @@ describe('quaderno completo — miscele e fertilizzazione', () => {
     const out = concimazioniDaFonti({
       recordVigneto: [{ impianto: { terrenoId: 't1', varieta: 'Sangiovese' }, trattamento: { id: 'r1', tipoTrattamento: 'fertilizzante', lavoroId: 'l1', data: '2026-03-01', prodotti: [{ prodotto: 'Urea' }] } }],
       lavori: [
-        { id: 'l1', tipoLavoro: 'Concimazione meccanica a pieno campo', terrenoId: 't1' },
-        { id: 'l2', tipoLavoro: 'Concimazione manuale sulla fila', terrenoId: 't2', dataInizio: '2026-04-01' }
+        { id: 'l1', tipoLavoro: 'Concimazione meccanica a pieno campo', terrenoId: 't1', stato: 'completato' },
+        { id: 'l2', tipoLavoro: 'Concimazione manuale sulla fila', terrenoId: 't2', dataInizio: '2026-04-01', stato: 'completato' }
       ],
       categoriaPerNomeTipo: {
         'concimazione meccanica a pieno campo': 'concimazione',
@@ -320,6 +320,71 @@ describe('quaderno completo — miscele e fertilizzazione', () => {
     expect(out.map((c) => c.id)).toEqual(['lavoro:l1', 'lavoro:l2']);
     expect(out[0].prodotti).toHaveLength(1);
     expect(out[1].prodotti).toEqual([]);
+  });
+
+  it('concimazione senza scheda: prodotti da miscela e da movimenti, su tutte le colture', () => {
+    const miscela = {
+      prodotti: [
+        { nome: 'Nitrato', dosePerEttaro: 10.5, unita: 'kg/ha', prodottoId: 'p-nitrato' },
+        { nome: 'Urea', dosePerEttaro: 4.2, unita: 'kg/ha', prodottoId: 'p-urea' }
+      ]
+    };
+    const fontiBase = {
+      categoriaPerNomeTipo: { 'concimazione minerale': 'concimazione' }
+    };
+    const lavoro = {
+      id: 'l-conc',
+      tipoLavoro: 'Concimazione minerale',
+      terrenoId: 't2',
+      dataInizio: '2026-04-02',
+      superficieLavorata: 2,
+      miscelaPrevista: miscela,
+      stato: 'completato',
+      note: 'Trattamento creato da lavoro: Mais'
+    };
+    const daMiscela = concimazioniDaFonti({ ...fontiBase, lavori: [lavoro] });
+    expect(daMiscela).toHaveLength(1);
+    expect(daMiscela[0].prodotti.map((p) => p.prodotto)).toEqual(['Nitrato', 'Urea']);
+    expect(daMiscela[0].prodotti[0].quantita).toBe(21);
+    expect(daMiscela[0].prodotti[1].quantita).toBe(8.4);
+    expect(daMiscela[0].note).toContain('Concimazione registrata dal lavoro');
+
+    const daMovimenti = concimazioniDaFonti({
+      ...fontiBase,
+      lavori: [{ ...lavoro, miscelaPrevista: null }],
+      movimenti: [
+        { lavoroId: 'l-conc', tipo: 'uscita', prodottoId: 'p-nitrato', prodotto: 'Nitrato', quantita: 21, unitaMisura: 'kg' },
+        { lavoroId: 'l-conc', tipo: 'uscita', prodottoId: 'p-urea', prodotto: 'Urea', quantita: 8.4, unitaMisura: 'kg' }
+      ]
+    });
+    expect(daMovimenti[0].prodotti.map((p) => p.prodotto)).toEqual(['Nitrato', 'Urea']);
+
+    ['vigneto', 'frutteto', 'seminativo', 'orticole'].forEach((fonte) => {
+      const recordVuoto = { id: 'r-' + fonte, tipoTrattamento: 'fertilizzante', lavoroId: 'l-conc', data: '2026-04-02', prodotti: [], tipoLavoro: 'Concimazione minerale' };
+      const fonti = {
+        ...fontiBase,
+        lavori: [lavoro],
+        recordVigneto: fonte === 'vigneto' ? [{ trattamento: recordVuoto, impianto: { terrenoId: 't2' } }] : [],
+        recordFrutteto: fonte === 'frutteto' ? [{ trattamento: recordVuoto, impianto: { terrenoId: 't2' } }] : [],
+        recordSeminativo: fonte === 'seminativo' ? [recordVuoto] : [],
+        recordOrticole: fonte === 'orticole' ? [recordVuoto] : []
+      };
+      const out = concimazioniDaFonti(fonti);
+      expect(out[0].prodotti.map((p) => p.prodotto)).toEqual(['Nitrato', 'Urea']);
+    });
+
+    const q = costruisciQuadernoCompleto({
+      terreni: [{ id: 't2', nome: 'Campo Basso', coltura: 'Grano', superficie: 2 }],
+      concimazioni: daMiscela,
+      prodotti: [
+        { id: 'p-nitrato', nome: 'Nitrato', categoria: 'fertilizzanti', tipoConcime: 'minerale', titoloN: 21, unitaMisura: 'kg' },
+        { id: 'p-urea', nome: 'Urea', categoria: 'fertilizzanti', tipoConcime: 'minerale', titoloN: 46, unitaMisura: 'kg' }
+      ],
+      magazzinoAttivo: true
+    }, meta);
+    const f = foglio(q, 'fertilizzazioneMinerale');
+    expect(colonna(f, 'Prodotto')).toEqual(expect.arrayContaining(['Nitrato', 'Urea']));
+    expect(colonna(f, 'Quantità').some((v) => String(v).includes('21'))).toBe(true);
   });
 });
 
@@ -483,7 +548,8 @@ describe('regressione export esistenti', () => {
       patentino: 'PAT-1',
       macchina: 'Atomizzatore',
       controlloFunzionale: '2025-03-01',
-      giorniCarenza: 20
+      giorniCarenza: 20,
+      note: ''
     }]);
     expect(righeExportBase([riga])).toEqual([{
       data: '2026-05-02',

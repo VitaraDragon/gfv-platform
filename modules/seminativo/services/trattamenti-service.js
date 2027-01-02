@@ -23,10 +23,16 @@ import {
 } from '../models/SeminativoTrattamento.js';
 import { intervalloCampagna } from '../models/SeminativoSpese.js';
 import {
+  createTrattamentoCampoFromAttivita,
   createTrattamentoCampoFromLavoro,
   findTrattamentoCampoByLavoroId,
   syncTrattamentoCampoFromLavoro
 } from '../../../shared/js/trattamento-campo-from-lavoro.js';
+import {
+  allegaMovimentiLavoroAlleRighe,
+  caricaMovimentiUscitaRegistro
+} from '../../../shared/js/riga-registro-da-lavoro.js';
+import { isTerrenoSeminativo } from '../models/SeminativoCampagna.js';
 
 const COLLECTION_NAME = TRATTAMENTI_SEMINATIVO_COLLECTION;
 const LOG_PREFIX = 'TRATTAMENTI-SEMINATIVO';
@@ -63,7 +69,8 @@ export async function nomiTipiCategoriaCampo(codice) {
     (tipi || []).forEach((tipo) => {
       const cat = byId.get(String(tipo.categoriaId || tipo.sottocategoriaId || ''));
       const nome = String(tipo.nome || '').trim();
-      if (cat && rootCodice(cat) === root && nome && !isLavorazioneDiFilare(nome)) {
+      const escludiFilare = root !== 'concimazione' && root !== 'trattamenti';
+      if (cat && rootCodice(cat) === root && nome && (!escludiFilare || !isLavorazioneDiFilare(nome))) {
         names.add(nome.toLowerCase());
       }
     });
@@ -98,18 +105,20 @@ export async function listRigheTrattamento(options = {}) {
     getAllAttivita().catch(() => []),
     includeLavori ? getAllLavori().catch(() => []) : Promise.resolve([])
   ]);
+  const righe = selezionaRigheTrattamento({
+    terreni,
+    campagne,
+    nomiTipi: nomi,
+    trattamenti,
+    attivita,
+    lavori,
+    includeLavori,
+    categoria: options.categoria === 'concimazione' ? 'concimazione' : 'trattamenti'
+  });
   return {
     terreni,
     campagne,
-    righe: selezionaRigheTrattamento({
-      terreni,
-      campagne,
-      nomiTipi: nomi,
-      trattamenti,
-      attivita,
-      lavori,
-      includeLavori
-    })
+    righe: allegaMovimentiLavoroAlleRighe(righe, await caricaMovimentiUscitaRegistro())
   };
 }
 
@@ -120,7 +129,7 @@ async function syncScarico(trattamentoId, payload, registraScaricoMagazzino, pre
     colturaId: payload.campagnaId,
     trattamentoId,
     dataTrattamento: payload.data,
-    lavoroId: payload.lavoroId,
+    lavoroId: payload.lavoroId || options.lavoroId || null,
     attivitaId: payload.attivitaId,
     prodotti: payload.prodotti,
     registraScaricoMagazzino: !!registraScaricoMagazzino,
@@ -133,9 +142,15 @@ async function syncScarico(trattamentoId, payload, registraScaricoMagazzino, pre
 
 export async function saveTrattamentoSeminativo(data, options = {}) {
   const tenantId = requireTenantId();
-  const trattamento = new SeminativoTrattamento(data);
+  let trattamento = new SeminativoTrattamento(data);
   const check = trattamento.validate();
   if (!check.valid) throw new Error(check.errors[0]);
+  if (!trattamento.id && trattamento.lavoroId) {
+    const esistente = await findTrattamentoByLavoroId(trattamento.lavoroId);
+    if (esistente && esistente.trattamentoId) {
+      trattamento = new SeminativoTrattamento({ ...data, id: esistente.trattamentoId });
+    }
+  }
   const payload = trattamento.toFirestore();
   const registra = options.registraScaricoMagazzino;
   if (trattamento.id) {
@@ -187,8 +202,33 @@ export async function deleteTrattamentoSeminativo(id, opzioni = {}) {
  * @param {string} lavoroId
  * @returns {Promise<{ trattamentoId: string, campagnaId: string|null, trattamento: object }|null>}
  */
+async function lavoroOAttivitaSuSeminativo({ lavoroId, attivitaId } = {}) {
+  try {
+    let terrenoId = '';
+    if (lavoroId) {
+      const { getLavoro } = await import('../../../core/services/lavori-service.js');
+      const lavoro = await getLavoro(lavoroId);
+      terrenoId = lavoro && lavoro.terrenoId ? String(lavoro.terrenoId) : '';
+    } else if (attivitaId) {
+      const { getAttivita } = await import('../../../core/services/attivita-service.js');
+      const attivita = await getAttivita(attivitaId);
+      terrenoId = attivita && attivita.terrenoId ? String(attivita.terrenoId) : '';
+    }
+    if (!terrenoId) return false;
+    const { getTerreno } = await import('../../../core/services/terreni-service.js');
+    const terreno = await getTerreno(terrenoId);
+    if (isTerrenoSeminativo(terreno)) return true;
+    const terreni = await listTerreniSeminativo({ includiArchiviati: true });
+    return (terreni || []).some((t) => String(t.id) === terrenoId);
+  } catch (err) {
+    console.warn(`[${LOG_PREFIX}] terreno seminativo:`, err && err.message);
+    return false;
+  }
+}
+
 export async function findTrattamentoByLavoroId(lavoroId) {
   try {
+    if (!(await lavoroOAttivitaSuSeminativo({ lavoroId }))) return null;
     return await findTrattamentoCampoByLavoroId({
       collectionName: COLLECTION_NAME,
       lavoroId,
@@ -208,6 +248,7 @@ export async function findTrattamentoByLavoroId(lavoroId) {
  */
 export async function createTrattamentoFromLavoro(lavoroId, options = {}) {
   try {
+    if (!(await lavoroOAttivitaSuSeminativo({ lavoroId }))) return null;
     return await createTrattamentoCampoFromLavoro({
       collectionName: COLLECTION_NAME,
       logPrefix: LOG_PREFIX,
@@ -229,8 +270,29 @@ export async function createTrattamentoFromLavoro(lavoroId, options = {}) {
  * @param {string} lavoroId
  * @returns {Promise<string|null>}
  */
+export async function createTrattamentoFromAttivita(attivitaId, options = {}) {
+  try {
+    if (!(await lavoroOAttivitaSuSeminativo({ attivitaId }))) return null;
+    return await createTrattamentoCampoFromAttivita({
+      collectionName: COLLECTION_NAME,
+      logPrefix: LOG_PREFIX,
+      attivitaId,
+      tenantId: getCurrentTenantId(),
+      loadCampagne: () => getAllSeminativi().catch(() => []),
+      intervalloCampagna,
+      Model: SeminativoTrattamento,
+      mapDocs,
+      gate: options
+    });
+  } catch (error) {
+    console.error(`[${LOG_PREFIX}] createTrattamentoFromAttivita:`, error);
+    return null;
+  }
+}
+
 export async function syncTrattamentoFromLavoro(lavoroId) {
   try {
+    if (!(await lavoroOAttivitaSuSeminativo({ lavoroId }))) return null;
     return await syncTrattamentoCampoFromLavoro({
       collectionName: COLLECTION_NAME,
       logPrefix: LOG_PREFIX,

@@ -369,6 +369,7 @@
     <script type="module">
         import { richiediModulo } from '../../../core/js/module-page-guard.js';
         import { formatEuro, formatEttari } from '../../../shared/js/formato-importi.js';
+        import { formatDecimaleIt } from '../../../shared/js/formato-quantita.js';
 import { getAppInstance, getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, doc, getDoc, addDoc, query, where, orderBy, serverTimestamp, Timestamp } from '../../../core/services/firebase-service.js';
         import { showAlert } from '../../../core/js/gfv-page-utils.js';
         import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
@@ -1697,7 +1698,7 @@ import { getAppInstance, getAuthInstance, getDb, onAuthStateChanged, collection,
 
                 // Mostra info tariffa. Il coefficiente resta a 2 decimali col punto: non è un importo.
                 document.getElementById('tariffa-info-text').textContent = 
-                    `Tariffa: ${formatEuro(tariffaFinale)}/ha (Base: ${formatEuro(tariffa.tariffaBase)} × ${(tariffa.coefficiente || 1).toFixed(2)})`;
+                    `Tariffa: ${formatEuro(tariffaFinale)}/ha (Base: ${formatEuro(tariffa.tariffaBase)} × ${formatDecimaleIt(tariffa.coefficiente || 1, 2)})`;
                 document.getElementById('tariffa-info').style.display = 'block';
             } else {
                 scriviTotaliPreventivo(0, 0, 0);
@@ -1821,7 +1822,7 @@ import { getAppInstance, getAuthInstance, getDb, onAuthStateChanged, collection,
     </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

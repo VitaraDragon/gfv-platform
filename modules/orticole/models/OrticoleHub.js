@@ -7,6 +7,7 @@
  */
 
 import { etichettaTerrenoStorico, isTerrenoArchiviato } from '../../../shared/js/terreno-archivio.js';
+import { formatHaIt } from '../../../shared/js/formato-quantita.js';
 import { defaultCampagnaLabel, normalizeCampagnaKey } from './OrticolaCampagna.js';
 import { dataIsoLavorazione, isLavorazioneDiFilare } from './OrticolaLavorazione.js';
 import { isRaccoltaDiVigneto, resaQliHa } from './OrticolaRaccolta.js';
@@ -204,6 +205,6 @@ export function testoPanoramicaHub(panoramica) {
     : `${p.campagneAperte || 0} campagne aperte`;
   const semine = p.semine === 1 ? '1 semina' : `${p.semine || 0} semine`;
   const raccolte = p.raccolte === 1 ? '1 raccolta' : `${p.raccolte || 0} raccolte`;
-  const ha = Number(p.ettari || 0).toFixed(2);
+  const ha = formatHaIt(p.ettari || 0);
   return `Hub Orticole, campagna ${p.campagna || ''}: ${campagne}, ${ha} ha, ${semine}, ${raccolte}.`;
 }

@@ -143,7 +143,7 @@ function formattaGiornoBreve(value) {
  */
 export function messaggioOreFuoriFinestra(completatoIl) {
     const quando = formattaGiornoBreve(completatoIl);
-    return `Il lavoro è stato completato il ${quando}: le ore si possono segnare fino a ${FINESTRA_ORE_IN_RITARDO_GIORNI} giorni dopo il completamento e per i giorni lavorati. Chiedi al caposquadra o al manager.`;
+    return `Il lavoro è stato completato il ${quando}: le ore si possono segnare fino a ${FINESTRA_ORE_IN_RITARDO_GIORNI} giorni dopo il completamento e per i giorni lavorati. Chiedi al caposquadra o al titolare.`;
 }
 
 /**
@@ -189,7 +189,7 @@ export function lavoroSelezionabilePerOre({ lavoro, ruolo, oggi = new Date(), gi
         const quandoCompletato = dataCompletamentoLavoro(lavoro);
         const completato = mezzanotteLocale(quandoCompletato);
         if (!completato) {
-            return esito(false, 'Manca la data di completamento: non si possono segnare ore. Chiedi al caposquadra o al manager.');
+            return esito(false, 'Manca la data di completamento: non si possono segnare ore. Chiedi al caposquadra o al titolare.');
         }
         const oggiMezzo = mezzanotteLocale(oggi) || mezzanotteLocale(new Date());
         const giorniDaCompletamento = differenzaGiorni(oggiMezzo, completato);
@@ -213,7 +213,7 @@ export function lavoroSelezionabilePerOre({ lavoro, ruolo, oggi = new Date(), gi
         if (lavoro.dataInizio != null && lavoro.dataInizio !== '') {
             const inizio = mezzanotteLocale(lavoro.dataInizio);
             if (!inizio) {
-                return esito(false, 'La data di inizio del lavoro non è valida: non si possono segnare ore. Chiedi al caposquadra o al manager.');
+                return esito(false, 'La data di inizio del lavoro non è valida: non si possono segnare ore. Chiedi al caposquadra o al titolare.');
             }
             if (differenzaGiorni(giornoOre, inizio) < 0) {
                 return esito(false, `Puoi segnare le ore solo dal ${formattaGiornoBreve(lavoro.dataInizio)}, data di inizio del lavoro.`);
@@ -222,9 +222,42 @@ export function lavoroSelezionabilePerOre({ lavoro, ruolo, oggi = new Date(), gi
         return esito(true);
     }
 
+    const giornoRichiestoAperto = !(giorno == null || (typeof giorno === 'string' && giorno.trim() === ''));
+    if (giornoRichiestoAperto) {
+        const controlloGiorno = esitoGiornoOreRispettoInizio(lavoro, giorno, oggi);
+        if (!controlloGiorno.ok) return controlloGiorno;
+    }
+
     if (typeof delegaDropdownSegnaOre !== 'function') {
         return esito(false, 'Questo lavoro non è selezionabile per le ore.');
     }
     const ok = !!delegaDropdownSegnaOre(lavoro, oggi);
     return esito(ok);
+}
+
+/**
+ * Giorno delle ore: non futuro e non prima della data di inizio.
+ * Senza dataInizio (lavori vecchi) non blocca.
+ * @param {object} lavoro
+ * @param {*} giorno
+ * @param {Date} oggi
+ * @returns {{ ok: boolean, motivo: string }}
+ */
+export function esitoGiornoOreRispettoInizio(lavoro, giorno, oggi = new Date()) {
+    const giornoOre = mezzanotteLocale(giorno);
+    if (!giornoOre) return esito(false, 'Inserisci una data valida.');
+    const oggiMezzo = mezzanotteLocale(oggi) || mezzanotteLocale(new Date());
+    if (differenzaGiorni(giornoOre, oggiMezzo) > 0) {
+        return esito(false, 'Non puoi segnare ore per un giorno futuro.');
+    }
+    if (lavoro && lavoro.dataInizio != null && lavoro.dataInizio !== '') {
+        const inizio = mezzanotteLocale(lavoro.dataInizio);
+        if (!inizio) {
+            return esito(false, 'La data di inizio del lavoro non è valida: non si possono segnare ore. Chiedi al caposquadra o al titolare.');
+        }
+        if (differenzaGiorni(giornoOre, inizio) < 0) {
+            return esito(false, `Puoi segnare le ore solo dal ${formattaGiornoBreve(lavoro.dataInizio)}, data di inizio del lavoro.`);
+        }
+    }
+    return esito(true);
 }

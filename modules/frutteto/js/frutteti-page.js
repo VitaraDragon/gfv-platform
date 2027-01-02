@@ -9,6 +9,7 @@ import { resolvePath, getBasePath } from '../../../core/js/gfv-path.js';
 import { resolveEffectiveModules } from '../../../core/utils/module-access-resolver.js';
 import { richiediModulo } from '../../../core/js/module-page-guard.js';
 import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
+import { formattaEttariIt, formatEuroIt, formatDecimaleIt } from '../../../shared/js/formato-quantita.js';
 
 try {
     await window.GFVStandaloneReady;
@@ -445,11 +446,11 @@ function renderFrutteti() {
                 <td><strong>${f.specie || '-'}</strong></td>
                 <td><strong>${f.varieta || '-'}</strong></td>
                 <td>${getTerrenoNome(f.terrenoId)}</td>
-                <td>${f.superficieEttari ? f.superficieEttari.toFixed(2) : '-'}</td>
+                <td>${f.superficieEttari ? formattaEttariIt(f.superficieEttari) : '-'}</td>
                 <td>${f.annataImpianto || '-'}</td>
-                <td>${f.produzioneTotaleAnno ? f.produzioneTotaleAnno.toFixed(2) : '0.00'}</td>
-                <td>${resaKgHa ? resaKgHa.toFixed(2) : '-'}</td>
-                <td>${f.costoTotaleAnno ? f.costoTotaleAnno.toFixed(2) : '0.00'}</td>
+                <td>${f.produzioneTotaleAnno ? formatDecimaleIt(f.produzioneTotaleAnno, 2) : '0,00'}</td>
+                <td>${resaKgHa ? formatDecimaleIt(resaKgHa, 2) : '-'}</td>
+                <td>${f.costoTotaleAnno ? formatEuroIt(f.costoTotaleAnno) : '0,00'}</td>
                 <td>
                     <span class="badge ${getStatoBadgeClass(f.statoImpianto)}">
                         ${getStatoLabel(f.statoImpianto)}

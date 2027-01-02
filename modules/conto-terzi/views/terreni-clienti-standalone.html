@@ -484,7 +484,7 @@
             </div>
             <div class="header-actions">
                 <button class="btn btn-primary" onclick="openTerrenoModal()" id="btn-nuovo-terreno" disabled>➕ Nuovo Terreno</button>
-                <a href="conto-terzi-home-standalone.html" class="btn btn-secondary">← Dashboard</a>
+                <a href="conto-terzi-home-standalone.html" class="btn btn-secondary">← Home</a>
             </div>
         </div>
 
@@ -646,7 +646,7 @@
                             <button type="button" class="btn btn-secondary" id="btn-undo-vertex" hidden disabled onclick="undoLastVertex()" title="Toglie l’ultimo punto">↩️ Togli ultimo</button>
                             <button type="button" class="btn btn-danger" onclick="clearPolygon()">🗑️ Cancella</button>
                             <p class="map-gps-hint" id="map-gps-hint">
-                                <strong>Traccia:</strong> tocca gli angoli. Vicino al primo punto (pallino bianco), o un <strong>doppio tap</strong>, chiude il perimetro. I campi già salvati di questo cliente restano visibili in chiaro: il vertice si <strong>aggancia</strong> se sei sul loro bordo.
+                                <strong>Traccia:</strong> tocca gli angoli. Vicino al primo punto (pallino bianco), o un <strong>doppio tocco</strong>, chiude il perimetro. I campi già salvati di questo cliente restano visibili in chiaro: il vertice si <strong>aggancia</strong> se sei sul loro bordo.
                             </p>
                         </div>
                         <div id="map"></div>
@@ -800,6 +800,7 @@
     <script type="module">
         import { richiediModulo } from '../../../core/js/module-page-guard.js';
         import { formatEuro, formatEttari } from '../../../shared/js/formato-importi.js';
+        import { formatDecimaleIt } from '../../../shared/js/formato-quantita.js';
 import { getAppInstance, getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, doc, getDoc, addDoc, updateDoc, deleteDoc, setDoc, query, where, orderBy, serverTimestamp } from '../../../core/services/firebase-service.js';
         import { escapeHtml, showAlert } from '../../../core/js/gfv-page-utils.js';
         import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
@@ -1419,7 +1420,7 @@ import { getAppInstance, getAuthInstance, getDb, onAuthStateChanged, collection,
                         viewMap = new google.maps.Map(mapContainer, {
                             zoom: 15,
                             center: bounds.getCenter(),
-                            mapTypeId: google.maps.MapTypeId.SATELLITE
+                            mapTypeId: google.maps.MapTypeId?.SATELLITE || 'satellite'
                         });
                         viewMapPolygon = new google.maps.Polygon({
                             paths: coords,
@@ -1603,7 +1604,7 @@ import { getAppInstance, getAuthInstance, getDb, onAuthStateChanged, collection,
                             <td>${escapeHtml(dataFormattata)}</td>
                             <td>${escapeHtml(a.tipoLavoro || '-')}</td>
                             <td>${escapeHtml(a.coltura || '-')}</td>
-                            <td>${ore.toFixed(2)}</td>
+                            <td>${formatDecimaleIt(ore, 2)}</td>
                             <td>${spesaStr}</td>
                             <td>${escapeHtml((a.note || '').slice(0, 50))}${(a.note || '').length > 50 ? '…' : ''}</td>
                         </tr>`);
@@ -2374,13 +2375,22 @@ import { getAppInstance, getAuthInstance, getDb, onAuthStateChanged, collection,
                     const script = document.createElement('script');
                     script.async = true;
                     script.defer = true;
-                    script.src = `https://maps.googleapis.com/maps/api/js?key=${window.GOOGLE_MAPS_API_KEY}&libraries=geometry&loading=async&callback=initGoogleMapsCallback`;
+                    script.src = `https://maps.googleapis.com/maps/api/js?key=${window.GOOGLE_MAPS_API_KEY}&libraries=geometry&loading=async&language=it&region=IT&callback=initGoogleMapsCallback`;
                     document.head.appendChild(script);
                     
                     window.initGoogleMapsCallback = function() {
-                        console.log('✅ Google Maps initialized');
-                        window.googleMapsReady = true;
-                        resolve();
+                        import('../../../shared/js/google-maps-ready.js').then(function(mod) {
+                            return mod.ensureGoogleMapsReady({ libraries: ['maps', 'geometry'], timeoutMs: 15000 });
+                        }).then(function() {
+                            console.log('✅ Google Maps initialized');
+                            window.googleMapsReady = true;
+                            resolve();
+                        }).catch(function() {
+                            if (typeof google !== 'undefined' && google.maps && google.maps.Map && google.maps.MapTypeId) {
+                                window.googleMapsReady = true;
+                            }
+                            resolve();
+                        });
                     };
                     
                     script.onerror = () => {
@@ -2458,7 +2468,7 @@ import { getAppInstance, getAuthInstance, getDb, onAuthStateChanged, collection,
                 podereMap = new google.maps.Map(document.getElementById('podere-map'), {
                     zoom: 15,
                     center: defaultCenter,
-                    mapTypeId: google.maps.MapTypeId.ROADMAP
+                    mapTypeId: google.maps.MapTypeId?.ROADMAP || 'roadmap'
                 });
 
                 // Click listener per posizionare marker
@@ -2608,7 +2618,7 @@ import { getAppInstance, getAuthInstance, getDb, onAuthStateChanged, collection,
     </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

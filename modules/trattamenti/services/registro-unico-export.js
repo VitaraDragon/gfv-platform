@@ -6,10 +6,10 @@
  * @module modules/trattamenti/services/registro-unico-export
  */
 
-import { dataExportRegistro, numeroExportRegistro } from '../../../shared/js/registro-trattamenti.js';
+import { dataExportRegistro, eRigaConcimazioneRegistro, numeroExportRegistro } from '../../../shared/js/registro-trattamenti.js';
 import { etichettaOperatoreExport } from '../../../shared/js/registro-operatore.js';
 import { testoAttribuzioneOpenData } from '../../../shared/js/registro-trattamenti-fonte.js';
-import { eRecordFertilizzante } from './registro-unico.js';
+import { pulisciNoteDaIdTecnici } from '../../../shared/js/note-agricole.js';
 
 export const NOTA_EXPORT_PRIVATO = 'Registro privato. GFV non invia nulla al SIAN.';
 
@@ -47,7 +47,8 @@ export const COLONNE_EXPORT_REGISTRO_UE = Object.freeze([
   { id: 'patentino', etichetta: 'Patentino' },
   { id: 'macchina', etichetta: 'Macchina' },
   { id: 'controlloFunzionale', etichetta: 'Controllo funzionale' },
-  { id: 'giorniCarenza', etichetta: 'Giorni di carenza' }
+  { id: 'giorniCarenza', etichetta: 'Giorni di carenza' },
+  { id: 'note', etichetta: 'Note' }
 ]);
 
 const CHIAVI_BASE = COLONNE_EXPORT_BASE.map((colonna) => colonna.id);
@@ -134,25 +135,12 @@ function superficieExport(value) {
 
 /**
  * Concimazione o fertilizzante: fuori da entrambi gli export.
+ * Stessa regola di `eRigaConcimazioneRegistro`: tipoRiga, fertilizzante, catalogo, tipoLavoro vero.
  * @param {object|null|undefined} riga
  * @returns {boolean}
  */
 export function eRigaConcimazioneExport(riga) {
-  if (!riga || typeof riga !== 'object') return true;
-  if (eRecordFertilizzante(riga)) return true;
-  const annidato = riga.trattamento;
-  if (annidato && eRecordFertilizzante(annidato)) return true;
-  const campi = [
-    riga.tipoTrattamento,
-    riga.categoria,
-    riga.tipoLavoro,
-    annidato && annidato.tipoTrattamento,
-    annidato && annidato.categoria
-  ];
-  return campi.some((value) => {
-    const t = testo(value).toLowerCase();
-    return t === 'concimazione' || t === 'fertilizzante';
-  });
+  return eRigaConcimazioneRegistro(riga);
 }
 
 function scheda(riga) {
@@ -176,7 +164,7 @@ function campiBaseDi(riga) {
       t && t.prodottiUsatiTesto
     ),
     macchina: primoTesto(t && t.macchinaNome, riga.macchinaNome),
-    note: primoTesto(t && t.note, riga.note)
+    note: pulisciNoteDaIdTecnici(primoTesto(t && t.note, riga.note))
   };
 }
 
@@ -189,7 +177,7 @@ function rigaBase(campi, nomiOperatori) {
     operatore: etichettaOperatoreExport(campi.operatore, nomiOperatori),
     prodottiUsati: campi.prodottiUsati || '',
     macchina: campi.macchina || '',
-    note: campi.note || ''
+    note: pulisciNoteDaIdTecnici(campi.note || '')
   };
 }
 
@@ -276,7 +264,7 @@ function rigaRegistro(riga, prodotto, nomiOperatori) {
     numeroRegistrazione: conScheda ? numeroRegistrazioneDi(prodotto) : '',
     data: dataExportRegistro(riga.data),
     ora: testo(extra.oraTrattamento),
-    appezzamento: testo(extra.parcella),
+    appezzamento: primoTesto(extra.parcella, riga.terreno, riga.terrenoNome),
     coltura: testo(riga.coltura),
     codiceColtura: testo(extra.codiceColturaEppo),
     bbch: testo(extra.stadioFenologicoBbch),
@@ -284,14 +272,20 @@ function rigaRegistro(riga, prodotto, nomiOperatori) {
     doseHa: dose,
     quantitaTotale: quantita,
     unita: conScheda ? unitaDi(prodotto) : '',
-    avversita: conScheda ? testo(prodotto.avversita) : '',
+    avversita: primoTesto(
+      prodotto && prodotto.avversita,
+      prodotto && prodotto.avversitaPianificata,
+      riga && riga.avversita,
+      riga && riga.avversitaPianificata
+    ),
     operatore: etichettaOperatoreExport(riga.operatore, nomiOperatori),
     patentino: patentinoDi(riga),
     macchina: testo(riga.macchinaNome),
-    controlloFunzionale: testo(extra.dataControlloFunzionale),
+    controlloFunzionale: dataExportRegistro(extra.dataControlloFunzionale) || testo(extra.dataControlloFunzionale),
     giorniCarenza: conScheda
       ? carenzaValida(prodotto.giorniCarenzaConfermata != null ? prodotto.giorniCarenzaConfermata : riga.giorniCarenza)
-      : ''
+      : '',
+    note: pulisciNoteDaIdTecnici(testo(riga.note))
   };
 }
 

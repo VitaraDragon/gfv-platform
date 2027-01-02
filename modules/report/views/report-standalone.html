@@ -205,7 +205,7 @@
       </div>
       <div class="nav-row">
         <a class="btn" id="link-dashboard" href="./report-dashboard-standalone.html">← Tutti i report</a>
-        <a class="btn" href="../../../core/dashboard-standalone.html">Dashboard principale</a>
+        <a class="btn" href="../../../core/dashboard-standalone.html">Home</a>
         <button type="button" class="btn btn-accent" id="btn-export" disabled>Esporta Excel</button>
       </div>
     </div>
@@ -324,6 +324,7 @@
     import { hasReportModuleAccess } from '../services/report-service.js';
     import { canAccessStrategicReports } from '../js/report-access.js';
     import { formatRangeIt } from '../js/report-time-range.js';
+    import { formatDecimaleIt } from '../../../shared/js/formato-quantita.js';
     import {
       periodoBounds,
       periodoSerie
@@ -341,6 +342,7 @@
     } from '../services/report-vigneto-service.js';
     import { setReportExportEnabled } from '../js/report-export-gate.js';
     import { readReportChartColors, chartColorsForItems } from '../js/report-chart-colors.js';
+    import { bannerAvvisiTerreni } from '../js/banner-avvisi-terreni.js';
 
     const LOG = '[report-vigneto]';
     const COLORS = readReportChartColors();
@@ -451,7 +453,7 @@
       const d = Number(delta).toLocaleString('it-IT', { maximumFractionDigits: 2 });
       const sign = Number(delta) > 0 ? '+' : '';
       if (deltaPct == null) return sign + d;
-      return sign + d + ' (' + (Number(deltaPct) > 0 ? '+' : '') + Number(deltaPct).toFixed(1) + '%)';
+      return sign + d + ' (' + (Number(deltaPct) > 0 ? '+' : '') + formatDecimaleIt(deltaPct, 1) + '%)';
     }
 
     function destroyCharts() {
@@ -791,11 +793,10 @@
 
     function renderTables(data) {
       const rows = sortRows(data.byVigneto || [], sortState.key, sortState.dir);
-      const avvisi = (data.byVigneto || []).filter((r) => r.avvisoSenzaVendite);
+      const bannerTesto = bannerAvvisiTerreni(data.byVigneto || [], { unitaPlurale: 'vigneti' });
       let banner = '';
-      if (avvisi.length) {
-        banner = `<div class="alert alert-warn" role="status">${escapeHtml(avvisi[0].avvisoSenzaVendite)}
-          ${avvisi.length > 1 ? ' (' + avvisi.length + ' vigneti)' : ''}</div>`;
+      if (bannerTesto) {
+        banner = `<div class="alert alert-warn" role="status">${escapeHtml(bannerTesto)}</div>`;
       }
       if (!rows.length) {
         tablesHost.innerHTML = banner + '<div class="alert alert-info">Nessun vigneto o dati nel periodo.</div>';
@@ -919,7 +920,13 @@
           economiciCorrente,
           economiciPrecedente: null,
           hasParco: ctx.hasParco,
-          vignetoFilterId: selVigneto.value || null
+          vignetoFilterId: selVigneto.value || null,
+          terreni: (economiciCorrente.rows || []).map((r) => ({
+            id: r.terrenoId,
+            nome: r.terrenoNome,
+            coltura: r.coltura,
+            famigliaColtura: r.famigliaColtura
+          })).filter((t) => t.id)
         }));
         render(report);
 
@@ -942,7 +949,13 @@
             economiciCorrente,
             economiciPrecedente,
             hasParco: ctx.hasParco,
-            vignetoFilterId: selVigneto.value || null
+            vignetoFilterId: selVigneto.value || null,
+            terreni: ((economiciPrecedente && economiciPrecedente.rows) || economiciCorrente.rows || []).map((r) => ({
+              id: r.terrenoId,
+              nome: r.terrenoNome,
+              coltura: r.coltura,
+              famigliaColtura: r.famigliaColtura
+            })).filter((t) => t.id)
           }));
           render(report);
           prevLoading.classList.add('hidden');
@@ -1071,7 +1084,7 @@
         return;
       }
       if (!canAccessStrategicReports(userData)) {
-        showGate('Questa area è riservata a Manager e Amministratore.');
+        showGate('Questa area è riservata al Titolare e all’Amministratore.');
         return;
       }
 
@@ -1083,7 +1096,7 @@
 
   </script>
   <script type="module">
-    import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+    import { registraServiceWorker } from '../../../core/js/app-update.js';
     const swPath = window.location.pathname.includes('/gfv-platform/')
       ? '/gfv-platform/service-worker.js'
       : '../../../service-worker.js';

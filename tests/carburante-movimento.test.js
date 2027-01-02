@@ -144,10 +144,10 @@ describe('dashboard sottopagine carburante', () => {
   it('con categoria carburante torna all’hub, altrimenti al magazzino', () => {
     expect(dashboardLinkForCategoria('carburante')).toEqual({
       href: 'carburante-home-standalone.html',
-      label: '← Dashboard carburante',
+      label: '← Carburante',
     });
     expect(dashboardLinkForCategoria('').href).toBe('magazzino-home-standalone.html');
-    expect(dashboardLinkForCategoria('fitofarmaco').label).toBe('← Dashboard');
+    expect(dashboardLinkForCategoria('fitofarmaco').label).toBe('← Home');
   });
 
   it('il link in pagina usa le stesse stringhe e sta sulle sottopagine', () => {

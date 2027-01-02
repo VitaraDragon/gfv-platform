@@ -6,6 +6,7 @@
  */
 
 import { showAlert } from '../../../core/js/gfv-page-utils.js';
+import { formatEuroIt, formatDecimaleIt } from '../../../shared/js/formato-quantita.js';
 import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
 import { resolveEffectiveModules } from '../../../core/utils/module-access-resolver.js';
 import { richiediModulo } from '../../../core/js/module-page-guard.js';
@@ -594,7 +595,7 @@ function updateChartProduzioneTempo(data) {
                     beginAtZero: true,
                     ticks: {
                         callback: function(value) {
-                            return value.toFixed(0) + ' Qli';
+                            return formatDecimaleIt(value, 0) + ' Qli';
                         }
                     }
                 }
@@ -659,7 +660,7 @@ function updateChartResaVarieta(data) {
                     beginAtZero: true,
                     ticks: {
                         callback: function(value) {
-                            return value.toFixed(1) + ' q.li/ha';
+                            return formatDecimaleIt(value, 1) + ' q.li/ha';
                         }
                     }
                 }
@@ -717,7 +718,7 @@ function updateChartProduzioneMensile(serie) {
                     beginAtZero: true,
                     ticks: {
                         callback: function(value) {
-                            return value.toFixed(0) + ' Qli';
+                            return formatDecimaleIt(value, 0) + ' Qli';
                         }
                     }
                 }
@@ -778,7 +779,7 @@ function updateChartGradazione(data) {
                     beginAtZero: false,
                     ticks: {
                         callback: function(value) {
-                            return value.toFixed(1) + ' °Brix';
+                            return formatDecimaleIt(value, 1) + ' °Brix';
                         }
                     }
                 }
@@ -839,7 +840,7 @@ function updateChartAcidita(data) {
                     beginAtZero: false,
                     ticks: {
                         callback: function(value) {
-                            return value.toFixed(2) + ' g/L';
+                            return formatDecimaleIt(value, 2) + ' g/L';
                         }
                     }
                 }
@@ -900,7 +901,7 @@ function updateChartPH(data) {
                     beginAtZero: false,
                     ticks: {
                         callback: function(value) {
-                            return value.toFixed(2);
+                            return formatDecimaleIt(value, 2);
                         }
                     }
                 }
@@ -1014,7 +1015,7 @@ function updateChartCostiTempo(data) {
                     beginAtZero: true,
                     ticks: {
                         callback: function(value) {
-                            return '€' + value.toFixed(0);
+                            return '€' + formatDecimaleIt(value, 0);
                         }
                     }
                 }
@@ -1082,7 +1083,7 @@ function updateChartSpeseCategoria(stats) {
                 tooltip: {
                     callbacks: {
                         label: function(context) {
-                            return context.label + ': €' + context.parsed.toFixed(2);
+                            return context.label + ': €' + formatEuroIt(context.parsed);
                         }
                     }
                 }
@@ -1147,7 +1148,7 @@ function updateChartSpeseMensili(serie) {
                     beginAtZero: true,
                     ticks: {
                         callback: function(value) {
-                            return '€' + value.toFixed(0);
+                            return '€' + formatDecimaleIt(value, 0);
                         }
                     }
                 }

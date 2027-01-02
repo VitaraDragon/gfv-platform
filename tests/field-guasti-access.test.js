@@ -49,7 +49,7 @@ describe('segnalazione guasti — profilo campo', () => {
     });
 
     it('capo dal desktop torna in dashboard', () => {
-        expect(etichettaRitornoSegnalazioneGuasti(['caposquadra'])).toBe('← Dashboard');
+        expect(etichettaRitornoSegnalazioneGuasti(['caposquadra'])).toBe('← Home');
         expect(hrefRitornoSegnalazioneGuasti(['caposquadra'])).toMatch(/dashboard-standalone\.html/);
     });
 
@@ -60,13 +60,13 @@ describe('segnalazione guasti — profilo campo', () => {
     });
 
     it('manager con from=field torna in dashboard', () => {
-        expect(etichettaRitornoSegnalazioneGuasti(['manager', 'caposquadra'], null, 'field')).toBe('← Dashboard');
+        expect(etichettaRitornoSegnalazioneGuasti(['manager', 'caposquadra'], null, 'field')).toBe('← Home');
         expect(hrefRitornoSegnalazioneGuasti(['manager', 'operaio'], null, 'field')).toMatch(/dashboard-standalone\.html/);
         expect(hrefRitornoSegnalazioneGuasti(['amministratore', 'caposquadra'], null, 'mobile')).toMatch(/dashboard-standalone\.html/);
     });
 
     it('operaio da desktop torna in dashboard', () => {
-        expect(etichettaRitornoSegnalazioneGuasti(['operaio'])).toBe('← Dashboard');
+        expect(etichettaRitornoSegnalazioneGuasti(['operaio'])).toBe('← Home');
         expect(hrefRitornoSegnalazioneGuasti(['operaio'], null, '')).toMatch(/dashboard-standalone\.html/);
     });
 
@@ -149,6 +149,18 @@ describe('esitoSegnalazioneGuasto', () => {
         expect(esito).toEqual({ chiudi: true, successo: true, avvisi: [], info: [], errore: null });
     });
 
+    it('sospensione lavoro fallita: avviso chiaro, segnalazione comunque salvata', () => {
+        const esito = esitoSegnalazioneGuasto({
+            scritturaPrincipaleOk: true,
+            secondarie: [{ nome: 'lavoro', ok: false, errore: 'Missing or insufficient permissions' }],
+        });
+        expect(esito.chiudi).toBe(true);
+        expect(esito.successo).toBe(true);
+        expect(esito.avvisi).toEqual([
+            'La segnalazione è salvata, ma non sono riuscito a sospendere il lavoro collegato. Avvisa il caposquadra o il titolare.',
+        ]);
+    });
+
     it('sospensione non tentata: info, senza avviso di errore', () => {
         const esito = esitoSegnalazioneGuasto({
             scritturaPrincipaleOk: true,
@@ -159,7 +171,7 @@ describe('esitoSegnalazioneGuasto', () => {
         expect(esito.avvisi).toEqual([]);
         expect(esito.info).toEqual(['sospensione-non-tentata']);
         const banner = testoConfermaSegnalazione({ dalCampo: true, haAvvisi: false, info: esito.info });
-        expect(banner.dettaglio).toBe('Segnalazione inviata. Il lavoro lo sospende il caposquadra o il manager.');
+        expect(banner.dettaglio).toBe('Segnalazione inviata. Il lavoro lo sospende il caposquadra o il titolare.');
         expect(banner.dettaglio).not.toMatch(/Non ho potuto aggiornare/);
         expect(banner.tornaAutomatico).toBe(false);
         expect(banner.mostraTornaWorkspace).toBe(false);
@@ -361,11 +373,11 @@ describe('menu campo', () => {
         });
         expect(ritornoValidazioneOre({ ruoli: ['operaio'] }).etichetta).toBe('← Campo');
         expect(ritornoValidazioneOre({ da: 'field', ruoli: ['manager', 'caposquadra'] })).toEqual({
-            etichetta: '← Dashboard',
+            etichetta: '← Home',
             href: '../dashboard-standalone.html',
         });
         expect(ritornoValidazioneOre({ ruoli: ['manager'] })).toEqual({
-            etichetta: '← Dashboard',
+            etichetta: '← Home',
             href: '../dashboard-standalone.html',
         });
         expect(ritornoValidazioneOre({ da: 'field', ruoli: ['manager'] }).href).toBe('../dashboard-standalone.html');
@@ -383,7 +395,7 @@ describe('menu campo', () => {
             href: '../mobile/field-workspace-standalone.html',
         });
         expect(ritornoValidazioneOre({ ruoloSingolo: 'caposquadra' }).etichetta).toBe('← Campo');
-        expect(ritornoValidazioneOre({ da: 'field', ruoli: ['amministratore', 'caposquadra'] }).etichetta).toBe('← Dashboard');
+        expect(ritornoValidazioneOre({ da: 'field', ruoli: ['amministratore', 'caposquadra'] }).etichetta).toBe('← Home');
     });
 
     it('menuCampoAbilitato', () => {

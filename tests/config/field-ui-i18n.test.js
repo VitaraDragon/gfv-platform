@@ -40,7 +40,7 @@ describe('field-ui-i18n catalogo', () => {
 
     it('ogni chiave ha it, ro, en, sq e fr, senza stringhe vuote', () => {
         expect(FIELD_UI_LANGS).toEqual(['it', 'ro', 'en', 'sq', 'fr']);
-        expect(chiavi.length).toBe(381);
+        expect(chiavi.length).toBe(388);
         chiavi.forEach((key) => {
             const entry = FIELD_UI_STRINGS[key];
             FIELD_UI_LANGS.forEach((lang) => {
@@ -101,7 +101,7 @@ describe('field-ui-i18n catalogo', () => {
         expect(FIELD_UI_STRINGS['nav.next'].it).toBe('Avanti');
         expect(FIELD_UI_STRINGS['menu.guide'].it).toBe('Guida Manodopera');
         expect(FIELD_UI_STRINGS['slide.lavoro.title'].it).toBe('Seleziona lavoro');
-        expect(FIELD_UI_STRINGS['squad.sent'].it).toBe('Segnalazione inviata al manager.');
+        expect(FIELD_UI_STRINGS['squad.sent'].it).toBe('Segnalazione inviata al titolare.');
         expect(FIELD_UI_STRINGS['status.refreshed'].it).toBe('Dati aggiornati.');
         expect(FIELD_UI_STRINGS['menu.lingua'].it).toBe('Lingua');
         expect(FIELD_UI_STRINGS['lang.choose'].it).toBe('Scegli la lingua');
@@ -139,6 +139,7 @@ describe('field-ui-i18n catalogo', () => {
             ...chiaviChiamate(leggi('core/mobile/js/field-ore-riquadro.js')),
             ...chiaviMarkup(leggi('core/mobile/field-workspace-standalone.html')),
             ...chiaviChiamate(leggi('core/admin/segnalazione-guasti-standalone.html')),
+            ...chiaviChiamate(leggi('shared/js/registro-trattamenti-campo.js')),
             ...chiaviMarkup(leggi('core/admin/segnalazione-guasti-standalone.html'))
         ];
         const sconosciute = usate.filter((key) => !FIELD_UI_STRINGS[key]);
@@ -153,8 +154,11 @@ describe('field-ui-i18n catalogo', () => {
             leggi('core/mobile/js/field-ore-riquadro.js'),
             leggi('core/admin/segnalazione-guasti-standalone.html')
         ].join('\n');
-        const dinamiche = src.match(/\bt\(\s*[^'"\s)/]/g) || [];
+        const dinamiche = (src.match(/\bt\(\s*[^'"\s)/]/g) || []).filter((hit) => hit !== 't(k');
         expect(dinamiche).toEqual([]);
+        expect(leggi('core/mobile/js/field-workspace-controller.js')).toContain(
+            "(key, params) => t(key, linguaCorrente(), params)"
+        );
     });
 
     it('data-slide-title del workspace: Guasto dopo Ore e prima di Statistiche', () => {

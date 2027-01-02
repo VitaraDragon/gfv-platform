@@ -37,6 +37,10 @@ import {
 } from './registro-trattamenti-etichetta.js';
 import { categoriaColturaPerRicercaProdotti } from './coltura-terreno.js';
 import { moduloTrattamentiAttivoNota } from './modulo-trattamenti-gate.js';
+import { formattaQuantitaIt } from './formato-quantita.js';
+import { superficieComeScarico } from './quantita-come-scarico.js';
+import { capacitaBotteHlDaFonte, concentrazioneMiscela } from './carico-botte.js';
+import { htmlRiepilogoMiscela, scriviRiepilogoMiscelaNelNodo, testoRiepilogoMiscela } from './riepilogo-miscela.js';
 
 function esc(value) {
   return String(value == null ? '' : value)
@@ -71,6 +75,7 @@ export const ID_FORM_MISCELA_LAVORO = Object.freeze({
   doseHa: 'lavoro-miscela-dose-ha',
   acquaHa: 'lavoro-acqua-hl-ha',
   acquaTot: 'lavoro-acqua-hl-tot',
+  capacitaBotte: 'lavoro-capacita-botte-hl',
   tbody: 'tbody-miscela-lavoro',
   btnAggiungi: 'btn-miscela-aggiungi',
   btnLeggiScheda: 'btn-leggi-scheda-miscela',
@@ -112,6 +117,7 @@ export const ID_FORM_MISCELA_ATTIVITA = Object.freeze({
   doseHa: 'attivita-miscela-dose-ha',
   acquaHa: 'attivita-acqua-hl-ha',
   acquaTot: 'attivita-acqua-hl-tot',
+  capacitaBotte: 'attivita-capacita-botte-hl',
   tbody: 'tbody-miscela-attivita',
   btnAggiungi: 'btn-attivita-miscela-aggiungi',
   btnLeggiScheda: 'btn-attivita-leggi-scheda-miscela',
@@ -143,6 +149,30 @@ export function usaFormMiscela(ids) {
 
 export function idsFormMiscelaCorrenti() {
   return idsFormMiscela;
+}
+
+/** Svuota testo e stato visibile degli avvisi di registro del form corrente e del Diario. */
+export function azzeraAvvisoRegistroForm() {
+  const ids = [
+    'lavoro-registro-avviso',
+    'attivita-registro-avviso',
+    idsFormMiscela && idsFormMiscela.registroAvviso
+  ];
+  ids.forEach((id) => {
+    if (!id) return;
+    const el = typeof document !== 'undefined' ? document.getElementById(id) : null;
+    if (!el) return;
+    el.textContent = '';
+    el.hidden = false;
+  });
+}
+
+export function mostraAvvisoRegistroForm(avvisi) {
+  const elId = (idsFormMiscela && idsFormMiscela.registroAvviso) || 'lavoro-registro-avviso';
+  const el = typeof document !== 'undefined' ? document.getElementById(elId) : null;
+  if (!el) return;
+  const testi = Array.isArray(avvisi) ? avvisi.filter(Boolean) : [];
+  el.textContent = testi.join(' ');
 }
 
 export function idMiscela(chiave) {
@@ -214,10 +244,94 @@ const PAROLE_TIPO_TRATTAMENTO = [
   'concia'
 ];
 
+const PAROLE_LAVORO_MECCANICO_FISICO = [
+  'meccanic',
+  'pirodiserbo',
+  'sarchiat',
+  'fresat',
+  'trinciat',
+  'sfalcio'
+];
+
+function testoNomeECategoria(nome, extra) {
+  const n = String(nome || '').toLowerCase();
+  const cat = testoCategoriaLavoro(extra);
+  return (n + ' ' + cat).trim();
+}
+
+/** Concimazione, fertirrigazione, spandimento: anche se il nome dice «meccanica». */
+export function tipoLavoroHaProdottiConcime(nome, extra) {
+  const testo = testoNomeECategoria(nome, extra);
+  if (!testo) return false;
+  return testo.includes('concim')
+    || testo.includes('fertirrig')
+    || testo.includes('letam')
+    || testo.includes('liquam')
+    || (testo.includes('spand') && (testo.includes('letam') || testo.includes('liquam') || testo.includes('concim') || testo.includes('organ')));
+}
+
+/**
+ * Semina o trapianto (anche meccanici). Non usa la sottostringa «semin»,
+ * così «Seminativo» non diventa una semina.
+ * @param {string} [nome]
+ * @param {object|string} [extra]
+ * @returns {boolean}
+ */
+export function tipoLavoroESeminaOTrapianto(nome, extra) {
+  const n = String(nome || '').toLowerCase();
+  if (/\b(semina|semine|trapianto|trapianti)\b/.test(n)) return true;
+  const extraObj = extra && typeof extra === 'object' ? extra : null;
+  const codici = [
+    extraObj && extraObj.categoria,
+    extraObj && extraObj.categoriaId,
+    extraObj && extraObj.sottocategoria,
+    typeof extra === 'string' ? extra : ''
+  ].map((v) => String(v || '').toLowerCase());
+  return codici.some((c) => c === 'semina' || c === 'semina_piantagione' || c.startsWith('semina_piantagione'));
+}
+
+/** Seme facoltativo: stesso flusso semplice per semine e trapianti, anche meccanici. */
+export function tipoLavoroConSeme(nome, extra) {
+  return tipoLavoroESeminaOTrapianto(nome, extra);
+}
+
+/** Sezione prodotti: miscela di trattamento/concime oppure seme facoltativo. */
+export function tipoLavoroMostraProdotti(nome, extra) {
+  return tipoLavoroConMiscela(nome, extra) || tipoLavoroConSeme(nome, extra);
+}
+
+/**
+ * Lavoro meccanico o fisico (diserbo meccanico, sfalcio, sarchiatura…).
+ * Non è un trattamento con miscela, salvo prodotti già inseriti.
+ * Concimazioni e semine meccaniche non sono lavori meccanici «puri».
+ * @param {string} [nome]
+ * @param {object|string} [extra]
+ * @returns {boolean}
+ */
+export function tipoLavoroMeccanicoOFisico(nome, extra) {
+  const n = String(nome || '').toLowerCase();
+  const cat = testoCategoriaLavoro(extra);
+  const testo = (n + ' ' + cat).trim();
+  if (!testo) return false;
+  if (tipoLavoroHaProdottiConcime(nome, extra)) return false;
+  if (tipoLavoroESeminaOTrapianto(nome, extra)) return false;
+  if (!PAROLE_LAVORO_MECCANICO_FISICO.some((p) => testo.includes(p))) return false;
+  // Trattamento fitosanitario con macchina (es. Anticrittogamico Meccanico) resta un trattamento.
+  const eTrattamentoFito = PAROLE_TIPO_TRATTAMENTO.some((p) => {
+    if (p === 'diserbo' || p === 'erbicida') return false;
+    return testo.includes(p);
+  });
+  if (eTrattamentoFito && !testo.includes('diserbo') && !testo.includes('erbicida') && !testo.includes('pirodiserbo')) {
+    return false;
+  }
+  return true;
+}
+
 /** Vera se il tipo di lavoro è un trattamento fitosanitario (anche senza la parola «trattamento»). */
 export function tipoLavoroETrattamento(nome) {
   const n = String(nome || '').toLowerCase();
   if (!n) return false;
+  if (tipoLavoroMeccanicoOFisico(n)) return false;
   return PAROLE_TIPO_TRATTAMENTO.some((p) => n.includes(p));
 }
 
@@ -226,6 +340,66 @@ export function tipoLavoroEConcimazione(nome) {
   const n = String(nome || '').toLowerCase();
   if (!n) return false;
   return n.includes('concim');
+}
+
+const PAROLE_TIPO_CON_PRODOTTI = [
+  'concim',
+  'fertirrig',
+  'spand',
+  'letam',
+  'liquam'
+];
+
+const CATEGORIE_CON_PRODOTTI = new Set([
+  'trattamenti',
+  'concimazione',
+  'diserbo'
+]);
+
+function testoCategoriaLavoro(extra) {
+  if (extra == null) return '';
+  if (typeof extra === 'string') return extra;
+  if (typeof extra !== 'object') return '';
+  return [
+    extra.categoria,
+    extra.categoriaId,
+    extra.categoriaRegistro,
+    extra.categoriaNome,
+    extra.categoriaLavoro,
+    extra.categoriaLavoroNome,
+    extra.sottocategoria,
+    extra.sottocategoriaNome
+  ].map((v) => String(v || '').toLowerCase()).join(' ');
+}
+
+function lavoroHaProdottiMiscela(extra) {
+  const prodotti = extra && extra.miscelaPrevista && extra.miscelaPrevista.prodotti;
+  return Array.isArray(prodotti) && prodotti.length > 0;
+}
+
+/**
+ * Trattamento, concimazione, fertirrigazione, spandimento, semina/trapianto
+ * o qualsiasi lavoro/attività con prodotti in miscela (anche tipi creati in azienda).
+ * @param {string} [nome]
+ * @param {object|string} [extra] lavoro/attività, oppure nome categoria
+ * @returns {boolean}
+ */
+export function tipoLavoroConMiscela(nome, extra) {
+  if (lavoroHaProdottiMiscela(extra) || lavoroHaProdottiMiscela(nome)) return true;
+  if (tipoLavoroMeccanicoOFisico(nome, extra)) return false;
+  const n = String(nome || '').toLowerCase();
+  if (n && PAROLE_TIPO_TRATTAMENTO.some((p) => n.includes(p))) return true;
+  if (n && PAROLE_TIPO_CON_PRODOTTI.some((p) => n.includes(p))) return true;
+  const cat = testoCategoriaLavoro(extra);
+  if (cat) {
+    const tokens = cat.split(/[^a-z0-9_]+/).filter(Boolean);
+    for (const chiave of CATEGORIE_CON_PRODOTTI) {
+      if (tokens.includes(chiave) || cat.split(/\s+/).includes(chiave)) return true;
+    }
+    if (PAROLE_TIPO_CON_PRODOTTI.some((p) => cat.includes(p))) return true;
+    if (PAROLE_TIPO_TRATTAMENTO.some((p) => cat.includes(p))) return true;
+  }
+  return false;
 }
 
 /** Chiave per confrontare tipi lavoro: minuscole, senza accenti né spazi. */
@@ -296,6 +470,7 @@ export function aggiornaSezioneMiscelaLavoro(options = {}) {
   // Miscela (modulo acceso): riconoscimento allargato. «Prodotti usati» a modulo spento: solo «trattament».
   const eTrattamentoMiscela = tipoLavoroETrattamento(nome);
   const eConcimazioneMiscela = tipoLavoroEConcimazione(nome);
+  const eSemina = tipoLavoroConSeme(nome);
   const eTrattamentoProdottiUsati = attivo
     ? eTrattamentoMiscela
     : String(nome || '').toLowerCase().includes('trattament');
@@ -303,11 +478,13 @@ export function aggiornaSezioneMiscelaLavoro(options = {}) {
   const lavoroCollegato = options && options.lavoroId != null
     ? !!options.lavoroId
     : !!(formMiscela && formMiscela.dataset.lavoroCollegato);
-  // Concimazione: miscela anche a modulo Trattamenti spento, così il prodotto resta collegato al magazzino.
+  // Concimazione e altri lavori con prodotti: miscela anche a modulo Trattamenti spento.
+  const eLavoroConProdotti = (tipoLavoroConMiscela(nome) || eSemina) && !eTrattamentoMiscela;
   const visibile = !!(section && !lavoroCollegato && (
-    (attivo && eTrattamentoMiscela) || eConcimazioneMiscela
+    (attivo && (eTrattamentoMiscela || tipoLavoroConMiscela(nome) || eSemina)) || eConcimazioneMiscela || eLavoroConProdotti
   ));
   if (section) section.style.display = visibile ? 'block' : 'none';
+  adattaSezioneProdottiPerSemina(section, eSemina && !eTrattamentoMiscela);
   const btnScheda = elMiscela('btnLeggiScheda');
   // Stesso stato già risolto sopra (tenant nelle opzioni, oppure cache della lettura async).
   // Una seconda chiamata senza tenant, a interruttore acceso, nasconderebbe il pulsante.
@@ -355,6 +532,48 @@ export function aggiornaSezioneMiscelaLavoro(options = {}) {
   }
 
   return { visibile, prodottiUsatiVisibile, prodottiUsatiSolaLettura };
+}
+
+/** Semina: solo seme e quantità, senza campi da trattamento. */
+function adattaSezioneProdottiPerSemina(section, eSemina) {
+  if (!section) return;
+  const titolo = section.querySelector('label');
+  if (titolo && !titolo.dataset.etichettaOriginale) {
+    titolo.dataset.etichettaOriginale = titolo.textContent || '';
+  }
+  if (titolo) {
+    titolo.textContent = eSemina
+      ? 'Seme da scaricare (facoltativo)'
+      : (titolo.dataset.etichettaOriginale || titolo.textContent);
+  }
+  const nascondi = (el) => {
+    if (!el) return;
+    el.hidden = !!eSemina;
+    if (el.style) el.style.display = eSemina ? 'none' : '';
+  };
+  section.querySelectorAll('.miscela-campo-avversita, #lavoro-miscela-avversita, #attivita-miscela-avversita').forEach(nascondi);
+  ['acqua-hl-ha', 'acqua-hl-tot', 'capacita-botte-hl'].forEach((suffisso) => {
+    const lavoro = document.getElementById('lavoro-' + suffisso);
+    const diario = document.getElementById('attivita-' + suffisso);
+    [lavoro, diario].forEach((input) => {
+      if (!input) return;
+      const gruppo = input.closest('.form-group') || input.closest('.form-row');
+      nascondi(gruppo);
+    });
+  });
+  const doseLabel = section.querySelector('.miscela-campo-dose label');
+  if (doseLabel) {
+    if (!doseLabel.dataset.etichettaOriginale) doseLabel.dataset.etichettaOriginale = doseLabel.textContent || '';
+    doseLabel.textContent = eSemina ? 'Quantità' : doseLabel.dataset.etichettaOriginale;
+  }
+  const nota = section.querySelector('[id$="miscela-nota"]');
+  if (nota) {
+    nota.textContent = eSemina
+      ? 'Puoi indicare il seme e la quantità, oppure salvare senza seme.'
+      : (nota.dataset.testoOriginale || nota.textContent);
+    if (!eSemina && nota.dataset.testoOriginale) nota.textContent = nota.dataset.testoOriginale;
+    if (!nota.dataset.testoOriginale && !eSemina) nota.dataset.testoOriginale = nota.textContent || '';
+  }
 }
 
 /** La tendina si riempie solo a sezione visibile e select abilitata (modulo Magazzino). */
@@ -418,15 +637,18 @@ export async function caricaProdottiMiscelaNelForm({ getProdotti, specie } = {})
   }
 }
 
-function avversitaDalCampo(select, nodoFallback) {
-  const valore = select && select.value ? String(select.value).trim() : '';
+function avversitaDalCampo(campo, nodoFallback) {
+  const valore = campo && campo.value ? String(campo.value).trim() : '';
   if (valore) return valore;
-  const nodo = nodoFallback || select;
+  const nodo = nodoFallback || campo;
   const salvata = nodo && nodo.getAttribute ? String(nodo.getAttribute('data-avversita') || '').trim() : '';
-  if (!select) return salvata;
-  const opzioni = Array.from(select.options || []).filter((opt) => String(opt.value || '').trim());
-  if (!opzioni.length) return salvata;
-  return '';
+  if (!campo) return salvata;
+  if (campo.tagName === 'SELECT') {
+    const opzioni = Array.from(campo.options || []).filter((opt) => String(opt.value || '').trim());
+    if (!opzioni.length) return salvata;
+    return '';
+  }
+  return salvata;
 }
 
 function testoAvversitaProdotto(prodotto) {
@@ -594,7 +816,7 @@ function unitaDellaRiga(opzioneMagazzino, nodo) {
   return daMagazzino || testoAttributo(nodo, 'data-unita') || null;
 }
 
-function leggiProdottiMiscelaDalForm() {
+export function leggiProdottiMiscelaDalForm() {
   const rows = [];
   const aggiungi = (riga) => {
     if (rows.some((r) => stessoProdotto(r, riga))) return;
@@ -658,8 +880,14 @@ export function ettariTerrenoLavoroDalForm(state) {
   if (!terrenoId) return null;
   const sorgente = statoFormMiscela(state);
   const terreno = (sorgente.terreniList || []).find((t) => t && t.id === terrenoId);
-  const ha = terreno && terreno.superficie != null ? Number(terreno.superficie) : null;
-  return Number.isFinite(ha) && ha > 0 ? ha : null;
+  const lavoroId = (typeof document !== 'undefined' && document.getElementById('lavoro-id')?.value) || '';
+  const lavoro = lavoroId
+    ? (sorgente.lavoriList || []).find((l) => l && String(l.id) === String(lavoroId))
+    : null;
+  const ha = superficieComeScarico(lavoro, terreno);
+  if (ha != null && ha > 0) return ha;
+  const fallback = terreno && terreno.superficie != null ? Number(terreno.superficie) : null;
+  return Number.isFinite(fallback) && fallback > 0 ? fallback : null;
 }
 
 export function colturaTerrenoLavoroDalForm(state) {
@@ -800,12 +1028,15 @@ export function bindAcquaCampiLavoro() {
 }
 
 export function componiMiscelaDalForm(ettari, attrezzo) {
-  const quintali = attrezzo && attrezzo.capacitaBotteQuintali != null ? attrezzo.capacitaBotteQuintali : null;
+  const dalCampo = numeroFinito(elMiscela('capacitaBotte')?.value);
+  const dallAttrezzo = capacitaBotteHlDaFonte(attrezzo);
+  const capacita = dalCampo != null && dalCampo > 0 ? dalCampo : dallAttrezzo;
   return calcolaMiscela({
     ettari,
     ettolitriPerEttaro: elMiscela('acquaHa')?.value,
     ettolitriTotali: elMiscela('acquaTot')?.value,
-    capacitaBotteQuintali: quintali,
+    capacitaBotteHl: capacita,
+    capacitaBotteQuintali: capacita,
     nomeAttrezzo: attrezzo && attrezzo.nome ? attrezzo.nome : null,
     prodotti: leggiProdottiMiscelaDalForm()
   });
@@ -817,32 +1048,32 @@ export function scriviMiscelaNelForm(miscela) {
   const tot = elMiscela('acquaTot');
   if (perHa) perHa.value = m.ettolitriPerEttaro != null ? m.ettolitriPerEttaro : '';
   if (tot) tot.value = m.ettolitriTotali != null ? m.ettolitriTotali : '';
+  const capacita = elMiscela('capacitaBotte');
+  if (capacita) {
+    const hl = capacitaBotteHlDaFonte(m);
+    capacita.value = hl != null ? hl : '';
+  }
   const prodotti = Array.isArray(m.prodotti) ? m.prodotti : [];
-  const primo = prodotti[0];
-  const sel = elMiscela('prodotto');
-  const nome = elMiscela('nome');
-  const dose = elMiscela('doseHa');
-  if (sel && primo && primo.prodottoId) {
-    assicuratiOpzioneSelect(sel, primo.prodottoId, nomeVisibileProdotto(primo));
-  }
-  if (nome) nome.value = primo && !primo.prodottoId ? nomeVisibileProdotto(primo) : '';
-  if (dose) dose.value = primo && primo.dosePerEttaro != null ? primo.dosePerEttaro : '';
-  const avversita = elMiscela('avversita');
-  if (avversita) {
-    const testo = testoAvversitaProdotto(primo);
-    if (testo) {
-      avversita.setAttribute('data-avversita', testo);
-      assicuratiOpzioneSelect(avversita, testo);
-    } else {
-      avversita.removeAttribute('data-avversita');
-      avversita.value = '';
+  puliscaCampiMiscela();
+  if (!miscela) {
+    ['lavoro-semaforo-banner', 'attivita-semaforo-banner'].forEach((id) => {
+      const banner = document.getElementById(id);
+      if (!banner) return;
+      banner.hidden = true;
+      banner.textContent = '';
+      banner.innerHTML = '';
+    });
+    const bannerMappato = elMiscela('semaforoBanner');
+    if (bannerMappato) {
+      bannerMappato.hidden = true;
+      bannerMappato.textContent = '';
+      bannerMappato.innerHTML = '';
     }
+    azzeraAvvisoRegistroForm();
   }
-  // Anche il primo prodotto di magazzino ripristina il collegamento scheda (come le righe extra).
-  scriviLegameSulNodo(nome, primo || null);
   const tbody = elMiscela('tbody');
   if (!tbody) return;
-  tbody.innerHTML = prodotti.slice(1).map((p) => rigaExtraMiscela(p)).join('');
+  tbody.innerHTML = prodotti.map((p) => rigaExtraMiscela(p)).join('');
 }
 
 function attributiLegameHtml(p) {
@@ -863,13 +1094,10 @@ function attributiLegameHtml(p) {
 function celleExtraMiscela(p) {
   const avversita = testoAvversitaProdotto(p);
   const nome = nomeVisibileProdotto(p);
-  const optAvversita = avversita
-    ? '<option value="' + esc(avversita) + '" selected>' + esc(avversita) + '</option>'
-    : '';
   return '<td>' + esc(nome) + ' <span class="lavoro-semaforo-pallino"></span><span class="lavoro-etichetta-meta-extra"></span></td>'
-    + '<td><select class="miscela-avversita-extra" data-avversita="' + esc(avversita) + '"><option value="">— da scegliere —</option>' + optAvversita + '</select></td>'
-    + '<td><input type="number" class="miscela-dose-extra" min="0" step="0.001" value="' + esc(p.dosePerEttaro != null ? p.dosePerEttaro : '') + '"></td>'
-    + '<td><span class="lavoro-dose-etichetta-extra"></span></td>'
+    + '<td class="miscela-cella-avversita"><input type="text" class="miscela-avversita-extra" data-avversita="' + esc(avversita) + '" value="' + esc(avversita) + '" placeholder="Avversità" autocomplete="off"></td>'
+    + '<td class="miscela-cella-dose"><input type="number" class="miscela-dose-extra" min="0" step="0.001" value="' + esc(p.dosePerEttaro != null ? p.dosePerEttaro : '') + '"></td>'
+    + '<td class="miscela-cella-etichetta"><span class="lavoro-dose-etichetta-extra"></span><span class="lavoro-dose-hl-extra"></span></td>'
     + '<td><button type="button" class="btn btn-sm btn-secondary btn-leggi-scheda">Leggi scheda</button> '
     + '<button type="button" class="btn btn-sm btn-danger miscela-togli">Togli</button></td>';
 }
@@ -882,27 +1110,119 @@ function rigaExtraMiscela(p) {
     + celleExtraMiscela(p) + '</tr>';
 }
 
+function ettariEAttrezzoDalFormMiscela() {
+  const terrenoId = elMiscela('terreno')?.value || '';
+  const lavori = (typeof window !== 'undefined' && window.lavoriState) || {};
+  const diario = (typeof window !== 'undefined' && window.attivitaState) || {};
+  const terreni = lavori.terreniList || diario.terreniList || [];
+  const terreno = (terreni || []).find((t) => t && t.id === terrenoId);
+  const lavoroId = (typeof document !== 'undefined' && document.getElementById('lavoro-id')?.value) || '';
+  const lavoro = lavoroId
+    ? ((lavori.lavoriList || []).find((l) => l && String(l.id) === String(lavoroId)) || null)
+    : null;
+  const ettari = superficieComeScarico(lavoro, terreno);
+  const attrezzoId = (typeof document !== 'undefined' && (
+    document.getElementById('lavoro-attrezzo')?.value
+    || document.getElementById('attivita-attrezzo')?.value
+  )) || '';
+  const attrezzi = lavori.attrezziList || diario.macchineList || diario.attrezziList || [];
+  const attrezzo = (attrezzi || []).find((a) => a && a.id === attrezzoId) || null;
+  return {
+    ettari: Number.isFinite(ettari) ? ettari : null,
+    attrezzo
+  };
+}
+
+/** Aggiorna `#lavoro-miscela-anteprima` / diario su change e input, anche per le concimazioni. */
+export function aggiornaAnteprimaMiscelaDalForm() {
+  const anteprima = elMiscela('anteprima');
+  if (!anteprima) return '';
+  const sel = elMiscela('tipoLavoro');
+  const nome = sel && sel.options && sel.selectedIndex >= 0
+    ? (sel.options[sel.selectedIndex].text || sel.value)
+    : '';
+  if (!tipoLavoroMostraProdotti(nome)) {
+    anteprima.textContent = '';
+    return '';
+  }
+  const { ettari, attrezzo } = ettariEAttrezzoDalFormMiscela();
+  prefillCapacitaBotteDaAttrezzo(attrezzo);
+  const miscela = componiMiscelaDalForm(ettari, attrezzo);
+  scriviRiepilogoMiscelaNelNodo(anteprima, miscela, { superficieHa: ettari });
+  aggiornaConcentrazioneRigheMiscela(miscela);
+  return testoAnteprimaMiscela(miscela);
+}
+
+function aggiornaConcentrazioneRigheMiscela(miscela) {
+  const acqua = miscela && miscela.ettolitriPerEttaro;
+  const prodotti = (miscela && miscela.prodotti) || [];
+  const extra = Array.from(document.querySelectorAll('#' + idMiscela('tbody') + ' tr[data-extra]'));
+  const offset = prodotti.length > extra.length ? prodotti.length - extra.length : 0;
+  extra.forEach((tr, index) => {
+    const cella = tr.querySelector('.lavoro-dose-hl-extra');
+    if (!cella) return;
+    const p = prodotti[index + offset] || null;
+    const conc = p ? concentrazioneMiscela({
+      doseHa: p.dosePerEttaro,
+      unita: p.unita,
+      acquaHlHa: acqua,
+      dosePerEttolitro: p.dosePerEttolitro,
+      unitaDosePerEttolitro: p.unitaDosePerEttolitro
+    }) : null;
+    cella.textContent = conc && acqua > 0 ? conc.testo : '';
+  });
+}
+
+export function prefillCapacitaBotteDaAttrezzo(attrezzo) {
+  const campo = elMiscela('capacitaBotte');
+  if (!campo) return;
+  if (campo.dataset.utente === '1' && String(campo.value || '').trim()) return;
+  const hl = capacitaBotteHlDaFonte(attrezzo);
+  if (hl != null) campo.value = String(hl);
+}
+
+export function bindCapacitaBotteLavoro() {
+  const campo = elMiscela('capacitaBotte');
+  if (campo && campo.dataset.botteBound !== '1') {
+    campo.dataset.botteBound = '1';
+    campo.addEventListener('input', () => {
+      campo.dataset.utente = '1';
+      aggiornaAnteprimaMiscelaDalForm();
+    });
+  }
+  const attrezzo = (typeof document !== 'undefined' && (
+    document.getElementById('lavoro-attrezzo') || document.getElementById('attivita-attrezzo')
+  )) || null;
+  if (attrezzo && attrezzo.dataset.botteBound !== '1') {
+    attrezzo.dataset.botteBound = '1';
+    attrezzo.addEventListener('change', () => {
+      const campoCap = elMiscela('capacitaBotte');
+      if (campoCap) delete campoCap.dataset.utente;
+      const { attrezzo: scelto } = ettariEAttrezzoDalFormMiscela();
+      prefillCapacitaBotteDaAttrezzo(scelto);
+      aggiornaAnteprimaMiscelaDalForm();
+    });
+  }
+}
+
+function testoNumeroMiscela(val) {
+  if (val == null || val === '') return '—';
+  const testo = formattaQuantitaIt(val);
+  return testo || '—';
+}
+
 export function testoAnteprimaMiscela(miscela) {
   if (!miscela || !miscela.prodotti || !miscela.prodotti.length) return '';
-  const righe = miscela.prodotti.map((p) => {
-    const pezzi = [
-      p.nome,
-      'dose/ha ' + (p.dosePerEttaro != null ? p.dosePerEttaro : '—'),
-      'totale campo ' + (p.quantita != null ? p.quantita : '—') + (p.unita ? ' ' + p.unita : ''),
-      'dose/hl ' + (p.dosePerEttolitro != null ? p.dosePerEttolitro : '—')
-    ];
-    if (p.doseBottePiena != null) pezzi.push('botte piena ' + p.doseBottePiena);
-    return pezzi.join(' · ');
-  });
-  let extra = 'Acqua ' + (miscela.ettolitriPerEttaro != null ? miscela.ettolitriPerEttaro : '—')
-    + ' hl/ha, totale ' + (miscela.ettolitriTotali != null ? miscela.ettolitriTotali : '—') + ' hl.';
-  if (miscela.nomeAttrezzo && miscela.capacitaBotteQuintali) {
-    extra += ' ' + miscela.nomeAttrezzo + ', ' + miscela.capacitaBotteQuintali + ' quintali, botti: ' + (miscela.bottiPiene != null ? miscela.bottiPiene : '—') + '.';
-    if (miscela.ultimaBotte) {
-      extra += ' Ultima botte parziale ' + miscela.ultimaBotte.ettolitri + ' hl.';
-    }
+  return testoRiepilogoMiscela(miscela, miscela.superficieHa);
+}
+
+export function scriviAnteprimaMiscela(nodo, miscela) {
+  if (!nodo) return '';
+  if (!miscela || !miscela.prodotti || !miscela.prodotti.length) {
+    nodo.innerHTML = '';
+    return '';
   }
-  return righe.join('\n') + '\n' + extra;
+  return scriviRiepilogoMiscelaNelNodo(nodo, miscela, { superficieHa: miscela.superficieHa });
 }
 
 export function avvisiMiscelaLavoro({ miscela, terrenoId, data, precedenti, prodottiAnagrafica, specie }) {
@@ -939,6 +1259,7 @@ function puliscaCampiMiscela() {
   }
   scriviLegameSulNodo(nome, null);
   togliElencoSceltaScheda();
+  scriviEsitoLavoro('');
   nascondiSuggerimentiNome();
   ticketCercaScheda += 1;
   ticketApplicaScheda += 1;
@@ -1349,6 +1670,9 @@ export function attaccaLeggiSchedaLavoro() {
       if (!nodoHaLegameScheda(nomeCampo)) nomeCampo.removeAttribute('data-unita');
       if (timerSuggerimentiNome) clearTimeout(timerSuggerimentiNome);
       const testo = nomeCampo.value || '';
+      if (!String(testo).trim() && !(elMiscela('prodotto') && elMiscela('prodotto').value)) {
+        scriviEsitoLavoro('');
+      }
       timerSuggerimentiNome = setTimeout(() => {
         aggiornaSuggerimentiNome(testo);
       }, 180);
@@ -1429,22 +1753,29 @@ export function attaccaLeggiSchedaLavoro() {
 }
 
 export function installaMiscelaLavoro(opts = {}) {
+  bindCapacitaBotteLavoro();
   if (opts && opts.ids) usaFormMiscela(opts.ids);
   const form = elMiscela('form');
   if (!form || form.dataset.miscelaRegistro === '1') return;
   form.dataset.miscelaRegistro = '1';
   attaccaLeggiSchedaLavoro();
   bindAcquaCampiLavoro();
+  bindCapacitaBotteLavoro();
   const nota = elMiscela('nota');
   if (nota) nota.textContent = NOTA_REGISTRO_PRIVATO;
-  form.addEventListener('change', (e) => {
-    const id = e.target && e.target.id;
+  const aggiornaAvversitaDalCampo = (e) => {
     const target = e.target;
     if (target && (target.id === idMiscela('avversita') || (target.classList && target.classList.contains('miscela-avversita-extra')))) {
       target.setAttribute('data-avversita', target.value || '');
       const tr = target.closest ? target.closest('tr') : null;
       if (tr) tr.setAttribute('data-avversita', target.value || '');
     }
+  };
+  form.addEventListener('input', aggiornaAvversitaDalCampo);
+  form.addEventListener('change', (e) => {
+    const id = e.target && e.target.id;
+    const target = e.target;
+    aggiornaAvversitaDalCampo(e);
     if (id === idMiscela('prodotto') && String(target && target.value || '').trim()) {
       scriviLegameSulNodo(elMiscela('nome'), null);
     }

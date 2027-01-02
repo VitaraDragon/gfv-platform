@@ -203,7 +203,7 @@
                 <p style="opacity: 0.9; margin-top: 5px;">Visualizzazione geografica di terreni e poderi per cliente</p>
             </div>
             <div class="header-actions">
-                <a href="conto-terzi-home-standalone.html" class="btn btn-primary">← Dashboard</a>
+                <a href="conto-terzi-home-standalone.html" class="btn btn-primary">← Home</a>
             </div>
         </div>
 
@@ -285,25 +285,16 @@
 
         function loadGoogleMapsAPI() {
             return new Promise(async (resolve, reject) => {
-                if (window.google && window.google.maps) {
-                    googleMapsLoaded = true;
-                    resolve();
-                    return;
-                }
-
                 try {
                     const apiKey = await waitForGoogleMapsConfig();
-                    
-                    const script = document.createElement('script');
-                    script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=drawing,geometry&loading=async`;
-                    script.async = true;
-                    script.defer = true;
-                    script.onload = () => {
-                        googleMapsLoaded = true;
-                        resolve();
-                    };
-                    script.onerror = () => reject(new Error('Errore caricamento Google Maps API'));
-                    document.head.appendChild(script);
+                    const mod = await import('../../../shared/js/google-maps-ready.js');
+                    await mod.ensureGoogleMapsReady({
+                        libraries: ['maps', 'geometry', 'drawing'],
+                        timeoutMs: 15000,
+                        apiKey
+                    });
+                    googleMapsLoaded = true;
+                    resolve();
                 } catch (error) {
                     reject(error);
                 }
@@ -1034,7 +1025,7 @@
     </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

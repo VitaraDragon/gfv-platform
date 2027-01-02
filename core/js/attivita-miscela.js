@@ -7,14 +7,20 @@
 import {
   aggiornaSezioneMiscelaLavoro,
   caricaProdottiMiscelaNelForm,
+  avvisiMiscelaLavoro,
   componiMiscelaDalForm,
   configuraMiscelaPerModuli,
   ID_FORM_MISCELA_ATTIVITA,
   installaMiscelaLavoro,
   registraCaricamentoProdottiMiscela,
   scriviMiscelaNelForm,
-  testoAnteprimaMiscela,
+  scriviAnteprimaMiscela,
+  azzeraAvvisoRegistroForm,
+  mostraAvvisoRegistroForm,
   tipoLavoroETrattamento,
+  tipoLavoroEConcimazione,
+  tipoLavoroConSeme,
+  tipoLavoroMostraProdotti,
   usaFormMiscela
 } from '../../shared/js/registro-trattamenti-lavoro.js';
 import {
@@ -135,6 +141,7 @@ export function portaSguardoSullaMiscela() {
 
 export async function ripristinaMiscelaDiario(attivita) {
   usaFormMiscela(idsDiario());
+  azzeraAvvisoRegistroForm();
   impostaLavoroCollegatoMiscela(attivita && attivita.lavoroId);
   installaMiscelaLavoro({ ids: idsDiario() });
   collegaSemaforoPianificazione(() => contestoSemaforoDiario());
@@ -142,7 +149,7 @@ export async function ripristinaMiscelaDiario(attivita) {
   if (miscela) {
     scriviMiscelaNelForm(miscela);
     const anteprima = document.getElementById('attivita-miscela-anteprima');
-    if (anteprima) anteprima.textContent = testoAnteprimaMiscela(miscela);
+    if (anteprima) scriviAnteprimaMiscela(anteprima, miscela);
   } else {
     scriviMiscelaNelForm(null);
   }
@@ -151,10 +158,48 @@ export async function ripristinaMiscelaDiario(attivita) {
   if (miscela) {
     scriviMiscelaNelForm(miscela);
     const anteprima = document.getElementById('attivita-miscela-anteprima');
-    if (anteprima) anteprima.textContent = testoAnteprimaMiscela(miscela);
+    if (anteprima) scriviAnteprimaMiscela(anteprima, miscela);
   }
   aggiornaMiscelaDiario();
+  if (attivita && Array.isArray(attivita.registroAvvisi) && attivita.registroAvvisi.length) {
+    mostraAvvisoRegistroForm(attivita.registroAvvisi);
+  }
   chiediSemaforoPianificazione({ subito: true });
+}
+
+async function ricalcolaAvvisoRegistroDiario() {
+  usaFormMiscela(idsDiario());
+  const sel = document.getElementById('attivita-tipo-lavoro-gerarchico');
+  const nomeTipo = sel && sel.selectedIndex >= 0 ? (sel.options[sel.selectedIndex].text || sel.value || '') : '';
+  if (!tipoLavoroETrattamento(nomeTipo)) {
+    azzeraAvvisoRegistroForm();
+    return;
+  }
+  const terrenoId = document.getElementById('attivita-terreno')?.value || '';
+  const data = document.getElementById('attivita-data')?.value || '';
+  const miscela = componiMiscelaDalForm(null, null);
+  let precedenti = [];
+  let specie = null;
+  try {
+    const { contestoRegistroTerreno, unisciPassaggiLavoriPianificati } = await import('../../shared/js/registro-trattamenti-passaggi.js');
+    const ctx = await contestoRegistroTerreno(terrenoId, { terreni: (window.attivitaState && window.attivitaState.terreniList) || [] });
+    precedenti = unisciPassaggiLavoriPianificati(ctx && ctx.passaggi, [], {
+      terrenoId,
+      lavoroIdEscluso: '',
+      includiLavoriSenzaScheda: true
+    });
+    specie = ctx && ctx.specie;
+  } catch (err) {
+    console.warn('[ATTIVITA] ricalcolo avviso registro', err);
+  }
+  mostraAvvisoRegistroForm(avvisiMiscelaLavoro({
+    miscela,
+    terrenoId,
+    data,
+    precedenti,
+    prodottiAnagrafica: [],
+    specie
+  }));
 }
 
 export function avviaMiscelaDiario(moduli = []) {
@@ -169,9 +214,14 @@ export function avviaMiscelaDiario(moduli = []) {
     form.addEventListener('change', (evento) => {
       const id = evento.target && evento.target.id;
       if (id === 'attivita-terreno' || id === 'attivita-tipo-lavoro-gerarchico'
-        || id === 'attivita-categoria-principale' || id === 'attivita-sottocategoria') {
+        || id === 'attivita-categoria-principale' || id === 'attivita-sottocategoria'
+        || id === 'attivita-miscela-prodotto' || id === 'attivita-miscela-nome') {
+        import('../../shared/js/registro-trattamenti-lavoro.js')
+          .then((m) => { if (m && m.azzeraAvvisoRegistroForm) m.azzeraAvvisoRegistroForm(); })
+          .catch(() => {});
         aggiornaMiscelaDiario();
         caricaProdottiMiscelaDiario();
+        ricalcolaAvvisoRegistroDiario();
       }
     });
   }
@@ -194,14 +244,18 @@ export async function miscelaAttivitaPerSalvataggio({
   if (lavoroId) {
     return { annullato: false, conserva: true, miscela: undefined, avvisi: [], conformita: null, confermatoIl: null, sezioneAttiva: false };
   }
-  if (!(await isModuloTrattamentiAttivoAsync())) {
-    return { annullato: false, conserva: true, miscela: undefined, avvisi: [], conformita: null, confermatoIl: null, sezioneAttiva: false };
-  }
   usaFormMiscela(idsDiario());
   const sel = document.getElementById('attivita-tipo-lavoro-gerarchico');
   const nomeTipo = sel && sel.selectedIndex >= 0 ? (sel.options[sel.selectedIndex].text || sel.value || '') : '';
+  const eConcimazione = tipoLavoroEConcimazione(nomeTipo) || tipoLavoroEConcimazione(tipoLavoro);
   const eTrattamento = tipoLavoroETrattamento(nomeTipo) || tipoLavoroETrattamento(tipoLavoro);
-  if (!eTrattamento) {
+  const eSemina = tipoLavoroConSeme(nomeTipo) || tipoLavoroConSeme(tipoLavoro);
+  const conMiscela = tipoLavoroMostraProdotti(nomeTipo) || tipoLavoroMostraProdotti(tipoLavoro);
+  const prodottiSenzaRegistro = eConcimazione || eSemina || (conMiscela && !eTrattamento);
+  if (!(await isModuloTrattamentiAttivoAsync()) && !prodottiSenzaRegistro) {
+    return { annullato: false, conserva: true, miscela: undefined, avvisi: [], conformita: null, confermatoIl: null, sezioneAttiva: false };
+  }
+  if (!conMiscela) {
     return { annullato: false, miscela: null, avvisi: [], conformita: null, confermatoIl: null, sezioneAttiva: true };
   }
   const {
@@ -215,10 +269,17 @@ export async function miscelaAttivitaPerSalvataggio({
   } = await import('../../shared/js/semaforo-etichetta-pianificazione.js');
   const { chiediSalvaComunque } = await import('../../shared/js/registro-trattamenti-conformita.js');
   const terreno = (terreni || []).find((t) => t && t.id === terrenoId);
-  const ettari = terreno && terreno.superficie != null ? Number(terreno.superficie) : null;
+  const { superficieComeScarico } = await import('../../shared/js/quantita-come-scarico.js');
+  const ettariCalc = superficieComeScarico(null, terreno);
+  const ettari = ettariCalc != null ? ettariCalc : (terreno && terreno.superficie != null ? Number(terreno.superficie) : null);
   const macchine = (window.attivitaState && window.attivitaState.macchineList) || [];
   const attrezzo = macchine.find((a) => a && a.id === attrezzoId) || null;
   const miscela = componiMiscelaDalForm(Number.isFinite(ettari) ? ettari : null, attrezzo);
+  const anteprimaSubito = document.getElementById('attivita-miscela-anteprima');
+  if (anteprimaSubito) scriviAnteprimaMiscela(anteprimaSubito, miscela);
+  if (!eTrattamento) {
+    return { annullato: false, miscela, avvisi: [], conformita: null, confermatoIl: null, sezioneAttiva: true };
+  }
   let precedenti = [];
   let specie = null;
   try {
@@ -269,7 +330,7 @@ export async function miscelaAttivitaPerSalvataggio({
   });
   const avvisi = avvisiSenzaConteggioDoppione(avvisiVecchi, conformita);
   const anteprima = document.getElementById('attivita-miscela-anteprima');
-  if (anteprima) anteprima.textContent = testoAnteprimaMiscela(miscela);
+  if (anteprima) scriviAnteprimaMiscela(anteprima, miscela);
   const avvisoEl = document.getElementById('attivita-registro-avviso');
   if (avvisoEl) avvisoEl.textContent = avvisi.join(' ');
   const giaConfermata = pianificazioneGiaConfermata(attivitaOriginale, {

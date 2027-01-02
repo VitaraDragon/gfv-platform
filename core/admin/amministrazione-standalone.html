@@ -180,7 +180,7 @@
                 <h1>👑 Amministrazione</h1>
                 <p style="opacity: 0.9; margin-top: 5px;">Gestisci utenti, squadre e abbonamento</p>
             </div>
-            <a href="../dashboard-standalone.html" class="btn btn-secondary">← Dashboard</a>
+            <a href="../dashboard-standalone.html" class="btn btn-secondary">← Home</a>
         </div>
 
         <!-- Statistiche -->
@@ -392,7 +392,7 @@
     </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../service-worker.js';

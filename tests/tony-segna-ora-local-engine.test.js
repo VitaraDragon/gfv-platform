@@ -212,7 +212,7 @@ describe('tony-segna-ora-local-engine', () => {
     expect(toastCapo.chiValida).toBe('caposquadra');
 
     const toastManager = interpretaEsitoSalvataggioOra({
-      toastTesti: ['Ora segnata con successo! In attesa — la valida il manager.'],
+      toastTesti: ['Ora segnata con successo! In attesa — la valida il titolare.'],
     });
     expect(toastManager.esito).toMatch(/^ok/);
     expect(toastManager.chiValida).toBe('manager');

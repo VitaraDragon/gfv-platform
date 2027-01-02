@@ -21,7 +21,7 @@
             <div class="header-actions">
                 <a id="link-diario" class="btn btn-primary" href="../../../core/attivita-standalone.html">Registra nel diario</a>
                 <a id="link-nuovo-lavoro" class="btn btn-primary" href="../../../core/admin/gestione-lavori-standalone.html" hidden>Nuovo lavoro</a>
-                <a href="orticole-dashboard-standalone.html" class="btn btn-secondary">← Dashboard</a>
+                <a href="orticole-dashboard-standalone.html" class="btn btn-secondary">← Home</a>
             </div>
         </div>
         <div class="content">
@@ -138,7 +138,7 @@
     </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

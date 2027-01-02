@@ -16,6 +16,7 @@ import {
   htmlAttribuzioneOpenData
 } from './registro-trattamenti-fonte.js';
 import { intervalloDoseHa } from './registro-trattamenti-etichetta.js';
+import { allineaQuantitaProdottiLettura, superficieComeScarico } from './quantita-come-scarico.js';
 import { etichettaOperatoreExport } from './registro-operatore.js';
 
 export {
@@ -83,13 +84,19 @@ export function arrotonda(value, decimals = 2) {
 
 /**
  * Ettari del trattamento: quelli lavorati davvero sul lavoro, se ci sono, altrimenti l'anagrafe del terreno.
- * Non arrotonda: le quantità si calcolano sul valore pieno, i 2 decimali sono solo da mostrare o salvare.
+ * Arrotonda a 2 decimali. Se il poligono copre il 100% entro ±1%, usa la superficie del terreno.
  */
 export function superficieRealeLavoro(lavoro, terreno) {
   const lavorata = numeroFinito(lavoro && lavoro.superficieTotaleLavorata);
-  if (lavorata != null && lavorata > 0) return lavorata;
   const anagrafe = numeroFinito(terreno && terreno.superficie);
-  return anagrafe != null && anagrafe > 0 ? anagrafe : null;
+  if (lavorata != null && lavorata > 0) {
+    if (anagrafe != null && anagrafe > 0) {
+      const scarto = Math.abs(lavorata - anagrafe) / anagrafe;
+      if (scarto <= 0.01) return arrotonda(anagrafe, 2);
+    }
+    return arrotonda(lavorata, 2);
+  }
+  return anagrafe != null && anagrafe > 0 ? arrotonda(anagrafe, 2) : null;
 }
 
 /**
@@ -150,7 +157,7 @@ export function numeroExportRegistro(value) {
   if (n == null) return '';
   const r = arrotonda(n, 3);
   if (r == null || !Number.isFinite(r)) return '';
-  const out = Number(r.toFixed(3));
+  const out = Number(r);
   return Number.isFinite(out) ? out : '';
 }
 
@@ -395,7 +402,15 @@ export function messaggioDoseFuoriRiga(riga, anagrafica, scheda) {
 }
 
 export function rigaHaConferma(riga) {
-  return !!(riga && (riga.confermatoIl || riga.avversita));
+  if (!riga) return false;
+  if (riga.confermatoIl) return true;
+  if (!riga.avversita) return false;
+  const numero = String(
+    riga.numeroRegistrazioneLetto
+    || (riga.riferimentoRiga && riga.riferimentoRiga.numeroRegistrazione)
+    || ''
+  ).trim();
+  return !!numero;
 }
 
 export function trattamentoHaConferma(trattamento) {
@@ -451,12 +466,19 @@ export function calcolaMiscela(input = {}) {
     ettolitriPerEttaro: input.ettolitriPerEttaro,
     ettolitriTotali: input.ettolitriTotali
   });
-  const quintali = numeroFinito(input.capacitaBotteQuintali);
+  const quintali = numeroFinito(
+    input.capacitaBotteHl != null && input.capacitaBotteHl !== ''
+      ? input.capacitaBotteHl
+      : input.capacitaBotteQuintali
+  );
   const haBotte = quintali != null && quintali > 0;
   const prodottiIn = Array.isArray(input.prodotti) ? input.prodotti : [];
   const prodotti = prodottiIn.map((row) => {
     const dosePerEttaro = numeroFinito(row.dosePerEttaro != null ? row.dosePerEttaro : row.dosaggio);
-    const dosePerEttolitro = numeroFinito(row.dosePerEttolitro != null ? row.dosePerEttolitro : row.dosePerEttolitroScheda);
+    let dosePerEttolitro = numeroFinito(row.dosePerEttolitro != null ? row.dosePerEttolitro : row.dosePerEttolitroScheda);
+    if (dosePerEttolitro == null && dosePerEttaro != null && acqua.ettolitriPerEttaro != null && acqua.ettolitriPerEttaro > 0) {
+      dosePerEttolitro = arrotonda(dosePerEttaro / acqua.ettolitriPerEttaro, 4);
+    }
     const quantita = dosePerEttaro != null && ettari != null && ettari > 0
       ? arrotonda(dosePerEttaro * ettari, 4)
       : numeroFinito(row.quantita);
@@ -467,7 +489,13 @@ export function calcolaMiscela(input = {}) {
       dosePerEttaro,
       quantita,
       dosePerEttolitro,
-      doseBottePiena: haBotte ? doseBottePiena(dosePerEttolitro, quintali) : null
+      doseBottePiena: haBotte
+        ? (dosePerEttolitro != null
+          ? doseBottePiena(dosePerEttolitro, quintali)
+          : (quantita != null && acqua.ettolitriTotali != null && acqua.ettolitriTotali > 0
+            ? arrotonda(quantita * (quintali / acqua.ettolitriTotali), 4)
+            : null))
+        : null
     };
     const unitaHl = String(row.unitaDosePerEttolitro || '').trim();
     if (unitaHl) prodotto.unitaDosePerEttolitro = unitaHl;
@@ -480,16 +508,21 @@ export function calcolaMiscela(input = {}) {
   let bottiPiene = null;
   let ultimaBotte = null;
   if (haBotte && acqua.ettolitriTotali != null && acqua.ettolitriTotali > 0) {
-    const intere = Math.floor(acqua.ettolitriTotali / quintali + 1e-9);
-    const resto = arrotonda(acqua.ettolitriTotali - intere * quintali, 4);
-    bottiPiene = resto != null && resto > 0.0001 ? intere : Math.round(acqua.ettolitriTotali / quintali);
-    if (resto != null && resto > 0.0001) {
+    const intere = Math.floor(acqua.ettolitriTotali / quintali + 1e-6);
+    let resto = arrotonda(acqua.ettolitriTotali - intere * quintali, 4);
+    if (resto != null && resto < 0.01) resto = 0;
+    bottiPiene = resto != null && resto > 0 ? intere : Math.round(acqua.ettolitriTotali / quintali);
+    if (resto != null && resto > 0) {
       ultimaBotte = {
         ettolitri: resto,
         prodotti: prodotti.map((p) => ({
           nome: p.nome,
           unita: p.unita,
-          quantita: p.dosePerEttolitro != null ? arrotonda(p.dosePerEttolitro * resto, 4) : null
+          quantita: p.dosePerEttolitro != null
+            ? arrotonda(p.dosePerEttolitro * resto, 4)
+            : (p.quantita != null && acqua.ettolitriTotali != null && acqua.ettolitriTotali > 0
+              ? arrotonda(p.quantita * (resto / acqua.ettolitriTotali), 4)
+              : null)
         }))
       };
     }
@@ -498,6 +531,8 @@ export function calcolaMiscela(input = {}) {
   return {
     ettolitriPerEttaro: acqua.ettolitriPerEttaro,
     ettolitriTotali: acqua.ettolitriTotali,
+    superficieHa: ettari != null && ettari > 0 ? ettari : null,
+    capacitaBotteHl: haBotte ? quintali : null,
     capacitaBotteQuintali: haBotte ? quintali : null,
     nomeAttrezzo: input.nomeAttrezzo || null,
     prodotti,
@@ -563,22 +598,28 @@ export function righeTrattamentoDaMiscela(miscela, superficieHa) {
     const prodottoId = p.prodottoId ? String(p.prodottoId) : null;
     if (!nome && !prodottoId) return;
     const dosaggio = numeroFinito(p.dosePerEttaro != null ? p.dosePerEttaro : p.dosaggio);
+    const quantitaSalvata = numeroFinito(p.quantita);
+    const quantitaCalcolata = dosaggio != null && haSuperficie ? arrotonda(dosaggio * sup, 4) : null;
     const riga = {
       prodottoId,
       prodotto: nome,
       dosaggio,
       unitaDosaggio: p.unita ? String(p.unita) : (p.unitaDosaggio ? String(p.unitaDosaggio) : null),
-      quantita: dosaggio != null && haSuperficie ? arrotonda(dosaggio * sup, 4) : null,
+      // Dose × ettari se entrambi ci sono; altrimenti la quantità già scritta sulla miscela.
+      quantita: quantitaCalcolata != null
+        ? quantitaCalcolata
+        : (quantitaSalvata != null && quantitaSalvata > 0 ? quantitaSalvata : null),
       dosePerEttolitroScheda: numeroFinito(p.dosePerEttolitro != null ? p.dosePerEttolitro : p.dosePerEttolitroScheda)
     };
     const pianificata = String(p.avversitaPianificata || p.avversita || '').trim();
     if (pianificata) riga.avversitaPianificata = pianificata;
     applicaLegameProposto(riga, p);
-    // Scelta dalla scheda etichetta (c'è il numero): è già confermata, non va richiesta di nuovo.
-    if (pianificata && riga.numeroRegistrazioneLetto) {
+    if (pianificata) {
       riga.avversita = pianificata;
-      const coltura = riga.riferimentoRiga && riga.riferimentoRiga.colturaScheda;
-      if (coltura) riga.specieUsata = coltura;
+      if (riga.numeroRegistrazioneLetto) {
+        const coltura = riga.riferimentoRiga && riga.riferimentoRiga.colturaScheda;
+        if (coltura) riga.specieUsata = coltura;
+      }
     }
     if (prodotti.some((r) => stessoProdotto(r, riga))) return;
     prodotti.push(riga);
@@ -586,7 +627,11 @@ export function righeTrattamentoDaMiscela(miscela, superficieHa) {
   return {
     prodotti,
     acquaEttolitriPerEttaro: numeroFinito(m.ettolitriPerEttaro),
-    acquaEttolitriTotali: numeroFinito(m.ettolitriTotali)
+    acquaEttolitriTotali: numeroFinito(m.ettolitriTotali),
+    capacitaBotteHl: (() => {
+      const hl = numeroFinito(m.capacitaBotteHl != null ? m.capacitaBotteHl : m.capacitaBotteQuintali);
+      return hl != null && hl > 0 ? hl : null;
+    })()
   };
 }
 
@@ -629,16 +674,24 @@ export function righeSenzaCampiVuoti(prodotti) {
  * Senza prodotti in miscela non inventa righe.
  * @returns {{ daMiscela: boolean, prodotti: Array, acquaEttolitriPerEttaro: number|null, acquaEttolitriTotali: number|null }}
  */
-export function prodottiSchedaDaMiscelaLavoro(lavoro, trattamento, superficieHa, anagrafica) {
+export function prodottiSchedaDaMiscelaLavoro(lavoro, trattamento, superficieHa, anagrafica, extra = {}) {
   const acquaDi = (src) => ({
     acquaEttolitriPerEttaro: numeroFinito(src && src.acquaEttolitriPerEttaro),
     acquaEttolitriTotali: numeroFinito(src && src.acquaEttolitriTotali)
   });
   const compilato = !!(trattamento && !trattamentoHaSoloRigaVuota(trattamento));
+  const superficie = superficieComeScarico(lavoro, extra.terreno || null)
+    || superficieHa;
+  const ctxQ = {
+    lavoro,
+    terreno: extra.terreno || null,
+    movimenti: extra.movimenti || [],
+    superficieHa: superficie
+  };
   if (compilato) {
     const salvati = Array.isArray(trattamento.prodotti) ? trattamento.prodotti : [];
     const prodotti = salvati.length
-      ? salvati
+      ? allineaQuantitaProdottiLettura(salvati, ctxQ)
       : [{
         prodottoId: null,
         prodotto: trattamento.prodotto || '',
@@ -647,7 +700,7 @@ export function prodottiSchedaDaMiscelaLavoro(lavoro, trattamento, superficieHa,
       }];
     return { daMiscela: false, prodotti, ...acquaDi(trattamento) };
   }
-  const da = righeTrattamentoDaMiscela(lavoro && lavoro.miscelaPrevista, superficieHa);
+  const da = righeTrattamentoDaMiscela(lavoro && lavoro.miscelaPrevista, superficie);
   if (!da.prodotti.length) {
     return {
       daMiscela: false,
@@ -655,7 +708,7 @@ export function prodottiSchedaDaMiscelaLavoro(lavoro, trattamento, superficieHa,
       ...acquaDi(trattamento)
     };
   }
-  const conCosti = applicaCostiDaAnagrafica(da.prodotti, anagrafica);
+  const conCosti = applicaCostiDaAnagrafica(allineaQuantitaProdottiLettura(da.prodotti, ctxQ), anagrafica);
   return {
     daMiscela: true,
     prodotti: conCosti.prodotti,
@@ -909,6 +962,80 @@ export function etichettaMacchinaExport(intervento = {}) {
   return String(intervento.macchinaId || '').trim();
 }
 
+function testoClassificazioneConcime(value) {
+  return String(value == null ? '' : value).trim();
+}
+
+function tipoRigaClassificazione(riga) {
+  return testoClassificazioneConcime(riga && riga.tipoRiga).toLowerCase();
+}
+
+function categoriaCatalogoClassificazione(riga) {
+  const diretta = testoClassificazioneConcime(riga && riga.categoria).toLowerCase();
+  if (diretta === 'trattamenti' || diretta === 'concimazione') return diretta;
+  const nested = riga && riga.trattamento;
+  const daNested = testoClassificazioneConcime(nested && nested.categoria).toLowerCase();
+  if (daNested === 'trattamenti' || daNested === 'concimazione') return daNested;
+  return '';
+}
+
+function tipoLavoroVeroClassificazione(riga) {
+  const diretto = testoClassificazioneConcime(riga && riga.tipoLavoro);
+  if (diretto) return diretto;
+  const nested = riga && riga.trattamento;
+  return testoClassificazioneConcime(nested && nested.tipoLavoro);
+}
+
+function eTipoTrattamentoFertilizzante(riga) {
+  if (!riga || typeof riga !== 'object') return false;
+  if (testoClassificazioneConcime(riga.tipoTrattamento).toLowerCase() === 'fertilizzante') return true;
+  const nested = riga.trattamento;
+  return !!(nested && testoClassificazioneConcime(nested.tipoTrattamento).toLowerCase() === 'fertilizzante');
+}
+
+/**
+ * Parole di concimazione sul solo tipo lavoro di catalogo.
+ * Non legge nomi liberi, note o etichette.
+ * @param {*} value
+ * @returns {boolean}
+ */
+export function tipoLavoroSembraConcimazione(value) {
+  const n = testoClassificazioneConcime(value).toLowerCase();
+  if (!n) return false;
+  return n.includes('concim')
+    || n.includes('fertirrig')
+    || n.includes('letam')
+    || n.includes('liquam');
+}
+
+/**
+ * Concimazione fuori dagli export fitosanitari.
+ * Non usa lavoroNome, nome, note o lavoroLabel.
+ * Se tipoRiga è presente vale quello; poi fertilizzante; poi categoria di catalogo.
+ * Le parole valgono solo sul tipoLavoro vero quando la categoria è sconosciuta.
+ * Nel dubbio la riga resta un trattamento.
+ * @param {object|null|undefined} riga
+ * @returns {boolean}
+ */
+export function eRigaConcimazioneRegistro(riga) {
+  if (!riga || typeof riga !== 'object') return true;
+  const tipoRiga = tipoRigaClassificazione(riga);
+  if (tipoRiga === 'concimazione') return true;
+  if (tipoRiga) return false;
+  const nestedTipo = tipoRigaClassificazione(riga.trattamento);
+  if (nestedTipo === 'concimazione') return true;
+  if (nestedTipo) return false;
+  if (eTipoTrattamentoFertilizzante(riga)) return true;
+  const categoria = categoriaCatalogoClassificazione(riga);
+  if (categoria === 'concimazione') return true;
+  if (categoria === 'trattamenti') return false;
+  return tipoLavoroSembraConcimazione(tipoLavoroVeroClassificazione(riga));
+}
+
+function eInterventoConcimazioneExport(intervento) {
+  return eRigaConcimazioneRegistro(intervento);
+}
+
 /**
  * @param {object[]} [interventi]
  * @param {{ nomiOperatori?: Map|Object }} [opzioni]
@@ -917,6 +1044,7 @@ export function righeExportRegistro(interventi = [], opzioni = {}) {
   const nomiOperatori = (opzioni && opzioni.nomiOperatori) || {};
   const out = [];
   (interventi || []).forEach((intervento) => {
+    if (eInterventoConcimazioneExport(intervento)) return;
     const prodotti = Array.isArray(intervento.prodotti) && intervento.prodotti.length
       ? intervento.prodotti
       : [{ prodotto: intervento.prodotto || '' }];

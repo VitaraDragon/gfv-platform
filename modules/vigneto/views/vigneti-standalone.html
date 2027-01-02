@@ -330,7 +330,7 @@
             <div class="header-actions">
                 <button class="btn btn-primary" onclick="openCreateModal()">➕ Nuovo Vigneto</button>
                 <a href="pianifica-impianto-standalone.html" class="btn btn-primary">📐 Pianifica Impianto</a>
-                <a href="../views/vigneto-dashboard-standalone.html" class="btn btn-secondary">← Dashboard</a>
+                <a href="../views/vigneto-dashboard-standalone.html" class="btn btn-secondary">← Home</a>
             </div>
         </div>
 
@@ -663,7 +663,7 @@
     <script type="module" src="../js/vigneti-page.js"></script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

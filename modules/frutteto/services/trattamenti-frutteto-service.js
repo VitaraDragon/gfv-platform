@@ -25,11 +25,17 @@ import {
   applicaCostiDaAnagrafica,
   righeSenzaCampiVuoti,
   trattamentoHaSoloRigaVuota,
-  superficieRealeLavoro,
   arrotonda
 } from '../../../shared/js/registro-trattamenti.js';
+import { superficieComeScarico } from '../../../shared/js/quantita-come-scarico.js';
 import { noteTrattamentoConMiscelaLavoro } from '../../../shared/js/miscela-conferma-operaio.js';
 import { creaRecordFitosanitarioDaLavoroConsentito } from '../../../shared/js/modulo-trattamenti-gate.js';
+import {
+  allegaMovimentiLavoroAlleRighe,
+  campiLavoroPerRigaRegistro,
+  caricaMovimentiUscitaRegistro,
+  lavoroAmmessoInVistaEseguita
+} from '../../../shared/js/riga-registro-da-lavoro.js';
 import { macchinePrefillDaLavoro } from '../../../shared/js/trattamenti-form-supporto.js';
 
 /** Anagrafica prodotti per il prezzo. Se il magazzino non risponde, il costo resta vuoto. */
@@ -101,9 +107,12 @@ export async function getTrattamenti(fruttetoId, options = {}) {
     if (!tenantId) throw new Error('Nessun tenant corrente disponibile');
     if (!fruttetoId) throw new Error('ID frutteto obbligatorio');
 
-    const { orderBy = 'data', orderDirection = 'desc', tipoTrattamento = null, anno = null } = options;
+    const lavoroIdFiltro = options.lavoroId ? String(options.lavoroId).trim() : '';
+    const { orderBy = lavoroIdFiltro ? null : 'data', orderDirection = 'desc', tipoTrattamento = null, anno = null } = options;
     const collectionPath = getTrattamentiPath(fruttetoId);
-    const whereFilters = tipoTrattamento ? [['tipoTrattamento', '==', tipoTrattamento]] : [];
+    const whereFilters = [];
+    if (lavoroIdFiltro) whereFilters.push(['lavoroId', '==', lavoroIdFiltro]);
+    if (tipoTrattamento) whereFilters.push(['tipoTrattamento', '==', tipoTrattamento]);
 
     let documents = await fetchSubcollectionDocuments(collectionPath, tenantId, {
       orderBy,
@@ -153,6 +162,14 @@ export async function createTrattamento(fruttetoId, trattamentoData) {
     if (!validation.valid) throw new Error(`Validazione fallita: ${validation.errors.join(', ')}`);
     trattamento.aggiornaCalcoli();
 
+    if (trattamento.lavoroId) {
+      const esistente = await findTrattamentoByLavoroId(trattamento.lavoroId, { terrenoId: frutteto.terrenoId });
+      if (esistente && esistente.trattamentoId) {
+        await updateTrattamento(fruttetoId, esistente.trattamentoId, trattamentoData);
+        return esistente.trattamentoId;
+      }
+    }
+
     const collectionPath = getTrattamentiPath(fruttetoId);
     const trattamentoId = await createDocument(collectionPath, trattamento.toFirestore(), tenantId);
     await aggiornaFruttetoDaTrattamento(fruttetoId, trattamento);
@@ -200,7 +217,7 @@ export async function updateTrattamento(fruttetoId, trattamentoId, updates, opti
         colturaId: fruttetoId,
         trattamentoId,
         dataTrattamento: merged.data,
-        lavoroId: merged.lavoroId,
+        lavoroId: merged.lavoroId || options.lavoroId || null,
         attivitaId: merged.attivitaId,
         prodotti: merged.prodotti,
         registraScaricoMagazzino: !!registraOpt,
@@ -449,12 +466,15 @@ export async function getLavoriAttivitaTrattamentiPerFrutteto(fruttetoId, anno, 
       if (found && found.fruttetoId !== fruttetoId) continue;
       const dataInizio = lavoro.dataInizio instanceof Date ? lavoro.dataInizio : (lavoro.dataInizio?.toDate ? lavoro.dataInizio.toDate() : new Date(lavoro.dataInizio));
       const trattamento = found && found.fruttetoId === fruttetoId ? found.trattamento : null;
+      if (!lavoroAmmessoInVistaEseguita(lavoro, !!trattamento)) continue;
       rows.push({
         source: 'lavoro',
         lavoroId: lavoro.id,
         attivitaId: null,
         data: dataInizio,
         lavoroLabel: lavoro.tipoLavoro || lavoro.nome || lavoro.id,
+        tipoLavoro: lavoro.tipoLavoro || '',
+        categoria: tipoLavoroCache.get(lavoro.tipoLavoro || '') || filtroCategoria,
         terrenoLabel,
         terrenoStato: terreno && terreno.stato ? terreno.stato : null,
         fruttetoId,
@@ -462,6 +482,7 @@ export async function getLavoriAttivitaTrattamentiPerFrutteto(fruttetoId, anno, 
         prodottiUsatiTesto: lavoro.prodottiUsatiTesto || '',
         operatore: lavoro.operatore || lavoro.operaioId || lavoro.caposquadraId || '',
         superficieLavorata: lavoro.superficieTotaleLavorata != null ? lavoro.superficieTotaleLavorata : (lavoro.superficieLavorata != null ? lavoro.superficieLavorata : null),
+        ...campiLavoroPerRigaRegistro(lavoro),
         macchinaId: lavoro.macchinaId || '',
         macchinaNome: lavoro.macchinaNome || '',
         trattamento
@@ -479,12 +500,17 @@ export async function getLavoriAttivitaTrattamentiPerFrutteto(fruttetoId, anno, 
         attivitaId: att.id,
         data: dataAtt,
         lavoroLabel: att.note || att.tipoLavoro || 'Attività',
+        tipoLavoro: att.tipoLavoro || '',
+        categoria: tipoLavoroCache.get(att.tipoLavoro || '') || filtroCategoria,
         terrenoLabel,
         terrenoStato: terreno && terreno.stato ? terreno.stato : null,
         fruttetoId,
         note: att.note || '',
         operatore: att.operatore || att.userId || '',
         superficieLavorata: att.superficieTotaleLavorata != null ? att.superficieTotaleLavorata : (att.superficieLavorata != null ? att.superficieLavorata : null),
+        miscelaPrevista: att.miscelaPrevista || null,
+        superficieRipresaHa: att.superficieRipresaHa != null ? att.superficieRipresaHa : null,
+        superficieTotaleLavorata: att.superficieTotaleLavorata != null ? att.superficieTotaleLavorata : null,
         macchinaId: att.macchinaId || '',
         macchinaNome: att.macchinaNome || '',
         trattamento
@@ -492,7 +518,7 @@ export async function getLavoriAttivitaTrattamentiPerFrutteto(fruttetoId, anno, 
     }
 
     rows.sort((a, b) => (b.data.getTime ? b.data.getTime() : 0) - (a.data.getTime ? a.data.getTime() : 0));
-    return rows;
+    return allegaMovimentiLavoroAlleRighe(rows, await caricaMovimentiUscitaRegistro());
   } catch (error) {
     console.error('[TRATTAMENTI-FRUTTETO] getLavoriAttivitaTrattamentiPerFrutteto:', error);
     return [];
@@ -510,16 +536,32 @@ export async function getLavoriAttivitaTrattamentiTuttiFrutteti(anno, options = 
   try {
     const { getAllFrutteti } = await import('./frutteti-service.js');
     const frutteti = await getAllFrutteti();
-    if (!frutteti || frutteti.length === 0) return [];
-
     const chunks = await Promise.all(
-      frutteti.map(async f => {
+      (frutteti || []).map(async f => {
         const rows = await getLavoriAttivitaTrattamentiPerFrutteto(f.id, anno, options);
         const fruttetoNome = f.specie || f.varieta || f.nome || f.id;
         return rows.map(row => ({ ...row, fruttetoNome }));
       })
     );
-    const allRows = chunks.flat();
+    const { righeRegistroTerreniSenzaAnagrafica } = await import('../../trattamenti/services/registro-terreni-senza-anagrafica.js');
+    const gia = chunks.flat();
+    const extra = await righeRegistroTerreniSenzaAnagrafica({
+      categoria: 'frutteto',
+      idKey: 'fruttetoId',
+      impianti: frutteti || [],
+      anno,
+      filtroCategoria: options.filtroCategoria || 'trattamenti',
+      getCodiceCategoria: getCodiceCategoriaModuloTrattamentiColtura,
+      idsGiaPresenti: gia.flatMap((row) => [row.lavoroId, row.attivitaId].filter(Boolean))
+    });
+    const visti = new Set(gia.map((row) => (row.lavoroId ? 'lavoro:' + row.lavoroId : (row.attivitaId ? 'attivita:' + row.attivitaId : ''))).filter(Boolean));
+    const extraUnici = extra.filter((row) => {
+      const chiave = row.lavoroId ? 'lavoro:' + row.lavoroId : (row.attivitaId ? 'attivita:' + row.attivitaId : '');
+      if (chiave && visti.has(chiave)) return false;
+      if (chiave) visti.add(chiave);
+      return true;
+    });
+    const allRows = gia.concat(extraUnici.map((row) => ({ ...row, fruttetoNome: row.fruttetoNome || row.terrenoLabel })));
     allRows.sort((a, b) => (b.data.getTime ? b.data.getTime() : 0) - (a.data.getTime ? a.data.getTime() : 0));
     return allRows;
   } catch (error) {
@@ -706,24 +748,37 @@ export async function getDatiPrecompilazioneTrattamento(fruttetoId, trattamento)
   return out;
 }
 
-export async function findTrattamentoByLavoroId(lavoroId) {
+async function cercaTrattamentoSuFrutteti(frutteti, lavoroId) {
+  for (const frutteto of Array.isArray(frutteti) ? frutteti : []) {
+    const trattamenti = await getTrattamenti(frutteto.id, { lavoroId, orderBy: null });
+    const trattamento = (trattamenti || []).find((t) => t.lavoroId === lavoroId);
+    if (trattamento) {
+      return { fruttetoId: frutteto.id, trattamentoId: trattamento.id, trattamento };
+    }
+  }
+  return null;
+}
+
+export async function findTrattamentoByLavoroId(lavoroId, options = {}) {
   try {
     const tenantId = getCurrentTenantId();
     if (!tenantId || !lavoroId) return null;
-    const { getLavoro } = await import('../../../core/services/lavori-service.js');
-    const lavoro = await getLavoro(lavoroId);
-    if (!lavoro?.terrenoId) return null;
     const { getAllFrutteti } = await import('./frutteti-service.js');
-    const frutteti = await getAllFrutteti({ terrenoId: lavoro.terrenoId });
-    if (!frutteti.length) return null;
-    const lists = await Promise.all(frutteti.map(f => getTrattamenti(f.id)));
-    for (let i = 0; i < frutteti.length; i++) {
-      const trattamento = lists[i].find(t => t.lavoroId === lavoroId);
-      if (trattamento) {
-        return { fruttetoId: frutteti[i].id, trattamentoId: trattamento.id, trattamento };
+    let terrenoId = options && options.terrenoId ? String(options.terrenoId).trim() : '';
+    if (!terrenoId) {
+      try {
+        const lavoro = await getDocumentData('lavori', lavoroId, tenantId);
+        terrenoId = lavoro && lavoro.terrenoId ? String(lavoro.terrenoId).trim() : '';
+      } catch (lavoroErr) {
+        console.warn('[TRATTAMENTI-FRUTTETO] lettura lavoro per ricerca scheda:', lavoroErr && lavoroErr.message);
       }
     }
-    return null;
+    if (terrenoId) {
+      const fruttetiTerreno = await getAllFrutteti({ terrenoId });
+      return cercaTrattamentoSuFrutteti(fruttetiTerreno, lavoroId);
+    }
+    const frutteti = await getAllFrutteti();
+    return cercaTrattamentoSuFrutteti(frutteti, lavoroId);
   } catch (error) {
     console.error('[TRATTAMENTI-FRUTTETO] findTrattamentoByLavoroId:', error);
     return null;
@@ -771,7 +826,8 @@ async function copiaNumeroDallaMiscelaSeManca(frutteto, trattamento, lavoro) {
     prodotti: righeSenzaCampiVuoti(conCosti.prodotti),
     costoProdotto: conCosti.costoProdotto,
     acquaEttolitriPerEttaro: da.acquaEttolitriPerEttaro,
-    acquaEttolitriTotali: da.acquaEttolitriTotali
+    acquaEttolitriTotali: da.acquaEttolitriTotali,
+    ...(da.capacitaBotteHl != null ? { capacitaBotteHl: da.capacitaBotteHl } : {})
   });
 }
 
@@ -794,7 +850,7 @@ export async function createTrattamentoFromLavoro(lavoroId, options = {}) {
     if (!frutteti || frutteti.length === 0) return null;
     const colturaLower = (terreno.coltura || '').toLowerCase();
     const frutteto = frutteti.find(f => (f.specie || '').toLowerCase() === colturaLower) || frutteti[0];
-    const trattamentiEsistenti = await getTrattamenti(frutteto.id);
+    const trattamentiEsistenti = await getTrattamenti(frutteto.id, { lavoroId, orderBy: null });
     const esistente = trattamentiEsistenti.find(t => t.lavoroId === lavoroId);
     if (codice === 'trattamenti' && !(await creaRecordFitosanitarioDaLavoroConsentito(codice, options))) {
       return esistente ? esistente.id : null;
@@ -809,7 +865,7 @@ export async function createTrattamentoFromLavoro(lavoroId, options = {}) {
     }
     const dataTrattamento = lavoro.dataInizio instanceof Date ? lavoro.dataInizio : (lavoro.dataInizio?.toDate ? lavoro.dataInizio.toDate() : new Date());
     const operatore = lavoro.caposquadraId || lavoro.operaioId || null;
-    const superficiePiena = superficieRealeLavoro(lavoro, terreno);
+    const superficiePiena = superficieComeScarico(lavoro, terreno);
     const trattamentoData = {
       fruttetoId: frutteto.id,
       lavoroId,
@@ -833,6 +889,7 @@ export async function createTrattamentoFromLavoro(lavoroId, options = {}) {
       trattamentoData.costoProdotto = conCosti.costoProdotto;
       trattamentoData.acquaEttolitriPerEttaro = daMiscela.acquaEttolitriPerEttaro;
       trattamentoData.acquaEttolitriTotali = daMiscela.acquaEttolitriTotali;
+      if (daMiscela.capacitaBotteHl != null) trattamentoData.capacitaBotteHl = daMiscela.capacitaBotteHl;
     }
     const trattamento = new TrattamentoFrutteto(trattamentoData);
     trattamento.aggiornaCalcoli();
@@ -906,7 +963,7 @@ export async function syncTrattamentoFromLavoro(lavoroId) {
     const operatore = lavoro.caposquadraId || lavoro.operaioId || null;
     const { getTerreno } = await import('../../../core/services/terreni-service.js');
     const terreno = await getTerreno(lavoro.terrenoId);
-    const superficiePiena = superficieRealeLavoro(lavoro, terreno);
+    const superficiePiena = superficieComeScarico(lavoro, terreno);
     const superficieTrattata = arrotonda(superficiePiena, 2);
     const dataTrattamento = lavoro.dataInizio instanceof Date ? lavoro.dataInizio : (lavoro.dataInizio?.toDate ? lavoro.dataInizio.toDate() : new Date());
     const updates = { data: dataTrattamento, operatore };
@@ -925,6 +982,9 @@ export async function syncTrattamentoFromLavoro(lavoroId) {
         updates.costoProdotto = conCosti.costoProdotto;
         if (found.trattamento.acquaEttolitriPerEttaro == null) updates.acquaEttolitriPerEttaro = daMiscela.acquaEttolitriPerEttaro;
         if (found.trattamento.acquaEttolitriTotali == null) updates.acquaEttolitriTotali = daMiscela.acquaEttolitriTotali;
+        if (found.trattamento.capacitaBotteHl == null && daMiscela.capacitaBotteHl != null) {
+          updates.capacitaBotteHl = daMiscela.capacitaBotteHl;
+        }
       }
     }
     await updateTrattamento(found.fruttetoId, found.trattamentoId, updates);

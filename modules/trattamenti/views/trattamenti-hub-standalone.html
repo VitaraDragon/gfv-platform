@@ -16,11 +16,11 @@
         <div class="header">
             <div>
                 <h1>Registro trattamenti</h1>
-                <p>Vista unica aziendale, in sola lettura.</p>
+                <p>Registro unico aziendale di trattamenti e concimazioni.</p>
                 <div class="user-info"><span id="user-name"></span></div>
             </div>
             <div class="header-actions">
-                <a href="../../../core/dashboard-standalone.html" class="btn btn-secondary">← Dashboard</a>
+                <a href="../../../core/dashboard-standalone.html" class="btn btn-secondary">← Home</a>
             </div>
         </div>
         <div class="content">
@@ -54,6 +54,13 @@
                             <option value="">Tutti i terreni</option>
                         </select>
                     </label>
+                    <label>Tipo
+                        <select id="filtro-tipo" aria-label="Tipo">
+                            <option value="">Tutti</option>
+                            <option value="trattamenti">Trattamenti</option>
+                            <option value="concimazioni">Concimazioni</option>
+                        </select>
+                    </label>
                 </div>
                 <p id="period-label" class="period-hint"></p>
                 <div class="hub-export">
@@ -79,6 +86,7 @@
                                 <th>Terreno</th>
                                 <th>Operatore</th>
                                 <th>Macchina</th>
+                                <th>Tipo</th>
                                 <th>Registrato in</th>
                                 <th>Conformità</th>
                                 <th></th>
@@ -101,7 +109,7 @@
         avviaHubTrattamenti();
     </script>
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

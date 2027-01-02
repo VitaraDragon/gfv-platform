@@ -89,7 +89,7 @@
             <p class="cliente-focus" id="cliente-focus" style="display:none;"></p>
         </div>
         <div class="header-actions">
-            <a href="vm-home-standalone.html" class="btn btn-secondary">← Dashboard</a>
+            <a href="vm-home-standalone.html" class="btn btn-secondary">← Home</a>
         </div>
     </div>
     <div class="content">
@@ -199,10 +199,11 @@ import { getPianoStagioneRows, summarizePianoStagione, buildPianoStagioneTonyCon
 import { syncPreventiviAccettatiToPiano } from '../services/preventivo-piano-sync-service.js';
 import { syncLavoriCompletatiToPiano, cleanupOrphanedPianoStagioneLavori } from '../services/lavoro-piano-sync-service.js';
 import { getAllClienti } from '../../conto-terzi/services/clienti-service.js';
-import { computeEttariVendemmiati } from '../services/zone-escluse-service.js?v=2026-10-20a';
+import { computeEttariVendemmiati } from '../services/zone-escluse-service.js';
 import { createVmZoneMappa } from '../js/vm-zone-mappa.js';
 import { getAnnoStagioneCorrente } from '../config/vm-constants.js';
 import { buildGestioneLavoriUrl, buildPreventiviCtUrl, buildCalcolatoreVmUrl, rowHasVendemmiaDati } from '../services/piano-stagione-utils.js';
+import { formatHaIt } from '../../../shared/js/formato-quantita.js';
 
 let allRows = [];
 let modalTerrenoId = null;
@@ -238,7 +239,7 @@ function updateDrawingInfo(stats) {
     const points = stats?.points || 0;
     pointsEl.textContent = String(points);
     if (points >= 3 && stats.areaHa != null) {
-        areaEl.textContent = stats.areaHa.toFixed(2) + ' ha';
+        areaEl.textContent = formatHaIt(stats.areaHa) + ' ha';
         info.classList.add('active');
     } else if (points > 0) {
         areaEl.textContent = '— (servono almeno 3 punti)';
@@ -280,7 +281,7 @@ async function openZoneModal(row) {
     modalTerrenoId = row.terrenoId;
     modalRow = row;
     document.getElementById('modal-terreno-nome').textContent = row.terrenoNome;
-    document.getElementById('modal-ha-totali').textContent = (row.superficie || 0).toFixed(2);
+    document.getElementById('modal-ha-totali').textContent = formatHaIt(row.superficie || 0);
     const esclusi = row.stato?.ettariEsclusi || 0;
     document.getElementById('modal-ha-esclusi').value = esclusi ? esclusi : '';
     document.getElementById('modal-ha-netti').value = row.ettariEffettivi || row.superficie || '';
@@ -395,12 +396,12 @@ function renderTable(rows) {
             return '<tr>' +
                 '<td>' + escapeHtml(r.clienteNome) + '</td>' +
                 '<td>' + escapeHtml(r.terrenoNome) + vmBadge + '</td>' +
-                '<td>' + (r.superficie ? r.superficie.toFixed(2) : '—') + '</td>' +
-                '<td>' + (r.ettariEffettivi ? r.ettariEffettivi.toFixed(2) : '—') + '</td>' +
+                '<td>' + (r.superficie ? formatHaIt(r.superficie) : '—') + '</td>' +
+                '<td>' + (r.ettariEffettivi ? formatHaIt(r.ettariEffettivi) : '—') + '</td>' +
                 '<td><input type="checkbox" data-flag="inPiano" data-id="' + r.terrenoId + '" ' + (r.inPiano ? 'checked' : '') + '></td>' +
                 '<td><input type="checkbox" data-flag="vendemmiato" data-id="' + r.terrenoId + '" ' + (r.vendemmiato ? 'checked' : '') + '></td>' +
                 '<td>' + (r.zoneEscluseCount || r.ettariEsclusi
-                    ? (r.ettariEsclusi ? r.ettariEsclusi.toFixed(2) : '—') + (r.zoneEscluseCount ? ' (' + r.zoneEscluseCount + ' zone)' : '')
+                    ? (r.ettariEsclusi ? formatHaIt(r.ettariEsclusi) : '—') + (r.zoneEscluseCount ? ' (' + r.zoneEscluseCount + ' zone)' : '')
                     : '0') + '</td>' +
                 '<td>' + renderRowActions(r) + '</td>' +
                 '</tr>';
@@ -621,9 +622,9 @@ try {
             }, { mapsApi });
             closeZoneModal();
             const zoneMsg = Array.isArray(saved.zoneEscluse) && saved.zoneEscluse.length
-                ? saved.zoneEscluse.length + ' zone, ' + (saved.ettariEsclusi || 0).toFixed(2) + ' ha esclusi'
-                : (saved.ettariEsclusi || 0).toFixed(2) + ' ha esclusi';
-            showVmAlert('alert-container', 'Salvato: ' + zoneMsg + ' — ha netti ' + (saved.ettariVendemmiati || netti).toFixed(2), 'success');
+                ? saved.zoneEscluse.length + ' zone, ' + formatHaIt(saved.ettariEsclusi || 0) + ' ha esclusi'
+                : formatHaIt(saved.ettariEsclusi || 0) + ' ha esclusi';
+            showVmAlert('alert-container', 'Salvato: ' + zoneMsg + ' — ha netti ' + formatHaIt(saved.ettariVendemmiati || netti), 'success');
             await loadData();
         } catch (err) {
             showVmAlert('alert-container', err.message, 'error');
@@ -642,7 +643,7 @@ try {
 </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

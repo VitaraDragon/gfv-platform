@@ -83,6 +83,10 @@ export class Lavoro extends Base {
     this.superficieRimanente = data.superficieRimanente !== undefined 
       ? parseFloat(data.superficieRimanente) 
       : null;
+    /** Ettari da completare su questo lavoro di ripresa (quota residua del padre). */
+    this.superficieRipresaHa = data.superficieRipresaHa !== undefined && data.superficieRipresaHa !== null
+      ? parseFloat(data.superficieRipresaHa)
+      : null;
     this.percentualeCompletamento = data.percentualeCompletamento !== undefined 
       ? parseFloat(data.percentualeCompletamento) 
       : 0;
@@ -97,6 +101,11 @@ export class Lavoro extends Base {
     this.lavoroRadiceId = data.lavoroRadiceId || null;
     /** Lavoro sospeso chiuso automaticamente quando la ripresa collegata è completata */
     this.completatoTramiteRipresaId = data.completatoTramiteRipresaId || null;
+    /** Ettari già svolti sul padre prima della chiusura da ripresa (anche 0). */
+    this.superficieEseguitaPrimaRipresa = data.superficieEseguitaPrimaRipresa !== undefined
+      && data.superficieEseguitaPrimaRipresa !== null
+      ? parseFloat(data.superficieEseguitaPrimaRipresa)
+      : null;
     this.sospensioneCausa = data.sospensioneCausa != null ? String(data.sospensioneCausa) : '';
     this.sospensioneIl = data.sospensioneIl ? timestampToDate(data.sospensioneIl) : null;
 
@@ -404,6 +413,12 @@ export class Lavoro extends Base {
     }
     if (data.superficieRimanente === null) {
       delete data.superficieRimanente;
+    }
+    if (data.superficieRipresaHa === null || !Number.isFinite(data.superficieRipresaHa)) {
+      delete data.superficieRipresaHa;
+    }
+    if (data.superficieEseguitaPrimaRipresa === null || !Number.isFinite(data.superficieEseguitaPrimaRipresa)) {
+      delete data.superficieEseguitaPrimaRipresa;
     }
     if (data.percentualeCompletamento === 0) {
       delete data.percentualeCompletamento;

@@ -9,6 +9,107 @@ function normId(value) {
   return String(value).trim();
 }
 
+const TZ_ROMA = 'Europe/Rome';
+const MESSAGGIO_DATA_PIENO = 'Scegli una data valida, non successiva a oggi.';
+
+function oggiIsoRoma(now) {
+  var d = now instanceof Date ? now : new Date();
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: TZ_ROMA,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(d);
+}
+
+function isDataCalendarioValida(value) {
+  if (typeof value !== 'string') return false;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  var parts = value.split('-');
+  var y = Number(parts[0]);
+  var m = Number(parts[1]);
+  var d = Number(parts[2]);
+  var dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+}
+
+/**
+ * Data del pieno: assente = client vecchio; presente = giorno YYYY-MM-DD non futuro (Europe/Rome).
+ * @param {*} value
+ * @param {{ presente?: boolean, now?: Date }} [opts]
+ * @returns {{ ok: boolean, assente?: boolean, giorno?: string, error?: string, code?: string }}
+ */
+function validaDataPienoCampo(value, opts) {
+  var presente = !opts || opts.presente !== false;
+  if (!presente) return { ok: true, assente: true };
+  if (!isDataCalendarioValida(value)) {
+    return { ok: false, error: MESSAGGIO_DATA_PIENO, code: 'invalid-argument' };
+  }
+  var oggi = oggiIsoRoma(opts && opts.now);
+  if (value > oggi) {
+    return { ok: false, error: MESSAGGIO_DATA_PIENO, code: 'invalid-argument' };
+  }
+  return { ok: true, assente: false, giorno: value };
+}
+
+function partiRoma(date) {
+  var fmt = new Intl.DateTimeFormat('en-CA', {
+    timeZone: TZ_ROMA,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23'
+  });
+  var map = {};
+  fmt.formatToParts(date).forEach(function (p) {
+    map[p.type] = p.value;
+  });
+  return {
+    y: Number(map.year),
+    m: Number(map.month),
+    d: Number(map.day),
+    h: Number(map.hour),
+    min: Number(map.minute)
+  };
+}
+
+/**
+ * Millisecondi UTC delle 12:00 di quel giorno in Europe/Rome.
+ * @param {string} isoDay
+ * @returns {number}
+ */
+function millisMezzogiornoRoma(isoDay) {
+  var parts = String(isoDay || '').split('-');
+  var y = Number(parts[0]);
+  var m = Number(parts[1]);
+  var d = Number(parts[2]);
+  var utc = Date.UTC(y, m - 1, d, 12, 0, 0);
+  for (var i = 0; i < 4; i++) {
+    var got = partiRoma(new Date(utc));
+    var wanted = Date.UTC(y, m - 1, d, 12, 0, 0);
+    var seen = Date.UTC(got.y, got.m - 1, got.d, got.h, got.min, 0);
+    var delta = wanted - seen;
+    if (!delta) break;
+    utc += delta;
+  }
+  return utc;
+}
+
+/**
+ * Prezzo unitario da salvare sul movimento di pieno.
+ * Prende l'anagrafica carburante; se manca resta null (mai 0 finto).
+ * @param {{ prezzoUnitario?: * }|null|undefined} prodotto
+ * @returns {number|null}
+ */
+function prezzoUnitarioDaProdotto(prodotto) {
+  if (!prodotto || prodotto.prezzoUnitario == null || prodotto.prezzoUnitario === '') return null;
+  var n = Number(prodotto.prezzoUnitario);
+  return Number.isFinite(n) ? n : null;
+}
+
 function lavoroRichiedeRifornimento(lavoro) {
   if (!lavoro) return false;
   var stato = String(lavoro.stato || '').toLowerCase();
@@ -105,5 +206,10 @@ function validaPienoCampo(input) {
 module.exports = {
   lavoroRichiedeRifornimento,
   utenteAssegnatoAlLavoro,
-  validaPienoCampo
+  validaPienoCampo,
+  prezzoUnitarioDaProdotto,
+  oggiIsoRoma,
+  validaDataPienoCampo,
+  millisMezzogiornoRoma,
+  MESSAGGIO_DATA_PIENO
 };

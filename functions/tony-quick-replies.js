@@ -9,18 +9,28 @@ const {
   quickReplyBlockedMessage,
   filterScadenzeQuickReplyText,
 } = require("./tony-module-gate");
-const { formatGuastiAperti } = require("./tony-guasti-context");
-const { formatGiacenzeProdottiReply, isDomandaSottoScorta } = require("./tony-giacenze-prodotti");
 const {
-  tonyWantsRiepilogoLavoriOreOggi,
-  formatRiepilogoLavoriOreOggiReply,
+  formatGuastiAperti,
+  filtroStatoGuastiDaMessaggio,
+} = require("./tony-guasti-context");
+const {
+  formatGiacenzeProdottiReply,
+  formatNotaSottoScorta,
+  isDomandaSottoScorta,
+  isDomandaGiacenze,
+} = require("./tony-giacenze-prodotti");
+const {
+  tonyWantsElencoLavoriSospesi,
+  formatElencoLavoriSospesiReply,
 } = require("./tony-riepilogo-lavori-ore-giorno");
+const { formatRispostaInterventiPeriodo } = require("./tony-trattamenti-perimetri-context");
 
 function normalizeItTony(s) {
   return String(s || "")
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
+    .replace(/([a-z])-([a-z])/g, "$1 $2")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -291,6 +301,23 @@ function isTonyPreventivoFormFieldCorrection(message, ctx) {
   return false;
 }
 
+/**
+ * True se la frase chiede anche un altro dominio (niente early-return a un solo argomento).
+ * @param {string} msgNormalizzato
+ * @param {"guasti"|"scadenze"|"magazzino"|"meteo"} dominioCorrente
+ */
+function messaggioHaSecondoDominioOltre(msgNormalizzato, dominioCorrente) {
+  const msg = String(msgNormalizzato || "");
+  if (!msg) return false;
+  const flags = {
+    guasti: /\bguast/.test(msg),
+    scadenze: /\b(scaden|scad(?:e|ono|ut[oaie]|enz)\w*|manutenzion|affitt|assicuraz|revision)/.test(msg),
+    magazzino: /\b(magazzin|scort|giacenz|sotto\s+scorta|prodott)/.test(msg),
+    meteo: /\b(meteo|pioggia|prevision|vento)\b/.test(msg),
+  };
+  return Object.keys(flags).some((k) => k !== dominioCorrente && flags[k]);
+}
+
 function shouldSkipQuickReply(message, ctx) {
   if (!message || typeof message !== "string") return true;
   if (detectPreventivoListActionVerb(message)) return true;
@@ -357,75 +384,143 @@ const QUICK_REPLY_MAP = [
   {
     id: "query_scorte",
     keywords: [
-      /sotto\s*scorta/i,
+      /sotto[\s-]*scorta/i,
       /scorte\s+basse/i,
+      /scorte\s+di\s+.+\bbass/i,
       /scorte\s+minime/i,
       /\besaurit/i,
+      /\bfinit/i,
       /da\s+riordin/i,
       /in\s+esaurimento/i,
       /prodott\w+\s+(sotto|in\s+sotto)/i,
+      /sotto[\s-]+zero/i,
+      /a\s+zero/i,
+      /scort\w*\s+negativ/i,
+      /giacenz\w*\s+negativ/i,
+      /negativ/i,
     ],
     tierRequired: "T1",
     domains: ["magazzino"],
-    execute(ctx) {
+    execute(ctx, message) {
       const a = ctx.azienda || {};
-      const summary = typeof a.summarySottoScorta === "string" ? a.summarySottoScorta.trim() : "";
-      const det = Array.isArray(a.prodottiSottoScorta) ? a.prodottiSottoScorta : [];
-      if (summary) return summary;
-      if (det.length === 0) return "Non risultano prodotti sotto scorta tra quelli con soglia impostata.";
-      const lines = det.slice(0, 8).map((p) => {
-        const nome = p.nome || p.codice || "Prodotto";
-        const giac = p.giacenza != null ? p.giacenza : "?";
-        const sog = p.sogliaMinima != null ? p.sogliaMinima : p.scortaMinima;
-        return `${nome}: giacenza ${giac}, soglia ${sog != null ? sog : "—"}`;
-      });
-      return `${det.length} prodotti sotto scorta: ${lines.join("; ")}${det.length > 8 ? "…" : ""}.`;
+      const prodotti = Array.isArray(a.prodotti) ? a.prodotti : [];
+      if (isDomandaGiacenze(message, prodotti)) return null;
+      if (!isDomandaSottoScorta(message)) return null;
+      return formatNotaSottoScorta(a);
     },
   },
   {
     id: "query_giacenze_prodotti",
     keywords: [
       /giacenz/i,
-      /quanto\s+(ne\s+)?(ho|abbiamo|resta|rimane)\s+(di|del|della|dei)/i,
+      /quanto\s+(ne\s+)?(ho|abbiamo|resta|rimane|restano|rimangono)\s+(di|del|della|dei)/i,
+      /quant[oaie].{0,50}(abbiamo|ci sono|rimane|resta|restano|rimangono|avanzano|in magazzino)/i,
       /scorte\s+(di|del|della)\s+\w+/i,
     ],
     tierRequired: "T4",
     domains: ["magazzino"],
     execute(ctx, message) {
-      if (isDomandaSottoScorta(message)) return null;
       const a = ctx.azienda || {};
       const prodotti = Array.isArray(a.prodotti) ? a.prodotti : [];
-      return formatGiacenzeProdottiReply(message, prodotti);
+      if (isDomandaSottoScorta(message) && !isDomandaGiacenze(message, prodotti)) return null;
+      if (!isDomandaGiacenze(message, prodotti)) return null;
+      return formatGiacenzeProdottiReply(message, prodotti, a);
+    },
+  },
+  {
+    id: "query_interventi_periodo",
+    keywords: [
+      /\b(che|quali|quanti|quante|elenco|elenca)\b.{0,90}\b(trattament|concimaz)/i,
+      /\b(trattament|concimaz)\w*.{0,90}\b(fatto|fatti|fatta|fatte|abbiamo)/i,
+    ],
+    tierRequired: "T3",
+    domains: ["trattamenti"],
+    execute(ctx, message) {
+      return formatRispostaInterventiPeriodo(message, (ctx && ctx.azienda) || {});
     },
   },
   {
     id: "query_lavori_ore_oggi",
     keywords: [
-      /quant[ie]\s+lavor\w*.{0,60}(oggi|\d{1,2}[\/\-]\d{1,2}|\d{4}-\d{2}-\d{2})/i,
-      /quant[ie]\s+ore(?!\s+di\s+pioggia).{0,60}(oggi|\d{1,2}[\/\-]\d{1,2}|\d{4}-\d{2}-\d{2}|validat)/i,
-      /(lavori.{0,40}ore|ore.{0,40}lavori).{0,40}(oggi|\d{1,2}[\/\-]\d{1,2})/i,
+      /quant[ie]\s+lavor\w*.{0,80}(oggi|ieri|altro\s+ieri|avantieri|settimana|mese|ultimi|\d{1,2}[\/\-]\d{1,2}|\d{4}-\d{2}-\d{2}|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|luned|marted|mercoled|gioved|venerd|sabato|domenica)/i,
+      /quant[ie]\s+ore(?!\s+di\s+pioggia).{0,80}(oggi|ieri|altro\s+ieri|avantieri|settimana|mese|ultimi|\d{1,2}[\/\-]\d{1,2}|\d{4}-\d{2}-\d{2}|validat|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|luned|marted|mercoled|gioved|venerd|sabato|domenica)/i,
+      /(lavori.{0,40}ore|ore.{0,40}lavori).{0,60}(oggi|ieri|altro\s+ieri|avantieri|settimana|mese|ultimi|\d{1,2}[\/\-]\d{1,2}|dicembre|luned|venerd|sabato|domenica)/i,
+      /(dimmi|dammi|mostrami|fammi sapere|riepilogo|resoconto|totale).{0,80}(lavor|ore)/i,
+      /\b(?:lavori|ore)\b.{0,80}(?:oggi|ieri|altro\s+ieri|avantieri|settimana|mese|ultimi|\d{1,2}[\/\-]\d{1,2}|\d{4}-\d{2}-\d{2}|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|luned|marted|mercoled|gioved|venerd|sabato|domenica)/i,
       /ore\s+(validate|da\s+validare)/i,
-      /stato\s+lavori\s+oggi/i,
+      /stato\s+lavori\s+(oggi|ieri|settimana|mese)/i,
     ],
     tierRequired: "T2",
     domains: ["manodopera"],
     execute(ctx, message) {
       const a = ctx.azienda || {};
-      const riepilogo = a.riepilogoLavoriOreGiorno;
-      if (!riepilogo) return null;
-      const parsed = tonyWantsRiepilogoLavoriOreOggi(message, riepilogo.giorno);
+      const {
+        tonyWantsRiepilogoLavoriOreOggi,
+        formatRiepilogoLavoriOreOggiReply,
+        buildRiepilogoLavoriOreGiorno,
+      } = require("./tony-riepilogo-lavori-ore-giorno");
+      const giornoBase =
+        (a.riepilogoLavoriOreGiorno && a.riepilogoLavoriOreGiorno.giorno) ||
+        require("./tony-riepilogo-lavori-ore-giorno").oggiIsoRoma();
+      const parsed = tonyWantsRiepilogoLavoriOreOggi(message, giornoBase);
       if (!parsed) return null;
+      const fonte = a.riepilogoLavoriOreFonte;
+      const fonteOk = fonte && Array.isArray(fonte.lavori) && Array.isArray(fonte.oreRighe);
+      const periodi = Array.isArray(parsed.periodi) && parsed.periodi.length ? parsed.periodi : [parsed.periodo];
+      const multi = periodi.length >= 2;
+      const periodoDiversoDaOggi = parsed.periodo && parsed.periodo.tipo !== "oggi";
+      if ((multi || periodoDiversoDaOggi) && !fonteOk) return null;
+      let riepilogo = a.riepilogoLavoriOreGiorno;
+      if (fonteOk) {
+        if (multi) {
+          const riepiloghi = periodi.map((uno) =>
+            buildRiepilogoLavoriOreGiorno(fonte.lavori, fonte.oreRighe, uno, giornoBase)
+          );
+          riepilogo = {
+            giorno: giornoBase,
+            periodo: riepiloghi[0] && riepiloghi[0].periodo,
+            periodi: riepiloghi,
+            lavoriOggi: riepiloghi[0] && riepiloghi[0].lavoriOggi,
+            oreOggi: riepiloghi[0] && riepiloghi[0].oreOggi,
+            lavoriSospesiAperti: riepiloghi[0] && riepiloghi[0].lavoriSospesiAperti,
+            lavoriApertiRiepilogo: riepiloghi[0] && riepiloghi[0].lavoriApertiRiepilogo,
+          };
+        } else {
+          riepilogo = buildRiepilogoLavoriOreGiorno(fonte.lavori, fonte.oreRighe, parsed.periodo, giornoBase);
+        }
+      }
+      if (!riepilogo) return null;
       return formatRiepilogoLavoriOreOggiReply(parsed, riepilogo);
     },
   },
   {
+    id: "query_lavori_sospesi",
+    keywords: [
+      /lavor\w*.{0,40}sospes/i,
+      /sospes\w*.{0,40}lavor/i,
+      /sospes[oi]\s+per\s+assenza/i,
+      /semplicemente\s+sospes/i,
+    ],
+    tierRequired: "T2",
+    domains: ["manodopera"],
+    execute(ctx, message) {
+      if (!tonyWantsElencoLavoriSospesi(message)) return null;
+      const a = ctx.azienda || {};
+      const elenco = Array.isArray(a.lavoriSospesiAperti)
+        ? a.lavoriSospesiAperti
+        : (a.riepilogoLavoriOreGiorno && a.riepilogoLavoriOreGiorno.lavoriSospesiAperti) || [];
+      return formatElencoLavoriSospesiReply(elenco, message);
+    },
+  },
+  {
     id: "query_scadenze",
-    keywords: [/scadenze?/i, /affitt/i, /revisione/i, /assicurazione/i, /cosa\s+scade/i],
+    keywords: [/scadenze?/i, /affitt/i, /revisione/i, /assicurazione/i, /cosa\s+scade/i, /manutenzion/i, /scad(?:e|ono)\b/i],
     tierRequired: "T1",
     domains: ["scadenze", "macchine", "terreni"],
     execute(ctx, message) {
       const msg = normalizeItTony(message);
-      if (/\btariff|clienti|preventiv|moviment|scort|guast/i.test(msg) && !/scaden/i.test(msg)) {
+      if (messaggioHaSecondoDominioOltre(msg, "scadenze")) return null;
+      if (/\btariff|clienti|preventiv|moviment|scort|guast/i.test(msg) && !/scaden|scad(?:e|ono)|manutenzion/i.test(msg)) {
         return null;
       }
       const a = ctx.azienda || {};
@@ -547,13 +642,34 @@ const QUICK_REPLY_MAP = [
   },
   {
     id: "query_guasti_aperti",
-    keywords: [/guasti?\s+apert/i, /quanti\s+guasti/i, /guasti?\s+da\s+(risolver|ripar)/i, /officina/i],
+    keywords: [
+      /guasti?\s+apert/i,
+      /quanti\s+guasti/i,
+      /guasti?\s+da\s+(risolver|ripar)/i,
+      /officina/i,
+      /\bquali\s+guasti\b/i,
+      /\bci sono\s+guasti\b/i,
+      /\bguasti\s+(non\s+)?(grav|liev|piccol|bloccant|ferm)/i,
+      /\bguasti\s+(risolt|riparat|chius)/i,
+      /\b(risolt|riparat|chius)\w*\s+guasti\b/i,
+      /\bguasti\s+abbiamo\b/i,
+    ],
     tierRequired: "T1",
     domains: ["macchine"],
     execute(ctx, message) {
       const msg = normalizeItTony(message);
+      if (messaggioHaSecondoDominioOltre(msg, "guasti")) return null;
       if (/\bportami|\bapri\s+(la\s+)?pagina/i.test(msg)) return null;
-      return formatGuastiAperti(ctx.azienda && ctx.azienda.guastiAperti);
+      if (/\b(segnala|segnalare|nuovo guasto|registra)\b/i.test(msg)) return null;
+      const azienda = (ctx && ctx.azienda) || {};
+      const stato = filtroStatoGuastiDaMessaggio(message);
+      const fonte =
+        stato === "aperti"
+          ? azienda.guastiAperti
+          : Array.isArray(azienda.guastiTutti)
+            ? azienda.guastiTutti
+            : azienda.guastiAperti;
+      return formatGuastiAperti(fonte, message);
     },
   },
 ];
@@ -571,9 +687,14 @@ function tryTonyQuickReplies(input) {
 
   for (const entry of QUICK_REPLY_MAP) {
     const keywords = entry.keywords || [];
+    const msgNorm = normalizeItTony(message);
     const matched = keywords.some((kw) => {
-      if (kw instanceof RegExp) return kw.test(message);
-      return String(message || "").toLowerCase().includes(String(kw).toLowerCase());
+      if (kw instanceof RegExp) {
+        const rx = new RegExp(kw.source, kw.flags.replace("g", ""));
+        return rx.test(String(message || "")) || rx.test(msgNorm);
+      }
+      const needle = String(kw).toLowerCase();
+      return String(message || "").toLowerCase().includes(needle) || msgNorm.includes(needle);
     });
     if (!matched) continue;
     if (!isQuickReplyAllowed(entry.id, moduliAttivi)) {

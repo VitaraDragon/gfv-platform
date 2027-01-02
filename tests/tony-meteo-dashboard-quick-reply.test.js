@@ -153,6 +153,15 @@ describe('meteo-dashboard-quick-reply', () => {
     expect(tonyWantsDashboardArea('chi lavora lunedì')).toBe(null);
   });
 
+  it('tonyWantsDashboardArea — panoramica magazzino sì, giacenze e scorte specifiche no', () => {
+    expect(tonyWantsDashboardArea('Come siamo messi in magazzino?')).toBe('magazzino');
+    expect(tonyWantsDashboardArea('Situazione magazzino?')).toBe('magazzino');
+    expect(tonyWantsDashboardArea('Quanto gasolio agricolo abbiamo in magazzino?')).toBe(null);
+    expect(tonyWantsDashboardArea('Che prodotti abbiamo con scorta negativa o sotto scorta?')).toBe(null);
+    expect(tonyWantsDashboardArea('Che prodotti abbiamo in magazzino con scorta negativa o sotto scorta?')).toBe(null);
+    expect(tonyWantsDashboardArea('Quanto concime resta in magazzino?')).toBe(null);
+  });
+
   it('buildDashboardAreaText — summary magazzino e area a zero', () => {
     expect(buildDashboardAreaText({
       hasMagazzino: true,

@@ -325,7 +325,7 @@
                     <span>Impostazioni</span>
                 </a>
                 <a href="nuovo-preventivo-standalone.html" class="btn btn-primary">➕ Nuovo Preventivo</a>
-                <a href="conto-terzi-home-standalone.html" class="btn btn-secondary">← Dashboard</a>
+                <a href="conto-terzi-home-standalone.html" class="btn btn-secondary">← Home</a>
             </div>
         </div>
 
@@ -1458,7 +1458,7 @@ import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-i
     </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

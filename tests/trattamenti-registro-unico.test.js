@@ -109,7 +109,7 @@ function base() {
     lavori: [
       { id: 'lv', tipoLavoro: 'Trattamento', terrenoId: 't1', dataInizio: '2026-05-02', stato: 'completato' },
       { id: 'ls', tipoLavoro: 'Trattamento', terrenoId: 't1', dataInizio: '2026-06-06', stato: 'completato' },
-      { id: 'l-solo', tipoLavoro: 'Trattamento', terrenoId: 't2', dataInizio: '2026-06-06', stato: 'assegnato', macchinaId: 'm1' },
+      { id: 'l-solo', tipoLavoro: 'Trattamento', terrenoId: 't2', dataInizio: '2026-06-06', stato: 'completato', macchinaId: 'm1' },
       { id: 'l-conc', tipoLavoro: 'Concimazione', terrenoId: 't1', dataInizio: '2026-04-01', stato: 'completato' },
       { id: 'l-ann', tipoLavoro: 'Trattamento', terrenoId: 't1', dataInizio: '2026-05-01', stato: 'annullato' }
     ],
@@ -126,7 +126,7 @@ describe('aggregazione registro unico', () => {
   it('unisce le quattro fonti e i lavori o attività senza scheda, senza duplicare il collegamento', () => {
     const righe = aggregaRegistroUnico(base());
     const fonti = righe.map((riga) => riga.fonte).sort();
-    expect(fonti).toEqual(['attivita', 'frutteto', 'lavoro', 'orticole', 'seminativo', 'vigneto']);
+    expect(fonti).toEqual(['attivita', 'attivita', 'frutteto', 'lavoro', 'lavoro', 'orticole', 'seminativo', 'vigneto']);
     expect(righe.filter((riga) => riga.lavoroId === 'lv')).toHaveLength(1);
     expect(righe.find((riga) => riga.lavoroId === 'lv').haRecord).toBe(true);
     expect(righe.find((riga) => riga.lavoroId === 'lv').fonte).toBe('vigneto');
@@ -163,7 +163,7 @@ describe('aggregazione registro unico', () => {
     expect(diario.attivitaId).toBe('a1');
   });
 
-  it('esclude le concimazioni, anche se stanno nella stessa collezione', () => {
+  it('include le concimazioni, senza duplicare lavoro e scheda collegati', () => {
     const dati = base();
     dati.recordSeminativo.push({
       id: 'conc-rec',
@@ -179,12 +179,14 @@ describe('aggregazione registro unico', () => {
       trattamento: { id: 'tv-conc', lavoroId: 'l-conc', data: '2026-04-01', prodotti: [{ prodotto: 'Urea' }] }
     });
     const righe = aggregaRegistroUnico(dati);
-    expect(righe.some((riga) => riga.id === 'conc-rec' || riga.lavoroId === 'l-conc')).toBe(false);
-    expect(righe.some((riga) => String(riga.coltura).includes('Urea') || (riga.prodotti || []).some((p) => p.prodotto === 'Urea'))).toBe(false);
-    expect(righe.some((riga) => riga.attivitaId === 'a-conc')).toBe(false);
+    expect(righe.filter((riga) => riga.lavoroId === 'l-conc')).toHaveLength(1);
+    expect(righe.find((riga) => riga.lavoroId === 'l-conc').tipoRiga).toBe('concimazione');
+    expect(righe.some((riga) => riga.attivitaId === 'a-conc')).toBe(true);
+    expect(filtraRegistroUnico(righe, { tipoRiga: 'concimazioni' }).every((riga) => riga.tipoRiga === 'concimazione')).toBe(true);
+    expect(filtraRegistroUnico(righe, { tipoRiga: 'trattamenti' }).every((riga) => riga.tipoRiga !== 'concimazione')).toBe(true);
   });
 
-  it('esclude il fertilizzante di vigneto e frutteto anche senza lavoro collegato', () => {
+  it('include il fertilizzante di vigneto e frutteto come concimazione', () => {
     const righe = aggregaRegistroUnico({
       categoriaPerNomeTipo: {},
       recordVigneto: [
@@ -202,8 +204,9 @@ describe('aggregazione registro unico', () => {
         trattamento: { id: 'fert-f', data: '2026-04-02', tipoTrattamento: 'fertilizzante' }
       }]
     });
-    expect(righe.map((riga) => riga.id)).toEqual(['vigneto:fit-v']);
-    expect(righe.some((riga) => riga.id === 'vigneto:fert-v' || riga.id === 'frutteto:fert-f')).toBe(false);
+    expect(righe.map((riga) => riga.id).sort()).toEqual(['frutteto:fert-f', 'vigneto:fert-v', 'vigneto:fit-v']);
+    expect(righe.find((riga) => riga.id === 'vigneto:fert-v').tipoRiga).toBe('concimazione');
+    expect(righe.find((riga) => riga.id === 'vigneto:fit-v').tipoRiga).toBe('trattamento');
   });
 
   it('con solo Core mostra i lavori di trattamento e ignora le fonti colturali vuote', () => {
@@ -216,12 +219,13 @@ describe('aggregazione registro unico', () => {
       ],
       attivita: []
     });
-    expect(righe).toHaveLength(1);
-    expect(righe[0].fonte).toBe('lavoro');
-    expect(righe[0].terrenoNome).toBe('Nord');
-    expect(righe[0].haRecord).toBe(false);
-    expect(righe[0].fase3).toEqual({});
-    expect(parolaConformita(righe[0].conformita)).toBe(PAROLA_DA_COMPILARE);
+    expect(righe).toHaveLength(2);
+    expect(righe.find((riga) => riga.lavoroId === 'l1').fonte).toBe('lavoro');
+    expect(righe.find((riga) => riga.lavoroId === 'l1').terrenoNome).toBe('Nord');
+    expect(righe.find((riga) => riga.lavoroId === 'l1').haRecord).toBe(false);
+    expect(righe.find((riga) => riga.lavoroId === 'l2').tipoRiga).toBe('concimazione');
+    expect(righe.find((riga) => riga.lavoroId === 'l1').fase3).toEqual({});
+    expect(parolaConformita(righe.find((riga) => riga.lavoroId === 'l1').conformita)).toBe(PAROLA_DA_COMPILARE);
   });
 
   it('non modifica i dati in ingresso', () => {

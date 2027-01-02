@@ -85,6 +85,10 @@ export async function renderSeminativoBlocco(tenantId, annoOPeriodo, dependencie
   section.style.display = 'block';
   const loadingEl = document.getElementById('seminativo-blocco-loading');
   if (loadingEl) loadingEl.style.display = 'block';
+  ['kpi-sem-produzione', 'kpi-sem-resa-effettiva', 'kpi-sem-resa-prevista', 'kpi-sem-n-campagne'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = 'Caricamento…';
+  });
 
   try {
     const data = await loadSeminativoBloccoBundle(tenantId, dependencies);

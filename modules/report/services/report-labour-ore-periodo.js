@@ -9,6 +9,15 @@
 import { dateLikeToLocalCalendarIso } from '../../../core/js/date-format-it.js';
 import { oraInPeriodoIso } from '../../../core/js/statistiche-ore-report.js';
 import { chiaveLavoroDiario, dataIsoFromAny } from './report-economici-aggregate.js';
+import {
+  chiaveAntiDoppioDaOraMacchina,
+  dataIsoLocaleOreMacchina
+} from '../../../shared/js/ore-macchine-periodo.js';
+import {
+  attribuisciOreMacchinaRigheLavoro,
+  oreMacchinaEffettive
+} from '../../../core/services/ore-operai-logic.js';
+import { eLavoroContoTerzi } from '../../../shared/js/lavoro-conto-terzi.js';
 
 /**
  * @param {Date|string|*} start
@@ -32,7 +41,7 @@ export function isoBoundsFromPeriod(start, end) {
  */
 export function isLavoroAziendalePerOreReport(lavoro, terrenoById) {
   if (!lavoro) return false;
-  if (lavoro.clienteId && String(lavoro.clienteId).trim()) return false;
+  if (eLavoroContoTerzi(lavoro, terrenoById)) return false;
   const tid = lavoro.terrenoId != null ? String(lavoro.terrenoId) : '';
   if (!tid) return false;
   if (terrenoById) {
@@ -41,6 +50,24 @@ export function isLavoroAziendalePerOreReport(lavoro, terrenoById) {
     const t = terrenoById.get(tid);
     if (t && t.clienteId && String(t.clienteId).trim()) return false;
   }
+  const stato = String(lavoro.stato || '').toLowerCase();
+  if (stato === 'annullato') return false;
+  return true;
+}
+
+/**
+ * Lavoro conto terzi idoneo a caricare ore (stesse regole di periodo, niente costi).
+ * Riconosce il cliente dal lavoro o dal terreno.
+ *
+ * @param {object|null|undefined} lavoro
+ * @param {Map<string, object>|null|undefined} terrenoById
+ * @returns {boolean}
+ */
+export function isLavoroContoTerziPerOreReport(lavoro, terrenoById) {
+  if (!lavoro) return false;
+  if (!eLavoroContoTerzi(lavoro, terrenoById)) return false;
+  const tid = lavoro.terrenoId != null ? String(lavoro.terrenoId) : '';
+  if (!tid) return false;
   const stato = String(lavoro.stato || '').toLowerCase();
   if (stato === 'annullato') return false;
   return true;
@@ -80,7 +107,7 @@ export function oraInPeriodoReport(ora, isoFrom, isoTo, opts = {}) {
  * @returns {string|null}
  */
 export function dataIsoFromOra(ora) {
-  return dateLikeToLocalCalendarIso(ora && ora.data) || null;
+  return dataIsoLocaleOreMacchina(ora && ora.data) || dateLikeToLocalCalendarIso(ora && ora.data) || null;
 }
 
 /**
@@ -102,13 +129,37 @@ export function buildChiaviDiarioDaOreValidate(lavori, oreByLavoroId, isoFrom, i
   for (const lav of lavori || []) {
     if (!lav || !lav.terrenoId) continue;
     const tid = String(lav.terrenoId);
-    const tipoLavoro = lav.tipoLavoro || '';
+    const tipoLavoroLavoro = lav.tipoLavoro || '';
     const entry = map && lav.id != null ? map.get(String(lav.id)) : null;
+    const rawOre = [];
     for (const oraDoc of (entry && entry.oreDocs) || []) {
-      const ora = normalizeOraDoc(oraDoc);
+      const oraRaw = normalizeOraDoc(oraDoc);
+      if (!oraRaw) continue;
+      const id = oraDoc && oraDoc.id != null ? String(oraDoc.id) : (oraRaw.id != null ? String(oraRaw.id) : '');
+      rawOre.push(id ? { ...oraRaw, id } : oraRaw);
+    }
+    const oreLavoro = campoOre === 'oreMacchina'
+      ? attribuisciOreMacchinaRigheLavoro(rawOre, lav)
+      : rawOre;
+    for (const oraRaw of oreLavoro) {
+      const ora = campoOre === 'oreMacchina' && !oraRaw.oreMacchinaAttribuzioneRisolta
+        ? { ...oraRaw, oreMacchina: oreMacchinaEffettive(oraRaw, lav) }
+        : oraRaw;
       if (!oraInPeriodoReport(ora, isoFrom, isoTo, { campoOre, stati: ['validate'] })) continue;
       const dataIso = dataIsoFromOra(ora);
       if (!dataIso) continue;
+      if (campoOre === 'oreMacchina' && includeOre) {
+        const chiaveMacchina = chiaveAntiDoppioDaOraMacchina(
+          { ...ora, terrenoId: ora.terrenoId || tid },
+          lav,
+          Number(ora.oreMacchina) || 0
+        );
+        if (chiaveMacchina) chiavi.add(chiaveMacchina);
+        continue;
+      }
+      const tipoLavoro = campoOre === 'oreMacchina'
+        ? (ora.tipoLavoro || tipoLavoroLavoro)
+        : tipoLavoroLavoro;
       const base = chiaveLavoroDiario(tid, dataIso, tipoLavoro);
       if (includeOre) {
         chiavi.add(`${base}|${Number(ora[campoOre]) || 0}`);

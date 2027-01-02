@@ -544,7 +544,7 @@
                 <h1>⚙️ Impostazioni</h1>
                 <p style="opacity: 0.9; margin-top: 5px;">Configura azienda e account</p>
             </div>
-            <a href="../dashboard-standalone.html" id="dashboard-link" class="btn btn-secondary">← Dashboard</a>
+            <a href="../dashboard-standalone.html" id="dashboard-link" class="btn btn-secondary">← Home</a>
         </div>
         <script>
             (function () {
@@ -719,7 +719,7 @@
                         <div class="form-group">
                             <label for="notif-conferma-timeout">Avvisa dopo (ore) se manca una conferma</label>
                             <input type="number" id="notif-conferma-timeout" min="1" max="24" step="1" value="6" required>
-                            <div class="info-text">Se qualcuno non conferma la ricezione, avvisa il mittente dopo questo tempo (conteggiato solo tra gli orari sopra). Default 6 ore.</div>
+                            <div class="info-text">Se qualcuno non conferma la ricezione, avvisa il mittente dopo questo tempo (conteggiato solo tra gli orari sopra). Predefinito 6 ore.</div>
                         </div>
                     </fieldset>
                     <div class="form-group" style="margin-top: 18px;">
@@ -734,7 +734,7 @@
                             <input type="checkbox" id="notif-whatsapp-enabled">
                             <span>WhatsApp se non gestisco in tempo</span>
                         </label>
-                        <div class="info-text">Un solo messaggio dopo 10 minuti utili, se non apri la notifica. Serve il telefono nel box Account.</div>
+                        <div class="info-text">Un solo messaggio dopo 10 minuti utili, se non apri la notifica. Serve il telefono nella sezione Account.</div>
                     </div>
                     <fieldset id="notifiche-whatsapp-fieldset" style="border: none; padding: 0; margin: 0;">
                         <div class="form-row">
@@ -1171,6 +1171,10 @@
                 document.head.appendChild(script);
                 
                 window.initGoogleMapsPodere = function() {
+                    if (!(typeof google !== 'undefined' && google.maps && google.maps.Map && google.maps.MapTypeId)) {
+                        setTimeout(window.initGoogleMapsPodere, 50);
+                        return;
+                    }
                     window.googleMapsReadyPodere = true;
                     sedeMapInitAttempts = 0;
                     tryInitSedeMap();
@@ -1810,7 +1814,7 @@
                 sedeMap = new google.maps.Map(mapDiv, {
                     zoom: normalizedCenter ? 17 : 6,
                     center: defaultCenter,
-                    mapTypeId: google.maps.MapTypeId.SATELLITE
+                    mapTypeId: google.maps.MapTypeId?.SATELLITE || 'satellite'
                 });
 
                 sedeMap.setOptions({
@@ -1819,9 +1823,9 @@
                         style: google.maps.MapTypeControlStyle.HORIZONTAL_BAR,
                         position: google.maps.ControlPosition.TOP_RIGHT,
                         mapTypeIds: [
-                            google.maps.MapTypeId.SATELLITE,
-                            google.maps.MapTypeId.HYBRID,
-                            google.maps.MapTypeId.ROADMAP
+                            google.maps.MapTypeId?.SATELLITE || 'satellite',
+                            google.maps.MapTypeId?.HYBRID || 'hybrid',
+                            google.maps.MapTypeId?.ROADMAP || 'roadmap'
                         ]
                     }
                 });
@@ -2080,7 +2084,7 @@
             const phone = document.getElementById('account-telefono')?.value || '';
             if (waEl && waEl.checked && !String(phone).replace(/\s/g, '')) {
                 waEl.checked = false;
-                showAlert('Inserisci prima il telefono nel box Account, poi riattiva WhatsApp.', 'warning');
+                showAlert('Inserisci prima il telefono nella sezione Account, poi riattiva WhatsApp.', 'warning');
             }
             syncNotificheWhatsappDisabled();
         });
@@ -4880,7 +4884,7 @@
                 podereMap = new google.maps.Map(mapDiv, {
                     zoom: center ? 17 : 10,
                     center: defaultCenter,
-                    mapTypeId: google.maps.MapTypeId.SATELLITE
+                    mapTypeId: google.maps.MapTypeId?.SATELLITE || 'satellite'
                 });
                 
                 // Aggiungi controlli per cambiare tipo mappa
@@ -4890,9 +4894,9 @@
                         style: google.maps.MapTypeControlStyle.HORIZONTAL_BAR,
                         position: google.maps.ControlPosition.TOP_RIGHT,
                         mapTypeIds: [
-                            google.maps.MapTypeId.SATELLITE,
-                            google.maps.MapTypeId.HYBRID,
-                            google.maps.MapTypeId.ROADMAP
+                            google.maps.MapTypeId?.SATELLITE || 'satellite',
+                            google.maps.MapTypeId?.HYBRID || 'hybrid',
+                            google.maps.MapTypeId?.ROADMAP || 'roadmap'
                         ]
                     }
                 });
@@ -5247,7 +5251,7 @@
         
     </script>
     <script type="module">
-        import { registraServiceWorker } from '../js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../service-worker.js';

@@ -3,11 +3,11 @@
  * @module core/js/dashboard-counts-snapshot
  */
 
-import { parseLavoroDataInizio } from '../services/manodopera-lavori-scope.js?v=2026-10-17b';
+import { parseLavoroDataInizio } from '../services/manodopera-lavori-scope.js';
 import {
     calcolaAlertAffitto,
     countOreDaValidareFromLavoriDocs,
-} from './dashboard-data.js?v=2026-10-20a';
+} from './dashboard-data.js';
 import { isLavoroAutonomo, isLavoroSquadra } from '../services/manodopera-ore-validazione-scope.js';
 import { leggiCollezioneTenantCondivisa, azzeraLettureCondivise } from './dashboard-letture-condivise.js';
 import {
@@ -58,6 +58,7 @@ let _loadTenantId = null;
  * @property {Promise<void>} [oreRefreshPromise]
  * @property {string} [summarySottoScorta]
  * @property {string} [summaryGuasti]
+ * @property {Array<object>} [guastiApertiElenco]
  * @property {string} [summaryScadenze]
  */
 
@@ -116,6 +117,7 @@ function serializeSnapshotForPrefetch(snapshot) {
         operativitaOggi: Object.assign({}, EMPTY_OPERATIVITA, snapshot.operativitaOggi || {}),
         summarySottoScorta: snapshot.summarySottoScorta || '',
         summaryGuasti: snapshot.summaryGuasti || '',
+        guastiApertiElenco: Array.isArray(snapshot.guastiApertiElenco) ? snapshot.guastiApertiElenco : [],
         summaryScadenze: snapshot.summaryScadenze || '',
     };
 }
@@ -190,7 +192,7 @@ export function computeLavoriCountsFromDocs(docs) {
 
         if (stessoGiorno || chiusoOggi) {
             if (stato === 'completato' || stato === 'completato_da_approvare') lavoriOggiCompletati += 1;
-            else if (stato === 'sospeso' || stato === 'in_standby' || stato === 'rinviato') lavoriOggiSospesi += 1;
+            else if (stato.indexOf('sospeso') === 0 || stato === 'in_standby' || stato === 'rinviato') lavoriOggiSospesi += 1;
             else if (stato !== 'annullato') lavoriOggiAperti += 1;
         }
 
@@ -284,6 +286,7 @@ async function refreshOreDaValidareInSnapshot(tenantId, lavoriDocs, dependencies
         _cache.oreDaValidare = result.oreDaValidare;
         _cache.operativitaOggi.oreDaValidare = result.oreDaValidare;
         _cache.oreDaValidarePending = false;
+        persistPrefetchSnapshot(_cache);
     }
 
     try {
@@ -389,6 +392,7 @@ async function buildSnapshot(tenantId, ctx, dependencies) {
         prodottiDaCompletare: 0,
         prezziInAttesa: 0,
         guastiAperti: 0,
+        guastiApertiElenco: [],
         scadenzeUrgenti: 0,
         affittiUrgenti: 0,
         affittiTotal: 0,
@@ -457,6 +461,7 @@ async function buildSnapshot(tenantId, ctx, dependencies) {
                 result.summaryScadenze = scadenzeBrief.summaryScadenze || '';
                 result.guastiAperti = guastiBrief.count || 0;
                 result.summaryGuasti = guastiBrief.summaryGuasti || '';
+                result.guastiApertiElenco = Array.isArray(guastiBrief.elenco) ? guastiBrief.elenco : [];
             })
         );
     }

@@ -42,6 +42,10 @@ html[data-pelle="proposta"] body.conto-terzi-mode .header {
   text-align: left;
 }
 
+html[data-pelle="proposta"] .header {
+  padding-right: 72px;
+}
+
 html[data-pelle="proposta"] body .header h1,
 html[data-pelle="proposta"] body .header p,
 html[data-pelle="proposta"] body .dashboard-header h1,

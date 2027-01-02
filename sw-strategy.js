@@ -7,6 +7,8 @@
   const PREFISSO_CACHE = 'gfv-platform-';
   // HTML e file senza ?v=: oltre questo tempo si usa la copia in cache, se c'è.
   const TIMEOUT_RETE_MS = 3000;
+  // Moduli JS: un po' più di tempo prima di ripiegare sulla cache.
+  const TIMEOUT_RETE_JS_MS = 5000;
   // Senza copia in cache si aspetta la rete fino a qui, poi si annulla la richiesta
   // (un evento fetch aperto nel worker attivo blocca l'attivazione del nuovo).
   const ABORT_RETE_MS = 8000;
@@ -32,9 +34,9 @@
    * @returns {'ignora'|'html'|'versionato'|'statico'|'rete'}
    *   ignora: niente respondWith, va in rete senza service worker
    *   html: rete prima, 3 s, poi cache
-   *   versionato: cache prima nella cache della build (?v= o hash nel nome)
+   *   versionato: cache prima nella cache della build (CSS con ?v= o hash nel nome)
    *   statico: cache prima nella cache della build (immagini, font, icone)
-   *   rete: rete prima, 3 s, poi cache (JS/CSS/JSON senza versione)
+   *   rete: rete prima, 3 s, poi cache (JS/CSS/JSON; i moduli .js anche con ?v=)
    */
   function classificaRichiesta(r) {
     if ((r.method || 'GET').toUpperCase() !== 'GET') return 'ignora';
@@ -51,6 +53,9 @@
     // Guide Markdown (Tony e documentazione): sempre in rete, fuori dal service worker.
     if (/\.md$/i.test(url.pathname)) return 'ignora';
     if (r.mode === 'navigate' || String(r.accept || '').includes('text/html')) return 'html';
+    // I moduli JS vanno sempre in rete prima: un ?v= stantio in cache-first
+    // serviva una copia vecchia e rompeva gli import ESM (export mancante).
+    if (/\.(?:js|mjs)$/i.test(url.pathname)) return 'rete';
     if (url.searchParams.has('v') || NOME_CON_HASH.test(url.pathname)) return 'versionato';
     if (ESTENSIONI_STATICHE.test(url.pathname)) return 'statico';
     return 'rete';
@@ -183,6 +188,7 @@
   const api = {
     PREFISSO_CACHE,
     TIMEOUT_RETE_MS,
+    TIMEOUT_RETE_JS_MS,
     ABORT_RETE_MS,
     isLocalDevHost,
     classificaRichiesta,

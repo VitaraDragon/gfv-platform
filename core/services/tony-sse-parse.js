@@ -50,6 +50,7 @@ export function parseTonySseStream(raw, handlers = {}) {
       if (onDone) onDone(parsed);
     } else if (eventName === 'error') {
       const err = new Error(parsed.message || 'Errore stream Tony');
+      if (parsed.code) err.code = String(parsed.code);
       if (onError) onError(err);
       else throw err;
     }

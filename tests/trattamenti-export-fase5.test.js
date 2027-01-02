@@ -76,7 +76,7 @@ describe('colonne registro UE/AGEA', () => {
     expect(ids).toEqual([
       'prodotto', 'numeroRegistrazione', 'data', 'ora', 'appezzamento', 'coltura', 'codiceColtura',
       'bbch', 'superficieHa', 'doseHa', 'quantitaTotale', 'unita', 'avversita', 'operatore',
-      'patentino', 'macchina', 'controlloFunzionale', 'giorniCarenza'
+      'patentino', 'macchina', 'controlloFunzionale', 'giorniCarenza', 'note'
     ]);
     const righe = righeExportRegistroUe([rigaProdotto({
       prodotti: [
@@ -259,7 +259,8 @@ describe('formule, filtri e campi della riga', () => {
     const prima = JSON.stringify(dati);
     const tutte = aggregaRegistroUnico(dati);
     expect(JSON.stringify(dati)).toBe(prima);
-    expect(tutte.some((riga) => riga.tipoLavoro === 'Concimazione' || riga.note === 'urea')).toBe(false);
+    expect(tutte.some((riga) => riga.tipoLavoro === 'Concimazione' || riga.note === 'urea')).toBe(true);
+    expect(righeExportRegistroUe(tutte).some((riga) => String(riga.tipoLavoro || '').toLowerCase().includes('concim') || riga.note === 'urea')).toBe(false);
     const conScheda = tutte.find((riga) => riga.coltura === 'Vite');
     expect(conScheda.superficieTrattata).toBe(2.5);
     expect(conScheda.note).toBe('vento');

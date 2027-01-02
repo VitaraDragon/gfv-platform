@@ -55,9 +55,9 @@
             <div class="header-actions">
                 <a href="dashboard-standalone.html" class="btn btn-primary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
                     <span>←</span>
-                    <span>Dashboard</span>
+                    <span>Home</span>
                 </a>
-                <button type="button" class="logout-button" id="mappa-logout-button">Logout</button>
+                <button type="button" class="logout-button" id="mappa-logout-button">Esci</button>
             </div>
         </div>
         <div id="mappa-page-root">
@@ -83,7 +83,7 @@
     </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from './js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from './js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../service-worker.js';

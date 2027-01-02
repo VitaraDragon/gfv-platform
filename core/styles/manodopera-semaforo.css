@@ -183,9 +183,153 @@ tr.gfv-row-alert--yellow,
   margin: 4px 0 0;
 }
 
+#lavoro-miscela-section .miscela-riga-inserimento,
+#attivita-miscela-section .miscela-riga-inserimento {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+}
+
+#lavoro-miscela-section .miscela-campo-avversita,
+#attivita-miscela-section .miscela-campo-avversita,
+#lavoro-miscela-avversita,
+#attivita-miscela-avversita,
+.miscela-avversita-extra {
+  min-width: 12rem;
+  max-width: 100%;
+}
+
+#lavoro-miscela-avversita,
+#attivita-miscela-avversita,
+.miscela-avversita-extra {
+  width: 100%;
+  white-space: normal;
+}
+
+#lavoro-miscela-dose-ha,
+#attivita-miscela-dose-ha,
+.miscela-dose-extra,
+.prodotto-dosaggio {
+  min-width: 5.75rem;
+  width: 6.25rem;
+  max-width: 100%;
+  padding: 6px 8px;
+  box-sizing: border-box;
+}
+
+.miscela-tabella th,
+.miscela-tabella td {
+  vertical-align: top;
+  padding: 6px 8px;
+}
+
+.lavoro-dose-hl-extra {
+  display: block;
+  color: #555;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.gfv-miscela-anteprima {
+  margin-top: 12px;
+}
+
+.gfv-riquadro-miscela {
+  border: 1px solid #d7e3d0;
+  background: #f7fbf4;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 10px;
+}
+
+.gfv-riquadro-miscela h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.gfv-riquadro-miscela-meta,
+.gfv-carico-botte-aiuto,
+.gfv-carico-botte-suggerimento,
+.gfv-carico-botte-sotto {
+  margin: 0 0 8px;
+  color: #445;
+  font-size: 13px;
+}
+
+.gfv-totale-campo-lista,
+.gfv-carico-botte-prodotti {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gfv-totale-campo-riga {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.4fr) auto;
+  gap: 8px;
+  padding: 8px 0;
+  border-top: 1px solid #e3eadc;
+}
+
+.gfv-totale-campo-quantita {
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.gfv-totale-campo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 13px;
+  color: #445;
+}
+
+.gfv-carico-botte-prodotti li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.gfv-carico-botte-campo {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.gfv-carico-botte-campo input {
+  display: block;
+  margin-top: 4px;
+  min-width: 5.75rem;
+}
+
 @media (max-width: 768px) {
   #lavoro-miscela-section .form-row,
-  #attivita-miscela-section .form-row {
+  #attivita-miscela-section .form-row,
+  #lavoro-miscela-section .miscela-riga-inserimento,
+  #attivita-miscela-section .miscela-riga-inserimento {
+    grid-template-columns: 1fr;
+  }
+
+  .miscela-tabella thead {
+    display: none;
+  }
+
+  .miscela-tabella,
+  .miscela-tabella tbody,
+  .miscela-tabella tr,
+  .miscela-tabella td {
+    display: block;
+    width: 100%;
+  }
+
+  .miscela-tabella tr {
+    border: 1px solid #e3eadc;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    padding: 8px;
+  }
+
+  .gfv-totale-campo-riga {
     grid-template-columns: 1fr;
   }
 }

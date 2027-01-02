@@ -220,6 +220,9 @@ function scan() {
       if (!names.length) continue;
       checked += 1;
       const target = resolveSpecifier(file, spec);
+      // File gitignored (es. core/firebase-config.js): in CI non c'è; il file mancante
+      // lo segnala relative-imports-resolve, con le eccezioni note.
+      if (!existsSync(target)) continue;
       const exported = collectExports(target);
       if (exported.open) continue;
       const absent = names.filter((name) => !exported.names.has(name));

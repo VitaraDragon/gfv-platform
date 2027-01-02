@@ -116,12 +116,12 @@ describe('righe dal lavoro', () => {
     const da = righeTrattamentoDaMiscela({
       prodotti: [{ nome: 'Zolfo', dosePerEttaro: 3, avversitaPianificata: 'Oidio' }]
     }, 2);
-    expect(da.prodotti[0].avversita).toBeUndefined();
+    expect(da.prodotti[0].avversita).toBe('Oidio');
     expect(da.prodotti[0].avversitaPianificata).toBe('Oidio');
   });
 
   it('usa gli ettari lavorati del lavoro, anche di sabato e domenica', () => {
-    expect(superficieRealeLavoro({ superficieTotaleLavorata: 3.8413 }, { superficie: 3.84 })).toBe(3.8413);
+    expect(superficieRealeLavoro({ superficieTotaleLavorata: 3.8413 }, { superficie: 3.84 })).toBe(3.84);
     expect(superficieRealeLavoro({}, { superficie: 3.84 })).toBe(3.84);
     const sabato = new Date(2026, 11, 26);
     const domenica = new Date(2026, 11, 27);

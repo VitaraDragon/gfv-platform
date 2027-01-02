@@ -45,6 +45,6 @@ describe('Tony hub trattamenti APRI_PAGINA', () => {
     expect(isApriPaginaTargetRoleAllowed('trattamenti', ['caposquadra'])).toBe(false);
     expect(isApriPaginaTargetRoleAllowed('registro trattamenti', ['operaio'])).toBe(false);
     expect(isApriPaginaTargetRoleAllowed('trattamenti vigneto', ['operaio'])).toBe(true);
-    expect(TESTO_HUB_TRATTAMENTI_TONY_RISERVATO).toMatch(/manager e amministratore/i);
+    expect(TESTO_HUB_TRATTAMENTI_TONY_RISERVATO).toMatch(/titolare e all'amministratore/i);
   });
 });

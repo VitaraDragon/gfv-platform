@@ -9,8 +9,13 @@ import {
     isTerrenoArchiviato,
     nomeTerrenoPerStorico
 } from '../../shared/js/terreno-archivio.js';
-import { formatIsoDateToItalianShort } from './date-format-it.js';
+import { formatIntervalloDateIt } from './date-format-it.js';
+import { formattaEttariIt, formatEuroIt, formatDecimaleIt } from '../../shared/js/formato-quantita.js';
 import { fetchLavoriWithOreOperai } from '../services/manodopera-lavori-ore-loader.js';
+import {
+    mergeDiarioEOreValidate,
+    totaleOrePanoramica
+} from './statistiche-panoramica-ore.js';
 import {
     periodoCacheKey,
     collectOreValidateFiltrate,
@@ -22,18 +27,14 @@ import {
 } from './statistiche-macchine-aggregazioni.js';
 
 function formatPeriodoFiltroText(dataDa, dataA) {
-    if (dataDa && dataA) {
-        return `${formatIsoDateToItalianShort(dataDa)} - ${formatIsoDateToItalianShort(dataA)}`;
-    }
-    return 'Tutti i periodi';
+    return formatIntervalloDateIt(dataDa, dataA, 'Tutti i periodi');
 }
 
-/** Cache snapshot Macchine: tenant + filtri. Dedup in-flight per evitare stampede in Promise.all. */
-let _macchineSnapshotCache = {
-    key: null,
-    data: null,
-    promise: null
-};
+/** Cache snapshot Macchine: una voce per tenant + filtri. Dedup in-flight per evitare stampede. */
+const _macchineSnapshotCacheByKey = new Map();
+
+/** Cache ore validate per Panoramica: una voce per tenant + periodo. */
+const _panoramicaOreCacheByKey = new Map();
 
 /** Evita alert/banner ripetuti quando getAllAttivita è chiamata in parallelo nello stesso carico. */
 let _indexWarningShownForLoad = false;
@@ -42,7 +43,8 @@ let _indexWarningShownForLoad = false;
  * Invalida la cache snapshot Statistiche Macchine (es. dopo cambio dati).
  */
 export function invalidateStatisticheMacchineCache() {
-    _macchineSnapshotCache = { key: null, data: null, promise: null };
+    _macchineSnapshotCacheByKey.clear();
+    _panoramicaOreCacheByKey.clear();
 }
 
 /**
@@ -111,18 +113,19 @@ export async function loadStatisticheMacchineSnapshot(periodo, hasParcoMacchineM
     }
 
     const key = `${currentTenantId || ''}|${periodoCacheKey(periodo || {})}`;
-    if (_macchineSnapshotCache.key === key && _macchineSnapshotCache.data) {
+    const cached = _macchineSnapshotCacheByKey.get(key);
+    if (cached && cached.data) {
         return {
-            ..._macchineSnapshotCache.data,
-            fetchStats: { ...(_macchineSnapshotCache.data.fetchStats || {}), fromCache: true }
+            ...cached.data,
+            fetchStats: { ...(cached.data.fetchStats || {}), fromCache: true }
         };
     }
-    if (_macchineSnapshotCache.key === key && _macchineSnapshotCache.promise) {
-        return _macchineSnapshotCache.promise;
+    if (cached && cached.promise) {
+        return cached.promise;
     }
 
-    _macchineSnapshotCache.key = key;
-    _macchineSnapshotCache.promise = (async () => {
+    const entry = { data: null, promise: null };
+    entry.promise = (async () => {
         const fetchStats = { lavoriReads: 0, oreOperaiReads: 0, tenantReads: 0, terreniReads: 0, fromCache: false };
         const attivita = getAllAttivitaCallback ? await getAllAttivitaCallback(periodo || {}) : [];
         let oreRows = [];
@@ -161,16 +164,15 @@ export async function loadStatisticheMacchineSnapshot(periodo, hasParcoMacchineM
         }
 
         const data = { attivita, oreRows, terreniMap, hasManodopera, fetchStats };
-        _macchineSnapshotCache.data = data;
+        entry.data = data;
         return data;
     })();
+    _macchineSnapshotCacheByKey.set(key, entry);
 
     try {
-        return await _macchineSnapshotCache.promise;
+        return await entry.promise;
     } finally {
-        if (_macchineSnapshotCache.key === key) {
-            _macchineSnapshotCache.promise = null;
-        }
+        entry.promise = null;
     }
 }
 
@@ -196,6 +198,37 @@ function setMacchineKpiLoading() {
             if (el) el.textContent = 'Caricamento…';
         });
 }
+
+function aggiornaSottotitoliPeriodoPanoramica(dataDa, dataA) {
+    const periodoText = formatPeriodoFiltroText(dataDa, dataA);
+    const metricOreSubtitle = document.getElementById('metric-ore-subtitle');
+    const metricAttivitaSubtitle = document.getElementById('metric-attivita-subtitle');
+    const metricOreMeseSubtitle = document.getElementById('metric-ore-mese-subtitle');
+    if (metricOreSubtitle) metricOreSubtitle.textContent = periodoText;
+    if (metricAttivitaSubtitle) metricAttivitaSubtitle.textContent = periodoText;
+    if (metricOreMeseSubtitle) metricOreMeseSubtitle.textContent = periodoText;
+}
+
+function aggiornaFonteRiquadriPanoramica(hasManodopera) {
+    const testo = hasManodopera
+        ? 'Diario attività + ore validate'
+        : 'Dati dal Diario attività';
+    const metricOreFonte = document.getElementById('metric-ore-fonte');
+    const metricAttivitaFonte = document.getElementById('metric-attivita-fonte');
+    if (metricOreFonte) metricOreFonte.textContent = testo;
+    if (metricAttivitaFonte) metricAttivitaFonte.textContent = testo;
+}
+
+function setPanoramicaKpiLoading(dataDa, dataA) {
+    aggiornaSottotitoliPeriodoPanoramica(dataDa || '', dataA || '');
+    ['metric-terreni', 'metric-ore', 'metric-attivita', 'metric-ore-mese']
+        .forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = 'Caricamento…';
+        });
+}
+
+let _loadStatisticheSeq = 0;
 
 // ============================================
 // FUNZIONI HELPER
@@ -551,8 +584,83 @@ export async function getTotaleTerreni(getAllTerreniCallback, periodo = {}) {
 export async function getTotaleOre(periodo, getAllAttivitaCallback) {
     if (!getAllAttivitaCallback) return 0;
     const attivita = await getAllAttivitaCallback(periodo);
-    const totaleOre = attivita.reduce((sum, att) => sum + (att.oreNette || 0), 0);
-    return parseFloat(totaleOre.toFixed(2));
+    return totaleOrePanoramica(attivita);
+}
+
+/**
+ * Diario + ore validate Gestione Lavori per la Panoramica.
+ * @param {Object} periodo
+ * @param {Function} getAllAttivitaCallback
+ * @param {string} currentTenantId
+ * @param {Object} dependencies
+ * @returns {Promise<object[]>}
+ */
+export async function loadRighePanoramica(periodo, getAllAttivitaCallback, currentTenantId, dependencies) {
+    const attivita = getAllAttivitaCallback ? await getAllAttivitaCallback(periodo || {}) : [];
+    const orePack = await loadOreValidatePanoramica(periodo || {}, currentTenantId, dependencies);
+    return mergeDiarioEOreValidate(attivita, orePack.oreRows, {
+        ...(periodo || {}),
+        terrenoNomeById: orePack.terrenoNomeById
+    });
+}
+
+/**
+ * @param {Object} periodo
+ * @param {string} currentTenantId
+ * @param {Object} dependencies
+ * @returns {Promise<{ oreRows: object[], terrenoNomeById: Record<string, string> }>}
+ */
+async function loadOreValidatePanoramica(periodo, currentTenantId, dependencies) {
+    const empty = { oreRows: [], terrenoNomeById: {}, hasManodopera: false };
+    if (!currentTenantId || !dependencies?.db) return empty;
+    const key = `${currentTenantId}|${periodoCacheKey(periodo || {})}`;
+    const cached = _panoramicaOreCacheByKey.get(key);
+    if (cached && cached.data) {
+        return cached.data;
+    }
+    if (cached && cached.promise) {
+        return cached.promise;
+    }
+    const entry = { data: null, promise: null };
+    entry.promise = (async () => {
+        try {
+            const { getDoc, doc, collection, getDocs } = dependencies;
+            const tenantDoc = await getDoc(doc(dependencies.db, 'tenants', currentTenantId));
+            const hasManodopera = tenantDoc.exists()
+                && resolveEffectiveModules(tenantDoc.data()).includes('manodopera');
+            if (!hasManodopera) {
+                const data = empty;
+                entry.data = data;
+                return data;
+            }
+            const bundle = await fetchLavoriWithOreOperai(currentTenantId, dependencies, {
+                statoFilter: 'validate'
+            });
+            const terreniSnap = await getDocs(collection(dependencies.db, `tenants/${currentTenantId}/terreni`));
+            const terreniMap = {};
+            const terrenoNomeById = {};
+            terreniSnap.docs.forEach((tDoc) => {
+                const data = tDoc.data() || {};
+                if (data.clienteId && String(data.clienteId).trim()) return;
+                terreniMap[tDoc.id] = data;
+                terrenoNomeById[tDoc.id] = data.nome || data.nomeTerreno || '';
+            });
+            const oreRows = collectOreValidateFiltrate(bundle, periodo || {}, terreniMap);
+            const data = { oreRows, terrenoNomeById, hasManodopera: true };
+            entry.data = data;
+            return data;
+        } catch (error) {
+            console.warn('Errore caricamento ore validate per Panoramica:', error);
+            entry.data = empty;
+            return empty;
+        }
+    })();
+    _panoramicaOreCacheByKey.set(key, entry);
+    try {
+        return await entry.promise;
+    } finally {
+        entry.promise = null;
+    }
 }
 
 /**
@@ -877,11 +985,13 @@ export async function getOreMacchinePerMese(periodo, hasParcoMacchineModule, cur
  * @param {boolean} hasParcoMacchineModule - Se modulo Parco Macchine è attivo
  */
 export async function loadStatistiche(currentTenantId, dependencies, callbacks, utils, hasParcoMacchineModule) {
+    const seq = ++_loadStatisticheSeq;
     try {
         resetStatisticheIndexWarning();
+        const { dataDa = '', dataA = '' } = utils.getPeriodoIso?.() || {};
+        setPanoramicaKpiLoading(dataDa, dataA);
 
         // Ottieni filtri
-        const { dataDa = '', dataA = '' } = utils.getPeriodoIso?.() || {};
         const terrenoId = document.getElementById('filter-terreno')?.value || '';
         const tipoLavoro = document.getElementById('filter-tipo-lavoro')?.value || '';
 
@@ -891,16 +1001,33 @@ export async function loadStatistiche(currentTenantId, dependencies, callbacks, 
         if (terrenoId) periodo.terrenoId = terrenoId;
         if (tipoLavoro) periodo.tipoLavoro = tipoLavoro;
 
-        // Calcola statistiche
+        const righePanoramica = await loadRighePanoramica(
+            periodo,
+            callbacks.getAllAttivita,
+            currentTenantId,
+            dependencies
+        );
+        if (seq !== _loadStatisticheSeq) return;
+        const packOrePanoramica = await loadOreValidatePanoramica(
+            periodo,
+            currentTenantId,
+            dependencies
+        );
+        if (seq !== _loadStatisticheSeq) return;
+        aggiornaFonteRiquadriPanoramica(!!packOrePanoramica.hasManodopera);
+        const daPanoramica = async () => righePanoramica;
+
+        // Calcola statistiche (Diario + ore validate Gestione Lavori)
         const [totaleTerreni, totaleOre, totaleAttivita, orePerTipoLavoro, attivitaPerTerreno, orePerMese, tipiLavoroPiuFrequenti] = await Promise.all([
             callbacks.getTotaleTerreni?.(periodo),
-            callbacks.getTotaleOre?.(periodo),
-            callbacks.getTotaleAttivita?.(periodo),
-            callbacks.getOrePerTipoLavoro?.(periodo),
-            callbacks.getAttivitaPerTerreno?.(periodo),
-            callbacks.getOrePerMese?.(periodo),
-            callbacks.getTipiLavoroPiuFrequenti?.(periodo, 5)
+            getTotaleOre(periodo, daPanoramica),
+            getTotaleAttivita(periodo, daPanoramica),
+            getOrePerTipoLavoro(periodo, daPanoramica),
+            getAttivitaPerTerreno(periodo, daPanoramica),
+            getOrePerMese(periodo, daPanoramica),
+            getTipiLavoroPiuFrequenti(periodo, 5, daPanoramica)
         ]);
+        if (seq !== _loadStatisticheSeq) return;
 
         // Aggiorna metriche
         const metricTerreni = document.getElementById('metric-terreni');
@@ -916,15 +1043,7 @@ export async function loadStatistiche(currentTenantId, dependencies, callbacks, 
         const mediaOreMese = orePerMese && orePerMese.length > 0 ? (totaleOre / orePerMese.length).toFixed(1) : 0;
         if (metricOreMese) metricOreMese.textContent = utils.formatOre(parseFloat(mediaOreMese));
 
-        // Aggiorna sottotitoli (gg/mm/aaaa; i filtri restano YYYY-MM-DD)
-        const periodoText = formatPeriodoFiltroText(dataDa, dataA);
-        const metricOreSubtitle = document.getElementById('metric-ore-subtitle');
-        const metricAttivitaSubtitle = document.getElementById('metric-attivita-subtitle');
-        const metricOreMeseSubtitle = document.getElementById('metric-ore-mese-subtitle');
-        
-        if (metricOreSubtitle) metricOreSubtitle.textContent = periodoText;
-        if (metricAttivitaSubtitle) metricAttivitaSubtitle.textContent = periodoText;
-        if (metricOreMeseSubtitle) metricOreMeseSubtitle.textContent = periodoText;
+        aggiornaSottotitoliPeriodoPanoramica(dataDa, dataA);
 
         // Aggiorna grafici (isolati: un fallimento non blocca il resto né le Macchine)
         safeUpdateChart(
@@ -959,7 +1078,9 @@ export async function loadStatistiche(currentTenantId, dependencies, callbacks, 
         if (sideLoads.length) {
             await Promise.all(sideLoads);
         }
+        if (seq !== _loadStatisticheSeq) return;
     } catch (error) {
+        if (seq !== _loadStatisticheSeq) return;
         console.error('Errore caricamento statistiche:', error);
         alert('Errore nel caricamento delle statistiche: ' + error.message);
     }
@@ -1015,11 +1136,11 @@ export async function loadStatisticheTerreni(currentTenantId, dependencies, getA
         if (statTerreniTotali) statTerreniTotali.textContent = totaleTerreni;
         if (statTerreniProprieta) statTerreniProprieta.textContent = terreniProprieta;
         if (statTerreniAffitto) statTerreniAffitto.textContent = terreniAffitto;
-        if (statSuperficieTotale) statSuperficieTotale.textContent = superficieTotale.toFixed(2);
-        if (statSuperficieProprieta) statSuperficieProprieta.textContent = superficieProprieta.toFixed(2);
-        if (statSuperficieAffitto) statSuperficieAffitto.textContent = superficieAffitto.toFixed(2);
-        if (statCanoneMensile) statCanoneMensile.textContent = canoneMensileTotale > 0 ? `€${canoneMensileTotale.toFixed(2)}` : '-';
-        if (statCanoneAnnuo) statCanoneAnnuo.textContent = canoneAnnuoTotale > 0 ? `€${canoneAnnuoTotale.toFixed(2)}` : '-';
+        if (statSuperficieTotale) statSuperficieTotale.textContent = formattaEttariIt(superficieTotale);
+        if (statSuperficieProprieta) statSuperficieProprieta.textContent = formattaEttariIt(superficieProprieta);
+        if (statSuperficieAffitto) statSuperficieAffitto.textContent = formattaEttariIt(superficieAffitto);
+        if (statCanoneMensile) statCanoneMensile.textContent = canoneMensileTotale > 0 ? `€${formatEuroIt(canoneMensileTotale)}` : '-';
+        if (statCanoneAnnuo) statCanoneAnnuo.textContent = canoneAnnuoTotale > 0 ? `€${formatEuroIt(canoneAnnuoTotale)}` : '-';
         
         // Aggiorna grafici
         if (updateChartDistribuzioneTerreniCallback) {
@@ -1067,7 +1188,7 @@ export async function loadStatisticheTerreni(currentTenantId, dependencies, getA
                             </div>
                             ${affitto.canoneAffitto ? `
                                 <div style="font-size: 12px; color: #666;">
-                                    <strong>Canone:</strong> €${affitto.canoneAffitto.toFixed(2)}/mese
+                                    <strong>Canone:</strong> €${formatEuroIt(affitto.canoneAffitto)}/mese
                                 </div>
                             ` : ''}
                         </div>
@@ -1143,7 +1264,13 @@ export async function loadStatisticheMacchine(periodo, hasParcoMacchineModule, c
         if (metricUtilizzoMedio) metricUtilizzoMedio.textContent = utils.formatOre(parseFloat(utilizzoMedio));
         if (metricManutenzioniScadenza) metricManutenzioniScadenza.textContent = manutenzioniScadenza || 0;
 
-        const periodoText = formatPeriodoFiltroText(periodo.dataDa, periodo.dataA);
+        const isoPeriodo = (utils && typeof utils.getPeriodoIso === 'function')
+            ? (utils.getPeriodoIso() || {})
+            : {};
+        const periodoText = formatPeriodoFiltroText(
+            isoPeriodo.dataDa || (periodo && periodo.dataDa) || '',
+            isoPeriodo.dataA || (periodo && periodo.dataA) || ''
+        );
         const metricOreMacchineSubtitle = document.getElementById('metric-ore-macchine-subtitle');
         const metricMacchineUtilizzateSubtitle = document.getElementById('metric-macchine-utilizzate-subtitle');
         

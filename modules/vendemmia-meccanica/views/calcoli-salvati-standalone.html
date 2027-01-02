@@ -31,7 +31,7 @@
 <div class="container">
     <div class="header">
         <div><h1>📁 Calcoli salvati</h1><p>Storico compensi vendemmia meccanica</p></div>
-        <a href="vm-home-standalone.html" class="btn btn-secondary">← Dashboard</a>
+        <a href="vm-home-standalone.html" class="btn btn-secondary">← Home</a>
     </div>
     <div class="content">
         <div id="alert-container"></div>
@@ -55,11 +55,12 @@ import { getAllCalcoliVm, deleteCalcoloVm } from '../services/calcoli-vm-service
 import { generaPdfCalcoloVm } from '../services/calcolo-vm-pdf-service.js';
 import { getAnnoStagioneCorrente } from '../config/vm-constants.js';
 import { buildPreventiviCtUrl, buildCalcolatoreVmUrl } from '../services/piano-stagione-utils.js';
+import { formatEuroIt } from '../../../shared/js/formato-quantita.js';
 
 let calcoliCache = [];
 let tenantAziendaNome = '';
 
-function fmtEuro(n) { return '€ ' + (Number(n) || 0).toFixed(2); }
+function fmtEuro(n) { return '€ ' + formatEuroIt(n); }
 
 function calcoloToBreakdown(c) {
     const quintali = Number(c.quintali) || 0;
@@ -142,7 +143,7 @@ try {
 </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

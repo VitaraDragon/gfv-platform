@@ -9,7 +9,7 @@ import {
   normalizeLatLngCoord,
   serializePolygonPath,
   sumExcludedAreaHectares
-} from '../services/zone-escluse-service.js?v=2026-10-20a';
+} from '../services/zone-escluse-service.js';
 
 const DEFAULT_CENTER = { lat: 44.4949, lng: 11.3426 };
 const SNAP_DISTANCE_METERS = 5;
@@ -206,7 +206,7 @@ class VmZoneMappaController {
     this.map = new google.maps.Map(this.mapInnerEl, {
       zoom: 15,
       center: DEFAULT_CENTER,
-      mapTypeId: google.maps.MapTypeId.SATELLITE
+      mapTypeId: google.maps.MapTypeId?.SATELLITE || 'satellite'
     });
     this.mapReady = true;
     return true;

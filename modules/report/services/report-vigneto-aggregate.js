@@ -28,6 +28,7 @@ import {
   buildAnnate
 } from './report-sintesi-aggregate.js';
 import { noteOreSenzaTariffa } from './report-labour-tariffe-resolve.js';
+import { terreniSenzaImpianto } from '../../../shared/js/costi-coltura-senza-impianto.js';
 
 export {
   buildAnnate,
@@ -42,6 +43,24 @@ export {
  * @param {object|null|undefined} v
  * @returns {string}
  */
+function terreniDaRigheEconomici(rows, famiglia) {
+  const map = new Map();
+  (rows || []).forEach((r) => {
+    if (!r || r.terrenoId == null) return;
+    if (r.statoAnagrafica === 'attribuito') return;
+    const id = String(r.terrenoId);
+    if (map.has(id)) return;
+    map.set(id, {
+      id,
+      nome: r.terrenoNome || id,
+      coltura: r.coltura || '',
+      famigliaColtura: r.famigliaColtura || famiglia,
+      clienteId: r.clienteId || null
+    });
+  });
+  return Array.from(map.values());
+}
+
 export function labelVigneto(v) {
   if (!v) return 'Vigneto';
   const base = String(v.varieta || v.nome || v.nomeVigneto || '').trim();
@@ -148,7 +167,8 @@ export const AVVISO_SENZA_VENDITE =
  *   entrateDisponibili?: boolean,
  *   consegneDisponibili?: boolean,
  *   economiciDisponibili?: boolean,
- *   vendemmieDisponibili?: boolean
+ *   vendemmieDisponibili?: boolean,
+ *   terreni?: object[]
  * }} input
  *
  * Ore senza tariffa: solo dal perimetro vigneto (`rowsVigneto`, «Altro» incluso nei totali area).
@@ -164,10 +184,13 @@ export function buildVignetoAnnata(input = {}) {
   const economiciDisponibili = input.economiciDisponibili !== false;
   const vendemmieDisponibili = input.vendemmieDisponibili !== false;
   const vigneti = Array.isArray(input.vigneti) ? input.vigneti : [];
+  const rows = Array.isArray(input.economiciRows) ? input.economiciRows : [];
+  const terreni = Array.isArray(input.terreni) && input.terreni.length
+    ? input.terreni
+    : terreniDaRigheEconomici(rows, 'vigneto');
   const vendemmieAll = Array.isArray(input.vendemmie) ? input.vendemmie : [];
   const entrate = Array.isArray(input.entrate) ? input.entrate : [];
   const consegne = Array.isArray(input.consegne) ? input.consegne : [];
-  const rows = Array.isArray(input.economiciRows) ? input.economiciRows : [];
 
   /** @type {string[]} */
   const notes = [];
@@ -224,14 +247,25 @@ export function buildVignetoAnnata(input = {}) {
   const byTerreno = groupVignetiByTerrenoId(vigneti);
   /** @type {Set<string>} */
   const terrenoIdsInElenco = new Set(byTerreno.keys());
+  const terreniSoloCampo = terreniSenzaImpianto(terreni, vigneti, 'vigneto').filter((t) => {
+    const tid = t && t.id != null ? String(t.id) : '';
+    if (!tid) return false;
+    return !(rows || []).some((r) => r && String(r.terrenoId) === tid && r.statoAnagrafica === 'attribuito');
+  });
+  terreniSoloCampo.forEach((t) => {
+    if (t && t.id != null) terrenoIdsInElenco.add(String(t.id));
+  });
 
   /** @type {object[]} */
   const rowsVigneto = [];
   if (includeCosti && economiciDisponibili) {
     for (const r of rows) {
       if (!r) continue;
-      if (r.statoAnagrafica !== 'attribuito') continue;
       if (String(r.famigliaColtura || '').toLowerCase() !== 'vigneto') continue;
+      const tid = r.terrenoId != null ? String(r.terrenoId) : '';
+      const attribuito = r.statoAnagrafica === 'attribuito';
+      const senzaImpianto = tid && terrenoIdsInElenco.has(tid) && !byTerreno.has(tid);
+      if (!attribuito && !senzaImpianto) continue;
       rowsVigneto.push(r);
     }
   }
@@ -340,6 +374,7 @@ export function buildVignetoAnnata(input = {}) {
       margine,
       senzaVendite,
       avvisoSenzaVendite: senzaVendite ? AVVISO_SENZA_VENDITE : null,
+      senzaImpianto: false,
       vendemmie: vendemmie.map((vd) => ({
         id: vd.id,
         data: dataIsoFromAny(vd.data),
@@ -351,6 +386,36 @@ export function buildVignetoAnnata(input = {}) {
       }))
     });
   }
+
+  terreniSoloCampo.forEach((t) => {
+    if (!t || t.id == null) return;
+    const tid = String(t.id);
+    const list = rowsByTerreno.get(tid) || [];
+    const costi = includeCosti && economiciDisponibili
+      ? costiAreaFromSum(sumCostsFromRows(list), hasParco)
+      : costiAreaFromSum(null, hasParco);
+    let oreTid = 0;
+    for (const r of list) oreTid += Number(r && r.oreSenzaTariffa) || 0;
+    byVigneto.push({
+      id: 'terreno:' + tid,
+      label: String(t.nome || t.coltura || 'Terreno a vite'),
+      terrenoId: tid,
+      superficieEttari: t.superficie != null ? Number(t.superficie) : null,
+      statoImpianto: null,
+      produzioneQ: null,
+      resaQHa: null,
+      ricaviCerti: null,
+      quotaStimata: null,
+      costi,
+      costiCondivisi: false,
+      oreSenzaTariffa: includeCosti && economiciDisponibili ? (euro(oreTid) || 0) : null,
+      margine: null,
+      senzaVendite: false,
+      avvisoSenzaVendite: null,
+      senzaImpianto: true,
+      vendemmie: []
+    });
+  });
 
   // Totali
   let produzioneQTotale = null;

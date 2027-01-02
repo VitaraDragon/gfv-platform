@@ -94,6 +94,10 @@ export async function renderContoTerziBlocco(tenantId, annoOPeriodo, dependencie
   section.style.display = 'block';
   const loadingEl = document.getElementById('conto-terzi-blocco-loading');
   if (loadingEl) loadingEl.style.display = 'block';
+  ['kpi-ct-n-lavori', 'kpi-ct-clienti-attivi', 'kpi-ct-ettari'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = 'Caricamento…';
+  });
 
   try {
     const data = await loadContoTerziBloccoBundle(tenantId, dependencies);

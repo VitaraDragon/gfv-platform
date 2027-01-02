@@ -31,7 +31,9 @@ import {
   formattaDataOraTraccia,
   calcolaContatoriOreValidazione,
   formattaDataItaliana,
-  formattaDataItalianaConGiorno
+  formattaDataItalianaConGiorno,
+  operatoreMacchinaIdPerSalvataggio,
+  operatoreMacchinaIdEffettivo
 } from '../../core/services/ore-operai-logic.js';
 
 const lavoroSquadra = { caposquadraId: 'capo1', operaioId: null };
@@ -211,7 +213,7 @@ describe('permessiOra', () => {
     });
     expect(proprieValidate.puoModificare).toBe(false);
     expect(proprieValidate.puoCorreggere).toBe(false);
-    expect(proprieValidate.motivoBlocco).toContain('manager');
+    expect(proprieValidate.motivoBlocco).toContain('titolare');
 
     const altroCapo = permessiOra({
       ora: { operaioId: 'op9', stato: 'validate' },
@@ -256,7 +258,7 @@ describe('permessiOra', () => {
       isCaposquadra: false,
       isManager: false
     });
-    expect(autonomoValidatoDalProprietario.motivoBlocco).toContain('manager');
+    expect(autonomoValidatoDalProprietario.motivoBlocco).toContain('titolare');
   });
 });
 
@@ -392,6 +394,11 @@ describe('ore macchina di default', () => {
       operaioId: 'op1',
       moduli: ['manodopera'],
     })).toBeNull();
+    expect(mezzoDaLavoroPerSegnaturaOre({
+      lavoro: { macchinaId: 'tr1', caposquadraId: 'capo1' },
+      operaioId: 'capo1',
+      moduli: ['parcoMacchine'],
+    })).toEqual({ macchinaId: 'tr1', attrezzoId: null, oreMacchina: null });
   });
 
   it('validazione: ripiego sul lavoro solo per l’operatore macchina', () => {
@@ -435,7 +442,7 @@ describe('chi valida l ora', () => {
 
   it('il messaggio di successo dice chi valida', () => {
     expect(messaggioOraSegnataConSuccesso('manager')).toMatch(/^Ora segnata con successo!/);
-    expect(messaggioOraSegnataConSuccesso('manager')).toMatch(/manager/);
+    expect(messaggioOraSegnataConSuccesso('manager')).toMatch(/titolare/);
     expect(testoAttesaValidazione('caposquadra')).toBe('In attesa — la valida il caposquadra');
   });
 });
@@ -614,7 +621,7 @@ describe('traccia della riga', () => {
     expect(etichettaStatoAttualeOra({ stato: 'da_validare' }, 'caposquadra'))
       .toBe('Da validare — la valida il caposquadra');
     expect(etichettaStatoAttualeOra({ stato: 'da_validare' }, 'manager'))
-      .toBe('Da validare — la valida il manager');
+      .toBe('Da validare — la valida il titolare');
     const voci = vociTracciaOra({
       stato: 'da_validare',
       storicoModifiche: [
@@ -635,7 +642,7 @@ describe('traccia della riga', () => {
     expect(etichettaStatoAttualeOra({ stato: 'da_validare', storicoModifiche: storia }, 'caposquadra'))
       .toBe('Da validare — la valida il caposquadra');
     expect(etichettaStatoAttualeOra({ stato: 'da_validare', storicoModifiche: storia }, 'manager'))
-      .toBe('Da validare — la valida il manager');
+      .toBe('Da validare — la valida il titolare');
     expect(etichettaStatoAttualeOra({ stato: 'rifiutate', storicoModifiche: storia })).toBe('Rifiutata');
   });
 
@@ -738,5 +745,55 @@ describe('refresh stelline', () => {
   it('il caposquadra non lo chiede, il manager sì', () => {
     expect(deveRichiedereRefreshSkill(false)).toBe(false);
     expect(deveRichiedereRefreshSkill(true)).toBe(true);
+  });
+});
+
+describe('operatore macchina in salvataggio e lettura', () => {
+  it('lavoro a mano: operatore nullo anche se autonomo', () => {
+    expect(operatoreMacchinaIdPerSalvataggio({
+      hasManodopera: true,
+      tipoAssegnazione: 'autonomo',
+      operaioId: 'matteo'
+    })).toBeNull();
+  });
+
+  it('riassegnazione Giulia→Matteo con macchina riallinea l\'operatore', () => {
+    expect(operatoreMacchinaIdPerSalvataggio({
+      hasManodopera: true,
+      tipoAssegnazione: 'autonomo',
+      operaioId: 'matteo',
+      operaioIdPrecedente: 'giulia',
+      operatoreMacchinaId: 'giulia',
+      operatoreMacchinaIdPrecedente: 'giulia',
+      operatoreToccato: false,
+      macchinaId: 'tr1'
+    })).toBe('matteo');
+  });
+
+  it('operatore diverso scelto esplicitamente resta', () => {
+    expect(operatoreMacchinaIdPerSalvataggio({
+      hasManodopera: true,
+      tipoAssegnazione: 'autonomo',
+      operaioId: 'matteo',
+      operaioIdPrecedente: 'giulia',
+      operatoreMacchinaId: 'luca',
+      operatoreMacchinaIdPrecedente: 'luca',
+      operatoreToccato: true,
+      macchinaId: 'tr1'
+    })).toBe('luca');
+  });
+
+  it('solo attrezzo: autonomo prende l\'operaio', () => {
+    expect(operatoreMacchinaIdPerSalvataggio({
+      hasManodopera: true,
+      tipoAssegnazione: 'autonomo',
+      operaioId: 'giulia',
+      attrezzoId: 'at1'
+    })).toBe('giulia');
+  });
+
+  it('in lettura l\'operatore residuo senza mezzo non conta', () => {
+    expect(operatoreMacchinaIdEffettivo({ operatoreMacchinaId: 'giulia' })).toBeNull();
+    expect(operatoreMacchinaIdEffettivo({ operatoreMacchinaId: 'giulia', macchinaId: 'tr1' })).toBe('giulia');
   });
 });

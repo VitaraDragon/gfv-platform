@@ -13,6 +13,7 @@
  * puntano fuori dal sito → 404.
  */
 import { describe, it, expect } from 'vitest';
+import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -130,11 +131,21 @@ describe('import relativi nel codice browser (core/, modules/, shared/, index.ht
   });
 
   it('le eccezioni note sono ancora necessarie', () => {
+    const tracked = new Set(
+      execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' })
+        .split(/\r?\n/)
+        .filter(Boolean)
+        .map((p) => p.replace(/\\/g, '/'))
+    );
     const stale = [...KNOWN_EXCEPTIONS].filter((key) => {
       const [rel, spec] = key.split(' -> ');
       const file = path.join(root, rel);
       if (!existsSync(file)) return true;
-      return existsSync(path.resolve(path.dirname(file), spec));
+      const target = path.resolve(path.dirname(file), spec);
+      if (!existsSync(target)) return false;
+      const relTarget = path.relative(root, target).replace(/\\/g, '/');
+      // File generati o config locali (gitignored) possono esserci sul PC o in CI dopo generate-tony-configs.
+      return tracked.has(relTarget);
     });
     expect(stale, `Eccezioni da rimuovere da KNOWN_EXCEPTIONS: ${stale.join(', ')}`).toEqual([]);
   });

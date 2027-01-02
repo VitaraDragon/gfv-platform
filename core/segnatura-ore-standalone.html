@@ -85,6 +85,20 @@
             background: #218838;
         }
 
+        .btn-success:disabled,
+        #ora-salva-btn:disabled {
+            background: #9ca3af;
+            color: #f3f4f6;
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .btn-success:disabled:hover,
+        #ora-salva-btn:disabled:hover {
+            background: #9ca3af;
+            color: #f3f4f6;
+        }
+
         .btn-secondary {
             background: #6c757d;
             color: white;
@@ -402,7 +416,7 @@
                     <span>Impostazioni</span>
                 </a>
                 <button class="btn btn-primary" onclick="openSegnaOraModal()">➕ Segna Nuova Ora</button>
-                <a href="dashboard-standalone.html" id="segnatura-back-link" class="btn btn-secondary">← Dashboard</a>
+                <a href="dashboard-standalone.html" id="segnatura-back-link" class="btn btn-secondary">← Home</a>
             </div>
         </div>
         <script>
@@ -557,15 +571,18 @@
             formatPosizioneRilevamentoCompactHtml
         } from './js/geo-capture.js';
         import { showAlert, escapeHtml } from './js/gfv-page-utils.js';
+        import { fraseConteggio } from '../shared/js/plurale-it.js';
         import { resolveAuthUser, loginPageUrl } from './js/simulator-standalone-page.js';
         import {
             salvaNuovaOra,
             modificaOraPropria,
             eliminaOraPropria,
             caricaOreUtenteGiorno,
-            testoIntestazioneOreDelGiorno
+            testoIntestazioneOreDelGiorno,
+            LETTURE_ORE_IN_GRUPPO
         } from './services/ore-service.js';
-        import { dataCompletamentoLavoro, FINESTRA_ORE_IN_RITARDO_GIORNI, lavoroSelezionabilePerOre } from './services/ore-lavoro-selezionabile.js?v=2026-10-16a';
+        import { eseguiConLimite } from './services/esegui-con-limite.js';
+        import { dataCompletamentoLavoro, FINESTRA_ORE_IN_RITARDO_GIORNI, lavoroSelezionabilePerOre } from './services/ore-lavoro-selezionabile.js';
         import { getAllTerreni } from './services/terreni-service.js';
         import { isLavoroSolaLettura, MESSAGGIO_ORE_SOLA_LETTURA } from '../shared/js/storico-sola-lettura.js';
         import {
@@ -581,12 +598,13 @@
             chiValidaOra,
             messaggioOraSegnataConSuccesso,
             formattaDataItalianaConGiorno,
-            calcolaOreNette as oreNetteDaOrari
+            calcolaOreNette as oreNetteDaOrari,
+            oreMacchinaDaSalvare
         } from './services/ore-operai-logic.js';
         import {
             righeGiornoDopoEliminazione,
             righeGiornoDopoSalvataggio
-        } from './js/tony/tony-riepilogo-giorno.js?v=2026-12-19c';
+        } from './js/tony/tony-riepilogo-giorno.js';
 
         try {
             await window.GFVStandaloneReady;
@@ -603,8 +621,9 @@
             isLavoroVisibileOperaioCampo,
             isLavoroSegnabileOperaio,
             resolveSegnaturaOreRoleFlags
-        } from './services/manodopera-lavori-scope.js?v=2026-10-17b';
-        import { eLavoroSospeso } from './js/tony/tony-ora-lavoro-match.js?v=2026-12-19c';
+        } from './services/manodopera-lavori-scope.js';
+        import { eLavoroSospeso } from './js/tony/tony-ora-lavoro-match.js';
+        import { macchinaSelezionabile, suffissoMacchinaNonSelezionabile } from './js/macchina-selezionabile.js';
 
         const app = getAppInstance();
         const auth = getAuthInstance();
@@ -984,7 +1003,7 @@
                             </div>
                             <div class="lavoro-info">
                                 <div><strong>Data inizio:</strong> ${dataInizio}</div>
-                                <div><strong>Durata prevista:</strong> ${lavoro.durataPrevista || 'N/A'} giorni</div>
+                                <div><strong>Durata prevista:</strong> ${lavoro.durataPrevista ? fraseConteggio(lavoro.durataPrevista, 'giorno', 'giorni') : 'N/A'}</div>
                             </div>
                         </div>
                     `;
@@ -1074,11 +1093,11 @@
                     isOperaio: !!isOperaioOre
                 }, currentUserData || null);
 
-                const snaps = await Promise.all(lavoriVisibili.map(async (lav) => {
+                const snaps = await eseguiConLimite(lavoriVisibili, LETTURE_ORE_IN_GRUPPO, async (lav) => {
                     const oreRef = collection(db, 'tenants', currentTenantId, 'lavori', lav.id, 'oreOperai');
                     const oreSnapshot = await getDocs(query(oreRef, where('operaioId', '==', userId)));
                     return { lav, oreSnapshot };
-                }));
+                });
 
                 const raccolte = [];
                 snaps.forEach(({ lav, oreSnapshot }) => {
@@ -1426,8 +1445,14 @@
                 if (tipoMacchina === 'trattore' && macchina.stato !== 'dismesso') {
                     const option = document.createElement('option');
                     option.value = macchina.id;
-                    option.textContent = macchina.nome || 'Trattore senza nome';
-                    if (selectedMacchinaId === macchina.id) {
+                    const isCurrent = selectedMacchinaId && String(macchina.id) === String(selectedMacchinaId);
+                    const sel = macchinaSelezionabile(macchina, {
+                        contesto: 'nuove-ore',
+                        giaAssegnataAlLavoro: !!isCurrent
+                    });
+                    option.textContent = (macchina.nome || 'Trattore senza nome') + suffissoMacchinaNonSelezionabile(sel);
+                    option.disabled = !isCurrent && !sel.ok;
+                    if (isCurrent) {
                         option.selected = true;
                     }
                     macchinaSelect.appendChild(option);
@@ -1446,8 +1471,14 @@
                             if (trattore.cavalli >= cavalliMinimi) {
                                 const option = document.createElement('option');
                                 option.value = macchina.id;
-                                option.textContent = macchina.nome || 'Attrezzo senza nome';
-                                if (selectedAttrezzoId === macchina.id) {
+                                const isCurrent = selectedAttrezzoId && String(macchina.id) === String(selectedAttrezzoId);
+                                const sel = macchinaSelezionabile(macchina, {
+                                    contesto: 'nuove-ore',
+                                    giaAssegnataAlLavoro: !!isCurrent
+                                });
+                                option.textContent = (macchina.nome || 'Attrezzo senza nome') + suffissoMacchinaNonSelezionabile(sel);
+                                option.disabled = !isCurrent && !sel.ok;
+                                if (isCurrent) {
                                     option.selected = true;
                                 }
                                 attrezzoSelect.appendChild(option);
@@ -1619,8 +1650,6 @@
             if (lavoro.terreno && isLavoroSolaLettura(lavoro, lavoro.terreno)) {
                 return { ok: false, motivo: MESSAGGIO_ORE_SOLA_LETTURA };
             }
-            const stato = lavoro.stato;
-            if (stato !== 'completato' && stato !== 'completato_da_approvare') return { ok: true, motivo: '' };
             const ruolo = ruoloSelezioneOre();
             if (!ruolo) return { ok: true, motivo: '' };
             return lavoroSelezionabilePerOre({
@@ -2021,7 +2050,10 @@
                 const macchinaId = hasParcoMacchineModule ? (document.getElementById('ora-macchina').value || null) : null;
                 const attrezzoId = hasParcoMacchineModule ? (document.getElementById('ora-attrezzo').value || null) : null;
                 const oreMacchinaInput = hasParcoMacchineModule ? document.getElementById('ora-ore-macchina').value : '';
-                const oreMacchina = oreMacchinaInput ? parseFloat(oreMacchinaInput) : null;
+                const oreNetteSalvataggio = oreNetteDaOrari(orarioInizio, orarioFine, pauseMinuti);
+                const oreMacchina = hasParcoMacchineModule
+                    ? oreMacchinaDaSalvare({ macchinaId, attrezzoId, oreMacchina: oreMacchinaInput }, oreNetteSalvataggio)
+                    : null;
 
                 let posizioneRilevamento = null;
                 const inclGps = document.getElementById('ora-includi-posizione');
@@ -2150,7 +2182,7 @@
 
     </script>
     <script type="module">
-        import { registraServiceWorker } from './js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from './js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../service-worker.js';

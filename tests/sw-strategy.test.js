@@ -30,10 +30,15 @@ describe('classificaRichiesta', () => {
         expect(classifica(BASE + '/core/frammento', { accept: 'text/html,application/xhtml+xml' })).toBe('html');
     });
 
-    it('?v= e hash nel nome: cache prima', () => {
-        expect(classifica(BASE + '/core/js/app-update.js?v=2026-10-21a')).toBe('versionato');
+    it('moduli JS: rete prima anche con ?v= o hash nel nome', () => {
+        expect(classifica(BASE + '/core/js/app-update.js?v=2026-10-21a')).toBe('rete');
+        expect(classifica(BASE + '/core/services/ore-lavoro-selezionabile.js?v=2026-10-16a')).toBe('rete');
+        expect(classifica(BASE + '/dist/app.3f2a9c1b.js')).toBe('rete');
+        expect(classifica(BASE + '/core/js/app-update.js')).toBe('rete');
+    });
+
+    it('CSS con ?v= o hash nel nome: cache prima', () => {
         expect(classifica(BASE + '/core/styles/base.css?v=3')).toBe('versionato');
-        expect(classifica(BASE + '/dist/app.3f2a9c1b.js')).toBe('versionato');
         expect(classifica(BASE + '/dist/chunk-5d41402abc4b.css')).toBe('versionato');
     });
 
@@ -70,7 +75,7 @@ describe('classificaRichiesta', () => {
         expect(classifica(BASE + '/a.js?v=1', { method: 'POST' })).toBe('ignora');
         expect(classifica('chrome-extension://abc/x.js', { origineSw: 'chrome-extension://abc' })).toBe('ignora');
         expect(classifica('http://127.0.0.1:8000/a.js?v=1', { origineSw: 'http://127.0.0.1:8000' })).toBe('ignora');
-        expect(classifica('http://127.0.0.1:8000/a.js?v=1', { origineSw: 'http://127.0.0.1:8000', swTest: true })).toBe('versionato');
+        expect(classifica('http://127.0.0.1:8000/a.js?v=1', { origineSw: 'http://127.0.0.1:8000', swTest: true })).toBe('rete');
         expect(classifica('non un url')).toBe('ignora');
     });
 });
@@ -134,6 +139,7 @@ describe('shell non esce dalla cache precedente', () => {
 describe('reteConTimeout (HTML e file senza versione)', () => {
     it('il timeout è al massimo 3 s', () => {
         expect(S.TIMEOUT_RETE_MS).toBeLessThanOrEqual(3000);
+        expect(S.TIMEOUT_RETE_JS_MS).toBe(5000);
         expect(S.ABORT_RETE_MS).toBeGreaterThan(S.TIMEOUT_RETE_MS);
     });
 

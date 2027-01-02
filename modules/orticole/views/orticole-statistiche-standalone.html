@@ -26,7 +26,7 @@
                 <p>Numeri di campagna: quintali raccolti, resa effettiva e costi. La resa prevista resta quella scritta in anagrafica e non viene ricalcolata qui. Le misure di qualità dell’uva restano alla vendemmia.</p>
             </div>
             <div class="header-actions">
-                <a href="orticole-dashboard-standalone.html" class="btn btn-secondary">← Dashboard</a>
+                <a href="orticole-dashboard-standalone.html" class="btn btn-secondary">← Home</a>
             </div>
         </div>
         <div class="content">
@@ -113,7 +113,7 @@
     </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

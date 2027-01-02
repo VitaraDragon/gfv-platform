@@ -5,6 +5,7 @@
  */
 
 import { dateLikeToLocalCalendarIso } from './date-format-it.js';
+import { ensureGoogleMapsReady } from '../../shared/js/google-maps-ready.js';
 
 /**
  * Mostra mappa con zone lavorate per un lavoro conto terzi in una data specifica
@@ -70,8 +71,11 @@ export async function mostraMappaZonaLavorata(params) {
         if (loadGoogleMapsAPI) {
             await loadGoogleMapsAPI();
         }
+        try {
+            await ensureGoogleMapsReady({ libraries: ['maps', 'geometry'], timeoutMs: 15000 });
+        } catch (e) { /* sotto: messaggio se Map non è pronto */ }
         
-        if (typeof google === 'undefined' || !google.maps) {
+        if (typeof google === 'undefined' || !google.maps || !google.maps.Map) {
             console.error('❌ Google Maps non disponibile');
             if (showAlert) {
                 showAlert('Google Maps non disponibile. Verifica che il file config/google-maps-config.js sia presente e configurato correttamente.', 'error');
@@ -251,7 +255,7 @@ export async function mostraMappaZonaLavorata(params) {
                 infoContainer.innerHTML = `
                     <div style="color: #2E7D32;">
                         ✅ <strong>${zoneTrovate.length}</strong> ${zoneTrovate.length === 1 ? 'zona lavorata' : 'zone lavorate'} 
-                        per un totale di <strong>${superficieTotale.toFixed(2)} ha</strong>
+                        per un totale di <strong>${Number(superficieTotale).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ha</strong>
                     </div>
                 `;
             }

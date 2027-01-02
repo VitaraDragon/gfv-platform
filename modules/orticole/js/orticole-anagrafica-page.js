@@ -7,6 +7,7 @@ import { resolvePath } from '../../../core/js/gfv-path.js';
 import { resolveEffectiveModules } from '../../../core/utils/module-access-resolver.js';
 import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
 import { publishOrticoleTableData } from './orticole-page-context.js';
+import { formattaEttariIt } from '../../../shared/js/formato-quantita.js';
 import {
   ORTICOLA_CAMPAGNA_STATI,
   ORTICOLA_CAMPAGNA_STATO_LABELS,
@@ -65,7 +66,7 @@ function getColturaById(id) {
 
 function formatHa(value) {
   if (value == null || value === '' || Number.isNaN(Number(value))) return '—';
-  return Number(value).toFixed(2);
+  return formattaEttariIt(value);
 }
 
 function formatDate(value) {
@@ -291,7 +292,7 @@ function resetFilters() {
 }
 
 function formatEuro(value) {
-  return (Number(value) || 0).toFixed(2);
+  return formattaEttariIt(Number(value) || 0);
 }
 
 function speseDi(row) {

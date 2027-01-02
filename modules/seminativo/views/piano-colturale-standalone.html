@@ -17,7 +17,7 @@
                 <p>Propone la coltura della campagna successiva a partire da quella in campo. La conferma la salva come pianificata.</p>
             </div>
             <div class="header-actions">
-                <a href="seminativo-dashboard-standalone.html" class="btn btn-secondary">← Dashboard</a>
+                <a href="seminativo-dashboard-standalone.html" class="btn btn-secondary">← Home</a>
             </div>
         </div>
         <div class="content">
@@ -65,7 +65,7 @@
     </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

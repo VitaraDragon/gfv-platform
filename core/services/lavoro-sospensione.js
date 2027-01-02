@@ -109,7 +109,77 @@ export function normalizzaStatoPrimaSospensione(stato) {
  * @param {string|null|undefined} [statoPrecedente]
  * @returns {{ ok: true, patch: object } | { ok: false, error: string, patch: null }}
  */
-export function buildSospendiLavoroPatch(causa, now = new Date(), statoPrecedente = null) {
+/**
+ * @param {unknown} valore
+ * @returns {number|null}
+ */
+export function numeroEttariSospensione(valore) {
+  if (valore == null || valore === '') return null;
+  const n = Number(String(valore).trim().replace(',', '.'));
+  return Number.isFinite(n) ? n : null;
+}
+
+/**
+ * Campo facoltativo «Superficie già svolta (ha)».
+ * Vuoto = non si registra avanzamento. Altrimenti tra 0 e la superficie del lavoro.
+ * @param {unknown} valore
+ * @param {unknown} superficieLavoro
+ * @returns {{ ok: boolean, vuoto: boolean, ettari: number|null, error: string }}
+ */
+export function validateSuperficieGiaSvolta(valore, superficieLavoro) {
+  if (valore == null || String(valore).trim() === '') {
+    return { ok: true, vuoto: true, ettari: null, error: '' };
+  }
+  const ettari = numeroEttariSospensione(valore);
+  if (ettari == null) {
+    return {
+      ok: false,
+      vuoto: false,
+      ettari: null,
+      error: 'Indica la superficie già svolta in ettari, oppure lascia il campo vuoto.'
+    };
+  }
+  if (ettari < 0) {
+    return {
+      ok: false,
+      vuoto: false,
+      ettari: null,
+      error: 'La superficie già svolta non può essere negativa.'
+    };
+  }
+  const tot = numeroEttariSospensione(superficieLavoro);
+  if (tot != null && tot > 0 && ettari - tot > 1e-9) {
+    return {
+      ok: false,
+      vuoto: false,
+      ettari: null,
+      error: 'La superficie già svolta non può superare quella del lavoro.'
+    };
+  }
+  return { ok: true, vuoto: false, ettari, error: '' };
+}
+
+/**
+ * Avanzamento da salvare in sospensione, solo se la superficie svolta è > 0.
+ * @param {unknown} superficieSvolta
+ * @param {unknown} superficieLavoro
+ * @returns {{ superficieTotaleLavorata: number, superficieRimanente: number, percentualeCompletamento: number }|null}
+ */
+export function progressoDaSuperficieSvolta(superficieSvolta, superficieLavoro) {
+  const svolta = numeroEttariSospensione(superficieSvolta);
+  const tot = numeroEttariSospensione(superficieLavoro);
+  if (svolta == null || !(svolta > 0) || tot == null || !(tot > 0)) return null;
+  const lavorata = Math.min(svolta, tot);
+  const rimanente = Math.max(0, tot - lavorata);
+  const perc = Math.round((lavorata / tot) * 1000) / 10;
+  return {
+    superficieTotaleLavorata: lavorata,
+    superficieRimanente: rimanente,
+    percentualeCompletamento: perc
+  };
+}
+
+export function buildSospendiLavoroPatch(causa, now = new Date(), statoPrecedente = null, progresso = null) {
   const causaTesto = String(causa || '').trim();
   if (!causaTesto) {
     return { ok: false, error: 'Motivo della sospensione obbligatorio', patch: null };
@@ -122,6 +192,15 @@ export function buildSospendiLavoroPatch(causa, now = new Date(), statoPrecedent
   };
   const prima = normalizzaStatoPrimaSospensione(statoPrecedente);
   if (prima) patch.statoPrimaSospensione = prima;
+  if (progresso && Number(progresso.superficieTotaleLavorata) > 0) {
+    patch.superficieTotaleLavorata = Number(progresso.superficieTotaleLavorata);
+    if (progresso.superficieRimanente != null && Number.isFinite(Number(progresso.superficieRimanente))) {
+      patch.superficieRimanente = Number(progresso.superficieRimanente);
+    }
+    if (progresso.percentualeCompletamento != null && Number.isFinite(Number(progresso.percentualeCompletamento))) {
+      patch.percentualeCompletamento = Number(progresso.percentualeCompletamento);
+    }
+  }
   return { ok: true, patch };
 }
 

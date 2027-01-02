@@ -569,7 +569,7 @@
                     <span>⚙️</span>
                     <span>Impostazioni</span>
                 </a>
-                <a href="dashboard-standalone.html" class="btn btn-secondary">← Dashboard</a>
+                <a href="dashboard-standalone.html" class="btn btn-secondary">← Home</a>
                 <button class="btn btn-primary" id="terreni-tour-button" type="button" style="display: none;" hidden>🧭 Tour</button>
                 <button class="btn btn-primary" id="add-terreno-button" onclick="openTerrenoModal()">+ Aggiungi Terreno</button>
             </div>
@@ -766,6 +766,7 @@
         // IMPORT MODULI (prima di tutto)
         // ============================================
         import { getNomeVisualizzato } from './js/nome-visualizzato.js';
+        import { formattaEttariIt } from '../shared/js/formato-quantita.js';
         import { 
             waitForConfig as waitForConfigModule,
             getTenantId as getTenantIdModule,
@@ -1423,11 +1424,11 @@
             const script = document.createElement('script');
             script.async = true;
             script.defer = true;
-            script.src = `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}&libraries=geometry&loading=async&callback=initGoogleMaps`;
+            script.src = `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}&libraries=geometry&loading=async&language=it&region=IT&callback=initGoogleMaps`;
             document.head.appendChild(script);
             
             window.initGoogleMaps = function() {
-
+                const avviaMappeTerreni = function() {
                 window.googleMapsReady = true;
                 
                 // Ricalcola superficie per terreni con mappa ma senza superficie salvata
@@ -1473,6 +1474,14 @@
                         }
                     });
                 }
+                };
+                import('../shared/js/google-maps-ready.js').then(function(mod) {
+                    return mod.ensureGoogleMapsReady({ libraries: ['maps', 'geometry'], timeoutMs: 15000 });
+                }).then(avviaMappeTerreni).catch(function() {
+                    if (typeof google !== 'undefined' && google.maps && google.maps.Map && google.maps.MapTypeId) {
+                        avviaMappeTerreni();
+                    }
+                });
             };
         } else {
             console.warn('⚠️ Google Maps API key non configurata. Le mappe non saranno disponibili.');
@@ -1724,7 +1733,7 @@
                 map = new google.maps.Map(document.getElementById('map'), {
                     zoom: 15,
                     center: defaultCenter,
-                    mapTypeId: google.maps.MapTypeId.SATELLITE
+                    mapTypeId: google.maps.MapTypeId?.SATELLITE || 'satellite'
                 });
 
                 // Click listener per tracciamento poligono
@@ -1821,12 +1830,12 @@
             const area = google.maps.geometry.spherical.computeArea(currentPolygonCoords);
             const areaHectares = area / 10000;
             
-            document.getElementById('calculated-area').textContent = areaHectares.toFixed(2);
+            document.getElementById('calculated-area').textContent = formattaEttariIt(areaHectares);
             
             // Aggiorna SEMPRE il campo superficie con il valore calcolato dalla mappa
             if (areaHectares > 0) {
                 document.getElementById('terreno-superficie').value = areaHectares.toFixed(2);
-                document.getElementById('manual-area').textContent = areaHectares.toFixed(2);
+                document.getElementById('manual-area').textContent = formattaEttariIt(areaHectares);
             }
         }
 
@@ -1836,7 +1845,7 @@
     
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from './js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from './js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../service-worker.js';

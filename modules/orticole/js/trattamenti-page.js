@@ -4,6 +4,8 @@
  */
 
 import { resolvePath } from '../../../core/js/gfv-path.js';
+import { formatDateLikeToItalianLongLocal } from '../../../core/js/date-format-it.js';
+import { formatEuroIt, formatHaIt } from '../../../shared/js/formato-quantita.js';
 import { resolveEffectiveModules } from '../../../core/utils/module-access-resolver.js';
 import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
 import { publishOrticoleTableData } from './orticole-page-context.js';
@@ -92,6 +94,16 @@ import {
   leggiManodoperaAttiva,
   operatoreDaSalvareTrattamento
 } from '../../../shared/js/trattamenti-form-supporto.js';
+import { valoriEffettiviRigaRegistro } from '../../../shared/js/riga-registro-da-lavoro.js';
+import { titoloModaleRegistro, noteModaleDaLavoro } from '../../../shared/js/integra-modale-registro.js';
+import {
+  collegaRiepilogoFormTrattamento,
+  aggiornaRiepilogoFormTrattamento,
+  capacitaBotteHlDalFormTrattamento,
+  scriviCapacitaBotteNelFormTrattamento,
+  capacitaBotteHlPerAperturaTrattamento
+} from '../../../shared/js/riepilogo-miscela.js';
+import { applyScaricoMagazzinoUi } from '../../../shared/js/scarico-magazzino-ui.js';
 
 const DIARIO_HREF = '../../../core/attivita-standalone.html';
 const LAVORI_HREF = '../../../core/admin/gestione-lavori-standalone.html';
@@ -201,7 +213,7 @@ function fillSelect(el, options, placeholder) {
 }
 
 function euro(value) {
-  return value == null || value === '' ? '—' : Number(value).toFixed(2);
+  return value == null || value === '' ? '—' : formatEuroIt(value);
 }
 
 function buildTableData(rows) {
@@ -216,8 +228,14 @@ function buildTableData(rows) {
       campagnaId: row.campagnaId,
       terreno: getTerrenoLabel(row.terrenoId),
       tipoLavoro: row.tipoLavoro,
-      prodotto: ridotto ? '' : (trattamento ? trattamento.prodotto : ''),
-      costoTotale: ridotto ? null : (trattamento ? trattamento.costoTotale : null)
+      prodotto: ridotto ? '' : (valoriEffettiviRigaRegistro(row, {
+        anagrafica: listProdottiAnagrafica,
+        terreno: terreni.find((item) => item.id === row.terrenoId)
+      }).prodottoTesto || ''),
+      costoTotale: ridotto ? null : valoriEffettiviRigaRegistro(row, {
+        anagrafica: listProdottiAnagrafica,
+        terreno: terreni.find((item) => item.id === row.terrenoId)
+      }).costo
     };
   });
   return {
@@ -230,17 +248,22 @@ function buildTableData(rows) {
 function applyFilters() {
   const terrenoId = document.getElementById('filter-terreno')?.value || '';
   const campagnaId = document.getElementById('filter-campagna')?.value || '';
+  const anno = document.getElementById('filter-anno')?.value || '';
   const ricerca = (document.getElementById('filter-ricerca')?.value || '').trim().toLowerCase();
   visible = righe.filter((row) => {
     if (terrenoId && row.terrenoId !== terrenoId) return false;
     if (campagnaId && row.campagnaId !== campagnaId) return false;
+    if (anno && String(row.data || '').slice(0, 4) !== anno) return false;
     if (ricerca) {
       const blob = [
         getTerrenoLabel(row.terrenoId),
         campagnaLabel(row),
         row.tipoLavoro,
         row.data,
-        registroFitosanitarioRidotto(registro.categoria, moduloTrattamentiAttivo) ? '' : (row.trattamento && row.trattamento.prodotto)
+        registroFitosanitarioRidotto(registro.categoria, moduloTrattamentiAttivo) ? '' : (valoriEffettiviRigaRegistro(row, {
+          anagrafica: listProdottiAnagrafica,
+          terreno: terreni.find((item) => item.id === row.terrenoId)
+        }).prodottoTesto || '')
       ].join(' ').toLowerCase();
       if (!blob.includes(ricerca)) return false;
     }
@@ -284,28 +307,38 @@ async function renderTable() {
   if (seq !== renderSeq) return;
   tbody.innerHTML = visible.map((row, index) => {
     const trattamento = row.trattamento;
+    const terrenoRiga = terreni.find((item) => item.id === row.terrenoId);
+    const valori = valoriEffettiviRigaRegistro(row, { anagrafica: listProdottiAnagrafica, terreno: terrenoRiga });
     const ref = row.source === 'lavoro'
       ? `<a class="btn btn-sm btn-secondary" href="${LAVORI_HREF}?lavoroId=${encodeURIComponent(row.lavoroId)}">🔗 Vedi Lavoro</a>`
       : `<a class="btn btn-sm btn-secondary" href="${DIARIO_HREF}?attivitaId=${encodeURIComponent(row.attivitaId || '')}">🔗 Vedi Attività</a>`;
-    const azioni = ridotto ? '' : htmlAzioniRegistro(
+    const solaLetturaSenzaCiclo = !row.campagnaId;
+    const azioni = (ridotto || solaLetturaSenzaCiclo) ? '' : htmlAzioniRegistro(
       isRegistroSolaLettura({
         registro: trattamento || row,
-        terreno: terreni.find((item) => item.id === row.terrenoId)
+        terreno: terrenoRiga
       }),
       trattamento
         ? `<button type="button" class="btn btn-sm btn-secondary" data-edit-row="${index}">Modifica</button>
          <button type="button" class="btn btn-sm btn-danger" data-delete-row="${index}">Elimina</button>`
-        : `<button type="button" class="btn btn-sm btn-success" data-completa-row="${index}">Completa</button>`
+        : `<button type="button" class="btn btn-sm btn-success" data-completa-row="${index}">${escapeHtml(valori.etichettaAzione)}</button>`
     );
     const cella = ridotto ? { html: '—', rowClass: '' } : avvisoHtml(row, pacchetto);
+    const prodottiCell = ridotto
+      ? (String(row.prodottiUsatiTesto || '').trim() || '—')
+      : (trattamento ? (trattamento.prodotto || '—') : (valori.prodottoTesto || '—'));
+    const superficieCell = trattamento && trattamento.superficieTrattata != null
+      ? formatSuperficieLista(trattamento.superficieTrattata)
+      : (valori.superficieHa != null ? formatSuperficieLista(valori.superficieHa) : '—');
+    const costoCell = trattamento ? euro(trattamento.costoTotale) : euro(valori.costo);
     return `<tr class="${cella.rowClass}">
-      <td>${escapeHtml(row.data || '—')}</td>
+      <td>${escapeHtml(formatDateLikeToItalianLongLocal(row.data) || row.data || '—')}</td>
       <td>${escapeHtml(campagnaLabel(row) || '—')}</td>
       <td><strong>${escapeHtml(row.tipoLavoro || '—')}</strong></td>
       <td>${escapeHtml(getTerrenoLabel(row.terrenoId))}</td>
-      <td>${escapeHtml(ridotto ? (String(row.prodottiUsatiTesto || '').trim() || '—') : (trattamento ? trattamento.prodotto : '—'))}</td>
-      <td>${trattamento && trattamento.superficieTrattata != null ? escapeHtml(formatSuperficieLista(trattamento.superficieTrattata)) : '—'}</td>
-      <td>${trattamento ? euro(trattamento.costoTotale) : '—'}</td>
+      <td>${escapeHtml(prodottiCell)}</td>
+      <td>${escapeHtml(superficieCell)}</td>
+      <td>${costoCell}</td>
       <td>${ref}</td>
       <td>${cella.html}</td>
       <td class="actions-cell">${azioni}</td>
@@ -345,6 +378,17 @@ function populateFilters() {
     label: getTerrenoLabel(t.id)
   })), 'Tutti i terreni');
   fillSelect(document.getElementById('filter-campagna'), opzioniCicli, 'Tutti i cicli');
+  const anni = [];
+  const anniVisti = new Set();
+  righe.forEach((row) => {
+    const iso = String(row.data || '');
+    const anno = iso.slice(0, 4);
+    if (!/^\d{4}$/.test(anno) || anniVisti.has(anno)) return;
+    anniVisti.add(anno);
+    anni.push({ value: anno, label: anno });
+  });
+  anni.sort((a, b) => b.value.localeCompare(a.value));
+  fillSelect(document.getElementById('filter-anno'), anni, 'Tutti gli anni');
   applyDiarioVsLavoroCta(document, hasManodopera);
 }
 
@@ -403,13 +447,21 @@ function avvisoHtml(row, pacchetto) {
 
 function formatSuperficieLista(value) {
   const n = arrotonda(value, 2);
-  return n == null ? '—' : n.toFixed(2);
+  return n == null ? '—' : formatHaIt(n);
 }
 
 function superficieDefault(row) {
   const trattamento = row.trattamento;
   if (trattamento && trattamento.superficieTrattata != null && !Number.isNaN(Number(trattamento.superficieTrattata))) {
     const n = arrotonda(trattamento.superficieTrattata, 2);
+    return n == null ? '' : String(n);
+  }
+  const valori = valoriEffettiviRigaRegistro(row, {
+    anagrafica: listProdottiAnagrafica,
+    terreno: terreni.find((item) => item.id === row.terrenoId)
+  });
+  if (valori.superficieHa != null) {
+    const n = arrotonda(valori.superficieHa, 2);
     return n == null ? '' : String(n);
   }
   if (row.superficieEttari != null && row.superficieEttari !== '') {
@@ -457,7 +509,7 @@ function renderProdottiTrattamento(rows) {
         <input type="text" class="prodotto-nome-altro" data-idx="${idx}" placeholder="Nome se Altro" value="${altro ? escapeHtml(row.prodotto) : ''}" style="margin-top:4px;display:${altro ? 'block' : 'none'};width:100%">
         ${registro.categoria === 'trattamenti' ? htmlMetaRegistro(row, { moduloAttivo: moduloTrattamentiAttivo }) : ''}
       </td>
-      <td><input type="number" class="prodotto-dosaggio" data-idx="${idx}" min="0" step="0.001" value="${dose != null ? dose : ''}" style="width:75px"><span class="registro-pallino-riga" data-idx="${idx}"></span></td>
+      <td><input type="number" class="prodotto-dosaggio" data-idx="${idx}" min="0" step="0.001" value="${dose != null ? dose : ''}" style="min-width:5.75rem;width:6.25rem;box-sizing:border-box;padding:6px 8px"><span class="registro-pallino-riga" data-idx="${idx}"></span></td>
       <td>${htmlCellaUnitaDose(idx, unita)}</td>
       <td><span class="prodotto-quantita"${grezzo !== '' ? ` data-valore="${grezzo}"` : ''}>${formatQuantita(qta, '', '—')}</span></td>
       <td><input type="number" class="prodotto-costo" data-idx="${idx}" min="0" step="0.01" value="${(Number(costo) || 0).toFixed(2)}" ${row.prodottoId && prezzo > 0 ? 'readonly' : ''} style="width:100px"></td>
@@ -594,7 +646,7 @@ function ricalcolaQuantitaCostoProdotti() {
 function aggiornaTotaleCostoProdotti() {
   const totale = getProdottiRowsFromTable().reduce((sum, row) => sum + (Number(row.costo) || 0), 0);
   const el = document.getElementById('totale-costo-prodotti-trattamento');
-  if (el) el.textContent = 'Totale costo prodotti: ' + totale.toFixed(2) + ' €';
+  if (el) el.textContent = 'Totale costo prodotti: ' + formatEuroIt(totale) + ' €';
 }
 
 function aggiornaGiorniCarenzaDaProdotti() {
@@ -659,6 +711,10 @@ async function esportaRegistroOrticole(formato) {
       acquaEttolitriPerEttaro: t.acquaEttolitriPerEttaro,
       giorniCarenza: t.giorniCarenza,
       specie: t.specieUsata || specie || '',
+      tipoLavoro: row.tipoLavoro || t.tipoLavoro || '',
+      categoria: row.categoria || t.categoria || '',
+      tipoTrattamento: t.tipoTrattamento || '',
+      tipoRiga: row.tipoRiga || t.tipoRiga || '',
       prodotti: t.prodotti || []
     };
   });
@@ -744,11 +800,14 @@ async function compilaModuloTrattamento(row) {
     operatore: trattamento && trattamento.operatore,
     lavoroId: row.lavoroId
   });
-  const scaricoGroup = document.getElementById('trattamento-scarico-magazzino-group');
-  const scaricoVisibile = hasMagazzino && !registroFitosanitarioRidotto(registro.categoria, moduloTrattamentiAttivo);
-  if (scaricoGroup) scaricoGroup.style.display = scaricoVisibile ? '' : 'none';
-  const scarico = document.getElementById('trattamento-registra-scarico-magazzino');
-  if (scarico) scarico.checked = !!(trattamento && trattamento.magazzinoMovimentoIds && trattamento.magazzinoMovimentoIds.length);
+  await applyScaricoMagazzinoUi(
+    { ...(trattamento || {}), lavoroId: row.lavoroId || (trattamento && trattamento.lavoroId) },
+    {
+      hasMagazzinoModule: hasMagazzino,
+      categoria: registro.categoria,
+      moduloTrattamentiAttivo
+    }
+  );
   let lavoroScheda = null;
   if (row.lavoroId) {
     try {
@@ -762,13 +821,28 @@ async function compilaModuloTrattamento(row) {
     lavoroScheda,
     trattamento,
     superficieDefault(row),
-    listProdottiAnagrafica
+    listProdottiAnagrafica,
+    {
+      terreno: terreni.find((item) => item.id === row.terrenoId) || null,
+      movimenti: row.movimentiLavoro || []
+    }
   );
   scriviAcquaNelForm({
     acquaEttolitriPerEttaro: scheda.acquaEttolitriPerEttaro,
     acquaEttolitriTotali: scheda.acquaEttolitriTotali
   });
+  const noteCampo = document.getElementById('trattamento-note');
+  if (noteCampo) {
+    noteCampo.value = trattamento
+      ? (trattamento.note || '')
+      : noteModaleDaLavoro('', lavoroScheda);
+  }
+  scriviCapacitaBotteNelFormTrattamento(
+    await capacitaBotteHlPerAperturaTrattamento(trattamento, lavoroScheda)
+  );
   renderProdottiTrattamento(scheda.prodotti);
+  collegaRiepilogoFormTrattamento();
+  aggiornaRiepilogoFormTrattamento();
   await ripristinaCardProdottoSalvato(scheda.prodotti, { coltura: specieSchedaCorrente() || '' });
   const operatoreGia = trattamento && String(trattamento.operatore || '').trim();
   const operatoreValore = operatoreGia || (operatoreDaLavoro(lavoroScheda) || '');
@@ -799,7 +873,14 @@ async function compilaModuloTrattamento(row) {
     console.warn('[trattamenti] prefill costi:', err);
   }
   const title = document.getElementById('modal-trattamento-title');
-  if (title) title.textContent = trattamento ? registro.modifica : registro.completa;
+  if (title) {
+    const valori = valoriEffettiviRigaRegistro(row);
+    title.textContent = titoloModaleRegistro({
+      azione: trattamento ? 'modifica' : valori.azione,
+      categoria: registro.categoria,
+      modifica: !!trattamento
+    });
+  }
   const info = document.getElementById('trattamento-contesto');
   if (info) {
     info.textContent = `${row.data || ''} · ${row.tipoLavoro || ''} · ${getTerrenoLabel(row.terrenoId)} · ${campagnaLabel(row)}`;
@@ -901,6 +982,7 @@ async function onSubmit(event) {
       giorniCarenza: document.getElementById('trattamento-giorni-carenza').value,
       acquaEttolitriPerEttaro: acquaUsata.ettolitriPerEttaro,
       acquaEttolitriTotali: acquaUsata.ettolitriTotali,
+      capacitaBotteHl: capacitaBotteHlDalFormTrattamento(),
       specieUsata: specieSchedaCorrente(),
       costoManodopera: document.getElementById('trattamento-costo-mano').value,
       costoMacchina: document.getElementById('trattamento-costo-macchina').value,
@@ -916,7 +998,7 @@ async function onSubmit(event) {
       ...campiFase3DaInviare(document, registro.categoria, campiFase3Visibili)
     }, Object.assign(
       registra === undefined ? {} : { registraScaricoMagazzino: registra },
-      registro.categoria === 'trattamenti' ? { categoriaRegistro: 'trattamenti' } : {}
+      { categoriaRegistro: registro.categoria, lavoroId: editingRow.lavoroId || null }
     ));
     closeModal();
     await loadRighe();
@@ -991,7 +1073,7 @@ async function loadRighe() {
 }
 
 function setupEventListeners() {
-  ['filter-terreno', 'filter-campagna'].forEach((id) => {
+  ['filter-terreno', 'filter-campagna', 'filter-anno'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.addEventListener('change', applyFilters);
   });
@@ -1007,7 +1089,7 @@ function setupEventListeners() {
   const resetBtn = document.getElementById('btn-reset-filtri');
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
-      ['filter-terreno', 'filter-campagna', 'filter-ricerca'].forEach((id) => {
+      ['filter-terreno', 'filter-campagna', 'filter-anno', 'filter-ricerca'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.value = '';
       });
@@ -1022,6 +1104,7 @@ function setupEventListeners() {
   });
   const form = document.getElementById('form-trattamento');
   if (form) form.addEventListener('submit', onSubmit);
+  collegaRiepilogoFormTrattamento();
   const closeBtn = document.getElementById('btn-close-trattamento-modal');
   if (closeBtn) closeBtn.addEventListener('click', closeModal);
   const cancelBtn = document.getElementById('cancel-btn');

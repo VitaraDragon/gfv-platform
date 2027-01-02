@@ -530,7 +530,7 @@ function assicuraStile() {
         'html.gfv-update-bar-visibile .field-bottom-nav{bottom:var(--gfv-update-bar-altezza, 72px)}',
         'html.gfv-update-bar-visibile .field-mobile-main{padding-bottom:calc(72px + var(--gfv-update-bar-altezza, 72px))}',
         'html.gfv-update-bar-visibile .modal-content{padding-bottom:calc(24px + var(--gfv-update-bar-altezza, 72px))}',
-        'html.gfv-update-bar-visibile .tony-widget-fab{bottom:calc(24px + var(--gfv-update-bar-altezza, 72px)) !important}',
+        'html.gfv-update-bar-visibile .tony-widget-fab{bottom:calc(24px + var(--gfv-update-bar-altezza, 72px) + var(--gfv-mobile-bottom-offset, 0px)) !important}',
         'html.gfv-update-bar-visibile .tony-widget-panel{bottom:calc(92px + var(--gfv-update-bar-altezza, 72px) + var(--tony-keyboard-inset, 0px)) !important}'
     ].join('');
     document.head.appendChild(style);

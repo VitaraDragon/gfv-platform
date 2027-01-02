@@ -24,7 +24,7 @@ import { formatPosizioneRilevamentoCompactHtml } from './geo-capture.js';
 import {
     ETICHETTA_COMPLETATO_SENZA_ZONE,
     lavoroCompletatoSenzaZone
-} from './lavoro-progresso-display.js?v=2026-10-20a';
+} from './lavoro-progresso-display.js';
 import {
     applyFiltriTipiPerColtura,
     coltureDisponibiliPerCategoria,
@@ -44,6 +44,7 @@ import {
 } from '../config/trattamenti-lavoro-defaults.js';
 import { chiaveNomeTipoLavoro } from '../../shared/js/registro-trattamenti-lavoro.js';
 import { oreNetteVisualizzate } from './attivita-utils.js';
+import { formattaQuantitaIt } from '../../shared/js/formato-quantita.js';
 import { raggruppaCategorie, unisciColturePerCategoria } from './catalogo-dedupe.js';
 import {
     etichettaOpzioneMezzo,
@@ -53,6 +54,7 @@ import {
     aggiornaAvvisoSottoTendina,
     confermaSalvataggioMezzoInUso
 } from './mezzo-in-uso-avviso.js';
+import { macchinaSelezionabile, suffissoMacchinaNonSelezionabile } from './macchina-selezionabile.js';
 
 // ============================================
 // FUNZIONI HELPER
@@ -273,14 +275,42 @@ export async function updateMacchinaStato(macchinaId, nuovoStato, currentTenantI
             const { setCurrentTenantId } = await import('../services/tenant-service.js');
             setCurrentTenantId(currentTenantId);
             
+            if (nuovoStato === 'disponibile') {
+                const { getMacchina } = await import('../../modules/parco-macchine/services/macchine-service.js');
+                const { getCollectionData } = await import('../services/firebase-service.js');
+                const { macchinaBloccataDaGuastoOStato } = await import('../services/guasto-ripristino.js');
+                const macchinaAttuale = await getMacchina(macchinaId);
+                let guasti = [];
+                try {
+                    guasti = (await getCollectionData('guasti', { tenantId: currentTenantId })) || [];
+                } catch (errGuasti) {
+                    console.warn('Guasti non letti in updateMacchinaStato attività:', errGuasti);
+                }
+                if (macchinaBloccataDaGuastoOStato(macchinaAttuale && macchinaAttuale.stato, guasti, macchinaId)) {
+                    return macchinaAttuale;
+                }
+            }
             const { updateMacchina } = await import('../../modules/parco-macchine/services/macchine-service.js');
             const macchina = await updateMacchina(macchinaId, { stato: nuovoStato });
             return macchina;
         } catch (serviceError) {
             // Fallback: aggiorna direttamente da Firestore
             console.warn('Fallback: aggiornamento diretto Firestore per macchina', serviceError);
-            const { doc, updateDoc, serverTimestamp } = await import('../services/firebase-service.js');
+            const { doc, getDoc, updateDoc, serverTimestamp, getCollectionData } = await import('../services/firebase-service.js');
             const macchinaRef = doc(db, 'tenants', currentTenantId, 'macchine', macchinaId);
+            if (nuovoStato === 'disponibile') {
+                const snap = await getDoc(macchinaRef);
+                const { macchinaBloccataDaGuastoOStato } = await import('../services/guasto-ripristino.js');
+                let guasti = [];
+                try {
+                    guasti = (await getCollectionData('guasti', { tenantId: currentTenantId })) || [];
+                } catch (errGuasti) {
+                    console.warn('Guasti non letti nel fallback stato macchina:', errGuasti);
+                }
+                if (snap.exists() && macchinaBloccataDaGuastoOStato(snap.data()?.stato, guasti, macchinaId)) {
+                    return;
+                }
+            }
             await updateDoc(macchinaRef, {
                 stato: nuovoStato,
                 updatedAt: serverTimestamp()
@@ -542,10 +572,15 @@ export function populateTrattoriDropdown(macchineList = [], selectedTrattoreId =
         option.value = trattore.id;
         const nome = trattore.nome || 'Trattore senza nome';
         const cavalli = trattore.cavalli ? ` (${trattore.cavalli} CV)` : '';
+        const isCurrent = selectedTrattoreId && String(trattore.id) === String(selectedTrattoreId);
+        const sel = macchinaSelezionabile(trattore, {
+            contesto: 'nuovo-lavoro',
+            giaAssegnataAlLavoro: !!isCurrent
+        });
         // Mezzo in uso resta selezionabile (B6): etichetta «— in uso», non disabled.
-        option.textContent = etichettaOpzioneMezzo(`${nome}${cavalli}`, trattore);
-        option.disabled = false;
-        if (trattore.id === selectedTrattoreId) {
+        option.textContent = etichettaOpzioneMezzo(`${nome}${cavalli}${suffissoMacchinaNonSelezionabile(sel)}`, trattore, (typeof window !== 'undefined' && window.attivitaState && (window.attivitaState.lavoriList || window.attivitaState.lavori)) || null);
+        option.disabled = !isCurrent && !sel.ok;
+        if (isCurrent) {
             option.selected = true;
         }
         select.appendChild(option);
@@ -602,9 +637,14 @@ export function populateAttrezziDropdown(trattoreId, macchineList = [], selected
         const option = document.createElement('option');
         option.value = macchina.id;
         const nome = macchina.nome || 'Attrezzo senza nome';
-        option.textContent = etichettaOpzioneMezzo(nome, macchina);
-        option.disabled = false;
-        if (macchina.id === selectedAttrezzoId) {
+        const isCurrent = selectedAttrezzoId && String(macchina.id) === String(selectedAttrezzoId);
+        const sel = macchinaSelezionabile(macchina, {
+            contesto: 'nuovo-lavoro',
+            giaAssegnataAlLavoro: !!isCurrent
+        });
+        option.textContent = etichettaOpzioneMezzo(`${nome}${suffissoMacchinaNonSelezionabile(sel)}`, macchina, (typeof window !== 'undefined' && window.attivitaState && (window.attivitaState.lavoriList || window.attivitaState.lavori)) || null);
+        option.disabled = !isCurrent && !sel.ok;
+        if (isCurrent) {
             option.selected = true;
         }
         select.appendChild(option);
@@ -622,13 +662,15 @@ export function refreshAvvisoMezzoInUsoAttivita(tipoMezzo, mezzoId, macchineList
     const selectId = tipoMezzo === 'attrezzo' ? 'attivita-attrezzo' : 'attivita-macchina';
     const select = typeof document !== 'undefined' ? document.getElementById(selectId) : null;
     const macchina = (macchineList || []).find((x) => String(x.id) === String(mezzoId || ''));
-    const silenzioso = !mezzoId || !isMezzoInUso(macchina)
-        || mezzoGiaDellEntitaInModifica(mezzoId, ctx);
-    const utilizzo = silenzioso ? null : trovaUtilizzoMezzo(mezzoId, ctx);
+    const lavoriInCorso = ctx.lavori || [];
+    const silenzioso = !mezzoId || mezzoGiaDellEntitaInModifica(mezzoId, ctx);
+    const inUso = !silenzioso && isMezzoInUso(macchina, lavoriInCorso);
+    const utilizzo = inUso ? trovaUtilizzoMezzo(mezzoId, ctx) : null;
     aggiornaAvvisoSottoTendina(select, macchina, {
         utilizzo,
         tipoMezzo,
-        silenzioso,
+        silenzioso: silenzioso || !inUso,
+        lavoriInCorso,
         avvisoId: `${selectId}-in-uso-avviso`
     });
 }
@@ -649,7 +691,11 @@ export function confermaMezziInUsoAlSalvataggioAttivita({
         if (!id) return true;
         if (mezzoGiaDellEntitaInModifica(id, ctx)) return true;
         const macchina = list.find((x) => String(x.id) === String(id));
-        return confermaSalvataggioMezzoInUso(macchina, { tipoMezzo, confirmFn });
+        return confermaSalvataggioMezzoInUso(macchina, {
+            tipoMezzo,
+            confirmFn,
+            lavoriInCorso: ctx.lavori || []
+        });
     };
     if (!check(macchinaId, 'trattore')) return false;
     if (!check(attrezzoId, 'attrezzo')) return false;
@@ -774,6 +820,43 @@ export async function loadTerreni(
         if (populateColtureFromTerreniCallback) populateColtureFromTerreniCallback();
     } catch (error) {
         console.error('Errore caricamento terreni:', error);
+    }
+}
+
+/**
+ * Carica i lavori per etichette, avvisi e conferme mezzo nel Diario.
+ * Solo lettura: non modifica lo stato salvato delle macchine.
+ * @param {string} currentTenantId
+ * @param {Object} db
+ * @param {Array} lavoriMezziList
+ */
+export async function loadLavoriPerAvvisoMezzi(currentTenantId, db, lavoriMezziList) {
+    try {
+        if (!currentTenantId || !db || !Array.isArray(lavoriMezziList)) return;
+        const { collection, getDocs } = await import('../services/firebase-service.js');
+        const snapshot = await getDocs(collection(db, 'tenants', currentTenantId, 'lavori'));
+        lavoriMezziList.length = 0;
+        snapshot.forEach((docSnap) => {
+            const data = docSnap.data() || {};
+            lavoriMezziList.push({
+                id: docSnap.id,
+                stato: data.stato || '',
+                macchinaId: data.macchinaId || null,
+                attrezzoId: data.attrezzoId || null,
+                nome: data.nome || data.tipoLavoro || '',
+                tipoLavoro: data.tipoLavoro || '',
+                dataInizio: data.dataInizio || data.data || null,
+                data: data.data || null,
+                orarioInizio: data.orarioInizio || null
+            });
+        });
+        if (typeof window !== 'undefined') {
+            if (!window.attivitaState) window.attivitaState = {};
+            window.attivitaState.lavoriList = lavoriMezziList;
+        }
+    } catch (error) {
+        console.error('Errore caricamento lavori per avviso mezzi:', error);
+        lavoriMezziList.length = 0;
     }
 }
 
@@ -960,11 +1043,6 @@ export async function loadAttivita(
         
         filteredAttivita.length = 0;
         filteredAttivita.push(...attivita);
-        
-        // Libera automaticamente macchine di attività del giorno precedente senza "ora fine"
-        if (hasParcoMacchineModule && liberaMacchineCallback) {
-            await liberaMacchineCallback(attivita, tenantId, db, hasParcoMacchineModule);
-        }
         
         // NON chiamare renderAttivitaCallback qui - deve essere chiamata DOPO che loadMacchine() è completata
         // renderAttivitaCallback verrà chiamata dall'esterno dopo Promise.all()
@@ -2139,11 +2217,11 @@ export async function caricaDettagliLavoriCompletati(params) {
                                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 10px;">
                                     ${superficieTotale > 0 ? `
                                     <div style="font-size: 13px; color: #1976D2;">
-                                        <strong>📊 Superficie:</strong> ${superficieLavorata > 0 ? `${superficieLavorata.toFixed(2)} / ${superficieTotale.toFixed(2)} ha` : `${superficieTotale.toFixed(2)} ha`}
+                                        <strong>📊 Superficie:</strong> ${superficieLavorata > 0 ? `${formattaQuantitaIt(superficieLavorata, 2)} / ${formattaQuantitaIt(superficieTotale, 2)} ha` : `${formattaQuantitaIt(superficieTotale, 2)} ha`}
                                     </div>
                                     ` : ''}
                                     <div style="font-size: 13px; color: #1976D2;">
-                                        <strong>✅ Completamento:</strong> ${senzaZone ? ETICHETTA_COMPLETATO_SENZA_ZONE : `${percentuale}%`}
+                                        <strong>✅ Completamento:</strong> ${senzaZone ? ETICHETTA_COMPLETATO_SENZA_ZONE : `${formattaQuantitaIt(percentuale, 1) || '0'}%`}
                                     </div>
                                     <div style="font-size: 13px; color: #1976D2;">
                                         <strong>⏱️ Ore ${hasManodoperaModule && totaleOreValidate > 0 ? 'Validate' : 'Lavorate'}:</strong> ${formatOreNette(oreDaMostrare)}
@@ -2186,7 +2264,7 @@ export async function caricaDettagliLavoriCompletati(params) {
                                                     <strong style="color: #1976D2;">📅 ${escapeHtml(dataFormatted)}</strong>
                                                     ${zoneGiorno.length > 0 ? `
                                                         <span style="color: #666; font-size: 12px;">
-                                                            🗺️ ${zoneGiorno.length} ${zoneGiorno.length === 1 ? 'zona' : 'zone'}, ${superficieGiorno.toFixed(2)} ha
+                                                            🗺️ ${zoneGiorno.length} ${zoneGiorno.length === 1 ? 'zona' : 'zone'}, ${formattaQuantitaIt(superficieGiorno, 2)} ha
                                                         </span>
                                                     ` : ''}
                                                     ${oreGiorno.totale > 0 ? `

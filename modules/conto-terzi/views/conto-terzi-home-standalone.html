@@ -192,7 +192,7 @@
                 <p>Gestione clienti e lavori esterni</p>
             </div>
             <div class="header-actions">
-                <a href="../../../core/dashboard-standalone.html" class="btn btn-secondary">← Dashboard Principale</a>
+                <a href="../../../core/dashboard-standalone.html" class="btn btn-secondary">← Home</a>
             </div>
         </div>
 
@@ -294,11 +294,18 @@ import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, query,
         import { setCurrentTenantId } from '../../../core/services/tenant-service.js';
         import { showAlert } from '../../../core/js/gfv-page-utils.js';
         import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
-        import { applyRegistroLavoriLinks, tenantHasManodopera } from '../../../core/config/manodopera-diario-gate.js';
+        import { applyRegistroLavoriLinks, tenantHasManodopera, collegaClickRegistroLavoriInAttesa } from '../../../core/config/manodopera-diario-gate.js';
+
+        let risolviRegistroModuli = () => {};
+        const registroModuliPronti = new Promise((resolve) => {
+            risolviRegistroModuli = resolve;
+        });
+        collegaClickRegistroLavoriInAttesa(document, registroModuliPronti);
 
         try {
             await window.GFVStandaloneReady;
         } catch (err) {
+            risolviRegistroModuli(false);
             console.error('[conto-terzi-home] Bootstrap failed:', err);
             throw err;
         }
@@ -328,6 +335,7 @@ import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, query,
                         });
 
                         if (!isManager) {
+                            risolviRegistroModuli(false);
                             showAlert('Non hai i permessi per accedere a questa pagina', 'error');
                             setTimeout(() => {
                                 window.location.href = '../../../core/dashboard-standalone.html';
@@ -338,7 +346,10 @@ import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, query,
 
                         // Carica statistiche
                         const tenantDoc = await getDoc(doc(db, 'tenants', currentTenantId));
-                        if (!richiediModulo(tenantDoc.exists() ? tenantDoc.data() : null, 'contoTerzi')) return;
+                        if (!richiediModulo(tenantDoc.exists() ? tenantDoc.data() : null, 'contoTerzi')) {
+                            risolviRegistroModuli(false);
+                            return;
+                        }
 
                         await loadStats();
 
@@ -349,6 +360,7 @@ import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, query,
                                 : [];
                             const hasManodopera = tenantHasManodopera(modules);
                             applyRegistroLavoriLinks(document, hasManodopera);
+                            risolviRegistroModuli(hasManodopera);
                             document.body.dataset.gfvRegistro = hasManodopera ? 'lavori' : 'diario';
                             const vmCard = document.getElementById('card-vendemmia-meccanica');
                             if (vmCard && modules.includes('vendemmiaMeccanica')) {
@@ -380,13 +392,16 @@ import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, query,
                             console.warn('Verifica modulo VM / hub Tony:', vmErr);
                         }
                     } else {
+                        risolviRegistroModuli(false);
                         window.location.href = await loginPageUrl('../../../core/auth/login-standalone.html');
                     }
                 } catch (error) {
+                    risolviRegistroModuli(false);
                     console.error('Errore:', error);
                     showAlert('Errore caricamento dati', 'error');
                 }
             } else {
+                risolviRegistroModuli(false);
                 window.location.href = await loginPageUrl('../../../core/auth/login-standalone.html');
             }
         });
@@ -522,7 +537,7 @@ import { getAuthInstance, getDb, onAuthStateChanged, collection, getDocs, query,
     </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

@@ -736,8 +736,8 @@
                     <span>⚙️</span>
                     <span>Impostazioni</span>
                 </a>
-                <a href="#" id="dashboard-link" class="btn btn-secondary" style="text-decoration: none;">← Dashboard</a>
-                <button id="logout-button" class="btn btn-primary">Logout</button>
+                <a href="#" id="dashboard-link" class="btn btn-secondary" style="text-decoration: none;">← Home</a>
+                <button id="logout-button" class="btn btn-primary">Esci</button>
             </div>
         </div>
 
@@ -998,7 +998,7 @@
 
                     <div class="ore-nette-display">
                         <div>Ore Nette Lavorate</div>
-                        <strong id="ore-nette-display">0.00</strong> ore
+                        <strong id="ore-nette-display">0,00</strong> ore
                     </div>
 
                     <div class="form-group" id="attivita-volume-irrigazione-group" style="display: none;">
@@ -1022,7 +1022,7 @@
                     </div>
                     <div id="attivita-semaforo-banner" hidden></div>
                     <p id="attivita-nota-passaggio" hidden></p>
-                    <div class="form-row">
+                    <div class="form-row miscela-riga-inserimento">
                         <div class="form-group" id="attivita-miscela-prodotto-group">
                             <label for="attivita-miscela-prodotto">Prodotto</label>
                             <select id="attivita-miscela-prodotto">
@@ -1035,14 +1035,13 @@
                             <div id="attivita-miscela-nome-suggerimenti" role="listbox" style="display:none;margin-top:6px;border:1px solid #ccc;border-radius:6px;background:#fff;max-height:220px;overflow:auto;"></div>
                             <button type="button" class="btn btn-sm btn-secondary btn-leggi-scheda" id="btn-attivita-leggi-scheda-miscela">Leggi scheda</button>
                         </div>
-                        <div class="form-group">
+                        <div class="form-group miscela-campo-avversita">
                             <label for="attivita-miscela-avversita">Avversità</label>
-                            <select id="attivita-miscela-avversita">
-                                <option value="">— da scegliere —</option>
-                            </select>
+                            <input type="text" id="attivita-miscela-avversita" list="attivita-miscela-avversita-list" placeholder="Scrivi o scegli l'avversità" autocomplete="off">
+                            <datalist id="attivita-miscela-avversita-list"></datalist>
                         </div>
-                        <div class="form-group">
-                            <label for="attivita-miscela-dose-ha">Dose scelta (per ettaro)</label>
+                        <div class="form-group miscela-campo-dose">
+                            <label for="attivita-miscela-dose-ha">Dose per ettaro</label>
                             <input type="number" id="attivita-miscela-dose-ha" min="0" step="0.01" placeholder="kg o L per ha">
                             <span id="attivita-semaforo-riga"></span>
                             <p id="attivita-dose-etichetta" style="color:#555;font-size:13px;margin:4px 0 0;"></p>
@@ -1050,10 +1049,24 @@
                     </div>
                     <button type="button" class="btn btn-secondary" id="btn-attivita-miscela-aggiungi">Aggiungi prodotto</button>
                     <div id="attivita-scheda-esito"></div>
-                    <table style="width:100%;margin-top:8px;">
+                    <div class="form-group" style="margin-top:10px;">
+                        <label for="attivita-capacita-botte-hl">Capacità botte (hl)</label>
+                        <input type="number" id="attivita-capacita-botte-hl" min="0.01" step="0.01" placeholder="Es. 4">
+                        <small style="color:#666;font-size:12px;display:block;margin-top:4px;">Facoltativo. Es. 4 hl = 400 litri. Si riempie dall'attrezzo se c'è in anagrafica.</small>
+                    </div>
+                    <table class="miscela-tabella" style="width:100%;margin-top:8px;">
+                        <thead>
+                            <tr>
+                                <th>Prodotto</th>
+                                <th>Avversità</th>
+                                <th>Dose</th>
+                                <th>Da etichetta</th>
+                                <th></th>
+                            </tr>
+                        </thead>
                         <tbody id="tbody-miscela-attivita"></tbody>
                     </table>
-                    <p id="attivita-miscela-anteprima" style="white-space:pre-wrap;font-size:13px;"></p>
+                    <div id="attivita-miscela-anteprima" class="gfv-miscela-anteprima"></div>
                     <p id="attivita-registro-avviso" style="color:#8a5a00;font-size:13px;"></p>
                 </div>
 
@@ -1241,7 +1254,7 @@
         let mapsApiLoaded = false;
         
         function loadGoogleMapsAPI() {
-            if (mapsApiLoaded || typeof google !== 'undefined') {
+            if (mapsApiLoaded && typeof google !== 'undefined' && google.maps && google.maps.Map && google.maps.MapTypeId) {
                 return Promise.resolve();
             }
             
@@ -1261,21 +1274,17 @@
                     return Promise.resolve();
                 }
 
-                return new Promise((resolve, reject) => {
-                    const script = document.createElement('script');
-                    script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=geometry`;
-                    script.async = true;
-                    script.defer = true;
-                    script.onload = () => {
+                return import('../shared/js/google-maps-ready.js').then((mod) => {
+                    return mod.ensureGoogleMapsReady({
+                        libraries: ['maps', 'geometry'],
+                        timeoutMs: 15000,
+                        apiKey
+                    }).then(() => {
                         mapsApiLoaded = true;
-
-                        resolve();
-                    };
-                    script.onerror = () => {
-                        console.error('❌ Errore caricamento Google Maps API');
-                        reject(new Error('Failed to load Google Maps API'));
-                    };
-                    document.head.appendChild(script);
+                    });
+                }).catch((error) => {
+                    console.error('❌ Errore caricamento Google Maps API');
+                    throw (error instanceof Error ? error : new Error('Failed to load Google Maps API'));
                 });
             }).catch(error => {
                 console.warn('⚠️ Google Maps config non disponibile, continuo senza mappa:', error);
@@ -1307,6 +1316,7 @@
             refreshAvvisoMezzoInUsoAttivita as refreshAvvisoMezzoInUsoAttivitaModule,
             loadTerreni as loadTerreniModule,
             loadLavoriContoTerzi as loadLavoriContoTerziModule,
+            loadLavoriPerAvvisoMezzi as loadLavoriPerAvvisoMezziModule,
             loadClienti as loadClientiModule,
             loadAttivita as loadAttivitaModule,
             populateLavoriDropdown as populateLavoriDropdownModule,
@@ -1321,7 +1331,7 @@
             loadListe as loadListeModule,
             loadCategorieLavori as loadCategorieLavoriModule,
             loadTipiLavoro as loadTipiLavoroModule
-        } from './js/attivita-controller.js?v=2026-10-20a';
+        } from './js/attivita-controller.js';
 
         import {
             showAlert as showAlertUtil,
@@ -1367,10 +1377,11 @@
         import {
             mostraMappaZonaLavorata as mostraMappaZonaLavorataModule,
             closeMappaZoneModal as closeMappaZoneModalModule
-        } from './js/attivita-maps.js?v=2026-10-20a';
+        } from './js/attivita-maps.js';
 
         import { filterTipiLavoroByCategoria } from './js/lavoro-cascade-filters.js';
         import { dateLikeToLocalCalendarIso } from './js/date-format-it.js';
+        import { macchinaSelezionabile, suffissoMacchinaNonSelezionabile } from './js/macchina-selezionabile.js';
 
         try {
             await window.GFVStandaloneReady;
@@ -1452,6 +1463,7 @@
             mod.installaAvvisoCarenzaAttivita({ contoTerzi: () => isContoTerziMode });
         }).catch(() => {});
         let lavoriList = []; // Lista lavori per filtrare in modalità Conto Terzi
+        let lavoriMezziList = []; // Lavori per stato mezzi (lettura, anche fuori Conto Terzi)
         let clientiList = []; // Lista clienti per dropdown
         
         // Variabili per struttura gerarchica (quando Macchine o Manodopera attivo)
@@ -1735,6 +1747,7 @@
             const loadPromises = [loadTerreni(), loadListe(), loadAttivita()];
             if (hasParcoMacchineModule) {
                 loadPromises.push(loadMacchine());
+                loadPromises.push(loadLavoriPerAvvisoMezzi());
             }
             
             // Carica sempre categorie lavori per popolare i filtri (anche se non ci sono tipi lavoro)
@@ -1761,6 +1774,12 @@
             window.attivitaState.tipiLavoroList = tipiLavoroList || [];
             window.attivitaState.categorieLavoriPrincipali = categorieLavoriPrincipali || [];
             if (hasParcoMacchineModule && macchineList) window.attivitaState.macchineList = macchineList;
+            if (hasParcoMacchineModule) {
+                window.attivitaState.lavoriList = lavoriMezziList;
+                populateTrattoriDropdown();
+                const trattoreSelezionato = document.getElementById('attivita-macchina')?.value || null;
+                if (trattoreSelezionato) populateAttrezziDropdown(trattoreSelezionato);
+            }
 
             // Nutre Tony con contesto attivita (moduli, terreni, tipi lavoro, colture)
             if (window.Tony && typeof window.Tony.setContext === 'function') {
@@ -1954,11 +1973,6 @@
                 }
             }
             
-            // Libera macchine di attività del giorno precedente senza orario fine
-            if (hasParcoMacchineModule) {
-                await liberaMacchineAttivitaPrecedenti();
-            }
-            
             // Inizializza handler per struttura gerarchica (sempre attiva)
             setupCategoriaLavoroHandler();
             avviaMiscelaDiario(availableModules);
@@ -2097,6 +2111,14 @@
             });
         }
         
+        async function loadLavoriPerAvvisoMezzi() {
+            await loadLavoriPerAvvisoMezziModule(currentTenantId, db, lavoriMezziList);
+        }
+
+        function lavoriPerAvvisoMezzo() {
+            return (lavoriMezziList && lavoriMezziList.length) ? lavoriMezziList : lavoriList;
+        }
+
         // Carica lavori conto terzi (solo se modalità Conto Terzi) - wrapper
         async function loadLavoriContoTerzi() {
             await loadLavoriContoTerziModule(
@@ -2522,9 +2544,7 @@
                 filteredAttivita,
                 hasParcoMacchineModule,
                 getTenantId,
-                async (attivitaList, tenantId, dbInstance, hasModule) => {
-                    await liberaMacchineAttivitaPrecedentiModule(attivitaList, tenantId, dbInstance, hasModule);
-                },
+                null,
                 renderAttivita,
                 showAlertUtil
             );
@@ -2662,11 +2682,9 @@
                 option.value = trattore.id;
                 const nome = trattore.nome || 'Trattore senza nome';
                 const cavalli = trattore.cavalli ? ` (${trattore.cavalli} CV)` : '';
-                const stato = trattore.stato === 'disponibile' ? '✅' : 
-                             trattore.stato === 'in_uso' ? '🔄' : 
-                             trattore.stato === 'in_manutenzione' ? '🔧' : 
-                             trattore.stato === 'guasto' ? '❌' : '';
-                option.textContent = `${stato} ${nome}${cavalli}`;
+                const sel = macchinaSelezionabile(trattore, { contesto: 'nuovo-lavoro' });
+                option.textContent = `${nome}${cavalli}${suffissoMacchinaNonSelezionabile(sel)}`;
+                option.disabled = !sel.ok;
                 select.appendChild(option);
             });
             
@@ -2713,7 +2731,9 @@
             attrezziCompatibili.forEach(attrezzo => {
                 const option = document.createElement('option');
                 option.value = attrezzo.id;
-                option.textContent = attrezzo.nome || 'Attrezzo senza nome';
+                const sel = macchinaSelezionabile(attrezzo, { contesto: 'nuovo-lavoro' });
+                option.textContent = (attrezzo.nome || 'Attrezzo senza nome') + suffissoMacchinaNonSelezionabile(sel);
+                option.disabled = !sel.ok;
                 select.appendChild(option);
             });
         }
@@ -2728,6 +2748,7 @@
                 hasParcoMacchineModule,
                 macchineList,
                 lavoriList,
+                lavoriMezziList: lavoriPerAvvisoMezzo(),
                 hasContoTerziModule,
                 isContoTerziMode,
                 attivita,
@@ -2783,7 +2804,8 @@
                 updateOreMacchinaDisplay,
                 isContoTerziMode,
                 attivita,
-                lavoriList
+                lavoriList,
+                lavoriMezziList: lavoriPerAvvisoMezzo()
             });
         }
 
@@ -3067,7 +3089,7 @@
             const record = currentAttivitaId ? (attivita || []).find((a) => a.id === currentAttivitaId) : null;
             return {
                 attivita,
-                lavori: lavoriList,
+                lavori: lavoriPerAvvisoMezzo(),
                 escludiAttivitaId: currentAttivitaId,
                 macchinaIdCorrente: record?.macchinaId || null,
                 attrezzoIdCorrente: record?.attrezzoId || null
@@ -3152,6 +3174,7 @@
                 isContoTerziMode,
                 hasParcoMacchineModule,
                 lavoriList,
+                lavoriMezziList: lavoriPerAvvisoMezzo(),
                 clientiList,
                 terreni,
                 attivita,
@@ -3288,7 +3311,7 @@
     
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from './js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from './js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../service-worker.js';

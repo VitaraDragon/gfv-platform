@@ -36,7 +36,7 @@
 <div class="container">
     <div class="header">
         <div><h1>🧮 Calcolatore compenso</h1><p>Vendemmia meccanizzata CT</p></div>
-        <a href="vm-home-standalone.html" class="btn btn-secondary">← Dashboard</a>
+        <a href="vm-home-standalone.html" class="btn btn-secondary">← Home</a>
     </div>
     <div class="content">
         <div id="alert-container"></div>
@@ -88,6 +88,7 @@ import { saveCalcoloVm, updateCalcoloVm, linkCalcoloVmToPreventivo, resolvePreve
 import { generaPdfCalcoloVm } from '../services/calcolo-vm-pdf-service.js';
 import { DESTINAZIONI_TRASPORTO_PRESET, getAnnoStagioneCorrente } from '../config/vm-constants.js';
 import { buildPreventiviCtUrl } from '../services/piano-stagione-utils.js';
+import { formatEuroIt, formatHaIt } from '../../../shared/js/formato-quantita.js';
 
 let tariffeConfig = {};
 let terreniCliente = [];
@@ -101,7 +102,7 @@ let sourceLavoroId = null;
 /** @type {string|null} preventivo collegato al prefill */
 let linkedPreventivoId = null;
 
-function fmtEuro(n) { return '€ ' + (Number(n) || 0).toFixed(2); }
+function fmtEuro(n) { return '€ ' + formatEuroIt(n); }
 
 async function loadTerreni(clienteId, preselectIds = []) {
     const box = document.getElementById('terreni-list');
@@ -124,7 +125,7 @@ async function loadTerreni(clienteId, preselectIds = []) {
             : (vm.vendemmiato ? 'checked' : '');
         const ha = vm.ettariVendemmiati != null ? vm.ettariVendemmiati : (t.superficie || 0);
         return '<label class="terreno-row"><input type="checkbox" name="terreno" value="' + t.id + '" ' + pre + '> ' +
-            (t.nome || '') + ' — ' + Number(ha).toFixed(2) + ' ha eff.</label>';
+            (t.nome || '') + ' — ' + formatHaIt(ha) + ' ha eff.</label>';
     }).join('');
 }
 
@@ -194,7 +195,7 @@ function renderResult(res) {
     }
     html += '<table style="width:100%;font-size:14px;margin:8px 0;"><tbody>';
     b.terreni.forEach(r => {
-        html += '<tr><td>' + r.nome + '</td><td>' + r.ettariEffettivi.toFixed(2) + ' ha × ' + fmtEuro(r.tariffaPerEttaro) + '</td><td style="text-align:right">' + fmtEuro(r.importoVendemmia) + '</td></tr>';
+        html += '<tr><td>' + r.nome + '</td><td>' + formatHaIt(r.ettariEffettivi) + ' ha × ' + fmtEuro(r.tariffaPerEttaro) + '</td><td style="text-align:right">' + fmtEuro(r.importoVendemmia) + '</td></tr>';
     });
     html += '</tbody></table>';
     html += '<p><strong>Vendemmia:</strong> ' + fmtEuro(b.totaleVendemmia) + '</p>';
@@ -320,7 +321,7 @@ try {
 </script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

@@ -207,6 +207,67 @@ export function aggregateByOperaio(lines) {
 }
 
 /**
+ * Aggiunge le ore conto terzi alle righe operaio, senza toccare i costi aziendali.
+ * Include l'operaio che ha solo ore conto terzi.
+ *
+ * @param {Array<object>} byOperaio
+ * @param {ManodoperaLine[]} linesContoTerzi
+ * @returns {Array<object>}
+ */
+export function applicaOreContoTerziSuByOperaio(byOperaio, linesContoTerzi) {
+  const map = new Map();
+  for (const r of byOperaio || []) {
+    if (!r || !r.operaioId) continue;
+    map.set(String(r.operaioId), Object.assign({}, r, {
+      oreAziendali: Number(r.ore) || 0,
+      oreContoTerzi: 0,
+      oreTotali: Number(r.ore) || 0
+    }));
+  }
+  for (const line of linesContoTerzi || []) {
+    if (!line || !(Number(line.ore) > 0) || !line.operaioId) continue;
+    const id = String(line.operaioId);
+    if (!map.has(id)) {
+      map.set(id, {
+        operaioId: id,
+        nome: line.nome || id,
+        tipo: line.tipo || '',
+        ruoli: Array.isArray(line.ruoli) ? line.ruoli : [],
+        isProprietario: false,
+        ore: 0,
+        oreAziendali: 0,
+        oreContoTerzi: 0,
+        oreTotali: 0,
+        tariffa: null,
+        tariffaMissing: false,
+        costo: 0,
+        partialCosto: false,
+        nLavori: 0,
+        nAttivita: null,
+        nTerreni: 0,
+        note: ''
+      });
+    }
+    const row = map.get(id);
+    row.oreContoTerzi = (Number(row.oreContoTerzi) || 0) + (Number(line.ore) || 0);
+  }
+  const rows = [...map.values()].map((r) => {
+    const az = euro(r.oreAziendali != null ? r.oreAziendali : r.ore) || 0;
+    const ct = euro(r.oreContoTerzi) || 0;
+    return Object.assign({}, r, {
+      oreAziendali: az,
+      oreContoTerzi: ct,
+      oreTotali: euro(az + ct) || 0
+    });
+  });
+  rows.sort((a, b) => {
+    if (a.isProprietario !== b.isProprietario) return a.isProprietario ? 1 : -1;
+    return String(a.nome).localeCompare(String(b.nome), 'it');
+  });
+  return rows;
+}
+
+/**
  * Aggrega per caposquadra (`caposquadraId` sul lavoro). Solo linee con caposquadra.
  * @param {ManodoperaLine[]} lines
  * @returns {Array<object>}
@@ -612,13 +673,28 @@ export function buildOperaioDetailRows(lines, operaioId) {
 export function assembleManodoperaReport(input, filters = {}) {
   const filtered = filterManodoperaLines(input.lines || [], filters);
   const filteredDaValidare = filterManodoperaLines(input.linesDaValidare || [], filters);
-  const byOperaio = aggregateByOperaio(filtered);
+  const mostraOreContoTerzi = !!input.mostraOreContoTerzi;
+  const filteredCt = mostraOreContoTerzi
+    ? filterManodoperaLines(input.linesContoTerzi || [], filters)
+    : [];
+  let byOperaio = aggregateByOperaio(filtered);
+  if (mostraOreContoTerzi) {
+    byOperaio = applicaOreContoTerziSuByOperaio(byOperaio, filteredCt);
+  }
   const byCaposquadra = aggregateByCaposquadra(filtered);
   const byTerreno = aggregateByTerreno(filtered);
   const byTipo = aggregateByTipoOperaio(filtered);
   const chartTerreno = aggregateManodoperaTerrenoForChart(byTerreno, 8, 'ore');
   const chartMensile = aggregateMonthlyOreValidateDaValidare(filtered, filteredDaValidare);
   const kpi = buildManodoperaKpi(byOperaio);
+  if (mostraOreContoTerzi) {
+    const oreAziendali = euro(byOperaio.reduce((s, r) => s + (Number(r.oreAziendali != null ? r.oreAziendali : r.ore) || 0), 0)) || 0;
+    const oreContoTerzi = euro(byOperaio.reduce((s, r) => s + (Number(r.oreContoTerzi) || 0), 0)) || 0;
+    kpi.oreAziendali = oreAziendali;
+    kpi.oreContoTerzi = oreContoTerzi;
+    kpi.oreTotali = euro(oreAziendali + oreContoTerzi) || 0;
+    kpi.mostraOreContoTerzi = true;
+  }
 
   /** @type {string[]} */
   const notes = [];
@@ -631,7 +707,16 @@ export function assembleManodoperaReport(input, filters = {}) {
     const nLabel = Number.isInteger(oreDaValidare)
       ? String(oreDaValidare)
       : String(oreDaValidare).replace('.', ',');
-    notes.push(`${nLabel} ore ancora da validare nel periodo (non incluse)`);
+    const attesaDaLinee = filteredDaValidare.reduce((s, l) => {
+      if (!l || !l.caposquadraId) return s;
+      if (l.operaioId && String(l.operaioId) === String(l.caposquadraId)) return s;
+      return s + (Number(l.ore) || 0);
+    }, 0);
+    const attesa = attesaDaLinee > 0 ? attesaDaLinee : (Number(input.oreInAttesaCapisquadra) || 0);
+    const riparto = attesa > 0
+      ? `; totale aziendale (Titolare + Capisquadra), di cui ${String(attesa).replace('.', ',')} in attesa dei capisquadra`
+      : '; totale aziendale (Titolare + Capisquadra)';
+    notes.push(`${nLabel} ore ancora da validare nel periodo (non incluse)${riparto}`);
   }
   if (byOperaio.some((r) => r.tariffaMissing) || byTerreno.some((r) => r.note)) {
     notes.push('Tariffa oraria non impostata: i costi con * sono parziali o mancanti (mai zero silenzioso).');
@@ -653,6 +738,7 @@ export function assembleManodoperaReport(input, filters = {}) {
 
   return {
     byOperaio,
+    mostraOreContoTerzi,
     byCaposquadra,
     byTerreno,
     byTipo,
@@ -691,10 +777,14 @@ export function prepareManodoperaExportData(report, meta = {}) {
   const filtroOperaio = meta.operaioNome || (meta.operaioId ? String(meta.operaioId) : 'Tutti');
   const filtroCapo = meta.caposquadraNome || (meta.caposquadraId ? String(meta.caposquadraId) : 'Tutti');
 
+  const mostraCt = !!report.mostraOreContoTerzi;
   const perOperaio = (report.byOperaio || []).map((r) => ({
     nome: r.nome,
     tipo: labelTipoOperaio(r),
-    ore: r.ore,
+    ore: mostraCt ? (r.oreTotali != null ? r.oreTotali : r.ore) : r.ore,
+    oreAziendali: mostraCt ? (r.oreAziendali != null ? r.oreAziendali : r.ore) : undefined,
+    oreContoTerzi: mostraCt ? (Number(r.oreContoTerzi) || 0) : undefined,
+    oreTotali: mostraCt ? (r.oreTotali != null ? r.oreTotali : r.ore) : undefined,
     tariffa: r.tariffa,
     costo: r.costo,
     nLavori: r.nLavori,
@@ -739,10 +829,14 @@ export function prepareManodoperaExportData(report, meta = {}) {
     perTerreno,
     kpi: {
       oreTotali: kpi.oreTotali,
+      oreAziendali: kpi.oreAziendali,
+      oreContoTerzi: kpi.oreContoTerzi,
+      mostraOreContoTerzi: !!kpi.mostraOreContoTerzi,
       costoTotale: kpi.costoTotale,
       nOperai: kpi.nOperai,
       euroOraMedio: kpi.euroOraMedio
     },
+    mostraOreContoTerzi: mostraCt,
     noteRows
   };
 }

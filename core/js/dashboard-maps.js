@@ -12,6 +12,15 @@ import {
     resolvePrevistiOperaioIds
 } from '../services/manodopera-sostituti-shortlist-logic.js';
 import { resolveLavoroManodoperaSeverita } from '../services/manodopera-problema-severita-logic.js';
+import { calcolaGiorniEffettiviLavoro, statoProgressoCoerenteConCalendario } from '../admin/js/lavoro-giorni-effettivi.js';
+import { fraseConteggio } from '../../shared/js/plurale-it.js';
+import { formattaEttariIt } from '../../shared/js/formato-quantita.js';
+
+function numeroMappaIt(val, decimali) {
+    const n = Number(val);
+    if (!Number.isFinite(n)) return '';
+    return n.toLocaleString('it-IT', { minimumFractionDigits: decimali, maximumFractionDigits: decimali });
+}
 
 // ============================================
 // IMPORTS
@@ -146,7 +155,7 @@ export function createMappaAziendaleSection(userData, hasManodopera = false, loa
                 <div style="flex: 1;">
                     <h2 style="margin: 0;"><span class="section-icon">🗺️</span> Vista Mappa Aziendale</h2>
                     <p style="color: #666; margin-top: 5px; margin-bottom: 0; font-size: 14px;">
-                        Terreni geolocalizzati, progresso lavori e <strong>allarmi manodopera</strong> (sospeso per assenza / equipaggio) — senza tracking GPS sui dipendenti
+                        Terreni geolocalizzati, progresso lavori e <strong>allarmi manodopera</strong> (sospeso per assenza / equipaggio) — senza posizione GPS sui dipendenti
                     </p>
                 </div>
                 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
@@ -496,7 +505,7 @@ export async function loadMappaAziendale(userData, hasManodopera = false, depend
         const map = new google.maps.Map(mapDiv, {
             center: bounds.getCenter(),
             zoom: 12,
-            mapTypeId: google.maps.MapTypeId.SATELLITE,
+            mapTypeId: google.maps.MapTypeId?.SATELLITE || 'satellite',
             mapTypeControl: true,
             mapTypeControlOptions: {
                 style: google.maps.MapTypeControlStyle.HORIZONTAL_BAR,
@@ -775,7 +784,7 @@ export async function loadMappaAziendale(userData, hasManodopera = false, depend
                     <h3>${escapeHtml(terreno.nome)}</h3>
                     ${terreno.podere ? `<p><strong>Podere:</strong> ${escapeHtml(terreno.podere)}</p>` : ''}
                     ${terreno.coltura ? `<p><strong>Coltura:</strong> ${escapeHtml(terreno.coltura)}</p>` : ''}
-                    ${terreno.superficie ? `<p><strong>Superficie:</strong> ${terreno.superficie.toFixed(2)} ha</p>` : ''}
+                    ${terreno.superficie ? `<p><strong>Superficie:</strong> ${formattaEttariIt(terreno.superficie)} ha</p>` : ''}
                     ${terreno.note ? `<p><strong>Note:</strong> ${escapeHtml(terreno.note)}</p>` : ''}
                     <p style="margin-top: 10px;">
                         <a href="${terreniHref}" style="color: #2E8B57; text-decoration: underline; font-size: 12px;">
@@ -899,8 +908,8 @@ export async function loadMappaAziendale(userData, hasManodopera = false, depend
                                         <h3>${escapeHtml(lavoro.nome)}</h3>
                                         ${lavoro.tipoLavoro ? `<p><strong>Tipo Lavoro:</strong> ${escapeHtml(lavoro.tipoLavoro)}</p>` : ''}
                                         ${zonaData.data ? `<p><strong>Data:</strong> ${formatDateLikeToItalianLongLocal(zonaData.data.toDate ? zonaData.data.toDate() : zonaData.data)}</p>` : ''}
-                                        ${zonaData.superficieHa ? `<p><strong>Superficie:</strong> ${zonaData.superficieHa.toFixed(2)} ha</p>` : ''}
-                                        ${lavoro.percentualeCompletamento ? `<p><strong>Completamento:</strong> ${lavoro.percentualeCompletamento.toFixed(1)}%</p>` : ''}
+                                        ${zonaData.superficieHa ? `<p><strong>Superficie:</strong> ${formattaEttariIt(zonaData.superficieHa)} ha</p>` : ''}
+                                        ${lavoro.percentualeCompletamento ? `<p><strong>Completamento:</strong> ${numeroMappaIt(lavoro.percentualeCompletamento, 1)}%</p>` : ''}
                                         ${zonaData.note ? `<p><strong>Note:</strong> ${escapeHtml(zonaData.note)}</p>` : ''}
                                         <p style="margin-top: 10px;">
                                             <a href="admin/gestione-lavori-standalone.html" style="color: #2E8B57; text-decoration: underline; font-size: 12px;">
@@ -948,28 +957,19 @@ export async function loadMappaAziendale(userData, hasManodopera = false, depend
 
                 const lavoriSnapshot = await getDocs(lavoriCollection);
                 const lavoriConProgressi = [];
-                const oggi = new Date();
-                oggi.setHours(0, 0, 0, 0);
 
                 lavoriSnapshot.forEach((docSnap) => {
                     const data = docSnap.data();
                     const stato = data.stato || 'assegnato';
                     if (stato === 'completato' || stato === 'annullato') return;
 
-                    let giorniEffettivi = data.giorniEffettivi || 0;
-                    if (data.dataInizio && data.durataPrevista) {
-                        const dataInizio = data.dataInizio?.toDate
-                            ? data.dataInizio.toDate()
-                            : (data.dataInizio ? new Date(data.dataInizio) : null);
-                        if (dataInizio) {
-                            const dataInizioSenzaOra = new Date(dataInizio);
-                            dataInizioSenzaOra.setHours(0, 0, 0, 0);
-                            giorniEffettivi = Math.max(
-                                0,
-                                Math.floor((oggi - dataInizioSenzaOra) / (1000 * 60 * 60 * 24)) + 1
-                            );
-                        }
-                    }
+                    let giorniEffettivi = calcolaGiorniEffettiviLavoro({
+                        dataInizio: data.dataInizio,
+                        stato,
+                        completatoIl: data.completatoIl,
+                        approvatoIl: data.approvatoIl
+                    });
+                    if (giorniEffettivi == null) giorniEffettivi = data.giorniEffettivi || 0;
 
                     const severitaInfo = resolveSeveritaManodoperaPerMappa(
                         { ...data, id: docSnap.id },
@@ -1009,7 +1009,7 @@ export async function loadMappaAziendale(userData, hasManodopera = false, depend
                             continue;
                         }
 
-                        if (!lavoro.statoProgresso && lavoro.dataInizio && lavoro.durataPrevista && lavoro.giorniEffettivi > 0) {
+                        if (lavoro.dataInizio && lavoro.durataPrevista && lavoro.giorniEffettivi > 0) {
                             const superficieTotale = terreno.superficie || 0;
                             const superficieLavorata = lavoro.superficieTotaleLavorata || 0;
                             let percentualeCompletamento = lavoro.percentualeCompletamento;
@@ -1025,6 +1025,11 @@ export async function loadMappaAziendale(userData, hasManodopera = false, depend
                             } else {
                                 lavoro.statoProgresso = 'in_tempo';
                             }
+                            lavoro.statoProgresso = statoProgressoCoerenteConCalendario(
+                                lavoro.statoProgresso,
+                                lavoro.giorniEffettivi,
+                                lavoro.durataPrevista
+                            );
                             if (!lavoro.percentualeCompletamento && superficieTotale > 0) {
                                 lavoro.percentualeCompletamento = percentualeCompletamento;
                             }
@@ -1155,10 +1160,10 @@ export async function loadMappaAziendale(userData, hasManodopera = false, depend
                                 <p><strong>Stato:</strong> ${statoLavoroFormattato}</p>
                                 ${allarmeBlock}
                                 <p><strong>Progresso:</strong> ${statoProgressoFormattato}</p>
-                                ${lavoro.percentualeCompletamento ? `<p><strong>Completamento:</strong> ${Number(lavoro.percentualeCompletamento).toFixed(1)}%</p>` : ''}
-                                ${lavoro.superficieTotaleLavorata ? `<p><strong>Superficie Lavorata:</strong> ${lavoro.superficieTotaleLavorata.toFixed(2)} ha</p>` : ''}
+                                ${lavoro.percentualeCompletamento ? `<p><strong>Completamento:</strong> ${numeroMappaIt(lavoro.percentualeCompletamento, 1)}%</p>` : ''}
+                                ${lavoro.superficieTotaleLavorata ? `<p><strong>Superficie Lavorata:</strong> ${formattaEttariIt(lavoro.superficieTotaleLavorata)} ha</p>` : ''}
                                 ${lavoro.dataInizio ? `<p><strong>Data Inizio:</strong> ${formatDateLikeToItalianLongLocal(lavoro.dataInizio)}</p>` : ''}
-                                ${lavoro.durataPrevista ? `<p><strong>Durata Prevista:</strong> ${lavoro.durataPrevista} giorni</p>` : ''}
+                                ${lavoro.durataPrevista ? `<p><strong>Durata Prevista:</strong> ${fraseConteggio(lavoro.durataPrevista, 'giorno', 'giorni')}</p>` : ''}
                                 ${lavoro.giorniEffettivi ? `<p><strong>Giorni Trascorsi:</strong> ${lavoro.giorniEffettivi}</p>` : ''}
                                 <p style="margin-top: 10px;">
                                     <a href="admin/gestione-lavori-standalone.html" style="color: #2E8B57; text-decoration: underline; font-size: 12px;">

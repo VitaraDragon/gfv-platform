@@ -4,6 +4,7 @@
  */
 
 import { showAlert, escapeHtml } from './gestione-lavori-utils.js';
+import { formatIsoDateToItalianShort } from '../../js/date-format-it.js';
 import { ASSENZA_TIPI, toGiornoKey } from '../../config/manodopera-assenze-config.js';
 import {
   getAssenza,
@@ -113,7 +114,7 @@ export async function refreshAssenzeSegnalateBanner() {
       .map((a) => {
         const nome = escapeHtml(nomeOperaioFromList(a.operaioId));
         const tipo = escapeHtml(a.tipoLabel || a.tipo || '');
-        const giorno = escapeHtml(a.dataInizioGiorno || '');
+        const giorno = escapeHtml(formatIsoDateToItalianShort(a.dataInizioGiorno || '') || a.dataInizioGiorno || '');
         const nota = a.nota ? ` · ${escapeHtml(a.nota)}` : '';
         const inStandby = a.lavoriInStandby || [];
         let azione = '';
@@ -203,10 +204,11 @@ export async function openStandbyAssenzaModal(lavoroId, options = {}) {
   if (assenzaId && !assenza) {
     assenza = await getAssenza(assenzaId);
   }
+  const giornoLavoro = toGiornoKey(lavoro.dataInizio) || '';
   if (!assenzaId && !assenza) {
-    assenza = await findAssenzaSegnalataPerLavoro(lavoroId);
+    assenza = await findAssenzaSegnalataPerLavoro(lavoroId, null, giornoLavoro);
     if (!assenza && lavoro.operaioId) {
-      assenza = await findAssenzaSegnalataPerOperaio(lavoro.operaioId);
+      assenza = await findAssenzaSegnalataPerOperaio(lavoro.operaioId, null, giornoLavoro);
     }
     if (assenza) assenzaId = assenza.id || '';
   }
@@ -254,7 +256,7 @@ export async function openStandbyAssenzaModal(lavoroId, options = {}) {
         }. Verifica i campi e conferma.`;
       }
     } else {
-      document.getElementById('assenza-giorno').value = toGiornoKey(new Date());
+      document.getElementById('assenza-giorno').value = giornoLavoro || toGiornoKey(new Date());
       document.getElementById('assenza-nota').value = '';
       populateOperaiSelect(lavoro.operaioId || lavoro.standbyOperaioId || '');
       if (info) {
@@ -327,7 +329,10 @@ export async function submitStandbyAssenzaModal() {
       await confermaSegnalazioneEStandby({
         assenzaId,
         lavoroId,
-        managerId
+        managerId,
+        giornoKey: giorno,
+        tipoAssenza: tipo,
+        nota
       });
     } else {
       await mettiLavoroInStandbyPerAssenza({

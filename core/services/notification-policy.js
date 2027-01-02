@@ -534,7 +534,7 @@ export function validateNotificationPrefsForm(form) {
         return { ok: false, error: 'L\'inizio della finestra WhatsApp deve essere prima della fine.' };
     }
     if (merged.whatsappEnabled && !normalizeNotifyPhone(raw.telefono)) {
-        return { ok: false, error: 'Per attivare WhatsApp inserisci un telefono valido nel box Account.' };
+        return { ok: false, error: 'Per attivare WhatsApp inserisci un telefono valido nella sezione Account.' };
     }
     return { ok: true, prefs: merged };
 }

@@ -188,7 +188,7 @@ export function applicaSottotitoloPaginaTrattamenti(root, moduloAttivo) {
 }
 
 export const TESTO_HUB_TRATTAMENTI_RISERVATO =
-  'Riservato a manager e amministratore';
+  'Riservato al titolare e all\'amministratore';
 
 /**
  * Hub registro: solo manager e amministratore (stessa regola di Gestisci utenti).
@@ -203,8 +203,8 @@ export function hubTrattamentiConsentitoRuolo(ruoli) {
 /**
  * Hub, registro unico e voce in dashboard.
  * Interruttore spento: `spento`, senza leggere il tenant.
- * Interruttore acceso: `visibile` solo se il modulo è attivo e (se passati) i ruoli sono manager/admin;
- * altrimenti `senza-modulo` o `riservato`.
+ * Interruttore acceso: se i ruoli sono passati, operaio e caposquadra ricevono `riservato`
+ * anche senza modulo. Poi `visibile` solo se il modulo è attivo; altrimenti `senza-modulo`.
  * @param {object|null|undefined} tenant
  * @param {Date} [now]
  * @param {{ gatingAttivo?: boolean, retrocompatAttiva?: boolean, ruoli?: string[]|null }} [options]
@@ -214,8 +214,8 @@ export function esitoHubTrattamenti(tenant, now = new Date(), options = {}) {
   const opts = options || {};
   const gatingAttivo = opts.gatingAttivo ?? MODULO_TRATTAMENTI_GATING_ATTIVO;
   if (!gatingAttivo) return 'spento';
-  if (!isModuloTrattamentiAttivo(tenant, now, opts)) return 'senza-modulo';
   if (opts.ruoli !== undefined && !hubTrattamentiConsentitoRuolo(opts.ruoli)) return 'riservato';
+  if (!isModuloTrattamentiAttivo(tenant, now, opts)) return 'senza-modulo';
   return 'visibile';
 }
 
@@ -253,9 +253,9 @@ export async function esitoHubTrattamentiAsync(options = {}) {
   const opts = options || {};
   const gatingAttivo = opts.gatingAttivo ?? MODULO_TRATTAMENTI_GATING_ATTIVO;
   if (!gatingAttivo) return 'spento';
+  if (opts.ruoli !== undefined && !hubTrattamentiConsentitoRuolo(opts.ruoli)) return 'riservato';
   const attivo = await isModuloTrattamentiAttivoAsync(opts);
   if (!attivo) return 'senza-modulo';
-  if (opts.ruoli !== undefined && !hubTrattamentiConsentitoRuolo(opts.ruoli)) return 'riservato';
   return 'visibile';
 }
 

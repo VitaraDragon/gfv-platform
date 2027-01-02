@@ -57,13 +57,12 @@ describe('Tony build version sync', () => {
     expect(mismatches).toEqual([]);
   });
 
-  it('gli import ?v= di main.js usano lo stesso build', () => {
+  it('gli import ESM di main.js non portano un ?v= statico', () => {
     const src = readFileSync(join(ROOT, 'core/js/tony/main.js'), 'utf8');
     const versions = [];
     const re = /from\s+['"][^'"]+\?v=([^'"]+)['"]/g;
     let match;
     while ((match = re.exec(src))) versions.push(match[1]);
-    expect(versions.length).toBeGreaterThan(0);
-    expect(versions.filter((v) => v !== EXPECTED_BUILD)).toEqual([]);
+    expect(versions).toEqual([]);
   });
 });

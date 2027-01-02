@@ -11,7 +11,8 @@ import { resolvePath, getBasePath } from '../../../core/js/gfv-path.js';
 import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
 import { tieniImpiantoNellaTendina } from '../../../shared/js/impianto-tendina.js';
 import { htmlAzioniRegistro, isRegistroSolaLettura } from '../../../shared/js/storico-sola-lettura.js';
-import { formatQuantita, valoreQuantitaGrezzo } from '../../../shared/js/formato-quantita.js';
+import { formatQuantita, valoreQuantitaGrezzo, formattaEttariIt, formatHaIt, formatEuroIt, formatDecimaleIt } from '../../../shared/js/formato-quantita.js';
+import { ensureGoogleMapsReady } from '../../../shared/js/google-maps-ready.js';
 import { htmlOpzioniProdottoRiga, nomeOpzioneProdotto } from '../../../shared/js/prodotto-select-riga.js';
 import { leggiOperatoreDalForm, mostraOperatoreNelForm } from '../../../shared/js/registro-operatore.js';
 import {
@@ -19,6 +20,9 @@ import {
     leggiManodoperaAttiva,
     operatoreDaSalvareTrattamento
 } from '../../../shared/js/trattamenti-form-supporto.js';
+import { valoriEffettiviRigaRegistro } from '../../../shared/js/riga-registro-da-lavoro.js';
+import { titoloModaleRegistro, noteModaleDaLavoro } from '../../../shared/js/integra-modale-registro.js';
+import { applyScaricoMagazzinoUi as applyScaricoMagazzinoUiShared } from '../../../shared/js/scarico-magazzino-ui.js';
 
 try {
     await window.GFVStandaloneReady;
@@ -279,7 +283,7 @@ function renderProdottiTrattamento(rows, prodottiAnagrafica) {
                 </select>
                 <input type="text" class="prodotto-nome-altro" data-idx="${idx}" placeholder="Nome se Altro" value="${isAltro ? (r.prodotto || '').replace(/"/g, '&quot;') : ''}" style="margin-top: 4px; width: 100%; max-width: 180px; display: ${isAltro ? 'block' : 'none'};">
             </td>
-            <td style="padding: 6px 8px;"><input type="number" class="prodotto-dosaggio" data-idx="${idx}" min="0" step="0.001" value="${(r.dosaggio != null && Number.isFinite(Number(r.dosaggio))) ? r.dosaggio : ''}" style="width: 65px; max-width: 75px; box-sizing: border-box;"></td>
+            <td style="padding: 6px 8px;"><input type="number" class="prodotto-dosaggio" data-idx="${idx}" min="0" step="0.001" value="${(r.dosaggio != null && Number.isFinite(Number(r.dosaggio))) ? r.dosaggio : ''}" style="min-width: 5.75rem; width: 6.25rem; box-sizing: border-box; padding: 6px 8px;"></td>
             <td style="padding: 6px 8px;"><span class="prodotto-unita" data-idx="${idx}">${unita}</span></td>
             <td style="padding: 6px 8px;"><span class="prodotto-quantita" data-idx="${idx}"${grezzo !== '' ? ` data-valore="${grezzo}"` : ''}>${formatQuantita(qta, '', '-')}</span></td>
             <td style="padding: 6px 8px;"><input type="number" class="prodotto-costo" data-idx="${idx}" min="0" step="0.01" value="${(Number(costo) || 0).toFixed(2)}" style="width: 100px; min-width: 100px; box-sizing: border-box;" ${r.prodottoId && prezzoUnit ? 'readonly' : ''} title="${r.prodottoId ? 'Calcolato da anagrafica' : 'Inserisci manuale'}"></td>
@@ -417,7 +421,7 @@ function aggiornaTotaleCostoProdotti() {
     const rows = getProdottiRowsFromTable();
     const totale = rows.reduce((s, r) => s + (Number(r.costo) || 0), 0);
     const el = document.getElementById('totale-costo-prodotti-trattamento');
-    if (el) el.textContent = 'Totale costo prodotti: ' + totale.toFixed(2) + ' €';
+    if (el) el.textContent = 'Totale costo prodotti: ' + formatEuroIt(totale) + ' €';
 }
 
 function aggiornaGiorniCarenzaDaProdotti() {
@@ -535,7 +539,7 @@ function aggiornaInfoPoligonoTrattamento() {
     if (poligonoCoordsTrattamento.length >= 3) {
         const areaMq = google.maps.geometry.spherical.computeArea(poligonoCoordsTrattamento);
         const areaHa = areaMq / 10000;
-        if (superficieDiv) superficieDiv.textContent = Number.isFinite(areaHa) ? (areaHa.toFixed(2) + ' ha') : '—';
+        if (superficieDiv) superficieDiv.textContent = Number.isFinite(areaHa) ? (formattaEttariIt(areaHa) + ' ha') : '—';
         if (puntiDiv) puntiDiv.textContent = poligonoCoordsTrattamento.length;
         if (infoDiv) infoDiv.style.display = 'block';
         if (btnClear) btnClear.style.display = 'inline-block';
@@ -596,16 +600,11 @@ window.apriMappaTracciamentoTrattamento = async function apriMappaTracciamentoTr
     if (cbAnagrafe && cbAnagrafe.checked && !cbAnagrafe.disabled) {
         return;
     }
-    if (typeof google === 'undefined' || !google.maps) {
-        let attempts = 0;
-        while (attempts < 50 && (typeof google === 'undefined' || !google.maps)) {
-            await new Promise(r => setTimeout(r, 100));
-            attempts++;
-        }
-        if (typeof google === 'undefined' || !google.maps) {
-            alert('Google Maps non è ancora caricato. Attendi e riprova.');
-            return;
-        }
+    try {
+        await ensureGoogleMapsReady({ libraries: ['maps', 'geometry'], timeoutMs: 15000 });
+    } catch (e) {
+        alert('Google Maps non è ancora caricato. Attendi e riprova.');
+        return;
     }
     const lavoroId = document.getElementById('trattamento-lavoro-id').value.trim();
     const soloConsultazione = lavoroId !== '' && !trattamentoFromAttivitaOnly;
@@ -1010,9 +1009,10 @@ async function loadTrattamenti() {
         const avviso = avvisoDosaggioTrattamento(row);
         const hasTrattamento = !!t;
         const fruttetoLabel = row.fruttetoNome || (frutteti.find(f => f.id === row.fruttetoId) && (frutteti.find(f => f.id === row.fruttetoId).specie || frutteti.find(f => f.id === row.fruttetoId).varieta || frutteti.find(f => f.id === row.fruttetoId).nome)) || row.fruttetoId || '-';
-        const prod = t ? (t.prodotti && t.prodotti.length ? t.prodotti.map(p => (p.prodotto || '-').trim()).filter(Boolean).join(', ') || '-' : (t.prodotto || '-')) : '-';
-        const supNum = t && t.superficieTrattata != null ? Number(t.superficieTrattata) : null;
-        const costoNum = t && t.costoTotale != null ? Number(t.costoTotale) : null;
+        const valori = valoriEffettiviRigaRegistro(row);
+        const prod = t ? (t.prodotti && t.prodotti.length ? t.prodotti.map(p => (p.prodotto || '-').trim()).filter(Boolean).join(', ') || '-' : (t.prodotto || '-')) : (valori.prodottoTesto || '-');
+        const supNum = t && t.superficieTrattata != null ? Number(t.superficieTrattata) : valori.superficieHa;
+        const costoNum = t && t.costoTotale != null ? Number(t.costoTotale) : valori.costo;
         return {
             data: formatDate(row.data),
             frutteto: fruttetoLabel,
@@ -1039,8 +1039,9 @@ async function loadTrattamenti() {
     const attivitaUrl = `${rootPrefix}/core/attivita-standalone.html`;
     tbody.innerHTML = listRows.map((row, idx) => {
         const t = row.trattamento;
-        const costo = t && t.costoTotale != null ? t.costoTotale.toFixed(2) : '-';
-        const sup = t && t.superficieTrattata != null ? t.superficieTrattata.toFixed(2) : '-';
+        const valori = valoriEffettiviRigaRegistro(row);
+        const costo = t && t.costoTotale != null ? formatEuroIt(t.costoTotale) : (valori.costo != null ? formatEuroIt(valori.costo) : '-');
+        const sup = t && t.superficieTrattata != null ? formatHaIt(t.superficieTrattata) : (valori.superficieHa != null ? formatHaIt(valori.superficieHa) : '-');
         let refCell = '-';
         if (row.lavoroId) {
             refCell = `<a href="${gestioneLavoriUrl}?lavoroId=${encodeURIComponent(row.lavoroId)}" target="_blank" class="link-lavoro">🔗 Vedi Lavoro</a>`;
@@ -1054,20 +1055,22 @@ async function loadTrattamenti() {
                 ? `<span class="avviso-dosaggio" title="${(avviso.tooltip || '').replace(/"/g, '&quot;')}" aria-label="Avviso dosaggio">⚠️</span>`
                 : `<span class="alert-badge green" title="Dosaggi nel range consigliato" aria-label="Tutto ok"></span>`;
         const impiantoRiga = frutteti.find((f) => f.id === row.fruttetoId);
-        const azioni = htmlAzioniRegistro(
+        const azioni = row.solaLetturaSenzaAnagrafica ? '' : htmlAzioniRegistro(
             isRegistroSolaLettura({ registro: t || row, impianto: impiantoRiga }),
             hasTrattamento
                 ? `<button type="button" class="btn btn-secondary btn-sm" data-edit-row="${idx}">Modifica</button>
                <button type="button" class="btn btn-danger btn-sm" data-delete-row="${idx}">Elimina</button>`
-                : `<button type="button" class="btn btn-success btn-sm" data-completa-row="${idx}">Completa</button>`
+                : `<button type="button" class="btn btn-success btn-sm" data-completa-row="${idx}">${valori.etichettaAzione}</button>`
         );
-        const fruttetoLabel = row.fruttetoNome || (frutteti.find(f => f.id === row.fruttetoId) && (frutteti.find(f => f.id === row.fruttetoId).specie || frutteti.find(f => f.id === row.fruttetoId).varieta || frutteti.find(f => f.id === row.fruttetoId).nome)) || row.fruttetoId || '-';
+        const fruttetoLabel = row.solaLetturaSenzaAnagrafica
+            ? (row.notaAnagraficaMancante || 'Manca l\'anagrafica: puoi solo consultare.')
+            : (row.fruttetoNome || (frutteti.find(f => f.id === row.fruttetoId) && (frutteti.find(f => f.id === row.fruttetoId).specie || frutteti.find(f => f.id === row.fruttetoId).varieta || frutteti.find(f => f.id === row.fruttetoId).nome)) || row.fruttetoId || '-');
         return `<tr>
             <td>${formatDate(row.data)}</td>
             <td>${fruttetoLabel}</td>
             <td>${(row.lavoroLabel || '').substring(0, 40)}${(row.lavoroLabel && row.lavoroLabel.length > 40) ? '…' : ''}</td>
             <td>${row.terrenoLabel || '-'}</td>
-            <td>${t ? (t.prodotti && t.prodotti.length ? t.prodotti.map(p => (p.prodotto || '-').trim()).filter(Boolean).join(', ') || '-' : (t.prodotto || '-')) : '-'}</td>
+            <td>${t ? (t.prodotti && t.prodotti.length ? t.prodotti.map(p => (p.prodotto || '-').trim()).filter(Boolean).join(', ') || '-' : (t.prodotto || '-')) : (valori.prodottoTesto || '-')}</td>
             <td>${sup}</td>
             <td>${costo}</td>
             <td>${refCell}</td>
@@ -1102,13 +1105,14 @@ function popolaTabellaMacchineTrattamento(macchineData) {
         return;
     }
     if (nessuna) nessuna.style.display = 'none';
-    tbody.innerHTML = macchineData.map(m => '<tr><td style="padding:6px 8px;">' + (m.tipo || '-') + '</td><td style="padding:6px 8px;">' + (m.nome || '-') + '</td><td style="padding:6px 8px;">' + (typeof m.ore === 'number' ? m.ore.toFixed(2) : (m.ore || '-')) + '</td></tr>').join('');
+    tbody.innerHTML = macchineData.map(m => '<tr><td style="padding:6px 8px;">' + (m.tipo || '-') + '</td><td style="padding:6px 8px;">' + (m.nome || '-') + '</td><td style="padding:6px 8px;">' + (typeof m.ore === 'number' ? formatDecimaleIt(m.ore, 2) : (m.ore || '-')) + '</td></tr>').join('');
 }
 
 async function openModalCompleta(idx) {
     const row = listRows[idx];
     if (!row) return;
     if (row.trattamento) { openModalEditRow(idx); return; }
+    const azioneApertura = valoriEffettiviRigaRegistro(row).azione;
     try {
         const svc = await import(resolvePath('../services/trattamenti-frutteto-service.js'));
         if (row.lavoroId) {
@@ -1119,7 +1123,10 @@ async function openModalCompleta(idx) {
         const found = row.lavoroId ? await svc.findTrattamentoByLavoroId(row.lavoroId) : await svc.findTrattamentoByAttivitaId(row.attivitaId);
         if (!found || found.fruttetoId !== row.fruttetoId) { showAlert('Intervento creato ma non trovato per questo frutteto', 'error'); await loadTrattamenti(); return; }
         row.trattamento = found.trattamento;
-        document.getElementById('modal-title').textContent = 'Completa dati concimazione';
+        document.getElementById('modal-title').textContent = titoloModaleRegistro({
+            azione: azioneApertura,
+            categoria: 'concimazione'
+        });
         setDatiBaseReadOnly(row.data, row.terrenoLabel, row.lavoroLabel);
         document.getElementById('trattamento-id').value = found.trattamentoId;
         document.getElementById('trattamento-frutteto-id').value = row.fruttetoId;
@@ -1146,6 +1153,7 @@ async function openModalCompleta(idx) {
             const { getLavoro } = await import(resolvePath('../../../core/services/lavori-service.js'));
             const lav = await getLavoro(row.lavoroId);
             lavoroRipresaDa = lav && lav.ripresaDaLavoroId ? lav.ripresaDaLavoroId : null;
+            document.getElementById('trattamento-note').value = noteModaleDaLavoro(t.note, lav);
         }
         const prosegueP = !!(t.prosegueDaTrattamentoId) || !!lavoroRipresaDa;
         document.getElementById('trattamento-prosegue-precedente').checked = prosegueP;
@@ -1196,7 +1204,7 @@ async function openModalCompleta(idx) {
         }
         const poligonoInfo = document.getElementById('poligono-info-trattamento');
         if (poligonoInfo) poligonoInfo.style.display = (!t.superficieDaAnagrafeTerreno && poligonoCoordsTrattamento.length >= 3) ? 'block' : 'none';
-        applyScaricoMagazzinoUi(t);
+        await applyScaricoMagazzinoUi({ ...t, lavoroId: row.lavoroId || t.lavoroId });
         document.getElementById('modal-trattamento').classList.add('active');
         suggestTrattamentoMeteoIfAvailable();
     } catch (err) {
@@ -1205,15 +1213,8 @@ async function openModalCompleta(idx) {
     }
 }
 
-function applyScaricoMagazzinoUi(t) {
-    const scaricoGrp = document.getElementById('trattamento-scarico-magazzino-group');
-    const scaricoCb = document.getElementById('trattamento-registra-scarico-magazzino');
-    if (!scaricoGrp || !scaricoCb) return;
-    scaricoGrp.style.display = hasMagazzinoModule ? 'block' : 'none';
-    if (hasMagazzinoModule) {
-        const ids = t && t.magazzinoMovimentoIds;
-        scaricoCb.checked = Array.isArray(ids) && ids.length > 0;
-    }
+async function applyScaricoMagazzinoUi(t) {
+    await applyScaricoMagazzinoUiShared(t, { hasMagazzinoModule });
 }
 
 async function openModalEditRow(idx) {
@@ -1222,7 +1223,11 @@ async function openModalEditRow(idx) {
     const t = row.trattamento;
     const fruttetoId = row.fruttetoId;
     const trattamentoId = t.id;
-    document.getElementById('modal-title').textContent = 'Modifica dati concimazione';
+    document.getElementById('modal-title').textContent = titoloModaleRegistro({
+        azione: 'modifica',
+        categoria: 'concimazione',
+        modifica: true
+    });
     setDatiBaseReadOnly(row.data, row.terrenoLabel, row.lavoroLabel);
     document.getElementById('trattamento-id').value = trattamentoId;
     document.getElementById('trattamento-frutteto-id').value = fruttetoId;
@@ -1247,6 +1252,7 @@ async function openModalEditRow(idx) {
     if (row.lavoroId) {
         const { getLavoro } = await import(resolvePath('../../../core/services/lavori-service.js'));
         const lavEd = await getLavoro(row.lavoroId);
+        document.getElementById('trattamento-note').value = t.note || '';
         lavoroRipresaDaEd = lavEd && lavEd.ripresaDaLavoroId ? lavEd.ripresaDaLavoroId : null;
     }
     const prosegueEd = !!(t.prosegueDaTrattamentoId) || !!lavoroRipresaDaEd;
@@ -1306,7 +1312,7 @@ async function openModalEditRow(idx) {
     }
     const poligonoInfo = document.getElementById('poligono-info-trattamento');
     if (poligonoInfo) poligonoInfo.style.display = (!t.superficieDaAnagrafeTerreno && poligonoCoordsTrattamento.length >= 3) ? 'block' : 'none';
-    applyScaricoMagazzinoUi(t);
+    await applyScaricoMagazzinoUi({ ...t, lavoroId: row.lavoroId || t.lavoroId });
     document.getElementById('modal-trattamento').classList.add('active');
     suggestTrattamentoMeteoIfAvailable();
 }
@@ -1507,6 +1513,8 @@ async function saveTrattamento(e) {
         const scaricoOpts = (scaricoGroup && scaricoGroup.style.display !== 'none')
             ? { registraScaricoMagazzino: !!document.getElementById('trattamento-registra-scarico-magazzino')?.checked }
             : {};
+        scaricoOpts.categoriaRegistro = 'concimazione';
+        if (lavoroIdVal) scaricoOpts.lavoroId = lavoroIdVal;
         await updateTrattamento(fruttetoId, id, data, scaricoOpts);
         showAlert('Concimazione aggiornata.', 'success');
         closeModal();

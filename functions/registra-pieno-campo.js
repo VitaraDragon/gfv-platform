@@ -5,7 +5,13 @@
 const admin = require("firebase-admin");
 const { FieldValue, Timestamp } = require("firebase-admin/firestore");
 const { HttpsError } = require("firebase-functions/v2/https");
-const { validaPienoCampo } = require("./lib/registra-pieno-campo-core");
+const {
+  validaPienoCampo,
+  prezzoUnitarioDaProdotto,
+  validaDataPienoCampo,
+  millisMezzogiornoRoma,
+  oggiIsoRoma,
+} = require("./lib/registra-pieno-campo-core");
 const { resolveEffectiveModules } = require("./module-trial");
 
 function normId(value) {
@@ -47,7 +53,7 @@ async function capoIdsSquadraPerUtente(db, tenantId, userIds) {
   return Array.from(capi);
 }
 
-async function handleRegistraPienoCampo(request) {
+async function handleRegistraPienoCampo(request, deps) {
   if (!request.auth || !request.auth.uid) {
     throw new HttpsError("unauthenticated", "Accedi per registrare il pieno.");
   }
@@ -60,7 +66,7 @@ async function handleRegistraPienoCampo(request) {
     throw new HttpsError("invalid-argument", "Mancano lavoro o carburante.");
   }
 
-  const db = admin.firestore();
+  const db = (deps && deps.db) || admin.firestore();
   const userSnap = await db.collection("users").doc(request.auth.uid).get();
   if (!userSnap.exists) {
     throw new HttpsError("permission-denied", "Utente non trovato.");
@@ -68,6 +74,15 @@ async function handleRegistraPienoCampo(request) {
   const userData = userSnap.data() || {};
   if (!userBelongsToTenant(userData, tenantId)) {
     throw new HttpsError("permission-denied", "Questa azienda non è la tua.");
+  }
+
+  const dataPresente = Object.prototype.hasOwnProperty.call(data, "data");
+  const checkData = validaDataPienoCampo(data.data, {
+    presente: dataPresente,
+    now: deps && deps.now,
+  });
+  if (!checkData.ok) {
+    throw new HttpsError(checkData.code || "invalid-argument", checkData.error);
   }
 
   const tenantSnap = await db.collection("tenants").doc(tenantId).get();
@@ -110,12 +125,17 @@ async function handleRegistraPienoCampo(request) {
     const movRef = db.collection("tenants").doc(tenantId).collection("movimentiMagazzino").doc();
     createdId = movRef.id;
     const now = Timestamp.now();
+    const oggi = oggiIsoRoma(deps && deps.now);
+    const dataMovimento =
+      checkData.assente || checkData.giorno === oggi
+        ? now
+        : Timestamp.fromMillis(millisMezzogiornoRoma(checkData.giorno));
     tx.set(movRef, {
       prodottoId,
-      data: now,
+      data: dataMovimento,
       tipo: "uscita",
       quantita,
-      prezzoUnitario: null,
+      prezzoUnitario: prezzoUnitarioDaProdotto(prodotto),
       lavoroId,
       attivitaId: null,
       note: "Pieno registrato in campo",

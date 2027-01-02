@@ -12,13 +12,16 @@
 import {
   dataIsoFromAny,
   euro,
-  sumNullable
+  sumNullable,
+  sumCostsFromRows
 } from './report-economici-aggregate.js';
 import {
   aggregaRicaviPerModulo,
   quotaStimataConferimenti,
   NOTA_RICAVI_RACCOLTA
 } from './report-ricavi-registro.js';
+import { formatEuroIt } from '../../../shared/js/formato-quantita.js';
+import { terreniSenzaImpianto, righeCostoTerrenoFamiglia } from '../../../shared/js/costi-coltura-senza-impianto.js';
 
 /** 1 quintale = 100 kg */
 export const KG_PER_Q = 100;
@@ -789,6 +792,44 @@ export function prepareFruttetoExportData(data) {
  * }} input
  * @param {{ fruttetoId?: string|null, specie?: string|null, varieta?: string|null }} [filters]
  */
+function aggiungiSpeseTerreniSenzaImpianto(speseMap, fruttetoById, input) {
+  const frutteti = Array.from(fruttetoById.values());
+  const rows = Array.isArray(input.economiciRows) ? input.economiciRows : [];
+  const terreni = Array.isArray(input.terreni) && input.terreni.length
+    ? input.terreni
+    : rows.filter((r) => r && r.terrenoId).map((r) => ({
+      id: r.terrenoId,
+      nome: r.terrenoNome || r.terrenoId,
+      coltura: r.coltura || '',
+      famigliaColtura: r.famigliaColtura || '',
+      clienteId: r.clienteId || null,
+      superficie: r.superficie
+    }));
+  terreniSenzaImpianto(terreni, frutteti, 'frutteto').forEach((t) => {
+    const fid = 'terreno:' + String(t.id);
+    if (speseMap.has(fid) || fruttetoById.has(fid)) return;
+    const list = righeCostoTerrenoFamiglia(rows, t.id, 'frutteto');
+    const sum = sumCostsFromRows(list);
+    speseMap.set(fid, {
+      costoTotale: sum.totale,
+      speseManodopera: sum.costoManodopera,
+      speseMacchine: sum.costoMacchine,
+      speseProdotti: sum.costoProdotti,
+      partial: !!sum.partialTotale,
+      oreSenzaTariffa: 0
+    });
+    fruttetoById.set(fid, {
+      id: fid,
+      nome: t.nome || t.coltura || 'Terreno a frutta',
+      specie: t.coltura || '',
+      varieta: '',
+      terrenoId: t.id,
+      superficie: t.superficie,
+      senzaImpianto: true
+    });
+  });
+}
+
 export function assembleFruttetoReport(input = {}, filters = {}) {
   const frutteti = input.frutteti || [];
   const fruttetoById = new Map(
@@ -937,6 +978,7 @@ export function assembleFruttetoReport(input = {}, filters = {}) {
     );
   }
 
+  aggiungiSpeseTerreniSenzaImpianto(speseMap, fruttetoById, input);
   const byFrutteto = aggregateByFrutteto(raccolte, speseMap, fruttetoById, {
     ricaviByFruttetoId,
     quotaByFruttetoId,
@@ -1046,7 +1088,7 @@ export function assembleFruttetoReport(input = {}, filters = {}) {
   const undatedHint = (input.undatedNotes || []).length > 0;
   if (kpi.costi != null && sumM != null && euro(sumM) !== euro(kpi.costi) && undatedHint) {
     notes.push(
-      `Somma costi mensili (${sumM} €) e KPI costi (${kpi.costi} €) differiscono per voci senza data (vedi note sopra).`
+      `Somma costi mensili (${formatEuroIt(sumM)} €) e KPI costi (${formatEuroIt(kpi.costi)} €) differiscono per voci senza data (vedi note sopra).`
     );
   }
 

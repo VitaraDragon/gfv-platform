@@ -12,6 +12,20 @@
 import { ensureStandaloneReadyPlaceholder, settleStandaloneReady } from './standalone-ready.js';
 import { avviaGuardiaRottaCampo } from './field-route-guard.js';
 
+(function disattivaTransizionePaginaInEmbed() {
+  try {
+    let inEmbed = false;
+    try { inEmbed = window.self !== window.top; } catch (e) { inEmbed = true; }
+    const q = String((window.location && window.location.search) || '');
+    if (!inEmbed) inEmbed = /(?:^|[?&])embed=1(?:&|$)/.test(q);
+    if (!inEmbed || typeof document === 'undefined') return;
+    const style = document.createElement('style');
+    style.setAttribute('data-gfv-no-view-transition', '1');
+    style.textContent = '@view-transition { navigation: none; }';
+    (document.head || document.documentElement).appendChild(style);
+  } catch (ignore) { /* la pagina resta usabile */ }
+})();
+
 (function bootstrap() {
   const step = (name) => `[standalone-bootstrap] ${name}`;
 
@@ -74,7 +88,7 @@ import { avviaGuardiaRottaCampo } from './field-route-guard.js';
       return Promise.resolve();
     }
     window.__gfvStandaloneShellRequested = true;
-    return loadScript(new URL('gfv-standalone-shell.js?v=2026-12-19c', import.meta.url).href);
+    return loadScript(new URL('gfv-standalone-shell.js?v=2027-01-02a', import.meta.url).href);
   }
 
   ensureStandaloneReadyPlaceholder();
@@ -82,7 +96,11 @@ import { avviaGuardiaRottaCampo } from './field-route-guard.js';
     (async () => {
       try {
         try {
-          if (avviaGuardiaRottaCampo() === 'workspace') return;
+          if (avviaGuardiaRottaCampo() === 'workspace') {
+            settleStandaloneReady(true);
+            resolve();
+            return;
+          }
         } catch (guardErr) { /* la pagina resta usabile */ }
         // 1) Contesto: data-config-base → GFV_CONFIG_BASE (per config-loader)
         const dataBase = getConfigBaseFromScript();

@@ -6,6 +6,7 @@
  */
 
 import { formatDateLikeToItalianLongLocal, dateLikeToLocalCalendarIso } from '../../../core/js/date-format-it.js';
+import { formatEuroIt, formatHaIt, formatDecimaleIt } from '../../../shared/js/formato-quantita.js';
 import { getCurrentPositionGeo, geolocationErrorMessage } from '../../../core/js/geo-capture.js';
 import { resolvePath } from '../../../core/js/gfv-path.js';
 import { resolveAuthUser, loginPageUrl } from '../../../core/js/simulator-standalone-page.js';
@@ -18,6 +19,7 @@ import { tieniImpiantoNellaTendina } from '../../../shared/js/impianto-tendina.j
 import { htmlAzioniRegistro, isRegistroSolaLettura } from '../../../shared/js/storico-sola-lettura.js';
 import { getDestinazioneLabel } from '../../../shared/js/destinazione-vendemmia.js';
 import { aggiornaAvvisoCarenzaVendemmiaOra, azzeraAvvisoCarenzaRaccolta, installaAvvisoCarenzaVendemmia } from '../../../shared/js/avviso-carenza-raccolta.js';
+import { ensureGoogleMapsReady } from '../../../shared/js/google-maps-ready.js';
 
 // Import dinamici dei servizi core con risoluzione percorsi per GitHub Pages
 const lavoriServiceModule = await import(resolvePath('../../../core/services/lavori-service.js'));
@@ -422,14 +424,14 @@ function renderVendemmie() {
                 <td>${dataFormattata}</td>
                 <td>${vendemmia.vignetoNome || '-'}</td>
                 <td><strong>${vendemmia.varieta || '-'}</strong></td>
-                <td>${vendemmia.quantitaQli ? vendemmia.quantitaQli.toFixed(2) : '-'}</td>
-                <td>${vendemmia.quantitaEttari ? vendemmia.quantitaEttari.toFixed(2) : '-'}</td>
-                <td>${vendemmia.resaQliHa ? vendemmia.resaQliHa.toFixed(2) : '-'}</td>
-                <td>${vendemmia.gradazione ? vendemmia.gradazione.toFixed(1) : '-'}</td>
+                <td>${vendemmia.quantitaQli ? Number(vendemmia.quantitaQli).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-'}</td>
+                <td>${vendemmia.quantitaEttari ? Number(vendemmia.quantitaEttari).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-'}</td>
+                <td>${vendemmia.resaQliHa ? Number(vendemmia.resaQliHa).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-'}</td>
+                <td>${vendemmia.gradazione ? Number(vendemmia.gradazione).toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : '-'}</td>
                 <td>${getDestinazioneLabel(vendemmia.destinazione)}</td>
                 <td style="font-size:12px;line-height:1.35;">${posLabel || '-'}</td>
                 <td>${statoBadge}${linkLavoro}</td>
-                <td>${vendemmia.costoTotale ? vendemmia.costoTotale.toFixed(2) : '0.00'}</td>
+                <td>${vendemmia.costoTotale ? formatEuroIt(vendemmia.costoTotale) : '0,00'}</td>
                 <td class="actions-cell">
                     ${htmlAzioniRegistro(
                         isRegistroSolaLettura({
@@ -464,7 +466,7 @@ window.calcolaResa = function() {
     
     if (quantitaEttari > 0) {
         const resa = quantitaQli / quantitaEttari;
-        document.getElementById('resa-calcolata').textContent = resa.toFixed(2);
+        document.getElementById('resa-calcolata').textContent = Number(resa).toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         document.getElementById('resa-info').style.display = 'block';
     } else {
         document.getElementById('resa-info').style.display = 'none';
@@ -931,9 +933,9 @@ async function loadDatiLavoro(lavoroId) {
             html += '<table><thead><tr><th>Nome Operaio</th><th>Ore</th></tr></thead><tbody>';
             for (const operaioId of Object.keys(operaiMap)) {
                 const op = operaiMap[operaioId];
-                html += `<tr><td>${op.nome}</td><td>${op.oreTotali.toFixed(2)}h</td></tr>`;
+                html += `<tr><td>${op.nome}</td><td>${formatDecimaleIt(op.oreTotali, 2)}h</td></tr>`;
             }
-            html += `<tr style="font-weight: bold;"><td>Totale</td><td>${totaleOre.toFixed(2)}h</td></tr>`;
+            html += `<tr style="font-weight: bold;"><td>Totale</td><td>${formatDecimaleIt(totaleOre, 2)}h</td></tr>`;
             html += '</tbody></table>';
         }
         
@@ -942,7 +944,7 @@ async function loadDatiLavoro(lavoroId) {
             html += '<h4 style="margin-top: 15px; margin-bottom: 10px;">Macchine Utilizzate</h4>';
             html += '<table><thead><tr><th>Tipo</th><th>Nome</th><th>Ore</th></tr></thead><tbody>';
             macchineLavoro.forEach(m => {
-                const ore = m.oreTotali !== undefined ? m.oreTotali.toFixed(2) : '-';
+                const ore = m.oreTotali !== undefined ? formatDecimaleIt(m.oreTotali, 2) : '-';
                 html += `<tr><td>${m.tipo}</td><td>${m.nome}</td><td>${ore}h</td></tr>`;
             });
             // Non mostriamo il totale perché trattore+attrezzo lavorano insieme (stesse ore, non cumulabili)
@@ -1090,7 +1092,7 @@ window.aggiornaTotaleOreOperai = function() {
         }
     });
     
-    totaleElement.textContent = totale.toFixed(1);
+    totaleElement.textContent = formatDecimaleIt(totale, 1);
     
     // Mostra/nascondi footer in base alla presenza di righe
     if (footer) {
@@ -1221,7 +1223,7 @@ function popolaTabellaMacchine(macchineData) {
             tr.innerHTML = `
                 <td style="padding: 8px; border: 1px solid #ddd;">${tipo}</td>
                 <td style="padding: 8px; border: 1px solid #ddd;">${nome}</td>
-                <td style="padding: 8px; border: 1px solid #ddd;">${ore.toFixed(2)}h</td>
+                <td style="padding: 8px; border: 1px solid #ddd;">${formatDecimaleIt(ore, 2)}h</td>
             `;
             tbody.appendChild(tr);
         });
@@ -1630,19 +1632,11 @@ document.getElementById('vendemmia-modal').addEventListener('click', (e) => {
 
 window.apriMappaTracciamento = async function() {
     // Verifica che Google Maps sia caricato
-    if (typeof google === 'undefined' || !google.maps) {
-        // Aspetta che Google Maps sia caricato
-        let attempts = 0;
-        const maxAttempts = 50;
-        while (attempts < maxAttempts && (typeof google === 'undefined' || !google.maps)) {
-            await new Promise(resolve => setTimeout(resolve, 100));
-            attempts++;
-        }
-        
-        if (typeof google === 'undefined' || !google.maps) {
-            alert('Google Maps non è ancora caricato. Attendi qualche secondo e riprova.');
-            return;
-        }
+    try {
+        await ensureGoogleMapsReady({ libraries: ['maps', 'geometry'], timeoutMs: 15000 });
+    } catch (e) {
+        alert('Google Maps non è ancora caricato. Attendi qualche secondo e riprova.');
+        return;
     }
     
     const vignetoId = document.getElementById('vignetoId').value;
@@ -2183,7 +2177,7 @@ function aggiornaInfoPoligono() {
         const areaMq = google.maps.geometry.spherical.computeArea(poligonoCoords);
         const areaHa = areaMq / 10000; // Converti in ettari
         
-        superficieDiv.textContent = areaHa.toFixed(2) + ' ha';
+        superficieDiv.textContent = formatHaIt(areaHa) + ' ha';
         puntiDiv.textContent = poligonoCoords.length;
         
         infoDiv.style.display = 'block';

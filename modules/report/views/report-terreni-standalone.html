@@ -205,7 +205,7 @@
       </div>
       <div class="nav-row">
         <a class="btn" id="link-dashboard" href="./report-dashboard-standalone.html">← Tutti i report</a>
-        <a class="btn" href="../../../core/dashboard-standalone.html">Dashboard principale</a>
+        <a class="btn" href="../../../core/dashboard-standalone.html">Home</a>
         <button type="button" class="btn btn-accent" id="btn-export" disabled>Esporta Excel</button>
       </div>
     </div>
@@ -346,6 +346,7 @@
     } from '../services/report-terreni-service.js';
     import { setReportExportEnabled } from '../js/report-export-gate.js';
     import { readReportChartColors, chartColorsForItems } from '../js/report-chart-colors.js';
+    import { bannerAvvisiTerreni } from '../js/banner-avvisi-terreni.js';
 
     const LOG = '[report-terreni]';
     const COLORS = readReportChartColors();
@@ -467,7 +468,7 @@
       const d = Number(delta).toLocaleString('it-IT', { maximumFractionDigits: 2 });
       const sign = Number(delta) > 0 ? '+' : '';
       if (deltaPct == null) return sign + d;
-      return sign + d + ' (' + (Number(deltaPct) > 0 ? '+' : '') + Number(deltaPct).toFixed(1) + '%)';
+      return sign + d + ' (' + (Number(deltaPct) > 0 ? '+' : '') + Number(deltaPct).toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%)';
     }
 
     function destroyCharts() {
@@ -861,12 +862,10 @@
 
     function renderTables(data) {
       const rows = sortRows(data.byTerreno || [], sortState.key, sortState.dir);
-      const avvisi = (data.byTerreno || []).filter((r) => r.avviso || r.avvisoSenzaVendite);
+      const bannerTesto = bannerAvvisiTerreni(data.byTerreno || [], { unitaPlurale: 'terreni' });
       let banner = '';
-      if (avvisi.length) {
-        const msg = avvisi[0].avvisoSenzaVendite || avvisi[0].avviso;
-        banner = `<div class="alert alert-warn" role="status">${escapeHtml(msg)}
-          ${avvisi.length > 1 ? ' (' + avvisi.length + ' terreni)' : ''}</div>`;
+      if (bannerTesto) {
+        banner = `<div class="alert alert-warn" role="status">${escapeHtml(bannerTesto)}</div>`;
       }
       if (!rows.length) {
         tablesHost.innerHTML = banner + '<div class="alert alert-info">Nessun terreno o dati nel periodo.</div>';
@@ -1153,7 +1152,7 @@
         return;
       }
       if (!canAccessStrategicReports(userData)) {
-        showGate('Questa area è riservata a Manager e Amministratore.');
+        showGate('Questa area è riservata al Titolare e all’Amministratore.');
         return;
       }
 
@@ -1164,7 +1163,7 @@
   </script>
 
   <script type="module">
-    import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+    import { registraServiceWorker } from '../../../core/js/app-update.js';
     const swPath = window.location.pathname.includes('/gfv-platform/')
       ? '/gfv-platform/service-worker.js'
       : '../../../service-worker.js';

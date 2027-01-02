@@ -9,9 +9,11 @@
 // ============================================
 import { showAlert, escapeHtml } from './gestione-macchine-utils.js';
 import { formatDateTimeItalianReadable } from '../../js/date-format-it.js';
+import { formatEuroIt } from '../../../shared/js/formato-quantita.js';
 import { isTipoFlotta } from '../../../modules/parco-macchine/lib/macchine-tipo-utils.js';
 import { chiaveBadgeStatoGuasto } from '../../services/guasto-stati.js';
-import { ordinaGuastiPerSegnalazione } from '../../services/guasto-ripristino.js';
+import { ordinaGuastiPerSegnalazione, statoMacchinaMostrato, idMezziCoinvolti } from '../../services/guasto-ripristino.js';
+import { isGuastoAttivo } from '../../services/guasto-stati.js';
 import { stimaCostoOrario } from '../../services/stima-costo-orario.js';
 import { buildStoricoCostoOraOnChange } from '../../services/tariffa-macchina.js';
 import { campiFase3TrattamentiVisibiliAsync } from '../../../shared/js/modulo-trattamenti-gate.js';
@@ -82,6 +84,8 @@ function oggiIsoLocale() {
 let costoOraOriginale = null;
 /** Ultima stima calcolata nel pannello. */
 let ultimaStimaCostoOra = null;
+/** True se l'ultima stima includeva il gasolio. */
+let ultimaStimaIncludeGasolio = false;
 
 function syncCostoOraValidoDalVisibility() {
     const gruppo = document.getElementById('gruppo-costo-ora-valido-dal');
@@ -166,6 +170,10 @@ export function setupCostoOraAiuto() {
                 return;
             }
             ultimaStimaCostoOra = r.stima;
+            const litriOra = document.getElementById('stima-litri-ora')?.value;
+            const prezzoLitro = document.getElementById('stima-prezzo-litro')?.value;
+            ultimaStimaIncludeGasolio = (litriOra != null && String(litriOra).trim() !== '')
+                || (prezzoLitro != null && String(prezzoLitro).trim() !== '');
             if (errEl) errEl.style.display = 'none';
             if (risEl) {
                 risEl.style.display = 'inline';
@@ -180,6 +188,8 @@ export function setupCostoOraAiuto() {
         btnUsa.addEventListener('click', () => {
             if (ultimaStimaCostoOra == null || !costoInput) return;
             costoInput.value = String(ultimaStimaCostoOra);
+            const selCarb = document.getElementById('macchina-costo-ora-carburante');
+            if (selCarb) selCarb.value = ultimaStimaIncludeGasolio ? 'si' : 'no';
             syncCostoOraValidoDalVisibility();
         });
     }
@@ -404,7 +414,15 @@ export async function openMacchinaModal(macchinaId, state, populateSottocategori
         const numeroTelaioInput = document.getElementById('macchina-numero-telaio');
         
         if (nomeInput) nomeInput.value = macchina.nome || '';
-        if (statoSelect) statoSelect.value = macchina.stato || 'disponibile';
+        if (statoSelect) {
+            const mostrato = statoMacchinaMostrato(
+                macchina.stato,
+                (state && state.guasti) || [],
+                macchina.id,
+                state && state.lavoriInCorso
+            );
+            statoSelect.value = mostrato || macchina.stato || 'disponibile';
+        }
         if (marcaInput) marcaInput.value = macchina.marca || '';
         if (modelloInput) modelloInput.value = macchina.modello || '';
         if (targaInput) targaInput.value = macchina.targa || '';
@@ -456,7 +474,10 @@ export async function openMacchinaModal(macchinaId, state, populateSottocategori
             const cavalliMinimiInput = document.getElementById('macchina-cavalli-minimi');
             if (cavalliMinimiInput) cavalliMinimiInput.value = macchina.cavalliMinimiRichiesti || '';
             const capacitaBotteInput = document.getElementById('macchina-capacita-botte');
-            if (capacitaBotteInput) capacitaBotteInput.value = macchina.capacitaBotteQuintali != null ? macchina.capacitaBotteQuintali : '';
+            if (capacitaBotteInput) {
+                const hl = macchina.capacitaBotteHl != null ? macchina.capacitaBotteHl : macchina.capacitaBotteQuintali;
+                capacitaBotteInput.value = hl != null ? hl : '';
+            }
         }
         
         // Campi comuni
@@ -498,6 +519,12 @@ export async function openMacchinaModal(macchinaId, state, populateSottocategori
         costoOraOriginale = macchina.costoOra != null && macchina.costoOra !== ''
             ? Number(macchina.costoOra)
             : null;
+        const selCarbEdit = document.getElementById('macchina-costo-ora-carburante');
+        if (selCarbEdit) {
+            selCarbEdit.value = macchina.costoOraComprendeCarburante === true
+                ? 'si'
+                : (macchina.costoOraComprendeCarburante === false ? 'no' : '');
+        }
         if (costoOraOriginale != null && Number.isNaN(costoOraOriginale)) costoOraOriginale = null;
         
         if (prossimaManutenzioneInput) {
@@ -522,6 +549,8 @@ export async function openMacchinaModal(macchinaId, state, populateSottocategori
         
         if (oreInizialiInput) oreInizialiInput.value = 0;
         if (costoOraInput) costoOraInput.value = '';
+        const selCarbNew = document.getElementById('macchina-costo-ora-carburante');
+        if (selCarbNew) selCarbNew.value = '';
         if (storicoSection) storicoSection.style.display = 'none';
         costoOraOriginale = null;
     }
@@ -606,6 +635,14 @@ export async function handleSalvaMacchina(e, tenantId, userId, dependencies, sho
         tipoMacchina = document.getElementById('macchina-tipo-flotta')?.value || 'automezzo';
     }
     const stato = statoSelect?.value || 'disponibile';
+    if (stato === 'disponibile' && macchinaId && state) {
+        const guastiAperti = ((state.guasti || []).filter((g) => g && isGuastoAttivo(g.stato)));
+        const mezzoHaGuasto = guastiAperti.some((g) => idMezziCoinvolti(g).includes(String(macchinaId)));
+        if (mezzoHaGuasto) {
+            if (showAlertCallback) showAlertCallback('C\'è un guasto ancora aperto su questo mezzo: chiudilo prima di rimetterlo disponibile.', 'error');
+            return;
+        }
+    }
     const marca = marcaInput?.value.trim() || null;
     const modello = modelloInput?.value.trim() || null;
     const targa = targaInput?.value.trim() || null;
@@ -729,6 +766,12 @@ export async function handleSalvaMacchina(e, tenantId, userId, dependencies, sho
             prossimaAssicurazione: includeScadenzeAmmin && prossimaAssicurazione
                 ? Timestamp.fromDate(new Date(prossimaAssicurazione)) : null,
             costoOra,
+            costoOraComprendeCarburante: (() => {
+                const v = document.getElementById('macchina-costo-ora-carburante')?.value || '';
+                if (v === 'si') return true;
+                if (v === 'no') return false;
+                return null;
+            })(),
             note,
             creatoDa: userId
         };
@@ -743,8 +786,33 @@ export async function handleSalvaMacchina(e, tenantId, userId, dependencies, sho
             };
             const validoDal = document.getElementById('macchina-costo-ora-valido-dal')?.value || oggiIsoLocale();
             const storico = buildStoricoCostoOraOnChange(macchinaBefore, costoOra, validoDal);
+            const flagCarb = macchinaData.costoOraComprendeCarburante;
             if (storico) {
-                macchinaData.storicoCostoOra = storico;
+                const prevStorico = Array.isArray(macchinaBefore.storicoCostoOra)
+                    ? macchinaBefore.storicoCostoOra
+                    : [];
+                macchinaData.storicoCostoOra = storico.map((e) => {
+                    const stessoGiorno = String((e && e.validoDal) || '') === String(validoDal || '');
+                    if (stessoGiorno) {
+                        return Object.assign({}, e, { costoOraComprendeCarburante: flagCarb });
+                    }
+                    const prev = prevStorico.find((p) => p && String(p.validoDal || '') === String((e && e.validoDal) || ''));
+                    const flagPrev = prev && (prev.costoOraComprendeCarburante === true || prev.costoOraComprendeCarburante === false)
+                        ? prev.costoOraComprendeCarburante
+                        : (macchinaBefore.costoOraComprendeCarburante === true || macchinaBefore.costoOraComprendeCarburante === false
+                            ? macchinaBefore.costoOraComprendeCarburante
+                            : null);
+                    return Object.assign({}, e, { costoOraComprendeCarburante: flagPrev });
+                });
+            } else if (flagCarb === true || flagCarb === false) {
+                const prevFlag = macchinaBefore.costoOraComprendeCarburante;
+                if (prevFlag !== flagCarb) {
+                    const base = Array.isArray(macchinaBefore.storicoCostoOra) && macchinaBefore.storicoCostoOra.length
+                        ? macchinaBefore.storicoCostoOra.map((e) => Object.assign({}, e))
+                        : [{ costoOra: costoOraOriginale, validoDal: null, costoOraComprendeCarburante: prevFlag === true || prevFlag === false ? prevFlag : null }];
+                    base.push({ costoOra, validoDal, costoOraComprendeCarburante: flagCarb });
+                    macchinaData.storicoCostoOra = base;
+                }
             }
         }
         
@@ -756,6 +824,7 @@ export async function handleSalvaMacchina(e, tenantId, userId, dependencies, sho
             macchinaData.categoriaFunzione = null;
             macchinaData.cavalliMinimiRichiesti = null;
             macchinaData.capacitaBotteQuintali = null;
+            macchinaData.capacitaBotteHl = null;
             macchinaData.kmIniziali = null;
             macchinaData.kmAttuali = null;
             macchinaData.kmProssimaManutenzione = null;
@@ -767,10 +836,11 @@ export async function handleSalvaMacchina(e, tenantId, userId, dependencies, sho
             const capacitaRaw = document.getElementById('macchina-capacita-botte')?.value;
             const capacitaNum = capacitaRaw != null && String(capacitaRaw).trim() !== '' ? parseFloat(capacitaRaw) : null;
             if (capacitaNum != null && (!Number.isFinite(capacitaNum) || capacitaNum <= 0)) {
-                if (showAlertCallback) showAlertCallback('La capacità della botte, se indicata, è in quintali e deve essere maggiore di zero', 'error');
+                if (showAlertCallback) showAlertCallback('La capacità della botte, se indicata, è in ettolitri e deve essere maggiore di zero', 'error');
                 return;
             }
             macchinaData.capacitaBotteQuintali = capacitaNum;
+            macchinaData.capacitaBotteHl = capacitaNum;
             macchinaData.cavalli = null;
             macchinaData.prossimaRevisione = null;
             macchinaData.prossimaAssicurazione = null;
@@ -783,6 +853,7 @@ export async function handleSalvaMacchina(e, tenantId, userId, dependencies, sho
             macchinaData.categoriaFunzione = null;
             macchinaData.cavalliMinimiRichiesti = null;
             macchinaData.capacitaBotteQuintali = null;
+            macchinaData.capacitaBotteHl = null;
             macchinaData.costoOra = null;
             macchinaData.oreIniziali = null;
             macchinaData.oreAttuali = null;
@@ -1144,7 +1215,7 @@ export async function loadStoricoGuasti(macchinaId, tenantId, dependencies, stat
                             <div><strong>Risolto il:</strong> ${escapeHtml(dataRisoluzione || '-')}</div>
                             <div><strong>Risolto da:</strong> ${escapeHtml(risoltoDaNome || 'Sconosciuto')}</div>
                             <div><strong>Note risoluzione:</strong> ${escapeHtml(guasto.noteRisoluzione || '-')}</div>
-                            ${guasto.costoRiparazione ? `<div><strong>Costo riparazione:</strong> €${guasto.costoRiparazione.toFixed(2)}</div>` : ''}
+                            ${guasto.costoRiparazione ? `<div><strong>Costo riparazione:</strong> €${formatEuroIt(guasto.costoRiparazione)}</div>` : ''}
                         </div>
                     ` : ''}
                 </div>

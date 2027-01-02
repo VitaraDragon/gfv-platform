@@ -516,7 +516,7 @@
             <div class="header-actions">
                 <button class="btn btn-primary" onclick="openCreateModal()">➕ Nuova Vendemmia</button>
                 <a href="vigneti-standalone.html" class="btn btn-secondary">← Vigneti</a>
-                <a href="../views/vigneto-dashboard-standalone.html" class="btn btn-secondary">← Dashboard</a>
+                <a href="../views/vigneto-dashboard-standalone.html" class="btn btn-secondary">← Home</a>
             </div>
         </div>
 
@@ -803,38 +803,18 @@
         
         // Carica Google Maps API dopo che la config è pronta
         function loadGoogleMapsAPI() {
-            if (typeof google !== 'undefined' && google.maps) {
-                googleMapsReady = true;
-                return;
-            }
-            
-            // Verifica se lo script è già stato aggiunto
-            if (document.querySelector('script[src*="maps.googleapis.com"]')) {
-                // Aspetta che Google Maps sia caricato
-                const checkInterval = setInterval(() => {
-                    if (typeof google !== 'undefined' && google.maps) {
-                        clearInterval(checkInterval);
-                        googleMapsReady = true;
-                    }
-                }, 100);
-                setTimeout(() => {
-                    clearInterval(checkInterval);
-                }, 5000);
-                return;
-            }
-            
             const apiKey = window.GOOGLE_MAPS_API_KEY || 'AIzaSyDno2cpcMHfs_FqhD4-hi_esj6pBixyJBk';
-            const script = document.createElement('script');
-            script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=geometry&loading=async`;
-            script.async = true;
-            script.defer = true;
-            script.onload = function() {
+            import('../../../shared/js/google-maps-ready.js').then(function(mod) {
+                return mod.ensureGoogleMapsReady({
+                    libraries: ['maps', 'geometry'],
+                    timeoutMs: 15000,
+                    apiKey: apiKey
+                });
+            }).then(function() {
                 googleMapsReady = true;
-            };
-            script.onerror = function() {
+            }).catch(function() {
                 console.warn('⚠️ Google Maps API non disponibile');
-            };
-            document.head.appendChild(script);
+            });
         }
         
         // Prova a caricare dopo un breve delay per assicurarsi che la config sia caricata
@@ -845,7 +825,7 @@
     <script type="module" src="../js/vendemmia-page.js"></script>
     <!-- Service Worker: la barra di aggiornamento sta in app-update.js -->
     <script type="module">
-        import { registraServiceWorker } from '../../../core/js/app-update.js?v=2026-10-21a';
+        import { registraServiceWorker } from '../../../core/js/app-update.js';
         const swPath = window.location.pathname.includes('/gfv-platform/')
             ? '/gfv-platform/service-worker.js'
             : '../../../service-worker.js';

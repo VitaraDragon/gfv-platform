@@ -52,7 +52,7 @@ describe('guida graffetta', () => {
     }
   });
 
-  it('«← Dashboard»: alto a destra OPPURE graffetta → Home; mai «alto a sinistra» da solo', () => {
+  it('«← Home» / «← Dashboard»: alto a destra OPPURE graffetta → Home; mai «alto a sinistra» da solo', () => {
     for (const f of [
       'core/GUIDA/CORE/utente/guida-sintesi.md',
       'docs-sviluppo/GUIDA/CORE/utente/guida-sintesi.md',
@@ -61,12 +61,12 @@ describe('guida graffetta', () => {
       'core/services/tony-guida-app.js',
     ]) {
       const src = SORGENTI[f];
-      // Positivo: «← Dashboard» associato ad «alto a destra».
-      expect(src, f).toMatch(/←\s*Dashboard»[^.\n]{0,40}alto a destra/i);
-      // Negativo: nessuna frase che lega «← Dashboard» ad «alto a sinistra» (senza graffetta/Home di mezzo).
+      // Positivo: pulsante di ritorno associato ad «alto a destra».
+      expect(src, f).toMatch(/←\s*(Dashboard|Home)»[^.\n]{0,40}alto a destra/i);
+      // Negativo: nessuna frase che lega il pulsante ad «alto a sinistra» (senza graffetta/Home di mezzo).
       const frasi = src.split(/(?<=[.;])\s+/);
       for (const frase of frasi) {
-        if (!/←\s*Dashboard»/.test(frase)) continue;
+        if (!/←\s*(Dashboard|Home)»/.test(frase)) continue;
         if (!/alto a sinistra/i.test(frase)) continue;
         // Ammesso solo se l'alto a sinistra è la graffetta → Home.
         expect(frase, f + ' → ' + frase.slice(0, 80)).toMatch(/graffetta[^.;\n]{0,40}alto a sinistra|alto a sinistra[^.;\n]{0,40}graffetta/i);
