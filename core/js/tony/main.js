@@ -133,7 +133,7 @@ import { initTonyDocumentCapture } from './document-capture.js';
 import { chooseSttEngine, createRecorderSpeechRecognition, isIosLikeDevice, isStandaloneDisplayMode } from './voice-recorder-stt.js';
 
     /** Bump con tony-widget-standalone.js TONY_LOADER_BUILD — verifica in console: [Tony] Client build */
-    export const TONY_CLIENT_BUILD = '2027-01-02a';
+    export const TONY_CLIENT_BUILD = '2027-01-02b';
     /** Kill switch: false = come prima, il messaggio prima del pronto viene scartato. */
     var TONY_QUEUE_ENABLED = true;
 if (typeof window !== 'undefined') {
@@ -6887,6 +6887,7 @@ if (typeof window !== 'undefined') {
      * @param {string|null} plan
      */
     function isTonyBlockedForPlan(plan) {
+        if (window.__gfvAbbonamentoScaduto === true) return true;
         if (plan !== 'free') return false;
         return !getTonyGuidaOnboardingFromWindow().active;
     }
@@ -11602,6 +11603,9 @@ window.addEventListener('tony-module-updated', function(e) {
                             checkTonyModuleStatus(true);
                             logProntoIfNeeded();
                         }
+                    });
+                    window.addEventListener('gfv-abbonamento-stato', function() {
+                        try { applyTonyFreemiumGate(); } catch (eAbb) {}
                     });
                     window.addEventListener('gfv-subscription-plan', function(ev) {
                         try {

@@ -136,6 +136,12 @@ async function handleAccettaInvito(db, request, data, now = new Date()) {
   if (!tenantId) {
     throw new AccettaInvitoError("failed-precondition", "Invito senza azienda.");
   }
+  const { isAbbonamentoScaduto } = require("./tenant-plan");
+  const { MESSAGGIO_ABBONAMENTO_SCADUTO } = require("./abbonamento-scaduto");
+  const tenantSnapInvito = await db.collection("tenants").doc(tenantId).get();
+  if (tenantSnapInvito.exists && isAbbonamentoScaduto(tenantSnapInvito.data() || {}, now)) {
+    throw new AccettaInvitoError("failed-precondition", MESSAGGIO_ABBONAMENTO_SCADUTO);
+  }
 
   const ruoli = ruoliInvitoValidi(invito.ruoli);
   if (!ruoli) {

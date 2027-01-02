@@ -12,6 +12,7 @@
 const { HttpsError } = require("firebase-functions/v2/https");
 const { callGeminiWithRetry } = require("./tony-gemini-api");
 const { enforceTonyLimiteOrThrow } = require("./tony-limiti-uso");
+const { assertAziendaNonScaduta } = require("./abbonamento-scaduto");
 
 const TONY_TRANSCRIBE_GEMINI_MODEL =
   process.env.GEMINI_TRANSCRIBE_MODEL || process.env.GEMINI_MODEL || "gemini-2.5-flash";
@@ -207,6 +208,7 @@ async function handleTonyTranscribeAudio(db, request, deps) {
       "Tony non è disponibile sul piano Free. Passa al piano Base dalla pagina Abbonamento."
     );
   }
+  await assertAziendaNonScaduta(db, tenantId);
 
   let audio;
   try {

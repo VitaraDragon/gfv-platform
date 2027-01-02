@@ -2,7 +2,7 @@
 
 const { getModuliAttiviFromCtx, hasActiveModule } = require("./tony-module-gate");
 const { isTonySegnaOreIntent } = require("./tony-quick-replies");
-const { giornoDaFrase } = require("./tony-anno-date");
+const { giornoDaFrase, giornoDettoDaFrase } = require("./tony-anno-date");
 const { oggiIsoRoma } = require("./tony-riepilogo-lavori-ore-giorno");
 
 /**
@@ -68,7 +68,7 @@ function resolveRelativeDate(message, now) {
       return d.toISOString().slice(0, 10);
     }
   }
-  return giornoDaFrase(m, oggi) || null;
+  return giornoDettoDaFrase(m, oggi, "passato") || giornoDaFrase(m, oggi) || null;
 }
 
 function extractHours(message) {

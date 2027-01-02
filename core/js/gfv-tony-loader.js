@@ -7,7 +7,7 @@
 (function () {
     'use strict';
 
-    var TONY_LOADER_QUERY = '2027-01-02a';
+    var TONY_LOADER_QUERY = '2027-01-02b';
     if (window.__gfvTonyLoaderBuild) {
         if (window.__gfvTonyLoaderBuild !== TONY_LOADER_QUERY) console.warn('[Tony] loader doppio ignorato', TONY_LOADER_QUERY, 'già attivo', window.__gfvTonyLoaderBuild);
         return;
@@ -146,6 +146,7 @@
 
     function shouldLoadTony() {
         if (shouldSuppressTonyAsEmbed()) return false;
+        if (window.__gfvAbbonamentoScaduto === true) return false;
         var plan = getPlanId();
         if (plan === 'free') return hasTonyModule() || isTonyGuidaOnboardingActive();
         if (plan === 'base') return true;
@@ -466,6 +467,10 @@
     }
 
     window.addEventListener('gfv-subscription-plan', onPlanMaybeChanged);
+    window.addEventListener('gfv-abbonamento-stato', function () {
+        if (window.__gfvAbbonamentoScaduto === true) return;
+        window.gfvTryLoadTonyWidgetWhenReady();
+    });
 
     window.addEventListener('gfv-tenant-tony-ready', function () {
         window.gfvTryLoadTonyWidgetWhenReady();

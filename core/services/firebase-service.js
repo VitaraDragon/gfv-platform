@@ -15,9 +15,9 @@ import {
   getFirestore,
   collection,
   doc,
-  addDoc,
-  updateDoc,
-  deleteDoc,
+  addDoc as sdkAddDoc,
+  updateDoc as sdkUpdateDoc,
+  deleteDoc as sdkDeleteDoc,
   getDocs,
   getDoc,
   onSnapshot,
@@ -25,14 +25,19 @@ import {
   orderBy,
   where,
   limit,
-  setDoc,
+  setDoc as sdkSetDoc,
   Timestamp,
   serverTimestamp,
   deleteField,
-  writeBatch,
+  writeBatch as sdkWriteBatch,
   increment,
-  runTransaction
+  runTransaction as sdkRunTransaction
 } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+import {
+  attendiControlloScrittura,
+  controllaScritturaSubito,
+  eErroreAbbonamentoScaduto
+} from './abbonamento-sola-lettura.js';
 import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-functions.js";
 import { connectFirebaseEmulatorsIfDev } from '../js/firebase-emulator-dev.js';
 import { ensureStandaloneReadyPlaceholder } from '../js/standalone-ready.js';
@@ -46,9 +51,6 @@ export { signOut, onAuthStateChanged };
 export {
   collection,
   doc,
-  addDoc,
-  updateDoc,
-  deleteDoc,
   getDocs,
   getDoc,
   onSnapshot,
@@ -56,14 +58,80 @@ export {
   orderBy,
   where,
   limit,
-  setDoc,
   Timestamp,
   serverTimestamp,
   deleteField,
-  writeBatch,
-  increment,
-  runTransaction
+  increment
 };
+
+export async function addDoc(ref, data) {
+  await attendiControlloScrittura(ref);
+  return sdkAddDoc(ref, data);
+}
+
+export async function updateDoc(ref, data, ...rest) {
+  await attendiControlloScrittura(ref);
+  return sdkUpdateDoc(ref, data, ...rest);
+}
+
+export async function deleteDoc(ref) {
+  await attendiControlloScrittura(ref);
+  return sdkDeleteDoc(ref);
+}
+
+export async function setDoc(ref, data, options) {
+  await attendiControlloScrittura(ref);
+  return options === undefined ? sdkSetDoc(ref, data) : sdkSetDoc(ref, data, options);
+}
+
+export function writeBatch(db) {
+  const batch = sdkWriteBatch(db);
+  const refs = [];
+  const api = {
+    set(ref, data, options) {
+      refs.push(ref);
+      if (options === undefined) batch.set(ref, data);
+      else batch.set(ref, data, options);
+      return api;
+    },
+    update(ref, data) {
+      refs.push(ref);
+      batch.update(ref, data);
+      return api;
+    },
+    delete(ref) {
+      refs.push(ref);
+      batch.delete(ref);
+      return api;
+    },
+    async commit() {
+      for (const ref of refs) await attendiControlloScrittura(ref);
+      return batch.commit();
+    }
+  };
+  return api;
+}
+
+export function runTransaction(db, updateFunction, options) {
+  return sdkRunTransaction(db, function (tx) {
+    const wrapped = {
+      get(ref) { return tx.get(ref); },
+      set(ref, data, opts) {
+        controllaScritturaSubito(ref);
+        return opts === undefined ? tx.set(ref, data) : tx.set(ref, data, opts);
+      },
+      update(ref, data) {
+        controllaScritturaSubito(ref);
+        return tx.update(ref, data);
+      },
+      delete(ref) {
+        controllaScritturaSubito(ref);
+        return tx.delete(ref);
+      }
+    };
+    return updateFunction(wrapped);
+  }, options);
+}
 
 // Configurazione Firebase (da centralizzare)
 let firebaseConfig = null;
@@ -245,6 +313,7 @@ export async function createDocument(collectionName, data, tenantId = null) {
     const docRef = await addDoc(collectionRef, documentData);
     return docRef.id;
   } catch (error) {
+    if (eErroreAbbonamentoScaduto(error)) throw error;
     console.error(`Errore creazione documento in ${collectionName}:`, error);
     throw new Error(`Errore creazione documento: ${error.message}`);
   }
@@ -270,6 +339,7 @@ export async function updateDocument(collectionName, documentId, data, tenantId 
     
     await updateDoc(docRef, updateData);
   } catch (error) {
+    if (eErroreAbbonamentoScaduto(error)) throw error;
     console.error(`Errore aggiornamento documento ${documentId} in ${collectionName}:`, error);
     throw new Error(`Errore aggiornamento documento: ${error.message}`);
   }
@@ -307,6 +377,7 @@ export async function incrementDocumentField(collectionName, documentId, field, 
       updatedAt: serverTimestamp()
     });
   } catch (error) {
+    if (eErroreAbbonamentoScaduto(error)) throw error;
     console.error(`Errore increment ${field} su ${documentId} in ${collectionName}:`, error);
     throw new Error(`Errore aggiornamento documento: ${error.message}`);
   }
@@ -322,6 +393,9 @@ export async function runFirestoreTransaction(updateFunction) {
   if (typeof updateFunction !== 'function') {
     throw new Error('Transazione: callback obbligatoria');
   }
+  let tidTx = '';
+  try { tidTx = sessionStorage.getItem('gfv_current_tenant_id') || ''; } catch (eTid) { tidTx = ''; }
+  await attendiControlloScrittura({ path: 'tenants/' + tidTx + '/_tx' });
   return runTransaction(getDb(), updateFunction);
 }
 
@@ -337,6 +411,7 @@ export async function deleteDocument(collectionName, documentId, tenantId = null
     const docRef = getDocument(collectionName, documentId, tenantId);
     await deleteDoc(docRef);
   } catch (error) {
+    if (eErroreAbbonamentoScaduto(error)) throw error;
     console.error(`Errore eliminazione documento ${documentId} in ${collectionName}:`, error);
     throw new Error(`Errore eliminazione documento: ${error.message}`);
   }
@@ -534,6 +609,7 @@ export async function setDocument(collectionName, documentId, data, tenantId = n
     
     await setDoc(docRef, documentData, { merge: true });
   } catch (error) {
+    if (eErroreAbbonamentoScaduto(error)) throw error;
     console.error(`Errore set documento ${documentId} in ${collectionName}:`, error);
     throw new Error(`Errore set documento: ${error.message}`);
   }

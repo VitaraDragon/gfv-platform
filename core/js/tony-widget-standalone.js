@@ -8,7 +8,7 @@
     'use strict';
 
     /** Bump a ogni fix Tony client — invalida cache moduli ES6 del browser. */
-    var TONY_LOADER_BUILD = '2027-01-02a';
+    var TONY_LOADER_BUILD = '2027-01-02b';
 
     var scriptBase = typeof import.meta !== 'undefined' && import.meta.url
         ? import.meta.url
@@ -46,8 +46,14 @@
             });
         }
 
+        function loadAnnoDateThenInjector() {
+            import('./tony/tony-anno-date.js?v=' + encodeURIComponent(TONY_LOADER_BUILD))
+                .then(function() { loadInjector(); })
+                .catch(function() { loadInjector(); });
+        }
+
         function loadFillerThenInjector() {
-            appendClassicScript('./tony-smart-filler.js', loadInjector, loadInjector);
+            appendClassicScript('./tony-smart-filler.js', loadAnnoDateThenInjector, loadAnnoDateThenInjector);
         }
 
         appendClassicScript('./tony-form-schemas.js', loadFillerThenInjector, loadFillerThenInjector);

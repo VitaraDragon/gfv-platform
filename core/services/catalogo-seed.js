@@ -87,7 +87,12 @@ export async function scriviSeedBatch(collectionName, voci, tenantId) {
       );
       scritte += 1;
     }
-    await batch.commit();
+    try {
+      await batch.commit();
+    } catch (erroreSeed) {
+      if (erroreSeed && erroreSeed.code === 'abbonamento-scaduto') return 0;
+      throw erroreSeed;
+    }
   }
 
   return scritte;

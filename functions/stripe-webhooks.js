@@ -91,7 +91,7 @@ async function handleStripeWebhookRequest(db, stripeApiKey, webhookSecret, req, 
         await handleStripeInvoicePaid(db, stripe, event.data.object);
         break;
       case "invoice.payment_failed":
-        await handleStripeInvoicePaymentFailed(db, event.data.object);
+        await handleStripeInvoicePaymentFailed(db, stripe, event.data.object);
         break;
       default:
         break;

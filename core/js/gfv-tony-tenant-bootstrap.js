@@ -4,7 +4,9 @@
  * @module core/js/gfv-tony-tenant-bootstrap
  */
 
-import { onAuthStateChanged, getDocumentData, getAuthInstance } from '../services/firebase-service.js';
+import { onAuthStateChanged, getDocumentData, getAuthInstance, onSnapshot, doc, getDb } from '../services/firebase-service.js';
+import { avviaOsservazioneAbbonamento, registraStatoAbbonamento } from '../services/abbonamento-sola-lettura.js';
+import { avviaBannerAbbonamento } from './abbonamento-scaduto-banner.js';
 import {
   prefetchTenantForTony,
   getUserRolesForTenant,
@@ -47,7 +49,7 @@ function resolveCoreBaseForShell() {
 function ensureTonyLoaderShell() {
   const base = resolveCoreBaseForShell();
   const sep = base && !base.endsWith('/') ? '/' : '';
-  const loaderSrc = `${base ? base + sep : ''}js/gfv-tony-loader.js?v=2027-01-02a`;
+  const loaderSrc = `${base ? base + sep : ''}js/gfv-tony-loader.js?v=2027-01-02b`;
 
   if (!window.__gfvTonyLoaderRequested && !document.querySelector('script[src*="gfv-tony-loader"]')) {
     window.__gfvTonyLoaderRequested = true;
@@ -67,7 +69,7 @@ function ensureTonyLoaderShell() {
   }
   window.__gfvStandaloneShellRequested = true;
   const s = document.createElement('script');
-  s.src = `${base ? base + sep : ''}js/gfv-standalone-shell.js?v=2027-01-02a`;
+  s.src = `${base ? base + sep : ''}js/gfv-standalone-shell.js?v=2027-01-02b`;
   document.body.appendChild(s);
 }
 
@@ -104,10 +106,19 @@ export function bootstrapTonyTenantFromAuth() {
       }
       lastTonyAuthUid = user.uid;
       try {
+        window.__gfvAuthUid = user.uid;
         const tid = await resolveTenantIdForUser(user);
         if (!tid) return;
         await prefetchTenantForTony(tid);
         await publishTonyUserRolesForCapture(tid, user.uid);
+        try {
+          const dati = await getDocumentData('tenants', tid);
+          if (dati) registraStatoAbbonamento(tid, dati);
+          avviaOsservazioneAbbonamento(tid, onSnapshot, doc(getDb(), 'tenants', tid));
+          avviaBannerAbbonamento();
+        } catch (eAbb) {
+          console.warn('[Tony bootstrap] abbonamento:', eAbb.message || eAbb);
+        }
       } catch (err) {
         console.warn('[Tony bootstrap] publish tenant:', err.message || err);
       }

@@ -18,7 +18,9 @@ const oreState = {
   inFlight: 0,
   maxInFlight: 0,
   oreReads: 0,
-  writes: []
+  writes: [],
+  trattieniLetture: false,
+  lettureInAttesa: []
 };
 
 const lavState = {
@@ -27,13 +29,11 @@ const lavState = {
   scaricoCalls: 0,
   scaricoHold: null,
   updateMacchina: [],
-  loadTrattoriAt: 0,
-  loadAttrezziAt: 0,
-  vignetiAt: 0,
-  pianoAt: 0,
   diarioAt: 0,
-  reloadOverlap: false,
-  moduliOverlap: false
+  trattieniRicariche: false,
+  trattieniModuli: false,
+  seq: 0,
+  passi: {}
 };
 
 function keyDoc(coll, id) {
@@ -43,6 +43,57 @@ function keyDoc(coll, id) {
 function attendi(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
+
+function creaPassoControllato() {
+  let apri;
+  const cancello = new Promise((resolve) => { apri = resolve; });
+  return { inizio: 0, fine: 0, cancello, apri };
+}
+
+function azzeraPassiApprovazione() {
+  lavState.passi = {
+    trattori: creaPassoControllato(),
+    attrezzi: creaPassoControllato(),
+    vigneti: creaPassoControllato(),
+    piano: creaPassoControllato()
+  };
+}
+
+function apriTuttiIPassi() {
+  Object.values(lavState.passi || {}).forEach((passo) => {
+    if (passo && typeof passo.apri === 'function') passo.apri();
+  });
+}
+
+async function attendiCondizione(condizione, messaggio) {
+  for (let i = 0; i < 80; i += 1) {
+    if (condizione()) return;
+    await new Promise((resolve) => setImmediate(resolve));
+  }
+  for (let i = 0; i < 400; i += 1) {
+    if (condizione()) return;
+    await attendi(5);
+  }
+  throw new Error(messaggio);
+}
+
+function liberaLettureOre(quante = Infinity) {
+  let liberate = 0;
+  while (oreState.lettureInAttesa.length && liberate < quante) {
+    oreState.lettureInAttesa.shift().resolve();
+    liberate += 1;
+  }
+  return liberate;
+}
+
+async function eseguiPassoApprovazione(nome, trattieni) {
+  const passo = lavState.passi[nome];
+  passo.inizio = ++lavState.seq;
+  if (trattieni) await passo.cancello;
+  passo.fine = ++lavState.seq;
+}
+
+azzeraPassiApprovazione();
 
 vi.mock('../core/services/firebase-service.js', () => ({
   getDb: vi.fn(() => ({})),
@@ -76,7 +127,13 @@ vi.mock('../core/services/firebase-service.js', () => ({
           err.code = 'unavailable';
           throw err;
         }
-        if (oreState.delayMs) await attendi(oreState.delayMs);
+        if (oreState.trattieniLetture) {
+          await new Promise((resolve, reject) => {
+            oreState.lettureInAttesa.push({ lavoroId, resolve, reject });
+          });
+        } else if (oreState.delayMs) {
+          await attendi(oreState.delayMs);
+        }
         const filtri = Array.isArray(q.filters) ? q.filters : [];
         let rows = (oreState.oreByLavoro.get(lavoroId) || []).map((r) => ({ ...r }));
         filtri.forEach((f) => {
@@ -161,17 +218,6 @@ vi.mock('../core/services/tenant-service.js', () => ({
   getCurrentUser: vi.fn(() => ({ uid: 'op1' })),
   hasModuleAccess: vi.fn(async (nome) => {
     lavState.order.push(`hasModule:${nome}`);
-    if (nome === 'vigneto') {
-      lavState.vignetiAt = Date.now();
-      await attendi(25);
-    }
-    if (nome === 'vendemmiaMeccanica') {
-      lavState.pianoAt = Date.now();
-      await attendi(25);
-    }
-    if (lavState.vignetiAt && lavState.pianoAt && Math.abs(lavState.vignetiAt - lavState.pianoAt) < 20) {
-      lavState.moduliOverlap = true;
-    }
     return true;
   })
 }));
@@ -211,16 +257,14 @@ vi.mock('../core/services/lavoro-trattamento-scarico-chiusura.js', () => ({
 vi.mock('../modules/vigneto/services/lavori-vigneto-service.js', () => ({
   aggiornaVignetiDaTerreno: vi.fn(async () => {
     lavState.order.push('vigneti');
-    lavState.vignetiAt = Date.now();
-    await attendi(25);
+    await eseguiPassoApprovazione('vigneti', lavState.trattieniModuli);
   })
 }));
 
 vi.mock('../modules/vendemmia-meccanica/services/lavoro-piano-sync-service.js', () => ({
   syncLavoroCompletatoToPianoStagione: vi.fn(async () => {
     lavState.order.push('piano');
-    lavState.pianoAt = Date.now();
-    await attendi(25);
+    await eseguiPassoApprovazione('piano', lavState.trattieniModuli);
     return { synced: false };
   })
 }));
@@ -337,19 +381,20 @@ beforeEach(() => {
   oreState.maxInFlight = 0;
   oreState.oreReads = 0;
   oreState.writes = [];
+  oreState.trattieniLetture = false;
+  liberaLettureOre();
+  oreState.lettureInAttesa = [];
   lavState.docs = new Map();
   lavState.order = [];
   lavState.scaricoCalls = 0;
   lavState.scaricoHold = null;
   lavState.failScarico = false;
   lavState.updateMacchina = [];
-  lavState.loadTrattoriAt = 0;
-  lavState.loadAttrezziAt = 0;
-  lavState.vignetiAt = 0;
-  lavState.pianoAt = 0;
   lavState.diarioAt = 0;
-  lavState.reloadOverlap = false;
-  lavState.moduliOverlap = false;
+  lavState.trattieniRicariche = false;
+  lavState.trattieniModuli = false;
+  lavState.seq = 0;
+  azzeraPassiApprovazione();
   vi.clearAllMocks();
   resetLockChiusuraPerTest();
   resetAttesaChiusuraLavoroPerTest();
@@ -360,15 +405,57 @@ beforeEach(() => {
 describe('punto 1 — ore dal campo', () => {
   it('su 28 lavori le letture partono insieme, con un tetto, stesso ordine e stesso numero di prima', async () => {
     seedLavoriOre(28);
-    const t0 = Date.now();
-    const ore = await caricaOreUtente({}, 't1', 'op1', operaio);
-    const elapsed = Date.now() - t0;
-    expect(ore).toHaveLength(28);
-    expect(ore.map((r) => r.lavoroId)).toEqual(oreState.lavori.map((l) => l.id));
-    expect(oreState.oreReads).toBe(28);
-    expect(oreState.maxInFlight).toBeGreaterThan(1);
-    expect(oreState.maxInFlight).toBeLessThanOrEqual(LETTURE_ORE_IN_GRUPPO);
-    expect(elapsed).toBeLessThan(28 * oreState.delayMs);
+    oreState.trattieniLetture = true;
+    const gruppiMinimi = Math.ceil(28 / LETTURE_ORE_IN_GRUPPO);
+    let orePromise;
+    try {
+      orePromise = caricaOreUtente({}, 't1', 'op1', operaio);
+      await attendiCondizione(
+        () => oreState.lettureInAttesa.length >= LETTURE_ORE_IN_GRUPPO,
+        'L’operaio ha aperto le ore, anche di sabato o domenica, ma le letture sono partite una alla volta invece che insieme.'
+      );
+      expect(oreState.lettureInAttesa).toHaveLength(LETTURE_ORE_IN_GRUPPO);
+      expect(oreState.maxInFlight).toBeGreaterThan(1);
+      expect(oreState.maxInFlight).toBe(LETTURE_ORE_IN_GRUPPO);
+      expect(oreState.maxInFlight).toBeLessThanOrEqual(LETTURE_ORE_IN_GRUPPO);
+
+      liberaLettureOre(1);
+      await attendiCondizione(
+        () => oreState.oreReads === LETTURE_ORE_IN_GRUPPO + 1
+          && oreState.lettureInAttesa.length === LETTURE_ORE_IN_GRUPPO,
+        'Quando una lettura delle ore è finita, non ne è partita un’altra al suo posto.'
+      );
+
+      let gruppi = 1;
+      liberaLettureOre();
+      await attendiCondizione(
+        () => oreState.lettureInAttesa.length > 0
+          || (oreState.oreReads === 28 && oreState.inFlight === 0),
+        'Le letture delle ore si sono fermate prima di arrivare a tutti i 28 lavori.'
+      );
+      while (oreState.lettureInAttesa.length > 0) {
+        gruppi += 1;
+        expect(oreState.lettureInAttesa.length).toBeLessThanOrEqual(LETTURE_ORE_IN_GRUPPO);
+        liberaLettureOre();
+        await attendiCondizione(
+          () => oreState.lettureInAttesa.length > 0
+            || (oreState.oreReads === 28 && oreState.inFlight === 0),
+          'Le letture delle ore si sono fermate prima di arrivare a tutti i 28 lavori.'
+        );
+      }
+      expect(gruppi).toBe(gruppiMinimi);
+
+      const ore = await orePromise;
+      expect(ore).toHaveLength(28);
+      expect(ore.map((r) => r.lavoroId)).toEqual(oreState.lavori.map((l) => l.id));
+      expect(oreState.oreReads).toBe(28);
+      expect(oreState.maxInFlight).toBeGreaterThan(1);
+      expect(oreState.maxInFlight).toBeLessThanOrEqual(LETTURE_ORE_IN_GRUPPO);
+    } finally {
+      oreState.trattieniLetture = false;
+      liberaLettureOre();
+      if (orePromise) await orePromise.catch(() => {});
+    }
   });
 
   it('dopo il salvataggio il riquadro rilegge le ore: il controllo di sovrapposizione resta aggiornato', async () => {
@@ -551,19 +638,11 @@ describe('punto 2 — approvazione lavoro', () => {
     });
     const loadTrattori = extra.loadTrattori || (async () => {
       lavState.order.push('loadTrattori');
-      lavState.loadTrattoriAt = Date.now();
-      await attendi(20);
-      if (lavState.loadAttrezziAt && Math.abs(lavState.loadTrattoriAt - lavState.loadAttrezziAt) < 15) {
-        lavState.reloadOverlap = true;
-      }
+      await eseguiPassoApprovazione('trattori', lavState.trattieniRicariche);
     });
     const loadAttrezzi = extra.loadAttrezzi || (async () => {
       lavState.order.push('loadAttrezzi');
-      lavState.loadAttrezziAt = Date.now();
-      await attendi(20);
-      if (lavState.loadTrattoriAt && Math.abs(lavState.loadTrattoriAt - lavState.loadAttrezziAt) < 15) {
-        lavState.reloadOverlap = true;
-      }
+      await eseguiPassoApprovazione('attrezzi', lavState.trattieniRicariche);
     });
     const diario = extra.diario === undefined
       ? async () => {
@@ -589,7 +668,41 @@ describe('punto 2 — approvazione lavoro', () => {
 
   it('approva con prodotti, trattore e attrezzo: scarico unico, mezzi liberati, passi dipendenti in ordine, letture indipendenti insieme', async () => {
     const lavoro = seedLavoroApprovazione();
-    await approva(lavoro);
+    lavState.trattieniRicariche = true;
+    lavState.trattieniModuli = true;
+    let approvazione;
+    try {
+      approvazione = approva(lavoro);
+      await attendiCondizione(
+        () => lavState.passi.trattori.inizio > 0 && lavState.passi.attrezzi.inizio > 0,
+        'Il titolare ha approvato il trattamento, ma trattori e attrezzi sono stati ricaricati uno dopo l’altro.'
+      );
+      expect(lavState.passi.trattori.fine).toBe(0);
+      expect(lavState.passi.attrezzi.fine).toBe(0);
+      expect(lavState.passi.trattori.inizio).toBeGreaterThan(0);
+      expect(lavState.passi.attrezzi.inizio).toBeGreaterThan(0);
+      lavState.passi.trattori.apri();
+      lavState.passi.attrezzi.apri();
+
+      await attendiCondizione(
+        () => lavState.passi.vigneti.inizio > 0 && lavState.passi.piano.inizio > 0,
+        'Dopo l’approvazione, vigne e piano stagionale sono stati aggiornati uno dopo l’altro.'
+      );
+      expect(lavState.passi.vigneti.fine).toBe(0);
+      expect(lavState.passi.piano.fine).toBe(0);
+      expect(lavState.passi.vigneti.inizio).toBeGreaterThan(0);
+      expect(lavState.passi.piano.inizio).toBeGreaterThan(0);
+      lavState.passi.vigneti.apri();
+      lavState.passi.piano.apri();
+
+      await approvazione;
+    } finally {
+      lavState.trattieniRicariche = false;
+      lavState.trattieniModuli = false;
+      apriTuttiIPassi();
+      if (approvazione) await approvazione.catch(() => {});
+    }
+
     expect(lavState.scaricoCalls).toBe(1);
     expect(lavState.docs.get(keyDoc('lavori', lavoro.id)).stato).toBe('completato');
     expect(lavState.updateMacchina.map((x) => x.id)).toEqual(['trattore-1', 'atomizzatore-1']);
@@ -610,10 +723,12 @@ describe('punto 2 — approvazione lavoro', () => {
     expect(iLoadA).toBeGreaterThan(iAttrezzo);
     expect(iLista).toBeGreaterThan(iLoadT);
     expect(iLista).toBeGreaterThan(iLoadA);
-    expect(lavState.reloadOverlap).toBe(true);
+    expect(lavState.passi.trattori.inizio).toBeLessThan(lavState.passi.attrezzi.fine);
+    expect(lavState.passi.attrezzi.inizio).toBeLessThan(lavState.passi.trattori.fine);
     expect(lavState.order).toContain('vigneti');
     expect(lavState.order).toContain('piano');
-    expect(lavState.moduliOverlap || Math.abs(lavState.vignetiAt - lavState.pianoAt) < 30).toBe(true);
+    expect(lavState.passi.vigneti.inizio).toBeLessThan(lavState.passi.piano.fine);
+    expect(lavState.passi.piano.inizio).toBeLessThan(lavState.passi.vigneti.fine);
     expect(showAlert).toHaveBeenCalledWith('Lavoro approvato con successo!', 'success');
   });
 
