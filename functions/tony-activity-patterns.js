@@ -2,6 +2,8 @@
 
 const { getModuliAttiviFromCtx, hasActiveModule } = require("./tony-module-gate");
 const { isTonySegnaOreIntent } = require("./tony-quick-replies");
+const { giornoDaFrase } = require("./tony-anno-date");
+const { oggiIsoRoma } = require("./tony-riepilogo-lavori-ore-giorno");
 
 /**
  * Unica fonte del testo manager + Manodopera.
@@ -35,10 +37,11 @@ const ACTIVITY_VERB_MAP = [
 ];
 
 const RELATIVE_DATE_MAP = [
+  // Prima di «ieri», che è contenuto in «l'altro ieri».
+  { re: /\b(?:l\s*['’]?\s*)?altro\s*ieri\b|\bieri\s+l\s*['’]?\s*altro\b|\bavantieri\b/i, offsetDays: -2 },
   { re: /\bieri\b/i, offsetDays: -1 },
   { re: /\boggi\b/i, offsetDays: 0 },
   { re: /\bdomani\b/i, offsetDays: 1 },
-  { re: /\bl(?:'|\s)?altro\s*ieri\b/i, offsetDays: -2 },
 ];
 
 function normText(s) {
@@ -49,24 +52,23 @@ function normText(s) {
     .trim();
 }
 
-function formatIsoDateLocal(d) {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
-}
-
-function resolveRelativeDate(message) {
+/**
+ * Giorno del lavoro già fatto, nel fuso italiano. Una data senza anno è l'ultima passata.
+ * @param {string} message
+ * @param {Date} [now]
+ * @returns {string|null}
+ */
+function resolveRelativeDate(message, now) {
   const m = String(message || "");
+  const oggi = oggiIsoRoma(now);
   for (const entry of RELATIVE_DATE_MAP) {
     if (entry.re.test(m)) {
-      const d = new Date();
-      d.setHours(12, 0, 0, 0);
-      d.setDate(d.getDate() + entry.offsetDays);
-      return formatIsoDateLocal(d);
+      const d = new Date(oggi + "T12:00:00Z");
+      d.setUTCDate(d.getUTCDate() + entry.offsetDays);
+      return d.toISOString().slice(0, 10);
     }
   }
-  return null;
+  return giornoDaFrase(m, oggi) || null;
 }
 
 function extractHours(message) {
