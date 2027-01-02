@@ -505,6 +505,7 @@ export function initTonyVoice(options) {
     options = options || {};
     var onPlayEnd = options.onPlayEnd || function() {};
     var onPlayStart = options.onPlayStart || function() {};
+    var onTtsError = options.onTtsError || function() {};
 
     if (typeof window !== 'undefined') {
         window.__tonyAudioQueue = window.__tonyAudioQueue || [];
@@ -694,6 +695,7 @@ export function initTonyVoice(options) {
                     }
                 } catch (err) {
                     console.error('[Tony] Errore critico getTonyAudio:', err);
+                    try { onTtsError(err); } catch (_) { /* ignore */ }
                     completeTtsClip(opts);
                 }
             })();

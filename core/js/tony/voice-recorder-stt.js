@@ -282,6 +282,9 @@ export function mapRecorderErrorToSpeechError(err) {
   if (/NotFound|DevicesNotFound|OverconstrainedError|NotReadable|TrackStart|AbortError/i.test(name)) {
     return { error: 'audio-capture', message: msg || 'Microfono non disponibile.' };
   }
+  if (/Per oggi Tony ha raggiunto/i.test(msg)) {
+    return { error: 'network', message: msg };
+  }
   if (/unauthenticated|failed-precondition|resource-exhausted|internal|unavailable|deadline/i.test(name)) {
     return { error: 'network', message: msg || 'Trascrizione non disponibile.' };
   }
