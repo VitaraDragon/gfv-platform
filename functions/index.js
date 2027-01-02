@@ -186,6 +186,12 @@ const {
   consumeTonyGuidaOnboardingQuota,
   TONY_ONBOARDING_QUOTA_MESSAGE,
 } = require("./tony-guida-onboarding");
+const {
+  enforceTonyLimiteOrThrow,
+  assertTonyMessageLength,
+  sliceTonyHistory,
+  assertTonyTtsTextLength,
+} = require("./tony-limiti-uso");
 
 async function resolveTenantSubscription(dashboard, ctx, tenantIdHint) {
   const tid = tenantIdHint ? String(tenantIdHint).trim() : "";
@@ -2697,10 +2703,16 @@ async function handleTonyAskRequest(request, streamOpts) {
 
     const reqData = request.data || {};
     const message = reqData.message;
-    const history = Array.isArray(reqData.history) ? reqData.history : [];
+    let history = Array.isArray(reqData.history) ? reqData.history : [];
     if (!message || typeof message !== "string") {
       throw new HttpsError("invalid-argument", "Campo 'message' (stringa) obbligatorio.");
     }
+    try {
+      assertTonyMessageLength(message);
+    } catch (lenErr) {
+      throw new HttpsError("invalid-argument", lenErr.message || "La domanda è troppo lunga. Accorciala un po' e riprova.");
+    }
+    history = sliceTonyHistory(history);
 
     // Context: leggi esplicitamente da request.data.context (path usato dal client)
     const ctx = reqData.context != null ? reqData.context : {};
@@ -3481,6 +3493,13 @@ async function handleTonyAskRequest(request, streamOpts) {
         "failed-precondition",
         "Chiave Gemini non configurata. Imposta GEMINI_API_KEY (secret o env) e ridistribuisci le functions."
       );
+    }
+    if (tenantIdForTonyPlan) {
+      await enforceTonyLimiteOrThrow(db, {
+        tenantId: tenantIdForTonyPlan,
+        uid: request.auth.uid,
+        kind: "domande",
+      });
     }
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${TONY_GEMINI_MODEL}:generateContent?key=${apiKey}`;
 
@@ -4575,6 +4594,21 @@ exports.getTonyAudio = onCall(
     const text = request.data?.text;
     if (!text || typeof text !== "string") {
       throw new HttpsError("invalid-argument", "Campo 'text' (stringa) obbligatorio.");
+    }
+    try {
+      assertTonyTtsTextLength(text);
+    } catch (lenErr) {
+      throw new HttpsError(
+        "invalid-argument",
+        lenErr.message || "Il testo da leggere è troppo lungo. Riprova con una risposta più corta."
+      );
+    }
+    if (callerAudio.tenantId) {
+      await enforceTonyLimiteOrThrow(db, {
+        tenantId: callerAudio.tenantId,
+        uid: request.auth.uid,
+        kind: "voce",
+      });
     }
 
     const ttsCfg = resolveTonyTtsConfig({
