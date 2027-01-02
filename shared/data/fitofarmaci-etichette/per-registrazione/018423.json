@@ -17,7 +17,16 @@
    "modalita": null,
    "ambiente": [],
    "esclusioni": [],
-   "dose_ha": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Applicare 75 – 150 unità per ettaro, a seconda della suscettibilità della coltura e della pressione del fitofago nell’area da controllare.",
+     "min": 75,
+     "max": 150,
+     "unita": "erogatori/ha",
+     "condizione": null
+    }
+   ],
    "dose_hl": [],
    "carenza": [
     {
@@ -52,7 +61,16 @@
    "modalita": null,
    "ambiente": [],
    "esclusioni": [],
-   "dose_ha": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Applicare 75 – 150 unità per ettaro, a seconda della suscettibilità della coltura e della pressione del fitofago nell’area da controllare.",
+     "min": 75,
+     "max": 150,
+     "unita": "erogatori/ha",
+     "condizione": null
+    }
+   ],
    "dose_hl": [],
    "carenza": [
     {
@@ -87,7 +105,16 @@
    "modalita": null,
    "ambiente": [],
    "esclusioni": [],
-   "dose_ha": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Applicare 75 – 150 unità per ettaro, a seconda della suscettibilità della coltura e della pressione del fitofago nell’area da controllare.",
+     "min": 75,
+     "max": 150,
+     "unita": "erogatori/ha",
+     "condizione": null
+    }
+   ],
    "dose_hl": [],
    "carenza": [
     {
@@ -122,7 +149,16 @@
    "modalita": null,
    "ambiente": [],
    "esclusioni": [],
-   "dose_ha": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Applicare 75 – 150 unità per ettaro, a seconda della suscettibilità della coltura e della pressione del fitofago nell’area da controllare.",
+     "min": 75,
+     "max": 150,
+     "unita": "erogatori/ha",
+     "condizione": null
+    }
+   ],
    "dose_hl": [],
    "carenza": [
     {
@@ -157,7 +193,16 @@
    "modalita": null,
    "ambiente": [],
    "esclusioni": [],
-   "dose_ha": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Applicare 75 – 150 unità per ettaro, a seconda della suscettibilità della coltura e della pressione del fitofago nell’area da controllare.",
+     "min": 75,
+     "max": 150,
+     "unita": "erogatori/ha",
+     "condizione": null
+    }
+   ],
    "dose_hl": [],
    "carenza": [
     {
@@ -200,7 +245,16 @@
    "modalita": null,
    "ambiente": [],
    "esclusioni": [],
-   "dose_ha": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Applicare 75 – 150 unità per ettaro, a seconda della suscettibilità della coltura e della pressione del fitofago nell’area da controllare.",
+     "min": 75,
+     "max": 150,
+     "unita": "erogatori/ha",
+     "condizione": null
+    }
+   ],
    "dose_hl": [],
    "carenza": [
     {
@@ -243,7 +297,16 @@
    "modalita": null,
    "ambiente": [],
    "esclusioni": [],
-   "dose_ha": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Applicare 75 – 150 unità per ettaro, a seconda della suscettibilità della coltura e della pressione del fitofago nell’area da controllare.",
+     "min": 75,
+     "max": 150,
+     "unita": "erogatori/ha",
+     "condizione": null
+    }
+   ],
    "dose_hl": [],
    "carenza": [
     {
@@ -286,7 +349,16 @@
    "modalita": null,
    "ambiente": [],
    "esclusioni": [],
-   "dose_ha": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Applicare 75 – 150 unità per ettaro, a seconda della suscettibilità della coltura e della pressione del fitofago nell’area da controllare.",
+     "min": 75,
+     "max": 150,
+     "unita": "erogatori/ha",
+     "condizione": null
+    }
+   ],
    "dose_hl": [],
    "carenza": [
     {
@@ -329,7 +401,16 @@
    "modalita": null,
    "ambiente": [],
    "esclusioni": [],
-   "dose_ha": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Applicare 75 – 150 unità per ettaro, a seconda della suscettibilità della coltura e della pressione del fitofago nell’area da controllare.",
+     "min": 75,
+     "max": 150,
+     "unita": "erogatori/ha",
+     "condizione": null
+    }
+   ],
    "dose_hl": [],
    "carenza": [
     {
@@ -372,7 +453,16 @@
    "modalita": null,
    "ambiente": [],
    "esclusioni": [],
-   "dose_ha": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Applicare 75 – 150 unità per ettaro, a seconda della suscettibilità della coltura e della pressione del fitofago nell’area da controllare.",
+     "min": 75,
+     "max": 150,
+     "unita": "erogatori/ha",
+     "condizione": null
+    }
+   ],
    "dose_hl": [],
    "carenza": [
     {
@@ -415,7 +505,16 @@
    "modalita": null,
    "ambiente": [],
    "esclusioni": [],
-   "dose_ha": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Applicare 75 – 150 unità per ettaro, a seconda della suscettibilità della coltura e della pressione del fitofago nell’area da controllare.",
+     "min": 75,
+     "max": 150,
+     "unita": "erogatori/ha",
+     "condizione": null
+    }
+   ],
    "dose_hl": [],
    "carenza": [
     {
@@ -458,7 +557,16 @@
    "modalita": null,
    "ambiente": [],
    "esclusioni": [],
-   "dose_ha": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Applicare 75 – 150 unità per ettaro, a seconda della suscettibilità della coltura e della pressione del fitofago nell’area da controllare.",
+     "min": 75,
+     "max": 150,
+     "unita": "erogatori/ha",
+     "condizione": null
+    }
+   ],
    "dose_hl": [],
    "carenza": [
     {
@@ -501,7 +609,16 @@
    "modalita": null,
    "ambiente": [],
    "esclusioni": [],
-   "dose_ha": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Applicare 75 – 150 unità per ettaro, a seconda della suscettibilità della coltura e della pressione del fitofago nell’area da controllare.",
+     "min": 75,
+     "max": 150,
+     "unita": "erogatori/ha",
+     "condizione": null
+    }
+   ],
    "dose_hl": [],
    "carenza": [
     {
@@ -544,7 +661,16 @@
    "modalita": null,
    "ambiente": [],
    "esclusioni": [],
-   "dose_ha": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Applicare 75 – 150 unità per ettaro, a seconda della suscettibilità della coltura e della pressione del fitofago nell’area da controllare.",
+     "min": 75,
+     "max": 150,
+     "unita": "erogatori/ha",
+     "condizione": null
+    }
+   ],
    "dose_hl": [],
    "carenza": [
     {
@@ -578,7 +704,7 @@
  ],
  "titolare": "SUTERRA EUROPE BIOCONTROL S.L.",
  "data_etichetta": "16/03/2024",
- "data_estrazione": "2026-12-23",
+ "data_estrazione": "2027-01-02",
  "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18423",
  "etichetta_id": "43596",
  "data_download": "2026-11-27"

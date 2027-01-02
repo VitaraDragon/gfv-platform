@@ -1,0 +1,676 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018728",
+ "nome_prodotto": "AGER-BI UNIVERSAL",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018728-00001",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti",
+   "epoca": "pre-fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "effettuare il trattamento sulle infestanti presenti nel sottofila alla dose di 14,5 L/ha",
+     "min": 14.5,
+     "max": 14.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "con 2 applicazioni a distanza di 2-4 settimane",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "L’intervallo minimo che intercorre fra un trattamento e l’altro è di 14-28 giorni",
+     "min": 14,
+     "max": 28,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018728-00002",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "polloni",
+   "epoca": "fase di germogliamento della vite",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Intervenire alla dose di 14,5 L/ha",
+     "min": 14.5,
+     "max": 14.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "con 2 applicazioni a distanza di 2-4 settimane",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "L’intervallo minimo che intercorre fra un trattamento e l’altro è di 14-28 giorni",
+     "min": 14,
+     "max": 28,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018728-00003",
+   "coltura": "Drupacee",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "infestanti",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "eseguire il trattamento su infestanti presenti sotto chioma o nell’interfila alla dose di 14,5 l/ha",
+     "min": 14.5,
+     "max": 14.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "a distanza di 2-4 settimane",
+     "min": 14,
+     "max": 28,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "018728-00004",
+   "coltura": "Drupacee",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "polloni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "effettuare un trattamento localizzato alla dose di 14,5 l/ha",
+     "min": 14.5,
+     "max": 14.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "018728-00005",
+   "coltura": "Pomacee, Nocciolo, Olivo",
+   "colture": [
+    "nocciolo",
+    "olivo",
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "infestanti",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "effettuare il trattamento sulle infestanti presenti sotto chioma o nell’interfilare alla dose di 14.5 L/ha",
+     "min": 14.5,
+     "max": 14.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "018728-00006",
+   "coltura": "Pomacee, Nocciolo, Olivo",
+   "colture": [
+    "nocciolo",
+    "olivo",
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "polloni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "018728-00007",
+   "coltura": "Erba medica da foraggio",
+   "colture": [
+    "erba medica da foraggio"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "a partire dalla fase di formazione dei legumi su coltura in atto",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "utilizzando 14,5 l//ha",
+     "min": 14.5,
+     "max": 14.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "sono ammesse max 2 applicazioni /anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "a distanza di 1-3",
+     "min": 1,
+     "max": 3,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018728-00008",
+   "coltura": "Erba medica da seme",
+   "colture": [
+    "erba medica"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "a partire dalla fine di formazione dei legumi",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "con applicazione di 14,5 L/ha su medicaio sfalciato",
+     "min": 14.5,
+     "max": 14.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare 2 applicazioni a distanza di 1-3 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare 2 applicazioni a distanza di 1-3 giorni",
+     "min": 1,
+     "max": 3,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018728-00009",
+   "coltura": "Arachide",
+   "colture": [
+    "arachide"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "intervenendo alla dose di 14,5 L/ha",
+     "min": 14.5,
+     "max": 14.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare 2 applicazioni a distanza di 1-3 giorni",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare 2 applicazioni a distanza di 1-3 giorni",
+     "min": 1,
+     "max": 3,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018728-00010",
+   "coltura": "Soia, Camelina",
+   "colture": [
+    "soia",
+    "camelina"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "nella fase di accrescimento dei baccelli",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "applicando 14,5 l/ha",
+     "min": 14.5,
+     "max": 14.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "sono ammesse max 2 applicazioni /anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "a distanza di 1-3 giorni",
+     "min": 1,
+     "max": 3,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018728-00011",
+   "coltura": "Patata",
+   "colture": [
+    "patata"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": "nello stadio di inizio maturazione della coltura alla senescenza delle foglie basali",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Applicare 14,5 L/ha in 200-400 litri di acqua per ettaro",
+     "min": 14.5,
+     "max": 14.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "corrispondenti a 3,6 - 7,2 L/ha di prodotto in 100 L di acqua",
+     "min": 3.6,
+     "max": 7.2,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Effettuare max 2 trattamenti l’anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "a distanza di 1-3 giorni",
+     "min": 1,
+     "max": 3,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018728-00012",
+   "coltura": "Superfici destinate a letto di semina (serra)",
+   "colture": [
+    "superfici destinate a letto di semina"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti",
+   "epoca": "pre-emergenza della coltura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "effettuando un solo trattamento alla dose di 14.5 l/ha",
+     "min": 14.5,
+     "max": 14.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "effettuando un solo trattamento alla dose di 14.5 l/ha",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018728-00013",
+   "coltura": "Vivai di colture ornamentali in vaso",
+   "colture": [
+    "vivai di colture ornamentali in vaso"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti",
+   "epoca": "ripresa vegetativa",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "utilizzando 14,5 l/ha",
+     "min": 14.5,
+     "max": 14.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Concentrazione della soluzione erbicida (l/hl) 4,8 7,25",
+     "min": 4.8,
+     "max": 7.25,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di applicazioni: 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018728-00014",
+   "coltura": "Vivai di colture ornamentali in vaso",
+   "colture": [
+    "vivai di colture ornamentali in vaso"
+   ],
+   "gruppo": null,
+   "avversita": "polloni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dose massima per applicazione: 14,5 l/ha",
+     "min": 14.5,
+     "max": 14.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Concentrazione della soluzione erbicida (l/hl) 4,8 7,25",
+     "min": 4.8,
+     "max": 7.25,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di applicazioni: 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018728-00015",
+   "coltura": "USO NON AGRICOLO: aree extra-agricole (aree rurali, fossi e scoline)",
+   "colture": [
+    "uso non agricolo",
+    "aree extra",
+    "aree agricole"
+   ],
+   "gruppo": null,
+   "avversita": "",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Dose massima per applicazione: 14,5 l/ha",
+     "min": 14.5,
+     "max": 14.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 2,
+     "citazione": "Concentrazione della soluzione erbicida (l/hl) 4,8 7,25",
+     "min": 4.8,
+     "max": 7.25,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "Numero massimo di applicazioni: 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018728-00016",
+   "coltura": "USO NON AGRICOLO: sedi ferroviarie",
+   "colture": [
+    "sedi ferroviarie"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti annuali e perenni, sia a foglia stretta (Graminacee) che a foglia larga (Dicotiledoni)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 3,
+     "citazione": "per una dose di 14,5 l/ha",
+     "min": 14.5,
+     "max": 14.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 3,
+     "citazione": "applicare il prodotto alla dose di 4,8-7,25 l/hl",
+     "min": 4.8,
+     "max": 7.25,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "NOVAMONT S.P.A.",
+ "data_etichetta": "05/08/2026",
+ "data_estrazione": "2027-01-02",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18728",
+ "etichetta_id": "46720",
+ "data_download": "2026-12-26"
+}
