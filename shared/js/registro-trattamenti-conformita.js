@@ -4,7 +4,15 @@
  * @module shared/js/registro-trattamenti-conformita
  */
 
-import { numeroFinito, dataRegistro, messaggioDoseFuoriRiga, rigaHaConferma, unitaBreveDose } from './registro-trattamenti.js';
+import {
+  numeroFinito,
+  dataRegistro,
+  messaggioDoseFuoriRiga,
+  rigaHaConferma,
+  specUnita,
+  eUnitaAPezzi,
+  testoUnitaDosePerEttaro
+} from './registro-trattamenti.js';
 import { classificaStatoAmministrativo } from './registro-trattamenti-fonte.js';
 import {
   MSG_ETICHETTA_COLTURA_ASSENTE,
@@ -27,6 +35,8 @@ import {
 } from './registro-trattamenti-etichetta.js';
 
 /** Copre una stagione di trattamenti e lascia il tempo di finire le scorte. */
+export { specUnita } from './registro-trattamenti.js';
+
 export const GIORNI_AVVISO_SCADENZA = 90;
 
 /** Tolleranza sugli arrotondamenti di dose (0,5%). */
@@ -583,22 +593,33 @@ export function voceElencoPerNumero(numero, elenco) {
   return prodotti.find((p) => numeroFileEtichetta(p.numero_registrazione) === id) || null;
 }
 
-export function specUnita(unita) {
-  const grezzo = String(unita || '').trim().toLowerCase().replace(/\./g, '').replace(/\s+/g, '');
-  const perMatch = grezzo.match(/\/(ha|hl)$/);
-  const per = perMatch ? perMatch[1] : null;
-  const breve = unitaBreveDose(unita);
-  if (!breve) return null;
-  if (breve === 'kg') return { fam: 'massa', fattore: 1000, per };
-  if (breve === 'g') return { fam: 'massa', fattore: 1, per };
-  if (breve === 'ml') return { fam: 'volume', fattore: 1, per };
-  return { fam: 'volume', fattore: 1000, per };
-}
-
 function unitaBreve(spec) {
   if (!spec) return '';
+  if (spec.pezzi) return spec.breve || spec.fam;
   if (spec.fam === 'massa') return spec.fattore === 1000 ? 'kg' : 'g';
   return spec.fattore === 1000 ? 'l' : 'ml';
+}
+
+function testoUnitaMancante(righeEtichetta) {
+  const comune = unitaComuneDelleRighe(righeEtichetta);
+  if (comune && !comune.ambigua && eUnitaAPezzi(comune.testo || comune.breve)) {
+    return 'Unità mancante: scegli ' + testoUnitaDosePerEttaro(comune.testo || comune.breve);
+  }
+  return 'Unità mancante: scegli kg o L';
+}
+
+function testoUnitaDiverse(riga, righeEtichetta) {
+  const comune = unitaComuneDelleRighe(righeEtichetta);
+  if ((comune && !comune.ambigua && eUnitaAPezzi(comune.testo || comune.breve))
+    || eUnitaAPezzi(riga && riga.unitaDosaggio)) {
+    const attesa = comune && !comune.ambigua
+      ? (testoUnitaDosePerEttaro(comune.testo || comune.breve) || comune.testo)
+      : '';
+    return attesa
+      ? 'Unità diverse da quelle dell\'etichetta: usa ' + attesa
+      : 'Unità diverse da quelle dell\'etichetta';
+  }
+  return 'Unità diverse da quelle dell\'etichetta';
 }
 
 function testoIntervallo(voci) {
@@ -819,7 +840,7 @@ function rigaConUnita(riga, righeEtichetta, motivi) {
   if (!comune) return base;
   if (comune.ambigua) {
     if (!motivi.some((m) => m.codice === 'unita_mancante')) {
-      motivi.push(motivo('unita_mancante', 'grigio', 'doseHa', 'Unità mancante: scegli kg o L'));
+      motivi.push(motivo('unita_mancante', 'grigio', 'doseHa', testoUnitaMancante(righeEtichetta)));
     }
     return base;
   }
@@ -864,12 +885,12 @@ function controllaDoseHa(riga, rigaEtichetta, motivi) {
   }
   if (!specDose) {
     if (!motivi.some((m) => m.codice === 'unita_mancante')) {
-      motivi.push(motivo('unita_mancante', 'grigio', 'doseHa', 'Unità mancante: scegli kg o L'));
+      motivi.push(motivo('unita_mancante', 'grigio', 'doseHa', testoUnitaMancante([rigaEtichetta])));
     }
     return false;
   }
   if (specDose.per && specDose.per !== 'ha') {
-    motivi.push(motivo('unita_diverse', 'grigio', 'doseHa', "Unità diverse da quelle dell'etichetta"));
+    motivi.push(motivo('unita_diverse', 'grigio', 'doseHa', testoUnitaDiverse(riga, [rigaEtichetta])));
     return false;
   }
   const doseBase = dose * specDose.fattore;
@@ -880,7 +901,7 @@ function controllaDoseHa(riga, rigaEtichetta, motivi) {
     confrontabili.push({ voce, spec, baseMin: voce.min == null ? null : Number(voce.min) * spec.fattore, baseMax: voce.max == null ? null : Number(voce.max) * spec.fattore });
   });
   if (!confrontabili.length) {
-    motivi.push(motivo('unita_diverse', 'grigio', 'doseHa', "Unità diverse da quelle dell'etichetta"));
+    motivi.push(motivo('unita_diverse', 'grigio', 'doseHa', testoUnitaDiverse(riga, [rigaEtichetta])));
     return false;
   }
   const interne = confrontabili.filter((c) => dentro(doseBase, c.baseMin, c.baseMax));
@@ -958,6 +979,7 @@ function etichettaHaDosePerEttaro(rigaEtichetta) {
 }
 
 function controllaDoseHl(trattamento, riga, rigaEtichetta, motivi, doseHaOk) {
+  if (eUnitaAPezzi(riga && riga.unitaDosaggio)) return;
   const voci = (rigaEtichetta.dose_hl || []).map(voceUtile).filter((v) => v && (v.min != null || v.max != null));
   if (!voci.length) return;
   const hl = numeroFinito(trattamento && trattamento.acquaEttolitriPerEttaro);

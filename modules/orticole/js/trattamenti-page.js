@@ -91,6 +91,7 @@ import { formatQuantita, valoreQuantitaGrezzo } from '../../../shared/js/formato
 import {
   applicaVisibilitaOperatoreForm,
   htmlCellaUnitaDose,
+  aggiornaTestoUnitaCella,
   leggiManodoperaAttiva,
   operatoreDaSalvareTrattamento
 } from '../../../shared/js/trattamenti-form-supporto.js';
@@ -625,7 +626,7 @@ function ricalcolaQuantitaCostoProdotti() {
     const prezzo = anag && anag.prezzoUnitario != null ? Number(anag.prezzoUnitario) : null;
     const unita = tr.querySelector('.prodotto-unita');
     const quantita = tr.querySelector('.prodotto-quantita');
-    if (unita) unita.textContent = (anag && anag.unitaMisura) || '—';
+    if (unita) aggiornaTestoUnitaCella(unita, anag && anag.unitaMisura, '—');
     if (quantita) {
       quantita.textContent = formatQuantita(qta, '', '—');
       const grezzo = valoreQuantitaGrezzo(qta);

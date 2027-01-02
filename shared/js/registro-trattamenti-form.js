@@ -21,7 +21,10 @@ import {
   dataLetturaItaliana,
   numeroFinito,
   numeroSingoloTesto,
-  unitaBreveDose
+  unitaBreveDose,
+  unitaVisibile,
+  eUnitaAPezzi,
+  unitaDoseDaScheda
 } from './registro-trattamenti.js';
 import {
   FRASE_CONFERMA_CONTROLLATA,
@@ -1092,6 +1095,9 @@ function assicuraAscoltoConformita() {
 }
 
 function unitaDaEtichetta(unita) {
+  const breve = unitaBreveDose(unita);
+  if (breve === 'L') return 'l';
+  if (breve) return breve;
   const u = String(unita || '').toLowerCase();
   if (u.startsWith('kg')) return 'kg';
   if (u.startsWith('ml')) return 'ml';
@@ -1116,19 +1122,22 @@ function unitaBreveLetta(valore) {
 export function leggiUnitaRigaDom(tr, unitaAnagrafica) {
   const scelta = tr && tr.querySelector ? tr.querySelector('.prodotto-unita-scelta') : null;
   if (scelta && !scelta.hidden && scelta.value) return unitaBreveLetta(scelta.value) || null;
-  const daAnag = unitaBreveLetta(unitaAnagrafica);
-  if (daAnag) return daAnag;
   const span = tr && tr.querySelector ? tr.querySelector('.prodotto-unita') : null;
-  const testo = span ? unitaBreveLetta(span.textContent) : '';
-  if (testo) return testo;
   const segnata = span && span.getAttribute('data-unita-etichetta');
   const daSegnata = unitaBreveLetta(segnata);
+  if (eUnitaAPezzi(daSegnata)) return daSegnata;
+  const testo = span ? unitaBreveLetta(span.textContent) : '';
+  if (eUnitaAPezzi(testo)) return testo;
+  const daAnag = unitaBreveLetta(unitaAnagrafica);
+  if (daAnag) return daAnag;
+  if (testo) return testo;
   return daSegnata || null;
 }
 
 function unitaBreveDaNota(testo) {
-  const m = String(testo || '').match(/:\s*([^\s,;]+)/i);
-  return m ? (unitaBreveDose(m[1]) || '') : '';
+  const m = String(testo || '').match(/:\s*(.+)$/i);
+  if (!m) return '';
+  return unitaBreveDose(m[1].trim()) || '';
 }
 
 function segnaNumeroLetto(tr, prodotto) {
@@ -1206,17 +1215,34 @@ function leggiRigheBanner(opts) {
   });
 }
 
-function applicaUnitaSulDom(tr, esito) {
+function scriviUnitaBreveSulDom(span, scelta, breve) {
+  if (!breve) return;
+  if (span) {
+    span.textContent = unitaVisibile(breve) || breve;
+    span.setAttribute('data-unita-etichetta', breve);
+  }
+  if (scelta) {
+    Array.from(scelta.options || []).forEach((opt) => {
+      opt.selected = unitaBreveDose(opt.value) === breve;
+    });
+    scelta.value = breve;
+  }
+}
+
+function applicaUnitaSulDom(tr, esito, scheda, coltura, vocabolario) {
   if (!tr || !esito) return;
   const span = tr.querySelector('.prodotto-unita');
   const scelta = tr.querySelector('.prodotto-unita-scelta');
+  const daScheda = unitaDoseDaScheda(scheda, coltura, vocabolario);
+  if (eUnitaAPezzi(daScheda)) {
+    scriviUnitaBreveSulDom(span, scelta, unitaBreveDose(daScheda));
+    if (scelta) scelta.hidden = true;
+    return;
+  }
   const nota = (esito.motivi || []).find((m) => m && m.codice === 'unita_da_etichetta');
   if (nota && span) {
     const breve = unitaBreveDaNota(nota.testo);
-    if (breve) {
-      span.textContent = breve;
-      span.setAttribute('data-unita-etichetta', breve);
-    }
+    if (breve) scriviUnitaBreveSulDom(span, null, breve);
   }
   const manca = (esito.motivi || []).some((m) => m && m.codice === 'unita_mancante');
   if (!scelta) return;
@@ -1224,19 +1250,13 @@ function applicaUnitaSulDom(tr, esito) {
     const daSpan = unitaBreveDose(span && span.textContent);
     const daSelect = unitaBreveDose(scelta.value);
     const breve = daSelect || daSpan;
-    if (breve) {
-      Array.from(scelta.options || []).forEach((opt) => {
-        opt.selected = unitaBreveDose(opt.value) === breve;
-      });
-      scelta.value = breve;
-    }
+    if (breve) scriviUnitaBreveSulDom(null, scelta, breve);
     scelta.hidden = false;
     return;
   }
   if (scelta.value && span && (!span.textContent || span.textContent.trim() === '-' || span.textContent.trim() === '—')) {
     const breve = unitaBreveDose(scelta.value) || scelta.value;
-    span.textContent = breve;
-    span.setAttribute('data-unita-etichetta', breve);
+    scriviUnitaBreveSulDom(span, null, breve);
   }
   scelta.hidden = true;
 }
@@ -1322,7 +1342,13 @@ export async function aggiornaBannerConformita(extra) {
       const esito = perRiga[i];
       const pallino = riga.tr.querySelector('.registro-pallino-riga');
       if (pallino) pallino.innerHTML = htmlSemaforoConformita(esito, { taglia: 'riga' });
-      applicaUnitaSulDom(riga.tr, esito);
+      applicaUnitaSulDom(
+        riga.tr,
+        esito,
+        input.schedaPerRiga(utili[i]),
+        (input.trattamento && input.trattamento.specieUsata) || riga.specieUsata || '',
+        input.vocabolario
+      );
     });
     const box = document.getElementById('registro-scheda-esito');
     const attivo = box && box.getAttribute('data-riga-idx');

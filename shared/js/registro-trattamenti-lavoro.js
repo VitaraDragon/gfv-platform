@@ -14,7 +14,9 @@ import {
   confermaSpecieSalvata,
   stessoProdotto,
   messaggiUnici,
-  unitaBreveDose
+  unitaBreveDose,
+  unitaDoseDaScheda,
+  eUnitaAPezzi
 } from './registro-trattamenti.js';
 import {
   gestisciClicMostraFrase,
@@ -740,6 +742,10 @@ function scriviUnitaSchedaSulNodo(nodo, unita) {
     else nodo.removeAttribute('data-unita');
     return;
   }
+  if (eUnitaAPezzi(u)) {
+    nodo.setAttribute('data-unita', unitaBreveDose(u) || u);
+    return;
+  }
   if (u && !testoAttributo(nodo, 'data-unita')) nodo.setAttribute('data-unita', u);
 }
 
@@ -788,32 +794,16 @@ export function copiaLegameTraNodi(da, a) {
   });
 }
 
-/**
- * Unità della dose per ettaro letta dalla scheda (kg, g, L, ml).
- * Prima le righe della coltura, poi tutta la scheda. Unità diverse tra loro → vuoto.
- */
-export function unitaDoseDaScheda(scheda, coltura, vocabolario) {
-  if (!scheda || !Array.isArray(scheda.righe)) return '';
-  const raccogli = (righe) => {
-    const unita = new Set();
-    (righe || []).forEach((riga) => {
-      (riga && riga.dose_ha || []).forEach((voce) => {
-        const u = unitaBreveDose(voce && voce.unita);
-        if (u) unita.add(u);
-      });
-    });
-    return unita.size === 1 ? Array.from(unita)[0] : '';
-  };
-  const perColtura = coltura ? righePerColtura(scheda, coltura, vocabolario || null) : [];
-  return (perColtura.length ? raccogli(perColtura) : '') || raccogli(scheda.righe);
-}
+export { unitaDoseDaScheda };
 
-/** Unità sulla riga: prima il magazzino, poi quella letta dalla scheda sul nodo del nome. */
+/** Unità sulla riga: se la scheda è a pezzi vale quella; altrimenti magazzino, poi scheda. */
 function unitaDellaRiga(opzioneMagazzino, nodo) {
+  const daScheda = testoAttributo(nodo, 'data-unita') || '';
+  if (eUnitaAPezzi(daScheda)) return unitaBreveDose(daScheda) || daScheda;
   const daMagazzino = opzioneMagazzino && opzioneMagazzino.getAttribute
     ? String(opzioneMagazzino.getAttribute('data-unita') || '').trim()
     : '';
-  return daMagazzino || testoAttributo(nodo, 'data-unita') || null;
+  return daMagazzino || daScheda || null;
 }
 
 export function leggiProdottiMiscelaDalForm() {
