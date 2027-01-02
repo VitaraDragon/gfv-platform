@@ -5592,63 +5592,54 @@
     { key: 'domenica', dow: 0 }
   ];
 
-  function formatIsoDateLocalInterview(d) {
-    var y = d.getFullYear();
-    var mo = String(d.getMonth() + 1);
-    if (mo.length < 2) mo = '0' + mo;
-    var da = String(d.getDate());
-    if (da.length < 2) da = '0' + da;
-    return y + '-' + mo + '-' + da;
+  function oggiIsoRomaInterview() {
+    var api = global.TonyAnnoDate;
+    if (api && typeof api.oggiIsoRoma === 'function') return api.oggiIsoRoma();
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Europe/Rome',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).format(new Date());
+  }
+
+  function addDaysIsoInterview(iso, giorni) {
+    var p = String(iso || '').split('-');
+    if (p.length !== 3) return '';
+    var d = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]) + Number(giorni || 0)));
+    return d.toISOString().slice(0, 10);
   }
 
   function isoDateFromWeekdayOffset(dow, allowToday) {
-    var d = new Date();
-    d.setHours(12, 0, 0, 0);
-    var today = d.getDay();
+    var oggi = oggiIsoRomaInterview();
+    var today = new Date(oggi + 'T12:00:00Z').getUTCDay();
     var diff = (dow - today + 7) % 7;
     if (diff === 0 && !allowToday) diff = 7;
-    d.setDate(d.getDate() + diff);
-    return formatIsoDateLocalInterview(d);
+    return addDaysIsoInterview(oggi, diff);
   }
 
   function extractLavoroInterviewDate(message) {
     var n = normalizeTonyText(message);
     if (!n) return null;
+    if (typeof global !== 'undefined') global.__tonyLavoroDataInesistente = false;
     for (var i = 0; i < LOV_INTERVIEW_WEEKDAYS_NORM.length; i++) {
       var entry = LOV_INTERVIEW_WEEKDAYS_NORM[i];
       if (n.indexOf(entry.key) >= 0) {
         return isoDateFromWeekdayOffset(entry.dow, /\boggi\b/.test(n));
       }
     }
-    if (/\boggi\b/.test(n)) {
-      var d0 = new Date();
-      d0.setHours(12, 0, 0, 0);
-      return formatIsoDateLocalInterview(d0);
+    var oggi = oggiIsoRomaInterview();
+    if (/\boggi\b/.test(n)) return oggi;
+    if (/\bdomani\b/.test(n)) return addDaysIsoInterview(oggi, 1);
+    if (/\bdopodomani\b/.test(n)) return addDaysIsoInterview(oggi, 2);
+    var api = global.TonyAnnoDate;
+    if (!api || typeof api.giornoDettoDaFrase !== 'function') return null;
+    if (typeof api.dataScrittaInesistente === 'function' && api.dataScrittaInesistente(n, oggi)) {
+      global.__tonyLavoroDataInesistente = true;
+      return null;
     }
-    if (/\bdomani\b/.test(n)) {
-      var d1 = new Date();
-      d1.setHours(12, 0, 0, 0);
-      d1.setDate(d1.getDate() + 1);
-      return formatIsoDateLocalInterview(d1);
-    }
-    if (/\bdopodomani\b/.test(n)) {
-      var d2 = new Date();
-      d2.setHours(12, 0, 0, 0);
-      d2.setDate(d2.getDate() + 2);
-      return formatIsoDateLocalInterview(d2);
-    }
-    var dayMatch = n.match(/\bil\s+(\d{1,2})\b/);
-    if (dayMatch) {
-      var dayNum = parseInt(dayMatch[1], 10);
-      if (dayNum >= 1 && dayNum <= 31) {
-        var now = new Date();
-        now.setHours(12, 0, 0, 0);
-        var candidate = new Date(now.getFullYear(), now.getMonth(), dayNum, 12, 0, 0, 0);
-        if (candidate <= now) candidate.setMonth(candidate.getMonth() + 1);
-        return formatIsoDateLocalInterview(candidate);
-      }
-    }
-    return null;
+    var detta = api.giornoDettoDaFrase(n, oggi, 'prossimo');
+    return detta || null;
   }
 
   function extractLavoroInterviewDuration(message) {
@@ -7227,7 +7218,10 @@
       var fid = order[i];
       if (requiredEmpty.indexOf(fid) >= 0) {
         if (fid === 'lavoro-nome') return 'Come vuoi chiamare questo lavoro?';
-        if (fid === 'lavoro-data-inizio') return 'Quando vuoi iniziare?';
+        if (fid === 'lavoro-data-inizio') {
+          if (window.__tonyLavoroDataInesistente) return 'Quel giorno non c’è. Dimmi quale giorno intendi.';
+          return 'Quando vuoi iniziare?';
+        }
         if (fid === 'lavoro-durata') return 'Per quanti giorni dura il lavoro?';
       }
     }

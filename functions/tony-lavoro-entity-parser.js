@@ -1,6 +1,7 @@
 "use strict";
 
 const { isTonyOperationalCreationIntent, normalizeItTony } = require("./tony-quick-replies");
+const { giornoDettoDaFrase, oggiIsoRoma } = require("./tony-anno-date");
 
 /**
  * Parser entity-first crea lavoro (Fase 3b).
@@ -62,31 +63,28 @@ function isTonyLavoroCreationIntent(message, ctx) {
   return false;
 }
 
+function addDaysIsoRoma(iso, giorni) {
+  const p = String(iso || "").split("-");
+  if (p.length !== 3) return "";
+  const d = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]) + Number(giorni || 0)));
+  return d.toISOString().slice(0, 10);
+}
+
 function resolveWeekdayDate(message) {
   const m = String(message || "");
+  const oggi = oggiIsoRoma();
   for (const entry of WEEKDAY_MAP) {
     if (entry.re.test(m)) {
-      const d = new Date();
-      d.setHours(12, 0, 0, 0);
-      const today = d.getDay();
+      const today = new Date(oggi + "T12:00:00Z").getUTCDay();
       let diff = (entry.dow - today + 7) % 7;
       if (diff === 0 && !/\boggi\b/i.test(m)) diff = 7;
-      d.setDate(d.getDate() + diff);
-      return formatIsoDateLocal(d);
+      return addDaysIsoRoma(oggi, diff);
     }
   }
-  if (/\boggi\b/i.test(m)) {
-    const d = new Date();
-    d.setHours(12, 0, 0, 0);
-    return formatIsoDateLocal(d);
-  }
-  if (/\bdomani\b/i.test(m)) {
-    const d = new Date();
-    d.setHours(12, 0, 0, 0);
-    d.setDate(d.getDate() + 1);
-    return formatIsoDateLocal(d);
-  }
-  return null;
+  if (/\boggi\b/i.test(m)) return oggi;
+  if (/\bdomani\b/i.test(m)) return addDaysIsoRoma(oggi, 1);
+  const detta = giornoDettoDaFrase(m, oggi, "prossimo");
+  return detta || null;
 }
 
 function extractDurationDays(message) {

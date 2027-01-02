@@ -5,7 +5,7 @@
  */
 
 import { chiaveGiornoOra, formattaGiornoBreve } from '../../services/ore-operai-logic.js';
-import { MESI_RE, giornoDaFrase, normalizzaDateFrase } from './tony-anno-date.js';
+import { MESI_RE, giornoDaFrase, giornoSenzaMese, normalizzaDateFrase } from './tony-anno-date.js';
 
 /**
  * Parole che non identificano un lavoro.
@@ -452,13 +452,16 @@ function tokenDataInIso(token, oggiIso) {
   if (t === 'oggi') return oggi;
   if (t === 'ieri') return isoPiuGiorni(oggi, -1);
   if (/altro\s+ieri/.test(t)) return isoPiuGiorni(oggi, -2);
+  const solo = t.match(/^(?:il|del)\s+(\d{1,2})$/);
+  if (solo) return giornoSenzaMese(solo[1], oggi, 'vicino');
   // La più vicina a oggi: «31/12» il 2 gennaio è appena passato, «15/10» il 9 ottobre è ancora da venire.
   return giornoDaFrase(t, oggi, 'vicino');
 }
 
 const RE_TOKEN_DATA = new RegExp(
   "\\baltro\\s+ieri\\b|\\bieri\\b|\\boggi\\b|\\b\\d{4}-\\d{2}-\\d{2}\\b|\\b\\d{1,2}\\/\\d{1,2}(?:\\/(?:\\d{4}|\\d{2}))?\\b|" +
-    "\\b\\d{1,2}\\s+(?:" + MESI_RE + ")(?:\\s+\\d{4})?\\b",
+    "\\b\\d{1,2}\\s+(?:" + MESI_RE + ")(?:\\s+\\d{4})?\\b|" +
+    "\\b(?:il|del)\\s+\\d{1,2}\\b(?!\\s*(?:\\/|[.\\-]|\\d|" + MESI_RE + "|giorn|ore|ora)\\b)",
   'g'
 );
 

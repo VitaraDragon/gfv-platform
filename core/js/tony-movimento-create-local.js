@@ -6,7 +6,7 @@
 
 import { isTonySaveConfirmText, isTonySaveDenyText } from './tony-form-save-local.js';
 import { carburanteMovimentoSearchFromDraft } from '../../modules/magazzino/lib/carburante-movimento.js';
-import { MESI_RE, giornoDaFrase } from './tony/tony-anno-date.js';
+import { MESI_RE, giornoDaFrase, giornoDettoDaFrase, oggiIsoRoma } from './tony/tony-anno-date.js';
 
 var FUEL_WORD_RE = /\b(gasolio|diesel|benzina|ad\s*blue|adblue|carburante)\b/i;
 
@@ -70,7 +70,12 @@ export function parseMovimentoDateFromText(text) {
     return it[3] + '-' + String(it[2]).padStart(2, '0') + '-' + String(it[1]).padStart(2, '0');
   }
   var detta = t.match(RE_SOLO_DATA) || (creazione ? t.match(RE_DATA_CON_PREPOSIZIONE) : null);
-  return detta ? giornoDaFrase(detta[1], todayIsoDateLocal()) || null : null;
+  if (detta) return giornoDaFrase(detta[1], oggiIsoRoma()) || null;
+  var solo = t.match(/\b(?:il|del)\s+(\d{1,2})\b(?!\s*(?:\/|[.\-]|\d|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|giorn|ore|ora|litri|kg)\b)/);
+  if (solo && (creazione || /^(?:(?:per|data|del|il|di)\s+)\d{1,2}\s*[.!]?$/.test(t) || /^il\s+\d{1,2}\s*[.!]?$/.test(t))) {
+    return giornoDettoDaFrase('il ' + solo[1], oggiIsoRoma(), 'passato') || null;
+  }
+  return null;
 }
 
 /**
