@@ -32,6 +32,7 @@ const MAX_TERRENI_METEO = 30;
 const OW_ONE_CALL_URL = "https://api.openweathermap.org/data/3.0/onecall";
 
 const { resolveTenantPlanId } = require("./tenant-plan");
+const { giornoSenzaMese, oggiIsoRoma } = require("./tony-anno-date");
 
 function normalizeCoordinate(raw) {
   if (!raw || typeof raw !== "object") return null;
@@ -1913,7 +1914,10 @@ function findPrevisioneEntry(previsioni, query, opts = {}) {
     if (query.weekday) {
       matches = matches.filter((p) => p.giornoSettimana === query.weekday);
     }
-    if (query.dayNum != null) {
+    if (query.dayNum != null && !query.weekday) {
+      const isoGiorno = giornoSenzaMese(query.dayNum, oggiIsoRoma(), "prossimo");
+      matches = isoGiorno ? matches.filter((p) => p.dt === isoGiorno) : [];
+    } else if (query.dayNum != null) {
       matches = matches.filter((p) => p.giornoMese === query.dayNum);
     }
     if (query.weekday && query.dayNum == null) {
@@ -2066,7 +2070,7 @@ function buildMeteoOperativoMultiDayReply(message, source, activityKind, opts = 
     const targetDt =
       snap.day.dt ||
       resolvePrevisioneDt(source, query) ||
-      previsioni.find((p) => p && p.giornoMese === dayNum)?.dt;
+      previsioni.find((p) => p && p.dt === giornoSenzaMese(dayNum, oggiIsoRoma(), "prossimo"))?.dt;
     const trattorePraticabile = resolveTrattorePraticabileForEval(
       { trattorePraticabile: opts.trattorePraticabile },
       opts.histCtx || {},

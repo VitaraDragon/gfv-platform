@@ -30,7 +30,15 @@ const CACHE_TTL_MS = 60 * 1000;
 /** @type {Map<string, { payload: object, expiresAt: number }>} */
 const manodoperaGiornoCache = new Map();
 
-const { MESI_NUM, MESI_RE, annoIntero, annoGiorno, normalizzaDateFrase } = require("./tony-anno-date");
+const {
+  MESI_NUM,
+  MESI_RE,
+  annoIntero,
+  annoGiorno,
+  giornoSenzaMese,
+  numeroGiornoSenzaMeseDaFrase,
+  normalizzaDateFrase,
+} = require("./tony-anno-date");
 
 const WEEKDAY_IT = Object.freeze({
   domenica: 0,
@@ -179,6 +187,11 @@ function parseGiornoRichiesto(message, now = new Date()) {
       const delta = (wd - todayWd + 7) % 7;
       return addDaysGiornoKey(oggi, delta);
     }
+  }
+  const giornoSolo = numeroGiornoSenzaMeseDaFrase(msg, oggi);
+  if (giornoSolo) {
+    const vicino = giornoSenzaMese(giornoSolo, oggi, "vicino");
+    if (vicino) return vicino;
   }
   return oggi;
 }

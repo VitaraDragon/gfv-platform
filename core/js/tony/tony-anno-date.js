@@ -217,11 +217,120 @@ export function normalizzaDateFrase(testo, oggi) {
   return s;
 }
 
+export function oggiIsoRoma(now) {
+  const d = now instanceof Date ? now : new Date();
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Rome",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(d);
+}
+
+function meseSposta(anno, mese, delta) {
+  let a = Number(anno);
+  let m = Number(mese) + Number(delta);
+  while (m > 12) {
+    m -= 12;
+    a += 1;
+  }
+  while (m < 1) {
+    m += 12;
+    a -= 1;
+  }
+  return { anno: a, mese: m };
+}
+
+/**
+ * Giorno detto senza mese («il 31»).
+ * Non costruisce mai una data inesistente: salta i mesi in cui quel giorno non c'è.
+ * @param {number|string} giorno
+ * @param {string} oggi YYYY-MM-DD
+ * @param {"prossimo"|"passato"|"vicino"} [modo]
+ *   prossimo = lavoro da programmare, prima data valida dopo oggi
+ *   passato = cose già fatte, ultima data valida fino a oggi incluso
+ *   vicino = la più vicina a oggi, prima o dopo
+ * @returns {string} YYYY-MM-DD oppure ""
+ */
+export function giornoSenzaMese(giorno, oggi, modo) {
+  const g = Number(giorno);
+  const oggiIso = String(oggi || "");
+  if (!Number.isInteger(g) || g < 1 || g > 31 || !/^\d{4}-\d{2}-\d{2}$/.test(oggiIso)) return "";
+  const giornoOggi = Number(oggiIso.slice(8, 10));
+  let anno = Number(oggiIso.slice(0, 4));
+  let mese = Number(oggiIso.slice(5, 7));
+  const esiste = (a, m) => g <= giorniNelMese(a, m);
+
+  if (modo === "prossimo") {
+    if (g > giornoOggi && esiste(anno, mese)) return componiIso(anno, mese, g);
+    for (let i = 0; i < 48; i += 1) {
+      ({ anno, mese } = meseSposta(anno, mese, 1));
+      if (esiste(anno, mese)) return componiIso(anno, mese, g);
+    }
+    return "";
+  }
+
+  if (modo === "vicino") {
+    const passato = giornoSenzaMese(g, oggiIso, "passato");
+    let futuro = "";
+    if (g >= giornoOggi && esiste(anno, mese)) futuro = componiIso(anno, mese, g);
+    if (!futuro) futuro = giornoSenzaMese(g, oggiIso, "prossimo");
+    if (!passato) return futuro;
+    if (!futuro) return passato;
+    const dPass = Math.abs(numeroGiorno(passato) - numeroGiorno(oggiIso));
+    const dFut = Math.abs(numeroGiorno(futuro) - numeroGiorno(oggiIso));
+    return dFut < dPass ? futuro : passato;
+  }
+
+  if (g <= giornoOggi && esiste(anno, mese)) return componiIso(anno, mese, g);
+  for (let i = 0; i < 48; i += 1) {
+    ({ anno, mese } = meseSposta(anno, mese, -1));
+    if (esiste(anno, mese)) return componiIso(anno, mese, g);
+  }
+  return "";
+}
+
+function fraseHaMeseODataNumerica(testo) {
+  const s = String(testo || "");
+  if (new RegExp("\\b\\d{1,2}\\s+(?:" + MESI_RE + ")\\b").test(s)) return true;
+  if (/\b\d{4}-\d{2}-\d{2}\b/.test(s)) return true;
+  if (/\b\d{1,2}[\/.\-]\d{1,2}(?:[\/.\-]\d{2,4})?\b/.test(s)) return true;
+  return false;
+}
+
+/**
+ * Numero del giorno detto senza mese. Non legge durate («per 3 giorni»), ore o quantità.
+ * @returns {number|null}
+ */
+export function numeroGiornoSenzaMeseDaFrase(testo, oggi) {
+  const s = normalizzaDateFrase(String(testo || "").toLowerCase(), oggi);
+  if (!s || fraseHaMeseODataNumerica(s)) return null;
+  if (/\b\d{1,2}\s+giorn/.test(s)) return null;
+  const m = s.match(/\b(?:il|del)\s+(\d{1,2})\b(?!\s*(?:ore|ora|h|litri|kg|quintali)\b)/);
+  if (!m) return null;
+  const g = Number(m[1]);
+  return g >= 1 && g <= 31 ? g : null;
+}
+
+function annoGiornoProssimo(giorno, mese, oggi) {
+  const g = Number(giorno);
+  const m = Number(mese);
+  let anno = Number(String(oggi || "").slice(0, 4));
+  for (let i = 0; i < 8; i += 1) {
+    if (g >= 1 && g <= giorniNelMese(anno, m)) {
+      const iso = componiIso(anno, m, g);
+      if (iso >= oggi) return anno;
+    }
+    anno += 1;
+  }
+  return Number(String(oggi || "").slice(0, 4));
+}
+
 /**
  * Primo giorno esplicito della frase («30 dicembre», «30/12», «30/12/26», «2026-12-30»).
  * @param {string} testo
  * @param {string} oggi YYYY-MM-DD
- * @param {"passato"|"vicino"} [modo]
+ * @param {"passato"|"vicino"|"prossimo"} [modo]
  * @returns {string} YYYY-MM-DD oppure "" se manca o non esiste
  */
 export function giornoDaFrase(testo, oggi, modo) {
@@ -239,6 +348,74 @@ export function giornoDaFrase(testo, oggi, modo) {
   else if (num) [g, m, a] = [Number(num[1]), Number(num[2]), annoIntero(num[3])];
   else return "";
   if (m < 1 || m > 12 || g < 1) return "";
-  if (!a) a = annoGiorno(g, m, oggi, modo);
+  if (!a) a = modo === "prossimo" ? annoGiornoProssimo(g, m, oggi) : annoGiorno(g, m, oggi, modo);
   return g <= giorniNelMese(a, m) ? componiIso(a, m, g) : "";
+}
+
+/** Data scritta con mese o barre, ma quel giorno non esiste («il 31 febbraio»). */
+export function dataScrittaInesistente(testo, oggi) {
+  const s = normalizzaDateFrase(String(testo || "").toLowerCase(), oggi);
+  if (!fraseHaMeseODataNumerica(s)) return false;
+  return !giornoDaFrase(s, oggi, "prossimo") && !giornoDaFrase(s, oggi);
+}
+
+/**
+ * Data detta: mese o anno scritti valgono sempre; altrimenti il solo numero del giorno.
+ * @returns {string}
+ */
+export function giornoDettoDaFrase(testo, oggi, modo) {
+  if (dataScrittaInesistente(testo, oggi)) return "";
+  const scritta = giornoDaFrase(testo, oggi, modo === "prossimo" ? "prossimo" : modo);
+  if (scritta) return scritta;
+  const g = numeroGiornoSenzaMeseDaFrase(testo, oggi);
+  return g ? giornoSenzaMese(g, oggi, modo || "passato") : "";
+}
+
+function giornoSenzaMeseVicinoA(giorno, riferimentoIso, direzione) {
+  const g = Number(giorno);
+  if (!Number.isInteger(g) || g < 1 || g > 31) return "";
+  let anno = Number(String(riferimentoIso || "").slice(0, 4));
+  let mese = Number(String(riferimentoIso || "").slice(5, 7));
+  for (let i = 0; i < 48; i += 1) {
+    if (g <= giorniNelMese(anno, mese)) {
+      const iso = componiIso(anno, mese, g);
+      if (direzione === "avanti" ? iso >= riferimentoIso : iso <= riferimentoIso) return iso;
+    }
+    ({ anno, mese } = meseSposta(anno, mese, direzione === "avanti" ? 1 : -1));
+  }
+  return "";
+}
+
+/**
+ * Intervallo con soli numeri di giorno («dal 28 al 3»). Non finisce mai prima di iniziare.
+ * @returns {{from:string,to:string}|null}
+ */
+export function intervalloGiorniSenzaMese(g1, g2, oggi, modo) {
+  const regola = modo || "passato";
+  let from = giornoSenzaMese(g1, oggi, regola);
+  let to = giornoSenzaMese(g2, oggi, regola);
+  if (!from || !to) return null;
+  if (from > to) {
+    if (regola === "prossimo") to = giornoSenzaMeseVicinoA(g2, from, "avanti");
+    else from = giornoSenzaMeseVicinoA(g1, to, "indietro");
+  }
+  if (!from || !to || from > to) return null;
+  return { from, to };
+}
+
+if (typeof globalThis !== "undefined") {
+  globalThis.TonyAnnoDate = {
+    MESI_NUM,
+    MESI_RE,
+    giorniNelMese,
+    componiIso,
+    giornoDaFrase,
+    giornoSenzaMese,
+    numeroGiornoSenzaMeseDaFrase,
+    giornoDettoDaFrase,
+    dataScrittaInesistente,
+    intervalloGiorniSenzaMese,
+    oggiIsoRoma,
+    normalizzaDateFrase,
+  };
 }
