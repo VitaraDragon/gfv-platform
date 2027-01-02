@@ -17,7 +17,16 @@
    "modalita": null,
    "ambiente": [],
    "esclusioni": [],
-   "dose_ha": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Applicare 50-100 unità per ettaro, a seconda della suscettibilità della coltura e della pressione della mosca dell’olivo nell’area da controllare.",
+     "min": 50,
+     "max": 100,
+     "unita": "erogatori/ha",
+     "condizione": null
+    }
+   ],
    "dose_hl": [],
    "carenza": [
     {
@@ -43,7 +52,7 @@
  ],
  "titolare": "SUTERRA EUROPE BIOCONTROL S.L.",
  "data_etichetta": "22/04/2022",
- "data_estrazione": "2026-12-23",
+ "data_estrazione": "2027-01-02",
  "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17999",
  "etichetta_id": "40821",
  "data_download": "2026-11-27"

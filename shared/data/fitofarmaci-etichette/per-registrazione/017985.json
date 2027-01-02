@@ -17,7 +17,16 @@
    "modalita": null,
    "ambiente": [],
    "esclusioni": [],
-   "dose_ha": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "10-50 trappole/ha",
+     "min": 10,
+     "max": 50,
+     "unita": "trappole/ha",
+     "condizione": null
+    }
+   ],
    "dose_hl": [],
    "carenza": [],
    "max_trattamenti": [
@@ -35,7 +44,7 @@
  ],
  "titolare": "PROBODELT S.L",
  "data_etichetta": "25/04/2022",
- "data_estrazione": "2026-12-23",
+ "data_estrazione": "2027-01-02",
  "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17985",
  "etichetta_id": "38626",
  "data_download": "2026-12-21"

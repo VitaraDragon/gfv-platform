@@ -1,0 +1,109 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016897",
+ "nome_prodotto": "KATOUN GOLD",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016897-00001",
+   "coltura": "USO NON AGRICOLO: Viali alberati di parchi e giardini pubblici, viali alberati di cimiteri, bordi stradali, strade e autostrade, sedi ferroviarie, aree rurali ed industriali, aree ed opere civili, vivai e colture ornamentali legnose (inclusa rosa)",
+   "colture": [
+    "giardini pubblici",
+    "bordi stradali",
+    "strade",
+    "autostrade",
+    "sedi ferroviarie",
+    "aree rurali",
+    "industriali",
+    "aree",
+    "opere civili",
+    "vivai",
+    "colture ornamentali legnose",
+    "viali alberati di parchi",
+    "viali alberati di cimiteri"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti annuali e dicotiledoni",
+   "epoca": "Durante il periodo vegetativo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose 22,5 L/ha",
+     "min": 22.5,
+     "max": 22.5,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero di applicazioni 4",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016897-00002",
+   "coltura": "USO NON AGRICOLO: Viali alberati di parchi e giardini pubblici, viali alberati di cimiteri, bordi stradali, strade e autostrade, sedi ferroviarie, aree rurali ed industriali, aree ed opere civili",
+   "colture": [
+    "giardini pubblici",
+    "bordi stradali",
+    "strade",
+    "autostrade",
+    "sedi ferroviarie",
+    "aree rurali",
+    "industriali",
+    "aree",
+    "opere civili",
+    "viali alberati di parchi",
+    "viali alberati di cimiteri"
+   ],
+   "gruppo": null,
+   "avversita": "Muschi",
+   "epoca": "Durante il periodo vegetativo",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Dose 18 L/ha",
+     "min": 18,
+     "max": 18,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Numero di applicazioni 2",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "CERTIS BELCHIM B.V.",
+ "data_etichetta": "13/04/2023",
+ "data_estrazione": "2027-01-02",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16897",
+ "etichetta_id": "40906",
+ "data_download": "2026-12-24"
+}

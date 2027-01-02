@@ -1,0 +1,1204 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "011418",
+ "nome_prodotto": "ROUNDUP® FLEX",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "011418-00001",
+   "coltura": "Agrumi",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Infestanti annuali entro i 20 cm di sviluppo",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo (ad es. Echinochloa spp., Digitaria sanguinalis, Setaria spp., Chenopodium spp., Amaranthus spp., Solanum spp.): 0,8 - 3 L/ha.",
+     "min": 0.8,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "011418-00002",
+   "coltura": "Agrumi",
+   "colture": [
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "Infestanti biennali",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali (ad es. Cirsium vulgare, Picris echioides, Malva spp.): 3 - 4 L/ha.",
+     "min": 3,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "011418-00003",
+   "coltura": "Pomacee: melo, pero",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Infestanti annuali entro i 20 cm di sviluppo",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo (ad es. Echinochloa spp., Digitaria sanguinalis, Setaria spp., Chenopodium spp., Amaranthus spp., Solanum spp.): 0,8 - 3 L/ha.",
+     "min": 0.8,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Pomacee: melo, pero (applicare il prodotto almeno 7 giorni prima della raccolta).",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011418-00004",
+   "coltura": "Pomacee: melo, pero",
+   "colture": [
+    "melo",
+    "pero"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "Infestanti biennali",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali (ad es. Cirsium vulgare, Picris echioides, Malva spp.): 3 - 4 L/ha.",
+     "min": 3,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Pomacee: melo, pero (applicare il prodotto almeno 7 giorni prima della raccolta).",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011418-00005",
+   "coltura": "Frutta a guscio: noce e nocciolo",
+   "colture": [
+    "noce",
+    "nocciolo"
+   ],
+   "gruppo": "frutta a guscio",
+   "avversita": "Infestanti annuali entro i 20 cm di sviluppo",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo (ad es. Echinochloa spp., Digitaria sanguinalis, Setaria spp., Chenopodium spp., Amaranthus spp., Solanum spp.): 0,8 - 3 L/ha.",
+     "min": 0.8,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": "noci"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011418-00006",
+   "coltura": "Frutta a guscio: noce e nocciolo",
+   "colture": [
+    "noce",
+    "nocciolo"
+   ],
+   "gruppo": "frutta a guscio",
+   "avversita": "Infestanti biennali",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali (ad es. Cirsium vulgare, Picris echioides, Malva spp.): 3 - 4 L/ha.",
+     "min": 3,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": "noci"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011418-00007",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti annuali entro i 20 cm di sviluppo",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo (ad es. Echinochloa spp., Digitaria sanguinalis, Setaria spp., Chenopodium spp., Amaranthus spp., Solanum spp.): 0,8 - 3 L/ha.",
+     "min": 0.8,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Vite (applicare il prodotto almeno 28 giorni prima della raccolta).",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011418-00008",
+   "coltura": "Vite",
+   "colture": [
+    "vite"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti biennali",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali (ad es. Cirsium vulgare, Picris echioides, Malva spp.): 3 - 4 L/ha.",
+     "min": 3,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Vite (applicare il prodotto almeno 28 giorni prima della raccolta).",
+     "giorni": 28,
+     "non_necessario": false,
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011418-00009",
+   "coltura": "Olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti annuali entro i 20 cm di sviluppo",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Olivo (olive da olio: ECCETTO LE OLIVE RACCOLTE DA TERRA nella preparazione delle piazzole, applicare il prodotto fino a 4 L/ha, almeno 7 giorni prima dell’inizio della raccolta).",
+     "min": 0.8,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Olivo (olive da olio: ECCETTO LE OLIVE RACCOLTE DA TERRA nella preparazione delle piazzole, applicare il prodotto fino a 4 L/ha, almeno 7 giorni prima dell’inizio della raccolta).",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "olive da olio"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti per il diserbo dell’olivo da olio sospendere le applicazioni 7 giorni prima della raccolta.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "olivo da olio"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011418-00010",
+   "coltura": "Olivo",
+   "colture": [
+    "olivo"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti biennali",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Olivo (olive da olio: ECCETTO LE OLIVE RACCOLTE DA TERRA nella preparazione delle piazzole, applicare il prodotto fino a 4 L/ha, almeno 7 giorni prima dell’inizio della raccolta).",
+     "min": 3,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Olivo (olive da olio: ECCETTO LE OLIVE RACCOLTE DA TERRA nella preparazione delle piazzole, applicare il prodotto fino a 4 L/ha, almeno 7 giorni prima dell’inizio della raccolta).",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "olive da olio"
+    },
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti per il diserbo dell’olivo da olio sospendere le applicazioni 7 giorni prima della raccolta.",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": "olivo da olio"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011418-00011",
+   "coltura": "Drupacee e mandorlo",
+   "colture": [
+    "mandorlo",
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Infestanti annuali entro i 20 cm di sviluppo",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo (ad es. Echinochloa spp., Digitaria sanguinalis, Setaria spp., Chenopodium spp., Amaranthus spp., Solanum spp.): 0,8 - 3 L/ha.",
+     "min": 0.8,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Drupacee e mandorlo (applicare il prodotto almeno 7 giorni prima della raccolta).",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": "drupacee"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "011418-00012",
+   "coltura": "Drupacee e mandorlo",
+   "colture": [
+    "mandorlo",
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "Infestanti biennali",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali (ad es. Cirsium vulgare, Picris echioides, Malva spp.): 3 - 4 L/ha.",
+     "min": 3,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Drupacee e mandorlo (applicare il prodotto almeno 7 giorni prima della raccolta).",
+     "giorni": 7,
+     "non_necessario": false,
+     "condizione": null
+    },
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": "drupacee"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "011418-00013",
+   "coltura": "Actinidia",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti annuali entro i 20 cm di sviluppo",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo (ad es. Echinochloa spp., Digitaria sanguinalis, Setaria spp., Chenopodium spp., Amaranthus spp., Solanum spp.): 0,8 - 3 L/ha.",
+     "min": 0.8,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": "kiwi"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011418-00014",
+   "coltura": "Actinidia",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti biennali",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali (ad es. Cirsium vulgare, Picris echioides, Malva spp.): 3 - 4 L/ha.",
+     "min": 3,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su frutteti, vite, kiwi, drupacee, agrumi e noci sospendere le applicazioni 21 giorni prima della raccolta.",
+     "giorni": 21,
+     "non_necessario": false,
+     "condizione": "kiwi"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011418-00015",
+   "coltura": "Vivai e semenzai di floreali, ornamentali, forestali e pioppo",
+   "colture": [
+    "vivai",
+    "semenzai di floreali",
+    "ornamentali",
+    "forestali",
+    "pioppo"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti annuali entro i 20 cm di sviluppo",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo (ad es. Echinochloa spp., Digitaria sanguinalis, Setaria spp., Chenopodium spp., Amaranthus spp., Solanum spp.): 0,8 - 3 L/ha.",
+     "min": 0.8,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011418-00016",
+   "coltura": "Vivai e semenzai di floreali, ornamentali, forestali e pioppo",
+   "colture": [
+    "vivai",
+    "semenzai di floreali",
+    "ornamentali",
+    "forestali",
+    "pioppo"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti biennali",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali (ad es. Cirsium vulgare, Picris echioides, Malva spp.): 3 - 4 L/ha.",
+     "min": 3,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011418-00017",
+   "coltura": "Ortaggi: pomodoro, melanzana, pisello, fagiolino, fava, carciofo",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "pisello",
+    "fagiolino",
+    "fava",
+    "carciofo"
+   ],
+   "gruppo": "ortaggi",
+   "avversita": "Infestanti annuali entro i 20 cm di sviluppo",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo (ad es. Echinochloa spp., Digitaria sanguinalis, Setaria spp., Chenopodium spp., Amaranthus spp., Solanum spp.): 0,8 - 3 L/ha.",
+     "min": 0.8,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su orticole, sospendere le applicazioni 30 giorni prima della raccolta di piselli, fagiolini e fave",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": "piselli, fagiolini e fave"
+    },
+    {
+     "pagina": 2,
+     "citazione": "e 60 giorni prima della raccolta di carciofi, pomodori e melanzane.",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": "carciofi, pomodori e melanzane"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011418-00018",
+   "coltura": "Ortaggi: pomodoro, melanzana, pisello, fagiolino, fava, carciofo",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "pisello",
+    "fagiolino",
+    "fava",
+    "carciofo"
+   ],
+   "gruppo": "ortaggi",
+   "avversita": "Infestanti biennali",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali (ad es. Cirsium vulgare, Picris echioides, Malva spp.): 3 - 4 L/ha.",
+     "min": 3,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 2,
+     "citazione": "Nei trattamenti su orticole, sospendere le applicazioni 30 giorni prima della raccolta di piselli, fagiolini e fave",
+     "giorni": 30,
+     "non_necessario": false,
+     "condizione": "piselli, fagiolini e fave"
+    },
+    {
+     "pagina": 2,
+     "citazione": "e 60 giorni prima della raccolta di carciofi, pomodori e melanzane.",
+     "giorni": 60,
+     "non_necessario": false,
+     "condizione": "carciofi, pomodori e melanzane"
+    }
+   ],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011418-00019",
+   "coltura": "Barbabietola da zucchero",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti annuali entro i 20 cm di sviluppo",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo (ad es. Echinochloa spp., Digitaria sanguinalis, Setaria spp., Chenopodium spp., Amaranthus spp., Solanum spp.): 0,8 - 3 L/ha.",
+     "min": 0.8,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011418-00020",
+   "coltura": "Barbabietola da zucchero",
+   "colture": [
+    "barbabietola da zucchero"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti biennali",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali (ad es. Cirsium vulgare, Picris echioides, Malva spp.): 3 - 4 L/ha.",
+     "min": 3,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011418-00021",
+   "coltura": "Rosa",
+   "colture": [
+    "rosa"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti annuali entro i 20 cm di sviluppo",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo (ad es. Echinochloa spp., Digitaria sanguinalis, Setaria spp., Chenopodium spp., Amaranthus spp., Solanum spp.): 0,8 - 3 L/ha.",
+     "min": 0.8,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011418-00022",
+   "coltura": "Rosa",
+   "colture": [
+    "rosa"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti biennali",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali (ad es. Cirsium vulgare, Picris echioides, Malva spp.): 3 - 4 L/ha.",
+     "min": 3,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011418-00023",
+   "coltura": "Riso",
+   "colture": [
+    "riso"
+   ],
+   "gruppo": null,
+   "avversita": "riso crodo",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Effettuare un solo intervento, quando l’altezza dell’infestante supera di almeno 15 cm l’altezza della coltura.",
+     "numero": 1,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011418-00024",
+   "coltura": "Asparago",
+   "colture": [
+    "asparago"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti annuali entro i 20 cm di sviluppo",
+   "epoca": "prima dell’emergenza dei turioni",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo (ad es. Echinochloa spp., Digitaria sanguinalis, Setaria spp., Chenopodium spp., Amaranthus spp., Solanum spp.): 0,8 - 3 L/ha.",
+     "min": 0.8,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011418-00025",
+   "coltura": "Asparago",
+   "colture": [
+    "asparago"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti biennali",
+   "epoca": "prima dell’emergenza dei turioni",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali (ad es. Cirsium vulgare, Picris echioides, Malva spp.): 3 - 4 L/ha.",
+     "min": 3,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011418-00026",
+   "coltura": "Terreni agrari in assenza della coltura",
+   "colture": [
+    "terreni agrari in assenza della coltura"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti annuali entro i 20 cm di sviluppo",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo (ad es. Echinochloa spp., Digitaria sanguinalis, Setaria spp., Chenopodium spp., Amaranthus spp., Solanum spp.): 0,8 - 3 L/ha.",
+     "min": 0.8,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011418-00027",
+   "coltura": "Terreni agrari in assenza della coltura",
+   "colture": [
+    "terreni agrari in assenza della coltura"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti biennali",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali (ad es. Cirsium vulgare, Picris echioides, Malva spp.): 3 - 4 L/ha.",
+     "min": 3,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011418-00028",
+   "coltura": "Set-aside e stoppie",
+   "colture": [
+    "set",
+    "stoppie",
+    "aside"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti annuali entro i 20 cm di sviluppo",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo (ad es. Echinochloa spp., Digitaria sanguinalis, Setaria spp., Chenopodium spp., Amaranthus spp., Solanum spp.): 0,8 - 3 L/ha.",
+     "min": 0.8,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Sulle stoppie può essere effettuato un solo trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": "Sulle stoppie"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011418-00029",
+   "coltura": "Set-aside e stoppie",
+   "colture": [
+    "set",
+    "stoppie",
+    "aside"
+   ],
+   "gruppo": null,
+   "avversita": "Infestanti biennali",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali (ad es. Cirsium vulgare, Picris echioides, Malva spp.): 3 - 4 L/ha.",
+     "min": 3,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Sulle stoppie può essere effettuato un solo trattamento per stagione.",
+     "numero": 1,
+     "periodo": "stagione",
+     "condizione": "Sulle stoppie"
+    }
+   ],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "011418-00030",
+   "coltura": "Prima o dopo la coltivazione di fragola, ortaggi, asparago, barbabietola da zucchero, cereali, soia, lino, senape, colza, girasole, cotone, prati, pascoli e vivai",
+   "colture": [
+    "prima",
+    "dopo la coltivazione di fragola",
+    "ortaggi",
+    "asparago",
+    "barbabietola da zucchero",
+    "soia",
+    "lino",
+    "senape",
+    "colza",
+    "girasole",
+    "cotone",
+    "prati",
+    "pascoli",
+    "vivai",
+    "frumento tenero",
+    "frumento duro",
+    "orzo",
+    "avena",
+    "segale",
+    "triticale",
+    "farro"
+   ],
+   "gruppo": "cereali",
+   "avversita": "Infestanti annuali entro i 20 cm di sviluppo",
+   "epoca": "prima della semina o del trapianto o dopo la coltivazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti annuali entro i 20 cm di sviluppo (ad es. Echinochloa spp., Digitaria sanguinalis, Setaria spp., Chenopodium spp., Amaranthus spp., Solanum spp.): 0,8 - 3 L/ha.",
+     "min": 0.8,
+     "max": 3,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "011418-00031",
+   "coltura": "Prima o dopo la coltivazione di fragola, ortaggi, asparago, barbabietola da zucchero, cereali, soia, lino, senape, colza, girasole, cotone, prati, pascoli e vivai",
+   "colture": [
+    "prima",
+    "dopo la coltivazione di fragola",
+    "ortaggi",
+    "asparago",
+    "barbabietola da zucchero",
+    "soia",
+    "lino",
+    "senape",
+    "colza",
+    "girasole",
+    "cotone",
+    "prati",
+    "pascoli",
+    "vivai",
+    "frumento tenero",
+    "frumento duro",
+    "orzo",
+    "avena",
+    "segale",
+    "triticale",
+    "farro"
+   ],
+   "gruppo": "cereali",
+   "avversita": "Infestanti biennali",
+   "epoca": "prima della semina o del trapianto o dopo la coltivazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "Infestanti biennali (ad es. Cirsium vulgare, Picris echioides, Malva spp.): 3 - 4 L/ha.",
+     "min": 3,
+     "max": 4,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  }
+ ],
+ "titolare": "BAYER CROPSCIENCE S.R.L.",
+ "data_etichetta": "26/10/2026",
+ "data_estrazione": "2027-01-02",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 11418",
+ "etichetta_id": "47310",
+ "data_download": "2026-12-26"
+}

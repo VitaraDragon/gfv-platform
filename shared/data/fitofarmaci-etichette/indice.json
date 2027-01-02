@@ -7,6 +7,10 @@
    "nome_prodotto": "THIOPRON"
   },
   {
+   "numero_registrazione": "000298",
+   "nome_prodotto": "CUPRIN"
+  },
+  {
    "numero_registrazione": "001155",
    "nome_prodotto": "CHEMOL 90 EL"
   },
@@ -339,6 +343,10 @@
    "nome_prodotto": "AMISTAR"
   },
   {
+   "numero_registrazione": "010139",
+   "nome_prodotto": "Pykos"
+  },
+  {
    "numero_registrazione": "010142",
    "nome_prodotto": "VERNOIL"
   },
@@ -519,6 +527,10 @@
    "nome_prodotto": "OVIPRON TOP"
   },
   {
+   "numero_registrazione": "011418",
+   "nome_prodotto": "ROUNDUP® FLEX"
+  },
+  {
    "numero_registrazione": "011497",
    "nome_prodotto": "Crittovit WG"
   },
@@ -635,6 +647,10 @@
    "nome_prodotto": "POLTIGLIA DISPERSS"
   },
   {
+   "numero_registrazione": "012117",
+   "nome_prodotto": "ENIFUL"
+  },
+  {
    "numero_registrazione": "012170",
    "nome_prodotto": "HELIOCUIVRE"
   },
@@ -669,6 +685,10 @@
   {
    "numero_registrazione": "012453",
    "nome_prodotto": "MILDICUT"
+  },
+  {
+   "numero_registrazione": "012461",
+   "nome_prodotto": "FINALSAN ERBICIDA PROFESSIONAL"
   },
   {
    "numero_registrazione": "012489",
@@ -1939,6 +1959,10 @@
    "nome_prodotto": "TOPAS COMBI LIQUIDO"
   },
   {
+   "numero_registrazione": "016130",
+   "nome_prodotto": "PAPYRUS"
+  },
+  {
    "numero_registrazione": "016161",
    "nome_prodotto": "CENTURY® SL"
   },
@@ -2279,6 +2303,10 @@
    "nome_prodotto": "CUPROBEL TRI"
   },
   {
+   "numero_registrazione": "016785",
+   "nome_prodotto": "GOLDWIND"
+  },
+  {
    "numero_registrazione": "016787",
    "nome_prodotto": "CLINIC ST"
   },
@@ -2369,6 +2397,14 @@
   {
    "numero_registrazione": "016895",
    "nome_prodotto": "ZORVEC ENICADE"
+  },
+  {
+   "numero_registrazione": "016896",
+   "nome_prodotto": "ZORVEC ZELAVIN"
+  },
+  {
+   "numero_registrazione": "016897",
+   "nome_prodotto": "KATOUN GOLD"
   },
   {
    "numero_registrazione": "016902",
@@ -2737,6 +2773,10 @@
   {
    "numero_registrazione": "017461",
    "nome_prodotto": "ORONDIS"
+  },
+  {
+   "numero_registrazione": "017462",
+   "nome_prodotto": "ORONDIS VEG"
   },
   {
    "numero_registrazione": "017465",
@@ -3159,6 +3199,10 @@
    "nome_prodotto": "MIKONOS"
   },
   {
+   "numero_registrazione": "018002",
+   "nome_prodotto": "Vitanica TC Protect"
+  },
+  {
    "numero_registrazione": "018009",
    "nome_prodotto": "PORTENTO®"
   },
@@ -3459,6 +3503,10 @@
    "nome_prodotto": "ACME"
   },
   {
+   "numero_registrazione": "018543",
+   "nome_prodotto": "DIFESTAR"
+  },
+  {
    "numero_registrazione": "018552",
    "nome_prodotto": "DIVIN"
   },
@@ -3515,6 +3563,14 @@
    "nome_prodotto": "BOING"
   },
   {
+   "numero_registrazione": "018695",
+   "nome_prodotto": "DELMUR TRAP"
+  },
+  {
+   "numero_registrazione": "018700",
+   "nome_prodotto": "FIBONSAD"
+  },
+  {
    "numero_registrazione": "018703",
    "nome_prodotto": "TECORLA"
   },
@@ -3523,8 +3579,16 @@
    "nome_prodotto": "MACHO EVO"
   },
   {
+   "numero_registrazione": "018719",
+   "nome_prodotto": "SUMITRAP®"
+  },
+  {
    "numero_registrazione": "018727",
    "nome_prodotto": "AGER-BI CONTROL TOBACCO"
+  },
+  {
+   "numero_registrazione": "018728",
+   "nome_prodotto": "AGER-BI UNIVERSAL"
   },
   {
    "numero_registrazione": "018734",
@@ -3577,6 +3641,14 @@
   {
    "numero_registrazione": "018818",
    "nome_prodotto": "ALLURION"
+  },
+  {
+   "numero_registrazione": "018827",
+   "nome_prodotto": "KUNKOP 480 SC"
+  },
+  {
+   "numero_registrazione": "018830",
+   "nome_prodotto": "DIOZINOS 700 WG"
   },
   {
    "numero_registrazione": "018837",

@@ -1,0 +1,347 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "012461",
+ "nome_prodotto": "FINALSAN ERBICIDA PROFESSIONAL",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "012461-00001",
+   "coltura": "USO NON AGRICOLO: viali alberati, sentieri, parchi e giardini pubblici, bordi stradali, aree industriali, aree ed opere civili",
+   "colture": [
+    "viali alberati",
+    "parchi",
+    "giardini pubblici",
+    "bordi stradali",
+    "aree industriali",
+    "aree",
+    "opere civili",
+    "viali sentieri"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti annuali e perenni, mono e dicotiledoni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "corrispondenti a 170 L di prodotto/ha",
+     "min": 170,
+     "max": 170,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare il prodotto alla dose di 20 L/hl d’acqua",
+     "min": 20,
+     "max": 20,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino a un massimo di 8 applicazioni/anno",
+     "numero": 8,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Ripetere eventualmente i trattamenti a distanza di 3-4 settimane",
+     "min": 21,
+     "max": 28,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012461-00002",
+   "coltura": "USO NON AGRICOLO: lastricati, pavimentazioni in pietra o cemento e superfici impermeabili in aree industriali, aree ed opere civili",
+   "colture": [
+    "aree",
+    "opere civili",
+    "lastricati",
+    "pavimentazioni in pietra",
+    "pavimentazioni cemento",
+    "superfici impermeabili in aree industriali"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti annuali e perenni, mono e dicotiledoni, muschi ed alghe",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "corrispondenti a 170 L di prodotto/ha",
+     "min": 170,
+     "max": 170,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "alla dose di 20 L/hl d’acqua",
+     "min": 20,
+     "max": 20,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino a un massimo di 8 applicazioni/anno",
+     "numero": 8,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Ripetere eventualmente i trattamenti a distanza di 3-4 settimane",
+     "min": 21,
+     "max": 28,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012461-00003",
+   "coltura": "colture floreali ed ornamentali legnose e non (siepi, bordure, aiuole)",
+   "colture": [
+    "floreali",
+    "ornamentali legnose",
+    "non"
+   ],
+   "gruppo": null,
+   "avversita": "infestanti annuali e perenni mono e dicotiledoni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "corrispondenti a 170 L di prodotto/ha",
+     "min": 170,
+     "max": 170,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare il prodotto alla dose di 20 L/hl d’acqua",
+     "min": 20,
+     "max": 20,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino a un massimo di 4 applicazioni/anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Ripetere eventualmente i trattamenti a distanza di 3-4 settimane",
+     "min": 21,
+     "max": 28,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012461-00004",
+   "coltura": "pomacee, drupacee, bacche e piccola frutta, agrumi, vite, colture orticole",
+   "colture": [
+    "bacche",
+    "piccola frutta",
+    "vite",
+    "colture orticole",
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo",
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino",
+    "arancio",
+    "arancio amaro",
+    "limone",
+    "mandarino",
+    "clementino",
+    "pompelmo",
+    "bergamotto",
+    "cedro",
+    "chinotto",
+    "limetta",
+    "tangerino",
+    "tangelo",
+    "mapo",
+    "pomelo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "infestanti annuali e perenni mono e dicotiledoni",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "corrispondenti a 170 L di prodotto/ha",
+     "min": 170,
+     "max": 170,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare il prodotto alla dose di 20 L/hl d’acqua",
+     "min": 20,
+     "max": 20,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino a un massimo di 4 applicazioni/anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Ripetere eventualmente i trattamenti a distanza di 3-4 settimane",
+     "min": 21,
+     "max": 28,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "012461-00005",
+   "coltura": "USO NON AGRICOLO: viali alberati, sentieri, parchi e giardini pubblici, aree industriali, aree ed opere civili",
+   "colture": [
+    "viali alberati",
+    "parchi",
+    "giardini pubblici",
+    "aree industriali",
+    "aree",
+    "opere civili",
+    "viali sentieri"
+   ],
+   "gruppo": null,
+   "avversita": "alghe e muschi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "corrispondenti a 170 L di prodotto/ha",
+     "min": 170,
+     "max": 170,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "impiegare il prodotto alla dose di 20 L/hl d’acqua",
+     "min": 20,
+     "max": 20,
+     "unita": "l/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "fino a un massimo di 4 applicazioni/anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Ripetere eventualmente i trattamenti a distanza di 3-4 settimane",
+     "min": 21,
+     "max": 28,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "012461-00006",
+   "coltura": "tappeti erbosi e prati in genere",
+   "colture": [
+    "tappeti erbosi",
+    "prati in genere"
+   ],
+   "gruppo": null,
+   "avversita": "alghe e muschi",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "W. NEUDORFF GMBH KG",
+ "data_etichetta": "10/04/2023",
+ "data_estrazione": "2027-01-02",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 12461",
+ "etichetta_id": "40665",
+ "data_download": "2026-12-26"
+}
