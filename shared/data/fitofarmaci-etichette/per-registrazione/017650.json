@@ -1,0 +1,121 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017650",
+ "nome_prodotto": "IRONMAX PRO",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017650-00001",
+   "coltura": "Tutte le colture in pieno campo e serra (colture destinate al consumo umano)",
+   "colture": [
+    "tutte le colture",
+    "colture destinate al consumo umano"
+   ],
+   "gruppo": null,
+   "avversita": "Lumache e limacce",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "7 kg/ha",
+     "min": 7,
+     "max": 7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3 giorni",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "4 all’anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo fra le applicazioni: 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017650-00002",
+   "coltura": "Tutte le colture in pieno campo e serra (colture non destinate al consumo)",
+   "colture": [
+    "tutte le colture",
+    "colture non destinate al consumo"
+   ],
+   "gruppo": null,
+   "avversita": "Lumache e limacce",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "7 kg/ha",
+     "min": 7,
+     "max": 7,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "PHI -",
+     "giorni": null,
+     "non_necessario": true,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "4 all’anno",
+     "numero": 4,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "intervallo fra le applicazioni: 14 giorni",
+     "min": 14,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "DE SANGOSSE SAS",
+ "data_etichetta": "21/01/2022",
+ "data_estrazione": "2027-01-02",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17650",
+ "etichetta_id": "38414",
+ "data_download": "2026-12-24"
+}

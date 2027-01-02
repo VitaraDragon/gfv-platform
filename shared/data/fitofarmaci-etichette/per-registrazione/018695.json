@@ -1,0 +1,326 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018695",
+ "nome_prodotto": "DELMUR TRAP",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018695-00001",
+   "coltura": "AGRUMI (pompelmo, arancio, limone, lime, mandarino)",
+   "colture": [
+    "pompelmo",
+    "arancio",
+    "limone",
+    "limetta",
+    "mandarino"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "mosca mediterranea della frutta (Ceratitis capitata)",
+   "epoca": "quando le trappole di controllo catturano 1 adulto/trappola/giorno, oppure 30-40 giorni prima dell'inizio del cambiamento del colore dei frutti, oppure 50 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018695-00002",
+   "coltura": "AGRUMI (pompelmo, arancio, limone, lime, mandarino)",
+   "colture": [
+    "pompelmo",
+    "arancio",
+    "limone",
+    "limetta",
+    "mandarino"
+   ],
+   "gruppo": "agrumi",
+   "avversita": "mosca orientale della frutta (Bactrocera dorsalis)",
+   "epoca": "quando le trappole di controllo catturano 1 adulto/trappola/giorno, oppure 30-40 giorni prima dell'inizio del cambiamento del colore dei frutti, oppure 50 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018695-00003",
+   "coltura": "DRUPACEE (pesco, nettarino, albicocco, susino, ciliegio)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "susino",
+    "ciliegio"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "mosca mediterranea della frutta (Ceratitis capitata)",
+   "epoca": "quando le trappole di controllo catturano 1 adulto/trappola/giorno, oppure 30-40 giorni prima dell'inizio del cambiamento del colore dei frutti, oppure 50 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018695-00004",
+   "coltura": "DRUPACEE (pesco, nettarino, albicocco, susino, ciliegio)",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "susino",
+    "ciliegio"
+   ],
+   "gruppo": "drupacee",
+   "avversita": "mosca orientale della frutta (Bactrocera dorsalis)",
+   "epoca": "quando le trappole di controllo catturano 1 adulto/trappola/giorno, oppure 30-40 giorni prima dell'inizio del cambiamento del colore dei frutti, oppure 50 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018695-00005",
+   "coltura": "POMACEE (melo, pero, cotogno, nespolo del Giappone)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "mosca mediterranea della frutta (Ceratitis capitata)",
+   "epoca": "quando le trappole di controllo catturano 1 adulto/trappola/giorno, oppure 30-40 giorni prima dell'inizio del cambiamento del colore dei frutti, oppure 50 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018695-00006",
+   "coltura": "POMACEE (melo, pero, cotogno, nespolo del Giappone)",
+   "colture": [
+    "melo",
+    "pero",
+    "cotogno",
+    "nespolo"
+   ],
+   "gruppo": "pomacee",
+   "avversita": "mosca orientale della frutta (Bactrocera dorsalis)",
+   "epoca": "quando le trappole di controllo catturano 1 adulto/trappola/giorno, oppure 30-40 giorni prima dell'inizio del cambiamento del colore dei frutti, oppure 50 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018695-00007",
+   "coltura": "KIWI",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "mosca mediterranea della frutta (Ceratitis capitata)",
+   "epoca": "quando le trappole di controllo catturano 1 adulto/trappola/giorno, oppure 30-40 giorni prima dell'inizio del cambiamento del colore dei frutti, oppure 50 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018695-00008",
+   "coltura": "KIWI",
+   "colture": [
+    "actinidia"
+   ],
+   "gruppo": null,
+   "avversita": "mosca orientale della frutta (Bactrocera dorsalis)",
+   "epoca": "quando le trappole di controllo catturano 1 adulto/trappola/giorno, oppure 30-40 giorni prima dell'inizio del cambiamento del colore dei frutti, oppure 50 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018695-00009",
+   "coltura": "ALBERI DA FRUTTO TROPICALI (mango, papaia, frutto della passione)",
+   "colture": [
+    "mango",
+    "frutto della passione",
+    "papaia"
+   ],
+   "gruppo": null,
+   "avversita": "mosca mediterranea della frutta (Ceratitis capitata)",
+   "epoca": "quando le trappole di controllo catturano 1 adulto/trappola/giorno, oppure 30-40 giorni prima dell'inizio del cambiamento del colore dei frutti, oppure 50 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018695-00010",
+   "coltura": "ALBERI DA FRUTTO TROPICALI (mango, papaia, frutto della passione)",
+   "colture": [
+    "mango",
+    "frutto della passione",
+    "papaia"
+   ],
+   "gruppo": null,
+   "avversita": "mosca orientale della frutta (Bactrocera dorsalis)",
+   "epoca": "quando le trappole di controllo catturano 1 adulto/trappola/giorno, oppure 30-40 giorni prima dell'inizio del cambiamento del colore dei frutti, oppure 50 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018695-00011",
+   "coltura": "caco",
+   "colture": [
+    "kaki"
+   ],
+   "gruppo": null,
+   "avversita": "mosca mediterranea della frutta (Ceratitis capitata)",
+   "epoca": "quando le trappole di controllo catturano 1 adulto/trappola/giorno, oppure 30-40 giorni prima dell'inizio del cambiamento del colore dei frutti, oppure 50 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018695-00012",
+   "coltura": "mandorlo",
+   "colture": [
+    "mandorlo"
+   ],
+   "gruppo": null,
+   "avversita": "mosca mediterranea della frutta (Ceratitis capitata)",
+   "epoca": "quando le trappole di controllo catturano 1 adulto/trappola/giorno, oppure 30-40 giorni prima dell'inizio del cambiamento del colore dei frutti, oppure 50 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018695-00013",
+   "coltura": "noce",
+   "colture": [
+    "noce"
+   ],
+   "gruppo": null,
+   "avversita": "mosca mediterranea della frutta (Ceratitis capitata)",
+   "epoca": "quando le trappole di controllo catturano 1 adulto/trappola/giorno, oppure 30-40 giorni prima dell'inizio del cambiamento del colore dei frutti, oppure 50 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018695-00014",
+   "coltura": "fico",
+   "colture": [
+    "fico"
+   ],
+   "gruppo": null,
+   "avversita": "mosca mediterranea della frutta (Ceratitis capitata)",
+   "epoca": "quando le trappole di controllo catturano 1 adulto/trappola/giorno, oppure 30-40 giorni prima dell'inizio del cambiamento del colore dei frutti, oppure 50 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "018695-00015",
+   "coltura": "fico d’india",
+   "colture": [
+    "fico d india"
+   ],
+   "gruppo": null,
+   "avversita": "mosca mediterranea della frutta (Ceratitis capitata)",
+   "epoca": "quando le trappole di controllo catturano 1 adulto/trappola/giorno, oppure 30-40 giorni prima dell'inizio del cambiamento del colore dei frutti, oppure 50 giorni prima della raccolta",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "RAINBOW AGROSCIENCES EUROPE S.A.U.",
+ "data_etichetta": "09/11/2026",
+ "data_estrazione": "2027-01-02",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18695",
+ "etichetta_id": "47434",
+ "data_download": "2026-12-24"
+}

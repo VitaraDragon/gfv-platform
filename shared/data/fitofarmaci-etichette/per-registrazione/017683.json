@@ -1,0 +1,430 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017683",
+ "nome_prodotto": "MALLEN",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017683-00001",
+   "coltura": "Frumento (tenero e duro), farro, spelta e triticale",
+   "colture": [
+    "frumento",
+    "farro",
+    "spelta",
+    "triticale"
+   ],
+   "gruppo": null,
+   "avversita": "Fusariosi della spiga (Fusarium spp.)",
+   "epoca": "dall’inizio della fioritura (BBCH61) fino alla maturazione lattea (BBCH77)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "5 kg/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "con un massimo di due applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo minimo di 7 giorni tra le due applicazioni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017683-00002",
+   "coltura": "Frumento (tenero e duro), farro, spelta e triticale",
+   "colture": [
+    "frumento",
+    "farro",
+    "spelta",
+    "triticale"
+   ],
+   "gruppo": null,
+   "avversita": "Septoriosi (septoria tritici), Ruggine (Puccinia recondita, (Puccinia striiformis)",
+   "epoca": "dalla fine dell’accestimento (BBCH29) fino alla fine della fioritura (BBCH69)",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "5 kg/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "con un massimo di due applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo minimo di 7 giorni tra le due applicazioni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017683-00003",
+   "coltura": "Grano saraceno, amaranto, quinoa, chia",
+   "colture": [
+    "grano saraceno",
+    "grano amaranto",
+    "grano quinoa",
+    "grano chia"
+   ],
+   "gruppo": null,
+   "avversita": "Fusariosi (Fusarium spp.)",
+   "epoca": "dalla fase di fioritura (BBCH61) fino a BBCH77",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "5 kg/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "con un massimo di due applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo minimo di 7 giorni tra le due applicazioni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017683-00004",
+   "coltura": "Sorgo, miglio",
+   "colture": [
+    "sorgo",
+    "miglio"
+   ],
+   "gruppo": null,
+   "avversita": "Fusariosi (Fusarium spp.)",
+   "epoca": "dalla fase di fioritura (BBCH61) fino a BBCH77",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "5 kg/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "con un massimo di due applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo minimo di 7 giorni tra le due applicazioni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017683-00005",
+   "coltura": "Mais dolce",
+   "colture": [
+    "mais dolce"
+   ],
+   "gruppo": null,
+   "avversita": "Fusariosi (Fusarium spp.)",
+   "epoca": "dalla fase di fioritura (BBCH61) fino a BBCH77",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "5 kg/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "con un massimo di due applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo minimo di 7 giorni tra le due applicazioni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017683-00006",
+   "coltura": "Erbe aromatiche",
+   "colture": [
+    "erbe aromatiche"
+   ],
+   "gruppo": null,
+   "avversita": "Fusariosi (Fusarium spp.)",
+   "epoca": "dalla fase di fioritura (BBCH61) fino a BBCH77",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "5 kg/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "con un massimo di due applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo minimo di 7 giorni tra le due applicazioni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017683-00007",
+   "coltura": "Arachidi, sesamo, senape, lino, canapa",
+   "colture": [
+    "arachide",
+    "sesamo",
+    "senape",
+    "lino",
+    "canapa"
+   ],
+   "gruppo": null,
+   "avversita": "Fusariosi (Fusarium spp.)",
+   "epoca": "dalla fase di fioritura (BBCH61) fino a BBCH77",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "5 kg/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "con un massimo di due applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo minimo di 7 giorni tra le due applicazioni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017683-00008",
+   "coltura": "Lenticchie, ceci, fave",
+   "colture": [
+    "lenticchia",
+    "cece",
+    "fava"
+   ],
+   "gruppo": null,
+   "avversita": "Fusariosi (Fusarium spp.)",
+   "epoca": "dalla fase di fioritura (BBCH61) fino a BBCH77",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "5 kg/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "con un massimo di due applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo minimo di 7 giorni tra le due applicazioni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017683-00009",
+   "coltura": "Leguminose da foraggio secco (pisello, cece, lupino, lenticchie)",
+   "colture": [
+    "pisello",
+    "cece",
+    "lupino",
+    "lenticchia"
+   ],
+   "gruppo": null,
+   "avversita": "Fusariosi (Fusarium spp.)",
+   "epoca": "dalla fase di fioritura (BBCH61) fino a BBCH77",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "5 kg/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "con un massimo di due applicazioni per anno",
+     "numero": 2,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "un intervallo minimo di 7 giorni tra le due applicazioni",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "CERTIS BELCHIM B.V.",
+ "data_etichetta": "20/07/2026",
+ "data_estrazione": "2027-01-02",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17683",
+ "etichetta_id": "46453",
+ "data_download": "2026-12-26"
+}

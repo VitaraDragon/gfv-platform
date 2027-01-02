@@ -1,0 +1,1227 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018477",
+ "nome_prodotto": "PROBLAD",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018477-00001",
+   "coltura": "Vite da vino e da tavola",
+   "colture": [
+    "vite da vino",
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite",
+   "epoca": "dall’inizio della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Vite da vino e da tavola | Botrite | 3,2",
+     "min": 3.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "6 (7 giorni)",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018477-00002",
+   "coltura": "Vite da vino e da tavola",
+   "colture": [
+    "vite da vino",
+    "vite da tavola"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "dall’inizio della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Vite da vino e da tavola | Oidio | 2",
+     "min": 2,
+     "max": 2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "6 (7 giorni)",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018477-00003",
+   "coltura": "Pesco, nettarino, albicocco, ciliegio e susino",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": null,
+   "avversita": "Monilia",
+   "epoca": "dall’inizio della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Pesco, nettarino, albicocco, ciliegio e susino | Monilia | 2-3,2",
+     "min": 2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3 (7 giorni)",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018477-00004",
+   "coltura": "Pesco, nettarino, albicocco, ciliegio e susino",
+   "colture": [
+    "pesco",
+    "nettarina",
+    "albicocco",
+    "ciliegio",
+    "susino"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "dall’inizio della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Pesco, nettarino, albicocco, ciliegio e susino | Oidio | 2-3,2",
+     "min": 2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "6 (7 giorni)",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018477-00005",
+   "coltura": "Fragola (pieno campo, tunnel e serra)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Fragola | Botrite | 3,2",
+     "min": 3.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "6 (8 giorni)",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "8 giorni",
+     "min": 8,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018477-00006",
+   "coltura": "Fragola (pieno campo, tunnel e serra)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Fragola | Oidio | 2-3,2",
+     "min": 2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "6 (8 giorni)",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "8 giorni",
+     "min": 8,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018477-00007",
+   "coltura": "Frutti di piante arbustive, altra piccola frutta e bacche (pieno campo, tunnel e serra)",
+   "colture": [
+    "frutti di piante arbustive",
+    "altra piccola frutta",
+    "bacche"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite",
+   "epoca": "dallo sviluppo delle infiorescenze",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Frutti di piante arbustive | Botrite | 3,2",
+     "min": 3.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "6 (7 giorni)",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018477-00008",
+   "coltura": "Frutti di piante arbustive, altra piccola frutta e bacche (pieno campo, tunnel e serra)",
+   "colture": [
+    "frutti di piante arbustive",
+    "altra piccola frutta",
+    "bacche"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "dallo sviluppo delle infiorescenze",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Frutti di piante arbustive | Oidio | 2-3,2",
+     "min": 2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "6 (7 giorni)",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018477-00009",
+   "coltura": "Pomodoro, melanzana e peperone (pieno campo, tunnel e serra)",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro, melanzana e peperone | Botrite | 3,2",
+     "min": 3.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "6* (7 giorni)",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "*in caso di applicazioni fuori-suolo è possibile effettuare un massimo di 12 applicazioni all’anno.",
+     "numero": 12,
+     "periodo": "anno",
+     "condizione": "applicazioni fuori-suolo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018477-00010",
+   "coltura": "Pomodoro, melanzana e peperone (pieno campo, tunnel e serra)",
+   "colture": [
+    "pomodoro",
+    "melanzana",
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Pomodoro, melanzana e peperone | Oidio | 2-3,2",
+     "min": 2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "6* (7 giorni)",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "*in caso di applicazioni fuori-suolo è possibile effettuare un massimo di 12 applicazioni all’anno.",
+     "numero": 12,
+     "periodo": "anno",
+     "condizione": "applicazioni fuori-suolo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018477-00011",
+   "coltura": "Riso",
+   "colture": [
+    "riso"
+   ],
+   "gruppo": null,
+   "avversita": "Brusone del riso",
+   "epoca": "dall’inizio dello stadio di botticella",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Riso | Brusone del riso | 2-3,2",
+     "min": 2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "2 (14 giorni)",
+     "numero": 2,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "14 giorni",
+     "min": 14,
+     "max": 14,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018477-00012",
+   "coltura": "Nocciolo, castagno, mandorlo, noce e pistacchio",
+   "colture": [
+    "nocciolo",
+    "castagno",
+    "mandorlo",
+    "noce",
+    "pistacchio"
+   ],
+   "gruppo": null,
+   "avversita": "Monilia",
+   "epoca": "dall’inizio della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Nocciolo, castagno, mandorlo, noce e pistacchio | Monilia, oidio | 2-3,2",
+     "min": 2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3 (7 giorni)",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018477-00013",
+   "coltura": "Nocciolo, castagno, mandorlo, noce e pistacchio",
+   "colture": [
+    "nocciolo",
+    "castagno",
+    "mandorlo",
+    "noce",
+    "pistacchio"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "dall’inizio della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Nocciolo, castagno, mandorlo, noce e pistacchio | Monilia, oidio | 2-3,2",
+     "min": 2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3 (7 giorni)",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018477-00014",
+   "coltura": "Papaia, mango, avocado, fico e melograno",
+   "colture": [
+    "mango",
+    "avocado",
+    "fico",
+    "melograno",
+    "papaia"
+   ],
+   "gruppo": null,
+   "avversita": "Monilia",
+   "epoca": "dall’inizio della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Papaia, mango, avocado, fico e melograno | Monilia, oidio | 2-3,2",
+     "min": 2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3 (7 giorni)",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018477-00015",
+   "coltura": "Papaia, mango, avocado, fico e melograno",
+   "colture": [
+    "mango",
+    "avocado",
+    "fico",
+    "melograno",
+    "papaia"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": "dall’inizio della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Papaia, mango, avocado, fico e melograno | Monilia, oidio | 2-3,2",
+     "min": 2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3 (7 giorni)",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018477-00016",
+   "coltura": "Papaia, mango, avocado, fico e melograno",
+   "colture": [
+    "mango",
+    "avocado",
+    "fico",
+    "melograno",
+    "papaia"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite",
+   "epoca": "dall’inizio della fioritura",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Papaia, mango, avocado, fico e melograno | Botrite | 3,2",
+     "min": 3.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "3 (7 giorni)",
+     "numero": 3,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018477-00017",
+   "coltura": "Lattughe e insalate, foglie di spinaci e simili (pieno campo, tunnel e serra)",
+   "colture": [
+    "lattuga",
+    "foglie di spinaci",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "Sclerotinia",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Lattughe e insalate | Sclerotinia, botrite | 2-3,2",
+     "min": 2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "6* (7 giorni)",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "*in caso di applicazioni fuori-suolo è possibile effettuare un massimo di 12 applicazioni all’anno.",
+     "numero": 12,
+     "periodo": "anno",
+     "condizione": "applicazioni fuori-suolo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "018477-00018",
+   "coltura": "Lattughe e insalate, foglie di spinaci e simili (pieno campo, tunnel e serra)",
+   "colture": [
+    "lattuga",
+    "foglie di spinaci",
+    "scarola",
+    "indivia",
+    "cicoria",
+    "radicchio",
+    "rucola",
+    "dolcetta",
+    "crescione"
+   ],
+   "gruppo": "lattughe e insalate",
+   "avversita": "Botrite",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Lattughe e insalate | Sclerotinia, botrite | 2-3,2",
+     "min": 2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "6* (7 giorni)",
+     "numero": 6,
+     "periodo": "anno",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "*in caso di applicazioni fuori-suolo è possibile effettuare un massimo di 12 applicazioni all’anno.",
+     "numero": 12,
+     "periodo": "anno",
+     "condizione": "applicazioni fuori-suolo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  },
+  {
+   "id": "018477-00019",
+   "coltura": "Erbe fresche (serra)",
+   "colture": [
+    "erbe fresche"
+   ],
+   "gruppo": "erbe fresche",
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Erbe fresche (serra) | Oidio | 2-3,2",
+     "min": 2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "6 (8 giorni)",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "8 giorni",
+     "min": 8,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018477-00020",
+   "coltura": "Erbe fresche (serra)",
+   "colture": [
+    "erbe fresche"
+   ],
+   "gruppo": "erbe fresche",
+   "avversita": "Botrite",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Erbe fresche (serra) | Botrite | 3,2",
+     "min": 3.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "6 (8 giorni)",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "8 giorni",
+     "min": 8,
+     "max": 8,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018477-00021",
+   "coltura": "Anguria, zucca, cetriolo e cetriolino (pieno campo, tunnel e serra)",
+   "colture": [
+    "cocomero",
+    "zucca",
+    "cetriolo",
+    "cetriolino"
+   ],
+   "gruppo": null,
+   "avversita": "Botrite",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Anguria, zucca, cetriolo e cetriolino | Botrite | 3,2",
+     "min": 3.2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "6* (7 giorni)",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "*in caso di applicazioni fuori-suolo è possibile effettuare un massimo di 12 applicazioni all’anno.",
+     "numero": 12,
+     "periodo": "anno",
+     "condizione": "applicazioni fuori-suolo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018477-00022",
+   "coltura": "Anguria, zucca, cetriolo e cetriolino (pieno campo, tunnel e serra)",
+   "colture": [
+    "cocomero",
+    "zucca",
+    "cetriolo",
+    "cetriolino"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Anguria, zucca, cetriolo e cetriolino | Oidio | 2-3,2",
+     "min": 2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "6* (7 giorni)",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "*in caso di applicazioni fuori-suolo è possibile effettuare un massimo di 12 applicazioni all’anno.",
+     "numero": 12,
+     "periodo": "anno",
+     "condizione": "applicazioni fuori-suolo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018477-00023",
+   "coltura": "Zucchino e melone (pieno campo, tunnel e serra)",
+   "colture": [
+    "zucchino",
+    "melone"
+   ],
+   "gruppo": null,
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Zucchino e melone | Oidio | 2-3,2",
+     "min": 2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "6* (7 giorni)",
+     "numero": 6,
+     "periodo": "",
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "*in caso di applicazioni fuori-suolo è possibile effettuare un massimo di 12 applicazioni all’anno.",
+     "numero": 12,
+     "periodo": "anno",
+     "condizione": "applicazioni fuori-suolo"
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018477-00024",
+   "coltura": "Floreali e ornamentali (pieno campo, tunnel e serra)",
+   "colture": [
+    "floreali e ornamentali"
+   ],
+   "gruppo": "floreali e ornamentali",
+   "avversita": "Botrite",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Floreali e ornamentali | Botrite, oidio | 2-3,2",
+     "min": 2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "4-5 (7 giorni)",
+     "numero": 5,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018477-00025",
+   "coltura": "Floreali e ornamentali (pieno campo, tunnel e serra)",
+   "colture": [
+    "floreali e ornamentali"
+   ],
+   "gruppo": "floreali e ornamentali",
+   "avversita": "Oidio",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Floreali e ornamentali | Botrite, oidio | 2-3,2",
+     "min": 2,
+     "max": 3.2,
+     "unita": "l/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "4-5 (7 giorni)",
+     "numero": 5,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "7 giorni",
+     "min": 7,
+     "max": 7,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "CEV S.A.",
+ "data_etichetta": "24/07/2025",
+ "data_estrazione": "2027-01-02",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18477",
+ "etichetta_id": "46695",
+ "data_download": "2026-12-26"
+}

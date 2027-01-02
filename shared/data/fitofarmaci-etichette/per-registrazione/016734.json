@@ -1,0 +1,213 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "016734",
+ "nome_prodotto": "T34 BIOCONTROL",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "016734-00001",
+   "coltura": "Garofano (in serra)",
+   "colture": [
+    "garofano"
+   ],
+   "gruppo": null,
+   "avversita": "attacchi di Fusarium",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "miscelando 10 g di prodotto per ettolitro d'acqua",
+     "min": 10,
+     "max": 10,
+     "unita": "g/hl",
+     "condizione": "Trattamenti con incorporamento nel substrato di crescita"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016734-00002",
+   "coltura": "Cucurbitacee, solanacee, ortaggi a bulbo (aglio, scalogno, porro), barbabietola, ortaggi a foglia (cicoria, radicchio, indivia, scarola, rucola, spinacio, bietola, ecc.), ombrellifere (finocchio, sedano, prezzemolo, coriandolo), ornamentali ed erbe fresche e aromatiche (in serra)",
+   "colture": [
+    "aglio",
+    "scalogno",
+    "porro"
+   ],
+   "gruppo": "cucurbitacee",
+   "avversita": "attacchi di Pythium responsabile dei marciumi del colletto e delle radici",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "miscelando 10 g di prodotto per ettolitro d'acqua",
+     "min": 10,
+     "max": 10,
+     "unita": "g/hl",
+     "condizione": "Trattamenti con incorporamento nel substrato di crescita"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "016734-00003",
+   "coltura": "Ortaggi a foglia (Lattughe e simili, spinaci e simili, crescione acquatico, radicchio), barbabietola, quinoa, cavoli a foglia e ad infiorescenza, ombrellifere (finocchio, sedano, prezzemolo, coriandolo), ornamentali ed erbe fresche e aromatiche (in pieno campo)",
+   "colture": [
+    "lattuga",
+    "spinacio",
+    "radicchio",
+    "crescione acquatico"
+   ],
+   "gruppo": "ortaggi a foglia",
+   "avversita": "attacchi di Sclerotinia spp.",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare il prodotto alla dose di 250 g per Ha utilizzando un volume d’acqua pari a 2500-10000L.",
+     "min": 250,
+     "max": 250,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "Massimo numero di trattamenti: 2 per ciclo colturale.",
+     "numero": 2,
+     "periodo": "ciclo",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "Rispettare 7 giorni di intervallo tra i 2 trattamenti.",
+     "min": 7,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016734-00004",
+   "coltura": "Fragola (in pieno campo)",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "attacchi di Phytophthora spp. e Pythium spp.",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "applicare il prodotto alla dose di 500 g per Ha utilizzando un volume d’acqua pari a 600-6000 L/ha.",
+     "min": 500,
+     "max": 500,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "per un massimo di 12 applicazioni all’anno.",
+     "numero": 12,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare 30 giorni di intervallo tra le applicazioni.",
+     "min": 30,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "016734-00005",
+   "coltura": "Piccoli frutti (in pieno campo e in serra)",
+   "colture": [
+    "lampone",
+    "mora di rovo",
+    "ribes",
+    "mirtillo",
+    "uva spina"
+   ],
+   "gruppo": "piccoli frutti",
+   "avversita": "attacchi di Phytophthora spp. (in pieno campo e in serra) e Pythium spp. (in pieno campo)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 2,
+     "citazione": "applicare il prodotto alla dose di 500 g per Ha utilizzando un volume d’acqua pari a 600-6000 L/ha.",
+     "min": 500,
+     "max": 500,
+     "unita": "g/ha",
+     "condizione": null
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 2,
+     "citazione": "per un massimo di 12 applicazioni all’anno.",
+     "numero": 12,
+     "periodo": "anno",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 2,
+     "citazione": "Rispettare 30 giorni di intervallo tra le applicazioni.",
+     "min": 30,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": [],
+   "colture_da_elenco_standard": true
+  }
+ ],
+ "titolare": "BIOCONTROL TECHNOLOGIES S.L.",
+ "data_etichetta": "30/09/2026",
+ "data_estrazione": "2027-01-02",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 16734",
+ "etichetta_id": "47274",
+ "data_download": "2026-12-26"
+}

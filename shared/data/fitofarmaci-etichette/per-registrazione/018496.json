@@ -1,0 +1,959 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "018496",
+ "nome_prodotto": "NOFLY™ OD",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "018496-00001",
+   "coltura": "POMODORO",
+   "colture": [
+    "pomodoro"
+   ],
+   "gruppo": null,
+   "avversita": "mosca bianca e tripidi",
+   "epoca": "Iniziare i trattamenti alla comparsa dei primi sintomi dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 200,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 1 giorno prima della raccolta di POMODORO, MELANZANA, PEPERONE, MELONE, COCOMERO, ZUCCA, CETRIOLO, CETRIOLINO, ZUCCHINO",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "In caso di bassa pressione dell’infestazione, l'intervallo tra le applicazioni può essere aumentato fino a 15 giorni.",
+     "min": 15,
+     "max": 15,
+     "condizione": "in caso di bassa pressione dell'infestazione"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018496-00002",
+   "coltura": "MELANZANA",
+   "colture": [
+    "melanzana"
+   ],
+   "gruppo": null,
+   "avversita": "mosca bianca e tripidi",
+   "epoca": "Iniziare i trattamenti alla comparsa dei primi sintomi dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 200,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 1 giorno prima della raccolta di POMODORO, MELANZANA, PEPERONE, MELONE, COCOMERO, ZUCCA, CETRIOLO, CETRIOLINO, ZUCCHINO",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "In caso di bassa pressione dell’infestazione, l'intervallo tra le applicazioni può essere aumentato fino a 15 giorni.",
+     "min": 15,
+     "max": 15,
+     "condizione": "in caso di bassa pressione dell'infestazione"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018496-00003",
+   "coltura": "PEPERONE",
+   "colture": [
+    "peperone"
+   ],
+   "gruppo": null,
+   "avversita": "mosca bianca e tripidi",
+   "epoca": "Iniziare i trattamenti alla comparsa dei primi sintomi dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 200,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 1 giorno prima della raccolta di POMODORO, MELANZANA, PEPERONE, MELONE, COCOMERO, ZUCCA, CETRIOLO, CETRIOLINO, ZUCCHINO",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "In caso di bassa pressione dell’infestazione, l'intervallo tra le applicazioni può essere aumentato fino a 15 giorni.",
+     "min": 15,
+     "max": 15,
+     "condizione": "in caso di bassa pressione dell'infestazione"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018496-00004",
+   "coltura": "MELONE",
+   "colture": [
+    "melone"
+   ],
+   "gruppo": null,
+   "avversita": "mosca bianca e tripidi",
+   "epoca": "Iniziare i trattamenti alla comparsa dei primi sintomi dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 200,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 1 giorno prima della raccolta di POMODORO, MELANZANA, PEPERONE, MELONE, COCOMERO, ZUCCA, CETRIOLO, CETRIOLINO, ZUCCHINO",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "In caso di bassa pressione dell’infestazione, l'intervallo tra le applicazioni può essere aumentato fino a 15 giorni.",
+     "min": 15,
+     "max": 15,
+     "condizione": "in caso di bassa pressione dell'infestazione"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018496-00005",
+   "coltura": "COCOMERO",
+   "colture": [
+    "cocomero"
+   ],
+   "gruppo": null,
+   "avversita": "mosca bianca e tripidi",
+   "epoca": "Iniziare i trattamenti alla comparsa dei primi sintomi dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 200,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 1 giorno prima della raccolta di POMODORO, MELANZANA, PEPERONE, MELONE, COCOMERO, ZUCCA, CETRIOLO, CETRIOLINO, ZUCCHINO",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "In caso di bassa pressione dell’infestazione, l'intervallo tra le applicazioni può essere aumentato fino a 15 giorni.",
+     "min": 15,
+     "max": 15,
+     "condizione": "in caso di bassa pressione dell'infestazione"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018496-00006",
+   "coltura": "ZUCCA",
+   "colture": [
+    "zucca"
+   ],
+   "gruppo": null,
+   "avversita": "mosca bianca e tripidi",
+   "epoca": "Iniziare i trattamenti alla comparsa dei primi sintomi dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 200,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 1 giorno prima della raccolta di POMODORO, MELANZANA, PEPERONE, MELONE, COCOMERO, ZUCCA, CETRIOLO, CETRIOLINO, ZUCCHINO",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "In caso di bassa pressione dell’infestazione, l'intervallo tra le applicazioni può essere aumentato fino a 15 giorni.",
+     "min": 15,
+     "max": 15,
+     "condizione": "in caso di bassa pressione dell'infestazione"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018496-00007",
+   "coltura": "CETRIOLO",
+   "colture": [
+    "cetriolo"
+   ],
+   "gruppo": null,
+   "avversita": "mosca bianca e tripidi",
+   "epoca": "Iniziare i trattamenti alla comparsa dei primi sintomi dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 200,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 1 giorno prima della raccolta di POMODORO, MELANZANA, PEPERONE, MELONE, COCOMERO, ZUCCA, CETRIOLO, CETRIOLINO, ZUCCHINO",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "In caso di bassa pressione dell’infestazione, l'intervallo tra le applicazioni può essere aumentato fino a 15 giorni.",
+     "min": 15,
+     "max": 15,
+     "condizione": "in caso di bassa pressione dell'infestazione"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018496-00008",
+   "coltura": "CETRIOLINO",
+   "colture": [
+    "cetriolino"
+   ],
+   "gruppo": null,
+   "avversita": "mosca bianca e tripidi",
+   "epoca": "Iniziare i trattamenti alla comparsa dei primi sintomi dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 200,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 1 giorno prima della raccolta di POMODORO, MELANZANA, PEPERONE, MELONE, COCOMERO, ZUCCA, CETRIOLO, CETRIOLINO, ZUCCHINO",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "In caso di bassa pressione dell’infestazione, l'intervallo tra le applicazioni può essere aumentato fino a 15 giorni.",
+     "min": 15,
+     "max": 15,
+     "condizione": "in caso di bassa pressione dell'infestazione"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018496-00009",
+   "coltura": "ZUCCHINO",
+   "colture": [
+    "zucchino"
+   ],
+   "gruppo": null,
+   "avversita": "mosca bianca e tripidi",
+   "epoca": "Iniziare i trattamenti alla comparsa dei primi sintomi dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 200,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "Sospendere i trattamenti 1 giorno prima della raccolta di POMODORO, MELANZANA, PEPERONE, MELONE, COCOMERO, ZUCCA, CETRIOLO, CETRIOLINO, ZUCCHINO",
+     "giorni": 1,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "In caso di bassa pressione dell’infestazione, l'intervallo tra le applicazioni può essere aumentato fino a 15 giorni.",
+     "min": 15,
+     "max": 15,
+     "condizione": "in caso di bassa pressione dell'infestazione"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018496-00010",
+   "coltura": "FAGIOLO",
+   "colture": [
+    "fagiolo"
+   ],
+   "gruppo": null,
+   "avversita": "mosca bianca e tripidi",
+   "epoca": "Iniziare i trattamenti alla comparsa dei primi sintomi dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 200,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3 giorni prima della raccolta per FAGIOLO, FAGIOLINO, PISELLO, LENTICCHIA",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "In caso di bassa pressione dell’infestazione, l'intervallo tra le applicazioni può essere aumentato fino a 15 giorni.",
+     "min": 15,
+     "max": 15,
+     "condizione": "in caso di bassa pressione dell'infestazione"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018496-00011",
+   "coltura": "FAGIOLINO",
+   "colture": [
+    "fagiolino"
+   ],
+   "gruppo": null,
+   "avversita": "mosca bianca e tripidi",
+   "epoca": "Iniziare i trattamenti alla comparsa dei primi sintomi dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 200,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3 giorni prima della raccolta per FAGIOLO, FAGIOLINO, PISELLO, LENTICCHIA",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "In caso di bassa pressione dell’infestazione, l'intervallo tra le applicazioni può essere aumentato fino a 15 giorni.",
+     "min": 15,
+     "max": 15,
+     "condizione": "in caso di bassa pressione dell'infestazione"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018496-00012",
+   "coltura": "PISELLO",
+   "colture": [
+    "pisello"
+   ],
+   "gruppo": null,
+   "avversita": "mosca bianca e tripidi",
+   "epoca": "Iniziare i trattamenti alla comparsa dei primi sintomi dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 200,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3 giorni prima della raccolta per FAGIOLO, FAGIOLINO, PISELLO, LENTICCHIA",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "In caso di bassa pressione dell’infestazione, l'intervallo tra le applicazioni può essere aumentato fino a 15 giorni.",
+     "min": 15,
+     "max": 15,
+     "condizione": "in caso di bassa pressione dell'infestazione"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018496-00013",
+   "coltura": "LENTICCHIA",
+   "colture": [
+    "lenticchia"
+   ],
+   "gruppo": null,
+   "avversita": "mosca bianca e tripidi",
+   "epoca": "Iniziare i trattamenti alla comparsa dei primi sintomi dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 200,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [
+    {
+     "pagina": 1,
+     "citazione": "3 giorni prima della raccolta per FAGIOLO, FAGIOLINO, PISELLO, LENTICCHIA",
+     "giorni": 3,
+     "non_necessario": false,
+     "condizione": null
+    }
+   ],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "In caso di bassa pressione dell’infestazione, l'intervallo tra le applicazioni può essere aumentato fino a 15 giorni.",
+     "min": 15,
+     "max": 15,
+     "condizione": "in caso di bassa pressione dell'infestazione"
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "018496-00014",
+   "coltura": "ORNAMENTALI",
+   "colture": [
+    "ornamentali"
+   ],
+   "gruppo": "ornamentali",
+   "avversita": "mosca bianca e tripidi",
+   "epoca": "Iniziare i trattamenti alla comparsa dei primi sintomi dell’infestazione",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 2.5,
+     "max": 2.5,
+     "unita": "l/ha",
+     "condizione": "dose massima"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "applicare alla dose di 200-250 mL/hL, con un massimo di 2,5 L/Ha.",
+     "min": 200,
+     "max": 250,
+     "unita": "ml/hl",
+     "condizione": null
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "numero": 4,
+     "periodo": "",
+     "condizione": null
+    }
+   ],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "effettuando massimo 4 applicazioni a distanza di 5-7 giorni.",
+     "min": 5,
+     "max": 7,
+     "condizione": null
+    },
+    {
+     "pagina": 1,
+     "citazione": "In caso di bassa pressione dell’infestazione, l'intervallo tra le applicazioni può essere aumentato fino a 15 giorni.",
+     "min": 15,
+     "max": 15,
+     "condizione": "in caso di bassa pressione dell'infestazione"
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "FUTURECO BIOSCIENCE S.A.",
+ "data_etichetta": "29/07/2024",
+ "data_estrazione": "2027-01-02",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 18496",
+ "etichetta_id": "43002",
+ "data_download": "2026-12-26"
+}

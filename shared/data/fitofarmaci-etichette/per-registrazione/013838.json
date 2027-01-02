@@ -1,0 +1,156 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "013838",
+ "nome_prodotto": "XEDAVIR",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "013838-00001",
+   "coltura": "Colture orticole (aglio, asparago, basilico, bietola da foglia e da costa, carciofo, cardo, carota, cavoli, cerfoglio, cetriolo, cicoria, cipolla, cocomero, colza, crescione, dolcetta, erba cipollina, fagiolo, fagiolino, finocchio, fragola, indivia, lattuga, lavanda, maggiorana, malva, melanzana, melissa, melone, menta, patata, peperone, pomodoro, porro, prezzemolo, radicchio, rapa, ravanello, rosmarino, ravizzone, rucola, salvia, scalogno, scarola, sedano, spinacio, tabacco, timo, zucca, zucchino)",
+   "colture": [
+    "colture orticole"
+   ],
+   "gruppo": null,
+   "avversita": "marciumi radicali (Pythium spp., Phytophtora capsici, Rhizoctonia solani e Verticillium spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "In serra e pieno campo 5 kg/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": "In serra e pieno campo"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013838-00002",
+   "coltura": "officinali",
+   "colture": [
+    "officinali"
+   ],
+   "gruppo": null,
+   "avversita": "marciumi radicali (Pythium spp., Phytophtora capsici, Rhizoctonia solani e Verticillium spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "In serra e pieno campo 5 kg/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": "In serra e pieno campo"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013838-00003",
+   "coltura": "floricole",
+   "colture": [
+    "floreali"
+   ],
+   "gruppo": null,
+   "avversita": "marciumi radicali (Pythium spp., Phytophtora capsici, Rhizoctonia solani e Verticillium spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "In serra e pieno campo 5 kg/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": "In serra e pieno campo"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013838-00004",
+   "coltura": "ornamentali",
+   "colture": [
+    "ornamentali"
+   ],
+   "gruppo": "ornamentali",
+   "avversita": "marciumi radicali (Pythium spp., Phytophtora capsici, Rhizoctonia solani e Verticillium spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "In serra e pieno campo 5 kg/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": "In serra e pieno campo"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  },
+  {
+   "id": "013838-00005",
+   "coltura": "prati e campi sportivi",
+   "colture": [
+    "prati",
+    "campi sportivi"
+   ],
+   "gruppo": null,
+   "avversita": "marciumi radicali (Pythium spp., Phytophtora capsici, Rhizoctonia solani e Verticillium spp.)",
+   "epoca": null,
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "In serra e pieno campo 5 kg/ha",
+     "min": 5,
+     "max": 5,
+     "unita": "kg/ha",
+     "condizione": "In serra e pieno campo"
+    }
+   ],
+   "dose_hl": [],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "XEDA INTERNATIONAL S.A.",
+ "data_etichetta": "15/04/2026",
+ "data_estrazione": "2027-01-02",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 13838",
+ "etichetta_id": "45900",
+ "data_download": "2026-12-26"
+}

@@ -1,0 +1,130 @@
+{
+ "schema": "GFV valori etichetta 1.1",
+ "avviso": "GFV mostra solo quanto riportato in etichetta, non consiglia dosi. Fa fede l'etichetta autorizzata dal Ministero della Salute.",
+ "numero_registrazione": "017979",
+ "nome_prodotto": "VELIFER",
+ "colture_non_estratte": [],
+ "righe": [
+  {
+   "id": "017979-00001",
+   "coltura": "Fragola in serra e sotto tunnel",
+   "colture": [
+    "fragola"
+   ],
+   "gruppo": null,
+   "avversita": "tripidi (Thrips tabaci e Frankliniella occidentalis)",
+   "epoca": "durante il ciclo colturale",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Per trattamenti che richiedono volumi d’acqua inferiori a 1000 l/ha le dosi di prodotto devono essere aumentate in modo da garantire un dosaggio di 0,5 l/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": "con volumi d'acqua inferiori a 1000 l/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "mentre in casi di volumi superiori a 1500 l/ha si raccomanda di utilizzare sempre la dose di 50 ml/hl fino ad un massimo di 1,25 l/ha",
+     "min": 1.25,
+     "max": 1.25,
+     "unita": "l/ha",
+     "condizione": "dose massima con volumi d'acqua superiori a 1500 l/ha (fino a 2500 l/ha)"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "utilizzare il prodotto alla dose di 50 ml/hl con volumi d’acqua normali (1000-1500 l/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": "con volumi d'acqua normali (1000-1500 l/ha)"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "L’intervallo minimo tra due trattamenti consecutivi è pari a 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  },
+  {
+   "id": "017979-00002",
+   "coltura": "Pomodoro, peperone, melanzana, melone, cocomero, zucca, zucchino, cetriolo, cetriolino e ornamentali in serra",
+   "colture": [
+    "pomodoro",
+    "peperone",
+    "melanzana",
+    "melone",
+    "cocomero",
+    "zucca",
+    "zucchino",
+    "cetriolo",
+    "cetriolino",
+    "ornamentali"
+   ],
+   "gruppo": null,
+   "avversita": "tripidi (Thrips tabaci e Frankliniella occidentalis) e mosche bianche (Trialeurodes vaporariorum, Bemisia tabaci e Bemisia argentifolii)",
+   "epoca": "durante il ciclo colturale",
+   "modalita": null,
+   "ambiente": [],
+   "esclusioni": [],
+   "dose_ha": [
+    {
+     "pagina": 1,
+     "citazione": "Per trattamenti che richiedono volumi d’acqua inferiori a 1000 l/ha le dosi di prodotto devono essere aumentate in modo da garantire un dosaggio di 0,5 l/ha",
+     "min": 0.5,
+     "max": 0.5,
+     "unita": "l/ha",
+     "condizione": "con volumi d'acqua inferiori a 1000 l/ha"
+    },
+    {
+     "pagina": 1,
+     "citazione": "mentre in casi di volumi superiori a 1500 l/ha si raccomanda di utilizzare sempre la dose di 50 ml/hl fino ad un massimo di 1,25 l/ha",
+     "min": 1.25,
+     "max": 1.25,
+     "unita": "l/ha",
+     "condizione": "dose massima con volumi d'acqua superiori a 1500 l/ha (fino a 2500 l/ha)"
+    }
+   ],
+   "dose_hl": [
+    {
+     "pagina": 1,
+     "citazione": "utilizzare il prodotto alla dose di 50 ml/hl con volumi d’acqua normali (1000-1500 l/ha)",
+     "min": 50,
+     "max": 50,
+     "unita": "ml/hl",
+     "condizione": "con volumi d'acqua normali (1000-1500 l/ha)"
+    }
+   ],
+   "carenza": [],
+   "max_trattamenti": [],
+   "intervallo_giorni": [
+    {
+     "pagina": 1,
+     "citazione": "L’intervallo minimo tra due trattamenti consecutivi è pari a 5 giorni.",
+     "min": 5,
+     "max": null,
+     "condizione": null
+    }
+   ],
+   "volume_acqua": []
+  }
+ ],
+ "titolare": "BASF AGRICULTURAL SOLUTIONS ITALY S.R.L.",
+ "data_etichetta": "22/06/2026",
+ "data_estrazione": "2027-01-02",
+ "fonte": "Etichetta autorizzata, Ministero della Salute, reg. n. 17979",
+ "etichetta_id": "47094",
+ "data_download": "2026-12-26"
+}
